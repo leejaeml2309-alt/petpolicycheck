@@ -59,7 +59,15 @@ export interface Store {
   badgePublic(publicId: string): Promise<{ agency: string; active: boolean; member_since: string } | null>;
 }
 // S2 hook: where agency logos go. Local = a folder; go-live = private Supabase Storage bucket "petdesk-logos".
-export interface LogoStore { put(path: string, bytes: Uint8Array, contentType: string): Promise<void> }
+export interface LogoStore {
+  put(path: string, bytes: Uint8Array, contentType: string): Promise<void>;
+  get(path: string): Promise<Uint8Array | null>;
+}
+function b64(bytes: Uint8Array) { let s = ""; for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000)); return btoa(s); }
+async function logoDataUrl(cfg: Cfg, path: string | null | undefined) {
+  if (!path || !cfg.logoStore) return null;
+  try { const b = await cfg.logoStore.get(path); if (!b || !b.length) return null; return `data:image/${path.endsWith(".png") ? "png" : "jpeg"};base64,` + b64(b); } catch { return null; }
+}
 export type UpdateItem = { slug: string; name: string; date: string; iso: string | null; text: string; src: string };
 export type Cfg = {
   productIds: string[]; verifyUrl: string; secret: string; origins: string[];
@@ -369,7 +377,8 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
     const p = await store.getPassport(a.id, clean(body.ref, 40));
     if (!p) return json(404, { error: "no_passport" }, origin, cfg);
     if (!pro) return json(200, { passport: p, agency_name: a.agency_name ?? "" }, origin, cfg);
-    return json(200, { passport: p, agency_name: a.agency_name ?? "", white_label: { agency_name: a.agency_name ?? "", has_logo: !!a.logo_path },
+    return json(200, { passport: p, agency_name: a.agency_name ?? "", plan: "pro",
+      white_label: { agency_name: a.agency_name ?? "", has_logo: !!a.logo_path, logo_data_url: await logoDataUrl(cfg, a.logo_path) },
       verify_url: p.verify_id ? verifyUrl(cfg, p.verify_id) : null }, origin, cfg);
   }
 
@@ -418,7 +427,7 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
   }
 
   // ------------------------------ Pro-only actions ------------------------------
-  const PRO_ACTIONS = ["seats", "seat-add", "seat-revoke", "seat-reset", "passport-status", "alerts", "export", "logo", "badge"];
+  const PRO_ACTIONS = ["seats", "seat-add", "seat-revoke", "seat-reset", "passport-status", "alerts", "export", "logo", "logo-get", "badge"];
   if (PRO_ACTIONS.includes(action) && !pro) return proOnly();
 
   if (action === "seats") {
@@ -474,8 +483,10 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
     }
     return json(200, { rows }, origin, cfg);
   }
-  if (action === "logo") { // S2 hook: PNG/JPEG only (no SVG: script risk), max 200 KB
+  if (action === "logo-get") return json(200, { logo_data_url: await logoDataUrl(cfg, a.logo_path) }, origin, cfg);
+  if (action === "logo") { // PNG/JPEG only (no SVG: script risk), max 200 KB
     if (!owner) return ownerOnly();
+    if (body.remove === true) { await store.update(a.id, { logo_path: null }); return json(200, { ok: true, logo_path: null }, origin, cfg); }
     if (!cfg.logoStore) return json(503, { error: "logo_storage_not_configured" }, origin, cfg);
     let bytes: Uint8Array; try { bytes = unb64uBytes(String(body.data_b64 || "")); } catch { return json(400, { error: "logo_data" }, origin, cfg); }
     if (!bytes.length || bytes.length > 200 * 1024) return json(400, { error: "logo_size", max_kb: 200 }, origin, cfg);

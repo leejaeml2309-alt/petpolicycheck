@@ -6,7 +6,8 @@ from urllib.parse import urljoin
 R = pathlib.Path(__file__).resolve().parent.parent
 LANGS = {"en": "", "fr": "fr/", "es": "es/", "de": "de/", "it": "it/", "ja": "ja/"}
 I = json.loads(subprocess.check_output(["node", "-e", "global.window={};require(process.argv[1]);process.stdout.write(JSON.stringify(window.PETDESK_I18N))", str(R / "site/assets/js/petdesk-i18n.js")]))
-V = "20261125pd3"
+V = "20261126pro1"
+def tt(t, k): return t.get(k, I["en"][k])  # Pro strings: EN fallback until translated
 
 def absolutize(html, base):
     def fix(m):
@@ -65,6 +66,7 @@ def desk(lang):
   </form>
   <p class="pd-msg err" id="pd-login-msg" role="alert" hidden></p>
   <p class="fine">{t['key_help']}</p>
+  <p class="fine">{tt(t,'seat_login_help')}</p>
   <p class="fine">{t['no_plan']}</p>
 </section>
 
@@ -88,6 +90,7 @@ def desk(lang):
       <label>{t['f_ret']}<select id="pd-ret">{opt('0', t['f_oneway'], True)}{opt('1', t['f_round'])}</select></label>
       <label>{t['f_date']}<input type="date" id="pd-date"></label>
       <label>{t['f_retdate']}<input type="date" id="pd-retdate"></label>
+      <label class="wide pd-pro-only" hidden>{tt(t,'f_petname')}<input type="text" id="pd-petname" maxlength="40"></label>
       <label class="wide">{t['f_client']}<input type="text" id="pd-client" maxlength="60"></label>
       <label>{t['f_l1']}<select id="pd-l1">{lopts(l1)}</select></label>
       <label>{t['f_l2']}<select id="pd-l2">{lopts(l2)}</select></label>
@@ -100,9 +103,28 @@ def desk(lang):
     <ul class="pd-list" id="pd-recent"></ul><p class="fine" id="pd-recent-empty">{t['recent_empty']}</p>
   </section>
 
+  <section class="pd-card pd-pro-only" id="pd-seats-card" aria-labelledby="pd-seats-h" hidden>
+    <h2 class="pd-h2" id="pd-seats-h">{tt(t,'sec_seats')}</h2>
+    <p class="pd-lead">{tt(t,'seats_lead')}</p>
+    <p class="pd-quota" id="pd-seats-count"></p>
+    <ul class="pd-seats" id="pd-seats-list"></ul>
+    <div class="pd-seatadd pd-owner-only"><label>{tt(t,'seat_label')}<input type="text" id="pd-seat-label" maxlength="40" placeholder="{tt(t,'seat_ph')}"></label><button class="btn-pro pri" type="button" id="pd-seat-add">{tt(t,'seat_add')}</button></div>
+    <div class="pd-keybox" id="pd-seat-keybox" role="status" hidden><span id="pd-seat-keytxt"></span><br><code id="pd-seat-key"></code><button class="btn-pro ghost sm" type="button" id="pd-seat-copy">{tt(t,'seat_copy')}</button></div>
+    <p class="fine pd-member-only" hidden>{tt(t,'seats_member_note')}</p>
+    <p class="pd-msg err" id="pd-seats-msg" role="alert" hidden></p>
+  </section>
+
   <section class="pd-card" aria-labelledby="pd-prof-h">
     <h2 class="pd-h2" id="pd-prof-h">{t['sec_profile']}</h2>
     <p class="pd-row"><input type="text" id="pd-agency" maxlength="80" placeholder="{t['profile_ph']}" aria-labelledby="pd-prof-h"> <button class="btn-pro ghost" type="button" id="pd-save-agency">{t['save']}</button> <span class="pd-msg ok" id="pd-profile-msg" hidden></span></p>
+  </section>
+
+  <section class="pd-card pd-pro-only" id="pd-brand-card" aria-labelledby="pd-brand-h" hidden>
+    <h2 class="pd-h2" id="pd-brand-h">{tt(t,'sec_brand')}</h2>
+    <p class="pd-lead">{tt(t,'brand_lead')}</p>
+    <div class="pd-logo-row"><img id="pd-logo-img" class="pd-logo-prev" alt="" hidden><span class="fine" id="pd-logo-none">{tt(t,'logo_none')}</span></div>
+    <p class="pd-row pd-owner-only"><input class="pd-file" type="file" id="pd-logo-file" accept="image/png,image/jpeg"><label for="pd-logo-file" class="btn-pro ghost" style="flex-direction:row">{tt(t,'logo_upload')}</label> <button class="btn-pro ghost" type="button" id="pd-logo-remove" hidden>{tt(t,'logo_remove')}</button> <span class="pd-msg ok" id="pd-logo-ok" hidden></span></p>
+    <p class="pd-msg err" id="pd-logo-msg" role="alert" hidden></p>
   </section>
 
   <section class="pd-card" aria-labelledby="pd-watch-h">
@@ -147,7 +169,7 @@ def desk(lang):
 def printpage(lang):
     t = I[lang]; ga, *_ = parts(lang)
     return f"""<!doctype html>
-<html lang="{lang}" data-site-root="/" data-msg-denied="{t['denied']}">
+<html lang="{lang}" data-site-root="/" data-desk-lang="{lang}" data-msg-denied="{t['denied']}">
 <head>
 <meta charset="utf-8">
 {ga}
@@ -163,14 +185,24 @@ def printpage(lang):
 <div class="pd-printbar no-print"><a href="./">← Pet Desk</a> <button class="btn-pro pri" id="pd-print" type="button" disabled>{t['print']}</button></div>
 <header class="pd-head" id="pd-head"></header>
 <div id="pd-copies"></div>
-<p class="pd-foot">PetPolicyCheck · Pet Desk Starter — {t['note']}</p>
+<p class="pd-foot" id="pd-foot">PetPolicyCheck · Pet Desk Starter — {t['note']}</p>
+<script src="/assets/js/petdesk-i18n.js?v={V}"></script>
+<script src="/assets/js/vendor/qrcode-generator-2.0.4.js"></script>
 <script src="/assets/js/petdesk-print.js?v={V}" defer></script>
 </body>
 </html>
 """
 
+def same_assets(html, lang):
+    """Keep the asset cache-busting versions of the live /pro/ page (header JS/CSS evolve on main)."""
+    src = (R / "site" / LANGS[lang] / "pro/index.html").read_text()
+    for name in ("theme.css", "pastilles.js", "style.css", "ui.js", "ppc-i18n.js", "site-search.js", "ppc-header.js", "pro-palette.css", "ppc-i18n.css", "site-search.css"):
+        m = re.search(re.escape(name) + r"\?v=([A-Za-z0-9]+)", src)
+        if m: html = re.sub(re.escape(name) + r"\?v=[A-Za-z0-9]+", f"{name}?v={m.group(1)}", html)
+    return html
+
 for lang, pre in LANGS.items():
     for root in ("site", "static"):
         d = R / root / pre / "pro/desk"; d.mkdir(parents=True, exist_ok=True)
-        (d / "index.html").write_text(desk(lang)); (d / "print.html").write_text(printpage(lang))
+        (d / "index.html").write_text(same_assets(desk(lang), lang)); (d / "print.html").write_text(same_assets(printpage(lang), lang))
 print("ok")

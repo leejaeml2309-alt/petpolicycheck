@@ -3390,6 +3390,7 @@ def main():
         "refund-policy.html",
         "pro",
         "b2b-pet-desk",
+        "verify",  # Pet Desk Pro public passport verification (petdesk/make_verify_page.py)
     ):
         _copy_static_page(_rel)
     # Sitewide partner slot + For Business nav on copied static HTML

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de" data-site-root="/" data-msg-denied="Öffnen Sie diesen Pass aus Ihrem Pet Desk.">
+<html lang="de" data-site-root="/" data-desk-lang="de" data-msg-denied="Öffnen Sie diesen Pass aus Ihrem Pet Desk.">
 <head>
 <meta charset="utf-8">
 <link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,14 +33,16 @@
 <link rel="icon" href="/assets/img/favicon.ico" sizes="any">
 <link rel="stylesheet" href="/assets/css/theme.css?v=20261126xmas2">
 <link rel="stylesheet" href="/style.css?v=20261201hc">
-<link rel="stylesheet" href="/assets/css/petdesk.css?v=20261125pd3">
+<link rel="stylesheet" href="/assets/css/petdesk.css?v=20261205ent1">
 </head>
 <body class="pd-print-body">
 <div class="pd-printbar no-print"><a href="./">← Pet Desk</a> <button class="btn-pro pri" id="pd-print" type="button" disabled>Drucken / PDF</button></div>
 <header class="pd-head" id="pd-head"></header>
 <div id="pd-copies"></div>
-<p class="pd-foot">PetPolicyCheck · Pet Desk Starter — Die Pässe nutzen dieselben offiziellen Quellen wie unser öffentliches Passport-Tool. Sie sind keine Rechts- oder Tierarztberatung; prüfen Sie jeden Schritt bei der Airline und der zuständigen Behörde.</p>
-<script src="/assets/js/petdesk-print.js?v=20261125pd3" defer></script>
+<p class="pd-foot" id="pd-foot">PetPolicyCheck · Pet Desk Starter — Die Pässe nutzen dieselben offiziellen Quellen wie unser öffentliches Passport-Tool. Sie sind keine Rechts- oder Tierarztberatung; prüfen Sie jeden Schritt bei der Airline und der zuständigen Behörde.</p>
+<script src="/assets/js/petdesk-i18n.js?v=20261205ent1"></script>
+<script src="/assets/js/vendor/qrcode-generator-2.0.4.js"></script>
+<script src="/assets/js/petdesk-print.js?v=20261205ent1" defer></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261129b1"></script>
 </body>
 </html>

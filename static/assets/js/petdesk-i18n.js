@@ -127,3 +127,30 @@ watch_pick:"下から航空会社を選んでください。",watch_none:"選ん
 help:"お問い合わせ：<a href=\"mailto:contact@petpolicycheck.com?subject=Pet%20Desk%20Starter\">contact@petpolicycheck.com</a>",
 note:"パスポートは公開版Passportツールと同じ公式情報源に基づきます。法律や獣医学上の助言ではありません。各手順は航空会社と公的機関で必ず確認してください。",print:"印刷 / PDF保存",denied:"このパスポートはPet Deskから開いてください。"}
 };
+/* Pet Desk PRO strings (S2, 26/11/2026). EN only for now: the other languages fall back to these
+   English strings until the Traducteur pass (go-live item). Wording approved by Marc 26/11 13:08:
+   alerts are "Unlimited airline rule-change alerts in your Desk", in-Desk only, no email. */
+(function(E){if(!E)return;var P={
+pro_h1:"Your Pet Desk · Pro",seat_login_help:"Team member? Enter the seat key your agency gave you (it starts with PDS-).",
+b_pro:"Pro",st_pro_mo:"Pet Desk Pro, $149/month, billed through Gumroad.",st_pro_yr:"Pet Desk Pro, $1,428/year, billed through Gumroad.",
+who_owner:"{email} · key ••••{last4} · owner · {used} of {max} seats in use",who_member:"Team seat: {label} · {agency}",
+quota_pro:"{used} passports issued this month · unlimited on Pro",pass_lead_pro:"Choose the route, the pet and two languages, then issue. Pro passports are unlimited and carry your agency name, your logo and a verification QR code.",
+f_petname:"Pet name (printed and shown when the QR code is scanned)",
+sec_seats:"Team seats",seats_lead:"Pet Desk Pro includes 5 seats: you (the license holder) and up to 4 team members. Each seat works on one device at a time; signing in on a new device signs the old one out.",
+seats_count:"{used} of {max} seats in use",seat_owner:"Owner (license holder)",seat_you:"you",seat_on:"signed in",seat_off:"not signed in",seat_last:"last sign-in {date}",
+seat_label:"Seat name",seat_ph:"e.g. Front desk 2",seat_add:"Add a seat",seat_reset:"New key",seat_remove:"Remove",
+seat_key_once:"Seat key for {label}. Copy it now and give it to your team member: it is shown only once.",seat_copy:"Copy",seat_copied:"Copied",
+seat_confirm_remove:"Remove the seat \u201c{label}\u201d? Its device will be signed out at once.",seat_confirm_reset:"Make a new key for \u201c{label}\u201d? The old key stops working and its device is signed out.",
+seats_member_note:"Only the license holder can add or remove seats.",
+sec_brand:"Agency logo on passports",brand_lead:"Your logo is printed next to your agency name on every Pro passport. PNG or JPEG, up to 200 KB. A wide logo on a white or transparent background prints best.",
+logo_none:"No logo yet: passports show your agency name only.",logo_upload:"Upload logo",logo_remove:"Remove logo",logo_saved:"Logo saved.",logo_removed:"Logo removed.",
+sec_alerts:"Unlimited airline rule-change alerts in your Desk",alerts_lead:"Follow as many airlines as you need. Every dated change we log on our Updates page for them is flagged here, with new ones marked since your last visit. Alerts are shown in your Desk only; we don't send emails.",
+alerts_new:"new",alerts_seen:"Mark all as seen",alerts_count:"{n} airlines followed",
+err_seat_limit:"All 5 seats are in use. Remove a seat first.",err_seat_revoked:"This seat was removed by your agency.",err_seat_revoked_or_unknown:"This seat key isn't valid any more. Ask your agency for a new one.",
+err_bad_seat_key:"This doesn't look like a seat key (PDS- followed by 4 groups of 6 letters or digits).",err_owner_only:"Only the license holder can do this.",
+err_pet_name:"Enter the pet's name.",err_species:"Choose dog or cat.",err_agency_name_required:"Save your agency name first: it is printed on every Pro passport.",
+err_logo_size:"The logo must be 200 KB or less.",err_logo_type:"Use a PNG or JPEG file.",err_owner_reverify:"Your agency's subscription needs a new check. Ask the license holder to open the Desk once.",
+err_session_replaced_pro:"This seat was opened on another device, so this session was closed. Each seat works on one device at a time.",
+pro_tools:"Your Pro tools",
+qr_caption:"Scan to verify this passport",pr_pet:"Pet",pr_revoked:"REVOKED by the agency",pr_foot_pro:"Co-branded passport issued by {agency} with PetPolicyCheck · Pet Desk Pro."
+};for(var k in P)if(!(k in E))E[k]=P[k];})(window.PETDESK_I18N&&window.PETDESK_I18N.en);

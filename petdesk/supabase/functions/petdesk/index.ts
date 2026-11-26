@@ -85,6 +85,10 @@ const logoStore: LogoStore = {
     const { error } = await sb.storage.from("petdesk-logos").upload(path.replace(/^logos\//, ""), bytes, { contentType, upsert: true });
     if (error) throw error;
   },
+  async get(path) {
+    const { data, error } = await sb.storage.from("petdesk-logos").download(path.replace(/^logos\//, ""));
+    if (error) return null; return new Uint8Array(await data.arrayBuffer());
+  },
 };
 
 // Pet Desk Starter product on Gumroad (public id, not a secret). The secret overrides it if set.

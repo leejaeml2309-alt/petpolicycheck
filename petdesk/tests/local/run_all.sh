@@ -21,3 +21,9 @@ deno run -A tests/local/stack.ts > /tmp/petdesk-stack.log 2>&1 & SP=$!
 for i in $(seq 1 50); do curl -s -o /dev/null http://127.0.0.1:8000/petdesk/health && break; sleep 0.2; done
 deno run -A tests/local/smoke_stack.ts | tail -1
 kill $SP; pkill -f /tmp/postgrest || true
+echo "== Browser (S2): Desk seats / logo / white-label print + QR / public /verify/ (local preview :8766)"
+pkill -f "tests/local/serve_pro.ts" || true
+deno run -A tests/local/serve_pro.ts 8766 > /tmp/petdesk-serve-pro.log 2>&1 & VP=$!
+for i in $(seq 1 50); do curl -s -o /dev/null http://127.0.0.1:8766/fn/petdesk/health && break; sleep 0.2; done
+python3 tests/e2e_pro.py | tail -1
+kill $VP

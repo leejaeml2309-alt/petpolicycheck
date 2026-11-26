@@ -1,4 +1,5 @@
-/* Pet Desk Starter: dual-language print sheet. Only opens for a passport issued by the signed-in
+/* Pet Desk print sheet (Starter, and Pro white-label with agency logo + verification QR).
+   Pet Desk Starter: dual-language print sheet. Only opens for a passport issued by the signed-in
    desk (checked server-side: action "passport"). Renders the public Passport engine in two languages
    (same-origin iframes) and stacks both printable passports under one agency header. */
 (function(){
@@ -17,13 +18,29 @@ var NAMES={en:'English',es:'Español',it:'Italiano'};
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 var ref=new URLSearchParams(location.search).get('ref')||'';
 var sess={};try{sess=JSON.parse(localStorage.getItem('petdesk')||'{}')||{};}catch(e){}
+var DL=document.documentElement.getAttribute('data-desk-lang')||'en';
+var TT=(window.PETDESK_I18N||{})[DL]||{},TE=(window.PETDESK_I18N||{}).en||{};
+function tr(k,v){var s=TT[k]||TE[k]||k;if(v)Object.keys(v).forEach(function(x){s=s.split('{'+x+'}').join(v[x]);});return s;}
+/* QR drawn locally with the vendored qrcode-generator (no CDN, no network at print time) */
+function qrSvg(text){if(typeof qrcode!=='function')return '';var q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true});}
 var h={'content-type':'application/json'};if(!LOCAL){h.apikey=PUBKEY;h.authorization='Bearer '+PUBKEY;}
 var head=document.getElementById('pd-head');
 function fail(){head.innerHTML='<div><b>Pet Desk</b></div><div>'+esc(document.documentElement.getAttribute('data-msg-denied'))+' <a href="./">Pet Desk</a></div>';document.getElementById('pd-print').hidden=true;}
 if(!sess.token){fail();return;}
-fetch(API+'passport',{method:'POST',headers:h,body:JSON.stringify({token:sess.token,license_key:sess.key,ref:ref})})
+var req={token:sess.token,ref:ref};if(sess.key)req.license_key=sess.key;
+fetch(API+'passport',{method:'POST',headers:h,body:JSON.stringify(req)})
 .then(function(r){return r.ok?r.json():Promise.reject(r.status);}).then(function(j){
   var P=j.passport,langs=P.langs.filter(function(l){return LP.hasOwnProperty(l);});
+  if(j.plan==='pro'){
+    var wl=j.white_label||{};head.className='pd-head pro';
+    head.innerHTML=(wl.logo_data_url?'<img class="pd-hlogo" id="pd-hlogo" alt="'+esc(wl.agency_name)+'" src="'+esc(wl.logo_data_url)+'">':'<span></span>')+
+      '<div><div class="pd-hagency">'+esc(wl.agency_name||j.agency_name||'')+'</div><div class="pd-hmeta">'+
+      (P.pet_name?esc(tr('pr_pet'))+': <b>'+esc(P.pet_name)+'</b> · ':'')+esc(P.route.from+' → '+P.route.to)+(P.client_ref?' · '+esc(P.client_ref):'')+'<br>'+
+      'Ref <code>'+esc(P.ref)+'</code> · '+esc(P.created_at.slice(0,10))+' · '+langs.map(function(l){return NAMES[l];}).join(' + ')+'</div></div>'+
+      (j.verify_url?'<div class="pd-qr" id="pd-qr" data-url="'+esc(j.verify_url)+'">'+qrSvg(j.verify_url)+esc(tr('qr_caption'))+'<br>'+esc(j.verify_url.replace(/^https?:\/\//,'').replace(/\?.*$/,''))+'</div>':'')+
+      (P.verify_status==='revoked'?'<div class="pd-revoked">'+esc(tr('pr_revoked'))+'</div>':'');
+    var ft=document.getElementById('pd-foot');if(ft)ft.textContent=tr('pr_foot_pro',{agency:wl.agency_name||''})+' '+(TT.note||TE.note||'');
+  } else
   head.innerHTML='<div><b>'+esc(j.agency_name||'Pet Desk')+'</b>'+(P.client_ref?' · '+esc(P.client_ref):'')+'</div>'+
     '<div>Ref <code>'+esc(P.ref)+'</code> · '+esc(P.created_at.slice(0,10))+' · '+langs.map(function(l){return NAMES[l];}).join(' + ')+'</div>';
   var params=new URLSearchParams();['from','to','state','airline','pet','date','ret','retdate'].forEach(function(k){if(P.route[k])params.set(k,P.route[k]);});
@@ -43,7 +60,12 @@ fetch(API+'passport',{method:'POST',headers:h,body:JSON.stringify({token:sess.to
         if(p&&p.innerHTML.length>500){
           [].slice.call(p.querySelectorAll('canvas')).forEach(function(c){try{var im=fr.contentDocument.createElement('img');im.src=c.toDataURL();im.width=c.width;im.height=c.height;c.replaceWith(im);}catch(e){}});
           document.getElementById('pd-pass-'+i).innerHTML=p.innerHTML;fr.remove();restoreLang();
-          if(++done===langs.length){document.body.classList.add('pd-ready');document.getElementById('pd-print').disabled=false;}
+          if(++done===langs.length){
+            /* Pro: every printed page (each language starts a new page) carries the agency logo + verification QR */
+            if(head.classList.contains('pro'))[].slice.call(host.querySelectorAll('.pd-copy')).slice(1).forEach(function(sec){
+              var c=head.cloneNode(true);c.removeAttribute('id');[].slice.call(c.querySelectorAll('[id]')).forEach(function(e){e.removeAttribute('id');});
+              c.classList.add('pd-head-repeat');sec.insertBefore(c,sec.firstChild);});
+            document.body.classList.add('pd-ready');document.getElementById('pd-print').disabled=false;}
           return;}
       }catch(e){}
       if(++n<80)setTimeout(wait,100);})();};

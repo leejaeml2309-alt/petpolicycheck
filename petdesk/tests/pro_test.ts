@@ -27,7 +27,7 @@ function setup(store: Store, now = new Date(), fx = proFixtures(now.getTime())) 
   const cfg: Cfg = { productIds: [STARTER_PID], proProductIds: [PRO_PID], verifyUrl: "mock://v", secret: "test-session-key-0123456789abcdef0123456789",
     origins: [O], fetch: mockFetch(fx, log), now: () => now, pingSecret: "pp", siteBase: O,
     updatesFetch: (async () => new Response(UPDATES_HTML, { status: 200 })) as typeof fetch,
-    logoStore: { async put(p, b) { logos.set(p, b); } } };
+    logoStore: { async put(p, b) { logos.set(p, b); }, async get(p) { return logos.get(p) ?? null; } } };
   const call = async (a: string, body: unknown) => {
     const r = await handle(new Request(`${O}/functions/v1/petdesk/${a}`, { method: "POST", headers: { origin: O, "content-type": "application/json" }, body: JSON.stringify(body) }), store, cfg);
     const txt = await r.text(); let j: any; try { j = JSON.parse(txt); } catch { j = txt; } return { s: r.status, j, h: r.headers };
@@ -225,6 +225,16 @@ t("hooks: export, logo, badge", async (store) => {
   const LOGO_CASES: Array<[string, string, number]> = [["png", png, 200], ["svg refused", btoa("<svg onload=alert(1)>"), 400], ["empty", "", 400]];
   for (const [n, d, http] of LOGO_CASES) assertEquals((await call("logo", { token: owner, data_b64: d })).s, http, n);
   assertEquals(logos.size, 1); assert([...logos.keys()][0].startsWith("logos/"));
+  // the print sheet gets the logo (as a data URL) and the verify URL; members can read the logo, not change it
+  const ref = (await call("me", { token: owner })).j.account.passports[0].ref;
+  const ps = await call("passport", { token: owner, ref });
+  assert(String(ps.j.white_label.logo_data_url).startsWith("data:image/png;base64,") && /\/verify\/\?v=[a-z2-7]{20}$/.test(ps.j.verify_url));
+  const sk = (await call("seat-add", { token: owner, label: "Desk 2" })).j.seat_key; const mt = (await call("seat-login", { seat_key: sk })).j.token;
+  assert(String((await call("logo-get", { token: mt })).j.logo_data_url).startsWith("data:image/png"));
+  assertEquals((await call("logo", { token: mt, data_b64: png })).j.error, "owner_only");
+  assertEquals((await call("logo", { token: owner, remove: true })).s, 200);
+  assertEquals((await call("logo-get", { token: owner })).j.logo_data_url, null);
+  assertEquals((await call("passport", { token: owner, ref })).j.white_label.logo_data_url, null);
   const b = await call("badge", { token: owner }); assertEquals([b.j.kind, b.j.active], ["subscription", true]);
   const pub = await get("badge-public?id=" + b.j.public_id); assertEquals([pub.s, pub.j.agency, pub.j.kind], [200, "Blue Sky Pet Relocation", "subscription"]);
 });

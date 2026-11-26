@@ -34,6 +34,7 @@ Deno.serve({ port: 54330, hostname: "127.0.0.1", onListen() {} }, async (req) =>
   }
   const m = u.pathname.match(/^\/storage\/v1\/object\/petdesk-logos\/([0-9a-f-]{36}\.(png|jpg))$/);
   if (m && req.method === "POST") { await Deno.writeFile(LOGO_DIR + m[1], new Uint8Array(await req.arrayBuffer())); return Response.json({ Key: "petdesk-logos/" + m[1] }); }
+  if (m && req.method === "GET") { try { return new Response(await Deno.readFile(LOGO_DIR + m[1]), { headers: { "content-type": m[2] === "png" ? "image/png" : "image/jpeg" } }); } catch { return Response.json({ error: "not_found" }, { status: 404 }); } }
   return new Response("not found", { status: 404 });
 });
 
