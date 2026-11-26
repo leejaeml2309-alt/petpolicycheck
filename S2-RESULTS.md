@@ -4,7 +4,7 @@ Local only. Nothing pushed, no PR, nothing deployed. I didn't create a Gumroad p
 (uouccgyeujtmbeeneuwq), SMTP, contact@ or any production secret. The Starter test key appears only as "the test key file": it is
 read by local tests and never printed, logged or committed (scan: 0 files outside the key file itself).
 
-- Worktree `/workspace/petdesk-pro-20261126`, branch `petdesk-pro-20261126` (S1 commit e15d08a9 → S2 commit: see `git log -1`, reported to parent).
+- Worktree `/workspace/petdesk-pro-20261126`, branch `petdesk-pro-20261126` (S1 commit e15d08a9 → S2 commit b01f0494).
 - Marc's 13:08 decisions applied as given: approved alerts wording, export left to S3, badge left to S3, encrypted Pro key (Privacy update in S4).
 
 ## What landed
