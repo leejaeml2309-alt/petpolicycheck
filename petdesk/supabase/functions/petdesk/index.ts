@@ -5,10 +5,17 @@
 //   DESK_SESSION_SECRET (default: derived from the service-role key), PETDESK_ALLOWED_ORIGINS (default: the
 //   two production origins), PETDESK_PING_SECRET (no default: /gumroad-ping stays closed until it is set). SUPABASE_URL and
 //   SUPABASE_SERVICE_ROLE_KEY are injected by Supabase automatically.
+// PRO (not deployed; S1 local build 2026-11-26): GUMROAD_PRO_PRODUCT_IDS (no default: the Pro tier stays CLOSED
+//   until Marc creates the Gumroad Pro product and this secret is set), PETDESK_SITE_BASE (default production site),
+//   logos go to the private Storage bucket "petdesk-logos" (to create at go-live).
 import { createClient } from "npm:@supabase/supabase-js@2";
-import { handle, type Store } from "./core.ts";
+import { handle, type Store, type LogoStore } from "./core.ts";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
+// Passport columns + the Pro verify record (one-to-one, embedded by PostgREST; null for Starter passports).
+const PSEL = "ref,route,langs,client_ref,created_at,petdesk_passport_verify(verify_id,status,pet_name)";
+const flat = ({ petdesk_passport_verify: v, ...r }: any) => { const x = Array.isArray(v) ? v[0] : v;
+  return { ...r, verify_id: x?.verify_id ?? null, verify_status: x?.status ?? null, pet_name: x?.pet_name ?? null }; };
 const one = async (q: any) => { const { data, error } = await q; if (error) throw error; return data; };
 
 const store: Store = {
@@ -29,10 +36,10 @@ const store: Store = {
     if (error) throw new Error(error.message); return data[0];
   },
   async listPassports(id) {
-    return await one(sb.from("petdesk_passports").select("ref,route,langs,client_ref,created_at").eq("account_id", id).order("created_at", { ascending: false }).limit(20));
+    return (await one(sb.from("petdesk_passports").select(PSEL).eq("account_id", id).order("created_at", { ascending: false }).limit(20))).map(flat);
   },
   async getPassport(id, ref) {
-    return await one(sb.from("petdesk_passports").select("ref,route,langs,client_ref,created_at").eq("account_id", id).eq("ref", ref).maybeSingle());
+    const r = await one(sb.from("petdesk_passports").select(PSEL).eq("account_id", id).eq("ref", ref).maybeSingle()); return r ? flat(r) : null;
   },
   async getWatch(id) { return (await one(sb.from("petdesk_watch").select("slug").eq("account_id", id).order("created_at"))).map((r: any) => r.slug); },
   async setWatch(id, slugs) {
@@ -44,6 +51,40 @@ const store: Store = {
     if (error && error.code === "23505") return false; if (error) throw error; return true;
   },
   async bySubscription(sid) { return await one(sb.from("petdesk_accounts").select("*").eq("subscription_id", sid).maybeSingle()); },
+  // ---- Pro (migration 20261126000000_petdesk_pro.sql) ----
+  async getSeat(id) { if (!/^[0-9a-f-]{36}$/.test(id)) return null; return await one(sb.from("petdesk_seats").select("*").eq("id", id).maybeSingle()); },
+  async getSeatByHash(h) { return await one(sb.from("petdesk_seats").select("*").eq("key_hash", h).maybeSingle()); },
+  async listSeats(aid) { return await one(sb.from("petdesk_seats").select("*").eq("account_id", aid).is("revoked_at", null).order("created_at")); },
+  async addSeat(aid, label, keyHash, last4) {
+    const { data, error } = await sb.from("petdesk_seats").insert({ account_id: aid, label, key_hash: keyHash, key_last4: last4 }).select("*").single();
+    if (error) throw new Error(error.message); return data;
+  },
+  async updateSeat(id, patch) { const { error } = await sb.from("petdesk_seats").update(patch).eq("id", id); if (error) throw new Error(error.message); },
+  async issuePro(id, route, langs, clientRef, v, seatId) {
+    const { data, error } = await sb.rpc("petdesk_issue_passport_pro", { p_account: id, p_route: route, p_langs: langs, p_client_ref: clientRef,
+      p_pet_name: v.pet_name, p_species: v.species, p_corridor: v.corridor, p_agency: v.agency, p_verify_id: v.verify_id, p_seat: seatId });
+    if (error) throw new Error(error.message); return data[0];
+  },
+  async verifyPublic(vid) { const { data, error } = await sb.rpc("petdesk_verify_public", { p_verify_id: vid }); if (error) throw error; return data?.[0] ?? null; },
+  async setVerifyStatus(aid, ref, status) {
+    const p = await one(sb.from("petdesk_passports").select("id").eq("account_id", aid).eq("ref", ref).maybeSingle()); if (!p) return false;
+    const r = await one(sb.from("petdesk_passport_verify").update({ status }).eq("passport_id", p.id).select("verify_id")); return r.length > 0;
+  },
+  async getAlertSubs(id) { return (await one(sb.from("petdesk_alert_subs").select("slug").eq("account_id", id).order("created_at").order("slug"))).map((r: any) => r.slug); },
+  async setAlertSubs(id, slugs) {
+    await one(sb.from("petdesk_alert_subs").delete().eq("account_id", id));
+    if (slugs.length) await one(sb.from("petdesk_alert_subs").insert(slugs.map((slug) => ({ account_id: id, slug }))));
+  },
+  async exportPassports(id, from, to) { const { data, error } = await sb.rpc("petdesk_export_passports", { p_account: id, p_from: from ?? null, p_to: to ?? null }); if (error) throw error; return data; },
+  async badgePublic(pid) { const { data, error } = await sb.rpc("petdesk_badge_public", { p_public_id: pid }); if (error) throw error; return data?.[0] ?? null; },
+};
+
+// Agency logos: private bucket "petdesk-logos" (create at go-live; not created yet).
+const logoStore: LogoStore = {
+  async put(path, bytes, contentType) {
+    const { error } = await sb.storage.from("petdesk-logos").upload(path.replace(/^logos\//, ""), bytes, { contentType, upsert: true });
+    if (error) throw error;
+  },
 };
 
 // Pet Desk Starter product on Gumroad (public id, not a secret). The secret overrides it if set.
@@ -66,6 +107,9 @@ const cfg = {
   secret: await sessionKey(),
   origins: (Deno.env.get("PETDESK_ALLOWED_ORIGINS") || "https://petpolicycheck.com,https://www.petpolicycheck.com").split(","),
   pingSecret: Deno.env.get("PETDESK_PING_SECRET") || undefined,
+  proProductIds: (Deno.env.get("GUMROAD_PRO_PRODUCT_IDS") || "").split(",").map((s) => s.trim()).filter(Boolean),
+  siteBase: Deno.env.get("PETDESK_SITE_BASE") || "https://petpolicycheck.com",
+  logoStore,
 };
 
 Deno.serve(async (req) => {

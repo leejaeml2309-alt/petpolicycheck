@@ -12,3 +12,6 @@ data/eu-geo/ne10
 data/eu-geo/ne10/
 data/eu-geo/*.zip
 data/eu-geo/ne_50m_admin_1_states_provinces.*
+
+# Pet Desk Pro local stack (logos written by the local folder "bucket")
+petdesk/local-storage/

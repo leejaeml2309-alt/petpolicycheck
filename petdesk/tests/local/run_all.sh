@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Pet Desk Pro — S1 local test run (no Docker). Local Postgres cluster on :54329 (socket /tmp), db petdesk_pro_local.
+# First time:  initdb -D /workspace/petdesk-pro-pgdata -U postgres --auth=trust
+#              pg_ctl -D /workspace/petdesk-pro-pgdata -o "-p 54329 -k /tmp -c listen_addresses=localhost" -l /workspace/petdesk-pro-pgdata/server.log start
+#              createdb -h /tmp -p 54329 -U postgres petdesk_pro_local
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+export PATH=/usr/lib/postgresql/17/bin:$PATH
+P="psql -h /tmp -p 54329 -U postgres -v ON_ERROR_STOP=1 -q"
+$P -d postgres -c "drop database if exists petdesk_pro_local" -c "create database petdesk_pro_local"
+$P -d petdesk_pro_local -f tests/local/bootstrap.sql
+$P -d petdesk_pro_local -f sql/001_petdesk_starter.sql 2>/dev/null           # = what is live today
+$P -d petdesk_pro_local -f supabase/migrations/20261126000000_petdesk_pro.sql 2>/dev/null
+$P -d petdesk_pro_local -f supabase/migrations/20261126000000_petdesk_pro.sql 2>/dev/null   # idempotent re-run
+echo "== SQL: Starter checks";  $P -d petdesk_pro_local -f tests/sql_test.sql 2>&1 | grep -c "NOTICE:  ok" | sed 's/^/notices ok: /'
+echo "== SQL: Pro checks";      $P -d petdesk_pro_local -f tests/sql_pro_test.sql 2>&1 | grep -c "NOTICE:  ok" | sed 's/^/notices ok: /'
+echo "== Deno: Starter (unchanged tests) + Pro (memory + Postgres)"; deno test -A tests/core_test.ts tests/pro_test.ts 2>&1 | grep -E "passed|FAILED"
+echo "== Local stack: real index.ts + supabase-js + PostgREST + Postgres"
+$P -d petdesk_pro_local -c "truncate petdesk_accounts, petdesk_gumroad_events restart identity cascade" 2>/dev/null
+deno run -A tests/local/stack.ts > /tmp/petdesk-stack.log 2>&1 & SP=$!
+for i in $(seq 1 50); do curl -s -o /dev/null http://127.0.0.1:8000/petdesk/health && break; sleep 0.2; done
+deno run -A tests/local/smoke_stack.ts | tail -1
+kill $SP; pkill -f /tmp/postgrest || true
