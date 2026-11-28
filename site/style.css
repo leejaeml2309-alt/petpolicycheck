@@ -131,6 +131,10 @@ table{border-collapse:collapse;width:100%}
  .facts td{border-bottom:0;padding-top:0}
  .facts thead{display:none}
  .medal{width:38%}
+ /* bugfix 2026-11-29: long German/French words and wide hub tables overflowed 390px screens */
+ main{overflow-wrap:break-word}
+ .cmp td{overflow-wrap:anywhere}
+ .tablewrap:has(> table:not(.cmp):not(.facts)){overflow-x:auto}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 /* pet family photos */
