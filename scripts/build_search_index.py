@@ -71,9 +71,44 @@ MAIN_RE = re.compile(r"<main\b[^>]*>(.*?)</main>", re.I | re.S)
 SCRIPT_STYLE_RE = re.compile(r"<(script|style|noscript)\b[^>]*>.*?</\1>", re.I | re.S)
 # Airport kicker: "JFK · New York City · Airport pet travel"
 KICKER_RE = re.compile(
-    r"\b([A-Z]{3})\s*·\s*([^<\n]{2,80}?)\s*·\s*Airport pet travel",
+    r"\b([A-Z]{3})\s*·\s*([^<\n]{2,80}?)\s*·\s*(?:Airport pet travel|Voyager avec un animal à l’aéroport|"
+    r"Reisen mit Haustieren am Flughafen|Viaggiare con animali in aeroporto|Viajar con mascotas por el aeropuerto|空港のペット旅行情報)",
     re.I,
 )
+# Real airport name under the airport H1 ("John F. Kennedy International. Find …").
+AIRPORT_SUB_RE = re.compile(r'<p class="airport-sub">\s*([^<]{4,90}?)[.。]', re.I)
+# Bugfix 2026-11-29: airport pages carry no reliable country text (JFK became "New York City — Canada").
+AIRPORT_COUNTRY = {
+    **{c: "United States" for c in "ATL AUS BNA BTV DEN DFW DTW EWR IAH JFK LAX MCO MIA ORD PDX SAN SEA SFO".split()},
+    "HND": "Japan", "NRT": "Japan", "KIX": "Japan", "ICN": "South Korea", "YUL": "Canada", "YVR": "Canada",
+}
+LANGS_ALL = ("en", "es", "it", "fr", "de", "ja")
+# Localized country labels for synthetic city / transport titles (no English inside FR/DE/ES/IT/JA results).
+COUNTRY_L10N = {
+    "fr": {"United States": "États-Unis", "United Kingdom": "Royaume-Uni", "South Korea": "Corée du Sud", "Japan": "Japon", "Germany": "Allemagne", "Mexico": "Mexique", "Canada": "Canada", "France": "France", "Australia": "Australie", "Italy": "Italie", "Spain": "Espagne", "India": "Inde", "Philippines": "Philippines"},
+    "de": {"United States": "USA", "United Kingdom": "Vereinigtes Königreich", "South Korea": "Südkorea", "Japan": "Japan", "Germany": "Deutschland", "Mexico": "Mexiko", "Canada": "Kanada", "France": "Frankreich", "Australia": "Australien", "Italy": "Italien", "Spain": "Spanien", "India": "Indien", "Philippines": "Philippinen"},
+    "es": {"United States": "Estados Unidos", "United Kingdom": "Reino Unido", "South Korea": "Corea del Sur", "Japan": "Japón", "Germany": "Alemania", "Mexico": "México", "Canada": "Canadá", "France": "Francia", "Australia": "Australia", "Italy": "Italia", "Spain": "España", "India": "India", "Philippines": "Filipinas"},
+    "it": {"United States": "Stati Uniti", "United Kingdom": "Regno Unito", "South Korea": "Corea del Sud", "Japan": "Giappone", "Germany": "Germania", "Mexico": "Messico", "Canada": "Canada", "France": "Francia", "Australia": "Australia", "Italy": "Italia", "Spain": "Spagna", "India": "India", "Philippines": "Filippine"},
+    "ja": {"United States": "米国", "United Kingdom": "英国", "South Korea": "韓国", "Japan": "日本", "Germany": "ドイツ", "Mexico": "メキシコ", "Canada": "カナダ", "France": "フランス", "Australia": "オーストラリア", "Italy": "イタリア", "Spain": "スペイン", "India": "インド", "Philippines": "フィリピン"},
+}
+# Extra search terms per page (all languages): translated synonyms for renamed sections.
+PAGE_EXTRA = {
+    "/field-guides/": ["field reports", "field guides", "community reports", "travel stories", "trip reports", "reviews"],
+    "/fr/field-guides/": ["field reports", "rapports de terrain", "retours d'expérience", "témoignages", "récits de voyage", "avis"],
+    "/de/field-guides/": ["field reports", "Erfahrungsberichte", "Community-Geschichten", "Reiseberichte", "Berichte"],
+    "/es/field-guides/": ["field reports", "informes de campo", "experiencias", "testimonios", "relatos de viaje"],
+    "/it/field-guides/": ["field reports", "report dal campo", "esperienze", "testimonianze", "racconti di viaggio"],
+    "/ja/field-guides/": ["field reports", "フィールドレポート", "体験談", "旅行記", "口コミ"],
+    "/countries/usa-map.html": ["usa map", "us map", "united states map", "map"],
+}
+# JA katakana / kanji airline + place names -> Latin tokens used in /ja/ titles (keys normalised like site-search.js).
+JA_SYNONYMS = {
+    "デルタ": ["delta"], "デルタ航空": ["delta"], "ユナイテッド": ["united"], "ユナイテッド航空": ["united"],
+    "アメリカン": ["american"], "アメリカン航空": ["american"], "アラスカ": ["alaska"], "アラスカ航空": ["alaska"],
+    "ハワイアン": ["hawaiian"], "ジェットブルー": ["jetblue"], "サウスウエスト": ["southwest"], "エールフランス": ["air france"],
+    "ルフトハンザ": ["lufthansa"], "エアカナダ": ["air canada"], "大韓航空": ["korean air"], "アシアナ": ["asiana"],
+    "全日空": ["ana"], "日本航空": ["jal"], "ジップエア": ["zipair"], "ピーチ": ["peach"], "チェジュ航空": ["jeju air"],
+}
 WORD_RE = re.compile(r"[a-z0-9][a-z0-9'+.-]{1,40}")
 
 BODY_CAP = 1800
@@ -150,6 +185,15 @@ def strip_tags(s: str) -> str:
     s = TAG_RE.sub(" ", s or "")
     s = htmlmod.unescape(s)
     return WS_RE.sub(" ", s).strip()
+
+
+def js_norm(s: str) -> str:
+    """Same normalisation as norm() in site/assets/site-search.js (keeps kana voicing marks)."""
+    s = unicodedata.normalize("NFKC", s or "").lower()
+    s = unicodedata.normalize("NFD", s)
+    s = re.sub(r"[\u0300-\u036f]", "", s)
+    s = re.sub(r"[^a-z0-9+#.\s\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff-]+", " ", s)
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def norm(s: str) -> str:
@@ -245,6 +289,8 @@ def infer_type_key(url_path: str) -> str:
         return "Legal"
     if top in {
         "passport",
+        "planner",
+        "planning-tools",
         "fit",
         "titer-calculator",
         "pet-travel-checklist",
@@ -585,6 +631,11 @@ def collect_records(lang: str, syn_flat: dict, airline_hints: dict) -> tuple[lis
                 if not url.startswith("/"):
                     url = "/" + url
 
+        if lang != "en" and not url.startswith("/" + lang + "/"):
+            # Canonical of a translated page points at the EN twin: index the translated URL.
+            url = url_path_from_file(rel)
+            if not url.startswith("/" + lang + "/"):
+                continue
         reason = classify_exclude(url, rel)
         if reason:
             exclusions.append({"u": url, "reason": reason, "file": rel})
@@ -606,7 +657,11 @@ def collect_records(lang: str, syn_flat: dict, airline_hints: dict) -> tuple[lis
             kicker_code = km.group(1).upper()
             # "Haneda · Tokyo" or "New York City" or "Incheon · Seoul"
             kicker_city = strip_tags(km.group(2))
-        if url.startswith("/airport/") and title_meta:
+        airport_name = ""
+        am = AIRPORT_SUB_RE.search(text)
+        if am and re.search(r"/airport/[A-Za-z]{3}/?$", url):
+            airport_name = strip_tags(am.group(1)).replace("F。", "F.")
+        if re.match(r"^/(?:(?:es|it|fr|de|ja)/)?airport/", url) and title_meta:
             title = title_meta
             if kicker_city and norm(kicker_city) not in norm(title):
                 # Use words already on the page (kicker + title), do not invent a city.
@@ -615,18 +670,25 @@ def collect_records(lang: str, syn_flat: dict, airline_hints: dict) -> tuple[lis
             title = h1 or title_meta or url
 
         type_key = infer_type_key(url)
+        # Bugfix 2026-11-29: no hotel / Pro pages, no redirect stubs, no asset fragments in search.
+        if type_key in ("Hotels", "Pro") or re.match(r"(?i)^redirecting", title or title_meta) or "/assets/" in url:
+            exclusions.append({"u": url, "reason": "hotels/pro/redirect/fragment (bugfix 2026-11-29)", "file": rel})
+            continue
         extra: list[str] = []
         if kicker_city:
             extra.append(kicker_city)
             extra.extend(re.split(r"\s*·\s*", kicker_city))
         if kicker_code:
             extra.append(kicker_code)
+        if airport_name:
+            extra.append(airport_name)
+        extra.extend(PAGE_EXTRA.get(url, []))
 
         m_air = re.search(r"/airlines/([a-z0-9-]+)\.html$", url)
         if m_air and m_air.group(1) in airline_hints:
             extra.extend(airline_hints[m_air.group(1)])
 
-        kws = extract_keywords(title, desc, meta_kw, headings, url, body, extra)
+        kws = extract_keywords(title, desc, (title_meta + " " + meta_kw) if title_meta != title else meta_kw, headings, url, body, extra)
 
         # Country hubs: keep city / IATA terms searchable even if they sit
         # late in the page (beyond the body cap).
@@ -647,7 +709,14 @@ def collect_records(lang: str, syn_flat: dict, airline_hints: dict) -> tuple[lis
                 body = (body + " " + blob).strip()[:BODY_CAP]
                 kws = extract_keywords(title, desc, meta_kw, headings, url, body, extra + hub_bits)
 
-        heading_str = " · ".join(h[2] for h in headings[:10])
+        if url in PAGE_EXTRA:
+            pri: list[str] = []
+            for e in PAGE_EXTRA[url]:
+                for x in [norm(e)] + tokens(e):
+                    if x and x not in pri:
+                        pri.append(x)
+            kws = (pri + [k for k in kws if k not in pri])[:KEYWORD_CAP]
+        heading_str = " · ".join(([airport_name] if airport_name else []) + [h[2] for h in headings[:10]])
 
         rec = make_page(title, url, type_key, kws, heading_str, body)
         pages.append(rec)
@@ -726,7 +795,7 @@ def build_synthetics(country_docs: list[dict], airport_docs: list[dict], lang: s
     # 1) Hubs tables + transport / hotels sections on country pages
     for doc in country_docs:
         hubs = parse_hubs_table(doc["text"])
-        country = doc["label"]
+        country = COUNTRY_L10N.get(lang, {}).get(doc["label"], doc["label"])
         base = doc["url"]
         cities_here: list[str] = []
         for code, cell in hubs:
@@ -801,7 +870,7 @@ def build_synthetics(country_docs: list[dict], airport_docs: list[dict], lang: s
             add(make_page(title, dest, "Transport", kws, heading, ""))
 
         # Hotel pet-policy section on the country page (info, not a listing)
-        if re.search(r'\bid=["\']hotels["\']', doc["text"]):
+        if False and re.search(r'\bid=["\']hotels["\']', doc["text"]):  # bugfix 2026-11-29: no Hotels results
             heading = section_heading(doc["text"], "hotels") or "Hotels"
             title = f"{heading} — {country}"
             dest = f"{base}#hotels"
@@ -890,7 +959,8 @@ def build_synthetics(country_docs: list[dict], airport_docs: list[dict], lang: s
             continue
         # Avoid using a bare airport name as a city when it's the first part
         # only (e.g. just "Austin" is fine; "Haneda" should not beat "Tokyo").
-        country_doc = country_for_airport(adoc)
+        fixed = AIRPORT_COUNTRY.get(adoc["code"])
+        country_doc = by_label.get(norm(fixed)) if fixed else country_for_airport(adoc)
         if country_doc is None:
             # Fall back: a country RULES page that already mentions this city
             # (e.g. New York City on /countries/usa.html#st-ny).
@@ -903,7 +973,7 @@ def build_synthetics(country_docs: list[dict], airport_docs: list[dict], lang: s
                     hits.append(cdoc)
             if len(hits) == 1:
                 country_doc = hits[0]
-        country_name = country_doc["label"] if country_doc else ""
+        country_name = COUNTRY_L10N.get(lang, {}).get(country_doc["label"], country_doc["label"]) if country_doc else ""
         key = norm(city_guess) + "|" + norm(country_name or adoc["url"])
         already = any(s.startswith(norm(city_guess) + "|") for s in city_seen)
         if key in city_seen or (already and not country_doc):
@@ -991,16 +1061,20 @@ def main() -> int:
         "excluded": {},
     }
 
-    # Build EN first so ES can borrow missing information pages.
-    en_pages, en_excl, en_syn = collect_records("en", syn_flat, airline_hints)
-    es_pages, es_excl, es_syn = collect_records("es", syn_flat, airline_hints)
-    it_pages, it_excl, it_syn = collect_records("it", syn_flat, airline_hints)
+    # Bugfix 2026-11-29: build every language tree with the same rules. No EN fallback pages
+    # inside /es/ or /it/ indexes any more (they produced 133 unprefixed ES URLs).
+    built = {}
+    excl_by = {}
+    syn_by = {}
+    for lg in LANGS_ALL:
+        pages_l, excl_l, syn_l = collect_records(lg, syn_flat, airline_hints)
+        built[lg] = (pages_l, syn_l)
+        excl_by[lg] = excl_l
+        syn_by[lg] = syn_l
 
     # Dedup synthetics against real pages (same exact URL keeps the richer record,
     # but #hash airport/city entries are kept beside the country page).
     def merge(real: list[dict], synth: list[dict]) -> list[dict]:
-        # Same URL is allowed when the title or type differs (Paris city vs
-        # France country; CDG vs ORY both pointing at #hubs).
         have = {(p["u"], p["t"], p["y"]) for p in real}
         out = list(real)
         for s in synth:
@@ -1011,15 +1085,6 @@ def main() -> int:
             out.append(s)
         return out
 
-    en_all = merge(en_pages, en_syn)
-    es_all = merge(es_pages, es_syn)
-    es_urls = {p["u"] for p in es_all}
-    es_all.extend(fallback_en_into_es(en_all, es_urls))
-    it_all = merge(it_pages, it_syn)
-    it_urls = {p["u"] for p in it_all}
-    it_all.extend(fallback_en_into_es(en_all, it_urls))
-
-    # Stable order: sitemap-listed first, then type, then url
     sm = sitemap_paths()
     sm_norm = {p if p.endswith("/") or p.endswith(".html") or p == "/" else p + "/" for p in sm}
 
@@ -1028,18 +1093,29 @@ def main() -> int:
         in_sm = 0 if (u in sm or u in sm_norm or (u.rstrip("/") + "/") in sm) else 1
         return (in_sm, p["y"], p["u"])
 
-    en_all.sort(key=sort_key)
-    es_all.sort(key=sort_key)
-    it_all.sort(key=sort_key)
+    all_by = {}
+    for lg in LANGS_ALL:
+        pages_l, syn_l = built[lg]
+        merged = merge(pages_l, syn_l)
+        if lg != "en":
+            merged = [p for p in merged if p["u"].startswith("/" + lg + "/")]
+        merged.sort(key=sort_key)
+        all_by[lg] = merged
 
     syn_out = {k: v for k, v in sorted(syn_flat.items()) if v}
+    syn_ja = dict(syn_out)
+    for k, v in JA_SYNONYMS.items():
+        syn_ja[js_norm(k)] = [js_norm(x) for x in v]
 
     sizes = {}
-    for lang, pages in (("en", en_all), ("es", es_all), ("it", it_all)):
+    en_excl, es_excl, it_excl = excl_by["en"], excl_by["es"], excl_by["it"]
+    en_syn, es_syn, it_syn = syn_by["en"], syn_by["es"], syn_by["it"]
+    for lang in LANGS_ALL:
+        pages = all_by[lang]
         data = {
             "lang": lang,
             "generated": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
-            "synonyms": syn_out,
+            "synonyms": syn_ja if lang == "ja" else syn_out,
             "pages": pages,
         }
         n, raw_b, gz = write_index(lang, data)

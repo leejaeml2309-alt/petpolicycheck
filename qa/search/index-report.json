@@ -1,111 +1,277 @@
 {
-  "generated": "2026-11-11T23:38:04Z",
+  "generated": "2026-11-28T23:41:32Z",
   "langs": {
     "en": {
-      "pages": 260,
-      "bytes": 376796,
-      "gzip": 68309,
+      "pages": 292,
+      "bytes": 446815,
+      "gzip": 86533,
       "types": {
-        "Airlines": 28,
+        "Airlines": 36,
         "Airports": 59,
         "Cities": 52,
-        "Countries": 18,
-        "Guides": 14,
-        "Hotels": 8,
-        "Legal": 7,
-        "Pro": 2,
-        "Routes": 50,
-        "Tools": 8,
-        "Transport": 11,
+        "Countries": 25,
+        "Guides": 26,
+        "Legal": 6,
+        "Routes": 53,
+        "Tools": 9,
+        "Transport": 23,
         "Veterans": 3
       }
     },
     "es": {
-      "pages": 254,
-      "bytes": 390162,
-      "gzip": 73779,
+      "pages": 266,
+      "bytes": 412145,
+      "gzip": 70826,
       "types": {
         "Airlines": 28,
         "Airports": 59,
-        "Cities": 45,
-        "Countries": 18,
-        "Guides": 14,
-        "Hotels": 7,
-        "Legal": 7,
-        "Pro": 2,
-        "Routes": 51,
-        "Tools": 9,
-        "Transport": 11,
+        "Cities": 52,
+        "Countries": 22,
+        "Guides": 13,
+        "Legal": 5,
+        "Routes": 53,
+        "Tools": 8,
+        "Transport": 23,
+        "Veterans": 3
+      }
+    },
+    "it": {
+      "pages": 267,
+      "bytes": 412186,
+      "gzip": 70590,
+      "types": {
+        "Airlines": 28,
+        "Airports": 59,
+        "Cities": 52,
+        "Countries": 22,
+        "Guides": 13,
+        "Legal": 6,
+        "Routes": 53,
+        "Tools": 8,
+        "Transport": 23,
+        "Veterans": 3
+      }
+    },
+    "fr": {
+      "pages": 266,
+      "bytes": 422543,
+      "gzip": 70720,
+      "types": {
+        "Airlines": 28,
+        "Airports": 59,
+        "Cities": 52,
+        "Countries": 22,
+        "Guides": 13,
+        "Legal": 5,
+        "Routes": 53,
+        "Tools": 8,
+        "Transport": 23,
+        "Veterans": 3
+      }
+    },
+    "de": {
+      "pages": 266,
+      "bytes": 416404,
+      "gzip": 73399,
+      "types": {
+        "Airlines": 28,
+        "Airports": 59,
+        "Cities": 52,
+        "Countries": 22,
+        "Guides": 13,
+        "Legal": 5,
+        "Routes": 53,
+        "Tools": 8,
+        "Transport": 23,
+        "Veterans": 3
+      }
+    },
+    "ja": {
+      "pages": 268,
+      "bytes": 609509,
+      "gzip": 107477,
+      "types": {
+        "Airlines": 28,
+        "Airports": 59,
+        "Cities": 54,
+        "Countries": 22,
+        "Guides": 13,
+        "Legal": 5,
+        "Routes": 53,
+        "Tools": 8,
+        "Transport": 23,
         "Veterans": 3
       }
     }
   },
   "excluded": {
     "en": {
-      "count": 69,
+      "count": 106,
       "by_reason": {
-        "commercial hotel listing": 13,
-        "forum tool or partner page": 4,
-        "advertise/sponsor page": 1,
+        "hotels/pro/redirect/fragment (bugfix 2026-11-29)": 10,
+        "commercial hotel listing": 18,
         "partner page": 1,
-        "affiliate/product page": 50
+        "affiliate/product page": 73,
+        "forum tool or partner page": 4
       },
       "examples": {
+        "hotels/pro/redirect/fragment (bugfix 2026-11-29)": [
+          "/hotel-pets/",
+          "/hotels/",
+          "/passport/",
+          "/pro/",
+          "/hotels/",
+          "/pro/",
+          "/pro/desk/",
+          "/pro/desk/print.html"
+        ],
         "commercial hotel listing": [
-          "/hotels/pet-friendly-hotels-austin.html",
-          "/hotels/pet-friendly-hotels-atlanta.html",
-          "/hotels/pet-friendly-hotels-boston.html",
           "/hotels/pet-friendly-hotels-orlando.html",
+          "/hotels/pet-friendly-hotels-seattle.html",
+          "/hotels/pet-friendly-hotels-detroit.html",
+          "/hotels/pet-friendly-hotels-boston.html",
+          "/hotels/pet-friendly-hotels-denver.html",
+          "/hotels/pet-friendly-hotels-philadelphia.html",
           "/hotels/pet-friendly-hotels-houston.html",
-          "/hotels/pet-friendly-hotels-san-francisco.html",
-          "/hotels/pet-friendly-hotels-chicago.html",
-          "/hotels/pet-friendly-hotels-miami.html"
-        ],
-        "forum tool or partner page": [
-          "/forum/admin.html",
-          "/forum/account.html",
-          "/forum/new.html",
-          "/forum/post.html"
-        ],
-        "advertise/sponsor page": [
-          "/contact.html"
+          "/hotels/pet-friendly-hotels-atlanta.html"
         ],
         "partner page": [
           "/partner-vets/"
         ],
         "affiliate/product page": [
-          "/products/travel-water-bowls.html",
-          "/products/thundershirt-for-dogs.html",
-          "/products/under-seat-carrier-size-by-airline.html",
-          "/products/cat-travel-checklist.html",
-          "/products/pet-carrier-backpacks-for-flying.html",
-          "/products/kurgo-skybox-booster.html",
-          "/products/ruffwear-dirtbag-seat-cover.html",
-          "/products/feliway-classic-spray.html"
+          "/products/orvis-tough-trail-tote.html",
+          "/products/health/",
+          "/products/chuckit-travel-pillow-bed.html",
+          "/products/kurgo-kibble-carrier.html",
+          "/products/sleepypod-go-bag.html",
+          "/products/iata-hard-crates-for-cargo.html",
+          "/products/best-airline-approved-soft-carriers.html",
+          "/products/mobile-dog-gear-week-away-bag.html"
+        ],
+        "forum tool or partner page": [
+          "/forum/new.html",
+          "/forum/post.html",
+          "/forum/admin.html",
+          "/forum/account.html"
         ]
       }
     },
     "es": {
-      "count": 13,
+      "count": 104,
       "by_reason": {
-        "commercial hotel listing": 13
+        "hotels/pro/redirect/fragment (bugfix 2026-11-29)": 6,
+        "commercial hotel listing": 18,
+        "removed extension page": 1,
+        "partner page": 2,
+        "booking page": 1,
+        "affiliate/product page": 72,
+        "forum tool or partner page": 4
       },
       "examples": {
+        "hotels/pro/redirect/fragment (bugfix 2026-11-29)": [
+          "/es/hotel-pets/",
+          "/es/hotels/",
+          "/es/pro/",
+          "/es/b2b-pet-desk/",
+          "/es/pro/desk/",
+          "/es/pro/desk/print.html"
+        ],
         "commercial hotel listing": [
-          "/es/hotels/pet-friendly-hotels-austin.html",
-          "/es/hotels/pet-friendly-hotels-atlanta.html",
-          "/es/hotels/pet-friendly-hotels-boston.html",
           "/es/hotels/pet-friendly-hotels-orlando.html",
+          "/es/hotels/pet-friendly-hotels-seattle.html",
+          "/es/hotels/pet-friendly-hotels-detroit.html",
+          "/es/hotels/pet-friendly-hotels-boston.html",
+          "/es/hotels/pet-friendly-hotels-denver.html",
+          "/es/hotels/pet-friendly-hotels-philadelphia.html",
           "/es/hotels/pet-friendly-hotels-houston.html",
-          "/es/hotels/pet-friendly-hotels-san-francisco.html",
-          "/es/hotels/pet-friendly-hotels-chicago.html",
-          "/es/hotels/pet-friendly-hotels-miami.html"
+          "/es/hotels/pet-friendly-hotels-atlanta.html"
+        ],
+        "removed extension page": [
+          "/es/extension/"
+        ],
+        "partner page": [
+          "/es/partner-vets/",
+          "/es/forum/partners.html"
+        ],
+        "booking page": [
+          "/es/book/"
+        ],
+        "affiliate/product page": [
+          "/es/products/orvis-tough-trail-tote.html",
+          "/es/products/health/",
+          "/es/products/chuckit-travel-pillow-bed.html",
+          "/es/products/kurgo-kibble-carrier.html",
+          "/es/products/sleepypod-go-bag.html",
+          "/es/products/iata-hard-crates-for-cargo.html",
+          "/es/products/best-airline-approved-soft-carriers.html",
+          "/es/products/mobile-dog-gear-week-away-bag.html"
+        ],
+        "forum tool or partner page": [
+          "/es/forum/new.html",
+          "/es/forum/post.html",
+          "/es/forum/admin.html",
+          "/es/forum/account.html"
+        ]
+      }
+    },
+    "it": {
+      "count": 103,
+      "by_reason": {
+        "hotels/pro/redirect/fragment (bugfix 2026-11-29)": 7,
+        "commercial hotel listing": 18,
+        "removed extension page": 1,
+        "partner page": 1,
+        "affiliate/product page": 72,
+        "forum tool or partner page": 4
+      },
+      "examples": {
+        "hotels/pro/redirect/fragment (bugfix 2026-11-29)": [
+          "/it/hotel-pets/",
+          "/it/hotels/",
+          "/it/pro/",
+          "/it/hotels/",
+          "/it/b2b-pet-desk/",
+          "/it/pro/desk/",
+          "/it/pro/desk/print.html"
+        ],
+        "commercial hotel listing": [
+          "/it/hotels/pet-friendly-hotels-orlando.html",
+          "/it/hotels/pet-friendly-hotels-seattle.html",
+          "/it/hotels/pet-friendly-hotels-detroit.html",
+          "/it/hotels/pet-friendly-hotels-boston.html",
+          "/it/hotels/pet-friendly-hotels-denver.html",
+          "/it/hotels/pet-friendly-hotels-philadelphia.html",
+          "/it/hotels/pet-friendly-hotels-houston.html",
+          "/it/hotels/pet-friendly-hotels-atlanta.html"
+        ],
+        "removed extension page": [
+          "/it/extension/"
+        ],
+        "partner page": [
+          "/it/partner-vets/"
+        ],
+        "affiliate/product page": [
+          "/it/products/orvis-tough-trail-tote.html",
+          "/it/products/health/",
+          "/it/products/chuckit-travel-pillow-bed.html",
+          "/it/products/kurgo-kibble-carrier.html",
+          "/it/products/sleepypod-go-bag.html",
+          "/it/products/iata-hard-crates-for-cargo.html",
+          "/it/products/best-airline-approved-soft-carriers.html",
+          "/it/products/mobile-dog-gear-week-away-bag.html"
+        ],
+        "forum tool or partner page": [
+          "/it/forum/new.html",
+          "/it/forum/post.html",
+          "/it/forum/admin.html",
+          "/it/forum/account.html"
         ]
       }
     }
   },
   "synthetics": {
-    "en": 101,
-    "es": 41
+    "en": 108,
+    "es": 108,
+    "it": 108
   }
 }

@@ -111,8 +111,19 @@
     // Tight: "paris" must not match "parks". Require length >= 6 and same first letter.
     if (q.charAt(0) !== w.charAt(0)) return false;
     var max = w.length >= 8 ? 2 : (w.length >= 6 ? 1 : 0);
+    // 5-letter words: one missing/extra letter only ("japn" -> japan), never a swap ("parks" != paris).
+    if (!max && w.length === 5 && q.length >= 4 && Math.abs(q.length - w.length) === 1) max = 1;
     if (!max) return false;
     return damerau(q, w) <= max;
+  }
+
+  /* Latin tokens match at a word start only ("esta" must not hit "attestation");
+     Japanese text has no spaces, so kana/kanji tokens keep substring matching. */
+  var CJK = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/;
+  function hasWord(hay, q) {
+    if (!hay || !q) return false;
+    if (CJK.test(q)) return hay.indexOf(q) !== -1;
+    return (" " + hay.replace(/[-\/]/g, " ")).indexOf(" " + q.replace(/[-\/]/g, " ")) !== -1;
   }
 
   function expandQuery(toks, synonyms) {
@@ -183,12 +194,15 @@
     var phrases = expanded._phrases || [];
     var type = page.y || "Guides";
 
+    var literal = false;
     if (titleN === qNorm || titleN.indexOf(qNorm) === 0) {
       score += 1200;
       exactTitle = true;
-    } else if (qNorm.length >= 4 && titleN.indexOf(qNorm) !== -1) {
+      literal = true;
+    } else if (qNorm.length >= 4 && hasWord(titleN, qNorm)) {
       score += 900;
       exactTitle = true;
+      literal = true;
     }
     // Accent / ES aliases: «Londres» matches a title that STARTS with London.
     // Do not treat related places (france, cdg) as a title-exact hit on "Nice — France".
@@ -203,11 +217,13 @@
       });
     }
 
-    var slug = urlN.replace(/^.*\//, "").replace(/\.html$/, "").replace(/-/g, " ").replace(/#.*$/, "");
     var slugPath = rawPath.split("#")[0];
-    if (slug === qNorm) {
+    /* norm() drops "/", so the slug comes from the raw path: /countries/usa-map.html -> "usa map". */
+    var slug = rawPath.indexOf("#") === -1 ? slugPath.replace(/\/index\.html$/, "").replace(/\/$/, "").replace(/^.*\//, "").replace(/\.html$/, "").replace(/-/g, " ") : "";
+    if (slug && slug === qNorm) {
       score += 1100;
       exactTitle = true;
+      literal = true;
     }
 
     phrases.forEach(function (ph) {
@@ -221,13 +237,13 @@
     function bestField(qt) {
       if (!qt) return null;
       if (titleToks.indexOf(qt) !== -1) return "title";
-      if (titleN.indexOf(qt) !== -1 || titleToks.some(function (t) { return t.indexOf(qt) === 0; })) return "title-prefix";
+      if (hasWord(titleN, qt) || titleToks.some(function (t) { return t.indexOf(qt) === 0; })) return "title-prefix";
       if (headToks.indexOf(qt) !== -1) return "head";
-      if (headN.indexOf(qt) !== -1 || headToks.some(function (t) { return t.indexOf(qt) === 0; })) return "head-prefix";
+      if (hasWord(headN, qt) || headToks.some(function (t) { return t.indexOf(qt) === 0; })) return "head-prefix";
       if (kws.indexOf(qt) !== -1) return "kw";
       if (kws.some(function (k) { return k.indexOf(qt) === 0; })) return "kw-prefix";
       if (urlN.indexOf(qt) !== -1 || slugPath.indexOf(qt) !== -1) return "url";
-      if (bodyN.indexOf(qt) !== -1) return "body";
+      if (hasWord(bodyN, qt)) return "body";
       if (titleToks.some(function (t) { return fuzzyOk(qt, t); }) ||
           headToks.some(function (t) { return fuzzyOk(qt, t); }) ||
           kws.some(function (k) { return fuzzyOk(qt, k); })) return "fuzzy";
@@ -287,12 +303,45 @@
     }
 
     score += (TYPE_BOOST[type] != null ? TYPE_BOOST[type] : 0);
-    return { score: score, exact: exactTitle };
+    /* A country's rules page outranks its map page and the city entries that merely end in the country name. */
+    if (type === "Countries" && /\/countries\/[a-z-]+\.html$/.test(slugPath) && !/-map\.html$/.test(slugPath)) score += 25;
+    /* exact: 2 = the typed words themselves start the title or equal the page slug,
+       1 = only a synonym/alias matched the title ("jfk" -> "New York City"), 0 = none. */
+    return { score: score, exact: literal ? 2 : (exactTitle ? 1 : 0) };
+  }
+
+  /* Typo tolerance: a word that starts no indexed title/keyword word ("japn") is replaced by the
+     closest frequent indexed word ("japan"), then the normal ranking runs on the corrected query. */
+  function vocab(index) {
+    if (index.__vocab) return index.__vocab;
+    var v = Object.create(null);
+    (index.pages || []).forEach(function (p) {
+      tokens(p.t).concat((p.k || []).map(norm)).forEach(function (w) {
+        if (w.length >= 4 && !CJK.test(w) && w.indexOf(" ") === -1) v[w] = (v[w] || 0) + 1;
+      });
+    });
+    index.__vocab = v;
+    return v;
+  }
+  function correct(index, qNorm) {
+    var v = vocab(index), words = Object.keys(v), changed = false;
+    var out = qNorm.split(" ").map(function (t) {
+      if (t.length < 4 || CJK.test(t) || (index.synonyms && index.synonyms[t])) return t;
+      for (var i = 0; i < words.length; i++) if (words[i].indexOf(t) === 0) return t;
+      var best = null, bestN = -1;
+      words.forEach(function (w) {
+        if (fuzzyOk(t, w) && v[w] > bestN) { best = w; bestN = v[w]; }
+      });
+      if (best) { changed = true; return best; }
+      return t;
+    }).join(" ");
+    return changed ? out : qNorm;
   }
 
   function search(index, query) {
     var qNorm = norm(query);
     if (!qNorm) return [];
+    qNorm = correct(index, qNorm);
     var qToks = tokens(qNorm);
     var expanded = expandQuery(qToks, index.synonyms || {});
     var scored = [];
@@ -301,7 +350,7 @@
       if (r.score > 0) scored.push({ page: p, score: r.score, exact: r.exact });
     });
     scored.sort(function (a, b) {
-      if (b.exact !== a.exact) return b.exact ? 1 : -1;
+      if (b.exact !== a.exact) return b.exact - a.exact;
       if (b.score !== a.score) return b.score - a.score;
       return TYPE_ORDER.indexOf(a.page.y) - TYPE_ORDER.indexOf(b.page.y);
     });
