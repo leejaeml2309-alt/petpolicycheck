@@ -2,7 +2,8 @@
    Persists ppc_lang + ?lang=. Single global switcher; syncs page-local switchers. */
 (function () {
   'use strict';
-  var LANGS = ['en', 'es', 'it', 'fr', 'ko', 'ja', 'de'];
+  /* KR removed 2026-11-29: there is no /ko/ tree yet (the button led to a 404 / half-Korean EN pages). */
+  var LANGS = ['en', 'es', 'it', 'fr', 'ja', 'de'];
   var LANG_LABELS = {en:'EN', es:'ES', it:'IT', fr:'FR', ko:'KR', ja:'JP', de:'DE'};
   var LANG_NATIVE = {en:'English', es:'Español', it:'Italiano', fr:'Français', ko:'한국어', ja:'日本語', de:'Deutsch'};
   var KEY = 'ppc_lang';
@@ -24,13 +25,11 @@
       var q = new URLSearchParams(location.search).get('lang');
       if (q) { q = q.toLowerCase().slice(0, 2); if (LANGS.indexOf(q) >= 0) return q; }
     } catch (e) {}
+    /* A stored language counts only if the visitor picked it on a language selector.
+       The browser language (navigator.language) never changes an English page (bugfix 2026-11-29). */
     try {
       var s = localStorage.getItem(KEY);
-      if (s && LANGS.indexOf(s) >= 0) return s;
-    } catch (e) {}
-    try {
-      var n = (navigator.language || 'en').slice(0, 2).toLowerCase();
-      if (LANGS.indexOf(n) >= 0) return n;
+      if (s && LANGS.indexOf(s) >= 0 && localStorage.getItem(KEY + '_explicit') === '1') return s;
     } catch (e) {}
     return 'en';
   }
@@ -384,6 +383,7 @@
     var lang = b.getAttribute('data-setlang') || b.getAttribute('data-lang');
     if (!lang || LANGS.indexOf(lang) < 0) return;
     ev.preventDefault();
+    try { localStorage.setItem(KEY + '_explicit', '1'); } catch (e) {}
     setLang(lang);
     /* Notify page-local engines */
     if (window.PPC_PRO_SETLANG) try { window.PPC_PRO_SETLANG(lang); } catch (e) {}
