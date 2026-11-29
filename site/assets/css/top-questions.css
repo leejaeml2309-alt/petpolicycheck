@@ -34,6 +34,11 @@ html.intro-lock body.intro-home .ppc-ticket--frame.ent-gate .ent-gate__media img
   object-position:50% 10%;
   display:block;
 }
+/* Military door: a new crop of the portrait source keeps the K9 head whole
+   and centred. 50% 50% holds that framing at every 640/300 well. */
+html.intro-lock body.intro-home .ppc-ticket--frame.ent-gate.is-mil .ent-gate__media img{
+  object-position:50% 50%;
+}
 html.intro-lock body.intro-home .ppc-ticket--frame.ent-gate .ppc-ticket__title{
   font-size:1.02rem;
   line-height:1.15;
