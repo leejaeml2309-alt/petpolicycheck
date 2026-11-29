@@ -255,3 +255,42 @@ html.ppc-v2 .ppc-mmap__case.is-on{opacity:1}
   html.ppc-v2 #site-menu.ppc-mnu .nav-group-sep,
   html.ppc-v2 #site-menu.ppc-mnu .menu-sep{display:none!important}
 }
+
+
+/* v5: pinch / wheel / button zoom on the terminal full map. Layout size stays
+   at zoom 1 (transform does not change it), so there is no CLS. */
+.tp-fullmap__scroller.has-zoom{overflow:visible;scroll-margin-top:calc(var(--ppc-sticky-top, 62px) + 8px)}
+.tp-fullmap__scroller.has-zoom .tp-fullmap__viewport{width:calc(100% - 58px)}
+.tp-fullmap__viewport{position:relative;width:100%;cursor:grab;touch-action:pan-x pan-y;overscroll-behavior:contain;user-select:none;-webkit-user-select:none}
+.tp-fullmap__viewport.is-grabbing,.tp-fullmap__scroller.is-zoomed .tp-fullmap__viewport{cursor:grabbing}
+.tp-fullmap__stage{transform-origin:0 0;will-change:transform}
+.tp-fullmap__scroller.has-zoom.is-zoomed,
+.tp-fullmap__scroller.has-zoom.is-zoomed .tp-fullmap__viewport{
+  overflow:hidden;
+  touch-action:none;
+  -webkit-overflow-scrolling:auto
+}
+.tp-fullmap__zoom{position:absolute;right:10px;bottom:12px;z-index:4;display:flex;flex-direction:column;gap:6px;pointer-events:auto}
+.tp-fullmap__zbtn{box-sizing:border-box;width:36px;height:36px;margin:0;padding:0;border-radius:10px;
+  border:1px solid #d9b765;background:#0b1d45;color:#f5ecd6;
+  font:700 1.15rem/1 Inter,system-ui,sans-serif;cursor:pointer;
+  display:inline-grid;place-items:center;box-shadow:0 4px 12px #0007}
+.tp-fullmap__zbtn:hover{border-color:#f5ecd6;background:#12295a}
+.tp-fullmap__zbtn:disabled{opacity:.38;cursor:default}
+.tp-fullmap__zbtn:focus-visible{outline:3px solid #f0d58c;outline-offset:2px}
+.tp-fullmap__zbtn--reset svg{display:block}
+@media (hover:none), (pointer:coarse), (max-width:1099px){
+  .tp-fullmap__zbtn{width:44px;height:44px;min-width:44px;min-height:44px}
+}
+@media (max-width:1099px){
+  .tp-fullmap__scroller.has-zoom .tp-fullmap__viewport{
+    overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;scrollbar-color:#d9b765 #0b1d45;touch-action:pan-x pan-y
+  }
+  .tp-fullmap__scroller.has-zoom .tp-fullmap__viewport::-webkit-scrollbar{height:8px}
+  .tp-fullmap__scroller.has-zoom .tp-fullmap__viewport::-webkit-scrollbar-thumb{background:#d9b765;border-radius:8px}
+  .tp-fullmap__scroller.has-zoom .tp-fullmap__stage{width:1046px}
+}
+@media (min-width:1100px){
+  .tp-fullmap__scroller.has-zoom .tp-fullmap__viewport{overflow:visible}
+}

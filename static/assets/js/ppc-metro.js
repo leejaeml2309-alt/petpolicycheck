@@ -617,8 +617,387 @@
     go();
   }
 
+  /* v5: pinch / wheel / button zoom + bounded pan on the terminal full map.
+     At zoom 1, one-finger and wheel-down leave the page free to scroll.
+     Labels keep a constant screen size (counter-scaled) so they stay readable
+     and do not start overlapping when the map is magnified.
+     Touch events drive pinch / double-tap / delayed station taps; mouse uses
+     pointer events, grab-drag and the wheel. */
+  var ZMIN = 1, ZMAX = 4, ZSTEP = 1.5, TAP_SLOP = 10, DRAG_SLOP = 5, DBL_MS = 350, DBL_DIST = 28;
+
+  function wireFullmapZoom() {
+    var root = document.querySelector(".tp-fullmap");
+    var scroller = root && root.querySelector(".tp-fullmap__scroller");
+    var svg = scroller && scroller.querySelector("svg");
+    if (!root || !scroller || !svg || root.getAttribute("data-zoom") === "1") return;
+    root.setAttribute("data-zoom", "1");
+
+    var viewport = document.createElement("div");
+    viewport.className = "tp-fullmap__viewport";
+    var stage = document.createElement("div");
+    stage.className = "tp-fullmap__stage";
+    svg.parentNode.insertBefore(viewport, svg);
+    viewport.appendChild(stage);
+    stage.appendChild(svg);
+    scroller.classList.add("has-zoom");
+
+    var controls = document.createElement("div");
+    controls.className = "tp-fullmap__zoom";
+    controls.setAttribute("role", "group");
+    controls.setAttribute("aria-label", "Map zoom");
+    controls.innerHTML =
+      '<button type="button" class="tp-fullmap__zbtn" data-z="in" aria-label="Zoom in">+</button>' +
+      '<button type="button" class="tp-fullmap__zbtn" data-z="out" aria-label="Zoom out">\u2212</button>' +
+      '<button type="button" class="tp-fullmap__zbtn tp-fullmap__zbtn--reset" data-z="reset" aria-label="Reset map view">' +
+        '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.1-5.2"/><path d="M4.5 4.8v4.4h4.4"/></svg>' +
+      "</button>";
+    scroller.appendChild(controls);
+
+    var scale = 1, tx = 0, ty = 0, usingTf = false;
+    var ignoreClick = false, didPinch = false;
+    var lastTapAt = 0, lastTapX = 0, lastTapY = 0, pendingTap = null;
+    var pinch0 = null, drag0 = null, mouseId = null;
+
+    function svgSize() {
+      return { w: stage.offsetWidth || 1046, h: stage.offsetHeight || 794 };
+    }
+    function viewSize() {
+      return { w: viewport.clientWidth, h: viewport.clientHeight };
+    }
+    function labelAnchor(tEl) {
+      var x = tEl.getAttribute("x"), y = tEl.getAttribute("y");
+      var ts = tEl.querySelector("tspan");
+      if ((x == null || x === "") && ts) x = ts.getAttribute("x");
+      if ((y == null || y === "") && ts) y = ts.getAttribute("y");
+      return [parseFloat(x) || 0, parseFloat(y) || 0];
+    }
+    function applyLabelScales() {
+      var inv = 1 / scale, nodes = svg.querySelectorAll("text.ppc-mmap__lbl");
+      if (scale <= 1.001) {
+        for (var i = 0; i < nodes.length; i++) nodes[i].removeAttribute("transform");
+        return;
+      }
+      for (var j = 0; j < nodes.length; j++) {
+        var a = labelAnchor(nodes[j]);
+        nodes[j].setAttribute("transform", "translate(" + a[0] + " " + a[1] + ") scale(" + inv + ") translate(" + (-a[0]) + " " + (-a[1]) + ")");
+      }
+    }
+    function clampPan() {
+      var s = svgSize(), v = viewSize();
+      var sw = s.w * scale, sh = s.h * scale;
+      if (sw <= v.w) tx = (v.w - sw) / 2;
+      else tx = Math.min(0, Math.max(v.w - sw, tx));
+      if (sh <= v.h) ty = 0;
+      else ty = Math.min(0, Math.max(v.h - sh, ty));
+    }
+    function enterTransform() {
+      if (usingTf) return;
+      viewport.scrollLeft = 0;
+      scroller.scrollLeft = 0;
+      usingTf = true;
+      scroller.classList.add("is-zoomed");
+      viewport.classList.add("is-zoomed");
+    }
+    function leaveTransform() {
+      var sl = usingTf ? Math.max(0, -Math.round(tx)) : (viewport.scrollLeft || 0);
+      scale = 1; tx = 0; ty = 0; usingTf = false;
+      stage.style.transform = "";
+      applyLabelScales();
+      scroller.classList.remove("is-zoomed");
+      viewport.classList.remove("is-zoomed");
+      viewport.scrollLeft = sl;
+      updateButtons();
+    }
+    function paint() {
+      if (scale <= 1.001) { leaveTransform(); return; }
+      if (!usingTf) enterTransform();
+      clampPan();
+      stage.style.transform = "translate(" + tx + "px, " + ty + "px) scale(" + scale + ")";
+      applyLabelScales();
+      updateButtons();
+      syncZoomButtons();
+    }
+    function zoomAt(cx, cy, newScale) {
+      newScale = Math.max(ZMIN, Math.min(ZMAX, newScale));
+      if (newScale <= 1.001 && scale <= 1.001) return;
+      var r = viewport.getBoundingClientRect();
+      var mx = cx - r.left, my = cy - r.top;
+      if (!usingTf && scale <= 1.001) { tx = -(viewport.scrollLeft || 0); ty = 0; }
+      var k = newScale / (scale || 1);
+      tx = mx - (mx - tx) * k;
+      ty = my - (my - ty) * k;
+      scale = newScale;
+      paint();
+    }
+    function zoomBy(factor) {
+      var r = viewport.getBoundingClientRect();
+      zoomAt(r.left + r.width / 2, r.top + r.height / 2, scale * factor);
+    }
+    function resetView() {
+      if (pendingTap) { clearTimeout(pendingTap.tid); pendingTap = null; }
+      scale = 1; tx = 0; ty = 0;
+      leaveTransform();
+      viewport.scrollLeft = 0;
+    }
+    function updateButtons() {
+      var out = controls.querySelector('[data-z="out"]');
+      var inn = controls.querySelector('[data-z="in"]');
+      if (out) out.disabled = scale <= ZMIN + 0.001;
+      if (inn) inn.disabled = scale >= ZMAX - 0.001;
+    }
+    /* Keep + / − / reset in the visible corner of the map (the map is taller
+       than a phone or an 800px window, so bottom:12px of the scroller would be off-screen). */
+    function syncZoomButtons() {
+      var sr = scroller.getBoundingClientRect();
+      var ch = controls.offsetHeight || 148, cw = controls.offsetWidth || 44;
+      var vh = window.innerHeight, vw = window.innerWidth;
+      var visBottom = Math.min(sr.bottom, vh - 8);
+      var visTop = Math.max(sr.top, 8);
+      var visRight = Math.min(sr.right, vw - 8);
+      if (visBottom - visTop < 48 || visRight < sr.left + 40) return;
+      var top = visBottom - ch - 12 - sr.top;
+      if (top < 8) top = 8;
+      if (top + ch + 8 > sr.height) top = Math.max(8, sr.height - ch - 8);
+      var right = sr.right - visRight + 10;
+      if (right < 10) right = 10;
+      controls.style.top = Math.round(top) + "px";
+      controls.style.bottom = "auto";
+      controls.style.right = Math.round(right) + "px";
+    }
+    function cancelPendingTap() {
+      if (pendingTap) { clearTimeout(pendingTap.tid); pendingTap = null; }
+    }
+    function stationFromPoint(x, y) {
+      var el = document.elementFromPoint(x, y);
+      return el && el.closest ? el.closest("a.ppc-mmap__st") : null;
+    }
+    function openStation(a) {
+      if (!a) return;
+      var href = a.getAttribute("href");
+      if (!href) return;
+      window.location.href = href;
+    }
+    function distPts(ax, ay, bx, by) {
+      var dx = ax - bx, dy = ay - by;
+      return Math.sqrt(dx * dx + dy * dy);
+    }
+
+    controls.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-z]");
+      if (!b) return;
+      e.preventDefault();
+      e.stopPropagation();
+      cancelPendingTap();
+      if (b.getAttribute("data-z") === "in") zoomBy(ZSTEP);
+      else if (b.getAttribute("data-z") === "out") zoomBy(1 / ZSTEP);
+      else resetView();
+    });
+    controls.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
+    controls.addEventListener("touchstart", function (e) { e.stopPropagation(); }, { passive: true });
+
+    viewport.addEventListener("wheel", function (e) {
+      if (e.ctrlKey || e.metaKey) {
+        e.preventDefault();
+        zoomAt(e.clientX, e.clientY, scale * Math.exp(-e.deltaY * 0.01));
+        return;
+      }
+      var goingIn = e.deltaY < 0;
+      if (scale <= 1.001 && !goingIn) return;
+      e.preventDefault();
+      var dy = e.deltaY;
+      if (e.deltaMode === 1) dy *= 16;
+      if (e.deltaMode === 2) dy *= 800;
+      zoomAt(e.clientX, e.clientY, scale * Math.exp(-dy * 0.0018));
+    }, { passive: false });
+
+    /* ---- mouse: grab to pan, click opens a station unless the pointer moved > 5px ---- */
+    viewport.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      if (e.target.closest && e.target.closest(".tp-fullmap__zoom")) return;
+      mouseId = e.pointerId;
+      ignoreClick = false;
+      drag0 = { x: e.clientX, y: e.clientY, tx: usingTf ? tx : -(viewport.scrollLeft || 0), ty: usingTf ? ty : 0, moved: 0, captured: false };
+    });
+    viewport.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse" || !drag0 || e.pointerId !== mouseId) return;
+      var moved = distPts(e.clientX, e.clientY, drag0.x, drag0.y);
+      if (moved <= DRAG_SLOP) return;
+      drag0.moved = moved;
+      ignoreClick = true;
+      if (!drag0.captured) {
+        drag0.captured = true;
+        try { viewport.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      viewport.classList.add("is-grabbing");
+      var dx = e.clientX - drag0.x, dy = e.clientY - drag0.y;
+      if (scale <= 1.001) {
+        viewport.scrollLeft = Math.max(0, -drag0.tx - dx);
+        return;
+      }
+      e.preventDefault();
+      tx = drag0.tx + dx;
+      ty = drag0.ty + dy;
+      paint();
+    });
+    function endMouse(e) {
+      if (e.pointerType && e.pointerType !== "mouse") return;
+      if (drag0 && drag0.moved > DRAG_SLOP) ignoreClick = true;
+      drag0 = null;
+      mouseId = null;
+      viewport.classList.remove("is-grabbing");
+    }
+    viewport.addEventListener("pointerup", endMouse);
+    viewport.addEventListener("pointercancel", endMouse);
+    viewport.addEventListener("dblclick", function (e) {
+      if (e.target.closest && e.target.closest(".tp-fullmap__zoom")) return;
+      e.preventDefault();
+      resetView();
+    });
+
+    /* ---- touch: pinch, one-finger pan once zoomed, delayed tap, double-tap resets ---- */
+    function touchPair(touches) {
+      var a = touches[0], b = touches[1];
+      return {
+        dist: distPts(a.clientX, a.clientY, b.clientX, b.clientY) || 1,
+        midX: (a.clientX + b.clientX) / 2,
+        midY: (a.clientY + b.clientY) / 2
+      };
+    }
+    viewport.addEventListener("touchstart", function (e) {
+      if (e.target.closest && e.target.closest(".tp-fullmap__zoom")) return;
+      if (e.touches.length >= 2) {
+        cancelPendingTap();
+        didPinch = true;
+        ignoreClick = true;
+        drag0 = null;
+        var p = touchPair(e.touches);
+        pinch0 = {
+          dist: p.dist, midX: p.midX, midY: p.midY, scale: scale,
+          tx: usingTf ? tx : -(viewport.scrollLeft || 0),
+          ty: usingTf ? ty : 0
+        };
+        return;
+      }
+      if (e.touches.length === 1) {
+        var t = e.touches[0];
+        drag0 = { x: t.clientX, y: t.clientY, tx: usingTf ? tx : -(viewport.scrollLeft || 0), ty: usingTf ? ty : 0, moved: 0 };
+      }
+    }, { passive: true });
+
+    viewport.addEventListener("touchmove", function (e) {
+      if (e.touches.length >= 2) {
+        e.preventDefault();
+        didPinch = true;
+        ignoreClick = true;
+        if (!pinch0) {
+          var p0 = touchPair(e.touches);
+          pinch0 = { dist: p0.dist, midX: p0.midX, midY: p0.midY, scale: scale, tx: usingTf ? tx : -(viewport.scrollLeft || 0), ty: usingTf ? ty : 0 };
+        }
+        var p = touchPair(e.touches);
+        var newScale = Math.max(ZMIN, Math.min(ZMAX, pinch0.scale * (p.dist / pinch0.dist)));
+        var r = viewport.getBoundingClientRect();
+        var sx = pinch0.midX - r.left, sy = pinch0.midY - r.top;
+        var wx = (sx - pinch0.tx) / (pinch0.scale || 1);
+        var wy = (sy - pinch0.ty) / (pinch0.scale || 1);
+        scale = newScale;
+        tx = (p.midX - r.left) - wx * scale;
+        ty = (p.midY - r.top) - wy * scale;
+        paint();
+        return;
+      }
+      if (scale > 1.001) e.preventDefault();
+      if (!drag0 || e.touches.length !== 1) return;
+      var t = e.touches[0];
+      var moved = distPts(t.clientX, t.clientY, drag0.x, drag0.y);
+      if (moved <= TAP_SLOP) return;
+      drag0.moved = moved;
+      ignoreClick = true;
+      cancelPendingTap();
+      if (scale <= 1.001) return;
+      e.preventDefault();
+      tx = drag0.tx + (t.clientX - drag0.x);
+      ty = drag0.ty + (t.clientY - drag0.y);
+      paint();
+    }, { passive: false });
+
+    viewport.addEventListener("touchend", function (e) {
+      if (e.touches.length >= 2) return;
+      if (e.touches.length === 1) { pinch0 = null; return; }
+      var wasPinch = didPinch;
+      pinch0 = null;
+      if (wasPinch) {
+        if (scale <= 1.001) leaveTransform();
+        drag0 = null;
+        setTimeout(function () { didPinch = false; }, 50);
+        return;
+      }
+      if (!drag0) return;
+      var ch = e.changedTouches && e.changedTouches[0];
+      var x = ch ? ch.clientX : drag0.x, y = ch ? ch.clientY : drag0.y;
+      var moved = drag0.moved || distPts(x, y, drag0.x, drag0.y);
+      drag0 = null;
+      if (moved > TAP_SLOP) { ignoreClick = true; return; }
+      var now = Date.now();
+      if (now - lastTapAt <= DBL_MS && distPts(x, y, lastTapX, lastTapY) <= DBL_DIST) {
+        cancelPendingTap();
+        ignoreClick = true;
+        lastTapAt = 0;
+        resetView();
+        return;
+      }
+      lastTapAt = now; lastTapX = x; lastTapY = y;
+      var link = stationFromPoint(x, y);
+      cancelPendingTap();
+      pendingTap = {
+        link: link,
+        tid: setTimeout(function () {
+          var job = pendingTap; pendingTap = null;
+          if (job && job.link && !didPinch) {
+            ignoreClick = false;
+            openStation(job.link);
+          }
+        }, DBL_MS)
+      };
+    }, { passive: true });
+
+    document.addEventListener("click", function (e) {
+      if (!root.contains(e.target)) return;
+      if (e.target.closest && e.target.closest(".tp-fullmap__zoom")) return;
+      if (ignoreClick || didPinch || pendingTap) {
+        e.preventDefault();
+        e.stopPropagation();
+        if (!pendingTap) ignoreClick = false;
+      }
+    }, true);
+
+    window.addEventListener("resize", function () {
+      if (scale > 1.001) paint();
+      else syncZoomButtons();
+    });
+    window.addEventListener("scroll", syncZoomButtons, { passive: true });
+
+    updateButtons();
+    requestAnimationFrame(syncZoomButtons);
+
+    if (!window.PPCMetro) window.PPCMetro = {};
+    window.PPCMetro.mapZoom = {
+      get: function () { return { scale: scale, tx: tx, ty: ty }; },
+      set: function (s, cx, cy) {
+        var r = viewport.getBoundingClientRect();
+        zoomAt(cx != null ? cx : r.left + r.width / 2, cy != null ? cy : r.top + r.height / 2, s);
+      },
+      reset: resetView,
+      zoomBy: zoomBy
+    };
+  }
+
+  function bootMetro() {
+    build();
+    wireFullmapZoom();
+  }
+
   window.PPCMetro = { lines: LINES, build: build, placeLabels: placeAllMetroLabels };
 
-  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", build);
-  else build();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootMetro);
+  else bootMetro();
 })();
