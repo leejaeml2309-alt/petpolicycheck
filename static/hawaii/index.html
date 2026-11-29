@@ -77,8 +77,9 @@
 </style>
 <link rel="stylesheet" href="../assets/site-search.css?v=20261117sb2">
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261128m17"><link rel="stylesheet" id="ppc-ticket-css" href="/assets/css/ppc-ticket.css?v=20261128tk8">
+<link rel="stylesheet" href="/assets/css/guide-glance.css?v=20261129g1">
 </head>
-<body class="v-c vet-prep-page"><a class="skip" href="#main">Skip to content</a>
+<body class="v-c vet-prep-page guide-glance"><a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="../" aria-label="PetPolicyCheck — Home"><span class="lbadge"><img src="../assets/img/logo-mark-header.png" width="62" height="48" alt="PetPolicyCheck"></span></a>
 <nav class="nav menu" id="site-menu" aria-label="Main"><a href="../?view=map" data-i18n="site.nav.map">World map</a><a href="../countries/usa.html#federal">Laws</a><a href="../vet-info/">Vet</a><a href="../airlines/" aria-current="page">Plane</a><a href="../hotels/">Hotel</a><a href="../grooming/" data-i18n="site.nav.grooming">Grooming</a><a href="/products/gifts/" data-i18n="site.nav.products" class="ppc-xmas-products" aria-label="Products — Christmas gifts for pets"><span class="ppc-xmas-lbl">Products</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a href="../taxi/" data-i18n="site.nav.rides">Rides</a><span class="nav-group-sep" aria-hidden="true"></span><a href="../forum/" data-i18n="site.nav.forum">Forum</a><a href="../k9/">K9</a><a href="../veterans/#service-dog-support">Service dogs</a><a class="nav-vet" href="../veterans/" data-i18n="site.nav.veterans">Veterans</a><a href="../adoptions/" data-i18n="site.nav.adoptions">Adoptions</a><a href="../news/" data-i18n="site.nav.news">News</a><a class="nav-biz" href="../pro/" data-i18n="site.nav.pro">For Business</a><a class="menu-only sub" href="../#compare">Compare</a><a class="menu-only sub" href="../#gear">Guides</a><a class="menu-only sub" href="../updates.html">Updates</a><a class="menu-only sub" href="../about.html">About</a></nav><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><span data-i18n="site.nav.menu">Menu</span></button>
@@ -91,11 +92,20 @@
 <p class="sub verified">Verified on November 29, 2026 with the Hawaii Animal Quarantine Branch and airline pages.</p>
 </section>
 
-<section class="gcard vet-lead">
+<section class="gcard glance" aria-labelledby="glance-title">
+<h2 id="glance-title" class="glance__title">At a glance</h2>
+<div class="vet-lead glance__summary">
 <p>Hawaii is rabies-free. Every dog and cat must meet rule HAR 4-29 to qualify for the <b>5 Day Or Less</b> program and <b>direct airport release</b> in Honolulu; otherwise, <b>up to 120 days</b> of quarantine. Hybrids such as wolf crosses, Bengal and Savannah cats are banned.</p>
+</div>
+<nav class="glance__grid" aria-label="On this page">
+<a class="glance__card" href="#steps">The steps, in order</a>
+<a class="glance__card" href="#fees">Fees per pet</a>
+<a class="glance__card" href="#airports">Which airport</a>
+<a class="glance__card" href="#airlines">Airlines flying pets to Hawaii</a>
+</nav>
 </section>
 
-<section class="gcard" id="steps"><h2>The steps, in order</h2>
+<section class="gcard gfold" id="steps"><details open><summary><h2>The steps, in order</h2></summary><div class="gfold__body">
 <ol class="steps">
 <li><b>Microchip</b> before the FAVN test; have it scanned. An unreadable chip means 120 days.</li>
 <li><b>Two rabies shots</b>, more than 30 days apart. The latest must be over 30 days old and still valid on arrival.</li>
@@ -105,25 +115,25 @@
 <li><b>File 10+ days ahead</b> (30+ for neighbor islands) on the <a href="https://hipop.ais.hawaii.gov/" target="_blank" rel="noopener">HIPOP portal</a>, or by mail: form AQS-279, both original rabies certificates, cashier's check or money order.</li>
 </ol>
 <p>Puppies and kittens qualify at about 6 months. FAVN results: state <a href="https://dab.hawaii.gov/ai/aqs/animal-quarantine-microchip-search/" target="_blank" rel="noopener">microchip search</a>. Tools: <a href="../vet-prep/">vet prep</a>, <a href="../titer-calculator/">titer countdown</a>, <a href="../countries/usa.html">other states</a>.</p>
-</section>
+</div></details></section>
 
-<section class="gcard" id="fees"><h2>Fees per pet</h2>
+<section class="gcard gfold" id="fees"><details><summary><h2>Fees per pet</h2></summary><div class="gfold__body">
 <ul class="facts">
 <li><b>$185</b> direct release at HNL, papers on time</li>
 <li><b>$244</b> papers late, or 5 Day Or Less</li>
 <li><b>$165</b> neighbor island permit, plus the vet's fee</li>
 <li><b>+$59</b> overnight pet not collected by 10 a.m.</li>
 </ul>
-</section>
+</div></details></section>
 
-<section class="gcard" id="airports"><h2>Which airport</h2>
+<section class="gcard gfold" id="airports"><details><summary><h2>Which airport</h2></summary><div class="gfold__body">
 <ul>
 <li><b>Honolulu (HNL):</b> state quarantine facility on site, no permit. Inspections 8:30 a.m. to 4:30 p.m. daily; land by 3:30 p.m. or your pet stays overnight.</li>
 <li><b>Kona, Kahului, Līhuʻe:</b> neighbor island permit (printed for the airline) and a booked approved vet. Pets that fail go to Honolulu at your cost.</li>
 </ul>
-</section>
+</div></details></section>
 
-<section class="gcard" id="airlines"><h2>Airlines flying pets to Hawaii</h2>
+<section class="gcard gfold" id="airlines"><details><summary><h2>Airlines flying pets to Hawaii</h2></summary><div class="gfold__body">
 <div class="acards">
 <article class="acard no"><h3>United Airlines</h3><p>No pets to, from or via Hawaii.</p><a href="https://www.united.com/en/us/fly/travel/traveling-with-pets.html" target="_blank" rel="noopener">Official page</a></article>
 <article class="acard no"><h3>Southwest Airlines</h3><p>No pets to or from Hawaii; inter-island only.</p><a href="https://support.southwest.com/helpcenter/article/traveling-with-pets-destination-information" target="_blank" rel="noopener">Official page</a></article>
@@ -131,7 +141,7 @@
 <article class="acard yes wide"><h3>Alaska &amp; Hawaiian</h3><p>Cabin or baggage hold, space permitting; $100 to $200 each way. No pets landing at HNL after 10 p.m.</p><a href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-hawaii" target="_blank" rel="noopener">Official page</a></article>
 </div>
 <p>Details: <a href="../airlines/hawaiian.html">Hawaiian</a> · <a href="../airlines/alaska.html">Alaska</a> · <a href="../airlines/compare/">all airlines</a>.</p>
-</section>
+</div></details></section>
 
 <section class="gcard sources" id="sources"><details><summary>Sources (11)</summary>
 <ul>
@@ -165,5 +175,6 @@
 <script src="../assets/site-search.js?v=20261129b1" defer></script>
 <script src="../assets/ppc-header.js?v=20261111vetinfo" defer></script>
 <script src="/assets/js/ppc-metro.js?v=20261128m17" defer></script><script src="/assets/js/ppc-ticket-frames.js?v=20261128tk8" defer></script>
+<script src="/assets/js/guide-glance.js?v=20261129g1" defer></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261129b1"></script>
 </body></html>

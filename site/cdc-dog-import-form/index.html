@@ -77,8 +77,9 @@
 </style>
 <link rel="stylesheet" href="../assets/site-search.css?v=20261117sb2">
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261128m17"><link rel="stylesheet" id="ppc-ticket-css" href="/assets/css/ppc-ticket.css?v=20261128tk8">
+<link rel="stylesheet" href="/assets/css/guide-glance.css?v=20261129g1">
 </head>
-<body class="v-c vet-prep-page"><a class="skip" href="#main">Skip to content</a>
+<body class="v-c vet-prep-page guide-glance"><a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="../" aria-label="PetPolicyCheck — Home"><span class="lbadge"><img src="../assets/img/logo-mark-header.png" width="62" height="48" alt="PetPolicyCheck"></span></a>
 <nav class="nav menu" id="site-menu" aria-label="Main"><a href="../?view=map" data-i18n="site.nav.map">World map</a><a href="../countries/usa.html#federal" aria-current="page">Laws</a><a href="../vet-info/">Vet</a><a href="../airlines/">Plane</a><a href="../hotels/">Hotel</a><a href="../grooming/" data-i18n="site.nav.grooming">Grooming</a><a href="/products/gifts/" data-i18n="site.nav.products" class="ppc-xmas-products" aria-label="Products — Christmas gifts for pets"><span class="ppc-xmas-lbl">Products</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a href="../taxi/" data-i18n="site.nav.rides">Rides</a><span class="nav-group-sep" aria-hidden="true"></span><a href="../forum/" data-i18n="site.nav.forum">Forum</a><a href="../k9/">K9</a><a href="../veterans/#service-dog-support">Service dogs</a><a class="nav-vet" href="../veterans/" data-i18n="site.nav.veterans">Veterans</a><a href="../adoptions/" data-i18n="site.nav.adoptions">Adoptions</a><a href="../news/" data-i18n="site.nav.news">News</a><a class="nav-biz" href="../pro/" data-i18n="site.nav.pro">For Business</a><a class="menu-only sub" href="../#compare">Compare</a><a class="menu-only sub" href="../#gear">Guides</a><a class="menu-only sub" href="../updates.html">Updates</a><a class="menu-only sub" href="../about.html">About</a></nav><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><span data-i18n="site.nav.menu">Menu</span></button>
@@ -91,20 +92,29 @@
 <p class="sub verified">Verified on November 29, 2026 against CDC pages.</p>
 </section>
 
-<section class="gcard vet-lead">
+<section class="gcard glance" aria-labelledby="glance-title">
+<h2 id="glance-title" class="glance__title">At a glance</h2>
+<div class="vet-lead glance__summary">
 <p>Every dog entering or returning to the United States needs a <b>CDC Dog Import Form receipt</b>. It is free, online, one per dog. Other documents depend on where the dog has been in the last 6 months: see our <a href="../countries/usa.html#federal">U.S. federal rules</a>. Cats do not use this form; they must simply appear healthy.</p>
+</div>
+<nav class="glance__grid" aria-label="On this page">
+<a class="glance__card" href="#before">Before you start</a>
+<a class="glance__card" href="#steps">Filling in the form</a>
+<a class="glance__card" href="#validity">How long the receipt lasts</a>
+<a class="glance__card" href="#good-to-know">Good to know</a>
+</nav>
 </section>
 
-<section class="gcard" id="before"><h2>Before you start</h2>
+<section class="gcard gfold" id="before"><details open><summary><h2>Before you start</h2></summary><div class="gfold__body">
 <ul>
 <li><b>Last 6 months:</b> any country on CDC's <a href="https://www.cdc.gov/importation/dogs/high-risk-countries.html" target="_blank" rel="noopener">high-risk list</a>? Unlisted countries count as low-risk. The <a href="https://www.cdc.gov/importation/dogs/dog-importation-navigator.html" target="_blank" rel="noopener">Dog Importation Navigator</a> sorts your case.</li>
 <li><b>The dog:</b> 6 months or older on arrival, healthy, microchip readable by a universal scanner (check with your vet if it does not start with 9).</li>
 <li><b>You:</b> date of birth plus a passport, driver's license or air waybill number.</li>
 <li><b>High-risk trips add:</b> chip number, a face-and-body photo (.jpg/.png, 10 MB max; within 15 days of arrival if under 1 year), U.S. address.</li>
 </ul>
-</section>
+</div></details></section>
 
-<section class="gcard" id="steps"><h2>Filling in the form</h2>
+<section class="gcard gfold" id="steps"><details><summary><h2>Filling in the form</h2></summary><div class="gfold__body">
 <ol class="steps">
 <li><b>Open the <a href="https://survey.1cdp.cdc.gov/?form=556bcb90-1bca-4b01-8094-ad22a7169c32" target="_blank" rel="noopener">official form</a></b>; the high-risk question shapes the rest.</li>
 <li><b>A, importer:</b> owner, shipper or flight parent. Check the email; you may add one co-owner.</li>
@@ -114,26 +124,25 @@
 <li><b>Confirm your email</b> (from 1cdpwebsurvey@cdc.gov; check spam). The receipt follows within 15 minutes.</li>
 <li><b>Show the receipt</b>, printed or on screen, to the airline at boarding and to U.S. Customs on arrival.</li>
 </ol>
-</section>
+</div></details></section>
 
-<section class="gcard" id="validity"><h2>How long the receipt lasts</h2>
+<section class="gcard gfold" id="validity"><details><summary><h2>How long the receipt lasts</h2></summary><div class="gfold__body">
 <ul class="facts">
 <li><b>Low-risk:</b> 6 months, multiple entries from the same country.</li>
 <li><b>High-risk:</b> one entry.</li>
 <li><b>When:</b> even on travel day; CDC suggests a few days ahead.</li>
 <li><b>Pre-Feb 5, 2026 receipts</b> stay valid if accurate and unexpired.</li>
 </ul>
-</section>
+</div></details></section>
 
-
-<section class="gcard" id="good-to-know"><h2>Good to know</h2>
+<section class="gcard gfold" id="good-to-know"><details><summary><h2>Good to know</h2></summary><div class="gfold__body">
 <ul>
 <li><b>High-risk countries:</b> unvaccinated dogs are refused; others need extra rabies forms, and foreign-vaccinated dogs a <a href="https://www.cdc.gov/importation/dogs/approved-care-facilities.html" target="_blank" rel="noopener">CDC-registered facility</a> airport (none in Alaska or Hawaii). Details: <a href="../countries/usa.html#federal">U.S. federal rules</a>.</li>
 <li><b>Canada or Mexico by road:</b> same rules, even in transit; a new receipt if the departure country changes.</li>
 <li><b>Help:</b> someone may fill it in for a person with a disability; CDC-INFO 800-232-4636.</li>
 <li>USDA and states add their own rules: <a href="../countries/usa.html">United States page</a>.</li>
 </ul>
-</section>
+</div></details></section>
 
 <section class="gcard sources" id="sources"><details><summary>Sources (6)</summary>
 <ul>
@@ -161,5 +170,6 @@
 <script src="../assets/site-search.js?v=20261129b1" defer></script>
 <script src="../assets/ppc-header.js?v=20261111vetinfo" defer></script>
 <script src="/assets/js/ppc-metro.js?v=20261128m17" defer></script><script src="/assets/js/ppc-ticket-frames.js?v=20261128tk8" defer></script>
+<script src="/assets/js/guide-glance.js?v=20261129g1" defer></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261129b1"></script>
 </body></html>
