@@ -1,26 +1,38 @@
 /* Top questions row on the EN home intro. Preview 2026-11-29.
-   Loaded after ppc-ticket.css so door shrinks beat the ticket-frame aspect-ratio.
+   Loaded after ppc-ticket.css so door shrinks and media framing beat the ticket-frame defaults.
    Does not change the mobile intro bars fix in intro-a.css (logo / language bar stay static). */
 
-/* ---- Door shrink so the two gates + this row fit in the first screen ---- */
+/* ---- Door sizing so the two gates + the 8-button row fit in the first screen ---- */
 html.intro-lock body.intro-home .ppc-ticket--frame.ent-gate{
   height:auto !important;
   min-height:0 !important;
   max-height:none;
 }
+/* ~10–12px inner padding so “Civilian terminal / Military gate” do not sit on the top edge. */
 html.intro-lock body.intro-home .ppc-ticket--frame.ent-gate .ppc-ticket__head{
   min-height:0;
-  padding-top:2px;
+  padding:12px 16px 8px;
+  box-sizing:border-box;
 }
 html.intro-lock body.intro-home .ppc-ticket--frame.ent-gate .ppc-ticket__body{
   padding:6px 10px 8px;
   gap:4px;
 }
+/* Keep the source 640×300 frame so the wells are not squashed, and bias
+   object-position toward the top so both dogs’ heads and the bag stay in view
+   if a viewport still crops by a few pixels. */
 html.intro-lock body.intro-home .ppc-ticket--frame.ent-gate .ent-gate__media{
-  aspect-ratio:auto;
+  aspect-ratio:640/300;
   width:100%;
-  height:clamp(64px, 11vh, 96px);
-  max-height:96px;
+  height:auto;
+  max-height:none;
+}
+html.intro-lock body.intro-home .ppc-ticket--frame.ent-gate .ent-gate__media img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:50% 10%;
+  display:block;
 }
 html.intro-lock body.intro-home .ppc-ticket--frame.ent-gate .ppc-ticket__title{
   font-size:1.02rem;
@@ -40,10 +52,6 @@ html.intro-lock body.intro-home .ppc-ticket--frame.ent-gate .ppc-ticket__stub{
 html.intro-lock body.intro-home .ent-board{margin-top:8px}
 
 @media (min-width:1100px){
-  html.intro-lock body.intro-home .ppc-ticket--frame.ent-gate .ent-gate__media{
-    height:clamp(72px, 12vh, 108px);
-    max-height:108px;
-  }
   /* Reclaim the vertical centering gap so the row stays on the first screen. */
   html.intro-lock body.intro-home > section.intro{
     justify-content:flex-start !important;
@@ -61,13 +69,6 @@ html.intro-lock body.intro-home .ent-board{margin-top:8px}
     max-height:min(360px, calc(100vh - 420px)) !important;
   }
   .intro-home .tq{grid-area:tq;margin-top:2px}
-}
-
-@media (max-width:1099px) and (max-height:720px){
-  html.intro-lock body.intro-home .ppc-ticket--frame.ent-gate .ent-gate__media{
-    height:clamp(56px, 9vh, 80px);
-    max-height:80px;
-  }
 }
 
 /* On viewports under 1100px, lift the gates out of .vas-art so the questions
@@ -97,7 +98,7 @@ html.intro-lock body.intro-home .ent-board{margin-top:8px}
   html.intro-lock body.intro-home .tq{padding:0 16px}
 }
 
-/* ---- Top questions row ---- */
+/* ---- Top questions row: 2×4 on a 390 phone, 4+4 on 853 and 1280 ---- */
 .tq{width:100%;margin:10px 0 0;padding:0;box-sizing:border-box}
 .tq-lbl{display:flex;justify-content:center;margin:0 0 8px;padding:0}
 .tq-row{
@@ -141,13 +142,11 @@ html.intro-lock body.intro-home .ent-board{margin-top:8px}
 }
 .tq-btn:focus-visible{outline:3px solid #f3d98f;outline-offset:3px}
 
-/* Tablet: four equal columns, last row of three stays the same width. */
 @media (min-width:600px) and (max-width:1099px){
   .tq-row{grid-template-columns:repeat(4, minmax(0, 1fr));gap:8px}
   .tq-btn{height:var(--tq-h, 48px)}
 }
 
-/* Desktop: four + three, same cell size. */
 @media (min-width:1100px){
   .tq-row{grid-template-columns:repeat(4, minmax(0, 1fr));gap:10px;max-width:1180px;margin:0 auto}
   .tq-btn{height:var(--tq-h, 48px);padding:6px 12px}
