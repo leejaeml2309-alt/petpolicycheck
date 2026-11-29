@@ -16,7 +16,7 @@
     if (gattr) {
       /* "Label:id,id|Label:id": consecutive sections share one tab; unlisted ones join the group before them */
       var gmap = {}, groups = [];
-      gattr.split("|").forEach(function (g, gi) { var k = g.split(":"); groups.push({ label: k[0].trim(), id: "g-" + slug(k[0]), secs: [] }); k[1].split(",").forEach(function (id) { gmap[id.trim()] = gi; }); });
+      gattr.split("|").forEach(function (g, gi) { var cp = g.lastIndexOf(":"), k = [g.slice(0, cp), g.slice(cp + 1)]; groups.push({ label: k[0].trim(), id: "g-" + slug(k[0]), secs: [] }); k[1].split(",").forEach(function (id) { gmap[id.trim()] = gi; }); });
       var gi = 0;
       secs.forEach(function (x) { if (x.id in gmap) gi = gmap[x.id]; groups[gi].secs.push(x); });
       groups = groups.filter(function (g) { return g.secs.length; });

@@ -1,0 +1,35 @@
+/* Simple country map (capital + main international airports). Same visual code as the PCC country maps. */
+.ccm{margin:18px 0 6px;padding:10px 10px 8px;border:1px solid var(--line,#1e353b);border-radius:14px;background:var(--paper,#0f1f24);box-shadow:0 14px 40px #0006;max-width:640px;margin-left:auto;margin-right:auto}
+.ccm__legend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0 2px 8px;font:600 .74rem/1.3 Inter,system-ui,sans-serif;color:#cdbf9a}
+.ccm__legend span{display:inline-flex;align-items:center;gap:6px}
+.ccm__legend .k i{width:11px;height:11px;border-radius:50%;background:#E0704A;box-shadow:0 0 0 1.5px #12233A}
+.ccm__legend .k{color:#F2A07C;font-weight:700}
+.ccm__legend .a svg{width:16px;height:16px}
+.ccm__legend .a{color:#f0d58c}
+.ccm__box{position:relative;width:100%;aspect-ratio:var(--ccm-ar,.95);border-radius:10px;overflow:hidden;background:#0d1d24;touch-action:pan-y;--ccm-land:#3b3680;--ccm-edge:#c3566a}
+.ccm[data-ccm=ph] .ccm__box{--ccm-land:#1f4fae;--ccm-edge:#d8b024;--ccm-ar:.85}
+.ccm[data-ccm=in] .ccm__box{--ccm-land:#1c7a35;--ccm-edge:#e2711d;--ccm-ar:1}
+.ccm[data-ccm=th] .ccm__box{--ccm-ar:.95}
+.ccm__svg{display:block;width:100%;height:100%;cursor:default;user-select:none;-webkit-user-select:none}
+.ccm.is-zoomed .ccm__svg{cursor:grab;touch-action:none}
+.ccm__shape{fill:var(--ccm-land);stroke:var(--ccm-edge);stroke-width:1.1;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ccm__lead{stroke:#7ec8e3;stroke-opacity:.6;stroke-width:1;stroke-dasharray:2.4 2.2;pointer-events:none}
+.ccm__true{fill:#7ec8e3;stroke:#0b1719;stroke-width:.8;pointer-events:none}
+.ccm__mk{cursor:default;outline:none}
+.ccm__mk .ring{fill:none;stroke:#F2A07C;stroke-width:1;opacity:.75}
+.ccm__mk .dot{fill:#E0704A;stroke:#12233A;stroke-width:1.5}
+.ccm__mk .pad{fill:#0b1719;stroke:#7ec8e3;stroke-width:1.2}
+.ccm__mk .glyph{fill:#d9b765}
+.ccm__mk:focus-visible .pad,.ccm__mk:focus-visible .dot{stroke:#f0d58c;stroke-width:2.2}
+.ccm__lbl{font:600 10.5px Inter,system-ui,sans-serif;letter-spacing:.02em;dominant-baseline:central;paint-order:stroke fill;stroke:#12233A;stroke-width:3px;stroke-linejoin:round;stroke-linecap:round;pointer-events:all}
+.ccm__lbl--cap{fill:#F2A07C;font-size:12px;font-weight:700}
+.ccm__lbl--ap{fill:#f0d58c}
+.ccm__zoom{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.ccm__zoom button{width:34px;height:34px;display:grid;place-items:center;padding:0;line-height:1;border-radius:9px;border:1px solid var(--line2,#2e5058);background:var(--paper,#0f1f24);color:var(--ink,#f4efe6);font:700 1.1rem Inter,system-ui,sans-serif;cursor:pointer}
+.ccm__zoom button:hover:not(:disabled){border-color:var(--gold,#e2c275);color:var(--gold-l,#F0D58C)}
+.ccm__zoom button:focus-visible{outline:2px solid var(--gold-l,#F0D58C);outline-offset:2px}
+.ccm__zoom button:disabled{opacity:.4;cursor:default}
+.ccm figcaption{margin:8px 2px 2px;font:400 .78rem/1.4 Inter,system-ui,sans-serif;color:#cdbf9a}
+.ccm figcaption b{color:#f0d58c;font-weight:700}
+.ccm figcaption b.k{color:#F2A07C}
+@media (max-width:640px){.ccm{margin:14px 0 4px;padding:8px 8px 6px}.ccm__lbl--ap{font-size:10.5px}.ccm__zoom{right:6px;top:6px}.ccm__zoom button{width:32px;height:32px}}
