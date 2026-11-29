@@ -54,8 +54,8 @@ function boot(){
  /* Drop the file segment when path ends with a filename (*.html) */
  if(segs.length && /\.[a-z0-9]+$/i.test(segs[segs.length-1])) segs=segs.slice(0,-1);
  var ppcLangRoot='';
- if(segs[0]==='es'||segs[0]==='it'||segs[0]==='fr'||segs[0]==='de'||segs[0]==='ja'){ ppcLangRoot='/'+segs[0]; segs=segs.slice(1); }
- else if(/^(es|it|fr|de|ja)$/.test(document.documentElement.getAttribute('data-ppc-locale')||'')){ ppcLangRoot='/'+document.documentElement.getAttribute('data-ppc-locale'); }
+ if(segs[0]==='es'||segs[0]==='it'||segs[0]==='fr'||segs[0]==='de'||segs[0]==='ja'||segs[0]==='ko'){ ppcLangRoot='/'+segs[0]; segs=segs.slice(1); }
+ else if(/^(es|it|fr|de|ja|ko)$/.test(document.documentElement.getAttribute('data-ppc-locale')||'')){ ppcLangRoot='/'+document.documentElement.getAttribute('data-ppc-locale'); }
  var up=segs.length ? '../'.repeat(segs.length) : '';
  /* Absolute helpers: ES-available destinations stay under /es; others use site root. */
  var ES_OK={'':1,'/':1,'index.html':1,'index.html':1,'countries/mexico.html':1,'countries/mexico-map.html':1,'routes/usa-mexico.html':1,'routes/usa-to-mexico-alaska.html':1,'routes/usa-to-mexico-american.html':1,'routes/usa-to-mexico-delta.html':1,'routes/usa-to-mexico-united.html':1,'routes/mexico-to-usa-alaska.html':1,'routes/mexico-to-usa-american.html':1,'routes/mexico-to-usa-delta.html':1,'routes/mexico-to-usa-united.html':1,'airlines/aeromexico.html':1,'airlines/volaris.html':1,'airlines/viva-aerobus.html':1,'airlines/delta.html':1,'airlines/united.html':1,'airlines/american.html':1,'airlines/alaska.html':1,'airlines/compare/index.html':1,'airlines/compare/':1,'passport/index.html':1,'passport/':1,'routes/usa-canada.html':1,'routes/usa-france.html':1,'routes/usa-uk.html':1,'routes/usa-to-japan.html':1,'countries/usa.html':1,'countries/canada.html':1,'countries/usa-map.html':1,'countries/canada-map.html':1,'pet-travel-checklist/index.html':1,'pet-travel-checklist/':1,'fit/index.html':1,'fit/':1,'grooming/index.html':1,'grooming/':1,'airlines/snub-nosed-breeds.html':1,'countries/australia-map.html':1,'routes/usa-to-australia.html':1,'routes/usa-to-australia-qantas.html':1,'routes/australia-to-usa-qantas.html':1};
@@ -99,23 +99,24 @@ function boot(){
  var PAST_FR={map:'Carte du monde',flight:'Avion',hotel:'Hôtel',grooming:'Toilettage',ground:'Trajets',shop:'Produits',law:'Lois',forum:'Forum',vet:'Vétérinaire',k9:'K9',service:'Chiens d’assistance',veterans:'Vétérans',adoptions:'Adoptions',news:'Actualités',b2b:'Pour les pros',Compare:'Comparer',Guides:'Guides',Updates:'Mises à jour',About:'À propos'};
  var PAST_DE={map:'Weltkarte',flight:'Fluggesellschaften',hotel:'Hotel',grooming:'Pflege',ground:'Fahrten',shop:'Produkte',law:'Gesetze',forum:'Forum',vet:'Tierarzt',k9:'K9',service:'Assistenzhunde',veterans:'Veteranen',adoptions:'Adoptionen',news:'Nachrichten',b2b:'Für Unternehmen',Compare:'Vergleich',Guides:'Leitfäden',Updates:'Neuigkeiten',About:'Über uns'};
  var PAST_JA={map:'世界地図',flight:'航空会社',hotel:'ホテル',grooming:'グルーミング',ground:'移動',shop:'製品',law:'法規',forum:'フォーラム',vet:'獣医',k9:'K9',service:'補助犬',veterans:'退役軍人',adoptions:'譲渡',news:'ニュース',b2b:'法人向け',Compare:'比較',Guides:'ガイド',Updates:'更新情報',About:'概要'};
+ var PAST_KO={map:'세계 지도',flight:'항공사',hotel:'호텔',grooming:'그루밍',ground:'이동',shop:'제품',law:'규정',forum:'포럼',vet:'수의 정보',k9:'K9',service:'보조견',veterans:'베테랑',adoptions:'입양',news:'뉴스',b2b:'비즈니스',Compare:'비교',Guides:'가이드',Updates:'업데이트',About:'소개'};
  /* PAST_DE and PAST_JA must be defined before locPack (otherwise DE/JA menus fall back to English). */
- var locPack=ppcLangRoot==='/it'?PAST_IT:(ppcLangRoot==='/es'?PAST_ES:(ppcLangRoot==='/fr'?PAST_FR:(ppcLangRoot==='/de'?PAST_DE:(ppcLangRoot==='/ja'?PAST_JA:null))));
+ var locPack=ppcLangRoot==='/it'?PAST_IT:(ppcLangRoot==='/es'?PAST_ES:(ppcLangRoot==='/fr'?PAST_FR:(ppcLangRoot==='/de'?PAST_DE:(ppcLangRoot==='/ja'?PAST_JA:(ppcLangRoot==='/ko'?PAST_KO:null)))));
  var plab=function(en,key){return locPack&&locPack[key||en]?locPack[key||en]:en;};
  var V=(new URLSearchParams(location.search).get('nav'))||document.documentElement.dataset.nav||'8';
  /* '8' = 8 liens (Rides garde sa place) ; '7g' (reco) = Rides fusionne dans Book (hub de réservation), Grooming prend sa place */
  /* World map uses ?view=map (NO #hash) so browsers never native-scroll to an id */
  /* Header order (Marc 2026-11-12): first the trip-preparation path (destination, entry laws, vet,
     plane, hotel, grooming, then crate/gear and rides), then the other main sections after a group break. */
- var LNG=ppcLangRoot==='/it'?'it':(ppcLangRoot==='/es'?'es':(ppcLangRoot==='/fr'?'fr':(ppcLangRoot==='/de'?'de':(ppcLangRoot==='/ja'?'ja':'en'))));
- var CAT={map:['World map','Mappa del mondo','Mapa mundial','Carte du monde','Weltkarte','世界地図'],law:['Laws','Norme','Leyes','Lois','Gesetze','法規'],vet:['Vet','Veterinario','Veterinario','Vétérinaire','Tierarzt','獣医'],
-   flight:['Plane','Aereo','Avión','Avion','Flug','フライト'],hotel:['Hotel','Hotel','Hotel','Hôtel','Hotel','ホテル'],grooming:['Grooming','Toelettatura','Peluquería','Toilettage','Pflege','グルーミング'],
-   shop:['Products','Prodotti','Productos','Produits','Produkte','製品'],ground:['Rides','Trasferimenti','Traslados','Trajets','Fahrten','移動'],forum:['Forum','Forum','Foro','Forum','Forum','フォーラム'],
-   k9:['K9','K9','K9','K9','K9','K9'],service:['Service dogs','Cani di servizio','Perros de servicio','Chiens d’assistance','Assistenzhunde','補助犬'],veterans:['Veterans','Veterani','Veteranos','Vétérans','Veteranen','退役軍人'],
-   adoptions:['Adoptions','Adozioni','Adopciones','Adoptions','Adoptionen','譲渡'],
-   news:['News','Notizie','Noticias','Actualités','Nachrichten','ニュース'],
-   b2b:['For Business','Per le aziende','Para empresas','Pour les pros','Für Unternehmen','法人向け']};
- var li=LNG==='it'?1:(LNG==='es'?2:(LNG==='fr'?3:(LNG==='de'?4:(LNG==='ja'?5:0))));
+ var LNG=ppcLangRoot==='/it'?'it':(ppcLangRoot==='/es'?'es':(ppcLangRoot==='/fr'?'fr':(ppcLangRoot==='/de'?'de':(ppcLangRoot==='/ja'?'ja':(ppcLangRoot==='/ko'?'ko':'en')))));
+ var CAT={map:['World map','Mappa del mondo','Mapa mundial','Carte du monde','Weltkarte','世界地図','세계 지도'],law:['Laws','Norme','Leyes','Lois','Gesetze','法規','규정'],vet:['Vet','Veterinario','Veterinario','Vétérinaire','Tierarzt','獣医','수의 정보'],
+   flight:['Plane','Aereo','Avión','Avion','Flug','フライト','항공사'],hotel:['Hotel','Hotel','Hotel','Hôtel','Hotel','ホテル','호텔'],grooming:['Grooming','Toelettatura','Peluquería','Toilettage','Pflege','グルーミング','그루밍'],
+   shop:['Products','Prodotti','Productos','Produits','Produkte','製品','제품'],ground:['Rides','Trasferimenti','Traslados','Trajets','Fahrten','移動','이동'],forum:['Forum','Forum','Foro','Forum','Forum','フォーラム','포럼'],
+   k9:['K9','K9','K9','K9','K9','K9','K9'],service:['Service dogs','Cani di servizio','Perros de servicio','Chiens d’assistance','Assistenzhunde','補助犬','보조견'],veterans:['Veterans','Veterani','Veteranos','Vétérans','Veteranen','退役軍人','베테랑'],
+   adoptions:['Adoptions','Adozioni','Adopciones','Adoptions','Adoptionen','譲渡','입양'],
+   news:['News','Notizie','Noticias','Actualités','Nachrichten','ニュース','뉴스'],
+   b2b:['For Business','Per le aziende','Para empresas','Pour les pros','Für Unternehmen','法人向け','비즈니스']};
+ var li=LNG==='it'?1:(LNG==='es'?2:(LNG==='fr'?3:(LNG==='de'?4:(LNG==='ja'?5:(LNG==='ko'?6:0)))));
  /* Pages that exist under /it/ and /es/; anything else falls back to the English page. */
  var HAS={it:'?view=map countries/usa.html vet-info/ airlines/ hotels/ grooming/ products/ taxi/ forum/ k9/ veterans/ pro/ updates.html about.html #compare #gear',
           es:'?view=map countries/usa.html vet-info/ airlines/compare/ hotels/ grooming/ products/ taxi/ forum/ k9/ veterans/ pro/ updates.html about.html #compare #gear',
@@ -125,7 +126,7 @@ function boot(){
  var tgt=function(rel){ if(LNG==='en') return up+rel; var bare=rel.split('#')[0]; if(rel.charAt(0)==='#'||rel.charAt(0)==='?') bare=rel;
    return ((' '+HAS[LNG]+' ').indexOf(' '+bare+' ')>=0?ppcLangRoot+'/':'/')+rel; };
  /* XMAS-TREE-2026: remove ~6 Jan 2027 */
- var XMAS_ARIA={en:'Products — Christmas gifts for pets',fr:'Produits — Cadeaux de Noël pour animaux',es:'Productos — Regalos de Navidad para mascotas',de:'Produkte — Weihnachtsgeschenke für Haustiere',it:'Prodotti — Regali di Natale per animali',ja:'製品 — ペットへのクリスマスギフト'};
+ var XMAS_ARIA={en:'Products — Christmas gifts for pets',fr:'Produits — Cadeaux de Noël pour animaux',es:'Productos — Regalos de Navidad para mascotas',de:'Produkte — Weihnachtsgeschenke für Haustiere',it:'Prodotti — Regali di Natale per animali',ja:'製品 — ペットへのクリスマスギフト',ko:'제품 — 반려동물을 위한 크리스마스 선물'};
  var XMAS_TREE='<!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg>';
  var S=[['map',tgt('?view=map')],['law',tgt('countries/usa.html#federal')],['vet',tgt('vet-info/')],
         ['flight',tgt(LNG==='es'?'airlines/compare/':'airlines/')],['hotel',tgt('hotels/')],['grooming',tgt('grooming/')],
@@ -157,7 +158,7 @@ function boot(){
  /* Logo-only brand: ensure .lbadge, strip wordmark text from aria, hide .wm via CSS */
  var brand=document.querySelector('header.top a.brand, header.map-nav a.brand');
  if(brand){
-  brand.setAttribute('aria-label','PetPolicyCheck — Home');
+  brand.setAttribute('aria-label', LNG==='ko' ? 'PetPolicyCheck — 홈' : 'PetPolicyCheck — Home');
   if(ppcLangRoot){ try{ brand.setAttribute('href', ppcLangRoot+'/'); }catch(e){} }
   if(!brand.querySelector('.lbadge')){
    brand.insertAdjacentHTML('afterbegin','<span class="lbadge"><img src="'+up+'assets/img/logo-mark-header.png" width="62" height="48" alt="PetPolicyCheck"></span>');

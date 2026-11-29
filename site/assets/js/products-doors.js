@@ -1,4 +1,4 @@
-/* Products doors — 20261130doors2.
+/* Products doors — 20261130doors3.
    First-screen fit (6 tickets visible) + i18n from /data/products-doors.json.
    The page language follows the URL; empty translation keys fall back to English. */
 (function () {
@@ -36,9 +36,9 @@
     var c = t(data, lang, "categories." + id + ".count");
     if (b && c) {
       var s = b.replace(/\s+$/, "");
-      if (!/[.!?…]$/.test(s)) s += ".";
+      if (!/[.!?…。．！？]$/.test(s)) s += ".";
       var cnt = c.replace(/\s+$/, "");
-      if (!/[.!?…]$/.test(cnt)) cnt += ".";
+      if (!/[.!?…。．！？]$/.test(cnt)) cnt += ".";
       return s + " " + cnt;
     }
     return b || c || "";
@@ -59,8 +59,38 @@
     }
   }
 
+
+  function applyKoChrome() {
+    if (langFromURL() !== "ko") return;
+    var koNav = [
+      { sel: 'header a[href*="countries/usa.html"]', text: "규정" },
+      { sel: 'header a[href*="vet-info"]', text: "수의 정보" },
+      { sel: 'header a[href$="/airlines/"], header a[href$="/airlines"]', text: "항공사" },
+      { sel: 'header a[href$="/hotels/"], header a[href$="/hotels"]', text: "호텔" },
+      { sel: 'header a[href*="service-dog-support"]', text: "보조견" },
+      { sel: 'header a[href*="#compare"], header a[href$="/airlines/compare/"], header a.menu-only[href*="compare"]', text: "비교" },
+      { sel: 'header a[href*="#gear"]', text: "가이드" },
+      { sel: 'header a[href$="updates.html"]', text: "업데이트" },
+      { sel: 'header a[href$="about.html"]', text: "소개" }
+    ];
+    koNav.forEach(function (item) {
+      document.querySelectorAll(item.sel).forEach(function (a) {
+        if (a.querySelector("svg, img, .ppc-xmas-lbl")) return;
+        a.textContent = item.text;
+      });
+    });
+    var brand = document.querySelector("header a.brand");
+    if (brand) brand.setAttribute("aria-label", "PetPolicyCheck — 홈");
+    var prod = document.querySelector("header a[data-i18n='site.nav.products']");
+    if (prod) prod.setAttribute("aria-label", "제품 — 반려동물을 위한 크리스마스 선물");
+  }
+
   function applyI18n(data) {
     var lang = langFromURL();
+    document.documentElement.setAttribute("lang", lang === "en" ? "en-US" : lang);
+    document.documentElement.setAttribute("data-ppc-locale", lang);
+    var hub = document.querySelector(".ppc-doors-hub");
+    if (hub) hub.setAttribute("lang", lang === "en" ? "en" : lang);
     function set(sel, key, attr) {
       document.querySelectorAll(sel).forEach(function (el) {
         var k = key || el.getAttribute("data-i18n");
@@ -128,7 +158,27 @@
       }
     }
 
-    var cta = t(data, lang, "cta");
+
+    /* Shelf (and any hub) breadcrumbs: use the live home label, not "Entrance" translations. */
+    var crumbs = document.querySelector("nav.crumbs");
+    if (crumbs) {
+      var clinks = crumbs.querySelectorAll("a");
+      var home = t(data, lang, "crumb_home");
+      var prod = t(data, lang, "crumb_products");
+      if (clinks[0] && filled(home)) clinks[0].textContent = home;
+      if (clinks[1] && filled(prod)) clinks[1].textContent = prod;
+    }
+
+    if (/\/products\/?$/.test(location.pathname || "")) {
+      var mt = t(data, lang, "hub_meta_title");
+      if (filled(mt)) document.title = mt;
+    }
+
+
+    applyKoChrome();
+
+        var cta = t(data, lang, "cta");
+
     if (filled(cta)) document.querySelectorAll(".ppc-door-cta").forEach(function (el) { el.textContent = cta; });
   }
 
@@ -160,7 +210,7 @@
   function loadI18n() {
     var lang = langFromURL();
     /* English is already in the markup; still load so later edits to the JSON apply. */
-    fetch("/data/products-doors.json?v=20261130doors2")
+    fetch("/data/products-doors.json?v=20261130doors3")
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data) return;
@@ -181,6 +231,10 @@
       setTimeout(fit, 800);
     }
     loadI18n();
+    applyKoChrome();
+    setTimeout(applyKoChrome, 200);
+    setTimeout(applyKoChrome, 800);
+    window.addEventListener("ppc:lang", applyKoChrome);
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
