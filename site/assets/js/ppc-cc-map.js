@@ -31,6 +31,8 @@
       it.g=g;it.lead=lead;it.dot=dot;it.tx=tx;self.gLink.appendChild(lead);self.gLink.appendChild(dot);self.gMk.appendChild(g);self.gLb.appendChild(tx);
     });
     this.land=el("path",{"class":"ccm__shape"});this.gLand.appendChild(this.land);
+    this.locs=[];
+    if(D.loc){D.loc.forEach(function(){var p=el("path",{"class":"ccm__loc"});self.gLand.appendChild(p);self.locs.push(p)})}
     this.bindUI();
     var ro=window.ResizeObserver?new ResizeObserver(function(){self.render()}):null;if(ro)ro.observe(this.box);else window.addEventListener("resize",function(){self.render()});
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){self.measured=false;self.render()});
@@ -48,6 +50,7 @@
     var self=this,d="";
     this.D.land.forEach(function(r){r.forEach(function(p,i){d+=(i?"L":"M")+self.sx(p[0]*self.c).toFixed(1)+","+self.sy(-p[1]).toFixed(1)});d+="Z"});
     this.land.setAttribute("d",d);
+    if(this.D.loc){this.D.loc.forEach(function(r,i){var ld="";r.forEach(function(p,j){ld+=(j?"L":"M")+self.sx(p[0]*self.c).toFixed(1)+","+self.sy(-p[1]).toFixed(1)});self.locs[i].setAttribute("d",ld)})}
     this.fig.classList.toggle("is-zoomed",this.z>1.001);
     this.layout();
   };
