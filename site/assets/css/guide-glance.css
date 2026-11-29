@@ -1,4 +1,4 @@
-/* guide-glance 20261129g2 — compact first screen + click-to-open sections
+/* guide-glance 20261129g3 — compact first screen + click-to-open sections
    Tokens only from the existing theme (no new colours). */
 .guide-glance .growth-hero{padding:8px 0 4px;max-width:980px;margin:0 auto}
 .guide-glance .growth-hero h1{font-family:Marcellus,serif;font-weight:400;margin:0 0 6px;font-size:1.45rem;line-height:1.2}
@@ -6,10 +6,9 @@
   .guide-glance .growth-hero h1{font-size:1.7rem;line-height:1.2}
 }
 .guide-glance .growth-hero .sub{max-width:72ch}
-/* Verified line: keep the wording, drop the padded box margins. */
+/* Verified line: same inner padding as the At a glance card. */
 .guide-glance .growth-hero .sub.verified{
   margin:0;
-  /* Same inner padding as the At a glance card; keeps text off the left bar. */
   padding:10px 12px;
   box-sizing:border-box;
   font-size:.9rem;
@@ -29,7 +28,7 @@
   width:22px;height:22px;min-width:22px;min-height:22px;
 }
 
-/* ---- At a glance ---- */
+/* ---- At a glance (summary only; section cards sit below as details) ---- */
 .guide-glance .glance{
   margin:8px 0 10px;
   padding:10px 12px;
@@ -42,62 +41,12 @@
   color:var(--head);
   margin:0 0 8px;
 }
-.guide-glance .glance__summary{margin:0 0 10px}
+.guide-glance .glance__summary{margin:0}
 .guide-glance .glance__summary p{
   margin:0;
   font-size:.95rem;
   line-height:1.35;
   max-width:72ch;
-}
-.guide-glance .glance__grid{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:8px;
-  align-items:stretch;
-}
-@media (min-width:1100px){
-  .guide-glance .glance__grid{grid-template-columns:repeat(4,minmax(0,1fr))}
-}
-.guide-glance .glance__card{
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  box-sizing:border-box;
-  width:100%;
-  height:52px;
-  min-height:44px;
-  padding:4px 8px;
-  margin:0;
-  border:1px solid var(--pri);
-  border-radius:10px;
-  background:var(--paper);
-  color:var(--head);
-  font:600 14px/1.2 var(--text);
-  text-decoration:none;
-  overflow:hidden;
-  /* max 2 lines */
-  display:-webkit-box;
-  -webkit-box-orient:vertical;
-  -webkit-line-clamp:2;
-  line-clamp:2;
-  /* flex + line-clamp conflict; use inner span for clamp, card as flex */
-}
-/* Restore flex centering; clamp happens on the inner label if needed.
-   The card itself is a fixed 52×N box so every card is identical to 0.000px. */
-.guide-glance .glance__card{
-  display:flex;
-  -webkit-line-clamp:unset;
-  line-clamp:unset;
-}
-.guide-glance .glance__card:hover,
-.guide-glance .glance__card:focus-visible{
-  background:var(--chip);
-  color:var(--head);
-}
-.guide-glance .glance__card:focus-visible{
-  outline:2px solid var(--pri);
-  outline-offset:2px;
 }
 
 /* ---- Click-to-open section cards ---- */

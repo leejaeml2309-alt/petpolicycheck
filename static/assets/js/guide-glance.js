@@ -1,4 +1,4 @@
-/* guide-glance 20261129g1 — open the targeted section from At a glance cards or a hash. */
+/* guide-glance 20261129g3 — open a section when the URL hash points to it. */
 (function () {
   function detailsFor(id) {
     if (!id) return null;
@@ -20,18 +20,6 @@
     if (!location.hash) return;
     openId(decodeURIComponent(location.hash.slice(1)), scroll);
   }
-  document.addEventListener("click", function (e) {
-    var a = e.target.closest && e.target.closest("a.glance__card");
-    if (!a) return;
-    var href = a.getAttribute("href") || "";
-    if (href.charAt(0) !== "#") return;
-    var id = decodeURIComponent(href.slice(1));
-    if (!detailsFor(id)) return;
-    e.preventDefault();
-    if (history.replaceState) history.replaceState(null, "", "#" + id);
-    else location.hash = id;
-    openId(id, true);
-  });
   window.addEventListener("hashchange", function () { fromHash(true); });
   fromHash(false);
 })();
