@@ -622,7 +622,7 @@
      that bbox plus a margin, so the frame cannot wander into empty navy.
      Pinch zooms about the finger midpoint; +/− zoom about the visible centre.
      Labels that would be cut by the frame are hidden (fully in, or fully out). */
-  var ZMIN = 1, ZMAX = 4, ZSTEP = 1.5, TAP_SLOP = 10, DRAG_SLOP = 5, DBL_MS = 350, DBL_DIST = 28;
+  var ZSTEP = 1.5, TAP_SLOP = 10, DRAG_SLOP = 5, DBL_MS = 350, DBL_DIST = 28;
   var CONTENT_PAD = 32, FRAME_INSET = 10;
 
   function wireFullmapZoom() {
@@ -683,8 +683,8 @@
       return [parseFloat(x) || 0, parseFloat(y) || 0];
     }
     function applyLabelScales() {
-      var inv = 1 / scale, nodes = svg.querySelectorAll("text.ppc-mmap__lbl");
-      if (scale <= 1.001) {
+      var inv = 1 / (scale || 1), nodes = svg.querySelectorAll("text.ppc-mmap__lbl");
+      if (Math.abs(scale - 1) < 0.001) {
         for (var i = 0; i < nodes.length; i++) nodes[i].removeAttribute("transform");
         return;
       }
@@ -777,28 +777,85 @@
       nudgeToStations();
       clampToContentBox();
     }
+    var MAIN_PRI = {
+      "routes": 100, "country guides": 98, "airline policies": 97, "world map": 110,
+      "usa state map": 95, "military gate": 109, "health certificate": 93, "pet passport": 92,
+      "board now": 85, "hotels": 84, "service dogs": 83, "under-seat sizes": 82, "compare": 81,
+      "philippines": 78, "india": 77, "vet hall": 76, "groomers": 75, "checklist": 74,
+      "tools hall": 73, "all products": 72, "pcs moves": 71, "forum": 70, "insurance": 69,
+      "flight volunteers": 68, "airports": 67, "titer countdown": 66, "hotel pet rules": 65,
+      "laws": 64, "partner vets": 63, "us clinics": 62, "carriers & crates": 61, "soft carriers": 60
+    };
+    var LABEL_GAP = 3;
+    function labelName(el) {
+      var tspans = el.querySelectorAll("tspan"), parts = [], i;
+      if (tspans.length) {
+        for (i = 0; i < tspans.length; i++) parts.push((tspans[i].textContent || "").trim());
+        return parts.filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
+      }
+      return (el.textContent || "").replace(/\s+/g, " ").trim();
+    }
+    function labelPriority(el) {
+      var key = labelName(el).toLowerCase();
+      var p = MAIN_PRI[key] != null ? MAIN_PRI[key] : 20;
+      if (el.classList.contains("is-here")) p += 50;
+      if (el.classList.contains("is-ic")) p += 20;
+      var dp = parseFloat(el.getAttribute("data-pri"));
+      if (dp) p += dp * 2;
+      return p;
+    }
+    function rectsOverlap(a, b, gap) {
+      return a.left < b.right + gap && a.right + gap > b.left && a.top < b.bottom + gap && a.bottom + gap > b.top;
+    }
+    /* Show as many constant-size labels as fit: fully inside the frame, no
+       overlaps, hubs and named mains first. The rest appear as the user zooms. */
     function clipLabels() {
       var vis = visibleFrame();
       var L = vis.left + FRAME_INSET, T = vis.top + FRAME_INSET;
       var R = vis.right - FRAME_INSET, B = vis.bottom - FRAME_INSET;
       var nodes = svg.querySelectorAll("text.ppc-mmap__lbl");
-      for (var i = 0; i < nodes.length; i++) {
-        var tEl = nodes[i];
+      var items = [], i, tEl, r, fullyIn, fullyOut;
+      for (i = 0; i < nodes.length; i++) {
+        tEl = nodes[i];
         if (tEl.getAttribute("data-unplaced") === "1") {
           tEl.style.visibility = "hidden";
           continue;
         }
-        var r = tEl.getBoundingClientRect();
-        if (r.width < 0.5 || r.height < 0.5) continue;
-        var fullyIn = r.left >= L - 0.6 && r.right <= R + 0.6 && r.top >= T - 0.6 && r.bottom <= B + 0.6;
-        var fullyOut = r.right <= L + 0.6 || r.left >= R - 0.6 || r.bottom <= T + 0.6 || r.top >= B - 0.6;
-        if (fullyIn) {
-          tEl.style.visibility = "visible";
-          tEl.removeAttribute("data-clipped");
-        } else {
+        r = tEl.getBoundingClientRect();
+        items.push({ el: tEl, pri: labelPriority(tEl), r: r, name: labelName(tEl) });
+      }
+      items.sort(function (a, b) {
+        if (b.pri !== a.pri) return b.pri - a.pri;
+        return a.name.localeCompare(b.name);
+      });
+      var placed = [];
+      for (i = 0; i < items.length; i++) {
+        tEl = items[i].el;
+        r = items[i].r;
+        if (r.width < 0.5 || r.height < 0.5) {
+          tEl.style.visibility = "hidden";
+          tEl.setAttribute("data-clipped", "empty");
+          continue;
+        }
+        fullyIn = r.left >= L - 0.6 && r.right <= R + 0.6 && r.top >= T - 0.6 && r.bottom <= B + 0.6;
+        fullyOut = r.right <= L + 0.6 || r.left >= R - 0.6 || r.bottom <= T + 0.6 || r.top >= B - 0.6;
+        if (!fullyIn) {
           tEl.style.visibility = "hidden";
           tEl.setAttribute("data-clipped", fullyOut ? "out" : "edge");
+          continue;
         }
+        var hit = false, p;
+        for (p = 0; p < placed.length; p++) {
+          if (rectsOverlap(r, placed[p], LABEL_GAP)) { hit = true; break; }
+        }
+        if (hit) {
+          tEl.style.visibility = "hidden";
+          tEl.setAttribute("data-clipped", "overlap");
+          continue;
+        }
+        tEl.style.visibility = "visible";
+        tEl.removeAttribute("data-clipped");
+        placed.push(r);
       }
     }
     function paint() {
@@ -808,7 +865,7 @@
       clipLabels();
       updateButtons();
       syncZoomButtons();
-      var zoomed = scale > 1.001;
+      var zoomed = scale > minScale() + 0.001;
       scroller.classList.toggle("is-zoomed", zoomed);
       viewport.classList.toggle("is-zoomed", zoomed);
     }
@@ -829,71 +886,48 @@
       }
       return pts;
     }
-    /* The densest interchange (usually Routes) plus nearby stations. Used to
-       frame a narrow viewport on the useful core instead of a sparse slice. */
-    function densestFocus() {
-      var pts = stationPoints();
-      if (!pts.length) {
-        var c = contentBox();
-        return { x: c.x, y: c.y, w: c.w, h: c.h, cx: c.x + c.w / 2, cy: c.y + c.h / 2 };
+    var MAP_ASPECT = 1046 / 794;
+    /* On phones and tablets, size the viewport to the plan's aspect so a fit
+       scale can show the whole network with no tall empty band. Desktop keeps
+       the natural SVG height. */
+    function sizeViewport() {
+      if (window.innerWidth >= 1100) {
+        viewport.style.width = "";
+        viewport.style.height = "";
+        return;
       }
-      /* Local density alone can snap to a tight peripheral stack (community /
-         gear). Favour the station that is both well-connected and close to the
-         network centroid — that is the main trunk / Routes interchange. */
-      var sumX = 0, sumY = 0, i, j, k, n, dx, dy, score, bestScore = -Infinity, bestI = 0;
-      for (i = 0; i < pts.length; i++) { sumX += pts[i].x; sumY += pts[i].y; }
-      var midX = sumX / pts.length, midY = sumY / pts.length;
-      var R2 = 200 * 200;
-      for (i = 0; i < pts.length; i++) {
-        n = 0;
-        for (j = 0; j < pts.length; j++) {
-          dx = pts[j].x - pts[i].x;
-          dy = pts[j].y - pts[i].y;
-          if (dx * dx + dy * dy <= R2) n++;
-        }
-        dx = pts[i].x - midX;
-        dy = pts[i].y - midY;
-        score = n - Math.sqrt(dx * dx + dy * dy) / 70;
-        if (pts[i].ring) score += 4;
-        if (score > bestScore) { bestScore = score; bestI = i; }
-      }
-      var cx = pts[bestI].x, cy = pts[bestI].y;
-      var minX = cx, minY = cy, maxX = cx, maxY = cy, R2b = 160 * 160;
-      for (k = 0; k < pts.length; k++) {
-        dx = pts[k].x - cx;
-        dy = pts[k].y - cy;
-        if (dx * dx + dy * dy <= R2b) {
-          if (pts[k].x < minX) minX = pts[k].x;
-          if (pts[k].y < minY) minY = pts[k].y;
-          if (pts[k].x > maxX) maxX = pts[k].x;
-          if (pts[k].y > maxY) maxY = pts[k].y;
-        }
-      }
-      var pad = 56;
-      return { x: minX - pad, y: minY - pad, w: (maxX - minX) + pad * 2, h: (maxY - minY) + pad * 2, cx: cx, cy: cy };
+      viewport.style.width = "100%";
+      viewport.style.height = "";
+      var availW = viewport.clientWidth || scroller.clientWidth;
+      var maxH = Math.min(window.innerHeight * 0.7, 720);
+      var w = availW, h = w / MAP_ASPECT;
+      if (h > maxH) { h = maxH; w = h * MAP_ASPECT; }
+      if (w > availW) { w = availW; h = w / MAP_ASPECT; }
+      viewport.style.width = Math.max(120, Math.round(w)) + "px";
+      viewport.style.height = Math.max(90, Math.round(h)) + "px";
     }
+    function computeFitScale() {
+      var c = contentBox(), v = viewSize();
+      if (!c.w || !c.h || !v.w || !v.h) return 1;
+      /* Reserve room for constant-size (13px) labels around the network so
+         edge names like World map and Military gate can sit fully inside. */
+      var pad = 20;
+      var vw = Math.max(48, v.w - pad * 2), vh = Math.max(48, v.h - pad * 2);
+      return Math.min(vw / c.w, vh / c.h);
+    }
+    function minScale() { return computeFitScale(); }
+    function maxScale() { return computeFitScale() * 4; }
     function frameInitial() {
       cachedBox = null;
+      sizeViewport();
       var c = contentBox(), v = viewSize();
-      var narrow = v.w < 520;
-      if (narrow) {
-        var f = densestFocus();
-        var sFit = Math.min(v.w / Math.max(f.w, 1), v.h / Math.max(f.h, 1));
-        scale = Math.max(ZMIN, Math.min(2.15, sFit));
-        /* On a tall, narrow window, a scale-1 slice of the mid-column leaves a
-           large empty band above the trunk. Nudge in around the hub. */
-        scale = Math.max(scale, Math.min(1.35, Math.min(v.w, v.h) / 280));
-        tx = v.w / 2 - f.cx * scale;
-        ty = v.h / 2 - f.cy * scale;
-      } else {
-        scale = 1;
-        tx = v.w / 2 - (c.x + c.w / 2) * scale;
-        ty = v.h / 2 - (c.y + c.h / 2) * scale;
-      }
+      scale = computeFitScale();
+      tx = v.w / 2 - (c.x + c.w / 2) * scale;
+      ty = v.h / 2 - (c.y + c.h / 2) * scale;
       paint();
     }
     function zoomAt(cx, cy, newScale) {
-      newScale = Math.max(ZMIN, Math.min(ZMAX, newScale));
+      newScale = Math.max(minScale(), Math.min(maxScale(), newScale));
       if (Math.abs(newScale - scale) < 0.0001) { paint(); return; }
       userMoved = true;
       var r = viewport.getBoundingClientRect();
@@ -920,8 +954,8 @@
     function updateButtons() {
       var out = controls.querySelector('[data-z="out"]');
       var inn = controls.querySelector('[data-z="in"]');
-      if (out) out.disabled = scale <= ZMIN + 0.001;
-      if (inn) inn.disabled = scale >= ZMAX - 0.001;
+      if (out) out.disabled = scale <= minScale() + 0.001;
+      if (inn) inn.disabled = scale >= maxScale() - 0.001;
     }
     function syncZoomButtons() {
       var sr = scroller.getBoundingClientRect();
@@ -978,7 +1012,7 @@
         return;
       }
       var goingIn = e.deltaY < 0;
-      if (scale <= 1.001 && !goingIn) return;
+      if (scale <= minScale() + 0.001 && !goingIn) return;
       e.preventDefault();
       var dy = e.deltaY;
       if (e.deltaMode === 1) dy *= 16;
@@ -1060,7 +1094,7 @@
           pinch0 = { dist: p0.dist, midX: p0.midX, midY: p0.midY, scale: scale, tx: tx, ty: ty };
         }
         var p = touchPair(e.touches);
-        var newScale = Math.max(ZMIN, Math.min(ZMAX, pinch0.scale * (p.dist / pinch0.dist)));
+        var newScale = Math.max(minScale(), Math.min(maxScale(), pinch0.scale * (p.dist / pinch0.dist)));
         userMoved = true;
         var r = viewport.getBoundingClientRect();
         var sx = pinch0.midX - r.left, sy = pinch0.midY - r.top;
@@ -1079,10 +1113,10 @@
       if (moved <= TAP_SLOP) return;
       /* At zoom 1, only steal a clearly horizontal drag; a vertical swipe must
          still scroll the page. Once zoomed, the map takes the gesture. */
-      if (scale <= 1.001 && drag0.axis == null) {
+      if (scale <= minScale() + 0.001 && drag0.axis == null) {
         drag0.axis = Math.abs(dx) > Math.abs(dy) * 1.15 ? "map" : "page";
       }
-      if (scale <= 1.001 && drag0.axis === "page") return;
+      if (scale <= minScale() + 0.001 && drag0.axis === "page") return;
       e.preventDefault();
       drag0.moved = moved;
       ignoreClick = true;
@@ -1146,7 +1180,7 @@
     window.addEventListener("resize", function () {
       cachedBox = null;
       if (!userMoved) frameInitial();
-      else paint();
+      else { sizeViewport(); paint(); }
     });
     window.addEventListener("scroll", function () {
       clipLabels();
@@ -1171,7 +1205,10 @@
 
     if (!window.PPCMetro) window.PPCMetro = {};
     window.PPCMetro.mapZoom = {
-      get: function () { return { scale: scale, tx: tx, ty: ty }; },
+      get: function () {
+        var fit = computeFitScale();
+        return { scale: scale, tx: tx, ty: ty, fit: fit, min: fit, max: fit * 4 };
+      },
       set: function (s, cx, cy) {
         var c = visibleCenter();
         zoomAt(cx != null ? cx : c.x, cy != null ? cy : c.y, s);
