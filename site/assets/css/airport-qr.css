@@ -75,3 +75,8 @@
 /* Pet mover partner logo (Transcontinental Pet Movers) */
 .partner-logo-link{display:inline-block;margin:0 0 12px}
 .partner-logo-link img{width:160px;height:auto;display:block;max-width:100%}
+
+/* 20261129b2: airline-hub (and airport-hero) action buttons sit side by side, equal width; stack full-width at 390 like EN */
+.airport-hero p:has(> a.btn){display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;max-width:none}
+.airport-hero p:has(> a.btn) > a.btn{flex:1 1 calc(50% - 5px);box-sizing:border-box;justify-content:center;text-align:center;max-width:none;min-width:0;white-space:normal}
+@media (max-width:720px){.airport-hero p:has(> a.btn){flex-direction:column;align-items:stretch}.airport-hero p:has(> a.btn) > a.btn{flex:1 1 auto;width:100%}}
