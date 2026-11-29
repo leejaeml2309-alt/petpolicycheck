@@ -1,8 +1,9 @@
-/* Paw Passport intro. Load after theme.css, home-c.css, story.css.
+/* Paw Passport intro. Load after theme.css, home-c.css.
    Design C: #0b1719 / #d9b765. No ad slots in .intro.
    ≤980px: logo → image → Begin your trip → story.
    ≥1100px: logo on top, image left, story right, Begin centered under both columns.
    #map stays after .intro. */
+@font-face{font-family:"Caveat";src:url(../fonts/caveat-500-latin.woff2) format("woff2");font-weight:500;font-display:swap}
 
 html{scroll-padding-top:0}
 #map,#trip-map{scroll-margin-top:0}
