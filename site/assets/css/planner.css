@@ -282,3 +282,7 @@
   .pl-fee-amt{font-size:8.4pt;color:#001f3f;margin:0 0 1pt}
   .pl-fee-row+.pl-fee-row{margin-top:2pt;padding-top:2pt}.pl-fee-sep{color:#7a5c12}
 }
+
+/* 20261129b1: no layout jump while the planner data loads (class set by planner.js) */
+html.pl-wait main,html.pl-wait footer{visibility:hidden;animation:plWaitReveal 0s linear 2.5s forwards}
+@keyframes plWaitReveal{to{visibility:visible}}

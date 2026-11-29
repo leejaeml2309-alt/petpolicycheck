@@ -5,6 +5,9 @@
   'use strict';
   var root = document.getElementById('planner-app');
   if (!root) return;
+  /* 20261129b1: keep main+footer hidden until the async app has rendered (no layout jump); CSS fallback reveals after 2.5s */
+  var docEl = document.documentElement; docEl.classList.add('pl-wait');
+  var unwait = function () { docEl.classList.remove('pl-wait'); };
   var htmlLang = document.documentElement.getAttribute('data-ppc-locale');
   var LANG = htmlLang || ((location.pathname.match(/^\/(it|es|fr|de|ja)\//) || [])[1]) || 'en';
   var I = window.PPC_PLANNER_I18N || {};
@@ -514,6 +517,7 @@
       st = decode(hash || saved || '');
       if (st.step === 3 && !(byA[st.a] && byK[st.d] && parseDate(st.dt))) st.step = byK[st.d] ? 2 : 1;
       render(false);
+      unwait();
     })
-    .catch(function () { root.innerHTML = '<p class="pl-err" role="alert">' + esc(S.loadErr) + '</p>'; });
+    .catch(function () { root.innerHTML = '<p class="pl-err" role="alert">' + esc(S.loadErr) + '</p>'; unwait(); });
 })();
