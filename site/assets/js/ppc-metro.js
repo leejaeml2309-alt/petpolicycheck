@@ -682,16 +682,22 @@
       if ((y == null || y === "") && ts) y = ts.getAttribute("y");
       return [parseFloat(x) || 0, parseFloat(y) || 0];
     }
-    function applyLabelScales() {
-      var inv = 1 / (scale || 1), nodes = svg.querySelectorAll("text.ppc-mmap__lbl");
-      if (Math.abs(scale - 1) < 0.001) {
-        for (var i = 0; i < nodes.length; i++) nodes[i].removeAttribute("transform");
+    function setLabelTransform(el, dx, dy) {
+      var inv = 1 / (scale || 1);
+      var a = labelAnchor(el);
+      dx = dx || 0;
+      dy = dy || 0;
+      if (Math.abs(scale - 1) < 0.001 && !dx && !dy) {
+        el.removeAttribute("transform");
         return;
       }
-      for (var j = 0; j < nodes.length; j++) {
-        var a = labelAnchor(nodes[j]);
-        nodes[j].setAttribute("transform", "translate(" + a[0] + " " + a[1] + ") scale(" + inv + ") translate(" + (-a[0]) + " " + (-a[1]) + ")");
-      }
+      /* dx, dy are screen pixels: scale(inv) then stage scale cancel out. */
+      el.setAttribute("transform",
+        "translate(" + a[0] + " " + a[1] + ") scale(" + inv + ") translate(" + (-a[0] + dx) + " " + (-a[1] + dy) + ")");
+    }
+    function applyLabelScales() {
+      var nodes = svg.querySelectorAll("text.ppc-mmap__lbl"), i;
+      for (i = 0; i < nodes.length; i++) setLabelTransform(nodes[i], 0, 0);
     }
     function contentBox() {
       if (cachedBox) return cachedBox;
@@ -786,7 +792,8 @@
       "flight volunteers": 68, "airports": 67, "titer countdown": 66, "hotel pet rules": 65,
       "laws": 64, "partner vets": 63, "us clinics": 62, "carriers & crates": 61, "soft carriers": 60
     };
-    var LABEL_GAP = 3;
+    var LABEL_GAP = 6;
+    var LINE_GAP = 4;
     function labelName(el) {
       var tspans = el.querySelectorAll("tspan"), parts = [], i;
       if (tspans.length) {
@@ -807,55 +814,142 @@
     function rectsOverlap(a, b, gap) {
       return a.left < b.right + gap && a.right + gap > b.left && a.top < b.bottom + gap && a.bottom + gap > b.top;
     }
+    function segHitsRect(x1, y1, x2, y2, L, T, R, B) {
+      function outcode(x, y) {
+        var c = 0;
+        if (x < L) c |= 1;
+        if (x > R) c |= 2;
+        if (y < T) c |= 4;
+        if (y > B) c |= 8;
+        return c;
+      }
+      var c1 = outcode(x1, y1), c2 = outcode(x2, y2), dx, dy, c, x, y;
+      while (true) {
+        if (!(c1 | c2)) return true;
+        if (c1 & c2) return false;
+        c = c1 || c2;
+        dx = x2 - x1;
+        dy = y2 - y1;
+        if (c & 1) { y = y1 + dy * (L - x1) / (dx || 1e-9); x = L; }
+        else if (c & 2) { y = y1 + dy * (R - x1) / (dx || 1e-9); x = R; }
+        else if (c & 4) { x = x1 + dx * (T - y1) / (dy || 1e-9); y = T; }
+        else { x = x1 + dx * (B - y1) / (dy || 1e-9); y = B; }
+        if (c === c1) { x1 = x; y1 = y; c1 = outcode(x1, y1); }
+        else { x2 = x; y2 = y; c2 = outcode(x2, y2); }
+      }
+    }
+    var lineCache = null;
+    function buildLineCache() {
+      var paths = svg.querySelectorAll("path.ppc-mmap__ln, path.ppc-mmap__case");
+      var out = [], i, p, len, sw, pts, step, d, pt, last, lp;
+      for (i = 0; i < paths.length; i++) {
+        p = paths[i];
+        if (!p.getTotalLength) continue;
+        try { len = p.getTotalLength(); } catch (err) { continue; }
+        if (!len || len < 1) continue;
+        sw = parseFloat(getComputedStyle(p).strokeWidth);
+        if (!isFinite(sw) || sw <= 0) sw = 5;
+        pts = [];
+        step = Math.min(8, Math.max(4, len / 48));
+        for (d = 0; d <= len; d += step) {
+          pt = p.getPointAtLength(Math.min(d, len));
+          pts.push([pt.x, pt.y]);
+        }
+        last = p.getPointAtLength(len);
+        lp = pts[pts.length - 1];
+        if (!lp || lp[0] !== last.x || lp[1] !== last.y) pts.push([last.x, last.y]);
+        out.push({ pts: pts, sw: sw });
+      }
+      lineCache = out;
+    }
+    function mapUserToScreen(x, y, ctm) {
+      return { x: ctm.a * x + ctm.c * y + ctm.e, y: ctm.b * x + ctm.d * y + ctm.f };
+    }
+    function labelHitsLine(r) {
+      if (!lineCache) buildLineCache();
+      var ctm = svg.getScreenCTM();
+      if (!ctm || !lineCache.length) return false;
+      var unit = Math.sqrt(ctm.a * ctm.a + ctm.b * ctm.b) || scale || 1;
+      var i, j, lin, pad, s1, s2, L, T, R, B, pts;
+      for (i = 0; i < lineCache.length; i++) {
+        lin = lineCache[i];
+        pad = lin.sw * unit / 2 + LINE_GAP;
+        L = r.left - pad;
+        T = r.top - pad;
+        R = r.right + pad;
+        B = r.bottom + pad;
+        pts = lin.pts;
+        for (j = 1; j < pts.length; j++) {
+          s1 = mapUserToScreen(pts[j - 1][0], pts[j - 1][1], ctm);
+          s2 = mapUserToScreen(pts[j][0], pts[j][1], ctm);
+          if (segHitsRect(s1.x, s1.y, s2.x, s2.y, L, T, R, B)) return true;
+        }
+      }
+      return false;
+    }
+    var SHIFT_DIRS = [[0, 0], [0, -1], [0, 1], [-1, 0], [1, 0], [-1, -1], [1, -1], [-1, 1], [1, 1]];
+    var SHIFT_DIST = [0, 14, 22, 32];
     /* Show as many constant-size labels as fit: fully inside the frame, no
-       overlaps, hubs and named mains first. The rest appear as the user zooms. */
+       label-label or label-line overlap, hubs first. Try above/below/left/right
+       before hiding. */
     function clipLabels() {
+      if (!lineCache) buildLineCache();
       var vis = visibleFrame();
       var L = vis.left + FRAME_INSET, T = vis.top + FRAME_INSET;
       var R = vis.right - FRAME_INSET, B = vis.bottom - FRAME_INSET;
       var nodes = svg.querySelectorAll("text.ppc-mmap__lbl");
-      var items = [], i, tEl, r, fullyIn, fullyOut;
+      var items = [], i, tEl;
       for (i = 0; i < nodes.length; i++) {
         tEl = nodes[i];
         if (tEl.getAttribute("data-unplaced") === "1") {
           tEl.style.visibility = "hidden";
           continue;
         }
-        r = tEl.getBoundingClientRect();
-        items.push({ el: tEl, pri: labelPriority(tEl), r: r, name: labelName(tEl) });
+        items.push({ el: tEl, pri: labelPriority(tEl), name: labelName(tEl) });
       }
       items.sort(function (a, b) {
         if (b.pri !== a.pri) return b.pri - a.pri;
         return a.name.localeCompare(b.name);
       });
       var placed = [];
+      function candidateOk(r) {
+        if (r.width < 0.5 || r.height < 0.5) return false;
+        if (!(r.left >= L - 0.6 && r.right <= R + 0.6 && r.top >= T - 0.6 && r.bottom <= B + 0.6)) return false;
+        var p;
+        for (p = 0; p < placed.length; p++) {
+          if (rectsOverlap(r, placed[p], LABEL_GAP)) return false;
+        }
+        if (labelHitsLine(r)) return false;
+        return true;
+      }
       for (i = 0; i < items.length; i++) {
         tEl = items[i].el;
-        r = items[i].r;
-        if (r.width < 0.5 || r.height < 0.5) {
+        var found = false, r = null, di, dd, dist, dx, dy, dir;
+        for (dd = 0; dd < SHIFT_DIST.length && !found; dd++) {
+          dist = SHIFT_DIST[dd];
+          for (di = 0; di < SHIFT_DIRS.length && !found; di++) {
+            dir = SHIFT_DIRS[di];
+            if (dist === 0 && (dir[0] || dir[1])) continue;
+            if (dist !== 0 && !dir[0] && !dir[1]) continue;
+            dx = dir[0] * dist;
+            dy = dir[1] * dist;
+            setLabelTransform(tEl, dx, dy);
+            r = tEl.getBoundingClientRect();
+            if (candidateOk(r)) {
+              found = true;
+              tEl.style.visibility = "visible";
+              tEl.removeAttribute("data-clipped");
+              tEl.setAttribute("data-shift", dx + "," + dy);
+              placed.push(r);
+            }
+          }
+        }
+        if (!found) {
+          setLabelTransform(tEl, 0, 0);
           tEl.style.visibility = "hidden";
-          tEl.setAttribute("data-clipped", "empty");
-          continue;
+          tEl.setAttribute("data-clipped", "blocked");
+          tEl.removeAttribute("data-shift");
         }
-        fullyIn = r.left >= L - 0.6 && r.right <= R + 0.6 && r.top >= T - 0.6 && r.bottom <= B + 0.6;
-        fullyOut = r.right <= L + 0.6 || r.left >= R - 0.6 || r.bottom <= T + 0.6 || r.top >= B - 0.6;
-        if (!fullyIn) {
-          tEl.style.visibility = "hidden";
-          tEl.setAttribute("data-clipped", fullyOut ? "out" : "edge");
-          continue;
-        }
-        var hit = false, p;
-        for (p = 0; p < placed.length; p++) {
-          if (rectsOverlap(r, placed[p], LABEL_GAP)) { hit = true; break; }
-        }
-        if (hit) {
-          tEl.style.visibility = "hidden";
-          tEl.setAttribute("data-clipped", "overlap");
-          continue;
-        }
-        tEl.style.visibility = "visible";
-        tEl.removeAttribute("data-clipped");
-        placed.push(r);
       }
     }
     function paint() {
@@ -930,6 +1024,7 @@
       newScale = Math.max(minScale(), Math.min(maxScale(), newScale));
       if (Math.abs(newScale - scale) < 0.0001) { paint(); return; }
       userMoved = true;
+      dismissCue();
       var r = viewport.getBoundingClientRect();
       var mx = cx - r.left, my = cy - r.top;
       var k = newScale / (scale || 1);
@@ -998,6 +1093,7 @@
       e.preventDefault();
       e.stopPropagation();
       cancelPendingTap();
+      dismissCue();
       if (b.getAttribute("data-z") === "in") zoomBy(ZSTEP);
       else if (b.getAttribute("data-z") === "out") zoomBy(1 / ZSTEP);
       else resetView();
@@ -1040,6 +1136,7 @@
       }
       viewport.classList.add("is-grabbing");
       userMoved = true;
+      dismissCue();
       tx = drag0.tx + (e.clientX - drag0.x);
       ty = drag0.ty + (e.clientY - drag0.y);
       paint();
@@ -1096,6 +1193,7 @@
         var p = touchPair(e.touches);
         var newScale = Math.max(minScale(), Math.min(maxScale(), pinch0.scale * (p.dist / pinch0.dist)));
         userMoved = true;
+        dismissCue();
         var r = viewport.getBoundingClientRect();
         var sx = pinch0.midX - r.left, sy = pinch0.midY - r.top;
         var wx = (sx - pinch0.tx) / (pinch0.scale || 1);
@@ -1121,6 +1219,7 @@
       drag0.moved = moved;
       ignoreClick = true;
       userMoved = true;
+      dismissCue();
       cancelPendingTap();
       tx = drag0.tx + dx;
       ty = drag0.ty + dy;
@@ -1179,6 +1278,7 @@
 
     window.addEventListener("resize", function () {
       cachedBox = null;
+      syncCue();
       if (!userMoved) frameInitial();
       else { sizeViewport(); paint(); }
     });
@@ -1187,8 +1287,33 @@
       syncZoomButtons();
     }, { passive: true });
 
+    var cueDismissed = false;
+    function mapCue() {
+      return root.querySelector(".tp-fullmap__cue");
+    }
+    function syncCue() {
+      var cue = mapCue();
+      if (!cue) return;
+      if (cueDismissed) {
+        cue.classList.add("is-dismissed");
+        return;
+      }
+      cue.classList.remove("is-dismissed");
+      if (window.innerWidth >= 1100) {
+        cue.innerHTML = "<span>Drag to explore, scroll to zoom</span>";
+      } else {
+        cue.innerHTML = "<span>Pinch or drag to explore</span>";
+      }
+    }
+    function dismissCue() {
+      if (cueDismissed) return;
+      cueDismissed = true;
+      var cue = mapCue();
+      if (cue) cue.classList.add("is-dismissed");
+    }
     function start() {
       cachedBox = null;
+      syncCue();
       frameInitial();
     }
     start();
