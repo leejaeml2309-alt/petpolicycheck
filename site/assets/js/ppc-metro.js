@@ -617,13 +617,13 @@
     go();
   }
 
-  /* v5: pinch / wheel / button zoom + bounded pan on the terminal full map.
-     At zoom 1, one-finger and wheel-down leave the page free to scroll.
-     Labels keep a constant screen size (counter-scaled) so they stay readable
-     and do not start overlapping when the map is magnified.
-     Touch events drive pinch / double-tap / delayed station taps; mouse uses
-     pointer events, grab-drag and the wheel. */
+  /* v6: managed pan/zoom on the terminal full map (no native overflow scroll).
+     Initial view is framed on the useful station/label bbox. Pan is clamped to
+     that bbox plus a margin, so the frame cannot wander into empty navy.
+     Pinch zooms about the finger midpoint; +/− zoom about the visible centre.
+     Labels that would be cut by the frame are hidden (fully in, or fully out). */
   var ZMIN = 1, ZMAX = 4, ZSTEP = 1.5, TAP_SLOP = 10, DRAG_SLOP = 5, DBL_MS = 350, DBL_DIST = 28;
+  var CONTENT_PAD = 32, FRAME_INSET = 10;
 
   function wireFullmapZoom() {
     var root = document.querySelector(".tp-fullmap");
@@ -653,16 +653,27 @@
       "</button>";
     scroller.appendChild(controls);
 
-    var scale = 1, tx = 0, ty = 0, usingTf = false;
+    var scale = 1, tx = 0, ty = 0, userMoved = false;
     var ignoreClick = false, didPinch = false;
     var lastTapAt = 0, lastTapX = 0, lastTapY = 0, pendingTap = null;
-    var pinch0 = null, drag0 = null, mouseId = null;
+    var pinch0 = null, drag0 = null, mouseId = null, cachedBox = null;
 
     function svgSize() {
       return { w: stage.offsetWidth || 1046, h: stage.offsetHeight || 794 };
     }
     function viewSize() {
       return { w: viewport.clientWidth, h: viewport.clientHeight };
+    }
+    function visibleFrame() {
+      var r = viewport.getBoundingClientRect();
+      var left = Math.max(r.left, 0), top = Math.max(r.top, 0);
+      var right = Math.min(r.right, window.innerWidth);
+      var bottom = Math.min(r.bottom, window.innerHeight);
+      var br = controls.getBoundingClientRect();
+      if (br && br.width && br.left < right && br.right > left && br.top < bottom && br.bottom > top) {
+        right = Math.min(right, br.left - 4);
+      }
+      return { left: left, top: top, right: right, bottom: bottom, w: Math.max(0, right - left), h: Math.max(0, bottom - top) };
     }
     function labelAnchor(tEl) {
       var x = tEl.getAttribute("x"), y = tEl.getAttribute("y");
@@ -682,62 +693,229 @@
         nodes[j].setAttribute("transform", "translate(" + a[0] + " " + a[1] + ") scale(" + inv + ") translate(" + (-a[0]) + " " + (-a[1]) + ")");
       }
     }
+    function contentBox() {
+      if (cachedBox) return cachedBox;
+      var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      function add(x, y, w, h) {
+        if (x < minX) minX = x;
+        if (y < minY) minY = y;
+        if (x + w > maxX) maxX = x + w;
+        if (y + h > maxY) maxY = y + h;
+      }
+      var circles = svg.querySelectorAll("circle.ppc-mmap__dot, circle.ppc-mmap__ring");
+      for (var i = 0; i < circles.length; i++) {
+        var c = circles[i], cx = parseFloat(c.getAttribute("cx")) || 0, cy = parseFloat(c.getAttribute("cy")) || 0, cr = parseFloat(c.getAttribute("r")) || 6;
+        add(cx - cr, cy - cr, cr * 2, cr * 2);
+      }
+      /* Measure labels in SVG user space. Temporarily drop our zoom transform so
+         getBBox matches the zoom-1 (constant screen) size used for clamping. */
+      var labels = svg.querySelectorAll("text.ppc-mmap__lbl"), saved = [];
+      for (var j = 0; j < labels.length; j++) {
+        saved[j] = labels[j].getAttribute("transform");
+        labels[j].removeAttribute("transform");
+      }
+      for (var k = 0; k < labels.length; k++) {
+        try {
+          var b = labels[k].getBBox();
+          if (b && b.width > 0 && b.height > 0) add(b.x, b.y, b.width, b.height);
+        } catch (err) {}
+      }
+      for (var n = 0; n < labels.length; n++) {
+        if (saved[n]) labels[n].setAttribute("transform", saved[n]);
+        else labels[n].removeAttribute("transform");
+      }
+      var s = svgSize();
+      if (!isFinite(minX)) { minX = 0; minY = 0; maxX = s.w; maxY = s.h; }
+      /* Map SVG units (viewBox 1046×794) onto the laid-out stage size. */
+      var vb = svg.viewBox && svg.viewBox.baseVal;
+      var vw = (vb && vb.width) || 1046, vh = (vb && vb.height) || 794;
+      var sx = s.w / vw, sy = s.h / vh;
+      cachedBox = {
+        x: minX * sx - CONTENT_PAD,
+        y: minY * sy - CONTENT_PAD,
+        w: (maxX - minX) * sx + CONTENT_PAD * 2,
+        h: (maxY - minY) * sy + CONTENT_PAD * 2
+      };
+      return cachedBox;
+    }
+    function clampToContentBox() {
+      var c = contentBox(), v = viewSize();
+      var cL = c.x * scale, cT = c.y * scale, cR = (c.x + c.w) * scale, cB = (c.y + c.h) * scale;
+      var cW = cR - cL, cH = cB - cT;
+      if (cW <= v.w) tx = (v.w - cW) / 2 - cL;
+      else tx = Math.min(-cL, Math.max(v.w - cR, tx));
+      if (cH <= v.h) ty = (v.h - cH) / 2 - cT;
+      else ty = Math.min(-cT, Math.max(v.h - cB, ty));
+    }
+    /* The content bbox is a rectangle over a plus-shaped network, so a pan that
+       stays inside the bbox can still show only navy. If no station falls in
+       the visible window, pull the nearest one to the centre. */
+    function nudgeToStations() {
+      var pts = stationPoints();
+      if (!pts.length) return;
+      var v = viewSize();
+      var pad = 20 / scale;
+      var L = -tx / scale + pad, T = -ty / scale + pad;
+      var R = (v.w - tx) / scale - pad, B = (v.h - ty) / scale - pad;
+      if (R <= L || B <= T) return;
+      var nearest = null, bestD = Infinity, i, p, dx, dy, qx, qy, d;
+      for (i = 0; i < pts.length; i++) {
+        p = pts[i];
+        if (p.x >= L && p.x <= R && p.y >= T && p.y <= B) return;
+        qx = Math.min(R, Math.max(L, p.x));
+        qy = Math.min(B, Math.max(T, p.y));
+        dx = p.x - qx; dy = p.y - qy;
+        d = dx * dx + dy * dy;
+        if (d < bestD) { bestD = d; nearest = p; }
+      }
+      if (!nearest) return;
+      tx = v.w / 2 - nearest.x * scale;
+      ty = v.h / 2 - nearest.y * scale;
+    }
     function clampPan() {
-      var s = svgSize(), v = viewSize();
-      var sw = s.w * scale, sh = s.h * scale;
-      if (sw <= v.w) tx = (v.w - sw) / 2;
-      else tx = Math.min(0, Math.max(v.w - sw, tx));
-      if (sh <= v.h) ty = 0;
-      else ty = Math.min(0, Math.max(v.h - sh, ty));
+      clampToContentBox();
+      nudgeToStations();
+      clampToContentBox();
     }
-    function enterTransform() {
-      if (usingTf) return;
-      viewport.scrollLeft = 0;
-      scroller.scrollLeft = 0;
-      usingTf = true;
-      scroller.classList.add("is-zoomed");
-      viewport.classList.add("is-zoomed");
-    }
-    function leaveTransform() {
-      var sl = usingTf ? Math.max(0, -Math.round(tx)) : (viewport.scrollLeft || 0);
-      scale = 1; tx = 0; ty = 0; usingTf = false;
-      stage.style.transform = "";
-      applyLabelScales();
-      scroller.classList.remove("is-zoomed");
-      viewport.classList.remove("is-zoomed");
-      viewport.scrollLeft = sl;
-      updateButtons();
+    function clipLabels() {
+      var vis = visibleFrame();
+      var L = vis.left + FRAME_INSET, T = vis.top + FRAME_INSET;
+      var R = vis.right - FRAME_INSET, B = vis.bottom - FRAME_INSET;
+      var nodes = svg.querySelectorAll("text.ppc-mmap__lbl");
+      for (var i = 0; i < nodes.length; i++) {
+        var tEl = nodes[i];
+        if (tEl.getAttribute("data-unplaced") === "1") {
+          tEl.style.visibility = "hidden";
+          continue;
+        }
+        var r = tEl.getBoundingClientRect();
+        if (r.width < 0.5 || r.height < 0.5) continue;
+        var fullyIn = r.left >= L - 0.6 && r.right <= R + 0.6 && r.top >= T - 0.6 && r.bottom <= B + 0.6;
+        var fullyOut = r.right <= L + 0.6 || r.left >= R - 0.6 || r.bottom <= T + 0.6 || r.top >= B - 0.6;
+        if (fullyIn) {
+          tEl.style.visibility = "visible";
+          tEl.removeAttribute("data-clipped");
+        } else {
+          tEl.style.visibility = "hidden";
+          tEl.setAttribute("data-clipped", fullyOut ? "out" : "edge");
+        }
+      }
     }
     function paint() {
-      if (scale <= 1.001) { leaveTransform(); return; }
-      if (!usingTf) enterTransform();
       clampPan();
       stage.style.transform = "translate(" + tx + "px, " + ty + "px) scale(" + scale + ")";
       applyLabelScales();
+      clipLabels();
       updateButtons();
       syncZoomButtons();
+      var zoomed = scale > 1.001;
+      scroller.classList.toggle("is-zoomed", zoomed);
+      viewport.classList.toggle("is-zoomed", zoomed);
+    }
+    function stationPoints() {
+      var s = svgSize();
+      var vb = svg.viewBox && svg.viewBox.baseVal;
+      var vw = (vb && vb.width) || 1046, vh = (vb && vb.height) || 794;
+      var sx = s.w / vw, sy = s.h / vh;
+      var pts = [], seen = {};
+      var nodes = svg.querySelectorAll("circle.ppc-mmap__dot, circle.ppc-mmap__ring");
+      for (var i = 0; i < nodes.length; i++) {
+        var x = (parseFloat(nodes[i].getAttribute("cx")) || 0) * sx;
+        var y = (parseFloat(nodes[i].getAttribute("cy")) || 0) * sy;
+        var key = Math.round(x) + "," + Math.round(y);
+        if (seen[key]) continue;
+        seen[key] = 1;
+        pts.push({ x: x, y: y, ring: nodes[i].classList.contains("ppc-mmap__ring") });
+      }
+      return pts;
+    }
+    /* The densest interchange (usually Routes) plus nearby stations. Used to
+       frame a narrow viewport on the useful core instead of a sparse slice. */
+    function densestFocus() {
+      var pts = stationPoints();
+      if (!pts.length) {
+        var c = contentBox();
+        return { x: c.x, y: c.y, w: c.w, h: c.h, cx: c.x + c.w / 2, cy: c.y + c.h / 2 };
+      }
+      /* Local density alone can snap to a tight peripheral stack (community /
+         gear). Favour the station that is both well-connected and close to the
+         network centroid — that is the main trunk / Routes interchange. */
+      var sumX = 0, sumY = 0, i, j, k, n, dx, dy, score, bestScore = -Infinity, bestI = 0;
+      for (i = 0; i < pts.length; i++) { sumX += pts[i].x; sumY += pts[i].y; }
+      var midX = sumX / pts.length, midY = sumY / pts.length;
+      var R2 = 200 * 200;
+      for (i = 0; i < pts.length; i++) {
+        n = 0;
+        for (j = 0; j < pts.length; j++) {
+          dx = pts[j].x - pts[i].x;
+          dy = pts[j].y - pts[i].y;
+          if (dx * dx + dy * dy <= R2) n++;
+        }
+        dx = pts[i].x - midX;
+        dy = pts[i].y - midY;
+        score = n - Math.sqrt(dx * dx + dy * dy) / 70;
+        if (pts[i].ring) score += 4;
+        if (score > bestScore) { bestScore = score; bestI = i; }
+      }
+      var cx = pts[bestI].x, cy = pts[bestI].y;
+      var minX = cx, minY = cy, maxX = cx, maxY = cy, R2b = 160 * 160;
+      for (k = 0; k < pts.length; k++) {
+        dx = pts[k].x - cx;
+        dy = pts[k].y - cy;
+        if (dx * dx + dy * dy <= R2b) {
+          if (pts[k].x < minX) minX = pts[k].x;
+          if (pts[k].y < minY) minY = pts[k].y;
+          if (pts[k].x > maxX) maxX = pts[k].x;
+          if (pts[k].y > maxY) maxY = pts[k].y;
+        }
+      }
+      var pad = 56;
+      return { x: minX - pad, y: minY - pad, w: (maxX - minX) + pad * 2, h: (maxY - minY) + pad * 2, cx: cx, cy: cy };
+    }
+    function frameInitial() {
+      cachedBox = null;
+      var c = contentBox(), v = viewSize();
+      var narrow = v.w < 520;
+      if (narrow) {
+        var f = densestFocus();
+        var sFit = Math.min(v.w / Math.max(f.w, 1), v.h / Math.max(f.h, 1));
+        scale = Math.max(ZMIN, Math.min(2.15, sFit));
+        /* On a tall, narrow window, a scale-1 slice of the mid-column leaves a
+           large empty band above the trunk. Nudge in around the hub. */
+        scale = Math.max(scale, Math.min(1.35, Math.min(v.w, v.h) / 280));
+        tx = v.w / 2 - f.cx * scale;
+        ty = v.h / 2 - f.cy * scale;
+      } else {
+        scale = 1;
+        tx = v.w / 2 - (c.x + c.w / 2) * scale;
+        ty = v.h / 2 - (c.y + c.h / 2) * scale;
+      }
+      paint();
     }
     function zoomAt(cx, cy, newScale) {
       newScale = Math.max(ZMIN, Math.min(ZMAX, newScale));
-      if (newScale <= 1.001 && scale <= 1.001) return;
+      if (Math.abs(newScale - scale) < 0.0001) { paint(); return; }
+      userMoved = true;
       var r = viewport.getBoundingClientRect();
       var mx = cx - r.left, my = cy - r.top;
-      if (!usingTf && scale <= 1.001) { tx = -(viewport.scrollLeft || 0); ty = 0; }
       var k = newScale / (scale || 1);
       tx = mx - (mx - tx) * k;
       ty = my - (my - ty) * k;
       scale = newScale;
       paint();
     }
+    function visibleCenter() {
+      var vis = visibleFrame();
+      return { x: vis.left + vis.w / 2, y: vis.top + vis.h / 2 };
+    }
     function zoomBy(factor) {
-      var r = viewport.getBoundingClientRect();
-      zoomAt(r.left + r.width / 2, r.top + r.height / 2, scale * factor);
+      var c = visibleCenter();
+      zoomAt(c.x, c.y, scale * factor);
     }
     function resetView() {
       if (pendingTap) { clearTimeout(pendingTap.tid); pendingTap = null; }
-      scale = 1; tx = 0; ty = 0;
-      leaveTransform();
-      viewport.scrollLeft = 0;
+      userMoved = false;
+      frameInitial();
     }
     function updateButtons() {
       var out = controls.querySelector('[data-z="out"]');
@@ -745,11 +923,9 @@
       if (out) out.disabled = scale <= ZMIN + 0.001;
       if (inn) inn.disabled = scale >= ZMAX - 0.001;
     }
-    /* Keep + / − / reset in the visible corner of the map (the map is taller
-       than a phone or an 800px window, so bottom:12px of the scroller would be off-screen). */
     function syncZoomButtons() {
       var sr = scroller.getBoundingClientRect();
-      var ch = controls.offsetHeight || 148, cw = controls.offsetWidth || 44;
+      var ch = controls.offsetHeight || 148;
       var vh = window.innerHeight, vw = window.innerWidth;
       var visBottom = Math.min(sr.bottom, vh - 8);
       var visTop = Math.max(sr.top, 8);
@@ -758,8 +934,8 @@
       var top = visBottom - ch - 12 - sr.top;
       if (top < 8) top = 8;
       if (top + ch + 8 > sr.height) top = Math.max(8, sr.height - ch - 8);
-      var right = sr.right - visRight + 10;
-      if (right < 10) right = 10;
+      var right = sr.right - visRight + 8;
+      if (right < 8) right = 8;
       controls.style.top = Math.round(top) + "px";
       controls.style.bottom = "auto";
       controls.style.right = Math.round(right) + "px";
@@ -810,13 +986,13 @@
       zoomAt(e.clientX, e.clientY, scale * Math.exp(-dy * 0.0018));
     }, { passive: false });
 
-    /* ---- mouse: grab to pan, click opens a station unless the pointer moved > 5px ---- */
+    /* Mouse: grab to pan (managed, including at zoom 1). Capture only after 5px. */
     viewport.addEventListener("pointerdown", function (e) {
       if (e.pointerType !== "mouse" || e.button !== 0) return;
       if (e.target.closest && e.target.closest(".tp-fullmap__zoom")) return;
       mouseId = e.pointerId;
       ignoreClick = false;
-      drag0 = { x: e.clientX, y: e.clientY, tx: usingTf ? tx : -(viewport.scrollLeft || 0), ty: usingTf ? ty : 0, moved: 0, captured: false };
+      drag0 = { x: e.clientX, y: e.clientY, tx: tx, ty: ty, moved: 0, captured: false };
     });
     viewport.addEventListener("pointermove", function (e) {
       if (e.pointerType !== "mouse" || !drag0 || e.pointerId !== mouseId) return;
@@ -829,14 +1005,9 @@
         try { viewport.setPointerCapture(e.pointerId); } catch (err) {}
       }
       viewport.classList.add("is-grabbing");
-      var dx = e.clientX - drag0.x, dy = e.clientY - drag0.y;
-      if (scale <= 1.001) {
-        viewport.scrollLeft = Math.max(0, -drag0.tx - dx);
-        return;
-      }
-      e.preventDefault();
-      tx = drag0.tx + dx;
-      ty = drag0.ty + dy;
+      userMoved = true;
+      tx = drag0.tx + (e.clientX - drag0.x);
+      ty = drag0.ty + (e.clientY - drag0.y);
       paint();
     });
     function endMouse(e) {
@@ -854,7 +1025,6 @@
       resetView();
     });
 
-    /* ---- touch: pinch, one-finger pan once zoomed, delayed tap, double-tap resets ---- */
     function touchPair(touches) {
       var a = touches[0], b = touches[1];
       return {
@@ -871,16 +1041,12 @@
         ignoreClick = true;
         drag0 = null;
         var p = touchPair(e.touches);
-        pinch0 = {
-          dist: p.dist, midX: p.midX, midY: p.midY, scale: scale,
-          tx: usingTf ? tx : -(viewport.scrollLeft || 0),
-          ty: usingTf ? ty : 0
-        };
+        pinch0 = { dist: p.dist, midX: p.midX, midY: p.midY, scale: scale, tx: tx, ty: ty };
         return;
       }
       if (e.touches.length === 1) {
-        var t = e.touches[0];
-        drag0 = { x: t.clientX, y: t.clientY, tx: usingTf ? tx : -(viewport.scrollLeft || 0), ty: usingTf ? ty : 0, moved: 0 };
+        var t1 = e.touches[0];
+        drag0 = { x: t1.clientX, y: t1.clientY, tx: tx, ty: ty, moved: 0, axis: null };
       }
     }, { passive: true });
 
@@ -891,10 +1057,11 @@
         ignoreClick = true;
         if (!pinch0) {
           var p0 = touchPair(e.touches);
-          pinch0 = { dist: p0.dist, midX: p0.midX, midY: p0.midY, scale: scale, tx: usingTf ? tx : -(viewport.scrollLeft || 0), ty: usingTf ? ty : 0 };
+          pinch0 = { dist: p0.dist, midX: p0.midX, midY: p0.midY, scale: scale, tx: tx, ty: ty };
         }
         var p = touchPair(e.touches);
         var newScale = Math.max(ZMIN, Math.min(ZMAX, pinch0.scale * (p.dist / pinch0.dist)));
+        userMoved = true;
         var r = viewport.getBoundingClientRect();
         var sx = pinch0.midX - r.left, sy = pinch0.midY - r.top;
         var wx = (sx - pinch0.tx) / (pinch0.scale || 1);
@@ -905,18 +1072,24 @@
         paint();
         return;
       }
-      if (scale > 1.001) e.preventDefault();
       if (!drag0 || e.touches.length !== 1) return;
-      var t = e.touches[0];
-      var moved = distPts(t.clientX, t.clientY, drag0.x, drag0.y);
+      var t2 = e.touches[0];
+      var dx = t2.clientX - drag0.x, dy = t2.clientY - drag0.y;
+      var moved = Math.sqrt(dx * dx + dy * dy);
       if (moved <= TAP_SLOP) return;
+      /* At zoom 1, only steal a clearly horizontal drag; a vertical swipe must
+         still scroll the page. Once zoomed, the map takes the gesture. */
+      if (scale <= 1.001 && drag0.axis == null) {
+        drag0.axis = Math.abs(dx) > Math.abs(dy) * 1.15 ? "map" : "page";
+      }
+      if (scale <= 1.001 && drag0.axis === "page") return;
+      e.preventDefault();
       drag0.moved = moved;
       ignoreClick = true;
+      userMoved = true;
       cancelPendingTap();
-      if (scale <= 1.001) return;
-      e.preventDefault();
-      tx = drag0.tx + (t.clientX - drag0.x);
-      ty = drag0.ty + (t.clientY - drag0.y);
+      tx = drag0.tx + dx;
+      ty = drag0.ty + dy;
       paint();
     }, { passive: false });
 
@@ -926,8 +1099,8 @@
       var wasPinch = didPinch;
       pinch0 = null;
       if (wasPinch) {
-        if (scale <= 1.001) leaveTransform();
         drag0 = null;
+        paint();
         setTimeout(function () { didPinch = false; }, 50);
         return;
       }
@@ -971,23 +1144,41 @@
     }, true);
 
     window.addEventListener("resize", function () {
-      if (scale > 1.001) paint();
-      else syncZoomButtons();
+      cachedBox = null;
+      if (!userMoved) frameInitial();
+      else paint();
     });
-    window.addEventListener("scroll", syncZoomButtons, { passive: true });
+    window.addEventListener("scroll", function () {
+      clipLabels();
+      syncZoomButtons();
+    }, { passive: true });
 
-    updateButtons();
-    requestAnimationFrame(syncZoomButtons);
+    function start() {
+      cachedBox = null;
+      frameInitial();
+    }
+    start();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
+      cachedBox = null;
+      if (!userMoved) frameInitial();
+      else paint();
+    });
+    window.addEventListener("load", function () {
+      cachedBox = null;
+      if (!userMoved) frameInitial();
+      else paint();
+    });
 
     if (!window.PPCMetro) window.PPCMetro = {};
     window.PPCMetro.mapZoom = {
       get: function () { return { scale: scale, tx: tx, ty: ty }; },
       set: function (s, cx, cy) {
-        var r = viewport.getBoundingClientRect();
-        zoomAt(cx != null ? cx : r.left + r.width / 2, cy != null ? cy : r.top + r.height / 2, s);
+        var c = visibleCenter();
+        zoomAt(cx != null ? cx : c.x, cy != null ? cy : c.y, s);
       },
       reset: resetView,
-      zoomBy: zoomBy
+      zoomBy: zoomBy,
+      frame: frameInitial
     };
   }
 

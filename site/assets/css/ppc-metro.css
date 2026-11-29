@@ -257,20 +257,20 @@ html.ppc-v2 .ppc-mmap__case.is-on{opacity:1}
 }
 
 
-/* v5: pinch / wheel / button zoom on the terminal full map. Layout size stays
-   at zoom 1 (transform does not change it), so there is no CLS. */
-.tp-fullmap__scroller.has-zoom{overflow:visible;scroll-margin-top:calc(var(--ppc-sticky-top, 62px) + 8px)}
-.tp-fullmap__scroller.has-zoom .tp-fullmap__viewport{width:calc(100% - 58px)}
-.tp-fullmap__viewport{position:relative;width:100%;cursor:grab;touch-action:pan-x pan-y;overscroll-behavior:contain;user-select:none;-webkit-user-select:none}
-.tp-fullmap__viewport.is-grabbing,.tp-fullmap__scroller.is-zoomed .tp-fullmap__viewport{cursor:grabbing}
-.tp-fullmap__stage{transform-origin:0 0;will-change:transform}
-.tp-fullmap__scroller.has-zoom.is-zoomed,
-.tp-fullmap__scroller.has-zoom.is-zoomed .tp-fullmap__viewport{
-  overflow:hidden;
-  touch-action:none;
-  -webkit-overflow-scrolling:auto
+/* v6: managed pan/zoom. The viewport never uses native overflow-x (pan is a
+   transform), so the opening view can be framed on the useful station bbox. */
+.tp-fullmap__scroller.has-zoom{
+  overflow:hidden;width:100%;max-width:100%;box-sizing:border-box;
+  scroll-margin-top:calc(var(--ppc-sticky-top, 62px) + 8px)
 }
-.tp-fullmap__zoom{position:absolute;right:10px;bottom:12px;z-index:4;display:flex;flex-direction:column;gap:6px;pointer-events:auto}
+.tp-fullmap__scroller.has-zoom .tp-fullmap__viewport{
+  width:calc(100% - 58px);max-width:100%;overflow:hidden;touch-action:pan-y
+}
+.tp-fullmap__viewport{position:relative;width:100%;cursor:grab;overscroll-behavior:contain;user-select:none;-webkit-user-select:none}
+.tp-fullmap__viewport.is-grabbing,.tp-fullmap__scroller.is-zoomed .tp-fullmap__viewport{cursor:grabbing;touch-action:none}
+.tp-fullmap__stage{transform-origin:0 0;will-change:transform}
+.tp-fullmap__scroller.has-zoom.is-zoomed .tp-fullmap__viewport{touch-action:none}
+.tp-fullmap__zoom{position:absolute;right:8px;bottom:12px;z-index:4;display:flex;flex-direction:column;gap:6px;pointer-events:auto}
 .tp-fullmap__zbtn{box-sizing:border-box;width:36px;height:36px;margin:0;padding:0;border-radius:10px;
   border:1px solid #d9b765;background:#0b1d45;color:#f5ecd6;
   font:700 1.15rem/1 Inter,system-ui,sans-serif;cursor:pointer;
@@ -283,14 +283,14 @@ html.ppc-v2 .ppc-mmap__case.is-on{opacity:1}
   .tp-fullmap__zbtn{width:44px;height:44px;min-width:44px;min-height:44px}
 }
 @media (max-width:1099px){
-  .tp-fullmap__scroller.has-zoom .tp-fullmap__viewport{
-    overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;
-    scrollbar-width:thin;scrollbar-color:#d9b765 #0b1d45;touch-action:pan-x pan-y
-  }
-  .tp-fullmap__scroller.has-zoom .tp-fullmap__viewport::-webkit-scrollbar{height:8px}
-  .tp-fullmap__scroller.has-zoom .tp-fullmap__viewport::-webkit-scrollbar-thumb{background:#d9b765;border-radius:8px}
   .tp-fullmap__scroller.has-zoom .tp-fullmap__stage{width:1046px}
 }
-@media (min-width:1100px){
-  .tp-fullmap__scroller.has-zoom .tp-fullmap__viewport{overflow:visible}
+/* Narrow phones: a 794px-tall window on a ~330px-wide slice leaves a large
+   empty band above the trunk. Clip the viewport to a useful height so the
+   opening frame can sit on the interchange. */
+@media (max-width:600px){
+  .tp-fullmap__scroller.has-zoom .tp-fullmap__viewport{
+    height:min(58vh, 440px);
+    max-height:440px
+  }
 }
