@@ -1,9 +1,19 @@
 {
-  "version": "20261130doors",
-  "note": "All UI strings live here so ES/FR/KO/DE/IT/JA can be added under strings.<lang> without changing markup. Only 'en' is filled for this preview.",
+  "version": "20261130doors2",
+  "note": "All UI strings live under strings.<lang>. The page language follows the URL: /products/ → en, /fr/products/ → fr, /es/ /de/ /it/ /ja/ /ko/ likewise. To add a translation, fill the same keys as strings.en (empty or omitted keys fall back to English). Do not change categories[].id, slug, drawing, or product hrefs.",
+  "langs": [
+    "en",
+    "es",
+    "fr",
+    "ko",
+    "de",
+    "it",
+    "ja"
+  ],
   "strings": {
     "en": {
       "hub_title": "Pet travel gear",
+      "hub_title_long": "Pet travel gear: carriers, crates, travel accessories and gifts",
       "hub_kicker": "Pet travel gear",
       "hub_lead": "Nine shelves of carriers, crates, bags, bowls, comfort, car and outdoor gear, calming aids and gifts, checked against official specs.",
       "hub_meta_title": "Pet travel carriers, crates, accessories & gifts | PetPolicyCheck",
@@ -18,19 +28,639 @@
       "disclosure": "As an Amazon Associate I earn from qualifying purchases. Product links to Amazon.com may earn a commission at no extra cost to you. That never changes the dimensions or fit results shown. We have not tested these products ourselves: every figure comes from the linked manufacturer page.",
       "always_confirm": "Always confirm with your airline.",
       "empty_art_label": "Category sign, no drawing yet",
-      "hub_title_long": "Pet travel gear: carriers, crates, travel accessories and gifts"
+      "categories": {
+        "carriers": {
+          "title": "Travel carriers",
+          "blurb": "Under-seat carriers and backpacks vs. airline limits.",
+          "count": "7 products · 3 guides",
+          "lead": "Soft under-seat carriers and backpacks, with published sizes compared with airline cabin limits. Always confirm with your airline.",
+          "meta_desc": "Soft under-seat pet carriers and backpacks, with published sizes compared with airline cabin limits.",
+          "alt": "Vintage dark-red and gold line drawing: a shih tzu in a soft carrier wearing a crooked sleep mask and a neck pillow, and an unimpressed cat sitting in a hard crate"
+        },
+        "crates": {
+          "title": "Crates & airline-approved",
+          "blurb": "Hard crates for the hold or cargo, with IATA notes.",
+          "count": "3 products · 1 guide",
+          "lead": "Hard airline-style crates for the hold or cargo, with published interior sizes and IATA notes. Always confirm with your airline.",
+          "meta_desc": "IATA-style hard pet crates for the hold or cargo, with published interior sizes from the manufacturer.",
+          "alt": "Vintage dark-red and gold line drawing: a Maine Coon sitting unimpressed inside a hard airline crate, and a German shepherd sitting beside it looking skeptically at the kennel"
+        },
+        "luggage": {
+          "title": "Luggage & travel bags",
+          "blurb": "Travel bags for pet food, supplies and organizers.",
+          "count": "10 products",
+          "lead": "Travel bags for pet food, supplies and organizers. Soft carriers live under Travel carriers. Always confirm with your airline.",
+          "meta_desc": "Travel bags for pet food, supplies and organizers, with published sizes from official manufacturer pages.",
+          "alt": "Vintage dark-red and gold line drawing: a shih tzu sitting in an open suitcase and a cat perched on a travel bag"
+        },
+        "bowls": {
+          "title": "Bowls & feeding",
+          "blurb": "Collapsible travel bowls and water bottles.",
+          "count": "4 products · 1 guide",
+          "lead": "Collapsible and nesting travel bowls and water bottles, with capacities from official manufacturer pages. Always confirm with your airline.",
+          "meta_desc": "Travel water bowls and bottles for dogs and cats, with capacities from official manufacturer pages.",
+          "alt": "Vintage dark-red and gold line drawing: a shih tzu splashing in a collapsible travel bowl, and a cat sitting unimpressed beside a travel water bottle and a small bowl"
+        },
+        "comfort": {
+          "title": "Comfort",
+          "blurb": "Travel beds, litter boxes and pee pads.",
+          "count": "6 products · 1 guide",
+          "lead": "Travel beds, litter boxes and pee pads for the journey. Always confirm with your airline.",
+          "meta_desc": "Travel beds, litter boxes and pee pads for pet journeys, with published sizes from official manufacturer pages.",
+          "alt": "Vintage dark-red and gold line drawing: a dog asleep on a travel bed in a sleep mask and neck pillow, and a smug cat with a teacup beside a collapsible travel bowl"
+        },
+        "car": {
+          "title": "Car travel",
+          "blurb": "Car harnesses, tethers, seat covers and boosters.",
+          "count": "8 products · 1 guide",
+          "lead": "Car harnesses, tethers, seat covers and boosters. Always confirm with your airline and follow the maker's car-safety guidance.",
+          "meta_desc": "Car harnesses, tethers, seat covers and boosters for dogs and cats, with published specs from official manufacturer pages.",
+          "alt": "Vintage dark-red and gold line drawing: a dog leaning out a car window with ears flying and tongue out, and a harnessed cat looking alarmed in the other window"
+        },
+        "outdoor": {
+          "title": "Outdoor gear",
+          "blurb": "Coats, cooling vests, boots and life jackets.",
+          "count": "5 products",
+          "lead": "Coats, cooling vests, boots and life jackets, with published sizes from official manufacturer pages.",
+          "meta_desc": "Dog coats, cooling vests, boots and life jackets, with published sizes from official manufacturer pages.",
+          "alt": "Vintage dark-red and gold line drawing: a husky standing proudly in a life jacket, and a dark cat in a small vest looking unimpressed"
+        },
+        "health": {
+          "title": "Health, calming & ID",
+          "blurb": "Calming aids, a first-aid kit, ID tags and an AirTag holder.",
+          "count": "10 products",
+          "lead": "Calming wraps, sprays and collars, plus a travel first-aid kit, ID tags, an AirTag holder and pill pockets. The catalogue does not include a verified GPS tracker or travel-document wallets. Always confirm with your airline.",
+          "meta_desc": "Calming wraps, sprays and collars, a travel first-aid kit, ID tags, an AirTag holder and pill pockets, with official manufacturer specs.",
+          "alt": "Vintage dark-red and gold line drawing: a cat wearing glasses holding a blank unmarked paper, and a shih tzu in a calming vest sitting beside it"
+        },
+        "gifts": {
+          "title": "Gifts for pets",
+          "blurb": "A Christmas shelf of gifts, grouped by need.",
+          "count": "36 gifts",
+          "lead": "A small Christmas shelf for dogs and cats: 36 gifts, grouped by need — toys, beds, travel accessories and treats.",
+          "meta_desc": "A Christmas shelf of 36 gifts for dogs and cats, grouped by toys, beds, travel accessories and treats.",
+          "alt": "Vintage dark-red and gold line drawing: a shih tzu holding a gift box, a cat playing with ribbon, and another cat beside a toy and a jar"
+        }
+      }
+    },
+    "es": {
+      "hub_title": "",
+      "hub_title_long": "",
+      "hub_kicker": "",
+      "hub_lead": "",
+      "hub_meta_title": "",
+      "hub_meta_desc": "",
+      "doors_label": "",
+      "cta": "",
+      "all_products": "",
+      "products_heading": "",
+      "guides_heading": "",
+      "crumb_home": "",
+      "crumb_products": "",
+      "disclosure": "",
+      "always_confirm": "",
+      "empty_art_label": "",
+      "categories": {
+        "carriers": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "crates": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "luggage": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "bowls": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "comfort": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "car": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "outdoor": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "health": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "gifts": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        }
+      }
+    },
+    "fr": {
+      "hub_title": "",
+      "hub_title_long": "",
+      "hub_kicker": "",
+      "hub_lead": "",
+      "hub_meta_title": "",
+      "hub_meta_desc": "",
+      "doors_label": "",
+      "cta": "",
+      "all_products": "",
+      "products_heading": "",
+      "guides_heading": "",
+      "crumb_home": "",
+      "crumb_products": "",
+      "disclosure": "",
+      "always_confirm": "",
+      "empty_art_label": "",
+      "categories": {
+        "carriers": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "crates": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "luggage": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "bowls": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "comfort": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "car": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "outdoor": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "health": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "gifts": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        }
+      }
+    },
+    "ko": {
+      "hub_title": "",
+      "hub_title_long": "",
+      "hub_kicker": "",
+      "hub_lead": "",
+      "hub_meta_title": "",
+      "hub_meta_desc": "",
+      "doors_label": "",
+      "cta": "",
+      "all_products": "",
+      "products_heading": "",
+      "guides_heading": "",
+      "crumb_home": "",
+      "crumb_products": "",
+      "disclosure": "",
+      "always_confirm": "",
+      "empty_art_label": "",
+      "categories": {
+        "carriers": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "crates": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "luggage": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "bowls": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "comfort": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "car": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "outdoor": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "health": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "gifts": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        }
+      }
+    },
+    "de": {
+      "hub_title": "",
+      "hub_title_long": "",
+      "hub_kicker": "",
+      "hub_lead": "",
+      "hub_meta_title": "",
+      "hub_meta_desc": "",
+      "doors_label": "",
+      "cta": "",
+      "all_products": "",
+      "products_heading": "",
+      "guides_heading": "",
+      "crumb_home": "",
+      "crumb_products": "",
+      "disclosure": "",
+      "always_confirm": "",
+      "empty_art_label": "",
+      "categories": {
+        "carriers": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "crates": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "luggage": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "bowls": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "comfort": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "car": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "outdoor": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "health": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "gifts": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        }
+      }
+    },
+    "it": {
+      "hub_title": "",
+      "hub_title_long": "",
+      "hub_kicker": "",
+      "hub_lead": "",
+      "hub_meta_title": "",
+      "hub_meta_desc": "",
+      "doors_label": "",
+      "cta": "",
+      "all_products": "",
+      "products_heading": "",
+      "guides_heading": "",
+      "crumb_home": "",
+      "crumb_products": "",
+      "disclosure": "",
+      "always_confirm": "",
+      "empty_art_label": "",
+      "categories": {
+        "carriers": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "crates": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "luggage": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "bowls": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "comfort": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "car": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "outdoor": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "health": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "gifts": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        }
+      }
+    },
+    "ja": {
+      "hub_title": "",
+      "hub_title_long": "",
+      "hub_kicker": "",
+      "hub_lead": "",
+      "hub_meta_title": "",
+      "hub_meta_desc": "",
+      "doors_label": "",
+      "cta": "",
+      "all_products": "",
+      "products_heading": "",
+      "guides_heading": "",
+      "crumb_home": "",
+      "crumb_products": "",
+      "disclosure": "",
+      "always_confirm": "",
+      "empty_art_label": "",
+      "categories": {
+        "carriers": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "crates": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "luggage": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "bowls": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "comfort": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "car": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "outdoor": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "health": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        },
+        "gifts": {
+          "title": "",
+          "blurb": "",
+          "count": "",
+          "lead": "",
+          "meta_desc": "",
+          "alt": ""
+        }
+      }
     }
   },
   "categories": [
     {
       "id": "carriers",
       "slug": "carriers",
-      "title": "Travel carriers",
-      "blurb": "Soft under-seat carriers and backpacks, with published sizes compared with airline limits.",
-      "lead": "Soft under-seat carriers and backpacks, with published sizes compared with airline cabin limits. Always confirm with your airline.",
-      "meta_desc": "Soft under-seat pet carriers and backpacks, with published sizes compared with airline cabin limits.",
       "drawing": "carriers",
-      "alt": "Vintage dark-red and gold line drawing: a shih tzu in a soft carrier wearing a crooked sleep mask and a neck pillow, and an unimpressed cat sitting in a hard crate",
       "products": [
         {
           "href": "sherpa-original-deluxe.html",
@@ -89,12 +719,7 @@
     {
       "id": "crates",
       "slug": "crates",
-      "title": "Crates & airline-approved",
-      "blurb": "Hard crates for the hold or cargo, with published interior sizes and IATA notes.",
-      "lead": "Hard airline-style crates for the hold or cargo, with published interior sizes and IATA notes. Always confirm with your airline.",
-      "meta_desc": "IATA-style hard pet crates for the hold or cargo, with published interior sizes from the manufacturer.",
       "drawing": "crates",
-      "alt": "Vintage dark-red and gold line drawing: a Maine Coon sitting unimpressed inside a hard airline crate, and a German shepherd sitting beside it looking skeptically at the kennel",
       "products": [
         {
           "href": "petmate-sky-kennel.html",
@@ -123,12 +748,7 @@
     {
       "id": "luggage",
       "slug": "luggage",
-      "title": "Luggage & travel bags",
-      "blurb": "Travel bags for pet food, supplies and organizers.",
-      "lead": "Travel bags for pet food, supplies and organizers. Soft carriers live under Travel carriers. Always confirm with your airline.",
-      "meta_desc": "Travel bags for pet food, supplies and organizers, with published sizes from official manufacturer pages.",
       "drawing": "luggage",
-      "alt": "Vintage dark-red and gold line drawing: a shih tzu sitting in an open suitcase and a cat perched on a travel bag",
       "products": [
         {
           "href": "sleepypod-go-bag.html",
@@ -186,12 +806,7 @@
     {
       "id": "bowls",
       "slug": "bowls",
-      "title": "Bowls & feeding",
-      "blurb": "Collapsible and nesting travel bowls and water bottles.",
-      "lead": "Collapsible and nesting travel bowls and water bottles, with capacities from official manufacturer pages. Always confirm with your airline.",
-      "meta_desc": "Travel water bowls and bottles for dogs and cats, with capacities from official manufacturer pages.",
       "drawing": "bowls",
-      "alt": "Vintage dark-red and gold line drawing: a shih tzu splashing in a collapsible travel bowl, and a cat sitting unimpressed beside a travel water bottle and a small bowl",
       "products": [
         {
           "href": "sleepypod-yummy-travel-bowls.html",
@@ -225,12 +840,7 @@
     {
       "id": "comfort",
       "slug": "comfort",
-      "title": "Comfort",
-      "blurb": "Travel beds, litter boxes and pee pads for the journey.",
-      "lead": "Travel beds, litter boxes and pee pads for the journey. Always confirm with your airline.",
-      "meta_desc": "Travel beds, litter boxes and pee pads for pet journeys, with published sizes from official manufacturer pages.",
       "drawing": "comfort",
-      "alt": "Vintage dark-red and gold line drawing: a dog asleep on a travel bed in a sleep mask and neck pillow, and a smug cat with a teacup beside a collapsible travel bowl",
       "products": [
         {
           "href": "ruffwear-highlands-pad.html",
@@ -274,12 +884,7 @@
     {
       "id": "car",
       "slug": "car",
-      "title": "Car travel",
-      "blurb": "Car harnesses, tethers, seat covers and boosters.",
-      "lead": "Car harnesses, tethers, seat covers and boosters. Always confirm with your airline and follow the maker's car-safety guidance.",
-      "meta_desc": "Car harnesses, tethers, seat covers and boosters for dogs and cats, with published specs from official manufacturer pages.",
       "drawing": "car",
-      "alt": "Vintage dark-red and gold line drawing: a dog leaning out a car window with ears flying and tongue out, and a harnessed cat looking alarmed in the other window",
       "products": [
         {
           "href": "kurgo-enhanced-strength-tru-fit-harness.html",
@@ -333,12 +938,7 @@
     {
       "id": "outdoor",
       "slug": "outdoor",
-      "title": "Outdoor gear",
-      "blurb": "Coats, cooling vests, boots and life jackets.",
-      "lead": "Coats, cooling vests, boots and life jackets, with published sizes from official manufacturer pages.",
-      "meta_desc": "Dog coats, cooling vests, boots and life jackets, with published sizes from official manufacturer pages.",
       "drawing": "outdoor",
-      "alt": "Vintage dark-red and gold line drawing: a husky standing proudly in a life jacket, and a dark cat in a small vest looking unimpressed",
       "products": [
         {
           "href": "ruffwear-float-coat.html",
@@ -371,12 +971,7 @@
     {
       "id": "health",
       "slug": "health",
-      "title": "Health, calming & ID",
-      "blurb": "Calming wraps, sprays and collars, a travel first-aid kit, ID tags and an AirTag holder.",
-      "lead": "Calming wraps, sprays and collars, plus a travel first-aid kit, ID tags, an AirTag holder and pill pockets. The catalogue does not include a verified GPS tracker or travel-document wallets. Always confirm with your airline.",
-      "meta_desc": "Calming wraps, sprays and collars, a travel first-aid kit, ID tags, an AirTag holder and pill pockets, with official manufacturer specs.",
       "drawing": "health",
-      "alt": "Vintage dark-red and gold line drawing: a cat wearing glasses holding a blank unmarked paper, and a shih tzu in a calming vest sitting beside it",
       "products": [
         {
           "href": "thundershirt-for-dogs.html",
@@ -434,14 +1029,7 @@
     {
       "id": "gifts",
       "slug": "gifts",
-      "title": "Gifts for pets",
-      "blurb": "A small Christmas shelf for dogs and cats: 36 gifts, grouped by need.",
-      "lead": "A small Christmas shelf for dogs and cats: 36 gifts, grouped by need — toys, beds, travel accessories and treats.",
-      "meta_desc": "A Christmas shelf of 36 gifts for dogs and cats, grouped by toys, beds, travel accessories and treats.",
       "drawing": "gifts",
-      "alt": "Vintage dark-red and gold line drawing: a shih tzu holding a gift box, a cat playing with ribbon, and another cat beside a toy and a jar",
-      "count_override": 36,
-      "count_label": "36 gifts",
       "products": [],
       "guides": [],
       "keep_existing_shelf": true
