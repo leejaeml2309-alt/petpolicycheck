@@ -1,4 +1,4 @@
-/* guide-glance 20261129g1 — compact first screen + click-to-open sections
+/* guide-glance 20261129g2 — compact first screen + click-to-open sections
    Tokens only from the existing theme (no new colours). */
 .guide-glance .growth-hero{padding:8px 0 4px;max-width:980px;margin:0 auto}
 .guide-glance .growth-hero h1{font-family:Marcellus,serif;font-weight:400;margin:0 0 6px;font-size:1.45rem;line-height:1.2}
@@ -9,7 +9,9 @@
 /* Verified line: keep the wording, drop the padded box margins. */
 .guide-glance .growth-hero .sub.verified{
   margin:0;
-  padding:4px 0 0;
+  /* Same inner padding as the At a glance card; keeps text off the left bar. */
+  padding:10px 12px;
+  box-sizing:border-box;
   font-size:.9rem;
   line-height:1.3;
   color:var(--mut);
