@@ -183,7 +183,8 @@ html.pp-skin .foot{background:#04091c}
 .bn-tool{margin:14px 0 0;color:#cfd4df}
 .bn-grid{align-items:stretch}
 .bn-card .pp-name{font-size:1.24rem}
-.bn-card .pp-tip{min-height:7.6em}
+/* min-heights for equal desktop rows only; see 1100px block */
+.bn-card .pp-tip{min-height:0}
 .bn-more{font:600 .74rem var(--text);letter-spacing:.12em;text-transform:uppercase;color:var(--mt);text-decoration:none}
 .bn .ppc-us-wrap{background:#050e26}
 .bn .ppc-src{margin-top:34px}
@@ -194,7 +195,77 @@ html.pp-skin .foot{background:#04091c}
 .vas-art .ent{margin:0 0 18px}
 .vas-art .ent .ent-lbl{margin-top:0}
 .bn-card .pp-tip{padding-left:14px}
-.bn-card .pp-copy{min-height:252px}.bn-card .pp-notes{min-height:176px}
+.bn-card .pp-copy{min-height:0}.bn-card .pp-notes{min-height:0}
+@media (min-width:1100px){
+ .bn-card .pp-tip{min-height:7.6em}
+ .bn-card .pp-copy{min-height:252px}
+ .bn-card .pp-notes{min-height:176px}
+}
+/* Type floor (Marc 2026-11-29): body >=16px, small print >=14px, buttons >=44px.
+   Applies on desktop too where the current sizes were below those floors.
+   Layout (image height, card min-heights, gaps) is unchanged at >=1100px. */
+.bn-card .pp-text,
+.bn-card .pp-tip,
+.bn-lead,
+.bn-tool,
+.bn-steps li{font-size:16px;line-height:1.45}
+.bn-card .pp-meta,
+.bn-card .pp-brandn,
+.bn-card .pp-size,
+.bn-card .pp-illus,
+.bn-card .pp-off,
+.bn-more{font-size:14px}
+.bn-card .pp-btn,
+.bn-card a.pp-btn.ppc-ticket__cta,
+.ppc-ticket--frame.bn-card .ppc-ticket__cta{
+  min-height:44px;height:auto;box-sizing:border-box;padding-top:10px;padding-bottom:10px
+}
+.bn-more{min-height:44px;display:inline-flex;align-items:center}
+.bn-grid{align-items:stretch}
+
+/* Ticket-frames.js wraps .bn-card. Subgrid on .pp-body then has no parent track
+   and the copy/notes/actions collapse on top of each other. Stack them. */
+.ppc-ticket--frame.bn-card .pp-body,
+.bn-card .pp-body{
+  display:flex !important;
+  flex-direction:column;
+  grid-template-rows:none;
+  grid-row:auto;
+  height:auto;
+  min-height:0;
+  padding:0;
+  gap:8px;
+}
+.ppc-ticket--frame.bn-card .pp-copy,
+.ppc-ticket--frame.bn-card .pp-notes{
+  display:block;
+  height:auto;
+  padding:0;
+  overflow:visible;
+}
+.ppc-ticket--frame.bn-card .pp-tip{
+  height:auto;
+  margin:0;
+  padding:8px 0;
+  overflow:visible;
+}
+.ppc-ticket--frame.bn-card .pp-actions{margin-top:auto;padding:0}
+.ppc-ticket--frame.bn-card .pp-name,
+.ppc-ticket--frame.bn-card .pp-text,
+.ppc-ticket--frame.bn-card .pp-tip,
+.ppc-ticket--frame.bn-card .pp-brandn{
+  -webkit-line-clamp:unset;line-clamp:unset;text-overflow:unset;white-space:normal;overflow:visible
+}
+
+/* Compact cards on mobile and tablet only. Desktop 1280 layout (min-heights, image ratio) untouched. */
+@media (max-width:1099px){
+ .ppc-ticket--frame.bn-card .pp-copy,
+ .ppc-ticket--frame.bn-card .pp-notes{min-height:0}
+ .bn-card .pp-well,
+ .ppc-ticket--frame.bn-card .pp-well{aspect-ratio:16/9;margin:0}
+ .bn .pp-grid{gap:16px}
+}
+
 /* Entrance v2 (Marc 28/11): story removed. Gates + Board now on the left, the passport still life on the right, both centred. */
 .intro-home .intro-rule{display:none!important}
 @media (min-width:1100px){

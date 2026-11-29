@@ -314,8 +314,8 @@ html:not(.intro-lock) .mapcard{min-height:min(640px, calc(100dvh - 120px));margi
 
 /* ==== Mobile intro scroll 2026-11-11 — max-width 1099 only. Desktop >=1100 untouched. ====
    The story no longer has to fit in the first viewport: the intro content scrolls
-   vertically so p6 and the signature can be reached. Begin, language switcher and
-   brand bar stay sticky. Height fills the visible viewport below the preview bar. */
+   vertically so p6 and the signature can be reached. Logo, language switcher and
+   Begin scroll with the page (not sticky). Height fills the visible viewport below the preview bar. */
 @media (max-width:1099px){
  html.intro-lock,html.intro-lock body.intro-home{overflow:hidden !important;overscroll-behavior:none !important}
  html.intro-lock body.intro-home > section.intro,
@@ -346,13 +346,15 @@ html:not(.intro-lock) .mapcard{min-height:min(640px, calc(100dvh - 120px));margi
   flex:0 0 auto !important;
   min-height:0 !important;
  }
- html.intro-lock .intro .brandbar{
-  position:sticky;top:0;z-index:6;background:#0b1719;
- }
- html.intro-lock .intro .ppc-lang-bar-intro{
-  position:sticky;top:var(--intro-sticky-lang, 54px);z-index:6;background:#0b1719;
- }
+ /* Marc 2026-11-29 Fold: logo, language bar and Begin scroll with the intro.
+    They must not stay sticky (they covered the boarding-gate cards at ~600-1099px,
+    and .brandbar is only as wide as the logo so content showed through beside it). */
+ html.intro-lock .intro .brandbar,
+ html.intro-lock .intro .ppc-lang-bar-intro,
  html.intro-lock .intro .vas-enter{
-  position:sticky;top:var(--intro-sticky-enter, 98px);z-index:6;background:#0b1719;
+  position:static;
+  top:auto;
+  z-index:auto;
+  background:transparent;
  }
 }
