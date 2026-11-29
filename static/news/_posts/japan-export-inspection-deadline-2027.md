@@ -2,6 +2,7 @@
 slug: japan-export-inspection-deadline-2027
 title: "Japan sets a 14-day export inspection deadline for dogs and rabbits from 1 January 2027"
 date: 2026-11-20
+expires: null  # last day shown (KST, YYYY-MM-DD); null = rule still in force
 category: countries
 summary: "From 1 January 2027, people taking a dog or a rabbit out of Japan must apply to the Animal Quarantine Service for export inspection at least 14 days before departure. The change comes from an amendment to the rules that implement Japan’s law on domestic animal infectious diseases. Slots for dogs, cats and rabbits are limited, so the service advises applying earlier than the minimum. A second rule starts the same day: rabbits arriving in Japan as cargo must be reported to AQS a minimum of 40 days ahead of import. Owners bringing a rabbit as accompanied baggage are encouraged to give notice as early as they can, because quarantine space depends on what is available."
 source_name: Animal Quarantine Service (AQS), Ministry of Agriculture, Forestry and Fisheries (MAFF), Japan

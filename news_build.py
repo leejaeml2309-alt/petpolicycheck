@@ -18,7 +18,7 @@ import shutil
 import sys
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from email.utils import format_datetime
 from pathlib import Path
 
@@ -98,6 +98,7 @@ class Post:
     related: list[Related] = field(default_factory=list)
     sample: bool = False
     path: Path | None = None
+    expires: date | None = None  # last day shown (KST); None = never expires
 
     @property
     def cat_label(self) -> str:
@@ -200,6 +201,7 @@ def post_from_meta(meta: dict, body: str, src: Path, force_sample: bool = False)
         related=parse_related(meta.get("related"), src),
         sample=sample,
         path=src,
+        expires=parse_iso_date(meta.get("expires"), "expires", src) if meta.get("expires") else None,
     )
 
 
@@ -252,7 +254,9 @@ def load_posts(include_samples: bool) -> list[Post]:
             raise NewsBuildError(f"duplicate slug {p.slug}: {seen[p.slug]} and {p.path}")
         seen[p.slug] = p.path
     posts.sort(key=lambda p: (p.date, p.slug), reverse=True)
-    return posts
+    # Marc's rule (29/11/2026): expired news never ships. `expires` = last day shown, in KST.
+    today_kst = (datetime.now(timezone.utc).astimezone(timezone(timedelta(hours=9)))).date()
+    return [p for p in posts if not (p.expires and p.expires < today_kst)]
 
 
 def e(text: str) -> str:
@@ -517,7 +521,7 @@ def card_html(post: Post) -> str:
         else ""
     )
     return (
-        f'<li><a class="news-card" href="/news/{e(post.slug)}/" data-cat="{e(post.category)}">'
+        f'<li{f" data-expires=\"{post.expires.isoformat()}\"" if post.expires else ""}><a class="news-card" href="/news/{e(post.slug)}/" data-cat="{e(post.category)}">'
         f"{date_block(post.date)}<div class=\"news-card-body\">"
         f'<div class="news-meta">{badge(post)}{sample}{official_pill()}</div>'
         f"<h2>{e(post.title)}</h2>"
@@ -560,6 +564,7 @@ def list_page(posts: list[Post]) -> str:
         + body
         + "</section></main>\n"
         + filter_js()
+        + '<script src="/assets/js/expires.js?v=20261129exp1" defer></script>'
         + footer(root)
     )
 
@@ -641,7 +646,8 @@ def article_page(post: Post) -> str:
             description=post.summary,
             canonical=post.url,
             og_type="article",
-            extra_head=json_ld(post),
+            extra_head=json_ld(post)
+            + (f'<meta name="content-expires" content="{post.expires.isoformat()}">' if post.expires else ""),
         )
         + header_nav(root, "news")
         + menu_script()

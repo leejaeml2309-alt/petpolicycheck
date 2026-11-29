@@ -2,6 +2,7 @@
 slug: uk-eu-sps-multiuse-pet-passport-2028
 title: "UK and EU target 1 March 2028 for SPS agreement and multiuse pet passports"
 date: 2026-11-21
+expires: null  # last day shown (KST, YYYY-MM-DD); null = rule still in force
 category: countries
 summary: "At the 20 November 2026 EU–UK Summit, the UK and EU welcomed the conclusion of negotiations on a Common Sanitary and Phytosanitary (SPS) Area and stated they aim to apply the agreement from 1 March 2028, subject to UK and EU procedures. DEFRA states that pet owners and assistance dog users travelling from Great Britain to the EU will then be able to get a multiuse pet passport instead of a new Animal Health Certificate for each trip. Multiuse pet passports are not available yet; until then, an Animal Health Certificate remains required."
 source_name: "GOV.UK (DEFRA — Pet animals: preparing for changes) & UK–EU Summit 2026 Joint Statement"

@@ -47,6 +47,22 @@ def load():
     return cfg, airlines, updates
 
 
+def kst_today():
+    """Today's date in Asia/Seoul (KST): the reference for news/event expiry (Marc, 29/11/2026)."""
+    return (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=9)).date()
+
+
+def is_expired(item):
+    """True once an item's `expires` date (last day shown, inclusive) is before today in KST."""
+    exp = (item or {}).get("expires")
+    return bool(exp) and dt.date.fromisoformat(str(exp)[:10]) < kst_today()
+
+
+def expires_attr(item):
+    exp = (item or {}).get("expires")
+    return f' data-expires="{e(str(exp)[:10])}"' if exp else ""
+
+
 def nice_date(iso):
     if not iso:
         return "not yet verified"
@@ -841,9 +857,9 @@ def sources_block(a):
 def build_airline(cfg, a, pd=None, lims=None):
     d = nice_date(a.get("last_verified"))
     rows = "".join(f"<tr><th scope='row'>{e(lbl)}</th><td>{val(a,k)}</td></tr>" for k, lbl in FIELDS)
-    changes = a.get("recent_changes") or []
+    changes = [c for c in (a.get("recent_changes") or []) if not is_expired(c)]
     ch = "".join(
-        f"<li><time>{e(nice_date(c.get('date')))}</time> &ndash; {e(c['summary'])} "
+        f"<li{expires_attr(c)}><time>{e(nice_date(c.get('date')))}</time> &ndash; {e(c['summary'])} "
         f"<a href='{e(c['source_url'])}' rel='noopener' target='_blank'>source</a>"
         f"{'' if c.get('official') else ' <span class=flag>unofficial source</span>'}</li>" for c in changes)
     status = {"ok": "", "partial": "<p class='warn'>Part of the official page could not be read by our checker; some details come from other official airline sources noted below.</p>",
@@ -867,7 +883,7 @@ def build_airline(cfg, a, pd=None, lims=None):
 {flight_box(cfg, a)}
 {f"<h2>Good to know</h2><p>{e(a['notes'])}</p>" if a.get('notes') else ''}{sources_block(a)}
 <h2>Recent changes</h2>
-{f"<ul class='changes'>{ch}</ul>" if ch else "<p>No dated changes recorded yet. We log changes here when we detect them.</p>"}
+{f"<ul class='changes'>{ch}</ul>" if ch else "<p>No dated changes recorded yet. We log changes here when we detect them.</p>"}{'<script src="/assets/js/expires.js?v=20261129exp1" defer></script>' if any(c.get("expires") for c in changes) else ''}
 <p class="small">Before you book, re-check the <a href="{e(a['official_url'])}" rel="noopener" target="_blank">official page</a> and call the airline to reserve pet space; space is usually limited per flight.</p>
 {forum_pages.airline_link(cfg, a)}
 {affiliate_box(cfg)}
@@ -881,17 +897,21 @@ def build_updates(cfg, airlines, updates):
     items = []
     for a in airlines:
         for c in a.get("recent_changes") or []:
+            if is_expired(c):
+                continue
             items.append({"date": c.get("date"), "airline": a["name"], "slug": a["slug"], **c})
     for u in updates:
-        items.append(u)
+        if not is_expired(u):
+            items.append(u)
     items.sort(key=lambda x: x.get("date") or "0000", reverse=True)
     li = "".join(
-        f"<li><time>{e(nice_date(i.get('date')))}</time> <a href='airlines/{e(i['slug'])}.html'>{e(i['airline'])}</a>: {e(i['summary'])} "
+        f"<li{expires_attr(i)}><time>{e(nice_date(i.get('date')))}</time> <a href='airlines/{e(i['slug'])}.html'>{e(i['airline'])}</a>: {e(i['summary'])} "
         f"<a href='{e(i.get('source_url',''))}' rel='noopener' target='_blank'>source</a>"
         f"{'' if i.get('official', True) else ' <span class=flag>unofficial source</span>'}</li>" for i in items)
     body = f"""<h1>Pet policy updates</h1>
 <p>Changes we've found on airline pet policy pages, newest first. Changes our nightly checker detects are logged here once reviewed.</p>
-<ul class="changes">{li or '<li>No updates yet.</li>'}</ul>"""
+<ul class="changes">{li or '<li>No updates yet.</li>'}</ul>
+<script src="/assets/js/expires.js?v=20261129exp1" defer></script>"""
     return page(cfg, f"Airline pet policy updates and changes | {cfg['site_name']}",
                 "A dated log of airline pet policy changes, each with a link to the source.", body, "updates.html", "")
 

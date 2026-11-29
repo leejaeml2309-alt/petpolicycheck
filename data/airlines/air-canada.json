@@ -39,7 +39,8 @@
       "date": "2025-06-01",
       "summary": "All pets travelling in the cabin must be in soft-sided carriers.",
       "source_url": "https://www.aircanada.com/ca/en/aco/home/plan/special-assistance/pets.html",
-      "official": true
+      "official": true,
+      "expires": null
     }
   ],
   "notes": "Register your pet with Air Canada Reservations, ideally within 24 hours of booking; online/kiosk check-in not available with a pet.",

@@ -27,7 +27,8 @@
       "date": null,
       "summary": "United no longer accepts checked pets through PetSafe; cargo only for certain active-duty military / State Department staff. (No effective date given on the page.)",
       "source_url": "https://www.united.com/en/us/fly/travel/animals.html",
-      "official": true
+      "official": true,
+      "expires": null
     }
   ],
   "notes": "Up to 2 pets per person on most flights (second requires an adjacent purchased seat); only 1 per person on A319, A320, A321neo, 737-800/8, 737-900/9.",

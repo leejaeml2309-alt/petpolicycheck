@@ -48,13 +48,15 @@
       "date": "2024-08-01",
       "summary": "After CDC dog-entry rule changes, Lufthansa accepts new dog bookings to the USA only to ATL, LAX, MIA, JFK, PHL and Washington DC.",
       "source_url": "https://www.lufthansa.com/us/en/travelling-with-animals",
-      "official": true
+      "official": true,
+      "expires": null
     },
     {
       "date": "2024-10-01",
       "summary": "Dogs to Newark (EWR) possible again if not in a high-risk rabies area in the prior 6 months.",
       "source_url": "https://www.lufthansa.com/us/en/travelling-with-animals",
-      "official": true
+      "official": true,
+      "expires": null
     }
   ],
   "notes": "Minimum age 12 weeks (15 weeks to/from/via Germany; 6 months for dogs to the USA). Register at least 72 hours before departure (USA flights: online form only).",

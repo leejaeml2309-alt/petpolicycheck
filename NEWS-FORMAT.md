@@ -33,6 +33,7 @@ Every post must have YAML front matter with all of the following. If `source_url
 | `updated` | Date we updated the item (`YYYY-MM-DD`). Shown as “Updated …” on the article. |
 | `what_this_means` | Markdown for the “What this means for pet travellers” block. Omit the block if empty. |
 | `related` | List of on-site links. Each item is a URL, or `{url, label}`. |
+| `expires` | Last day the item may be shown (`YYYY-MM-DD`, Korea time). `null` = the rule is still in force. Once the date has passed, `news_build.py` drops the post, `assets/js/expires.js` hides its card, and the nightly **Expire past news and events** workflow (`scripts/expire_items.py`) deletes it from the HTML, sitemap, RSS and search index. Marc's rule of 29/11/2026. |
 
 Categories (stable ids → label):
 

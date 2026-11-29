@@ -2,6 +2,7 @@
 slug: gb-ahc-template-october-2026
 title: "New Animal Health Certificate template required for Great Britain pet travel from 1 October 2026"
 date: 2026-11-20
+expires: null  # last day shown (KST, YYYY-MM-DD); null = rule still in force
 updated: 2026-11-21
 category: countries
 summary: "A new Animal Health Certificate form, introduced when European Union pet travel rules changed on 22 April 2026, became the required version for official veterinarians in Great Britain on 1 October 2026. The previous form could still be issued through 30 September 2026, under a transition agreed by the EU. From 1 October 2026, veterinarians must issue the new form. Certificates issued in Great Britain are accepted for dogs, cats and ferrets returning from the EU or other part 1 listed countries. Each certificate remains valid for six months from the issue date, or until the animal’s rabies vaccination expires, whichever is earlier. Official guidance notes that both versions may still be in circulation for a time."

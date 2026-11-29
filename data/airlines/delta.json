@@ -36,13 +36,15 @@
       "date": "2025-04-08",
       "summary": "In-cabin pet fee for U.S./Canada/PR/USVI rose from $95 to $150 each way for tickets issued on/after April 8, 2025.",
       "source_url": "https://www.delta.com/us/en/pet-travel/overview",
-      "official": true
+      "official": true,
+      "expires": null
     },
     {
       "date": "2026-08-03",
       "summary": "Dogs entering Mexico need a New World Screwworm Inspection Certificate issued no more than 5 days before arrival, verified at check-in.",
       "source_url": "https://www.delta.com/us/en/pet-travel/overview",
-      "official": true
+      "official": true,
+      "expires": null
     }
   ],
   "notes": "A reported October 2026 change to Delta's carry-on pet policy could not be confirmed on Delta's official pages on 2026-10-22; values above reflect the official page as fetched.",

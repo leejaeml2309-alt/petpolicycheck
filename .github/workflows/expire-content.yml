@@ -1,0 +1,61 @@
+name: Expire past news and events
+# Marc's standing rule (29/11/2026): expired news items and events are removed from every
+# language. Runs every night at 00:05 KST (15:05 UTC). Scheduled runs only fire from the
+# default branch, so this file does nothing until it is merged into main.
+on:
+  schedule:
+    - cron: "5 15 * * *"
+  workflow_dispatch:
+    inputs:
+      today:
+        description: "Simulate this date (YYYY-MM-DD, KST). Empty = today in KST."
+        required: false
+        default: ""
+      dry_run:
+        description: "Only print the diff, commit nothing"
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: expire-content
+  cancel-in-progress: false
+jobs:
+  expire:
+    runs-on: ubuntu-latest
+    env:
+      EXPIRY_TODAY: ${{ inputs.today }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Dry run (diff only)
+        if: ${{ inputs.dry_run }}
+        run: python3 scripts/expire_items.py --dry-run
+      - name: Remove expired items
+        if: ${{ !inputs.dry_run }}
+        run: python3 scripts/expire_items.py
+      - name: Commit and push only if something changed
+        id: commit
+        if: ${{ !inputs.dry_run }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Nothing expired today."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Remove expired news and events ($(TZ=Asia/Seoul date +%F) KST)"
+          # Normal push only (never --force). If another commit landed meanwhile, rebase once and retry.
+          git push origin "HEAD:${GITHUB_REF_NAME}" || { git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}"; }
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Redeploy the site
+        # A push made with GITHUB_TOKEN does not trigger pages.yml, so start it explicitly.
+        if: ${{ steps.commit.outputs.changed == 'true' && github.ref == 'refs/heads/main' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
