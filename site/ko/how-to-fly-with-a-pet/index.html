@@ -1,0 +1,171 @@
+<!doctype html>
+<html data-ppc-locale="ko" lang="ko" class="theme-flight" data-section="flight"><head>
+<meta charset="utf-8">
+<script>/* ppc-lang-guard 20261129b1: the page language follows the URL (or ?lang=, or a language the visitor clicked), never the browser language. */(function(){var d=document.documentElement,m=location.pathname.match(/^\/(es|it|fr|de|ja)(?=\/|$)/);try{var s=localStorage,L=['en','es','it','fr','de','ja'],q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2).toLowerCase();if(m)s.setItem('ppc_lang',m[1]);else if(L.indexOf(q)>=0)s.setItem('ppc_lang',q);else if(s.getItem('ppc_lang_explicit')!=='1'||L.indexOf(s.getItem('ppc_lang')||'')<0)s.setItem('ppc_lang','en');}catch(e){}if(!m){d.classList.add('ppc-v2','ppc-boot');document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){d.classList.remove('ppc-boot');},0);});}})();</script><style>/* ppc-boot 20261129b1: inner content stays hidden until the metro strip and boarding-pass frames are built (no layout jump); CSS fallback after 2.5s. */html.ppc-boot body>*:not(header):not(.skip){visibility:hidden;animation:ppcBootReveal 0s linear 2.5s forwards}@keyframes ppcBootReveal{to{visibility:visible}}</style>
+<link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function(){
+  var skip=false;
+  try{
+    var p=new URLSearchParams(location.search);
+    if(p.get('qa')==='0') localStorage.removeItem('ppc_qa');
+    else if(p.get('qa')==='1') localStorage.setItem('ppc_qa','1');
+    if(p.get('qa')==='1'||localStorage.getItem('ppc_qa')==='1') skip=true;
+  }catch(e){}
+  if(navigator.webdriver===true) skip=true;
+  if(/HeadlessChrome|Headless|PhantomJS|Lighthouse|Chrome-Lighthouse|PageSpeed|GTmetrix|bot|crawler|spider|Playwright|Puppeteer/i.test(navigator.userAgent||'')) skip=true;
+  if(skip) return;
+  var s=document.createElement('script');
+  s.async=true;
+  s.src='https://www.googletagmanager.com/gtag/js?id=G-K45B2WNXMC';
+  document.head.appendChild(s);
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag=gtag;
+  gtag('js',new Date());
+  gtag('config','G-K45B2WNXMC');
+})();
+</script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>개·고양이와 비행기 여행: 기내와 화물, 단계별 안내 | PetPolicyCheck</title>
+<meta name="description" content="기내, 위탁 수하물, 화물로 개·고양이와 비행하는 방법. 항공사 제한, 캐리어 크기, 건강증명서, 예약, TSA 보안 검색을 FAA·DOT·USDA 기준으로 정리했습니다.">
+<link rel="canonical" href="https://petpolicycheck.com/ko/how-to-fly-with-a-pet/">
+<link rel="alternate" hreflang="en" href="https://petpolicycheck.com/how-to-fly-with-a-pet/"/>
+<link rel="alternate" hreflang="es" href="https://petpolicycheck.com/es/how-to-fly-with-a-pet/"/>
+<link rel="alternate" hreflang="fr" href="https://petpolicycheck.com/fr/how-to-fly-with-a-pet/"/>
+<link rel="alternate" hreflang="de" href="https://petpolicycheck.com/de/how-to-fly-with-a-pet/"/>
+<link rel="alternate" hreflang="it" href="https://petpolicycheck.com/it/how-to-fly-with-a-pet/"/>
+<link rel="alternate" hreflang="ja" href="https://petpolicycheck.com/ja/how-to-fly-with-a-pet/"/>
+<link rel="alternate" hreflang="ko" href="https://petpolicycheck.com/ko/how-to-fly-with-a-pet/"/>
+<link rel="alternate" hreflang="x-default" href="https://petpolicycheck.com/how-to-fly-with-a-pet/"/>
+<meta name="theme-color" content="#0b1719">
+<link rel="stylesheet" href="/assets/css/theme.css?v=20261126xmas2"><link rel="stylesheet" href="/style.css?v=20261129b1">
+<link rel="stylesheet" href="/assets/css/ppc-i18n.css?v=20261113nav1">
+<script src="/assets/i18n/ui.js?v=20261124ja1" defer></script>
+<script src="/assets/js/ppc-i18n.js?v=20261129b1" defer></script>
+<script src="/assets/js/pastilles.js?v=20261126xmas2" defer></script>
+<style>
+/* Vet-info long-form guide — uses .css tokens; does not redefine --bg/--paper/--ink */
+.vet-prep-page .growth-hero{padding:22px 0 8px;max-width:980px;margin:0 auto}
+.vet-prep-page .growth-hero h1{font-family:Marcellus,serif;font-weight:400;margin:0 0 8px}
+.vet-prep-page .growth-hero .sub{max-width:72ch}
+.vet-prep-page .eyebrow{color:#7cc9b5;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem;margin:0 0 8px}
+.vet-prep-page .gcard{border-radius:14px;padding:16px 18px;margin:12px 0}
+.vet-prep-page .gcard>h2{font-family:Marcellus,serif;font-weight:400;font-size:1.28rem;margin:0 0 .7em;color:var(--head);line-height:1.25}
+.vet-prep-page .gcard h3{font-size:1.05rem;margin:1.25em 0 .4em;color:var(--gold-l);font-weight:650}
+.vet-prep-page .gcard p,.vet-prep-page .gcard li{max-width:72ch}
+.vet-prep-page .gcard p{margin:0 0 .85em}
+.vet-prep-page .gcard ul,.vet-prep-page .gcard ol{margin:0 0 1em;padding-left:1.25em}
+.vet-prep-page .gcard li{margin:0 0 .4em}
+.vet-prep-page .gcard li:last-child{margin-bottom:0}
+.vet-prep-page .tablewrap{margin:1em 0 1.35em;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.vet-prep-page table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:640px}
+.vet-prep-page th,.vet-prep-page td{border:1px solid var(--line);padding:.55em .65em;vertical-align:top;text-align:left}
+.vet-prep-page th{background:var(--th);color:var(--head);font-weight:650}
+.vet-prep-page .privacy{font-size:.86rem;padding-left:10px;border-left:3px solid var(--acc);color:var(--mut);max-width:72ch}
+.vet-prep-page .vet-lead p:last-child{margin-bottom:0}
+/* pcc-3-pages 20261129: compact steps + short cards */
+.vet-prep-page .verified{color:var(--mut);font-size:.9rem}
+.vet-prep-page ol.steps{counter-reset:none;padding-left:1.4em}
+.vet-prep-page ol.steps li{margin:0 0 .6em}
+.vet-prep-page ul.facts{list-style:none;padding-left:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 12px}
+.vet-prep-page ul.facts li{padding:.3em 0;border-bottom:1px solid var(--line)}
+.vet-prep-page ul.facts li:last-child{border-bottom:0}
+.vet-prep-page .acards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:.4em 0 1em}
+.vet-prep-page .acard{border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.vet-prep-page .acard h3{margin:0 0 .35em;font-size:1rem}
+.vet-prep-page .acard p{margin:0 0 .4em;font-size:.93rem}
+.vet-prep-page .acard.no{border-left:4px solid #d9534f}
+.vet-prep-page .acard.yes{border-left:4px solid #3fa66b}
+.vet-prep-page .acard>a{font-size:.88rem}
+.vet-prep-page .sources li{font-size:.88rem}
+.vet-prep-page .sources summary{cursor:pointer;font-family:Marcellus,serif;font-size:1.28rem;color:var(--head)}
+.vet-prep-page .acard.wide{grid-column:1/-1}
+
+</style>
+<link rel="stylesheet" href="/assets/site-search.css?v=20261117sb2">
+<link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261128m17"><link rel="stylesheet" id="ppc-ticket-css" href="/assets/css/ppc-ticket.css?v=20261128tk8">
+<link rel="stylesheet" href="/assets/css/guide-glance.css?v=20261129g1">
+</head>
+<body class="v-c vet-prep-page guide-glance"><a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="../" aria-label="PetPolicyCheck — Home"><span class="lbadge"><img src="/assets/img/logo-mark-header.png" width="62" height="48" alt="PetPolicyCheck"></span></a>
+<nav class="nav menu" id="site-menu" aria-label="Main"><a href="../?view=map" data-i18n="site.nav.map">World map</a><a href="../countries/usa.html#federal">Laws</a><a href="../vet-info/">Vet</a><a href="../airlines/" aria-current="page">Plane</a><a href="../hotels/">Hotel</a><a href="../grooming/" data-i18n="site.nav.grooming">Grooming</a><a href="/products/gifts/" data-i18n="site.nav.products" class="ppc-xmas-products" aria-label="Products — Christmas gifts for pets"><span class="ppc-xmas-lbl">Products</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a href="../taxi/" data-i18n="site.nav.rides">Rides</a><span class="nav-group-sep" aria-hidden="true"></span><a href="../forum/" data-i18n="site.nav.forum">Forum</a><a href="../k9/">K9</a><a href="../veterans/#service-dog-support">Service dogs</a><a class="nav-vet" href="../veterans/" data-i18n="site.nav.veterans">Veterans</a><a href="../adoptions/" data-i18n="site.nav.adoptions">Adoptions</a><a href="../news/" data-i18n="site.nav.news">News</a><a class="nav-biz" href="../pro/" data-i18n="site.nav.pro">For Business</a><a class="menu-only sub" href="../#compare">Compare</a><a class="menu-only sub" href="../#gear">Guides</a><a class="menu-only sub" href="../updates.html">Updates</a><a class="menu-only sub" href="../about.html">About</a></nav><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><span data-i18n="site.nav.menu">Menu</span></button>
+</div></header>
+
+<main class="wrap" id="main">
+<section class="growth-hero">
+<p class="eyebrow">비행 계획</p>
+<h1>개·고양이와 비행기 여행: 기내, 수하물칸, 화물과 핵심 절차</h1>
+<p class="sub verified">2026년 11월 29일 FAA, DOT, TSA, USDA APHIS, CDC 페이지에서 확인했습니다.</p>
+</section>
+
+<section class="gcard glance" aria-labelledby="glance-title">
+<h2 id="glance-title" class="glance__title">한눈에</h2>
+<div class="vet-lead glance__summary">
+<p>반려동물 운송 여부와 방식은 항공사마다 정하고, 서류는 목적지가 정합니다. <b>목적지, 항공사, 캐리어, 수의사, 예약, 공항</b> 순서로 준비하십시오.</p>
+</div>
+<nav class="glance__grid" aria-label="이 페이지">
+<a class="glance__card" href="#cabin-or-cargo">기내, 위탁 수하물, 화물</a>
+<a class="glance__card" href="#steps">단계별 절차</a>
+<a class="glance__card" href="#before-you-pay">결제 전 확인 사항</a>
+</nav>
+</section>
+
+<section class="gcard gfold" id="cabin-or-cargo"><details open><summary><h2>기내, 위탁 수하물, 화물</h2></summary><div class="gfold__body">
+<div class="acards">
+<article class="acard"><h3>기내</h3><p>항공사가 허용하는 경우입니다. 캐리어는 기내 수하물로 좌석 아래에 두며 지상 이동·이륙·착륙 중에는 보관해야 합니다.</p></article>
+<article class="acard"><h3>위탁 수하물(수하물칸)</h3><p>같은 항공편의 여압 수하물칸에 실으며, 반려동물 요금이나 초과 수하물 요금이 붙습니다.</p></article>
+<article class="acard"><h3>화물</h3><p>보호자 없이 운송되며, 출발 4시간 전(협의 시 6시간 전)부터 맡길 수 있습니다.</p></article>
+<article class="acard"><h3>보조견</h3><p>반려동물이 아니며 별도의 DOT 규정이 적용됩니다. <a href="../veterans/">보조견 가이드</a>.</p></article>
+</div>
+</div></details></section>
+
+<section class="gcard gfold" id="steps"><details><summary><h2>단계별 절차</h2></summary><div class="gfold__body">
+<ol class="steps">
+<li><b>목적지 먼저.</b> 입국 규정은 목적지가 정하며 자주 바뀝니다. <a href="../vet-prep/">수의 준비 가이드</a>를 참고하십시오. 미국에 입국하는 개는 <a href="../cdc-dog-import-form/">CDC Dog Import Form</a>이 필요하고, <a href="../hawaii/">하와이</a>는 검역 규정이 있습니다.</li>
+<li><b>항공사.</b> 흔한 제한: 개와 고양이만 가능, 단두종 불가, 최소 연령(보통 생후 8주), 격벽석·비상구석 불가, 계절별 화물 운송 금지. <a href="../airlines/compare/">항공사 비교</a> · <a href="../airlines/snub-nosed-breeds.html">단두종</a>.</li>
+<li><b>캐리어.</b> 앞좌석 아래에 둡니다. 통풍과 누수 방지를 요구하는 항공사도 있고, 수하물칸에는 승인된 켄넬이 필요합니다. <a href="../fit/">사이즈 확인</a>을 이용하십시오.</li>
+<li><b>수의사.</b> 10일 이내 발급 건강증명서를 요구하는 항공사도 있습니다. 해외로 갈 때는 배서 증명서를 위해 USDA 인증 수의사를 일찍 찾으십시오. <a href="../vet-prep/checklist.html">수의 체크리스트</a>.</li>
+<li><b>반려동물 예약</b>은 항공사에 하십시오. 항공편당 반려동물 수가 제한되며 요금은 부가 서비스 페이지에 공개되어 있습니다.</li>
+<li><b>날짜별 체크리스트:</b> <a href="../passport/">반려동물 여행 패스포트</a> 또는 인쇄용 <a href="../pet-travel-checklist/">체크리스트</a>.</li>
+<li><b>공항.</b> TSA 검색대에서 빈 캐리어는 X선 검색을 받고, 반려동물은 목줄을 풀고 안고서 금속 탐지기를 통과합니다. 기내에서는 승무원의 보관 안내를 따르십시오.</li>
+</ol>
+</div></details></section>
+
+<section class="gcard gfold" id="before-you-pay"><details><summary><h2>결제 전 확인 사항</h2></summary><div class="gfold__body">
+<ul>
+<li>항공사는 공항에서의 행동을 보고 비행에 적합하지 않아 보이는 반려동물의 탑승을 거절할 수 있습니다.</li>
+<li>많은 국가가 건강증명서를 요구하며, 일부 국가는 검역을 부과합니다.</li>
+</ul>
+</div></details></section>
+
+<section class="gcard sources" id="sources"><details><summary>출처 (7)</summary>
+<ul>
+<li><a href="https://www.faa.gov/travelers/fly_pets" target="_blank" rel="noopener">FAA: 반려동물과 비행(기내 캐리어 규정, 14 CFR 121.589)</a></li>
+<li><a href="https://www.transportation.gov/airconsumer/flying_with_pet" target="_blank" rel="noopener">U.S. DOT: 반려동물과 비행(요금, 제한, 건강 기록)</a></li>
+<li><a href="https://www.transportation.gov/airconsumer/plane-talk-traveling-animals" target="_blank" rel="noopener">U.S. DOT: Plane Talk, 동물과 여행(수하물과 화물, Animal Welfare Act)</a></li>
+<li><a href="https://www.transportation.gov/resources/individuals/aviation-consumer-protection/service-animals" target="_blank" rel="noopener">U.S. DOT: 보조동물</a></li>
+<li><a href="https://www.tsa.gov/travel/security-screening/whatcanibring/items/small-pets" target="_blank" rel="noopener">TSA: 검색대의 소형 반려동물</a></li>
+<li><a href="https://www.aphis.usda.gov/pet-travel/us-to-another-country-export" target="_blank" rel="noopener">USDA APHIS: 미국에서 다른 나라로 반려동물 데려가기</a></li>
+<li><a href="https://www.cdc.gov/importation/dogs/index.html" target="_blank" rel="noopener">CDC: 개를 미국에 데려오기</a></li>
+</ul>
+</details>
+<p class="privacy">정보 제공용이며 수의학적·법률 자문이 아닙니다. 예약 전에 항공사와 목적지 공식 기관에 확인하십시오.</p>
+</section>
+</main>
+<footer class="foot foot-compact">
+<div class="wrap cols">
+<div class="fbrand"><p class="wm">PetPolicyCheck</p><p data-i18n="site.foot.rules">Airline pet rules change often. Always confirm with the airline and the destination's official authority before you book. Information here is not legal or veterinary advice.</p><p class="soc"><a href="https://www.facebook.com/profile.php?id=61596615981846" rel="noopener" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.83c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.78-.75 8.44-4.91 8.44-9.93z"/></svg></a><a href="https://x.com/PetPolicyCheck" rel="noopener" target="_blank" aria-label="X"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.725-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></p></div>
+<div><h4><a href="./" data-i18n="site.foot.vet_info">Vet info</a></h4><ul><li><a href="../vet-prep/" data-i18n="site.foot.vet_prep">Vet prep</a></li><li><a href="../countries/usa.html#federal" data-i18n="site.nav.health">Health certificate</a></li><li><a href="../titer-calculator/" data-i18n="home.tools.titer">Titer countdown</a></li><li><a href="../partner-vets/" data-i18n="site.foot.vets">Partner vets</a></li><li><a href="../clinics/usa.html" data-i18n="site.foot.clinics_usa">US clinics</a></li></ul></div>
+<div><h4 data-i18n="site.foot.explore">Explore</h4><ul><li><a href="../?view=map" data-i18n="site.nav.map">World map</a></li><li><a href="../airlines/" data-i18n="site.foot.airlines">Airline policies</a></li><li><a href="../airlines/compare/" data-i18n="site.nav.compare">Compare</a></li><li><a href="../#gear" data-i18n="site.nav.guides">Guides</a></li><li><a href="../updates.html" data-i18n="site.nav.updates">Updates</a></li><li><a href="../routes/">Routes</a></li><li><a href="../k9/" data-i18n="site.foot.k9">K9</a></li><li><a href="../veterans/" data-i18n="site.foot.service_dogs_veterans">Service dogs &amp; Veterans</a></li><li><a href="../adoptions/" data-i18n="site.foot.adoptions">Adoptions</a></li><li><a href="../news/" data-i18n="site.foot.news">News</a></li><li><a href="../fit/">Carrier fit</a></li><li><a href="/planner/">Pet Travel Planner</a></li><li><a href="../airport/">Airport pet travel guides</a></li></ul></div>
+<div><h4 data-i18n="site.foot.shop">Shop &amp; community</h4><ul><li><a href="../products/" data-i18n="site.nav.products">Products</a></li><li><a href="../forum/" data-i18n="nav.forum">Forum</a></li><li><a href="../forum/pet-travel-stories/" data-i18n="site.foot.stories">Stories</a></li><li><a href="../pro/" data-i18n="site.foot.pro">B2B Pet Desk</a></li></ul></div>
+<div><h4 data-i18n="site.foot.aboutcol">About</h4><ul><li><a href="../about.html" data-i18n="site.foot.about">About &amp; disclaimer</a></li><li><a href="../terms.html" data-i18n="site.foot.terms">Terms</a></li><li><a href="../refund-policy.html" data-i18n="site.foot.refund">Refund policy</a></li><li><a href="../privacy.html" data-i18n="site.foot.privacy">Privacy</a></li><li><a href="../contact.html" data-i18n="site.foot.contact">Contact</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">Our travel blog</a></li></ul></div>
+</div>
+<div class="wrap"><p class="disc"><span data-i18n="site.foot.copyright">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="../terms.html">Terms</a>.</p><p class="pawpartout-credit"><a href="https://pawpartout.com" rel="noopener" target="_blank">A <span class="pawpartout-name">Pawpartout</span> project</a></p></div>
+</footer>
+<script src="/assets/site-search.js?v=20261129b1" defer></script>
+<script src="/assets/ppc-header.js?v=20261111vetinfo" defer></script>
+<script src="/assets/js/ppc-metro.js?v=20261128m17" defer></script><script src="/assets/js/ppc-ticket-frames.js?v=20261128tk8" defer></script>
+<script src="/assets/js/guide-glance.js?v=20261129g1" defer></script>
+<script defer src="/assets/js/ppc-cookie.js?v=20261129b1"></script>
+</body></html>
