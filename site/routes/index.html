@@ -129,4 +129,5 @@ function show(id,push){tabs.forEach(function(t){var on=t.getAttribute('aria-cont
 tabs.forEach(function(t,i){t.addEventListener('click',function(){show(t.getAttribute('aria-controls'),true)});t.addEventListener('keydown',function(e){var k=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!k)return;var n=tabs[(i+k+tabs.length)%tabs.length];n.focus();n.click()})});
 var h=(location.hash||'').slice(1);show(ps.some(function(p){return p.id===h})?h:ps[0].id,false)})();
 </script>
+<script defer src="/assets/js/ppc-cookie.js?v=20261129b1"></script>
 </body></html>
