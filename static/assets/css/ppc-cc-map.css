@@ -1,4 +1,5 @@
 /* Simple country map (capital + main international airports). Same visual code as the PCC country maps. */
+#map,figure.ccm{scroll-margin-top:calc(var(--hdr-h, 66px) + 12px)}
 .ccm{margin:18px 0 6px;padding:10px 10px 8px;border:1px solid var(--line,#1e353b);border-radius:14px;background:var(--paper,#0f1f24);box-shadow:0 14px 40px #0006;max-width:640px;margin-left:auto;margin-right:auto}
 .ccm__legend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;margin:0 2px 8px;font:600 .74rem/1.3 Inter,system-ui,sans-serif;color:#cdbf9a}
 .ccm__legend span{display:inline-flex;align-items:center;gap:6px}
