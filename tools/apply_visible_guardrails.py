@@ -20,7 +20,7 @@ from pathlib import Path
 ROOT = Path("/workspace/products-doors-20261130")
 SITE = ROOT / "site"
 STATIC = ROOT / "static"
-V = "20261130v3g"
+V = "20261130v3h"
 LANGS = ("", "es", "fr", "de", "it", "ja", "ko")
 SHELVES = [
     "carriers", "car", "comfort", "bowls", "outdoor",
@@ -347,20 +347,8 @@ def update_hub(html: str, by_id: dict, strings: dict, lang: str) -> str:
             count = format_count(nP, nG, strings, lang or "en")
         loc = strings.get(lang or "en", {})
         blurb = ((loc.get("categories") or {}).get(cid) or {}).get("blurb") or strings["en"]["categories"][cid]["blurb"]
-        s = blurb.rstrip()
-        cnt = count.strip()
-
-        def ended(x: str) -> bool:
-            return bool(re.search(r"(?:다[.．]|[.!?…。．！？])$", x))
-
-        if lang not in ("ja", "ko") and not ended(s):
-            s += "."
-        if lang in ("ja", "ko"):
-            cnt = re.sub(r"[.\s]+$", "", cnt)
-        elif not ended(cnt):
-            cnt += "."
-        no_space = bool(re.search(r"[。．！？]$", s))
-        desc = (s + cnt) if no_space else (s + " " + cnt)
+        # Count lives on its own line; desc is the blurb only (byte-identical).
+        desc = blurb
 
         # Replace desc inner text for this door
         def _put(html, pattern, text, count=1):

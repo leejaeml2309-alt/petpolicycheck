@@ -1,7 +1,8 @@
-/* Products doors hub — 20261130v3g. Official PCC ticket frames (notches,
+/* Products doors hub — 20261130v3h. Official PCC ticket frames (notches,
    perforated edge, stub), vintage dark-red / gold skin, 9 identical tickets.
    First screen aims to show 6 tickets without scrolling (2×3 / 3×2 / 6×1).
-   Door descriptions use a reserved 2-line slot (no ellipsis) at ≥560px. */
+   Fixed image height plus fixed title (2 lines), description (2 lines) and
+   count (1 line) slots so every ticket lines up at 0.000px. */
 
 .ppc-doors-hub,
 .ppc-doors-shelf,
@@ -155,11 +156,24 @@ html body .g-page .ppc-ticket--frame:hover .ppc-ticket__cta{
   }
 }
 
-/* Count is hidden on desktop/mid (already inside the blurb). Shown at 344. */
-.ppc-doors-hub a.ppc-door .ppc-door-count{display:none}
-
-/* Hub door internals: art on top of the main, title + 2-line blurb under it,
-   official stub (CTA) on the right at ≥641px / under the ticket when stacked. */
+/* Hub door internals: fixed art height + fixed text slots so all 9 tickets
+   share the same image, title, description and count lines.
+   Title: 2-line slot. Description: 2-line slot (blurb only, clamped).
+   Count sits on its own 1-line slot (never joined into the blurb).
+   Official stub (CTA) stays on the right at ≥641px / under the ticket when stacked. */
+.ppc-doors-hub{
+  --hub-title-size:1.02rem;
+  --hub-title-lh:1.2;
+  --hub-title-h:calc(2 * var(--hub-title-lh) * var(--hub-title-size));
+  --hub-desc-size:.78rem;
+  --hub-desc-lh:1.3;
+  --hub-desc-h:calc(2 * var(--hub-desc-lh) * var(--hub-desc-size));
+  --hub-count-size:.78rem;
+  --hub-count-lh:1.3;
+  --hub-count-h:calc(var(--hub-count-lh) * var(--hub-count-size));
+  --hub-body-pad-y:15px;
+  --hub-body-gap:2px;
+}
 .ppc-doors-hub a.ppc-door > .ppc-ticket__main{
   display:flex;
   flex-direction:column;
@@ -175,6 +189,13 @@ html body .g-page .ppc-ticket--frame:hover .ppc-ticket__cta{
   overflow:hidden;
   border-radius:0 0 0 0;
 }
+.ppc-doors-hub a.ppc-door .ppc-door-art{
+  /* 0 flex-basis so intrinsic image size cannot change the art height. */
+  flex:1 1 0;
+  height:0;
+  min-height:0;
+  overflow:hidden;
+}
 .ppc-door-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 .ppc-door-art.is-empty{background:radial-gradient(ellipse at 50% 40%,#4a1416 0%,var(--door-bg) 70%)}
 .ppc-doors-hub a.ppc-door .ppc-ticket__body{
@@ -182,13 +203,14 @@ html body .g-page .ppc-ticket--frame:hover .ppc-ticket__cta{
   display:flex;
   flex-direction:column;
   padding:7px 12px 8px;
+  gap:var(--hub-body-gap);
   min-height:0;
-  gap:2px;
+  box-sizing:border-box;
 }
 .ppc-doors-hub a.ppc-door .ppc-ticket__title,
 .ppc-doors-hub a.ppc-door h2{
   margin:0;
-  font:400 1.02rem/1.2 var(--disp,"Marcellus",Georgia,serif);
+  font:400 var(--hub-title-size)/var(--hub-title-lh) var(--disp,"Marcellus",Georgia,serif);
   color:var(--door-head)!important;
   white-space:normal;
   display:-webkit-box;
@@ -196,16 +218,38 @@ html body .g-page .ppc-ticket--frame:hover .ppc-ticket__cta{
   -webkit-box-orient:vertical;
   overflow:hidden;
   overflow-wrap:anywhere;
+  height:var(--hub-title-h);
+  min-height:var(--hub-title-h);
+  max-height:var(--hub-title-h);
+  flex:0 0 var(--hub-title-h);
 }
 .ppc-doors-hub a.ppc-door .ppc-door-desc{
   margin:0;
   color:var(--door-mut)!important;
-  font:400 .78rem/1.3 var(--text,Inter,system-ui,sans-serif);
-  display:block;
-  overflow:visible;
-  min-height:calc(2 * 1.3em);
+  font:400 var(--hub-desc-size)/var(--hub-desc-lh) var(--text,Inter,system-ui,sans-serif);
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+  overflow-wrap:anywhere;
+  height:var(--hub-desc-h);
+  min-height:var(--hub-desc-h);
+  max-height:var(--hub-desc-h);
+  flex:0 0 var(--hub-desc-h);
 }
-.ppc-doors-hub a.ppc-door .ppc-door-count{display:none}
+.ppc-doors-hub a.ppc-door .ppc-door-count{
+  display:block;
+  margin:0;
+  color:var(--door-mut)!important;
+  font:400 var(--hub-count-size)/var(--hub-count-lh) var(--text,Inter,system-ui,sans-serif);
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:clip;
+  height:var(--hub-count-h);
+  min-height:var(--hub-count-h);
+  max-height:var(--hub-count-h);
+  flex:0 0 var(--hub-count-h);
+}
 
 /* Desktop: 3 columns, 2 rows on the first screen; narrower tickets, 24px gaps. */
 @media (min-width:821px){
@@ -226,9 +270,8 @@ html body .g-page .ppc-ticket--frame:hover .ppc-ticket__cta{
   .ppc-doors-hub{--door-gap:16px}
   ul.ppc-doors[data-doors-fit]{grid-template-columns:repeat(2,minmax(0,1fr))}
   .ppc-doors-hub h1.ppc-doors-title{font-size:1.28rem}
+  .ppc-doors-hub{--hub-title-size:.98rem;--hub-body-pad-y:13px}
   .ppc-doors-hub a.ppc-door .ppc-ticket__body{padding:6px 10px 7px}
-  .ppc-doors-hub a.ppc-door .ppc-ticket__title,
-  .ppc-doors-hub a.ppc-door h2{font-size:.98rem}
   .ppc-doors-hub a.ppc-door{--ticket-stub:clamp(84px,22%,120px)}
 }
 
@@ -243,6 +286,15 @@ html body .g-page .ppc-ticket--frame:hover .ppc-ticket__cta{
   .ppc-doors-kicker{font-size:.62rem;margin:0 0 1px}
   ul.ppc-doors[data-doors-fit]{grid-template-columns:minmax(0,1fr)}
   .ppc-doors-hub a.ppc-door{--ticket-stub-h:30px;--ticket-notch:8px}
+  .ppc-doors-hub{
+    --hub-title-size:.8rem;
+    --hub-title-lh:1.12;
+    --hub-count-size:.62rem;
+    --hub-count-lh:1.2;
+    --hub-desc-h:0px;
+    --hub-body-pad-y:8px;
+    --hub-body-gap:1px;
+  }
   .ppc-doors-hub a.ppc-door > .ppc-ticket__main{
     flex-direction:row;
     align-items:stretch;
@@ -252,36 +304,30 @@ html body .g-page .ppc-ticket--frame:hover .ppc-ticket__cta{
     flex:0 0 38%;
     width:38%;
     max-width:150px;
-    height:auto;
+    height:auto; /* stretch with the main; ticket height is equalized */
+    min-height:0;
     align-self:stretch;
   }
   .ppc-doors-hub a.ppc-door .ppc-ticket__body{
     flex:1 1 auto;
     padding:4px 8px 4px 10px;
     justify-content:center;
-    gap:1px;
-  }
-  .ppc-doors-hub a.ppc-door .ppc-ticket__title,
-  .ppc-doors-hub a.ppc-door h2{
-    font-size:.8rem;
-    line-height:1.12;
-    white-space:normal;
-    display:-webkit-box;
-    -webkit-line-clamp:2;
-    -webkit-box-orient:vertical;
-    overflow:hidden;
+    gap:var(--hub-body-gap);
   }
   .ppc-doors-hub a.ppc-door .ppc-door-desc{
     display:none!important;
-    min-height:0;
+    height:0!important;
+    min-height:0!important;
+    max-height:0!important;
+    flex:0 0 0!important;
+    overflow:hidden;
+    margin:0;
+    padding:0;
   }
   .ppc-doors-hub a.ppc-door .ppc-door-count{
     display:block!important;
-    margin:0;
-    min-height:0;
-    flex:0 0 auto;
     color:var(--door-mut)!important;
-    font:400 .62rem/1.2 var(--text,Inter,system-ui,sans-serif);
+    font:400 var(--hub-count-size)/var(--hub-count-lh) var(--text,Inter,system-ui,sans-serif);
   }
   html body .ppc-doors-hub .ppc-ticket__cta{
     min-height:24px;

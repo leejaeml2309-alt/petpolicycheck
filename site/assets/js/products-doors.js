@@ -1,4 +1,4 @@
-/* Products doors — 20261130v3g.
+/* Products doors — 20261130v3h.
    First-screen fit (6 tickets visible) + i18n from /data/products-doors.json.
    The page language follows the URL; empty translation keys fall back to English.
    Only CJK sentence punct (。．！？) joins the count with no space; Korean and
@@ -163,7 +163,7 @@
       var id = el.getAttribute("data-i18n-cat");
       var field = el.getAttribute("data-i18n-cat-field") || "title";
       var val;
-      if (field === "desc") val = doorDesc(data, lang, id);
+      if (field === "desc") val = t(data, lang, "categories." + id + ".blurb");
       else if (field === "count") val = visibleCount(data, lang, id);
       else val = t(data, lang, "categories." + id + "." + field);
       if (filled(val)) {
@@ -179,11 +179,16 @@
       if (!id) return;
       a.setAttribute("data-cat", id);
       var h = a.querySelector("h2, .ppc-ticket__title");
-      var p = a.querySelector("p, .ppc-door-desc");
+      var p = a.querySelector(".ppc-door-desc");
+      var cntEl = a.querySelector(".ppc-door-count");
       var title = t(data, lang, "categories." + id + ".title");
-      var desc = doorDesc(data, lang, id);
+      var desc = t(data, lang, "categories." + id + ".blurb");
       if (h && filled(title)) h.textContent = title;
       if (p && filled(desc)) p.textContent = desc;
+      if (cntEl) {
+        var cv = visibleCount(data, lang, id);
+        if (filled(cv)) cntEl.textContent = cv;
+      }
       var img = a.querySelector(".ppc-door-art img");
       var alt = t(data, lang, "categories." + id + ".alt");
       if (img && filled(alt)) img.setAttribute("alt", alt);
@@ -324,6 +329,14 @@
     var maxH = cols === 1 ? 120 : cols === 2 ? 230 : 248;
     if (!isFinite(rowH) || rowH < 40) return;
     var h = Math.max(minH, Math.min(maxH, rowH));
+    /* If minH would push the last first-screen row past the viewport, shrink
+       so all 6 tickets stay visible (EN metro map leaves less room). */
+    var bottom = top + h * rowsVisible + gap * (rowsVisible - 1);
+    if (bottom > vh - 2) {
+      var fitH = Math.floor((vh - 2 - top - gap * (rowsVisible - 1)) / rowsVisible);
+      var hardMin = cols === 1 ? 64 : cols === 2 ? 136 : 140;
+      if (isFinite(fitH) && fitH >= hardMin) h = fitH;
+    }
     grid.style.setProperty("--door-h", h + "px");
     grid.style.gridAutoRows = h + "px";
     equalize();
@@ -332,7 +345,7 @@
   function loadI18n() {
     var lang = langFromURL();
     /* English is already in the markup; still load so later edits to the JSON apply. */
-    fetch("/data/products-doors.json?v=20261130v3g")
+    fetch("/data/products-doors.json?v=20261130v3h")
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data) return;
