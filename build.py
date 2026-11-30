@@ -140,8 +140,6 @@ def custom_domain(cfg):
     return host
 
 
-ADSENSE = '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7693501377730690" crossorigin="anonymous"></script>'
-
 
 def ga4_measurement_id(cfg):
     """GA4 measurement id from config.json. Blank means do not emit the tag."""
@@ -284,9 +282,8 @@ def nav_links(root, path, i18n=False):
 
 # Header (fix6 v3): logo + horizontal nav (10 links) in the header row; under ~1100px the nav collapses into the "Menu" dropdown
 # (which also shows Advertise). A leaderboard ad band sits below the header line, site-wide.
-ADSENSE_CLIENT = "ca-pub-7693501377730690"
-# Reversible preview switch (2026-11-10). True restores AdSense units,
-# partner placeholders, and the /advertise/ offer. See docs/noads-reversible.md.
+# Ads are off permanently (Marc, 30 Nov 2026): no AdSense, no ads.txt.
+# SHOW_ADS also gates leftover partner placeholders and "Advertise here" slots.
 SHOW_ADS = False
 MENU_BTN = ('<button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">'
             '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>'
@@ -608,20 +605,12 @@ def page(cfg, title, desc, body, path, root, jsonld=None, canonical=None, noinde
     canon = canonical or f"{base}/{path}"
     ld = "".join(f'<script type="application/ld+json">{json.dumps(j, ensure_ascii=False)}</script>' for j in (jsonld or []))
     fi = True  # sitewide shell i18n via ppc-i18n.js (data-i18n on nav/footer)
-    # ads=False pages (checklist, forum forms) do not get the live header unit. If a new slot id is
-    # later pasted into one of extra_ad_keys, load adsbygoogle.js so that frame can go live without the header unit.
-    extra_live = any(unit_configured(cfg, k) for k in extra_ad_keys)
-    # GA4 is sitewide (including pages that do not load AdSense). Empty measurement id skips the tag.
+    # AdSense is permanently off (Marc, 30 Nov 2026). GA4 stays sitewide.
+    # extra_ad_keys is kept on the signature for callers; it no longer loads an ad script.
+    # GA4 is sitewide. Empty measurement id skips the tag.
     ga = ga4_head(cfg)
     ga_nl = (ga + "\n") if ga else ""
-    if not SHOW_ADS:
-        ads_head = ga_nl + (TP_DRIVE + "\n" if ads else "")
-    elif ads:
-        ads_head = ga_nl + ADSENSE + "\n" + TP_DRIVE + "\n"
-    elif extra_live:
-        ads_head = ga_nl + ADSENSE + "\n"
-    else:
-        ads_head = ga_nl
+    ads_head = ga_nl + ((TP_DRIVE + "\n") if TP_DRIVE and ads else "")
     extra_css_links = "".join(
         f'<link rel="stylesheet" href="{root}{href}">\n' for href in (extra_css or ())
     )
@@ -999,7 +988,7 @@ def build_privacy(cfg):
 <h2>Cookies</h2>
 <p>Our own code sets no cookies. The third-party {cookie_parties} services described below may set and read cookies, or use similar technologies such as web beacons and device identifiers, when you visit our pages or click a link. You can block or delete cookies in your browser settings.</p>
 <h2>Google AdSense</h2>
-<p>We do not currently load Google AdSense on these pages, so AdSense cookies are not set from this site today. Our publisher account may still appear in ads.txt. If we show AdSense units again, Google and its vendors may use cookies to show ads based on prior visits. You can use <a href="https://adssettings.google.com" rel="noopener" target="_blank">Google Ads Settings</a> and <a href="https://www.aboutads.info" rel="noopener" target="_blank">www.aboutads.info</a>. If you use those controls, any future units would not be personalized.</p>
+<p>We do not currently load Google AdSense on these pages, so AdSense cookies are not set from this site today. If we show AdSense units again, Google and its vendors may use cookies to show ads based on prior visits. You can use <a href="https://adssettings.google.com" rel="noopener" target="_blank">Google Ads Settings</a> and <a href="https://www.aboutads.info" rel="noopener" target="_blank">www.aboutads.info</a>. If you use those controls, any future units would not be personalized.</p>
 <p>To learn more, see <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">How Google uses information from sites or apps that use our services</a>.</p>
 <h2>Amazon Associates</h2>
 <p>Some product pages include Amazon Associates links to Amazon.com. If you buy through one, we may earn a commission at no extra cost to you. When you click an Amazon Associates link, you leave our site and Amazon may set cookies or use similar technology to record that the visit came from us, under Amazon's own privacy notice. We don't receive personal information about you from Amazon, only aggregated sales or commission reports. This never changes the policy information we publish. We do not use other affiliate programs.</p>
@@ -1076,7 +1065,6 @@ EXCLUSIVE_AD_UNITS = {
 }
 # 300×250 flex cells. Checklist (336×280) and forum (one 300×250, not a row of three) stay out.
 RECT_300 = ("inarticle", "home_mid", "airline_top", "guide_sponsor", "sidebar_or_footer", "header", "home_bottom", "site_footer")
-AD_PUSH = "<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>"
 _BREAK_TAG = re.compile(r"<(/?)(h2|aside|section|div|table|ul|ol|li|style|script)\b([^>]*)>", re.I)
 
 
@@ -1109,16 +1097,8 @@ def ad_ph(root, i18n=False):
 
 
 def live_ins(slot, key):
-    """AdSense <ins>. Medium-rectangle bands (including the three exclusive units, repeated) are fixed 300×250."""
-    client = f'data-ad-client="{ADSENSE_CLIENT}" data-ad-slot="{e(slot)}"'
-    if key in RECT_300:
-        return (f'<ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px;max-width:100%" {client}></ins>{AD_PUSH}')
-    if key == "checklist":
-        return (f'<ins class="adsbygoogle" style="display:inline-block;width:336px;height:280px;max-width:100%" {client}></ins>{AD_PUSH}')
-    if key == "forum_public":
-        return (f'<ins class="adsbygoogle" style="display:inline-block;width:300px;height:250px;max-width:100%" {client}></ins>{AD_PUSH}')
-    return (f'<ins class="adsbygoogle" style="display:block" {client} '
-            f'data-ad-format="horizontal" data-full-width-responsive="false"></ins>{AD_PUSH}')
+    """AdSense <ins> used to be emitted here. Always empty: no ads (Marc, 30 Nov 2026)."""
+    return ""
 
 
 def ad_frame(cfg, key, root, i18n=False, attrs=""):
@@ -3376,10 +3356,7 @@ def main():
             home = home.replace('</head>', f'<script src="assets/js/pastilles.js?v={PST_VER}" defer></script></head>', 1)
         ga = ga4_head(cfg)  # home is static HTML, not page(); still sitewide, still from config
         if ga and "googletagmanager.com/gtag/js" not in home:
-            if ADSENSE in home:
-                home = home.replace(ADSENSE, ga + "\n" + ADSENSE, 1)
-            else:
-                home = home.replace("</head>", ga + "\n</head>", 1)
+            home = home.replace("</head>", ga + "\n</head>", 1)
         (OUT / "index.html").write_text(home)
         shutil.copytree(ROOT / "static" / "assets", OUT / "assets")
         shutil.copy(ROOT / "static" / "assets" / "img" / "favicon.ico", OUT / "favicon.ico")
@@ -3520,7 +3497,6 @@ def main():
     urls.append((f"{base}/refund-policy.html", "2026-11-06"))
     sm = "".join(f"<url><loc>{e(u)}</loc><lastmod>{d}</lastmod></url>" for u, d in urls)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>\n')
-    (OUT / "ads.txt").write_text("google.com, pub-7693501377730690, DIRECT, f08c47fec0942fa0\n")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nSitemap: {base}/sitemap.xml\n")
     for k in (ROOT / "static").glob("*.txt"):  # IndexNow key file(s): static/<32-hex key>.txt -> site root
         if len(k.stem) == 32 and all(c in "0123456789abcdef" for c in k.stem) and k.read_text().strip() == k.stem:
