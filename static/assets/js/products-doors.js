@@ -1,3 +1,37 @@
+(function () {
+  /* Old aisle pages used in-page hashes (#underseat, #guides, …).
+     Send those bookmarks to the new sub-ticket URL. */
+  var path = location.pathname || "";
+  var m = path.match(/\/products\/(carriers|car|comfort|bowls|outdoor|crates|health|gifts|luggage)\/?$/);
+  if (!m) return;
+  var h = (location.hash || "").replace(/^#/, "").split("?")[0];
+  if (!h) return;
+  var MAP = {
+    underseat: "under-seat", "under-seat": "under-seat", under_seat: "under-seat",
+    guides: "guides", backpacks: "backpacks",
+    crash_tested: "crash-tested", "crash-tested": "crash-tested",
+    harnesses: "harnesses",
+    covers_boosters: "covers-boosters", "covers-boosters": "covers-boosters",
+    travel_beds: "travel-beds", "travel-beds": "travel-beds",
+    litter_pads: "litter-pads", "litter-pads": "litter-pads",
+    bowls: "bowls", bottles: "bottles",
+    life_jackets: "life-jackets", "life-jackets": "life-jackets",
+    coats_cooling: "coats-cooling", "coats-cooling": "coats-cooling",
+    hard_kennels: "hard-kennels", "hard-kennels": "hard-kennels",
+    travel_kit: "travel-kit", "travel-kit": "travel-kit",
+    calming: "calming",
+    first_aid: "first-aid", "first-aid": "first-aid",
+    id_airtag: "id-airtag", "id-airtag": "id-airtag",
+    toys: "toys", beds: "beds", travel: "travel", treats: "treats",
+    food_bags: "food-bags", "food-bags": "food-bags",
+    weekenders: "weekenders"
+  };
+  var slug = MAP[h] || MAP[h.replace(/-/g, "_")] || MAP[h.replace(/_/g, "-")];
+  if (!slug) return;
+  var base = path.endsWith("/") ? path : path + "/";
+  location.replace(base + slug + "/" + (location.search || ""));
+})();
+
 /* Products doors — 20261130v4b.
    First-screen fit (6 tickets visible) + i18n from /data/products-doors.json.
    The page language follows the URL; empty translation keys fall back to English.
@@ -359,7 +393,7 @@
   function loadI18n() {
     var lang = langFromURL();
     /* English is already in the markup; still load so later edits to the JSON apply. */
-    fetch("/data/products-doors.json?v=20261130v4b")
+    fetch("/data/products-doors.json?v=20261130v4d")
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data) return;
