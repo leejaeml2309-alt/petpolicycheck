@@ -1,5 +1,5 @@
 {
-  "version": "20261130v3s",
+  "version": "20261130v3g",
   "note": "Preview-only products doors (v3 polish). Existing translated strings are unchanged. New ticket.* labels are English until Traducteur delivers. Category order is GA4 screenPageViews (1 Sep–29 Nov 2026), original order as tie-break.",
   "langs": [
     "en",
@@ -1087,9 +1087,7 @@
           "products": [
             "sherpa-original-deluxe.html",
             "sleepypod-air.html",
-            "sleepypod-atom.html",
-            "sleepypod-mini.html",
-            "sturdibag-pro.html"
+            "sleepypod-atom.html"
           ],
           "guides": []
         },
@@ -1107,7 +1105,11 @@
           ],
           "guides": []
         }
-      ]
+      ],
+      "visible": {
+        "products": 5,
+        "guides": 3
+      }
     },
     {
       "id": "car",
@@ -1190,7 +1192,11 @@
             "dog-road-trip-packing-list.html"
           ]
         }
-      ]
+      ],
+      "visible": {
+        "products": 8,
+        "guides": 1
+      }
     },
     {
       "id": "comfort",
@@ -1249,8 +1255,7 @@
           "id": "litter_pads",
           "products": [
             "natures-miracle-disposable-litter-box.html",
-            "wee-wee-superior-performance-pads.html",
-            "wee-wee-cat-pads.html"
+            "wee-wee-superior-performance-pads.html"
           ],
           "guides": []
         },
@@ -1261,7 +1266,11 @@
             "cat-travel-checklist.html"
           ]
         }
-      ]
+      ],
+      "visible": {
+        "products": 5,
+        "guides": 1
+      }
     },
     {
       "id": "bowls",
@@ -1301,7 +1310,6 @@
           "id": "bowls",
           "products": [
             "sleepypod-yummy-travel-bowls.html",
-            "ruffwear-quencher.html",
             "kurgo-collaps-a-bowl.html"
           ],
           "guides": []
@@ -1320,7 +1328,11 @@
           ],
           "guides": []
         }
-      ]
+      ],
+      "visible": {
+        "products": 3,
+        "guides": 1
+      }
     },
     {
       "id": "outdoor",
@@ -1366,19 +1378,20 @@
         {
           "id": "coats_cooling",
           "products": [
-            "ruffwear-swamp-cooler-vest.html",
             "kurgo-loft-dog-jacket.html"
           ],
           "guides": []
         },
         {
           "id": "boots",
-          "products": [
-            "ruffwear-grip-trex-boots.html"
-          ],
+          "products": [],
           "guides": []
         }
-      ]
+      ],
+      "visible": {
+        "products": 3,
+        "guides": 0
+      }
     },
     {
       "id": "crates",
@@ -1431,7 +1444,11 @@
           ],
           "guides": []
         }
-      ]
+      ],
+      "visible": {
+        "products": 3,
+        "guides": 1
+      }
     },
     {
       "id": "health",
@@ -1495,7 +1512,6 @@
           "id": "calming",
           "products": [
             "thundershirt-for-dogs.html",
-            "thundershirt-for-cats.html",
             "thunderease-dog-calming-spray.html",
             "feliway-classic-spray.html",
             "adaptil-calming-spray.html",
@@ -1514,12 +1530,15 @@
         {
           "id": "id_airtag",
           "products": [
-            "belkin-airtag-secure-holder.html",
-            "red-dingo-id-tag.html"
+            "belkin-airtag-secure-holder.html"
           ],
           "guides": []
         }
-      ]
+      ],
+      "visible": {
+        "products": 8,
+        "guides": 0
+      }
     },
     {
       "id": "gifts",
@@ -1549,7 +1568,11 @@
           "products": [],
           "guides": []
         }
-      ]
+      ],
+      "visible": {
+        "products": 36,
+        "guides": 0
+      }
     },
     {
       "id": "luggage",
@@ -1612,7 +1635,6 @@
         {
           "id": "food_bags",
           "products": [
-            "sleepypod-go-bag.html",
             "ruffwear-kibble-kaddie.html",
             "kurgo-kibble-carrier.html"
           ],
@@ -1624,20 +1646,20 @@
             "mobile-dog-gear-weekender-backpack.html",
             "mobile-dog-gear-week-away-bag.html",
             "mobile-dog-gear-rolling-week-away.html",
-            "outward-hound-travel-essentials-bag.html",
             "petsafe-happy-ride-travel-bag.html"
           ],
           "guides": []
         },
         {
           "id": "organizers",
-          "products": [
-            "mobile-dog-gear-car-seat-organizer.html",
-            "orvis-tough-trail-tote.html"
-          ],
+          "products": [],
           "guides": []
         }
-      ]
+      ],
+      "visible": {
+        "products": 6,
+        "guides": 0
+      }
     }
   ]
 }

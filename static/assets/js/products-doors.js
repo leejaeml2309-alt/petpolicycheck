@@ -1,4 +1,4 @@
-/* Products doors — 20261130v3s.
+/* Products doors — 20261130v3g.
    First-screen fit (6 tickets visible) + i18n from /data/products-doors.json.
    The page language follows the URL; empty translation keys fall back to English.
    Only CJK sentence punct (。．！？) joins the count with no space; Korean and
@@ -38,9 +38,41 @@
     return /(?:다[.．]|[.!?…。．！？])$/.test(s);
   }
 
+  function visibleOf(data, id) {
+    var cats = (data && data.categories) || [];
+    for (var i = 0; i < cats.length; i++) {
+      if (cats[i] && cats[i].id === id) return cats[i].visible || null;
+    }
+    return null;
+  }
+
+  function visibleCount(data, lang, id) {
+    var vis = visibleOf(data, id);
+    if (!vis) return t(data, lang, "categories." + id + ".count");
+    var nP = vis.products || 0;
+    var nG = vis.guides || 0;
+    /* Gifts keeps its existing translated "N gifts" string when the total is unchanged. */
+    if (id === "gifts") {
+      var baked = t(data, lang, "categories.gifts.count");
+      if (!nG && baked && String(baked).indexOf(String(nP)) !== -1) return baked;
+    }
+    var parts = [];
+    if (nP > 0) {
+      var pk = nP === 1 ? "ticket.count_product" : "ticket.count_products";
+      var pt = t(data, lang, pk);
+      if (filled(pt)) parts.push(String(pt).replace(/\{n\}/g, String(nP)));
+    }
+    if (nG > 0) {
+      var gk = nG === 1 ? "ticket.count_guide" : "ticket.count_guides";
+      var gt = t(data, lang, gk);
+      if (filled(gt)) parts.push(String(gt).replace(/\{n\}/g, String(nG)));
+    }
+    return parts.join(" · ");
+  }
+
   function doorDesc(data, lang, id) {
     var b = t(data, lang, "categories." + id + ".blurb");
-    var c = t(data, lang, "categories." + id + ".count");
+    var c = visibleCount(data, lang, id);
     if (b && c) {
       var s = String(b).replace(/\s+$/g, "");
       /* Drop a leftover ASCII period or space after an already-final sentence. */
@@ -130,7 +162,10 @@
     document.querySelectorAll("[data-i18n-cat]").forEach(function (el) {
       var id = el.getAttribute("data-i18n-cat");
       var field = el.getAttribute("data-i18n-cat-field") || "title";
-      var val = field === "desc" ? doorDesc(data, lang, id) : t(data, lang, "categories." + id + "." + field);
+      var val;
+      if (field === "desc") val = doorDesc(data, lang, id);
+      else if (field === "count") val = visibleCount(data, lang, id);
+      else val = t(data, lang, "categories." + id + "." + field);
       if (filled(val)) {
         if (el.tagName === "IMG" && field === "alt") el.setAttribute("alt", val);
         else el.textContent = val;
@@ -297,7 +332,7 @@
   function loadI18n() {
     var lang = langFromURL();
     /* English is already in the markup; still load so later edits to the JSON apply. */
-    fetch("/data/products-doors.json?v=20261130v3s")
+    fetch("/data/products-doors.json?v=20261130v3g")
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data) return;
