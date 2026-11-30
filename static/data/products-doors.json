@@ -1,5 +1,5 @@
 {
-  "version": "20261130doors3",
+  "version": "20261130doors4",
   "note": "i18n: strings.<lang> holds all UI copy (hub + per-category title/blurb/count/lead/meta/alt). Language follows the URL (/es/, /fr/, /de/, /it/, /ja/, /ko/); empty keys fall back to English. crumb_home is the existing live breadcrumb home label for that language, not a literal translation of Entrance. Root categories[] is structural only (id, slug, drawing, products, guides).",
   "langs": [
     "en",

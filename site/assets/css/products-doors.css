@@ -1,4 +1,4 @@
-/* Products doors hub — 20261130doors3. PCC signage, 9 identical tickets.
+/* Products doors hub — 20261130doors4. PCC signage, 9 identical tickets.
    First screen aims to show 6 tickets without scrolling (2×3 / 3×2 / 6×1).
    Door descriptions use a reserved 2-line slot (no ellipsis). */
 .ppc-doors-hub{--door-gold:#c9a24a;--door-red:#7a1f1f;--door-bg:#2a0a0c;--door-ink:#12080a;--door-head:#f5ecd6;--door-mut:#c4b8a4;--door-gap:10px}

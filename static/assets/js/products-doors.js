@@ -1,4 +1,4 @@
-/* Products doors — 20261130doors3.
+/* Products doors — 20261130doors4.
    First-screen fit (6 tickets visible) + i18n from /data/products-doors.json.
    The page language follows the URL; empty translation keys fall back to English. */
 (function () {
@@ -31,15 +31,36 @@
     return walk((data.strings && data.strings.en) || {}, parts) || "";
   }
 
+  function alreadyEnded(s) {
+    /* Latin/Korean period or ellipsis, or CJK 。．！？ — including Korean 다. */
+    return /(?:다[.．]|[.!?…。．！？])$/.test(s);
+  }
+
   function doorDesc(data, lang, id) {
     var b = t(data, lang, "categories." + id + ".blurb");
     var c = t(data, lang, "categories." + id + ".count");
     if (b && c) {
-      var s = b.replace(/\s+$/, "");
-      if (!/[.!?…。．！？]$/.test(s)) s += ".";
-      var cnt = c.replace(/\s+$/, "");
-      if (!/[.!?…。．！？]$/.test(cnt)) cnt += ".";
-      return s + " " + cnt;
+      var s = String(b).replace(/\s+$/g, "");
+      /* Drop a leftover ASCII period or space after an already-final sentence. */
+      s = s.replace(/([。．！？])[.\s\u00a0\u3000]+$/g, "$1");
+      s = s.replace(/([.!?…])(?:\s*[.])+\s*$/g, "$1");
+      var cnt = String(c).replace(/^\s+|\s+$/g, "");
+      if (!alreadyEnded(s)) s += ".";
+      /* JA/KO counters are not Latin sentences; do not hang an ASCII period on them. */
+      if (lang === "ja" || lang === "ko") {
+        cnt = cnt.replace(/[.\s]+$/g, "");
+      } else if (!alreadyEnded(cnt)) {
+        cnt += ".";
+      }
+      /* No space after 。．！？ or (in Korean) 다. / a final period. */
+      var noSpace = /[。．！？]$/.test(s) || (lang === "ko" && /(?:다[.．]|[.])$/.test(s));
+      var joined = noSpace ? (s + cnt) : (s + " " + cnt);
+      joined = joined.replace(/。[.\s]+/g, "。")
+                     .replace(/．[.\s]+/g, "．")
+                     .replace(/\?\s+\./g, "?")
+                     .replace(/\.{2,}/g, ".")
+                     .replace(/\.\s+\./g, ".");
+      return joined;
     }
     return b || c || "";
   }
@@ -210,7 +231,7 @@
   function loadI18n() {
     var lang = langFromURL();
     /* English is already in the markup; still load so later edits to the JSON apply. */
-    fetch("/data/products-doors.json?v=20261130doors3")
+    fetch("/data/products-doors.json?v=20261130doors4")
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data) return;
