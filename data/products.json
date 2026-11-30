@@ -121,115 +121,6 @@
       ]
     },
     {
-      "slug": "sleepypod-mini",
-      "name": "Sleepypod Mini",
-      "brand": "Sleepypod",
-      "category": "soft_carrier",
-      "official_url": "https://sleepypod.com/products/mini",
-      "construction": null,
-      "dims_note": "Round carrier: Sleepypod lists 13 in diameter and 11 in tall (bed + dome). We compare it as a 13 x 13 in footprint.",
-      "maker_says": [
-        "Sleepypod says the Mini is \"small enough to fit under an airline seat\" and lists a Center for Pet Safety certification for pets up to 7 lb."
-      ],
-      "sizes": [
-        {
-          "name": "One size",
-          "L": 13,
-          "W": 13,
-          "H": 11,
-          "unit": "in",
-          "pet": "kittens, puppies or toy breeds (certified for pets up to 7 lb per Sleepypod)"
-        }
-      ],
-      "amazon_asins": [
-        {
-          "asin": "B001DBRF4E",
-          "size": "One size",
-          "variant": "Black",
-          "amazon_title": "Sleepypod® Mini, Crash Tested Pet Bed/Car Seat/Carrier, Black, Under 7lbs",
-          "verified": "2026-11-26"
-        }
-      ]
-    },
-    {
-      "slug": "sturdibag-pro",
-      "name": "SturdiBag Pro 3.0 Travel Pet Carrier",
-      "brand": "Sturdi Products",
-      "category": "soft_carrier",
-      "official_url": "https://sturdiproducts.com/products/sturdibag-pro-luxe",
-      "construction": "Soft-sided (per Sturdi Products)",
-      "dims_note": "Sturdi lists depth (D) x width (W) x height (H); we treat depth as length.",
-      "maker_says": [
-        "Sturdi says the carrier is airline compliant for in-cabin travel on most major airlines, excluding the XL and XXL sizes.",
-        "Sturdi says flexible height rods adjust to varying seat dimensions (no compressed height is published)."
-      ],
-      "sizes": [
-        {
-          "name": "Small",
-          "L": 18,
-          "W": 10,
-          "H": 9.25,
-          "unit": "in",
-          "pet": "pet weight limit 25 lb / 11 kg"
-        },
-        {
-          "name": "Medium",
-          "L": 15,
-          "W": 12,
-          "H": 11.75,
-          "unit": "in",
-          "pet": "pet weight limit 25 lb / 11 kg"
-        },
-        {
-          "name": "Large",
-          "L": 18,
-          "W": 11.5,
-          "H": 11.5,
-          "unit": "in",
-          "pet": "pet weight limit 30 lb / 13 kg"
-        },
-        {
-          "name": "XL",
-          "L": 20,
-          "W": 12,
-          "H": 15,
-          "unit": "in",
-          "pet": "pet weight limit 40 lb / 18 kg (not for in-cabin use per Sturdi)"
-        },
-        {
-          "name": "XXL",
-          "L": 23,
-          "W": 15,
-          "H": 14,
-          "unit": "in",
-          "pet": "pet weight limit 50 lb / 22 kg (not for in-cabin use per Sturdi)"
-        }
-      ],
-      "amazon_asins": [
-        {
-          "asin": "B0F2846XNC",
-          "size": "Small",
-          "variant": "Blue Jay",
-          "amazon_title": "SturdiBag Pro 3.0 Pet Travel Carrier for Cats and Dogs – Soft-Sided with Safety Clips and Seatbelt Straps for Airplane or Car Travel | Small, Blue Jay",
-          "verified": "2026-11-26"
-        },
-        {
-          "asin": "B0F285LFT9",
-          "size": "Medium",
-          "variant": "Earthy Tan",
-          "amazon_title": "SturdiBag Pro 3.0 Pet Travel Carrier for Cats and Dogs – Soft-Sided with Safety Clips and Seatbelt Straps for Airplane or Car Travel | Medium, Earthy Tan",
-          "verified": "2026-11-26"
-        },
-        {
-          "asin": "B0F2862YRW",
-          "size": "Large",
-          "variant": "Black",
-          "amazon_title": "SturdiBag Pro 3.0 Pet Travel Carrier for Cats and Dogs – Soft-Sided with Safety Clips and Seatbelt Straps for Airplane or Car Travel | Large, Black",
-          "verified": "2026-11-26"
-        }
-      ]
-    },
-    {
       "slug": "sherpa-elevation-backpack",
       "name": "Sherpa Elevation Pet Backpack (Medium)",
       "brand": "Sherpa",
@@ -415,13 +306,6 @@
           "verified": "2026-11-26"
         },
         {
-          "asin": "B0012JLOSU",
-          "size": "36\"",
-          "variant": "Bleached Linen",
-          "amazon_title": "Petmate Ultra Vari Kennel, 36-Inch, For Pets 50-70 Pounds, Bleached Linen",
-          "verified": "2026-11-26"
-        },
-        {
           "asin": "B00186XALG",
           "size": "40\"",
           "variant": null,
@@ -467,35 +351,6 @@
           "verified": "2026-11-26",
           "note": "Canonical URL is /Sleepypod-Yummy-Travel-Bowls-Small/dp/B08JX7BNP6"
         }
-      ]
-    },
-    {
-      "slug": "ruffwear-quencher",
-      "name": "Ruffwear Quencher Packable Dog Bowl",
-      "brand": "Ruffwear",
-      "category": "bowl",
-      "official_url": "https://ruffwear.com/products/quencher-packable-dog-bowl",
-      "amazon_asins": [
-        {
-          "asin": "B0CLB4YPM1",
-          "variant": "Spring Mountains, Medium",
-          "amazon_title": "Ruffwear, Quencher Collapsible Dog Bowl, Spring Mountains, Medium",
-          "verified": "2026-10-23"
-        }
-      ],
-      "pets": [
-        "dog"
-      ],
-      "construction": "Collapsible fabric bowl (per Ruffwear)",
-      "dims_note": "Available in one size (Medium).",
-      "maker_says": [
-        "Ruffwear says the Quencher folds to fit in a pocket or backpack."
-      ],
-      "spec_rows": [
-        [
-          "Medium",
-          "Opening 5.5 in (14 cm); capacity 4.2 cups (1 L)"
-        ]
       ]
     },
     {
@@ -1047,57 +902,6 @@
       ]
     },
     {
-      "slug": "ruffwear-swamp-cooler-vest",
-      "name": "Ruffwear Swamp Cooler Cooling Dog Vest",
-      "brand": "Ruffwear",
-      "category": "clothing",
-      "official_url": "https://ruffwear.com/products/swamp-cooler-dog-cooling-vest",
-      "pets": [
-        "dog"
-      ],
-      "dims_note": "Girth is measured around the widest part of the rib cage. Ruffwear's two size charts on the page give different advice for in-between sizes, so check the chart before ordering.",
-      "summary": "Evaporative cooling vest; girth 13–42 in",
-      "maker_says": [
-        "Ruffwear says you soak the vest before use for evaporative cooling and re-soak it when it dries; the outer layer reflects heat and offers UPF 50+.",
-        "Ruffwear says a leash portal on the back lets it be worn over most harnesses."
-      ],
-      "spec_rows": [
-        [
-          "XXS",
-          "Girth 13–17 in (33–43 cm)"
-        ],
-        [
-          "XS",
-          "Girth 17–22 in (43–56 cm)"
-        ],
-        [
-          "S",
-          "Girth 22–27 in (56–69 cm)"
-        ],
-        [
-          "M",
-          "Girth 27–32 in (69–81 cm)"
-        ],
-        [
-          "L",
-          "Girth 32–36 in (81–91 cm)"
-        ],
-        [
-          "XL",
-          "Girth 36–42 in (91–107 cm)"
-        ]
-      ],
-      "amazon_asins": [
-        {
-          "asin": "B0DN471DKT",
-          "size": "Large",
-          "variant": "Graphite Gray",
-          "amazon_title": "Ruffwear, Swamp Cooler Dog Vest, Graphite Gray, Large",
-          "verified": "2026-11-26"
-        }
-      ]
-    },
-    {
       "slug": "kurgo-loft-dog-jacket",
       "name": "Kurgo Loft Dog Jacket",
       "brand": "Kurgo",
@@ -1139,40 +943,6 @@
           "size": "Large",
           "variant": "Pressed Leaf",
           "amazon_title": "Kurgo Loft Dog Jacket, Pressed Leaf, Large",
-          "verified": "2026-11-26"
-        }
-      ]
-    },
-    {
-      "slug": "ruffwear-grip-trex-boots",
-      "name": "Ruffwear Grip Trex Dog Boots",
-      "brand": "Ruffwear",
-      "category": "clothing",
-      "official_url": "https://ruffwear.com/products/grip-trex-dog-boot-pairs",
-      "pets": [
-        "dog"
-      ],
-      "dims_note": "Ruffwear says to measure across the widest part of each paw while it bears weight, measure all paws (front paws are often wider), and size down if between sizes.",
-      "summary": "Boots sold in pairs; paw width 1.5–3.25 in",
-      "maker_says": [
-        "Ruffwear says the boots have a Vibram non-marking outsole and a hook-and-loop cinch closure, and suggests checking the fit 15 minutes into an activity."
-      ],
-      "spec_rows": [
-        [
-          "Sizes (paw width)",
-          "1.50 in (38 mm), 1.75 in (44 mm), 2.00 in (51 mm), 2.25 in (57 mm), 2.50 in (64 mm), 2.75 in (70 mm), 3.00 in (76 mm), 3.25 in (83 mm)"
-        ],
-        [
-          "Pack",
-          "Set of two boots"
-        ]
-      ],
-      "amazon_asins": [
-        {
-          "asin": "B01MT8OV48",
-          "size": "2.50\"",
-          "variant": "Obsidian Black, 2-count (1 pair)",
-          "amazon_title": "Ruffwear, Grip Trex Dog Shoes - 2 Count, Obsidian Black, 2.50\"",
           "verified": "2026-11-26"
         }
       ]
@@ -1228,44 +998,6 @@
           "size": "Medium",
           "variant": "Heather Gray",
           "amazon_title": "ThunderShirt for Dogs Calming Anxiety Vest, Medium, Heather Gray",
-          "verified": "2026-11-26"
-        }
-      ]
-    },
-    {
-      "slug": "thundershirt-for-cats",
-      "name": "ThunderShirt for Cats",
-      "brand": "ThunderShirt",
-      "category": "calming",
-      "official_url": "https://thundershirt.com/products/thundershirt-for-cats",
-      "pets": [
-        "cat"
-      ],
-      "dims_note": "Cat weight ranges as listed in the size selector on the ThunderShirt page.",
-      "summary": "Calming wrap for cats; 3 sizes by weight",
-      "maker_says": [
-        "ThunderShirt says the wrap is meant to reduce anxiety during vet visits, nail trimming and travel, describes it as \"over 80% effective\" (a company claim), and says the fabric is machine-washable."
-      ],
-      "spec_rows": [
-        [
-          "S",
-          "Under 9 lb"
-        ],
-        [
-          "M",
-          "9–13 lb"
-        ],
-        [
-          "L",
-          "Over 13 lb"
-        ]
-      ],
-      "amazon_asins": [
-        {
-          "asin": "B007Y31JP6",
-          "size": "Medium (9 to 13 lb)",
-          "variant": "Heather Gray",
-          "amazon_title": "Thundershirt Classic Cat Anxiety Jacket, Heather Gray, Medium (9 to 13 lbs), THU-009",
           "verified": "2026-11-26"
         }
       ]
@@ -1444,44 +1176,6 @@
       ]
     },
     {
-      "slug": "wee-wee-cat-pads",
-      "name": "Four Paws Wee-Wee Cat Pads",
-      "brand": "Four Paws",
-      "category": "potty",
-      "official_url": "https://www.fourpaws.com/products/wee-wee-cat-pee-pads",
-      "pets": [
-        "cat"
-      ],
-      "dims_note": "",
-      "summary": "Pads that go under a litter box, 28 x 30 in",
-      "maker_says": [
-        "Four Paws says the pads go under the litter box to catch accidents, spills and tracked litter, and neutralize cat urine ammonia odors."
-      ],
-      "spec_rows": [
-        [
-          "Pad size",
-          "28 x 30 in"
-        ],
-        [
-          "Count",
-          "10 pads"
-        ],
-        [
-          "Scents",
-          "Fresh Scent or Unscented"
-        ]
-      ],
-      "amazon_asins": [
-        {
-          "asin": "B0FHTV5TDB",
-          "size": "10 Count",
-          "variant": "Unscented",
-          "amazon_title": "Four Paws Wee-Wee Cat Pads, Unscented, 10 Count",
-          "verified": "2026-11-26"
-        }
-      ]
-    },
-    {
       "slug": "petmate-kennel-airline-travel-kit",
       "name": "Petmate Kennel Airline Travel Kit",
       "brand": "Petmate",
@@ -1508,41 +1202,6 @@
           "size": null,
           "variant": "290300",
           "amazon_title": "Petmate 290300 Kennel Travel Kit for Pets",
-          "verified": "2026-11-26"
-        }
-      ]
-    },
-    {
-      "slug": "sleepypod-go-bag",
-      "name": "Sleepypod Go Bag",
-      "brand": "Sleepypod",
-      "category": "travel_gear",
-      "official_url": "https://sleepypod.com/products/go-bag",
-      "pets": [
-        "dog",
-        "cat"
-      ],
-      "dims_note": "Wipe clean with a damp, soapy cloth, per Sleepypod.",
-      "summary": "Cross-body bag for pet essentials, 16 x 14 x 5 in",
-      "maker_says": [
-        "Sleepypod says the cross-body bag organizes pet essentials for air travel, everyday use or emergency kits, with a padded pocket for documents or a tablet."
-      ],
-      "spec_rows": [
-        [
-          "Main compartment",
-          "16 in tall x 14 in wide x 5 in deep (16 in wide with side pockets extended); 1.2 lb"
-        ],
-        [
-          "Included",
-          "2 padded mini cubes (4.5 x 6.5 x 4.5 in each) and 1 insulated food bag (13 x 7 x 4.5 in open, 7 x 7 x 4.5 in rolled)"
-        ]
-      ],
-      "amazon_asins": [
-        {
-          "asin": "B08JWLDJ1B",
-          "size": null,
-          "variant": "Jet Black",
-          "amazon_title": "Sleepypod® Go Travel Bag, Dog/Cat Pet Parent Travel Bag, Jet Black",
           "verified": "2026-11-26"
         }
       ]
@@ -1725,109 +1384,6 @@
           "size": "Medium/Large",
           "variant": "Black",
           "amazon_title": "Mobile Dog Gear, Week Away Dog Travel Bag for Medium and Large Dogs, Includes Lined Food Carriers and 2 Collapsible Dog Bowl, Black",
-          "verified": "2026-11-26"
-        }
-      ]
-    },
-    {
-      "slug": "mobile-dog-gear-car-seat-organizer",
-      "name": "Mobile Dog Gear Car Seat Back Organizer",
-      "brand": "Mobile Dog Gear",
-      "category": "travel_gear",
-      "official_url": "",
-      "pets": [
-        "dog"
-      ],
-      "dims_note": "Figures below are taken from the Amazon product page, checked on 26 November 2026. We have not tested the product ourselves.",
-      "summary": "Car-seat back organizer; Amazon lists 12.8 × 12.8 × 2.6 in, 1 lb",
-      "maker_says": [
-        "The Amazon listing describes a car-seat back organizer with a built-in waste-bag dispenser and one bag roll, and states that it meets airline requirements."
-      ],
-      "spec_rows": [
-        [
-          "Product dimensions",
-          "Amazon lists 12.8 × 12.8 × 2.6 in, 1 lb"
-        ],
-        [
-          "Color in this listing",
-          "Black"
-        ],
-        [
-          "Included, per the listing",
-          "Built-in waste-bag dispenser and 1 bag roll"
-        ]
-      ],
-      "amazon_asins": [
-        {
-          "asin": "B08ZD5G9P7",
-          "size": null,
-          "variant": "Black",
-          "amazon_title": "Mobile Dog Gear, Car Seat Back Organizer Travel Bag, Includes Built-in Waste Bag Dispenser and 1 Bag Roll, Black, Meets Airline Requirements",
-          "verified": "2026-11-26"
-        }
-      ]
-    },
-    {
-      "slug": "orvis-tough-trail-tote",
-      "name": "Orvis Tough Trail Dog Travel Tote",
-      "brand": "Orvis",
-      "category": "travel_gear",
-      "official_url": "",
-      "pets": [
-        "dog"
-      ],
-      "dims_note": "Figures below are taken from the Amazon product page, checked on 26 November 2026. We have not tested the product ourselves.",
-      "summary": "Water-resistant dog travel tote, Asphalt",
-      "maker_says": [
-        "The Amazon listing describes a durable, water-resistant tote bag for pets, in Asphalt."
-      ],
-      "spec_rows": [
-        [
-          "Color in this listing",
-          "Asphalt"
-        ],
-        [
-          "Design, per the listing",
-          "Water-resistant tote for pets"
-        ]
-      ],
-      "amazon_asins": [
-        {
-          "asin": "B0DV125WNQ",
-          "size": "One Size",
-          "variant": "Asphalt",
-          "amazon_title": "Orvis Tough Trail Dog Travel Tote - Durable Tote Bag for Pets, Stylish Handbags for Outdoor Adventures, Water-Resistant Design, Asphalt",
-          "verified": "2026-11-26"
-        }
-      ]
-    },
-    {
-      "slug": "outward-hound-travel-essentials-bag",
-      "name": "Outward Hound Designer Pet Travel Essentials Bag and Kit",
-      "brand": "Outward Hound",
-      "category": "travel_gear",
-      "official_url": "",
-      "pets": [
-        "dog",
-        "cat"
-      ],
-      "dims_note": "Figures below are taken from the Amazon product page, checked on 26 November 2026. We have not tested the product ourselves.",
-      "summary": "Travel essentials bag and kit; Amazon lists 7.5 × 3 × 10 in, 8.8 oz",
-      "maker_says": [
-        "The Amazon listing presents this as a designer pet travel essentials bag and kit."
-      ],
-      "spec_rows": [
-        [
-          "Product dimensions",
-          "Amazon lists 7.5 × 3 × 10 in, 8.8 oz"
-        ]
-      ],
-      "amazon_asins": [
-        {
-          "asin": "B001MV7WWK",
-          "size": null,
-          "variant": null,
-          "amazon_title": "Outward Hound Kyjen Designer Pet Travel Essentials Bag and Kit",
           "verified": "2026-11-26"
         }
       ]
@@ -2104,40 +1660,6 @@
           "verified": "2026-11-26"
         }
       ]
-    },
-    {
-      "slug": "red-dingo-id-tag",
-      "name": "Red Dingo Personalized Bone Pet ID Tag",
-      "brand": "Red Dingo",
-      "category": "id_gps",
-      "official_url": "",
-      "pets": [
-        "dog"
-      ],
-      "dims_note": "Figures below are taken from the Amazon product page, checked on 26 November 2026. We have not tested the product ourselves.",
-      "summary": "Personalized bone-shaped ID tag, Medium Red",
-      "maker_says": [
-        "The Amazon listing presents this as a Red Dingo personalized bone pet ID dog tag, Medium, Red."
-      ],
-      "spec_rows": [
-        [
-          "Size and color in this listing",
-          "Medium, Red"
-        ],
-        [
-          "Shape",
-          "Bone, per the listing"
-        ]
-      ],
-      "amazon_asins": [
-        {
-          "asin": "B0743XVC54",
-          "size": "Medium",
-          "variant": "Red",
-          "amazon_title": "Red Dingo Personalized Bone Pet ID Dog Tag (Medium Red)",
-          "verified": "2026-11-26"
-        }
-      ]
     }
   ],
   "guides": [
@@ -2222,6 +1744,66 @@
     {
       "name": "Adaptil Travel Spray (US)",
       "reason": "The US Adaptil page redirects to ThunderEase Calming Spray (same maker, Ceva), which we list instead."
+    },
+    {
+      "name": "Sleepypod Mini",
+      "reason": "Amazon US rating or review count is below the 4.2-star and 300-review threshold (checked 30 Nov 2026).",
+      "slug": "sleepypod-mini"
+    },
+    {
+      "name": "SturdiBag Pro 3.0 Travel Pet Carrier",
+      "reason": "Amazon US rating or review count is below the 4.2-star and 300-review threshold (checked 30 Nov 2026).",
+      "slug": "sturdibag-pro"
+    },
+    {
+      "name": "Ruffwear Quencher Packable Dog Bowl",
+      "reason": "Amazon US rating or review count is below the 4.2-star and 300-review threshold (checked 30 Nov 2026).",
+      "slug": "ruffwear-quencher"
+    },
+    {
+      "name": "Ruffwear Swamp Cooler Cooling Dog Vest",
+      "reason": "Amazon US rating or review count is below the 4.2-star and 300-review threshold (checked 30 Nov 2026).",
+      "slug": "ruffwear-swamp-cooler-vest"
+    },
+    {
+      "name": "Ruffwear Grip Trex Dog Boots",
+      "reason": "Amazon US rating or review count is below the 4.2-star and 300-review threshold (checked 30 Nov 2026).",
+      "slug": "ruffwear-grip-trex-boots"
+    },
+    {
+      "name": "ThunderShirt for Cats",
+      "reason": "Amazon US rating or review count is below the 4.2-star and 300-review threshold (checked 30 Nov 2026).",
+      "slug": "thundershirt-for-cats"
+    },
+    {
+      "name": "Four Paws Wee-Wee Cat Pads",
+      "reason": "Amazon US rating or review count is below the 4.2-star and 300-review threshold (checked 30 Nov 2026).",
+      "slug": "wee-wee-cat-pads"
+    },
+    {
+      "name": "Sleepypod Go Bag",
+      "reason": "Amazon US rating or review count is below the 4.2-star and 300-review threshold (checked 30 Nov 2026).",
+      "slug": "sleepypod-go-bag"
+    },
+    {
+      "name": "Mobile Dog Gear Car Seat Back Organizer",
+      "reason": "Amazon US rating or review count is below the 4.2-star and 300-review threshold (checked 30 Nov 2026).",
+      "slug": "mobile-dog-gear-car-seat-organizer"
+    },
+    {
+      "name": "Orvis Tough Trail Dog Travel Tote",
+      "reason": "Amazon US rating or review count is below the 4.2-star and 300-review threshold (checked 30 Nov 2026).",
+      "slug": "orvis-tough-trail-tote"
+    },
+    {
+      "name": "Outward Hound Designer Pet Travel Essentials Bag and Kit",
+      "reason": "Amazon US rating or review count is below the 4.2-star and 300-review threshold (checked 30 Nov 2026).",
+      "slug": "outward-hound-travel-essentials-bag"
+    },
+    {
+      "name": "Red Dingo Personalized Bone Pet ID Tag",
+      "reason": "Amazon US rating or review count is below the 4.2-star and 300-review threshold (checked 30 Nov 2026).",
+      "slug": "red-dingo-id-tag"
     }
   ]
 }
