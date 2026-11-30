@@ -19,10 +19,10 @@
     { sel: ".ht-cities > a", o: "p", title: "b", ctaText: "City guide", accent: "#d3a0b1" },
     { sel: "li.scard", o: "l", title: ".sh", cta: ".slink a", accent: "#9dc2a0" },
     { sel: ".adopt-grid > a.adopt-card", o: "l", title: "h3", cta: ".ppc-btn", accent: "#9dc2a0" },
-    { sel: ".theme-adoptions main > section.gcard", o: "l", title: ":scope > h2", stubLabel: "Line 8 · Community", accent: "#9dc2a0", section: 1 },
+    { sel: ".theme-adoptions main > section.gcard", o: "l", title: ":scope > h2", stubLabel: "Line 7 · Community", accent: "#9dc2a0", section: 1 },
     { sel: ".theme-veterans main > section.gcard", o: "l", title: ":scope > h2", stubLabel: "Line M · Veterans", accent: "#0a2e5c", section: 1 },
     { sel: ".gdir-grid > .gcard", o: "l", title: ".gc-h > a", dupCta: "Visit", accent: "#c6a4db" },
-    { sel: ".theme-flight .ppc-split > .ppc-split__panel", o: "l", title: ".ppc-split__h", stubLabel: "Line 1 · Routes", accent: GOLD, section: 1 }
+    { sel: ".theme-flight .ppc-split > .ppc-split__panel", o: "l", title: ".ppc-split__h", stubLabel: "Line 5 · Routes", accent: GOLD, section: 1 }
   ];
   function mk(cls) { var d = document.createElement("div"); d.className = cls; return d; }
   function arrow(el) {

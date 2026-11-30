@@ -294,3 +294,106 @@ html.ppc-v2 .ppc-mmap__case.is-on{opacity:1}
     max-height:min(70vh, 720px)
   }
 }
+
+/* ===== v9 (preview 2026-12-01): marshalling-yard metro. Civil gate (8 parallel lines) + Military gate (1 line).
+   Header strip is compact and collapsible on every English page; the map/list opens on demand. ===== */
+.ppc-metro--v9 .ppc-mmap,.ppc-metro--v9 .ppc-metro__cur,.ppc-metro--v9 .ppc-metro__all,.ppc-metro--v9 .ppc-metro__all-btn{display:none!important}
+html.ppc-v2 .ppc-metro--v9{padding:6px 12px;margin:8px auto 4px}
+.ppc-metro--v9 .ppc-metro__bar{flex-wrap:nowrap}
+.ppc-metro--v9 .ppc-metro__where{flex:1 1 auto;min-width:0}
+.ppc-yard__toggle{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;border:1px solid #d9b765;
+  background:#0b1d45;color:#f5ecd6;font:700 .76rem/1.1 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+.ppc-yard__toggle::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .15s}
+.ppc-yard__toggle[aria-expanded="true"]::after{transform:translateY(1px) rotate(-135deg)}
+.ppc-yard__toggle:hover{background:#12295a}
+.ppc-yard__toggle:focus-visible{outline:3px solid #f0d58c;outline-offset:2px}
+.ppc-yard__tm{display:none}
+.ppc-yard[hidden]{display:none!important}
+.ppc-yard--strip{margin-top:8px;border-top:1px solid #2a3d6b;padding-top:8px}
+.ppc-yard__map{overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#d9b765 #0b1d45}
+.ppc-yard__svg{display:block;max-width:none;overflow:visible}
+/* tracks */
+.ppc-yard__trk{fill:none;stroke-linecap:round;stroke-linejoin:round;opacity:.92}
+.ppc-yard__line.is-core .ppc-yard__trk{opacity:1}
+.ppc-yard__case{fill:none;stroke:#e2c275;stroke-width:14;stroke-linecap:round;stroke-linejoin:round}
+.ppc-yard__line.is-sel .ppc-yard__trk{opacity:1;filter:drop-shadow(0 0 4px color-mix(in srgb,var(--c) 70%,transparent))}
+.ppc-yard__buf{stroke:#e9e2cf;stroke-width:3;stroke-linecap:round;opacity:.55}
+.ppc-yard__bul{stroke:#071330;stroke-width:2}
+.ppc-yard__bn{font:800 10.5px/1 Inter,system-ui,sans-serif;fill:#0b1719;text-anchor:middle;pointer-events:none}
+.ppc-yard__bn.is-mil{fill:#f0d58c}
+.ppc-yard__line.is-mil .ppc-yard__bul{stroke:#e2c275;stroke-width:2}
+.ppc-yard__theme{font:800 10px/1 Inter,system-ui,sans-serif;letter-spacing:0;pointer-events:none}
+.ppc-yard__dot{fill:#071330;stroke-width:3}
+.ppc-yard__line.is-core .ppc-yard__dot{stroke-width:3.4}
+.ppc-yard__line.is-mil .ppc-yard__dot{fill:#0a2e5c;stroke-width:3.4}
+.ppc-yard__lbl{font:600 11.5px/1 Inter,system-ui,sans-serif;fill:#e9e2cf}
+.ppc-yard__line.is-core .ppc-yard__lbl{fill:#fff7e0}
+.ppc-yard__lbl.is-mil{font:700 12.5px/1 Inter,system-ui,sans-serif;fill:#f0d58c}
+.ppc-yard__st{cursor:pointer}
+.ppc-yard__st:hover .ppc-yard__dot,.ppc-yard__st:focus-visible .ppc-yard__dot{fill:#f5c84c}
+.ppc-yard__st:hover .ppc-yard__lbl,.ppc-yard__st:focus-visible .ppc-yard__lbl{text-decoration:underline}
+.ppc-yard__st:focus-visible{outline:none}
+.ppc-yard__st.is-here .ppc-yard__dot{fill:#f5c84c}
+.ppc-yard__st.is-here .ppc-yard__lbl{fill:#f5c84c;font-weight:800}
+.ppc-yard__here{fill:none;stroke:#f5c84c;stroke-width:2}
+/* gates */
+.ppc-yard__gate{fill:#0b1d45;stroke:#d9b765;stroke-width:1.5}
+.ppc-yard__gate.is-mil{fill:#0a2e5c;stroke:#e2c275;stroke-width:2}
+.ppc-yard__gtxt{font:800 11px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;fill:#f5ecd6;text-anchor:middle}
+.ppc-yard__gtxt.is-mil{fill:#f0d58c;font-size:10px}
+.ppc-yard__gsub{font:600 10px/1 Inter,system-ui,sans-serif;fill:#a9b3cc;text-anchor:middle}
+.ppc-yard__gicon{fill:none;stroke:#d9b765;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* decorative dotted ties: paler and thinner than any line, never interactive */
+.ppc-yard__deco{pointer-events:none}
+.ppc-yard__deco path{fill:none;stroke:#cdd5ea;stroke-width:1.3;stroke-dasharray:1.5 4;stroke-linecap:round;opacity:.38}
+.ppc-yard__deco circle{fill:#cdd5ea;opacity:.38}
+/* mobile list (no diagram) */
+.ppc-yl{display:none}
+.ppc-yl__gate{margin:6px 2px 6px;font:800 .68rem/1.2 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#e8d49a}
+.ppc-yl__gate span{font-weight:600;letter-spacing:.04em;color:#a9b3cc;margin-left:6px;text-transform:none}
+.ppc-yl__gate.is-mil{margin-top:14px;color:#f0d58c}
+.ppc-yl__line{border-radius:10px;background:#0a1a3c;border:1px solid #23355f;margin:0 0 6px;overflow:hidden}
+.ppc-yl__line > summary{list-style:none;display:grid;grid-template-columns:26px minmax(0,1fr) auto 14px;align-items:center;gap:4px 10px;
+  padding:9px 12px 12px;cursor:pointer;position:relative;color:#f5ecd6;font:700 .86rem/1.25 Inter,system-ui,sans-serif;min-height:44px}
+.ppc-yl__line > summary::-webkit-details-marker{display:none}
+.ppc-yl__line > summary::after{content:"";width:8px;height:8px;border:solid #e9e2cf;border-width:0 2px 2px 0;transform:rotate(45deg);justify-self:center;margin-top:-4px}
+.ppc-yl__line[open] > summary::after{transform:rotate(-135deg);margin-top:4px}
+.ppc-yl__count{font:600 .72rem/1 Inter,system-ui,sans-serif;color:#a9b3cc;white-space:nowrap}
+.ppc-yl__name{min-width:0;overflow-wrap:anywhere}
+.ppc-yl__bar{position:absolute;left:12px;right:12px;bottom:4px;height:4px;border-radius:4px;background:var(--c)}
+.ppc-yl__line.is-core .ppc-yl__bar{height:6px;bottom:3px}
+.ppc-yl__line.is-mil .ppc-yl__bar{height:7px;background:#0a2e5c;box-shadow:0 0 0 1.5px #e2c275}
+.ppc-yl__line.is-mil{border-color:#e2c27588;background:#0a2350}
+.ppc-yl__st{list-style:none;margin:0;padding:4px 12px 10px 24px;position:relative}
+.ppc-yl__st::before{content:"";position:absolute;left:28px;top:4px;bottom:20px;width:4px;border-radius:4px;background:var(--c)}
+.ppc-yl__line.is-mil .ppc-yl__st::before{background:#e2c275}
+.ppc-yl__st li{position:relative;padding-left:26px}
+.ppc-yl__st li::before{content:"";position:absolute;left:-1px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#071330;box-shadow:inset 0 0 0 3px var(--c)}
+.ppc-yl__line.is-mil .ppc-yl__st li::before{box-shadow:inset 0 0 0 3px #e2c275;background:#0a2e5c}
+.ppc-yl__st li.is-here::before{background:#f5c84c}
+.ppc-yl__st a{display:flex;align-items:center;min-height:40px;color:#e9e2cf;text-decoration:none;font:600 .9rem/1.25 Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.ppc-yl__st li.is-here a{color:#f5c84c;font-weight:800}
+.ppc-yl__st a:hover{text-decoration:underline}
+@media (max-width:820px){
+  .ppc-yard__map,.ppc-yard__frame,.ppc-yard__legend{display:none!important}
+  .ppc-yl{display:block}
+  .ppc-metro--v9 .ppc-metro__bar{flex-wrap:wrap}
+  .ppc-metro--v9 .ppc-metro__where{order:1;flex:1 1 calc(100% - 90px)}
+  .ppc-metro--v9 .ppc-yard__toggle{order:2;padding:6px 10px}
+  .ppc-metro--v9 .ppc-metro__bullets{order:3;flex:1 1 100%;justify-content:space-between;overflow:visible;padding:2px 0}
+  .ppc-yard__tl{display:none}.ppc-yard__tm{display:inline}
+}
+/* terminal page: full yard */
+.tp-yard{margin:16px 0 10px}
+.ppc-yard__legend{display:flex;flex-wrap:wrap;gap:8px 16px;list-style:none;margin:0 0 12px;padding:0;font:600 .78rem/1.2 Inter,system-ui,sans-serif;color:#e9e2cf}
+.ppc-yard__legend li{display:inline-flex;align-items:center;gap:8px}
+.ppc-yard__legend li.is-core{font-weight:800;color:#fff7e0}
+.ppc-yard__frame{position:relative;border-radius:14px;background:linear-gradient(180deg,#0b1d45,#071330);border:1px solid #2a3d6b;padding:12px 10px 10px}
+.ppc-yard__scroll{overflow:auto;max-height:min(80vh,760px);scrollbar-width:thin;scrollbar-color:#d9b765 #0b1d45;cursor:grab}
+.ppc-yard__scroll.is-grab{cursor:grabbing;user-select:none}
+.ppc-yard__scroll .ppc-yard__map{overflow:visible}
+.ppc-yard__zoom{position:absolute;right:10px;top:-44px;display:flex;gap:6px}
+.ppc-yard__zb{min-width:36px;height:32px;padding:0 8px;border-radius:9px;border:1px solid #d9b765;background:#0b1d45;color:#f5ecd6;font:700 .9rem/1 Inter,system-ui,sans-serif;cursor:pointer}
+.ppc-yard__zb:disabled{opacity:.4;cursor:default}
+.ppc-yard__zb:focus-visible{outline:3px solid #f0d58c;outline-offset:2px}
+.tp-yard .ppc-yl__line{background:#0a1a3c}

@@ -1,137 +1,68 @@
-/*! PetPolicyCheck metro map: one landmark at the top of every page.
-    Lines = major sections, stations = their sub-sections. Current station highlighted,
-    "Terminal" always one tap away. English pages only for now (preview). */
+/*! PetPolicyCheck metro v9 "marshalling yard" (preview 2026-12-01, branch ppc-metro-9-lignes-20261201).
+    Two boarding gates on the left (Civil, Military). Civil: 8 themed lines that fan out through
+    switches, then run strictly parallel and never cross. Military: 1 imposing line.
+    Thin pale dotted links are decoration only (aria-hidden, pointer-events:none, no link).
+    Desktop (>=821px): SVG yard drawn 1:1 in CSS px (labels placed by measured width, 0 overlap).
+    Mobile (<=820px): no diagram, a vertical list of coloured lines that open on tap.
+    Header strip: compact and collapsible on every English page (map/list opens on demand). */
 (function () {
   "use strict";
   var LINES = [
-    { id: "map", n: "1", name: "Destinations", c: "#d9b765", st: [
-      ["World map", "/?view=map"], ["Country guides", "/countries/"], ["Laws", "/countries/usa.html#federal"], ["USA state map", "/countries/usa-map.html"], ["Routes", "/routes/"], ["Philippines", "/countries/philippines.html"], ["India", "/countries/india.html"], ["Thailand", "/countries/thailand.html"] ] },
-    { id: "law", n: "2", name: "Vet & paperwork", c: "#a7b1d3", st: [
-      ["Vet hall", "/vet-paperwork/"], ["Vet prep", "/vet-prep/"], ["Health certificate", "/vet-info/"], ["Titer countdown", "/titer-calculator/"], ["Pet passport", "/passport/"], ["Partner vets", "/partner-vets/"], ["US clinics", "/clinics/usa.html"], ["Insurance", "/insurance/pet-insurance-for-travelers.html"] ] },
-    { id: "flight", n: "3", name: "Airlines", c: "#98c6cc", st: [
-      ["Airline policies", "/airlines/"], ["Compare", "/airlines/compare/"], ["Under-seat sizes", "/products/under-seat-carrier-size-by-airline.html"], ["Airports", "/airport/"], ["Flight volunteers", "/flight-volunteer/"] ] },
-    { id: "shop", n: "4", name: "Gear", c: "#dfa572", st: [
-      ["Board now", "/board-now/"], ["Soft carriers", "/products/best-airline-approved-soft-carriers.html"], ["Carriers & crates", "/products/carriers/"], ["All products", "/products/"], ["Gifts", "/products/gifts/"], ["Guides", "/#gear"] ] },
-    { id: "tools", n: "5", name: "Planning tools", c: "#3e8e8a", st: [
-      ["Tools hall", "/planning-tools/"], ["Checklist", "/pet-travel-checklist/"], ["Planner", "/planner/"], ["Fit check", "/fit/"] ] },
-    { id: "hotel", n: "6", name: "Stay & ground", c: "#d3a0b1", st: [
-      ["Hotels", "/hotels/"], ["Hotel pet rules", "/hotel-pets/"], ["Rides", "/taxi/"] ] },
-    { id: "grooming", n: "7", name: "Grooming", c: "#c6a4db", st: [
-      ["Groomers", "/grooming/"] ] },
-    { id: "forum", n: "8", name: "Community", c: "#9dc2a0", st: [
-      ["Forum", "/forum/"], ["Stories", "/forum/pet-travel-stories/"], ["Adoptions", "/adoptions/"], ["News", "/news/"], ["Field reports", "/field-guides/"] ] },
-    { id: "b2b", n: "B", name: "Business", c: "#8b9ce2", st: [
-      ["Pet Desk", "/pro/"], ["Free widgets", "/widgets/"] ] },
+    { id: "world", n: "1", name: "USA & world", c: "#d9b765", core: true, st: [
+      ["USA", "/countries/usa.html"], ["World map", "/?view=map"], ["Country guides", "/countries/"],
+      ["Canada", "/countries/canada.html"], ["Mexico", "/countries/mexico.html"], ["UK", "/countries/uk.html"],
+      ["France", "/countries/france.html"], ["Germany", "/countries/germany.html"], ["Italy", "/countries/italy.html"],
+      ["Spain", "/countries/spain.html"], ["Japan", "/countries/japan.html"], ["South Korea", "/countries/south-korea.html"],
+      ["Australia", "/countries/australia.html"], ["Philippines", "/countries/philippines.html"], ["India", "/countries/india.html"],
+      ["Thailand", "/countries/thailand.html"], ["Hawaii", "/hawaii/"] ] },
+    { id: "vet", n: "2", name: "Vet & clinics", c: "#a7b1d3", core: true, st: [
+      ["Vet hall", "/vet-paperwork/"], ["Vet prep", "/vet-prep/"], ["Vet checklist", "/vet-prep/checklist.html"], ["Vet info", "/vet-info/"],
+      ["Titer countdown", "/titer-calculator/"], ["Pet passport", "/passport/"], ["CDC dog import", "/cdc-dog-import-form/"],
+      ["Partner vets", "/partner-vets/"], ["US clinics", "/clinics/usa.html"], ["Insurance", "/insurance/pet-insurance-for-travelers.html"] ] },
+    { id: "air", n: "3", name: "Airlines", c: "#98c6cc", core: true, st: [
+      ["Airline policies", "/airlines/"], ["Compare airlines", "/airlines/compare/"], ["Airports", "/airport/"],
+      ["Policy updates", "/updates.html"], ["Flight volunteers", "/flight-volunteer/"] ] },
+    { id: "faq", n: "4", name: "Top questions", c: "#dfa572", st: [
+      ["How to fly with a pet", "/how-to-fly-with-a-pet/"], ["Board now", "/board-now/"],
+      ["Under-seat sizes", "/products/under-seat-carrier-size-by-airline.html"], ["Fit check", "/fit/"],
+      ["Snub-nosed breeds", "/airlines/snub-nosed-breeds.html"] ] },
+    { id: "guides", n: "5", name: "Guides & routes", c: "#3e8e8a", st: [
+      ["Routes", "/routes/"], ["Planning tools", "/planning-tools/"], ["Planner", "/planner/"],
+      ["Checklist", "/pet-travel-checklist/"], ["Gear guides", "/products/"], ["Terminal plan", "/terminal/"] ] },
+    { id: "ground", n: "6", name: "Rides & stays", c: "#d3a0b1", st: [
+      ["Rides & taxis", "/taxi/"], ["Trains", "/countries/usa.html#train"], ["Hotels", "/hotels/"],
+      ["Hotel pet rules", "/hotel-pets/"], ["Groomers", "/grooming/"] ] },
+    { id: "community", n: "7", name: "Community", c: "#9dc2a0", st: [
+      ["Forum", "/forum/"], ["Stories", "/forum/pet-travel-stories/"], ["Field reports", "/field-guides/"], ["News", "/news/"],
+      ["Adoptions", "/adoptions/"], ["Why adopt", "/adoptions/why-adopt/"], ["Adoption guide", "/adoptions/guide/"],
+      ["US adoption rules", "/adoptions/usa/"] ] },
+    { id: "pro", n: "8", name: "Pro & partners", c: "#8b9ce2", st: [
+      ["Pet Desk", "/pro/"], ["Plans", "/pro/#plans"], ["Pet Desk Starter", "/pro/desk/"],
+      ["Partner contact", "/pro/#contact"], ["Free widgets", "/widgets/"] ] },
     { id: "military", n: "M", name: "Military", c: "#0a2e5c", mil: true, st: [
-      ["Military gate", "/military/"], ["Veterans", "/veterans/"], ["Service dogs", "/veterans/#service-dog-support"], ["PCS moves", "/military-pcs/"], ["K9", "/k9/"] ] }
+      ["Military gate", "/military/"], ["PCS moves", "/military-pcs/"], ["Military flights", "/airlines/compare/?military=1"],
+      ["Veterans", "/veterans/"], ["Service dogs", "/veterans/#service-dog-support"], ["Service dog or ESA", "/veterans/#sd-vs-esa"],
+      ["Handler card", "/veterans/#card"], ["Wall of Heroes", "/veterans/#wall-of-heroes"], ["VA lodging", "/veterans/#snowbirds"],
+      ["K9", "/k9/"], ["K9 airline rules", "/k9/#us-airline-rules"], ["K9 crates", "/k9/#large-working-breeds-and-crates"] ] }
   ];
-  var SEC = { map: "map", law: "law", vet: "law", tools: "tools", flight: "flight", shop: "shop", hotel: "hotel", ground: "ground", grooming: "grooming", forum: "forum", news: "forum", adoptions: "forum", k9: "military", veterans: "military" };
+  var SEC = { map: "world", law: "world", vet: "vet", tools: "guides", flight: "air", shop: "guides", hotel: "ground", ground: "ground",
+    grooming: "ground", forum: "community", news: "community", adoptions: "community", b2b: "pro", k9: "military", veterans: "military" };
 
-
-  /* Desktop schematic (>=821px): the lines cross like a real metro map. Interchanges are
-     stations shared by two or more lines, drawn as connection rings. Mobile keeps the single track. */
-  var POS = {
-    "/?view=map":[40,116], "/hotels/":[150,116], "/countries/":[250,116], "/countries/usa-map.html":[330,116], "/countries/usa.html#federal":[290,116], "/routes/":[440,76], "/countries/philippines.html":[480,36], "/countries/india.html":[580,36], "/countries/thailand.html":[680,36],
-    "/vet-paperwork/":[40,36], "/vet-prep/":[100,36], "/vet-info/":[380,196], "/titer-calculator/":[450,196], "/passport/":[520,196],
-    "/partner-vets/":[590,196], "/clinics/usa.html":[660,196], "/insurance/pet-insurance-for-travelers.html":[730,196],
-    "/airlines/":[340,36], "/airlines/compare/":[530,76], "/products/under-seat-carrier-size-by-airline.html":[640,76], "/airport/":[760,76], "/flight-volunteer/":[880,76],
-    "/board-now/":[640,168], "/products/best-airline-approved-soft-carriers.html":[740,36], "/products/carriers/":[820,36], "/products/":[900,36], "/products/gifts/":[980,36], "/#gear":[1060,36],
-    "/planning-tools/":[540,168], "/pet-travel-checklist/":[740,168], "/planner/":[840,168], "/fit/":[940,168], "/widgets/":[1040,168], "/pro/":[1120,196],
-    "/hotel-pets/":[150,76], "/taxi/":[150,156], "/veterans/#service-dog-support":[150,196],
-    "/grooming/":[250,160],
-    "/forum/":[720,116], "/forum/pet-travel-stories/":[800,116], "/adoptions/":[960,116], "/news/":[1040,116], "/field-guides/":[1120,116],
-    "/military/":[30,196], "/veterans/":[90,196], "/military-pcs/":[210,196], "/k9/":[270,196]
-  };
-  /* Each desktop route: station URLs in order, with [x,y] bend points between them. */
-  var ROUTE = {
-    map: ["/?view=map", "/hotels/", "/countries/", "/countries/usa.html#federal", "/countries/usa-map.html", [400,116], "/routes/", "/countries/philippines.html", "/countries/india.html", "/countries/thailand.html"],
-    law: ["/vet-paperwork/", "/vet-prep/", [170,36], "/countries/", [330,196], "/vet-info/", "/titer-calculator/", "/passport/", "/partner-vets/", "/clinics/usa.html", "/insurance/pet-insurance-for-travelers.html"],
-    flight: ["/airlines/", [400,36], "/routes/", "/airlines/compare/", "/products/under-seat-carrier-size-by-airline.html", "/airport/", "/flight-volunteer/"],
-    shop: ["/board-now/", "/products/under-seat-carrier-size-by-airline.html", [680,58], "/products/best-airline-approved-soft-carriers.html", "/products/carriers/", "/products/", "/products/gifts/", "/#gear"],
-    tools: ["/planning-tools/", "/board-now/", "/pet-travel-checklist/", "/planner/", "/fit/", "/widgets/"],
-    hotel: ["/hotel-pets/", "/hotels/", "/taxi/", "/veterans/#service-dog-support"],
-    grooming: ["/countries/", "/grooming/"],
-    forum: ["/forum/", "/forum/pet-travel-stories/", [840,116], "/flight-volunteer/", [920,116], "/adoptions/", "/news/", "/field-guides/"],
-    b2b: ["/widgets/", [1080,196], "/pro/"],
-    military: ["/military/", "/veterans/", "/veterans/#service-dog-support", "/military-pcs/", "/k9/"]
-  };
-  var NAMES = {};
-  LINES.forEach(function (L) { L.st.forEach(function (s) { NAMES[s[1]] = s[0]; }); });
-  NAMES["/hotels/"] = "Hotels"; NAMES["/countries/"] = "Country guides";
-  function linesAt(u) { var o = []; LINES.forEach(function (L, i) { if (ROUTE[L.id].indexOf(u) > -1) o.push(i); }); return o; }
-  /* v3 compact map (viewBox 1200x138): same topology, 7px extra vertical padding so labels clear the frame by 4px. */
-  var VS = 0.8; /* v4i: vertical stretch (was 0.6) so every station name has room between rows */
-  var TOP = 28, BOT = 30; /* v4i: extra top room for names above the top row */
-  function Y(y) { return Math.round((TOP + (y - 36) * VS) * 10) / 10; }
-  function svgMap(sel, curUrl) {
-    var W = 1200, H = Math.round(TOP + BOT + 160 * VS), h = '<svg class="ppc-mmap__svg" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="Metro map: all lines and interchanges">';
-    var order = LINES.map(function (L, i) { return i; }).filter(function (i) { return i !== sel; }).concat([sel]);
-    order.forEach(function (i) {
-      var L = LINES[i], pts = ROUTE[L.id].map(function (p) { return typeof p === "string" ? POS[p] : p; });
-      var d = "M" + pts.map(function (p) { return p[0] + " " + Y(p[1]); }).join("L");
-      var on = i === sel;
-      if (L.mil) h += '<path d="' + d + '" class="ppc-mmap__case' + (on ? " is-on" : "") + '"/>';
-      h += '<path d="' + d + '" class="ppc-mmap__ln' + (on ? " is-on" : "") + '" style="stroke:' + L.c + '" data-line="' + i + '"/>';
-    });
-    var selSt = ROUTE[LINES[sel].id].filter(function (p) { return typeof p === "string"; });
-    var placed = [], labels = [], stations = Object.keys(POS);
-    /* station discs count as obstacles so labels never sit on a ring */
-    stations.forEach(function (u) { var x = POS[u][0], y = Y(POS[u][1]); placed.push([x - 7, y - 7, x + 7, y + 7]); });
-    function tw(t) { return t.length * 6.1 + 2; }
-    function fits(b) {
-      if (b[0] < 2 || b[2] > W - 2 || b[1] < 1 || b[3] > H - 1) return false;
-      for (var q = 0; q < placed.length; q++) { var o = placed[q]; if (b[0] < o[2] && o[0] < b[2] && b[1] < o[3] && o[1] < b[3]) return false; }
-      return true;
-    }
-    /* who gets a name: the page you are on, then interchanges (all lines), then the selected line,
-       then the Military line (always labelled: its navy stroke vanishes on the navy ground). */
-    var want = stations.filter(function (u) { return u === curUrl; })
-      .concat(stations.filter(function (u) { return u !== curUrl && linesAt(u).length > 1; }))
-      .concat(selSt.filter(function (u) { return u !== curUrl && linesAt(u).length < 2; }));
-    (ROUTE.military || []).forEach(function (p) { if (typeof p === "string" && want.indexOf(p) < 0) want.push(p); });
-    want.forEach(function (u) {
-      var x = POS[u][0], y = Y(POS[u][1]), t = NAMES[u] || u, w = tw(t), hh = 11;
-      var c = [[x - w / 2, y + 8, "middle", x, y + 17], [x - w / 2, y - 18, "middle", x, y - 9],
-               [x + 10, y - 5.5, "start", x + 10, y + 4], [x - 10 - w, y - 5.5, "end", x - 10, y + 4],
-               [x + 6, y + 7, "start", x + 6, y + 16], [x - 6 - w, y + 7, "end", x - 6, y + 16],
-               [x + 6, y - 17, "start", x + 6, y - 8], [x - 6 - w, y - 17, "end", x - 6, y - 8]];
-      var n, b, picked = false;
-      for (n = 0; n < c.length; n++) {
-        b = [c[n][0], c[n][1], c[n][0] + w, c[n][1] + hh];
-        if (fits(b)) { placed.push(b); labels.push([u, c[n][3], c[n][4], c[n][2], t]); picked = true; break; }
-      }
-      /* still emit a text node so the runtime placer (real font metrics) can position it */
-      if (!picked) labels.push([u, c[0][3], c[0][4], c[0][2], t]);
-    });
-    stations.forEach(function (u) {
-      var x = POS[u][0], y = Y(POS[u][1]), ls = linesAt(u);
-      var onSel = selSt.indexOf(u) > -1, here = u === curUrl, ic = ls.length > 1;
-      var cls = "ppc-mmap__st" + (ic ? " is-ic" : "") + (onSel ? " is-on" : "") + (here ? " is-here" : "");
-      h += '<a href="' + u + '" class="' + cls + '"' + (here ? ' aria-current="page"' : "") + "><title>" + esc(NAMES[u] || u) + (ic ? " (interchange)" : "") + "</title>";
-      if (ic) h += '<circle cx="' + x + '" cy="' + y + '" r="6.5" class="ppc-mmap__ring"/>';
-      else h += '<circle cx="' + x + '" cy="' + y + '" r="3.6" class="ppc-mmap__dot" style="stroke:' + LINES[ls[0]].c + '"/>';
-      if (here) h += '<circle cx="' + x + '" cy="' + y + '" r="10" class="ppc-mmap__here"/>';
-      labels.forEach(function (l) {
-        if (l[0] === u) h += '<text x="' + l[1] + '" y="' + l[2] + '" text-anchor="' + l[3] + '" data-pri="' + (here ? 3 : ic ? 2 : 1) + '" class="ppc-mmap__lbl' + (here ? " is-here" : ic ? " is-ic" : "") + '">' + esc(l[4]) + "</text>";
-      });
-      h += "</a>";
-    });
-    return h + "</svg>";
-  }
-
+  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
   function norm(p) { p = (p || "/").replace(/index\.html$/, ""); return p || "/"; }
   function stPath(u) { return norm(u.split("#")[0].split("?")[0]); }
 
   function locate() {
-    var path = norm(location.pathname), q = location.search || "", best = null, bestLen = -1;
+    var path = norm(location.pathname).replace(/^(\/countries\/[a-z-]+)-map\.html$/, "$1.html"), q = location.search || "", best = null, bestLen = -1; /* a country map belongs to its country station */
     LINES.forEach(function (L, li) {
       L.st.forEach(function (s, si) {
-        var sp = stPath(s[1]), hit = false;
-        if (s[1] === "/?view=map") hit = path === "/";
+        var u = s[1], sp = stPath(u), hit = false, bonus = 0;
+        if (u === "/?view=map") hit = path === "/";
+        else if (u.indexOf("?") > -1) { hit = sp === path && q.indexOf(u.split("?")[1].split("#")[0]) > -1; bonus = 2000; }
         else if (sp === path) hit = true;
         else if (sp.slice(-1) === "/" && sp !== "/" && path.indexOf(sp) === 0) hit = true;
-        if (s[1].indexOf("#") > -1) hit = false; // hash stations never steal the page match
-        var len = hit ? sp.length + (sp === path ? 1000 : 0) : -1;
+        if (u.indexOf("#") > -1) hit = false; /* hash stations never steal the page match */
+        var len = hit ? sp.length + (sp === path ? 1000 : 0) + bonus : -1;
         if (len > bestLen) { bestLen = len; best = { li: li, si: si }; }
       });
     });
@@ -141,366 +72,312 @@
     return { li: 0, si: -1 };
   }
 
-  function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+  /* ---------- yard geometry (CSS px, drawn 1:1) ---------- */
+  var FS = 11.5, FS_MIL = 12.5, FS_THEME = 10, LH = 1.18, GAP = 6, PAD_R = 14, GATE_W = 96;
+  var ctx = null;
+  function measure(t, fs, w) {
+    if (!ctx) { try { ctx = document.createElement("canvas").getContext("2d"); } catch (e) {} }
+    if (!ctx) return t.length * fs * 0.6;
+    ctx.font = (w || 700) + " " + fs + "px Inter, system-ui, sans-serif";
+    return Math.ceil(ctx.measureText(t).width) + 2;
+  }
+  function geo(L, compact) {
+    if (L.mil) return { hw: 5, r: compact ? 7.5 : 8.5, fs: compact ? 12 : FS_MIL };
+    if (L.core) return { hw: 4, r: 6.5, fs: FS };
+    return { hw: 2.5, r: 5, fs: FS };
+  }
+  var BUL_R = 10;
+  function layoutYard(width) {
+    var civ = LINES.filter(function (L) { return !L.mil; }), mil = LINES.filter(function (L) { return L.mil; });
+    var rows = [], y = 0, i;
+    civ.concat(mil).forEach(function (L, k) {
+      var g = geo(L, width < 1000), h = g.fs * LH, ht = FS_THEME * LH;
+      var above = Math.max(g.r + 5 + h, BUL_R + 3 + ht), below = g.r + 5 + h;
+      if (k === 0) y = 6 + above;
+      else {
+        var prev = rows[k - 1];
+        y = prev.y + prev.below + GAP + above + (L.mil ? 26 : 0);
+      }
+      rows.push({ L: L, li: LINES.indexOf(L), y: y, g: g, h: h, ht: ht, above: above, below: below });
+    });
+    var H = Math.ceil(rows[rows.length - 1].y + rows[rows.length - 1].below + 8);
+    var civRows = rows.filter(function (r) { return !r.L.mil; }), milRow = rows[rows.length - 1];
+    var cy = (civRows[0].y + civRows[civRows.length - 1].y) / 2, PS = 17;
+    var compact = width < 1000, GW = compact ? 74 : GATE_W, PR = compact ? 8 : PAD_R;
+    var S = GW + 10, D = compact ? 70 : 116, XL = S + D; /* fan: ports at x=S, every line level by XL */
+    civRows.forEach(function (r, k) { r.port = cy + (k - (civRows.length - 1) / 2) * PS; });
+    milRow.port = milRow.y;
+    var x0 = XL + (compact ? 20 : 26); /* line bullet */
+    var need = 0;
+    rows.forEach(function (r) {
+      var L = r.L, n = L.st.length, xs = [x0], box = [], ws = [];
+      var wt = measure(L.name.toUpperCase(), FS_THEME, 800);
+      box[0] = [x0 - BUL_R, x0 - BUL_R + wt];
+      for (i = 0; i < n; i++) ws[i] = measure(L.st[i][0], r.g.fs, 700);
+      /* index j = i+1 (0 is the bullet / theme label, above). Even j above, odd j below. */
+      var X = [x0];
+      for (var j = 1; j <= n; j++) {
+        var w = ws[j - 1], lo = X[j - 1] + 2 * r.g.r + 12;
+        if (j === 1) lo = Math.max(lo, x0 + BUL_R + 4 + w / 2);
+        if (j >= 2) lo = Math.max(lo, box[j - 2][1] + GAP + 4 + w / 2);
+        X[j] = lo; box[j] = [lo - w / 2, lo + w / 2];
+      }
+      r.minX = X; r.ws = ws; r.wt = wt;
+      need = Math.max(need, box[n][1] + PR);
+    });
+    var W = Math.max(Math.round(width), Math.ceil(need));
+    var xEnd = W - 6;
+    rows.forEach(function (r) {
+      var n = r.L.st.length, X = r.minX, last = X[n], span = last - x0;
+      var room = (xEnd - 8 - r.ws[n - 1] / 2) - x0;
+      var f = span > 0 ? Math.max(1, Math.min(room / span, 170 * n / span)) : 1;
+      r.x = X.map(function (v, j) { return j === 0 ? v : x0 + (v - x0) * f; });
+      /* prefer an even rhythm: evenly spaced targets, pushed right only where a label needs room */
+      if (f > 1 && n > 1) {
+        var endX = x0 + span * f, step = (endX - X[1]) / (n - 1), E = [x0], ok = true, bx = [[x0 - BUL_R, x0 - BUL_R + r.wt]];
+        for (var j2 = 1; j2 <= n; j2++) {
+          var w2 = r.ws[j2 - 1], t = X[1] + (j2 - 1) * step, lo2 = E[j2 - 1] + 2 * r.g.r + 12;
+          if (j2 === 1) lo2 = Math.max(lo2, x0 + BUL_R + 4 + w2 / 2);
+          if (j2 >= 2) lo2 = Math.max(lo2, bx[j2 - 2][1] + GAP + 4 + w2 / 2);
+          E[j2] = Math.max(t, lo2); bx[j2] = [E[j2] - w2 / 2, E[j2] + w2 / 2];
+        }
+        if (E[n] + r.ws[n - 1] / 2 <= xEnd - 8) r.x = E;
+      }
+      r.boxes = r.x.map(function (v, j) {
+        var g = r.g, up = j % 2 === 0, w = j === 0 ? r.wt : r.ws[j - 1], hh = j === 0 ? r.ht : r.h;
+        var L0 = j === 0 ? v - BUL_R : v - w / 2;
+        var off = j === 0 ? BUL_R + 3 : g.r + 5;
+        var top = up ? r.y - off - hh : r.y + off;
+        return { l: L0, r: L0 + w, t: top, b: top + hh, up: up };
+      });
+    });
+    return { W: W, H: H, GW: GW, rows: rows, S: S, XL: XL, x0: x0, xEnd: xEnd, cy: cy, civRows: civRows, milRow: milRow };
+  }
+  function decoLinks(Y) {
+    /* pale dotted ties between neighbouring tracks, placed only in label-free, station-free gaps */
+    var out = [], rows = Y.civRows, k, pick = [[0.3, 0.72], [0.5, 0.86], [0.2, 0.62], [0.42, 0.8]];
+    for (k = 0; k + 1 < rows.length; k++) {
+      var a = rows[k], b = rows[k + 1], busy = [];
+      a.boxes.forEach(function (q) { if (!q.up) busy.push([q.l - 8, q.r + 8]); });
+      b.boxes.forEach(function (q) { if (q.up) busy.push([q.l - 8, q.r + 8]); });
+      a.x.forEach(function (x, j) { busy.push([x - (j === 0 ? BUL_R : a.g.r) - 8, x + (j === 0 ? BUL_R : a.g.r) + 8]); });
+      b.x.forEach(function (x, j) { busy.push([x - (j === 0 ? BUL_R : b.g.r) - 8, x + (j === 0 ? BUL_R : b.g.r) + 8]); });
+      var lo = Y.x0 + 40, hi = Y.xEnd - 30, free = [], x = lo, s = null;
+      for (; x <= hi; x += 2) {
+        var hit = busy.some(function (q) { return x >= q[0] && x <= q[1]; });
+        if (!hit && s === null) s = x;
+        if ((hit || x + 2 > hi) && s !== null) { if (x - s >= 10) free.push([s, x - 2]); s = null; }
+      }
+      pick[k % pick.length].forEach(function (p) {
+        var target = lo + (hi - lo) * p, bestI = -1, bestD = 1e9;
+        free.forEach(function (f, fi) { var c = (f[0] + f[1]) / 2, d = Math.abs(c - target); if (d < bestD) { bestD = d; bestI = fi; } });
+        if (bestI < 0) return;
+        var f = free.splice(bestI, 1)[0], cx = Math.round((f[0] + f[1]) / 2);
+        out.push([cx, a.y + a.g.hw + 2, cx, b.y - b.g.hw - 2]);
+      });
+    }
+    return out;
+  }
+  function yardSvg(opts) {
+    opts = opts || {};
+    var Y = layoutYard(opts.width || 1160), sel = opts.sel, here = opts.here || "", h = "";
+    h += '<svg class="ppc-yard__svg" width="' + Y.W + '" height="' + Y.H + '" viewBox="0 0 ' + Y.W + " " + Y.H + '" role="group" aria-label="Metro map, marshalling yard: Civil gate with 8 lines, Military gate with 1 line">';
+    /* gates */
+    var c0 = Y.civRows[0].y - 26, c1 = Y.civRows[Y.civRows.length - 1].y + 26, m = Y.milRow;
+    h += '<g class="ppc-yard__gates" aria-hidden="true">' +
+      '<rect class="ppc-yard__gate" x="4" y="' + (Y.cy - 64) + '" width="' + (Y.GW - 8) + '" height="128" rx="12"/>' +
+      '<text class="ppc-yard__gtxt" x="' + (Y.GW / 2) + '" y="' + (Y.cy - 30) + '">CIVIL</text>' +
+      '<text class="ppc-yard__gtxt" x="' + (Y.GW / 2) + '" y="' + (Y.cy - 14) + '">GATE</text>' +
+      '<text class="ppc-yard__gsub" x="' + (Y.GW / 2) + '" y="' + (Y.cy + 10) + '">8 lines</text>' +
+      '<path class="ppc-yard__gicon" d="M' + (Y.GW / 2 - 9) + " " + (Y.cy + 34) + "h18M" + (Y.GW / 2) + " " + (Y.cy + 22) + "v18m-6-12 6-6 6 6\"/>" +
+      '<rect class="ppc-yard__gate is-mil" x="4" y="' + (m.y - 30) + '" width="' + (Y.GW - 8) + '" height="60" rx="12"/>' +
+      '<text class="ppc-yard__gtxt is-mil" x="' + (Y.GW / 2) + '" y="' + (m.y - 6) + '">MILITARY</text>' +
+      '<text class="ppc-yard__gtxt is-mil" x="' + (Y.GW / 2) + '" y="' + (m.y + 10) + '">GATE</text>' +
+      "</g>";
+    /* decorative dotted ties (no link, no hover, not read) */
+    h += '<g class="ppc-yard__deco" aria-hidden="true" pointer-events="none">';
+    decoLinks(Y).forEach(function (d) {
+      h += '<path d="M' + d[0] + " " + d[1] + "L" + d[2] + " " + d[3] + '"/><circle cx="' + d[0] + '" cy="' + d[1] + '" r="1.8"/><circle cx="' + d[2] + '" cy="' + d[3] + '" r="1.8"/>';
+    });
+    /* throat ties: a pale dotted rung across the fan, like yard switches */
+    h += '<path d="M' + (Y.S + 18) + " " + (Y.civRows[0].port - 2) + "L" + (Y.S + 18) + " " + (Y.civRows[Y.civRows.length - 1].port + 2) + '"/>';
+    h += "</g>";
+    /* tracks */
+    Y.rows.forEach(function (r) {
+      var L = r.L, on = sel === r.li, d;
+      if (L.mil) d = "M" + (Y.GW - 4) + " " + r.y + "L" + Y.xEnd + " " + r.y;
+      else d = "M" + (Y.GW - 4) + " " + r.port + "L" + Y.S + " " + r.port + "L" + Y.XL + " " + r.y + "L" + Y.xEnd + " " + r.y;
+      h += '<g class="ppc-yard__line' + (L.core ? " is-core" : "") + (L.mil ? " is-mil" : "") + (on ? " is-sel" : "") + '" data-line="' + r.li + '" style="--c:' + L.c + '">';
+      if (L.mil) h += '<path class="ppc-yard__case" d="' + d + '"/>';
+      h += '<path class="ppc-yard__trk" d="' + d + '" style="stroke:' + L.c + ";stroke-width:" + (2 * r.g.hw) + '"/>';
+      /* buffer stop */
+      h += '<path class="ppc-yard__buf" d="M' + Y.xEnd + " " + (r.y - r.g.hw - 4) + "L" + Y.xEnd + " " + (r.y + r.g.hw + 4) + '"/>';
+      /* line bullet + theme name */
+      var b0 = r.boxes[0];
+      h += '<circle class="ppc-yard__bul" cx="' + r.x[0] + '" cy="' + r.y + '" r="' + BUL_R + '" style="fill:' + (L.mil ? "#0a2e5c" : L.c) + '"/>' +
+        '<text class="ppc-yard__bn' + (L.mil ? " is-mil" : "") + '" x="' + r.x[0] + '" y="' + (r.y + 3.6) + '" aria-hidden="true">' + L.n + "</text>" +
+        '<text class="ppc-yard__theme" x="' + b0.l + '" y="' + (b0.b - r.ht * 0.24).toFixed(1) + '" style="fill:' + (L.mil ? "#e2c275" : L.c) + '">' + esc(L.name.toUpperCase()) + "</text>";
+      L.st.forEach(function (s, i) {
+        var j = i + 1, x = Math.round(r.x[j] * 10) / 10, q = r.boxes[j], isHere = here && s[1] === here;
+        var base = (q.b - r.h * 0.24).toFixed(1);
+        h += '<a class="ppc-yard__st' + (isHere ? " is-here" : "") + '" href="' + s[1] + '"' + (isHere ? ' aria-current="page"' : "") + ">" +
+          '<circle class="ppc-yard__dot" cx="' + x + '" cy="' + r.y + '" r="' + r.g.r + '" style="stroke:' + (L.mil ? "#e2c275" : L.c) + '"/>' +
+          (isHere ? '<circle class="ppc-yard__here" cx="' + x + '" cy="' + r.y + '" r="' + (r.g.r + 3.5) + '"/>' : "") +
+          '<text class="ppc-yard__lbl' + (L.mil ? " is-mil" : "") + '" x="' + x + '" y="' + base + '" text-anchor="middle" style="font-size:' + r.g.fs + 'px">' + esc(s[0]) + "</text></a>";
+      });
+      h += "</g>";
+    });
+    return h + "</svg>";
+  }
+  function yardList(opts) {
+    opts = opts || {};
+    var here = opts.here || "", h = '<div class="ppc-yl">';
+    LINES.forEach(function (L, li) {
+      if (li === 0) h += '<p class="ppc-yl__gate">Civil gate <span>8 lines</span></p>';
+      if (L.mil) h += '<p class="ppc-yl__gate is-mil">Military gate <span>1 line</span></p>';
+      var open = opts.open === li;
+      h += '<details class="ppc-yl__line' + (L.core ? " is-core" : "") + (L.mil ? " is-mil" : "") + '" data-line="' + li + '" style="--c:' + L.c + '"' + (open ? " open" : "") + ">" +
+        '<summary><span class="ppc-metro__bul' + (L.mil ? " is-mil" : "") + '" style="--c:' + L.c + '" aria-hidden="true">' + L.n + "</span>" +
+        '<span class="ppc-yl__name">Line ' + L.n + " · " + esc(L.name) + "</span>" +
+        '<span class="ppc-yl__count">' + L.st.length + " stops</span>" +
+        '<span class="ppc-yl__bar" aria-hidden="true"></span></summary><ol class="ppc-yl__st">';
+      L.st.forEach(function (s) {
+        var isHere = here && s[1] === here;
+        h += '<li' + (isHere ? ' class="is-here"' : "") + '><a href="' + s[1] + '"' + (isHere ? ' aria-current="page"' : "") + ">" + esc(s[0]) + "</a></li>";
+      });
+      h += "</ol></details>";
+    });
+    return h + "</div>";
+  }
   function bullet(L, tag, extra) {
     return "<" + tag + ' class="ppc-metro__bul' + (L.mil ? " is-mil" : "") + '" style="--c:' + L.c + '"' + (extra || "") + ">" + L.n + "</" + tag + ">";
   }
-  function track(L, here) {
-    var h = '<ol class="ppc-metro__track' + (L.mil ? " is-mil" : "") + '" style="--c:' + L.c + '">';
-    L.st.forEach(function (s, i) {
-      var on = i === here;
-      h += '<li class="ppc-metro__st' + (on ? " is-here" : "") + '"><a href="' + s[1] + '"' + (on ? ' aria-current="page"' : "") + '><span class="ppc-metro__dot" aria-hidden="true"></span><span class="ppc-metro__lbl">' + esc(s[0]) + "</span></a></li>";
+  function stationKeys() {
+    var k = {};
+    LINES.forEach(function (L) { L.st.forEach(function (s) { var u = s[1].split("?"); k[norm(u[0].split("#")[0]) + (s[1].indexOf("#") > -1 ? "#" + s[1].split("#")[1] : "") + (u[1] ? "?" + u[1].split("#")[0] : "")] = 1; }); });
+    return k;
+  }
+  /* one map, one set of links: footer columns that only repeat metro stations are folded away */
+  function dedupeFooter() {
+    var keys = stationKeys();
+    document.querySelectorAll("footer .cols > div:not(.fbrand)").forEach(function (col) {
+      var links = col.querySelectorAll("a[href]"), left = 0;
+      links.forEach(function (a) {
+        var u; try { u = new URL(a.getAttribute("href"), location.href); } catch (e) { left++; return; }
+        if (u.origin !== location.origin) { left++; return; }
+        var key = norm(u.pathname) + (u.hash || "") + (u.search || "");
+        if (keys[key] && a.parentNode && /^H[1-6]$/.test(a.parentNode.tagName)) { var sp = document.createElement("span"); sp.textContent = a.textContent; sp.setAttribute("data-ppc-dup", "1"); a.parentNode.replaceChild(sp, a); return; }
+        if (keys[key]) { var li = a.closest("li") || a; li.setAttribute("data-ppc-dup", "1"); li.hidden = true; li.style.display = "none"; }
+        else left++;
+      });
+      if (!left) { col.hidden = true; col.style.display = "none"; col.setAttribute("data-ppc-dup", "1"); }
     });
-    return h + "</ol>";
   }
 
-
-  var LABEL_GAP = 4; /* CSS px: no label may sit closer than this to a line, disc, ring, other label or the frame */
-  function distPointSeg(px, py, x1, y1, x2, y2) {
-    var dx = x2 - x1, dy = y2 - y1, l2 = dx * dx + dy * dy;
-    if (!l2) return Math.hypot(px - x1, py - y1);
-    var t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / l2));
-    return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+  function renderYard(box, sel, here) {
+    var w = box.clientWidth || 1160;
+    box.querySelector(".ppc-yard__map").innerHTML = yardSvg({ width: w, sel: sel, here: here });
   }
-  function distRectSeg(r, x1, y1, x2, y2) {
-    var d = Infinity, pts = [[r.left, r.top], [r.right, r.top], [r.right, r.bottom], [r.left, r.bottom]];
-    for (var i = 0; i < 4; i++) d = Math.min(d, distPointSeg(pts[i][0], pts[i][1], x1, y1, x2, y2));
-    function dpr(px, py) {
-      var cx = Math.max(r.left, Math.min(r.right, px)), cy = Math.max(r.top, Math.min(r.bottom, py));
-      return Math.hypot(px - cx, py - cy);
-    }
-    d = Math.min(d, dpr(x1, y1), dpr(x2, y2));
-    for (var i = 1; i < 6; i++) { var t = i / 6; d = Math.min(d, dpr(x1 + t * (x2 - x1), y1 + t * (y2 - y1))); }
-    return d;
-  }
-  function distRectCircle(r, cx, cy, rad) {
-    var px = Math.max(r.left, Math.min(r.right, cx)), py = Math.max(r.top, Math.min(r.bottom, cy));
-    return Math.hypot(cx - px, cy - py) - rad;
-  }
-  function gapRects(a, b) {
-    var ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
-    var oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
-    if (ox > 0 && oy > 0) return -Math.min(ox, oy);
-    if (ox > 0) return -oy;
-    if (oy > 0) return -ox;
-    return Math.sqrt(ox * ox + oy * oy);
-  }
-  function inflate(r, p) { return { left: r.left - p, right: r.right + p, top: r.top - p, bottom: r.bottom + p }; }
-  function screenPath(p) {
-    var sw = parseFloat(getComputedStyle(p).strokeWidth) || 4;
-    var len = p.getTotalLength(), n = Math.max(12, Math.ceil(len / 3)), pts = [], ctm = p.getScreenCTM();
-    for (var i = 0; i <= n; i++) {
-      var pt = p.getPointAtLength(len * i / n), sp = new DOMPoint(pt.x, pt.y).matrixTransform(ctm);
-      pts.push([sp.x, sp.y]);
-    }
-    return { pts: pts, hw: sw / 2 };
-  }
-  function labelFits(r, sb, paths, circles, placed, gap) {
-    if (r.left < sb.left + gap || r.right > sb.right + 0.01 - gap || r.top < sb.top + gap || r.bottom > sb.bottom + 0.01 - gap) return false;
-    var i, j, P;
-    for (i = 0; i < placed.length; i++) if (gapRects(r, placed[i]) < gap) return false;
-    for (i = 0; i < circles.length; i++) if (distRectCircle(r, circles[i].x, circles[i].y, circles[i].r) < gap) return false;
-    for (i = 0; i < paths.length; i++) {
-      P = paths[i];
-      for (j = 1; j < P.pts.length; j++) if (distRectSeg(r, P.pts[j - 1][0], P.pts[j - 1][1], P.pts[j][0], P.pts[j][1]) - P.hw < gap) return false;
-    }
-    return true;
-  }
-  function placeMetroLabels(svg) {
-    if (!svg || !svg.getClientRects().length) return { placed: 0 };
-    /* Frame is the padded map card, not the raw viewBox, so labels may use the inner margin. */
-    var frameEl = svg.closest(".tp-fullmap__scroller") || svg.closest("#ppc-metro") || svg.closest(".ppc-mmap") || svg.parentElement || svg;
-    var sb = frameEl.getBoundingClientRect();
-    /* Compact header: use nav side/bottom padding, but do not climb into the line-selector bar. */
-    if (frameEl.id === "ppc-metro") {
-      var mmapEl = svg.closest(".ppc-mmap") || svg, mb = mmapEl.getBoundingClientRect();
-      var bar = frameEl.querySelector(".ppc-metro__bar");
-      var topMin = bar ? bar.getBoundingClientRect().bottom : mb.top;
-      sb = { left: sb.left, right: sb.right, top: topMin, bottom: sb.bottom };
-    }
-    var texts = [].slice.call(svg.querySelectorAll("text"));
-    var paths = [].map.call(svg.querySelectorAll("path"), screenPath);
-    /* Collision discs are station dots/rings only — the you-are-here halo must not steal the only slot left for the current name. */
-    var circles = [].map.call(svg.querySelectorAll("circle.ppc-mmap__dot, circle.ppc-mmap__ring"), function (c) {
-      var b = c.getBoundingClientRect();
-      return { x: (b.left + b.right) / 2, y: (b.top + b.bottom) / 2, r: Math.max(b.width, b.height) / 2 };
-    });
-    var strokePad = 0, cs = texts[0] && getComputedStyle(texts[0]);
-    if (cs) strokePad = (parseFloat(cs.strokeWidth) || 0) / 2;
-    texts.sort(function (a, b) { return (+b.getAttribute("data-pri") || 0) - (+a.getAttribute("data-pri") || 0); });
-    texts.forEach(function (t) { t.style.visibility = "hidden"; });
-    var placed = [], inv = svg.getScreenCTM().inverse();
-    function toUser(x, y) { var p = new DOMPoint(x, y).matrixTransform(inv); return [p.x, p.y]; }
-    function setPos(t, x, y, anc, lines) {
-      t.setAttribute("text-anchor", anc);
-      t.textContent = "";
-      if (!lines || lines.length < 2) {
-        t.textContent = lines ? lines[0] : t.getAttribute("data-name") || "";
-        t.setAttribute("x", x.toFixed(1));
-        t.setAttribute("y", y.toFixed(1));
-        return;
-      }
-      var lh = 10;
-      for (var i = 0; i < lines.length; i++) {
-        var ts = document.createElementNS("http://www.w3.org/2000/svg", "tspan");
-        ts.setAttribute("x", x.toFixed(1));
-        ts.setAttribute("dy", i === 0 ? "0" : String(lh));
-        ts.textContent = lines[i];
-        t.appendChild(ts);
-      }
-      t.setAttribute("x", x.toFixed(1));
-      t.setAttribute("y", (y - (lines.length - 1) * lh * 0.35).toFixed(1));
-    }
-    /* Each label must sit closer to its own disc than to any other, and must not stack under a neighbour. */
-    var stns = [].map.call(svg.querySelectorAll("a.ppc-mmap__st"), function (a) {
-      var c = a.querySelector("circle.ppc-mmap__dot, circle.ppc-mmap__ring") || a.querySelector("circle");
-      if (!c) return null;
-      var b = c.getBoundingClientRect();
-      return { x: (b.left + b.right) / 2, y: (b.top + b.bottom) / 2 };
-    }).filter(Boolean);
-    function nearerOwn(r, own) {
-      var dOwn = distRectCircle(r, own.x, own.y, 0), i, d;
-      for (i = 0; i < stns.length; i++) {
-        if (Math.abs(stns[i].x - own.x) < 0.6 && Math.abs(stns[i].y - own.y) < 0.6) continue;
-        d = distRectCircle(r, stns[i].x, stns[i].y, 0);
-        if (d + 8 < dOwn) return false;
-      }
-      return true;
-    }
-    function noStack(r, relax) {
-      var i, o, ox, gap;
-      for (i = 0; i < placed.length; i++) {
-        o = placed[i];
-        ox = Math.min(r.right, o.right) - Math.max(r.left, o.left);
-        gap = Math.max(r.top, o.top) - Math.min(r.bottom, o.bottom);
-        if (ox > 8 && gap < (relax ? 3 : 12)) return false;
-      }
-      return true;
-    }
-    /* v4i: second pass. A name left unplaced by the strict rules is retried with a 2px clearance and
-       stacking allowed (never overlapping), so every station keeps its name. */
-    function placeOne(t, relax) {
-      var a = t.closest("a"), cir = a && a.querySelector("circle.ppc-mmap__dot, circle.ppc-mmap__ring") || (a && a.querySelector("circle"));
-      if (!cir) { t.style.visibility = "visible"; return; }
-      if (!t.getAttribute("data-name")) t.setAttribute("data-name", t.textContent.trim());
-      var name = t.getAttribute("data-name");
-      var words = name.split(/\s+/), wraps = [[name]];
-      if (words.length > 1) {
-        for (var w = 1; w < words.length; w++) wraps.push([words.slice(0, w).join(" "), words.slice(w).join(" ")]);
-      }
-      var cb = cir.getBoundingClientRect(), sx = (cb.left + cb.right) / 2, sy = (cb.top + cb.bottom) / 2;
-      var ic = a.classList.contains("is-ic") || a.classList.contains("is-here") || t.classList.contains("is-here");
-      var cands = [], dists = [11, 14, 17, 20, 24, 28, 34, 42, 52, 64, 76];
-      var dirs = ic
-        ? [[1, -0.7, "start"], [-1, -0.7, "end"], [1, -0.5, "start"], [-1, -0.5, "end"], [1, 0, "start"], [-1, 0, "end"], [1, 0.25, "start"], [-1, 0.25, "end"], [1, -0.25, "start"], [-1, -0.25, "end"], [1, 1, "start"], [-1, 1, "end"], [1, -1, "start"], [-1, -1, "end"], [0, 1, "middle"], [0, -1, "middle"], [1, 0.35, "start"], [-1, 0.35, "end"], [1, -0.35, "start"], [-1, -0.35, "end"]]
-        : [[1, -0.7, "start"], [-1, -0.7, "end"], [1, -0.5, "start"], [-1, -0.5, "end"], [1, 0, "start"], [-1, 0, "end"], [0, 1, "middle"], [0, -1, "middle"], [1, 1, "start"], [-1, 1, "end"], [1, -1, "start"], [-1, -1, "end"], [1, 0.4, "start"], [-1, 0.4, "end"], [1, -0.4, "start"], [-1, -0.4, "end"]];
-      dists.forEach(function (d) {
-        dirs.forEach(function (an) { cands.push([sx + an[0] * d, sy + an[1] * d, an[2]]); });
-      });
-      var ok = false, i, u, ux, r, g, gMin = (relax || t.classList.contains("is-here") || +t.getAttribute("data-pri") === 3) ? 2 : LABEL_GAP;
-      for (g = LABEL_GAP; g >= gMin && !ok; g--) {
-        for (u = 0; u < wraps.length && !ok; u++) {
-          for (i = 0; i < cands.length; i++) {
-            ux = toUser(cands[i][0], cands[i][1]);
-            setPos(t, ux[0], ux[1], cands[i][2], wraps[u]);
-            t.style.visibility = "visible";
-            r = inflate(t.getBoundingClientRect(), strokePad);
-            if (labelFits(r, sb, paths, circles, placed, g) && nearerOwn(r, { x: sx, y: sy }) && noStack(r, relax)) { placed.push(r); ok = true; break; }
-            t.style.visibility = "hidden";
-          }
-        }
-      }
-      if (!ok) {
-        t.style.visibility = "hidden";
-        t.setAttribute("data-unplaced", "1");
-        t.setAttribute("aria-hidden", "true");
-      } else { t.removeAttribute("data-unplaced"); t.removeAttribute("aria-hidden"); }
-    }
-    /* v4i: if any name is still unplaced, place everything again with the failed names first (they pick their
-       slot before the neighbours do). Maps that place every name on the first pass never loop. */
-    texts.forEach(function (t) { if (!t.getAttribute("data-name")) t.setAttribute("data-name", t.textContent.trim()); });
-    var boost = {}, attempt, failed;
-    for (attempt = 0; attempt < 8; attempt++) {
-      placed.length = 0;
-      texts.forEach(function (t) { t.style.visibility = "hidden"; t.removeAttribute("data-unplaced"); });
-      texts.sort(function (a, b) {
-        var ba = boost[a.getAttribute("data-name")] ? 1 : 0, bb = boost[b.getAttribute("data-name")] ? 1 : 0;
-        if (ba !== bb) return bb - ba;
-        return (+b.getAttribute("data-pri") || 0) - (+a.getAttribute("data-pri") || 0);
-      });
-      texts.forEach(function (t) { placeOne(t, false); });
-      texts.forEach(function (t) { if (t.getAttribute("data-unplaced")) placeOne(t, true); });
-      failed = texts.filter(function (t) { return t.getAttribute("data-unplaced"); });
-      if (!failed.length) break;
-      failed.forEach(function (t) { boost[t.getAttribute("data-name")] = 1; });
-    }
-    /* Tight bottom Military row: if any of its names failed, re-place the whole row
-       in reserved left / above / right slots so every station keeps a name. */
-    (function placeMilRow() {
-      function isMil(t) {
-        var a = t.closest("a"), href = (a && a.getAttribute("href")) || "";
-        return /\/(military|military-pcs|veterans|k9)(\/|$|#)/.test(href);
-      }
-      var milTs = texts.filter(isMil);
-      if (!milTs.length || !milTs.some(function (t) { return t.getAttribute("data-unplaced"); })) return;
-      placed.length = 0;
-      texts.forEach(function (t) {
-        if (isMil(t)) return;
-        if (t.style.visibility !== "hidden" && !t.getAttribute("data-unplaced")) {
-          placed.push(inflate(t.getBoundingClientRect(), strokePad));
-        }
-      });
-      milTs.sort(function (a, b) {
-        var ca = a.closest("a").querySelector("circle.ppc-mmap__dot, circle.ppc-mmap__ring") || a.closest("a").querySelector("circle");
-        var cb = b.closest("a").querySelector("circle.ppc-mmap__dot, circle.ppc-mmap__ring") || b.closest("a").querySelector("circle");
-        return ca.getBoundingClientRect().left - cb.getBoundingClientRect().left;
-      });
-      milTs.forEach(function (t, idx) {
-        var a = t.closest("a"), cir = a.querySelector("circle.ppc-mmap__dot, circle.ppc-mmap__ring") || a.querySelector("circle");
-        var name = t.getAttribute("data-name") || t.textContent.trim();
-        if (!t.getAttribute("data-name")) t.setAttribute("data-name", name);
-        var words = name.split(/\s+/), wraps = [[name]];
-        if (words.length > 1) {
-          for (var w = 1; w < words.length; w++) wraps.push([words.slice(0, w).join(" "), words.slice(w).join(" ")]);
-        }
-        var cb = cir.getBoundingClientRect(), sx = (cb.left + cb.right) / 2, sy = (cb.top + cb.bottom) / 2;
-        var isFirst = idx === 0, isLast = idx === milTs.length - 1;
-        var dirs = isFirst
-          ? [[-1, 0.1, "end"], [-1, -0.5, "end"], [-1, -1, "end"], [0, -1, "middle"], [-1, 1, "end"]]
-          : isLast
-          ? [[1, 0.1, "start"], [1, -0.5, "start"], [1, -1, "start"], [0, -1, "middle"], [1, 1, "start"]]
-          : [[0, -1, "middle"], [0, -1.35, "middle"], [0, -1.7, "middle"], [-0.35, -1, "end"], [0.35, -1, "start"], [0, 1, "middle"]];
-        var dists = [12, 15, 18, 22, 26, 32, 40, 50];
-        var cands = [];
-        dists.forEach(function (d) {
-          dirs.forEach(function (an) { cands.push([sx + an[0] * d, sy + an[1] * d, an[2]]); });
-        });
-        var ok = false, i, u, ux, r, gap;
-        for (gap = LABEL_GAP; gap >= 2 && !ok; gap--) {
-          for (u = 0; u < wraps.length && !ok; u++) {
-            for (i = 0; i < cands.length; i++) {
-              ux = toUser(cands[i][0], cands[i][1]);
-              setPos(t, ux[0], ux[1], cands[i][2], wraps[u]);
-              t.style.visibility = "visible";
-              r = inflate(t.getBoundingClientRect(), strokePad);
-              if (labelFits(r, sb, paths, circles, placed, gap) && nearerOwn(r, { x: sx, y: sy }) && noStack(r)) {
-                placed.push(r); ok = true; break;
-              }
-              t.style.visibility = "hidden";
-            }
-          }
-        }
-        if (!ok) {
-          t.style.visibility = "hidden";
-          t.setAttribute("data-unplaced", "1");
-          t.setAttribute("aria-hidden", "true");
-        } else { t.removeAttribute("data-unplaced"); t.removeAttribute("aria-hidden"); }
-      });
-    })();
-    /* Second pass: recover remaining unplaced names (e.g. Philippines on the homepage Line 0) with a slightly tighter gap. */
-    texts.forEach(function (t) {
-      if (!t.getAttribute("data-unplaced")) return;
-      var a = t.closest("a"), cir = a && a.querySelector("circle.ppc-mmap__dot, circle.ppc-mmap__ring") || (a && a.querySelector("circle"));
-      if (!cir) return;
-      var name = t.getAttribute("data-name") || t.textContent.trim();
-      var words = name.split(/\s+/), wraps = [[name]];
-      if (words.length > 1) {
-        for (var w = 1; w < words.length; w++) wraps.push([words.slice(0, w).join(" "), words.slice(w).join(" ")]);
-      }
-      var cb = cir.getBoundingClientRect(), sx = (cb.left + cb.right) / 2, sy = (cb.top + cb.bottom) / 2;
-      var dirs = [[1, -0.7, "start"], [-1, -0.7, "end"], [1, -0.5, "start"], [-1, -0.5, "end"], [1, 0, "start"], [-1, 0, "end"], [0, -1, "middle"], [0, 1, "middle"], [1, 1, "start"], [-1, 1, "end"], [1, -1, "start"], [-1, -1, "end"]];
-      var dists = [12, 15, 18, 22, 26, 32, 40, 50, 64], cands = [];
-      dists.forEach(function (d) { dirs.forEach(function (an) { cands.push([sx + an[0] * d, sy + an[1] * d, an[2]]); }); });
-      var ok = false, i, u, ux, r, gap;
-      for (gap = 3; gap >= 1 && !ok; gap--) {
-        for (u = 0; u < wraps.length && !ok; u++) {
-          for (i = 0; i < cands.length; i++) {
-            ux = toUser(cands[i][0], cands[i][1]);
-            setPos(t, ux[0], ux[1], cands[i][2], wraps[u]);
-            t.style.visibility = "visible";
-            r = inflate(t.getBoundingClientRect(), strokePad);
-            if (labelFits(r, sb, paths, circles, placed, gap) && nearerOwn(r, { x: sx, y: sy }) && noStack(r)) { placed.push(r); ok = true; break; }
-            t.style.visibility = "hidden";
-          }
-        }
-      }
-      if (!ok) {
-        t.style.visibility = "hidden";
-        t.setAttribute("data-unplaced", "1");
-        t.setAttribute("aria-hidden", "true");
-      } else { t.removeAttribute("data-unplaced"); t.removeAttribute("aria-hidden"); }
-    });
-        return { placed: placed.length };
-  }
-  function placeAllMetroLabels() {
-    document.querySelectorAll("#ppc-metro .ppc-mmap svg").forEach(placeMetroLabels);
-  }
-
+  var fontsReady = false;
   function build() {
     if (document.getElementById("ppc-metro")) return;
     var path = location.pathname;
     if (/^\/(de|es|fr|it|ja|ko)\//.test(path) || /print\.html$/.test(path) || window.top !== window.self) return;
     var hdr = document.querySelector("header.top");
     if (!hdr || hdr.closest(".intro")) return;
-    var cur = locate(), isTerminal = norm(path) === "/terminal/";
+    var cur = locate(), L = LINES[cur.li], hereUrl = cur.si > -1 ? L.st[cur.si][1] : "";
     var nav = document.createElement("nav");
-    nav.id = "ppc-metro"; nav.className = "ppc-metro"; nav.setAttribute("aria-label", "Metro map of the site");
-    var L = LINES[cur.li];
+    nav.id = "ppc-metro"; nav.className = "ppc-metro ppc-metro--v9"; nav.setAttribute("aria-label", "Metro map of the site");
     var bul = LINES.map(function (x, i) {
       return bullet(x, "button", ' type="button" data-line="' + i + '" aria-pressed="' + (i === cur.li) + '" aria-label="Line ' + x.n + ": " + x.name + '" title="Line ' + x.n + " · " + x.name + '"');
     }).join("");
-    var all = LINES.map(function (x) {
-      return '<div class="ppc-metro__row">' + bullet(x, "span", ' aria-hidden="true"') + '<span class="ppc-metro__rowname">' + x.name + "</span>" + track(x, x === L ? cur.si : -1) + "</div>";
-    }).join("");
     nav.innerHTML =
       '<div class="ppc-metro__bar">' +
-        '<p class="ppc-metro__where"><span class="ppc-metro__line">Line ' + L.n + " &middot; " + L.name + "</span>" +
+        '<p class="ppc-metro__where"><span class="ppc-metro__line">Line ' + L.n + " &middot; " + esc(L.name) + "</span>" +
           (cur.si > -1 ? '<span class="ppc-metro__you">You are at <b>' + esc(L.st[cur.si][0]) + "</b></span>" : "") + "</p>" +
         '<div class="ppc-metro__bullets" role="group" aria-label="Lines">' + bul + "</div>" +
-        '<button class="ppc-metro__all-btn" type="button" aria-expanded="false" aria-controls="ppc-metro-all">All lines</button>' +
+        '<button class="ppc-yard__toggle" type="button" aria-expanded="false" aria-controls="ppc-yard-panel"><span class="ppc-yard__tl">Open the metro map</span><span class="ppc-yard__tm">Lines</span></button>' +
       "</div>" +
-      '<div class="ppc-metro__cur">' + track(L, cur.si) + "</div>" +
-      '<div class="ppc-mmap">' + svgMap(cur.li, cur.si > -1 ? L.st[cur.si][1] : "") + "</div>" +
-      '<div class="ppc-metro__all" id="ppc-metro-all" hidden>' + all + "</div>";
+      '<div class="ppc-yard ppc-yard--strip" id="ppc-yard-panel" hidden><div class="ppc-yard__map"></div>' + yardList({ here: hereUrl, open: cur.li }) + "</div>";
     hdr.parentNode.insertBefore(nav, hdr.nextSibling);
-    /* v4e: the metro replaces the hamburger on every inner page (the entrance page has no metro and keeps it). */
     if (norm(path) !== "/") {
       hdr.setAttribute("data-no-menu", "1");
       var oldMenu = document.getElementById("site-menu"); if (oldMenu) oldMenu.remove();
       hdr.querySelectorAll(".menu-btn").forEach(function (b) { b.remove(); });
     }
-
     document.documentElement.classList.add("ppc-v2");
-    var mapBox = nav.querySelector(".ppc-mmap");
-    var curBox = nav.querySelector(".ppc-metro__cur"), where = nav.querySelector(".ppc-metro__line");
-    function centre() {
-      var t = curBox.querySelector(".ppc-metro__track"), h = t && t.querySelector(".is-here");
-      if (t && h && t.clientWidth) { var a = h.getBoundingClientRect(), b = t.getBoundingClientRect(); t.scrollLeft += (a.left + a.width / 2) - (b.left + b.width / 2); }
+    var panel = nav.querySelector(".ppc-yard"), tog = nav.querySelector(".ppc-yard__toggle"), sel = cur.li;
+    var where = nav.querySelector(".ppc-metro__line");
+    function setOpen(open) {
+      panel.hidden = !open; tog.setAttribute("aria-expanded", String(open));
+      tog.querySelector(".ppc-yard__tl").textContent = open ? "Close the metro map" : "Open the metro map";
+      if (open) renderYard(panel, sel, hereUrl);
     }
-    nav.querySelectorAll("[data-line]").forEach(function (b) {
+    tog.addEventListener("click", function () { setOpen(panel.hidden); });
+    nav.querySelectorAll("button[data-line]").forEach(function (b) {
       b.addEventListener("click", function () {
-        var i = +b.getAttribute("data-line"), X = LINES[i];
-        curBox.innerHTML = track(X, i === cur.li ? cur.si : -1);
-        mapBox.innerHTML = svgMap(i, cur.si > -1 ? L.st[cur.si][1] : "");
-        where.innerHTML = "Line " + X.n + " &middot; " + X.name;
-        nav.querySelectorAll("[data-line]").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
-        centre();
-        placeAllMetroLabels();
+        sel = +b.getAttribute("data-line");
+        var X = LINES[sel];
+        where.innerHTML = "Line " + X.n + " &middot; " + esc(X.name);
+        nav.querySelectorAll("button[data-line]").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
+        panel.querySelectorAll("details.ppc-yl__line").forEach(function (d) { d.open = +d.getAttribute("data-line") === sel; });
+        setOpen(true);
       });
     });
-    var ab = nav.querySelector(".ppc-metro__all-btn"), ap = nav.querySelector(".ppc-metro__all");
-    ab.addEventListener("click", function () {
-      var open = ap.hidden; ap.hidden = !open; ab.setAttribute("aria-expanded", String(open));
-      ab.textContent = open ? "Close map" : "All lines";
-    });
+    dedupeFooter();
     setStickyTop();
     wireHomeMenu();
-    centre();
-    placeAllMetroLabels();
-    var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { setStickyTop(); centre(); placeAllMetroLabels(); }, 120); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { centre(); placeAllMetroLabels(); });
-    window.addEventListener("load", function () { setStickyTop(); placeAllMetroLabels(); });
+    var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { setStickyTop(); if (!panel.hidden) renderYard(panel, sel, hereUrl); }, 120); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fontsReady = true; ctx = null; if (!panel.hidden) renderYard(panel, sel, hereUrl); });
+    window.addEventListener("load", setStickyTop);
   }
+
+  /* terminal page: the full yard, always shown (desktop map / mobile list), with zoom */
+  function buildTerminalYard() {
+    var root = document.querySelector("[data-ppc-yard-full]");
+    if (!root || root.getAttribute("data-built") === "1") return;
+    root.setAttribute("data-built", "1");
+    var cur = locate(), hereUrl = cur.si > -1 ? LINES[cur.li].st[cur.si][1] : "";
+    root.innerHTML =
+      '<ul class="ppc-yard__legend">' + LINES.map(function (L) {
+        return '<li class="' + (L.core ? "is-core" : "") + '"><span class="ppc-metro__bul' + (L.mil ? " is-mil" : "") + '" style="--c:' + L.c + '" aria-hidden="true">' + L.n + "</span><span>Line " + L.n + " · " + esc(L.name) + "</span></li>";
+      }).join("") + "</ul>" +
+      '<div class="ppc-yard__frame"><div class="ppc-yard__zoom" role="group" aria-label="Map zoom">' +
+        '<button type="button" class="ppc-yard__zb" data-z="out" aria-label="Zoom out">\u2212</button>' +
+        '<button type="button" class="ppc-yard__zb" data-z="reset" aria-label="Reset zoom">1:1</button>' +
+        '<button type="button" class="ppc-yard__zb" data-z="in" aria-label="Zoom in">+</button></div>' +
+        '<div class="ppc-yard__scroll"><div class="ppc-yard__map"></div></div></div>' +
+      yardList({ here: hereUrl });
+    var frame = root.querySelector(".ppc-yard__frame"), scroll = root.querySelector(".ppc-yard__scroll"), map = root.querySelector(".ppc-yard__map"), z = 1;
+    function draw() {
+      var w = scroll.clientWidth || 1160;
+      map.innerHTML = yardSvg({ width: w, here: hereUrl });
+      var svg = map.querySelector("svg"), W = +svg.getAttribute("width"), H = +svg.getAttribute("height");
+      svg.style.width = (W * z) + "px"; svg.style.height = (H * z) + "px";
+      root.setAttribute("data-zoom", String(z));
+      root.querySelector('[data-z="out"]').disabled = z <= 1;
+      root.querySelector('[data-z="in"]').disabled = z >= 2.25;
+    }
+    root.querySelectorAll(".ppc-yard__zb").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var k = b.getAttribute("data-z"), old = z;
+        z = k === "in" ? Math.min(2.25, z * 1.5) : k === "out" ? Math.max(1, z / 1.5) : 1;
+        var cx = (scroll.scrollLeft + scroll.clientWidth / 2) / old, cyy = (scroll.scrollTop + scroll.clientHeight / 2) / old;
+        draw();
+        scroll.scrollLeft = cx * z - scroll.clientWidth / 2; scroll.scrollTop = cyy * z - scroll.clientHeight / 2;
+      });
+    });
+    /* drag to pan (mouse); touch uses native scrolling */
+    var drag = null;
+    scroll.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse" || e.target.closest("a")) return; drag = [e.clientX, e.clientY, scroll.scrollLeft, scroll.scrollTop]; scroll.classList.add("is-grab"); });
+    window.addEventListener("pointermove", function (e) { if (!drag) return; scroll.scrollLeft = drag[2] - (e.clientX - drag[0]); scroll.scrollTop = drag[3] - (e.clientY - drag[1]); });
+    window.addEventListener("pointerup", function () { drag = null; scroll.classList.remove("is-grab"); });
+    draw();
+    var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(draw, 120); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ctx = null; draw(); });
+    window.PPCMetro.terminalZoom = { set: function (s) { z = Math.max(1, Math.min(2.25, s)); draw(); }, get: function () { return z; } };
+  }
+
 
   function setStickyTop() {
     var h = document.querySelector("header.top");
@@ -509,15 +386,16 @@
   }
 
   /* v4f: homepage menu — group by metro line, scroll the panel (not the page), lock body scroll on iOS. */
+
+  /* v9 homepage menu groups follow the new lines */
   var MENU_GROUPS = [
-    { n: "1", name: "Destinations", c: "#d9b765", keys: ["World map", "Laws"] },
-    { n: "2", name: "Vet & paperwork", c: "#a7b1d3", keys: ["Vet"] },
+    { n: "1", name: "USA & world", c: "#d9b765", keys: ["World map", "Laws"] },
+    { n: "2", name: "Vet & clinics", c: "#a7b1d3", keys: ["Vet"] },
     { n: "3", name: "Airlines", c: "#98c6cc", keys: ["Plane", "Compare"] },
-    { n: "4", name: "Gear", c: "#dfa572", keys: ["Products", "Guides"] },
-    { n: "6", name: "Stay & ground", c: "#d3a0b1", keys: ["Hotel", "Rides"] },
-    { n: "7", name: "Grooming", c: "#c6a4db", keys: ["Grooming"] },
-    { n: "8", name: "Community", c: "#9dc2a0", keys: ["Forum", "Adoptions", "News"] },
-    { n: "B", name: "Business", c: "#8b9ce2", keys: ["For Business"] },
+    { n: "5", name: "Guides & routes", c: "#3e8e8a", keys: ["Products", "Guides"] },
+    { n: "6", name: "Rides & stays", c: "#d3a0b1", keys: ["Hotel", "Rides", "Grooming"] },
+    { n: "7", name: "Community", c: "#9dc2a0", keys: ["Forum", "Adoptions", "News"] },
+    { n: "8", name: "Pro & partners", c: "#8b9ce2", keys: ["For Business"] },
     { n: "M", name: "Military", c: "#0a2e5c", keys: ["K9", "Service dogs", "Veterans"], mil: true },
     { n: "", name: "", c: "", keys: ["About"] }
   ];
@@ -617,739 +495,19 @@
     go();
   }
 
-  /* v6: managed pan/zoom on the terminal full map (no native overflow scroll).
-     Initial view is framed on the useful station/label bbox. Pan is clamped to
-     that bbox plus a margin, so the frame cannot wander into empty navy.
-     Pinch zooms about the finger midpoint; +/− zoom about the visible centre.
-     Labels that would be cut by the frame are hidden (fully in, or fully out). */
-  var ZSTEP = 1.5, TAP_SLOP = 10, DRAG_SLOP = 5, DBL_MS = 350, DBL_DIST = 28;
-  var CONTENT_PAD = 32, FRAME_INSET = 10;
-
-  function wireFullmapZoom() {
-    var root = document.querySelector(".tp-fullmap");
-    var scroller = root && root.querySelector(".tp-fullmap__scroller");
-    var svg = scroller && scroller.querySelector("svg");
-    if (!root || !scroller || !svg || root.getAttribute("data-zoom") === "1") return;
-    root.setAttribute("data-zoom", "1");
-
-    var viewport = document.createElement("div");
-    viewport.className = "tp-fullmap__viewport";
-    var stage = document.createElement("div");
-    stage.className = "tp-fullmap__stage";
-    svg.parentNode.insertBefore(viewport, svg);
-    viewport.appendChild(stage);
-    stage.appendChild(svg);
-    scroller.classList.add("has-zoom");
-
-    var controls = document.createElement("div");
-    controls.className = "tp-fullmap__zoom";
-    controls.setAttribute("role", "group");
-    controls.setAttribute("aria-label", "Map zoom");
-    controls.innerHTML =
-      '<button type="button" class="tp-fullmap__zbtn" data-z="in" aria-label="Zoom in">+</button>' +
-      '<button type="button" class="tp-fullmap__zbtn" data-z="out" aria-label="Zoom out">\u2212</button>' +
-      '<button type="button" class="tp-fullmap__zbtn tp-fullmap__zbtn--reset" data-z="reset" aria-label="Reset map view">' +
-        '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12a7.5 7.5 0 1 0 2.1-5.2"/><path d="M4.5 4.8v4.4h4.4"/></svg>' +
-      "</button>";
-    scroller.appendChild(controls);
-
-    var scale = 1, tx = 0, ty = 0, userMoved = false;
-    var ignoreClick = false, didPinch = false;
-    var lastTapAt = 0, lastTapX = 0, lastTapY = 0, pendingTap = null;
-    var pinch0 = null, drag0 = null, mouseId = null, cachedBox = null;
-
-    function svgSize() {
-      return { w: stage.offsetWidth || 1046, h: stage.offsetHeight || 794 };
-    }
-    function viewSize() {
-      return { w: viewport.clientWidth, h: viewport.clientHeight };
-    }
-    function visibleFrame() {
-      var r = viewport.getBoundingClientRect();
-      var left = Math.max(r.left, 0), top = Math.max(r.top, 0);
-      var right = Math.min(r.right, window.innerWidth);
-      var bottom = Math.min(r.bottom, window.innerHeight);
-      var br = controls.getBoundingClientRect();
-      if (br && br.width && br.left < right && br.right > left && br.top < bottom && br.bottom > top) {
-        right = Math.min(right, br.left - 4);
-      }
-      return { left: left, top: top, right: right, bottom: bottom, w: Math.max(0, right - left), h: Math.max(0, bottom - top) };
-    }
-    function labelAnchor(tEl) {
-      var x = tEl.getAttribute("x"), y = tEl.getAttribute("y");
-      var ts = tEl.querySelector("tspan");
-      if ((x == null || x === "") && ts) x = ts.getAttribute("x");
-      if ((y == null || y === "") && ts) y = ts.getAttribute("y");
-      return [parseFloat(x) || 0, parseFloat(y) || 0];
-    }
-    function setLabelTransform(el, dx, dy) {
-      var inv = 1 / (scale || 1);
-      var a = labelAnchor(el);
-      dx = dx || 0;
-      dy = dy || 0;
-      if (Math.abs(scale - 1) < 0.001 && !dx && !dy) {
-        el.removeAttribute("transform");
-        return;
-      }
-      /* dx, dy are screen pixels: scale(inv) then stage scale cancel out. */
-      el.setAttribute("transform",
-        "translate(" + a[0] + " " + a[1] + ") scale(" + inv + ") translate(" + (-a[0] + dx) + " " + (-a[1] + dy) + ")");
-    }
-    function applyLabelScales() {
-      var nodes = svg.querySelectorAll("text.ppc-mmap__lbl"), i;
-      for (i = 0; i < nodes.length; i++) setLabelTransform(nodes[i], 0, 0);
-    }
-    function contentBox() {
-      if (cachedBox) return cachedBox;
-      var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-      function add(x, y, w, h) {
-        if (x < minX) minX = x;
-        if (y < minY) minY = y;
-        if (x + w > maxX) maxX = x + w;
-        if (y + h > maxY) maxY = y + h;
-      }
-      var circles = svg.querySelectorAll("circle.ppc-mmap__dot, circle.ppc-mmap__ring");
-      for (var i = 0; i < circles.length; i++) {
-        var c = circles[i], cx = parseFloat(c.getAttribute("cx")) || 0, cy = parseFloat(c.getAttribute("cy")) || 0, cr = parseFloat(c.getAttribute("r")) || 6;
-        add(cx - cr, cy - cr, cr * 2, cr * 2);
-      }
-      /* Measure labels in SVG user space. Temporarily drop our zoom transform so
-         getBBox matches the zoom-1 (constant screen) size used for clamping. */
-      var labels = svg.querySelectorAll("text.ppc-mmap__lbl"), saved = [];
-      for (var j = 0; j < labels.length; j++) {
-        saved[j] = labels[j].getAttribute("transform");
-        labels[j].removeAttribute("transform");
-      }
-      for (var k = 0; k < labels.length; k++) {
-        try {
-          var b = labels[k].getBBox();
-          if (b && b.width > 0 && b.height > 0) add(b.x, b.y, b.width, b.height);
-        } catch (err) {}
-      }
-      for (var n = 0; n < labels.length; n++) {
-        if (saved[n]) labels[n].setAttribute("transform", saved[n]);
-        else labels[n].removeAttribute("transform");
-      }
-      var s = svgSize();
-      if (!isFinite(minX)) { minX = 0; minY = 0; maxX = s.w; maxY = s.h; }
-      /* Map SVG units (viewBox 1046×794) onto the laid-out stage size. */
-      var vb = svg.viewBox && svg.viewBox.baseVal;
-      var vw = (vb && vb.width) || 1046, vh = (vb && vb.height) || 794;
-      var sx = s.w / vw, sy = s.h / vh;
-      cachedBox = {
-        x: minX * sx - CONTENT_PAD,
-        y: minY * sy - CONTENT_PAD,
-        w: (maxX - minX) * sx + CONTENT_PAD * 2,
-        h: (maxY - minY) * sy + CONTENT_PAD * 2
-      };
-      return cachedBox;
-    }
-    function clampToContentBox() {
-      var c = contentBox(), v = viewSize();
-      var cL = c.x * scale, cT = c.y * scale, cR = (c.x + c.w) * scale, cB = (c.y + c.h) * scale;
-      var cW = cR - cL, cH = cB - cT;
-      if (cW <= v.w) tx = (v.w - cW) / 2 - cL;
-      else tx = Math.min(-cL, Math.max(v.w - cR, tx));
-      if (cH <= v.h) ty = (v.h - cH) / 2 - cT;
-      else ty = Math.min(-cT, Math.max(v.h - cB, ty));
-    }
-    /* The content bbox is a rectangle over a plus-shaped network, so a pan that
-       stays inside the bbox can still show only navy. If no station falls in
-       the visible window, pull the nearest one to the centre. */
-    function nudgeToStations() {
-      var pts = stationPoints();
-      if (!pts.length) return;
-      var v = viewSize();
-      var pad = 20 / scale;
-      var L = -tx / scale + pad, T = -ty / scale + pad;
-      var R = (v.w - tx) / scale - pad, B = (v.h - ty) / scale - pad;
-      if (R <= L || B <= T) return;
-      var nearest = null, bestD = Infinity, i, p, dx, dy, qx, qy, d;
-      for (i = 0; i < pts.length; i++) {
-        p = pts[i];
-        if (p.x >= L && p.x <= R && p.y >= T && p.y <= B) return;
-        qx = Math.min(R, Math.max(L, p.x));
-        qy = Math.min(B, Math.max(T, p.y));
-        dx = p.x - qx; dy = p.y - qy;
-        d = dx * dx + dy * dy;
-        if (d < bestD) { bestD = d; nearest = p; }
-      }
-      if (!nearest) return;
-      tx = v.w / 2 - nearest.x * scale;
-      ty = v.h / 2 - nearest.y * scale;
-    }
-    function clampPan() {
-      clampToContentBox();
-      nudgeToStations();
-      clampToContentBox();
-    }
-    var MAIN_PRI = {
-      "routes": 100, "country guides": 98, "airline policies": 97, "world map": 110,
-      "usa state map": 95, "military gate": 109, "health certificate": 93, "pet passport": 92,
-      "board now": 85, "hotels": 84, "service dogs": 83, "under-seat sizes": 82, "compare": 81,
-      "philippines": 78, "india": 77, "vet hall": 76, "groomers": 75, "checklist": 74,
-      "tools hall": 73, "all products": 72, "pcs moves": 71, "forum": 70, "insurance": 69,
-      "flight volunteers": 68, "airports": 67, "titer countdown": 66, "hotel pet rules": 65,
-      "laws": 64, "partner vets": 63, "us clinics": 62, "carriers & crates": 61, "soft carriers": 60
-    };
-    var LABEL_GAP = 6;
-    var LINE_GAP = 4;
-    function labelName(el) {
-      var tspans = el.querySelectorAll("tspan"), parts = [], i;
-      if (tspans.length) {
-        for (i = 0; i < tspans.length; i++) parts.push((tspans[i].textContent || "").trim());
-        return parts.filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
-      }
-      return (el.textContent || "").replace(/\s+/g, " ").trim();
-    }
-    function labelPriority(el) {
-      var key = labelName(el).toLowerCase();
-      var p = MAIN_PRI[key] != null ? MAIN_PRI[key] : 20;
-      if (el.classList.contains("is-here")) p += 50;
-      if (el.classList.contains("is-ic")) p += 20;
-      var dp = parseFloat(el.getAttribute("data-pri"));
-      if (dp) p += dp * 2;
-      return p;
-    }
-    function rectsOverlap(a, b, gap) {
-      return a.left < b.right + gap && a.right + gap > b.left && a.top < b.bottom + gap && a.bottom + gap > b.top;
-    }
-    function segHitsRect(x1, y1, x2, y2, L, T, R, B) {
-      function outcode(x, y) {
-        var c = 0;
-        if (x < L) c |= 1;
-        if (x > R) c |= 2;
-        if (y < T) c |= 4;
-        if (y > B) c |= 8;
-        return c;
-      }
-      var c1 = outcode(x1, y1), c2 = outcode(x2, y2), dx, dy, c, x, y;
-      while (true) {
-        if (!(c1 | c2)) return true;
-        if (c1 & c2) return false;
-        c = c1 || c2;
-        dx = x2 - x1;
-        dy = y2 - y1;
-        if (c & 1) { y = y1 + dy * (L - x1) / (dx || 1e-9); x = L; }
-        else if (c & 2) { y = y1 + dy * (R - x1) / (dx || 1e-9); x = R; }
-        else if (c & 4) { x = x1 + dx * (T - y1) / (dy || 1e-9); y = T; }
-        else { x = x1 + dx * (B - y1) / (dy || 1e-9); y = B; }
-        if (c === c1) { x1 = x; y1 = y; c1 = outcode(x1, y1); }
-        else { x2 = x; y2 = y; c2 = outcode(x2, y2); }
-      }
-    }
-    var lineCache = null;
-    function buildLineCache() {
-      var paths = svg.querySelectorAll("path.ppc-mmap__ln, path.ppc-mmap__case");
-      var out = [], i, p, len, sw, pts, step, d, pt, last, lp;
-      for (i = 0; i < paths.length; i++) {
-        p = paths[i];
-        if (!p.getTotalLength) continue;
-        try { len = p.getTotalLength(); } catch (err) { continue; }
-        if (!len || len < 1) continue;
-        sw = parseFloat(getComputedStyle(p).strokeWidth);
-        if (!isFinite(sw) || sw <= 0) sw = 5;
-        pts = [];
-        step = Math.min(8, Math.max(4, len / 48));
-        for (d = 0; d <= len; d += step) {
-          pt = p.getPointAtLength(Math.min(d, len));
-          pts.push([pt.x, pt.y]);
-        }
-        last = p.getPointAtLength(len);
-        lp = pts[pts.length - 1];
-        if (!lp || lp[0] !== last.x || lp[1] !== last.y) pts.push([last.x, last.y]);
-        out.push({ pts: pts, sw: sw });
-      }
-      lineCache = out;
-    }
-    function mapUserToScreen(x, y, ctm) {
-      return { x: ctm.a * x + ctm.c * y + ctm.e, y: ctm.b * x + ctm.d * y + ctm.f };
-    }
-    function labelHitsLine(r) {
-      if (!lineCache) buildLineCache();
-      var ctm = svg.getScreenCTM();
-      if (!ctm || !lineCache.length) return false;
-      var unit = Math.sqrt(ctm.a * ctm.a + ctm.b * ctm.b) || scale || 1;
-      var i, j, lin, pad, s1, s2, L, T, R, B, pts;
-      for (i = 0; i < lineCache.length; i++) {
-        lin = lineCache[i];
-        pad = lin.sw * unit / 2 + LINE_GAP;
-        L = r.left - pad;
-        T = r.top - pad;
-        R = r.right + pad;
-        B = r.bottom + pad;
-        pts = lin.pts;
-        for (j = 1; j < pts.length; j++) {
-          s1 = mapUserToScreen(pts[j - 1][0], pts[j - 1][1], ctm);
-          s2 = mapUserToScreen(pts[j][0], pts[j][1], ctm);
-          if (segHitsRect(s1.x, s1.y, s2.x, s2.y, L, T, R, B)) return true;
-        }
-      }
-      return false;
-    }
-    var SHIFT_DIRS = [[0, 0], [0, -1], [0, 1], [-1, 0], [1, 0], [-1, -1], [1, -1], [-1, 1], [1, 1]];
-    var SHIFT_DIST = [0, 14, 22, 32];
-    /* Show as many constant-size labels as fit: fully inside the frame, no
-       label-label or label-line overlap, hubs first. Try above/below/left/right
-       before hiding. */
-    function clipLabels() {
-      if (!lineCache) buildLineCache();
-      var vis = visibleFrame();
-      var L = vis.left + FRAME_INSET, T = vis.top + FRAME_INSET;
-      var R = vis.right - FRAME_INSET, B = vis.bottom - FRAME_INSET;
-      var nodes = svg.querySelectorAll("text.ppc-mmap__lbl");
-      var items = [], i, tEl;
-      for (i = 0; i < nodes.length; i++) {
-        tEl = nodes[i];
-        if (tEl.getAttribute("data-unplaced") === "1") {
-          tEl.style.visibility = "hidden";
-          continue;
-        }
-        items.push({ el: tEl, pri: labelPriority(tEl), name: labelName(tEl) });
-      }
-      items.sort(function (a, b) {
-        if (b.pri !== a.pri) return b.pri - a.pri;
-        return a.name.localeCompare(b.name);
-      });
-      var placed = [];
-      function candidateOk(r) {
-        if (r.width < 0.5 || r.height < 0.5) return false;
-        if (!(r.left >= L - 0.6 && r.right <= R + 0.6 && r.top >= T - 0.6 && r.bottom <= B + 0.6)) return false;
-        var p;
-        for (p = 0; p < placed.length; p++) {
-          if (rectsOverlap(r, placed[p], LABEL_GAP)) return false;
-        }
-        if (labelHitsLine(r)) return false;
-        return true;
-      }
-      for (i = 0; i < items.length; i++) {
-        tEl = items[i].el;
-        var found = false, r = null, di, dd, dist, dx, dy, dir;
-        for (dd = 0; dd < SHIFT_DIST.length && !found; dd++) {
-          dist = SHIFT_DIST[dd];
-          for (di = 0; di < SHIFT_DIRS.length && !found; di++) {
-            dir = SHIFT_DIRS[di];
-            if (dist === 0 && (dir[0] || dir[1])) continue;
-            if (dist !== 0 && !dir[0] && !dir[1]) continue;
-            dx = dir[0] * dist;
-            dy = dir[1] * dist;
-            setLabelTransform(tEl, dx, dy);
-            r = tEl.getBoundingClientRect();
-            if (candidateOk(r)) {
-              found = true;
-              tEl.style.visibility = "visible";
-              tEl.removeAttribute("data-clipped");
-              tEl.setAttribute("data-shift", dx + "," + dy);
-              placed.push(r);
-            }
-          }
-        }
-        if (!found) {
-          setLabelTransform(tEl, 0, 0);
-          tEl.style.visibility = "hidden";
-          tEl.setAttribute("data-clipped", "blocked");
-          tEl.removeAttribute("data-shift");
-        }
-      }
-    }
-    function paint() {
-      clampPan();
-      stage.style.transform = "translate(" + tx + "px, " + ty + "px) scale(" + scale + ")";
-      applyLabelScales();
-      clipLabels();
-      updateButtons();
-      syncZoomButtons();
-      var zoomed = scale > minScale() + 0.001;
-      scroller.classList.toggle("is-zoomed", zoomed);
-      viewport.classList.toggle("is-zoomed", zoomed);
-    }
-    function stationPoints() {
-      var s = svgSize();
-      var vb = svg.viewBox && svg.viewBox.baseVal;
-      var vw = (vb && vb.width) || 1046, vh = (vb && vb.height) || 794;
-      var sx = s.w / vw, sy = s.h / vh;
-      var pts = [], seen = {};
-      var nodes = svg.querySelectorAll("circle.ppc-mmap__dot, circle.ppc-mmap__ring");
-      for (var i = 0; i < nodes.length; i++) {
-        var x = (parseFloat(nodes[i].getAttribute("cx")) || 0) * sx;
-        var y = (parseFloat(nodes[i].getAttribute("cy")) || 0) * sy;
-        var key = Math.round(x) + "," + Math.round(y);
-        if (seen[key]) continue;
-        seen[key] = 1;
-        pts.push({ x: x, y: y, ring: nodes[i].classList.contains("ppc-mmap__ring") });
-      }
-      return pts;
-    }
-    var MAP_ASPECT = 1046 / 794;
-    /* On phones and tablets, size the viewport to the plan's aspect so a fit
-       scale can show the whole network with no tall empty band. Desktop keeps
-       the natural SVG height. */
-    function sizeViewport() {
-      if (window.innerWidth >= 1100) {
-        viewport.style.width = "";
-        viewport.style.height = "";
-        return;
-      }
-      viewport.style.width = "100%";
-      viewport.style.height = "";
-      var availW = viewport.clientWidth || scroller.clientWidth;
-      var maxH = Math.min(window.innerHeight * 0.7, 720);
-      var w = availW, h = w / MAP_ASPECT;
-      if (h > maxH) { h = maxH; w = h * MAP_ASPECT; }
-      if (w > availW) { w = availW; h = w / MAP_ASPECT; }
-      viewport.style.width = Math.max(120, Math.round(w)) + "px";
-      viewport.style.height = Math.max(90, Math.round(h)) + "px";
-    }
-    function computeFitScale() {
-      var c = contentBox(), v = viewSize();
-      if (!c.w || !c.h || !v.w || !v.h) return 1;
-      /* Reserve room for constant-size (13px) labels around the network so
-         edge names like World map and Military gate can sit fully inside. */
-      var pad = 20;
-      var vw = Math.max(48, v.w - pad * 2), vh = Math.max(48, v.h - pad * 2);
-      return Math.min(vw / c.w, vh / c.h);
-    }
-    function minScale() { return computeFitScale(); }
-    function maxScale() { return computeFitScale() * 4; }
-    function frameInitial() {
-      cachedBox = null;
-      sizeViewport();
-      var c = contentBox(), v = viewSize();
-      scale = computeFitScale();
-      tx = v.w / 2 - (c.x + c.w / 2) * scale;
-      ty = v.h / 2 - (c.y + c.h / 2) * scale;
-      paint();
-    }
-    function zoomAt(cx, cy, newScale) {
-      newScale = Math.max(minScale(), Math.min(maxScale(), newScale));
-      if (Math.abs(newScale - scale) < 0.0001) { paint(); return; }
-      userMoved = true;
-      dismissCue();
-      var r = viewport.getBoundingClientRect();
-      var mx = cx - r.left, my = cy - r.top;
-      var k = newScale / (scale || 1);
-      tx = mx - (mx - tx) * k;
-      ty = my - (my - ty) * k;
-      scale = newScale;
-      paint();
-    }
-    function visibleCenter() {
-      var vis = visibleFrame();
-      return { x: vis.left + vis.w / 2, y: vis.top + vis.h / 2 };
-    }
-    function zoomBy(factor) {
-      var c = visibleCenter();
-      zoomAt(c.x, c.y, scale * factor);
-    }
-    function resetView() {
-      if (pendingTap) { clearTimeout(pendingTap.tid); pendingTap = null; }
-      userMoved = false;
-      frameInitial();
-    }
-    function updateButtons() {
-      var out = controls.querySelector('[data-z="out"]');
-      var inn = controls.querySelector('[data-z="in"]');
-      if (out) out.disabled = scale <= minScale() + 0.001;
-      if (inn) inn.disabled = scale >= maxScale() - 0.001;
-    }
-    function syncZoomButtons() {
-      var sr = scroller.getBoundingClientRect();
-      var ch = controls.offsetHeight || 148;
-      var vh = window.innerHeight, vw = window.innerWidth;
-      var visBottom = Math.min(sr.bottom, vh - 8);
-      var visTop = Math.max(sr.top, 8);
-      var visRight = Math.min(sr.right, vw - 8);
-      if (visBottom - visTop < 48 || visRight < sr.left + 40) return;
-      var top = visBottom - ch - 12 - sr.top;
-      if (top < 8) top = 8;
-      if (top + ch + 8 > sr.height) top = Math.max(8, sr.height - ch - 8);
-      var right = sr.right - visRight + 8;
-      if (right < 8) right = 8;
-      controls.style.top = Math.round(top) + "px";
-      controls.style.bottom = "auto";
-      controls.style.right = Math.round(right) + "px";
-    }
-    function cancelPendingTap() {
-      if (pendingTap) { clearTimeout(pendingTap.tid); pendingTap = null; }
-    }
-    function stationFromPoint(x, y) {
-      var el = document.elementFromPoint(x, y);
-      return el && el.closest ? el.closest("a.ppc-mmap__st") : null;
-    }
-    function openStation(a) {
-      if (!a) return;
-      var href = a.getAttribute("href");
-      if (!href) return;
-      window.location.href = href;
-    }
-    function distPts(ax, ay, bx, by) {
-      var dx = ax - bx, dy = ay - by;
-      return Math.sqrt(dx * dx + dy * dy);
-    }
-
-    controls.addEventListener("click", function (e) {
-      var b = e.target.closest("[data-z]");
-      if (!b) return;
-      e.preventDefault();
-      e.stopPropagation();
-      cancelPendingTap();
-      dismissCue();
-      if (b.getAttribute("data-z") === "in") zoomBy(ZSTEP);
-      else if (b.getAttribute("data-z") === "out") zoomBy(1 / ZSTEP);
-      else resetView();
-    });
-    controls.addEventListener("pointerdown", function (e) { e.stopPropagation(); });
-    controls.addEventListener("touchstart", function (e) { e.stopPropagation(); }, { passive: true });
-
-    viewport.addEventListener("wheel", function (e) {
-      if (e.ctrlKey || e.metaKey) {
-        e.preventDefault();
-        zoomAt(e.clientX, e.clientY, scale * Math.exp(-e.deltaY * 0.01));
-        return;
-      }
-      var goingIn = e.deltaY < 0;
-      if (scale <= minScale() + 0.001 && !goingIn) return;
-      e.preventDefault();
-      var dy = e.deltaY;
-      if (e.deltaMode === 1) dy *= 16;
-      if (e.deltaMode === 2) dy *= 800;
-      zoomAt(e.clientX, e.clientY, scale * Math.exp(-dy * 0.0018));
-    }, { passive: false });
-
-    /* Mouse: grab to pan (managed, including at zoom 1). Capture only after 5px. */
-    viewport.addEventListener("pointerdown", function (e) {
-      if (e.pointerType !== "mouse" || e.button !== 0) return;
-      if (e.target.closest && e.target.closest(".tp-fullmap__zoom")) return;
-      mouseId = e.pointerId;
-      ignoreClick = false;
-      drag0 = { x: e.clientX, y: e.clientY, tx: tx, ty: ty, moved: 0, captured: false };
-    });
-    viewport.addEventListener("pointermove", function (e) {
-      if (e.pointerType !== "mouse" || !drag0 || e.pointerId !== mouseId) return;
-      var moved = distPts(e.clientX, e.clientY, drag0.x, drag0.y);
-      if (moved <= DRAG_SLOP) return;
-      drag0.moved = moved;
-      ignoreClick = true;
-      if (!drag0.captured) {
-        drag0.captured = true;
-        try { viewport.setPointerCapture(e.pointerId); } catch (err) {}
-      }
-      viewport.classList.add("is-grabbing");
-      userMoved = true;
-      dismissCue();
-      tx = drag0.tx + (e.clientX - drag0.x);
-      ty = drag0.ty + (e.clientY - drag0.y);
-      paint();
-    });
-    function endMouse(e) {
-      if (e.pointerType && e.pointerType !== "mouse") return;
-      if (drag0 && drag0.moved > DRAG_SLOP) ignoreClick = true;
-      drag0 = null;
-      mouseId = null;
-      viewport.classList.remove("is-grabbing");
-    }
-    viewport.addEventListener("pointerup", endMouse);
-    viewport.addEventListener("pointercancel", endMouse);
-    viewport.addEventListener("dblclick", function (e) {
-      if (e.target.closest && e.target.closest(".tp-fullmap__zoom")) return;
-      e.preventDefault();
-      resetView();
-    });
-
-    function touchPair(touches) {
-      var a = touches[0], b = touches[1];
-      return {
-        dist: distPts(a.clientX, a.clientY, b.clientX, b.clientY) || 1,
-        midX: (a.clientX + b.clientX) / 2,
-        midY: (a.clientY + b.clientY) / 2
-      };
-    }
-    viewport.addEventListener("touchstart", function (e) {
-      if (e.target.closest && e.target.closest(".tp-fullmap__zoom")) return;
-      if (e.touches.length >= 2) {
-        cancelPendingTap();
-        didPinch = true;
-        ignoreClick = true;
-        drag0 = null;
-        var p = touchPair(e.touches);
-        pinch0 = { dist: p.dist, midX: p.midX, midY: p.midY, scale: scale, tx: tx, ty: ty };
-        return;
-      }
-      if (e.touches.length === 1) {
-        var t1 = e.touches[0];
-        drag0 = { x: t1.clientX, y: t1.clientY, tx: tx, ty: ty, moved: 0, axis: null };
-      }
-    }, { passive: true });
-
-    viewport.addEventListener("touchmove", function (e) {
-      if (e.touches.length >= 2) {
-        e.preventDefault();
-        didPinch = true;
-        ignoreClick = true;
-        if (!pinch0) {
-          var p0 = touchPair(e.touches);
-          pinch0 = { dist: p0.dist, midX: p0.midX, midY: p0.midY, scale: scale, tx: tx, ty: ty };
-        }
-        var p = touchPair(e.touches);
-        var newScale = Math.max(minScale(), Math.min(maxScale(), pinch0.scale * (p.dist / pinch0.dist)));
-        userMoved = true;
-        dismissCue();
-        var r = viewport.getBoundingClientRect();
-        var sx = pinch0.midX - r.left, sy = pinch0.midY - r.top;
-        var wx = (sx - pinch0.tx) / (pinch0.scale || 1);
-        var wy = (sy - pinch0.ty) / (pinch0.scale || 1);
-        scale = newScale;
-        tx = (p.midX - r.left) - wx * scale;
-        ty = (p.midY - r.top) - wy * scale;
-        paint();
-        return;
-      }
-      if (!drag0 || e.touches.length !== 1) return;
-      var t2 = e.touches[0];
-      var dx = t2.clientX - drag0.x, dy = t2.clientY - drag0.y;
-      var moved = Math.sqrt(dx * dx + dy * dy);
-      if (moved <= TAP_SLOP) return;
-      /* At zoom 1, only steal a clearly horizontal drag; a vertical swipe must
-         still scroll the page. Once zoomed, the map takes the gesture. */
-      if (scale <= minScale() + 0.001 && drag0.axis == null) {
-        drag0.axis = Math.abs(dx) > Math.abs(dy) * 1.15 ? "map" : "page";
-      }
-      if (scale <= minScale() + 0.001 && drag0.axis === "page") return;
-      e.preventDefault();
-      drag0.moved = moved;
-      ignoreClick = true;
-      userMoved = true;
-      dismissCue();
-      cancelPendingTap();
-      tx = drag0.tx + dx;
-      ty = drag0.ty + dy;
-      paint();
-    }, { passive: false });
-
-    viewport.addEventListener("touchend", function (e) {
-      if (e.touches.length >= 2) return;
-      if (e.touches.length === 1) { pinch0 = null; return; }
-      var wasPinch = didPinch;
-      pinch0 = null;
-      if (wasPinch) {
-        drag0 = null;
-        paint();
-        setTimeout(function () { didPinch = false; }, 50);
-        return;
-      }
-      if (!drag0) return;
-      var ch = e.changedTouches && e.changedTouches[0];
-      var x = ch ? ch.clientX : drag0.x, y = ch ? ch.clientY : drag0.y;
-      var moved = drag0.moved || distPts(x, y, drag0.x, drag0.y);
-      drag0 = null;
-      if (moved > TAP_SLOP) { ignoreClick = true; return; }
-      var now = Date.now();
-      if (now - lastTapAt <= DBL_MS && distPts(x, y, lastTapX, lastTapY) <= DBL_DIST) {
-        cancelPendingTap();
-        ignoreClick = true;
-        lastTapAt = 0;
-        resetView();
-        return;
-      }
-      lastTapAt = now; lastTapX = x; lastTapY = y;
-      var link = stationFromPoint(x, y);
-      cancelPendingTap();
-      pendingTap = {
-        link: link,
-        tid: setTimeout(function () {
-          var job = pendingTap; pendingTap = null;
-          if (job && job.link && !didPinch) {
-            ignoreClick = false;
-            openStation(job.link);
-          }
-        }, DBL_MS)
-      };
-    }, { passive: true });
-
-    document.addEventListener("click", function (e) {
-      if (!root.contains(e.target)) return;
-      if (e.target.closest && e.target.closest(".tp-fullmap__zoom")) return;
-      if (ignoreClick || didPinch || pendingTap) {
-        e.preventDefault();
-        e.stopPropagation();
-        if (!pendingTap) ignoreClick = false;
-      }
-    }, true);
-
-    window.addEventListener("resize", function () {
-      cachedBox = null;
-      syncCue();
-      if (!userMoved) frameInitial();
-      else { sizeViewport(); paint(); }
-    });
-    window.addEventListener("scroll", function () {
-      clipLabels();
-      syncZoomButtons();
-    }, { passive: true });
-
-    var cueDismissed = false;
-    function mapCue() {
-      return root.querySelector(".tp-fullmap__cue");
-    }
-    function syncCue() {
-      var cue = mapCue();
-      if (!cue) return;
-      if (cueDismissed) {
-        cue.classList.add("is-dismissed");
-        return;
-      }
-      cue.classList.remove("is-dismissed");
-      if (window.innerWidth >= 1100) {
-        cue.innerHTML = "<span>Drag to explore, scroll to zoom</span>";
-      } else {
-        cue.innerHTML = "<span>Pinch or drag to explore</span>";
-      }
-    }
-    function dismissCue() {
-      if (cueDismissed) return;
-      cueDismissed = true;
-      var cue = mapCue();
-      if (cue) cue.classList.add("is-dismissed");
-    }
-    function start() {
-      cachedBox = null;
-      syncCue();
-      frameInitial();
-    }
-    start();
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () {
-      cachedBox = null;
-      if (!userMoved) frameInitial();
-      else paint();
-    });
-    window.addEventListener("load", function () {
-      cachedBox = null;
-      if (!userMoved) frameInitial();
-      else paint();
-    });
-
-    if (!window.PPCMetro) window.PPCMetro = {};
-    window.PPCMetro.mapZoom = {
-      get: function () {
-        var fit = computeFitScale();
-        return { scale: scale, tx: tx, ty: ty, fit: fit, min: fit, max: fit * 4 };
-      },
-      set: function (s, cx, cy) {
-        var c = visibleCenter();
-        zoomAt(cx != null ? cx : c.x, cy != null ? cy : c.y, s);
-      },
-      reset: resetView,
-      zoomBy: zoomBy,
-      frame: frameInitial
-    };
-  }
-
   function bootMetro() {
     build();
-    wireFullmapZoom();
+    buildTerminalYard();
+    if (document.fonts && document.fonts.load) {
+      document.fonts.load("700 11.5px Inter").then(function () {
+        ctx = null;
+        var p = document.getElementById("ppc-yard-panel");
+        if (p && !p.hidden) { var ev = document.createEvent("Event"); ev.initEvent("resize", true, true); window.dispatchEvent(ev); }
+      }).catch(function () {});
+    }
   }
 
-  window.PPCMetro = { lines: LINES, build: build, placeLabels: placeAllMetroLabels };
+  window.PPCMetro = { lines: LINES, build: build, placeLabels: function () {}, yardSvg: yardSvg, yardList: yardList, layoutYard: layoutYard, locate: locate };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootMetro);
   else bootMetro();
