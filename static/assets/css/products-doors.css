@@ -1,4 +1,4 @@
-/* Products doors hub — 20261130v3i. Official PCC ticket frames (notches,
+/* Products doors hub — 20261130v4a. Official PCC ticket frames (notches,
    perforated edge, stub), vintage dark-red / gold skin, 9 identical tickets.
    Hub drawings use a fixed 16:9 art slot per breakpoint so their height does
    not depend on the metro map or the leftover viewport. Title (2 lines),
@@ -529,4 +529,263 @@ html[lang="ja"] .ppc-shelf-section > h2,
   line-break: strict;
   word-break: keep-all;
   overflow-wrap: anywhere;
+}
+
+
+/* 20261130v4a — compact aisle header: title + intro + first sub-tickets
+   on the first screen. Hide the injected PRODUCTS eyebrow (duplicate of the
+   crumb/header) and keep the illustration as a short banner / side thumbnail. */
+.ppc-doors-shelf .sec-eyebrow,
+.g-page .sec-eyebrow{
+  display:none !important;
+}
+.ppc-doors-shelf .ppc-prod-subnav,
+.g-page .ppc-prod-subnav{
+  display:none !important;
+}
+.ppc-doors-shelf nav.crumbs{
+  margin:0 0 .45rem;
+}
+.ppc-doors-shelf .ppc-subcats-heading{
+  margin:.35rem 0 .4rem;
+}
+.ppc-doors-shelf .ppc-cat-header{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(112px,38%);
+  grid-template-rows:auto auto;
+  gap:6px 14px;
+  margin:0 0 .5rem;
+  align-items:start;
+}
+.ppc-doors-shelf .ppc-cat-header h1{
+  grid-column:1;
+  grid-row:1;
+  margin:0;
+}
+.ppc-doors-shelf .ppc-cat-header .ppc-cat-lead{
+  grid-column:1;
+  grid-row:2;
+  margin:0;
+  max-width:none;
+}
+.ppc-doors-shelf .ppc-cat-header .ppc-cat-hero{
+  grid-column:2;
+  grid-row:1 / span 2;
+  margin:0;
+  overflow:hidden;
+  border-radius:10px;
+  height:110px;
+  align-self:stretch;
+}
+.ppc-doors-shelf .ppc-cat-header .ppc-cat-hero img,
+.ppc-doors-shelf .ppc-cat-hero img{
+  display:block;
+  width:100%;
+  height:110px;
+  object-fit:cover;
+  object-position:center 48%;
+  border-radius:10px;
+}
+.ppc-doors-shelf .ppc-cat-header:not(:has(.ppc-cat-hero)){
+  display:block;
+  margin:0 0 .5rem;
+}
+@media (min-width:800px){
+  .ppc-doors-shelf .ppc-cat-header{
+    grid-template-columns:minmax(260px,1fr) minmax(280px,1.05fr);
+    column-gap:24px;
+    row-gap:6px;
+    align-items:center;
+    margin:0 0 .55rem;
+  }
+  .ppc-doors-shelf .ppc-cat-header .sec-eyebrow{display:none !important}
+  .ppc-doors-shelf .ppc-cat-header h1{grid-column:1;grid-row:1;align-self:end}
+  .ppc-doors-shelf .ppc-cat-header .ppc-cat-lead{grid-column:1;grid-row:2;align-self:start}
+  .ppc-doors-shelf .ppc-cat-header .ppc-cat-hero{
+    grid-column:2;
+    grid-row:1 / span 2;
+    height:200px;
+  }
+  .ppc-doors-shelf .ppc-cat-header .ppc-cat-hero img,
+  .ppc-doors-shelf .ppc-cat-hero img{
+    height:200px;
+  }
+}
+
+/* 20261130v4a b — first-screen mobile: full-width lead + short banner; hide PRODUCTS eyebrow even against pastilles. */
+html body .ppc-doors-shelf .sec-eyebrow,
+html body .g-page .sec-eyebrow,
+html body .ppc-doors-shelf .ppc-cat-header .sec-eyebrow,
+html body main.ppc-doors-shelf .sec-eyebrow{
+  display:none !important;
+}
+@media (max-width:799px){
+  html body .ppc-doors-shelf .ppc-cat-header{
+    display:grid;
+    grid-template-columns:1fr;
+    grid-template-rows:auto auto auto;
+    gap:6px;
+    margin:0 0 .45rem;
+  }
+  html body .ppc-doors-shelf .ppc-cat-header h1{
+    grid-column:1;
+    grid-row:1;
+  }
+  html body .ppc-doors-shelf .ppc-cat-header .ppc-cat-lead{
+    grid-column:1;
+    grid-row:2;
+  }
+  html body .ppc-doors-shelf .ppc-cat-header .ppc-cat-hero{
+    grid-column:1;
+    grid-row:3;
+    height:90px;
+    width:100%;
+  }
+  html body .ppc-doors-shelf .ppc-cat-header .ppc-cat-hero img,
+  html body .ppc-doors-shelf .ppc-cat-hero img{
+    height:90px;
+    width:100%;
+    object-fit:cover;
+  }
+}
+
+
+/* 20261130v4b — sub-ticket product cards: same 3-up grid as sub-tickets,
+   thumbnail + reserved text slots so cards and stubs stay aligned.
+   Also unstick the page title from the breadcrumb. */
+html body .ppc-doors-shelf nav.crumbs + .ppc-cat-header{
+  margin-top:1.15rem;
+}
+html body .ppc-doors-shelf nav.crumbs + ul.ppc-shelf-items,
+html body .ppc-doors-shelf .ppc-cat-header + ul.ppc-shelf-items{
+  margin-top:.35rem;
+}
+@media (min-width:821px){
+  html body .ppc-doors-shelf ul.ppc-shelf-items{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    --door-gap:20px;
+  }
+  html body .ppc-doors-shelf .ppc-item{--ticket-stub:clamp(92px,22%,128px)}
+}
+html body .ppc-doors-shelf .ppc-item.ppc-ticket--frame{
+  height:100%;
+  min-height:0;
+  align-self:stretch;
+}
+html body .ppc-doors-shelf .ppc-item > .ppc-ticket__main{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  min-height:0;
+  padding:0;
+}
+html body .ppc-doors-shelf .ppc-item .ppc-door-art{
+  flex:0 0 auto;
+  width:100%;
+  aspect-ratio:16/9;
+  min-height:0;
+  background:var(--door-bg,#2A0A0C);
+  overflow:hidden;
+  position:relative;
+}
+html body .ppc-doors-shelf .ppc-item .ppc-door-art img{
+  display:block;width:100%;height:100%;object-fit:cover;object-position:center;
+}
+html body .ppc-doors-shelf .ppc-item .ppc-ticket__body{
+  flex:1 1 auto;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-start!important;
+  gap:4px;
+  padding:8px 12px 10px;
+  min-height:4.8em;
+}
+html body .ppc-doors-shelf .ppc-item .ppc-door-desc{
+  display:-webkit-box;
+  -webkit-line-clamp:2;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
+@media (min-width:821px){
+  html body .ppc-doors-shelf .ppc-item .ppc-ticket__title{
+    min-height:2.44em; /* two clamped lines, every card the same */
+  }
+  html body .ppc-doors-shelf .ppc-item .ppc-door-desc{
+    min-height:2.6em;
+  }
+  html body .ppc-doors-shelf .ppc-item .ppc-ticket__body{
+    min-height:6.4em;
+  }
+}
+
+html body .ppc-doors-shelf .ppc-item .ppc-sponsored{
+  font:600 .62rem/1.2 var(--text,Inter,system-ui,sans-serif);
+  letter-spacing:.06em;
+  text-transform:uppercase;
+  color:var(--ticket-gold,#C9A24A);
+}
+@media (max-width:559px){
+  /* Reserve a stub tall enough for the CTA so the info line cannot
+     paint over the perforation or the Ouvrir/Open button. Clamp text
+     to 2 lines and lock equal card heights. */
+  html body .ppc-doors-shelf .ppc-item{
+    --ticket-stub-h:48px;
+    --ticket-notch:8px;
+    overflow:hidden;
+  }
+  html body .ppc-doors-shelf .ppc-item > .ppc-ticket__main{
+    display:flex;
+    flex-direction:column;
+    overflow:hidden;
+    min-height:0;
+    flex:1 1 auto;
+  }
+  html body .ppc-doors-shelf .ppc-item.ppc-ticket--frame{
+    min-height:309px;
+    box-sizing:border-box;
+  }
+  html body .ppc-doors-shelf .ppc-item .ppc-ticket__body{
+    overflow:hidden;
+    padding:6px 10px 8px;
+    min-height:84px;
+    justify-content:flex-start!important;
+    gap:4px;
+  }
+  html body .ppc-doors-shelf .ppc-item .ppc-ticket__title{
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    min-height:36px;
+    font-size:.95rem;
+    line-height:1.2;
+  }
+  html body .ppc-doors-shelf .ppc-item .ppc-door-desc{
+    display:-webkit-box;
+    -webkit-line-clamp:2;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+    text-overflow:ellipsis;
+    min-height:30px;
+    max-height:30px;
+  }
+  html body .ppc-doors-shelf .ppc-item .ppc-ticket__stub{
+    flex:0 0 var(--ticket-stub-h);
+    height:var(--ticket-stub-h);
+    min-height:var(--ticket-stub-h);
+    max-height:var(--ticket-stub-h);
+    overflow:hidden;
+    box-sizing:border-box;
+    padding:6px 12px;
+    position:relative;
+    z-index:2;
+  }
+  html body .ppc-doors-shelf .ppc-item .ppc-ticket__cta{
+    min-height:0!important;
+    height:36px!important;
+    max-height:36px;
+    padding:4px 10px!important;
+    box-sizing:border-box;
+  }
 }

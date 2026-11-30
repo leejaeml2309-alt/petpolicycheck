@@ -1,4 +1,4 @@
-/* Products doors — 20261130aff1.
+/* Products doors — 20261130v4b.
    First-screen fit (6 tickets visible) + i18n from /data/products-doors.json.
    The page language follows the URL; empty translation keys fall back to English.
    Only CJK sentence punct (。．！？) joins the count with no space; Korean and
@@ -140,7 +140,15 @@
     if (prod) prod.setAttribute("aria-label", "제품 — 반려동물을 위한 크리스마스 선물");
   }
 
+  function removeShelfEyebrow() {
+    if (!document.querySelector(".ppc-doors-shelf, .g-page")) return;
+    document.querySelectorAll(".ppc-doors-shelf .sec-eyebrow, .g-page .sec-eyebrow, main .sec-eyebrow").forEach(function (el) { el.remove(); });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", removeShelfEyebrow);
+  else removeShelfEyebrow();
+
   function applyI18n(data) {
+    removeShelfEyebrow();
     var lang = langFromURL();
     document.documentElement.setAttribute("lang", lang === "en" ? "en-US" : lang);
     document.documentElement.setAttribute("data-ppc-locale", lang);
@@ -219,7 +227,8 @@
       }
     }
 
-    /* Shelf (and any hub) breadcrumbs: use the live home label, not "Entrance" translations. */
+    /* Shelf and sub-ticket breadcrumbs: translate every segment, including the
+       current page (the last text node is not a link, so it was left in English). */
     var crumbs = document.querySelector("nav.crumbs");
     if (crumbs) {
       var clinks = crumbs.querySelectorAll("a");
@@ -227,6 +236,32 @@
       var prod = t(data, lang, "crumb_products");
       if (clinks[0] && filled(home)) clinks[0].textContent = home;
       if (clinks[1] && filled(prod)) clinks[1].textContent = prod;
+      var path = location.pathname || "";
+      var subRe = /\/products\/(carriers|crates|luggage|bowls|comfort|car|outdoor|health|gifts)\/([^/]+)\/?$/;
+      var shelfRe = /\/products\/(carriers|crates|luggage|bowls|comfort|car|outdoor|health|gifts)\/?$/;
+      var SID = {"under-seat":"underseat","crash-tested":"crash_tested","covers-boosters":"covers_boosters","travel-beds":"travel_beds","litter-pads":"litter_pads","life-jackets":"life_jackets","coats-cooling":"coats_cooling","hard-kennels":"hard_kennels","travel-kit":"travel_kit","first-aid":"first_aid","id-airtag":"id_airtag","food-bags":"food_bags"};
+      function lastCrumbLabel(label) {
+        if (!filled(label)) return;
+        var nodes = crumbs.childNodes;
+        for (var i = nodes.length - 1; i >= 0; i--) {
+          if (nodes[i].nodeType === 3 && /\S/.test(nodes[i].textContent)) {
+            var prefix = nodes[i].textContent.match(/^\s*›\s*/) || [" › "];
+            nodes[i].textContent = prefix[0] + label;
+            return;
+          }
+        }
+      }
+      var sub = path.match(subRe);
+      var sh = path.match(shelfRe);
+      if (sub) {
+        var st = t(data, lang, "categories." + sub[1] + ".title");
+        if (clinks[2] && filled(st)) clinks[2].textContent = st;
+        var sid = SID[sub[2]] || sub[2].replace(/-/g, "_");
+        var heading = sub[2] === "guides" ? t(data, lang, "guides_heading") : t(data, lang, "ticket." + sub[1] + "." + sid);
+        lastCrumbLabel(heading);
+      } else if (sh) {
+        lastCrumbLabel(t(data, lang, "categories." + sh[1] + ".title"));
+      }
     }
 
     if (/\/products\/?$/.test(location.pathname || "")) {
@@ -324,7 +359,7 @@
   function loadI18n() {
     var lang = langFromURL();
     /* English is already in the markup; still load so later edits to the JSON apply. */
-    fetch("/data/products-doors.json?v=20261130aff1")
+    fetch("/data/products-doors.json?v=20261130v4b")
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data) return;

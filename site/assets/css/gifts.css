@@ -189,3 +189,110 @@
  .g-band-acc{grid-area:a;width:50px;height:100px;margin:0;justify-self:end}
  .g-band-pic{grid-area:p;width:auto;margin-left:46px;padding:4px}
 }
+
+
+/* 20261130v4a — compact gifts hero so title, intro and the first sub-tickets
+   fit on the first screen. */
+html body .g-page .sec-eyebrow{display:none !important}
+html body .g-page .g-hero{
+  min-height:0;
+  margin:8px 0 10px;
+  align-items:center;
+}
+@media (min-width:800px){
+  html body .g-page .g-hero{
+    grid-template-columns:minmax(0,1fr) minmax(200px,38%);
+  }
+  html body .g-page .g-hero-visual{
+    max-height:200px;
+    overflow:hidden;
+    padding:8px 12px !important;
+    align-items:center !important;
+  }
+  html body .g-page .g-portrait{
+    max-width:100%;
+    margin:0;
+  }
+  html body .g-page .g-portrait img{
+    aspect-ratio:16/9;
+    object-fit:cover;
+    max-height:184px;
+  }
+  html body .g-page .g-hero-txt{
+    padding:16px 12px 16px 24px;
+  }
+  html body .g-page .g-hero h1{
+    font-size:clamp(1.7rem,3vw,2.35rem);
+  }
+  html body .g-page .g-hero-txt{padding-top:16px;padding-bottom:16px}
+}
+@media (max-width:799px){
+  html body .g-page .g-hero{
+    grid-template-columns:minmax(0,1fr) 38%;
+    min-height:0;
+  }
+  html body .g-page .g-hero-visual{
+    grid-column:2;
+    grid-row:1 / span 2;
+    display:flex;
+    align-items:center;
+    max-height:110px;
+    overflow:hidden;
+    padding:4px !important;
+  }
+  html body .g-page .g-hero-txt{
+    grid-column:1;
+    grid-row:1 / span 2;
+    padding:8px 10px 8px 4px !important;
+  }
+  html body .g-page .g-hero h1{font-size:1.55rem}
+  html body .g-page .g-hero .g-wide{display:none}
+  html body .g-page .g-hero .g-mob{display:block;max-height:110px;width:100%;object-fit:cover}
+  html body .g-page .g-portrait{max-width:none;max-height:110px;padding:3px}
+  html body .g-page .g-portrait img{aspect-ratio:16/9;object-fit:cover;max-height:104px}
+}
+
+/* 20261130v4a c — pull the gifts sub-ticket grid onto the first screen (EN metro is tall). */
+html body .g-page .g-intro{display:none !important}
+html body .g-page .g-eyebrow-slot{display:none !important;height:0 !important;margin:0 !important;padding:0 !important}
+html body .g-page .g-hero,
+html body .g-page section.g-hero{
+  min-height:0 !important;
+  margin:6px 0 8px !important;
+}
+html body .g-page .g-hero-txt,
+html body .g-page .g-hero .g-hero-txt{
+  padding:8px 12px 8px 8px !important;
+  padding-top:8px !important;
+  padding-bottom:8px !important;
+}
+html body .g-page .ppc-subcats-heading{margin:.3rem 0 .35rem}
+html body .g-page .g-disc-top{margin-top:.6rem}
+@media (max-width:799px){
+  html body .g-page .g-hero,
+  html body .g-page section.g-hero{
+    grid-template-columns:1fr !important;
+    min-height:0 !important;
+    margin:4px 0 6px !important;
+  }
+  html body .g-page .g-hero-visual{
+    grid-column:1 !important;
+    grid-row:1 !important;
+    max-height:90px !important;
+    padding:0 !important;
+    overflow:hidden !important;
+  }
+  html body .g-page .g-hero-txt{
+    grid-column:1 !important;
+    grid-row:2 !important;
+    padding:4px 0 2px !important;
+  }
+  html body .g-page .g-hero h1{font-size:1.45rem !important;margin:0 !important}
+  html body .g-page .g-sub{margin:.2em 0 0 !important;font-size:.9rem}
+  html body .g-page .g-portrait,
+  html body .g-page .g-mob{max-height:90px !important}
+  html body .g-page .g-portrait img,
+  html body .g-page .g-hero .g-mob{max-height:90px !important;height:90px;object-fit:cover;width:100%}
+  html body .g-page .g-hero-bow,
+  html body .g-page .g-ribbon{display:none !important}
+}
