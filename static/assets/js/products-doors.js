@@ -1,4 +1,4 @@
-/* Products doors — 20261130v3p.
+/* Products doors — 20261130v3s.
    First-screen fit (6 tickets visible) + i18n from /data/products-doors.json.
    The page language follows the URL; empty translation keys fall back to English.
    Only CJK sentence punct (。．！？) joins the count with no space; Korean and
@@ -243,6 +243,35 @@
     });
   }
 
+  function equalizeList(list) {
+    if (!list) return;
+    var items = list.querySelectorAll(":scope > li > .ppc-ticket");
+    if (items.length < 2) return;
+    items.forEach(function (el) {
+      el.style.width = "";
+      el.style.height = "";
+    });
+    var ws = [];
+    var hs = [];
+    items.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      ws.push(r.width);
+      hs.push(r.height);
+    });
+    /* Pin width to the narrowest cell so nothing overflows the grid;
+       pin height to the tallest so a 2-line title is not clipped. */
+    var w = Math.floor(Math.min.apply(null, ws));
+    var h = Math.ceil(Math.max.apply(null, hs));
+    items.forEach(function (el) {
+      el.style.width = w + "px";
+      el.style.height = h + "px";
+    });
+  }
+
+  function equalizeSubcats() {
+    document.querySelectorAll("ul.ppc-subcats").forEach(equalizeList);
+  }
+
   function fit() {
     if (!grid) return;
     grid.style.gridAutoRows = "";
@@ -268,12 +297,13 @@
   function loadI18n() {
     var lang = langFromURL();
     /* English is already in the markup; still load so later edits to the JSON apply. */
-    fetch("/data/products-doors.json?v=20261130v3p")
+    fetch("/data/products-doors.json?v=20261130v3s")
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data) return;
         applyI18n(data);
         fit();
+        equalizeSubcats();
       })
       .catch(function () {});
   }
@@ -288,6 +318,16 @@
       setTimeout(fit, 200);
       setTimeout(fit, 800);
     }
+    equalizeSubcats();
+    window.addEventListener("resize", equalizeSubcats);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(equalizeSubcats);
+    window.addEventListener("load", equalizeSubcats);
+    document.querySelectorAll("ul.ppc-subcats img").forEach(function (img) {
+      if (img.complete) return;
+      img.addEventListener("load", equalizeSubcats);
+    });
+    setTimeout(equalizeSubcats, 200);
+    setTimeout(equalizeSubcats, 800);
     loadI18n();
     applyKoChrome();
     setTimeout(applyKoChrome, 200);

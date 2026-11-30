@@ -1,5 +1,5 @@
 {
-  "version": "20261130v3p",
+  "version": "20261130v3s",
   "note": "Preview-only products doors (v3 polish). Existing translated strings are unchanged. New ticket.* labels are English until Traducteur delivers. Category order is GA4 screenPageViews (1 Sep–29 Nov 2026), original order as tie-break.",
   "langs": [
     "en",
@@ -210,7 +210,7 @@
           "count": "6 productos · 1 guía",
           "lead": "Camas de viaje, areneros y tapetes absorbentes para el trayecto. Confirme siempre con la aerolínea.",
           "meta_desc": "Camas de viaje, areneros y tapetes absorbentes para viajes con mascotas, con medidas de las páginas oficiales de los fabricantes.",
-          "alt": "Dibujo lineal vintage en rojo oscuro y oro: un perro dormido en una cama de viaje, con antifaz y almohada de cuello, y un gato ufano con una taza de té junto a un tazón de viaje plegable"
+          "alt": "Dibujo lineal vintage en rojo oscuro y oro: un Maine Coon recostado en una cama de viaje para mascotas desenrollable, con una bolsa de compresión al lado, y un Shih Tzu sentado en un arenero de viaje, con una pata sobre un tapete absorbente y una pila de tapetes doblados delante"
         },
         "car": {
           "title": "Viaje en auto",
@@ -244,6 +244,57 @@
           "meta_desc": "Un estante de Navidad con 36 regalos para perros y gatos, agrupados en juguetes, camas, accesorios de viaje y golosinas.",
           "alt": "Dibujo lineal vintage en rojo oscuro y oro: un Shih Tzu con una caja de regalo, un gato jugando con una cinta, y otro gato junto a un juguete y un frasco"
         }
+      },
+      "ticket": {
+        "subcats_heading": "En este estante",
+        "subcat_cta": "Abrir esta sección",
+        "item_cta": "Abrir",
+        "carriers": {
+          "underseat": "Bajo el asiento",
+          "backpacks": "Mochilas",
+          "crash_tested": "Cama/bolsa probada en choques"
+        },
+        "crates": {
+          "hard_kennels": "Jaulas rígidas",
+          "travel_kit": "Accesorios del kit de viaje"
+        },
+        "luggage": {
+          "food_bags": "Alimento",
+          "weekenders": "Fin de semana y viaje",
+          "organizers": "Organizadores / bolsas auto"
+        },
+        "bowls": {
+          "bowls": "Tazones",
+          "bottles": "Botellas"
+        },
+        "comfort": {
+          "travel_beds": "Camas de viaje",
+          "litter_pads": "Areneros y tapetes"
+        },
+        "car": {
+          "harnesses": "Arneses y sujeciones",
+          "covers_boosters": "Fundas y asientos elevados"
+        },
+        "outdoor": {
+          "life_jackets": "Salvavidas",
+          "coats_cooling": "Abrigos y frescor",
+          "boots": "Botas"
+        },
+        "health": {
+          "calming": "Calmantes",
+          "first_aid": "Botiquín",
+          "id_airtag": "Placas y AirTag"
+        },
+        "gifts": {
+          "toys": "Juguetes y estímulo",
+          "beds": "Camas y cojines",
+          "travel": "Accesorios de viaje",
+          "treats": "Golosinas premium"
+        },
+        "count_products": "{n} productos",
+        "count_product": "{n} producto",
+        "count_guides": "{n} guías",
+        "count_guide": "{n} guía"
       }
     },
     "fr": {
@@ -302,7 +353,7 @@
           "count": "6 produits · 1 guide",
           "lead": "Lits de voyage, bacs à litière et tapis éducateurs pour le trajet. Vérifiez toujours auprès de votre compagnie.",
           "meta_desc": "Lits de voyage, bacs à litière et tapis éducateurs pour les voyages avec un animal, avec les dimensions des pages officielles des fabricants.",
-          "alt": "Dessin au trait vintage rouge foncé et or : un chien endormi sur un lit de voyage, avec masque de sommeil et coussin de cou, et un chat suffisant avec une tasse de thé à côté d’une gamelle de voyage pliable"
+          "alt": "Dessin au trait vintage rouge foncé et or : un Maine Coon en position pain sur un lit de voyage déroulable, un sac de rangement à côté, et un Shih Tzu assis dans un bac à litière de voyage, une patte sur un tapis éducateur et une pile de tapis pliés devant lui"
         },
         "car": {
           "title": "En voiture",
@@ -336,6 +387,57 @@
           "meta_desc": "Un rayon de Noël de 36 cadeaux pour chiens et chats, regroupés en jouets, lits, accessoires de voyage et friandises.",
           "alt": "Dessin au trait vintage rouge foncé et or : un Shih Tzu tenant un coffret-cadeau, un chat jouant avec un ruban, et un autre chat à côté d’un jouet et d’un bocal"
         }
+      },
+      "ticket": {
+        "subcats_heading": "Dans ce rayon",
+        "subcat_cta": "Ouvrir cette section",
+        "item_cta": "Ouvrir",
+        "carriers": {
+          "underseat": "Sacs sous le siège",
+          "backpacks": "Sacs à dos",
+          "crash_tested": "Lit/sac testé aux chocs"
+        },
+        "crates": {
+          "hard_kennels": "Caisses rigides",
+          "travel_kit": "Accessoires du kit voyage"
+        },
+        "luggage": {
+          "food_bags": "Sacs repas",
+          "weekenders": "Sacs week-end / voyage",
+          "organizers": "Range-tout auto / cabas"
+        },
+        "bowls": {
+          "bowls": "Gamelles",
+          "bottles": "Gourdes"
+        },
+        "comfort": {
+          "travel_beds": "Lits de voyage",
+          "litter_pads": "Bacs et tapis éducateurs"
+        },
+        "car": {
+          "harnesses": "Harnais et attaches",
+          "covers_boosters": "Housses et rehausseurs"
+        },
+        "outdoor": {
+          "life_jackets": "Gilets sauvetage",
+          "coats_cooling": "Manteaux et fraîcheur",
+          "boots": "Bottines"
+        },
+        "health": {
+          "calming": "Calme",
+          "first_aid": "Trousse",
+          "id_airtag": "ID et AirTag"
+        },
+        "gifts": {
+          "toys": "Jouets et stimulation",
+          "beds": "Lits et coussins",
+          "travel": "Accessoires de voyage",
+          "treats": "Friandises premium"
+        },
+        "count_products": "{n} produits",
+        "count_product": "{n} produit",
+        "count_guides": "{n} guides",
+        "count_guide": "{n} guide"
       }
     },
     "ko": {
@@ -394,7 +496,7 @@
           "count": "제품 6개 · 가이드 1개",
           "lead": "여정을 위한 여행용 침대, 화장실, 배변 패드. 항상 항공사에 확인하십시오.",
           "meta_desc": "반려동물 여행을 위한 여행용 침대, 화장실, 배변 패드. 제조사 공식 페이지의 공개 크기 포함.",
-          "alt": "빈티지 짙은 빨강과 금색 선화: 수면 안대와 목베개를 하고 여행용 침대에서 잠든 개, 그리고 접이식 여행용 그릇 곁에 찻잔을 두고 흐뭇한 고양이"
+          "alt": "빈티지 짙은 빨강과 금색 선화: 펼친 여행용 침대 위에 식빵 자세로 앉아 있는 메인쿤과 옆에 놓인 수납 주머니, 그리고 여행용 화장실에 앉아 앞발 하나를 배변 패드 위에 올리고 앞에 접힌 패드가 쌓여 있는 시추"
         },
         "car": {
           "title": "차량 여행",
@@ -428,6 +530,57 @@
           "meta_desc": "개와 고양이를 위한 선물 36개를 모은 크리스마스 선반. 장난감, 침대, 여행 액세서리, 간식으로 구분했습니다.",
           "alt": "빈티지 짙은 빨강과 금색 선화: 선물 상자를 든 시추, 리본을 가지고 노는 고양이, 장난감과 병 곁의 또 다른 고양이"
         }
+      },
+      "ticket": {
+        "subcats_heading": "이 선반",
+        "subcat_cta": "이 부분 열기",
+        "item_cta": "열기",
+        "carriers": {
+          "underseat": "좌석 아래 캐리어",
+          "backpacks": "백팩",
+          "crash_tested": "충돌 시험 침대 / 캐리어"
+        },
+        "crates": {
+          "hard_kennels": "하드 크레이트",
+          "travel_kit": "여행 키트 액세서리"
+        },
+        "luggage": {
+          "food_bags": "사료 가방",
+          "weekenders": "주말용 / 여행 가방",
+          "organizers": "차량 정리함 / 토트"
+        },
+        "bowls": {
+          "bowls": "그릇",
+          "bottles": "물병"
+        },
+        "comfort": {
+          "travel_beds": "여행용 침대",
+          "litter_pads": "화장실 & 배변 패드"
+        },
+        "car": {
+          "harnesses": "하네스 & 연결줄",
+          "covers_boosters": "시트 커버 & 부스터"
+        },
+        "outdoor": {
+          "life_jackets": "구명조끼",
+          "coats_cooling": "코트 & 쿨링 조끼",
+          "boots": "신발"
+        },
+        "health": {
+          "calming": "진정",
+          "first_aid": "응급처치",
+          "id_airtag": "인식표 & AirTag"
+        },
+        "gifts": {
+          "toys": "장난감 & 놀이",
+          "beds": "침대 & 쿠션",
+          "travel": "여행 액세서리",
+          "treats": "프리미엄 간식"
+        },
+        "count_products": "제품 {n}개",
+        "count_product": "제품 {n}개",
+        "count_guides": "가이드 {n}개",
+        "count_guide": "가이드 {n}개"
       }
     },
     "de": {
@@ -486,7 +639,7 @@
           "count": "6 Produkte · 1 Guide",
           "lead": "Reisebetten, Katzenklos und Pipi-Pads für unterwegs. Bestätigen Sie stets bei Ihrer Airline.",
           "meta_desc": "Reisebetten, Katzenklos und Pipi-Pads für Reisen mit Haustieren, mit veröffentlichten Maßen von den offiziellen Herstellerseiten.",
-          "alt": "Vintage-Strichzeichnung in Dunkelrot und Gold: ein Hund schlafend auf einem Reisebett, mit Schlafmaske und Nackenkissen, und eine selbstzufriedene Katze mit einer Teetasse neben einem zusammenklappbaren Reisenapf"
+          "alt": "Vintage-Strichzeichnung in Dunkelrot und Gold: ein Maine Coon in Brotlaib-Pose auf einem ausrollbaren Reisebett für Haustiere, daneben ein Packsack, und ein Shih Tzu, der in einem Reise-Katzenklo sitzt, eine Pfote auf einem Pipi-Pad und davor ein Stapel gefalteter Pads"
         },
         "car": {
           "title": "Autoreisen",
@@ -520,6 +673,57 @@
           "meta_desc": "Ein Weihnachtsregal mit 36 Geschenken für Hunde und Katzen, gruppiert nach Spielzeug, Betten, Reisezubehör und Leckerlis.",
           "alt": "Vintage-Strichzeichnung in Dunkelrot und Gold: ein Shih Tzu mit einem Geschenkkarton, eine Katze, die mit einem Band spielt, und eine weitere Katze neben einem Spielzeug und einem Glas"
         }
+      },
+      "ticket": {
+        "subcats_heading": "In diesem Regal",
+        "subcat_cta": "Abschnitt öffnen",
+        "item_cta": "Öffnen",
+        "carriers": {
+          "underseat": "Für unter den Sitz",
+          "backpacks": "Rucksäcke",
+          "crash_tested": "Crashtest-Bett / Tasche"
+        },
+        "crates": {
+          "hard_kennels": "Hartschalenboxen",
+          "travel_kit": "Reise-Set-Zubehör"
+        },
+        "luggage": {
+          "food_bags": "Futterbeutel",
+          "weekenders": "Wochenend- / Reisetaschen",
+          "organizers": "Sortiertaschen / Tragetaschen"
+        },
+        "bowls": {
+          "bowls": "Näpfe",
+          "bottles": "Flaschen"
+        },
+        "comfort": {
+          "travel_beds": "Reisebetten",
+          "litter_pads": "Katzenklos & Pipi-Pads"
+        },
+        "car": {
+          "harnesses": "Geschirre & Gurte",
+          "covers_boosters": "Sitzbezüge & Sitzerhöhungen"
+        },
+        "outdoor": {
+          "life_jackets": "Schwimmwesten",
+          "coats_cooling": "Mäntel & Kühlung",
+          "boots": "Schuhe"
+        },
+        "health": {
+          "calming": "Beruhigung",
+          "first_aid": "Erste Hilfe",
+          "id_airtag": "Marken & AirTag"
+        },
+        "gifts": {
+          "toys": "Spielzeug & Aktivität",
+          "beds": "Betten & Kissen",
+          "travel": "Reisezubehör",
+          "treats": "Premium-Leckerlis"
+        },
+        "count_products": "{n} Produkte",
+        "count_product": "{n} Produkt",
+        "count_guides": "{n} Guides",
+        "count_guide": "{n} Guide"
       }
     },
     "it": {
@@ -578,7 +782,7 @@
           "count": "6 prodotti · 1 guida",
           "lead": "Cucce da viaggio, lettiere e traversine per il tragitto. Confermi sempre con la Sua compagnia aerea.",
           "meta_desc": "Cucce da viaggio, lettiere e traversine per i viaggi con animali, con le misure pubblicate dalle pagine ufficiali dei produttori.",
-          "alt": "Disegno a tratto vintage rosso scuro e oro: un cane addormentato su una cuccia da viaggio, con mascherina da sonno e cuscino da collo, e un gatto compiaciuto con una tazzina da tè accanto a una ciotola da viaggio pieghevole"
+          "alt": "Disegno a tratto vintage rosso scuro e oro: un Maine Coon accovacciato a pagnotta su una cuccia da viaggio srotolabile, con un sacco di compressione accanto, e uno Shih Tzu seduto in una lettiera da viaggio, con una zampa su una traversina e una pila di traversine piegate davanti"
         },
         "car": {
           "title": "In auto",
@@ -612,6 +816,57 @@
           "meta_desc": "Uno scaffale di Natale con 36 regali per cani e gatti, raggruppati in giochi, cucce, accessori da viaggio e premi.",
           "alt": "Disegno a tratto vintage rosso scuro e oro: uno Shih Tzu con una confezione-regalo, un gatto che gioca con un nastro, e un altro gatto accanto a un gioco e a un barattolo"
         }
+      },
+      "ticket": {
+        "subcats_heading": "In questo scaffale",
+        "subcat_cta": "Apri questa sezione",
+        "item_cta": "Apri",
+        "carriers": {
+          "underseat": "Sotto il sedile",
+          "backpacks": "Zaini",
+          "crash_tested": "Cuccia/trasportino antiurto"
+        },
+        "crates": {
+          "hard_kennels": "Gabbie rigide",
+          "travel_kit": "Accessori del kit viaggio"
+        },
+        "luggage": {
+          "food_bags": "Borse cibo",
+          "weekenders": "Fine settimana e viaggio",
+          "organizers": "Portaoggetti e borse auto"
+        },
+        "bowls": {
+          "bowls": "Ciotole",
+          "bottles": "Bottiglie"
+        },
+        "comfort": {
+          "travel_beds": "Cucce viaggio",
+          "litter_pads": "Lettiere e traversine"
+        },
+        "car": {
+          "harnesses": "Pettorine e cinturini",
+          "covers_boosters": "Coprisedili e rialzi"
+        },
+        "outdoor": {
+          "life_jackets": "Salvataggio",
+          "coats_cooling": "Cappotti e fresco",
+          "boots": "Scarpe"
+        },
+        "health": {
+          "calming": "Calmanti",
+          "first_aid": "Primo soccorso",
+          "id_airtag": "ID e AirTag"
+        },
+        "gifts": {
+          "toys": "Giochi e stimolazione",
+          "beds": "Cucce e cuscini",
+          "travel": "Accessori da viaggio",
+          "treats": "Premi di qualità"
+        },
+        "count_products": "{n} prodotti",
+        "count_product": "{n} prodotto",
+        "count_guides": "{n} guide",
+        "count_guide": "{n} guida"
       }
     },
     "ja": {
@@ -670,7 +925,7 @@
           "count": "6製品 · 1ガイド",
           "lead": "旅のための旅行用ベッド、トイレ、ペットシーツ。必ず航空会社にご確認ください。",
           "meta_desc": "ペットの旅のための旅行用ベッド、トイレ、ペットシーツ。メーカー公式ページの公表サイズ付き。",
-          "alt": "ビンテージの濃赤と金の線画：アイマスクとネックピローを着けて旅行用ベッドで眠る犬と、折りたたみ式の旅行用ボウルの横でティーカップを置いた得意げな猫"
+          "alt": "ビンテージの濃赤と金の線画：広げた旅行用ベッドの上でパン座りするメインクーンと、その横の収納袋、旅行用トイレに座って一方の前足をペットシーツに乗せ、手前に折りたたんだシーツが積まれたシーズー"
         },
         "car": {
           "title": "車での移動",
@@ -704,6 +959,57 @@
           "meta_desc": "犬と猫向けのギフト36点を並べたクリスマスの棚。おもちゃ、ベッド、旅行用アクセサリー、おやつに分類しています。",
           "alt": "ビンテージの濃赤と金の線画：ギフトボックスを持つシーズー、リボンで遊ぶ猫、おもちゃと瓶の横にいる別の猫"
         }
+      },
+      "ticket": {
+        "subcats_heading": "この棚",
+        "subcat_cta": "この欄を開く",
+        "item_cta": "開く",
+        "carriers": {
+          "underseat": "座席下キャリー",
+          "backpacks": "リュック",
+          "crash_tested": "衝突試験済みベッド／キャリー"
+        },
+        "crates": {
+          "hard_kennels": "ハードクレート",
+          "travel_kit": "旅行キットのアクセサリー"
+        },
+        "luggage": {
+          "food_bags": "フードバッグ",
+          "weekenders": "週末用／旅行バッグ",
+          "organizers": "車用整理バッグ／トート"
+        },
+        "bowls": {
+          "bowls": "ボウル",
+          "bottles": "給水ボトル"
+        },
+        "comfort": {
+          "travel_beds": "旅行用ベッド",
+          "litter_pads": "トイレ・ペットシーツ"
+        },
+        "car": {
+          "harnesses": "ハーネス・つなぎ",
+          "covers_boosters": "シートカバー・ブースター"
+        },
+        "outdoor": {
+          "life_jackets": "ライフジャケット",
+          "coats_cooling": "コート・クールベスト",
+          "boots": "ブーツ"
+        },
+        "health": {
+          "calming": "リラックス",
+          "first_aid": "救急キット",
+          "id_airtag": "迷子札・AirTag"
+        },
+        "gifts": {
+          "toys": "おもちゃ・知育",
+          "beds": "ベッド・クッション",
+          "travel": "旅行用アクセサリー",
+          "treats": "プレミアムおやつ"
+        },
+        "count_products": "{n}製品",
+        "count_product": "{n}製品",
+        "count_guides": "{n}ガイド",
+        "count_guide": "{n}ガイド"
       }
     }
   },

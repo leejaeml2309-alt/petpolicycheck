@@ -15,7 +15,7 @@ from bs4 import BeautifulSoup, NavigableString
 ROOT = Path("/workspace/products-doors-20261130")
 SITE = ROOT / "site"
 STATIC = ROOT / "static"
-V = "20261130v3"
+V = "20261130v3s"
 LANGS = ("", "es", "fr", "de", "it", "ja", "ko")
 CATS = [
     "carriers",
@@ -372,16 +372,28 @@ def item_ticket(href: str, title: str, blurb: str, cta: str) -> str:
     )
 
 
-def subcat_ticket(cid: str, sid: str, title: str, cta: str) -> str:
+def subcat_ticket(cid: str, sid: str, title: str, cta: str, img_base: str = "../../img") -> str:
     # Guides reuse the existing translated guides_heading key.
     if sid == "guides":
         i18n = ' data-i18n="guides_heading"'
     else:
         i18n = f' data-i18n="ticket.{cid}.{sid}"'
+    src = f"{img_base}/products/doors/sub/sub-{cid}-{sid}-480.webp?v={V}"
+    srcset = (
+        f"{img_base}/products/doors/sub/sub-{cid}-{sid}-480.webp?v={V} 480w, "
+        f"{img_base}/products/doors/sub/sub-{cid}-{sid}-720.webp?v={V} 720w"
+    )
+    alt = esc(title)
+    art = (
+        f'<span class="ppc-door-art">'
+        f'<img alt="{alt}" decoding="async" height="270" '
+        f'sizes="(max-width:559px) 38vw, (max-width:820px) 40vw, 28vw" '
+        f'src="{src}" srcset="{srcset}" width="480"/></span>'
+    )
     return (
         "<li>"
         f'<a class="ppc-ticket ppc-ticket--frame ppc-subcat" href="#{sid}">'
-        '<span class="ppc-ticket__main"><span class="ppc-ticket__body">'
+        f'<span class="ppc-ticket__main">{art}<span class="ppc-ticket__body">'
         f'<h2 class="ppc-ticket__title"{i18n}>{esc(title)}</h2>'
         "</span></span>"
         '<span class="ppc-ticket__stub">'
@@ -430,7 +442,7 @@ def build_shelf_blocks(data: dict, lang: str, cid: str, by_href: dict, leftovers
     sections = []
     for sid, prods, guides in groups:
         title = subcat_title(data, lang, cid, sid)
-        nav.append(subcat_ticket(cid, sid, title, sub_cta))
+        nav.append(subcat_ticket(cid, sid, title, sub_cta, shelf_img_prefix(lang)))
         items_html = []
         for href_key in prods + guides:
             rec = by_href.get(href_key)
@@ -579,9 +591,11 @@ def inject_gifts(data: dict) -> None:
         tickets.append(subcat_ticket("gifts", sid, title, cta))
     tickets.append("</ul>")
     block = "\n".join(tickets)
-    # Insert after the header block: after </div> that closes the title area, or after h1
-    # Look for h1 then insert after the header container if any.
-    if re.search(r'<div class="ppc-cat-header">', raw):
+    # Full-width, after the Christmas hero — not inside .g-hero-txt (that column is ~446px).
+    m = re.search(r'<section class="g-hero"[^>]*>.*?</section>', raw, flags=re.S)
+    if m:
+        raw = raw[: m.end()] + "\n" + block + raw[m.end() :]
+    elif re.search(r'<div class="ppc-cat-header">', raw):
         raw = re.sub(
             r'(<div class="ppc-cat-header">.*?</div>)',
             r"\1\n" + block,
@@ -590,15 +604,7 @@ def inject_gifts(data: dict) -> None:
             flags=re.S,
         )
     else:
-        # gifts page: insert after h1 (or after the lead under h1)
-        m = re.search(r"<h1[^>]*>.*?</h1>", raw, flags=re.S)
-        if not m:
-            raise SystemExit("gifts h1 not found")
-        # if a lead p follows, insert after it
-        rest = raw[m.end() :]
-        lead = re.match(r"\s*<p\b[^>]*>.*?</p>", rest, flags=re.S)
-        insert_at = m.end() + (lead.end() if lead else 0)
-        raw = raw[:insert_at] + "\n" + block + raw[insert_at:]
+        raise SystemExit("gifts: no g-hero or ppc-cat-header to insert after")
     # Ensure h2 ids exist
     raw = re.sub(r"<h2(\s+)id=\"(toys|beds|travel|treats)\"", r"<h2\1id=\"\2\"", raw)
     path.write_text(raw)
