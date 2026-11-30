@@ -323,7 +323,7 @@
     },
     {
       "slug": "sleepypod-yummy-travel-bowls",
-      "name": "Sleepypod Yummy Travel Bowls",
+      "name": "Sleepypod Yummy Travel Bowls™",
       "brand": "Sleepypod",
       "category": "bowl",
       "official_url": "https://sleepypod.com/products/yummy-travel-bowl",
@@ -347,7 +347,7 @@
           "asin": "B08JX7BNP6",
           "size": "Small",
           "variant": "Very Berry",
-          "amazon_title": "Sleepypod® Dog/Cat Travel Bowls, BPA-Free Silicone 3-in-1 Set, Very Berry S",
+          "amazon_title": "Sleepypod™ Dog/Cat Travel Bowls, BPA-Free Silicone 3-in-1 Set, Very Berry S",
           "verified": "2026-11-26",
           "note": "Canonical URL is /Sleepypod-Yummy-Travel-Bowls-Small/dp/B08JX7BNP6"
         }
@@ -1659,6 +1659,292 @@
           "amazon_title": "Belkin Secure Holder with Wire Cable for Apple AirTag, Black",
           "verified": "2026-11-26"
         }
+      ]
+    },
+    {
+      "slug": "amazon-basics-soft-sided-mesh-carrier",
+      "name": "Amazon Basics Soft-Sided Mesh Pet Travel Carrier",
+      "brand": "Amazon Basics",
+      "category": "soft_carrier",
+      "official_url": "",
+      "amazon_asins": [
+        {
+          "asin": "B00QHC01C2",
+          "amazon_title": "Amazon Basics Soft-Sided Mesh Pet Travel Carrier",
+          "verified": "2026-11-30",
+          "note": "Dimensions from the Amazon US listing (checked 30 Nov 2026, ZIP 10001)."
+        }
+      ],
+      "pets": [
+        "dog",
+        "cat"
+      ],
+      "construction": "",
+      "dims_note": "Dimensions from the Amazon listing (checked 30 Nov 2026).",
+      "summary": "Soft-sided mesh carrier; Amazon lists 20 × 12 × 12 in",
+      "maker_says": [],
+      "spec_rows": [
+        [
+          "One size",
+          "20 × 12 × 12 in"
+        ]
+      ]
+    },
+    {
+      "slug": "petsfit-medium-expandable-carrier",
+      "name": "Petsfit Medium Expandable Carrier",
+      "brand": "Petsfit",
+      "category": "soft_carrier",
+      "official_url": "",
+      "amazon_asins": [
+        {
+          "asin": "B09C1NBF75",
+          "size": "Medium",
+          "variant": "Medium",
+          "amazon_title": "Petsfit Medium Expandable Carrier",
+          "verified": "2026-11-30",
+          "note": "Dimensions from the Amazon US listing (checked 30 Nov 2026, ZIP 10001)."
+        }
+      ],
+      "pets": [
+        "dog",
+        "cat"
+      ],
+      "construction": "",
+      "dims_note": "Dimensions from the Amazon listing (checked 30 Nov 2026).",
+      "summary": "Expandable carrier, Medium; Amazon lists 17 × 11 × 11 in, up to 13 lb",
+      "maker_says": [],
+      "spec_rows": [
+        [
+          "Medium",
+          "17 × 11 × 11 in, up to 13 lb"
+        ]
+      ]
+    },
+    {
+      "slug": "k9-sport-sack-air-2",
+      "name": "K9 Sport Sack AIR 2 Medium",
+      "brand": "K9 Sport Sack",
+      "category": "backpack",
+      "official_url": "",
+      "amazon_asins": [
+        {
+          "asin": "B074G3LQZG",
+          "size": "Medium",
+          "variant": "Medium",
+          "amazon_title": "K9 Sport Sack AIR 2 Medium",
+          "verified": "2026-11-30",
+          "note": "Dimensions from the Amazon US listing (checked 30 Nov 2026, ZIP 10001)."
+        }
+      ],
+      "pets": [
+        "dog"
+      ],
+      "construction": "",
+      "dims_note": "Dimensions from the Amazon listing (checked 30 Nov 2026).",
+      "summary": "Backpack carrier, Medium; Amazon lists 10 × 7 × 19 in",
+      "maker_says": [],
+      "spec_rows": [
+        [
+          "Medium",
+          "10 × 7 × 19 in"
+        ]
+      ]
+    },
+    {
+      "slug": "petami-dog-backpack-carrier",
+      "name": "PetAmi Dog Backpack Carrier",
+      "brand": "PetAmi",
+      "category": "backpack",
+      "official_url": "",
+      "amazon_asins": [
+        {
+          "asin": "B07B61HMRT",
+          "amazon_title": "PetAmi Dog Backpack Carrier",
+          "verified": "2026-11-30",
+          "note": "Dimensions from the Amazon US listing (checked 30 Nov 2026, ZIP 10001)."
+        }
+      ],
+      "pets": [
+        "dog"
+      ],
+      "construction": "",
+      "dims_note": "Dimensions from the Amazon listing (checked 30 Nov 2026).",
+      "summary": "Dog backpack carrier; Amazon lists 12.5 × 10.2 × 16.3 in",
+      "maker_says": [],
+      "spec_rows": [
+        [
+          "One size",
+          "12.5 × 10.2 × 16.3 in"
+        ]
+      ]
+    },
+    {
+      "slug": "k9-sport-sack-plus-2",
+      "name": "K9 Sport Sack Plus 2 Large",
+      "brand": "K9 Sport Sack",
+      "category": "backpack",
+      "official_url": "",
+      "amazon_asins": [
+        {
+          "asin": "B07H67WB8Q",
+          "size": "Large",
+          "variant": "Large",
+          "amazon_title": "K9 Sport Sack Plus 2 Large",
+          "verified": "2026-11-30",
+          "note": "Dimensions from the Amazon US listing (checked 30 Nov 2026, ZIP 10001)."
+        }
+      ],
+      "pets": [
+        "dog"
+      ],
+      "construction": "",
+      "dims_note": "Dimensions from the Amazon listing (checked 30 Nov 2026).",
+      "summary": "Backpack carrier, Large; Amazon lists 9.84 × 7.87 × 22.05 in",
+      "maker_says": [],
+      "spec_rows": [
+        [
+          "Large",
+          "9.84 × 7.87 × 22.05 in"
+        ]
+      ]
+    },
+    {
+      "slug": "4knines-heavy-duty-rear-seat-cover",
+      "name": "4Knines Heavy-Duty Rear Seat Cover",
+      "brand": "4Knines",
+      "category": "car",
+      "official_url": "",
+      "amazon_asins": [
+        {
+          "asin": "B00DQFZGZ0",
+          "amazon_title": "4Knines Heavy-Duty Rear Seat Cover",
+          "verified": "2026-11-30",
+          "note": "Dimensions from the Amazon US listing (checked 30 Nov 2026, ZIP 10001)."
+        }
+      ],
+      "pets": [
+        "dog"
+      ],
+      "construction": "",
+      "dims_note": "Amazon US listing did not publish dimensions (checked 30 Nov 2026).",
+      "summary": "Heavy-duty rear seat cover",
+      "maker_says": [],
+      "spec_rows": []
+    },
+    {
+      "slug": "amazon-basics-heavy-duty-puppy-pads",
+      "name": "Amazon Basics Heavy Duty Puppy Pads, 24×23 in, 50 ct",
+      "brand": "Amazon Basics",
+      "category": "potty",
+      "official_url": "",
+      "amazon_asins": [
+        {
+          "asin": "B07CWD5PX5",
+          "variant": "24×23 in, 50 ct",
+          "amazon_title": "Amazon Basics Heavy Duty Puppy Pads, 24×23 in, 50 ct",
+          "verified": "2026-11-30",
+          "note": "Dimensions from the Amazon US listing (checked 30 Nov 2026, ZIP 10001)."
+        }
+      ],
+      "pets": [
+        "dog"
+      ],
+      "construction": "",
+      "dims_note": "Dimensions from the Amazon listing (checked 30 Nov 2026).",
+      "summary": "Puppy pads 24 × 23 in, 50 ct",
+      "maker_says": [],
+      "spec_rows": [
+        [
+          "One size",
+          "24 × 23 in, 50 ct"
+        ]
+      ]
+    },
+    {
+      "slug": "kurgo-zippy-bowl",
+      "name": "Kurgo Zippy Bowl™ 48 oz",
+      "brand": "Kurgo",
+      "category": "bowl",
+      "official_url": "",
+      "amazon_asins": [
+        {
+          "asin": "B00T8RG3PM",
+          "variant": "48 oz",
+          "amazon_title": "Kurgo Zippy Bowl™ 48 oz",
+          "verified": "2026-11-30",
+          "note": "Dimensions from the Amazon US listing (checked 30 Nov 2026, ZIP 10001)."
+        }
+      ],
+      "pets": [
+        "dog"
+      ],
+      "construction": "",
+      "dims_note": "Dimensions from the Amazon listing (checked 30 Nov 2026).",
+      "summary": "Travel bowl, 48 oz; Amazon lists 7 × 7 × 4.8 in",
+      "maker_says": [],
+      "spec_rows": [
+        [
+          "One size",
+          "7 × 7 × 4.8 in, 48 oz"
+        ]
+      ]
+    },
+    {
+      "slug": "lesotc-dog-water-bottle",
+      "name": "lesotc Dog Water Bottle",
+      "brand": "lesotc",
+      "category": "bowl",
+      "official_url": "",
+      "amazon_asins": [
+        {
+          "asin": "B07Q56TTD4",
+          "amazon_title": "lesotc Dog Water Bottle",
+          "verified": "2026-11-30",
+          "note": "Dimensions from the Amazon US listing (checked 30 Nov 2026, ZIP 10001)."
+        }
+      ],
+      "pets": [
+        "dog"
+      ],
+      "construction": "",
+      "dims_note": "Dimensions from the Amazon listing (checked 30 Nov 2026).",
+      "summary": "Dog water bottle; Amazon lists 3.5 × 5.5 in",
+      "maker_says": [],
+      "spec_rows": [
+        [
+          "One size",
+          "3.5 × 5.5 in"
+        ]
+      ]
+    },
+    {
+      "slug": "highwave-autodogmug",
+      "name": "Highwave AutoDogMug™ 20 oz",
+      "brand": "Highwave",
+      "category": "bowl",
+      "official_url": "",
+      "amazon_asins": [
+        {
+          "asin": "B019DJZ0MQ",
+          "variant": "20 oz",
+          "amazon_title": "Highwave AutoDogMug™ 20 oz",
+          "verified": "2026-11-30",
+          "note": "Dimensions from the Amazon US listing (checked 30 Nov 2026, ZIP 10001)."
+        }
+      ],
+      "pets": [
+        "dog"
+      ],
+      "construction": "",
+      "dims_note": "Dimensions from the Amazon listing (checked 30 Nov 2026).",
+      "summary": "Travel bottle, 20 oz; Amazon lists 4 × 2.75 × 8.5 in",
+      "maker_says": [],
+      "spec_rows": [
+        [
+          "One size",
+          "4 × 2.75 × 8.5 in, 20 oz"
+        ]
       ]
     }
   ],

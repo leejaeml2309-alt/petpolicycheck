@@ -1,4 +1,4 @@
-/* Products doors — 20261130v3i.
+/* Products doors — 20261130aff1.
    First-screen fit (6 tickets visible) + i18n from /data/products-doors.json.
    The page language follows the URL; empty translation keys fall back to English.
    Only CJK sentence punct (。．！？) joins the count with no space; Korean and
@@ -324,7 +324,7 @@
   function loadI18n() {
     var lang = langFromURL();
     /* English is already in the markup; still load so later edits to the JSON apply. */
-    fetch("/data/products-doors.json?v=20261130v3i")
+    fetch("/data/products-doors.json?v=20261130aff1")
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data) return;

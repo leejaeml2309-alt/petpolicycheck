@@ -1,5 +1,5 @@
 {
-  "version": "20261130v3i",
+  "version": "20261130aff1",
   "note": "Preview-only products doors (v3 polish). Existing translated strings are unchanged. New ticket.* labels are English until Traducteur delivers. Category order is GA4 screenPageViews (1 Sep–29 Nov 2026), original order as tie-break.",
   "langs": [
     "en",
@@ -32,7 +32,7 @@
         "carriers": {
           "title": "Travel carriers",
           "blurb": "Under-seat carriers and backpacks vs. airline limits.",
-          "count": "7 products · 3 guides",
+          "count": "10 products · 3 guides",
           "lead": "Soft under-seat carriers and backpacks, with published sizes compared with airline cabin limits. Always confirm with your airline.",
           "meta_desc": "Soft under-seat pet carriers and backpacks, with published sizes compared with airline cabin limits.",
           "alt": "Vintage dark-red and gold line drawing: a shih tzu in a soft carrier wearing a crooked sleep mask and a neck pillow, and an unimpressed cat sitting in a hard crate"
@@ -48,7 +48,7 @@
         "luggage": {
           "title": "Luggage & travel bags",
           "blurb": "Travel bags for pet food, supplies and organizers.",
-          "count": "10 products",
+          "count": "6 products",
           "lead": "Travel bags for pet food, supplies and organizers. Soft carriers live under Travel carriers. Always confirm with your airline.",
           "meta_desc": "Travel bags for pet food, supplies and organizers, with published sizes from official manufacturer pages.",
           "alt": "Vintage dark-red and gold line drawing: a shih tzu sitting in an open suitcase and a cat perched on a travel bag"
@@ -56,7 +56,7 @@
         "bowls": {
           "title": "Bowls & feeding",
           "blurb": "Collapsible travel bowls and water bottles.",
-          "count": "4 products · 1 guide",
+          "count": "6 products · 1 guide",
           "lead": "Collapsible and nesting travel bowls and water bottles, with capacities from official manufacturer pages. Always confirm with your airline.",
           "meta_desc": "Travel water bowls and bottles for dogs and cats, with capacities from official manufacturer pages.",
           "alt": "Vintage dark-red and gold line drawing: a shih tzu splashing in a collapsible travel bowl, and a cat sitting unimpressed beside a travel water bottle and a small bowl"
@@ -72,7 +72,7 @@
         "car": {
           "title": "Car travel",
           "blurb": "Car harnesses, tethers, seat covers and boosters.",
-          "count": "8 products · 1 guide",
+          "count": "9 products · 1 guide",
           "lead": "Car harnesses, tethers, seat covers and boosters. Always confirm with your airline and follow the maker's car-safety guidance.",
           "meta_desc": "Car harnesses, tethers, seat covers and boosters for dogs and cats, with published specs from official manufacturer pages.",
           "alt": "Vintage dark-red and gold line drawing: a dog leaning out a car window with ears flying and tongue out, and a harnessed cat looking alarmed in the other window"
@@ -80,7 +80,7 @@
         "outdoor": {
           "title": "Outdoor gear",
           "blurb": "Coats, cooling vests and life jackets.",
-          "count": "5 products",
+          "count": "3 products",
           "lead": "Coats, cooling vests and life jackets, with published sizes from official manufacturer pages.",
           "meta_desc": "Dog coats, cooling vests and life jackets, with published sizes from official manufacturer pages.",
           "alt": "Vintage dark-red and gold line drawing: a husky standing proudly in a life jacket, and a dark cat in a small vest looking unimpressed"
@@ -88,7 +88,7 @@
         "health": {
           "title": "Health, calming & ID",
           "blurb": "Calming aids, a first-aid kit, ID tags and an AirTag holder.",
-          "count": "10 products",
+          "count": "8 products",
           "lead": "Calming wraps, sprays and collars, plus a travel first-aid kit, ID tags, an AirTag holder and pill pockets. The catalogue does not include a verified GPS tracker or travel-document wallets. Always confirm with your airline.",
           "meta_desc": "Calming wraps, sprays and collars, a travel first-aid kit, ID tags, an AirTag holder and pill pockets, with official manufacturer specs.",
           "alt": "Vintage dark-red and gold line drawing: a cat wearing glasses holding a blank unmarked paper, and a shih tzu in a calming vest sitting beside it"
@@ -175,7 +175,7 @@
         "carriers": {
           "title": "Transportadoras",
           "blurb": "Blandas y mochilas frente a límites de cabina.",
-          "count": "7 productos · 3 guías",
+          "count": "10 productos · 3 guías",
           "lead": "Transportadoras blandas para bajo el asiento y mochilas, con medidas publicadas comparadas con los límites de cabina de las aerolíneas. Confirme siempre con la aerolínea.",
           "meta_desc": "Transportadoras blandas para bajo el asiento y mochilas, con medidas publicadas comparadas con los límites de cabina.",
           "alt": "Dibujo lineal vintage en rojo oscuro y oro: un Shih Tzu en una transportadora blanda, con antifaz torcido y almohada de cuello, y un gato impasible sentado en una jaula rígida"
@@ -191,7 +191,7 @@
         "luggage": {
           "title": "Equipaje y bolsas",
           "blurb": "Bolsas para alimento, suministros y organizadores.",
-          "count": "10 productos",
+          "count": "6 productos",
           "lead": "Bolsas de viaje para alimento, suministros y organizadores. Las transportadoras blandas están en Transportadoras. Confirme siempre con la aerolínea.",
           "meta_desc": "Bolsas de viaje para alimento, suministros y organizadores, con medidas de las páginas oficiales de los fabricantes.",
           "alt": "Dibujo lineal vintage en rojo oscuro y oro: un Shih Tzu sentado en una maleta abierta y un gato encaramado a una bolsa de viaje"
@@ -199,7 +199,7 @@
         "bowls": {
           "title": "Tazones y comida",
           "blurb": "Tazones de viaje plegables y botellas de agua.",
-          "count": "4 productos · 1 guía",
+          "count": "6 productos · 1 guía",
           "lead": "Tazones de viaje plegables y apilables, y botellas de agua, con capacidades de las páginas oficiales de los fabricantes. Confirme siempre con la aerolínea.",
           "meta_desc": "Tazones y botellas de agua de viaje para perros y gatos, con capacidades de las páginas oficiales de los fabricantes.",
           "alt": "Dibujo lineal vintage en rojo oscuro y oro: un Shih Tzu salpicando en un tazón de viaje plegable, y un gato impasible junto a una botella de agua de viaje y un tazón pequeño"
@@ -215,7 +215,7 @@
         "car": {
           "title": "Viaje en auto",
           "blurb": "Arneses, sujeciones, fundas y asientos elevados.",
-          "count": "8 productos · 1 guía",
+          "count": "9 productos · 1 guía",
           "lead": "Arneses para auto, sujeciones, fundas de asiento y asientos elevados. Confirme siempre con la aerolínea y siga las indicaciones de seguridad vial del fabricante.",
           "meta_desc": "Arneses para auto, sujeciones, fundas de asiento y asientos elevados para perros y gatos, con especificaciones de las páginas oficiales de los fabricantes.",
           "alt": "Dibujo lineal vintage en rojo oscuro y oro: un perro asomado a la ventanilla, con las orejas al viento y la lengua fuera, y un gato con arnés, alarmado, en la otra ventanilla"
@@ -223,7 +223,7 @@
         "outdoor": {
           "title": "Para el exterior",
           "blurb": "Abrigos, chalecos refrescantes y salvavidas.",
-          "count": "5 productos",
+          "count": "3 productos",
           "lead": "Abrigos, chalecos refrescantes y chalecos salvavidas, con tallas publicadas en las páginas oficiales de los fabricantes.",
           "meta_desc": "Abrigos, chalecos refrescantes y chalecos salvavidas para perros, con tallas de las páginas oficiales de los fabricantes.",
           "alt": "Dibujo lineal vintage en rojo oscuro y oro: un husky erguido con orgullo en un chaleco salvavidas, y un gato oscuro con un chaleco pequeño, impasible"
@@ -231,7 +231,7 @@
         "health": {
           "title": "Salud, calma e ID",
           "blurb": "Ayudas calmantes, botiquín, placas y AirTag.",
-          "count": "10 productos",
+          "count": "8 productos",
           "lead": "Chalecos, sprays y collares calmantes, más un botiquín de viaje, placas de identificación, un soporte para AirTag y bolsillos para pastillas. El catálogo no incluye un rastreador GPS verificado ni carteras para documentos de viaje. Confirme siempre con la aerolínea.",
           "meta_desc": "Chalecos, sprays y collares calmantes, botiquín de viaje, placas, soporte para AirTag y bolsillos para pastillas, con especificaciones oficiales del fabricante.",
           "alt": "Dibujo lineal vintage en rojo oscuro y oro: un gato con gafas que sostiene un papel en blanco sin marcas, y un Shih Tzu con chaleco calmante sentado a su lado"
@@ -318,7 +318,7 @@
         "carriers": {
           "title": "Sacs de transport",
           "blurb": "Sacs sous le siège et sacs à dos face aux limites cabine.",
-          "count": "7 produits · 3 guides",
+          "count": "10 produits · 3 guides",
           "lead": "Sacs de transport souples pour le dessous de siège et sacs à dos, avec les dimensions publiées comparées aux limites cabine des compagnies. Vérifiez toujours auprès de votre compagnie.",
           "meta_desc": "Sacs de transport souples pour le dessous de siège et sacs à dos, avec les dimensions publiées comparées aux limites cabine.",
           "alt": "Dessin au trait vintage rouge foncé et or : un Shih Tzu dans un sac souple, avec un masque de sommeil de travers et un coussin de cou, et un chat impassible assis dans une caisse rigide"
@@ -334,7 +334,7 @@
         "luggage": {
           "title": "Bagages et sacs",
           "blurb": "Sacs de voyage pour nourriture, fournitures et rangement.",
-          "count": "10 produits",
+          "count": "6 produits",
           "lead": "Sacs de voyage pour nourriture, fournitures et range-tout. Les sacs souples se trouvent sous Sacs de transport. Vérifiez toujours auprès de votre compagnie.",
           "meta_desc": "Sacs de voyage pour nourriture, fournitures et range-tout, avec les dimensions publiées sur les pages officielles des fabricants.",
           "alt": "Dessin au trait vintage rouge foncé et or : un Shih Tzu assis dans une valise ouverte et un chat perché sur un sac de voyage"
@@ -342,7 +342,7 @@
         "bowls": {
           "title": "Gamelles et eau",
           "blurb": "Gamelles de voyage pliables et gourdes.",
-          "count": "4 produits · 1 guide",
+          "count": "6 produits · 1 guide",
           "lead": "Gamelles de voyage pliables et gigognes, et gourdes, avec les contenances indiquées sur les pages officielles des fabricants. Vérifiez toujours auprès de votre compagnie.",
           "meta_desc": "Gamelles et gourdes de voyage pour chiens et chats, avec les contenances indiquées sur les pages officielles des fabricants.",
           "alt": "Dessin au trait vintage rouge foncé et or : un Shih Tzu qui éclabousse dans une gamelle de voyage pliable, et un chat impassible à côté d’une gourde de voyage et d’une petite gamelle"
@@ -358,7 +358,7 @@
         "car": {
           "title": "En voiture",
           "blurb": "Harnais auto, attaches, housses et rehausseurs.",
-          "count": "8 produits · 1 guide",
+          "count": "9 produits · 1 guide",
           "lead": "Harnais auto, attaches, housses de siège et rehausseurs. Vérifiez toujours auprès de votre compagnie et suivez les consignes de sécurité automobile du fabricant.",
           "meta_desc": "Harnais auto, attaches, housses de siège et rehausseurs pour chiens et chats, avec les caractéristiques des pages officielles des fabricants.",
           "alt": "Dessin au trait vintage rouge foncé et or : un chien penché à la vitre, les oreilles au vent et la langue pendante, et un chat en harnais, l’air alarmé, à l’autre vitre"
@@ -366,7 +366,7 @@
         "outdoor": {
           "title": "Plein air",
           "blurb": "Manteaux, gilets rafraîchissants et de sauvetage.",
-          "count": "5 produits",
+          "count": "3 produits",
           "lead": "Manteaux, gilets rafraîchissants et gilets de sauvetage, avec les tailles publiées sur les pages officielles des fabricants.",
           "meta_desc": "Manteaux, gilets rafraîchissants et gilets de sauvetage pour chiens, avec les tailles des pages officielles des fabricants.",
           "alt": "Dessin au trait vintage rouge foncé et or : un husky fièrement debout dans un gilet de sauvetage, et un chat sombre dans un petit gilet, l’air impassible"
@@ -374,7 +374,7 @@
         "health": {
           "title": "Santé, calme et ID",
           "blurb": "Apaisement, trousse, médailles et support AirTag.",
-          "count": "10 produits",
+          "count": "8 produits",
           "lead": "Gilets, sprays et colliers d’apaisement, plus une trousse de premiers secours de voyage, des médailles d’identification, un support AirTag et des pochettes à médicaments. Le catalogue ne comprend pas de traceur GPS vérifié ni de porte-documents de voyage. Vérifiez toujours auprès de votre compagnie.",
           "meta_desc": "Gilets, sprays et colliers d’apaisement, trousse, médailles, support AirTag et pochettes à médicaments, avec les caractéristiques officielles du fabricant.",
           "alt": "Dessin au trait vintage rouge foncé et or : un chat portant des lunettes et tenant une feuille blanche sans inscription, et un Shih Tzu en gilet d’apaisement assis à ses côtés"
@@ -461,7 +461,7 @@
         "carriers": {
           "title": "여행용 캐리어",
           "blurb": "좌석 아래 캐리어와 백팩을 항공사 제한과 비교합니다.",
-          "count": "제품 7개 · 가이드 3개",
+          "count": "제품 10개 · 가이드 3개",
           "lead": "소프트 좌석 아래 캐리어와 캐리어 백팩. 공개된 크기를 항공사 기내 제한과 비교했습니다. 항상 항공사에 확인하십시오.",
           "meta_desc": "소프트 좌석 아래 캐리어와 캐리어 백팩. 공개된 크기를 항공사 기내 제한과 비교했습니다.",
           "alt": "빈티지 짙은 빨강과 금색 선화: 소프트 캐리어 안에서 비뚤어진 수면 안대와 목베개를 한 시추, 그리고 하드 크레이트에 앉아 심드렁한 고양이"
@@ -477,7 +477,7 @@
         "luggage": {
           "title": "여행 가방",
           "blurb": "사료, 용품, 정리함을 담는 여행 가방.",
-          "count": "제품 10개",
+          "count": "제품 6개",
           "lead": "사료, 용품, 정리함을 담는 여행 가방. 소프트 캐리어는 ‘여행용 캐리어’에 있습니다. 항상 항공사에 확인하십시오.",
           "meta_desc": "사료, 용품, 정리함을 담는 여행 가방. 제조사 공식 페이지의 공개 크기 포함.",
           "alt": "빈티지 짙은 빨강과 금색 선화: 열린 スーツケース에 앉은 시추와 여행 가방 위에 올라앉은 고양이"
@@ -485,7 +485,7 @@
         "bowls": {
           "title": "그릇 & 급식",
           "blurb": "접이식 여행용 그릇과 물병.",
-          "count": "제품 4개 · 가이드 1개",
+          "count": "제품 6개 · 가이드 1개",
           "lead": "접이식·중첩형 여행용 그릇과 물병. 용량은 제조사 공식 페이지 기준입니다. 항상 항공사에 확인하십시오.",
           "meta_desc": "개와 고양이용 여행 물그릇과 물병. 용량은 제조사 공식 페이지 기준입니다.",
           "alt": "빈티지 짙은 빨강과 금색 선화: 접이식 여행용 그릇에서 물을 튀기는 시추, 그리고 여행용 물병과 작은 그릇 곁에 심드렁히 앉은 고양이"
@@ -501,7 +501,7 @@
         "car": {
           "title": "차량 여행",
           "blurb": "차량용 하네스, 연결줄, 시트 커버, 부스터.",
-          "count": "제품 8개 · 가이드 1개",
+          "count": "제품 9개 · 가이드 1개",
           "lead": "차량용 하네스, 연결줄, 시트 커버, 부스터. 항상 항공사에 확인하시고, 제조사의 차량 안전 안내를 따르십시오.",
           "meta_desc": "개와 고양이용 차량 하네스, 연결줄, 시트 커버, 부스터. 제조사 공식 페이지의 공개 사양 포함.",
           "alt": "빈티지 짙은 빨강과 금색 선화: 귀를 펄럭이며 혀를 내밀고 차창 밖으로 몸을 내민 개, 그리고 반대쪽 창에서 하네스를 한 채 놀란 고양이"
@@ -509,7 +509,7 @@
         "outdoor": {
           "title": "아웃도어 용품",
           "blurb": "코트, 쿨링 조끼, 구명조끼.",
-          "count": "제품 5개",
+          "count": "제품 3개",
           "lead": "코트, 쿨링 조끼, 구명조끼. 크기는 제조사 공식 페이지의 공개값입니다.",
           "meta_desc": "개 코트, 쿨링 조끼, 구명조끼. 제조사 공식 페이지의 공개 크기 포함.",
           "alt": "빈티지 짙은 빨강과 금색 선화: 구명조끼를 입고 당당히 서 있는 허스키, 그리고 작은 조끼를 입고 심드렁한 어두운 색 고양이"
@@ -517,7 +517,7 @@
         "health": {
           "title": "건강, 진정 & ID",
           "blurb": "진정 용품, 응급처치 키트, 인식표, AirTag 홀더.",
-          "count": "제품 10개",
+          "count": "제품 8개",
           "lead": "진정 랩, 스프레이, 칼라와 함께 여행용 응급처치 키트, 인식표, AirTag 홀더, 약 포켓. 이 목록에는 검증된 GPS 트래커나 여행 서류 지갑이 포함되어 있지 않습니다. 항상 항공사에 확인하십시오.",
           "meta_desc": "진정 랩, 스프레이, 칼라, 여행용 응급처치 키트, 인식표, AirTag 홀더, 약 포켓. 제조사 공식 사양 포함.",
           "alt": "빈티지 짙은 빨강과 금색 선화: 안경을 쓰고 표시 없는 흰 종이를 든 고양이, 그리고 그 옆에 앉은 진정 조끼 차림의 시추"
@@ -604,7 +604,7 @@
         "carriers": {
           "title": "Transporttaschen",
           "blurb": "Taschen und Rucksäcke gegenüber den Kabinenlimits.",
-          "count": "7 Produkte · 3 Guides",
+          "count": "10 Produkte · 3 Guides",
           "lead": "Weiche Transporttaschen für unter den Sitz und Transportrucksäcke, mit veröffentlichten Maßen im Vergleich zu den Kabinenlimits der Airlines. Bestätigen Sie stets bei Ihrer Airline.",
           "meta_desc": "Weiche Transporttaschen für unter den Sitz und Transportrucksäcke, mit veröffentlichten Maßen im Vergleich zu den Kabinenlimits.",
           "alt": "Vintage-Strichzeichnung in Dunkelrot und Gold: ein Shih Tzu in einer weichen Transporttasche mit schief sitzender Schlafmaske und Nackenkissen, und eine unbeeindruckte Katze in einer Hartschalenbox"
@@ -620,7 +620,7 @@
         "luggage": {
           "title": "Gepäck & Reisetaschen",
           "blurb": "Reisetaschen für Futter, Zubehör und zum Sortieren.",
-          "count": "10 Produkte",
+          "count": "6 Produkte",
           "lead": "Reisetaschen für Futter, Zubehör und zum Sortieren. Weiche Transporttaschen finden Sie unter Transporttaschen. Bestätigen Sie stets bei Ihrer Airline.",
           "meta_desc": "Reisetaschen für Futter, Zubehör und zum Sortieren, mit veröffentlichten Maßen von den offiziellen Herstellerseiten.",
           "alt": "Vintage-Strichzeichnung in Dunkelrot und Gold: ein Shih Tzu in einem offenen Koffer und eine Katze, die auf einer Reisetasche sitzt"
@@ -628,7 +628,7 @@
         "bowls": {
           "title": "Näpfe & Futter",
           "blurb": "Zusammenklappbare Reisenäpfe und Wasserflaschen.",
-          "count": "4 Produkte · 1 Guide",
+          "count": "6 Produkte · 1 Guide",
           "lead": "Zusammenklappbare und ineinanderstapelbare Reisenäpfe und Wasserflaschen, mit Füllmengen von den offiziellen Herstellerseiten. Bestätigen Sie stets bei Ihrer Airline.",
           "meta_desc": "Reisenäpfe und Wasserflaschen für Hunde und Katzen, mit Füllmengen von den offiziellen Herstellerseiten.",
           "alt": "Vintage-Strichzeichnung in Dunkelrot und Gold: ein Shih Tzu, der in einem zusammenklappbaren Reisenapf planscht, und eine unbeeindruckte Katze neben einer Reise-Wasserflasche und einem kleinen Napf"
@@ -644,7 +644,7 @@
         "car": {
           "title": "Autoreisen",
           "blurb": "Autogeschirre, Gurte, Sitzbezüge und Sitzerhöhungen.",
-          "count": "8 Produkte · 1 Guide",
+          "count": "9 Produkte · 1 Guide",
           "lead": "Autogeschirre, Gurte, Sitzbezüge und Sitzerhöhungen. Bestätigen Sie stets bei Ihrer Airline und befolgen Sie die Autosicherheitshinweise des Herstellers.",
           "meta_desc": "Autogeschirre, Gurte, Sitzbezüge und Sitzerhöhungen für Hunde und Katzen, mit veröffentlichten Angaben von den offiziellen Herstellerseiten.",
           "alt": "Vintage-Strichzeichnung in Dunkelrot und Gold: ein Hund, der sich aus dem Autofenster lehnt, die Ohren im Wind und die Zunge herausgestreckt, und eine Katze im Geschirr, die im anderen Fenster erschrocken schaut"
@@ -652,7 +652,7 @@
         "outdoor": {
           "title": "Für draußen",
           "blurb": "Mäntel, Kühlwesten und Schwimmwesten.",
-          "count": "5 Produkte",
+          "count": "3 Produkte",
           "lead": "Mäntel, Kühlwesten und Schwimmwesten, mit veröffentlichten Größen von den offiziellen Herstellerseiten.",
           "meta_desc": "Hundemäntel, Kühlwesten und Schwimmwesten, mit veröffentlichten Größen von den offiziellen Herstellerseiten.",
           "alt": "Vintage-Strichzeichnung in Dunkelrot und Gold: ein Husky, der stolz in einer Schwimmweste steht, und eine dunkle Katze in einer kleinen Weste, die unbeeindruckt wirkt"
@@ -660,7 +660,7 @@
         "health": {
           "title": "Gesundheit, Ruhe & ID",
           "blurb": "Beruhigung, Erste-Hilfe-Set, Marken und AirTag-Halter.",
-          "count": "10 Produkte",
+          "count": "8 Produkte",
           "lead": "Beruhigungswesten, -sprays und -halsbänder, dazu ein Reise-Erste-Hilfe-Set, Erkennungsmarken, ein AirTag-Halter und Tabletten-Taschen. Der Katalog enthält keinen geprüften GPS-Tracker und kein Etui für Reisedokumente. Bestätigen Sie stets bei Ihrer Airline.",
           "meta_desc": "Beruhigungswesten, -sprays und -halsbänder, Reise-Erste-Hilfe-Set, Erkennungsmarken, AirTag-Halter und Tabletten-Taschen, mit offiziellen Herstellerangaben.",
           "alt": "Vintage-Strichzeichnung in Dunkelrot und Gold: eine Katze mit Brille, die ein leeres, unbeschriftetes Blatt hält, und ein Shih Tzu in einer Beruhigungsweste, der daneben sitzt"
@@ -747,7 +747,7 @@
         "carriers": {
           "title": "Trasportini",
           "blurb": "Trasportini sotto il sedile e zaini rispetto ai limiti di cabina.",
-          "count": "7 prodotti · 3 guide",
+          "count": "10 prodotti · 3 guide",
           "lead": "Trasportini morbidi per sotto il sedile e zaini-trasportino, con le misure pubblicate confrontate con i limiti di cabina delle compagnie. Confermi sempre con la Sua compagnia aerea.",
           "meta_desc": "Trasportini morbidi per sotto il sedile e zaini-trasportino, con le misure pubblicate confrontate con i limiti di cabina.",
           "alt": "Disegno a tratto vintage rosso scuro e oro: uno Shih Tzu in un trasportino morbido, con mascherina da sonno storta e cuscino da collo, e un gatto imperturbabile seduto in una gabbia rigida"
@@ -763,7 +763,7 @@
         "luggage": {
           "title": "Bagagli e borse",
           "blurb": "Borse da viaggio per cibo, scorte e portaoggetti.",
-          "count": "10 prodotti",
+          "count": "6 prodotti",
           "lead": "Borse da viaggio per cibo, scorte e portaoggetti. I trasportini morbidi si trovano in Trasportini. Confermi sempre con la Sua compagnia aerea.",
           "meta_desc": "Borse da viaggio per cibo, scorte e portaoggetti, con le misure pubblicate dalle pagine ufficiali dei produttori.",
           "alt": "Disegno a tratto vintage rosso scuro e oro: uno Shih Tzu seduto in una valigia aperta e un gatto arrampicato su una borsa da viaggio"
@@ -771,7 +771,7 @@
         "bowls": {
           "title": "Ciotole e pasto",
           "blurb": "Ciotole da viaggio pieghevoli e bottiglie d’acqua.",
-          "count": "4 prodotti · 1 guida",
+          "count": "6 prodotti · 1 guida",
           "lead": "Ciotole da viaggio pieghevoli e ad incastro, e bottiglie per l’acqua, con le capacità indicate sulle pagine ufficiali dei produttori. Confermi sempre con la Sua compagnia aerea.",
           "meta_desc": "Ciotole e bottiglie per l’acqua da viaggio per cani e gatti, con le capacità indicate sulle pagine ufficiali dei produttori.",
           "alt": "Disegno a tratto vintage rosso scuro e oro: uno Shih Tzu che sguazza in una ciotola da viaggio pieghevole, e un gatto imperturbabile accanto a una bottiglia da viaggio e a una ciotola piccola"
@@ -787,7 +787,7 @@
         "car": {
           "title": "In auto",
           "blurb": "Pettorine, cinturini, coprisedili e rialzi.",
-          "count": "8 prodotti · 1 guida",
+          "count": "9 prodotti · 1 guida",
           "lead": "Pettorine da auto, cinturini, coprisedili e rialzi. Confermi sempre con la Sua compagnia aerea e segua le indicazioni di sicurezza in auto del produttore.",
           "meta_desc": "Pettorine da auto, cinturini, coprisedili e rialzi per cani e gatti, con le specifiche delle pagine ufficiali dei produttori.",
           "alt": "Disegno a tratto vintage rosso scuro e oro: un cane che si sporge dal finestrino con le orecchie al vento e la lingua di fuori, e un gatto con pettorina, allarmato, nell’altro finestrino"
@@ -795,7 +795,7 @@
         "outdoor": {
           "title": "All’aperto",
           "blurb": "Cappotti, pettorine rinfrescanti e salvataggio.",
-          "count": "5 prodotti",
+          "count": "3 prodotti",
           "lead": "Cappotti, pettorine rinfrescanti e giubbotti di salvataggio, con le taglie pubblicate dalle pagine ufficiali dei produttori.",
           "meta_desc": "Cappotti, pettorine rinfrescanti e giubbotti di salvataggio per cani, con le taglie delle pagine ufficiali dei produttori.",
           "alt": "Disegno a tratto vintage rosso scuro e oro: un husky fiero in un giubbotto di salvataggio, e un gatto scuro in un piccolo gilet, imperturbabile"
@@ -803,7 +803,7 @@
         "health": {
           "title": "Salute, calma e ID",
           "blurb": "Calmanti, pronto soccorso, medagliette e AirTag.",
-          "count": "10 prodotti",
+          "count": "8 prodotti",
           "lead": "Fasce, spray e collari calmanti, più un kit di primo soccorso da viaggio, medagliette di identificazione, un porta-AirTag e tasche per pillole. Il catalogo non include un tracker GPS verificato né porta-documenti da viaggio. Confermi sempre con la Sua compagnia aerea.",
           "meta_desc": "Fasce, spray e collari calmanti, kit di primo soccorso, medagliette, porta-AirTag e tasche per pillole, con le specifiche ufficiali del produttore.",
           "alt": "Disegno a tratto vintage rosso scuro e oro: un gatto con gli occhiali che tiene un foglio bianco senza scritte, e uno Shih Tzu in un gilet calmante seduto accanto"
@@ -890,7 +890,7 @@
         "carriers": {
           "title": "旅行用キャリー",
           "blurb": "座席下キャリーとリュックを制限と比較します。",
-          "count": "7製品 · 3ガイド",
+          "count": "10製品 · 3ガイド",
           "lead": "座席下用のソフトキャリーとリュック型キャリー。公表サイズを航空会社の機内制限と比較しています。必ず航空会社にご確認ください。",
           "meta_desc": "座席下用のソフトキャリーとリュック型キャリー。公表サイズを航空会社の機内制限と比較しています。",
           "alt": "ビンテージの濃赤と金の線画：ソフトキャリーの中で斜めのアイマスクとネックピローを着けたシーズーと、ハードクレートに座って関心なさそうな猫"
@@ -906,7 +906,7 @@
         "luggage": {
           "title": "荷物・旅行バッグ",
           "blurb": "フード、用品、整理用の旅行バッグ。",
-          "count": "10製品",
+          "count": "6製品",
           "lead": "ペットフード、用品、整理用の旅行バッグ。ソフトキャリーは「旅行用キャリー」にあります。必ず航空会社にご確認ください。",
           "meta_desc": "ペットフード、用品、整理用の旅行バッグ。メーカー公式ページの公表サイズ付き。",
           "alt": "ビンテージの濃赤と金の線画：開いたスーツケースに座るシーズーと、旅行バッグの上に乗った猫"
@@ -914,7 +914,7 @@
         "bowls": {
           "title": "ボウル・給餌",
           "blurb": "折りたたみ式の旅行用ボウルと給水ボトル。",
-          "count": "4製品 · 1ガイド",
+          "count": "6製品 · 1ガイド",
           "lead": "折りたたみ式・入れ子式の旅行用ボウルと給水ボトル。容量はメーカー公式ページによります。必ず航空会社にご確認ください。",
           "meta_desc": "犬と猫向けの旅行用ボウルと給水ボトル。容量はメーカー公式ページによります。",
           "alt": "ビンテージの濃赤と金の線画：折りたたみ式の旅行用ボウルで水を跳ねさせるシーズーと、旅行用給水ボトルと小さなボウルの横で関心なさそうな猫"
@@ -930,7 +930,7 @@
         "car": {
           "title": "車での移動",
           "blurb": "車用ハーネス、つなぎ、シートカバー、ブースター。",
-          "count": "8製品 · 1ガイド",
+          "count": "9製品 · 1ガイド",
           "lead": "車用ハーネス、つなぎリード、シートカバー、ブースター。必ず航空会社にご確認のうえ、メーカーの車内安全に関する案内に従ってください。",
           "meta_desc": "犬と猫向けの車用ハーネス、つなぎリード、シートカバー、ブースター。メーカー公式ページの公表仕様付き。",
           "alt": "ビンテージの濃赤と金の線画：耳をなびかせ舌を出して車の窓から身を乗り出す犬と、反対側の窓でハーネスを着けて慌てた様子の猫"
@@ -938,7 +938,7 @@
         "outdoor": {
           "title": "アウトドア用品",
           "blurb": "コート、クールベスト、ライフジャケット。",
-          "count": "5製品",
+          "count": "3製品",
           "lead": "コート、クールベスト、ライフジャケット。サイズはメーカー公式ページの公表値です。",
           "meta_desc": "犬用のコート、クールベスト、ライフジャケット。メーカー公式ページの公表サイズ付き。",
           "alt": "ビンテージの濃赤と金の線画：ライフジャケットを着て誇らしげに立つハスキーと、小さなベストを着て関心なさそうな暗い色の猫"
@@ -946,7 +946,7 @@
         "health": {
           "title": "健康・リラックス・ID",
           "blurb": "リラックス用品、救急キット、迷子札、AirTagホルダー。",
-          "count": "10製品",
+          "count": "8製品",
           "lead": "リラックス用のラップ、スプレー、首輪に加え、旅行用救急キット、迷子札、AirTagホルダー、投薬用ポケット。カタログには確認済みのGPSトラッカーや旅行書類入れは含まれていません。必ず航空会社にご確認ください。",
           "meta_desc": "リラックス用のラップ、スプレー、首輪、旅行用救急キット、迷子札、AirTagホルダー、投薬用ポケット。メーカー公式仕様付き。",
           "alt": "ビンテージの濃赤と金の線画：眼鏡をかけて無地の白紙を持つ猫と、その横に座るリラックス用ベスト姿のシーズー"
@@ -1053,6 +1053,31 @@
           "href": "sleepypod-mobile-pet-bed.html",
           "title": "Sleepypod Mobile Pet Bed",
           "blurb": "Crash-tested pet bed, car seat and carrier; Amazon lists 17 × 17 × 13.5 in"
+        },
+        {
+          "href": "amazon-basics-soft-sided-mesh-carrier.html",
+          "title": "Amazon Basics Soft-Sided Mesh Pet Travel Carrier",
+          "blurb": "Designed for cabin travel; Amazon lists 20 × 12 × 12 in. Check dimensions with your airline."
+        },
+        {
+          "href": "petsfit-medium-expandable-carrier.html",
+          "title": "Petsfit Medium Expandable Carrier",
+          "blurb": "Designed for cabin travel; Amazon lists 17 × 11 × 11 in, up to 13 lb (Medium). Check dimensions with your airline."
+        },
+        {
+          "href": "k9-sport-sack-air-2.html",
+          "title": "K9 Sport Sack AIR 2 Medium",
+          "blurb": "Designed for cabin travel; Amazon lists 10 × 7 × 19 in (Medium). Check dimensions with your airline."
+        },
+        {
+          "href": "petami-dog-backpack-carrier.html",
+          "title": "PetAmi Dog Backpack Carrier",
+          "blurb": "Designed for cabin travel; Amazon lists 12.5 × 10.2 × 16.3 in. Check dimensions with your airline."
+        },
+        {
+          "href": "k9-sport-sack-plus-2.html",
+          "title": "K9 Sport Sack Plus 2 Large",
+          "blurb": "Designed for cabin travel; Amazon lists 9.84 × 7.87 × 22.05 in (Large). Check dimensions with your airline."
         }
       ],
       "guides": [
@@ -1087,14 +1112,19 @@
           "products": [
             "sherpa-original-deluxe.html",
             "sleepypod-air.html",
-            "sleepypod-atom.html"
+            "sleepypod-atom.html",
+            "amazon-basics-soft-sided-mesh-carrier.html",
+            "petsfit-medium-expandable-carrier.html"
           ],
           "guides": []
         },
         {
           "id": "backpacks",
           "products": [
-            "sherpa-elevation-backpack.html"
+            "sherpa-elevation-backpack.html",
+            "k9-sport-sack-air-2.html",
+            "petami-dog-backpack-carrier.html",
+            "k9-sport-sack-plus-2.html"
           ],
           "guides": []
         },
@@ -1107,7 +1137,7 @@
         }
       ],
       "visible": {
-        "products": 5,
+        "products": 10,
         "guides": 3
       }
     },
@@ -1155,6 +1185,11 @@
           "href": "ruffwear-dirtbag-seat-cover.html",
           "title": "Ruffwear Dirtbag Dog Car Seat Cover",
           "blurb": "Bench/hammock cover, 55 x 63 in"
+        },
+        {
+          "href": "4knines-heavy-duty-rear-seat-cover.html",
+          "title": "4Knines Heavy-Duty Rear Seat Cover",
+          "blurb": "Heavy-duty rear seat cover for car travel."
         }
       ],
       "guides": [
@@ -1181,7 +1216,8 @@
           "products": [
             "kurgo-skybox-booster.html",
             "kurgo-rover-bench-seat-cover.html",
-            "ruffwear-dirtbag-seat-cover.html"
+            "ruffwear-dirtbag-seat-cover.html",
+            "4knines-heavy-duty-rear-seat-cover.html"
           ],
           "guides": []
         },
@@ -1194,7 +1230,7 @@
         }
       ],
       "visible": {
-        "products": 8,
+        "products": 9,
         "guides": 1
       }
     },
@@ -1232,6 +1268,11 @@
           "href": "wee-wee-cat-pads.html",
           "title": "Four Paws Wee-Wee Cat Pads",
           "blurb": "Pads that go under a litter box, 28 x 30 in"
+        },
+        {
+          "href": "amazon-basics-heavy-duty-puppy-pads.html",
+          "title": "Amazon Basics Heavy Duty Puppy Pads, 24×23 in, 50 ct",
+          "blurb": "Amazon lists 24 × 23 in pads, 50 per pack."
         }
       ],
       "guides": [
@@ -1255,7 +1296,8 @@
           "id": "litter_pads",
           "products": [
             "natures-miracle-disposable-litter-box.html",
-            "wee-wee-superior-performance-pads.html"
+            "wee-wee-superior-performance-pads.html",
+            "amazon-basics-heavy-duty-puppy-pads.html"
           ],
           "guides": []
         },
@@ -1268,7 +1310,7 @@
         }
       ],
       "visible": {
-        "products": 5,
+        "products": 6,
         "guides": 1
       }
     },
@@ -1279,7 +1321,7 @@
       "products": [
         {
           "href": "sleepypod-yummy-travel-bowls.html",
-          "title": "Sleepypod Yummy Travel Bowls",
+          "title": "Sleepypod Yummy Travel Bowls™",
           "blurb": ""
         },
         {
@@ -1296,6 +1338,21 @@
           "href": "kurgo-collaps-a-bowl.html",
           "title": "Kurgo Collaps A Bowl",
           "blurb": "Silicone bowl, 24 oz, folds under 1 in"
+        },
+        {
+          "href": "kurgo-zippy-bowl.html",
+          "title": "Kurgo Zippy Bowl™ 48 oz",
+          "blurb": "Amazon lists 7 × 7 × 4.8 in, 48 oz."
+        },
+        {
+          "href": "lesotc-dog-water-bottle.html",
+          "title": "lesotc Dog Water Bottle",
+          "blurb": "Amazon lists 3.5 × 5.5 in."
+        },
+        {
+          "href": "highwave-autodogmug.html",
+          "title": "Highwave AutoDogMug™ 20 oz",
+          "blurb": "Amazon lists 4 × 2.75 × 8.5 in, 20 oz."
         }
       ],
       "guides": [
@@ -1310,7 +1367,8 @@
           "id": "bowls",
           "products": [
             "sleepypod-yummy-travel-bowls.html",
-            "kurgo-collaps-a-bowl.html"
+            "kurgo-collaps-a-bowl.html",
+            "kurgo-zippy-bowl.html"
           ],
           "guides": []
         },
@@ -1324,13 +1382,15 @@
         {
           "id": "bottles",
           "products": [
-            "kurgo-gourd-water-bottle.html"
+            "kurgo-gourd-water-bottle.html",
+            "lesotc-dog-water-bottle.html",
+            "highwave-autodogmug.html"
           ],
           "guides": []
         }
       ],
       "visible": {
-        "products": 3,
+        "products": 6,
         "guides": 1
       }
     },
