@@ -1,6 +1,8 @@
-/* Products doors — 20261130doors4.
+/* Products doors — 20261130v3.
    First-screen fit (6 tickets visible) + i18n from /data/products-doors.json.
-   The page language follows the URL; empty translation keys fall back to English. */
+   The page language follows the URL; empty translation keys fall back to English.
+   Only CJK sentence punct (。．！？) joins the count with no space; Korean and
+   Latin keep a single normal space after a period. */
 (function () {
   "use strict";
   var grid = null;
@@ -52,8 +54,9 @@
       } else if (!alreadyEnded(cnt)) {
         cnt += ".";
       }
-      /* No space after 。．！？ or (in Korean) 다. / a final period. */
-      var noSpace = /[。．！？]$/.test(s) || (lang === "ko" && /(?:다[.．]|[.])$/.test(s));
+      /* Only JA / CJK sentence punct (。．！？) join with no space.
+         Korean and Latin keep a single normal space after the period. */
+      var noSpace = /[。．！？]$/.test(s);
       var joined = noSpace ? (s + cnt) : (s + " " + cnt);
       joined = joined.replace(/。[.\s]+/g, "。")
                      .replace(/．[.\s]+/g, "．")
@@ -79,7 +82,6 @@
       return "";
     }
   }
-
 
   function applyKoChrome() {
     if (langFromURL() !== "ko") return;
@@ -135,11 +137,13 @@
       }
     });
 
-    document.querySelectorAll("a.ppc-door").forEach(function (a) {
+    /* Hub doors only — never overwrite sub-category or product tickets. */
+    document.querySelectorAll("a.ppc-door[data-cat]").forEach(function (a) {
+      if (a.classList.contains("ppc-subcat") || a.classList.contains("ppc-item")) return;
       var id = a.getAttribute("data-cat") || slugFromLink(a.getAttribute("href") || "");
       if (!id) return;
       a.setAttribute("data-cat", id);
-      var h = a.querySelector("h2");
+      var h = a.querySelector("h2, .ppc-ticket__title");
       var p = a.querySelector("p, .ppc-door-desc");
       var title = t(data, lang, "categories." + id + ".title");
       var desc = doorDesc(data, lang, id);
@@ -153,10 +157,6 @@
     document.querySelectorAll("nav.ppc-prod-subnav a").forEach(function (a) {
       var id = slugFromLink(a.getAttribute("href") || "");
       if (!id) {
-        var val = t(data, lang, "all_products");
-        if (filled(val) && !a.getAttribute("aria-current")) {
-          /* keep All products label if this is the all-products link */
-        }
         if ((a.getAttribute("href") || "").match(/products\/?$|products\/index|^\.\/$|^\.\.\/$/) || a.getAttribute("href") === "./") {
           var all = t(data, lang, "all_products");
           if (filled(all)) a.textContent = all;
@@ -179,7 +179,6 @@
       }
     }
 
-
     /* Shelf (and any hub) breadcrumbs: use the live home label, not "Entrance" translations. */
     var crumbs = document.querySelector("nav.crumbs");
     if (crumbs) {
@@ -195,18 +194,41 @@
       if (filled(mt)) document.title = mt;
     }
 
-
     applyKoChrome();
-
-        var cta = t(data, lang, "cta");
-
-    if (filled(cta)) document.querySelectorAll(".ppc-door-cta").forEach(function (el) { el.textContent = cta; });
   }
 
   function colsOf(el) {
     var t = window.getComputedStyle(el).gridTemplateColumns || "";
     var parts = t.split(/\s+/).filter(Boolean);
     return Math.max(1, parts.length);
+  }
+
+  function equalize() {
+    if (!grid) return;
+    var items = grid.querySelectorAll(":scope > li > .ppc-ticket");
+    if (items.length < 2) return;
+    items.forEach(function (el) {
+      el.style.width = "";
+      el.style.height = "";
+    });
+    /* Force the grid row first, then pin the rendered size so every ticket
+       reports the same getBoundingClientRect width and height (0.000px). */
+    var ws = [];
+    var hs = [];
+    items.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      ws.push(r.width);
+      hs.push(r.height);
+    });
+    var w = Math.min.apply(null, ws);
+    var h = Math.min.apply(null, hs);
+    /* Integer CSS pixels avoid sub-pixel disagreement across the row. */
+    w = Math.floor(w);
+    h = Math.floor(h);
+    items.forEach(function (el) {
+      el.style.width = w + "px";
+      el.style.height = h + "px";
+    });
   }
 
   function fit() {
@@ -220,18 +242,19 @@
     var rowsVisible = cols >= 3 ? 2 : cols === 2 ? 3 : 6;
     var gap = parseFloat(window.getComputedStyle(grid).rowGap) || 10;
     var rowH = Math.floor((avail - gap * (rowsVisible - 1)) / rowsVisible);
-    var minH = cols === 1 ? 72 : cols === 2 ? 132 : 148;
-    var maxH = cols === 1 ? 120 : cols === 2 ? 220 : 240;
+    var minH = cols === 1 ? 64 : cols === 2 ? 150 : 168;
+    var maxH = cols === 1 ? 120 : cols === 2 ? 230 : 248;
     if (!isFinite(rowH) || rowH < 40) return;
     var h = Math.max(minH, Math.min(maxH, rowH));
     grid.style.setProperty("--door-h", h + "px");
     grid.style.gridAutoRows = h + "px";
+    equalize();
   }
 
   function loadI18n() {
     var lang = langFromURL();
     /* English is already in the markup; still load so later edits to the JSON apply. */
-    fetch("/data/products-doors.json?v=20261130doors4")
+    fetch("/data/products-doors.json?v=20261130v3")
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data) return;
@@ -242,7 +265,7 @@
   }
 
   function init() {
-    grid = document.querySelector("ul.ppc-doors");
+    grid = document.querySelector("ul.ppc-doors[data-doors-fit]");
     if (grid) {
       fit();
       window.addEventListener("resize", fit);

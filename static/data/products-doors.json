@@ -1,6 +1,6 @@
 {
-  "version": "20261130doors4",
-  "note": "i18n: strings.<lang> holds all UI copy (hub + per-category title/blurb/count/lead/meta/alt). Language follows the URL (/es/, /fr/, /de/, /it/, /ja/, /ko/); empty keys fall back to English. crumb_home is the existing live breadcrumb home label for that language, not a literal translation of Entrance. Root categories[] is structural only (id, slug, drawing, products, guides).",
+  "version": "20261130v3",
+  "note": "Preview-only products doors (v3). Existing translated strings are unchanged. New ticket.* labels are English until Traducteur delivers.",
   "langs": [
     "en",
     "es",
@@ -67,7 +67,7 @@
           "count": "6 products · 1 guide",
           "lead": "Travel beds, litter boxes and pee pads for the journey. Always confirm with your airline.",
           "meta_desc": "Travel beds, litter boxes and pee pads for pet journeys, with published sizes from official manufacturer pages.",
-          "alt": "Vintage dark-red and gold line drawing: a dog asleep on a travel bed in a sleep mask and neck pillow, and a smug cat with a teacup beside a collapsible travel bowl"
+          "alt": "Vintage dark-red and gold line drawing: a Maine Coon loafing on a roll-out travel pet bed with a stuff-sack beside it, and a shih tzu sitting in a travel litter box with one paw on a pee pad and a stack of folded pads in front"
         },
         "car": {
           "title": "Car travel",
@@ -100,6 +100,53 @@
           "lead": "A small Christmas shelf for dogs and cats: 36 gifts, grouped by need — toys, beds, travel accessories and treats.",
           "meta_desc": "A Christmas shelf of 36 gifts for dogs and cats, grouped by toys, beds, travel accessories and treats.",
           "alt": "Vintage dark-red and gold line drawing: a shih tzu holding a gift box, a cat playing with ribbon, and another cat beside a toy and a jar"
+        }
+      },
+      "ticket": {
+        "subcats_heading": "In this shelf",
+        "subcat_cta": "Open this section",
+        "item_cta": "Open",
+        "carriers": {
+          "underseat": "Under-seat carriers",
+          "backpacks": "Backpacks",
+          "crash_tested": "Crash-tested bed / carrier"
+        },
+        "crates": {
+          "hard_kennels": "Hard kennels",
+          "travel_kit": "Travel kit accessories"
+        },
+        "luggage": {
+          "food_bags": "Food bags",
+          "weekenders": "Weekender / travel bags",
+          "organizers": "Car organizers / totes"
+        },
+        "bowls": {
+          "bowls": "Bowls",
+          "bottles": "Bottles"
+        },
+        "comfort": {
+          "travel_beds": "Travel beds",
+          "litter_pads": "Litter boxes & pads"
+        },
+        "car": {
+          "harnesses": "Harnesses & tethers",
+          "covers_boosters": "Seat covers & boosters"
+        },
+        "outdoor": {
+          "life_jackets": "Life jackets",
+          "coats_cooling": "Coats & cooling",
+          "boots": "Boots"
+        },
+        "health": {
+          "calming": "Calming",
+          "first_aid": "First aid",
+          "id_airtag": "ID & AirTag"
+        },
+        "gifts": {
+          "toys": "Toys & enrichment",
+          "beds": "Beds & cushions",
+          "travel": "Travel accessories",
+          "treats": "Premium treats"
         }
       }
     },
@@ -714,6 +761,313 @@
           "title": "Pet carrier backpacks for flying: do they fit under the seat?",
           "blurb": "Do pet backpack carriers fit airline under-seat limits? Official backpack dimensions compared with airline cabin limits."
         }
+      ],
+      "subcats": [
+        {
+          "id": "guides",
+          "products": [],
+          "guides": [
+            "best-airline-approved-soft-carriers.html",
+            "under-seat-carrier-size-by-airline.html",
+            "pet-carrier-backpacks-for-flying.html"
+          ]
+        },
+        {
+          "id": "underseat",
+          "products": [
+            "sherpa-original-deluxe.html",
+            "sleepypod-air.html",
+            "sleepypod-atom.html",
+            "sleepypod-mini.html",
+            "sturdibag-pro.html"
+          ],
+          "guides": []
+        },
+        {
+          "id": "backpacks",
+          "products": [
+            "sherpa-elevation-backpack.html"
+          ],
+          "guides": []
+        },
+        {
+          "id": "crash_tested",
+          "products": [
+            "sleepypod-mobile-pet-bed.html"
+          ],
+          "guides": []
+        }
+      ]
+    },
+    {
+      "id": "car",
+      "slug": "car",
+      "drawing": "car",
+      "products": [
+        {
+          "href": "kurgo-enhanced-strength-tru-fit-harness.html",
+          "title": "Kurgo Enhanced Strength Tru-Fit Dog Car Harness",
+          "blurb": "Car harness; Kurgo says crash tested for dogs up to 75 lb"
+        },
+        {
+          "href": "ruffwear-load-up-harness.html",
+          "title": "Ruffwear Load Up Dog Car Harness",
+          "blurb": "Car harness with seat belt loop; girth 13–42 in"
+        },
+        {
+          "href": "ruffwear-front-range-harness.html",
+          "title": "Ruffwear Front Range Harness",
+          "blurb": "Everyday walking harness; girth 13–42 in"
+        },
+        {
+          "href": "ruffwear-front-range-leash.html",
+          "title": "Ruffwear Front Range Leash",
+          "blurb": "5 ft (1.5 m) leash with lockable clip"
+        },
+        {
+          "href": "kurgo-direct-to-seatbelt-tether.html",
+          "title": "Kurgo Direct to Seatbelt Tether",
+          "blurb": "Seatbelt tether, 22 in; not crash tested per Kurgo"
+        },
+        {
+          "href": "kurgo-skybox-booster.html",
+          "title": "Kurgo Skybox Rear Seat Booster",
+          "blurb": "Rear-seat booster for dogs up to 30 lb"
+        },
+        {
+          "href": "kurgo-rover-bench-seat-cover.html",
+          "title": "Kurgo Rover Bench Seat Cover",
+          "blurb": "Back-seat cover, 55 in wide"
+        },
+        {
+          "href": "ruffwear-dirtbag-seat-cover.html",
+          "title": "Ruffwear Dirtbag Dog Car Seat Cover",
+          "blurb": "Bench/hammock cover, 55 x 63 in"
+        }
+      ],
+      "guides": [
+        {
+          "href": "dog-road-trip-packing-list.html",
+          "title": "What to pack for a road trip with your dog: a checklist with gear specs",
+          "blurb": "A road trip packing list for dogs: car harnesses and tethers, seat covers, bowls, beds, weather gear, pee pads, calming aids and GPS trackers, with specs from the makers' official pages."
+        }
+      ],
+      "subcats": [
+        {
+          "id": "harnesses",
+          "products": [
+            "kurgo-enhanced-strength-tru-fit-harness.html",
+            "ruffwear-load-up-harness.html",
+            "ruffwear-front-range-harness.html",
+            "ruffwear-front-range-leash.html",
+            "kurgo-direct-to-seatbelt-tether.html"
+          ],
+          "guides": []
+        },
+        {
+          "id": "covers_boosters",
+          "products": [
+            "kurgo-skybox-booster.html",
+            "kurgo-rover-bench-seat-cover.html",
+            "ruffwear-dirtbag-seat-cover.html"
+          ],
+          "guides": []
+        },
+        {
+          "id": "guides",
+          "products": [],
+          "guides": [
+            "dog-road-trip-packing-list.html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "comfort",
+      "slug": "comfort",
+      "drawing": "comfort",
+      "products": [
+        {
+          "href": "ruffwear-highlands-pad.html",
+          "title": "Ruffwear Highlands Dog Pad",
+          "blurb": "Packable foam pad; Medium 0.75 lb"
+        },
+        {
+          "href": "kurgo-loft-wander-bed.html",
+          "title": "Kurgo Loft Wander Dog Bed",
+          "blurb": "Roll-up travel bed; Medium opens to 27 x 36 in"
+        },
+        {
+          "href": "chuckit-travel-pillow-bed.html",
+          "title": "Chuckit! Travel Pillow Bed",
+          "blurb": "Quilted travel bed, 39 x 30 in, stuff sack"
+        },
+        {
+          "href": "natures-miracle-disposable-litter-box.html",
+          "title": "Nature's Miracle Disposable Travel Litter Box",
+          "blurb": "Disposable travel litter box, Jumbo 2-pack; Amazon lists 21 × 15.25 × 7.75 in, 2.75 lb"
+        },
+        {
+          "href": "wee-wee-superior-performance-pads.html",
+          "title": "Four Paws Wee-Wee Superior Performance Dog Pee Pads",
+          "blurb": "Pee pads 22 x 23 in, 14 per pack"
+        },
+        {
+          "href": "wee-wee-cat-pads.html",
+          "title": "Four Paws Wee-Wee Cat Pads",
+          "blurb": "Pads that go under a litter box, 28 x 30 in"
+        }
+      ],
+      "guides": [
+        {
+          "href": "cat-travel-checklist.html",
+          "title": "Cat travel checklist: carriers, litter, calming and ID",
+          "blurb": "A checklist for travelling with a cat by car or plane: carriers, travel litter boxes, pads, calming wraps and sprays, GPS trackers and carrier accessories, with specs from official maker pages."
+        }
+      ],
+      "subcats": [
+        {
+          "id": "travel_beds",
+          "products": [
+            "ruffwear-highlands-pad.html",
+            "kurgo-loft-wander-bed.html",
+            "chuckit-travel-pillow-bed.html"
+          ],
+          "guides": []
+        },
+        {
+          "id": "litter_pads",
+          "products": [
+            "natures-miracle-disposable-litter-box.html",
+            "wee-wee-superior-performance-pads.html",
+            "wee-wee-cat-pads.html"
+          ],
+          "guides": []
+        },
+        {
+          "id": "guides",
+          "products": [],
+          "guides": [
+            "cat-travel-checklist.html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bowls",
+      "slug": "bowls",
+      "drawing": "bowls",
+      "products": [
+        {
+          "href": "sleepypod-yummy-travel-bowls.html",
+          "title": "Sleepypod Yummy Travel Bowls",
+          "blurb": ""
+        },
+        {
+          "href": "ruffwear-quencher.html",
+          "title": "Ruffwear Quencher Packable Dog Bowl",
+          "blurb": ""
+        },
+        {
+          "href": "kurgo-gourd-water-bottle.html",
+          "title": "Kurgo Gourd Water Bottle & Bowl",
+          "blurb": "Bottle 24 fl oz + 8 fl oz dog bowl"
+        },
+        {
+          "href": "kurgo-collaps-a-bowl.html",
+          "title": "Kurgo Collaps A Bowl",
+          "blurb": "Silicone bowl, 24 oz, folds under 1 in"
+        }
+      ],
+      "guides": [
+        {
+          "href": "travel-water-bowls.html",
+          "title": "Travel water bowls for dogs and cats: collapsible and nesting options",
+          "blurb": "Travel and collapsible pet bowls for trips and flights, with capacities and sizes from the manufacturers' official pages."
+        }
+      ],
+      "subcats": [
+        {
+          "id": "bowls",
+          "products": [
+            "sleepypod-yummy-travel-bowls.html",
+            "ruffwear-quencher.html",
+            "kurgo-collaps-a-bowl.html"
+          ],
+          "guides": []
+        },
+        {
+          "id": "bottles",
+          "products": [
+            "kurgo-gourd-water-bottle.html"
+          ],
+          "guides": []
+        },
+        {
+          "id": "guides",
+          "products": [],
+          "guides": [
+            "travel-water-bowls.html"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "outdoor",
+      "slug": "outdoor",
+      "drawing": "outdoor",
+      "products": [
+        {
+          "href": "ruffwear-float-coat.html",
+          "title": "Ruffwear Float Coat Dog Life Jacket",
+          "blurb": "Dog life jacket with lift handle; girth 13–42 in"
+        },
+        {
+          "href": "kurgo-surf-n-turf-life-jacket.html",
+          "title": "Kurgo Surf n' Turf Dog Life Jacket",
+          "blurb": "Dog life jacket with two handles; chest 14–45 in"
+        },
+        {
+          "href": "ruffwear-swamp-cooler-vest.html",
+          "title": "Ruffwear Swamp Cooler Cooling Dog Vest",
+          "blurb": "Evaporative cooling vest; girth 13–42 in"
+        },
+        {
+          "href": "kurgo-loft-dog-jacket.html",
+          "title": "Kurgo Loft Dog Jacket",
+          "blurb": "Reversible insulated jacket; chest 15–45 in"
+        },
+        {
+          "href": "ruffwear-grip-trex-boots.html",
+          "title": "Ruffwear Grip Trex Dog Boots",
+          "blurb": "Boots sold in pairs; paw width 1.5–3.25 in"
+        }
+      ],
+      "guides": [],
+      "subcats": [
+        {
+          "id": "life_jackets",
+          "products": [
+            "ruffwear-float-coat.html",
+            "kurgo-surf-n-turf-life-jacket.html"
+          ],
+          "guides": []
+        },
+        {
+          "id": "coats_cooling",
+          "products": [
+            "ruffwear-swamp-cooler-vest.html",
+            "kurgo-loft-dog-jacket.html"
+          ],
+          "guides": []
+        },
+        {
+          "id": "boots",
+          "products": [
+            "ruffwear-grip-trex-boots.html"
+          ],
+          "guides": []
+        }
       ]
     },
     {
@@ -742,6 +1096,30 @@
           "href": "iata-hard-crates-for-cargo.html",
           "title": "IATA-style hard crates for flying pets in the hold or as cargo",
           "blurb": "Hard plastic travel kennels for the hold or cargo: interior sizes from the maker, IATA notes, and which airlines carry pets in the hold."
+        }
+      ],
+      "subcats": [
+        {
+          "id": "hard_kennels",
+          "products": [
+            "petmate-sky-kennel.html",
+            "petmate-ultra-vari-kennel.html"
+          ],
+          "guides": []
+        },
+        {
+          "id": "travel_kit",
+          "products": [
+            "petmate-kennel-airline-travel-kit.html"
+          ],
+          "guides": []
+        },
+        {
+          "id": "guides",
+          "products": [],
+          "guides": [
+            "iata-hard-crates-for-cargo.html"
+          ]
         }
       ]
     },
@@ -801,172 +1179,37 @@
           "blurb": ""
         }
       ],
-      "guides": []
-    },
-    {
-      "id": "bowls",
-      "slug": "bowls",
-      "drawing": "bowls",
-      "products": [
+      "guides": [],
+      "subcats": [
         {
-          "href": "sleepypod-yummy-travel-bowls.html",
-          "title": "Sleepypod Yummy Travel Bowls",
-          "blurb": ""
+          "id": "food_bags",
+          "products": [
+            "sleepypod-go-bag.html",
+            "ruffwear-kibble-kaddie.html",
+            "kurgo-kibble-carrier.html"
+          ],
+          "guides": []
         },
         {
-          "href": "ruffwear-quencher.html",
-          "title": "Ruffwear Quencher Packable Dog Bowl",
-          "blurb": ""
+          "id": "weekenders",
+          "products": [
+            "mobile-dog-gear-weekender-backpack.html",
+            "mobile-dog-gear-week-away-bag.html",
+            "mobile-dog-gear-rolling-week-away.html",
+            "outward-hound-travel-essentials-bag.html",
+            "petsafe-happy-ride-travel-bag.html"
+          ],
+          "guides": []
         },
         {
-          "href": "kurgo-gourd-water-bottle.html",
-          "title": "Kurgo Gourd Water Bottle & Bowl",
-          "blurb": "Bottle 24 fl oz + 8 fl oz dog bowl"
-        },
-        {
-          "href": "kurgo-collaps-a-bowl.html",
-          "title": "Kurgo Collaps A Bowl",
-          "blurb": "Silicone bowl, 24 oz, folds under 1 in"
-        }
-      ],
-      "guides": [
-        {
-          "href": "travel-water-bowls.html",
-          "title": "Travel water bowls for dogs and cats: collapsible and nesting options",
-          "blurb": "Travel and collapsible pet bowls for trips and flights, with capacities and sizes from the manufacturers' official pages."
+          "id": "organizers",
+          "products": [
+            "mobile-dog-gear-car-seat-organizer.html",
+            "orvis-tough-trail-tote.html"
+          ],
+          "guides": []
         }
       ]
-    },
-    {
-      "id": "comfort",
-      "slug": "comfort",
-      "drawing": "comfort",
-      "products": [
-        {
-          "href": "ruffwear-highlands-pad.html",
-          "title": "Ruffwear Highlands Dog Pad",
-          "blurb": "Packable foam pad; Medium 0.75 lb"
-        },
-        {
-          "href": "kurgo-loft-wander-bed.html",
-          "title": "Kurgo Loft Wander Dog Bed",
-          "blurb": "Roll-up travel bed; Medium opens to 27 x 36 in"
-        },
-        {
-          "href": "chuckit-travel-pillow-bed.html",
-          "title": "Chuckit! Travel Pillow Bed",
-          "blurb": "Quilted travel bed, 39 x 30 in, stuff sack"
-        },
-        {
-          "href": "natures-miracle-disposable-litter-box.html",
-          "title": "Nature's Miracle Disposable Travel Litter Box",
-          "blurb": "Disposable travel litter box, Jumbo 2-pack; Amazon lists 21 × 15.25 × 7.75 in, 2.75 lb"
-        },
-        {
-          "href": "wee-wee-superior-performance-pads.html",
-          "title": "Four Paws Wee-Wee Superior Performance Dog Pee Pads",
-          "blurb": "Pee pads 22 x 23 in, 14 per pack"
-        },
-        {
-          "href": "wee-wee-cat-pads.html",
-          "title": "Four Paws Wee-Wee Cat Pads",
-          "blurb": "Pads that go under a litter box, 28 x 30 in"
-        }
-      ],
-      "guides": [
-        {
-          "href": "cat-travel-checklist.html",
-          "title": "Cat travel checklist: carriers, litter, calming and ID",
-          "blurb": "A checklist for travelling with a cat by car or plane: carriers, travel litter boxes, pads, calming wraps and sprays, GPS trackers and carrier accessories, with specs from official maker pages."
-        }
-      ]
-    },
-    {
-      "id": "car",
-      "slug": "car",
-      "drawing": "car",
-      "products": [
-        {
-          "href": "kurgo-enhanced-strength-tru-fit-harness.html",
-          "title": "Kurgo Enhanced Strength Tru-Fit Dog Car Harness",
-          "blurb": "Car harness; Kurgo says crash tested for dogs up to 75 lb"
-        },
-        {
-          "href": "ruffwear-load-up-harness.html",
-          "title": "Ruffwear Load Up Dog Car Harness",
-          "blurb": "Car harness with seat belt loop; girth 13–42 in"
-        },
-        {
-          "href": "ruffwear-front-range-harness.html",
-          "title": "Ruffwear Front Range Harness",
-          "blurb": "Everyday walking harness; girth 13–42 in"
-        },
-        {
-          "href": "ruffwear-front-range-leash.html",
-          "title": "Ruffwear Front Range Leash",
-          "blurb": "5 ft (1.5 m) leash with lockable clip"
-        },
-        {
-          "href": "kurgo-direct-to-seatbelt-tether.html",
-          "title": "Kurgo Direct to Seatbelt Tether",
-          "blurb": "Seatbelt tether, 22 in; not crash tested per Kurgo"
-        },
-        {
-          "href": "kurgo-skybox-booster.html",
-          "title": "Kurgo Skybox Rear Seat Booster",
-          "blurb": "Rear-seat booster for dogs up to 30 lb"
-        },
-        {
-          "href": "kurgo-rover-bench-seat-cover.html",
-          "title": "Kurgo Rover Bench Seat Cover",
-          "blurb": "Back-seat cover, 55 in wide"
-        },
-        {
-          "href": "ruffwear-dirtbag-seat-cover.html",
-          "title": "Ruffwear Dirtbag Dog Car Seat Cover",
-          "blurb": "Bench/hammock cover, 55 x 63 in"
-        }
-      ],
-      "guides": [
-        {
-          "href": "dog-road-trip-packing-list.html",
-          "title": "What to pack for a road trip with your dog: a checklist with gear specs",
-          "blurb": "A road trip packing list for dogs: car harnesses and tethers, seat covers, bowls, beds, weather gear, pee pads, calming aids and GPS trackers, with specs from the makers' official pages."
-        }
-      ]
-    },
-    {
-      "id": "outdoor",
-      "slug": "outdoor",
-      "drawing": "outdoor",
-      "products": [
-        {
-          "href": "ruffwear-float-coat.html",
-          "title": "Ruffwear Float Coat Dog Life Jacket",
-          "blurb": "Dog life jacket with lift handle; girth 13–42 in"
-        },
-        {
-          "href": "kurgo-surf-n-turf-life-jacket.html",
-          "title": "Kurgo Surf n' Turf Dog Life Jacket",
-          "blurb": "Dog life jacket with two handles; chest 14–45 in"
-        },
-        {
-          "href": "ruffwear-swamp-cooler-vest.html",
-          "title": "Ruffwear Swamp Cooler Cooling Dog Vest",
-          "blurb": "Evaporative cooling vest; girth 13–42 in"
-        },
-        {
-          "href": "kurgo-loft-dog-jacket.html",
-          "title": "Kurgo Loft Dog Jacket",
-          "blurb": "Reversible insulated jacket; chest 15–45 in"
-        },
-        {
-          "href": "ruffwear-grip-trex-boots.html",
-          "title": "Ruffwear Grip Trex Dog Boots",
-          "blurb": "Boots sold in pairs; paw width 1.5–3.25 in"
-        }
-      ],
-      "guides": []
     },
     {
       "id": "health",
@@ -1024,7 +1267,37 @@
           "blurb": "Personalized bone-shaped ID tag, Medium Red"
         }
       ],
-      "guides": []
+      "guides": [],
+      "subcats": [
+        {
+          "id": "calming",
+          "products": [
+            "thundershirt-for-dogs.html",
+            "thundershirt-for-cats.html",
+            "thunderease-dog-calming-spray.html",
+            "feliway-classic-spray.html",
+            "adaptil-calming-spray.html",
+            "adaptil-calming-collar.html"
+          ],
+          "guides": []
+        },
+        {
+          "id": "first_aid",
+          "products": [
+            "adventure-medical-trail-dog-kit.html",
+            "greenies-pill-pockets.html"
+          ],
+          "guides": []
+        },
+        {
+          "id": "id_airtag",
+          "products": [
+            "belkin-airtag-secure-holder.html",
+            "red-dingo-id-tag.html"
+          ],
+          "guides": []
+        }
+      ]
     },
     {
       "id": "gifts",
@@ -1032,7 +1305,29 @@
       "drawing": "gifts",
       "products": [],
       "guides": [],
-      "keep_existing_shelf": true
+      "keep_existing_shelf": true,
+      "subcats": [
+        {
+          "id": "toys",
+          "products": [],
+          "guides": []
+        },
+        {
+          "id": "beds",
+          "products": [],
+          "guides": []
+        },
+        {
+          "id": "travel",
+          "products": [],
+          "guides": []
+        },
+        {
+          "id": "treats",
+          "products": [],
+          "guides": []
+        }
+      ]
     }
   ]
 }
