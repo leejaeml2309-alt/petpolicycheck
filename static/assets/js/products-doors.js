@@ -1,4 +1,4 @@
-/* Products doors — 20261130v3.
+/* Products doors — 20261130v3p.
    First-screen fit (6 tickets visible) + i18n from /data/products-doors.json.
    The page language follows the URL; empty translation keys fall back to English.
    Only CJK sentence punct (。．！？) joins the count with no space; Korean and
@@ -194,6 +194,18 @@
       if (filled(mt)) document.title = mt;
     }
 
+    document.querySelectorAll("[data-count-kind]").forEach(function (el) {
+      var kind = el.getAttribute("data-count-kind") || "products";
+      var n = parseInt(el.getAttribute("data-count-n") || "0", 10);
+      if (!isFinite(n) || n < 0) return;
+      var key;
+      if (kind === "guides") key = n === 1 ? "ticket.count_guide" : "ticket.count_guides";
+      else key = n === 1 ? "ticket.count_product" : "ticket.count_products";
+      var tmpl = t(data, lang, key);
+      if (!filled(tmpl)) return;
+      el.textContent = tmpl.replace(/\{n\}/g, String(n));
+    });
+
     applyKoChrome();
   }
 
@@ -237,7 +249,9 @@
     grid.style.removeProperty("--door-h");
     var top = grid.getBoundingClientRect().top;
     var vh = window.innerHeight;
-    var avail = Math.floor(vh - top - 4);
+    /* Reserve slack so the second row (plus a modest drop shadow) stays
+       inside the viewport rather than packing flush to 800px. */
+    var avail = Math.floor(vh - top - 16);
     var cols = colsOf(grid);
     var rowsVisible = cols >= 3 ? 2 : cols === 2 ? 3 : 6;
     var gap = parseFloat(window.getComputedStyle(grid).rowGap) || 10;
@@ -254,7 +268,7 @@
   function loadI18n() {
     var lang = langFromURL();
     /* English is already in the markup; still load so later edits to the JSON apply. */
-    fetch("/data/products-doors.json?v=20261130v3")
+    fetch("/data/products-doors.json?v=20261130v3p")
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data) return;

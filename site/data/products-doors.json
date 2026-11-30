@@ -1,6 +1,6 @@
 {
-  "version": "20261130v3",
-  "note": "Preview-only products doors (v3). Existing translated strings are unchanged. New ticket.* labels are English until Traducteur delivers.",
+  "version": "20261130v3p",
+  "note": "Preview-only products doors (v3 polish). Existing translated strings are unchanged. New ticket.* labels are English until Traducteur delivers. Category order is GA4 screenPageViews (1 Sep–29 Nov 2026), original order as tie-break.",
   "langs": [
     "en",
     "es",
@@ -147,7 +147,11 @@
           "beds": "Beds & cushions",
           "travel": "Travel accessories",
           "treats": "Premium treats"
-        }
+        },
+        "count_products": "{n} products",
+        "count_product": "{n} product",
+        "count_guides": "{n} guides",
+        "count_guide": "{n} guide"
       }
     },
     "es": {
@@ -997,18 +1001,18 @@
           "guides": []
         },
         {
-          "id": "bottles",
-          "products": [
-            "kurgo-gourd-water-bottle.html"
-          ],
-          "guides": []
-        },
-        {
           "id": "guides",
           "products": [],
           "guides": [
             "travel-water-bowls.html"
           ]
+        },
+        {
+          "id": "bottles",
+          "products": [
+            "kurgo-gourd-water-bottle.html"
+          ],
+          "guides": []
         }
       ]
     },
@@ -1108,104 +1112,16 @@
           "guides": []
         },
         {
-          "id": "travel_kit",
-          "products": [
-            "petmate-kennel-airline-travel-kit.html"
-          ],
-          "guides": []
-        },
-        {
           "id": "guides",
           "products": [],
           "guides": [
             "iata-hard-crates-for-cargo.html"
           ]
-        }
-      ]
-    },
-    {
-      "id": "luggage",
-      "slug": "luggage",
-      "drawing": "luggage",
-      "products": [
-        {
-          "href": "sleepypod-go-bag.html",
-          "title": "Sleepypod Go Bag",
-          "blurb": "Cross-body bag for pet essentials, 16 x 14 x 5 in"
         },
         {
-          "href": "ruffwear-kibble-kaddie.html",
-          "title": "Ruffwear Kibble Kaddie",
-          "blurb": "Roll-down dog food travel bag, 10 L / about 42 cups"
-        },
-        {
-          "href": "kurgo-kibble-carrier.html",
-          "title": "Kurgo Kibble Carrier",
-          "blurb": "Dog food travel bag; Amazon lists 7 × 7 × 14 in, 4.16 oz"
-        },
-        {
-          "href": "mobile-dog-gear-weekender-backpack.html",
-          "title": "Mobile Dog Gear Weekender Backpack",
-          "blurb": "Quilted pet travel backpack; Amazon lists 13 × 7 × 16 in"
-        },
-        {
-          "href": "mobile-dog-gear-week-away-bag.html",
-          "title": "Mobile Dog Gear Week Away Bag",
-          "blurb": "Travel bag for medium and large dogs, with food carriers and bowls"
-        },
-        {
-          "href": "mobile-dog-gear-rolling-week-away.html",
-          "title": "Mobile Dog Gear Rolling Week Away Bag",
-          "blurb": "Rolling pet travel bag with food carriers, bowls and a scoop"
-        },
-        {
-          "href": "mobile-dog-gear-car-seat-organizer.html",
-          "title": "Mobile Dog Gear Car Seat Back Organizer",
-          "blurb": "Car-seat back organizer; Amazon lists 12.8 × 12.8 × 2.6 in, 1 lb"
-        },
-        {
-          "href": "orvis-tough-trail-tote.html",
-          "title": "Orvis Tough Trail Dog Travel Tote",
-          "blurb": "Water-resistant dog travel tote, Asphalt"
-        },
-        {
-          "href": "outward-hound-travel-essentials-bag.html",
-          "title": "Outward Hound Designer Pet Travel Essentials Bag and Kit",
-          "blurb": ""
-        },
-        {
-          "href": "petsafe-happy-ride-travel-bag.html",
-          "title": "PetSafe Happy Ride Travel Bag",
-          "blurb": ""
-        }
-      ],
-      "guides": [],
-      "subcats": [
-        {
-          "id": "food_bags",
+          "id": "travel_kit",
           "products": [
-            "sleepypod-go-bag.html",
-            "ruffwear-kibble-kaddie.html",
-            "kurgo-kibble-carrier.html"
-          ],
-          "guides": []
-        },
-        {
-          "id": "weekenders",
-          "products": [
-            "mobile-dog-gear-weekender-backpack.html",
-            "mobile-dog-gear-week-away-bag.html",
-            "mobile-dog-gear-rolling-week-away.html",
-            "outward-hound-travel-essentials-bag.html",
-            "petsafe-happy-ride-travel-bag.html"
-          ],
-          "guides": []
-        },
-        {
-          "id": "organizers",
-          "products": [
-            "mobile-dog-gear-car-seat-organizer.html",
-            "orvis-tough-trail-tote.html"
+            "petmate-kennel-airline-travel-kit.html"
           ],
           "guides": []
         }
@@ -1325,6 +1241,94 @@
         {
           "id": "treats",
           "products": [],
+          "guides": []
+        }
+      ]
+    },
+    {
+      "id": "luggage",
+      "slug": "luggage",
+      "drawing": "luggage",
+      "products": [
+        {
+          "href": "sleepypod-go-bag.html",
+          "title": "Sleepypod Go Bag",
+          "blurb": "Cross-body bag for pet essentials, 16 x 14 x 5 in"
+        },
+        {
+          "href": "ruffwear-kibble-kaddie.html",
+          "title": "Ruffwear Kibble Kaddie",
+          "blurb": "Roll-down dog food travel bag, 10 L / about 42 cups"
+        },
+        {
+          "href": "kurgo-kibble-carrier.html",
+          "title": "Kurgo Kibble Carrier",
+          "blurb": "Dog food travel bag; Amazon lists 7 × 7 × 14 in, 4.16 oz"
+        },
+        {
+          "href": "mobile-dog-gear-weekender-backpack.html",
+          "title": "Mobile Dog Gear Weekender Backpack",
+          "blurb": "Quilted pet travel backpack; Amazon lists 13 × 7 × 16 in"
+        },
+        {
+          "href": "mobile-dog-gear-week-away-bag.html",
+          "title": "Mobile Dog Gear Week Away Bag",
+          "blurb": "Travel bag for medium and large dogs, with food carriers and bowls"
+        },
+        {
+          "href": "mobile-dog-gear-rolling-week-away.html",
+          "title": "Mobile Dog Gear Rolling Week Away Bag",
+          "blurb": "Rolling pet travel bag with food carriers, bowls and a scoop"
+        },
+        {
+          "href": "mobile-dog-gear-car-seat-organizer.html",
+          "title": "Mobile Dog Gear Car Seat Back Organizer",
+          "blurb": "Car-seat back organizer; Amazon lists 12.8 × 12.8 × 2.6 in, 1 lb"
+        },
+        {
+          "href": "orvis-tough-trail-tote.html",
+          "title": "Orvis Tough Trail Dog Travel Tote",
+          "blurb": "Water-resistant dog travel tote, Asphalt"
+        },
+        {
+          "href": "outward-hound-travel-essentials-bag.html",
+          "title": "Outward Hound Designer Pet Travel Essentials Bag and Kit",
+          "blurb": ""
+        },
+        {
+          "href": "petsafe-happy-ride-travel-bag.html",
+          "title": "PetSafe Happy Ride Travel Bag",
+          "blurb": ""
+        }
+      ],
+      "guides": [],
+      "subcats": [
+        {
+          "id": "food_bags",
+          "products": [
+            "sleepypod-go-bag.html",
+            "ruffwear-kibble-kaddie.html",
+            "kurgo-kibble-carrier.html"
+          ],
+          "guides": []
+        },
+        {
+          "id": "weekenders",
+          "products": [
+            "mobile-dog-gear-weekender-backpack.html",
+            "mobile-dog-gear-week-away-bag.html",
+            "mobile-dog-gear-rolling-week-away.html",
+            "outward-hound-travel-essentials-bag.html",
+            "petsafe-happy-ride-travel-bag.html"
+          ],
+          "guides": []
+        },
+        {
+          "id": "organizers",
+          "products": [
+            "mobile-dog-gear-car-seat-organizer.html",
+            "orvis-tough-trail-tote.html"
+          ],
           "guides": []
         }
       ]
