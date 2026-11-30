@@ -1,8 +1,8 @@
-/* Products doors hub — 20261130v3h. Official PCC ticket frames (notches,
+/* Products doors hub — 20261130v3i. Official PCC ticket frames (notches,
    perforated edge, stub), vintage dark-red / gold skin, 9 identical tickets.
-   First screen aims to show 6 tickets without scrolling (2×3 / 3×2 / 6×1).
-   Fixed image height plus fixed title (2 lines), description (2 lines) and
-   count (1 line) slots so every ticket lines up at 0.000px. */
+   Hub drawings use a fixed 16:9 art slot per breakpoint so their height does
+   not depend on the metro map or the leftover viewport. Title (2 lines),
+   description (2 lines) and count (1 line) stay fixed and identical. */
 
 .ppc-doors-hub,
 .ppc-doors-shelf,
@@ -42,7 +42,7 @@ ul.ppc-doors{
   justify-content:center;
 }
 ul.ppc-doors[data-doors-fit]{
-  grid-auto-rows:var(--door-h, 200px);
+  grid-auto-rows:auto;
 }
 ul.ppc-doors>li{display:flex;min-width:0;height:100%;margin:0;justify-content:center}
 
@@ -190,9 +190,12 @@ html body .g-page .ppc-ticket--frame:hover .ppc-ticket__cta{
   border-radius:0 0 0 0;
 }
 .ppc-doors-hub a.ppc-door .ppc-door-art{
-  /* 0 flex-basis so intrinsic image size cannot change the art height. */
-  flex:1 1 0;
-  height:0;
+  /* Fixed 16:9 drawing slot — height follows the ticket width, not the
+     remaining viewport under the metro map. */
+  flex:0 0 auto;
+  width:100%;
+  height:auto;
+  aspect-ratio:16 / 9;
   min-height:0;
   overflow:hidden;
 }
@@ -304,9 +307,10 @@ html body .g-page .ppc-ticket--frame:hover .ppc-ticket__cta{
     flex:0 0 38%;
     width:38%;
     max-width:150px;
-    height:auto; /* stretch with the main; ticket height is equalized */
+    height:auto;
+    aspect-ratio:16 / 9;
     min-height:0;
-    align-self:stretch;
+    align-self:center;
   }
   .ppc-doors-hub a.ppc-door .ppc-ticket__body{
     flex:1 1 auto;

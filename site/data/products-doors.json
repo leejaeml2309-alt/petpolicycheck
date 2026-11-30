@@ -1,5 +1,5 @@
 {
-  "version": "20261130v3h",
+  "version": "20261130v3i",
   "note": "Preview-only products doors (v3 polish). Existing translated strings are unchanged. New ticket.* labels are English until Traducteur delivers. Category order is GA4 screenPageViews (1 Sep–29 Nov 2026), original order as tie-break.",
   "langs": [
     "en",
@@ -79,10 +79,10 @@
         },
         "outdoor": {
           "title": "Outdoor gear",
-          "blurb": "Coats, cooling vests, boots and life jackets.",
+          "blurb": "Coats, cooling vests and life jackets.",
           "count": "5 products",
-          "lead": "Coats, cooling vests, boots and life jackets, with published sizes from official manufacturer pages.",
-          "meta_desc": "Dog coats, cooling vests, boots and life jackets, with published sizes from official manufacturer pages.",
+          "lead": "Coats, cooling vests and life jackets, with published sizes from official manufacturer pages.",
+          "meta_desc": "Dog coats, cooling vests and life jackets, with published sizes from official manufacturer pages.",
           "alt": "Vintage dark-red and gold line drawing: a husky standing proudly in a life jacket, and a dark cat in a small vest looking unimpressed"
         },
         "health": {
@@ -222,10 +222,10 @@
         },
         "outdoor": {
           "title": "Para el exterior",
-          "blurb": "Abrigos, chalecos refrescantes, botas y salvavidas.",
+          "blurb": "Abrigos, chalecos refrescantes y salvavidas.",
           "count": "5 productos",
-          "lead": "Abrigos, chalecos refrescantes, botas y chalecos salvavidas, con tallas publicadas en las páginas oficiales de los fabricantes.",
-          "meta_desc": "Abrigos, chalecos refrescantes, botas y chalecos salvavidas para perros, con tallas de las páginas oficiales de los fabricantes.",
+          "lead": "Abrigos, chalecos refrescantes y chalecos salvavidas, con tallas publicadas en las páginas oficiales de los fabricantes.",
+          "meta_desc": "Abrigos, chalecos refrescantes y chalecos salvavidas para perros, con tallas de las páginas oficiales de los fabricantes.",
           "alt": "Dibujo lineal vintage en rojo oscuro y oro: un husky erguido con orgullo en un chaleco salvavidas, y un gato oscuro con un chaleco pequeño, impasible"
         },
         "health": {
@@ -365,10 +365,10 @@
         },
         "outdoor": {
           "title": "Plein air",
-          "blurb": "Manteaux, gilets rafraîchissants, bottines, sauvetage.",
+          "blurb": "Manteaux, gilets rafraîchissants et de sauvetage.",
           "count": "5 produits",
-          "lead": "Manteaux, gilets rafraîchissants, bottines et gilets de sauvetage, avec les tailles publiées sur les pages officielles des fabricants.",
-          "meta_desc": "Manteaux, gilets rafraîchissants, bottines et gilets de sauvetage pour chiens, avec les tailles des pages officielles des fabricants.",
+          "lead": "Manteaux, gilets rafraîchissants et gilets de sauvetage, avec les tailles publiées sur les pages officielles des fabricants.",
+          "meta_desc": "Manteaux, gilets rafraîchissants et gilets de sauvetage pour chiens, avec les tailles des pages officielles des fabricants.",
           "alt": "Dessin au trait vintage rouge foncé et or : un husky fièrement debout dans un gilet de sauvetage, et un chat sombre dans un petit gilet, l’air impassible"
         },
         "health": {
@@ -508,10 +508,10 @@
         },
         "outdoor": {
           "title": "아웃도어 용품",
-          "blurb": "코트, 쿨링 조끼, 신발, 구명조끼.",
+          "blurb": "코트, 쿨링 조끼, 구명조끼.",
           "count": "제품 5개",
-          "lead": "코트, 쿨링 조끼, 신발, 구명조끼. 크기는 제조사 공식 페이지의 공개값입니다.",
-          "meta_desc": "개 코트, 쿨링 조끼, 신발, 구명조끼. 제조사 공식 페이지의 공개 크기 포함.",
+          "lead": "코트, 쿨링 조끼, 구명조끼. 크기는 제조사 공식 페이지의 공개값입니다.",
+          "meta_desc": "개 코트, 쿨링 조끼, 구명조끼. 제조사 공식 페이지의 공개 크기 포함.",
           "alt": "빈티지 짙은 빨강과 금색 선화: 구명조끼를 입고 당당히 서 있는 허스키, 그리고 작은 조끼를 입고 심드렁한 어두운 색 고양이"
         },
         "health": {
@@ -651,10 +651,10 @@
         },
         "outdoor": {
           "title": "Für draußen",
-          "blurb": "Mäntel, Kühlwesten, Schuhe und Schwimmwesten.",
+          "blurb": "Mäntel, Kühlwesten und Schwimmwesten.",
           "count": "5 Produkte",
-          "lead": "Mäntel, Kühlwesten, Schuhe und Schwimmwesten, mit veröffentlichten Größen von den offiziellen Herstellerseiten.",
-          "meta_desc": "Hundemäntel, Kühlwesten, Schuhe und Schwimmwesten, mit veröffentlichten Größen von den offiziellen Herstellerseiten.",
+          "lead": "Mäntel, Kühlwesten und Schwimmwesten, mit veröffentlichten Größen von den offiziellen Herstellerseiten.",
+          "meta_desc": "Hundemäntel, Kühlwesten und Schwimmwesten, mit veröffentlichten Größen von den offiziellen Herstellerseiten.",
           "alt": "Vintage-Strichzeichnung in Dunkelrot und Gold: ein Husky, der stolz in einer Schwimmweste steht, und eine dunkle Katze in einer kleinen Weste, die unbeeindruckt wirkt"
         },
         "health": {
@@ -794,10 +794,10 @@
         },
         "outdoor": {
           "title": "All’aperto",
-          "blurb": "Cappotti, pettorine rinfrescanti, scarpe e salvataggio.",
+          "blurb": "Cappotti, pettorine rinfrescanti e salvataggio.",
           "count": "5 prodotti",
-          "lead": "Cappotti, pettorine rinfrescanti, scarpe e giubbotti di salvataggio, con le taglie pubblicate dalle pagine ufficiali dei produttori.",
-          "meta_desc": "Cappotti, pettorine rinfrescanti, scarpe e giubbotti di salvataggio per cani, con le taglie delle pagine ufficiali dei produttori.",
+          "lead": "Cappotti, pettorine rinfrescanti e giubbotti di salvataggio, con le taglie pubblicate dalle pagine ufficiali dei produttori.",
+          "meta_desc": "Cappotti, pettorine rinfrescanti e giubbotti di salvataggio per cani, con le taglie delle pagine ufficiali dei produttori.",
           "alt": "Disegno a tratto vintage rosso scuro e oro: un husky fiero in un giubbotto di salvataggio, e un gatto scuro in un piccolo gilet, imperturbabile"
         },
         "health": {
@@ -937,10 +937,10 @@
         },
         "outdoor": {
           "title": "アウトドア用品",
-          "blurb": "コート、クールベスト、ブーツ、ライフジャケット。",
+          "blurb": "コート、クールベスト、ライフジャケット。",
           "count": "5製品",
-          "lead": "コート、クールベスト、ブーツ、ライフジャケット。サイズはメーカー公式ページの公表値です。",
-          "meta_desc": "犬用のコート、クールベスト、ブーツ、ライフジャケット。メーカー公式ページの公表サイズ付き。",
+          "lead": "コート、クールベスト、ライフジャケット。サイズはメーカー公式ページの公表値です。",
+          "meta_desc": "犬用のコート、クールベスト、ライフジャケット。メーカー公式ページの公表サイズ付き。",
           "alt": "ビンテージの濃赤と金の線画：ライフジャケットを着て誇らしげに立つハスキーと、小さなベストを着て関心なさそうな暗い色の猫"
         },
         "health": {

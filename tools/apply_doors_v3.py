@@ -15,7 +15,7 @@ from bs4 import BeautifulSoup, NavigableString
 ROOT = Path("/workspace/products-doors-20261130")
 SITE = ROOT / "site"
 STATIC = ROOT / "static"
-V = "20261130v3h"
+V = "20261130v3i"
 LANGS = ("", "es", "fr", "de", "it", "ja", "ko")
 CATS = [
     "carriers",

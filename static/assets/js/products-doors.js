@@ -1,4 +1,4 @@
-/* Products doors — 20261130v3h.
+/* Products doors — 20261130v3i.
    First-screen fit (6 tickets visible) + i18n from /data/products-doors.json.
    The page language follows the URL; empty translation keys fall back to English.
    Only CJK sentence punct (。．！？) joins the count with no space; Korean and
@@ -314,38 +314,17 @@
 
   function fit() {
     if (!grid) return;
-    grid.style.gridAutoRows = "";
+    /* Ticket height comes from the fixed 16:9 art slot plus the fixed text
+       block — never from leftover viewport under the metro map. */
     grid.style.removeProperty("--door-h");
-    var top = grid.getBoundingClientRect().top;
-    var vh = window.innerHeight;
-    /* Reserve slack so the second row (plus a modest drop shadow) stays
-       inside the viewport rather than packing flush to 800px. */
-    var avail = Math.floor(vh - top - 16);
-    var cols = colsOf(grid);
-    var rowsVisible = cols >= 3 ? 2 : cols === 2 ? 3 : 6;
-    var gap = parseFloat(window.getComputedStyle(grid).rowGap) || 10;
-    var rowH = Math.floor((avail - gap * (rowsVisible - 1)) / rowsVisible);
-    var minH = cols === 1 ? 64 : cols === 2 ? 150 : 168;
-    var maxH = cols === 1 ? 120 : cols === 2 ? 230 : 248;
-    if (!isFinite(rowH) || rowH < 40) return;
-    var h = Math.max(minH, Math.min(maxH, rowH));
-    /* If minH would push the last first-screen row past the viewport, shrink
-       so all 6 tickets stay visible (EN metro map leaves less room). */
-    var bottom = top + h * rowsVisible + gap * (rowsVisible - 1);
-    if (bottom > vh - 2) {
-      var fitH = Math.floor((vh - 2 - top - gap * (rowsVisible - 1)) / rowsVisible);
-      var hardMin = cols === 1 ? 64 : cols === 2 ? 136 : 140;
-      if (isFinite(fitH) && fitH >= hardMin) h = fitH;
-    }
-    grid.style.setProperty("--door-h", h + "px");
-    grid.style.gridAutoRows = h + "px";
+    grid.style.gridAutoRows = "auto";
     equalize();
   }
 
   function loadI18n() {
     var lang = langFromURL();
     /* English is already in the markup; still load so later edits to the JSON apply. */
-    fetch("/data/products-doors.json?v=20261130v3h")
+    fetch("/data/products-doors.json?v=20261130v3i")
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data) return;
