@@ -274,9 +274,122 @@
     });
   }
 
+  /* v9c (Marc 01/12): zoomable / pannable yard viewer — fit-to-frame + centred on load,
+     wheel zoom around the cursor, click-drag pan, two-finger pinch + one-finger pan on touch,
+     taps on stations still work when the finger did not move. Pure CSS transform: the layout
+     (labels, rows) is computed once, so zooming can never create overlaps. */
+  var VIEWERS = [];
+  function frameHtml() {
+    return '<div class="ppc-yard__frame"><div class="ppc-yard__tools"><p class="ppc-yard__hint">' +
+      '<span class="ppc-yard__hd">Scroll to zoom &middot; drag to move</span><span class="ppc-yard__hm">Pinch to zoom &middot; drag to move</span></p>' +
+      '<div class="ppc-yard__zoom" role="group" aria-label="Map zoom">' +
+      '<button type="button" class="ppc-yard__zb" data-z="out" aria-label="Zoom out">\u2212</button>' +
+      '<button type="button" class="ppc-yard__zb" data-z="reset" aria-label="Fit the whole map">1:1</button>' +
+      '<button type="button" class="ppc-yard__zb" data-z="in" aria-label="Zoom in">+</button></div></div>' +
+      '<div class="ppc-yard__vp"><div class="ppc-yard__stage"></div></div></div>';
+  }
+  function listHtml(here, open) {
+    return '<details class="ppc-yard__lw"><summary>All lines as a list</summary>' + yardList({ here: here, open: open }) + "</details>";
+  }
+  function mountViewer(frame, opts) {
+    var vp = frame.querySelector(".ppc-yard__vp"), stage = frame.querySelector(".ppc-yard__stage");
+    var st = { s: 1, tx: 0, ty: 0, fit: 1, W: 0, H: 0, vw: 0, vh: 0, max: 3 };
+    var bOut = frame.querySelector('[data-z="out"]'), bIn = frame.querySelector('[data-z="in"]'), bFit = frame.querySelector('[data-z="reset"]');
+    function clamp() {
+      st.s = Math.max(st.fit, Math.min(st.max, st.s));
+      var cw = st.W * st.s, ch = st.H * st.s;
+      st.tx = cw <= st.vw ? (st.vw - cw) / 2 : Math.min(0, Math.max(st.vw - cw, st.tx));
+      st.ty = ch <= st.vh ? (st.vh - ch) / 2 : Math.min(0, Math.max(st.vh - ch, st.ty));
+    }
+    function apply() {
+      clamp();
+      stage.style.transform = "translate(" + st.tx.toFixed(2) + "px," + st.ty.toFixed(2) + "px) scale(" + st.s.toFixed(4) + ")";
+      var zoomed = st.s > st.fit * 1.001;
+      vp.classList.toggle("is-zoomed", zoomed);
+      frame.setAttribute("data-zoom", (st.s / st.fit).toFixed(2));
+      if (bOut) bOut.disabled = !zoomed;
+      if (bFit) bFit.disabled = !zoomed;
+      if (bIn) bIn.disabled = st.s >= st.max - 1e-3;
+    }
+    function zoomAt(f, cx, cy) {
+      var ns = Math.max(st.fit, Math.min(st.max, st.s * f)), k = ns / st.s;
+      st.tx = cx - (cx - st.tx) * k; st.ty = cy - (cy - st.ty) * k; st.s = ns; apply();
+    }
+    function draw() {
+      var vw = vp.clientWidth || 1160, mob = window.innerWidth <= 820;
+      stage.innerHTML = yardSvg({ width: mob ? Math.max(vw, 790) : vw, sel: opts.sel ? opts.sel() : -1, here: opts.here });
+      var svg = stage.querySelector("svg");
+      st.W = +svg.getAttribute("width"); st.H = +svg.getAttribute("height");
+      st.vw = vw; st.fit = Math.min(1, vw / st.W);
+      st.vh = Math.ceil(st.H * st.fit);
+      vp.style.height = st.vh + "px";
+      stage.style.width = st.W + "px"; stage.style.height = st.H + "px";
+      st.max = Math.max(3, st.fit * 2); st.s = st.fit; st.tx = 0; st.ty = 0; apply();
+    }
+    frame.querySelectorAll(".ppc-yard__zb").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var k = b.getAttribute("data-z");
+        if (k === "reset") { st.s = st.fit; apply(); return; }
+        zoomAt(k === "in" ? 1.4 : 1 / 1.4, st.vw / 2, st.vh / 2);
+      });
+    });
+    function local(e) { var r = vp.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; }
+    vp.addEventListener("wheel", function (e) {
+      e.preventDefault();
+      var d = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaMode === 2 ? e.deltaY * 400 : e.deltaY;
+      var c = local(e); zoomAt(Math.exp(-Math.max(-300, Math.min(300, d)) * (e.ctrlKey ? 0.01 : 0.0018)), c[0], c[1]);
+    }, { passive: false });
+    /* pointers: 1 = pan, 2 = pinch (+ pan of the midpoint) */
+    var P = {}, moved = false, start = null, pinch = null;
+    function pts() { return Object.keys(P).map(function (k) { return P[k]; }); }
+    vp.addEventListener("pointerdown", function (e) {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      P[e.pointerId] = local(e);
+      var a = pts();
+      if (a.length === 1) { moved = false; start = { x: a[0][0], y: a[0][1], tx: st.tx, ty: st.ty }; pinch = null; }
+      else if (a.length === 2) {
+        moved = true;
+        pinch = { d: Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) || 1, mx: (a[0][0] + a[1][0]) / 2, my: (a[0][1] + a[1][1]) / 2, s: st.s, tx: st.tx, ty: st.ty };
+        try { vp.setPointerCapture(e.pointerId); } catch (x) {}
+      }
+    });
+    vp.addEventListener("pointermove", function (e) {
+      if (!(e.pointerId in P)) return;
+      P[e.pointerId] = local(e);
+      var a = pts();
+      if (a.length >= 2 && pinch) {
+        var d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]) || 1, mx = (a[0][0] + a[1][0]) / 2, my = (a[0][1] + a[1][1]) / 2;
+        var ns = Math.max(st.fit, Math.min(st.max, pinch.s * d / pinch.d)), k = ns / pinch.s;
+        st.s = ns; st.tx = mx - (pinch.mx - pinch.tx) * k; st.ty = my - (pinch.my - pinch.ty) * k; apply();
+        e.preventDefault(); return;
+      }
+      if (a.length === 1 && start) {
+        var dx = a[0][0] - start.x, dy = a[0][1] - start.y;
+        if (!moved && Math.hypot(dx, dy) < 6) return;
+        if (!moved) { moved = true; vp.classList.add("is-grab"); try { vp.setPointerCapture(e.pointerId); } catch (x) {} }
+        st.tx = start.tx + dx; st.ty = start.ty + dy; apply(); e.preventDefault();
+      }
+    });
+    function up(e) {
+      if (!(e.pointerId in P)) return;
+      delete P[e.pointerId];
+      var a = pts();
+      if (a.length === 1) { start = { x: a[0][0], y: a[0][1], tx: st.tx, ty: st.ty }; pinch = null; }
+      if (!a.length) { start = null; pinch = null; vp.classList.remove("is-grab"); }
+    }
+    vp.addEventListener("pointerup", up); vp.addEventListener("pointercancel", up);
+    /* a drag or a pinch is never a tap on a station */
+    vp.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    vp.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    var api = { frame: frame, draw: draw, zoomAt: zoomAt, get: function () { return { s: st.s, fit: st.fit, tx: st.tx, ty: st.ty, W: st.W, H: st.H, vw: st.vw, vh: st.vh, max: st.max }; },
+      set: function (s, tx, ty) { st.s = s; if (tx != null) st.tx = tx; if (ty != null) st.ty = ty; apply(); } };
+    VIEWERS.push(api);
+    return api;
+  }
   function renderYard(box, sel, here) {
-    var w = box.clientWidth || 1160;
-    box.querySelector(".ppc-yard__map").innerHTML = yardSvg({ width: w, sel: sel, here: here });
+    if (!box._viewer) box._viewer = mountViewer(box.querySelector(".ppc-yard__frame"), { here: here, sel: function () { return box._sel; } });
+    box._sel = sel;
+    box._viewer.draw();
   }
   var fontsReady = false;
   function build() {
@@ -288,17 +401,21 @@
     var cur = locate(), L = LINES[cur.li], hereUrl = cur.si > -1 ? L.st[cur.si][1] : "";
     var nav = document.createElement("nav");
     nav.id = "ppc-metro"; nav.className = "ppc-metro ppc-metro--v9"; nav.setAttribute("aria-label", "Metro map of the site");
-    var bul = LINES.map(function (x, i) {
-      return bullet(x, "button", ' type="button" data-line="' + i + '" aria-pressed="' + (i === cur.li) + '" aria-label="Line ' + x.n + ": " + x.name + '" title="Line ' + x.n + " · " + x.name + '"');
-    }).join("");
+    /* v9b (Marc 01/12): one continuous metro line in the header, one station per main section (head station of each line) */
+    var SHORT = ["USA & world", "Vet & clinics", "Airlines", "Questions", "Guides", "Rides & stays", "Community", "Pro", "Military"];
+    var bul = '<ol class="ppc-hl">' + LINES.map(function (x, i) {
+      var head = x.st[0], on = i === cur.li, isHere = hereUrl === head[1];
+      return '<li class="ppc-hl__st' + (on ? " is-on" : "") + (x.mil ? " is-mil" : "") + '" style="--c:' + x.c + '"><a href="' + head[1] + '"' + (isHere ? ' aria-current="page"' : "") +
+        ' title="Line ' + x.n + " · " + esc(x.name) + '"><span class="ppc-hl__dot" aria-hidden="true">' + x.n + '</span><span class="ppc-hl__lbl">' + esc(SHORT[i] || x.name) + "</span></a></li>";
+    }).join("") + "</ol>";
     nav.innerHTML =
       '<div class="ppc-metro__bar">' +
         '<p class="ppc-metro__where"><span class="ppc-metro__line">Line ' + L.n + " &middot; " + esc(L.name) + "</span>" +
           (cur.si > -1 ? '<span class="ppc-metro__you">You are at <b>' + esc(L.st[cur.si][0]) + "</b></span>" : "") + "</p>" +
-        '<div class="ppc-metro__bullets" role="group" aria-label="Lines">' + bul + "</div>" +
+        '<div class="ppc-hl__wrap" role="group" aria-label="Main sections">' + bul + "</div>" +
         '<button class="ppc-yard__toggle" type="button" aria-expanded="false" aria-controls="ppc-yard-panel"><span class="ppc-yard__tl">Open the metro map</span><span class="ppc-yard__tm">Lines</span></button>' +
       "</div>" +
-      '<div class="ppc-yard ppc-yard--strip" id="ppc-yard-panel" hidden><div class="ppc-yard__map"></div>' + yardList({ here: hereUrl, open: cur.li }) + "</div>";
+      '<div class="ppc-yard ppc-yard--strip" id="ppc-yard-panel" hidden>' + frameHtml() + listHtml(hereUrl, cur.li) + "</div>";
     hdr.parentNode.insertBefore(nav, hdr.nextSibling);
     if (norm(path) !== "/") {
       hdr.setAttribute("data-no-menu", "1");
@@ -307,27 +424,16 @@
     }
     document.documentElement.classList.add("ppc-v2");
     var panel = nav.querySelector(".ppc-yard"), tog = nav.querySelector(".ppc-yard__toggle"), sel = cur.li;
-    var where = nav.querySelector(".ppc-metro__line");
     function setOpen(open) {
       panel.hidden = !open; tog.setAttribute("aria-expanded", String(open));
       tog.querySelector(".ppc-yard__tl").textContent = open ? "Close the metro map" : "Open the metro map";
       if (open) renderYard(panel, sel, hereUrl);
     }
     tog.addEventListener("click", function () { setOpen(panel.hidden); });
-    nav.querySelectorAll("button[data-line]").forEach(function (b) {
-      b.addEventListener("click", function () {
-        sel = +b.getAttribute("data-line");
-        var X = LINES[sel];
-        where.innerHTML = "Line " + X.n + " &middot; " + esc(X.name);
-        nav.querySelectorAll("button[data-line]").forEach(function (o) { o.setAttribute("aria-pressed", String(o === b)); });
-        panel.querySelectorAll("details.ppc-yl__line").forEach(function (d) { d.open = +d.getAttribute("data-line") === sel; });
-        setOpen(true);
-      });
-    });
     dedupeFooter();
     setStickyTop();
     wireHomeMenu();
-    var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { setStickyTop(); if (!panel.hidden) renderYard(panel, sel, hereUrl); }, 120); });
+    var rz, lw = window.innerWidth; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { setStickyTop(); if (window.innerWidth !== lw) { lw = window.innerWidth; if (!panel.hidden) renderYard(panel, sel, hereUrl); } }, 120); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fontsReady = true; ctx = null; if (!panel.hidden) renderYard(panel, sel, hereUrl); });
     window.addEventListener("load", setStickyTop);
   }
@@ -341,41 +447,12 @@
     root.innerHTML =
       '<ul class="ppc-yard__legend">' + LINES.map(function (L) {
         return '<li class="' + (L.core ? "is-core" : "") + '"><span class="ppc-metro__bul' + (L.mil ? " is-mil" : "") + '" style="--c:' + L.c + '" aria-hidden="true">' + L.n + "</span><span>Line " + L.n + " · " + esc(L.name) + "</span></li>";
-      }).join("") + "</ul>" +
-      '<div class="ppc-yard__frame"><div class="ppc-yard__zoom" role="group" aria-label="Map zoom">' +
-        '<button type="button" class="ppc-yard__zb" data-z="out" aria-label="Zoom out">\u2212</button>' +
-        '<button type="button" class="ppc-yard__zb" data-z="reset" aria-label="Reset zoom">1:1</button>' +
-        '<button type="button" class="ppc-yard__zb" data-z="in" aria-label="Zoom in">+</button></div>' +
-        '<div class="ppc-yard__scroll"><div class="ppc-yard__map"></div></div></div>' +
-      yardList({ here: hereUrl });
-    var frame = root.querySelector(".ppc-yard__frame"), scroll = root.querySelector(".ppc-yard__scroll"), map = root.querySelector(".ppc-yard__map"), z = 1;
-    function draw() {
-      var w = scroll.clientWidth || 1160;
-      map.innerHTML = yardSvg({ width: w, here: hereUrl });
-      var svg = map.querySelector("svg"), W = +svg.getAttribute("width"), H = +svg.getAttribute("height");
-      svg.style.width = (W * z) + "px"; svg.style.height = (H * z) + "px";
-      root.setAttribute("data-zoom", String(z));
-      root.querySelector('[data-z="out"]').disabled = z <= 1;
-      root.querySelector('[data-z="in"]').disabled = z >= 2.25;
-    }
-    root.querySelectorAll(".ppc-yard__zb").forEach(function (b) {
-      b.addEventListener("click", function () {
-        var k = b.getAttribute("data-z"), old = z;
-        z = k === "in" ? Math.min(2.25, z * 1.5) : k === "out" ? Math.max(1, z / 1.5) : 1;
-        var cx = (scroll.scrollLeft + scroll.clientWidth / 2) / old, cyy = (scroll.scrollTop + scroll.clientHeight / 2) / old;
-        draw();
-        scroll.scrollLeft = cx * z - scroll.clientWidth / 2; scroll.scrollTop = cyy * z - scroll.clientHeight / 2;
-      });
-    });
-    /* drag to pan (mouse); touch uses native scrolling */
-    var drag = null;
-    scroll.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse" || e.target.closest("a")) return; drag = [e.clientX, e.clientY, scroll.scrollLeft, scroll.scrollTop]; scroll.classList.add("is-grab"); });
-    window.addEventListener("pointermove", function (e) { if (!drag) return; scroll.scrollLeft = drag[2] - (e.clientX - drag[0]); scroll.scrollTop = drag[3] - (e.clientY - drag[1]); });
-    window.addEventListener("pointerup", function () { drag = null; scroll.classList.remove("is-grab"); });
-    draw();
-    var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(draw, 120); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ctx = null; draw(); });
-    window.PPCMetro.terminalZoom = { set: function (s) { z = Math.max(1, Math.min(2.25, s)); draw(); }, get: function () { return z; } };
+      }).join("") + "</ul>" + frameHtml() + listHtml(hereUrl, -1);
+    var v = mountViewer(root.querySelector(".ppc-yard__frame"), { here: hereUrl });
+    v.draw();
+    var rz, lw = window.innerWidth; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { if (window.innerWidth !== lw) { lw = window.innerWidth; v.draw(); } }, 120); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ctx = null; v.draw(); });
+    window.PPCMetro.terminalZoom = v;
   }
 
 
@@ -507,7 +584,7 @@
     }
   }
 
-  window.PPCMetro = { lines: LINES, build: build, placeLabels: function () {}, yardSvg: yardSvg, yardList: yardList, layoutYard: layoutYard, locate: locate };
+  window.PPCMetro = { lines: LINES, build: build, placeLabels: function () {}, yardSvg: yardSvg, yardList: yardList, layoutYard: layoutYard, locate: locate, viewers: VIEWERS };
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", bootMetro);
   else bootMetro();
