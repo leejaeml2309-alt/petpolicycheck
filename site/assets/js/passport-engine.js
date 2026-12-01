@@ -69,9 +69,10 @@ function ppcPassES(){try{var d=document.documentElement;if((d.getAttribute('data
     const q = new URLSearchParams({ from: inp.from, to: inp.to, pet: inp.pet }); if (inp.state) q.set('state', inp.state); if (inp.airline) q.set('airline', inp.airline); if (inp.ret) q.set('return', '1'); if (inp.date) q.set('date', inp.date); if (inp.retDate) q.set('retdate', inp.retDate);
     const url = `https://petpolicycheck.com/passport/?${q.toString()}`;
     // Marc 2026-11-06: post-arrival tip slot (#2 Track 3 vets + Track 4 groomers feed it)
-    const postArrival = { title: 'Post-Arrival Grooming & Vet Check', city_hint: (F.countries[inp.to] || {}).hubs ? F.countries[inp.to].hubs[0][1] : null,
-      text: 'Within 24-72 h of landing: a quick vet check (stress, hydration, ears/paws after the carrier) and, if needed, a one-off post-flight bath at a PPC Verified Groomer (no membership, accepts your international rabies certificate). ' +
-        (inRoute('MX') && inp.pet === 'dog' ? 'Mexico: ask the vet to check for screwworm wounds; you will need an official NWS certificate within 5 days of flying back.' : ''),
+    const paES = (typeof ppcPassES === 'function') && ppcPassES();
+    const postArrival = { title: paES ? 'Estética y revisión veterinaria después de la llegada' : 'Post-Arrival Grooming & Vet Check', city_hint: (F.countries[inp.to] || {}).hubs ? F.countries[inp.to].hubs[0][1] : null,
+      text: (paES ? 'Dentro de las 24 a 72 h posteriores al aterrizaje: una revisión veterinaria rápida (estrés, hidratación, orejas y patas después de la transportadora) y, si hace falta, un baño puntual después del vuelo con un PPC Verified Groomer (sin membresía; acepta su certificado internacional de vacunación antirrábica). ' : 'Within 24-72 h of landing: a quick vet check (stress, hydration, ears/paws after the carrier) and, if needed, a one-off post-flight bath at a PPC Verified Groomer (no membership, accepts your international rabies certificate). ') +
+        (inRoute('MX') && inp.pet === 'dog' ? (paES ? 'México: pida al veterinario que revise si hay heridas por gusano barrenador; necesitará un certificado oficial de NWS emitido dentro de los 5 días previos a su vuelo de regreso.' : 'Mexico: ask the vet to check for screwworm wounds; you will need an official NWS certificate within 5 days of flying back.') : ''),
       slots: ['verified_vet', 'verified_groomer'] };
     return { legs, timeline, traps, airline, url, postArrival, qrUrl: url + '&utm_source=passport_qr&utm_medium=print' };
   }

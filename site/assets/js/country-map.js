@@ -54,13 +54,11 @@ function buildSwitcher(){
     : de ? {usa:'Karte USA',ca:'Karte Kanada',mx:'Karte Mexiko',uk:'Karte UK',it:'Karte Italien',fr:'Karte Frankreich',es:'Karte Spanien',jp:'Karte Japan',de:'Karte Deutschland',kr:'Karte Korea',au:'Karte Australien'}
     : fr ? {usa:'Carte États-Unis',ca:'Carte Canada',mx:'Carte Mexique',uk:'Carte Royaume-Uni',it:'Carte Italie',fr:'Carte France',es:'Carte Espagne',jp:'Carte Japon',de:'Carte Allemagne',kr:'Carte Corée',au:'Carte Australie'}
     : {usa:'USA Map',ca:'Canada Map',mx:'Mexico Map',uk:'UK Map',it:'Italy Map',fr:'France Map',es:'Spain Map',jp:'Japan Map',de:'Germany Map',kr:'Korea Map',au:'Australia Map'};
-  const ES_FALLBACK_EN = {uk:1, de:1};
+  /* 20261202es1: UK and Germany /es/ map pages exist — no EN fallback. */
   const pre = es ? '/es/countries/' : it ? '/it/countries/' : fr ? '/fr/countries/' : de ? '/de/countries/' : ja ? '/ja/countries/' : '';
   const tabs = ORDER.filter(id => LBL[id]).map(id => {
     const file = FILE[id] + '-map.html';
-    const href = es
-      ? (ES_FALLBACK_EN[id] ? '/countries/' + file : '/es/countries/' + file)
-      : (pre + file);
+    const href = pre + file;
     return {id, href, label: LBL[id], accent: ACC[id]};
   });
   const cur = ({CA:'ca',MX:'mx',UK:'uk',FR:'fr',DE:'de',KR:'kr',JP:'jp',IT:'it',ES:'es',AU:'au'}[DATA.country]) || 'usa';

@@ -7,22 +7,25 @@
   var EXCL = "#ppc-metro, .ppc-metro, .ppc-mmap, .tp-fullmap, .mapcard, .mapbox, #mapbox, .mapscroll, .map-stage, #world-map, #map, #usa-map, #country-map, .map-switch, .panel, svg";
   var PLANE = '<svg class="ppc-ticket__plane" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg>';
   var GOLD = "#d9b765";
+  /* ES strings (20261202es1): /es/ pages get Spanish ticket labels; other pages unchanged. */
+  var TX = /^\/es(\/|$)/.test(location.pathname) ? { "Board here": "Aborde aquí", "Country map": "Mapa del país", "Read": "Leer", "City guide": "Guía de la ciudad", "Visit": "Visitar", "Line 7 · Community": "Línea 7 · Comunidad", "Line M · Veterans": "Línea M · Veteranos", "Line 5 · Routes": "Línea 5 · Rutas" } : null;
+  function L(s) { return (TX && TX[s]) || s; }
   /* One entry per card family. o: "p" portrait (stub bottom) | "l" landscape (stub right, bottom on mobile). */
   var CFG = [
     { sel: "a.tp-gate", o: "p", title: "h3", cta: ".tp-gate__go", accent: "sec" },
-    { sel: "a.ent-gate", o: "p", title: "b", ctaText: "Board here", accent: function (el) { return el.classList.contains("is-mil") ? "#0a2e5c" : GOLD; } },
+    { sel: "a.ent-gate", o: "p", title: "b", ctaText: L("Board here"), accent: function (el) { return el.classList.contains("is-mil") ? "#0a2e5c" : GOLD; } },
     { sel: "a.tp-head", o: "l", title: ".tp-head__cap b", cta: ".tp-head__go", accent: GOLD },
-    { sel: "aside.usa-map-tease", o: "l", titleText: function (el) { var t = el.getAttribute("aria-label") || "Country map"; return t.charAt(0).toUpperCase() + t.slice(1); }, cta: "a.btn", accent: GOLD },
+    { sel: "aside.usa-map-tease", o: "l", titleText: function (el) { var t = el.getAttribute("aria-label") || L("Country map"); return t.charAt(0).toUpperCase() + t.slice(1); }, cta: "a.btn", accent: GOLD },
     { sel: ".bn .bn-card", o: "p", title: ".pp-name", cta: ".pp-actions a.pp-btn", accent: "#dfa572" },
     { sel: ".cty-grid > .cty", o: "l", title: "b", cta: ".cty__l > a", accent: GOLD },
-    { sel: "ul.plist.cards > li", o: "l", title: "a", dupCta: "Read", accent: "#dfa572" },
-    { sel: ".ht-cities > a", o: "p", title: "b", ctaText: "City guide", accent: "#d3a0b1" },
+    { sel: "ul.plist.cards > li", o: "l", title: "a", dupCta: L("Read"), accent: "#dfa572" },
+    { sel: ".ht-cities > a", o: "p", title: "b", ctaText: L("City guide"), accent: "#d3a0b1" },
     { sel: "li.scard", o: "l", title: ".sh", cta: ".slink a", accent: "#9dc2a0" },
     { sel: ".adopt-grid > a.adopt-card", o: "l", title: "h3", cta: ".ppc-btn", accent: "#9dc2a0" },
-    { sel: ".theme-adoptions main > section.gcard", o: "l", title: ":scope > h2", stubLabel: "Line 7 · Community", accent: "#9dc2a0", section: 1 },
-    { sel: ".theme-veterans main > section.gcard", o: "l", title: ":scope > h2", stubLabel: "Line M · Veterans", accent: "#0a2e5c", section: 1 },
-    { sel: ".gdir-grid > .gcard", o: "l", title: ".gc-h > a", dupCta: "Visit", accent: "#c6a4db" },
-    { sel: ".theme-flight .ppc-split > .ppc-split__panel", o: "l", title: ".ppc-split__h", stubLabel: "Line 5 · Routes", accent: GOLD, section: 1 }
+    { sel: ".theme-adoptions main > section.gcard", o: "l", title: ":scope > h2", stubLabel: L("Line 7 · Community"), accent: "#9dc2a0", section: 1 },
+    { sel: ".theme-veterans main > section.gcard", o: "l", title: ":scope > h2", stubLabel: L("Line M · Veterans"), accent: "#0a2e5c", section: 1 },
+    { sel: ".gdir-grid > .gcard", o: "l", title: ".gc-h > a", dupCta: L("Visit"), accent: "#c6a4db" },
+    { sel: ".theme-flight .ppc-split > .ppc-split__panel", o: "l", title: ".ppc-split__h", stubLabel: L("Line 5 · Routes"), accent: GOLD, section: 1 }
   ];
   function mk(cls) { var d = document.createElement("div"); d.className = cls; return d; }
   function arrow(el) {

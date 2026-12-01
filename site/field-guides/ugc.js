@@ -107,6 +107,8 @@ var VALID_LANGS=['en','fr','es','de','ko','ja','it'];
 var lang=localStorage.getItem(LKEY)||'en';
 if(VALID_LANGS.indexOf(lang)<0)lang='en';
 var q=new URLSearchParams(location.search); if(q.get('lang')){var ql=q.get('lang').toLowerCase();lang=VALID_LANGS.indexOf(ql)>=0?ql:'en'}
+/* 20261202es1: /es/ URL always renders Spanish UI */
+if(/^\/es\//.test(location.pathname)&&VALID_LANGS.indexOf('es')>=0&&!q.get('lang'))lang='es';
 function u(k){return (UI[lang]&&UI[lang][k])||UI.en[k]}
 function applyI18n(){
   document.documentElement.lang=lang;
