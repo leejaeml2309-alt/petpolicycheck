@@ -1,5 +1,5 @@
 {
-  "version": "20261130aff1",
+  "version": "20261201aff2",
   "note": "Preview-only products doors (v3 polish). Existing translated strings are unchanged. New ticket.* labels are English until Traducteur delivers. Category order is GA4 screenPageViews (1 Sep–29 Nov 2026), original order as tie-break.",
   "langs": [
     "en",
@@ -40,7 +40,7 @@
         "crates": {
           "title": "Crates & airline-approved",
           "blurb": "Hard crates for the hold or cargo, with IATA notes.",
-          "count": "3 products · 1 guide",
+          "count": "4 products · 1 guide",
           "lead": "Hard airline-style crates for the hold or cargo, with published interior sizes and IATA notes. Always confirm with your airline.",
           "meta_desc": "IATA-style hard pet crates for the hold or cargo, with published interior sizes from the manufacturer.",
           "alt": "Vintage dark-red and gold line drawing: a Maine Coon sitting unimpressed inside a hard airline crate, and a German shepherd sitting beside it looking skeptically at the kennel"
@@ -80,7 +80,7 @@
         "outdoor": {
           "title": "Outdoor gear",
           "blurb": "Coats, cooling vests and life jackets.",
-          "count": "3 products",
+          "count": "6 products",
           "lead": "Coats, cooling vests and life jackets, with published sizes from official manufacturer pages.",
           "meta_desc": "Dog coats, cooling vests and life jackets, with published sizes from official manufacturer pages.",
           "alt": "Vintage dark-red and gold line drawing: a husky standing proudly in a life jacket, and a dark cat in a small vest looking unimpressed"
@@ -88,7 +88,7 @@
         "health": {
           "title": "Health, calming & ID",
           "blurb": "Calming aids, a first-aid kit, ID tags and an AirTag holder.",
-          "count": "8 products",
+          "count": "12 products",
           "lead": "Calming wraps, sprays and collars, plus a travel first-aid kit, ID tags, an AirTag holder and pill pockets. The catalogue does not include a verified GPS tracker or travel-document wallets. Always confirm with your airline.",
           "meta_desc": "Calming wraps, sprays and collars, a travel first-aid kit, ID tags, an AirTag holder and pill pockets, with official manufacturer specs.",
           "alt": "Vintage dark-red and gold line drawing: a cat wearing glasses holding a blank unmarked paper, and a shih tzu in a calming vest sitting beside it"
@@ -183,7 +183,7 @@
         "crates": {
           "title": "Jaulas y tipo IATA",
           "blurb": "Jaulas rígidas para bodega o carga, con notas IATA.",
-          "count": "3 productos · 1 guía",
+          "count": "4 productos · 1 guía",
           "lead": "Jaulas rígidas tipo aerolínea para bodega o carga, con medidas interiores publicadas y notas IATA. Confirme siempre con la aerolínea.",
           "meta_desc": "Jaulas rígidas tipo IATA para bodega o carga, con medidas interiores publicadas por el fabricante.",
           "alt": "Dibujo lineal vintage en rojo oscuro y oro: un Maine Coon impasible dentro de una jaula rígida de aerolínea, y un pastor alemán a su lado que mira la jaula con escepticismo"
@@ -223,7 +223,7 @@
         "outdoor": {
           "title": "Para el exterior",
           "blurb": "Abrigos, chalecos refrescantes y salvavidas.",
-          "count": "3 productos",
+          "count": "6 productos",
           "lead": "Abrigos, chalecos refrescantes y chalecos salvavidas, con tallas publicadas en las páginas oficiales de los fabricantes.",
           "meta_desc": "Abrigos, chalecos refrescantes y chalecos salvavidas para perros, con tallas de las páginas oficiales de los fabricantes.",
           "alt": "Dibujo lineal vintage en rojo oscuro y oro: un husky erguido con orgullo en un chaleco salvavidas, y un gato oscuro con un chaleco pequeño, impasible"
@@ -231,7 +231,7 @@
         "health": {
           "title": "Salud, calma e ID",
           "blurb": "Ayudas calmantes, botiquín, placas y AirTag.",
-          "count": "8 productos",
+          "count": "12 productos",
           "lead": "Chalecos, sprays y collares calmantes, más un botiquín de viaje, placas de identificación, un soporte para AirTag y bolsillos para pastillas. El catálogo no incluye un rastreador GPS verificado ni carteras para documentos de viaje. Confirme siempre con la aerolínea.",
           "meta_desc": "Chalecos, sprays y collares calmantes, botiquín de viaje, placas, soporte para AirTag y bolsillos para pastillas, con especificaciones oficiales del fabricante.",
           "alt": "Dibujo lineal vintage en rojo oscuro y oro: un gato con gafas que sostiene un papel en blanco sin marcas, y un Shih Tzu con chaleco calmante sentado a su lado"
@@ -326,7 +326,7 @@
         "crates": {
           "title": "Caisses et norme IATA",
           "blurb": "Caisses rigides pour la soute ou le fret, notes IATA.",
-          "count": "3 produits · 1 guide",
+          "count": "4 produits · 1 guide",
           "lead": "Caisses rigides de type compagnie pour la soute ou le fret, avec dimensions intérieures publiées et notes IATA. Vérifiez toujours auprès de votre compagnie.",
           "meta_desc": "Caisses rigides de type IATA pour la soute ou le fret, avec les dimensions intérieures publiées par le fabricant.",
           "alt": "Dessin au trait vintage rouge foncé et or : un Maine Coon impassible dans une caisse rigide d’avion, et un berger allemand assis à côté qui regarde la caisse avec scepticisme"
@@ -366,7 +366,7 @@
         "outdoor": {
           "title": "Plein air",
           "blurb": "Manteaux, gilets rafraîchissants et de sauvetage.",
-          "count": "3 produits",
+          "count": "6 produits",
           "lead": "Manteaux, gilets rafraîchissants et gilets de sauvetage, avec les tailles publiées sur les pages officielles des fabricants.",
           "meta_desc": "Manteaux, gilets rafraîchissants et gilets de sauvetage pour chiens, avec les tailles des pages officielles des fabricants.",
           "alt": "Dessin au trait vintage rouge foncé et or : un husky fièrement debout dans un gilet de sauvetage, et un chat sombre dans un petit gilet, l’air impassible"
@@ -374,7 +374,7 @@
         "health": {
           "title": "Santé, calme et ID",
           "blurb": "Apaisement, trousse, médailles et support AirTag.",
-          "count": "8 produits",
+          "count": "12 produits",
           "lead": "Gilets, sprays et colliers d’apaisement, plus une trousse de premiers secours de voyage, des médailles d’identification, un support AirTag et des pochettes à médicaments. Le catalogue ne comprend pas de traceur GPS vérifié ni de porte-documents de voyage. Vérifiez toujours auprès de votre compagnie.",
           "meta_desc": "Gilets, sprays et colliers d’apaisement, trousse, médailles, support AirTag et pochettes à médicaments, avec les caractéristiques officielles du fabricant.",
           "alt": "Dessin au trait vintage rouge foncé et or : un chat portant des lunettes et tenant une feuille blanche sans inscription, et un Shih Tzu en gilet d’apaisement assis à ses côtés"
@@ -469,7 +469,7 @@
         "crates": {
           "title": "크레이트 & IATA 승인",
           "blurb": "수하물칸·화물용 하드 크레이트. IATA 참고 포함.",
-          "count": "제품 3개 · 가이드 1개",
+          "count": "제품 4개 · 가이드 1개",
           "lead": "수하물칸 또는 화물용 항공사형 하드 크레이트. 공개된 내부 치수와 IATA 참고가 있습니다. 항상 항공사에 확인하십시오.",
           "meta_desc": "수하물칸 또는 화물용 IATA형 하드 크레이트. 제조사가 공개한 내부 치수 포함.",
           "alt": "빈티지 짙은 빨강과 금색 선화: 항공용 하드 크레이트 안에서 심드렁한 메인쿤, 그리고 옆에서 크레이트를 의심스레 바라보는 저먼 셰퍼드"
@@ -509,7 +509,7 @@
         "outdoor": {
           "title": "아웃도어 용품",
           "blurb": "코트, 쿨링 조끼, 구명조끼.",
-          "count": "제품 3개",
+          "count": "제품 6개",
           "lead": "코트, 쿨링 조끼, 구명조끼. 크기는 제조사 공식 페이지의 공개값입니다.",
           "meta_desc": "개 코트, 쿨링 조끼, 구명조끼. 제조사 공식 페이지의 공개 크기 포함.",
           "alt": "빈티지 짙은 빨강과 금색 선화: 구명조끼를 입고 당당히 서 있는 허스키, 그리고 작은 조끼를 입고 심드렁한 어두운 색 고양이"
@@ -517,7 +517,7 @@
         "health": {
           "title": "건강, 진정 & ID",
           "blurb": "진정 용품, 응급처치 키트, 인식표, AirTag 홀더.",
-          "count": "제품 8개",
+          "count": "제품 12개",
           "lead": "진정 랩, 스프레이, 칼라와 함께 여행용 응급처치 키트, 인식표, AirTag 홀더, 약 포켓. 이 목록에는 검증된 GPS 트래커나 여행 서류 지갑이 포함되어 있지 않습니다. 항상 항공사에 확인하십시오.",
           "meta_desc": "진정 랩, 스프레이, 칼라, 여행용 응급처치 키트, 인식표, AirTag 홀더, 약 포켓. 제조사 공식 사양 포함.",
           "alt": "빈티지 짙은 빨강과 금색 선화: 안경을 쓰고 표시 없는 흰 종이를 든 고양이, 그리고 그 옆에 앉은 진정 조끼 차림의 시추"
@@ -612,7 +612,7 @@
         "crates": {
           "title": "Boxen & IATA-zugelassen",
           "blurb": "Hartschalenboxen für Frachtraum oder Fracht, mit IATA-Hinweisen.",
-          "count": "3 Produkte · 1 Guide",
+          "count": "4 Produkte · 1 Guide",
           "lead": "Hartschalen-Transportboxen im Airline-Stil für Frachtraum oder Fracht, mit veröffentlichten Innenmaßen und IATA-Hinweisen. Bestätigen Sie stets bei Ihrer Airline.",
           "meta_desc": "Hartschalen-Transportboxen im IATA-Stil für Frachtraum oder Fracht, mit veröffentlichten Innenmaßen des Herstellers.",
           "alt": "Vintage-Strichzeichnung in Dunkelrot und Gold: ein unbeeindruckter Maine Coon in einer Hartschalen-Transportbox, und ein Deutscher Schäferhund daneben, der die Box skeptisch betrachtet"
@@ -652,7 +652,7 @@
         "outdoor": {
           "title": "Für draußen",
           "blurb": "Mäntel, Kühlwesten und Schwimmwesten.",
-          "count": "3 Produkte",
+          "count": "6 Produkte",
           "lead": "Mäntel, Kühlwesten und Schwimmwesten, mit veröffentlichten Größen von den offiziellen Herstellerseiten.",
           "meta_desc": "Hundemäntel, Kühlwesten und Schwimmwesten, mit veröffentlichten Größen von den offiziellen Herstellerseiten.",
           "alt": "Vintage-Strichzeichnung in Dunkelrot und Gold: ein Husky, der stolz in einer Schwimmweste steht, und eine dunkle Katze in einer kleinen Weste, die unbeeindruckt wirkt"
@@ -660,7 +660,7 @@
         "health": {
           "title": "Gesundheit, Ruhe & ID",
           "blurb": "Beruhigung, Erste-Hilfe-Set, Marken und AirTag-Halter.",
-          "count": "8 Produkte",
+          "count": "12 Produkte",
           "lead": "Beruhigungswesten, -sprays und -halsbänder, dazu ein Reise-Erste-Hilfe-Set, Erkennungsmarken, ein AirTag-Halter und Tabletten-Taschen. Der Katalog enthält keinen geprüften GPS-Tracker und kein Etui für Reisedokumente. Bestätigen Sie stets bei Ihrer Airline.",
           "meta_desc": "Beruhigungswesten, -sprays und -halsbänder, Reise-Erste-Hilfe-Set, Erkennungsmarken, AirTag-Halter und Tabletten-Taschen, mit offiziellen Herstellerangaben.",
           "alt": "Vintage-Strichzeichnung in Dunkelrot und Gold: eine Katze mit Brille, die ein leeres, unbeschriftetes Blatt hält, und ein Shih Tzu in einer Beruhigungsweste, der daneben sitzt"
@@ -755,7 +755,7 @@
         "crates": {
           "title": "Gabbie e norme IATA",
           "blurb": "Gabbie rigide per la stiva o il cargo, con note IATA.",
-          "count": "3 prodotti · 1 guida",
+          "count": "4 prodotti · 1 guida",
           "lead": "Gabbie rigide in stile compagnia per la stiva o il cargo, con misure interne pubblicate e note IATA. Confermi sempre con la Sua compagnia aerea.",
           "meta_desc": "Gabbie rigide tipo IATA per la stiva o il cargo, con le misure interne pubblicate dal produttore.",
           "alt": "Disegno a tratto vintage rosso scuro e oro: un Maine Coon imperturbabile dentro una gabbia rigida da aereo, e un pastore tedesco seduto accanto che guarda la gabbia con scetticismo"
@@ -795,7 +795,7 @@
         "outdoor": {
           "title": "All’aperto",
           "blurb": "Cappotti, pettorine rinfrescanti e salvataggio.",
-          "count": "3 prodotti",
+          "count": "6 prodotti",
           "lead": "Cappotti, pettorine rinfrescanti e giubbotti di salvataggio, con le taglie pubblicate dalle pagine ufficiali dei produttori.",
           "meta_desc": "Cappotti, pettorine rinfrescanti e giubbotti di salvataggio per cani, con le taglie delle pagine ufficiali dei produttori.",
           "alt": "Disegno a tratto vintage rosso scuro e oro: un husky fiero in un giubbotto di salvataggio, e un gatto scuro in un piccolo gilet, imperturbabile"
@@ -803,7 +803,7 @@
         "health": {
           "title": "Salute, calma e ID",
           "blurb": "Calmanti, pronto soccorso, medagliette e AirTag.",
-          "count": "8 prodotti",
+          "count": "12 prodotti",
           "lead": "Fasce, spray e collari calmanti, più un kit di primo soccorso da viaggio, medagliette di identificazione, un porta-AirTag e tasche per pillole. Il catalogo non include un tracker GPS verificato né porta-documenti da viaggio. Confermi sempre con la Sua compagnia aerea.",
           "meta_desc": "Fasce, spray e collari calmanti, kit di primo soccorso, medagliette, porta-AirTag e tasche per pillole, con le specifiche ufficiali del produttore.",
           "alt": "Disegno a tratto vintage rosso scuro e oro: un gatto con gli occhiali che tiene un foglio bianco senza scritte, e uno Shih Tzu in un gilet calmante seduto accanto"
@@ -898,7 +898,7 @@
         "crates": {
           "title": "クレート・IATA対応",
           "blurb": "貨物室・貨物用のハードクレート。IATAの注記付き。",
-          "count": "3製品 · 1ガイド",
+          "count": "4製品 · 1ガイド",
           "lead": "貨物室または貨物用の航空会社型ハードクレート。公表された内寸とIATAの注記付き。必ず航空会社にご確認ください。",
           "meta_desc": "貨物室または貨物用のIATA型ハードクレート。メーカーが公表する内寸付き。",
           "alt": "ビンテージの濃赤と金の線画：ハードな航空用クレートの中で関心なさそうなメインクーンと、その横でクレートを疑わしく見るジャーマン・シェパード"
@@ -938,7 +938,7 @@
         "outdoor": {
           "title": "アウトドア用品",
           "blurb": "コート、クールベスト、ライフジャケット。",
-          "count": "3製品",
+          "count": "6製品",
           "lead": "コート、クールベスト、ライフジャケット。サイズはメーカー公式ページの公表値です。",
           "meta_desc": "犬用のコート、クールベスト、ライフジャケット。メーカー公式ページの公表サイズ付き。",
           "alt": "ビンテージの濃赤と金の線画：ライフジャケットを着て誇らしげに立つハスキーと、小さなベストを着て関心なさそうな暗い色の猫"
@@ -946,7 +946,7 @@
         "health": {
           "title": "健康・リラックス・ID",
           "blurb": "リラックス用品、救急キット、迷子札、AirTagホルダー。",
-          "count": "8製品",
+          "count": "12製品",
           "lead": "リラックス用のラップ、スプレー、首輪に加え、旅行用救急キット、迷子札、AirTagホルダー、投薬用ポケット。カタログには確認済みのGPSトラッカーや旅行書類入れは含まれていません。必ず航空会社にご確認ください。",
           "meta_desc": "リラックス用のラップ、スプレー、首輪、旅行用救急キット、迷子札、AirTagホルダー、投薬用ポケット。メーカー公式仕様付き。",
           "alt": "ビンテージの濃赤と金の線画：眼鏡をかけて無地の白紙を持つ猫と、その横に座るリラックス用ベスト姿のシーズー"
@@ -1423,6 +1423,21 @@
           "href": "ruffwear-grip-trex-boots.html",
           "title": "Ruffwear Grip Trex Dog Boots",
           "blurb": "Boots sold in pairs; paw width 1.5–3.25 in"
+        },
+        {
+          "href": "outward-hound-granby-splash.html",
+          "title": "Outward Hound Granby Splash™",
+          "blurb": "Outward Hound Granby Splash™ is listed with these official sizes. Small (this listing, Orange): girth 16–20 in, for dogs 15–30 lb. Medium: girth 21–27 in, 30–55 lb. Outward Hound says to measure girth at the widest part of the rib cage and to size up if the measurement is at the high end of a size."
+        },
+        {
+          "href": "vivaglory-rip-stop-life-vest.html",
+          "title": "VIVAGLORY Rip Stop Dog Life Vest",
+          "blurb": "VIVAGLORY Rip Stop Dog Life Vest is listed on Amazon in Medium, Bright Yellow. The listing does not publish a full size chart on the page we checked, so we show only the size and color of this listing."
+        },
+        {
+          "href": "ruffwear-jet-stream-cooling-vest.html",
+          "title": "Ruffwear Jet Stream™ Cooling Vest",
+          "blurb": "Ruffwear Jet Stream™ Cooling Vest is listed on Amazon in Medium, Blue Lagoon. We show only the size and color of this listing; we have not copied measurements from a later renamed model."
         }
       ],
       "guides": [],
@@ -1431,14 +1446,17 @@
           "id": "life_jackets",
           "products": [
             "ruffwear-float-coat.html",
-            "kurgo-surf-n-turf-life-jacket.html"
+            "kurgo-surf-n-turf-life-jacket.html",
+            "outward-hound-granby-splash.html",
+            "vivaglory-rip-stop-life-vest.html"
           ],
           "guides": []
         },
         {
           "id": "coats_cooling",
           "products": [
-            "kurgo-loft-dog-jacket.html"
+            "kurgo-loft-dog-jacket.html",
+            "ruffwear-jet-stream-cooling-vest.html"
           ],
           "guides": []
         },
@@ -1449,7 +1467,7 @@
         }
       ],
       "visible": {
-        "products": 3,
+        "products": 6,
         "guides": 0
       }
     },
@@ -1472,6 +1490,11 @@
           "href": "petmate-kennel-airline-travel-kit.html",
           "title": "Petmate Kennel Airline Travel Kit",
           "blurb": "Metal bolts, stickers, cup and pad for a cargo kennel"
+        },
+        {
+          "href": "petmate-vari-kennel.html",
+          "title": "Petmate Vari Kennel™",
+          "blurb": "Petmate Vari Kennel™ (classic model, distinct from the Ultra Vari Kennel already in this catalogue) is listed with these official sizes. The 28 in listing: exterior 28 × 20.5 × 21.5 in; interior 24.25 × 18.25 × 19.5 in; Petmate lists a 25–30 lb weight range. The 24 in size: interior 21.5 × 15 × 13.5 in; 10–20 lb. Confirm crate rules with your airline before you book."
         }
       ],
       "guides": [
@@ -1486,7 +1509,8 @@
           "id": "hard_kennels",
           "products": [
             "petmate-sky-kennel.html",
-            "petmate-ultra-vari-kennel.html"
+            "petmate-ultra-vari-kennel.html",
+            "petmate-vari-kennel.html"
           ],
           "guides": []
         },
@@ -1506,7 +1530,7 @@
         }
       ],
       "visible": {
-        "products": 3,
+        "products": 4,
         "guides": 1
       }
     },
@@ -1564,6 +1588,26 @@
           "href": "red-dingo-id-tag.html",
           "title": "Red Dingo Personalized Bone Pet ID Tag",
           "blurb": "Personalized bone-shaped ID tag, Medium Red"
+        },
+        {
+          "href": "dog-first-aid-kit.html",
+          "title": "Dog First Aid Kit",
+          "blurb": "Dog First Aid Kit is listed on Amazon as a 53-piece kit in a water-resistant hard-sided case. The listing’s included components include a pet first-aid guide, a tick remover, a thermal blanket, a slip leash, vet-wrap, first-aid pads, saline wash, a styptic pencil, eye wash, sting-relief pads, an ice pack, first-aid cream, elastic bandages, non-stick pads, gloves, scissors and tweezers. This page describes only the physical contents of the listing."
+        },
+        {
+          "href": "safari-professional-dog-nail-trimmer.html",
+          "title": "Safari Professional Dog Nail Trimmer",
+          "blurb": "Safari Professional Dog Nail Trimmer is listed on Amazon as Large, 6.6 × 2 in."
+        },
+        {
+          "href": "gotags-airtag-engraved-collar-holder.html",
+          "title": "GoTags AirTag Engraved Dog Collar Holder",
+          "blurb": "GoTags AirTag Engraved Dog Collar Holder is listed on Amazon as a collar holder for Apple AirTag."
+        },
+        {
+          "href": "elevation-lab-airtag-dog-collar-holder.html",
+          "title": "Elevation Lab AirTag Dog Collar Holder",
+          "blurb": "Elevation Lab AirTag Dog Collar Holder is listed on Amazon as a collar holder for Apple AirTag."
         }
       ],
       "guides": [],
@@ -1583,20 +1627,24 @@
           "id": "first_aid",
           "products": [
             "adventure-medical-trail-dog-kit.html",
-            "greenies-pill-pockets.html"
+            "greenies-pill-pockets.html",
+            "dog-first-aid-kit.html",
+            "safari-professional-dog-nail-trimmer.html"
           ],
           "guides": []
         },
         {
           "id": "id_airtag",
           "products": [
-            "belkin-airtag-secure-holder.html"
+            "belkin-airtag-secure-holder.html",
+            "gotags-airtag-engraved-collar-holder.html",
+            "elevation-lab-airtag-dog-collar-holder.html"
           ],
           "guides": []
         }
       ],
       "visible": {
-        "products": 8,
+        "products": 12,
         "guides": 0
       }
     },

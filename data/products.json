@@ -2036,6 +2036,266 @@
         "it": "Highwave AutoDogMug™ è indicato su Amazon con queste specifiche. Taglia unica: 4 × 2.75 × 8.5 in, 20 oz. Usi i dettagli riportati di seguito per valutare se si adatta al Suo animale e al Suo viaggio; non abbiamo testato il prodotto noi stessi.",
         "ja": "Highwave AutoDogMug™はAmazonに次の仕様で掲載されています。フリーサイズ：4 × 2.75 × 8.5 in、20 oz。以下の詳細をご覧のうえ、ペットと旅に合うかどうかご判断ください。当サイトはこの製品を自らテストしていません。"
       }
+    },
+    {
+      "slug": "outward-hound-granby-splash",
+      "name": "Outward Hound Granby Splash™",
+      "brand": "Outward Hound",
+      "category": "clothing",
+      "official_url": "https://outwardhound.com/furtropolis/water-safety/how-to-measure-a-dog-for-a-life-jacket",
+      "amazon_asins": [
+        {
+          "asin": "B0081XIKY6",
+          "amazon_title": "Outward Hound Granby Splash™",
+          "verified": "2026-12-01",
+          "note": "Girth is measured around the widest part of the rib cage, per Outward Hound (checked 1 Dec 2026).",
+          "size": "Small",
+          "variant": "Small, Orange"
+        }
+      ],
+      "pets": [
+        "dog"
+      ],
+      "construction": "",
+      "dims_note": "Girth is measured around the widest part of the rib cage, per Outward Hound (checked 1 Dec 2026).",
+      "summary": "Life jacket; official Small girth 16–20 in, 15–30 lb",
+      "maker_says": [],
+      "spec_rows": [
+        [
+          "X-Small (official)",
+          "Girth 11–15 in, 5–15 lb"
+        ],
+        [
+          "Small (official, this listing)",
+          "Girth 16–20 in, 15–30 lb"
+        ],
+        [
+          "Medium (official)",
+          "Girth 21–27 in, 30–55 lb"
+        ],
+        [
+          "Large (official)",
+          "Girth 28–32 in, 55–85 lb"
+        ],
+        [
+          "X-Large (official)",
+          "Girth 33–44 in, 85–100 lb"
+        ]
+      ]
+    },
+    {
+      "slug": "vivaglory-rip-stop-life-vest",
+      "name": "VIVAGLORY Rip Stop Dog Life Vest",
+      "brand": "VIVAGLORY",
+      "category": "clothing",
+      "official_url": "",
+      "amazon_asins": [
+        {
+          "asin": "B01C8H4N4Q",
+          "amazon_title": "VIVAGLORY Rip Stop Dog Life Vest",
+          "verified": "2026-12-01",
+          "note": "Amazon US listing did not publish a full size chart on the page checked 1 Dec 2026.",
+          "size": "Medium",
+          "variant": "Medium, Bright Yellow"
+        }
+      ],
+      "pets": [
+        "dog"
+      ],
+      "construction": "",
+      "dims_note": "Amazon US listing did not publish a full size chart on the page checked 1 Dec 2026.",
+      "summary": "Life vest; Amazon listing size Medium, Bright Yellow",
+      "maker_says": [],
+      "spec_rows": [
+        [
+          "Size in this listing",
+          "Medium, Bright Yellow"
+        ]
+      ]
+    },
+    {
+      "slug": "ruffwear-jet-stream-cooling-vest",
+      "name": "Ruffwear Jet Stream™ Cooling Vest",
+      "brand": "Ruffwear",
+      "category": "clothing",
+      "official_url": "",
+      "amazon_asins": [
+        {
+          "asin": "B01N4NJJ9D",
+          "amazon_title": "Ruffwear Jet Stream™ Cooling Vest",
+          "verified": "2026-12-01",
+          "note": "Size and color from the Amazon US listing (checked 1 Dec 2026). No separate official size chart was copied from a later renamed model.",
+          "size": "Medium",
+          "variant": "Medium, Blue Lagoon"
+        }
+      ],
+      "pets": [
+        "dog"
+      ],
+      "construction": "",
+      "dims_note": "Size and color from the Amazon US listing (checked 1 Dec 2026). No separate official size chart was copied from a later renamed model.",
+      "summary": "Cooling vest; Amazon listing size Medium, Blue Lagoon",
+      "maker_says": [],
+      "spec_rows": [
+        [
+          "Size in this listing",
+          "Medium, Blue Lagoon"
+        ]
+      ]
+    },
+    {
+      "slug": "petmate-vari-kennel",
+      "name": "Petmate Vari Kennel™",
+      "brand": "Petmate",
+      "category": "hard_crate",
+      "official_url": "https://www.petmate.com/products/petmate-vari-kennel",
+      "amazon_asins": [
+        {
+          "asin": "B00DJR9X40",
+          "amazon_title": "Petmate Vari Kennel™",
+          "verified": "2026-12-01",
+          "note": "Dimensions from the official Petmate Vari Kennel page (checked 1 Dec 2026).",
+          "size": "28 in",
+          "variant": "28 in"
+        }
+      ],
+      "pets": [
+        "dog",
+        "cat"
+      ],
+      "construction": "",
+      "dims_note": "Dimensions from the official Petmate Vari Kennel page (checked 1 Dec 2026).",
+      "summary": "Classic hard kennel; official 28 in exterior 28 × 20.5 × 21.5 in",
+      "maker_says": [],
+      "spec_rows": [
+        [
+          "24 in (official)",
+          "Interior 21.5 × 15 × 13.5 in; weight range 10–20 lb"
+        ],
+        [
+          "28 in (official, this listing)",
+          "Exterior 28 × 20.5 × 21.5 in; interior 24.25 × 18.25 × 19.5 in; weight range 25–30 lb"
+        ]
+      ]
+    },
+    {
+      "slug": "dog-first-aid-kit",
+      "name": "Dog First Aid Kit",
+      "brand": "rubyloo",
+      "category": "travel_gear",
+      "official_url": "",
+      "amazon_asins": [
+        {
+          "asin": "B0B1W5R11Y",
+          "amazon_title": "Dog First Aid Kit",
+          "verified": "2026-12-01",
+          "note": "Contents from the Amazon US listing (checked 1 Dec 2026). We have not tested the product ourselves."
+        }
+      ],
+      "pets": [
+        "dog",
+        "cat"
+      ],
+      "construction": "",
+      "dims_note": "Contents from the Amazon US listing (checked 1 Dec 2026). We have not tested the product ourselves.",
+      "summary": "53-piece kit in a water-resistant hard-sided case, per the Amazon listing",
+      "maker_says": [],
+      "spec_rows": [
+        [
+          "Included, per the listing",
+          "53 pieces in a water-resistant hard-sided case, including a pet first-aid guide, tick remover, thermal blanket, slip leash, vet-wrap, first-aid pads, saline wash, styptic pencil, eye wash, sting-relief pads, ice pack, first-aid cream, elastic bandages, non-stick pads, gloves, scissors and tweezers"
+        ]
+      ]
+    },
+    {
+      "slug": "safari-professional-dog-nail-trimmer",
+      "name": "Safari Professional Dog Nail Trimmer",
+      "brand": "Safari",
+      "category": "travel_gear",
+      "official_url": "",
+      "amazon_asins": [
+        {
+          "asin": "B0002ARQV4",
+          "amazon_title": "Safari Professional Dog Nail Trimmer",
+          "verified": "2026-12-01",
+          "note": "Dimensions from the Amazon US listing (checked 1 Dec 2026).",
+          "size": "Large",
+          "variant": "Large"
+        }
+      ],
+      "pets": [
+        "dog"
+      ],
+      "construction": "",
+      "dims_note": "Dimensions from the Amazon US listing (checked 1 Dec 2026).",
+      "summary": "Nail trimmer; Amazon lists Large, 6.6 × 2 in",
+      "maker_says": [],
+      "spec_rows": [
+        [
+          "Size in this listing",
+          "Large"
+        ],
+        [
+          "Product dimensions",
+          "Amazon lists 6.6 × 2 in"
+        ]
+      ]
+    },
+    {
+      "slug": "gotags-airtag-engraved-collar-holder",
+      "name": "GoTags AirTag Engraved Dog Collar Holder",
+      "brand": "GoTags",
+      "category": "id_gps",
+      "official_url": "",
+      "amazon_asins": [
+        {
+          "asin": "B0B6DC1L1X",
+          "amazon_title": "GoTags AirTag Engraved Dog Collar Holder",
+          "verified": "2026-12-01",
+          "note": "Compatibility from the Amazon US listing (checked 1 Dec 2026)."
+        }
+      ],
+      "pets": [
+        "dog"
+      ],
+      "construction": "",
+      "dims_note": "Compatibility from the Amazon US listing (checked 1 Dec 2026).",
+      "summary": "Engraved collar holder for Apple AirTag, per the Amazon listing",
+      "maker_says": [],
+      "spec_rows": [
+        [
+          "Compatibility, per the listing",
+          "Apple AirTag; engraved collar holder"
+        ]
+      ]
+    },
+    {
+      "slug": "elevation-lab-airtag-dog-collar-holder",
+      "name": "Elevation Lab AirTag Dog Collar Holder",
+      "brand": "Elevation Lab",
+      "category": "id_gps",
+      "official_url": "",
+      "amazon_asins": [
+        {
+          "asin": "B09DR2QNQ5",
+          "amazon_title": "Elevation Lab AirTag Dog Collar Holder",
+          "verified": "2026-12-01",
+          "note": "Compatibility from the Amazon US listing (checked 1 Dec 2026)."
+        }
+      ],
+      "pets": [
+        "dog"
+      ],
+      "construction": "",
+      "dims_note": "Compatibility from the Amazon US listing (checked 1 Dec 2026).",
+      "summary": "Collar holder for Apple AirTag, per the Amazon listing",
+      "maker_says": [],
+      "spec_rows": [
+        [
+          "Compatibility, per the listing",
+          "Apple AirTag; dog collar holder"
+        ]
+      ]
     }
   ],
   "guides": [
