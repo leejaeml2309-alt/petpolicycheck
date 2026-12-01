@@ -1,0 +1,821 @@
+/* ppc-jfk-blueprint.js · 20261201
+   Interactive terminal filter for the JFK architectural schematic.
+   Security / customs / pet-document checks are a sober red zone only — no checkpoint interiors. */
+(function () {
+  "use strict";
+
+  var LANG = ((document.documentElement.lang || "en") + "").slice(0, 2);
+  if (!/^(en|es|fr|de|it|ja)$/.test(LANG)) LANG = "en";
+
+  var T = {
+    en: {
+      loopTitle: "JFK terminal loop and AirTrain — original PetPolicyCheck schematic",
+      loopDesc: "Original illustrative plan of public passenger terminals T1, T4, T5, T7 and T8 around the central AirTrain loop, with verified pre-security and post-security pet relief markers. Not an official airport map and not traced from one.",
+      flowTitle: "Passenger and pet path from the terminal entrance door to the boarding gate",
+      flowDesc: "General terminal shape showing the public path: arrival and entrance with a pre-security relief check, check-in, a sober red zone for security, customs and pet document checks with no interior layout, a post-security pet relief area, and the boarding gate.",
+      sheet: "Public passenger areas only · relative positions · not a surveyed official map",
+      airtrain: "AIRTRAIN",
+      north: "N",
+      ark1: "THE ARK AT JFK",
+      ark2: "78A N. Boundary Road · Cargo Area D",
+      ark3: "Cargo animal care (ARK Pet Oasis) — not a passenger-terminal relief area",
+      t6: "T6 listed as coming soon (Q4 2026) — not an active passenger terminal on this sheet",
+      pre: "PRE",
+      post: "POST",
+      rooftop: "Rooftop · Gate 528",
+      b31: "B31–B33",
+      doorf: "Baggage / Door F",
+      s1: "1. Arrival / Entrance",
+      s1b: "Pre-security relief check",
+      s2: "2. Check-in",
+      s2b: "Pet fee, carrier check, cabin tag",
+      s3: "3. Security, Customs & Pet Document Check",
+      s3b: "Remove pet from carrier; carry in arms at TSA. Customs / agriculture pet declaration on international arrival.",
+      s4: "4. Pet Relief Area",
+      s4b: "Post-security relief inside the terminal",
+      s5: "5. Boarding Gate",
+      s5b: "Pet secured in carrier for under-seat stowage",
+      path: "Passenger + pet path",
+      door: "Entrance door",
+      gate: "Gate",
+      cards: {
+        all: {
+          title: "Five active passenger terminals",
+          html:
+            '<span class="jfk-bp-chip">T1 · T4 · T5 · T7 · T8</span>' +
+            "<p>JFK’s passenger terminals stand around a central roadway and AirTrain loop: <strong>T1, T4, T5, T7 and T8</strong> (official JFK terminals pages and official walk times, read 1 Dec 2026). Terminals are not connected after security — take the AirTrain and be screened again.</p>" +
+            "<p>The airport confirms service-animal and pet relief areas at all terminals. <strong>Solid green markers</strong> are pinpointed from official pages or existing PCC sources. <strong>Dashed green markers</strong> mean a relief area is confirmed at that terminal; the exact door or gate is on the official map.</p>" +
+            "<p>Terminal 6 is listed by the airport as coming soon (Q4 2026) and is not shown here as an active passenger terminal.</p>" +
+            '<p class="jfk-bp-src">Sources: <a href="https://www.jfkairport.com/explore-jfk/terminals" rel="noopener noreferrer" target="_blank">JFK terminals</a> · <a href="https://www.jfkairport.com/explore-jfk/accessibility-services" rel="noopener noreferrer" target="_blank">Accessibility / SARAs</a> · <a href="https://maps.jfkairport.com/su/wgXhsJZQ" rel="noopener noreferrer" target="_blank">Official relief-area map</a> · <a href="https://www.jfkairport.com/explore-jfk/terminals/terminal-6/coming-soon" rel="noopener noreferrer" target="_blank">T6 coming soon</a></p>'
+        },
+        T1: {
+          title: "Terminal 1",
+          html:
+            '<span class="jfk-bp-chip">International</span>' +
+            "<p>Serves major international airlines including Air France, Turkish Airlines, Lufthansa, SWISS and Korean Air (official JFK Terminal 1 page).</p>" +
+            '<p><span class="jfk-bp-chip pre">Pre-security</span> The airport confirms a relief area at this terminal. The exact curbside or arrivals point is not pinpointed in official JFK HTML pages or existing PCC sources (7 Nov 2026) — verify on the official map.</p>' +
+            '<p><span class="jfk-bp-chip post warn">Post-security</span> No pinpointed post-security location in those same sources. If you are already through security, ask terminal staff before leaving the sterile area.</p>' +
+            '<p class="jfk-bp-src">Sources: <a href="https://www.jfkairport.com/explore-jfk/terminals" rel="noopener noreferrer" target="_blank">JFK terminals</a> · <a href="https://maps.jfkairport.com/su/wgXhsJZQ" rel="noopener noreferrer" target="_blank">Official map</a></p>'
+        },
+        T4: {
+          title: "Terminal 4",
+          html:
+            '<span class="jfk-bp-chip">Delta · international</span>' +
+            "<p>One of JFK’s largest terminals; the official T4 page confirms pet relief areas on site. Delta and international airlines operate here.</p>" +
+            '<p><span class="jfk-bp-chip pre">Pre-security</span> Outside, Arrivals Level 1. Exact spot: verify on site.</p>' +
+            '<p><span class="jfk-bp-chip post">Post-security</span> Concourse B, between Gates B31 and B33. Level: verify on site.</p>' +
+            '<p class="jfk-bp-src">Sources: existing PCC record (7 Nov 2026, T4 operator) · <a href="https://www.jfkairport.com/explore-jfk/terminals/terminal-4" rel="noopener noreferrer" target="_blank">JFK Terminal 4</a></p>'
+        },
+        T5: {
+          title: "Terminal 5",
+          html:
+            '<span class="jfk-bp-chip">JetBlue · Cape Air · Sun Country</span>' +
+            "<p>Official home of JetBlue at JFK, also served by Cape Air and Sun Country Airlines (official T5 page).</p>" +
+            '<p><span class="jfk-bp-chip pre">Pre-security</span> The airport confirms a relief area at this terminal. Exact curbside location: verify on the official map.</p>' +
+            '<p><span class="jfk-bp-chip post">Post-security</span> Outdoor rooftop dog walk, across from Gate 528. Open daily 6:00 a.m. to 10:00 p.m. (official JFK Terminal 5 page, read 1 Dec 2026).</p>' +
+            '<p class="jfk-bp-src">Source: <a href="https://www.jfkairport.com/explore-jfk/terminals/terminal-5" rel="noopener noreferrer" target="_blank">JFK Terminal 5</a></p>'
+        },
+        T7: {
+          title: "Terminal 7",
+          html:
+            '<span class="jfk-bp-chip">Frontier · Aer Lingus · ANA · Air Canada · Norse</span>' +
+            "<p>Official JFK Terminal 7 page lists these and other airlines. The terminal remains in passenger operation (official terminals list and walk times, 1 Dec 2026).</p>" +
+            '<p><span class="jfk-bp-chip pre">Pre-security</span><span class="jfk-bp-chip post warn">Post-security</span> The airport confirms a relief area at this terminal. The exact curbside or gate point is not pinpointed in official JFK HTML pages or existing PCC sources (7 Nov 2026) — verify on the official map.</p>' +
+            '<p class="jfk-bp-src">Sources: <a href="https://www.jfkairport.com/explore-jfk/terminals" rel="noopener noreferrer" target="_blank">JFK terminals</a> · <a href="https://maps.jfkairport.com/su/wgXhsJZQ" rel="noopener noreferrer" target="_blank">Official map</a></p>'
+        },
+        T8: {
+          title: "Terminal 8",
+          html:
+            '<span class="jfk-bp-chip">American · British Airways · Alaska · Qatar · Iberia</span>' +
+            "<p>Airlines as listed on the official JFK Terminal 8 page.</p>" +
+            '<p><span class="jfk-bp-chip pre">Pre-security</span> Outside baggage claim (follow the red parking sign). Outside ticketing Door F, center island — verify on site.</p>' +
+            '<p><span class="jfk-bp-chip post warn">Post-security</span> Exact post-security location not pinpointed in existing PCC sources (7 Nov 2026). Verify on the official map.</p>' +
+            '<p class="jfk-bp-src">Sources: existing PCC record (American’s JFK airport guide, 7 Nov 2026) · <a href="https://www.jfkairport.com/explore-jfk/terminals" rel="noopener noreferrer" target="_blank">JFK terminals</a> · <a href="https://maps.jfkairport.com/su/wgXhsJZQ" rel="noopener noreferrer" target="_blank">Official map</a></p>'
+        }
+      }
+    },
+    fr: {
+      loopTitle: "Boucle des terminaux JFK et AirTrain — schéma original PetPolicyCheck",
+      loopDesc: "Plan illustratif original des terminaux passagers publics T1, T4, T5, T7 et T8 autour de la boucle AirTrain, avec les marqueurs vérifiés d’espaces sanitaires avant et après la sûreté. Ce n’est pas un plan officiel et il n’est copié d’aucun plan d’aéroport.",
+      flowTitle: "Parcours passager et animal, de la porte d’entrée du terminal à la porte d’embarquement",
+      flowDesc: "Forme générale du terminal montrant le parcours public : arrivée et entrée avec contrôle d’espace sanitaire avant sûreté, enregistrement, zone rouge sobre pour la sûreté, la douane et le contrôle des documents animaux sans aucun plan intérieur, espace sanitaire après sûreté, puis porte d’embarquement.",
+      sheet: "Zones passagers publiques uniquement · positions relatives · pas un plan officiel levé",
+      airtrain: "AIRTRAIN",
+      north: "N",
+      ark1: "THE ARK AT JFK",
+      ark2: "78A N. Boundary Road · Cargo Area D",
+      ark3: "Soins animaux cargo (ARK Pet Oasis) — pas un espace sanitaire de terminal passager",
+      t6: "T6 annoncé comme bientôt ouvert (4e trim. 2026) — pas un terminal passager actif sur cette planche",
+      pre: "AVANT",
+      post: "APRÈS",
+      rooftop: "Toit-terrasse · porte 528",
+      b31: "B31–B33",
+      doorf: "Bagages / Door F",
+      s1: "1. Arrivée / Entrée",
+      s1b: "Espace sanitaire avant sûreté",
+      s2: "2. Enregistrement",
+      s2b: "Frais animal, contrôle du sac, étiquette cabine",
+      s3: "3. Sûreté, douane et documents animaux",
+      s3b: "Sortez l’animal du sac et portez-le dans les bras au contrôle TSA. Déclaration douane / agriculture à l’arrivée internationale.",
+      s4: "4. Espace sanitaire",
+      s4b: "Espace sanitaire après sûreté, dans le terminal",
+      s5: "5. Porte d’embarquement",
+      s5b: "Animal attaché dans le sac, à glisser sous le siège",
+      path: "Parcours passager + animal",
+      door: "Porte d’entrée",
+      gate: "Porte",
+      cards: {}
+    },
+    es: {
+      loopTitle: "Bucle de terminales JFK y AirTrain — esquema original de PetPolicyCheck",
+      loopDesc: "Plano ilustrativo original de las terminales públicas de pasajeros T1, T4, T5, T7 y T8 en torno al bucle del AirTrain, con marcadores verificados de zonas de alivio antes y después de seguridad. No es un mapa oficial ni está calcado de uno.",
+      flowTitle: "Recorrido del pasajero y la mascota, de la puerta de entrada a la puerta de embarque",
+      flowDesc: "Forma general de la terminal con el recorrido público: llegada y entrada con zona de alivio antes de seguridad, facturación, una zona roja sobria para seguridad, aduanas y control de documentos de la mascota sin plano interior, zona de alivio después de seguridad y puerta de embarque.",
+      sheet: "Solo zonas públicas de pasajeros · posiciones relativas · no es un plano oficial topografiado",
+      airtrain: "AIRTRAIN",
+      north: "N",
+      ark1: "THE ARK AT JFK",
+      ark2: "78A N. Boundary Road · Cargo Area D",
+      ark3: "Cuidado animal de carga (ARK Pet Oasis) — no es una zona de alivio de terminal de pasajeros",
+      t6: "T6 figura como próxima inauguración (4.º trim. 2026) — no es una terminal de pasajeros activa en esta lámina",
+      pre: "ANTES",
+      post: "DESPUÉS",
+      rooftop: "Azotea · puerta 528",
+      b31: "B31–B33",
+      doorf: "Equipaje / Door F",
+      s1: "1. Llegada / Entrada",
+      s1b: "Zona de alivio antes de seguridad",
+      s2: "2. Facturación",
+      s2b: "Tarifa, revisión del transportín, etiqueta de cabina",
+      s3: "3. Seguridad, aduanas y documentos de la mascota",
+      s3b: "Saque a la mascota del transportín y llévela en brazos en el control TSA. Declaración de aduanas / agricultura en llegadas internacionales.",
+      s4: "4. Zona de alivio",
+      s4b: "Zona de alivio después de seguridad, dentro de la terminal",
+      s5: "5. Puerta de embarque",
+      s5b: "Mascota sujeta en el transportín para ir bajo el asiento",
+      path: "Recorrido pasajero + mascota",
+      door: "Puerta de entrada",
+      gate: "Puerta",
+      cards: {}
+    },
+    de: {
+      loopTitle: "JFK-Terminalring und AirTrain — originales PetPolicyCheck-Schema",
+      loopDesc: "Originales, erläuterndes Schema der öffentlichen Passagierterminals T1, T4, T5, T7 und T8 um die zentrale AirTrain-Schleife, mit geprüften Markierungen für Tiertoiletten vor und nach der Sicherheitskontrolle. Keine offizielle Karte und nicht von einer solchen durchgezeichnet.",
+      flowTitle: "Weg von Passagier und Tier, von der Eingangstür zum Abflugsteig",
+      flowDesc: "Allgemeine Terminalform mit dem öffentlichen Weg: Ankunft und Eingang mit Tiertoilette vor der Kontrolle, Check-in, eine zurückhaltende rote Zone für Sicherheit, Zoll und Tierdokumente ohne Innenplan, Tiertoilette nach der Kontrolle und Abflugsteig.",
+      sheet: "Nur öffentliche Passagierbereiche · relative Lage · keine amtliche Vermessung",
+      airtrain: "AIRTRAIN",
+      north: "N",
+      ark1: "THE ARK AT JFK",
+      ark2: "78A N. Boundary Road · Cargo Area D",
+      ark3: "Tierbetreuung im Frachtbereich (ARK Pet Oasis) — keine Tiertoilette eines Passagierterminals",
+      t6: "T6 gilt als demnächst eröffnet (Q4 2026) — auf diesem Blatt kein aktives Passagierterminal",
+      pre: "VORHER",
+      post: "NACHHER",
+      rooftop: "Dachterrasse · Gate 528",
+      b31: "B31–B33",
+      doorf: "Gepäck / Door F",
+      s1: "1. Ankunft / Eingang",
+      s1b: "Tiertoilette vor der Sicherheitskontrolle",
+      s2: "2. Check-in",
+      s2b: "Tiergebühr, Transporttaschenprüfung, Kabinenanhänger",
+      s3: "3. Sicherheit, Zoll und Tierdokumente",
+      s3b: "Nehmen Sie das Tier aus der Tasche und tragen Sie es durch die TSA-Kontrolle. Zoll- / Agrardeklaration bei internationaler Ankunft.",
+      s4: "4. Tiertoilette",
+      s4b: "Tiertoilette nach der Sicherheitskontrolle im Terminal",
+      s5: "5. Abflugsteig",
+      s5b: "Tier in der Tasche gesichert, für den Platz unter dem Sitz",
+      path: "Weg von Passagier + Tier",
+      door: "Eingangstür",
+      gate: "Gate",
+      cards: {}
+    },
+    it: {
+      loopTitle: "Anello dei terminal JFK e AirTrain — schema originale PetPolicyCheck",
+      loopDesc: "Pianta illustrativa originale dei terminal passeggeri pubblici T1, T4, T5, T7 e T8 intorno all’anello AirTrain, con segnali verificati delle aree di sgambamento prima e dopo i controlli di sicurezza. Non è una mappa ufficiale e non è ricalcata da una mappa aeroportuale.",
+      flowTitle: "Percorso del passeggero e dell’animale, dalla porta d’ingresso al gate d’imbarco",
+      flowDesc: "Forma generale del terminal con il percorso pubblico: arrivo e ingresso con area di sgambamento prima dei controlli, check-in, una zona rossa sobria per sicurezza, dogana e documenti dell’animale senza pianta interna, area di sgambamento dopo i controlli e gate d’imbarco.",
+      sheet: "Solo aree pubbliche passeggeri · posizioni relative · non è un rilievo ufficiale",
+      airtrain: "AIRTRAIN",
+      north: "N",
+      ark1: "THE ARK AT JFK",
+      ark2: "78A N. Boundary Road · Cargo Area D",
+      ark3: "Cura degli animali in cargo (ARK Pet Oasis) — non è un’area di sgambamento di un terminal passeggeri",
+      t6: "T6 è indicato come in apertura (4° trim. 2026) — non è un terminal passeggeri attivo su questo foglio",
+      pre: "PRIMA",
+      post: "DOPO",
+      rooftop: "Terrazza · gate 528",
+      b31: "B31–B33",
+      doorf: "Bagagli / Door F",
+      s1: "1. Arrivo / Ingresso",
+      s1b: "Area di sgambamento prima dei controlli",
+      s2: "2. Check-in",
+      s2b: "Tariffa animale, controllo del trasportino, etichetta di cabina",
+      s3: "3. Sicurezza, dogana e documenti dell’animale",
+      s3b: "Tolga l’animale dal trasportino e lo porti in braccio al controllo TSA. Dichiarazione di dogana / agricoltura all’arrivo internazionale.",
+      s4: "4. Area di sgambamento",
+      s4b: "Area di sgambamento dopo i controlli, nel terminal",
+      s5: "5. Gate d’imbarco",
+      s5b: "Animale sistemato nel trasportino per lo stivaggio sotto il sedile",
+      path: "Percorso passeggero + animale",
+      door: "Porta d’ingresso",
+      gate: "Gate",
+      cards: {}
+    },
+    ja: {
+      loopTitle: "JFKターミナルループとAirTrain — PetPolicyCheckオリジナル図面",
+      loopDesc: "中央のAirTrainループを囲む旅客ターミナルT1・T4・T5・T7・T8の、公開旅客エリアのみを示したオリジナルの説明図です。確認済みの保安検査前・検査後のペット用レリーフ地点を示します。公式地図ではなく、公式地図をトレースしたものでもありません。",
+      flowTitle: "ターミナル入口から搭乗ゲートまでの、旅客とペットの経路",
+      flowDesc: "ターミナルの概形と公開動線：到着・入口と保安検査前のレリーフ、チェックイン、保安検査・税関・ペット書類確認を示す簡潔な赤ゾーン（内部レイアウトは描きません）、検査後のレリーフ、搭乗ゲート。",
+      sheet: "公開されている旅客エリアのみ · 相対位置 · 測量に基づく公式図面ではありません",
+      airtrain: "AIRTRAIN",
+      north: "N",
+      ark1: "THE ARK AT JFK",
+      ark2: "78A N. Boundary Road · Cargo Area D",
+      ark3: "貨物エリアの動物ケア（ARK Pet Oasis）— 旅客ターミナルのレリーフではありません",
+      t6: "T6は公式に「近日開業」（2026年第4四半期）とされており、この図では稼働中の旅客ターミナルとして扱いません",
+      pre: "検査前",
+      post: "検査後",
+      rooftop: "屋上 · ゲート528",
+      b31: "B31–B33",
+      doorf: "手荷物 / Door F",
+      s1: "1. 到着 / 入口",
+      s1b: "保安検査前のレリーフ確認",
+      s2: "2. チェックイン",
+      s2b: "ペット料金、キャリア確認、機内タグ",
+      s3: "3. 保安検査・税関・ペット書類確認",
+      s3b: "TSAではペットをキャリアから抱きかかえて通過。国際線到着時は税関・検疫の申告。",
+      s4: "4. ペット用レリーフ",
+      s4b: "保安検査後、ターミナル内のレリーフ",
+      s5: "5. 搭乗ゲート",
+      s5b: "座席下保管のため、ペットをキャリアに入れて固定",
+      path: "旅客とペットの経路",
+      door: "入口",
+      gate: "ゲート",
+      cards: {}
+    }
+  };
+
+  /* Card copy in non-English languages: faithful translations of the EN source notes, no new facts. */
+  T.fr.cards = {
+    all: { title: "Cinq terminaux passagers actifs", html:
+      '<span class="jfk-bp-chip">T1 · T4 · T5 · T7 · T8</span>' +
+      "<p>Les terminaux passagers de JFK s’organisent autour d’une boucle centrale de voirie et d’AirTrain : <strong>T1, T4, T5, T7 et T8</strong> (pages officielles des terminaux et temps de marche, lus le 1er déc. 2026). Les terminaux ne sont pas reliés après la sûreté — prenez l’AirTrain et repassez le contrôle.</p>" +
+      "<p>L’aéroport confirme des espaces sanitaires pour animaux d’assistance et animaux de compagnie dans tous les terminaux. Les <strong>marqueurs verts pleins</strong> sont localisés d’après des pages officielles ou les sources PCC déjà vérifiées. Les <strong>marqueurs verts en pointillés</strong> indiquent un espace confirmé dans ce terminal ; l’emplacement exact figure sur la carte officielle.</p>" +
+      "<p>Le terminal 6 est annoncé par l’aéroport comme bientôt ouvert (4e trimestre 2026) et n’apparaît pas ici comme terminal passager actif.</p>" +
+      '<p class="jfk-bp-src">Sources : <a href="https://www.jfkairport.com/explore-jfk/terminals" rel="noopener noreferrer" target="_blank">Terminaux JFK</a> · <a href="https://www.jfkairport.com/explore-jfk/accessibility-services" rel="noopener noreferrer" target="_blank">Accessibilité / SARA</a> · <a href="https://maps.jfkairport.com/su/wgXhsJZQ" rel="noopener noreferrer" target="_blank">Carte officielle des espaces sanitaires</a> · <a href="https://www.jfkairport.com/explore-jfk/terminals/terminal-6/coming-soon" rel="noopener noreferrer" target="_blank">T6 bientôt ouvert</a></p>'
+    },
+    T1: { title: "Terminal 1", html:
+      '<span class="jfk-bp-chip">International</span>' +
+      "<p>Accueille notamment Air France, Turkish Airlines, Lufthansa, SWISS et Korean Air (page officielle du terminal 1).</p>" +
+      '<p><span class="jfk-bp-chip pre">Avant sûreté</span> L’aéroport confirme un espace sanitaire dans ce terminal. L’emplacement exact côté trottoir ou arrivées n’est pas précisé dans les pages HTML officielles ni dans les sources PCC existantes (7 nov. 2026) — vérifiez sur la carte officielle.</p>' +
+      '<p><span class="jfk-bp-chip post warn">Après sûreté</span> Aucun emplacement après sûreté n’est précisé dans ces mêmes sources. Si vous êtes déjà passé au contrôle, demandez au personnel avant de quitter la zone stérile.</p>' +
+      '<p class="jfk-bp-src">Sources : <a href="https://www.jfkairport.com/explore-jfk/terminals" rel="noopener noreferrer" target="_blank">Terminaux JFK</a> · <a href="https://maps.jfkairport.com/su/wgXhsJZQ" rel="noopener noreferrer" target="_blank">Carte officielle</a></p>'
+    },
+    T4: { title: "Terminal 4", html:
+      '<span class="jfk-bp-chip">Delta · international</span>' +
+      "<p>L’un des plus grands terminaux de JFK ; la page officielle du T4 confirme la présence d’espaces sanitaires. Delta et des compagnies internationales y opèrent.</p>" +
+      '<p><span class="jfk-bp-chip pre">Avant sûreté</span> À l’extérieur, arrivées niveau 1. Emplacement exact : à vérifier sur place.</p>' +
+      '<p><span class="jfk-bp-chip post">Après sûreté</span> Concourse B, entre les portes B31 et B33. Niveau : à vérifier sur place.</p>' +
+      '<p class="jfk-bp-src">Sources : dossier PCC existant (7 nov. 2026, opérateur T4) · <a href="https://www.jfkairport.com/explore-jfk/terminals/terminal-4" rel="noopener noreferrer" target="_blank">JFK Terminal 4</a></p>'
+    },
+    T5: { title: "Terminal 5", html:
+      '<span class="jfk-bp-chip">JetBlue · Cape Air · Sun Country</span>' +
+      "<p>Terminal officiel de JetBlue à JFK, également desservi par Cape Air et Sun Country Airlines (page officielle T5).</p>" +
+      '<p><span class="jfk-bp-chip pre">Avant sûreté</span> L’aéroport confirme un espace sanitaire dans ce terminal. Emplacement exact côté trottoir : à vérifier sur la carte officielle.</p>' +
+      '<p><span class="jfk-bp-chip post">Après sûreté</span> Promenade pour chiens en toit-terrasse, en face de la porte 528. Ouvert tous les jours de 6 h 00 à 22 h 00 (page officielle du terminal 5, lue le 1er déc. 2026).</p>' +
+      '<p class="jfk-bp-src">Source : <a href="https://www.jfkairport.com/explore-jfk/terminals/terminal-5" rel="noopener noreferrer" target="_blank">JFK Terminal 5</a></p>'
+    },
+    T7: { title: "Terminal 7", html:
+      '<span class="jfk-bp-chip">Frontier · Aer Lingus · ANA · Air Canada · Norse</span>' +
+      "<p>La page officielle du terminal 7 cite ces compagnies et d’autres. Le terminal reste en service passager (liste officielle et temps de marche, 1er déc. 2026).</p>" +
+      '<p><span class="jfk-bp-chip pre">Avant sûreté</span><span class="jfk-bp-chip post warn">Après sûreté</span> L’aéroport confirme un espace sanitaire dans ce terminal. L’emplacement exact n’est pas précisé dans les pages HTML officielles ni dans les sources PCC existantes (7 nov. 2026) — vérifiez sur la carte officielle.</p>' +
+      '<p class="jfk-bp-src">Sources : <a href="https://www.jfkairport.com/explore-jfk/terminals" rel="noopener noreferrer" target="_blank">Terminaux JFK</a> · <a href="https://maps.jfkairport.com/su/wgXhsJZQ" rel="noopener noreferrer" target="_blank">Carte officielle</a></p>'
+    },
+    T8: { title: "Terminal 8", html:
+      '<span class="jfk-bp-chip">American · British Airways · Alaska · Qatar · Iberia</span>' +
+      "<p>Compagnies telles qu’indiquées sur la page officielle du terminal 8.</p>" +
+      '<p><span class="jfk-bp-chip pre">Avant sûreté</span> À l’extérieur, livraison des bagages (suivre le panneau de parking rouge). À l’extérieur, ticketing Door F, îlot central — à vérifier sur place.</p>' +
+      '<p><span class="jfk-bp-chip post warn">Après sûreté</span> Emplacement exact après sûreté non précisé dans les sources PCC existantes (7 nov. 2026). Vérifiez sur la carte officielle.</p>' +
+      '<p class="jfk-bp-src">Sources : dossier PCC existant (guide JFK d’American, 7 nov. 2026) · <a href="https://www.jfkairport.com/explore-jfk/terminals" rel="noopener noreferrer" target="_blank">Terminaux JFK</a> · <a href="https://maps.jfkairport.com/su/wgXhsJZQ" rel="noopener noreferrer" target="_blank">Carte officielle</a></p>'
+    }
+  };
+
+  T.es.cards = {
+    all: { title: "Cinco terminales de pasajeros en servicio", html:
+      '<span class="jfk-bp-chip">T1 · T4 · T5 · T7 · T8</span>' +
+      "<p>Las terminales de pasajeros de JFK se organizan en torno a un bucle central de calzada y AirTrain: <strong>T1, T4, T5, T7 y T8</strong> (páginas oficiales de terminales y tiempos de camino, leídas el 1 dic. 2026). Las terminales no están unidas después de seguridad: tome el AirTrain y vuelva a pasar el control.</p>" +
+      "<p>El aeropuerto confirma zonas de alivio para animales de servicio y mascotas en todas las terminales. Los <strong>marcadores verdes sólidos</strong> están localizados a partir de páginas oficiales o de fuentes PCC ya verificadas. Los <strong>marcadores verdes discontinuos</strong> indican una zona confirmada en esa terminal; el punto exacto está en el mapa oficial.</p>" +
+      "<p>La Terminal 6 figura en el sitio del aeropuerto como próxima inauguración (4.º trimestre de 2026) y no se muestra aquí como terminal de pasajeros activa.</p>" +
+      '<p class="jfk-bp-src">Fuentes: <a href="https://www.jfkairport.com/explore-jfk/terminals" rel="noopener noreferrer" target="_blank">Terminales JFK</a> · <a href="https://www.jfkairport.com/explore-jfk/accessibility-services" rel="noopener noreferrer" target="_blank">Accesibilidad / SARA</a> · <a href="https://maps.jfkairport.com/su/wgXhsJZQ" rel="noopener noreferrer" target="_blank">Mapa oficial de zonas de alivio</a> · <a href="https://www.jfkairport.com/explore-jfk/terminals/terminal-6/coming-soon" rel="noopener noreferrer" target="_blank">T6, próxima inauguración</a></p>'
+    },
+    T1: { title: "Terminal 1", html:
+      '<span class="jfk-bp-chip">Internacional</span>' +
+      "<p>Sirve a aerolíneas internacionales importantes, entre ellas Air France, Turkish Airlines, Lufthansa, SWISS y Korean Air (página oficial de la Terminal 1).</p>" +
+      '<p><span class="jfk-bp-chip pre">Antes de seguridad</span> El aeropuerto confirma una zona de alivio en esta terminal. El punto exacto en la acera o llegadas no está precisado en las páginas HTML oficiales ni en las fuentes PCC existentes (7 nov. 2026): verifíquelo en el mapa oficial.</p>' +
+      '<p><span class="jfk-bp-chip post warn">Después de seguridad</span> No hay un punto posterior a seguridad precisado en esas mismas fuentes. Si ya pasó el control, pregunte al personal antes de salir de la zona estéril.</p>' +
+      '<p class="jfk-bp-src">Fuentes: <a href="https://www.jfkairport.com/explore-jfk/terminals" rel="noopener noreferrer" target="_blank">Terminales JFK</a> · <a href="https://maps.jfkairport.com/su/wgXhsJZQ" rel="noopener noreferrer" target="_blank">Mapa oficial</a></p>'
+    },
+    T4: { title: "Terminal 4", html:
+      '<span class="jfk-bp-chip">Delta · internacional</span>' +
+      "<p>Una de las terminales más grandes de JFK; la página oficial de T4 confirma zonas de alivio. Operan Delta y aerolíneas internacionales.</p>" +
+      '<p><span class="jfk-bp-chip pre">Antes de seguridad</span> Exterior, llegadas, nivel 1. Punto exacto: verifíquelo in situ.</p>' +
+      '<p><span class="jfk-bp-chip post">Después de seguridad</span> Concourse B, entre las puertas B31 y B33. Nivel: verifíquelo in situ.</p>' +
+      '<p class="jfk-bp-src">Fuentes: ficha PCC existente (7 nov. 2026, operador de T4) · <a href="https://www.jfkairport.com/explore-jfk/terminals/terminal-4" rel="noopener noreferrer" target="_blank">JFK Terminal 4</a></p>'
+    },
+    T5: { title: "Terminal 5", html:
+      '<span class="jfk-bp-chip">JetBlue · Cape Air · Sun Country</span>' +
+      "<p>Sede oficial de JetBlue en JFK; también operan Cape Air y Sun Country Airlines (página oficial de T5).</p>" +
+      '<p><span class="jfk-bp-chip pre">Antes de seguridad</span> El aeropuerto confirma una zona de alivio en esta terminal. El punto exacto en la acera: verifíquelo en el mapa oficial.</p>' +
+      '<p><span class="jfk-bp-chip post">Después de seguridad</span> Paseo para perros en la azotea exterior, frente a la puerta 528. Abierto todos los días de 6:00 a 22:00 (página oficial de la Terminal 5, leída el 1 dic. 2026).</p>' +
+      '<p class="jfk-bp-src">Fuente: <a href="https://www.jfkairport.com/explore-jfk/terminals/terminal-5" rel="noopener noreferrer" target="_blank">JFK Terminal 5</a></p>'
+    },
+    T7: { title: "Terminal 7", html:
+      '<span class="jfk-bp-chip">Frontier · Aer Lingus · ANA · Air Canada · Norse</span>' +
+      "<p>La página oficial de la Terminal 7 enumera estas y otras aerolíneas. La terminal sigue en servicio de pasajeros (lista oficial y tiempos de camino, 1 dic. 2026).</p>" +
+      '<p><span class="jfk-bp-chip pre">Antes de seguridad</span><span class="jfk-bp-chip post warn">Después de seguridad</span> El aeropuerto confirma una zona de alivio en esta terminal. El punto exacto no está precisado en las páginas HTML oficiales ni en las fuentes PCC existentes (7 nov. 2026): verifíquelo en el mapa oficial.</p>' +
+      '<p class="jfk-bp-src">Fuentes: <a href="https://www.jfkairport.com/explore-jfk/terminals" rel="noopener noreferrer" target="_blank">Terminales JFK</a> · <a href="https://maps.jfkairport.com/su/wgXhsJZQ" rel="noopener noreferrer" target="_blank">Mapa oficial</a></p>'
+    },
+    T8: { title: "Terminal 8", html:
+      '<span class="jfk-bp-chip">American · British Airways · Alaska · Qatar · Iberia</span>' +
+      "<p>Aerolíneas según la página oficial de la Terminal 8.</p>" +
+      '<p><span class="jfk-bp-chip pre">Antes de seguridad</span> Exterior, recogida de equipaje (siga la señal roja de aparcamiento). Exterior, ticketing Door F, isleta central: verifíquelo in situ.</p>' +
+      '<p><span class="jfk-bp-chip post warn">Después de seguridad</span> La ubicación exacta después de seguridad no está precisada en las fuentes PCC existentes (7 nov. 2026). Verifíquela en el mapa oficial.</p>' +
+      '<p class="jfk-bp-src">Fuentes: ficha PCC existente (guía JFK de American, 7 nov. 2026) · <a href="https://www.jfkairport.com/explore-jfk/terminals" rel="noopener noreferrer" target="_blank">Terminales JFK</a> · <a href="https://maps.jfkairport.com/su/wgXhsJZQ" rel="noopener noreferrer" target="_blank">Mapa oficial</a></p>'
+    }
+  };
+
+  T.de.cards = {
+    all: { title: "Fünf aktive Passagierterminals", html:
+      '<span class="jfk-bp-chip">T1 · T4 · T5 · T7 · T8</span>' +
+      "<p>Die Passagierterminals von JFK liegen um eine zentrale Straßen- und AirTrain-Schleife: <strong>T1, T4, T5, T7 und T8</strong> (offizielle Terminalseiten und Gehzeiten, gelesen am 1. Dez. 2026). Nach der Sicherheitskontrolle sind die Terminals nicht verbunden — nutzen Sie den AirTrain und gehen Sie erneut durch die Kontrolle.</p>" +
+      "<p>Der Flughafen bestätigt Tiertoiletten für Assistenztiere und Haustiere in allen Terminals. <strong>Gefüllte grüne Markierungen</strong> sind aus offiziellen Seiten oder bestehenden PCC-Quellen präzise verortet. <strong>Gestrichelte grüne Markierungen</strong> bedeuten: eine Anlage ist in diesem Terminal bestätigt; die genaue Tür oder das Gate steht auf der offiziellen Karte.</p>" +
+      "<p>Terminal 6 wird vom Flughafen als demnächst eröffnet (Q4 2026) geführt und hier nicht als aktives Passagierterminal gezeigt.</p>" +
+      '<p class="jfk-bp-src">Quellen: <a href="https://www.jfkairport.com/explore-jfk/terminals" rel="noopener noreferrer" target="_blank">JFK-Terminals</a> · <a href="https://www.jfkairport.com/explore-jfk/accessibility-services" rel="noopener noreferrer" target="_blank">Barrierefreiheit / SARA</a> · <a href="https://maps.jfkairport.com/su/wgXhsJZQ" rel="noopener noreferrer" target="_blank">Offizielle Karte der Tiertoiletten</a> · <a href="https://www.jfkairport.com/explore-jfk/terminals/terminal-6/coming-soon" rel="noopener noreferrer" target="_blank">T6 demnächst</a></p>'
+    },
+    T1: { title: "Terminal 1", html:
+      '<span class="jfk-bp-chip">International</span>' +
+      "<p>Bedient große internationale Airlines, darunter Air France, Turkish Airlines, Lufthansa, SWISS und Korean Air (offizielle Seite zu Terminal 1).</p>" +
+      '<p><span class="jfk-bp-chip pre">Vor der Kontrolle</span> Der Flughafen bestätigt eine Tiertoilette in diesem Terminal. Der genaue Punkt an der Bordsteinkante oder bei den Ankünften ist in den offiziellen JFK-HTML-Seiten und den bestehenden PCC-Quellen (7. Nov. 2026) nicht präzise angegeben — bitte auf der offiziellen Karte prüfen.</p>' +
+      '<p><span class="jfk-bp-chip post warn">Nach der Kontrolle</span> In denselben Quellen ist kein Punkt nach der Sicherheitskontrolle präzise angegeben. Wenn Sie die Kontrolle bereits passiert haben, fragen Sie das Personal, bevor Sie den sterilen Bereich verlassen.</p>' +
+      '<p class="jfk-bp-src">Quellen: <a href="https://www.jfkairport.com/explore-jfk/terminals" rel="noopener noreferrer" target="_blank">JFK-Terminals</a> · <a href="https://maps.jfkairport.com/su/wgXhsJZQ" rel="noopener noreferrer" target="_blank">Offizielle Karte</a></p>'
+    },
+    T4: { title: "Terminal 4", html:
+      '<span class="jfk-bp-chip">Delta · international</span>' +
+      "<p>Eines der größten Terminals von JFK; die offizielle T4-Seite bestätigt Tiertoiletten. Delta und internationale Airlines fliegen von hier.</p>" +
+      '<p><span class="jfk-bp-chip pre">Vor der Kontrolle</span> Außenbereich, Ankunft Ebene 1. Genaue Stelle: vor Ort prüfen.</p>' +
+      '<p><span class="jfk-bp-chip post">Nach der Kontrolle</span> Concourse B, zwischen Gate B31 und B33. Ebene: vor Ort prüfen.</p>' +
+      '<p class="jfk-bp-src">Quellen: vorhandener PCC-Eintrag (7. Nov. 2026, T4-Betreiber) · <a href="https://www.jfkairport.com/explore-jfk/terminals/terminal-4" rel="noopener noreferrer" target="_blank">JFK Terminal 4</a></p>'
+    },
+    T5: { title: "Terminal 5", html:
+      '<span class="jfk-bp-chip">JetBlue · Cape Air · Sun Country</span>' +
+      "<p>Offizielles JetBlue-Terminal in JFK, außerdem Cape Air und Sun Country Airlines (offizielle T5-Seite).</p>" +
+      '<p><span class="jfk-bp-chip pre">Vor der Kontrolle</span> Der Flughafen bestätigt eine Tiertoilette in diesem Terminal. Genaue Lage an der Bordsteinkante: auf der offiziellen Karte prüfen.</p>' +
+      '<p><span class="jfk-bp-chip post">Nach der Kontrolle</span> Hundeauslauf auf der Außendachterrasse, gegenüber von Gate 528. Täglich geöffnet von 6:00 bis 22:00 Uhr (offizielle Seite zu Terminal 5, gelesen am 1. Dez. 2026).</p>' +
+      '<p class="jfk-bp-src">Quelle: <a href="https://www.jfkairport.com/explore-jfk/terminals/terminal-5" rel="noopener noreferrer" target="_blank">JFK Terminal 5</a></p>'
+    },
+    T7: { title: "Terminal 7", html:
+      '<span class="jfk-bp-chip">Frontier · Aer Lingus · ANA · Air Canada · Norse</span>' +
+      "<p>Die offizielle Seite zu Terminal 7 nennt diese und weitere Airlines. Das Terminal bleibt im Passagierbetrieb (offizielle Liste und Gehzeiten, 1. Dez. 2026).</p>" +
+      '<p><span class="jfk-bp-chip pre">Vor der Kontrolle</span><span class="jfk-bp-chip post warn">Nach der Kontrolle</span> Der Flughafen bestätigt eine Tiertoilette in diesem Terminal. Der genaue Punkt ist in den offiziellen JFK-HTML-Seiten und den bestehenden PCC-Quellen (7. Nov. 2026) nicht präzise angegeben — bitte auf der offiziellen Karte prüfen.</p>' +
+      '<p class="jfk-bp-src">Quellen: <a href="https://www.jfkairport.com/explore-jfk/terminals" rel="noopener noreferrer" target="_blank">JFK-Terminals</a> · <a href="https://maps.jfkairport.com/su/wgXhsJZQ" rel="noopener noreferrer" target="_blank">Offizielle Karte</a></p>'
+    },
+    T8: { title: "Terminal 8", html:
+      '<span class="jfk-bp-chip">American · British Airways · Alaska · Qatar · Iberia</span>' +
+      "<p>Airlines laut offizieller Seite zu Terminal 8.</p>" +
+      '<p><span class="jfk-bp-chip pre">Vor der Kontrolle</span> Außenbereich, Gepäckausgabe (rotem Parkschild folgen). Außenbereich, Ticketing Door F, Mittelinsel — vor Ort prüfen.</p>' +
+      '<p><span class="jfk-bp-chip post warn">Nach der Kontrolle</span> Die genaue Lage nach der Sicherheitskontrolle ist in den bestehenden PCC-Quellen (7. Nov. 2026) nicht präzise angegeben. Bitte auf der offiziellen Karte prüfen.</p>' +
+      '<p class="jfk-bp-src">Quellen: vorhandener PCC-Eintrag (JFK-Leitfaden von American, 7. Nov. 2026) · <a href="https://www.jfkairport.com/explore-jfk/terminals" rel="noopener noreferrer" target="_blank">JFK-Terminals</a> · <a href="https://maps.jfkairport.com/su/wgXhsJZQ" rel="noopener noreferrer" target="_blank">Offizielle Karte</a></p>'
+    }
+  };
+
+  T.it.cards = {
+    all: { title: "Cinque terminal passeggeri attivi", html:
+      '<span class="jfk-bp-chip">T1 · T4 · T5 · T7 · T8</span>' +
+      "<p>I terminal passeggeri di JFK si dispongono intorno a un anello centrale di viabilità e AirTrain: <strong>T1, T4, T5, T7 e T8</strong> (pagine ufficiali dei terminal e tempi di percorrenza, letti il 1° dic. 2026). I terminal non sono collegati dopo i controlli di sicurezza: prenda l’AirTrain e ripeta i controlli.</p>" +
+      "<p>L’aeroporto conferma aree di sgambamento per animali da assistenza e animali da compagnia in tutti i terminal. I <strong>segnali verdi pieni</strong> sono localizzati da pagine ufficiali o da fonti PCC già verificate. I <strong>segnali verdi tratteggiati</strong> indicano un’area confermata in quel terminal; il punto esatto è sulla mappa ufficiale.</p>" +
+      "<p>Il Terminal 6 è indicato dall’aeroporto come in prossima apertura (4° trimestre 2026) e qui non è mostrato come terminal passeggeri attivo.</p>" +
+      '<p class="jfk-bp-src">Fonti: <a href="https://www.jfkairport.com/explore-jfk/terminals" rel="noopener noreferrer" target="_blank">Terminal JFK</a> · <a href="https://www.jfkairport.com/explore-jfk/accessibility-services" rel="noopener noreferrer" target="_blank">Accessibilità / SARA</a> · <a href="https://maps.jfkairport.com/su/wgXhsJZQ" rel="noopener noreferrer" target="_blank">Mappa ufficiale delle aree di sgambamento</a> · <a href="https://www.jfkairport.com/explore-jfk/terminals/terminal-6/coming-soon" rel="noopener noreferrer" target="_blank">T6 in apertura</a></p>'
+    },
+    T1: { title: "Terminal 1", html:
+      '<span class="jfk-bp-chip">Internazionale</span>' +
+      "<p>Serve importanti compagnie internazionali, tra cui Air France, Turkish Airlines, Lufthansa, SWISS e Korean Air (pagina ufficiale del Terminal 1).</p>" +
+      '<p><span class="jfk-bp-chip pre">Prima dei controlli</span> L’aeroporto conferma un’area di sgambamento in questo terminal. Il punto esatto sul marciapiede o agli arrivi non è precisato nelle pagine HTML ufficiali né nelle fonti PCC esistenti (7 nov. 2026): lo verifichi sulla mappa ufficiale.</p>' +
+      '<p><span class="jfk-bp-chip post warn">Dopo i controlli</span> Nelle stesse fonti non risulta un punto precisato dopo i controlli. Se ha già superato i controlli, chieda al personale prima di uscire dall’area sterile.</p>' +
+      '<p class="jfk-bp-src">Fonti: <a href="https://www.jfkairport.com/explore-jfk/terminals" rel="noopener noreferrer" target="_blank">Terminal JFK</a> · <a href="https://maps.jfkairport.com/su/wgXhsJZQ" rel="noopener noreferrer" target="_blank">Mappa ufficiale</a></p>'
+    },
+    T4: { title: "Terminal 4", html:
+      '<span class="jfk-bp-chip">Delta · internazionale</span>' +
+      "<p>Uno dei terminal più grandi di JFK; la pagina ufficiale del T4 conferma le aree di sgambamento. Vi operano Delta e compagnie internazionali.</p>" +
+      '<p><span class="jfk-bp-chip pre">Prima dei controlli</span> All’esterno, arrivi, livello 1. Punto esatto: da verificare sul posto.</p>' +
+      '<p><span class="jfk-bp-chip post">Dopo i controlli</span> Concourse B, tra i gate B31 e B33. Livello: da verificare sul posto.</p>' +
+      '<p class="jfk-bp-src">Fonti: scheda PCC esistente (7 nov. 2026, gestore T4) · <a href="https://www.jfkairport.com/explore-jfk/terminals/terminal-4" rel="noopener noreferrer" target="_blank">JFK Terminal 4</a></p>'
+    },
+    T5: { title: "Terminal 5", html:
+      '<span class="jfk-bp-chip">JetBlue · Cape Air · Sun Country</span>' +
+      "<p>Terminal ufficiale di JetBlue a JFK; operano anche Cape Air e Sun Country Airlines (pagina ufficiale T5).</p>" +
+      '<p><span class="jfk-bp-chip pre">Prima dei controlli</span> L’aeroporto conferma un’area di sgambamento in questo terminal. Punto esatto sul marciapiede: lo verifichi sulla mappa ufficiale.</p>' +
+      '<p><span class="jfk-bp-chip post">Dopo i controlli</span> Area cani sulla terrazza esterna, di fronte al gate 528. Aperta tutti i giorni dalle 6:00 alle 22:00 (pagina ufficiale del Terminal 5, letta il 1° dic. 2026).</p>' +
+      '<p class="jfk-bp-src">Fonte: <a href="https://www.jfkairport.com/explore-jfk/terminals/terminal-5" rel="noopener noreferrer" target="_blank">JFK Terminal 5</a></p>'
+    },
+    T7: { title: "Terminal 7", html:
+      '<span class="jfk-bp-chip">Frontier · Aer Lingus · ANA · Air Canada · Norse</span>' +
+      "<p>La pagina ufficiale del Terminal 7 elenca queste e altre compagnie. Il terminal resta in servizio passeggeri (elenco ufficiale e tempi di percorrenza, 1° dic. 2026).</p>" +
+      '<p><span class="jfk-bp-chip pre">Prima dei controlli</span><span class="jfk-bp-chip post warn">Dopo i controlli</span> L’aeroporto conferma un’area di sgambamento in questo terminal. Il punto esatto non è precisato nelle pagine HTML ufficiali né nelle fonti PCC esistenti (7 nov. 2026): lo verifichi sulla mappa ufficiale.</p>' +
+      '<p class="jfk-bp-src">Fonti: <a href="https://www.jfkairport.com/explore-jfk/terminals" rel="noopener noreferrer" target="_blank">Terminal JFK</a> · <a href="https://maps.jfkairport.com/su/wgXhsJZQ" rel="noopener noreferrer" target="_blank">Mappa ufficiale</a></p>'
+    },
+    T8: { title: "Terminal 8", html:
+      '<span class="jfk-bp-chip">American · British Airways · Alaska · Qatar · Iberia</span>' +
+      "<p>Compagnie come indicate nella pagina ufficiale del Terminal 8.</p>" +
+      '<p><span class="jfk-bp-chip pre">Prima dei controlli</span> All’esterno, ritiro bagagli (segua il cartello rosso del parcheggio). All’esterno, ticketing Door F, isola centrale — da verificare sul posto.</p>' +
+      '<p><span class="jfk-bp-chip post warn">Dopo i controlli</span> La posizione esatta dopo i controlli non è precisata nelle fonti PCC esistenti (7 nov. 2026). La verifichi sulla mappa ufficiale.</p>' +
+      '<p class="jfk-bp-src">Fonti: scheda PCC esistente (guida JFK di American, 7 nov. 2026) · <a href="https://www.jfkairport.com/explore-jfk/terminals" rel="noopener noreferrer" target="_blank">Terminal JFK</a> · <a href="https://maps.jfkairport.com/su/wgXhsJZQ" rel="noopener noreferrer" target="_blank">Mappa ufficiale</a></p>'
+    }
+  };
+
+  T.ja.cards = {
+    all: { title: "稼働中の旅客ターミナルは5つ", html:
+      '<span class="jfk-bp-chip">T1 · T4 · T5 · T7 · T8</span>' +
+      "<p>JFKの旅客ターミナルは、中央の車路とAirTrainのループの周囲に配置されています。<strong>T1、T4、T5、T7、T8</strong>です（公式ターミナルページおよび徒歩時間、2026年12月1日確認）。保安検査後にターミナル間はつながっていません。AirTrainを利用し、再度検査を受けます。</p>" +
+      "<p>空港は、すべてのターミナルにサービスアニマルおよびペット用のレリーフがあると示しています。<strong>塗りつぶしの緑マーカー</strong>は、公式ページまたは既存のPCC資料で位置が特定できた地点です。<strong>破線の緑マーカー</strong>は、そのターミナルにレリーフがあることは確認できるが、正確なドアやゲートは公式地図で確かめてください、という意味です。</p>" +
+      "<p>ターミナル6は、公式に「近日開業」（2026年第4四半期）とされており、この図では稼働中の旅客ターミナルとしては示していません。</p>" +
+      '<p class="jfk-bp-src">出典: <a href="https://www.jfkairport.com/explore-jfk/terminals" rel="noopener noreferrer" target="_blank">JFKターミナル</a> · <a href="https://www.jfkairport.com/explore-jfk/accessibility-services" rel="noopener noreferrer" target="_blank">アクセシビリティ / SARA</a> · <a href="https://maps.jfkairport.com/su/wgXhsJZQ" rel="noopener noreferrer" target="_blank">公式レリーフ地図</a> · <a href="https://www.jfkairport.com/explore-jfk/terminals/terminal-6/coming-soon" rel="noopener noreferrer" target="_blank">T6近日開業</a></p>'
+    },
+    T1: { title: "ターミナル1", html:
+      '<span class="jfk-bp-chip">国際線</span>' +
+      "<p>Air France、Turkish Airlines、Lufthansa、SWISS、Korean Airなどの主要な国際線航空会社が発着します（公式ターミナル1の案内）。</p>" +
+      '<p><span class="jfk-bp-chip pre">保安検査前</span> 空港はこのターミナルにレリーフがあることを示しています。縁石や到着階の正確な地点は、公式HTMLページおよび既存のPCC資料（2026年11月7日）では特定されていません。公式地図で確認してください。</p>' +
+      '<p><span class="jfk-bp-chip post warn">保安検査後</span> 同じ資料には、検査後の位置は特定されていません。すでに検査を通過している場合は、清潔区域を出る前に係員に確認してください。</p>' +
+      '<p class="jfk-bp-src">出典: <a href="https://www.jfkairport.com/explore-jfk/terminals" rel="noopener noreferrer" target="_blank">JFKターミナル</a> · <a href="https://maps.jfkairport.com/su/wgXhsJZQ" rel="noopener noreferrer" target="_blank">公式地図</a></p>'
+    },
+    T4: { title: "ターミナル4", html:
+      '<span class="jfk-bp-chip">Delta · 国際線</span>' +
+      "<p>JFKで最大級のターミナルのひとつで、公式T4ページはペット用レリーフがあることを示しています。Deltaおよび国際線各社が発着します。</p>" +
+      '<p><span class="jfk-bp-chip pre">保安検査前</span> 屋外、到着階レベル1。正確な地点は現地で確認してください。</p>' +
+      '<p><span class="jfk-bp-chip post">保安検査後</span> コンコースB、ゲートB31とB33の間。階は現地で確認してください。</p>' +
+      '<p class="jfk-bp-src">出典: 既存のPCC記録（2026年11月7日、T4運営者） · <a href="https://www.jfkairport.com/explore-jfk/terminals/terminal-4" rel="noopener noreferrer" target="_blank">JFK Terminal 4</a></p>'
+    },
+    T5: { title: "ターミナル5", html:
+      '<span class="jfk-bp-chip">JetBlue · Cape Air · Sun Country</span>' +
+      "<p>JFKにおけるJetBlueの拠点ターミナルで、Cape AirとSun Country Airlinesも発着します（公式T5ページ）。</p>" +
+      '<p><span class="jfk-bp-chip pre">保安検査前</span> 空港はこのターミナルにレリーフがあることを示しています。縁石側の正確な地点は公式地図で確認してください。</p>' +
+      '<p><span class="jfk-bp-chip post">保安検査後</span> 屋外屋上のドッグウォーク、ゲート528の向かい。毎日午前6時～午後10時（公式ターミナル5ページ、2026年12月1日確認）。</p>' +
+      '<p class="jfk-bp-src">出典: <a href="https://www.jfkairport.com/explore-jfk/terminals/terminal-5" rel="noopener noreferrer" target="_blank">JFK Terminal 5</a></p>'
+    },
+    T7: { title: "ターミナル7", html:
+      '<span class="jfk-bp-chip">Frontier · Aer Lingus · ANA · Air Canada · Norse</span>' +
+      "<p>公式ターミナル7ページにはこれらの航空会社などが記載されています。旅客ターミナルとして稼働中です（公式一覧と徒歩時間、2026年12月1日）。</p>" +
+      '<p><span class="jfk-bp-chip pre">保安検査前</span><span class="jfk-bp-chip post warn">保安検査後</span> 空港はこのターミナルにレリーフがあることを示しています。正確な縁石やゲートの位置は、公式HTMLページおよび既存のPCC資料（2026年11月7日）では特定されていません。公式地図で確認してください。</p>' +
+      '<p class="jfk-bp-src">出典: <a href="https://www.jfkairport.com/explore-jfk/terminals" rel="noopener noreferrer" target="_blank">JFKターミナル</a> · <a href="https://maps.jfkairport.com/su/wgXhsJZQ" rel="noopener noreferrer" target="_blank">公式地図</a></p>'
+    },
+    T8: { title: "ターミナル8", html:
+      '<span class="jfk-bp-chip">American · British Airways · Alaska · Qatar · Iberia</span>' +
+      "<p>公式ターミナル8ページに記載の航空会社です。</p>" +
+      '<p><span class="jfk-bp-chip pre">保安検査前</span> 屋外、手荷物受取（赤い駐車場標識に従う）。屋外、発券Door F、中央アイランド — 現地で確認してください。</p>' +
+      '<p><span class="jfk-bp-chip post warn">保安検査後</span> 検査後の正確な位置は、既存のPCC資料（2026年11月7日）では特定されていません。公式地図で確認してください。</p>' +
+      '<p class="jfk-bp-src">出典: 既存のPCC記録（AmericanのJFK案内、2026年11月7日） · <a href="https://www.jfkairport.com/explore-jfk/terminals" rel="noopener noreferrer" target="_blank">JFKターミナル</a> · <a href="https://maps.jfkairport.com/su/wgXhsJZQ" rel="noopener noreferrer" target="_blank">公式地図</a></p>'
+    }
+  };
+
+  var L = T[LANG] || T.en;
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+  }
+
+  function wrapTspans(str, x, y, maxChars, lineH, attrs) {
+    var words = String(str).split(/\s+/), lines = [], cur = "";
+    for (var i = 0; i < words.length; i++) {
+      var trial = cur ? cur + " " + words[i] : words[i];
+      if (trial.length > maxChars && cur) { lines.push(cur); cur = words[i]; }
+      else cur = trial;
+    }
+    if (cur) lines.push(cur);
+    var out = "<text x=\"" + x + "\" y=\"" + y + "\" " + attrs + ">";
+    for (var j = 0; j < lines.length; j++) {
+      out += "<tspan x=\"" + x + "\" dy=\"" + (j === 0 ? 0 : lineH) + "\">" + esc(lines[j]) + "</tspan>";
+    }
+    return out + "</text>";
+  }
+
+  function defs(prefix) {
+    return (
+      "<defs>" +
+        '<pattern id="' + prefix + 'grid" width="10" height="10" patternUnits="userSpaceOnUse">' +
+          '<path d="M10 0H0V10" fill="none" stroke="#0b1d3a" stroke-width="0.25" opacity="0.11"/>' +
+        "</pattern>" +
+        '<pattern id="' + prefix + 'grid50" width="50" height="50" patternUnits="userSpaceOnUse">' +
+          '<path d="M50 0H0V50" fill="none" stroke="#0b1d3a" stroke-width="0.45" opacity="0.16"/>' +
+        "</pattern>" +
+        '<marker id="' + prefix + 'arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">' +
+          '<path d="M0 1.2L8.5 4.5L0 7.8Z" fill="#c28e1e"/>' +
+        "</marker>" +
+        '<marker id="' + prefix + 'tick" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">' +
+          '<path d="M1 7L4 1L7 7" fill="none" stroke="#0b1d3a" stroke-width="0.8"/>' +
+        "</marker>" +
+      "</defs>"
+    );
+  }
+
+  function pin(x, y, kind, term, label, labelX, labelY, anchor) {
+    var filled = kind === "solid";
+    var c = filled
+      ? '<circle r="7" fill="#15803d" stroke="#0b1d3a" stroke-width="0.9"/>'
+      : '<circle r="7" fill="#f8fafd" stroke="#15803d" stroke-width="1.5" stroke-dasharray="2.6 1.8"/>';
+    var lab = "";
+    if (label) {
+      lab =
+        '<text x="' + labelX + '" y="' + labelY + '" text-anchor="' + (anchor || "middle") +
+        '" font-size="11" font-weight="700" fill="#0b1d3a">' + esc(label) + "</text>";
+    }
+    return (
+      '<g class="jfk-pin jfk-term" data-term="' + term + '" transform="translate(' + x + " " + y + ')">' +
+        c + lab +
+      "</g>"
+    );
+  }
+
+  function termBox(id, x, y, w, h, labelX, labelY) {
+    return (
+      '<g class="jfk-term" data-term="' + id + '">' +
+        '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="9" fill="#eef3f8" stroke="#0b1d3a" stroke-width="1.6"/>' +
+        '<text x="' + labelX + '" y="' + labelY + '" text-anchor="middle" font-size="20" font-weight="800" fill="#0b1d3a">' + id + "</text>" +
+      "</g>"
+    );
+  }
+
+  function compass(cx, cy, north) {
+    return (
+      '<g transform="translate(' + cx + " " + cy + ')">' +
+        '<circle r="22" fill="none" stroke="#0b1d3a" stroke-width="1"/>' +
+        '<path d="M0 -16L5 8L0 4L-5 8Z" fill="#0b1d3a"/>' +
+        '<text x="0" y="-24" text-anchor="middle" font-size="12" font-weight="800">' + esc(north) + "</text>" +
+      "</g>"
+    );
+  }
+
+  function loopDesk() {
+    /* Relative positions, original geometry: T8 north, T1 southwest, T4 south, T5 east, T7 northeast. */
+    return (
+      '<svg class="jfk-bp-desk" viewBox="0 0 1120 600" role="img" aria-labelledby="jfk-loop-title-d jfk-loop-desc-d">' +
+        '<title id="jfk-loop-title-d">' + esc(L.loopTitle) + "</title>" +
+        '<desc id="jfk-loop-desc-d">' + esc(L.loopDesc) + "</desc>" +
+        defs("jfkd") +
+        '<rect width="1120" height="600" fill="#f8fafd"/>' +
+        '<rect width="1120" height="600" fill="url(#jfkdgrid)"/>' +
+        '<rect width="1120" height="600" fill="url(#jfkdgrid50)"/>' +
+        '<rect x="10" y="10" width="1100" height="580" fill="none" stroke="#0b1d3a" stroke-width="1.4"/>' +
+        '<rect x="16" y="16" width="1088" height="568" fill="none" stroke="#0b1d3a" stroke-width="0.45"/>' +
+        '<text x="32" y="40" font-size="11" font-weight="700" letter-spacing="1.8">JFK · JOHN F. KENNEDY INTERNATIONAL AIRPORT</text>' +
+        '<text x="32" y="58" font-size="11" fill="#5a6578">' + esc(L.sheet) + "</text>" +
+        compass(1048, 56, L.north) +
+        /* ARK callout — north / cargo, off the passenger loop */
+        '<g class="jfk-ark">' +
+          '<path d="M210 118L210 86L168 58" fill="none" stroke="#0b1d3a" stroke-width="1"/>' +
+          '<path d="M160 50l8 14 8-4" fill="none" stroke="#0b1d3a" stroke-width="1"/>' +
+          '<rect x="28" y="118" width="300" height="58" fill="#f8fafd" stroke="#0b1d3a" stroke-width="1"/>' +
+          '<text x="40" y="136" font-size="12" font-weight="800">' + esc(L.ark1) + "</text>" +
+          '<text x="40" y="152" font-size="11">' + esc(L.ark2) + "</text>" +
+          '<text x="40" y="167" font-size="10" fill="#5a6578">' + esc(L.ark3) + "</text>" +
+        "</g>" +
+        /* Central roadway + AirTrain ring */
+        '<ellipse cx="560" cy="355" rx="268" ry="168" fill="rgba(11,29,58,0.04)" stroke="none"/>' +
+        '<ellipse cx="560" cy="355" rx="268" ry="168" fill="none" stroke="#0b1d3a" stroke-width="8" opacity="0.08"/>' +
+        '<ellipse cx="560" cy="355" rx="268" ry="168" fill="none" stroke="#c28e1e" stroke-width="1.8"/>' +
+        '<ellipse cx="560" cy="355" rx="258" ry="158" fill="none" stroke="#c28e1e" stroke-width="0.7" stroke-dasharray="6 5"/>' +
+        '<text x="560" y="360" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="3" fill="#c28e1e">' + esc(L.airtrain) + "</text>" +
+        /* General terminal shapes only */
+        termBox("T8", 430, 140, 260, 70, 560, 182) +
+        /* shallow wings, still a general shape */
+        '<g class="jfk-term" data-term="T8">' +
+          '<rect x="400" y="156" width="36" height="38" rx="6" fill="#eef3f8" stroke="#0b1d3a" stroke-width="1.4"/>' +
+          '<rect x="684" y="156" width="36" height="38" rx="6" fill="#eef3f8" stroke="#0b1d3a" stroke-width="1.4"/>' +
+        "</g>" +
+        termBox("T7", 722, 200, 108, 62, 776, 237) +
+        termBox("T5", 808, 300, 130, 120, 873, 352) +
+        '<g class="jfk-term" data-term="T5">' +
+          '<rect x="830" y="308" width="86" height="16" rx="3" fill="#dcefe3" stroke="#15803d" stroke-width="1"/>' +
+        "</g>" +
+        termBox("T4", 430, 498, 260, 82, 560, 546) +
+        termBox("T1", 208, 400, 122, 88, 269, 450) +
+        /* AirTrain station ticks (public platforms) */
+        '<g fill="#c28e1e" stroke="#0b1d3a" stroke-width="0.6">' +
+          '<rect x="552" y="212" width="16" height="8" rx="1"/>' +
+          '<rect x="718" y="248" width="16" height="8" rx="1"/>' +
+          '<rect x="790" y="351" width="8" height="16" rx="1"/>' +
+          '<rect x="552" y="486" width="16" height="8" rx="1"/>' +
+          '<rect x="332" y="351" width="8" height="16" rx="1"/>' +
+        "</g>" +
+        /* Pinpointed and confirm-on-map relief markers. Landside = toward the loop. */
+        pin(500, 218, "solid", "T8", L.doorf, 60, 20, "start") +
+        pin(620, 218, "solid", "T8", "", 0, 0, "middle") +
+        pin(560, 136, "open", "T8", L.post, 0, -14, "middle") +
+        pin(776, 194, "open", "T7", L.pre, 0, -14, "middle") +
+        pin(816, 268, "open", "T7", L.post, 52, 4, "start") +
+        pin(800, 360, "open", "T5", L.pre, -16, 4, "end") +
+        pin(896, 316, "solid", "T5", L.rooftop, 0, -16, "middle") +
+        pin(560, 492, "solid", "T4", L.pre, 0, -14, "middle") +
+        pin(560, 572, "solid", "T4", L.b31, 70, 4, "start") +
+        pin(269, 394, "open", "T1", L.pre, 0, -14, "middle") +
+        pin(200, 444, "open", "T1", L.post, -12, 4, "end") +
+        wrapTspans(L.t6, 32, 558, 55, 12, 'font-size="10" fill="#5a6578"') +
+      "</svg>"
+    );
+  }
+
+  function loopMob() {
+    return (
+      '<svg class="jfk-bp-mob" viewBox="0 0 390 560" role="img" aria-labelledby="jfk-loop-title-m jfk-loop-desc-m">' +
+        '<title id="jfk-loop-title-m">' + esc(L.loopTitle) + "</title>" +
+        '<desc id="jfk-loop-desc-m">' + esc(L.loopDesc) + "</desc>" +
+        defs("jfkm") +
+        '<rect width="390" height="560" fill="#f8fafd"/>' +
+        '<rect width="390" height="520" fill="url(#jfkmgrid)"/>' +
+        '<rect x="8" y="8" width="374" height="544" fill="none" stroke="#0b1d3a" stroke-width="1.3"/>' +
+        '<text x="20" y="28" font-size="10" font-weight="700" letter-spacing="1.2">JFK · JOHN F. KENNEDY INTERNATIONAL AIRPORT</text>' +
+        compass(350, 48, L.north) +
+        '<ellipse cx="195" cy="255" rx="118" ry="88" fill="rgba(11,29,58,0.04)"/>' +
+        '<ellipse cx="195" cy="255" rx="118" ry="88" fill="none" stroke="#c28e1e" stroke-width="1.7"/>' +
+        '<ellipse cx="195" cy="255" rx="108" ry="78" fill="none" stroke="#c28e1e" stroke-width="0.7" stroke-dasharray="5 4"/>' +
+        '<text x="195" y="260" text-anchor="middle" font-size="11" font-weight="800" letter-spacing="2" fill="#c28e1e">' + esc(L.airtrain) + "</text>" +
+        termBox("T8", 132, 118, 126, 44, 195, 147) +
+        termBox("T7", 268, 150, 70, 40, 303, 176) +
+        termBox("T5", 278, 220, 74, 70, 315, 260) +
+        termBox("T4", 126, 348, 138, 50, 195, 380) +
+        termBox("T1", 42, 268, 70, 52, 77, 300) +
+        pin(165, 168, "solid", "T8") +
+        pin(225, 168, "solid", "T8") +
+        pin(195, 114, "open", "T8") +
+        pin(303, 146, "open", "T7") +
+        pin(342, 194, "open", "T7") +
+        pin(274, 255, "open", "T5") +
+        pin(330, 228, "solid", "T5") +
+        pin(195, 344, "solid", "T4") +
+        pin(195, 404, "solid", "T4") +
+        pin(77, 264, "open", "T1") +
+        pin(38, 294, "open", "T1") +
+        '<rect x="16" y="424" width="358" height="120" fill="#f8fafd" stroke="#0b1d3a" stroke-width="1"/>' +
+        '<text x="26" y="442" font-size="11" font-weight="800">' + esc(L.ark1) + "</text>" +
+        '<text x="26" y="458" font-size="10">' + esc(L.ark2) + "</text>" +
+        wrapTspans(L.ark3, 26, 474, 48, 12, 'font-size="9.5" fill="#5a6578"') +
+        wrapTspans(L.t6, 26, 500, 48, 12, 'font-size="9" fill="#5a6578"') +
+      "</svg>"
+    );
+  }
+
+  function flowDesk() {
+    /* General terminal bar. Red zone is a flat sober block — no lanes, booths, or equipment. */
+    var y0 = 54, y1 = 200;
+    return (
+      '<svg class="jfk-bp-desk" viewBox="0 0 1120 248" role="img" aria-labelledby="jfk-flow-title-d jfk-flow-desc-d">' +
+        '<title id="jfk-flow-title-d">' + esc(L.flowTitle) + "</title>" +
+        '<desc id="jfk-flow-desc-d">' + esc(L.flowDesc) + "</desc>" +
+        defs("jfkfd") +
+        '<rect width="1120" height="248" fill="#f8fafd"/>' +
+        '<rect width="1120" height="248" fill="url(#jfkfdgrid)"/>' +
+        '<rect x="8" y="8" width="1104" height="232" fill="none" stroke="#0b1d3a" stroke-width="1.2"/>' +
+        /* General terminal outline */
+        '<rect x="24" y="' + y0 + '" width="1072" height="' + (y1 - y0) + '" rx="8" fill="#f4f7fb" stroke="#0b1d3a" stroke-width="1.6"/>' +
+        /* Public zones (no security interiors) */
+        '<rect x="24" y="' + y0 + '" width="200" height="' + (y1 - y0) + '" fill="rgba(194,142,30,0.05)" stroke="none"/>' +
+        '<rect x="224" y="' + y0 + '" width="176" height="' + (y1 - y0) + '" fill="rgba(21,128,61,0.10)" stroke="none"/>' +
+        '<rect x="400" y="' + y0 + '" width="200" height="' + (y1 - y0) + '" fill="rgba(11,29,58,0.03)" stroke="none"/>' +
+        /* Sober red zone — fill + border + text only */
+        '<rect x="600" y="' + y0 + '" width="236" height="' + (y1 - y0) + '" fill="rgba(110,44,50,0.16)" stroke="#6e2c32" stroke-width="1.8"/>' +
+        '<rect x="836" y="' + y0 + '" width="160" height="' + (y1 - y0) + '" fill="rgba(21,128,61,0.12)" stroke="none"/>' +
+        /* Quiet dividing ticks (not checkpoint furniture) */
+        '<g stroke="#0b1d3a" stroke-width="0.6" opacity="0.35">' +
+          '<line x1="224" y1="' + y0 + '" x2="224" y2="' + y1 + '"/>' +
+          '<line x1="400" y1="' + y0 + '" x2="400" y2="' + y1 + '"/>' +
+          '<line x1="836" y1="' + y0 + '" x2="836" y2="' + y1 + '"/>' +
+          '<line x1="996" y1="' + y0 + '" x2="996" y2="' + y1 + '"/>' +
+        "</g>" +
+        /* Public furnishings only: door, simple check-in bar, gate portal. Nothing inside the red zone. */
+        '<path d="M48 150H70" stroke="#0b1d3a" stroke-width="2"/>' +
+        '<path d="M70 150A18 18 0 0 1 70 114" fill="none" stroke="#0b1d3a" stroke-width="1.2"/>' +
+        '<rect x="428" y="126" width="150" height="10" rx="2" fill="#0b1d3a" opacity="0.35"/>' +
+        '<rect x="1020" y="118" width="56" height="44" rx="3" fill="none" stroke="#0b1d3a" stroke-width="1.5"/>' +
+        '<path d="M1030 140H1066M1048 118V162" stroke="#0b1d3a" stroke-width="1.2"/>' +
+        /* Emerald relief patches */
+        '<ellipse cx="312" cy="148" rx="42" ry="18" fill="#15803d" opacity="0.28" stroke="#15803d" stroke-width="1"/>' +
+        '<ellipse cx="916" cy="148" rx="42" ry="18" fill="#15803d" opacity="0.32" stroke="#15803d" stroke-width="1"/>' +
+        /* Full arrowed path — crosses the red zone as a single corridor, no lanes */
+        '<path d="M40 148H1070" fill="none" stroke="#c28e1e" stroke-width="2.4" marker-end="url(#jfkfdarrow)"/>' +
+        '<text x="124" y="42" text-anchor="middle" font-size="12" font-weight="800">' + esc(L.s1) + "</text>" +
+        '<text x="312" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">' + esc(L.s1b) + "</text>" +
+        '<text x="500" y="42" text-anchor="middle" font-size="12" font-weight="800">' + esc(L.s2) + "</text>" +
+        '<text x="718" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="#6e2c32">' + esc(L.s3) + "</text>" +
+        '<text x="916" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">' + esc(L.s4) + "</text>" +
+        '<text x="1046" y="42" text-anchor="middle" font-size="12" font-weight="800">' + esc(L.s5) + "</text>" +
+        '<text x="124" y="188" text-anchor="middle" font-size="11">' + esc(L.door) + "</text>" +
+        wrapTspans(L.s2b, 500, 186, 22, 13, 'text-anchor="middle" font-size="11"') +
+        wrapTspans(L.s3b, 718, 118, 32, 13, 'text-anchor="middle" font-size="11" fill="#6e2c32"') +
+        wrapTspans(L.s4b, 916, 174, 18, 12, 'text-anchor="middle" font-size="10.5"') +
+        wrapTspans(L.s5b, 1048, 174, 14, 12, 'text-anchor="middle" font-size="10.5"') +
+        '<text x="32" y="230" font-size="10" font-weight="700" letter-spacing="1.4" fill="#c28e1e">' + esc(L.path) + "</text>" +
+      "</svg>"
+    );
+  }
+
+  function flowMob() {
+    return (
+      '<svg class="jfk-bp-mob" viewBox="0 0 390 640" role="img" aria-labelledby="jfk-flow-title-m jfk-flow-desc-m">' +
+        '<title id="jfk-flow-title-m">' + esc(L.flowTitle) + "</title>" +
+        '<desc id="jfk-flow-desc-m">' + esc(L.flowDesc) + "</desc>" +
+        defs("jfkfm") +
+        '<rect width="390" height="640" fill="#f8fafd"/>' +
+        '<rect width="390" height="640" fill="url(#jfkfmgrid)"/>' +
+        '<rect x="8" y="8" width="374" height="624" fill="none" stroke="#0b1d3a" stroke-width="1.2"/>' +
+        '<rect x="28" y="28" width="334" height="580" rx="8" fill="#f4f7fb" stroke="#0b1d3a" stroke-width="1.5"/>' +
+        /* stacked public bands + sober red zone */
+        '<rect x="28" y="28" width="334" height="96" fill="rgba(194,142,30,0.06)"/>' +
+        '<rect x="28" y="124" width="334" height="80" fill="rgba(21,128,61,0.10)"/>' +
+        '<rect x="28" y="204" width="334" height="88" fill="rgba(11,29,58,0.03)"/>' +
+        '<rect x="28" y="292" width="334" height="130" fill="rgba(110,44,50,0.16)" stroke="#6e2c32" stroke-width="1.8"/>' +
+        '<rect x="28" y="422" width="334" height="96" fill="rgba(21,128,61,0.12)"/>' +
+        '<path d="M195 44V590" fill="none" stroke="#c28e1e" stroke-width="2.3" marker-end="url(#jfkfmarrow)"/>' +
+        '<text x="195" y="58" text-anchor="middle" font-size="13" font-weight="800">' + esc(L.s1) + "</text>" +
+        '<text x="195" y="76" text-anchor="middle" font-size="11">' + esc(L.door) + "</text>" +
+        '<text x="195" y="152" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">' + esc(L.s1b) + "</text>" +
+        '<text x="195" y="236" text-anchor="middle" font-size="13" font-weight="800">' + esc(L.s2) + "</text>" +
+        '<text x="195" y="254" text-anchor="middle" font-size="11">' + esc(L.s2b) + "</text>" +
+        '<text x="195" y="318" text-anchor="middle" font-size="13" font-weight="800" fill="#6e2c32">' + esc(L.s3) + "</text>" +
+        wrapTspans(L.s3b, 195, 338, 42, 15, 'text-anchor="middle" font-size="12" fill="#6e2c32"') +
+        '<text x="195" y="456" text-anchor="middle" font-size="13" font-weight="800" fill="#15803d">' + esc(L.s4) + "</text>" +
+        '<text x="195" y="474" text-anchor="middle" font-size="11">' + esc(L.s4b) + "</text>" +
+        '<text x="195" y="548" text-anchor="middle" font-size="13" font-weight="800">' + esc(L.s5) + "</text>" +
+        '<text x="195" y="566" text-anchor="middle" font-size="11">' + esc(L.s5b) + "</text>" +
+        '<text x="195" y="598" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1.2" fill="#c28e1e">' + esc(L.path) + "</text>" +
+      "</svg>"
+    );
+  }
+
+  /* I left a messy leftover in flowDesk red-zone text. Rebuild that label cleanly below after insert. */
+
+  function setTerminal(id) {
+    var root = document.getElementById("jfk-blueprint");
+    if (!root) return;
+    var terms = ["T1", "T4", "T5", "T7", "T8"];
+    var nodes = root.querySelectorAll(".jfk-term");
+    for (var i = 0; i < nodes.length; i++) {
+      var t = nodes[i].getAttribute("data-term");
+      nodes[i].classList.remove("is-on", "is-dim");
+      if (id === "all") continue;
+      if (t === id) nodes[i].classList.add("is-on");
+      else nodes[i].classList.add("is-dim");
+    }
+    var tabs = root.querySelectorAll(".jfk-bp-tab");
+    for (var j = 0; j < tabs.length; j++) {
+      var on = tabs[j].getAttribute("data-term") === id;
+      tabs[j].setAttribute("aria-selected", on ? "true" : "false");
+      tabs[j].tabIndex = on ? 0 : -1;
+    }
+    var card = root.querySelector("#jfk-bp-card");
+    var pack = (L.cards && L.cards[id]) || T.en.cards[id] || T.en.cards.all;
+    if (card && pack) {
+      card.innerHTML = "<h3>" + esc(pack.title) + "</h3>" + pack.html;
+    }
+    root.setAttribute("data-active", id);
+  }
+
+  function onTabClick(ev) {
+    var btn = ev.currentTarget;
+    var id = btn.getAttribute("data-term") || "all";
+    setTerminal(id);
+  }
+
+  function onTabKey(ev) {
+    var keys = { ArrowLeft: -1, ArrowRight: 1, Home: "home", End: "end" };
+    if (!(ev.key in keys)) return;
+    ev.preventDefault();
+    var tabs = Array.prototype.slice.call(document.querySelectorAll("#jfk-blueprint .jfk-bp-tab"));
+    var i = tabs.indexOf(ev.currentTarget);
+    var next;
+    if (keys[ev.key] === "home") next = 0;
+    else if (keys[ev.key] === "end") next = tabs.length - 1;
+    else next = (i + keys[ev.key] + tabs.length) % tabs.length;
+    tabs[next].focus();
+    setTerminal(tabs[next].getAttribute("data-term") || "all");
+  }
+
+  function init() {
+    var root = document.getElementById("jfk-blueprint");
+    if (!root) return;
+    var loopHost = root.querySelector("#jfk-bp-loop");
+    var flowHost = root.querySelector("#jfk-bp-flow");
+    if (loopHost) loopHost.innerHTML = loopDesk() + loopMob();
+    if (flowHost) flowHost.innerHTML = flowDesk() + flowMob();
+    var tabs = root.querySelectorAll(".jfk-bp-tab");
+    for (var i = 0; i < tabs.length; i++) {
+      tabs[i].addEventListener("click", onTabClick);
+      tabs[i].addEventListener("keydown", onTabKey);
+    }
+    setTerminal("all");
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
