@@ -1,4 +1,4 @@
-/* ppc-jfk-blueprint.js · 20261201jfk5 · base plate
+/* ppc-jfk-blueprint.js · 20261201jfk6 · base plate
    Interactive terminal filter for the JFK aerospace-blueprint schematic.
    Security / customs / pet-document checks are a sober red zone only — no checkpoint interiors. */
 (function () {
@@ -756,7 +756,7 @@
     /* Marc's zero-text architectural plate, 16:9, coordinates in viewBox 0 0 1024 576. */
     html +=
       '<rect width="1024" height="576" fill="#002b60"/>' +
-      '<image href="/assets/img/airports/bp-jfk-plan.webp?v=20261201jfk5" x="0" y="0" width="1024" height="576" preserveAspectRatio="xMidYMid meet"/>' +
+      '<image href="/assets/img/airports/bp-jfk-plan.webp?v=20261201jfk6" x="0" y="0" width="1024" height="576" preserveAspectRatio="xMidYMid meet"/>' +
       '<rect x="5" y="5" width="1014" height="566" fill="none" stroke="#7fb8ec" stroke-width="1.4"/>' +
       '<rect x="9" y="9" width="1006" height="558" fill="none" stroke="#7fb8ec" stroke-width="0.5"/>';
 

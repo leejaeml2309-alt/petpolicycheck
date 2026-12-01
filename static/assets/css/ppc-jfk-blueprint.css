@@ -1,4 +1,4 @@
-/* ppc-jfk-blueprint.css · 20261201jfk5
+/* ppc-jfk-blueprint.css · 20261201jfk6
    Original PetPolicyCheck aerospace-blueprint schematic for /airport/JFK/
    Public passenger areas only. Security / customs / document checks = sober red zone, no interior layout. */
 
@@ -406,4 +406,328 @@
 }
 @media (prefers-reduced-motion:reduce){
   .jfk-bp-zoom-layer{ will-change:auto; }
+}
+
+
+/* ── Lower page: navy blueprint harmonization (JFK only) ─────────── */
+body:has(#jfk-blueprint){
+  background-color:#072448;
+}
+body:has(#jfk-blueprint) .airport-main{
+  color:#cfe6ff;
+  padding-bottom:36px;
+}
+.airport-main:has(#jfk-blueprint) .airport-back{
+  color:#7dd3fc;
+  text-decoration:none;
+}
+.airport-main:has(#jfk-blueprint) .airport-back:hover,
+.airport-main:has(#jfk-blueprint) .airport-back:focus-visible{
+  color:#e8f4ff;
+  text-decoration:underline;
+}
+.airport-main:has(#jfk-blueprint) .airport-code{
+  color:#f4c553;
+}
+.airport-main:has(#jfk-blueprint) .airport-hero h1{
+  color:#e8f4ff;
+}
+.airport-main:has(#jfk-blueprint) .airport-sub{
+  color:#cfe6ff;
+}
+.airport-main:has(#jfk-blueprint) .airport-hero{
+  border-bottom:1px solid rgba(120,200,255,.22);
+}
+.airport-main:has(#jfk-blueprint) .airport-actions{
+  justify-content:center;
+  gap:10px;
+}
+.airport-main:has(#jfk-blueprint) .airport-actions .btn{
+  appearance:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:9px 16px;
+  border:1px solid #7fb8ec;
+  background:#032659;
+  color:#e8f4ff;
+  text-decoration:none;
+  font:700 .88rem var(--text,system-ui,sans-serif);
+  min-height:44px;
+  box-sizing:border-box;
+}
+.airport-main:has(#jfk-blueprint) .airport-actions .btn:hover,
+.airport-main:has(#jfk-blueprint) .airport-actions .btn:focus-visible{
+  border-color:#38e8ff;
+  color:#38e8ff;
+  outline:none;
+}
+.airport-main:has(#jfk-blueprint) .airport-actions .btn:focus-visible{
+  box-shadow:0 0 0 2px #072448, 0 0 0 4px #38e8ff;
+}
+.airport-main:has(#jfk-blueprint) .airport-actions .btn.ghost{
+  background:transparent;
+}
+
+#jfk-lower{
+  --jfk-navy:#032659;
+  --jfk-navy2:#072448;
+  --jfk-navy3:#0a2f66;
+  --jfk-ice:#cfe6ff;
+  --jfk-cyan:#7dd3fc;
+  --jfk-line:rgba(120,200,255,.22);
+  margin:10px 0 8px;
+  padding:22px 16px 26px;
+  color:var(--jfk-ice);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 23px, rgba(125,211,252,.055) 23px 24px),
+    repeating-linear-gradient(90deg, transparent 0 23px, rgba(125,211,252,.055) 23px 24px),
+    var(--jfk-navy);
+  border:1px solid var(--jfk-line);
+  box-sizing:border-box;
+}
+#jfk-lower .jfk-lower-head{
+  text-align:center;
+  margin:0 auto 20px;
+  max-width:70ch;
+}
+#jfk-lower .jfk-lower-head h2{
+  margin:0 auto 10px;
+  font-size:clamp(1.35rem,2.4vw,1.85rem);
+  line-height:1.2;
+  color:#e8f4ff;
+  text-align:center;
+}
+#jfk-lower .jfk-lower-lead,
+#jfk-lower .jfk-lower-meta{
+  margin:0 auto 8px;
+  text-align:center;
+  font-size:.9rem;
+  line-height:1.45;
+  color:#cfe6ff;
+}
+#jfk-lower .jfk-lower-meta{
+  font-size:.8rem;
+  color:#9ec9ef;
+}
+#jfk-lower a{
+  color:#f4c553;
+  text-decoration:underline;
+  overflow-wrap:anywhere;
+}
+#jfk-lower a:hover,
+#jfk-lower a:focus-visible{
+  color:#ffe08a;
+}
+#jfk-lower a:focus-visible{
+  outline:2px solid #38e8ff;
+  outline-offset:2px;
+}
+
+#jfk-lower .jfk-term-grid,
+#jfk-lower .jfk-util-grid{
+  display:grid;
+  gap:12px;
+  align-items:stretch;
+}
+#jfk-lower .jfk-term-grid{
+  grid-template-columns:1fr;
+  margin:0 0 16px;
+}
+#jfk-lower .jfk-util-grid{
+  grid-template-columns:1fr;
+}
+@media (min-width:720px){
+  #jfk-lower .jfk-term-grid{
+    grid-template-columns:repeat(2, minmax(0,1fr));
+  }
+  #jfk-lower .jfk-util-grid{
+    grid-template-columns:repeat(2, minmax(0,1fr));
+  }
+}
+@media (min-width:1100px){
+  #jfk-lower .jfk-term-grid{
+    grid-template-columns:repeat(3, minmax(0,1fr));
+  }
+  #jfk-lower .jfk-term-grid article:nth-child(4),
+  #jfk-lower .jfk-term-grid article:nth-child(5){
+    /* T7 / T8 sit on a second row, still even */
+  }
+}
+
+#jfk-lower .jfk-info-card{
+  background:var(--jfk-navy3);
+  border:1px solid var(--jfk-line);
+  padding:16px 18px 18px;
+  min-width:0;
+  color:var(--jfk-ice);
+}
+#jfk-lower .jfk-info-card h3{
+  margin:0 0 10px;
+  font-size:1.08rem;
+  line-height:1.25;
+  color:#e8f4ff;
+}
+#jfk-lower .jfk-info-card p{
+  margin:0 0 8px;
+  font-size:.88rem;
+  line-height:1.45;
+  color:var(--jfk-ice);
+}
+#jfk-lower .jfk-info-card p:last-child{margin-bottom:0}
+#jfk-lower .jfk-bp-chip{
+  margin:0 6px 8px 0;
+}
+#jfk-lower .jfk-meta{
+  font-size:.78rem;
+  color:#9ec9ef;
+  margin-top:10px !important;
+}
+#jfk-lower .jfk-src{
+  margin-top:10px;
+  font-size:.78rem;
+  color:#9ec9ef;
+}
+#jfk-lower .jfk-src summary{
+  cursor:pointer;
+  color:#7dd3fc;
+  font-weight:700;
+  list-style:none;
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+}
+#jfk-lower .jfk-src summary::-webkit-details-marker{display:none}
+#jfk-lower .jfk-src summary::before{
+  content:"";
+  width:0;height:0;
+  border-style:solid;
+  border-width:5px 0 5px 7px;
+  border-color:transparent transparent transparent #7dd3fc;
+  transform:rotate(0deg);
+  transition:transform .15s ease;
+}
+#jfk-lower .jfk-src[open] summary::before{transform:rotate(90deg)}
+#jfk-lower .jfk-src .jfk-bp-src{margin:8px 0 0}
+
+#jfk-lower .airport-airlines{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  list-style:none;
+  padding:0;
+  margin:10px 0;
+}
+#jfk-lower .airport-airlines a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:8px 12px;
+  min-height:44px;
+  border:1px solid var(--jfk-line);
+  background:#032659;
+  color:#e8f4ff;
+  text-decoration:none;
+  font-weight:700;
+  font-size:.86rem;
+}
+#jfk-lower .airport-airlines a:hover,
+#jfk-lower .airport-airlines a:focus-visible{
+  border-color:#38e8ff;
+  color:#38e8ff;
+}
+
+#jfk-lower .jfk-official-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+#jfk-lower .jfk-official-list a{
+  display:inline-block;
+  color:#7dd3fc;
+  text-decoration:none;
+  border-bottom:1px solid rgba(125,211,252,.35);
+  padding:2px 0;
+  font-size:.88rem;
+  line-height:1.4;
+}
+#jfk-lower .jfk-official-list a:hover,
+#jfk-lower .jfk-official-list a:focus-visible{
+  color:#ffe08a;
+  border-bottom-color:#f4c553;
+}
+
+body:has(#jfk-blueprint) .airport-disclaimer{
+  margin:18px auto 0;
+  max-width:80ch;
+  text-align:center;
+  font-size:.82rem;
+  line-height:1.45;
+  color:#9ec9ef;
+}
+
+/* Footer transition: stay on the same deep-navy surface */
+body:has(#jfk-blueprint) .foot{
+  background:#072448;
+  color:#cfe6ff;
+  border-top:1px solid rgba(120,200,255,.22);
+}
+body:has(#jfk-blueprint) .foot a{
+  color:#7dd3fc;
+}
+body:has(#jfk-blueprint) .foot a:hover,
+body:has(#jfk-blueprint) .foot a:focus-visible{
+  color:#ffe08a;
+}
+body:has(#jfk-blueprint) .foot h4,
+body:has(#jfk-blueprint) .foot .wm,
+body:has(#jfk-blueprint) .foot .disc{
+  color:#cfe6ff;
+}
+
+@media (max-width:500px){
+  #jfk-lower{padding:16px 10px 20px}
+  .airport-main:has(#jfk-blueprint) .airport-actions .btn{
+    flex:1 1 100%;
+    width:100%;
+  }
+}
+
+#jfk-lower h2::before{display:none!important;background:none;mask:none;-webkit-mask:none}
+#jfk-lower a.jfk-ext{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  margin:4px 0 8px;
+  padding:8px 12px;
+  min-height:44px;
+  border:1px solid rgba(120,200,255,.35);
+  background:#032659;
+  color:#7dd3fc !important;
+  text-decoration:none !important;
+  font-weight:700;
+  font-size:.82rem;
+  line-height:1.3;
+  text-align:center;
+}
+#jfk-lower a.jfk-ext:hover,
+#jfk-lower a.jfk-ext:focus-visible{
+  border-color:#38e8ff;
+  color:#38e8ff !important;
+}
+#jfk-lower .jfk-official-list a.jfk-ext{
+  display:inline;
+  width:auto;
+  min-height:0;
+  margin:0;
+  padding:2px 0;
+  background:transparent;
+  border:0;
+  border-bottom:1px solid rgba(125,211,252,.35);
+  font-weight:inherit;
+  font-size:.88rem;
+  justify-content:flex-start;
 }
