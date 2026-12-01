@@ -484,7 +484,15 @@
   }
 
   function wrapTspans(str, x, y, maxChars, lineH, attrs) {
-    var words = String(str).split(/\s+/), lines = [], cur = "";
+    var raw = String(str).split(/\s+/), words = [], lines = [], cur = "";
+    for (var r = 0; r < raw.length; r++) {
+      if (raw[r].length <= maxChars) words.push(raw[r]);
+      else {
+        var s = raw[r];
+        while (s.length > maxChars) { words.push(s.slice(0, maxChars)); s = s.slice(maxChars); }
+        if (s) words.push(s);
+      }
+    }
     for (var i = 0; i < words.length; i++) {
       var trial = cur ? cur + " " + words[i] : words[i];
       if (trial.length > maxChars && cur) { lines.push(cur); cur = words[i]; }
@@ -573,10 +581,10 @@
         '<g class="jfk-ark">' +
           '<path d="M210 118L210 86L168 58" fill="none" stroke="#0b1d3a" stroke-width="1"/>' +
           '<path d="M160 50l8 14 8-4" fill="none" stroke="#0b1d3a" stroke-width="1"/>' +
-          '<rect x="28" y="118" width="300" height="58" fill="#f8fafd" stroke="#0b1d3a" stroke-width="1"/>' +
+          '<rect x="28" y="118" width="348" height="78" fill="#f8fafd" stroke="#0b1d3a" stroke-width="1"/>' +
           '<text x="40" y="136" font-size="12" font-weight="800">' + esc(L.ark1) + "</text>" +
           '<text x="40" y="152" font-size="11">' + esc(L.ark2) + "</text>" +
-          '<text x="40" y="167" font-size="10" fill="#5a6578">' + esc(L.ark3) + "</text>" +
+          wrapTspans(L.ark3, 40, 168, 46, 13, 'font-size="10" fill="#5a6578"') +
         "</g>" +
         /* Central roadway + AirTrain ring */
         '<ellipse cx="560" cy="355" rx="268" ry="168" fill="rgba(11,29,58,0.04)" stroke="none"/>' +
@@ -613,7 +621,7 @@
         pin(776, 194, "open", "T7", L.pre, 0, -14, "middle") +
         pin(816, 268, "open", "T7", L.post, 52, 4, "start") +
         pin(800, 360, "open", "T5", L.pre, -16, 4, "end") +
-        pin(896, 316, "solid", "T5", L.rooftop, 0, -16, "middle") +
+        pin(896, 316, "solid", "T5", L.rooftop, 0, -36, "middle") +
         pin(560, 492, "solid", "T4", L.pre, 0, -14, "middle") +
         pin(560, 572, "solid", "T4", L.b31, 70, 4, "start") +
         pin(269, 394, "open", "T1", L.pre, 0, -14, "middle") +
@@ -664,55 +672,61 @@
   }
 
   function flowDesk() {
-    /* General terminal bar. Red zone is a flat sober block — no lanes, booths, or equipment. */
-    var y0 = 54, y1 = 200;
+    /* General terminal bar. Red zone is a flat sober block — no lanes, booths, or equipment.
+       Gold path sits in a dedicated upper track; all captions sit below it, inside the box. */
+    var y0 = 54, y1 = 236, arrowY = 90;
     return (
-      '<svg class="jfk-bp-desk" viewBox="0 0 1120 248" role="img" aria-labelledby="jfk-flow-title-d jfk-flow-desc-d">' +
+      '<svg class="jfk-bp-desk" viewBox="0 0 1120 284" role="img" aria-labelledby="jfk-flow-title-d jfk-flow-desc-d">' +
         '<title id="jfk-flow-title-d">' + esc(L.flowTitle) + "</title>" +
         '<desc id="jfk-flow-desc-d">' + esc(L.flowDesc) + "</desc>" +
         defs("jfkfd") +
-        '<rect width="1120" height="248" fill="#f8fafd"/>' +
-        '<rect width="1120" height="248" fill="url(#jfkfdgrid)"/>' +
-        '<rect x="8" y="8" width="1104" height="232" fill="none" stroke="#0b1d3a" stroke-width="1.2"/>' +
-        /* General terminal outline */
+        '<rect width="1120" height="284" fill="#f8fafd"/>' +
+        '<rect width="1120" height="284" fill="url(#jfkfdgrid)"/>' +
+        '<rect x="8" y="8" width="1104" height="268" fill="none" stroke="#0b1d3a" stroke-width="1.2"/>' +
         '<rect x="24" y="' + y0 + '" width="1072" height="' + (y1 - y0) + '" rx="8" fill="#f4f7fb" stroke="#0b1d3a" stroke-width="1.6"/>' +
-        /* Public zones (no security interiors) */
         '<rect x="24" y="' + y0 + '" width="200" height="' + (y1 - y0) + '" fill="rgba(194,142,30,0.05)" stroke="none"/>' +
         '<rect x="224" y="' + y0 + '" width="176" height="' + (y1 - y0) + '" fill="rgba(21,128,61,0.10)" stroke="none"/>' +
         '<rect x="400" y="' + y0 + '" width="200" height="' + (y1 - y0) + '" fill="rgba(11,29,58,0.03)" stroke="none"/>' +
-        /* Sober red zone — fill + border + text only */
         '<rect x="600" y="' + y0 + '" width="236" height="' + (y1 - y0) + '" fill="rgba(110,44,50,0.16)" stroke="#6e2c32" stroke-width="1.8"/>' +
         '<rect x="836" y="' + y0 + '" width="160" height="' + (y1 - y0) + '" fill="rgba(21,128,61,0.12)" stroke="none"/>' +
-        /* Quiet dividing ticks (not checkpoint furniture) */
         '<g stroke="#0b1d3a" stroke-width="0.6" opacity="0.35">' +
           '<line x1="224" y1="' + y0 + '" x2="224" y2="' + y1 + '"/>' +
           '<line x1="400" y1="' + y0 + '" x2="400" y2="' + y1 + '"/>' +
           '<line x1="836" y1="' + y0 + '" x2="836" y2="' + y1 + '"/>' +
           '<line x1="996" y1="' + y0 + '" x2="996" y2="' + y1 + '"/>' +
         "</g>" +
-        /* Public furnishings only: door, simple check-in bar, gate portal. Nothing inside the red zone. */
-        '<path d="M48 150H70" stroke="#0b1d3a" stroke-width="2"/>' +
-        '<path d="M70 150A18 18 0 0 1 70 114" fill="none" stroke="#0b1d3a" stroke-width="1.2"/>' +
-        '<rect x="428" y="126" width="150" height="10" rx="2" fill="#0b1d3a" opacity="0.35"/>' +
-        '<rect x="1020" y="118" width="56" height="44" rx="3" fill="none" stroke="#0b1d3a" stroke-width="1.5"/>' +
-        '<path d="M1030 140H1066M1048 118V162" stroke="#0b1d3a" stroke-width="1.2"/>' +
-        /* Emerald relief patches */
-        '<ellipse cx="312" cy="148" rx="42" ry="18" fill="#15803d" opacity="0.28" stroke="#15803d" stroke-width="1"/>' +
-        '<ellipse cx="916" cy="148" rx="42" ry="18" fill="#15803d" opacity="0.32" stroke="#15803d" stroke-width="1"/>' +
-        /* Full arrowed path — crosses the red zone as a single corridor, no lanes */
-        '<path d="M40 148H1070" fill="none" stroke="#c28e1e" stroke-width="2.4" marker-end="url(#jfkfdarrow)"/>' +
+        /* Icons sit entirely ABOVE the gold path — nothing in the red zone except the path node. */
+        '<g fill="none" stroke="#0b1d3a">' +
+          '<path d="M62 90V68" stroke-width="2.2"/>' +
+          '<path d="M62 68A20 20 0 0 1 82 90" stroke-width="1.2"/>' +
+          '<rect x="448" y="74" width="104" height="8" rx="1.5" fill="#0b1d3a" fill-opacity="0.4" stroke="none"/>' +
+          '<rect x="1026" y="62" width="48" height="22" rx="2" stroke-width="1.5"/>' +
+          '<path d="M1034 73H1066M1050 62V84" stroke-width="1.1"/>' +
+        "</g>" +
+        /* Dedicated upper-third path with small nodes ON the line */
+        '<path d="M40 ' + arrowY + 'H1072" fill="none" stroke="#c28e1e" stroke-width="2.4" marker-end="url(#jfkfdarrow)"/>' +
+        '<g stroke="#0b1d3a" stroke-width="0.7">' +
+          '<circle cx="124" cy="' + arrowY + '" r="5" fill="#c28e1e"/>' +
+          '<circle cx="312" cy="' + arrowY + '" r="6" fill="#15803d"/>' +
+          '<circle cx="500" cy="' + arrowY + '" r="5" fill="#c28e1e"/>' +
+          '<circle cx="718" cy="' + arrowY + '" r="5" fill="#c28e1e"/>' +
+          '<circle cx="916" cy="' + arrowY + '" r="6" fill="#15803d"/>' +
+          '<circle cx="1046" cy="' + arrowY + '" r="5" fill="#c28e1e"/>' +
+        "</g>" +
+        /* Step titles above the terminal box */
         '<text x="124" y="42" text-anchor="middle" font-size="12" font-weight="800">' + esc(L.s1) + "</text>" +
         '<text x="312" y="42" text-anchor="middle" font-size="11" font-weight="700" fill="#15803d">' + esc(L.s1b) + "</text>" +
         '<text x="500" y="42" text-anchor="middle" font-size="12" font-weight="800">' + esc(L.s2) + "</text>" +
         '<text x="718" y="36" text-anchor="middle" font-size="12" font-weight="800" fill="#6e2c32">' + esc(L.s3) + "</text>" +
         '<text x="916" y="42" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">' + esc(L.s4) + "</text>" +
         '<text x="1046" y="42" text-anchor="middle" font-size="12" font-weight="800">' + esc(L.s5) + "</text>" +
-        '<text x="124" y="188" text-anchor="middle" font-size="11">' + esc(L.door) + "</text>" +
-        wrapTspans(L.s2b, 500, 186, 22, 13, 'text-anchor="middle" font-size="11"') +
-        wrapTspans(L.s3b, 718, 118, 32, 13, 'text-anchor="middle" font-size="11" fill="#6e2c32"') +
-        wrapTspans(L.s4b, 916, 174, 18, 12, 'text-anchor="middle" font-size="10.5"') +
-        wrapTspans(L.s5b, 1048, 174, 14, 12, 'text-anchor="middle" font-size="10.5"') +
-        '<text x="32" y="230" font-size="10" font-weight="700" letter-spacing="1.4" fill="#c28e1e">' + esc(L.path) + "</text>" +
+        /* All explanatory captions BELOW the path, inside the box, ≥12px above the bottom border */
+        '<text x="124" y="128" text-anchor="middle" font-size="11">' + esc(L.door) + "</text>" +
+        wrapTspans(L.s2b, 500, 128, 22, 14, 'text-anchor="middle" font-size="11"') +
+        wrapTspans(L.s3b, 718, 128, 30, 14, 'text-anchor="middle" font-size="11" fill="#6e2c32"') +
+        wrapTspans(L.s4b, 916, 128, 18, 14, 'text-anchor="middle" font-size="11"') +
+        wrapTspans(L.s5b, 1046, 128, 14, 14, 'text-anchor="middle" font-size="11"') +
+        '<text x="32" y="262" font-size="10" font-weight="700" letter-spacing="1.4" fill="#c28e1e">' + esc(L.path) + "</text>" +
       "</svg>"
     );
   }
@@ -733,7 +747,15 @@
         '<rect x="28" y="204" width="334" height="88" fill="rgba(11,29,58,0.03)"/>' +
         '<rect x="28" y="292" width="334" height="130" fill="rgba(110,44,50,0.16)" stroke="#6e2c32" stroke-width="1.8"/>' +
         '<rect x="28" y="422" width="334" height="96" fill="rgba(21,128,61,0.12)"/>' +
-        '<path d="M195 44V590" fill="none" stroke="#c28e1e" stroke-width="2.3" marker-end="url(#jfkfmarrow)"/>' +
+        '<path d="M50 44V590" fill="none" stroke="#c28e1e" stroke-width="2.3" marker-end="url(#jfkfmarrow)"/>' +
+        '<g stroke="#0b1d3a" stroke-width="0.7">' +
+          '<circle cx="50" cy="70" r="5" fill="#c28e1e"/>' +
+          '<circle cx="50" cy="160" r="6" fill="#15803d"/>' +
+          '<circle cx="50" cy="248" r="5" fill="#c28e1e"/>' +
+          '<circle cx="50" cy="350" r="5" fill="#c28e1e"/>' +
+          '<circle cx="50" cy="468" r="6" fill="#15803d"/>' +
+          '<circle cx="50" cy="556" r="5" fill="#c28e1e"/>' +
+        "</g>" +
         '<text x="195" y="58" text-anchor="middle" font-size="13" font-weight="800">' + esc(L.s1) + "</text>" +
         '<text x="195" y="76" text-anchor="middle" font-size="11">' + esc(L.door) + "</text>" +
         '<text x="195" y="152" text-anchor="middle" font-size="12" font-weight="800" fill="#15803d">' + esc(L.s1b) + "</text>" +
@@ -749,8 +771,6 @@
       "</svg>"
     );
   }
-
-  /* I left a messy leftover in flowDesk red-zone text. Rebuild that label cleanly below after insert. */
 
   function setTerminal(id) {
     var root = document.getElementById("jfk-blueprint");
