@@ -466,6 +466,8 @@
       if (!atTop) hdr.setAttribute("data-no-menu", "1");
       var oldMenu = document.getElementById("site-menu"); if (oldMenu) oldMenu.remove();
       hdr.querySelectorAll(".menu-btn").forEach(function (b) { b.remove(); });
+      /* Fold logo + search into the single metro header and hide the leftover empty top bar. */
+      if (!atTop) adoptHeaderChrome(nav, hdr);
     }
     document.documentElement.classList.add("ppc-v2");
     var panel = nav.querySelector(".ppc-yard"), tog = nav.querySelector(".ppc-yard__toggle"), sel = cur.li;
@@ -509,9 +511,47 @@
     go(); window.addEventListener("load", go);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
   }
+  function adoptHeaderChrome(nav, hdr) {
+    if (!nav || !hdr) return;
+    var bar = nav.querySelector(".ppc-metro__bar");
+    if (!bar) return;
+    function move() {
+      var brand = hdr.querySelector("a.brand");
+      var search = hdr.querySelector(".ppc-header-search, [data-ppc-search='header']");
+      if (brand && !bar.contains(brand)) {
+        brand.classList.add("ppc-metro__brand");
+        bar.insertBefore(brand, bar.firstChild);
+      }
+      if (search && !bar.contains(search)) {
+        search.classList.add("ppc-metro__search");
+        bar.appendChild(search);
+      }
+    }
+    move();
+    if (!bar.querySelector(".ppc-header-search, [data-ppc-search='header']")) {
+      var obs = new MutationObserver(function () {
+        if (hdr.querySelector(".ppc-header-search, [data-ppc-search='header']")) {
+          move();
+          obs.disconnect();
+        }
+      });
+      obs.observe(hdr, { childList: true, subtree: true });
+      setTimeout(function () { obs.disconnect(); }, 4000);
+    }
+    hdr.setAttribute("hidden", "");
+    document.documentElement.classList.add("ppc-metro-owns-header");
+  }
   function setStickyTop() {
     var h = document.querySelector("header.top");
-    var hh = (h && h.getBoundingClientRect().height) ? Math.round(h.getBoundingClientRect().height) : 62;
+    var metro = document.getElementById("ppc-metro");
+    var headerHidden = !h || h.hasAttribute("hidden") || (h.getBoundingClientRect().height === 0);
+    var hh;
+    if (headerHidden && metro) {
+      var bar = metro.querySelector(".ppc-metro__bar") || metro;
+      hh = Math.round(bar.getBoundingClientRect().height) || 50;
+    } else {
+      hh = (h && h.getBoundingClientRect().height) ? Math.round(h.getBoundingClientRect().height) : 62;
+    }
     document.documentElement.style.setProperty("--ppc-sticky-top", hh + "px");
   }
 
