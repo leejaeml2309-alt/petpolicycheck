@@ -26,7 +26,7 @@
 .cmp-bar{
   display:flex;flex-wrap:nowrap;align-items:center;gap:8px 10px;
   background:var(--navy);border:1px solid var(--line);border-radius:12px;
-  padding:6px 10px;margin:0 0 8px;min-height:42px;
+  padding:6px 10px;margin:0 0 10px;min-height:42px;
 }
 .cmp-bar__lbl{
   font-size:.68rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);
@@ -66,7 +66,7 @@
 .cmp-wt__lbl{font-size:.72rem;color:var(--mut);white-space:nowrap}
 
 /* ---- selected chips + choose ---- */
-.cmp-selected{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px;min-height:32px}
+.cmp-selected{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 8px;min-height:36px}
 .cmp-chip{
   display:inline-flex;align-items:center;gap:6px;background:var(--navy2);
   border:1px solid var(--gold);color:var(--head);border-radius:999px;
@@ -86,7 +86,7 @@
 .cmp-choose[aria-expanded="true"]{background:rgba(240,196,90,.12)}
 
 /* ---- picker ---- */
-.cmp-picker{margin:0 0 10px;border:1px solid var(--line);border-radius:12px;background:var(--navy);padding:0}
+.cmp-picker{margin:0 0 8px;border:1px solid var(--line);border-radius:12px;background:var(--navy);padding:0}
 .cmp-picker[hidden]{display:none}
 .cmp-filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:8px 10px 4px}
 .cmp-search{flex:1 1 180px;min-width:140px}
