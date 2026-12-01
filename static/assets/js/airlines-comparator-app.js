@@ -37,7 +37,8 @@
     region: "all",
     query: "",
     picker: false,
-    tab: 0
+    tab: 0,
+    iata: "500"
   };
 
   function enFallback(k) {
@@ -245,6 +246,57 @@
     return { maxL: maxL * 1.15, maxH: Math.max(maxH * 1.35, 32) };
   }
 
+  /* Industry-standard IATA kennel classes (L x W x H). Not airline limits. */
+  var IATA = {
+    "100": { id: "100", l: 53, w: 40, h: 38, lin: 21, win: 16, hin: 15 },
+    "200": { id: "200", l: 71, w: 52, h: 55, lin: 28, win: 20, hin: 22 },
+    "300": { id: "300", l: 81, w: 57, h: 61, lin: 32, win: 22, hin: 24 },
+    "400": { id: "400", l: 91, w: 64, h: 69, lin: 36, win: 25, hin: 27 },
+    "500": { id: "500", l: 102, w: 69, h: 76, lin: 40, win: 27, hin: 30 },
+    "700": { id: "700", l: 122, w: 81, h: 89, lin: 48, win: 32, hin: 35 }
+  };
+  var IATA_ORDER = ["100", "200", "300", "400", "500", "700"];
+  function currentIata() { return IATA[state.iata] || IATA["500"]; }
+  function iataDimsLabel(it) {
+    it = it || currentIata();
+    return state.unit === "in"
+      ? (it.lin + "\u00d7" + it.win + "\u00d7" + it.hin + " in")
+      : (it.l + "\u00d7" + it.w + "\u00d7" + it.h + " cm");
+  }
+  function noHoldPets(a) {
+    var s = String(a && a.hold_text || "").trim().toLowerCase();
+    return /^(no|none|n\/?a)\b/.test(s) || /no pets/.test(s) || /not applicable/.test(s);
+  }
+  /* Structured numeric hold limits only. Never invent; never treat rental-crate prose as a max. */
+  function holdLimitsCm(a) {
+    if (!a || !a.hold_dims || !a.hold_dims.length) return null;
+    return a.hold_dims.map(dimToCm);
+  }
+  function iataHoldFits(a, it) {
+    var limits = holdLimitsCm(a);
+    if (!limits) return null;
+    it = it || currentIata();
+    return limits.some(function (lim) {
+      return orients(it.l, it.w, lim.l, lim.w) && it.h <= lim.h + 1e-6;
+    });
+  }
+  function crateColorFor(a, it) {
+    var f = iataHoldFits(a, it);
+    if (f === true) return "#34d399";
+    if (f === false) return "#f87171";
+    return "#f5b942";
+  }
+  function iataSelectorHtml() {
+    var btns = IATA_ORDER.map(function (id, i) {
+      var on = state.iata === id;
+      var sep = i ? '<span class="cmp-iata__dot" aria-hidden="true">\u00b7</span>' : "";
+      return sep + '<button type="button" class="cmp-iata__btn' + (on ? " is-on" : "") +
+        '" data-iata="' + id + '" aria-pressed="' + (on ? "true" : "false") + '">' + id + "</button>";
+    }).join("");
+    return '<div class="cmp-iata" role="group" aria-label="IATA">' +
+      '<span class="cmp-iata__lbl">IATA:</span>' + btns + "</div>";
+  }
+
   function drawSvg(a, fit, scale) {
     if (window.PPC_COMPARE_DRAW) {
       return window.PPC_COMPARE_DRAW(a, fit, scale, {
@@ -252,7 +304,9 @@
         fmt: fmt,
         fmtDelta: fmtDelta,
         unit: state.unit,
-        fromCm: fromCm
+        fromCm: fromCm,
+        iata: currentIata(),
+        crateColor: crateColorFor(a, currentIata())
       });
     }
     return "";
@@ -366,7 +420,16 @@
   }
 
   function verdictHtml(a, fit) {
-    if (fit.status === "nocabin") return { cls: "nocabin", html: t("compare.ui.nocabin") };
+    if (fit.status === "nocabin") {
+      var it = currentIata();
+      var dims = iataDimsLabel(it);
+      var vars = { size: it.id, dims: dims };
+      if (noHoldPets(a)) return { cls: "nocabin", html: esc(t("compare.ui.iataNoHold", vars)) };
+      var fits = iataHoldFits(a, it);
+      if (fits === true) return { cls: "ok", html: "<strong>" + esc(t("compare.ui.iataFits", vars)) + "</strong>" };
+      if (fits === false) return { cls: "bad", html: "<strong>" + esc(t("compare.ui.iataExceeds", vars)) + "</strong>" };
+      return { cls: "amber", html: esc(t("compare.ui.iataVaries", vars)) };
+    }
     if (fit.status === "idle") return { cls: "idle", html: t("compare.ui.idle") };
     if (fit.status === "unknown") return { cls: "unknown", html: t("compare.ui.varies") };
     if (fit.status === "ok") return { cls: "ok", html: "<strong>" + esc(t("compare.ui.fits")) + "</strong>" };
@@ -400,6 +463,7 @@
         '<span class="cmp-pill ' + pillClass(a.cabin) + '">' + esc(pillLabel(a)) + "</span>" +
         '<button type="button" class="cmp-col__x" data-remove="' + esc(a.slug) + '" aria-label="' + esc(t("compare.ui.remove") + " " + a.short) + '">×</button></div>' +
         '<div class="cmp-svgwrap">' + svg + "</div>" +
+        (fit.status === "nocabin" ? iataSelectorHtml() : "") +
         '<p class="cmp-verdict ' + v.cls + '">' + v.html + "</p>" +
         "<ul class=\"cmp-facts\">" +
         factRow(t("compare.ui.dims"), displayText(a.size_text), isCheck(a.size_text)) +
@@ -490,6 +554,12 @@
       if (region) { state.region = region.getAttribute("data-region"); render(); return; }
       var tab = e.target.closest("[data-tab]");
       if (tab) { state.tab = +tab.getAttribute("data-tab"); render(); return; }
+      var iataBtn = e.target.closest("[data-iata]");
+      if (iataBtn) {
+        var id = iataBtn.getAttribute("data-iata");
+        if (IATA[id]) { state.iata = id; render(); }
+        return;
+      }
     });
     ["cL", "cW", "cH"].forEach(function (id) {
       document.getElementById(id).addEventListener("input", function () {

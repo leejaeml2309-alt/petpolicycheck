@@ -161,6 +161,24 @@
 
 .cmp-svgwrap{width:100%;height:232px;background:#032659;border:1px solid #7fb8ec;border-radius:10px;overflow:hidden;margin:0 0 6px}
 .cmp-svgwrap svg{width:100%;height:100%;display:block}
+
+.cmp-iata{
+  display:flex;align-items:center;flex-wrap:nowrap;gap:0;margin:-2px 0 6px;
+  font:600 .7rem/1.2 Inter,system-ui,sans-serif;color:var(--ice);
+  white-space:nowrap;min-height:22px;
+}
+.cmp-iata__lbl{color:var(--gold);margin-right:5px;letter-spacing:.04em;font-weight:700}
+.cmp-iata__dot{color:rgba(138,180,232,.55);margin:0 2px;font-weight:700}
+.cmp-iata__btn{
+  appearance:none;background:transparent;border:1px solid rgba(127,184,236,.45);
+  color:var(--ice);border-radius:5px;padding:2px 5px;margin:0;cursor:pointer;
+  font:700 .68rem/1 Inter,system-ui,sans-serif;letter-spacing:.02em;
+}
+.cmp-iata__btn:hover{border-color:var(--gold);color:var(--gold)}
+.cmp-iata__btn.is-on{
+  background:rgba(244,197,83,.18);border-color:var(--gold);color:var(--gold);
+}
+
 .cmp-verdict{
   min-height:28px;margin:0 0 8px;padding:5px 8px;border-radius:8px;
   font:600 .82rem/1.3 Inter,system-ui,sans-serif;
@@ -216,6 +234,8 @@
   #ppc-compare{padding-left:0;padding-right:0}
   .cmp-dims input[type=number],.cmp-wt input[type=number]{width:48px}
   .cmp-presets button{padding:4px 8px}
+  .cmp-iata{font-size:.64rem}
+  .cmp-iata__btn{padding:2px 4px}
 }
 
 #ppc-compare .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

@@ -21,3 +21,12 @@
 "ja":{"compare.ui.recommendedNote":"推奨 · 機種により異なる","compare.ui.variesNote":"機種により異なる"},
 "ko":{"compare.ui.recommendedNote":"권장 · 기종에 따라 다름","compare.ui.variesNote":"기종에 따라 다름"}
 };Object.keys(C).forEach(function(l){S[l]=S[l]||{};Object.keys(C[l]).forEach(function(k){S[l][k]=C[l][k];});});})();
+(function(){var S=(window.PPC_I18N=window.PPC_I18N||{strings:{}}).strings=(window.PPC_I18N.strings||{});var C={
+"en":{"compare.ui.iataVaries":"IATA {size} ({dims}) — Hold / Cargo · varies by aircraft","compare.ui.iataFits":"IATA {size} ({dims}) — Fits in the hold","compare.ui.iataExceeds":"IATA {size} ({dims}) — Exceeds the hold limit","compare.ui.iataNoHold":"IATA {size} ({dims}) — No hold pets"},
+"es":{"compare.ui.iataVaries":"IATA {size} ({dims}) — Bodega / carga · varía según el avión","compare.ui.iataFits":"IATA {size} ({dims}) — Cabe en la bodega","compare.ui.iataExceeds":"IATA {size} ({dims}) — Supera el límite de bodega","compare.ui.iataNoHold":"IATA {size} ({dims}) — No se aceptan mascotas en bodega"},
+"fr":{"compare.ui.iataVaries":"IATA {size} ({dims}) — Soute / cargo · selon l’appareil","compare.ui.iataFits":"IATA {size} ({dims}) — Convient en soute","compare.ui.iataExceeds":"IATA {size} ({dims}) — Dépasse la limite de soute","compare.ui.iataNoHold":"IATA {size} ({dims}) — Pas de soute pour les animaux"},
+"de":{"compare.ui.iataVaries":"IATA {size} ({dims}) — Frachtraum · variiert je nach Flugzeug","compare.ui.iataFits":"IATA {size} ({dims}) — Passt in den Frachtraum","compare.ui.iataExceeds":"IATA {size} ({dims}) — Überschreitet das Frachtraummaß","compare.ui.iataNoHold":"IATA {size} ({dims}) — Keine Tiere im Frachtraum"},
+"it":{"compare.ui.iataVaries":"IATA {size} ({dims}) — Stiva / cargo · varia secondo l’aereo","compare.ui.iataFits":"IATA {size} ({dims}) — Entra in stiva","compare.ui.iataExceeds":"IATA {size} ({dims}) — Supera il limite di stiva","compare.ui.iataNoHold":"IATA {size} ({dims}) — Niente animali in stiva"},
+"ja":{"compare.ui.iataVaries":"IATA {size}（{dims}）— 貨物室 · 機種により異なる","compare.ui.iataFits":"IATA {size}（{dims}）— 貨物室に収まります","compare.ui.iataExceeds":"IATA {size}（{dims}）— 貨物室の制限を超えます","compare.ui.iataNoHold":"IATA {size}（{dims}）— 貨物室でのペット輸送不可"},
+"ko":{"compare.ui.iataVaries":"IATA {size} ({dims}) — 화물칸 · 기종에 따라 다름","compare.ui.iataFits":"IATA {size} ({dims}) — 화물칸에 맞음","compare.ui.iataExceeds":"IATA {size} ({dims}) — 화물칸 제한 초과","compare.ui.iataNoHold":"IATA {size} ({dims}) — 화물칸 반려동물 불가"}
+};Object.keys(C).forEach(function(l){S[l]=S[l]||{};Object.keys(C[l]).forEach(function(k){S[l][k]=C[l][k];});});})();

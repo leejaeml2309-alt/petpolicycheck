@@ -13,6 +13,7 @@
   var INK = "#e8f4ff", INK2 = "#9ec8f0", INK3 = "#7fb8ec";
   var SEC = "#8ec0ee", FILL = "rgba(142, 192, 238, 0.08)";
   var GOLD = "#f4c553", DIMC = "#d8ecff";
+  var AMBER = "#f5b942", HOLD_OK = "#34d399", HOLD_BAD = "#f87171";
   var FIT_F = "rgba(52, 211, 153, 0.18)", FIT_S = "#34d399";
   var BAD_F = "rgba(244, 63, 94, 0.18)", BAD_S = "#fb7185", BAD_S2 = "#f43f5e";
 
@@ -22,7 +23,7 @@
 
   /* Plate intrinsic space is the original 1152×864 artwork (webp may be smaller). */
   var IMG_W = 1152, IMG_H = 864;
-  var IMG_V = "20261201cmp8";
+  var IMG_V = "20261201cmp9";
   /* Physical under-seat bay height on the SIDE plate, used to derive px/cm. */
   var BAY_H_CM = 32;
   /* PIL-measured geometry, original image pixels. */
@@ -40,14 +41,24 @@
     src: "/assets/img/compare/bp-hold-side.webp?v=" + IMG_V,
     floorY: 456, trussY: 252, bayX0: 428, bayX1: 724
   };
-  var HF = { /* hold fuselage, tightly cropped to the outer skin */
+  /* Typical single-deck lower-hold clearances used only to scale the
+     illustrative IATA crate. Never labeled as an airline limit. */
+  var HOLD_H_CM = 163, HOLD_W_CM = 315;
+  var HF = { /* circular fuselage: upper cabin + trapezoidal lower hold */
     src: "/assets/img/compare/bp-hold-fuselage.webp?v=" + IMG_V,
-    w: 832, h: 642,
-    floorY: 415, trussY: 120, wallX0: 110, wallX1: 709
+    w: 872, h: 727,
+    floorY: 641, trussY: 480, wallX0: 278, wallX1: 594
   };
   var SEAT_H_CM = (SS.floorY - SS.headY) / (SS.floorY - SS.panY) * BAY_H_CM;
 
   var _n = 0;
+  function rgbaOf(hex, a) {
+    var h = String(hex || "").replace("#", "");
+    if (h.length === 3) h = h.charAt(0) + h.charAt(0) + h.charAt(1) + h.charAt(1) + h.charAt(2) + h.charAt(2);
+    var r = parseInt(h.slice(0, 2), 16), g = parseInt(h.slice(2, 4), 16), b = parseInt(h.slice(4, 6), 16);
+    if (isNaN(r) || isNaN(g) || isNaN(b)) return "rgba(245,185,66," + a + ")";
+    return "rgba(" + r + "," + g + "," + b + "," + a + ")";
+  }
   function uid(p) { return (p || "bp") + (++_n); }
 
   function esc(s) {
@@ -336,20 +347,21 @@
   }
 
   function crateFront(x, y, w, h, ink) {
-    ink = ink || GOLD;
+    ink = ink || AMBER;
+    var fillA = rgbaOf(ink, 0.42), fillB = rgbaOf(ink, 0.28), fillC = rgbaOf(ink, 0.55);
     var mid = y + h * 0.52;
     var r = Math.min(2.2, w * 0.08, h * 0.08);
     var out = [];
     out.push('<path d="M' + x + ' ' + mid + ' V' + (y + h - r) +
       ' Q' + x + ' ' + (y + h) + ' ' + (x + r) + ' ' + (y + h) +
       ' H' + (x + w - r) + ' Q' + (x + w) + ' ' + (y + h) + ' ' + (x + w) + ' ' + (y + h - r) +
-      ' V' + mid + ' Z" fill="rgba(244,197,83,0.42)" stroke="' + ink + '" stroke-width="1.25"/>');
+      ' V' + mid + ' Z" fill="' + fillA + '" stroke="' + ink + '" stroke-width="1.25"/>');
     out.push('<path d="M' + x + ' ' + mid + ' V' + (y + r + 3) +
       ' Q' + x + ' ' + y + ' ' + (x + r + 3) + ' ' + y +
       ' H' + (x + w - r - 3) + ' Q' + (x + w) + ' ' + y + ' ' + (x + w) + ' ' + (y + r + 3) +
-      ' V' + mid + ' Z" fill="rgba(255,214,120,0.28)" stroke="' + ink + '" stroke-width="1.25"/>');
+      ' V' + mid + ' Z" fill="' + fillB + '" stroke="' + ink + '" stroke-width="1.25"/>');
     out.push('<rect x="' + (x - 1.4) + '" y="' + (mid - 2.0) + '" width="' + (w + 2.8) + '" height="4.0"' +
-      ' fill="rgba(244,197,83,0.55)" stroke="' + ink + '" stroke-width="1.05"/>');
+      ' fill="' + fillC + '" stroke="' + ink + '" stroke-width="1.05"/>');
     out.push(bolt(x - 0.2, mid, 1.0) + bolt(x + w + 0.2, mid, 1.0));
     var dx = x + w * 0.14, dy = y + h * 0.12, dw = w * 0.72, dh = h * 0.74;
     out.push('<rect x="' + dx + '" y="' + dy + '" width="' + dw + '" height="' + dh +
@@ -520,8 +532,9 @@
     return out.join("");
   }
 
-  /* ---------- cargo: plates at 78% of equal half-panes, crate on the deck, L/W/H ticks only ---------- */
-  function drawCargo(id, px, boxes, t, airline) {
+  /* ---------- cargo: large fuselage, IATA crate flush on the LOWER hold floor ---------- */
+  function drawCargo(id, px, boxes, t, airline, opt) {
+    opt = opt || {};
     var out = [];
     /* Tightly cropped fuselage at 92% of the blueprint frame height, centered. */
     var FRAME = 0.92;
@@ -538,22 +551,25 @@
     var wallL = ix(front, HF.wallX0), wallR = ix(front, HF.wallX1);
     var bayTop = iy(front, HF.trussY);
     var bayH = floorY - bayTop;
-    var bayW = wallR - wallL;
-    /* Crate keeps 68x51x58 proportions and sits on the cargo deck in the open bay. */
-    var crateS = Math.min(bayW / CRATE.w, bayH / CRATE.h) * 0.78;
-    var cH = CRATE.h * crateS, cW = CRATE.w * crateS;
+    var iata = opt.iata || { id: "500", w: 69, h: 76, win: 27, hin: 30 };
+    var unit = opt.unit || "cm";
+    var ink = opt.crateColor || AMBER;
+    /* Isotropic scale: hold ceiling 163 cm maps to (floorY - trussY). */
+    var pxCm = bayH / HOLD_H_CM;
+    var cW = iata.w * pxCm, cH = iata.h * pxCm;
     var fx = (wallL + wallR) / 2 - cW / 2;
     var fy = floorY - cH;
-    out.push(crateFront(fx, fy, cW, cH, GOLD));
+    out.push(crateFront(fx, fy, cW, cH, ink));
 
-    /* W / H ticks only -- no invented crate numbers, no words. */
+    var wLab = unit === "in" ? (iata.win + " in") : (iata.w + " cm");
+    var hLab = unit === "in" ? (iata.hin + " in") : (iata.h + " cm");
     var dimBelow = Math.min(VB_H - 10, floorY + 16);
     out.push(ext(fx, floorY, fx, dimBelow, INK3));
     out.push(ext(fx + cW, floorY, fx + cW, dimBelow, INK3));
-    out.push(dimLine(fx, dimBelow, fx + cW, dimBelow, "W", boxes, { below: true, fs: 8.2 }));
-    var chx = Math.max(x + 10, fx - 14);
+    out.push(dimLine(fx, dimBelow, fx + cW, dimBelow, wLab, boxes, { below: true, fs: 8.2 }));
+    var chx = Math.max(x + 10, fx - 18);
     out.push(ext(chx, floorY, chx, fy, INK3));
-    out.push(dimLine(chx, floorY, chx, fy, "H", boxes, { align: "left", fs: 8.2 }));
+    out.push(dimLine(chx, floorY, chx, fy, hLab, boxes, { align: "left", fs: 8.2 }));
     return out.join("");
   }
 
@@ -572,7 +588,7 @@
     var isCargo = !!(airline && airline.cabin === "no") || (fit && fit.status === "nocabin");
     parts.push(paper(id, isCargo ? { single: true } : null));
     if (isCargo) {
-      parts.push(drawCargo(id, px, boxes, t, airline));
+      parts.push(drawCargo(id, px, boxes, t, airline, opt));
     } else {
       parts.push(drawCabin(id, px, airline, fit, unit, fmt, fmtDelta, fromCm, boxes, t));
     }
