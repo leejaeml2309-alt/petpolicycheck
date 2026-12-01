@@ -1,0 +1,1345 @@
+[
+ {
+  "slug": "aeromexico",
+  "name": "Aeromexico",
+  "status": "verified",
+  "verified": "Checked 7 Nov 2026",
+  "source": "https://www.aeromexico.com/es_mx/vuelos-con-mascotas",
+  "summary": "Cabin: Yes · Hold: Yes",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes",
+   "species": "Small dogs and cats",
+   "size": "To be confirmed with the airline",
+   "weight": "9 kg including carrier",
+   "size_cabin": [],
+   "weight_cabin": [
+    "9 kg including carrier"
+   ],
+   "carrier_type": []
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "Yes: larger pets in hold with approved crate, health certificate, advance reservation",
+   "crate": [
+    "Yes: larger pets in hold with approved crate, health certificate, advance reservation"
+   ],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "To be confirmed with the airline",
+   "seasonal": "To be confirmed with the airline",
+   "season_notes": [],
+   "route": "No exotic species, min 8 weeks; Aeromexico flies MEX/MTY-Tokyo NRT",
+   "snub": null
+  }
+ },
+ {
+  "slug": "air-canada",
+  "name": "Air Canada",
+  "status": "verified",
+  "verified": "Last verified Oct 22, 2026",
+  "source": "https://www.aircanada.com/ca/en/aco/home/plan/special-assistance/pets.html",
+  "summary": "Cabin: Yes · Hold / cargo: See restrictions",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes",
+   "species": "Cats and small dogs (one per passenger, at least 10 weeks old)",
+   "size": "Soft-sided only. Most mainline jets: 43 x 40 x 20 cm (17 x 16 x 8 in) L x W x H; Dash 8-400/E175/CRJ900: 55 x 40 x 27 cm; widebody Business Class: 41 x 21 x 28 cm",
+   "weight": "Baggage compartment: up to 45 kg (100 lb) pet + kennel; max 292 cm (115 in) linear",
+   "size_cabin": [
+    "Soft-sided only.",
+    "Most mainline jets: 43 x 40 x 20 cm (17 x 16 x 8 in) L x W x H; Dash 8-400/E175/CRJ900: 55 x 40 x 27 cm; widebody Business Class: 41 x 21 x 28 cm"
+   ],
+   "weight_cabin": [],
+   "carrier_type": [
+    "Soft-sided only."
+   ]
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "Yes, in the baggage compartment (hard-sided kennel) with seasonal and route embargoes; Air Canada Cargo (AC Animals) for unaccompanied pets.",
+   "crate": [
+    "Yes, in the baggage compartment (hard-sided kennel) with seasonal and route embargoes",
+    "Baggage compartment: up to 45 kg (100 lb) pet + kennel"
+   ],
+   "size_hold": [],
+   "weight_hold": [
+    "Baggage compartment: up to 45 kg (100 lb) pet + kennel; max 292 cm (115 in) linear"
+   ],
+   "breed": "Short/snub-nosed (brachycephalic) dog breeds cannot travel in the baggage compartment; 'strong' breeds need reinforced crates.",
+   "seasonal": "",
+   "season_notes": [
+    "Many seasonal baggage-compartment embargoes (e.g. Dec 18 - Jan 4 no checked pets or cargo)."
+   ],
+   "route": "No pet carriers on Air Canada Jetz or codeshare flights operated by partners; no cabin pets in Premium Economy. Many seasonal baggage-compartment embargoes (e.g. Dec 18 - Jan 4 no checked pets or cargo).",
+   "snub": {
+    "hold_status": "Refused",
+    "hold": "Short/snub-nosed (brachycephalic) dog breeds cannot travel in the baggage compartment. Named breed list not published on the pets page. Seasonal heat/cold and route embargoes also apply.",
+    "conditions": "Baggage: hard-sided kennel; summer heat limits (e.g. many U.S. cities May 1–Nov 30 when >29.5°C/85°F); winter cold limits; peak Dec 18–Jan 4 no pets as checked baggage/cargo. Soft-sided only in cabin (from June 1, 2025).",
+    "checked": "Checked Nov 9, 2026",
+    "season": [
+     "summer heat limits (e.g. many U.S. cities May 1–Nov 30 when >29.5°C/85°F)",
+     "winter cold limits"
+    ]
+   }
+  }
+ },
+ {
+  "slug": "air-france",
+  "name": "Air France",
+  "status": "verified",
+  "verified": "Last verified Oct 22, 2026",
+  "source": "https://wwws.airfrance.us/information/passagers/voyager-avec-son-animal-chien-chat",
+  "summary": "Cabin: Yes · Hold / cargo: See restrictions",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes",
+   "species": "Cats and dogs",
+   "size": "Soft-sided bag, max 46 x 28 x 24 cm (per Air France's official cabin checklist PDF, Oct 2025)",
+   "weight": "8 kg (17.64 lb) pet + carrier in cabin; over 8 kg and up to 75 kg (165.35 lb) must travel in the hold",
+   "size_cabin": [
+    "Soft-sided bag, max 46 x 28 x 24 cm (per Air France's official cabin checklist PDF, Oct 2025)"
+   ],
+   "weight_cabin": [
+    "8 kg (17.64 lb) pet + carrier in cabin; over 8 kg and up to 75 kg (165.35 lb) must travel in the hold"
+   ],
+   "carrier_type": [
+    "Soft-sided bag, max 46 x 28 x 24 cm (per Air France's official cabin checklist PDF, Oct 2025)"
+   ]
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "Yes: pets over 8 kg and up to 75 kg with carrier travel in the hold (subject to availability).",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [
+    "8 kg (17.64 lb) pet + carrier in cabin; over 8 kg and up to 75 kg (165.35 lb) must travel in the hold"
+   ],
+   "breed": "Check with airline",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "Check with airline",
+   "snub": {
+    "hold_status": "Not stated",
+    "hold": "Not stated on the official page for ordinary pets on the pet travel page.",
+    "conditions": "Ordinary pets: hold booking ≤24 h before departure. Service dogs: see scoped note (hold ban for snub-nosed assistance dogs only). Ordinary-pet snub-nosed hold rule still not stated on the general pet page",
+    "checked": "Checked Nov 9, 2026",
+    "season": []
+   }
+  }
+ },
+ {
+  "slug": "air-premia",
+  "name": "Air Premia",
+  "status": "verified",
+  "verified": "Checked 7 Nov 2026",
+  "source": "https://www.airpremia.com/a/en/support/need/pet",
+  "summary": "Cabin: Yes · Hold: Yes",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes",
+   "species": "Dogs, cats and birds",
+   "size": "To be confirmed with the airline",
+   "weight": "To be confirmed with the airline",
+   "size_cabin": [],
+   "weight_cabin": [],
+   "carrier_type": []
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "Yes, max 2 in hold per aircraft; up to 45 kg incl. container (fee bands)",
+   "crate": [
+    "up to 45 kg incl. container (fee bands)"
+   ],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "To be confirmed with the airline",
+   "seasonal": "To be confirmed with the airline",
+   "season_notes": [],
+   "route": "No pets ICN → HKG. Not in an emergency exit or front row.",
+   "snub": null
+  }
+ },
+ {
+  "slug": "air-transat",
+  "name": "Air Transat",
+  "status": "verified",
+  "verified": "Last verified Nov 18, 2026",
+  "source": "https://www.airtransat.com/en-CA/travel-information/special-services/pets-and-service-dogs",
+  "summary": "Cabin: Yes · Hold: Yes",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes",
+   "species": "Domestic cats and dogs only. All other animals are not accepted on Air Transat flights.",
+   "size": "Cabin: soft-sided only, must not exceed 25 cm (10 in) in height × 24 cm (9.5 in) in width × 43 cm (17 in) in length, and must fit under the seat. Hard-sided carriers are not permitted in the cabin.",
+   "weight": "Cabin: must not exceed 8 kg. Hold: maximum 45 kg (99 lb) including the carrier.",
+   "size_cabin": [
+    "Cabin: soft-sided only, must not exceed 25 cm (10 in) in height × 24 cm (9.5 in) in width × 43 cm (17 in) in length, and must fit under the seat.",
+    "Hard-sided carriers are not permitted in the cabin."
+   ],
+   "weight_cabin": [
+    "Cabin: must not exceed 8 kg."
+   ],
+   "carrier_type": [
+    "Cabin: soft-sided only, must not exceed 25 cm (10 in) in height × 24 cm (9.5 in) in width × 43 cm (17 in) in length, and must fit under the seat.",
+    "Hard-sided carriers are not permitted in the cabin."
+   ]
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "Yes: cats and dogs in the checked baggage hold, in a plain rigid leak-proof plastic cage (wire doors are acceptable; cages with a top petting door are not). Maximum carrier size at check-in: 122 cm × 81.3 cm × 89 cm (48 × 32 × 35 in). Larger cages must go via Air Transat cargo, with advance arrangements. Hold space is not available on connecting or codeshare flights, flights operated by another carrier, vacation packages, or Train + Air.",
+   "crate": [
+    "Yes: cats and dogs in the checked baggage hold, in a plain rigid leak-proof plastic cage (wire doors are acceptable; cages with a top petting door are not)."
+   ],
+   "size_hold": [],
+   "weight_hold": [
+    "Hold: maximum 45 kg (99 lb) including the carrier."
+   ],
+   "breed": "Air Transat will not transport the following breeds or mixed breeds, including one or more of these: mastiffs (all breeds, including Dogo Argentino, Bandog, Boerboel, Fila Brasileiro, Cane Corso, Neapolitan, Presa Canario and Tosa Inu); pit bulls (all breeds, including American Bully, American Pit Bull Terrier, American Staffordshire Terrier and Staffordshire Bull Terrier); Akita; Caucasian Ovcharka; Kangal/Anatolian Shepherd (Karabash); Rottweiler; wolf-dog hybrids; and Doberman Pinscher. Bull Mastiffs and French Mastiffs (Dogue de Bordeaux) are exempt from that list and are accepted. For the hold, the official page also lists French Bulldogs and American Bulldogs among breeds it is unable to transport, and states that French Bulldogs are allowed in the cabin only. Other brachycephalic (snub-nosed) dogs and cats not on the refusal list are accepted in the hold only with extra conditions, including a kennel one size larger than the normal standard and ventilation openings on all four sides.",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "Cabin pets are not available on codeshare flights or vacation packages. To and from the United Kingdom, cats and dogs are accepted as cargo only (certified service dogs are excepted). To the Republic of Ireland, cats and dogs are accepted as cargo only (certified service dogs excepted); from Ireland, cats and dogs may be accepted in the cabin, in the hold, or as cargo, subject to Air Transat's acceptance conditions.",
+   "snub": null
+  }
+ },
+ {
+  "slug": "alaska",
+  "name": "Alaska Airlines (and Hawaiian Airlines)",
+  "status": "verified",
+  "verified": "Last verified Oct 22, 2026",
+  "source": "https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets",
+  "summary": "Cabin: Yes · Hold / cargo: See restrictions",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes",
+   "species": "Check with airline",
+   "size": "Soft-sided carrier max 17 x 11 x 9.5 in (per Alaska's official newsroom, Aug 26, 2026)",
+   "weight": "Baggage compartment: up to 150 lb pet + kennel combined (official newsroom, Aug 26, 2026)",
+   "size_cabin": [
+    "Soft-sided carrier max 17 x 11 x 9.5 in (per Alaska's official newsroom, Aug 26, 2026)"
+   ],
+   "weight_cabin": [],
+   "carrier_type": [
+    "Soft-sided carrier max 17 x 11 x 9.5 in (per Alaska's official newsroom, Aug 26, 2026)"
+   ]
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "Yes: temperature-controlled baggage compartment on your flight, or Pet Connect via Alaska Air Cargo for unaccompanied pets.",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [
+    "Baggage compartment: up to 150 lb pet + kennel combined (official newsroom, Aug 26, 2026)"
+   ],
+   "breed": "Brachycephalic (short-nosed) dogs are not permitted in the baggage compartment (official newsroom).",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "Check with airline",
+   "snub": {
+    "hold_status": "Refused",
+    "hold": "Brachycephalic (short-nosed) dogs and cats and mixes are not accepted in the cargo compartment. Passenger pets page: baggage-compartment pets are subject to breed restrictions. Alaska Air Cargo notice: ban on AS/HA/QX cargo hold from Oct 1, 2026.",
+    "conditions": "Cargo weather: often refused above 85°F (29.5°C) or below 45°F (7°C); cold exception with acclimation certificate (within 10 days). Baggage compartment also subject to travel-date embargoes and fleet restrictions. Cabin booking via chat/phone after passenger ticket.",
+    "checked": "Checked Nov 9, 2026",
+    "season": [
+     "Cargo weather: often refused above 85°F (29.5°C) or below 45°F (7°C)",
+     "cold exception with acclimation certificate (within 10 days).",
+     "Baggage compartment also subject to travel-date embargoes and fleet restrictions."
+    ]
+   }
+  }
+ },
+ {
+  "slug": "american",
+  "name": "American Airlines",
+  "status": "verified",
+  "verified": "Last verified Oct 22, 2026",
+  "source": "https://www.aa.com/i18n/travel-info/special-assistance/pets.jsp",
+  "summary": "Cabin: Yes · Hold / cargo: See restrictions",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes",
+   "species": "Cats and dogs",
+   "size": "Soft-sided (recommended): 18 x 11 x 11 in (46 x 28 x 28 cm); hard-sided mainline: 19 x 13 x 9 in; hard-sided American Eagle: 16 x 12 x 8 in",
+   "weight": "20 lb (9.07 kg) pet + carrier on A321T premium cabins; checked kennel max 100 lb (45 kg) combined. No general in-cabin limit stated.",
+   "size_cabin": [
+    "Soft-sided (recommended): 18 x 11 x 11 in (46 x 28 x 28 cm); hard-sided mainline: 19 x 13 x 9 in; hard-sided American Eagle: 16 x 12 x 8 in"
+   ],
+   "weight_cabin": [
+    "20 lb (9.07 kg) pet + carrier on A321T premium cabins",
+    "No general in-cabin limit stated."
+   ],
+   "carrier_type": [
+    "Soft-sided (recommended): 18 x 11 x 11 in (46 x 28 x 28 cm)",
+    "hard-sided mainline: 19 x 13 x 9 in",
+    "hard-sided American Eagle: 16 x 12 x 8 in"
+   ]
+  },
+  "hold": {
+   "status": "See rules",
+   "option": "Checked pets only for active-duty U.S. Military and State Department Foreign Service on official orders. Others: American Airlines Cargo (PetEmbark).",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [
+    "checked kennel max 100 lb (45 kg) combined."
+   ],
+   "breed": "Checked: brachycephalic cats (e.g. Burmese, Persian, Himalayan, Exotic Shorthair) and brachycephalic dogs (e.g. Boxer, Bulldog, Pug, Shih Tzu, Pit Bull, Mastiff, and more).",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "No carry-on pets to/from Hawaii, Jamaica, Argentina, Brazil, Chile, Colombia, Uruguay, or on trans-Atlantic and trans-Pacific trips.",
+   "snub": {
+    "hold_status": "Refused",
+    "hold": "Checked pets (military/State Dept only) and American Airlines Cargo (PetEmbark): brachycephalic / snub-nosed dogs and cats and mixes not accepted. PetEmbark also requires a vet-signed breed verification form.",
+    "conditions": "Checked/passenger: heat >85°F / cold <45°F (acclimation letter 20–45°F); PHX/TUS/LAS/PSP May 1–Sep 30 non-cabin embargo. PetEmbark: ground temps 45–85°F; breed verification form required for all dogs/cats; no sedation.",
+    "checked": "Checked Nov 9, 2026",
+    "season": [
+     "Checked/passenger: heat >85°F / cold <45°F (acclimation letter 20–45°F)",
+     "PHX/TUS/LAS/PSP May 1–Sep 30 non-cabin embargo.",
+     "PetEmbark: ground temps 45–85°F"
+    ]
+   }
+  }
+ },
+ {
+  "slug": "ana",
+  "name": "ANA (All Nippon Airways)",
+  "status": "verified",
+  "verified": "Checked 7 Nov 2026",
+  "source": "https://www.ana.co.jp/en/jp/guide/reservation/support/international/pets/",
+  "summary": "No cabin pets · Hold: Yes",
+  "cabin": {
+   "status": "No",
+   "pets_in_cabin": "No",
+   "species": "To be confirmed with the airline",
+   "size": "Not applicable — no cabin pets",
+   "weight": "Not applicable — no cabin pets",
+   "size_cabin": [],
+   "weight_cabin": [],
+   "carrier_type": []
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "Yes: as checked baggage in the hold, ANA-operated + ANA flight number only (not partner-code bookings)",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "To be confirmed with the airline",
+   "seasonal": "To be confirmed with the airline",
+   "season_notes": [],
+   "route": "North America/Latin America (US, Canada, Mexico) = Area 1; Japan & Korea = Area 3",
+   "snub": null
+  }
+ },
+ {
+  "slug": "asiana",
+  "name": "Asiana Airlines",
+  "status": "verified",
+  "verified": "Checked 7 Nov 2026",
+  "source": "https://flyasiana.com/C/KR/EN/contents/traveling-with-pets",
+  "summary": "Cabin: Yes · Hold: Yes",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes",
+   "species": "Dogs, cats and pet birds",
+   "size": "45 × 32 × 21 cm; soft carriers up to 26 cm high if compressible to 21 cm",
+   "weight": "7 kg including carrier",
+   "size_cabin": [
+    "45 × 32 × 21 cm; soft carriers up to 26 cm high if compressible to 21 cm"
+   ],
+   "weight_cabin": [
+    "7 kg including carrier"
+   ],
+   "carrier_type": [
+    "soft carriers up to 26 cm high if compressible to 21 cm"
+   ]
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "Yes: up to 2 per adult; max 45 kg incl. cage, cage L+W+H <=285 cm, height <=84 cm; not on A321 international routes",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "To be confirmed with the airline",
+   "seasonal": "To be confirmed with the airline",
+   "season_notes": [],
+   "route": "Cabin: one pet per adult; children cannot travel with cabin pets. No under-seat storage in Business except A321. Hold not available on A321 international routes.",
+   "snub": null
+  }
+ },
+ {
+  "slug": "avelo",
+  "name": "Avelo Airlines",
+  "status": "verified",
+  "verified": "Last verified Nov 18, 2026",
+  "source": "https://www.aveloair.com/help/pet-policy",
+  "summary": "Cabin: Yes · Hold: No",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes (domestic flights only)",
+   "species": "Small vaccinated domestic cats, dogs, rabbits and birds only",
+   "size": "Hard-sided: 17\"L × 13\"H × 9\"W (43 × 33 × 22 cm); soft-sided containers must fit in the same space",
+   "weight": "",
+   "size_cabin": [
+    "Hard-sided: 17\"L × 13\"H × 9\"W (43 × 33 × 22 cm); soft-sided containers must fit in the same space"
+   ],
+   "weight_cabin": [],
+   "carrier_type": [
+    "Hard-sided: 17\"L × 13\"H × 9\"W (43 × 33 × 22 cm)",
+    "soft-sided containers must fit in the same space"
+   ]
+  },
+  "hold": {
+   "status": "No",
+   "option": "No. Avelo does not allow pets in the cargo bin or aircraft cargo compartment.",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "Pets are accepted on domestic flights only (Contract of Carriage, effective 4 November 2026).",
+   "snub": null
+  }
+ },
+ {
+  "slug": "breeze",
+  "name": "Breeze Airways",
+  "status": "verified",
+  "verified": "Last verified Nov 18, 2026",
+  "source": "https://media.flybreeze.com/docs/policies/contractofcarriage.pdf",
+  "summary": "Cabin: Yes · Hold: No",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes (domestic flights only)",
+   "species": "Domesticated cats and dogs",
+   "size": "Soft-sided only, not exceeding 17\" × 8\" × 13\" (L × W × H), and must fit under the seat",
+   "weight": "The pet must weigh 25 lb or less",
+   "size_cabin": [
+    "Soft-sided only, not exceeding 17\" × 8\" × 13\" (L × W × H), and must fit under the seat"
+   ],
+   "weight_cabin": [
+    "The pet must weigh 25 lb or less"
+   ],
+   "carrier_type": [
+    "Soft-sided only, not exceeding 17\" × 8\" × 13\" (L × W × H), and must fit under the seat"
+   ]
+  },
+  "hold": {
+   "status": "No",
+   "option": "No. Breeze does not accept cats, dogs or other animals as cargo or as checked baggage.",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "Pets are not permitted on international flights. The guest may not sit in the Breeze Ascent section, in the row immediately behind Breeze Ascent, or in an exit row.",
+   "snub": null
+  }
+ },
+ {
+  "slug": "british-airways",
+  "name": "British Airways",
+  "status": "verified",
+  "verified": "Last verified Oct 22, 2026",
+  "source": "https://www.britishairways.com/content/information/travel-assistance/travelling-with-pets",
+  "summary": "Cabin: No · Hold / cargo: See restrictions",
+  "cabin": {
+   "status": "No",
+   "pets_in_cabin": "No",
+   "species": "None (no pets in the cabin on any route)",
+   "size": "Not applicable: BA carries no pets in the cabin",
+   "weight": "Check with airline",
+   "size_cabin": [],
+   "weight_cabin": [],
+   "carrier_type": []
+  },
+  "hold": {
+   "status": "See rules",
+   "option": "Pets travel in the hold, arranged by partners: PetAir UK (from the UK) or IAG Cargo (to the UK).",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "Check with airline",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "Check with airline",
+   "snub": {
+    "hold_status": "Restricted",
+    "hold": "Pets travel in the hold via partners. IAG Cargo (BA cargo arm): some snub-nosed breeds of cats and dogs may not be accepted — confirm with the pet travel agent. PetAir UK (BA partner from the UK) publishes guidance on flat-faced/BOAS travel but no named absolute ban list on the pages read today.",
+    "conditions": "From UK: PetAir UK. To UK: IAG Cargo. IAG Cargo: snub-nosed pets require 10% larger container than minimum. Always confirm breed acceptance with the assigned pet travel agent before booking. No named snub-nosed breed list on BA or IAG Cargo Pets pages — acceptance case-by-case via pet travel agent",
+    "checked": "Checked Nov 9, 2026",
+    "season": []
+   }
+  }
+ },
+ {
+  "slug": "delta",
+  "name": "Delta Air Lines",
+  "status": "verified",
+  "verified": "Last verified Oct 22, 2026",
+  "source": "https://www.delta.com/us/en/pet-travel/overview",
+  "summary": "Cabin: Yes · Hold / cargo: See restrictions",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes",
+   "species": "Small dogs, cats and household birds (birds only within the contiguous U.S.)",
+   "size": "Depends on aircraft under-seat space; Delta recommends a soft-sided kennel of max 18 x 11 x 11 in, which fits most aircraft",
+   "weight": "Check with airline",
+   "size_cabin": [
+    "Depends on aircraft under-seat space; Delta recommends a soft-sided kennel of max 18 x 11 x 11 in, which fits most aircraft"
+   ],
+   "weight_cabin": [],
+   "carrier_type": [
+    "Delta recommends a soft-sided kennel of max 18 x 11 x 11 in, which fits most aircraft"
+   ]
+  },
+  "hold": {
+   "status": "No",
+   "option": "No checked pets for the general public. Delta Cargo ships pets only for active U.S. Military or U.S. State Department Foreign Service personnel with permanent change of station orders (until further notice).",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "Brachycephalic (snub-nosed) dogs, cats and their mixes are not permitted in cargo (per Delta's Shipping Your Pet page).",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "No in-cabin pets to/from Australia, Barbados, Brazil/Colombia/Dominican Republic (originating), Hawaii (flights to), Hong Kong, Iceland, Jamaica, New Zealand, South Africa, United Kingdom, United Arab Emirates. No pets in Delta One, Delta Premium or international Business.",
+   "snub": {
+    "hold_status": "Refused",
+    "hold": "Until further notice, Delta Cargo ships pets only for active U.S. Military / State Dept FSO with PCS orders. Brachycephalic (snub-nosed) dogs, cats and mixes are not permitted as cargo on any Delta or Delta Connection flight (Delta Cargo Restricted Animals + Shipping Your Pet).",
+    "conditions": "Cargo weather: not shipped if ground temp >80°F (27°C) or <20°F (−7°C); acclimation certificate 20–45°F. Cabin destination exceptions on Overview. Soft kennel recommended max 18×11×11 in.",
+    "checked": "Checked Nov 9, 2026",
+    "season": [
+     "Cargo weather: not shipped if ground temp >80°F (27°C) or <20°F (−7°C)",
+     "acclimation certificate 20–45°F."
+    ]
+   }
+  }
+ },
+ {
+  "slug": "finnair",
+  "name": "Finnair",
+  "status": "verified",
+  "verified": "Last verified Nov 18, 2026",
+  "source": "https://www.finnair.com/en/pets-on-finnair-flights",
+  "summary": "Cabin: Yes · Hold: Yes",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes",
+   "species": "Cats and dogs may travel in the cabin or the hold from EU and non-EU countries. Pet rabbits, tortoises and hedgehogs are allowed in the cabin or the hold only from EU countries. Ferrets may travel in the hold from EU and non-EU countries. All other species are forbidden on board and can only be shipped as cargo.",
+   "size": "Cabin, on Finnair- and Norra-operated flights: soft carriers 55 × 40 × 23 cm (21.7 × 15.7 × 9.1 in), with 23 cm the maximum compressed height; hard carriers 35 × 30 × 20 cm (14.8 × 11.9 × 7.9 in). Hold crate maxima (L × W × H): 122 × 81 × 89 cm on Airbus A319, A320, A321, A330 and A350; 101 × 68 × 76 cm on Embraer E90 (Norra); 81 × 57 × 53 cm on ATR (Norra).",
+   "weight": "Cabin: maximum total weight of the carrier and the pet is 8 kg (17.6 lb). Hold: 75 kg (165 lb) on Finnair-operated flights; 50 kg (110 lb) on Norra-operated flights. Above those hold limits, the pet must be shipped as cargo.",
+   "size_cabin": [
+    "Cabin, on Finnair- and Norra-operated flights: soft carriers 55 × 40 × 23 cm (21.7 × 15.7 × 9.1 in), with 23 cm the maximum compressed height; hard carriers 35 × 30 × 20 cm (14.8 × 11.9 × 7.9 in)."
+   ],
+   "weight_cabin": [
+    "Cabin: maximum total weight of the carrier and the pet is 8 kg (17.6 lb)."
+   ],
+   "carrier_type": [
+    "Cabin, on Finnair- and Norra-operated flights: soft carriers 55 × 40 × 23 cm (21.7 × 15.7 × 9.1 in), with 23 cm the maximum compressed height",
+    "hard carriers 35 × 30 × 20 cm (14.8 × 11.9 × 7.9 in)."
+   ]
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "Yes: bigger dogs and ferrets may travel in the hold on the same flight if weight and crate limits are met. Cargo is required when the combined weight exceeds the hold limit, for species other than dogs, cats, pet rabbits, tortoises, hedgehogs and ferrets, when travelling from outside the EU (except dogs, cats and ferrets), when travelling to or via certain countries, and for unaccompanied animals and animals brought by a third person from outside the EU.",
+   "crate": [
+    "Yes: bigger dogs and ferrets may travel in the hold on the same flight if weight and crate limits are met.",
+    "Hold crate maxima (L × W × H): 122 × 81 × 89 cm on Airbus A319, A320, A321, A330 and A350"
+   ],
+   "size_hold": [
+    "Hold crate maxima (L × W × H): 122 × 81 × 89 cm on Airbus A319, A320, A321, A330 and A350; 101 × 68 × 76 cm on Embraer E90 (Norra); 81 × 57 × 53 cm on ATR (Norra)."
+   ],
+   "weight_hold": [
+    "Hold: 75 kg (165 lb) on Finnair-operated flights; 50 kg (110 lb) on Norra-operated flights.",
+    "Above those hold limits, the pet must be shipped as cargo."
+   ],
+   "breed": "",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "When travelling to or via certain countries, including for example Great Britain, Hong Kong and the United Arab Emirates, pets can only be shipped as cargo. Finnair does not transport pets to Australia. Pets cannot travel in Business Class on long-haul flights, because there is not enough room under those seats. Hold pets are not possible if the ticket includes flights operated by airlines other than Finnair or Norra. The minimum transfer time between flights with a pet in the hold is 3 hours; hold pets do not transfer automatically to connecting flights.",
+   "snub": null
+  }
+ },
+ {
+  "slug": "frontier",
+  "name": "Frontier Airlines",
+  "status": "verified",
+  "verified": "Checked 7 Nov 2026",
+  "source": "https://faq.flyfrontier.com/help/do-you-allow-pets-on-the-plane",
+  "summary": "Cabin: Yes · Hold: No",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes — US domestic only",
+   "species": "Dogs, cats, rabbits, guinea pigs, hamsters and small birds",
+   "size": "Hard: 18 × 14 × 8 in; soft: 18 × 14 × 11 in",
+   "weight": "To be confirmed with the airline",
+   "size_cabin": [
+    "Hard: 18 × 14 × 8 in; soft: 18 × 14 × 11 in"
+   ],
+   "weight_cabin": [],
+   "carrier_type": [
+    "Hard: 18 × 14 × 8 in",
+    "soft: 18 × 14 × 11 in"
+   ]
+  },
+  "hold": {
+   "status": "No",
+   "option": "No",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "To be confirmed with the airline",
+   "seasonal": "n/a",
+   "season_notes": [],
+   "route": "International flights (incl. Mexico/Canada): service dogs only, no pets",
+   "snub": null
+  }
+ },
+ {
+  "slug": "hawaiian",
+  "name": "Hawaiian Airlines",
+  "status": "verified",
+  "verified": "Last verified Oct 23, 2026",
+  "source": "https://www.hawaiianairlines.com/content/travel-info/pets",
+  "summary": "Cabin: Yes · Hold / cargo: See restrictions",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes",
+   "species": "Small dogs and house cats (also domesticated rabbits and small household birds on some routes; only dogs, cats and rabbits in the cabin to Hawaii, rabbits to Honolulu only)",
+   "size": "Soft-sided only, max 17 x 11 x 9.5 in (length x width x height); hard-sided kennels are not allowed in the cabin",
+   "weight": "Baggage compartment: up to 150 lb (68 kg) pet + kennel combined; heavier pets via Pet Connect (Alaska and Hawaiian Air Cargo). No in-cabin weight limit stated: the pet must fit comfortably in the carrier under the seat.",
+   "size_cabin": [
+    "Soft-sided only, max 17 x 11 x 9.5 in (length x width x height); hard-sided kennels are not allowed in the cabin"
+   ],
+   "weight_cabin": [
+    "No in-cabin weight limit stated: the pet must fit comfortably in the carrier under the seat."
+   ],
+   "carrier_type": [
+    "Soft-sided only, max 17 x 11 x 9.5 in (length x width x height)",
+    "hard-sided kennels are not allowed in the cabin"
+   ]
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "Yes: climate-controlled baggage compartment on your flight in a hard-sided kennel, with a vet health certificate issued within 10 days of travel; or Pet Connect via Alaska and Hawaiian Air Cargo for pets traveling without a passenger. Only dogs and cats in the baggage compartment to/from Hawaii and international locations.",
+   "crate": [
+    "Yes: climate-controlled baggage compartment on your flight in a hard-sided kennel, with a vet health certificate issued within 10 days of travel",
+    "Baggage compartment: up to 150 lb (68 kg) pet + kennel combined"
+   ],
+   "size_hold": [],
+   "weight_hold": [
+    "Baggage compartment: up to 150 lb (68 kg) pet + kennel combined; heavier pets via Pet Connect (Alaska and Hawaiian Air Cargo)."
+   ],
+   "breed": "Brachycephalic (short-nosed) dogs and cats and their mixes are not accepted in the baggage compartment (e.g. Boston Terrier, Boxer, Bulldog, French Bulldog, Pug, Shih Tzu; Burmese, Exotic Shorthair, Himalayan and Persian cats). They may still fly in the cabin if the carrier fits under the seat.",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "No pets in the cabin or baggage compartment to/from Europe, London (LHR), Japan, Seoul (ICN), Belize City, Guatemala City, Pago Pago, Papeete, Rarotonga and Sydney (limited military exceptions for the baggage compartment to Japan). Pets are accepted within Hawaii and between Hawaii and the U.S. mainland, subject to Hawaii's entry rules: no animals arriving in Honolulu after 10 pm, and non-stop flights to Kona, Lihue or Kahului need a Neighbor Island Inspection Permit (dogs and cats only). No pet carriers in Business Class on A330 or 787 aircraft.",
+   "snub": {
+    "hold_status": "Refused",
+    "hold": "Alaska Air Cargo notice (Oct 1, 2026): brachycephalic dog and cat breeds no longer accepted in the cargo hold of Alaska Airlines, Hawaiian Airlines and Horizon Air aircraft. Hawaiian/Alaska passenger pets page: baggage-compartment pets subject to breed restrictions.",
+    "conditions": "Shared Alaska/Hawaiian pet program. Baggage: breed restrictions, travel-date embargoes, fleet restrictions. Cargo weather limits as on Alaska Air Cargo restrictions page. Cabin via chat/phone after booking.",
+    "checked": "Checked Nov 9, 2026",
+    "season": [
+     "Baggage: breed restrictions, travel-date embargoes, fleet restrictions."
+    ]
+   }
+  }
+ },
+ {
+  "slug": "iberia",
+  "name": "Iberia",
+  "status": "verified",
+  "verified": "Last verified Nov 18, 2026",
+  "source": "https://www.iberia.com/us/fly-with-iberia/pets/",
+  "summary": "Cabin: Yes · Hold: Yes",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes",
+   "species": "Cabin: dogs, cats, tortoises and birds (except poultry and birds of prey), provided they do not exceed 8 kg including the carrier. Ornamental fish require prior authorisation from Iberia booking offices. Hold: cats and dogs only, except snub-nosed dogs and dangerous breeds. Animals in the weasel family (including ferrets and pine martens) are not transported.",
+   "size": "Cabin: maximum 45 cm (length) × 35 cm (width) × 25 cm (height), and the sum of these dimensions must not exceed 105 cm. On Iberia flights operated by Air Nostrum, the carrier cannot be rigid. Hold: aircraft limits vary; for Iberia Regional Air Nostrum flights the maximum dimensions are 83 cm × 65 cm × 56 cm.",
+   "weight": "Cabin: 8 kg including the carrier. Hold: 45 kg (pet + carrier). Above 45 kg, or where legal or breed restrictions apply, transport is as cargo (Iberia directs customers to a cargo agent such as WOOF Airlines / IAG Cargo).",
+   "size_cabin": [
+    "Cabin: maximum 45 cm (length) × 35 cm (width) × 25 cm (height), and the sum of these dimensions must not exceed 105 cm.",
+    "On Iberia flights operated by Air Nostrum, the carrier cannot be rigid."
+   ],
+   "weight_cabin": [
+    "Cabin: 8 kg including the carrier."
+   ],
+   "carrier_type": [
+    "On Iberia flights operated by Air Nostrum, the carrier cannot be rigid."
+   ]
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "Yes: cats and dogs in the hold, except snub-nosed dogs and dangerous breeds, up to 45 kg including the carrier, with prior authorisation through Iberia booking offices. The same carrier may hold two adult animals accustomed to living together and weighing no more than 14 kg each, or three animals less than 6 months old from the same litter. For connections, transit must be no less than 90 minutes and no more than 4 hours.",
+   "crate": [],
+   "size_hold": [
+    "Hold: aircraft limits vary; for Iberia Regional Air Nostrum flights the maximum dimensions are 83 cm × 65 cm × 56 cm."
+   ],
+   "weight_hold": [
+    "Hold: 45 kg (pet + carrier).",
+    "Above 45 kg, or where legal or breed restrictions apply, transport is as cargo (Iberia directs customers to a cargo agent such as WOOF Airlines / IAG Cargo)."
+   ],
+   "breed": "Iberia does not accept in the hold or the cabin the following dog breeds classified as dangerous: Pit Bull Terrier, Staffordshire Bull Terrier, American Staffordshire Terrier, Rottweiler, Doberman, Argentine Dogo, Brazilian Mastiff, Tosa and Akita; acceptance of other breeds depends on build, muscle, height and weight. Brachycephalic dogs and cats cannot travel in the hold; they may travel in the cabin if they meet cabin conditions. The official brachycephalic dog list includes Affenpinscher, Boston Terrier, Boxer (all breeds), Brussels Griffon, Bulldog (all breeds), Bull Mastiff, Canary Prey dog, Cane Corso, Cavalier Spaniel, Chihuahua, Chow Chow, Dogue de Bordeaux, English Toy Spaniel, Japanese Chin, Japanese Spaniel, King Charles Spaniel, Lhasa Apso, Maltese, Mastiff, Miniature Pinscher, Pekingese, Pit Bull, Pug, Saint Bernard, Shar Pei, Shih Tzu, Tibetan Spaniel and Yorkshire Terrier. Brachycephalic cats listed: Burmese, Exotic Shorthair, Himalayan and Persian.",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "",
+   "snub": null
+  }
+ },
+ {
+  "slug": "ita-airways",
+  "name": "ITA Airways",
+  "status": "verified",
+  "verified": "Last verified Nov 18, 2026",
+  "source": "https://www.ita-airways.com/us/en/book-and-prepare/other-requests/travelling-with-pets/pets-in-cabin",
+  "summary": "Cabin: Yes · Hold: Yes",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes",
+   "species": "As of 1 December 2025, pet transport is permitted only for dogs and cats, both in the cabin and in the hold. Reservations made by 30 November 2025 for other species in the cabin remain valid until those confirmed reservations are exhausted.",
+   "size": "Cabin: a soft carrier placed under the seat in front, not exceeding 55 × 40 × 23 cm (maximum total 118 cm). Hold: a rigid fibreglass or rigid-plastic carrier; maximum dimensions vary by aircraft type. Dog hold carriers must have a metal door with a locking system that secures the central, upper and lower locking points, and metal (not plastic) side air vents. Wheels must be removed or, if retractable, secured with adhesive tape.",
+   "weight": "Cabin, including carrier and food: 12 kg on domestic flights and 8 kg on all other flights. Hold, including carrier and food: up to 75 kg. On a selection of domestic routes identified as Large Dog flights, ITA also offers a Large Dog On Board service for dogs above the standard cabin limits and up to 30 kg; terms are on ITA's dedicated page for that service.",
+   "size_cabin": [
+    "Cabin: a soft carrier placed under the seat in front, not exceeding 55 × 40 × 23 cm (maximum total 118 cm)."
+   ],
+   "weight_cabin": [
+    "Cabin, including carrier and food: 12 kg on domestic flights and 8 kg on all other flights.",
+    "On a selection of domestic routes identified as Large Dog flights, ITA also offers a Large Dog On Board service for dogs above the standard cabin limits and up to 30 kg; terms are on ITA's dedicated page for that service."
+   ],
+   "carrier_type": [
+    "Cabin: a soft carrier placed under the seat in front, not exceeding 55 × 40 × 23 cm (maximum total 118 cm)."
+   ]
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "Yes: dogs and cats in the hold, up to 75 kg including carrier and food, except brachycephalic breeds (see breed restrictions). The in-cabin pet service is refundable without supporting documentation. Hold refunds for illness or death of the animal require a death certificate or a veterinary health certificate proving the animal cannot travel.",
+   "crate": [
+    "Hold: a rigid fibreglass or rigid-plastic carrier"
+   ],
+   "size_hold": [
+    "Hold: a rigid fibreglass or rigid-plastic carrier; maximum dimensions vary by aircraft type.",
+    "Dog hold carriers must have a metal door with a locking system that secures the central, upper and lower locking points, and metal (not plastic) side air vents.",
+    "Wheels must be removed or, if retractable, secured with adhesive tape."
+   ],
+   "weight_hold": [
+    "Hold, including carrier and food: up to 75 kg."
+   ],
+   "breed": "From 26 October 2025, ITA no longer sells the hold (AVIH) service for brachycephalic dog and cat breeds. Reservations made and confirmed by 25 October 2025 remain valid. Cabin transport remains available for all breeds if the animal and carrier meet the weight and size limits. ITA lists these breeds as brachycephalic under IATA rules: dogs — Affenpinscher, American Pit Bull Terrier, American Staffordshire Terrier, Bichon Frise, Boston Terrier, Boxer, Brussels Griffon, Bulldog, Bullmastiff, Cane Corso, Cavalier King Charles Spaniel, Chihuahua (apple-headed), Chow Chow, Dogo Argentino, Dogue de Bordeaux, English Mastiff, French Bulldog, Japanese Chin, King Charles Spaniel, Lhasa Apso, Maltese, Neapolitan Mastiff, Newfoundland, Pekingese, Presa Canario, Pug, Shar-Pei, Shih Tzu, Silky Terrier, Tibetan Spaniel, Valley Bulldog, Yorkshire Terrier; cats — Burmese, Exotic Shorthair, Persian, Himalayan.",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "",
+   "snub": null
+  }
+ },
+ {
+  "slug": "jal",
+  "name": "Japan Airlines (JAL)",
+  "status": "verified",
+  "verified": "Checked 7 Nov 2026",
+  "source": "https://www.jal.co.jp/jp/en/inter/support/pet/",
+  "summary": "No cabin pets · Hold: Yes",
+  "cabin": {
+   "status": "No",
+   "pets_in_cabin": "No",
+   "species": "Dogs, cats, small birds, rabbits, ferrets, hamsters, marmots, squirrels and chinchillas",
+   "size": "IATA-compliant hard crate for the hold; rental M 32 × 32 × 39 cm / L 45 × 45 × 41 cm",
+   "weight": "Not applicable — no cabin pets",
+   "size_cabin": [],
+   "weight_cabin": [],
+   "carrier_type": []
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "Yes: dogs, cats, small birds, rabbits, ferrets, hamsters, marmots, squirrels, chinchillas; IATA-compliant hard crate; rental crates M 32x32x39 cm (7.4 kg) and L 45x45x41 cm (11.5 kg), reserve up to 4 days before",
+   "crate": [
+    "rental crates M 32x32x39 cm (7.4 kg) and L 45x45x41 cm (11.5 kg), reserve up to 4 days before",
+    "IATA-compliant hard crate for the hold"
+   ],
+   "size_hold": [
+    "IATA-compliant hard crate for the hold; rental M 32 × 32 × 39 cm / L 45 × 45 × 41 cm"
+   ],
+   "weight_hold": [],
+   "breed": "French Bulldogs and Bulldogs not accepted on any flight. JAL Cargo (unaccompanied) refuses 23 breeds incl. pug, shih tzu, boxer, Boston terrier, pit bull etc.",
+   "seasonal": "No embargo; summer caution May 1-Oct 31 (avoid daytime, esp. brachycephalic)",
+   "season_notes": [],
+   "route": "Extra requirements for dogs to the US (CDC); pick up at baggage claim then go to animal quarantine",
+   "snub": null
+  }
+ },
+ {
+  "slug": "jeju-air",
+  "name": "Jeju Air",
+  "status": "verified",
+  "verified": "Checked 7 Nov 2026",
+  "source": "https://www.jejuair.net/ko/linkService/help/main.do",
+  "summary": "See policy",
+  "cabin": {
+   "status": "See rules",
+   "pets_in_cabin": "To be confirmed with the airline",
+   "species": "To be confirmed with the airline",
+   "size": "To be confirmed with the airline",
+   "weight": "To be confirmed with the airline",
+   "size_cabin": [],
+   "weight_cabin": [],
+   "carrier_type": []
+  },
+  "hold": {
+   "status": "See rules",
+   "option": "To be confirmed with the airline",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "To be confirmed with the airline",
+   "seasonal": "To be confirmed with the airline",
+   "season_notes": [],
+   "route": "To be confirmed with the airline",
+   "snub": null
+  }
+ },
+ {
+  "slug": "jetblue",
+  "name": "JetBlue",
+  "status": "verified",
+  "verified": "Last verified Oct 22, 2026",
+  "source": "https://www.jetblue.com/help/traveling-with-pets",
+  "summary": "Cabin: Yes · Hold / cargo: See restrictions",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes",
+   "species": "Small dogs and cats only",
+   "size": "17 x 12.5 x 8.5 in (43.18 x 31.75 x 21.59 cm); soft- or hard-sided",
+   "weight": "Check with airline",
+   "size_cabin": [
+    "17 x 12.5 x 8.5 in (43.18 x 31.75 x 21.59 cm); soft- or hard-sided"
+   ],
+   "weight_cabin": [],
+   "carrier_type": [
+    "soft- or hard-sided"
+   ]
+  },
+  "hold": {
+   "status": "No",
+   "option": "No large dogs accommodated; pets travel in the cabin only.",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "Check with airline",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "Check with airline",
+   "snub": {
+    "hold_status": "Refused",
+    "hold": "No large dogs accommodated; pets travel in the cabin only. JetBlue does not accept pets as cargo (and does not accept pet remains in cabin or cargo).",
+    "conditions": "Max carrier 17×12.5×8.5 in. Max two pets per traveler (second seat + fee). Pet must remain in zipped carrier.",
+    "checked": "Checked Nov 9, 2026",
+    "season": []
+   }
+  }
+ },
+ {
+  "slug": "korean-air",
+  "name": "Korean Air",
+  "status": "unconfirmed",
+  "verified": "Not yet verified. Last check attempt: Oct 22, 2026",
+  "source": "https://www.koreanair.com/contents/plan-your-travel/special-help/traveling-with-pets",
+  "summary": "See policy",
+  "cabin": {
+   "status": "Check with airline",
+   "pets_in_cabin": "Check with airline",
+   "species": "Check with airline",
+   "size": "Check with airline",
+   "weight": "Check with airline",
+   "size_cabin": [],
+   "weight_cabin": [],
+   "carrier_type": []
+  },
+  "hold": {
+   "status": "Check with airline",
+   "option": "Check with airline",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "Check with airline",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "Check with airline",
+   "snub": {
+    "hold_status": "Refused",
+    "hold": "Hold/checked baggage refused: animals at risk of breathing difficulty or death during air travel that are snub-nosed breeds, including mixes with non-snub-nosed breeds, cannot travel as checked baggage in the cargo hold (화물칸으로 위탁 운송 불가).",
+    "conditions": "Source is the Korean passenger guide page, section '운송제한 반려동물'. Exact rule: snub-nosed animals (incl. mixes) cannot go as checked baggage in the hold; cabin only if cabin conditions are met. Old English URL https://www.koreanair.com/contents/plan-your-travel/special-help/traveling-with-pets returns page-not-found / blocked. Cargo pages still refuse brachy as cargo (effective 1 Oct 2020).",
+    "checked": "Checked Nov 9, 2026",
+    "season": []
+   }
+  }
+ },
+ {
+  "slug": "lufthansa",
+  "name": "Lufthansa",
+  "status": "verified",
+  "verified": "Last verified Oct 22, 2026",
+  "source": "https://www.lufthansa.com/us/en/travelling-with-animals",
+  "summary": "Cabin: Yes · Hold / cargo: See restrictions",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes",
+   "species": "Small dogs and cats only",
+   "size": "Soft-sided, 55 x 40 x 23 cm (22 x 16 x 9 in), 118 cm total",
+   "weight": "8 kg pet + carrier in cabin",
+   "size_cabin": [
+    "Soft-sided, 55 x 40 x 23 cm (22 x 16 x 9 in), 118 cm total"
+   ],
+   "weight_cabin": [
+    "8 kg pet + carrier in cabin"
+   ],
+   "carrier_type": [
+    "Soft-sided, 55 x 40 x 23 cm (22 x 16 x 9 in), 118 cm total"
+   ]
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "Yes: dogs and cats over 8 kg as excess baggage in the air-conditioned hold; other animals via Lufthansa Cargo.",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "Special rules for 'fighting dog' breeds and snub-nosed breeds (see Lufthansa's dedicated pages). Pregnant animals not accepted.",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "New bookings for dogs to the USA only to Atlanta, Los Angeles, Miami, New York-JFK, Philadelphia, Washington DC, and Newark (if no high-risk rabies country in prior 6 months). Bookings may be refused on routes such as the UK, Ireland or Bangalore.",
+   "snub": {
+    "hold_status": "Refused",
+    "hold": "Snub-nosed dog and cat breeds barred from the cargo hold since 1 January 2020. May be shipped as air freight via Lufthansa Cargo (separate process).",
+    "conditions": "Cabin: max 8 kg pet+container; container under the seat; signed cabin-animal form at check-in. Fighting/dangerous breeds have separate reinforced-crate rules for the hold (see same Lufthansa page). Snub-nosed barred from cargo hold since 1 January 2020; air freight via Lufthansa Cargo may still be possible.",
+    "checked": "Checked Nov 9, 2026",
+    "season": []
+   }
+  }
+ },
+ {
+  "slug": "peach",
+  "name": "Peach Aviation",
+  "status": "verified",
+  "verified": "Checked 7 Nov 2026",
+  "source": "https://cs.flypeach.com/hc/en-us/articles/4659163046558-Can-I-get-aboard-with-my-pets",
+  "summary": "No cabin pets · Hold: No",
+  "cabin": {
+   "status": "No",
+   "pets_in_cabin": "No",
+   "species": "No pets",
+   "size": "Not applicable — no pets",
+   "weight": "Not applicable — no pets",
+   "size_cabin": [],
+   "weight_cabin": [],
+   "carrier_type": []
+  },
+  "hold": {
+   "status": "No",
+   "option": "No",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "Not applicable — no pets",
+   "seasonal": "Not applicable — no pets",
+   "season_notes": [],
+   "route": "Flies Japan-Korea; no pets",
+   "snub": null
+  }
+ },
+ {
+  "slug": "porter",
+  "name": "Porter Airlines",
+  "status": "verified",
+  "verified": "Checked 7 Nov 2026",
+  "source": "https://www.flyporter.com/en-ca/travel-information/baggage/pets",
+  "summary": "Cabin: Yes · Hold: No",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes",
+   "species": "House cats and small dogs",
+   "size": "Soft-sided: 55 × 40 × 27 cm",
+   "weight": "To be confirmed with the airline",
+   "size_cabin": [
+    "Soft-sided: 55 × 40 × 27 cm"
+   ],
+   "weight_cabin": [],
+   "carrier_type": [
+    "Soft-sided: 55 × 40 × 27 cm"
+   ]
+  },
+  "hold": {
+   "status": "No",
+   "option": "No (not in baggage hold)",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "To be confirmed with the airline",
+   "seasonal": "n/a",
+   "season_notes": [],
+   "route": "US-bound dogs: CDC Dog Import Form receipt checked before boarding",
+   "snub": null
+  }
+ },
+ {
+  "slug": "sas",
+  "name": "SAS",
+  "status": "verified",
+  "verified": "Last verified Nov 18, 2026",
+  "source": "https://www.flysas.com/en/travel-info/travel-with-pets/cabin",
+  "summary": "Cabin: Yes · Hold: Yes",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes",
+   "species": "Cabin: a small dog or cat older than 8 weeks. Hold: dogs and cats only.",
+   "size": "Cabin: soft-sided, fully closeable, well-ventilated and bite- and leak-proof; maximum 40 × 25 × 23 cm (L × W × H). Hold: an escape-proof container that meets IATA regulations; maximum size depends on the aircraft type.",
+   "weight": "Cabin: maximum 8 kg including the pet. Hold: maximum 50 kg including the pet.",
+   "size_cabin": [
+    "Cabin: soft-sided, fully closeable, well-ventilated and bite- and leak-proof; maximum 40 × 25 × 23 cm (L × W × H)."
+   ],
+   "weight_cabin": [
+    "Cabin: maximum 8 kg including the pet."
+   ],
+   "carrier_type": [
+    "Cabin: soft-sided, fully closeable, well-ventilated and bite- and leak-proof"
+   ]
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "Yes: dogs and cats in the cargo hold if they do not meet cabin criteria, arranged through SAS Customer Service. Up to 2 adult pets of similar size (maximum 14 kg each) may share a container, except on flights to the US. Up to 3 pets of up to 6 months from the same litter may travel in the same container. To and from the United Kingdom, pets are not accepted in the cabin or as checked baggage and must travel as cargo, except certified service animals in the cabin.",
+   "crate": [
+    "Up to 2 adult pets of similar size (maximum 14 kg each) may share a container, except on flights to the US.",
+    "Up to 3 pets of up to 6 months from the same litter may travel in the same container.",
+    "Hold: an escape-proof container that meets IATA regulations"
+   ],
+   "size_hold": [
+    "Hold: an escape-proof container that meets IATA regulations; maximum size depends on the aircraft type."
+   ],
+   "weight_hold": [
+    "Hold: maximum 50 kg including the pet."
+   ],
+   "breed": "Certain snub-nosed (brachycephalic) dogs such as bulldogs, pugs, Pekingese and crossbreeds of these may not travel in the hold for health reasons. Other snub-nosed dogs and cats may travel in the hold if the container is large enough and the door has open bars from top to bottom for ventilation.",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "No pets are allowed in the cabin in Business on flights to or from North America and Asia, or on SAS charter flights. SAS does not accept pets in the cabin or as checked baggage on flights to and from the United Kingdom (cargo only, except certified service animals in the cabin). For flights to the US departing from 22 April 2025, a dog must be at least 6 months old, have a microchip and travel with a completed CDC dog import form; a dog that has been in a high-risk rabies country in the last 6 months is not permitted to fly with SAS to the US. Special entry permission is required for Greenland, for dogs to Svalbard (cats are not allowed there), and for Iceland.",
+   "snub": null
+  }
+ },
+ {
+  "slug": "southwest",
+  "name": "Southwest Airlines",
+  "status": "verified",
+  "verified": "Last verified Oct 22, 2026",
+  "source": "https://support.southwest.com/helpcenter/s/article/pet-policy",
+  "summary": "Cabin: Yes · Hold / cargo: See restrictions",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes",
+   "species": "Small vaccinated domestic cats and dogs (at least 8 weeks old)",
+   "size": "Check with airline",
+   "weight": "Check with airline",
+   "size_cabin": [],
+   "weight_cabin": [],
+   "carrier_type": []
+  },
+  "hold": {
+   "status": "No",
+   "option": "No. Southwest does not transport pets in the cargo compartment.",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "Check with airline",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "No pets on international itineraries or on flights to/from Hawaii (inter-island flights allowed).",
+   "snub": {
+    "hold_status": "Refused",
+    "hold": "No pets are transported in the cargo compartment.",
+    "conditions": "1 pet carrier per passenger; up to 2 pets of the same species per carrier. Book by phone only. Unaccompanied minors cannot travel with a pet. Pet Fare paid at the ticket counter (refundable if reservation cancelled). U.S. Mainland $125 per pet carrier one-way; between Hawaiian Islands $35 per pet carrier (Optional Travel Charges page). Page shows no update date. Fee: U.S. Mainland $125 / Between Hawaiian Islands $35 per pet carrier, one-way ( Optional Travel Charges ↗ )",
+    "checked": "Checked Nov 9, 2026",
+    "season": []
+   }
+  }
+ },
+ {
+  "slug": "spirit",
+  "name": "Spirit Airlines",
+  "status": "verified",
+  "verified": "Checked 7 Nov 2026",
+  "source": "https://foundation.spirit.com/en-us/category/article/KA-01181",
+  "summary": "See policy",
+  "cabin": {
+   "status": "See rules",
+   "pets_in_cabin": "To be confirmed with the airline",
+   "species": "To be confirmed with the airline",
+   "size": "To be confirmed with the airline",
+   "weight": "To be confirmed with the airline",
+   "size_cabin": [],
+   "weight_cabin": [],
+   "carrier_type": []
+  },
+  "hold": {
+   "status": "See rules",
+   "option": "To be confirmed with the airline",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "To be confirmed with the airline",
+   "seasonal": "To be confirmed with the airline",
+   "season_notes": [],
+   "route": "To be confirmed with the airline",
+   "snub": null
+  }
+ },
+ {
+  "slug": "sun-country",
+  "name": "Sun Country Airlines",
+  "status": "verified",
+  "verified": "Last verified Nov 18, 2026",
+  "source": "https://assets.ctfassets.net/2aov1ouggrmn/6pjlsMvuaBFa9iE7F3qGFF/91b44685006da079165739c0ff850f42/2026-01-27_Contract_of_Carriage.pdf",
+  "summary": "Cabin: Yes · Hold: No",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes",
+   "species": "Small cats and dogs weighing 35 lb or less",
+   "size": "Must not exceed 17\"L × 12\"W × 9\"H and must remain under the seat in front of the passenger",
+   "weight": "Small cats and dogs weighing 35 lb or less",
+   "size_cabin": [
+    "Must not exceed 17\"L × 12\"W × 9\"H and must remain under the seat in front of the passenger"
+   ],
+   "weight_cabin": [
+    "Small cats and dogs weighing 35 lb or less"
+   ],
+   "carrier_type": []
+  },
+  "hold": {
+   "status": "See rules",
+   "option": "Sun Country does not accept unaccompanied animals of any kind as cargo. The pet policy in the Contract of Carriage covers pets in the passenger cabin as carry-on.",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "Pets are not accepted on international flights or on flights to or from Anchorage, Alaska; Hawaii; or Puerto Rico. Pets are not accepted for interline travel.",
+   "snub": null
+  }
+ },
+ {
+  "slug": "tway",
+  "name": "T’way Air",
+  "status": "verified",
+  "verified": "Checked 7 Nov 2026",
+  "source": "https://www.twayair.com/app/serviceInfo/contents/70",
+  "summary": "Cabin: Yes · Hold: No",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes",
+   "species": "Dogs and cats internationally; also birds domestically",
+   "size": "Hard case: width ≤37 cm, height ≤23 cm; soft height ≤26 cm; L + W + H ≤115 cm",
+   "weight": "9 kg including carrier",
+   "size_cabin": [
+    "Hard case: width ≤37 cm, height ≤23 cm; soft height ≤26 cm; L + W + H ≤115 cm"
+   ],
+   "weight_cabin": [
+    "9 kg including carrier"
+   ],
+   "carrier_type": [
+    "Hard case: width ≤37 cm, height ≤23 cm",
+    "soft height ≤26 cm"
+   ]
+  },
+  "hold": {
+   "status": "No",
+   "option": "No (not in hold)",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "Fighting breeds (American pit bull terrier, Rottweiler, Doberman) refused",
+   "seasonal": "To be confirmed with the airline",
+   "season_notes": [],
+   "route": "No online/kiosk check-in. International travel: selected routes only; noisy dogs must wear a muzzle.",
+   "snub": null
+  }
+ },
+ {
+  "slug": "united",
+  "name": "United Airlines",
+  "status": "verified",
+  "verified": "Last verified Oct 22, 2026",
+  "source": "https://www.united.com/en/us/fly/travel/traveling-with-pets.html",
+  "summary": "Cabin: Yes · Hold / cargo: See restrictions",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes",
+   "species": "Cats and dogs only",
+   "size": "Hard-sided: 9 x 17.5 x 12 in (22 x 44 x 30 cm); soft-sided: 11 x 18 x 11 in (27 x 45 x 27 cm); max 10 in tall on Boeing 737 MAX",
+   "weight": "No weight limit (United states there are no weight or breed limitations; pet must fit the carrier)",
+   "size_cabin": [
+    "Hard-sided: 9 x 17.5 x 12 in (22 x 44 x 30 cm); soft-sided: 11 x 18 x 11 in (27 x 45 x 27 cm); max 10 in tall on Boeing 737 MAX"
+   ],
+   "weight_cabin": [
+    "No weight limit (United states there are no weight or breed limitations; pet must fit the carrier)"
+   ],
+   "carrier_type": [
+    "Hard-sided: 9 x 17.5 x 12 in (22 x 44 x 30 cm)",
+    "soft-sided: 11 x 18 x 11 in (27 x 45 x 27 cm)"
+   ]
+  },
+  "hold": {
+   "status": "See rules",
+   "option": "PetSafe checked-pet program ended. Pets fly in cargo only with certain active-duty military or State Department employees.",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "None for in-cabin pets (United states no breed limitations).",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "No pets to/from/through: Australia, Barbados, Brazil, Cuba, Dominica, Dominican Republic, French Polynesia, Greenland, Guam (partial), Guyana, Hawaii, Hong Kong, Iceland, Ireland, Jamaica, Marshall Islands, Micronesia, Mongolia, Morocco, New Zealand, Northern Mariana Islands, Palau, Philippines, St Kitts & Nevis, South Africa, Spain (Bilbao only), Sweden, Taiwan (partial), Thailand, Trinidad & Tobago, UAE, United Kingdom, Vietnam.",
+   "snub": {
+    "hold_status": "Refused",
+    "hold": "PetSafe checked-pet program ended. Pets fly in cargo only with certain active-duty military or State Department employees. No public hold option; therefore no public brachy hold policy to apply.",
+    "conditions": "In-cabin only for the public ($150 each way). Destination bans apply (e.g. Hawaii, UK, Australia — see United animals page list). Carrier size limits published on the same page.",
+    "checked": "Checked Nov 9, 2026",
+    "season": []
+   }
+  }
+ },
+ {
+  "slug": "viva-aerobus",
+  "name": "Viva Aerobus",
+  "status": "verified",
+  "verified": "Checked 7 Nov 2026",
+  "source": "https://www.vivaaerobus.com/es-mx/info/preparate-para-volar/viajando-con-animales/mascotas-en-cabina",
+  "summary": "Cabin: Yes · Hold: See policy",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes",
+   "species": "Dogs and cats",
+   "size": "44 × 35 × 21 cm; rigid or semi-rigid",
+   "weight": "12 kg including carrier; 10 kg to/from Colombia",
+   "size_cabin": [
+    "44 × 35 × 21 cm; rigid or semi-rigid"
+   ],
+   "weight_cabin": [
+    "12 kg including carrier; 10 kg to/from Colombia"
+   ],
+   "carrier_type": [
+    "rigid or semi-rigid"
+   ]
+  },
+  "hold": {
+   "status": "See rules",
+   "option": "To be confirmed with the airline",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "Brachycephalic breeds not allowed in hold",
+   "seasonal": "To be confirmed with the airline",
+   "season_notes": [],
+   "route": "Mexico->US dogs: 6 months, microchip, CDC form, screwworm-free certificate by official vet within 5 days; currently only dogs not in high-risk rabies countries in prior 6 months. US->Mexico dogs: GBG screwworm inspection certificate within 5 days + SENASICA inspection (updated Aug 2026)",
+   "snub": null
+  }
+ },
+ {
+  "slug": "volaris",
+  "name": "Volaris",
+  "status": "verified",
+  "verified": "Checked 7 Nov 2026",
+  "source": "https://cms.volaris.com/es/informacion-util/servicios-opcionales/viaja-con-tu-mascota/",
+  "summary": "Cabin: Yes · Hold: Yes",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes",
+   "species": "Dogs and cats",
+   "size": "44 × 30 × 19 cm; cats in rigid carriers",
+   "weight": "To be confirmed with the airline",
+   "size_cabin": [
+    "44 × 30 × 19 cm; cats in rigid carriers"
+   ],
+   "weight_cabin": [],
+   "carrier_type": [
+    "cats in rigid carriers"
+   ]
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "Yes: max 45 kg incl. rigid crate, max height 90 cm; 4 checked pets per flight",
+   "crate": [
+    "Yes: max 45 kg incl. rigid crate, max height 90 cm"
+   ],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "To be confirmed with the airline",
+   "seasonal": "To be confirmed with the airline",
+   "season_notes": [],
+   "route": "Not available on Frontier-operated flights. Minimum age: To be confirmed with the airline. Official web page and PDF disagree.",
+   "snub": null
+  }
+ },
+ {
+  "slug": "westjet",
+  "name": "WestJet",
+  "status": "verified",
+  "verified": "Checked 7 Nov 2026",
+  "source": "https://www.westjet.com/en-ca/travel-info/pets",
+  "summary": "Cabin: Yes · Hold: Yes",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes",
+   "species": "Cabin: dogs, cats and birds. Hold: birds, cats, chinchillas, dogs, guinea pigs, hedgehogs and rabbits",
+   "size": "Soft-sided under-seat: 41 × 25.4 × 21.5 cm (16 × 10 × 8.5 in)",
+   "weight": "To be confirmed with the airline",
+   "size_cabin": [
+    "Soft-sided under-seat: 41 × 25.4 × 21.5 cm (16 × 10 × 8.5 in)"
+   ],
+   "weight_cabin": [],
+   "carrier_type": [
+    "Soft-sided under-seat: 41 × 25.4 × 21.5 cm (16 × 10 × 8.5 in)"
+   ]
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "Yes: birds, cats, chinchillas, dogs, guinea pigs, hedgehogs, rabbits; max 45 kg incl. kennel, max 101x68x81 cm, hard-sided; 3 kennels/flight on 737, 2 on 787, 1 on Dash 8",
+   "crate": [
+    "max 45 kg incl. kennel, max 101x68x81 cm, hard-sided",
+    "3 kennels/flight on 737, 2 on 787, 1 on Dash 8"
+   ],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "Since 2023-07-04 bookings: brachycephalic cats/dogs (pug, bulldogs, Shih Tzu, Boston, boxer, Persian...) not in hold; strong breeds (pit bull, Rottweiler, Doberman...) cargo only; pit bull types restricted into/through Ontario",
+   "seasonal": "To be confirmed with the airline",
+   "season_notes": [],
+   "route": "No pets to/from Barbados, Hawaii, Dublin or Jamaica; no pets on codeshare/interline itineraries. No cabin pets in 787 Business. UK / LHR acceptance: To be confirmed with the airline (conflicting research notes).",
+   "snub": null
+  }
+ },
+ {
+  "slug": "zipair",
+  "name": "ZIPAIR",
+  "status": "verified",
+  "verified": "Checked 7 Nov 2026",
+  "source": "https://www.zipair.net/en/faq/animal/bringingAnimalsOnBoard",
+  "summary": "No cabin pets · Hold: No",
+  "cabin": {
+   "status": "No",
+   "pets_in_cabin": "No",
+   "species": "No pets",
+   "size": "Not applicable — no pets",
+   "weight": "Not applicable — no pets",
+   "size_cabin": [],
+   "weight_cabin": [],
+   "carrier_type": []
+  },
+  "hold": {
+   "status": "No",
+   "option": "No",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "Not applicable — no pets",
+   "seasonal": "Not applicable — no pets",
+   "season_notes": [],
+   "route": "Flies Tokyo-US/Canada/Korea; no pets at all",
+   "snub": null
+  }
+ }
+]
