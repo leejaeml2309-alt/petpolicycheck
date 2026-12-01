@@ -159,7 +159,7 @@
 .cmp-pill.no{background:rgba(138,180,232,.12);color:var(--ice);border:1px solid rgba(138,180,232,.5)}
 .cmp-pill.check{background:transparent;color:var(--amber);border:1px dashed var(--amber)}
 
-.cmp-svgwrap{width:100%;height:232px;background:#072448;border:1px solid #7fb8ec;border-radius:10px;overflow:hidden;margin:0 0 6px}
+.cmp-svgwrap{width:100%;height:232px;background:#032659;border:1px solid #7fb8ec;border-radius:10px;overflow:hidden;margin:0 0 6px}
 .cmp-svgwrap svg{width:100%;height:100%;display:block}
 .cmp-verdict{
   min-height:28px;margin:0 0 8px;padding:5px 8px;border-radius:8px;
