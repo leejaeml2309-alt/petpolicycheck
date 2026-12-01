@@ -22,7 +22,7 @@
 
   /* Plate intrinsic space is the original 1152×864 artwork (webp may be smaller). */
   var IMG_W = 1152, IMG_H = 864;
-  var IMG_V = "20261201cmp7";
+  var IMG_V = "20261201cmp8";
   /* Physical under-seat bay height on the SIDE plate, used to derive px/cm. */
   var BAY_H_CM = 32;
   /* PIL-measured geometry, original image pixels. */
@@ -40,9 +40,10 @@
     src: "/assets/img/compare/bp-hold-side.webp?v=" + IMG_V,
     floorY: 456, trussY: 252, bayX0: 428, bayX1: 724
   };
-  var HF = { /* hold front */
-    src: "/assets/img/compare/bp-hold-front.webp?v=" + IMG_V,
-    floorY: 513, trussY: 218, wallX0: 270, wallX1: 869
+  var HF = { /* hold fuselage, tightly cropped to the outer skin */
+    src: "/assets/img/compare/bp-hold-fuselage.webp?v=" + IMG_V,
+    w: 832, h: 642,
+    floorY: 415, trussY: 120, wallX0: 110, wallX1: 709
   };
   var SEAT_H_CM = (SS.floorY - SS.headY) / (SS.floorY - SS.panY) * BAY_H_CM;
 
@@ -166,6 +167,7 @@
 
   function paper(id, panes) {
     panes = panes || { lx: LEFT_X, lw: LEFT_W, rx: RIGHT_X, rw: RIGHT_W };
+    if (panes.single) panes = { lx: 0, lw: VB_W, rx: VB_W, rw: 0, single: true };
     var g5 = id + "-g5", g25 = id + "-g25";
     var divX = panes.lx + panes.lw + (panes.rx - (panes.lx + panes.lw)) / 2;
     return (
@@ -192,8 +194,9 @@
         '" fill="none" stroke="' + INK3 + '" stroke-width="1.05"/>' +
       '<rect x="3.2" y="3.2" width="' + (VB_W - 6.4) + '" height="' + (VB_H - 6.4) +
         '" fill="none" stroke="' + INK3 + '" stroke-width="0.45"/>' +
+      (panes.single ? "" :
       '<line x1="' + divX + '" y1="8" x2="' + divX + '" y2="' + (VB_H - 8) +
-        '" stroke="' + INK3 + '" stroke-width="0.7" stroke-dasharray="2 2.2"/>'
+        '" stroke="' + INK3 + '" stroke-width="0.7" stroke-dasharray="2 2.2"/>')
     );
   }
 
@@ -333,24 +336,24 @@
   }
 
   function crateFront(x, y, w, h, ink) {
-    ink = ink || INK;
+    ink = ink || GOLD;
     var mid = y + h * 0.52;
     var r = Math.min(2.2, w * 0.08, h * 0.08);
     var out = [];
     out.push('<path d="M' + x + ' ' + mid + ' V' + (y + h - r) +
       ' Q' + x + ' ' + (y + h) + ' ' + (x + r) + ' ' + (y + h) +
       ' H' + (x + w - r) + ' Q' + (x + w) + ' ' + (y + h) + ' ' + (x + w) + ' ' + (y + h - r) +
-      ' V' + mid + ' Z" fill="' + FILL + '" stroke="' + ink + '" stroke-width="1.15"/>');
+      ' V' + mid + ' Z" fill="rgba(244,197,83,0.42)" stroke="' + ink + '" stroke-width="1.25"/>');
     out.push('<path d="M' + x + ' ' + mid + ' V' + (y + r + 3) +
       ' Q' + x + ' ' + y + ' ' + (x + r + 3) + ' ' + y +
       ' H' + (x + w - r - 3) + ' Q' + (x + w) + ' ' + y + ' ' + (x + w) + ' ' + (y + r + 3) +
-      ' V' + mid + ' Z" fill="' + FILL + '" stroke="' + ink + '" stroke-width="1.15"/>');
+      ' V' + mid + ' Z" fill="rgba(255,214,120,0.28)" stroke="' + ink + '" stroke-width="1.25"/>');
     out.push('<rect x="' + (x - 1.4) + '" y="' + (mid - 2.0) + '" width="' + (w + 2.8) + '" height="4.0"' +
-      ' fill="' + FILL + '" stroke="' + ink + '" stroke-width="0.95"/>');
+      ' fill="rgba(244,197,83,0.55)" stroke="' + ink + '" stroke-width="1.05"/>');
     out.push(bolt(x - 0.2, mid, 1.0) + bolt(x + w + 0.2, mid, 1.0));
     var dx = x + w * 0.14, dy = y + h * 0.12, dw = w * 0.72, dh = h * 0.74;
     out.push('<rect x="' + dx + '" y="' + dy + '" width="' + dw + '" height="' + dh +
-      '" rx="1.0" fill="' + PAPER + '" stroke="' + ink + '" stroke-width="0.95"/>');
+      '" rx="1.0" fill="rgba(3,38,89,0.72)" stroke="' + ink + '" stroke-width="1.15"/>');
     var i, vg = 5, hg = 4;
     for (i = 1; i < vg; i++) {
       var vx = dx + i * dw / vg;
@@ -520,59 +523,37 @@
   /* ---------- cargo: plates at 78% of equal half-panes, crate on the deck, L/W/H ticks only ---------- */
   function drawCargo(id, px, boxes, t, airline) {
     var out = [];
-    var panes = cargoPanes();
-    var FILL = 0.78;
-    /* Same scale for both views: contain a 4:3 plate in 78% of each half-pane. */
-    var boxW = Math.min(panes.lw, panes.rw) * FILL;
-    var boxH = VB_H * FILL;
-    var plateW = Math.min(boxW, boxH * (IMG_W / IMG_H));
-    var plateH = plateW * (IMG_H / IMG_W);
-    var s = plateW / IMG_W;
+    /* Tightly cropped fuselage at 92% of the blueprint frame height, centered. */
+    var FRAME = 0.92;
+    var plateH = VB_H * FRAME;
+    var plateW = plateH * (HF.w / HF.h);
+    var s = plateH / HF.h;
+    var x = (VB_W - plateW) / 2;
+    var y = (VB_H - plateH) / 2;
+    var front = { s: s, x: x, y: y };
+    var floorY = iy(front, HF.floorY);
 
-    var sideX = panes.lx + (panes.lw - plateW) / 2;
-    var frontX = panes.rx + (panes.rw - plateW) / 2;
-    /* Shared cargo-floor datum: average of the two vertically-centered floors. */
-    var sideFloorIfCtr = (VB_H - plateH) / 2 + HS.floorY * s;
-    var frontFloorIfCtr = (VB_H - plateH) / 2 + HF.floorY * s;
-    var floorY = (sideFloorIfCtr + frontFloorIfCtr) / 2;
-    var sideY = floorY - HS.floorY * s;
-    var frontY = floorY - HF.floorY * s;
-    var side = { s: s, x: sideX, y: sideY };
-    var front = { s: s, x: frontX, y: frontY };
-
-    out.push('<g clip-path="url(#' + id + '-clipL)">' +
-      plateImage(HS.src, sideX, sideY, plateW, plateH) + "</g>");
-    out.push('<g clip-path="url(#' + id + '-clipR)">' +
-      plateImage(HF.src, frontX, frontY, plateW, plateH) + "</g>");
-
-    var bayL = ix(side, HS.bayX0), bayR = ix(side, HS.bayX1);
-    var bayTop = iy(side, HS.trussY);
-    var bayH = floorY - bayTop;
-    var bayW = bayR - bayL;
-    /* Crate keeps 68×51×58 proportions and sits cleanly inside the open bay (~78% fill). */
-    var crateS = Math.min(bayW / CRATE.l, bayH / CRATE.h) * 0.78;
-    var cL = CRATE.l * crateS, cH = CRATE.h * crateS, cW = CRATE.w * crateS;
-    var cX = (bayL + bayR) / 2 - cL / 2;
-    var cY = floorY - cH;
-    out.push(crateSide(cX, cY, cL, cH, INK));
+    out.push(plateImage(HF.src, x, y, plateW, plateH));
 
     var wallL = ix(front, HF.wallX0), wallR = ix(front, HF.wallX1);
+    var bayTop = iy(front, HF.trussY);
+    var bayH = floorY - bayTop;
+    var bayW = wallR - wallL;
+    /* Crate keeps 68x51x58 proportions and sits on the cargo deck in the open bay. */
+    var crateS = Math.min(bayW / CRATE.w, bayH / CRATE.h) * 0.78;
+    var cH = CRATE.h * crateS, cW = CRATE.w * crateS;
     var fx = (wallL + wallR) / 2 - cW / 2;
     var fy = floorY - cH;
-    out.push(crateFront(fx, fy, cW, cH, INK));
+    out.push(crateFront(fx, fy, cW, cH, GOLD));
 
-    /* Subtle L / W / H ticks — letters only, no invented crate numbers, no words. */
-    var dimBelow = Math.min(VB_H - 12, floorY + 14);
-    out.push(ext(cX, floorY, cX, dimBelow, INK3));
-    out.push(ext(cX + cL, floorY, cX + cL, dimBelow, INK3));
-    out.push(dimLine(cX, dimBelow, cX + cL, dimBelow, "L", boxes, { below: true, fs: 7.6 }));
-    var chx = Math.max(panes.lx + 10, cX - 10);
-    out.push(ext(chx, floorY, chx, cY, INK3));
-    out.push(dimLine(chx, floorY, chx, cY, "H", boxes, { align: "left", fs: 7.6 }));
-
+    /* W / H ticks only -- no invented crate numbers, no words. */
+    var dimBelow = Math.min(VB_H - 10, floorY + 16);
     out.push(ext(fx, floorY, fx, dimBelow, INK3));
     out.push(ext(fx + cW, floorY, fx + cW, dimBelow, INK3));
-    out.push(dimLine(fx, dimBelow, fx + cW, dimBelow, "W", boxes, { below: true, fs: 7.6 }));
+    out.push(dimLine(fx, dimBelow, fx + cW, dimBelow, "W", boxes, { below: true, fs: 8.2 }));
+    var chx = Math.max(x + 10, fx - 14);
+    out.push(ext(chx, floorY, chx, fy, INK3));
+    out.push(dimLine(chx, floorY, chx, fy, "H", boxes, { align: "left", fs: 8.2 }));
     return out.join("");
   }
 
@@ -589,7 +570,7 @@
     var parts = ['<svg viewBox="0 0 ' + VB_W + ' ' + VB_H + '" role="img" aria-label="' +
       esc((airline && airline.short || "") + " " + tr(t, ("compare.ui.diagram"))) + '">'];
     var isCargo = !!(airline && airline.cabin === "no") || (fit && fit.status === "nocabin");
-    parts.push(paper(id, isCargo ? cargoPanes() : null));
+    parts.push(paper(id, isCargo ? { single: true } : null));
     if (isCargo) {
       parts.push(drawCargo(id, px, boxes, t, airline));
     } else {
