@@ -11,10 +11,12 @@
      so a tall under-seat bay (maxH 28–30 cm) never drives the headrest into the label. */
   var TITLE_CLEAR = 26;
   var DRAW_TOP = TITLE_CLEAR;
-  var INK = "#1e2a3a", INK2 = "#3d4f66", INK3 = "#6a7a8c";
-  var GOLD = "#c28e1e";
-  var FIT_F = "rgba(22,163,74,0.16)", FIT_S = "#15803d";
-  var BAD_F = "rgba(220,38,38,0.13)", BAD_S = "#b91c1c";
+  var PAPER = "#072448";
+  var INK = "#e8f4ff", INK2 = "#9ec8f0", INK3 = "#7fb8ec";
+  var SEC = "#8ec0ee", FILL = "rgba(142, 192, 238, 0.08)";
+  var GOLD = "#f4c553", DIMC = "#d8ecff";
+  var FIT_F = "rgba(52, 211, 153, 0.18)", FIT_S = "#34d399";
+  var BAD_F = "rgba(244, 63, 94, 0.18)", BAD_S = "#fb7185", BAD_S2 = "#f43f5e";
   /* pan 9 + backrest 62 + headrest 13 — must match seatFront, not a policy figure */
   var SEAT_UP = 84;
   var SEAT_AFT = 15;    /* cm, backrest behind the under-seat bay */
@@ -53,7 +55,7 @@
     var x = p.anchor === "middle" ? p.x - w / 2 : p.anchor === "end" ? p.x - w + 1.5 : p.x - 1.5;
     var y = p.y - fs * 0.95;
     return '<rect x="' + x.toFixed(2) + '" y="' + y.toFixed(2) + '" width="' + w.toFixed(2) +
-      '" height="' + h.toFixed(2) + '" rx="1.2" fill="#f8fafd" fill-opacity="0.96"/>' +
+      '" height="' + h.toFixed(2) + '" rx="1.2" fill="#072448" fill-opacity="0.96"/>' +
       textEl(p, s, fs, fill || INK2, weight || 600);
   }
 
@@ -102,22 +104,23 @@
     return { px: px, maxL: maxL, maxW: maxW, maxH: maxH, hasCargo: cargo, needH: needH, needL: needL };
   }
 
+
+
   /* ---------- primitives ---------- */
   function slash(x, y, r, ink) {
     r = r || 3.2;
     return '<line x1="' + (x - r) + '" y1="' + (y + r) + '" x2="' + (x + r) + '" y2="' + (y - r) +
-      '" stroke="' + (ink || INK) + '" stroke-width="0.8" stroke-linecap="square"/>';
+      '" stroke="' + (ink || DIMC) + '" stroke-width="0.85" stroke-linecap="square"/>';
   }
 
-  /* Horizontal or vertical architectural dimension, with 45° ticks and a label that we try to keep clear. */
   function dimLine(x1, y1, x2, y2, label, boxes, opt) {
     opt = opt || {};
-    var ink = opt.ink || INK2;
+    var ink = opt.ink || DIMC;
     var fs = opt.fs || 8.6;
     var out = [];
     var horiz = Math.abs(y2 - y1) < 0.6;
     out.push('<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 +
-      '" stroke="' + ink + '" stroke-width="0.8"/>');
+      '" stroke="' + ink + '" stroke-width="0.85"/>');
     out.push(slash(x1, y1, 3.1, ink));
     out.push(slash(x2, y2, 3.1, ink));
     if (!label) return out.join("");
@@ -151,7 +154,7 @@
     var top = (baseline === "middle" || baseline === "central") ? y - h / 2
       : baseline === "hanging" ? y : y - fs * 0.85;
     var box = { l: left - pad, t: top - pad, r: left + w + pad, b: top + h + pad };
-    var i, j, hit, dx, dy;
+    var i, j, hit, dy;
     for (i = 0; i < 10; i++) {
       hit = null;
       for (j = 0; j < boxes.length; j++) {
@@ -159,7 +162,6 @@
         if (box.l < o.r && box.r > o.l && box.t < o.b && box.b > o.t) { hit = o; break; }
       }
       if (!hit) break;
-      /* Nudge: prefer down, then up, then sideways, staying inside the sheet. */
       dy = (box.b > hit.b - 2) ? (hit.b - box.t + 1.2) : -(box.b - hit.t + 1.2);
       if (Math.abs(dy) > 16) dy = dy > 0 ? 8 : -8;
       box.t += dy; box.b += dy; y += dy;
@@ -178,50 +180,78 @@
       '" font-family="Inter,system-ui,sans-serif">' + esc(s) + "</text>";
   }
 
+  /* ---------- sheet: deep aerospace cyanotype ---------- */
   function paper(id) {
-    var gid = id + "-g", g5 = id + "-g5", g25 = id + "-g25";
+    var g5 = id + "-g5", g25 = id + "-g25";
     return (
       '<defs>' +
         '<pattern id="' + g5 + '" width="5" height="5" patternUnits="userSpaceOnUse">' +
-          '<path d="M5 0 H0 V5" fill="none" stroke="#1e3a5f" stroke-width="0.25" opacity="0.045"/>' +
+          '<path d="M5 0 H0 V5" fill="none" stroke="rgba(120,185,255,0.075)" stroke-width="0.35"/>' +
         "</pattern>" +
         '<pattern id="' + g25 + '" width="25" height="25" patternUnits="userSpaceOnUse">' +
-          '<path d="M25 0 H0 V25" fill="none" stroke="#1e3a5f" stroke-width="0.4" opacity="0.085"/>' +
+          '<path d="M25 0 H0 V25" fill="none" stroke="rgba(120,185,255,0.15)" stroke-width="0.55"/>' +
         "</pattern>" +
         '<pattern id="' + id + '-mesh" width="3.2" height="3.2" patternUnits="userSpaceOnUse">' +
-          '<path d="M0 3.2 L3.2 0 M-0.6 0.6 L0.6 -0.6 M2.6 3.8 L3.8 2.6" fill="none" stroke="#4a5d70" stroke-width="0.35"/>' +
+          '<path d="M0 3.2 L3.2 0 M-0.6 0.6 L0.6 -0.6 M2.6 3.8 L3.8 2.6" fill="none" stroke="' + SEC + '" stroke-width="0.4" opacity="0.85"/>' +
         "</pattern>" +
         '<pattern id="' + id + '-hatch" width="5.5" height="5.5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">' +
-          '<line x1="0" y1="0" x2="0" y2="5.5" stroke="#b91c1c" stroke-width="1.05"/>' +
+          '<line x1="0" y1="0" x2="0" y2="5.5" stroke="#fb7185" stroke-width="1.15"/>' +
         "</pattern>" +
         '<pattern id="' + id + '-tick" width="3" height="4" patternUnits="userSpaceOnUse">' +
-          '<line x1="0" y1="0" x2="0" y2="3.2" stroke="#6a7a8c" stroke-width="0.45"/>' +
+          '<line x1="0" y1="0" x2="0" y2="3.2" stroke="' + SEC + '" stroke-width="0.45"/>' +
         "</pattern>" +
       "</defs>" +
-      '<rect width="' + VB_W + '" height="' + VB_H + '" fill="#f8fafd"/>' +
+      '<rect width="' + VB_W + '" height="' + VB_H + '" fill="' + PAPER + '"/>' +
       '<rect width="' + VB_W + '" height="' + VB_H + '" fill="url(#' + g5 + ')"/>' +
       '<rect width="' + VB_W + '" height="' + VB_H + '" fill="url(#' + g25 + ')"/>' +
-      '<rect x="0.6" y="0.6" width="' + (VB_W - 1.2) + '" height="' + (VB_H - 1.2) +
-        '" fill="none" stroke="#8a9aaa" stroke-width="0.8"/>' +
-      /* vertical divider between the two technical views */
+      /* double-line engineering frame */
+      '<rect x="0.8" y="0.8" width="' + (VB_W - 1.6) + '" height="' + (VB_H - 1.6) +
+        '" fill="none" stroke="' + INK3 + '" stroke-width="1.05"/>' +
+      '<rect x="3.2" y="3.2" width="' + (VB_W - 6.4) + '" height="' + (VB_H - 6.4) +
+        '" fill="none" stroke="' + INK3 + '" stroke-width="0.45"/>' +
+      /* pane divider */
       '<line x1="' + (RIGHT_X - 5) + '" y1="8" x2="' + (RIGHT_X - 5) + '" y2="' + (VB_H - 8) +
-        '" stroke="#9aa8b8" stroke-width="0.6" stroke-dasharray="1.6 1.8"/>'
+        '" stroke="' + INK3 + '" stroke-width="0.7" stroke-dasharray="2 2.2"/>'
     );
   }
 
   function floorDatum(x1, x2, floor, id) {
-    var y = floor;
     return (
-      '<line x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y +
-        '" stroke="' + INK + '" stroke-width="1.15"/>' +
-      '<line x1="' + x1 + '" y1="' + (y + 2.1) + '" x2="' + x2 + '" y2="' + (y + 2.1) +
-        '" stroke="' + INK + '" stroke-width="0.45"/>' +
-      '<rect x="' + x1 + '" y="' + (y + 2.3) + '" width="' + (x2 - x1) +
+      '<line x1="' + x1 + '" y1="' + floor + '" x2="' + x2 + '" y2="' + floor +
+        '" stroke="' + INK + '" stroke-width="1.25"/>' +
+      '<line x1="' + x1 + '" y1="' + (floor + 2.2) + '" x2="' + x2 + '" y2="' + (floor + 2.2) +
+        '" stroke="' + INK + '" stroke-width="0.5"/>' +
+      /* dashed floor-track rail just above the datum */
+      '<line x1="' + x1 + '" y1="' + (floor - 1.6) + '" x2="' + x2 + '" y2="' + (floor - 1.6) +
+        '" stroke="' + SEC + '" stroke-width="0.7" stroke-dasharray="3.5 2.2"/>' +
+      '<rect x="' + x1 + '" y="' + (floor + 2.4) + '" width="' + (x2 - x1) +
         '" height="3.2" fill="url(#' + id + '-tick)"/>'
     );
   }
 
-  /* ---------- soft carrier (side + front) ---------- */
+  function tube(x1, y1, x2, y2, r) {
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 +
+      '" stroke="' + INK + '" stroke-width="' + (r * 2) + '" stroke-linecap="round"/>' +
+      '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 +
+      '" stroke="' + SEC + '" stroke-width="' + Math.max(0.5, r * 0.42) + '" stroke-linecap="round" opacity="0.9"/>';
+  }
+  function gusset(ax, ay, bx, by, cx, cy) {
+    return '<path d="M' + ax + ' ' + ay + ' L' + bx + ' ' + by + ' L' + cx + ' ' + cy + ' Z"' +
+      ' fill="' + FILL + '" stroke="' + SEC + '" stroke-width="0.7" stroke-linejoin="round"/>';
+  }
+  function bolt(x, y, r) {
+    r = r || 1.15;
+    return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="' + PAPER + '" stroke="' + INK + '" stroke-width="0.6"/>' +
+      '<circle cx="' + x + '" cy="' + y + '" r="' + (r * 0.35) + '" fill="none" stroke="' + SEC + '" stroke-width="0.4"/>';
+  }
+  function trackFoot(cx, floor, w) {
+    w = w || 11;
+    return '<rect x="' + (cx - w / 2) + '" y="' + (floor - 2.6) + '" width="' + w + '" height="3.4" rx="0.5"' +
+      ' fill="' + FILL + '" stroke="' + INK + '" stroke-width="0.85"/>' +
+      bolt(cx - w * 0.28, floor - 0.9, 0.95) + bolt(cx + w * 0.28, floor - 0.9, 0.95);
+  }
+
+  /* ---------- soft carrier ---------- */
   function carrierSide(x, y, w, h, id, bad) {
     var r = Math.min(5.5, w * 0.12, h * 0.18);
     var fill = bad ? BAD_F : FIT_F, stroke = bad ? BAD_S : FIT_S;
@@ -231,31 +261,28 @@
     var wr = Math.min(3, ww * 0.15);
     var hx1 = x + w * 0.30, hx2 = x + w * 0.70, hy = y + 0.6;
     return (
-      /* body */
       '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h +
-        '" rx="' + r + '" ry="' + r + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.15"/>' +
-      /* piping */
-      '<rect x="' + (x + 1.3) + '" y="' + (y + 1.3) + '" width="' + (w - 2.6) + '" height="' + (h - 2.6) +
-        '" rx="' + Math.max(1, r - 1.2) + '" fill="none" stroke="' + stroke + '" stroke-width="0.4" opacity="0.7"/>' +
-      /* bottom pad */
+        '" rx="' + r + '" ry="' + r + '" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.3"/>' +
+      '<rect x="' + (x + 1.4) + '" y="' + (y + 1.4) + '" width="' + (w - 2.8) + '" height="' + (h - 2.8) +
+        '" rx="' + Math.max(1, r - 1.2) + '" fill="none" stroke="' + stroke + '" stroke-width="0.5" opacity="0.75"/>' +
+      /* double stitching */
+      '<rect x="' + (x + 2.6) + '" y="' + (y + 2.6) + '" width="' + (w - 5.2) + '" height="' + (h - 5.2) +
+        '" rx="' + Math.max(0.6, r - 2) + '" fill="none" stroke="' + stroke + '" stroke-width="0.35" stroke-dasharray="1.4 1.1" opacity="0.7"/>' +
       '<path d="M' + (x + r * 0.4) + ' ' + (y + h - 3.2) + ' H' + (x + w - r * 0.4) +
         ' Q' + (x + w) + ' ' + (y + h) + ' ' + (x + w - r) + ' ' + (y + h) +
         ' H' + (x + r) + ' Q' + x + ' ' + (y + h) + ' ' + (x + r * 0.4) + ' ' + (y + h - 3.2) + ' Z"' +
-        ' fill="' + (bad ? "rgba(185,28,28,0.12)" : "rgba(21,128,61,0.12)") +
-        '" stroke="' + stroke + '" stroke-width="0.45"/>' +
-      /* mesh window */
+        ' fill="' + (bad ? "rgba(244,63,94,0.12)" : "rgba(52,211,153,0.12)") +
+        '" stroke="' + stroke + '" stroke-width="0.5"/>' +
       '<rect x="' + wx + '" y="' + wy + '" width="' + ww + '" height="' + wh +
         '" rx="' + wr + '" fill="' + mesh + '" stroke="' + stroke + '" stroke-width="0.7"/>' +
-      /* zipper track + pull */
       '<path d="M' + zx + ' ' + zy + ' Q' + (x + w * 0.5) + ' ' + (y + 0.4) + ' ' + (zx + zw) + ' ' + zy +
-        '" fill="none" stroke="' + stroke + '" stroke-width="0.7" stroke-linecap="round"/>' +
+        '" fill="none" stroke="' + stroke + '" stroke-width="0.8" stroke-linecap="round"/>' +
       '<circle cx="' + (zx + zw) + '" cy="' + zy + '" r="1.15" fill="' + stroke + '"/>' +
       '<line x1="' + (zx + zw) + '" y1="' + zy + '" x2="' + (zx + zw + 3.4) + '" y2="' + (zy + 3.2) +
         '" stroke="' + stroke + '" stroke-width="0.7" stroke-linecap="round"/>' +
-      /* folded handles */
       '<path d="M' + hx1 + ' ' + hy + ' C' + hx1 + ' ' + (hy - 6.5) + ' ' + (hx1 + w * 0.12) + ' ' + (hy - 7.2) +
         ' ' + (x + w * 0.5) + ' ' + (hy - 7.2) + ' C' + (hx2 - w * 0.12) + ' ' + (hy - 7.2) + ' ' + hx2 + ' ' + (hy - 6.5) +
-        ' ' + hx2 + ' ' + hy + '" fill="none" stroke="' + stroke + '" stroke-width="1.05" stroke-linecap="round"/>' +
+        ' ' + hx2 + ' ' + hy + '" fill="none" stroke="' + stroke + '" stroke-width="1.15" stroke-linecap="round"/>' +
       '<path d="M' + (hx1 + 2.2) + ' ' + hy + ' C' + (hx1 + 2.2) + ' ' + (hy - 4.4) + ' ' + (x + w * 0.42) + ' ' + (hy - 5) +
         ' ' + (x + w * 0.5) + ' ' + (hy - 5) + ' C' + (x + w * 0.58) + ' ' + (hy - 5) + ' ' + (hx2 - 2.2) + ' ' + (hy - 4.4) +
         ' ' + (hx2 - 2.2) + ' ' + hy + '" fill="none" stroke="' + stroke + '" stroke-width="0.7" stroke-linecap="round"/>'
@@ -269,7 +296,6 @@
     var dx = x + w * 0.12, dy = y + h * 0.16, dw = w * 0.76, dh = h * 0.62;
     var mid = x + w / 2;
     return (
-      /* arched body: straight sides, arched top */
       '<path d="M' + x + ' ' + (y + h - 2) +
         ' Q' + x + ' ' + (y + h) + ' ' + (x + r * 0.6) + ' ' + (y + h) +
         ' H' + (x + w - r * 0.6) +
@@ -277,56 +303,48 @@
         ' V' + (y + r + 4) +
         ' Q' + (x + w) + ' ' + y + ' ' + mid + ' ' + y +
         ' Q' + x + ' ' + y + ' ' + x + ' ' + (y + r + 4) + ' Z"' +
-        ' fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.15"/>' +
-      /* mesh door */
+        ' fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.3"/>' +
       '<path d="M' + dx + ' ' + (dy + dh) + ' H' + (dx + dw) + ' V' + (dy + 6) +
         ' Q' + mid + ' ' + (dy - 1) + ' ' + dx + ' ' + (dy + 6) + ' Z"' +
         ' fill="' + mesh + '" stroke="' + stroke + '" stroke-width="0.7"/>' +
-      /* U-zipper around the door */
       '<path d="M' + (dx - 1.2) + ' ' + (dy + dh) + ' V' + (dy + 6.5) +
         ' Q' + mid + ' ' + (dy - 2.4) + ' ' + (dx + dw + 1.2) + ' ' + (dy + 6.5) +
-        ' V' + (dy + dh) + '" fill="none" stroke="' + stroke + '" stroke-width="0.7"/>' +
+        ' V' + (dy + dh) + '" fill="none" stroke="' + stroke + '" stroke-width="0.8"/>' +
       '<circle cx="' + mid + '" cy="' + (dy + dh) + '" r="1.15" fill="' + stroke + '"/>' +
-      /* top handle */
       '<path d="M' + (mid - w * 0.18) + ' ' + (y + 1.2) +
         ' C' + (mid - w * 0.18) + ' ' + (y - 5.8) + ' ' + (mid + w * 0.18) + ' ' + (y - 5.8) +
         ' ' + (mid + w * 0.18) + ' ' + (y + 1.2) + '" fill="none" stroke="' + stroke +
-        '" stroke-width="1.05" stroke-linecap="round"/>'
+        '" stroke-width="1.15" stroke-linecap="round"/>'
     );
   }
 
-  function overflowHatch(id, parts /* array of rects {x,y,w,h} */) {
+  function overflowHatch(id, parts) {
     if (!parts || !parts.length) return "";
-    var d = parts.filter(function (p) { return p.w > 0.4 && p.h > 0.4; }).map(function (p) {
+    return parts.filter(function (p) { return p.w > 0.4 && p.h > 0.4; }).map(function (p) {
       return '<rect x="' + p.x + '" y="' + p.y + '" width="' + p.w + '" height="' + p.h +
-        '" fill="url(#' + id + '-hatch)" stroke="' + BAD_S + '" stroke-width="0.5"/>';
+        '" fill="url(#' + id + '-hatch)" stroke="' + BAD_S2 + '" stroke-width="0.55"/>';
     }).join("");
-    return d;
   }
 
-  /* ---------- economy seat, SIDE elevation (faces left; passenger is to the right) ---------- */
+  /* ---------- economy seat, SIDE elevation ---------- */
   function seatSide(bayX, floor, bayW, bayH, px) {
-    var panU = floor - bayH;                 /* underside of seat pan = top of regulatory bay */
+    var panU = floor - bayH;
     var th = PAN_TH * px;
     var cushion = panU - th;
     var lip = SEAT_LIP * px;
-    var aft = SEAT_AFT * px;
     var front = bayX - lip;
     var rear = bayX + bayW + 2;
-    var ink = INK, shell = "#d5dbe3", uph = "#eceff3", metal = "#8b97a4", metalS = "#4e5966";
-
-    /* backrest: from rear of cushion, reclined 12°, 68 cm tall */
     var vK = seatLift(px, panU, 62 + 14 * 0.15, 6);
     var brH = 62 * px * vK, brLean = Math.tan(12 * Math.PI / 180) * brH;
     var brTopX = rear + 4 + brLean, brTopY = cushion - brH;
     var hrH = 14 * px * vK;
     var hrTopY = brTopY - hrH * 0.15;
-    /* headrest top slightly aft */
     var hrAft = brTopX + 3.5, hrFwd = brTopX - 11 * px;
 
-    var out = [];
-    /* rear molded shell (drawn first) */
-    out.push('<path d="M' + rear + ' ' + (cushion + 2) +
+    var body = [], frame = [];
+
+    /* rear molded shell */
+    body.push('<path d="M' + rear + ' ' + (cushion + 2) +
       ' L' + (rear + 7) + ' ' + (cushion + 2) +
       ' Q' + (rear + 11) + ' ' + (cushion - 8) + ' ' + (brTopX + 6) + ' ' + (brTopY + 8) +
       ' L' + (hrAft + 2) + ' ' + (hrTopY + 2) +
@@ -334,95 +352,114 @@
       ' L' + (hrFwd + 2) + ' ' + (hrTopY - 2) +
       ' Q' + (hrFwd - 1) + ' ' + (hrTopY + 6) + ' ' + (brTopX - 8) + ' ' + (brTopY + 10) +
       ' L' + (rear - 1) + ' ' + (cushion + 1) + ' Z"' +
-      ' fill="' + shell + '" stroke="' + ink + '" stroke-width="1.05" stroke-linejoin="round"/>');
+      ' fill="' + FILL + '" stroke="' + INK + '" stroke-width="1.35" stroke-linejoin="round"/>');
+    /* inner shell contour */
+    body.push('<path d="M' + (rear + 4) + ' ' + (cushion + 1) +
+      ' Q' + (rear + 8) + ' ' + (cushion - 10) + ' ' + (brTopX + 3) + ' ' + (brTopY + 10) +
+      '" fill="none" stroke="' + SEC + '" stroke-width="0.7"/>');
 
-    /* upholstery face of backrest + lumbar curve */
-    out.push('<path d="M' + (rear - 1) + ' ' + (cushion + 1) +
+    /* upholstery face + lumbar */
+    body.push('<path d="M' + (rear - 1) + ' ' + (cushion + 1) +
       ' C' + (rear - 6) + ' ' + (cushion - 14 * px) + ' ' + (rear - 3) + ' ' + (cushion - 28 * px) +
       ' ' + (brTopX - 10) + ' ' + (brTopY + 10) +
       ' L' + (brTopX - 7) + ' ' + (brTopY + 6) +
       ' C' + (rear + 2) + ' ' + (cushion - 26 * px) + ' ' + (rear + 1) + ' ' + (cushion - 8) +
       ' ' + (rear + 3) + ' ' + (cushion + 1) + ' Z"' +
-      ' fill="' + uph + '" stroke="' + ink + '" stroke-width="0.85" stroke-linejoin="round"/>');
-    /* lumbar seam */
-    out.push('<path d="M' + (rear - 3.5) + ' ' + (cushion - 16 * px) +
+      ' fill="' + FILL + '" stroke="' + INK + '" stroke-width="1.15" stroke-linejoin="round"/>');
+    body.push('<path d="M' + (rear - 3.5) + ' ' + (cushion - 16 * px) +
       ' C' + (rear + 1) + ' ' + (cushion - 20 * px) + ' ' + (rear + 2) + ' ' + (cushion - 12 * px) +
       ' ' + (rear + 0.5) + ' ' + (cushion - 8 * px) +
-      '" fill="none" stroke="' + ink + '" stroke-width="0.45"/>');
+      '" fill="none" stroke="' + SEC + '" stroke-width="0.75"/>');
+    /* second lumbar / cushion seam */
+    body.push('<path d="M' + (rear - 2) + ' ' + (cushion - 34 * px * vK) +
+      ' C' + (rear + 2) + ' ' + (cushion - 32 * px * vK) + ' ' + (rear + 3) + ' ' + (cushion - 26 * px * vK) +
+      ' ' + (rear + 1) + ' ' + (cushion - 24 * px * vK) +
+      '" fill="none" stroke="' + SEC + '" stroke-width="0.65"/>');
 
-    /* headrest + side bolster */
-    out.push('<path d="M' + (hrFwd + 1) + ' ' + (brTopY + 4) +
+    /* sculpted headrest + inner seam */
+    body.push('<path d="M' + (hrFwd + 1) + ' ' + (brTopY + 4) +
       ' Q' + (hrFwd - 2) + ' ' + (hrTopY + 4) + ' ' + (hrFwd + 3) + ' ' + (hrTopY - 2) +
       ' Q' + ((hrFwd + hrAft) / 2) + ' ' + (hrTopY - 6) + ' ' + (hrAft - 4) + ' ' + (hrTopY - 2) +
       ' Q' + (hrAft + 1) + ' ' + (hrTopY + 3) + ' ' + (hrAft - 1) + ' ' + (brTopY + 5) +
       ' Z"' +
-      ' fill="' + uph + '" stroke="' + ink + '" stroke-width="1" stroke-linejoin="round"/>');
-    /* headrest seam */
-    out.push('<path d="M' + (hrFwd + 4) + ' ' + (hrTopY + 2) +
+      ' fill="' + FILL + '" stroke="' + INK + '" stroke-width="1.3" stroke-linejoin="round"/>');
+    body.push('<path d="M' + (hrFwd + 4) + ' ' + (hrTopY + 2) +
       ' Q' + ((hrFwd + hrAft) / 2) + ' ' + (hrTopY + 5) + ' ' + (hrAft - 5) + ' ' + (hrTopY + 2) +
-      '" fill="none" stroke="' + ink + '" stroke-width="0.4"/>');
+      '" fill="none" stroke="' + SEC + '" stroke-width="0.7"/>');
+    body.push('<path d="M' + (hrFwd + 3.5) + ' ' + (brTopY + 1) +
+      ' Q' + ((hrFwd + hrAft) / 2) + ' ' + (brTopY + 3) + ' ' + (hrAft - 3) + ' ' + (brTopY + 1) +
+      '" fill="none" stroke="' + SEC + '" stroke-width="0.55"/>');
 
-    /* folded tray table on the rear shell + latch */
-    var ty = cushion - 22 * px, tx = rear + 6.5;
-    out.push('<rect x="' + tx + '" y="' + ty + '" width="' + (8.5 * px / 3 + 6) + '" height="' + (16 * px) +
-      '" rx="0.8" fill="#cfd6df" stroke="' + ink + '" stroke-width="0.75"/>');
-    out.push('<line x1="' + (tx + 1.2) + '" y1="' + (ty + 2) + '" x2="' + (tx + 1.2) + '" y2="' + (ty + 16 * px - 2) +
-      '" stroke="' + ink + '" stroke-width="0.35"/>');
-    out.push('<rect x="' + (tx + 2.2) + '" y="' + (ty + 16 * px * 0.42) + '" width="3.4" height="2.4" rx="0.4"' +
-      ' fill="#e8edf2" stroke="' + ink + '" stroke-width="0.5"/>'); /* latch */
+    /* folded tray table mechanism + latch + hinges */
+    var ty = cushion - 22 * px * vK, tx = rear + 6.5, twid = 8.5 * px / 3 + 6, tht = 16 * px * vK;
+    body.push('<rect x="' + tx + '" y="' + ty + '" width="' + twid + '" height="' + tht +
+      '" rx="0.8" fill="' + FILL + '" stroke="' + INK + '" stroke-width="0.95"/>');
+    body.push('<line x1="' + (tx + 1.3) + '" y1="' + (ty + 2) + '" x2="' + (tx + 1.3) + '" y2="' + (ty + tht - 2) +
+      '" stroke="' + SEC + '" stroke-width="0.55"/>');
+    body.push('<line x1="' + (tx + twid - 1.3) + '" y1="' + (ty + 2) + '" x2="' + (tx + twid - 1.3) + '" y2="' + (ty + tht - 2) +
+      '" stroke="' + SEC + '" stroke-width="0.45"/>');
+    /* hinges at the top of the tray (attached to the shell) */
+    body.push('<rect x="' + (tx - 1.6) + '" y="' + (ty + 2) + '" width="2.4" height="2.6" rx="0.3" fill="' + FILL + '" stroke="' + INK + '" stroke-width="0.55"/>');
+    body.push('<rect x="' + (tx - 1.6) + '" y="' + (ty + tht - 5) + '" width="2.4" height="2.6" rx="0.3" fill="' + FILL + '" stroke="' + INK + '" stroke-width="0.55"/>');
+    /* latch */
+    body.push('<rect x="' + (tx + twid * 0.35) + '" y="' + (ty + tht * 0.42) + '" width="3.6" height="2.5" rx="0.4"' +
+      ' fill="' + FILL + '" stroke="' + INK + '" stroke-width="0.6"/>');
     /* literature pocket */
-    out.push('<path d="M' + (tx + 0.4) + ' ' + (ty + 16 * px + 1) +
-      ' L' + (tx + 0.4) + ' ' + (cushion - 2) + ' H' + (tx + 7) + ' L' + (tx + 7) + ' ' + (ty + 16 * px + 1) +
-      '" fill="#e6eaf0" stroke="' + ink + '" stroke-width="0.6"/>');
+    body.push('<path d="M' + (tx + 0.4) + ' ' + (ty + tht + 1) +
+      ' L' + (tx + 0.4) + ' ' + (cushion - 2) + ' H' + (tx + twid - 1) + ' L' + (tx + twid - 1) + ' ' + (ty + tht + 1) +
+      '" fill="' + FILL + '" stroke="' + INK + '" stroke-width="0.7"/>');
 
-    /* seat pan + front waterfall */
+    /* seat pan + front waterfall + double stitch */
     var pf = front, pr = rear, pt = cushion, pb = panU;
-    var wf = 5.5 * px; /* waterfall depth */
-    out.push('<path d="M' + pr + ' ' + pt +
+    var wf = 5.5 * px;
+    body.push('<path d="M' + pr + ' ' + pt +
       ' L' + (pf + wf) + ' ' + pt +
       ' C' + (pf + 1) + ' ' + pt + ' ' + pf + ' ' + (pt + th * 0.45) + ' ' + pf + ' ' + (pt + th * 0.7) +
       ' C' + pf + ' ' + (pb - 1) + ' ' + (pf + 2) + ' ' + pb + ' ' + (pf + wf) + ' ' + pb +
       ' L' + pr + ' ' + pb + ' Z"' +
-      ' fill="' + uph + '" stroke="' + ink + '" stroke-width="1.05" stroke-linejoin="round"/>');
-    /* cushion seam */
-    out.push('<line x1="' + (pf + wf + 2) + '" y1="' + (pt + 2.2) + '" x2="' + (pr - 2) + '" y2="' + (pt + 2.2) +
-      '" stroke="' + ink + '" stroke-width="0.35"/>');
+      ' fill="' + FILL + '" stroke="' + INK + '" stroke-width="1.35" stroke-linejoin="round"/>');
+    body.push('<line x1="' + (pf + wf + 2) + '" y1="' + (pt + 2.1) + '" x2="' + (pr - 2) + '" y2="' + (pt + 2.1) +
+      '" stroke="' + SEC + '" stroke-width="0.55"/>');
+    body.push('<line x1="' + (pf + wf + 3) + '" y1="' + (pt + 3.5) + '" x2="' + (pr - 3) + '" y2="' + (pt + 3.5) +
+      '" stroke="' + SEC + '" stroke-width="0.4" stroke-dasharray="1.6 1.1"/>');
 
-    /* armrest on a pivot at the rear of the pan */
+    /* padded armrest + circular pivot hinge */
     var ay = pt - 5.2 * px, ax1 = pf + 14 * px, ax2 = pr + 1;
-    out.push('<rect x="' + ax1 + '" y="' + (ay - 2.1) + '" width="' + (ax2 - ax1) + '" height="4.2" rx="1.6"' +
-      ' fill="#c5ccd5" stroke="' + ink + '" stroke-width="0.8"/>');
-    out.push('<circle cx="' + ax2 + '" cy="' + ay + '" r="2.1" fill="#b4bcc6" stroke="' + ink + '" stroke-width="0.7"/>');
+    body.push('<rect x="' + ax1 + '" y="' + (ay - 2.2) + '" width="' + (ax2 - ax1) + '" height="4.4" rx="1.7"' +
+      ' fill="' + FILL + '" stroke="' + INK + '" stroke-width="1.05"/>');
+    body.push('<line x1="' + (ax1 + 3) + '" y1="' + (ay - 0.7) + '" x2="' + (ax2 - 4) + '" y2="' + (ay - 0.7) +
+      '" stroke="' + SEC + '" stroke-width="0.55"/>');
+    body.push('<circle cx="' + ax2 + '" cy="' + ay + '" r="2.25" fill="' + FILL + '" stroke="' + INK + '" stroke-width="0.95"/>');
+    body.push('<circle cx="' + ax2 + '" cy="' + ay + '" r="1.05" fill="none" stroke="' + SEC + '" stroke-width="0.55"/>');
 
-    /* tubular aluminum legs + retention bar */
+    /* ---- aluminum under-seat support frame (drawn after the carrier) ---- */
     var flx = bayX + 4, frx = bayX + bayW - 3;
     var flFoot = bayX - 1, rrFoot = bayX + bayW + 7;
-    /* front leg (angled) */
-    out.push(tube(flx, panU, flFoot, floor, 2.3, metal, metalS));
-    /* rear leg */
-    out.push(tube(frx, panU, rrFoot, floor, 2.3, metal, metalS));
-    /* diagonal strut */
-    out.push(tube(flx + 2, floor - bayH * 0.35, frx - 2, floor - 4, 1.35, metal, metalS));
-    /* horizontal baggage retention bar */
+    /* horizontal seat-base beam under the pan */
+    frame.push('<rect x="' + (front + 2) + '" y="' + (panU - 0.4) + '" width="' + (rear - front + 1) + '" height="2.6"' +
+      ' rx="0.4" fill="' + FILL + '" stroke="' + INK + '" stroke-width="1.05"/>');
+    /* front & rear structural legs */
+    frame.push(tube(flx, panU + 2, flFoot, floor - 2.6, 2.25));
+    frame.push(tube(frx, panU + 2, rrFoot, floor - 2.6, 2.25));
+    /* gussets at the beam-leg joints */
+    frame.push(gusset(flx - 3, panU + 2.4, flx + 5, panU + 2.4, flx - 1, panU + 9));
+    frame.push(gusset(frx - 5, panU + 2.4, frx + 3, panU + 2.4, frx + 1, panU + 9));
+    /* diagonal bracing */
+    frame.push(tube(flx + 2, floor - bayH * 0.38, frx - 2, floor - 5, 1.3));
+    frame.push(tube(flx + 6, panU + 3, frx - 6, floor - bayH * 0.45, 0.95));
+    /* curved lower baggage retention bar */
     var barY = floor - Math.min(bayH * 0.32, 9 * px);
-    out.push('<line x1="' + flx + '" y1="' + barY + '" x2="' + frx + '" y2="' + barY +
-      '" stroke="' + metalS + '" stroke-width="1.7" stroke-linecap="round"/>');
-    out.push('<line x1="' + flx + '" y1="' + barY + '" x2="' + frx + '" y2="' + barY +
-      '" stroke="#d5dbe3" stroke-width="0.55"/>');
-    /* floor track shoes */
-    out.push('<rect x="' + (flFoot - 4) + '" y="' + (floor - 2.2) + '" width="9" height="2.4" rx="0.4"' +
-      ' fill="' + metal + '" stroke="' + ink + '" stroke-width="0.55"/>');
-    out.push('<rect x="' + (rrFoot - 4) + '" y="' + (floor - 2.2) + '" width="9" height="2.4" rx="0.4"' +
-      ' fill="' + metal + '" stroke="' + ink + '" stroke-width="0.55"/>');
+    frame.push('<path d="M' + flx + ' ' + (barY + 1.5) +
+      ' Q' + ((flx + frx) / 2) + ' ' + (barY - 3.2) + ' ' + frx + ' ' + (barY + 1.5) +
+      '" fill="none" stroke="' + INK + '" stroke-width="1.7" stroke-linecap="round"/>');
+    frame.push('<path d="M' + flx + ' ' + (barY + 1.5) +
+      ' Q' + ((flx + frx) / 2) + ' ' + (barY - 3.2) + ' ' + frx + ' ' + (barY + 1.5) +
+      '" fill="none" stroke="' + SEC + '" stroke-width="0.55"/>');
+    /* quick-release floor-track fittings */
+    frame.push(trackFoot(flFoot, floor, 11));
+    frame.push(trackFoot(rrFoot, floor, 11));
 
-    return out.join("");
-  }
-
-  function tube(x1, y1, x2, y2, r, fill, stroke) {
-    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 +
-      '" stroke="' + stroke + '" stroke-width="' + (r * 2) + '" stroke-linecap="round"/>' +
-      '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 +
-        '" stroke="#dfe4ea" stroke-width="' + Math.max(0.6, r * 0.55) + '" stroke-linecap="round"/>';
+    return { body: body.join(""), frame: frame.join("") };
   }
 
   /* ---------- economy seat, FRONT elevation ---------- */
@@ -430,119 +467,141 @@
     var panU = floor - bayH;
     var th = PAN_TH * px;
     var cushion = panU - th;
-    var ink = INK, shell = "#d5dbe3", uph = "#eceff3", metal = "#8b97a4", metalS = "#4e5966";
-    var half = Math.max(bayW / 2 + 6 * px, 22 * px); /* half overall width incl. armrests */
+    var vK = seatLift(px, panU, 62 + 13, 0);
+    var half = Math.max(bayW / 2 + 6 * px, 22 * px);
     var arm = 4.2 * px;
     var backW = half * 2 - 2;
-    var vK = seatLift(px, panU, 62 + 13, 0);
     var brTop = cushion - 62 * px * vK;
     var hrTop = brTop - 13 * px * vK;
-    var out = [];
+    var body = [], frame = [];
+
+    /* dashed vertical symmetry centerline through the seat (not across the carrier) */
+    body.push('<line x1="' + cx + '" y1="' + (hrTop - 4) + '" x2="' + cx + '" y2="' + panU +
+      '" stroke="' + SEC + '" stroke-width="0.7" stroke-dasharray="4 3"/>');
 
     /* backrest / shell */
-    out.push('<path d="M' + (cx - backW / 2) + ' ' + (cushion + 1) +
+    body.push('<path d="M' + (cx - backW / 2) + ' ' + (cushion + 1) +
       ' L' + (cx - backW / 2 + 2) + ' ' + (brTop + 8) +
       ' Q' + (cx - backW / 2 + 4) + ' ' + hrTop + ' ' + (cx - 10 * px) + ' ' + hrTop +
       ' H' + (cx + 10 * px) +
       ' Q' + (cx + backW / 2 - 4) + ' ' + hrTop + ' ' + (cx + backW / 2 - 2) + ' ' + (brTop + 8) +
       ' L' + (cx + backW / 2) + ' ' + (cushion + 1) + ' Z"' +
-      ' fill="' + shell + '" stroke="' + ink + '" stroke-width="1.05" stroke-linejoin="round"/>');
-    /* upholstery cushion of backrest */
-    out.push('<path d="M' + (cx - backW / 2 + 3.5) + ' ' + (cushion) +
+      ' fill="' + FILL + '" stroke="' + INK + '" stroke-width="1.35" stroke-linejoin="round"/>');
+    body.push('<path d="M' + (cx - backW / 2 + 3.5) + ' ' + cushion +
       ' L' + (cx - backW / 2 + 5) + ' ' + (brTop + 10) +
       ' Q' + cx + ' ' + (brTop + 4) + ' ' + (cx + backW / 2 - 5) + ' ' + (brTop + 10) +
-      ' L' + (cx + backW / 2 - 3.5) + ' ' + (cushion) + ' Z"' +
-      ' fill="' + uph + '" stroke="' + ink + '" stroke-width="0.75"/>');
-    /* headrest + bolsters */
-    out.push('<path d="M' + (cx - 12 * px) + ' ' + (brTop + 6) +
+      ' L' + (cx + backW / 2 - 3.5) + ' ' + cushion + ' Z"' +
+      ' fill="' + FILL + '" stroke="' + INK + '" stroke-width="0.85"/>');
+    /* twin curved lumbar bolster contours */
+    body.push('<path d="M' + (cx - backW / 2 + 7) + ' ' + (cushion - 16 * px * vK) +
+      ' Q' + (cx - 6 * px) + ' ' + (cushion - 22 * px * vK) + ' ' + (cx - 4 * px) + ' ' + (cushion - 10 * px * vK) +
+      '" fill="none" stroke="' + SEC + '" stroke-width="0.75"/>');
+    body.push('<path d="M' + (cx + backW / 2 - 7) + ' ' + (cushion - 16 * px * vK) +
+      ' Q' + (cx + 6 * px) + ' ' + (cushion - 22 * px * vK) + ' ' + (cx + 4 * px) + ' ' + (cushion - 10 * px * vK) +
+      '" fill="none" stroke="' + SEC + '" stroke-width="0.75"/>');
+
+    /* sculpted headrest + horizontal bolster seam */
+    body.push('<path d="M' + (cx - 12 * px) + ' ' + (brTop + 6) +
       ' Q' + (cx - 13 * px) + ' ' + (hrTop + 1) + ' ' + (cx - 8 * px) + ' ' + hrTop +
       ' H' + (cx + 8 * px) +
       ' Q' + (cx + 13 * px) + ' ' + (hrTop + 1) + ' ' + (cx + 12 * px) + ' ' + (brTop + 6) +
       ' Z"' +
-      ' fill="' + uph + '" stroke="' + ink + '" stroke-width="0.95" stroke-linejoin="round"/>');
-    out.push('<path d="M' + (cx - 7 * px) + ' ' + (hrTop + 3) + ' H' + (cx + 7 * px) +
-      '" fill="none" stroke="' + ink + '" stroke-width="0.35"/>');
+      ' fill="' + FILL + '" stroke="' + INK + '" stroke-width="1.25" stroke-linejoin="round"/>');
+    body.push('<path d="M' + (cx - 7 * px) + ' ' + (hrTop + 3.2) + ' H' + (cx + 7 * px) +
+      '" fill="none" stroke="' + SEC + '" stroke-width="0.7"/>');
+    body.push('<path d="M' + (cx - 6 * px) + ' ' + (hrTop + 5.2) + ' H' + (cx + 6 * px) +
+      '" fill="none" stroke="' + SEC + '" stroke-width="0.45"/>');
 
-    /* left & right armrests */
+    /* dual padded armrests + integrated side support brackets */
     var ay = cushion - 5.5 * px;
-    out.push('<rect x="' + (cx - half) + '" y="' + (ay - 2) + '" width="' + arm + '" height="' + (8.5 * px) +
-      '" rx="1.4" fill="#c5ccd5" stroke="' + ink + '" stroke-width="0.8"/>');
-    out.push('<rect x="' + (cx + half - arm) + '" y="' + (ay - 2) + '" width="' + arm + '" height="' + (8.5 * px) +
-      '" rx="1.4" fill="#c5ccd5" stroke="' + ink + '" stroke-width="0.8"/>');
+    body.push('<rect x="' + (cx - half) + '" y="' + (ay - 2) + '" width="' + arm + '" height="' + (8.5 * px) +
+      '" rx="1.4" fill="' + FILL + '" stroke="' + INK + '" stroke-width="1.05"/>');
+    body.push('<rect x="' + (cx + half - arm) + '" y="' + (ay - 2) + '" width="' + arm + '" height="' + (8.5 * px) +
+      '" rx="1.4" fill="' + FILL + '" stroke="' + INK + '" stroke-width="1.05"/>');
+    /* brackets down to the pan */
+    body.push('<path d="M' + (cx - half + arm * 0.5) + ' ' + (ay + 8.5 * px - 2) +
+      ' L' + (cx - half + arm * 0.7) + ' ' + panU +
+      '" fill="none" stroke="' + SEC + '" stroke-width="0.85"/>');
+    body.push('<path d="M' + (cx + half - arm * 0.5) + ' ' + (ay + 8.5 * px - 2) +
+      ' L' + (cx + half - arm * 0.7) + ' ' + panU +
+      '" fill="none" stroke="' + SEC + '" stroke-width="0.85"/>');
+    body.push(gusset(cx - half + 0.4, cushion, cx - half + arm, cushion, cx - half + arm * 0.6, cushion + 5));
+    body.push(gusset(cx + half - 0.4, cushion, cx + half - arm, cushion, cx + half - arm * 0.6, cushion + 5));
 
-    /* seat pan cushion (front face) */
-    out.push('<path d="M' + (cx - half + arm - 1) + ' ' + cushion +
+    /* seat pan + front bolster seam */
+    body.push('<path d="M' + (cx - half + arm - 1) + ' ' + cushion +
       ' H' + (cx + half - arm + 1) +
       ' L' + (cx + half - arm) + ' ' + panU +
       ' H' + (cx - half + arm) + ' Z"' +
-      ' fill="' + uph + '" stroke="' + ink + '" stroke-width="1.05"/>');
-    out.push('<line x1="' + (cx - half + arm + 2) + '" y1="' + (cushion + 2) +
-      '" x2="' + (cx + half - arm - 2) + '" y2="' + (cushion + 2) +
-      '" stroke="' + ink + '" stroke-width="0.35"/>');
+      ' fill="' + FILL + '" stroke="' + INK + '" stroke-width="1.3"/>');
+    body.push('<line x1="' + (cx - half + arm + 2) + '" y1="' + (cushion + 2.1) +
+      '" x2="' + (cx + half - arm - 2) + '" y2="' + (cushion + 2.1) +
+      '" stroke="' + SEC + '" stroke-width="0.6"/>');
+    body.push('<line x1="' + (cx - half + arm + 3) + '" y1="' + (cushion + 3.5) +
+      '" x2="' + (cx + half - arm - 3) + '" y2="' + (cushion + 3.5) +
+      '" stroke="' + SEC + '" stroke-width="0.4" stroke-dasharray="1.6 1.1"/>');
 
-    /* tubular legs just outside the under-seat bay, on floor tracks */
+    /* mechanical under-seat structure */
     var legL = cx - bayW / 2 - 2.2, legR = cx + bayW / 2 + 2.2;
-    out.push(tube(legL, panU, legL, floor, 2.15, metal, metalS));
-    out.push(tube(legR, panU, legR, floor, 2.15, metal, metalS));
-    /* short inner foot */
-    out.push(tube(legL, floor - 3, legL + 4, floor, 1.2, metal, metalS));
-    out.push(tube(legR, floor - 3, legR - 4, floor, 1.2, metal, metalS));
-    out.push('<rect x="' + (legL - 4) + '" y="' + (floor - 2.1) + '" width="10" height="2.3" rx="0.4"' +
-      ' fill="' + metal + '" stroke="' + ink + '" stroke-width="0.55"/>');
-    out.push('<rect x="' + (legR - 6) + '" y="' + (floor - 2.1) + '" width="10" height="2.3" rx="0.4"' +
-      ' fill="' + metal + '" stroke="' + ink + '" stroke-width="0.55"/>');
-    /* retention bar across the bay (front view: short rectangle) */
+    /* horizontal tie-beam under the pan */
+    frame.push('<rect x="' + (legL - 3) + '" y="' + (panU - 0.4) + '" width="' + (legR - legL + 6) + '" height="2.5" rx="0.4"' +
+      ' fill="' + FILL + '" stroke="' + INK + '" stroke-width="1.05"/>');
+    /* mounting brackets */
+    frame.push(gusset(legL - 3, panU + 2, legL + 4, panU + 2, legL, panU + 8));
+    frame.push(gusset(legR + 3, panU + 2, legR - 4, panU + 2, legR, panU + 8));
+    /* angled legs (very slight flare) + flared track feet */
+    frame.push(tube(legL, panU + 2, legL - 1.2, floor - 2.6, 2.15));
+    frame.push(tube(legR, panU + 2, legR + 1.2, floor - 2.6, 2.15));
+    frame.push(trackFoot(legL - 1.2, floor, 11));
+    frame.push(trackFoot(legR + 1.2, floor, 11));
+    /* short inner feet / cross */
+    frame.push(tube(legL, floor - 4, legL + 5, floor - 2.6, 1.05));
+    frame.push(tube(legR, floor - 4, legR - 5, floor - 2.6, 1.05));
+    /* retention bar across the bay (drawn in the frame pass, in front of the carrier as a light overlay) */
     var barY = floor - Math.min(bayH * 0.32, 9 * px);
-    out.push('<rect x="' + (cx - bayW / 2 + 1) + '" y="' + (barY - 1) + '" width="' + (bayW - 2) + '" height="2"' +
-      ' rx="0.7" fill="' + metalS + '" stroke="' + ink + '" stroke-width="0.4"/>');
+    frame.push('<path d="M' + (cx - bayW / 2 + 1) + ' ' + (barY + 0.6) +
+      ' Q' + cx + ' ' + (barY - 2.2) + ' ' + (cx + bayW / 2 - 1) + ' ' + (barY + 0.6) +
+      '" fill="none" stroke="' + INK + '" stroke-width="1.35" stroke-linecap="round"/>');
 
-    return { svg: out.join(""), cx: cx, half: half, panU: panU, cushion: cushion };
+    return { svg: body.join(""), frame: frame.join(""), cx: cx, half: half, panU: panU, cushion: cushion };
   }
 
-  /* ---------- IATA crate (side + front) ---------- */
+  /* ---------- IATA crate ---------- */
   function crateSide(x, y, w, h, ink) {
     ink = ink || INK;
     var mid = y + h * 0.52;
     var r = 2.2;
     var out = [];
-    /* lower shell */
     out.push('<path d="M' + x + ' ' + mid + ' V' + (y + h - r) +
       ' Q' + x + ' ' + (y + h) + ' ' + (x + r) + ' ' + (y + h) +
       ' H' + (x + w - r) +
       ' Q' + (x + w) + ' ' + (y + h) + ' ' + (x + w) + ' ' + (y + h - r) +
-      ' V' + mid + ' Z"' +
-      ' fill="#e7ebf0" stroke="' + ink + '" stroke-width="1.05"/>');
-    /* upper shell */
+      ' V' + mid + ' Z" fill="' + FILL + '" stroke="' + ink + '" stroke-width="1.3"/>');
     out.push('<path d="M' + x + ' ' + mid + ' V' + (y + r + 3) +
       ' Q' + x + ' ' + y + ' ' + (x + r + 4) + ' ' + y +
       ' H' + (x + w - r - 4) +
       ' Q' + (x + w) + ' ' + y + ' ' + (x + w) + ' ' + (y + r + 3) +
-      ' V' + mid + ' Z"' +
-      ' fill="#eef1f5" stroke="' + ink + '" stroke-width="1.05"/>');
-    /* center flange */
-    out.push('<rect x="' + (x - 1.4) + '" y="' + (mid - 2.3) + '" width="' + (w + 2.8) + '" height="4.6"' +
-      ' fill="#d5dbe3" stroke="' + ink + '" stroke-width="0.85"/>');
-    /* perimeter bolts on the flange */
+      ' V' + mid + ' Z" fill="' + FILL + '" stroke="' + ink + '" stroke-width="1.3"/>');
+    /* bolted perimeter flange */
+    out.push('<rect x="' + (x - 1.6) + '" y="' + (mid - 2.4) + '" width="' + (w + 3.2) + '" height="4.8"' +
+      ' fill="' + FILL + '" stroke="' + ink + '" stroke-width="1.05"/>');
     var i, nBolts = Math.max(5, Math.round(w / 14));
     for (i = 0; i < nBolts; i++) {
       var bx = x + 4 + i * ((w - 8) / Math.max(1, nBolts - 1));
-      out.push('<circle cx="' + bx + '" cy="' + mid + '" r="1.05" fill="#f8fafd" stroke="' + ink + '" stroke-width="0.55"/>');
+      out.push(bolt(bx, mid, 1.1));
     }
-    /* side ventilation louvers on the upper shell */
-    var lv = 5, lx = x + w * 0.16, ly = y + h * 0.16, lw = w * 0.68, gap = (lw) / lv;
+    var lv = 5, lx = x + w * 0.16, ly = y + h * 0.16, lw = w * 0.68, gap = lw / lv;
     for (i = 0; i < lv; i++) {
       out.push('<rect x="' + (lx + i * gap) + '" y="' + ly + '" width="' + Math.max(2.2, gap * 0.55) +
-        '" height="' + (h * 0.22) + '" rx="0.7" fill="none" stroke="' + ink + '" stroke-width="0.55"/>');
+        '" height="' + (h * 0.22) + '" rx="0.7" fill="' + PAPER + '" stroke="' + ink + '" stroke-width="0.65"/>');
     }
-    /* top carry handle */
     var midX = x + w / 2;
     out.push('<path d="M' + (midX - w * 0.16) + ' ' + (y + 1) +
       ' C' + (midX - w * 0.16) + ' ' + (y - 6.5) + ' ' + (midX + w * 0.16) + ' ' + (y - 6.5) +
       ' ' + (midX + w * 0.16) + ' ' + (y + 1) +
-      '" fill="none" stroke="' + ink + '" stroke-width="1.15" stroke-linecap="round"/>');
-    /* molded base rim */
+      '" fill="none" stroke="' + ink + '" stroke-width="1.25" stroke-linecap="round"/>');
     out.push('<rect x="' + (x - 0.6) + '" y="' + (y + h - 3.2) + '" width="' + (w + 1.2) + '" height="3.2" rx="0.5"' +
-      ' fill="#d9dee6" stroke="' + ink + '" stroke-width="0.7"/>');
+      ' fill="' + FILL + '" stroke="' + ink + '" stroke-width="0.8"/>');
     return out.join("");
   }
 
@@ -551,52 +610,45 @@
     var mid = y + h * 0.52;
     var r = 2.2;
     var out = [];
-    /* lower / upper shells */
     out.push('<path d="M' + x + ' ' + mid + ' V' + (y + h - r) +
       ' Q' + x + ' ' + (y + h) + ' ' + (x + r) + ' ' + (y + h) +
       ' H' + (x + w - r) + ' Q' + (x + w) + ' ' + (y + h) + ' ' + (x + w) + ' ' + (y + h - r) +
-      ' V' + mid + ' Z" fill="#e7ebf0" stroke="' + ink + '" stroke-width="1.05"/>');
+      ' V' + mid + ' Z" fill="' + FILL + '" stroke="' + ink + '" stroke-width="1.3"/>');
     out.push('<path d="M' + x + ' ' + mid + ' V' + (y + r + 3) +
       ' Q' + x + ' ' + y + ' ' + (x + r + 3) + ' ' + y +
       ' H' + (x + w - r - 3) + ' Q' + (x + w) + ' ' + y + ' ' + (x + w) + ' ' + (y + r + 3) +
-      ' V' + mid + ' Z" fill="#eef1f5" stroke="' + ink + '" stroke-width="1.05"/>');
-    /* side flanges + bolts */
-    out.push('<rect x="' + (x - 1.6) + '" y="' + (mid - 2.3) + '" width="' + (w + 3.2) + '" height="4.6"' +
-      ' fill="#d5dbe3" stroke="' + ink + '" stroke-width="0.85"/>');
-    [x - 0.2, x + w + 0.2].forEach(function (bx) {
-      out.push('<circle cx="' + bx + '" cy="' + mid + '" r="1.05" fill="#f8fafd" stroke="' + ink + '" stroke-width="0.55"/>');
-    });
-    /* recessed steel-bar grille door */
+      ' V' + mid + ' Z" fill="' + FILL + '" stroke="' + ink + '" stroke-width="1.3"/>');
+    out.push('<rect x="' + (x - 1.6) + '" y="' + (mid - 2.4) + '" width="' + (w + 3.2) + '" height="4.8"' +
+      ' fill="' + FILL + '" stroke="' + ink + '" stroke-width="1.05"/>');
+    out.push(bolt(x - 0.2, mid, 1.1) + bolt(x + w + 0.2, mid, 1.1));
     var dx = x + w * 0.14, dy = y + h * 0.12, dw = w * 0.72, dh = h * 0.74;
     out.push('<rect x="' + dx + '" y="' + dy + '" width="' + dw + '" height="' + dh +
-      '" rx="1.2" fill="#f4f6f9" stroke="' + ink + '" stroke-width="0.95"/>');
+      '" rx="1.2" fill="' + PAPER + '" stroke="' + ink + '" stroke-width="1.05"/>');
     var i, vg = 5, hg = 4;
     for (i = 1; i < vg; i++) {
       var vx = dx + i * dw / vg;
       out.push('<line x1="' + vx + '" y1="' + (dy + 1.5) + '" x2="' + vx + '" y2="' + (dy + dh - 1.5) +
-        '" stroke="' + ink + '" stroke-width="0.7"/>');
+        '" stroke="' + ink + '" stroke-width="0.8"/>');
     }
     for (i = 1; i < hg; i++) {
       var hy = dy + i * dh / hg;
       out.push('<line x1="' + (dx + 1.5) + '" y1="' + hy + '" x2="' + (dx + dw - 1.5) + '" y2="' + hy +
-        '" stroke="' + ink + '" stroke-width="0.55"/>');
+        '" stroke="' + SEC + '" stroke-width="0.6"/>');
     }
-    /* hinges (left) + squeeze latch (right) */
     out.push('<rect x="' + (dx - 2.3) + '" y="' + (dy + dh * 0.18) + '" width="2.6" height="4.2" rx="0.4"' +
-      ' fill="#d5dbe3" stroke="' + ink + '" stroke-width="0.55"/>');
+      ' fill="' + FILL + '" stroke="' + ink + '" stroke-width="0.6"/>');
     out.push('<rect x="' + (dx - 2.3) + '" y="' + (dy + dh * 0.68) + '" width="2.6" height="4.2" rx="0.4"' +
-      ' fill="#d5dbe3" stroke="' + ink + '" stroke-width="0.55"/>');
+      ' fill="' + FILL + '" stroke="' + ink + '" stroke-width="0.6"/>');
     out.push('<rect x="' + (dx + dw - 0.3) + '" y="' + (dy + dh * 0.42) + '" width="3.6" height="7" rx="0.6"' +
-      ' fill="#e8edf2" stroke="' + ink + '" stroke-width="0.7"/>');
-    out.push('<circle cx="' + (dx + dw + 1.5) + '" cy="' + (dy + dh * 0.42 + 3.5) + '" r="1.15" fill="#f8fafd" stroke="' + ink + '" stroke-width="0.55"/>');
-    /* handle */
+      ' fill="' + FILL + '" stroke="' + ink + '" stroke-width="0.8"/>');
+    out.push('<circle cx="' + (dx + dw + 1.5) + '" cy="' + (dy + dh * 0.42 + 3.5) + '" r="1.15" fill="' + PAPER + '" stroke="' + ink + '" stroke-width="0.6"/>');
     var midX = x + w / 2;
     out.push('<path d="M' + (midX - w * 0.16) + ' ' + (y + 1) +
       ' C' + (midX - w * 0.16) + ' ' + (y - 6.2) + ' ' + (midX + w * 0.16) + ' ' + (y - 6.2) +
       ' ' + (midX + w * 0.16) + ' ' + (y + 1) +
-      '" fill="none" stroke="' + ink + '" stroke-width="1.15" stroke-linecap="round"/>');
+      '" fill="none" stroke="' + ink + '" stroke-width="1.25" stroke-linecap="round"/>');
     out.push('<rect x="' + (x - 0.6) + '" y="' + (y + h - 3.2) + '" width="' + (w + 1.2) + '" height="3.2" rx="0.5"' +
-      ' fill="#d9dee6" stroke="' + ink + '" stroke-width="0.7"/>');
+      ' fill="' + FILL + '" stroke="' + ink + '" stroke-width="0.8"/>');
     return out.join("");
   }
 
@@ -605,40 +657,69 @@
     var ceil = floor - HOLD_H * px;
     var beam = 5.5 * px;
     var out = [];
-    /* shallow curved bilge / keel under the cargo floor */
-    out.push('<path d="M' + x1 + ' ' + floor +
-      ' Q' + ((x1 + x2) / 2) + ' ' + (floor + 11) + ' ' + x2 + ' ' + floor +
-      '" fill="#e8edf2" stroke="' + INK + '" stroke-width="0.85"/>');
-    /* cargo floor */
-    out.push('<rect x="' + x1 + '" y="' + (floor - 3.4) + '" width="' + (x2 - x1) + '" height="3.4"' +
-      ' fill="#dfe4ea" stroke="' + INK + '" stroke-width="0.85"/>');
-    /* tie-down rails (two longitudinal) + lock points */
-    var r1 = floor - 3.4, i;
-    out.push('<line x1="' + (x1 + 4) + '" y1="' + (r1 + 1.1) + '" x2="' + (x2 - 4) + '" y2="' + (r1 + 1.1) +
-      '" stroke="' + INK + '" stroke-width="1.15"/>');
+    var keel = floor + 12;
+    /* curved lower fuselage outer belly skin */
+    out.push('<path d="M' + x1 + ' ' + (ceil + beam) +
+      ' L' + x1 + ' ' + floor +
+      ' Q' + ((x1 + x2) / 2) + ' ' + keel + ' ' + x2 + ' ' + floor +
+      ' L' + x2 + ' ' + (ceil + beam) +
+      '" fill="' + FILL + '" stroke="' + INK + '" stroke-width="1.35"/>');
+    /* inner skin / keel */
+    out.push('<path d="M' + (x1 + 5) + ' ' + floor +
+      ' Q' + ((x1 + x2) / 2) + ' ' + (keel - 5) + ' ' + (x2 - 5) + ' ' + floor +
+      '" fill="none" stroke="' + SEC + '" stroke-width="0.75"/>');
+    /* sub-floor keel spine */
+    out.push('<line x1="' + ((x1 + x2) / 2) + '" y1="' + floor + '" x2="' + ((x1 + x2) / 2) + '" y2="' + (keel - 6) +
+      '" stroke="' + SEC + '" stroke-width="0.8"/>');
+
+    /* cargo deck */
+    out.push('<rect x="' + x1 + '" y="' + (floor - 3.6) + '" width="' + (x2 - x1) + '" height="3.6"' +
+      ' fill="' + FILL + '" stroke="' + INK + '" stroke-width="1.05"/>');
+    /* tie-down rail + lock fittings */
+    var r1 = floor - 3.6, i;
+    out.push('<line x1="' + (x1 + 4) + '" y1="' + (r1 + 1.2) + '" x2="' + (x2 - 4) + '" y2="' + (r1 + 1.2) +
+      '" stroke="' + INK + '" stroke-width="1.2"/>');
     var nLock = 5;
     for (i = 0; i < nLock; i++) {
       var lx = x1 + 10 + i * ((x2 - x1 - 20) / (nLock - 1));
-      out.push('<rect x="' + (lx - 2) + '" y="' + (r1 - 1.1) + '" width="4" height="3.2" rx="0.3"' +
-        ' fill="#c5ccd5" stroke="' + INK + '" stroke-width="0.5"/>');
+      out.push('<rect x="' + (lx - 2.1) + '" y="' + (r1 - 1.2) + '" width="4.2" height="3.4" rx="0.3"' +
+        ' fill="' + FILL + '" stroke="' + INK + '" stroke-width="0.6"/>');
+      out.push(bolt(lx, r1 + 0.5, 0.85));
     }
-    /* vertical structural frames */
+
+    /* vertical fuselage structural frames + cross-bracing under the deck */
     var nFr = 4;
     for (i = 0; i < nFr; i++) {
       var fx = x1 + 8 + i * ((x2 - x1 - 16) / (nFr - 1));
-      out.push('<line x1="' + fx + '" y1="' + (ceil + beam) + '" x2="' + fx + '" y2="' + (floor - 3.4) +
-        '" stroke="' + INK2 + '" stroke-width="0.7"/>');
-      out.push('<line x1="' + (fx + 2.2) + '" y1="' + (ceil + beam) + '" x2="' + (fx + 2.2) + '" y2="' + (floor - 3.4) +
-        '" stroke="' + INK3 + '" stroke-width="0.4"/>');
+      out.push('<line x1="' + fx + '" y1="' + (ceil + beam) + '" x2="' + fx + '" y2="' + (floor - 3.6) +
+        '" stroke="' + INK + '" stroke-width="0.9"/>');
+      out.push('<line x1="' + (fx + 2.4) + '" y1="' + (ceil + beam) + '" x2="' + (fx + 2.4) + '" y2="' + (floor - 3.6) +
+        '" stroke="' + SEC + '" stroke-width="0.5"/>');
+      /* frame continues into the belly */
+      var bellyY = floor + 4 + Math.sin((fx - x1) / (x2 - x1) * Math.PI) * 6;
+      out.push('<line x1="' + fx + '" y1="' + floor + '" x2="' + fx + '" y2="' + bellyY +
+        '" stroke="' + SEC + '" stroke-width="0.7"/>');
+      if (i < nFr - 1) {
+        var fx2 = x1 + 8 + (i + 1) * ((x2 - x1 - 16) / (nFr - 1));
+        out.push('<line x1="' + fx + '" y1="' + (floor + 1) + '" x2="' + fx2 + '" y2="' + (floor + 7) +
+          '" stroke="' + SEC + '" stroke-width="0.55"/>');
+        out.push('<line x1="' + fx + '" y1="' + (floor + 7) + '" x2="' + fx2 + '" y2="' + (floor + 1) +
+          '" stroke="' + SEC + '" stroke-width="0.55"/>');
+      }
     }
-    /* cabin floor beam / hold ceiling */
+
+    /* passenger cabin floor beam + longitudinal longerons */
     out.push('<rect x="' + x1 + '" y="' + (ceil - 1) + '" width="' + (x2 - x1) + '" height="' + beam +
-      '" fill="#d9dee6" stroke="' + INK + '" stroke-width="0.95"/>');
-    /* beam hatching (section) */
-    out.push('<line x1="' + (x1 + 3) + '" y1="' + (ceil + beam - 1) + '" x2="' + (x1 + 10) + '" y2="' + (ceil + 1) +
-      '" stroke="' + INK3 + '" stroke-width="0.4"/>');
-    out.push('<line x1="' + (x1 + 12) + '" y1="' + (ceil + beam - 1) + '" x2="' + (x1 + 19) + '" y2="' + (ceil + 1) +
-      '" stroke="' + INK3 + '" stroke-width="0.4"/>');
+      '" fill="' + FILL + '" stroke="' + INK + '" stroke-width="1.15"/>');
+    out.push('<line x1="' + (x1 + 2) + '" y1="' + (ceil + beam * 0.35) + '" x2="' + (x2 - 2) + '" y2="' + (ceil + beam * 0.35) +
+      '" stroke="' + SEC + '" stroke-width="0.7"/>');
+    out.push('<line x1="' + (x1 + 2) + '" y1="' + (ceil + beam * 0.7) + '" x2="' + (x2 - 2) + '" y2="' + (ceil + beam * 0.7) +
+      '" stroke="' + SEC + '" stroke-width="0.55"/>');
+    /* section hatching on the beam */
+    out.push('<line x1="' + (x1 + 3) + '" y1="' + (ceil + beam - 1) + '" x2="' + (x1 + 11) + '" y2="' + (ceil + 1) +
+      '" stroke="' + SEC + '" stroke-width="0.45"/>');
+    out.push('<line x1="' + (x1 + 12) + '" y1="' + (ceil + beam - 1) + '" x2="' + (x1 + 20) + '" y2="' + (ceil + 1) +
+      '" stroke="' + SEC + '" stroke-width="0.45"/>');
 
     var cf = tr(t, ("compare.ui.cabinFloor")), hc = tr(t, ("compare.ui.holdCeiling"));
     if (tw(cf, 7.4) + 8 < (x2 - x1)) {
@@ -648,55 +729,80 @@
     }
     if (tw(hc, 7.4) + 8 < (x2 - x1) && ceil + beam + 9 < floor - 20) {
       var p2 = placeText(boxes, x1 + 6, ceil + beam + 8, hc, 7.4, "start", "alphabetic", 1);
-      out.push(textEl(p2, hc, 7.4, INK2, 500));
+      out.push(labelHalo(p2, hc, 7.4, INK2, 500));
     }
     return out.join("");
   }
 
   function holdFront(cx, yTop, yFloor, halfW, px) {
-    /* Transverse lower-fuselage cross-section: circular-ish belly, cabin floor beam, cargo floor. */
-    var ink = INK;
-    var R = halfW; /* outer radius-ish */
-    var midX = cx;
-    /* Approximate lower fuselage as a U / circular arc passing through left, keel, right.
-       Cabin floor is a chord near the top of this belly. */
-    var keel = yFloor + 10 * px;
     var left = cx - halfW, right = cx + halfW;
+    var keel = yFloor + 10 * px;
     var out = [];
-    /* outer skin */
+    /* double-walled outer fuselage skin */
     out.push('<path d="M' + left + ' ' + yTop +
       ' C' + left + ' ' + (yTop + (keel - yTop) * 0.55) + ' ' + (cx - halfW * 0.72) + ' ' + keel +
       ' ' + cx + ' ' + keel +
       ' C' + (cx + halfW * 0.72) + ' ' + keel + ' ' + right + ' ' + (yTop + (keel - yTop) * 0.55) +
       ' ' + right + ' ' + yTop +
-      '" fill="#eef2f6" stroke="' + ink + '" stroke-width="1.15"/>');
-    /* inner frame (rib) slightly inset */
-    var inset = 5;
+      '" fill="' + FILL + '" stroke="' + INK + '" stroke-width="1.4"/>');
+    /* structural frame ring, inset */
+    var inset = 5.5;
     out.push('<path d="M' + (left + inset) + ' ' + yTop +
       ' C' + (left + inset) + ' ' + (yTop + (keel - yTop) * 0.55) + ' ' + (cx - halfW * 0.7) + ' ' + (keel - 5) +
       ' ' + cx + ' ' + (keel - 5) +
       ' C' + (cx + halfW * 0.7) + ' ' + (keel - 5) + ' ' + (right - inset) + ' ' + (yTop + (keel - yTop) * 0.55) +
       ' ' + (right - inset) + ' ' + yTop +
-      '" fill="none" stroke="' + INK2 + '" stroke-width="0.6"/>');
-    /* a second lighter rib */
-    out.push('<path d="M' + (left + 9) + ' ' + yTop +
-      ' C' + (left + 9) + ' ' + (yTop + (keel - yTop) * 0.5) + ' ' + (cx - halfW * 0.62) + ' ' + (keel - 9) +
-      ' ' + cx + ' ' + (keel - 9) +
-      '" fill="none" stroke="' + INK3 + '" stroke-width="0.45"/>');
-    /* cabin floor beam (horizontal chord) */
-    out.push('<rect x="' + (left + 2) + '" y="' + yTop + '" width="' + (right - left - 4) + '" height="' + (5.2 * px) +
-      '" fill="#d9dee6" stroke="' + ink + '" stroke-width="0.95"/>');
-    /* cargo floor + rails */
+      '" fill="none" stroke="' + INK + '" stroke-width="0.9"/>');
+    /* radial web frames / gussets (kept clear of the crate bay) */
+    var i, angs = [-70, -48, -28, 28, 48, 70];
+    for (i = 0; i < angs.length; i++) {
+      var a = angs[i] * Math.PI / 180;
+      var x0 = cx + Math.sin(a) * (halfW * 0.42);
+      var y0 = yFloor - 6 + (1 - Math.cos(a)) * 4;
+      var x1 = cx + Math.sin(a) * (halfW - 3);
+      var y1 = yTop + (keel - yTop) * (0.35 + 0.55 * Math.abs(Math.sin(a)));
+      /* clip visually: only draw the segment near the skin, not through mid-bay */
+      var xm = cx + Math.sin(a) * (halfW * 0.62);
+      var ym = yTop + (keel - yTop) * (0.28 + 0.5 * Math.abs(Math.sin(a)));
+      out.push('<line x1="' + xm + '" y1="' + ym + '" x2="' + x1 + '" y2="' + y1 +
+        '" stroke="' + SEC + '" stroke-width="0.7"/>');
+    }
+    /* pressurized bulkhead side walls */
+    out.push('<line x1="' + (left + 3) + '" y1="' + (yTop + 2) + '" x2="' + (left + 3) + '" y2="' + (yFloor - 4) +
+      '" stroke="' + SEC + '" stroke-width="0.7"/>');
+    out.push('<line x1="' + (right - 3) + '" y1="' + (yTop + 2) + '" x2="' + (right - 3) + '" y2="' + (yFloor - 4) +
+      '" stroke="' + SEC + '" stroke-width="0.7"/>');
+
+    /* passenger cabin floor truss beam */
+    var bh = 5.2 * px;
+    out.push('<rect x="' + (left + 2) + '" y="' + yTop + '" width="' + (right - left - 4) + '" height="' + bh +
+      '" fill="' + FILL + '" stroke="' + INK + '" stroke-width="1.15"/>');
+    var t, nTr = 6;
+    for (t = 0; t < nTr; t++) {
+      var tx = left + 8 + t * ((right - left - 16) / (nTr - 1));
+      var tx2 = left + 8 + Math.min(t + 1, nTr - 1) * ((right - left - 16) / (nTr - 1));
+      out.push('<line x1="' + tx + '" y1="' + yTop + '" x2="' + tx2 + '" y2="' + (yTop + bh) +
+        '" stroke="' + SEC + '" stroke-width="0.5"/>');
+      out.push('<line x1="' + tx + '" y1="' + (yTop + bh) + '" x2="' + tx2 + '" y2="' + yTop +
+        '" stroke="' + SEC + '" stroke-width="0.5"/>');
+    }
+
+    /* cargo floor + container lock rails */
     out.push('<rect x="' + (cx - halfW * 0.62) + '" y="' + (yFloor - 3.2) + '" width="' + (halfW * 1.24) + '" height="3.2"' +
-      ' fill="#dfe4ea" stroke="' + ink + '" stroke-width="0.85"/>');
-    var railY = yFloor - 2.1;
-    out.push('<line x1="' + (cx - halfW * 0.42) + '" y1="' + railY + '" x2="' + (cx - halfW * 0.42) + '" y2="' + railY +
-      '" stroke="' + ink + '" stroke-width="0"/>'); /* noop, rails as short caps */
+      ' fill="' + FILL + '" stroke="' + INK + '" stroke-width="1.0"/>');
     [-0.42, -0.18, 0.18, 0.42].forEach(function (k) {
       var rx = cx + halfW * k;
-      out.push('<rect x="' + (rx - 1.5) + '" y="' + (yFloor - 4.4) + '" width="3" height="2.4" rx="0.3"' +
-        ' fill="#c5ccd5" stroke="' + ink + '" stroke-width="0.5"/>');
+      out.push('<rect x="' + (rx - 1.6) + '" y="' + (yFloor - 4.6) + '" width="3.2" height="2.6" rx="0.3"' +
+        ' fill="' + FILL + '" stroke="' + INK + '" stroke-width="0.55"/>');
     });
+
+    /* central keel + diagonal structural struts */
+    out.push('<line x1="' + cx + '" y1="' + yFloor + '" x2="' + cx + '" y2="' + (keel - 4) +
+      '" stroke="' + INK + '" stroke-width="1.15"/>');
+    out.push('<line x1="' + cx + '" y1="' + (keel - 4) + '" x2="' + (cx - halfW * 0.38) + '" y2="' + yFloor +
+      '" stroke="' + SEC + '" stroke-width="0.8"/>');
+    out.push('<line x1="' + cx + '" y1="' + (keel - 4) + '" x2="' + (cx + halfW * 0.38) + '" y2="' + yFloor +
+      '" stroke="' + SEC + '" stroke-width="0.8"/>');
     return out.join("");
   }
 
@@ -706,7 +812,7 @@
     if (tw(label, fs) > maxW - 6) fs = 8.0;
     if (tw(label, fs) > maxW - 6) fs = 6.8;
     var p = placeText(boxes, x, y, label, fs, "start", "alphabetic", 1);
-    return textEl(p, label, fs, INK2, 700);
+    return textEl(p, label, fs, INK, 700);
   }
 
   /* ---------- main draw ---------- */
@@ -767,26 +873,27 @@
     if (varies && !hasEnv) {
       var vn = tr(t, ("compare.ui.variesNote"));
       var vp = placeText(boxes, LEFT_X + 8, TITLE_Y + 10, vn, 7.2, "start", "alphabetic", 1);
-      out.push(textEl(vp, vn, 7.2, "#8a6a20", 600));
+      out.push(textEl(vp, vn, 7.2, GOLD, 600));
     } else if (airline && airline.size_mode === "recommended") {
       var rn = tr(t, ("compare.ui.recommendedNote"));
       if (tw(rn, 7.0) < LEFT_W - 10) {
         var rp = placeText(boxes, LEFT_X + 8, TITLE_Y + 10, rn, 7.0, "start", "alphabetic", 1);
-        out.push(textEl(rp, rn, 7.0, "#8a6a20", 500));
+        out.push(textEl(rp, rn, 7.0, GOLD, 500));
       }
     } else if (airline && airline.size_mode === "varies") {
       var vn2 = tr(t, ("compare.ui.variesNote"));
       var vp2 = placeText(boxes, LEFT_X + 8, TITLE_Y + 10, vn2, 7.2, "start", "alphabetic", 1);
-      out.push(textEl(vp2, vn2, 7.2, "#8a6a20", 600));
+      out.push(textEl(vp2, vn2, 7.2, GOLD, 600));
     }
 
     out.push(floorDatum(LEFT_X + 8, LEFT_X + LEFT_W - 6, FLOOR, id));
-    out.push(seatSide(bayX, FLOOR, bayW, bayH, px));
+    var sideSeat = seatSide(bayX, FLOOR, bayW, bayH, px);
+    out.push(sideSeat.body);
 
     /* gold dashed regulatory envelope UNDER the seat pan */
     if (hasEnv) {
       out.push('<rect x="' + bayX + '" y="' + (FLOOR - bayH) + '" width="' + bayW + '" height="' + bayH +
-        '" fill="none" stroke="' + GOLD + '" stroke-width="1.15" stroke-dasharray="3.2 2.2"/>');
+        '" fill="none" stroke="' + GOLD + '" stroke-width="1.35" stroke-dasharray="5 3"/>');
     }
 
     /* carrier under the seat, flush with the FRONT (left) of the bay; overflow runs aft (right) and/or up */
@@ -820,6 +927,8 @@
       }
     }
 
+    out.push(sideSeat.frame);
+
     /* L / H dimension lines */
     var labL = (hasEnv ? fmt(fromCm(envL, unit)) : "") + (hasEnv ? " " + unit : "");
     var labH = (hasEnv ? fmt(fromCm(envH, unit)) : "") + (hasEnv ? " " + unit : "");
@@ -842,7 +951,7 @@
     var envXf = cx - envWf / 2, envYf = FLOOR - envHf;
     if (hasEnv) {
       out.push('<rect x="' + envXf + '" y="' + envYf + '" width="' + envWf + '" height="' + envHf +
-        '" fill="none" stroke="' + GOLD + '" stroke-width="1.15" stroke-dasharray="3.2 2.2"/>');
+        '" fill="none" stroke="' + GOLD + '" stroke-width="1.35" stroke-dasharray="5 3"/>');
     }
     if (uW && uH) {
       var fw = uW * px, fh = uH * px;
@@ -865,6 +974,7 @@
         });
       }
     }
+    out.push(front.frame);
     if (hasEnv) {
       out.push(ext(envXf, FLOOR, envXf, DIM_Y - 8, INK3));
       out.push(ext(envXf + envWf, FLOOR, envXf + envWf, DIM_Y - 8, INK3));
@@ -930,7 +1040,7 @@
     var p = placeText(boxes, cx, Math.max(TITLE_Y + 12, sy), stamp, sfs, "middle", "alphabetic", 2);
     var bw = tw(stamp, sfs) + 8, bh = sfs + 6;
     out.push('<rect x="' + (p.x - bw / 2) + '" y="' + (p.y - sfs - 2) + '" width="' + bw + '" height="' + bh +
-      '" fill="#f8fafd" fill-opacity="0.92" stroke="' + INK2 + '" stroke-width="0.7"/>');
+      '" fill="#072448" fill-opacity="0.94" stroke="' + INK2 + '" stroke-width="0.7"/>');
     out.push(textEl(p, stamp, sfs, INK, 700));
 
     var cf = tr(t, ("compare.ui.cabinFloor"));
