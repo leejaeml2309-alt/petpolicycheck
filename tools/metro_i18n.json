@@ -112,7 +112,12 @@
   "~Rides & stays",
   "~Community",
   "~Pro",
-  "~Military"
+  "~Military",
+  "^Airlines",
+  "^Top questions",
+  "^Guides & routes",
+  "^Rides & stays",
+  "^Pro & partners"
  ],
  "fr": [
   "USA et monde",
@@ -227,7 +232,12 @@
   "Trajets",
   "Communauté",
   "Pro",
-  "Militaires"
+  "Militaires",
+  "Compagnies",
+  "Questions",
+  "Guides",
+  "Trajets",
+  "Pros"
  ],
  "es": [
   "EE. UU. y mundo",
@@ -342,7 +352,12 @@
   "Viajes",
   "Comunidad",
   "Pro",
-  "Militares"
+  "Militares",
+  "Aerolíneas",
+  "Preguntas",
+  "Guías y rutas",
+  "Traslados",
+  "Profesionales"
  ],
  "de": [
   "USA & Welt",
@@ -457,7 +472,12 @@
   "Unterwegs",
   "Community",
   "Pro",
-  "Militär"
+  "Militär",
+  "Airlines",
+  "Häufige Fragen",
+  "Ratgeber",
+  "Unterwegs",
+  "Profis & Partner"
  ],
  "it": [
   "USA e mondo",
@@ -572,7 +592,12 @@
   "Viaggi",
   "Comunità",
   "Pro",
-  "Militari"
+  "Militari",
+  "Compagnie",
+  "Domande",
+  "Guide e itinerari",
+  "Viaggi",
+  "Pro e partner"
  ],
  "ja": [
   "米国と世界",
@@ -687,7 +712,12 @@
   "移動と宿泊",
   "コミュニティ",
   "プロ",
-  "軍関係"
+  "軍関係",
+  "航空会社",
+  "よくある質問",
+  "ガイドとルート",
+  "移動と宿泊",
+  "プロ・パートナー"
  ],
  "ko": [
   "미국과 세계",
@@ -802,6 +832,11 @@
   "이동·숙박",
   "커뮤니티",
   "프로",
-  "군인"
+  "군인",
+  "항공사",
+  "자주 묻는 질문",
+  "가이드와 경로",
+  "이동과 숙박",
+  "프로·파트너"
  ]
 }

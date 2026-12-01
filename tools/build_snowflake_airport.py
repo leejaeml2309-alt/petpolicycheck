@@ -220,15 +220,20 @@ BRANCHES = [
     ('E', 'Canada & Mexico', 150, ['air-canada', 'westjet', 'porter', 'air-transat', 'aeromexico', 'volaris', 'viva-aerobus']),
     ('F', 'US Low-cost', 210, ['jetblue', 'spirit', 'frontier', 'avelo', 'breeze', 'sun-country']),
 ]
-P = dict(hall=62, r1=104, step2=31, step1=37, off=30, lab=19, tip=24)
+P = dict(hall=62, off=30, lab=19)
+# Strictly regular snowflake: every concourse is the same pier, hall -> cap at R_CAP, caps on a regular
+# hexagon at exactly -90/-30/30/90/150/210 deg. Gates are spread evenly (cell-centred) over the same
+# zone [ZA, ZB] of every pier, so a 4-gate pier and a 7-gate pier have the identical silhouette.
+R_CAP, ZA, ZB = 318.0, 94.0, 311.0
 # label side per branch: 'alt' = alternate both sides (vertical concourses A/D);
 # +1/-1 = single side, chosen so every label lies in the wide right/left wedges.
 SIDES = {'A': 'alt', 'D': 'alt', 'B': 1, 'C': -1, 'E': 1, 'F': -1}
-STAGGER = {'C': 18, 'F': 18}  # half-step offset so facing B/C and E/F labels never share a row
 PLANE = 'M0,-13 C1.6,-13 2.4,-11 2.4,-8.5 L2.4,-3 L13,3 L13,5.6 L2.4,2.6 L2.2,8.6 L5.6,11.2 L5.6,13 L0,11.8 L-5.6,13 L-5.6,11.2 L-2.2,8.6 L-2.4,2.6 L-13,5.6 L-13,3 L-2.4,-3 L-2.4,-8.5 C-2.4,-11 -1.6,-13 0,-13 Z'
-W, H = 860, 624
+W, H = 860, 680
+CAPS = {}
 
 def f(x): return ('%.1f' % x).rstrip('0').rstrip('.')
+def f3(x): return ('%.3f' % x).rstrip('0').rstrip('.')
 
 def build_svg(data):
     by = {a['slug']: a for a in data}
@@ -238,10 +243,9 @@ def build_svg(data):
     g.append('<g class="sf-deco" aria-hidden="true">')
     g.append('<rect x="6" y="6" width="%d" height="%d" rx="18" class="sf-border"/>' % (W - 12, H - 12))
     ring = []
-    R = 296
-    for k in range(6):
-        ang = math.radians(-60 + 60 * k)
-        ring.append('%s,%s' % (f(cx + R * math.cos(ang) * 1.12), f(cy + R * math.sin(ang))))
+    for k in range(6):  # regular hexagon through the six terminal caps
+        ang = math.radians(-90 + 60 * k)
+        ring.append('%s,%s' % (f(cx + R_CAP * math.cos(ang)), f(cy + R_CAP * math.sin(ang))))
     g.append('<polygon points="%s" class="sf-ring"/>' % ' '.join(ring))
     g.append('<circle cx="%s" cy="%s" r="%d" class="sf-ring2"/>' % (f(cx), f(cy), 92))
     for (rx, ry, ang, lbl) in [(96, 60, -30, '12L · 30R'), (W - 96, 60, 30, '06R · 24L'), (96, H - 60, 30, '06L · 24R'), (W - 96, H - 60, -30, '12R · 30L')]:
@@ -249,33 +253,33 @@ def build_svg(data):
                  '<line x1="-58" y1="0" x2="58" y2="0" class="sf-rwy-c"/><text x="0" y="22" class="sf-rwy-t">RWY %s</text></g>' % (f(rx), f(ry), ang, lbl))
     g.append('</g>')
     planes = []; spines = []; signs = []
+    CAPS.clear()
     for (letter, title, ang, slugs) in BRANCHES:
         a = math.radians(ang); d = (math.cos(a), math.sin(a)); n = (-d[1], d[0])
         mode = SIDES[letter]
-        step = P['step2'] if mode == 'alt' else P['step1']
-        r1 = P['r1'] + STAGGER.get(letter, 0)
-        last = r1 + (len(slugs) - 1) * step
-        end = last + P['tip']
-        spines.append('<line x1="%s" y1="%s" x2="%s" y2="%s" class="sf-spine"/>' % (
-            f(cx + P['hall'] * d[0]), f(cy + P['hall'] * d[1]), f(cx + end * d[0]), f(cy + end * d[1])))
-        # snowflake crystal side-arms on the free side (or both sides on A/D, between stations)
-        for (rr, ln) in [(r1 - 22, 16), (r1 + (len(slugs) - 0.5) * step, 12)]:
-            for s_ in ((1, -1) if mode == 'alt' else (-mode,)):
-                for sgn in (1,):
-                    b = math.radians(ang + s_ * 60)
-                    x0, y0 = cx + rr * d[0], cy + rr * d[1]
-                    spines.append('<line x1="%s" y1="%s" x2="%s" y2="%s" class="sf-arm"/>' % (f(x0), f(y0), f(x0 + ln * math.cos(b)), f(y0 + ln * math.sin(b))))
-        ex, ey = cx + end * d[0], cy + end * d[1]
-        signs.append('<g class="sf-sign"><circle cx="%s" cy="%s" r="11" class="sf-sign-c"/><text x="%s" y="%s" class="sf-sign-l">%s</text></g>' % (f(ex), f(ey), f(ex), f(ey + 4.2), letter))
-        if mode == 'alt':
-            tx, ty, anchor = ex, ey + (-18 if d[1] < 0 else 26), 'middle'
+        step = (ZB - ZA) / len(slugs)
+        radii = [ZA + (i + 0.5) * step for i in range(len(slugs))]
+        ex, ey = cx + R_CAP * d[0], cy + R_CAP * d[1]
+        CAPS[letter] = (ex, ey, ang)
+        # one identical pier drawn along +x and rotated by exactly `ang` about the hall centre:
+        # spine, crystal arms and terminal cap are the same geometry on all six concourses
+        pier = ['<line x1="%s" y1="%s" x2="%s" y2="%s" class="sf-spine"/>' % (f(cx + P['hall']), f(cy), f(cx + R_CAP), f(cy))]
+        for (rr, ln) in [(ZA - 8, 13), (R_CAP - 22, 15)]:
+            for s_ in (1, -1):
+                b = math.radians(s_ * 60)
+                pier.append('<line x1="%s" y1="%s" x2="%s" y2="%s" class="sf-arm"/>' % (f(cx + rr), f(cy), f3(cx + rr + ln * math.cos(b)), f3(cy + ln * math.sin(b))))
+        spines.append('<g class="sf-pier" data-c="%s" transform="rotate(%d %s %s)">%s</g>' % (letter, ang, f(cx), f(cy), ''.join(pier)))
+        signs.append('<g class="sf-sign" data-c="%s"><g transform="rotate(%d %s %s)"><circle cx="%s" cy="%s" r="11" class="sf-sign-c"/></g><text x="%s" y="%s" class="sf-sign-l">%s</text></g>' % (
+            letter, ang, f(cx), f(cy), f(cx + R_CAP), f(cy), f3(ex), f3(ey + 4.2), letter))
+        if mode == 'alt':   # vertical concourses: title beside the cap
+            tx, ty, anchor = ex + 18, ey + 4, 'start'
         else:
             fx, fy = -n[0] * mode, -n[1] * mode          # the free (label-less) side
-            tx, ty = ex + fx * 16 + (-6 if fx < 0 else 6), ey + fy * 16 + 4
+            tx, ty = ex + fx * 18 + (-7 if fx < 0 else 7), ey + fy * 18 + 4
             anchor = 'end' if fx < 0 else 'start'
         signs.append('<text x="%s" y="%s" text-anchor="%s" class="sf-conc">%s · %s</text>' % (f(tx), f(ty), anchor, letter, html.escape(title.upper())))
         for i, slug in enumerate(slugs):
-            r = r1 + i * step
+            r = radii[i]
             side = (1 if i % 2 == 0 else -1) if mode == 'alt' else mode
             nx, ny = n[0] * side, n[1] * side
             sx, sy = cx + r * d[0], cy + r * d[1]
