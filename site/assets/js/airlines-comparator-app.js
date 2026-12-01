@@ -234,6 +234,9 @@
   var PLANE_ICO = '<svg class="cmp-plane__ico" viewBox="0 0 24 16" aria-hidden="true"><path fill="currentColor" d="M2.2 7.4 L9.2 7.1 L12.8 1.3 L14.2 1.3 L12.2 7.05 L19.6 6.9 L21.4 4.8 L22.4 4.8 L21.5 7.2 L22.6 8.8 L21.5 8.8 L19.6 7.7 L12.2 7.85 L14.2 14.4 L12.8 14.4 L9.2 7.9 L2.2 8.4 C1.4 8.4 1.4 7.4 2.2 7.4 Z"/></svg>';
 
   function sharedScale(fits) {
+    if (window.PPC_COMPARE_DRAW && typeof window.PPC_COMPARE_DRAW.scale === "function") {
+      return window.PPC_COMPARE_DRAW.scale(fits);
+    }
     var maxL = 55, maxH = 28;
     fits.forEach(function (f) {
       if (f.box) { maxL = Math.max(maxL, f.box.l); maxH = Math.max(maxH, f.box.h); }
@@ -243,93 +246,16 @@
   }
 
   function drawSvg(a, fit, scale) {
-    var W = 520, H = 188;
-    var padL = 58, padR = 16, padT = 18, padB = 36;
-    var innerW = W - padL - padR, innerH = H - padT - padB;
-    var px = innerW / scale.maxL;
-    var py = innerH / scale.maxH;
-    // Use a single mm-scale so columns are comparable: pick the more restrictive of the two axes
-    // Actually use independent px for L and H but SAME px-per-cm across columns via shared maxL/maxH.
-    var box = fit.box;
-    var isNo = a.cabin === "no";
-    var floorY = padT + innerH;
-
-    function x(cm) { return padL + cm * px; }
-    function yH(cm) { return floorY - cm * py; }
-
-    var parts = [];
-    // Floor
-    parts.push('<line x1="36" y1="' + floorY + '" x2="' + (W - 8) + '" y2="' + floorY + '" stroke="#8ab4e8" stroke-width="2" opacity=".7"/>');
-    parts.push('<rect x="36" y="' + (floorY + 2) + '" width="' + (W - 44) + '" height="4" fill="#0f223d"/>');
-
-    // Seat (in front of the under-seat bay, to the right)
-    var seatX = W - padR - 86;
-    var seatY = floorY - 86;
-    parts.push('<g fill="none" stroke="#9eb0c6" stroke-width="2" stroke-linejoin="round">');
-    parts.push('<rect x="' + seatX + '" y="' + (floorY - 16) + '" width="72" height="16" rx="2" fill="#1a2c45" stroke="#9eb0c6"/>'); // cushion
-    parts.push('<path d="M' + (seatX + 58) + ' ' + (floorY - 16) + ' L' + (seatX + 66) + ' ' + (seatY) + ' L' + (seatX + 80) + ' ' + (seatY + 6) + ' L' + (seatX + 70) + ' ' + (floorY - 16) + ' Z" fill="#152338"/>'); // back
-    parts.push('</g>');
-    parts.push('<text x="' + (seatX + 36) + '" y="' + (seatY - 4) + '" fill="#9eb0c6" font-size="9" text-anchor="middle" font-family="Inter,system-ui,sans-serif">' + esc(t("compare.ui.seat")) + "</text>");
-
-    if (isNo) {
-      // Cargo belly
-      var bx = 70, by = floorY - 70, bw = 210, bh = 70;
-      parts.push('<path d="M' + bx + ' ' + (by + 16) + ' Q' + (bx + bw / 2) + ' ' + (by - 18) + ' ' + (bx + bw) + ' ' + (by + 16) + ' L' + (bx + bw) + ' ' + (by + bh) + ' L' + bx + ' ' + (by + bh) + ' Z" fill="#122037" stroke="#8ab4e8" stroke-width="1.6"/>');
-      parts.push('<rect x="' + (bx + 40) + '" y="' + (by + 22) + '" width="130" height="36" rx="3" fill="none" stroke="#8ab4e8" stroke-dasharray="4 3"/>');
-      parts.push('<text x="' + (bx + bw / 2) + '" y="' + (by + 44) + '" fill="#8ab4e8" font-size="11" text-anchor="middle" font-family="Inter,system-ui,sans-serif">' + esc(t("compare.ui.cargoBelly")) + "</text>");
-      return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(t("compare.ui.nocabin")) + '">' + parts.join("") + "</svg>";
+    if (window.PPC_COMPARE_DRAW) {
+      return window.PPC_COMPARE_DRAW(a, fit, scale, {
+        t: t,
+        fmt: fmt,
+        fmtDelta: fmtDelta,
+        unit: state.unit,
+        fromCm: fromCm
+      });
     }
-
-    if (!box) {
-      parts.push('<text x="' + (padL + innerW / 2) + '" y="' + (padT + innerH / 2) + '" fill="#e8b86d" font-size="12" text-anchor="middle" font-family="Inter,system-ui,sans-serif">' + esc(t("compare.ui.varies")) + "</text>");
-      return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img">' + parts.join("") + "</svg>";
-    }
-
-    var bayX = padL;
-    var bayW = box.l * px;
-    var bayH = box.h * py;
-    var bayY = floorY - bayH;
-    // Keep bay from colliding with the seat: cap width
-    var maxBay = seatX - padL - 8;
-    if (bayW > maxBay) {
-      // scale already shared; just let it sit, seat may overlap slightly on huge L — nudge seat
-    }
-
-    parts.push('<rect x="' + bayX + '" y="' + bayY + '" width="' + bayW + '" height="' + bayH + '" fill="rgba(138,180,232,.16)" stroke="#f0c45a" stroke-width="1.6"/>');
-    // dimension labels for the airline bay
-    parts.push('<text x="' + (bayX + bayW / 2) + '" y="' + (floorY + 14) + '" fill="#f0c45a" font-size="10" text-anchor="middle" font-family="Inter,system-ui,sans-serif">' + esc(fmt(fromCm(box.l, state.unit)) + " " + state.unit + " " + t("compare.ui.axisL")) + "</text>");
-    parts.push('<text x="' + (bayX - 6) + '" y="' + (bayY + bayH / 2) + '" fill="#f0c45a" font-size="10" text-anchor="end" dominant-baseline="middle" font-family="Inter,system-ui,sans-serif">' + esc(fmt(fromCm(box.h, state.unit)) + " " + state.unit) + "</text>");
-
-    if (fit.status !== "idle" && fit.Lcm && fit.Hcm) {
-      // Place carrier: depth uses L (or W if rotating is a better fit)
-      var useSwap = (fit.Lcm > box.l + 1e-6 && fit.Wcm <= box.l + 1e-6 && fit.Lcm <= box.w + 1e-6);
-      var cL = useSwap ? fit.Wcm : fit.Lcm;
-      var cW = useSwap ? fit.Lcm : fit.Wcm;
-      var cH = fit.Hcm;
-      var cWv = cL * px, cHv = cH * py;
-      var cY = floorY - cHv;
-      var color = fit.status === "ok" ? "#7dcea0" : fit.status === "amber" ? "#e8b86d" : "#e07a7a";
-      var fill = fit.status === "ok" ? "rgba(125,206,160,.35)" : fit.status === "amber" ? "rgba(232,184,109,.3)" : "rgba(224,122,122,.35)";
-      parts.push('<rect x="' + bayX + '" y="' + cY + '" width="' + cWv + '" height="' + cHv + '" fill="' + fill + '" stroke="' + color + '" stroke-width="2"/>');
-      parts.push('<text x="' + (bayX + cWv / 2) + '" y="' + (cY + cHv / 2 + 4) + '" fill="' + color + '" font-size="10" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-weight="700">' + esc(t("compare.ui.carrierBox")) + "</text>");
-      if (cH > box.h + 1e-6) {
-        var dH = fromCm(cH - box.h, state.unit);
-        parts.push('<text x="' + (bayX + cWv + 6) + '" y="' + (cY + 10) + '" fill="#e07a7a" font-size="10" font-weight="700" font-family="Inter,system-ui,sans-serif">' + esc(fmtDelta(dH, state.unit)) + '</text>');
-      }
-      if (cL > box.l + 1e-6) {
-        var dL = fromCm(cL - box.l, state.unit);
-        parts.push('<text x="' + (bayX + bayW + 4) + '" y="' + (cY + cHv - 4) + '" fill="#e07a7a" font-size="10" font-weight="700" font-family="Inter,system-ui,sans-serif">' + esc(fmtDelta(dL, state.unit)) + '</text>');
-      }
-    }
-
-    if (a.size_mode === "recommended" || a.size_mode === "varies") {
-      var note = a.size_mode === "recommended" ? t("compare.ui.recommended") : t("compare.ui.varies");
-      parts.push('<text x="' + (padL) + '" y="14" fill="#e8b86d" font-size="9" font-family="Inter,system-ui,sans-serif">' + esc(note) + "</text>");
-    }
-    if (a.size_mode === "partial") {
-      parts.push('<text x="' + padL + '" y="14" fill="#e8b86d" font-size="9" font-family="Inter,system-ui,sans-serif">' + esc(t("compare.ui.partial")) + "</text>");
-    }
-    return '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="' + esc(a.short + " " + t("compare.ui.diagram")) + '">' + parts.join("") + "</svg>";
+    return "";
   }
 
   /* ---------- URL state ---------- */

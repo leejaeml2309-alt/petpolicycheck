@@ -159,7 +159,7 @@
 .cmp-pill.no{background:rgba(138,180,232,.12);color:var(--ice);border:1px solid rgba(138,180,232,.5)}
 .cmp-pill.check{background:transparent;color:var(--amber);border:1px dashed var(--amber)}
 
-.cmp-svgwrap{width:100%;height:188px;background:#07101c;border-radius:10px;overflow:hidden;margin:0 0 6px}
+.cmp-svgwrap{width:100%;height:232px;background:#f8fafd;border:1px solid #c5d0dc;border-radius:10px;overflow:hidden;margin:0 0 6px}
 .cmp-svgwrap svg{width:100%;height:100%;display:block}
 .cmp-verdict{
   min-height:28px;margin:0 0 8px;padding:5px 8px;border-radius:8px;
@@ -207,7 +207,7 @@
   .cmp-board{grid-template-columns:1fr}
   .cmp-col{display:none}
   .cmp-col.is-active{display:block}
-  .cmp-svgwrap{height:200px}
+  .cmp-svgwrap{height:240px}
   .cmp-facts li{grid-template-columns:1fr;gap:2px}
   .cmp-bar{padding:8px}
   .cmp-planes{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}
