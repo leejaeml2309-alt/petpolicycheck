@@ -1,5 +1,5 @@
-/* ppc-jfk-blueprint.css · 20261201
-   Original PetPolicyCheck architectural schematic for /airport/JFK/
+/* ppc-jfk-blueprint.css · 20261201jfk3
+   Original PetPolicyCheck aerospace-blueprint schematic for /airport/JFK/
    Public passenger areas only. Security / customs / document checks = sober red zone, no interior layout. */
 
 .airport-main:has(#jfk-blueprint){
@@ -26,16 +26,17 @@
 }
 
 #jfk-blueprint{
-  --jfk-paper:#f8fafd;
-  --jfk-navy:#0b1d3a;
-  --jfk-gold:#c28e1e;
-  --jfk-emerald:#15803d;
-  --jfk-red:#6e2c32;
-  --jfk-red-fill:rgba(110,44,50,.14);
-  --jfk-muted:#5a6578;
-  --jfk-line:rgba(11,29,58,.16);
+  --jfk-navy:#072448;
+  --jfk-ice:#e8f4ff;
+  --jfk-cyan:#7fb8ec;
+  --jfk-road:#8ec0ee;
+  --jfk-gold:#f4c553;
+  --jfk-emerald:#34d399;
+  --jfk-red:#fb7185;
+  --jfk-red-fill:rgba(225,29,72,.25);
+  --jfk-muted:#8ec0ee;
   margin:4px 0 28px;
-  color:var(--jfk-navy);
+  color:var(--jfk-ice);
 }
 #jfk-blueprint .jfk-bp-head{
   text-align:center;
@@ -54,7 +55,7 @@
   line-height:1.2;
   max-width:28ch;
   text-align:center;
-  color:var(--jfk-navy);
+  color:#e8eef6;
 }
 #jfk-blueprint .jfk-bp-intro{
   margin:0 auto;
@@ -62,7 +63,7 @@
   text-align:center;
   font-size:.92rem;
   line-height:1.45;
-  color:var(--jfk-muted);
+  color:#c9d6e6;
 }
 
 /* Terminal filter tabs */
@@ -75,9 +76,9 @@
 }
 .jfk-bp-tab{
   appearance:none;
-  border:1px solid var(--jfk-navy);
-  background:var(--jfk-paper);
-  color:var(--jfk-navy);
+  border:1px solid var(--jfk-cyan);
+  background:var(--jfk-navy);
+  color:var(--jfk-ice);
   font:700 .78rem var(--text,system-ui,sans-serif);
   letter-spacing:.06em;
   text-transform:uppercase;
@@ -88,14 +89,14 @@
 }
 .jfk-bp-tab:hover,
 .jfk-bp-tab:focus-visible{
-  background:#eef3f8;
+  background:#0a3260;
   outline:2px solid var(--jfk-gold);
   outline-offset:2px;
 }
 .jfk-bp-tab[aria-selected="true"]{
-  background:var(--jfk-navy);
-  color:#f8fafd;
-  border-color:var(--jfk-navy);
+  background:var(--jfk-gold);
+  color:var(--jfk-navy);
+  border-color:var(--jfk-gold);
 }
 
 .jfk-bp-stage{
@@ -111,10 +112,10 @@
 
 .jfk-bp-sheet{
   margin:0;
-  background:var(--jfk-paper);
-  border:1px solid var(--jfk-navy);
-  box-shadow:inset 0 0 0 3px var(--jfk-paper), inset 0 0 0 4px var(--jfk-navy);
-  padding:8px 8px 6px;
+  background:var(--jfk-navy);
+  border:1px solid var(--jfk-cyan);
+  box-shadow:inset 0 0 0 3px var(--jfk-navy), inset 0 0 0 4px var(--jfk-cyan);
+  padding:4px;
   min-width:0;
 }
 .jfk-bp-sheet svg{
@@ -128,27 +129,28 @@
   font:700 .72rem var(--text,system-ui,sans-serif);
   letter-spacing:.1em;
   text-transform:uppercase;
-  color:var(--jfk-muted);
+  color:#d5deea;
   text-align:center;
 }
 
 .jfk-bp-card{
-  background:var(--jfk-paper);
-  border:1px solid var(--jfk-navy);
+  background:var(--jfk-navy);
+  border:1px solid var(--jfk-cyan);
   padding:14px 16px 16px;
   min-width:0;
+  color:var(--jfk-ice);
 }
 .jfk-bp-card h3{
   margin:0 0 8px;
   font-size:1.05rem;
   line-height:1.25;
-  color:var(--jfk-navy);
+  color:var(--jfk-ice);
 }
 .jfk-bp-card p{
   margin:0 0 8px;
   font-size:.86rem;
   line-height:1.45;
-  color:var(--jfk-navy);
+  color:var(--jfk-ice);
 }
 .jfk-bp-card p:last-child{margin-bottom:0}
 .jfk-bp-chip{
@@ -156,20 +158,21 @@
   font:700 .68rem var(--text,system-ui,sans-serif);
   letter-spacing:.08em;
   text-transform:uppercase;
-  border:1px solid var(--jfk-navy);
+  border:1px solid var(--jfk-cyan);
+  color:var(--jfk-ice);
   padding:2px 7px;
   margin:0 6px 8px 0;
   vertical-align:middle;
 }
 .jfk-bp-chip.pre{color:var(--jfk-emerald);border-color:var(--jfk-emerald)}
-.jfk-bp-chip.post{color:var(--jfk-emerald);border-color:var(--jfk-emerald);background:rgba(21,128,61,.08)}
+.jfk-bp-chip.post{color:var(--jfk-emerald);border-color:var(--jfk-emerald);background:rgba(52,211,153,.12)}
 .jfk-bp-chip.warn{color:var(--jfk-red);border-color:var(--jfk-red)}
 .jfk-bp-card .jfk-bp-src{
   font-size:.75rem;
-  color:var(--jfk-muted);
+  color:var(--jfk-road);
   margin-top:10px;
 }
-.jfk-bp-card a{color:var(--jfk-navy);text-decoration:underline}
+.jfk-bp-card a{color:var(--jfk-gold);text-decoration:underline}
 .jfk-bp-card a:focus-visible{outline:2px solid var(--jfk-gold);outline-offset:2px}
 
 .jfk-bp-legend{
@@ -181,12 +184,12 @@
   padding:0;
   list-style:none;
   font-size:.78rem;
-  color:var(--jfk-muted);
+  color:#d5deea;
 }
 .jfk-bp-legend li{display:flex;align-items:center;gap:6px}
 .jfk-bp-swatch{
   width:14px;height:14px;flex:none;
-  border:1.5px solid var(--jfk-navy);
+  border:1.5px solid var(--jfk-cyan);
   box-sizing:border-box;
 }
 .jfk-bp-swatch.pin{background:var(--jfk-emerald);border-color:var(--jfk-emerald);border-radius:50%}
@@ -196,10 +199,10 @@
 
 .jfk-bp-flow{
   margin:12px 0 0;
-  background:var(--jfk-paper);
-  border:1px solid var(--jfk-navy);
-  box-shadow:inset 0 0 0 3px var(--jfk-paper), inset 0 0 0 4px var(--jfk-navy);
-  padding:8px 8px 6px;
+  background:var(--jfk-navy);
+  border:1px solid var(--jfk-cyan);
+  box-shadow:inset 0 0 0 3px var(--jfk-navy), inset 0 0 0 4px var(--jfk-cyan);
+  padding:4px;
 }
 .jfk-bp-flow svg{display:block;width:100%;height:auto}
 
@@ -209,18 +212,30 @@
   text-align:center;
   font-size:.78rem;
   line-height:1.45;
-  color:var(--jfk-muted);
+  color:#d5deea;
 }
-.jfk-bp-legal a{color:var(--jfk-navy);text-decoration:underline}
+.jfk-bp-legal a{color:#e8c25a;text-decoration:underline}
 .jfk-bp-legal a:focus-visible{outline:2px solid var(--jfk-gold);outline-offset:2px}
 
-/* SVG internals */
+/* SVG internals — classes beat a blanket fill so gold / emerald / crimson labels survive. */
 #jfk-blueprint svg text{
   font-family:var(--text,"Inter",system-ui,sans-serif);
-  fill:var(--jfk-navy);
+  fill:#e8f4ff;
 }
-#jfk-blueprint .is-dim{opacity:.28}
+#jfk-blueprint svg text.t-gold{fill:#f4c553}
+#jfk-blueprint svg text.t-road{fill:#8ec0ee}
+#jfk-blueprint svg text.t-emer{fill:#a7f3d0}
+#jfk-blueprint svg text.t-red{fill:#fb7185}
+#jfk-blueprint svg text.t-cyan{fill:#7fb8ec}
+#jfk-blueprint .is-dim{opacity:.22}
 #jfk-blueprint .is-on{opacity:1}
+#jfk-blueprint .jfk-term.is-on .jfk-foot{
+  stroke:#f4c553;
+  fill:rgba(244,197,83,.20);
+  stroke-width:2.2;
+  filter:drop-shadow(0 0 5px rgba(244,197,83,.45));
+}
+#jfk-blueprint .jfk-term.is-on .jfk-term-label{fill:#ffffff}
 
 /* Hide the unused layout more specifically than `.jfk-bp-sheet svg { display:block }`. */
 .jfk-bp-sheet svg.jfk-bp-mob,
@@ -234,19 +249,10 @@
   .jfk-bp-flow svg.jfk-bp-mob{display:block}
   .jfk-bp-tab{flex:1 1 calc(33% - 6px);min-width:0;padding:7px 8px}
   #jfk-blueprint .jfk-bp-intro{font-size:.86rem;padding:0 4px}
-  .jfk-bp-sheet,.jfk-bp-flow{box-shadow:inset 0 0 0 2px var(--jfk-paper), inset 0 0 0 3px var(--jfk-navy)}
+  .jfk-bp-sheet,.jfk-bp-flow{box-shadow:inset 0 0 0 2px var(--jfk-navy), inset 0 0 0 3px var(--jfk-cyan)}
   .airport-main:has(#jfk-blueprint) .airport-hero{padding-top:8px}
 }
 
 @media (max-width:500px){
   .jfk-bp-legend{font-size:.72rem;gap:6px 10px}
 }
-
-/* On the dark airport wallpaper, chrome around the sheets must stay readable. */
-#jfk-blueprint .jfk-bp-head h2{color:#e8eef6}
-#jfk-blueprint .jfk-bp-intro{color:#c9d6e6}
-#jfk-blueprint .jfk-bp-legend,
-#jfk-blueprint .jfk-bp-legal,
-#jfk-blueprint .jfk-bp-sheet figcaption,
-#jfk-blueprint .jfk-bp-flow figcaption{color:#d5deea}
-#jfk-blueprint .jfk-bp-legal a{color:#e8c25a}
