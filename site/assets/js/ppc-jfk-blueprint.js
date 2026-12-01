@@ -1,4 +1,4 @@
-/* ppc-jfk-blueprint.js · 20261201jfk3
+/* ppc-jfk-blueprint.js · 20261201jfk4 · base plate
    Interactive terminal filter for the JFK aerospace-blueprint schematic.
    Security / customs / pet-document checks are a sober red zone only — no checkpoint interiors. */
 (function () {
@@ -39,6 +39,23 @@
       path: "Passenger + pet path",
       door: "Entrance door",
       gate: "Gate",
+      stepsAria: "Passenger and pet path from the entrance to the boarding gate",
+      step1: "Entrance",
+      step2: "Check-in",
+      step3: "Security / Customs (red zone)",
+      step4: "Post-security Pet Relief",
+      step5: "Boarding Gate",
+      zoneShort: "Security / Customs",
+      tn5: "Terminal 5 (JetBlue)", tn5s: "T5 · JetBlue",
+      tn6: "Terminal 6 (Future)", tn6s: "T6 · Future",
+      tn7: "Terminal 7", tn7s: "T7",
+      tn8: "Terminal 8 (American)", tn8s: "T8 · American",
+      tn4: "Terminal 4 (Delta)", tn4s: "T4 · Delta",
+      tnNto: "New Terminal One (NTO)", tnNtos: "NTO",
+      tn1: "Terminal 1 (International)", tn1s: "T1 · International",
+      parking: "Public Parking",
+      airtrainJfk: "AirTrain JFK",
+      future: "Future / under construction",
       cards: {
         all: {
           title: "Five active passenger terminals",
@@ -126,6 +143,23 @@
       path: "Parcours passager + animal",
       door: "Porte d’entrée",
       gate: "Porte",
+      stepsAria: "Parcours passager et animal, de l’entrée à la porte d’embarquement",
+      step1: "Entrée",
+      step2: "Enregistrement",
+      step3: "Sûreté / Douane (zone rouge)",
+      step4: "Espace sanitaire après sûreté",
+      step5: "Porte d’embarquement",
+      zoneShort: "Sûreté / Douane",
+      tn5: "Terminal 5 (JetBlue)", tn5s: "T5 · JetBlue",
+      tn6: "Terminal 6 (futur)", tn6s: "T6 · futur",
+      tn7: "Terminal 7", tn7s: "T7",
+      tn8: "Terminal 8 (American)", tn8s: "T8 · American",
+      tn4: "Terminal 4 (Delta)", tn4s: "T4 · Delta",
+      tnNto: "New Terminal One (NTO)", tnNtos: "NTO",
+      tn1: "Terminal 1 (international)", tn1s: "T1 · international",
+      parking: "Parking public",
+      airtrainJfk: "AirTrain JFK",
+      future: "Futur / en construction",
       cards: {}
     },
     es: {
@@ -159,6 +193,23 @@
       path: "Recorrido pasajero + mascota",
       door: "Puerta de entrada",
       gate: "Puerta",
+      stepsAria: "Recorrido del pasajero y la mascota, de la entrada a la puerta de embarque",
+      step1: "Entrada",
+      step2: "Facturación",
+      step3: "Seguridad / Aduanas (zona roja)",
+      step4: "Zona de alivio después de seguridad",
+      step5: "Puerta de embarque",
+      zoneShort: "Seguridad / Aduanas",
+      tn5: "Terminal 5 (JetBlue)", tn5s: "T5 · JetBlue",
+      tn6: "Terminal 6 (futuro)", tn6s: "T6 · futuro",
+      tn7: "Terminal 7", tn7s: "T7",
+      tn8: "Terminal 8 (American)", tn8s: "T8 · American",
+      tn4: "Terminal 4 (Delta)", tn4s: "T4 · Delta",
+      tnNto: "New Terminal One (NTO)", tnNtos: "NTO",
+      tn1: "Terminal 1 (internacional)", tn1s: "T1 · internacional",
+      parking: "Aparcamiento público",
+      airtrainJfk: "AirTrain JFK",
+      future: "Futuro / en construcción",
       cards: {}
     },
     de: {
@@ -192,6 +243,23 @@
       path: "Weg von Passagier + Tier",
       door: "Eingangstür",
       gate: "Gate",
+      stepsAria: "Weg von Passagier und Tier, vom Eingang zum Abflugsteig",
+      step1: "Eingang",
+      step2: "Check-in",
+      step3: "Sicherheit / Zoll (rote Zone)",
+      step4: "Tiertoilette nach der Kontrolle",
+      step5: "Abflugsteig",
+      zoneShort: "Sicherheit / Zoll",
+      tn5: "Terminal 5 (JetBlue)", tn5s: "T5 · JetBlue",
+      tn6: "Terminal 6 (geplant)", tn6s: "T6 · geplant",
+      tn7: "Terminal 7", tn7s: "T7",
+      tn8: "Terminal 8 (American)", tn8s: "T8 · American",
+      tn4: "Terminal 4 (Delta)", tn4s: "T4 · Delta",
+      tnNto: "New Terminal One (NTO)", tnNtos: "NTO",
+      tn1: "Terminal 1 (International)", tn1s: "T1 · International",
+      parking: "Öffentlicher Parkplatz",
+      airtrainJfk: "AirTrain JFK",
+      future: "Geplant / im Bau",
       cards: {}
     },
     it: {
@@ -225,6 +293,23 @@
       path: "Percorso passeggero + animale",
       door: "Porta d’ingresso",
       gate: "Gate",
+      stepsAria: "Percorso del passeggero e dell’animale, dall’ingresso al gate d’imbarco",
+      step1: "Ingresso",
+      step2: "Check-in",
+      step3: "Sicurezza / Dogana (zona rossa)",
+      step4: "Area di sgambamento dopo i controlli",
+      step5: "Gate d’imbarco",
+      zoneShort: "Sicurezza / Dogana",
+      tn5: "Terminal 5 (JetBlue)", tn5s: "T5 · JetBlue",
+      tn6: "Terminal 6 (futuro)", tn6s: "T6 · futuro",
+      tn7: "Terminal 7", tn7s: "T7",
+      tn8: "Terminal 8 (American)", tn8s: "T8 · American",
+      tn4: "Terminal 4 (Delta)", tn4s: "T4 · Delta",
+      tnNto: "New Terminal One (NTO)", tnNtos: "NTO",
+      tn1: "Terminal 1 (internazionale)", tn1s: "T1 · internazionale",
+      parking: "Parcheggio pubblico",
+      airtrainJfk: "AirTrain JFK",
+      future: "Futuro / in costruzione",
       cards: {}
     },
     ja: {
@@ -258,6 +343,23 @@
       path: "旅客とペットの経路",
       door: "入口",
       gate: "ゲート",
+      stepsAria: "入口から搭乗ゲートまでの、旅客とペットの経路",
+      step1: "入口",
+      step2: "チェックイン",
+      step3: "保安検査・税関（レッドゾーン）",
+      step4: "保安検査後のレリーフ",
+      step5: "搭乗ゲート",
+      zoneShort: "保安検査・税関",
+      tn5: "第5ターミナル（JetBlue）", tn5s: "T5 · JetBlue",
+      tn6: "第6ターミナル（開業予定）", tn6s: "T6 · 予定",
+      tn7: "第7ターミナル", tn7s: "T7",
+      tn8: "第8ターミナル（American）", tn8s: "T8 · American",
+      tn4: "第4ターミナル（Delta）", tn4s: "T4 · Delta",
+      tnNto: "New Terminal One（NTO）", tnNtos: "NTO",
+      tn1: "第1ターミナル（国際線）", tn1s: "T1 · 国際線",
+      parking: "公共駐車場",
+      airtrainJfk: "AirTrain JFK",
+      future: "開業予定 / 建設中",
       cards: {}
     }
   };
@@ -520,306 +622,277 @@
   function defs(prefix) {
     return (
       "<defs>" +
-        '<pattern id="' + prefix + 'grid" width="10" height="10" patternUnits="userSpaceOnUse">' +
-          '<path d="M10 0H0V10" fill="none" stroke="rgba(120,185,255,0.075)" stroke-width="0.65"/>' +
-        "</pattern>" +
-        '<pattern id="' + prefix + 'grid50" width="50" height="50" patternUnits="userSpaceOnUse">' +
-          '<path d="M50 0H0V50" fill="none" stroke="rgba(120,185,255,0.15)" stroke-width="0.95"/>' +
-        "</pattern>" +
-        '<marker id="' + prefix + 'arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto">' +
-          '<path d="M0 1.2L8.5 4.5L0 7.8Z" fill="#f4c553"/>' +
+        '<marker id="' + prefix + 'cyarrow" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">' +
+          '<path d="M0 1L10 5.5L0 10Z" fill="#22d3ee"/>' +
         "</marker>" +
+        '<marker id="' + prefix + 'cychev" markerWidth="9" markerHeight="9" refX="5" refY="4.5" orient="auto">' +
+          '<path d="M0.5 1L8 4.5L0.5 8Z" fill="#38e8ff"/>' +
+        "</marker>" +
+        /* Soft hole-masks so a selected terminal stays bright under the dim veil. */
+        maskHole(prefix, "T5", "M128,148 L148,78 L198,36 L275,36 L296,95 L308,180 L292,214 L230,204 L168,186 Z") +
+        maskHole(prefix, "T7", "M672,188 L672,68 L722,30 L808,30 L868,75 L878,160 L800,204 L696,208 Z") +
+        maskHole(prefix, "T8", "M748,226 L926,226 L926,328 L748,328 L734,304 L734,250 Z") +
+        maskHole(prefix, "T4", "M682,348 L788,362 L878,478 L856,528 L790,546 L718,546 L662,502 L676,418 Z") +
+        maskHole(prefix, "T1", "M298,352 L326,382 L310,508 L228,536 L128,512 L122,428 L122,396 L198,358 Z") +
       "</defs>"
     );
   }
 
-  function sheetBack(prefix, w, h) {
+  function maskHole(prefix, id, d) {
     return (
-      defs(prefix) +
-      '<rect width="' + w + '" height="' + h + '" fill="#072448"/>' +
-      '<rect width="' + w + '" height="' + h + '" fill="url(#' + prefix + 'grid)"/>' +
-      '<rect width="' + w + '" height="' + h + '" fill="url(#' + prefix + 'grid50)"/>' +
-      '<rect x="10" y="10" width="' + (w - 20) + '" height="' + (h - 20) + '" fill="none" stroke="#7fb8ec" stroke-width="1.6"/>' +
-      '<rect x="16" y="16" width="' + (w - 32) + '" height="' + (h - 32) + '" fill="none" stroke="#7fb8ec" stroke-width="0.55"/>'
+      '<mask id="' + prefix + 'mask-' + id + '" maskUnits="userSpaceOnUse">' +
+        '<rect width="1024" height="576" fill="white"/>' +
+        '<path d="' + d + '" fill="black"/>' +
+      "</mask>"
     );
   }
 
-  function gridTicks(w, h) {
-    var out = '<g class="jfk-ticks">';
-    var cw = (w - 44) / 6;
-    var rh = (h - 52) / 4;
-    var rows = ["A", "B", "C", "D"];
-    var i, x, y;
-    for (i = 0; i < 6; i++) {
-      x = 22 + cw * (i + 0.5);
-      out += '<text class="t-cyan" x="' + x + '" y="30" text-anchor="middle" font-size="9" font-weight="700">' + (i + 1) + "</text>";
-      out += '<text class="t-cyan" x="' + x + '" y="' + (h - 14) + '" text-anchor="middle" font-size="9" font-weight="700">' + (i + 1) + "</text>";
-    }
-    for (i = 0; i < 4; i++) {
-      y = 32 + rh * (i + 0.5);
-      out += '<text class="t-cyan" x="28" y="' + y + '" text-anchor="middle" font-size="9" font-weight="700">' + rows[i] + "</text>";
-      out += '<text class="t-cyan" x="' + (w - 28) + '" y="' + y + '" text-anchor="middle" font-size="9" font-weight="700">' + rows[i] + "</text>";
-    }
-    return out + "</g>";
-  }
-
-  function pin(x, y, kind, term, label, labelX, labelY, anchor, fontSize) {
+  function pin(x, y, kind, term) {
     var filled = kind === "solid";
     var c = filled
-      ? '<circle r="6.5" fill="#34d399" stroke="#e8f4ff" stroke-width="0.9"/>'
-      : '<circle r="6.5" fill="none" stroke="#34d399" stroke-width="1.5" stroke-dasharray="2.4 1.7"/>';
-    var lab = "";
-    if (label) {
-      lab =
-        '<text class="t-emer" x="' + labelX + '" y="' + labelY + '" text-anchor="' + (anchor || "middle") +
-        '" font-size="' + (fontSize || 10) + '" font-weight="700">' + esc(label) + "</text>";
-    }
+      ? '<circle r="5.5" fill="#34d399" stroke="#e8f4ff" stroke-width="0.9"/>'
+      : '<circle r="5.5" fill="none" stroke="#34d399" stroke-width="1.5" stroke-dasharray="2.2 1.6"/>';
+    return '<g class="jfk-pin jfk-term" data-term="' + term + '" transform="translate(' + x + " " + y + ')">' + c + "</g>";
+  }
+
+  function routeBadge(n, x, y, r, font) {
+    r = r || 9;
+    font = font || 11;
     return (
-      '<g class="jfk-pin jfk-term" data-term="' + term + '" transform="translate(' + x + " " + y + ')">' +
-        c + lab +
+      '<g class="jfk-badge" transform="translate(' + x + " " + y + ')">' +
+        '<circle r="' + r + '" fill="#38e8ff" stroke="#072448" stroke-width="' + (r > 14 ? 2.2 : 1.25) + '"/>' +
+        '<text class="t-badge" text-anchor="middle" y="' + (font * 0.36).toFixed(1) + '" font-size="' + font + '" font-weight="800">' + n + "</text>" +
       "</g>"
     );
   }
 
-  function compass(cx, cy, north) {
-    return (
-      '<g transform="translate(' + cx + " " + cy + ')">' +
-        '<circle r="22" fill="none" stroke="#e8f4ff" stroke-width="1.1"/>' +
-        '<path d="M0 -16L5 8L0 4L-5 8Z" fill="#f4c553" stroke="#f4c553"/>' +
-        '<text x="0" y="-26" text-anchor="middle" font-size="12" font-weight="800">' + esc(north) + "</text>" +
-      "</g>"
-    );
-  }
-
-  /* Original recognizable JFK footprints, north up, around a pear-shaped CTA loop.
-     Never traced from an official map. Coordinates are a shared desktop world space. */
-  function ctaScene(opt) {
+  function routeDraw(term, pts, badges, zone, opt) {
     opt = opt || {};
-    var showPinLabs = opt.pinLabels !== false;
-    var fT = opt.termSize || 18;
-    var fS = opt.secSize || 9;
+    var prefix = opt.prefix || "jfkd";
+    var r = opt.badgeR || 9;
+    var font = opt.badgeFont || 11;
+    var zfont = opt.zoneFont || 8.5;
+    var points = pts.map(function (p) { return p[0] + "," + p[1]; }).join(" ");
+    var html = '<g class="jfk-route" data-term="' + term + '">';
+    if (zone && zone.d) {
+      html += '<path d="' + zone.d + '" fill="rgba(225,29,72,0.28)" stroke="#fb7185" stroke-width="1.5"/>';
+    }
+    if (zone && zone.lx != null && !opt.short) {
+      html += '<text class="t-red" x="' + zone.lx + '" y="' + zone.ly + '" text-anchor="' + (zone.anchor || "middle") +
+        '" font-size="' + zfont + '" font-weight="700">' + esc(L.zoneShort) + "</text>";
+    }
+    html +=
+      '<polyline points="' + points + '" fill="none" stroke="#072448" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>' +
+      '<polyline points="' + points + '" fill="none" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-mid="url(#' + prefix + 'cychev)" marker-end="url(#' + prefix + 'cyarrow)"/>';
+    for (var i = 0; i < badges.length; i++) {
+      html += routeBadge(badges[i].n, badges[i].x, badges[i].y, r, font);
+    }
+    return html + "</g>";
+  }
+
+  function hull(id, d) {
+    return (
+      '<g class="jfk-term" data-term="' + id + '">' +
+        '<path class="jfk-foot" d="' + d + '" fill="none" stroke="none" stroke-linejoin="round"/>' +
+      "</g>"
+    );
+  }
+
+  function veil(prefix, id) {
+    return (
+      '<g class="jfk-veil" data-term="' + id + '">' +
+        '<rect width="1024" height="576" fill="rgba(0,16,40,0.40)" mask="url(#' + prefix + 'mask-' + id + ')"/>' +
+      "</g>"
+    );
+  }
+
+  function pinLab(term, x, y, text, anchor, font) {
+    font = font || 8.5;
+    return (
+      '<text class="jfk-pinlab t-emer" data-term="' + term + '" x="' + x + '" y="' + y +
+      '" text-anchor="' + (anchor || "middle") + '" font-size="' + font + '" font-weight="700">' + esc(text) + "</text>"
+    );
+  }
+
+  function scene(opt) {
+    opt = opt || {};
+    var prefix = opt.prefix || "jfkd";
+    var short = !!opt.short;
+    var fN = opt.nameFont || 11;
+    var fS = opt.secFont || 9;
+    var pf = opt.pinFont || 8.5;
     var html = "";
-    /* CTA roadway (elongated oval / pear) + AirTrain elevated loop */
-    html +=
-      '<path d="M500,218 C635,218 738,280 748,368 C756,452 650,518 522,520 C360,522 258,458 252,352 C246,258 368,218 500,218 Z" fill="rgba(142,192,238,0.08)" stroke="#8ec0ee" stroke-width="7"/>' +
-      '<path d="M500,230 C622,230 724,286 732,368 C738,446 640,506 522,508 C372,510 272,450 268,354 C264,264 376,230 500,230 Z" fill="none" stroke="#f4c553" stroke-width="2"/>' +
-      '<path d="M500,240 C614,240 712,292 720,368 C726,440 634,496 522,498 C382,500 284,444 280,356 C276,270 382,240 500,240 Z" fill="none" stroke="#f4c553" stroke-width="0.7" stroke-dasharray="6 5"/>' +
-      '<text class="t-gold" x="505" y="372" text-anchor="middle" font-size="12" font-weight="800" letter-spacing="3">' + esc(L.airtrain) + "</text>";
 
-    /* T8 — two parallel linear concourses (B along the loop, satellite C to the north) + pedestrian tunnel */
+    /* Marc's zero-text architectural plate, 16:9, coordinates in viewBox 0 0 1024 576. */
     html +=
-      '<g class="jfk-term" data-term="T8">' +
-        '<path class="jfk-foot" d="M385 92H688V128H385Z" fill="rgba(232,244,255,0.07)" stroke="#e8f4ff" stroke-width="1.7" stroke-linejoin="round"/>' +
-        '<path class="jfk-foot" d="M516 128H540V176H516Z" fill="rgba(142,192,238,0.12)" stroke="#8ec0ee" stroke-width="1.2"/>' +
-        '<path class="jfk-foot" d="M350 176H715V218H350Z" fill="rgba(232,244,255,0.07)" stroke="#e8f4ff" stroke-width="1.7" stroke-linejoin="round"/>' +
-        '<text class="jfk-term-label" x="532" y="202" text-anchor="middle" font-size="' + fT + '" font-weight="800">T8</text>' +
-        (showPinLabs ? '<text class="t-road" x="536" y="116" text-anchor="middle" font-size="' + fS + '" font-weight="700">C</text>' : "") +
+      '<rect width="1024" height="576" fill="#002b60"/>' +
+      '<image href="/assets/img/airports/bp-jfk-plan.webp?v=20261201jfk4" x="0" y="0" width="1024" height="576" preserveAspectRatio="xMidYMid meet"/>' +
+      '<rect x="5" y="5" width="1014" height="566" fill="none" stroke="#7fb8ec" stroke-width="1.4"/>' +
+      '<rect x="9" y="9" width="1006" height="558" fill="none" stroke="#7fb8ec" stroke-width="0.5"/>';
+
+    html += veil(prefix, "T5") + veil(prefix, "T7") + veil(prefix, "T8") + veil(prefix, "T4") + veil(prefix, "T1");
+
+    /* Gold highlight silhouettes — visible only when that terminal is selected. */
+    html +=
+      hull("T5", "M128,148 L148,78 L198,36 L275,36 L296,95 L308,180 L292,214 L230,204 L168,186 Z") +
+      hull("T7", "M672,188 L672,68 L722,30 L808,30 L868,75 L878,160 L800,204 L696,208 Z") +
+      hull("T8", "M748,226 L926,226 L926,328 L748,328 L734,304 L734,250 Z") +
+      hull("T4", "M682,348 L788,362 L878,478 L856,528 L790,546 L718,546 L662,502 L676,418 Z") +
+      hull("T1", "M298,352 L326,382 L310,508 L228,536 L128,512 L122,428 L122,396 L198,358 Z");
+
+    /* Terminal names, slightly offset into open navy so they do not sit on the architecture. */
+    html +=
+      '<text class="t-ice" x="118" y="200" text-anchor="end" font-size="' + fN + '" font-weight="800">' + esc(short ? L.tn5s : L.tn5) + "</text>" +
+      '<text class="t-road" x="512" y="26" text-anchor="middle" font-size="' + fS + '" font-weight="700">' + esc(short ? L.tn6s : L.tn6) + "</text>" +
+      '<text class="t-ice" x="900" y="200" text-anchor="start" font-size="' + fN + '" font-weight="800">' + esc(short ? L.tn7s : L.tn7) + "</text>" +
+      '<text class="t-ice" x="820" y="348" text-anchor="middle" font-size="' + fN + '" font-weight="800">' + esc(short ? L.tn8s : L.tn8) + "</text>" +
+      '<text class="t-ice" x="900" y="390" text-anchor="start" font-size="' + fN + '" font-weight="800">' + esc(short ? L.tn4s : L.tn4) + "</text>" +
+      '<text class="t-road" x="512" y="564" text-anchor="middle" font-size="' + fS + '" font-weight="700">' + esc(short ? L.tnNtos : L.tnNto) + "</text>" +
+      '<text class="t-ice" x="' + (short ? 130 : 200) + '" y="548" text-anchor="middle" font-size="' + fN + '" font-weight="800">' + esc(short ? L.tn1s : L.tn1) + "</text>" +
+      '<text class="t-gold" x="512" y="206" text-anchor="middle" font-size="' + fS + '" font-weight="800" letter-spacing="1.6">' + esc(L.airtrainJfk) + "</text>" +
+      '<text class="t-road" x="368" y="294" text-anchor="middle" font-size="' + fS + '" font-weight="700">' + esc(L.parking) + "</text>";
+
+    /* ARK cargo note — top-left corner, clear of T5 */
+    html +=
+      '<g class="jfk-ark">' +
+        '<text x="16" y="20" font-size="' + fS + '" font-weight="800">' + esc(L.ark1) + "</text>" +
+        wrapTspans(L.ark2, 16, 20 + fS + 5, short ? 20 : 36, fS, 'class="t-road" font-size="' + Math.max(7, fS - 1) + '"') +
       "</g>";
 
-    /* T7 — compact angled finger / hammerhead on the northeast arc */
+    /* Verified relief dots on all five active terminals (always visible). */
     html +=
-      '<g class="jfk-term" data-term="T7">' +
-        '<path class="jfk-foot" d="M678,208 L748,192 L805,162 L848,148 L878,158 L882,198 L848,210 L800,200 L748,228 L678,242 Z" fill="rgba(232,244,255,0.07)" stroke="#e8f4ff" stroke-width="1.7" stroke-linejoin="round"/>' +
-        '<text class="jfk-term-label" x="760" y="210" text-anchor="middle" font-size="' + Math.max(14, fT - 2) + '" font-weight="800">T7</text>' +
-      "</g>";
+      pin(292, 178, "open", "T5") +
+      pin(256, 80, "solid", "T5") +
+      pin(708, 368, "solid", "T4") +
+      pin(808, 488, "solid", "T4") +
+      pin(768, 300, "solid", "T8") +
+      pin(878, 252, "open", "T8") +
+      pin(292, 382, "open", "T1") +
+      pin(228, 478, "open", "T1") +
+      pin(700, 186, "open", "T7") +
+      pin(786, 82, "open", "T7");
 
-    /* T5 — curved horseshoe / crescent + T5i wing to the south */
+    /* Pin captions only when that terminal is selected (desktop — mobile uses the HTML legend). */
+    if (!short) html +=
+      pinLab("T5", 300, 40, L.rooftop, "start", pf) +
+      pinLab("T4", 700, 358, L.l1, "end", pf) +
+      pinLab("T4", 830, 500, L.b31, "start", pf) +
+      pinLab("T8", 768, 318, L.doorf, "start", pf) +
+      pinLab("T1", 300, 370, L.pre, "start", pf) +
+      pinLab("T1", 270, 500, L.post, "start", pf) +
+      pinLab("T7", 688, 174, L.pre, "end", pf) +
+      pinLab("T7", 830, 70, L.post, "start", pf) +
+      pinLab("T5", 304, 168, L.pre, "start", pf);
+
+    /* Electric-cyan doorway-to-gate routes. ALL shows T4 only. */
     html +=
-      '<g class="jfk-term" data-term="T5">' +
-        '<path class="jfk-foot" d="M752,262 L792,252 C905,238 968,285 972,355 C974,428 912,478 792,468 L748,462 L760,490 L848,498 L852,522 L748,514 L736,462 L752,430 C868,436 905,405 906,355 C906,305 868,274 752,292 Z" fill="rgba(232,244,255,0.07)" stroke="#e8f4ff" stroke-width="1.7" stroke-linejoin="round"/>' +
-        '<text class="jfk-term-label" x="870" y="362" text-anchor="middle" font-size="' + fT + '" font-weight="800">T5</text>' +
-        (showPinLabs ? '<text class="t-road" x="800" y="508" font-size="' + fS + '" font-weight="700">T5i</text>' : "") +
-      "</g>";
+      routeDraw("T4",
+        [[692, 348], [718, 378], [748, 412], [778, 450], [808, 488], [822, 522]],
+        [
+          { n: 1, x: 678, y: 338 },
+          { n: 2, x: 734, y: 404 },
+          { n: 3, x: 796, y: 444 },
+          { n: 4, x: 830, y: 480 },
+          { n: 5, x: 846, y: 524 }
+        ],
+        { d: "M748,430 L792,442 L806,472 L758,460 Z", lx: 760, ly: 424, anchor: "end" },
+        opt) +
+      routeDraw("T5",
+        [[312, 200], [280, 176], [252, 152], [246, 112], [255, 78], [262, 50]],
+        [
+          { n: 1, x: 326, y: 204 },
+          { n: 2, x: 258, y: 168 },
+          { n: 3, x: 228, y: 118 },
+          { n: 4, x: 274, y: 80 },
+          { n: 5, x: 280, y: 46 }
+        ],
+        { d: "M214,108 L252,122 L240,144 L202,130 Z", lx: 200, ly: 100, anchor: "end" },
+        opt) +
+      routeDraw("T8",
+        [[736, 280], [774, 280], [814, 280], [850, 280], [880, 256], [910, 250]],
+        [
+          { n: 1, x: 736, y: 300 },
+          { n: 2, x: 800, y: 300 },
+          { n: 3, x: 850, y: 264 },
+          { n: 4, x: 878, y: 236 },
+          { n: 5, x: 926, y: 250 }
+        ],
+        { d: "M836,238 H858 V322 H836 Z", lx: 820, ly: 216, anchor: "end" },
+        opt) +
+      routeDraw("T1",
+        [[312, 358], [282, 384], [250, 414], [234, 446], [228, 478], [226, 512]],
+        [
+          { n: 1, x: 328, y: 352 },
+          { n: 2, x: 258, y: 402 },
+          { n: 3, x: 252, y: 450 },
+          { n: 4, x: 208, y: 478 },
+          { n: 5, x: 246, y: 526 }
+        ],
+        { d: "M216,432 L260,440 L250,466 L208,458 Z", lx: 188, ly: 452, anchor: "end" },
+        opt) +
+      routeDraw("T7",
+        [[682, 206], [710, 176], [740, 148], [768, 118], [786, 82], [796, 48]],
+        [
+          { n: 1, x: 666, y: 218 },
+          { n: 2, x: 754, y: 164 },
+          { n: 3, x: 748, y: 108 },
+          { n: 4, x: 770, y: 80 },
+          { n: 5, x: 816, y: 44 }
+        ],
+        { d: "M748,108 L792,96 L804,126 L760,138 Z", lx: 800, ly: 96, anchor: "start" },
+        opt);
 
-    /* T4 — headhouse, shorter Concourse A to the SW, signature long Concourse B to the SE */
-    html +=
-      '<g class="jfk-term" data-term="T4">' +
-        '<path class="jfk-foot" d="M350,518 L616,518 L616,556 L936,620 L968,630 L946,658 L536,556 L424,556 L330,636 L300,616 L376,556 L350,556 Z" fill="rgba(232,244,255,0.07)" stroke="#e8f4ff" stroke-width="1.7" stroke-linejoin="round"/>' +
-        '<text class="jfk-term-label" x="500" y="546" text-anchor="middle" font-size="' + fT + '" font-weight="800">T4</text>' +
-        (showPinLabs ? '<text class="t-road" x="348" y="616" font-size="' + fS + '" font-weight="700">A</text><text class="t-road" x="700" y="600" font-size="' + fS + '" font-weight="700">B</text>' : "") +
-      "</g>";
-
-    /* T1 — angled Y / forked two-wing concourse extending west-southwest */
-    html +=
-      '<g class="jfk-term" data-term="T1">' +
-        '<path class="jfk-foot" d="M248,378 L318,398 L328,452 L258,468 L168,548 L132,524 L218,454 L108,424 L100,392 L218,388 Z" fill="rgba(232,244,255,0.07)" stroke="#e8f4ff" stroke-width="1.7" stroke-linejoin="round"/>' +
-        '<text class="jfk-term-label" x="250" y="430" text-anchor="middle" font-size="' + fT + '" font-weight="800">T1</text>' +
-      "</g>";
-
-    /* T6 coming-soon ghost between T5 and T7 — not an active terminal, not in the filter */
-    html +=
-      '<g class="jfk-t6" opacity="0.6">' +
-        '<path d="M808,228 L872,218 L886,254 L820,266 Z" fill="none" stroke="#8ec0ee" stroke-width="1" stroke-dasharray="4 3"/>' +
-        '<text class="t-road" x="842" y="250" text-anchor="middle" font-size="' + fS + '" font-weight="700">T6</text>' +
-      "</g>";
-
-    /* AirTrain stations on the loop face of each terminal */
-    html +=
-      '<g fill="#f4c553" stroke="#072448" stroke-width="0.5">' +
-        '<rect x="496" y="224" width="16" height="7" rx="1"/>' +
-        '<rect x="688" y="250" width="14" height="7" rx="1"/>' +
-        '<rect x="728" y="360" width="7" height="14" rx="1"/>' +
-        '<rect x="496" y="506" width="16" height="7" rx="1"/>' +
-        '<rect x="262" y="368" width="7" height="14" rx="1"/>' +
-      "</g>";
-
-    /* Verified relief markers. Landside = toward the loop. Solid = pinpointed, dashed = confirmed at terminal. */
-    html += pin(430, 218, "solid", "T8", showPinLabs ? L.doorf : "", -70, -14, "start");
-    html += pin(600, 218, "solid", "T8", "", 0, 0, "middle");
-    html += pin(536, 92, "open", "T8", showPinLabs ? L.post : "", 0, -14, "middle");
-    html += pin(700, 208, "open", "T7", showPinLabs ? L.pre : "", 0, -14, "middle");
-    html += pin(860, 200, "open", "T7", showPinLabs ? L.post : "", 16, 4, "start");
-    html += pin(748, 360, "open", "T5", showPinLabs ? L.pre : "", -16, 4, "end");
-    html += pin(930, 290, "solid", "T5", showPinLabs ? L.rooftop : "", 0, -36, "middle");
-    html += pin(500, 518, "solid", "T4", showPinLabs ? L.l1 : "", -110, 12, "start");
-    html += pin(820, 628, "solid", "T4", showPinLabs ? L.b31 : "", 0, -14, "middle");
-    html += pin(322, 400, "open", "T1", showPinLabs ? L.pre : "", 16, -12, "start");
-    html += pin(150, 420, "open", "T1", showPinLabs ? L.post : "", 0, -14, "middle");
     return html;
   }
 
   function loopDesk() {
-    var W = 1120, H = 700;
+    var W = 1024, H = 576;
     return (
       '<svg class="jfk-bp-desk" viewBox="0 0 ' + W + " " + H + '" role="img" aria-labelledby="jfk-loop-title-d jfk-loop-desc-d">' +
         '<title id="jfk-loop-title-d">' + esc(L.loopTitle) + "</title>" +
         '<desc id="jfk-loop-desc-d">' + esc(L.loopDesc) + "</desc>" +
-        sheetBack("jfkd", W, H) +
-        gridTicks(W, H) +
-        '<text x="40" y="48" font-size="11" font-weight="700" letter-spacing="1.5">JFK · JOHN F. KENNEDY INTERNATIONAL AIRPORT — TERMINAL BLUEPRINT</text>' +
-        '<text class="t-road" x="40" y="64" font-size="10">' + esc(L.sheet) + "</text>" +
-        compass(1048, 62, L.north) +
-        /* ARK callout — upper left / north of the passenger loop, cargo area */
-        '<g class="jfk-ark">' +
-          '<path d="M180 88L180 52L150 28" fill="none" stroke="#8ec0ee" stroke-width="1"/>' +
-          '<path d="M144 24l8 12 8-4" fill="none" stroke="#8ec0ee" stroke-width="1"/>' +
-          '<rect x="28" y="88" width="332" height="80" fill="rgba(8,40,80,0.92)" stroke="#7fb8ec" stroke-width="1"/>' +
-          '<text x="40" y="108" font-size="12" font-weight="800">' + esc(L.ark1) + "</text>" +
-          '<text x="40" y="124" font-size="11">' + esc(L.ark2) + "</text>" +
-          wrapTspans(L.ark3, 40, 142, 46, 13, 'class="t-road" font-size="10"') +
-        "</g>" +
-        ctaScene({ pinLabels: true }) +
-        wrapTspans(L.t6, 40, 662, 70, 12, 'class="t-road" font-size="10"') +
-        '<text class="t-cyan" x="900" y="662" text-anchor="end" font-size="9" font-weight="700" letter-spacing="1.1">RELATIVE · NOT TO SCALE · 01 DEC 2026</text>' +
+        defs("jfkd") +
+        scene({ prefix: "jfkd", short: false, nameFont: 11, secFont: 9, badgeR: 9, badgeFont: 11, zoneFont: 8 }) +
       "</svg>"
     );
   }
 
   function loopMob() {
-    var W = 390, H = 520;
+    var W = 1024, H = 576;
     return (
       '<svg class="jfk-bp-mob" viewBox="0 0 ' + W + " " + H + '" role="img" aria-labelledby="jfk-loop-title-m jfk-loop-desc-m">' +
         '<title id="jfk-loop-title-m">' + esc(L.loopTitle) + "</title>" +
         '<desc id="jfk-loop-desc-m">' + esc(L.loopDesc) + "</desc>" +
-        sheetBack("jfkm", W, H) +
-        gridTicks(W, H) +
-        '<text x="24" y="46" font-size="8" font-weight="700" letter-spacing="0.4">JFK · TERMINAL BLUEPRINT</text>' +
-        compass(348, 58, L.north) +
-        /* Scale shared world geometry into the mobile sheet; oversized type so names stay readable. */
-        '<g transform="translate(-20, 50) scale(0.405)">' +
-          ctaScene({ pinLabels: false, termSize: 32, secSize: 20 }) +
-        "</g>" +
-        '<rect x="24" y="348" width="342" height="148" fill="rgba(8,40,80,0.92)" stroke="#7fb8ec" stroke-width="1"/>' +
-        '<text x="34" y="368" font-size="11" font-weight="800">' + esc(L.ark1) + "</text>" +
-        '<text x="34" y="386" font-size="10">' + esc(L.ark2) + "</text>" +
-        wrapTspans(L.ark3, 34, 406, 46, 13, 'class="t-road" font-size="9.5"') +
-        wrapTspans(L.t6, 34, 448, 46, 13, 'class="t-road" font-size="9"') +
+        defs("jfkm") +
+        scene({ prefix: "jfkm", short: true, nameFont: 22, secFont: 18, badgeR: 18, badgeFont: 22, zoneFont: 16, pinFont: 16 }) +
       "</svg>"
     );
   }
 
-  function flowDesk() {
-    /* General terminal bar. Red zone is a flat sober block — no lanes, booths, or equipment.
-       Gold path sits in a dedicated upper track; all captions sit below it, inside the box. */
-    var y0 = 54, y1 = 236, arrowY = 90;
-    var W = 1120, H = 284;
-    return (
-      '<svg class="jfk-bp-desk" viewBox="0 0 ' + W + " " + H + '" role="img" aria-labelledby="jfk-flow-title-d jfk-flow-desc-d">' +
-        '<title id="jfk-flow-title-d">' + esc(L.flowTitle) + "</title>" +
-        '<desc id="jfk-flow-desc-d">' + esc(L.flowDesc) + "</desc>" +
-        sheetBack("jfkfd", W, H) +
-        '<rect x="24" y="' + y0 + '" width="1072" height="' + (y1 - y0) + '" rx="4" fill="rgba(8,40,80,0.55)" stroke="#7fb8ec" stroke-width="1.2"/>' +
-        '<rect x="24" y="' + y0 + '" width="200" height="' + (y1 - y0) + '" fill="rgba(244,197,83,0.06)" stroke="none"/>' +
-        '<rect x="224" y="' + y0 + '" width="176" height="' + (y1 - y0) + '" fill="rgba(52,211,153,0.10)" stroke="none"/>' +
-        '<rect x="400" y="' + y0 + '" width="200" height="' + (y1 - y0) + '" fill="rgba(142,192,238,0.05)" stroke="none"/>' +
-        '<rect x="600" y="' + y0 + '" width="236" height="' + (y1 - y0) + '" fill="rgba(225,29,72,0.25)" stroke="#fb7185" stroke-width="1.8"/>' +
-        '<rect x="836" y="' + y0 + '" width="160" height="' + (y1 - y0) + '" fill="rgba(52,211,153,0.12)" stroke="none"/>' +
-        '<g stroke="#7fb8ec" stroke-width="0.6" opacity="0.55">' +
-          '<line x1="224" y1="' + y0 + '" x2="224" y2="' + y1 + '"/>' +
-          '<line x1="400" y1="' + y0 + '" x2="400" y2="' + y1 + '"/>' +
-          '<line x1="836" y1="' + y0 + '" x2="836" y2="' + y1 + '"/>' +
-          '<line x1="996" y1="' + y0 + '" x2="996" y2="' + y1 + '"/>' +
-        "</g>" +
-        /* Icons sit entirely ABOVE the gold path — nothing in the red zone except the path node. */
-        '<g fill="none" stroke="#e8f4ff">' +
-          '<path d="M62 90V68" stroke-width="2.2"/>' +
-          '<path d="M62 68A20 20 0 0 1 82 90" stroke-width="1.2"/>' +
-          '<rect x="448" y="74" width="104" height="8" rx="1.5" fill="#8ec0ee" fill-opacity="0.7" stroke="none"/>' +
-          '<rect x="1026" y="62" width="48" height="22" rx="2" stroke-width="1.5"/>' +
-          '<path d="M1034 73H1066M1050 62V84" stroke-width="1.1"/>' +
-        "</g>" +
-        '<path d="M40 ' + arrowY + 'H1072" fill="none" stroke="#f4c553" stroke-width="2.4" marker-end="url(#jfkfdarrow)"/>' +
-        '<g stroke="#072448" stroke-width="0.7">' +
-          '<circle cx="124" cy="' + arrowY + '" r="5" fill="#f4c553"/>' +
-          '<circle cx="312" cy="' + arrowY + '" r="6" fill="#34d399"/>' +
-          '<circle cx="500" cy="' + arrowY + '" r="5" fill="#f4c553"/>' +
-          '<circle cx="718" cy="' + arrowY + '" r="5" fill="#f4c553"/>' +
-          '<circle cx="916" cy="' + arrowY + '" r="6" fill="#34d399"/>' +
-          '<circle cx="1046" cy="' + arrowY + '" r="5" fill="#f4c553"/>' +
-        "</g>" +
-        wrapTspans(L.s1, 124, 28, maxC(18), 12, 'text-anchor="middle" font-size="12" font-weight="800"') +
-        wrapTspans(L.s1b, 312, 28, maxC(16), 12, 'class="t-emer" text-anchor="middle" font-size="11" font-weight="700"') +
-        wrapTspans(L.s2, 500, 28, maxC(16), 12, 'text-anchor="middle" font-size="12" font-weight="800"') +
-        wrapTspans(L.s3, 718, 22, maxC(22), 12, 'class="t-red" text-anchor="middle" font-size="11" font-weight="800"') +
-        wrapTspans(L.s4, 916, 28, maxC(14), 12, 'class="t-emer" text-anchor="middle" font-size="11" font-weight="800"') +
-        wrapTspans(L.s5, 1046, 28, maxC(12), 12, 'text-anchor="middle" font-size="11" font-weight="800"') +
-        '<text x="124" y="128" text-anchor="middle" font-size="11">' + esc(L.door) + "</text>" +
-        wrapTspans(L.s2b, 500, 128, maxC(18), 14, 'text-anchor="middle" font-size="11"') +
-        wrapTspans(L.s3b, 718, 128, maxC(22), 14, 'class="t-red" text-anchor="middle" font-size="11"') +
-        wrapTspans(L.s4b, 916, 128, maxC(14), 14, 'text-anchor="middle" font-size="11"') +
-        wrapTspans(L.s5b, 1046, 128, maxC(11), 14, 'text-anchor="middle" font-size="11"') +
-        '<text class="t-gold" x="32" y="262" font-size="10" font-weight="700" letter-spacing="1.4">' + esc(L.path) + "</text>" +
-      "</svg>"
-    );
-  }
 
-  function flowMob() {
-    return (
-      '<svg class="jfk-bp-mob" viewBox="0 0 390 640" role="img" aria-labelledby="jfk-flow-title-m jfk-flow-desc-m">' +
-        '<title id="jfk-flow-title-m">' + esc(L.flowTitle) + "</title>" +
-        '<desc id="jfk-flow-desc-m">' + esc(L.flowDesc) + "</desc>" +
-        sheetBack("jfkfm", 390, 640) +
-        '<rect x="28" y="28" width="334" height="580" rx="4" fill="rgba(8,40,80,0.55)" stroke="#7fb8ec" stroke-width="1.2"/>' +
-        '<rect x="28" y="28" width="334" height="96" fill="rgba(244,197,83,0.06)"/>' +
-        '<rect x="28" y="124" width="334" height="80" fill="rgba(52,211,153,0.10)"/>' +
-        '<rect x="28" y="204" width="334" height="88" fill="rgba(142,192,238,0.05)"/>' +
-        '<rect x="28" y="292" width="334" height="130" fill="rgba(225,29,72,0.25)" stroke="#fb7185" stroke-width="1.8"/>' +
-        '<rect x="28" y="422" width="334" height="96" fill="rgba(52,211,153,0.12)"/>' +
-        '<path d="M50 44V590" fill="none" stroke="#f4c553" stroke-width="2.3" marker-end="url(#jfkfmarrow)"/>' +
-        '<g stroke="#072448" stroke-width="0.7">' +
-          '<circle cx="50" cy="70" r="5" fill="#f4c553"/>' +
-          '<circle cx="50" cy="160" r="6" fill="#34d399"/>' +
-          '<circle cx="50" cy="248" r="5" fill="#f4c553"/>' +
-          '<circle cx="50" cy="350" r="5" fill="#f4c553"/>' +
-          '<circle cx="50" cy="468" r="6" fill="#34d399"/>' +
-          '<circle cx="50" cy="556" r="5" fill="#f4c553"/>' +
-        "</g>" +
-        '<text x="195" y="58" text-anchor="middle" font-size="13" font-weight="800">' + esc(L.s1) + "</text>" +
-        '<text x="195" y="76" text-anchor="middle" font-size="11">' + esc(L.door) + "</text>" +
-        '<text class="t-emer" x="195" y="152" text-anchor="middle" font-size="12" font-weight="800">' + esc(L.s1b) + "</text>" +
-        '<text x="195" y="236" text-anchor="middle" font-size="13" font-weight="800">' + esc(L.s2) + "</text>" +
-        wrapTspans(L.s2b, 195, 254, maxC(28), 14, 'text-anchor="middle" font-size="11"') +
-        wrapTspans(L.s3, 195, 314, maxC(22), 14, 'class="t-red" text-anchor="middle" font-size="13" font-weight="800"') +
-        wrapTspans(L.s3b, 195, 348, maxC(22), 15, 'class="t-red" text-anchor="middle" font-size="12"') +
-        wrapTspans(L.s4, 195, 452, maxC(18), 14, 'class="t-emer" text-anchor="middle" font-size="13" font-weight="800"') +
-        wrapTspans(L.s4b, 195, 474, maxC(28), 14, 'text-anchor="middle" font-size="11"') +
-        wrapTspans(L.s5, 195, 544, maxC(16), 14, 'text-anchor="middle" font-size="13" font-weight="800"') +
-        wrapTspans(L.s5b, 195, 566, maxC(24), 14, 'text-anchor="middle" font-size="11"') +
-        '<text class="t-gold" x="195" y="598" text-anchor="middle" font-size="10" font-weight="700" letter-spacing="1.2">' + esc(L.path) + "</text>" +
-      "</svg>"
-    );
+  function renderSteps(root) {
+    var legend = root.querySelector(".jfk-bp-legend");
+    if (legend && !legend.querySelector(".jfk-bp-swatch.path")) {
+      var li = document.createElement("li");
+      li.innerHTML = '<span class="jfk-bp-swatch path" aria-hidden="true"></span>' + esc(L.path);
+      legend.appendChild(li);
+    }
+    if (legend && !legend.querySelector(".jfk-bp-swatch.future")) {
+      var li2 = document.createElement("li");
+      li2.innerHTML = '<span class="jfk-bp-swatch future" aria-hidden="true"></span>' + esc(L.future);
+      legend.appendChild(li2);
+    }
+    var ol = root.querySelector("#jfk-bp-steps");
+    if (ol) {
+      ol.setAttribute("aria-label", L.stepsAria);
+      var steps = [L.step1, L.step2, L.step3, L.step4, L.step5];
+      var html = "";
+      for (var i = 0; i < steps.length; i++) {
+        html += '<li><span class="n" aria-hidden="true">' + (i + 1) + "</span>" + esc(steps[i]) + "</li>";
+      }
+      ol.innerHTML = html;
+    }
   }
-
 
   function setTerminal(id) {
     var root = document.getElementById("jfk-blueprint");
@@ -838,6 +911,17 @@
       var on = tabs[j].getAttribute("data-term") === id;
       tabs[j].setAttribute("aria-selected", on ? "true" : "false");
       tabs[j].tabIndex = on ? 0 : -1;
+    }
+    var routesOn = root.querySelectorAll(".jfk-route");
+    for (var r = 0; r < routesOn.length; r++) {
+      var rt = routesOn[r].getAttribute("data-term");
+      var show = (id === "all" && rt === "T4") || (id !== "all" && rt === id);
+      routesOn[r].classList.toggle("is-route-on", show);
+    }
+    var extras = root.querySelectorAll(".jfk-veil, .jfk-pinlab");
+    for (var e = 0; e < extras.length; e++) {
+      var et = extras[e].getAttribute("data-term");
+      extras[e].classList.toggle("is-route-on", id !== "all" && et === id);
     }
     var card = root.querySelector("#jfk-bp-card");
     var pack = (L.cards && L.cards[id]) || T.en.cards[id] || T.en.cards.all;
@@ -871,9 +955,8 @@
     var root = document.getElementById("jfk-blueprint");
     if (!root) return;
     var loopHost = root.querySelector("#jfk-bp-loop");
-    var flowHost = root.querySelector("#jfk-bp-flow");
     if (loopHost) loopHost.innerHTML = loopDesk() + loopMob();
-    if (flowHost) flowHost.innerHTML = flowDesk() + flowMob();
+    renderSteps(root);
     var tabs = root.querySelectorAll(".jfk-bp-tab");
     for (var i = 0; i < tabs.length; i++) {
       tabs[i].addEventListener("click", onTabClick);

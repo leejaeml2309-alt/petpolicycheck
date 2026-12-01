@@ -1,4 +1,4 @@
-/* ppc-jfk-blueprint.css · 20261201jfk3
+/* ppc-jfk-blueprint.css · 20261201jfk4
    Original PetPolicyCheck aerospace-blueprint schematic for /airport/JFK/
    Public passenger areas only. Security / customs / document checks = sober red zone, no interior layout. */
 
@@ -26,7 +26,7 @@
 }
 
 #jfk-blueprint{
-  --jfk-navy:#072448;
+  --jfk-navy:#002b60;
   --jfk-ice:#e8f4ff;
   --jfk-cyan:#7fb8ec;
   --jfk-road:#8ec0ee;
@@ -227,6 +227,8 @@
 #jfk-blueprint svg text.t-emer{fill:#a7f3d0}
 #jfk-blueprint svg text.t-red{fill:#fb7185}
 #jfk-blueprint svg text.t-cyan{fill:#7fb8ec}
+#jfk-blueprint svg text.t-ice{fill:#e8f4ff}
+#jfk-blueprint svg text.t-badge{fill:#072448}
 #jfk-blueprint .is-dim{opacity:.22}
 #jfk-blueprint .is-on{opacity:1}
 #jfk-blueprint .jfk-term.is-on .jfk-foot{
@@ -255,4 +257,65 @@
 
 @media (max-width:500px){
   .jfk-bp-legend{font-size:.72rem;gap:6px 10px}
+}
+
+#jfk-blueprint .jfk-route{display:none}
+#jfk-blueprint .jfk-route.is-route-on{display:inline}
+
+.jfk-bp-swatch.path{
+  background:transparent;border:0;
+  border-top:2.5px solid #22d3ee;
+  width:18px;height:0;border-radius:0;
+}
+
+.jfk-bp-steps{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px 18px;
+  margin:10px 0 0;
+  padding:8px 10px 2px;
+  list-style:none;
+  font-size:.82rem;
+  line-height:1.3;
+  color:#e8f4ff;
+}
+.jfk-bp-steps li{
+  display:flex;
+  align-items:center;
+  gap:6px;
+}
+.jfk-bp-steps .n{
+  flex:none;
+  width:1.35em;height:1.35em;
+  border-radius:50%;
+  background:#38e8ff;
+  color:#072448;
+  font:800 .75rem var(--text,system-ui,sans-serif);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+@media (max-width:500px){
+  .jfk-bp-steps{font-size:.75rem;gap:6px 12px;padding:8px 4px 0}
+}
+
+#jfk-blueprint .jfk-veil,
+#jfk-blueprint .jfk-pinlab{display:none}
+#jfk-blueprint .jfk-veil.is-route-on,
+#jfk-blueprint .jfk-pinlab.is-route-on{display:inline}
+#jfk-blueprint .jfk-term .jfk-foot{fill:none;stroke:none}
+#jfk-blueprint .jfk-term.is-on .jfk-foot{
+  fill:rgba(244,197,83,.16);
+  stroke:#f4c553;
+  stroke-width:2.1;
+  filter:drop-shadow(0 0 6px rgba(244,197,83,.5));
+}
+.jfk-bp-swatch.future{
+  background:transparent;
+  border:1.5px dashed #8ec0ee;
+  border-radius:2px;
+}
+.jfk-bp-sheet{
+  background:#002b60;
 }
