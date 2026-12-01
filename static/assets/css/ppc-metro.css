@@ -508,3 +508,13 @@ html.ppc-v2 .ppc-metro--v9 .ppc-metro__you{font-size:.76rem;white-space:nowrap;o
 @media (max-width:820px){#ppc-metro .ppc-pp{width:32px;height:32px;padding:0}#ppc-metro .ppc-pp picture,#ppc-metro .ppc-pp__mark{width:30px;height:30px}}
 /* the line badge never shrinks: the station strip gives way (it scrolls), never the badge */
 @media (min-width:821px){#ppc-metro.ppc-metro--al .ppc-metro__where{flex:0 0 auto!important;max-width:236px!important}}
+
+
+/* 2026-12-01hc · center common title/intro/lead blocks sitewide (header bar unchanged) */
+main .hero-title,
+main .page-kicker,
+main .page-lead,
+main p.lead,
+main .lead-in,
+main .section-lead,
+main .ppc-lead{text-align:center;margin-left:auto;margin-right:auto;}

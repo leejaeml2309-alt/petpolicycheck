@@ -789,3 +789,12 @@ html body .ppc-doors-shelf .ppc-item .ppc-sponsored{
     box-sizing:border-box;
   }
 }
+
+
+/* 2026-12-01hc · center products hub kicker and title (ticket row metrics unchanged) */
+.ppc-doors-hub{text-align:center;}
+.ppc-doors-kicker,
+.ppc-doors-head,
+.ppc-doors-title{text-align:center;}
+.ppc-doors-head{margin-left:auto;margin-right:auto;}
+/* Keep the 6 aisle tickets in their designed grid; do not add vertical space. */

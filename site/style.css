@@ -301,3 +301,24 @@ img{max-width:100%}
 
 /* 20261129b1: hotel cards on route pages, long German labels (e.g. Gewichtsgrenze) must wrap at 390 */
 @media (max-width:720px){.ht-card th,.ht-card td{overflow-wrap:anywhere}}
+
+
+/* 2026-12-01hc · systematic centering of page titles, badges, intros and lead blocks
+   Typography only: no font-size, padding, or gap changes that would shift first-screen calibration. */
+.hero{text-align:center;}
+.hero h1,
+.lead,
+.badge{text-align:center;}
+.lead{margin-left:auto;margin-right:auto;}
+main h1,
+.wrap > h1,
+.wrap > .hero h1,
+.page-title,
+.intro,
+.kicker,
+.eyebrow,
+.lede,
+.subhead{text-align:center;}
+.intro,
+.lede,
+.subhead{margin-left:auto;margin-right:auto;}
