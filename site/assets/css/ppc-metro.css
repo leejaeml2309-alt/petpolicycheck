@@ -451,3 +451,58 @@ html.ppc-v2 .ppc-metro--v9 .ppc-metro__you{font-size:.76rem;white-space:nowrap;o
   .ppc-yard__lw[open] > summary{margin-bottom:8px}
   .ppc-yard__zb{min-width:40px;height:36px}
 }
+/* v10 adaptive single line (internal pages, EN + es/fr/de/it/ja/ko): Home + the stations of the page's own line */
+.ppc-metro--al .ppc-metro__line{display:inline-flex;align-items:center;gap:6px}
+.ppc-al__bul{width:17px!important;height:17px!important;font-size:.6rem!important;flex:none}
+.ppc-al__wrap{flex:1 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 10px),transparent 100%)}
+.ppc-al__wrap::-webkit-scrollbar{display:none}
+.ppc-al{list-style:none;margin:0;padding:0 8px;display:flex;align-items:flex-start;width:max-content;min-width:100%}
+.ppc-al__st{flex:1 0 auto;position:relative;text-align:center;margin:0}
+.ppc-al__st::before{content:"";position:absolute;top:8px;left:0;right:0;height:4px;background:var(--lc,#d9b765);opacity:.95}
+.ppc-al__st:first-child::before{left:50%;border-radius:3px 0 0 3px;background:linear-gradient(90deg,#d9b765,var(--lc,#d9b765))}
+.ppc-al__st:last-child::before{right:50%;border-radius:0 3px 3px 0}
+.ppc-al__st a{position:relative;display:flex;flex-direction:column;align-items:center;gap:3px;text-decoration:none;color:#d9cfb4;padding:0 8px}
+.ppc-al__dot{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#071330;box-shadow:inset 0 0 0 3.5px var(--lc,#d9b765),0 0 0 2px #071330}
+.ppc-al__st.is-home .ppc-al__dot{background:#d9b765;color:#071330;box-shadow:0 0 0 2px #071330}
+.ppc-al__st.is-mil .ppc-al__dot{box-shadow:inset 0 0 0 3.5px #e2c275,0 0 0 2px #071330}
+.ppc-al__lbl{font:600 .7rem/1.1 Inter,system-ui,sans-serif;white-space:nowrap}
+.ppc-al__st.is-home .ppc-al__lbl{color:#f0d58c;font-weight:800}
+.ppc-al__st.is-on .ppc-al__dot{background:#f5c84c;box-shadow:0 0 0 2px #071330,0 0 0 4px #f5c84c}
+.ppc-al__st.is-on .ppc-al__lbl{color:#f5c84c;font-weight:800}
+.ppc-al__st a:hover .ppc-al__lbl,.ppc-al__st a:focus-visible .ppc-al__lbl{color:#f5ecd6;text-decoration:underline}
+.ppc-al__st a:focus-visible{outline:none}
+.ppc-al__st a:focus-visible .ppc-al__dot{box-shadow:0 0 0 2px #071330,0 0 0 4px #f0d58c}
+@media (min-width:821px){.ppc-metro--al .ppc-metro__bar{flex-wrap:nowrap!important}.ppc-metro--al .ppc-metro__where{flex:0 1 auto!important;max-width:220px!important;order:0!important}.ppc-metro--al .ppc-al__wrap{order:1}.ppc-metro--al .ppc-yard__toggle{order:2}}
+@media (max-width:820px){.ppc-metro--al .ppc-al__wrap{order:3;flex:1 1 100%!important;margin:0 -4px}.ppc-al__lbl{font-size:.64rem}.ppc-al__st a{padding:0 6px}}
+/* v10: Pawpartout sister-site pill (every page) + strictly one row on every width */
+.ppc-pp{order:2;flex:none;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px 0 9px;border-radius:999px;border:1px solid rgba(217,183,101,.75);background:#0b1d45;color:#f0d58c;text-decoration:none;font:700 .74rem/1 Inter,system-ui,sans-serif;white-space:nowrap}
+.ppc-pp:hover,.ppc-pp:focus-visible{background:#d9b765;color:#071330;outline:none}
+.ppc-pp__ext{font-size:.7rem;opacity:.8}
+.ppc-yard__toggle{order:3}
+.ppc-metro__bar{flex-wrap:nowrap!important}
+@media (min-width:821px){.ppc-hl__wrap{order:1}.ppc-metro__where{order:0}}
+@media (max-width:820px){
+  #ppc-metro .ppc-metro__bar{flex-wrap:nowrap!important;gap:6px!important}
+  #ppc-metro .ppc-metro__where{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;margin:0!important;padding:0!important;flex:none!important}
+  #ppc-metro .ppc-hl__wrap,#ppc-metro .ppc-al__wrap{order:1!important;flex:1 1 auto!important;min-width:0!important;margin:0!important}
+  #ppc-metro .ppc-pp{order:2;height:28px;padding:0 8px 0 7px;font-size:.66rem;gap:4px}
+  #ppc-metro .ppc-pp__ext{display:none}
+  #ppc-metro .ppc-yard__toggle{order:3!important;flex:none;padding:5px 8px!important}
+}
+@media (max-width:360px){#ppc-metro .ppc-yard__tm{display:none!important}#ppc-metro .ppc-yard__toggle{padding:5px 9px!important}}
+#ppc-metro .ppc-metro__where>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* localized home strip: natural-width stations, never clipped (scrolls inside the bar if ever needed) */
+@media (min-width:821px){.ppc-metro[lang]:not(.ppc-metro--al) .ppc-hl__wrap{overflow-x:auto;scrollbar-width:none}.ppc-metro[lang]:not(.ppc-metro--al) .ppc-hl__wrap::-webkit-scrollbar{display:none}.ppc-metro[lang]:not(.ppc-metro--al) .ppc-hl__st{flex:1 0 auto;min-width:56px}.ppc-metro[lang]:not(.ppc-metro--al) .ppc-hl__lbl{overflow:visible;max-width:none}}
+/* metro bar on printable checklist pages: neutralise the page's generic li / li:before checkbox styles */
+#ppc-metro[data-top]{margin:8px auto 10px;max-width:1180px}
+#ppc-metro[data-top] li{border-bottom:0}
+#ppc-metro[data-top] .ppc-al__st,#ppc-metro[data-top] .ppc-hl__st{padding:0}
+#ppc-metro[data-top] li::before{border:0}
+#ppc-metro[data-top] .ppc-al__st::before{width:auto;top:8px}#ppc-metro[data-top] .ppc-hl__st::before{width:auto;top:9px}
+#ppc-metro[data-top] .ppc-yl__st li{padding:0 0 0 26px}
+/* v10b: the Pawpartout link is the official Pawpartout rosace mark only (no text) */
+#ppc-metro .ppc-pp{width:36px;height:36px;padding:0;gap:0;justify-content:center;border-radius:50%;border:1.5px solid #d9b765;background:#071330;box-shadow:0 0 0 2px rgba(7,19,48,.9),0 2px 8px rgba(0,0,0,.35);overflow:hidden;transition:transform .15s ease,box-shadow .15s ease}
+#ppc-metro .ppc-pp picture,#ppc-metro .ppc-pp__mark{display:block;width:34px;height:34px;border-radius:50%}
+#ppc-metro .ppc-pp:hover,#ppc-metro .ppc-pp:focus-visible{background:#071330;transform:scale(1.08);box-shadow:0 0 0 2px #071330,0 0 0 4px #f5c84c}
+@media (max-width:820px){#ppc-metro .ppc-pp{width:32px;height:32px;padding:0}#ppc-metro .ppc-pp picture,#ppc-metro .ppc-pp__mark{width:30px;height:30px}}
