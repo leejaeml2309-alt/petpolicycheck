@@ -1,4 +1,4 @@
-/* ppc-jfk-blueprint.js · 20261201jfk4 · base plate
+/* ppc-jfk-blueprint.js · 20261201jfk5 · base plate
    Interactive terminal filter for the JFK aerospace-blueprint schematic.
    Security / customs / pet-document checks are a sober red zone only — no checkpoint interiors. */
 (function () {
@@ -726,7 +726,7 @@
     /* Marc's zero-text architectural plate, 16:9, coordinates in viewBox 0 0 1024 576. */
     html +=
       '<rect width="1024" height="576" fill="#002b60"/>' +
-      '<image href="/assets/img/airports/bp-jfk-plan.webp?v=20261201jfk4" x="0" y="0" width="1024" height="576" preserveAspectRatio="xMidYMid meet"/>' +
+      '<image href="/assets/img/airports/bp-jfk-plan.webp?v=20261201jfk5" x="0" y="0" width="1024" height="576" preserveAspectRatio="xMidYMid meet"/>' +
       '<rect x="5" y="5" width="1014" height="566" fill="none" stroke="#7fb8ec" stroke-width="1.4"/>' +
       '<rect x="9" y="9" width="1006" height="558" fill="none" stroke="#7fb8ec" stroke-width="0.5"/>';
 
@@ -742,7 +742,7 @@
 
     /* Terminal names, slightly offset into open navy so they do not sit on the architecture. */
     html +=
-      '<text class="t-ice" x="118" y="200" text-anchor="end" font-size="' + fN + '" font-weight="800">' + esc(short ? L.tn5s : L.tn5) + "</text>" +
+      '<text class="t-ice" x="' + (short ? 28 : 118) + '" y="200" text-anchor="' + (short ? "start" : "end") + '" font-size="' + fN + '" font-weight="800">' + esc(short ? L.tn5s : L.tn5) + "</text>" +
       '<text class="t-road" x="512" y="26" text-anchor="middle" font-size="' + fS + '" font-weight="700">' + esc(short ? L.tn6s : L.tn6) + "</text>" +
       '<text class="t-ice" x="900" y="200" text-anchor="start" font-size="' + fN + '" font-weight="800">' + esc(short ? L.tn7s : L.tn7) + "</text>" +
       '<text class="t-ice" x="820" y="348" text-anchor="middle" font-size="' + fN + '" font-weight="800">' + esc(short ? L.tn8s : L.tn8) + "</text>" +
