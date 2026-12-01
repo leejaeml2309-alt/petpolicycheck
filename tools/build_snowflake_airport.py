@@ -13,7 +13,7 @@ from bs4 import BeautifulSoup
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.path.join(ROOT, 'site')
 STATIC = os.path.join(ROOT, 'static')
-V = '20261201sf1'
+V = '20261201sf2'
 
 def clean(t):
     return re.sub(r'\s+', ' ', t or '').strip()
@@ -213,12 +213,12 @@ SHORT = {'american': 'American', 'delta': 'Delta', 'united': 'United', 'alaska':
          'asiana': 'Asiana', 'jeju-air': 'Jeju Air', 'tway': 'T’way Air', 'air-premia': 'Air Premia'}
 # angle in screen degrees (0 = right, 90 = down)
 BRANCHES = [
-    ('A', 'US Legacy', -90, ['american', 'delta', 'united', 'alaska', 'hawaiian', 'southwest']),
-    ('B', 'Europe & UK', -30, ['air-france', 'british-airways', 'lufthansa', 'iberia', 'ita-airways', 'finnair', 'sas']),
-    ('C', 'Japan', 30, ['ana', 'jal', 'peach', 'zipair']),
-    ('D', 'Korea', 90, ['korean-air', 'asiana', 'air-premia', 'jeju-air', 'tway']),
+    ('A', 'Top USA', -90, ['delta', 'united', 'american', 'southwest', 'alaska', 'jetblue']),
+    ('B', 'Europe', -30, ['iberia', 'ita-airways', 'finnair', 'sas']),
+    ('C', 'Asia', 30, ['asiana', 'air-premia', 'jeju-air', 'tway', 'peach', 'zipair']),
+    ('D', 'Top World', 90, ['air-france', 'british-airways', 'lufthansa', 'korean-air', 'ana', 'jal']),
     ('E', 'Canada & Mexico', 150, ['air-canada', 'westjet', 'porter', 'air-transat', 'aeromexico', 'volaris', 'viva-aerobus']),
-    ('F', 'US Low-cost', 210, ['jetblue', 'spirit', 'frontier', 'avelo', 'breeze', 'sun-country']),
+    ('F', 'More USA', 210, ['hawaiian', 'spirit', 'frontier', 'breeze', 'avelo', 'sun-country']),
 ]
 P = dict(hall=62, off=30, lab=19)
 # Strictly regular snowflake: every concourse is the same pier, hall -> cap at R_CAP, caps on a regular
@@ -227,6 +227,7 @@ P = dict(hall=62, off=30, lab=19)
 R_CAP, ZA, ZB = 318.0, 94.0, 311.0
 # label side per branch: 'alt' = alternate both sides (vertical concourses A/D);
 # +1/-1 = single side, chosen so every label lies in the wide right/left wedges.
+ALT_FIRST = {'D': -1}  # D starts on the right so its 3rd gate label clears the E concourse title
 SIDES = {'A': 'alt', 'D': 'alt', 'B': 1, 'C': -1, 'E': 1, 'F': -1}
 PLANE = 'M0,-13 C1.6,-13 2.4,-11 2.4,-8.5 L2.4,-3 L13,3 L13,5.6 L2.4,2.6 L2.2,8.6 L5.6,11.2 L5.6,13 L0,11.8 L-5.6,13 L-5.6,11.2 L-2.2,8.6 L-2.4,2.6 L-13,5.6 L-13,3 L-2.4,-3 L-2.4,-8.5 C-2.4,-11 -1.6,-13 0,-13 Z'
 W, H = 860, 680
@@ -280,7 +281,7 @@ def build_svg(data):
         signs.append('<text x="%s" y="%s" text-anchor="%s" class="sf-conc">%s · %s</text>' % (f(tx), f(ty), anchor, letter, html.escape(title.upper())))
         for i, slug in enumerate(slugs):
             r = radii[i]
-            side = (1 if i % 2 == 0 else -1) if mode == 'alt' else mode
+            side = (1 if i % 2 == 0 else -1) * ALT_FIRST.get(letter, 1) if mode == 'alt' else mode
             nx, ny = n[0] * side, n[1] * side
             sx, sy = cx + r * d[0], cy + r * d[1]
             px, py = sx + nx * P['off'], sy + ny * P['off']
