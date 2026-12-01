@@ -451,6 +451,9 @@
           return '<li class="ppc-al__st' + (on ? " is-on" : "") + (AL.mil ? " is-mil" : "") + '"><a href="' + s[1] + '"' + (on ? ' aria-current="page"' : "") + '><span class="ppc-al__dot" aria-hidden="true"></span><span class="ppc-al__lbl">' + esc(s[0]) + "</span></a></li>";
         }).join("") + "</ol>";
     }
+    /* /terminal/ already paints the full yard in [data-ppc-yard-full]. Do not also
+       mount #ppc-yard-panel in the header — that produced a second complete metro map. */
+    var pageYard = document.querySelector("[data-ppc-yard-full]");
     nav.innerHTML =
       '<div class="ppc-metro__bar">' +
         '<p class="ppc-metro__where"><span class="ppc-metro__line">' + (isHome ? "" : '<span class="ppc-metro__bul' + (AL.mil ? " is-mil" : "") + ' ppc-al__bul" style="--c:' + AL.c + '" aria-hidden="true">' + AL.n + "</span>") + esc(T("@Line")) + " " + AL.n + " &middot; " + esc(badgeName(AL)) + "</span>" +
@@ -458,9 +461,9 @@
         (isHome ? '<div class="ppc-hl__wrap" role="group" aria-label="Main sections">' + bul + "</div>"
                 : '<div class="ppc-al__wrap" role="group" aria-label="' + esc(T("@Stations of this line")) + '">' + bul + "</div>") +
         '<a class="ppc-pp" href="https://pawpartout.com/" target="_blank" rel="noopener" aria-label="Pawpartout" title="Pawpartout"><picture><source type="image/svg+xml" srcset="/assets/img/pawpartout-rosace.svg?v=20261201ro1"><img class="ppc-pp__mark" src="/assets/img/pawpartout-rosace-64.png?v=20261201ro1" width="34" height="34" alt="" decoding="async"></picture></a>' +
-        '<button class="ppc-yard__toggle" type="button" aria-expanded="false" aria-controls="ppc-yard-panel" aria-label="' + esc(T("@Open the metro map")) + '"><span class="ppc-yard__tl">' + esc(T("@Open the metro map")) + '</span><span class="ppc-yard__tm">' + esc(T("@Lines")) + '</span></button>' +
+        '<button class="ppc-yard__toggle" type="button"' + (pageYard ? ' aria-controls="tp-metro-h"' : ' aria-expanded="false" aria-controls="ppc-yard-panel"') + ' aria-label="' + esc(T("@Open the metro map")) + '"><span class="ppc-yard__tl">' + esc(T("@Open the metro map")) + '</span><span class="ppc-yard__tm">' + esc(T("@Lines")) + '</span></button>' +
       "</div>" +
-      '<div class="ppc-yard ppc-yard--strip" id="ppc-yard-panel" hidden>' + frameHtml() + listHtml(hereUrl, cur.li) + "</div>";
+      (pageYard ? "" : '<div class="ppc-yard ppc-yard--strip" id="ppc-yard-panel" hidden>' + frameHtml() + listHtml(hereUrl, cur.li) + "</div>");
     if (atTop) document.body.insertBefore(nav, document.body.firstChild); else hdr.parentNode.insertBefore(nav, hdr.nextSibling);
     if (!isHome) {
       if (!atTop) hdr.setAttribute("data-no-menu", "1");
@@ -470,19 +473,29 @@
       if (!atTop) adoptHeaderChrome(nav, hdr);
     }
     document.documentElement.classList.add("ppc-v2");
-    var panel = nav.querySelector(".ppc-yard"), tog = nav.querySelector(".ppc-yard__toggle"), sel = cur.li;
+    var panel = nav.querySelector("#ppc-yard-panel"), tog = nav.querySelector(".ppc-yard__toggle"), sel = cur.li;
     function setOpen(open) {
+      if (!panel) return;
       panel.hidden = !open; tog.setAttribute("aria-expanded", String(open));
       tog.querySelector(".ppc-yard__tl").textContent = open ? T("@Close the metro map") : T("@Open the metro map"); tog.setAttribute("aria-label", tog.querySelector(".ppc-yard__tl").textContent);
       if (open) renderYard(panel, sel, hereUrl);
     }
-    tog.addEventListener("click", function () { setOpen(panel.hidden); });
+    if (tog && pageYard) {
+      tog.addEventListener("click", function () {
+        var target = document.getElementById("tp-metro-h") || pageYard;
+        var pad = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--ppc-sticky-top")) || 50;
+        var y = target.getBoundingClientRect().top + window.scrollY - pad - 8;
+        window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+      });
+    } else if (tog) {
+      tog.addEventListener("click", function () { setOpen(panel.hidden); });
+    }
     dedupeFooter();
     setStickyTop();
     wireHomeMenu();
     centerActive(nav);
-    var rz, lw = window.innerWidth; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { setStickyTop(); if (window.innerWidth !== lw) { lw = window.innerWidth; if (!panel.hidden) renderYard(panel, sel, hereUrl); } }, 120); });
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fontsReady = true; ctx = null; if (!panel.hidden) renderYard(panel, sel, hereUrl); });
+    var rz, lw = window.innerWidth; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { setStickyTop(); if (window.innerWidth !== lw) { lw = window.innerWidth; if (panel && !panel.hidden) renderYard(panel, sel, hereUrl); } }, 120); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fontsReady = true; ctx = null; if (panel && !panel.hidden) renderYard(panel, sel, hereUrl); });
     window.addEventListener("load", setStickyTop);
   }
 
