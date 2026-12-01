@@ -56,6 +56,11 @@
       parking: "Public Parking",
       airtrainJfk: "AirTrain JFK",
       future: "Future / under construction",
+      zoomGroup: "Map zoom",
+      zoomIn: "Zoom in",
+      zoomOut: "Zoom out",
+      zoomReset: "Reset to 1:1",
+      zoomViewport: "JFK terminal blueprint. Use plus and minus to zoom, arrow keys to pan, and 1 to reset.",
       cards: {
         all: {
           title: "Five active passenger terminals",
@@ -160,6 +165,11 @@
       parking: "Parking public",
       airtrainJfk: "AirTrain JFK",
       future: "Futur / en construction",
+      zoomGroup: "Zoom du plan",
+      zoomIn: "Zoom avant",
+      zoomOut: "Zoom arrière",
+      zoomReset: "Réinitialiser à 1:1",
+      zoomViewport: "Schéma des terminaux de JFK. Utilisez plus et moins pour zoomer, les flèches pour vous déplacer, et 1 pour réinitialiser.",
       cards: {}
     },
     es: {
@@ -210,6 +220,11 @@
       parking: "Aparcamiento público",
       airtrainJfk: "AirTrain JFK",
       future: "Futuro / en construcción",
+      zoomGroup: "Zoom del plano",
+      zoomIn: "Acercar",
+      zoomOut: "Alejar",
+      zoomReset: "Restablecer a 1:1",
+      zoomViewport: "Plano de terminales de JFK. Use más y menos para el zoom, las flechas para desplazarse y 1 para restablecer.",
       cards: {}
     },
     de: {
@@ -260,6 +275,11 @@
       parking: "Öffentlicher Parkplatz",
       airtrainJfk: "AirTrain JFK",
       future: "Geplant / im Bau",
+      zoomGroup: "Kartenzoom",
+      zoomIn: "Vergrößern",
+      zoomOut: "Verkleinern",
+      zoomReset: "Auf 1:1 zurücksetzen",
+      zoomViewport: "JFK-Terminalplan. Plus und Minus zum Zoomen, Pfeiltasten zum Verschieben, 1 zum Zurücksetzen.",
       cards: {}
     },
     it: {
@@ -310,6 +330,11 @@
       parking: "Parcheggio pubblico",
       airtrainJfk: "AirTrain JFK",
       future: "Futuro / in costruzione",
+      zoomGroup: "Zoom della mappa",
+      zoomIn: "Ingrandisci",
+      zoomOut: "Riduci",
+      zoomReset: "Ripristina a 1:1",
+      zoomViewport: "Schema dei terminal di JFK. Usare più e meno per lo zoom, le frecce per spostarsi e 1 per ripristinare.",
       cards: {}
     },
     ja: {
@@ -360,6 +385,11 @@
       parking: "公共駐車場",
       airtrainJfk: "AirTrain JFK",
       future: "開業予定 / 建設中",
+      zoomGroup: "地図のズーム",
+      zoomIn: "拡大",
+      zoomOut: "縮小",
+      zoomReset: "1:1に戻す",
+      zoomViewport: "JFKターミナル図面。プラスとマイナスで拡大縮小、矢印キーで移動、1でリセットできます。",
       cards: {}
     }
   };
@@ -678,7 +708,7 @@
       html += '<path d="' + zone.d + '" fill="rgba(225,29,72,0.28)" stroke="#fb7185" stroke-width="1.5"/>';
     }
     if (zone && zone.lx != null && !opt.short) {
-      html += '<text class="t-red" x="' + zone.lx + '" y="' + zone.ly + '" text-anchor="' + (zone.anchor || "middle") +
+      html += '<text class="t-red jfk-zone-lab" x="' + zone.lx + '" y="' + zone.ly + '" text-anchor="' + (zone.anchor || "middle") +
         '" font-size="' + zfont + '" font-weight="700">' + esc(L.zoneShort) + "</text>";
     }
     html +=
@@ -784,7 +814,7 @@
       pinLab("T7", 830, 70, L.post, "start", pf) +
       pinLab("T5", 304, 168, L.pre, "start", pf);
 
-    /* Electric-cyan doorway-to-gate routes. ALL shows T4 only. */
+    /* Electric-cyan doorway-to-gate routes. ALL shows all five active terminals. */
     html +=
       routeDraw("T4",
         [[692, 348], [718, 378], [748, 412], [778, 450], [808, 488], [822, 522]],
@@ -894,7 +924,247 @@
     }
   }
 
-  function setTerminal(id) {
+
+  /* ── CAD-style zoom / pan ─────────────────────────────────────────── */
+  var ZOOM_MIN = 1;
+  var ZOOM_MAX = 2.8;
+  var ZOOM_STEP = 0.28;
+  var TERM_FRAMES = {
+    T5: { x: 100, y: 16, w: 260, h: 230 },
+    T7: { x: 630, y: 8, w: 300, h: 240 },
+    T8: { x: 690, y: 186, w: 310, h: 200 },
+    T4: { x: 630, y: 310, w: 320, h: 260 },
+    T1: { x: 80, y: 320, w: 290, h: 250 }
+  };
+  var zoom = { s: 1, x: 0, y: 0, vp: null, layer: null, sheet: null, anim: 0, ready: false };
+
+  function clamp(n, a, b) { return n < a ? a : n > b ? b : n; }
+  function reduceMotion() {
+    return window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  }
+
+  function clampPanTo(s, x, y) {
+    var w = zoom.vp ? zoom.vp.clientWidth : 0;
+    var h = zoom.vp ? zoom.vp.clientHeight : 0;
+    var minX = w - w * s;
+    var minY = h - h * s;
+    return { s: s, x: clamp(x, Math.min(0, minX), 0), y: clamp(y, Math.min(0, minY), 0) };
+  }
+
+  function applyZoom() {
+    if (!zoom.layer) return;
+    var c = clampPanTo(zoom.s, zoom.x, zoom.y);
+    zoom.s = c.s; zoom.x = c.x; zoom.y = c.y;
+    zoom.layer.style.transform = "translate(" + zoom.x.toFixed(2) + "px," + zoom.y.toFixed(2) + "px) scale(" + zoom.s.toFixed(4) + ")";
+    if (zoom.sheet) zoom.sheet.classList.toggle("is-zoomed", zoom.s > 1.001);
+    if (zoom.vp) {
+      zoom.vp.style.touchAction = zoom.s > 1.001 ? "none" : "pan-y";
+      zoom.vp.setAttribute("data-scale", zoom.s.toFixed(2));
+    }
+    var minus = zoom.sheet && zoom.sheet.querySelector('[data-zoom="out"]');
+    var reset = zoom.sheet && zoom.sheet.querySelector('[data-zoom="reset"]');
+    var plus = zoom.sheet && zoom.sheet.querySelector('[data-zoom="in"]');
+    if (minus) minus.disabled = zoom.s <= ZOOM_MIN + 0.001;
+    if (reset) reset.disabled = zoom.s <= ZOOM_MIN + 0.001 && Math.abs(zoom.x) < 0.5 && Math.abs(zoom.y) < 0.5;
+    if (plus) plus.disabled = zoom.s >= ZOOM_MAX - 0.001;
+  }
+
+  function goTo(s2, x2, y2, animate) {
+    if (!zoom.vp) return;
+    var t = clampPanTo(clamp(s2, ZOOM_MIN, ZOOM_MAX), x2, y2);
+    s2 = t.s; x2 = t.x; y2 = t.y;
+    if (!animate || reduceMotion()) {
+      zoom.anim += 1;
+      zoom.s = s2; zoom.x = x2; zoom.y = y2;
+      applyZoom();
+      return;
+    }
+    var s0 = zoom.s, x0 = zoom.x, y0 = zoom.y;
+    var token = ++zoom.anim;
+    var t0 = performance.now();
+    var dur = 420;
+    function frame(now) {
+      if (token !== zoom.anim) return;
+      var p = Math.min(1, (now - t0) / dur);
+      var e = 1 - Math.pow(1 - p, 3);
+      zoom.s = s0 + (s2 - s0) * e;
+      zoom.x = x0 + (x2 - x0) * e;
+      zoom.y = y0 + (y2 - y0) * e;
+      applyZoom();
+      if (p < 1) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function zoomAround(s2, cx, cy, animate) {
+    s2 = clamp(s2, ZOOM_MIN, ZOOM_MAX);
+    var nx, ny;
+    if (s2 <= ZOOM_MIN + 0.0001) { nx = 0; ny = 0; }
+    else {
+      nx = cx - (cx - zoom.x) * (s2 / zoom.s);
+      ny = cy - (cy - zoom.y) * (s2 / zoom.s);
+    }
+    goTo(s2, nx, ny, animate);
+  }
+
+  function resetZoom(animate) { goTo(1, 0, 0, animate !== false); }
+
+  function zoomToTerm(id, animate) {
+    if (!zoom.vp || !zoom.ready) return;
+    if (id === "all" || !TERM_FRAMES[id]) { resetZoom(animate); return; }
+    var f = TERM_FRAMES[id];
+    var vw = zoom.vp.clientWidth;
+    var vh = zoom.vp.clientHeight;
+    if (!vw || !vh) { resetZoom(false); return; }
+    var fit = Math.min(1024 / f.w, 576 / f.h) * 0.92;
+    var s = clamp(fit, 1.9, 2.2);
+    var cx = (f.x + f.w / 2) / 1024 * vw;
+    var cy = (f.y + f.h / 2) / 576 * vh;
+    goTo(s, vw / 2 - cx * s, vh / 2 - cy * s, animate !== false);
+  }
+
+  function mountViewport(root) {
+    var sheet = root.querySelector(".jfk-bp-sheet");
+    var loopHost = root.querySelector("#jfk-bp-loop");
+    if (!sheet || !loopHost) return;
+    var vp = document.createElement("div");
+    vp.className = "jfk-bp-viewport";
+    vp.id = "jfk-bp-viewport";
+    vp.setAttribute("tabindex", "0");
+    vp.setAttribute("role", "group");
+    vp.setAttribute("aria-label", L.zoomViewport || L.loopTitle);
+    loopHost.parentNode.insertBefore(vp, loopHost);
+    loopHost.classList.add("jfk-bp-zoom-layer");
+    vp.appendChild(loopHost);
+
+    var ctrl = document.createElement("div");
+    ctrl.className = "jfk-bp-zoom";
+    ctrl.setAttribute("role", "group");
+    ctrl.setAttribute("aria-label", L.zoomGroup || "Zoom");
+    ctrl.innerHTML =
+      '<button type="button" data-zoom="out" aria-label="' + esc(L.zoomOut || "Zoom out") + '" title="' + esc(L.zoomOut || "Zoom out") + '">−</button>' +
+      '<button type="button" data-zoom="reset" aria-label="' + esc(L.zoomReset || "Reset to 1:1") + '" title="' + esc(L.zoomReset || "1:1") + '">1:1</button>' +
+      '<button type="button" data-zoom="in" aria-label="' + esc(L.zoomIn || "Zoom in") + '" title="' + esc(L.zoomIn || "Zoom in") + '">+</button>';
+    sheet.insertBefore(ctrl, vp);
+
+    zoom.vp = vp;
+    zoom.layer = loopHost;
+    zoom.sheet = sheet;
+    zoom.ready = true;
+  }
+
+  function bindZoom() {
+    if (!zoom.vp) return;
+    var vp = zoom.vp;
+
+    zoom.sheet.querySelector(".jfk-bp-zoom").addEventListener("click", function (e) {
+      var btn = e.target.closest("[data-zoom]");
+      if (!btn) return;
+      var act = btn.getAttribute("data-zoom");
+      var cx = vp.clientWidth / 2;
+      var cy = vp.clientHeight / 2;
+      if (act === "in") zoomAround(zoom.s + ZOOM_STEP, cx, cy, true);
+      else if (act === "out") zoomAround(zoom.s - ZOOM_STEP, cx, cy, true);
+      else resetZoom(true);
+    });
+
+    vp.addEventListener("wheel", function (e) {
+      if (zoom.s <= 1.001 && e.deltaY > 0) return;
+      e.preventDefault();
+      var rect = vp.getBoundingClientRect();
+      var factor = Math.exp(-e.deltaY * 0.0016);
+      if (e.deltaMode === 1) factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
+      zoomAround(zoom.s * factor, e.clientX - rect.left, e.clientY - rect.top, false);
+    }, { passive: false });
+
+    var pointers = {};
+    var drag = null;
+    var pinch = null;
+
+    function pts() { return Object.keys(pointers).map(function (k) { return pointers[k]; }); }
+
+    vp.addEventListener("pointerdown", function (e) {
+      if (e.button != null && e.button !== 0) return;
+      if (e.target.closest && e.target.closest(".jfk-bp-zoom")) return;
+      pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var list = pts();
+      if (list.length >= 2) {
+        drag = null;
+        var a = list[0], b = list[1];
+        pinch = {
+          dist: Math.hypot(a.x - b.x, a.y - b.y) || 1,
+          s: zoom.s,
+          mx: (a.x + b.x) / 2,
+          my: (a.y + b.y) / 2
+        };
+        vp.style.touchAction = "none";
+        try { vp.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+        return;
+      }
+      if (zoom.s > 1.001) {
+        drag = { x: e.clientX, y: e.clientY, ox: zoom.x, oy: zoom.y };
+        zoom.sheet.classList.add("is-panning");
+        try { vp.setPointerCapture(e.pointerId); } catch (err) {}
+        e.preventDefault();
+      }
+    });
+
+    vp.addEventListener("pointermove", function (e) {
+      if (!(e.pointerId in pointers) && !drag && !pinch) return;
+      if (e.pointerId in pointers) pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+      if (pinch) {
+        var list = pts();
+        if (list.length < 2) return;
+        var a = list[0], b = list[1];
+        var dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        var rect = vp.getBoundingClientRect();
+        var mx = (a.x + b.x) / 2 - rect.left;
+        var my = (a.y + b.y) / 2 - rect.top;
+        zoomAround(pinch.s * (dist / pinch.dist), mx, my, false);
+        e.preventDefault();
+        return;
+      }
+      if (drag && zoom.s > 1.001) {
+        zoom.anim += 1;
+        zoom.x = drag.ox + (e.clientX - drag.x);
+        zoom.y = drag.oy + (e.clientY - drag.y);
+        applyZoom();
+        e.preventDefault();
+      }
+    });
+
+    function endPointer(e) {
+      delete pointers[e.pointerId];
+      if (pts().length < 2) pinch = null;
+      if (drag && e.pointerId != null) {
+        drag = null;
+        zoom.sheet.classList.remove("is-panning");
+      }
+    }
+    vp.addEventListener("pointerup", endPointer);
+    vp.addEventListener("pointercancel", endPointer);
+    vp.addEventListener("lostpointercapture", endPointer);
+
+    vp.addEventListener("keydown", function (e) {
+      var cx = vp.clientWidth / 2;
+      var cy = vp.clientHeight / 2;
+      var step = 48;
+      if (e.key === "+" || e.key === "=") { e.preventDefault(); zoomAround(zoom.s + ZOOM_STEP, cx, cy, true); }
+      else if (e.key === "-" || e.key === "_") { e.preventDefault(); zoomAround(zoom.s - ZOOM_STEP, cx, cy, true); }
+      else if (e.key === "0" || e.key === "1") { e.preventDefault(); resetZoom(true); }
+      else if (e.key === "ArrowLeft" && zoom.s > 1.001) { e.preventDefault(); goTo(zoom.s, zoom.x + step, zoom.y, false); }
+      else if (e.key === "ArrowRight" && zoom.s > 1.001) { e.preventDefault(); goTo(zoom.s, zoom.x - step, zoom.y, false); }
+      else if (e.key === "ArrowUp" && zoom.s > 1.001) { e.preventDefault(); goTo(zoom.s, zoom.x, zoom.y + step, false); }
+      else if (e.key === "ArrowDown" && zoom.s > 1.001) { e.preventDefault(); goTo(zoom.s, zoom.x, zoom.y - step, false); }
+    });
+
+    window.addEventListener("resize", function () { applyZoom(); });
+    applyZoom();
+  }
+
+  function setTerminal(id, opt) {
+
     var root = document.getElementById("jfk-blueprint");
     if (!root) return;
     var terms = ["T1", "T4", "T5", "T7", "T8"];
@@ -915,8 +1185,9 @@
     var routesOn = root.querySelectorAll(".jfk-route");
     for (var r = 0; r < routesOn.length; r++) {
       var rt = routesOn[r].getAttribute("data-term");
-      var show = (id === "all" && rt === "T4") || (id !== "all" && rt === id);
-      routesOn[r].classList.toggle("is-route-on", show);
+      routesOn[r].classList.add("is-route-on");
+      routesOn[r].classList.toggle("is-route-focus", id !== "all" && rt === id);
+      routesOn[r].classList.toggle("is-route-dim", id !== "all" && rt !== id);
     }
     var extras = root.querySelectorAll(".jfk-veil, .jfk-pinlab");
     for (var e = 0; e < extras.length; e++) {
@@ -929,6 +1200,7 @@
       card.innerHTML = "<h3>" + esc(pack.title) + "</h3>" + pack.html;
     }
     root.setAttribute("data-active", id);
+    if (zoom.ready) zoomToTerm(id, !(opt && opt.instant));
   }
 
   function onTabClick(ev) {
@@ -957,12 +1229,14 @@
     var loopHost = root.querySelector("#jfk-bp-loop");
     if (loopHost) loopHost.innerHTML = loopDesk() + loopMob();
     renderSteps(root);
+    mountViewport(root);
+    bindZoom();
     var tabs = root.querySelectorAll(".jfk-bp-tab");
     for (var i = 0; i < tabs.length; i++) {
       tabs[i].addEventListener("click", onTabClick);
       tabs[i].addEventListener("keydown", onTabKey);
     }
-    setTerminal("all");
+    setTerminal("all", { instant: true });
   }
 
   if (document.readyState === "loading") {

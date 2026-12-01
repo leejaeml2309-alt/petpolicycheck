@@ -1,4 +1,4 @@
-/* ppc-jfk-blueprint.css · 20261201jfk4
+/* ppc-jfk-blueprint.css · 20261201jfk5
    Original PetPolicyCheck aerospace-blueprint schematic for /airport/JFK/
    Public passenger areas only. Security / customs / document checks = sober red zone, no interior layout. */
 
@@ -259,7 +259,8 @@
   .jfk-bp-legend{font-size:.72rem;gap:6px 10px}
 }
 
-#jfk-blueprint .jfk-route{display:none}
+/* Routes are always drawn; ALL shows all five. Dim/focus is toggled in JS. */
+#jfk-blueprint .jfk-route{display:inline}
 #jfk-blueprint .jfk-route.is-route-on{display:inline}
 
 .jfk-bp-swatch.path{
@@ -318,4 +319,91 @@
 }
 .jfk-bp-sheet{
   background:#002b60;
+}
+
+
+/* ── CAD zoom / pan + multi-route ALL view ─────────────────────────── */
+.jfk-bp-sheet{
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+}
+.jfk-bp-zoom{
+  display:flex;
+  justify-content:flex-end;
+  align-items:center;
+  gap:4px;
+  padding:4px 4px 3px;
+  flex:none;
+  z-index:2;
+}
+.jfk-bp-zoom button{
+  appearance:none;
+  box-sizing:border-box;
+  min-width:28px;
+  height:24px;
+  padding:0 7px;
+  border:1px solid var(--jfk-cyan);
+  background:rgba(0,24,56,.92);
+  color:var(--jfk-ice);
+  font:700 .72rem/1 var(--text,system-ui,sans-serif);
+  letter-spacing:.04em;
+  cursor:pointer;
+  border-radius:1px;
+}
+.jfk-bp-zoom button[data-zoom="reset"]{ min-width:36px; letter-spacing:.08em; }
+.jfk-bp-zoom button:hover,
+.jfk-bp-zoom button:focus-visible{
+  background:#0a3a7a;
+  border-color:#38e8ff;
+  color:#38e8ff;
+  outline:none;
+}
+.jfk-bp-zoom button:focus-visible{
+  box-shadow:0 0 0 2px #002b60, 0 0 0 4px #38e8ff;
+}
+.jfk-bp-zoom button:disabled{
+  opacity:.38;
+  cursor:default;
+  color:var(--jfk-muted);
+  border-color:rgba(127,184,236,.45);
+  background:rgba(0,24,56,.7);
+}
+.jfk-bp-viewport{
+  overflow:hidden;
+  touch-action:pan-y;
+  cursor:default;
+  background:#002b60;
+  min-width:0;
+  outline:none;
+}
+.jfk-bp-viewport:focus-visible{
+  box-shadow:inset 0 0 0 2px #38e8ff;
+}
+.jfk-bp-sheet.is-zoomed .jfk-bp-viewport{ cursor:grab; touch-action:none; }
+.jfk-bp-sheet.is-panning .jfk-bp-viewport{ cursor:grabbing; }
+.jfk-bp-zoom-layer{
+  transform-origin:0 0;
+  will-change:transform;
+  display:block;
+}
+
+#jfk-blueprint .jfk-route{display:inline}
+#jfk-blueprint .jfk-route.is-route-on{display:inline}
+#jfk-blueprint .jfk-route.is-route-dim{
+  opacity:.38;
+}
+#jfk-blueprint .jfk-route.is-route-focus{
+  opacity:1;
+  filter:drop-shadow(0 0 5px rgba(34,211,238,.55));
+}
+#jfk-blueprint .jfk-zone-lab{display:none}
+#jfk-blueprint .jfk-route.is-route-focus .jfk-zone-lab{display:inline}
+
+@media (max-width:720px){
+  .jfk-bp-zoom button{ min-width:30px; height:26px; }
+}
+@media (prefers-reduced-motion:reduce){
+  .jfk-bp-zoom-layer{ will-change:auto; }
 }
