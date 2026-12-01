@@ -7,12 +7,16 @@
   var VB_W = 440, VB_H = 248;
   var TITLE_Y = 13, FLOOR = 204, DIM_Y = 226;
   var LEFT_X = 6, LEFT_W = 268, RIGHT_X = 278, RIGHT_W = 156;
-  var DRAW_TOP = 22;
+  /* Pane titles sit at TITLE_Y (font ≈ 9.4). Keep 10 px of paper under the glyphs
+     so a tall under-seat bay (maxH 28–30 cm) never drives the headrest into the label. */
+  var TITLE_CLEAR = 26;
+  var DRAW_TOP = TITLE_CLEAR;
   var INK = "#1e2a3a", INK2 = "#3d4f66", INK3 = "#6a7a8c";
   var GOLD = "#c28e1e";
   var FIT_F = "rgba(22,163,74,0.16)", FIT_S = "#15803d";
   var BAD_F = "rgba(220,38,38,0.13)", BAD_S = "#b91c1c";
-  var SEAT_UP = 76;     /* cm, pan underside → headrest top (construction, not a policy figure) */
+  /* pan 9 + backrest 62 + headrest 13 — must match seatFront, not a policy figure */
+  var SEAT_UP = 84;
   var SEAT_AFT = 15;    /* cm, backrest behind the under-seat bay */
   var SEAT_LIP = 5;     /* cm, front cushion lip ahead of the bay */
   var PAN_TH = 9;       /* cm, seat-pan thickness */
@@ -30,6 +34,29 @@
     });
   }
   function tw(s, fs) { return String(s || "").length * fs * 0.62; }
+
+  /* If the computed headrest would enter the title band, shrink the above-pan
+     seat height so the visual top stays at TITLE_CLEAR. Scale math already
+     reserves this room; the clamp is a safety net for a 28–30 cm bay. */
+  function seatLift(px, panU, aboveCm, tipPx) {
+    tipPx = tipPx || 0;
+    var rawTop = panU - PAN_TH * px - aboveCm * px - tipPx;
+    if (rawTop >= TITLE_CLEAR) return 1;
+    var avail = panU - PAN_TH * px - tipPx - TITLE_CLEAR;
+    var need = aboveCm * px;
+    if (need <= 0 || avail < 24) return 1;
+    return avail / need;
+  }
+
+  function labelHalo(p, s, fs, fill, weight) {
+    var w = tw(s, fs) + 7, h = fs + 5.2;
+    var x = p.anchor === "middle" ? p.x - w / 2 : p.anchor === "end" ? p.x - w + 1.5 : p.x - 1.5;
+    var y = p.y - fs * 0.95;
+    return '<rect x="' + x.toFixed(2) + '" y="' + y.toFixed(2) + '" width="' + w.toFixed(2) +
+      '" height="' + h.toFixed(2) + '" rx="1.2" fill="#f8fafd" fill-opacity="0.96"/>' +
+      textEl(p, s, fs, fill || INK2, weight || 600);
+  }
+
 
   var LABELS = {
     "compare.ui.sideSection": "SIDE SECTION · L × H",
@@ -66,7 +93,7 @@
       if (f && f.Wcm) maxW = Math.max(maxW, f.Wcm);
       if (f && f.Hcm) maxH = Math.max(maxH, f.Hcm);
     });
-    var needH = Math.max(maxH + SEAT_UP + 2, cargo ? HOLD_H : 0);
+    var needH = Math.max(maxH + SEAT_UP + 2, cargo ? HOLD_H + 8 : 0);
     var needL = maxL + SEAT_AFT + SEAT_LIP + 6;
     var drawH = FLOOR - DRAW_TOP;
     var drawL = LEFT_W - 36;
@@ -289,9 +316,10 @@
     var ink = INK, shell = "#d5dbe3", uph = "#eceff3", metal = "#8b97a4", metalS = "#4e5966";
 
     /* backrest: from rear of cushion, reclined 12°, 68 cm tall */
-    var brH = 62 * px, brLean = Math.tan(12 * Math.PI / 180) * brH;
+    var vK = seatLift(px, panU, 62 + 14 * 0.15, 6);
+    var brH = 62 * px * vK, brLean = Math.tan(12 * Math.PI / 180) * brH;
     var brTopX = rear + 4 + brLean, brTopY = cushion - brH;
-    var hrH = 14 * px;
+    var hrH = 14 * px * vK;
     var hrTopY = brTopY - hrH * 0.15;
     /* headrest top slightly aft */
     var hrAft = brTopX + 3.5, hrFwd = brTopX - 11 * px;
@@ -406,8 +434,9 @@
     var half = Math.max(bayW / 2 + 6 * px, 22 * px); /* half overall width incl. armrests */
     var arm = 4.2 * px;
     var backW = half * 2 - 2;
-    var brTop = cushion - 62 * px;
-    var hrTop = brTop - 13 * px;
+    var vK = seatLift(px, panU, 62 + 13, 0);
+    var brTop = cushion - 62 * px * vK;
+    var hrTop = brTop - 13 * px * vK;
     var out = [];
 
     /* backrest / shell */
@@ -613,8 +642,9 @@
 
     var cf = tr(t, ("compare.ui.cabinFloor")), hc = tr(t, ("compare.ui.holdCeiling"));
     if (tw(cf, 7.4) + 8 < (x2 - x1)) {
-      var p = placeText(boxes, (x1 + x2) / 2, ceil - 3.2, cf, 7.4, "middle", "alphabetic", 1);
-      out.push(textEl(p, cf, 7.4, INK2, 600));
+      var beamTop = ceil - 1;
+      var p = placeText(boxes, (x1 + x2) / 2, beamTop - 7, cf, 7.4, "middle", "alphabetic", 1);
+      out.push(labelHalo(p, cf, 7.4, INK2, 600));
     }
     if (tw(hc, 7.4) + 8 < (x2 - x1) && ceil + beam + 9 < floor - 20) {
       var p2 = placeText(boxes, x1 + 6, ceil + beam + 8, hc, 7.4, "start", "alphabetic", 1);
@@ -905,8 +935,8 @@
 
     var cf = tr(t, ("compare.ui.cabinFloor"));
     if (tw(cf, 7.0) < RIGHT_W - 8) {
-      var p2 = placeText(boxes, cx, ceil - 3, cf, 7.0, "middle", "alphabetic", 1);
-      out.push(textEl(p2, cf, 7.0, INK2, 600));
+      var p2 = placeText(boxes, cx, ceil - 7, cf, 7.0, "middle", "alphabetic", 1);
+      out.push(labelHalo(p2, cf, 7.0, INK2, 600));
     }
     return out.join("");
   }
