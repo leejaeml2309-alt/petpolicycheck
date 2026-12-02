@@ -73,6 +73,16 @@
   function displayText(s) {
     return isCheck(s) ? t("compare.ui.notlisted") : s;
   }
+  /* 20261202es2: Spanish policy cells on /es/ only; EN dataset is never written. */
+  function policyText(a, field) {
+    var raw = a && a[field];
+    if (isCheck(raw)) return t("compare.ui.notlisted");
+    if (locale() === "es") {
+      var pack = window.PPC_COMPARE_ES && window.PPC_COMPARE_ES[a.slug];
+      if (pack && pack[field]) return pack[field];
+    }
+    return raw;
+  }
   function guideUrl(a) {
     var lang = locale();
     if (lang !== "en" && a.has_locale && a.has_locale[lang]) return "/" + lang + "/airlines/" + a.slug + ".html";
@@ -466,12 +476,12 @@
         (fit.status === "nocabin" ? iataSelectorHtml() : "") +
         '<p class="cmp-verdict ' + v.cls + '">' + v.html + "</p>" +
         "<ul class=\"cmp-facts\">" +
-        factRow(t("compare.ui.dims"), displayText(a.size_text), isCheck(a.size_text)) +
-        factRow(t("compare.ui.weight"), displayText(a.weight_text), isCheck(a.weight_text)) +
-        factRow(t("compare.ui.fee"), displayText(a.fee_text), isCheck(a.fee_text)) +
-        factRow(t("compare.ui.hold"), displayText(a.hold_text), isCheck(a.hold_text)) +
-        factRow(t("compare.ui.snub"), displayText(a.snub_text), isCheck(a.snub_text)) +
-        factRow(t("compare.ui.verified"), a.verified_text || t("compare.ui.notlisted"), !a.verified_text) +
+        factRow(t("compare.ui.dims"), policyText(a, "size_text"), isCheck(a.size_text)) +
+        factRow(t("compare.ui.weight"), policyText(a, "weight_text"), isCheck(a.weight_text)) +
+        factRow(t("compare.ui.fee"), policyText(a, "fee_text"), isCheck(a.fee_text)) +
+        factRow(t("compare.ui.hold"), policyText(a, "hold_text"), isCheck(a.hold_text)) +
+        factRow(t("compare.ui.snub"), policyText(a, "snub_text"), isCheck(a.snub_text)) +
+        factRow(t("compare.ui.verified"), policyText(a, "verified_text") || t("compare.ui.notlisted"), !a.verified_text) +
         "</ul>" +
         '<a class="cmp-guide" href="' + esc(guideUrl(a)) + '">' + esc(t("compare.ui.guide")) + "</a>" +
         "</article>";
