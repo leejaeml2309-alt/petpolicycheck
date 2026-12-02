@@ -1,0 +1,51 @@
+/* PCC 2.0 — A-to-Z Trip Passes showcase (/trip-passes/) + /pro/ single-trip banner. 2 Dec 2026.
+   Palette: navy #071330 / #0b1d45, gold #d4af37 (light #f0d58c). Local to .tp-* classes: no global change. */
+.tp-hero{text-align:center;padding:12px 0 4px}
+.tp-eyebrow{margin:0 0 4px;font:700 .72rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d4af37}
+.tp-hero h1{margin:0 0 6px;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:clamp(1.6rem,3vw,2.3rem);line-height:1.15;color:#f6efd8}
+.tp-hero h1::after{content:none}
+html body.tp-page main.wrap .tp-hero .sec-eyebrow{display:none!important}
+.tp-sub{margin:0 auto;max-width:60rem;font-size:1.02rem;line-height:1.45;color:#c3cbe6}
+.tp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:14px 0 14px;align-items:stretch}
+.tp-card{display:flex;flex-direction:column;min-width:0;padding:12px 12px 14px;border:1.5px solid rgba(212,175,55,.4);border-radius:14px;background:linear-gradient(180deg,#0b1d45,#071330);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+.tp-cover{display:block;width:58%;margin:0 auto 10px;border-radius:4px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.55),0 0 0 1px rgba(212,175,55,.4)}
+.tp-cover img{display:block;width:100%;height:auto;aspect-ratio:600/776}
+.tp-head{text-align:center}
+.tp-kicker{margin:0 0 2px;font:700 .7rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#d4af37}
+.tp-card h2{margin:0 0 8px;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.28rem;line-height:1.2;color:#f6efd8}
+.tp-card h2::before{content:none;display:none}
+.tp-pts{list-style:none;margin:0 0 12px;padding:0;font-size:.86rem;line-height:1.42;color:#e3e8f7}
+.tp-pts li{position:relative;margin:0 0 6px;padding-left:1.15rem}
+.tp-pts li:last-child{margin-bottom:0}
+.tp-pts li::before{content:"✓";position:absolute;left:0;top:0;color:#d4af37;font-weight:700}
+.tp-cta{display:flex;align-items:center;justify-content:center;margin-top:auto;padding:.62rem .8rem;border-radius:999px;background:linear-gradient(180deg,#f0d58c,#d4af37);color:#071330;font:700 .88rem/1.25 Inter,system-ui,sans-serif;text-align:center;text-decoration:none}
+.tp-cta:hover,.tp-cta:focus-visible{filter:brightness(1.07);color:#071330;text-decoration:none}
+.tp-pro{max-width:46rem;margin:6px auto 0;padding:14px 18px 16px;text-align:center;border:1.5px solid rgba(212,175,55,.4);border-radius:14px;background:linear-gradient(180deg,#0b1d45,#071330)}
+.tp-pro h2{margin:0 0 4px;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.2rem;color:#f6efd8}
+.tp-pro h2::before{content:none;display:none}
+.tp-pro p{margin:0 0 10px;font-size:.95rem;line-height:1.45;color:#c3cbe6}
+.tp-pro a{display:inline-flex;align-items:center;justify-content:center;padding:.55rem 1.1rem;border-radius:999px;border:1.5px solid #d4af37;color:#f0d58c;font:700 .88rem/1.25 Inter,system-ui,sans-serif;text-decoration:none}
+.tp-pro a:hover,.tp-pro a:focus-visible{background:rgba(212,175,55,.14);color:#f6efd8;text-decoration:none}
+.tp-fine{max-width:56rem;margin:10px auto 8px;text-align:center;font-size:.78rem;line-height:1.45;color:#98a3c6}
+@media (max-width:1023px){.tp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tp-cover{width:46%}}
+@media (max-width:640px){
+ .tp-hero{padding-top:8px}
+ .tp-sub{font-size:.95rem}
+ .tp-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ .tp-card{display:grid;grid-template-columns:96px minmax(0,1fr);grid-template-areas:"cover head" "pts pts" "cta cta";column-gap:14px;row-gap:10px;align-items:center;padding:12px}
+ .tp-cover{grid-area:cover;width:96px;margin:0}
+ .tp-head{grid-area:head;text-align:left}
+ .tp-card h2{margin:0;font-size:1.3rem}
+ .tp-pts{grid-area:pts;margin:0;font-size:.9rem}
+ .tp-cta{grid-area:cta;margin-top:2px}
+}
+/* /pro/: compact single-trip banner + desk note + 2-plan grid (PCC 2.0 navy / gold) */
+.tp-banner{margin:12px auto 0;width:fit-content;max-width:100%;text-align:center}
+.tp-banner a{display:inline-block;padding:.45rem 1.1rem;border:1px solid rgba(212,175,55,.5);border-radius:999px;background:linear-gradient(180deg,#0b1d45,#071330);color:#c3cbe6;font-size:.9rem;line-height:1.35;text-decoration:none}
+.tp-banner a strong{color:#f0d58c;font-weight:700}
+.tp-banner a:hover,.tp-banner a:focus-visible{border-color:#d4af37;color:#f6efd8;text-decoration:none}
+.tp-desk-note{max-width:46rem;margin:.2rem auto 1.1rem;text-align:center;font-size:.92rem;line-height:1.5;color:#dfe3fa}
+.tp-desk-note strong{color:#f0d58c;font-weight:600}
+.tp-desk-note a{color:#f0d58c;font-weight:600}
+html.pro-pal main.wrap .price .tp-req{margin-left:.35rem;color:#f0d58c;font-size:.8rem;font-weight:600}
+@media (max-width:640px){.tp-banner a{border-radius:14px;padding:.45rem .9rem}}

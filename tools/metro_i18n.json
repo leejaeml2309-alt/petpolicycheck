@@ -120,7 +120,8 @@
   "^Pro & partners",
   "Dog over 8 kg",
   "Real cost",
-  "Calm your pet"
+  "Calm your pet",
+  "Trip Passes"
  ],
  "fr": [
   "USA et monde",
@@ -243,7 +244,8 @@
   "Pros",
   "Chien de +8 kg",
   "Coût réel",
-  "Calmer l’animal"
+  "Calmer l’animal",
+  "Trip Pass"
  ],
  "es": [
   "EE. UU. y mundo",
@@ -366,7 +368,8 @@
   "Profesionales",
   "Perro de +8 kg",
   "Costo real",
-  "Calmar a la mascota"
+  "Calmar a la mascota",
+  "Trip Passes"
  ],
  "de": [
   "USA & Welt",
@@ -489,7 +492,8 @@
   "Profis & Partner",
   "Hund über 8 kg",
   "Echte Kosten",
-  "Tier beruhigen"
+  "Tier beruhigen",
+  "Trip Passes"
  ],
  "it": [
   "USA e mondo",
@@ -612,7 +616,8 @@
   "Pro e partner",
   "Cane oltre 8 kg",
   "Costo reale",
-  "Calmare l’animale"
+  "Calmare l’animale",
+  "Trip Pass"
  ],
  "ja": [
   "米国と世界",
@@ -735,7 +740,8 @@
   "プロ・パートナー",
   "8 kg超の犬",
   "実際の費用",
-  "ペットを落ち着かせる"
+  "ペットを落ち着かせる",
+  "トリップパス"
  ],
  "ko": [
   "미국과 세계",
@@ -858,6 +864,7 @@
   "프로·파트너",
   "8 kg 넘는 개",
   "실제 비용",
-  "반려동물 진정시키기"
+  "반려동물 진정시키기",
+  "트립 패스"
  ]
 }
