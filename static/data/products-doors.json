@@ -1,5 +1,5 @@
 {
-  "version": "20261201aff2",
+  "version": "20261202lug3",
   "note": "Preview-only products doors (v3 polish). Existing translated strings are unchanged. New ticket.* labels are English until Traducteur delivers. Category order is GA4 screenPageViews (1 Sep–29 Nov 2026), original order as tie-break.",
   "langs": [
     "en",
@@ -48,7 +48,7 @@
         "luggage": {
           "title": "Luggage & travel bags",
           "blurb": "Travel bags for pet food, supplies and organizers.",
-          "count": "6 products",
+          "count": "9 products",
           "lead": "Travel bags for pet food, supplies and organizers. Soft carriers live under Travel carriers. Always confirm with your airline.",
           "meta_desc": "Travel bags for pet food, supplies and organizers, with published sizes from official manufacturer pages.",
           "alt": "Vintage dark-red and gold line drawing: a shih tzu sitting in an open suitcase and a cat perched on a travel bag"
@@ -191,7 +191,7 @@
         "luggage": {
           "title": "Equipaje y bolsas",
           "blurb": "Bolsas para alimento, suministros y organizadores.",
-          "count": "6 productos",
+          "count": "9 productos",
           "lead": "Bolsas de viaje para alimento, suministros y organizadores. Las transportadoras blandas están en Transportadoras. Confirme siempre con la aerolínea.",
           "meta_desc": "Bolsas de viaje para alimento, suministros y organizadores, con medidas de las páginas oficiales de los fabricantes.",
           "alt": "Dibujo lineal vintage en rojo oscuro y oro: un Shih Tzu sentado en una maleta abierta y un gato encaramado a una bolsa de viaje"
@@ -334,7 +334,7 @@
         "luggage": {
           "title": "Bagages et sacs",
           "blurb": "Sacs de voyage pour nourriture, fournitures et rangement.",
-          "count": "6 produits",
+          "count": "9 produits",
           "lead": "Sacs de voyage pour nourriture, fournitures et range-tout. Les sacs souples se trouvent sous Sacs de transport. Vérifiez toujours auprès de votre compagnie.",
           "meta_desc": "Sacs de voyage pour nourriture, fournitures et range-tout, avec les dimensions publiées sur les pages officielles des fabricants.",
           "alt": "Dessin au trait vintage rouge foncé et or : un Shih Tzu assis dans une valise ouverte et un chat perché sur un sac de voyage"
@@ -477,7 +477,7 @@
         "luggage": {
           "title": "여행 가방",
           "blurb": "사료, 용품, 정리함을 담는 여행 가방.",
-          "count": "제품 6개",
+          "count": "제품 9개",
           "lead": "사료, 용품, 정리함을 담는 여행 가방. 소프트 캐리어는 ‘여행용 캐리어’에 있습니다. 항상 항공사에 확인하십시오.",
           "meta_desc": "사료, 용품, 정리함을 담는 여행 가방. 제조사 공식 페이지의 공개 크기 포함.",
           "alt": "빈티지 짙은 빨강과 금색 선화: 열린 スーツケース에 앉은 시추와 여행 가방 위에 올라앉은 고양이"
@@ -620,7 +620,7 @@
         "luggage": {
           "title": "Gepäck & Reisetaschen",
           "blurb": "Reisetaschen für Futter, Zubehör und zum Sortieren.",
-          "count": "6 Produkte",
+          "count": "9 Produkte",
           "lead": "Reisetaschen für Futter, Zubehör und zum Sortieren. Weiche Transporttaschen finden Sie unter Transporttaschen. Bestätigen Sie stets bei Ihrer Airline.",
           "meta_desc": "Reisetaschen für Futter, Zubehör und zum Sortieren, mit veröffentlichten Maßen von den offiziellen Herstellerseiten.",
           "alt": "Vintage-Strichzeichnung in Dunkelrot und Gold: ein Shih Tzu in einem offenen Koffer und eine Katze, die auf einer Reisetasche sitzt"
@@ -763,7 +763,7 @@
         "luggage": {
           "title": "Bagagli e borse",
           "blurb": "Borse da viaggio per cibo, scorte e portaoggetti.",
-          "count": "6 prodotti",
+          "count": "9 prodotti",
           "lead": "Borse da viaggio per cibo, scorte e portaoggetti. I trasportini morbidi si trovano in Trasportini. Confermi sempre con la Sua compagnia aerea.",
           "meta_desc": "Borse da viaggio per cibo, scorte e portaoggetti, con le misure pubblicate dalle pagine ufficiali dei produttori.",
           "alt": "Disegno a tratto vintage rosso scuro e oro: uno Shih Tzu seduto in una valigia aperta e un gatto arrampicato su una borsa da viaggio"
@@ -906,7 +906,7 @@
         "luggage": {
           "title": "荷物・旅行バッグ",
           "blurb": "フード、用品、整理用の旅行バッグ。",
-          "count": "6製品",
+          "count": "9製品",
           "lead": "ペットフード、用品、整理用の旅行バッグ。ソフトキャリーは「旅行用キャリー」にあります。必ず航空会社にご確認ください。",
           "meta_desc": "ペットフード、用品、整理用の旅行バッグ。メーカー公式ページの公表サイズ付き。",
           "alt": "ビンテージの濃赤と金の線画：開いたスーツケースに座るシーズーと、旅行バッグの上に乗った猫"
@@ -1736,6 +1736,21 @@
           "href": "petsafe-happy-ride-travel-bag.html",
           "title": "PetSafe Happy Ride Travel Bag",
           "blurb": ""
+        },
+        {
+          "href": "modoker-weekend-dog-travel-bag-set.html",
+          "title": "Modoker Weekend Dog Travel Bag Set",
+          "blurb": "Weekend dog travel tote set; Amazon lists 16 × 8 × 14 in, 2.8 lb"
+        },
+        {
+          "href": "teamoy-2-layer-dog-travel-bag.html",
+          "title": "Teamoy 2 Layer Dog Travel Bag",
+          "blurb": "Two-layer weekend dog travel tote with food carriers and bowls; Black"
+        },
+        {
+          "href": "baglher-dog-travel-bag-tote-organizer.html",
+          "title": "BAGLHER Dog Travel Bag Tote Organizer",
+          "blurb": "Dog travel tote organizer, 35 L; Amazon lists 16 × 8 × 12.5 in"
         }
       ],
       "guides": [],
@@ -1760,12 +1775,16 @@
         },
         {
           "id": "organizers",
-          "products": [],
+          "products": [
+            "modoker-weekend-dog-travel-bag-set.html",
+            "teamoy-2-layer-dog-travel-bag.html",
+            "baglher-dog-travel-bag-tote-organizer.html"
+          ],
           "guides": []
         }
       ],
       "visible": {
-        "products": 6,
+        "products": 9,
         "guides": 0
       }
     }

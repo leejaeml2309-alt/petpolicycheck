@@ -2296,6 +2296,140 @@
           "Apple AirTag; dog collar holder"
         ]
       ]
+    },
+    {
+      "slug": "modoker-weekend-dog-travel-bag-set",
+      "name": "Modoker Weekend Dog Travel Bag Set",
+      "brand": "Modoker",
+      "category": "travel_gear",
+      "official_url": "",
+      "pets": [
+        "dog"
+      ],
+      "dims_note": "Figures below are taken from the Amazon product page, checked on 2 December 2026. We have not tested the product ourselves.",
+      "summary": "Weekend dog travel tote set; Amazon lists 16 × 8 × 14 in, 2.8 lb",
+      "maker_says": [
+        "The Amazon listing describes an all-in-one dog travel set: a tote with a roomy main compartment and several pockets, two food storage bags, two collapsible silicone bowls and a waterproof feeding mat. It says the water-resistant Oxford fabric has PVC backing and a leak-resistant lining, and presents the set for camping, road trips and weekend getaways."
+      ],
+      "spec_rows": [
+        [
+          "Product dimensions",
+          "Amazon lists 16 × 8 × 14 in"
+        ],
+        [
+          "Weight",
+          "Amazon lists 2.8 lb"
+        ],
+        [
+          "Material",
+          "Water-resistant Oxford fabric with PVC backing, per the listing"
+        ],
+        [
+          "Color in this listing",
+          "Ash Grey"
+        ],
+        [
+          "Included, per the listing",
+          "1 tote bag, 2 food storage bags, 2 collapsible silicone bowls, 1 waterproof feeding mat"
+        ]
+      ],
+      "amazon_asins": [
+        {
+          "asin": "B08CTTX2FP",
+          "size": null,
+          "variant": "Ash Grey",
+          "amazon_title": "Modoker Weekend Dog Travel Bag Set with 2 Food Bags, 2 Bowls and Mat, Grey",
+          "verified": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "slug": "teamoy-2-layer-dog-travel-bag",
+      "name": "Teamoy 2 Layer Dog Travel Bag",
+      "brand": "Teamoy",
+      "category": "travel_gear",
+      "official_url": "",
+      "pets": [
+        "dog"
+      ],
+      "dims_note": "Figures below are taken from the Amazon product page, checked on 2 December 2026. We have not tested the product ourselves. Amazon listed conflicting dimensions for this item, so we have omitted them.",
+      "summary": "Two-layer weekend dog travel tote with food carriers and bowls; Black",
+      "maker_says": [
+        "The Amazon listing describes a two-layer weekend tote with a spacious main compartment and multiple pockets, two food carrier bags, two collapsible silicone bowls and a foldable water-resistant placemat. It lists a luggage sleeve for attaching the bag to a suitcase, a padded handle and an adjustable shoulder strap, and presents the bag for medium and large dogs."
+      ],
+      "spec_rows": [
+        [
+          "Material",
+          "Nylon, per the listing"
+        ],
+        [
+          "Color in this listing",
+          "Black"
+        ],
+        [
+          "Included, per the listing",
+          "1 tote bag, 2 food carrier bags, 2 collapsible silicone bowls, 1 foldable water-resistant placemat, a divider"
+        ]
+      ],
+      "amazon_asins": [
+        {
+          "asin": "B07MHKW54Y",
+          "size": null,
+          "variant": "Black",
+          "amazon_title": "Teamoy 2 Layer Dog Travel Bag, Pet Supplies Weekend Tote Organizer, Black",
+          "verified": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "slug": "baglher-dog-travel-bag-tote-organizer",
+      "name": "BAGLHER Dog Travel Bag Tote Organizer",
+      "brand": "BAGLHER",
+      "category": "travel_gear",
+      "official_url": "",
+      "pets": [
+        "dog"
+      ],
+      "dims_note": "Figures below are taken from the Amazon product page, checked on 2 December 2026. We have not tested the product ourselves.",
+      "summary": "Dog travel tote organizer, 35 L; Amazon lists 16 × 8 × 12.5 in",
+      "maker_says": [
+        "The Amazon listing describes a zip pocket inside for snacks, a detachable board that holds supplies and toys in place, a water bottle holder and a poop bag dispenser pocket on the outside, and three back mesh pockets. It lists a removable adjustable shoulder strap (32–50 in), top handles, a way to hang the bag on a luggage pull rod, and Oxford fabric described as water-resistant."
+      ],
+      "spec_rows": [
+        [
+          "Product dimensions",
+          "Amazon lists 16 × 8 × 12.5 in"
+        ],
+        [
+          "Capacity",
+          "35 liters, per the listing"
+        ],
+        [
+          "Weight",
+          "Amazon lists 1.36 kg (about 3 lb)"
+        ],
+        [
+          "Material",
+          "Oxford fabric exterior with a food-grade moisture-proof interior, per the listing"
+        ],
+        [
+          "Color in this listing",
+          "Grey"
+        ],
+        [
+          "Included, per the listing",
+          "1 tote bag, 2 foldable bowls with safety buckles, 2 food storage containers, a removable divider, a removable adjustable shoulder strap"
+        ]
+      ],
+      "amazon_asins": [
+        {
+          "asin": "B09QQ5ZW1L",
+          "size": null,
+          "variant": "Grey",
+          "amazon_title": "BAGLHER Dog Travel Bag for Supplies, Dog Mom Gift Set with 2 Travel Bowls | 2 Pet Food Containers,removable divider, multiple pockets, top handles, adjustable shoulder strap, water-resistant fabric",
+          "verified": "2026-12-02"
+        }
+      ]
     }
   ],
   "guides": [
