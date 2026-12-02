@@ -1,0 +1,144 @@
+/* Travel essentials — discreet 3-product editorial block (2026-12-02 te1) */
+.ppc-te{
+  --te-line:rgba(217,183,101,.28);
+  --te-line-strong:rgba(217,183,101,.45);
+  margin:3.2rem 0 1.6rem;
+  padding:2.1rem 0 0;
+  border-top:1px solid var(--te-line);
+}
+.ppc-te-head{
+  text-align:center;
+  max-width:36rem;
+  margin:0 auto 1.55rem;
+}
+.ppc-te .ppc-te-title,
+.ppc-te h2.ppc-te-title{
+  margin:0 0 .45rem;
+  font-family:var(--disp,"Marcellus",Georgia,serif);
+  font-weight:400;
+  font-size:clamp(1.35rem,2.2vw,1.7rem);
+  letter-spacing:.02em;
+  color:var(--head,#f5ecd6);
+  line-height:1.25;
+  text-align:center;
+}
+.ppc-te .ppc-te-title::before,
+.ppc-te h2.ppc-te-title::before,
+.ppc-te .ppc-te-title::after,
+.ppc-te h2.ppc-te-title::after{
+  content:none !important;
+  display:none !important;
+  background:none !important;
+  width:0 !important;
+  height:0 !important;
+  margin:0 !important;
+}
+.ppc-te-sub{
+  margin:0;
+  font:400 .92rem/1.5 var(--text,"Inter",system-ui,sans-serif);
+  color:var(--mut,#a7b0a2);
+  text-align:center;
+}
+.ppc-te-grid{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1.15rem;
+  align-items:stretch;
+}
+.ppc-te-card{
+  display:flex;
+  flex-direction:column;
+  min-width:0;
+  height:100%;
+  background:var(--paper,#11252a);
+  border:1px solid var(--te-line);
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:0 10px 28px rgba(0,0,0,.18);
+}
+.ppc-te-media{
+  display:block;
+  flex:none;
+  aspect-ratio:4/3;
+  height:auto;
+  background:#1a1814;
+  overflow:hidden;
+}
+.ppc-te-media img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center;
+}
+.ppc-te-body{
+  display:flex;
+  flex-direction:column;
+  flex:1 1 auto;
+  min-height:0;
+  padding:0.95rem 1rem 1.05rem;
+}
+.ppc-te-name{
+  margin:0 0 .45rem;
+  font-family:var(--disp,"Marcellus",Georgia,serif);
+  font-weight:400;
+  font-size:1.05rem;
+  line-height:1.25;
+  color:var(--head,#f5ecd6);
+  height:2.5em;
+  overflow:hidden;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:2;
+  line-clamp:2;
+}
+.ppc-te-name a{
+  color:inherit;
+  text-decoration:none;
+}
+.ppc-te-name a:hover,
+.ppc-te-name a:focus-visible{
+  color:var(--link,#e3c27a);
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.ppc-te-note{
+  margin:0 0 1rem;
+  flex:1 1 auto;
+  font:400 .86rem/1.5 var(--text,"Inter",system-ui,sans-serif);
+  color:var(--mut,#a7b0a2);
+}
+.ppc-te-cta{
+  margin-top:auto;
+  align-self:stretch;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:2.55rem;
+  padding:.55rem .85rem;
+  box-sizing:border-box;
+  border:1px solid var(--te-line-strong);
+  border-radius:4px;
+  background:transparent;
+  color:var(--gold-l,#e3c27a);
+  font:600 .72rem/1 var(--text,"Inter",system-ui,sans-serif);
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  text-decoration:none;
+  text-align:center;
+}
+.ppc-te-cta:hover,
+.ppc-te-cta:focus-visible{
+  background:rgba(217,183,101,.1);
+  border-color:#e3c27a;
+  color:#f8e7b5;
+  text-decoration:none;
+}
+@media (max-width:820px){
+  .ppc-te{margin-top:2.4rem;padding-top:1.6rem}
+  .ppc-te-grid{grid-template-columns:1fr;gap:1rem}
+  .ppc-te-name{height:2.5em}
+}
