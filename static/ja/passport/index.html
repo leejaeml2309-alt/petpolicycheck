@@ -36,6 +36,7 @@
 <link href="https://petpolicycheck.com/fr/passport/" hreflang="fr" rel="alternate"/>
 <link href="https://petpolicycheck.com/de/passport/" hreflang="de" rel="alternate"/>
 <link href="https://petpolicycheck.com/ja/passport/" hreflang="ja" rel="alternate"/>
+<link href="https://petpolicycheck.com/ko/passport/" hreflang="ko" rel="alternate"/>
 <link href="https://petpolicycheck.com/passport/" hreflang="x-default" rel="alternate"/>
 <meta content="ルート、ペット、航空会社に合わせた日付入りのペット旅行チェックリストを作成。公式情報源に基づく落とし穴と、印刷できる搭乗券風のパスポート。" name="description"/>
 
@@ -90,6 +91,7 @@ m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main">
 <link href="/assets/css/passport.css?v=20261107n" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/pcc-faq-2026.css?v=20261202f1">
 <section class="wrap" id="ppc-passport" style="padding:18px 0 40px;max-width:1200px;margin:0 auto">
 <p class="eyebrow" style="color:var(--gold,#d9b765);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px">旅行プランナー</p>
 <h1 data-i18n="passport.h1" style="font-family:var(--disp,Marcellus,serif);font-weight:400;color:var(--head,#f5efe0);margin:0 0 8px">ペット旅行パスポート</h1>
@@ -108,6 +110,58 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <main>
 <div class="screen" id="out"></div>
 <section aria-hidden="true" id="pass"></section>
+<section class="card pp-more no-print" id="before-you-book"><details><summary><h2>予約の前に：USDAの料金、クーリエの日数、乗り継ぎ、天候による制限</h2></summary><div class="pp-more__body">
+<p class="verified">確認日：2026年12月2日</p>
+<h3>1. USDA APHISの裏書き料金（証明書1通あたり）</h3>
+<p>APHISは、国際健康証明書に裏書きするたびに以下の料金を請求します。認定獣医師の診療費は別途かかります。</p>
+<div class="tablewrap"><table>
+<thead><tr><th>証明書に記載される検査の数</th><th>証明書に記載されるペットの数</th><th>APHISの料金</th></tr></thead><tbody>
+<tr><td data-l="証明書に記載される検査の数">なし</td><td data-l="証明書に記載されるペットの数">頭数を問わず</td><td data-l="APHISの料金">証明書1通あたり$101</td></tr>
+<tr><td data-l="証明書に記載される検査の数">1–2</td><td data-l="証明書に記載されるペットの数">1</td><td data-l="APHISの料金">$160</td></tr>
+<tr><td data-l="証明書に記載される検査の数">1–2</td><td data-l="証明書に記載されるペットの数">2以上</td><td data-l="APHISの料金">$160 + 追加1頭につき$10</td></tr>
+<tr><td data-l="証明書に記載される検査の数">3–6</td><td data-l="証明書に記載されるペットの数">1</td><td data-l="APHISの料金">$206</td></tr>
+<tr><td data-l="証明書に記載される検査の数">3–6</td><td data-l="証明書に記載されるペットの数">2以上</td><td data-l="APHISの料金">$206 + 追加1頭につき$18</td></tr>
+<tr><td data-l="証明書に記載される検査の数">7以上</td><td data-l="証明書に記載されるペットの数">1</td><td data-l="APHISの料金">$275</td></tr>
+<tr><td data-l="証明書に記載される検査の数">7以上</td><td data-l="証明書に記載されるペットの数">2以上</td><td data-l="APHISの料金">$275 + 追加1頭につき$21</td></tr>
+</tbody></table></div>
+<ul><li>ワクチン接種は検査に含まれません。</li><li>ADAに基づく障害のある方の補助犬は無料です。エモーショナル・サポート・アニマルは料金の対象です。</li><li>支払い方法：APHISのユーザー料金口座、またはクレジットカード／デビットカードです。翌日配達のクーリエで送る紙の証明書には、APHISのクレジットカード情報シートを同封します。</li><li>APHISのページの最終更新日は2026年6月18日です。</li></ul>
+<h3>2. カウントダウンのUSDAの手順：クーリエのために2営業日を加えてください</h3>
+<p>APHISは裏書きの所要日数を定めていません。到着地の期間内でできるだけ早く申請するよう求めており、処理時間は業務量によって異なるとしています。窓口は月曜日から金曜日の午前7時00分から午後4時30分（米国中部時間）で、連邦の祝日は休みです。持ち込みは受け付けておらず、進捗状況の問い合わせにも対応していません。</p>
+<p>そのため、PetPolicyCheckのカウントダウンでは、紙の原本をクーリエで送る必要がある場合、USDAの手順に <b>+2営業日</b> を加えています。</p>
+<div class="tablewrap"><table>
+<thead><tr><th>証明書の裏書き方法</th><th>クーリエでの輸送区間</th><th>カウントダウンに加える余裕</th></tr></thead><tbody>
+<tr><td data-l="証明書の裏書き方法">VEHCS、到着地がデジタルの裏書きを認める場合（例：カナダ）</td><td data-l="クーリエでの輸送区間">なし：VEHCSから印刷します</td><td data-l="カウントダウンに加える余裕">0</td></tr>
+<tr><td data-l="証明書の裏書き方法">VEHCS、到着地が紙の裏書き（インクと浮き出し印）を求める場合</td><td data-l="クーリエでの輸送区間">USDA → お客様、お客様の前払い伝票で返送</td><td data-l="カウントダウンに加える余裕">+2営業日（翌日配達1区間 + 予備日1日。窓口は週末と祝日が休みで、進捗状況も教えてもらえないためです）</td></tr>
+<tr><td data-l="証明書の裏書き方法">お客様または獣医師がUSDAに郵送する紙の証明書</td><td data-l="クーリエでの輸送区間">お客様 → USDA、その後USDA → お客様</td><td data-l="カウントダウンに加える余裕">+2営業日（往復それぞれ翌日配達1区間）</td></tr>
+</tbody></table></div>
+<p>2日以内に収めるためのポイント：</p>
+<ul><li>追跡番号付きの翌日配達便を使い、可能であれば土曜日配達を指定してください（APHISの推奨）。</li><li>「宛先」（To）と「差出人」（From）の両方の欄にお客様ご自身の氏名と住所を記入した <b>前払い</b> の返送伝票をアップロードするか、同封してください。USDAの住所が記載された伝票は受け付けられないことがあります。</li><li>到着地が求める書類は、証明書の原本、ワクチン接種証明書、検査結果、輸入許可証、支払いまで、すべて1つの荷物でお送りください。</li></ul>
+<p>例：到着地が到着前10日以内に発行された証明書を認め、紙の裏書きを求めている場合です。獣医師の診察は期間の最終日ではなく初日に予約してください。USDAに届くまでの1営業日、裏書きそのもの、返送の1営業日、さらに予備日を、すべてその10日以内に収める必要があります。</p>
+<h3>3. 乗り継ぎと途中降機</h3>
+<h4>米国に到着する場合</h4>
+<ul><li>CBPの審査は、最初に着陸する米国の空港で行われます。旅行者は受託手荷物を受け取り、CBPの検査を通過してから、乗り継ぎ便のために手荷物を再度預けます。その空港で貨物室に預けたペットがどこで引き渡されるか、航空会社にご確認ください。</li><li>過去6か月以内にCDCの高リスク国に滞在した犬の場合：到着空港は、CDC Dog Import Formの受領証に記載された入国地と一致している必要があります。これらの国から来る外国でワクチン接種を受けた犬は、CDC登録動物管理施設のある空港に着陸する必要があり、アラスカ、ハワイ、米国の海外領土にはそのような施設がありません。</li></ul>
+<h4>航空会社を乗り換える場合</h4>
+<ul><li>Alaska AirlinesとHawaiian Airlinesは、ペットを他の航空会社に引き継ぎません。お客様がペットを受け取り、次の航空会社に再度預けていただきます。少なくとも4時間の余裕をみてください。両社の便同士の乗り継ぎでは、手荷物室のペットの最大乗り継ぎ時間は4時間です。</li><li>American Airlinesは、他の航空会社が運航する便についてはペット料金を徴収しません。チェックイン時に各航空会社にお支払いください。</li><li>Air Canadaは、提携航空会社が運航するコードシェア便ではペットを輸送しません。</li><li>United、Delta、Lufthansa：旅程のいずれかの便を他の航空会社が運航する場合は、その航空会社のペット規定もご確認ください。</li></ul>
+<h4>乗り継ぎ空港</h4>
+<ul><li>American Airlines：受託手荷物のペットが乗り継げるのは、CLT、ORD、DFW、LAX、JFK、LGA、MIA、PHL、PHX、DCAのみです。4時間以上の途中降機または乗り継ぎの場合、区間ごとにペット料金がかかります。ペットは旅程全体を通じて同じ区分（受託手荷物のペットまたはAmerican Airlines Cargo）のままでなければなりません。</li><li>Air France：パリ＝シャルル・ド・ゴール空港やパリ＝オルリー空港など一部の乗り継ぎ空港では、お客様がペットを受け取って次の便に再度預ける必要があり、経由国の入国手続きも満たす必要があります。</li><li>Unitedは、同社の制限対象地域リスト（例：英国、ハワイ、アイルランド）への便、そこからの便、そこを <b>経由する</b> 便でペットを受け付けていません。</li></ul>
+<h3>4. 貨物室または貨物便のペットに関して公表されている天候の制限</h3>
+<p>基準値を公表している航空会社のみを掲載しています。客室のペットにはこれらの制限は適用されません。</p>
+<div class="tablewrap"><table>
+<thead><tr><th>規則</th><th>暑さ</th><th>寒さ</th><th>例外</th></tr></thead><tbody>
+<tr><td data-l="規則">動物の待機区域に関する米国連邦規則（9 CFR 3.19）</td><td data-l="暑さ">85°F（29.5°C）を超える状態が連続4時間を超えないこと</td><td data-l="寒さ">45°F（7.2°C）を下回る状態が連続4時間を超えないこと</td><td data-l="例外">ターミナル施設の輸送業者および取扱業者に適用されます</td></tr>
+<tr><td data-l="規則">American Airlines（受託手荷物のペットとAA Cargo）</td><td data-l="暑さ">旅程のいずれかの地点で現在または予報の気温が85°F（29.4°C）を超える場合は輸送不可。PHX、TUS、LAS、PSP：5月1日から9月30日まで客室以外のペットは不可</td><td data-l="寒さ">旅程のいずれかの地点で地上の気温が45°F（7.2°C）を下回る場合は輸送不可</td><td data-l="例外">獣医師の順化証明書（最初の便の10日以内の日付）があれば寒さの制限が免除されることがありますが、20°F（−6.6°C）未満は不可です</td></tr>
+<tr><td data-l="規則">Alaska Air Cargo（Pet Connect）</td><td data-l="暑さ">旅程のいずれかの地点で85°F（29.5°C）を超える場合は断ることがあります。より高い気温を受け入れる空港もあります</td><td data-l="寒さ">45°F（7°C）を下回る場合は断ることがあります</td><td data-l="例外">旅行の10日以内に発行され、気温が明記された獣医師の順化証明書</td></tr>
+<tr><td data-l="規則">Air Canada（手荷物室）</td><td data-l="暑さ">夏の気温が29.5°C（85°F）を超える場合は断ることがあります。到着地ごとの期間限定の受付停止があります（例：ATL、AUS、DFW、FLL、IAH、LAS、MCO、MIA、PHX、TPAなど米国の都市：5月1日から11月30日まで）</td><td data-l="寒さ">11月1日から3月31日まで、または0°C（32°F）以下のときはいつでも、4.5 kg（10 lb）未満の猫と犬は貨物室で不可。Embraer 175ではペット不可。11月1日から3月31日までBoeing 737 MAX 8ではペット不可</td><td data-l="例外">12月18日から1月4日まで：受託手荷物または貨物としてのペットは不可</td></tr>
+</tbody></table></div>
+<p>航空会社とAVMAからのアドバイス：夏は早朝または夜遅くの便、冬は昼頃または午後の便を選び、可能であれば直行便をご利用ください。</p>
+<h3>関連ページ</h3>
+<ul><li>抗体検査の日程のカウントダウン：<a href="/ja/titer-calculator/">180-Day Rabies Titer &amp; Entry Reverse Countdown</a></li><li>獣医師での手順：<a href="/ja/vet-prep/">ペットとの旅行：獣医師が準備すべきこと</a></li><li>航空会社の料金の比較：<a href="/ja/airlines/compare/">航空会社料金・機内比較</a></li><li>短頭種：<a href="/ja/airlines/snub-nosed-breeds.html">短頭種（鼻の短い犬種・猫種）：航空会社の規則</a></li><li>犬の米国入国：<a href="/ja/cdc-dog-import-form/">CDC Dog Import Form</a> · <a href="/ja/countries/usa.html#federal">米国の連邦規則</a></li><li>関連ガイド: <a href="/ja/calm-pet-on-flight/">鎮静剤を使わずに飛行機で犬や猫を落ち着かせる方法</a></li></ul>
+<details class="pp-src"><summary>出典（13）</summary>
+<ul><li><a href="https://www.aphis.usda.gov/pet-travel/us-to-foreign-country/cost-to-endorse" target="_blank" rel="noopener">USDA APHIS：ペットの健康証明書の裏書き費用</a></li><li><a href="https://www.aphis.usda.gov/pet-travel/pet-travel-process-overview" target="_blank" rel="noopener">USDA APHIS：ペット旅行の手続きの概要（VEHCS、発送、前払い伝票）</a></li><li><a href="https://www.aphis.usda.gov/working-aphis-endorsement-office" target="_blank" rel="noopener">USDA APHIS：APHIS裏書き窓口の利用方法（受付時間、持ち込み不可、進捗状況の問い合わせ不可）</a></li><li><a href="https://vehcs-training.aphis.usda.gov/VEHCSHelp/Frequently_Asked_Questions_(FAQ).pdf" target="_blank" rel="noopener">USDA APHIS：VEHCSのよくある質問（PDF）</a></li><li><a href="https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-canada" target="_blank" rel="noopener">USDA APHIS：米国からカナダへのペット旅行（デジタルの裏書きが認められます）</a></li><li><a href="https://www.cbp.gov/sites/default/files/documents/WelcomeToTheUS.pdf" target="_blank" rel="noopener">U.S. CBP：米国へようこそ、乗り継ぎ便（PDF）</a></li><li><a href="https://www.cdc.gov/importation/dogs/faqs.html" target="_blank" rel="noopener">CDC：犬の輸入に関するよくある質問（入国地、途中降機）</a></li><li><a href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/pets-in-baggage-compartment" target="_blank" rel="noopener">Alaska AirlinesとHawaiian Airlines：手荷物室のペット</a></li><li><a href="https://www.aa.com/web/i18n/travel-info/special-assistance/pets.html" target="_blank" rel="noopener">American Airlines：ペット（乗り継ぎ、料金、気温による制限）</a></li><li><a href="https://www.aircanada.com/ca/en/aco/home/plan/special-assistance/pets.html" target="_blank" rel="noopener">Air Canada：ペットとの旅行（コードシェア、夏季・冬季の制限）</a></li><li><a href="https://img.static-af.com/m/28d3345af68762f/original/EN-Discharge-responsibility.pdf" target="_blank" rel="noopener">Air France：免責同意書と貨物室での輸送条件（PDF）</a></li><li><a href="https://www.alaskacargo.com/petconnect/restrictions" target="_blank" rel="noopener">Alaska Air Cargo：Pet Connectの制限（天候）</a></li><li><a href="https://www.ecfr.gov/current/title-9/chapter-I/subchapter-A/part-3/subpart-A/subject-group-ECFR4a6ea7a6a9bf9a2/section-3.19" target="_blank" rel="noopener">eCFR：9 CFR 3.19、ターミナル施設</a></li></ul>
+<p>本文中のその他のリンク： <a href="https://www.united.com/en/us/fly/travel/animals.html" target="_blank" rel="noopener">United Airlines：ペットとの旅行</a> · <a href="https://www.delta.com/us/en/pet-travel/overview" target="_blank" rel="noopener">Delta：ペット旅行の概要</a> · <a href="https://www.lufthansa.com/us/en/travelling-with-animals" target="_blank" rel="noopener">Lufthansa：動物との旅行</a> · <a href="https://www.avma.org/resources-tools/pet-owners/petcare/traveling-your-pet-faq" target="_blank" rel="noopener">AVMA：ペットとの旅行に関するよくある質問</a></p>
+</details>
+<p class="privacy">情報提供のみを目的としており、法律上または獣医学上の助言ではありません。予約の前に、APHISとご利用の航空会社に料金と制限をご確認ください。</p>
+</div></details></section>
 <section class="blk wrap no-print" id="ppc-growth-discover" style="padding:18px 0 8px">
 <h2 style="font-family:var(--disp,Marcellus,serif);font-weight:400;margin:0 0 8px">その他の計画ツール</h2>
 <p class="sub" style="margin:0 0 10px;color:var(--mut,#a9b3a4)">ルート、座席下チェック、抗体価カウントダウン、軍のPCS、フライトボランティアキット、退役軍人ハブ。</p>
@@ -138,5 +192,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script defer="" src="/assets/site-search.js?v=20261129b1"></script>
 <script defer="" src="/assets/ppc-header.js?v=20261110footerk9"></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261129b1"></script>
-<script src="/assets/js/ppc-metro.js?v=20261202es1" defer></script>
+<script src="/assets/js/ppc-metro.js?v=20261202f1" defer></script>
 </body></html>

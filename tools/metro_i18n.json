@@ -117,7 +117,10 @@
   "^Top questions",
   "^Guides & routes",
   "^Rides & stays",
-  "^Pro & partners"
+  "^Pro & partners",
+  "Dog over 8 kg",
+  "Real cost",
+  "Calm your pet"
  ],
  "fr": [
   "USA et monde",
@@ -237,7 +240,10 @@
   "Questions",
   "Guides",
   "Trajets",
-  "Pros"
+  "Pros",
+  "Chien de +8 kg",
+  "Coût réel",
+  "Calmer l’animal"
  ],
  "es": [
   "EE. UU. y mundo",
@@ -357,7 +363,10 @@
   "Preguntas",
   "Guías y rutas",
   "Traslados",
-  "Profesionales"
+  "Profesionales",
+  "Perro de +8 kg",
+  "Costo real",
+  "Calmar a la mascota"
  ],
  "de": [
   "USA & Welt",
@@ -477,7 +486,10 @@
   "Häufige Fragen",
   "Ratgeber",
   "Unterwegs",
-  "Profis & Partner"
+  "Profis & Partner",
+  "Hund über 8 kg",
+  "Echte Kosten",
+  "Tier beruhigen"
  ],
  "it": [
   "USA e mondo",
@@ -597,7 +609,10 @@
   "Domande",
   "Guide e itinerari",
   "Viaggi",
-  "Pro e partner"
+  "Pro e partner",
+  "Cane oltre 8 kg",
+  "Costo reale",
+  "Calmare l’animale"
  ],
  "ja": [
   "米国と世界",
@@ -717,7 +732,10 @@
   "よくある質問",
   "ガイドとルート",
   "移動と宿泊",
-  "プロ・パートナー"
+  "プロ・パートナー",
+  "8 kg超の犬",
+  "実際の費用",
+  "ペットを落ち着かせる"
  ],
  "ko": [
   "미국과 세계",
@@ -837,6 +855,9 @@
   "자주 묻는 질문",
   "가이드와 경로",
   "이동과 숙박",
-  "프로·파트너"
+  "프로·파트너",
+  "8 kg 넘는 개",
+  "실제 비용",
+  "반려동물 진정시키기"
  ]
 }
