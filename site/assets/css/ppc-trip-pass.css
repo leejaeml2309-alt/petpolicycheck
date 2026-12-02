@@ -1,0 +1,85 @@
+/* US → France A-to-Z Trip Pass — discreet editorial callout (2026-12-02 tp1) */
+.ppc-trip-pass{
+  --tp-line:rgba(217,183,101,.28);
+  --tp-line-strong:rgba(217,183,101,.45);
+  box-sizing:border-box;
+  max-width:40rem;
+  width:100%;
+  margin:1.5rem auto 1.35rem;
+  padding:1.05rem 1.2rem 1.15rem;
+  background:var(--paper,#11252a);
+  border:1px solid var(--tp-line);
+  border-radius:12px;
+  text-align:center;
+}
+.ppc-trip-pass__note{
+  margin:0 0 .4rem;
+  font:700 .72rem/1.35 var(--text,"Inter",system-ui,sans-serif);
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--mut,#a7b0a2);
+}
+.ppc-trip-pass__sum{
+  margin:0 0 .9rem;
+  font:400 .92rem/1.45 var(--text,"Inter",system-ui,sans-serif);
+  color:var(--ink,#ece4d0);
+}
+.ppc-trip-pass__actions{
+  margin:0;
+  display:flex;
+  justify-content:center;
+}
+.ppc-trip-pass__cta{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  box-sizing:border-box;
+  max-width:100%;
+  margin:0;
+  padding:.62rem 1.05rem;
+  border-radius:999px;
+  background:var(--pri,#d9b765);
+  color:var(--on-pri,#0b1719);
+  font:700 .88rem/1.3 var(--text,"Inter",system-ui,sans-serif);
+  text-decoration:none;
+  text-align:center;
+}
+.ppc-trip-pass__cta:hover,
+.ppc-trip-pass__cta:focus-visible{
+  filter:brightness(1.06);
+  text-decoration:none;
+  color:var(--on-pri,#0b1719);
+}
+.ppc-trip-pass--inline{
+  max-width:44rem;
+  margin:0 auto 1.75rem;
+  padding:.85rem 1.1rem;
+}
+.ppc-trip-pass--inline .ppc-trip-pass__line{
+  margin:0;
+  font:400 .92rem/1.5 var(--text,"Inter",system-ui,sans-serif);
+  color:var(--ink,#ece4d0);
+}
+.ppc-trip-pass--inline a{
+  color:var(--gold-l,#e3c27a);
+  font-weight:600;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.ppc-trip-pass--inline a:hover,
+.ppc-trip-pass--inline a:focus-visible{
+  color:#f8e7b5;
+}
+.ppc-trip-pass__pdf{
+  display:inline;
+  color:var(--mut,#a7b0a2);
+  font-size:.86em;
+}
+@media (max-width:390px){
+  .ppc-trip-pass{padding:12px 12px 14px;margin:1.2rem auto 1.15rem}
+  .ppc-trip-pass__cta{width:100%}
+  .ppc-trip-pass__actions{align-items:stretch}
+}
+@media print{
+  .ppc-trip-pass{display:none}
+}
