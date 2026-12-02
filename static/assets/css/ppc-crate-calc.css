@@ -34,9 +34,12 @@ html body.cc-page main.wrap .cc-hero .sec-eyebrow{display:none!important}
 .cc-fig{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#072448;box-shadow:0 0 0 1px rgba(212,175,55,.45)}
 .cc-fig::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(to right,rgba(79,211,255,.08) 1px,transparent 1px),linear-gradient(to bottom,rgba(79,211,255,.08) 1px,transparent 1px),linear-gradient(to right,rgba(79,211,255,.22) 1px,transparent 1px),linear-gradient(to bottom,rgba(79,211,255,.22) 1px,transparent 1px);background-size:12px 12px,12px 12px,60px 60px,60px 60px}
 .cc-bp{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:fill;pointer-events:none;display:block}
-.cc-fig[data-species=dog] .cc-bp-cat,.cc-fig[data-species=cat] .cc-bp-dog{display:none}
+/* 3 Dec 2026: one blueprint + one A/B/C/D overlay per preset (data-art = dog | cat | shihtzu | bengal | mainecoon) */
+.cc-fig .cc-bp{display:none}
+.cc-fig[data-art=dog] .cc-bp-dog,.cc-fig[data-art=cat] .cc-bp-cat,.cc-fig[data-art=shihtzu] .cc-bp-shihtzu,.cc-fig[data-art=bengal] .cc-bp-bengal,.cc-fig[data-art=mainecoon] .cc-bp-mainecoon{display:block}
 .cc-svg{position:absolute;inset:0;z-index:2;width:100%;height:100%;display:block;pointer-events:none}
-.cc-fig[data-species=dog] .cc-dims-cat,.cc-fig[data-species=cat] .cc-dims-dog{display:none}
+.cc-fig .cc-dims{display:none}
+.cc-fig[data-art=dog] .cc-dims-dog,.cc-fig[data-art=cat] .cc-dims-cat,.cc-fig[data-art=shihtzu] .cc-dims-shihtzu,.cc-fig[data-art=bengal] .cc-dims-bengal,.cc-fig[data-art=mainecoon] .cc-dims-mainecoon{display:inline}
 .cc-dim line{stroke:#f0d58c;stroke-width:2.2}.cc-ah{fill:#f0d58c}
 .cc-ext{stroke:#8fc9ee;stroke-width:1.2;stroke-dasharray:6 5;opacity:.85}
 .cc-lab circle{fill:#072448;stroke:#d4af37;stroke-width:2}.cc-lab text{fill:#f0d58c;font:700 22px Inter,Arial,sans-serif}
@@ -135,3 +138,18 @@ html body.cc-page main.wrap .cc-hero .sec-eyebrow{display:none!important}
  .cc-pill a{padding:12px 20px;font-size:15px}
  .cc-table th,.cc-table td{padding:.35rem .3rem;font-size:.74rem}
 }
+
+/* 3 Dec 2026 · big Dog / Cat selector, presets per species, large-cat notice */
+.cc-species{display:grid;grid-template-columns:1fr 1fr;gap:0;max-width:420px;margin:0 auto 10px;border:2px solid #d4af37;border-radius:16px;overflow:hidden;background:#071330;box-shadow:0 0 0 3px rgba(212,175,55,.12),0 6px 18px rgba(0,0,0,.35)}
+.cc-species button{appearance:none;border:0;background:transparent;color:#dfe7fb;font:800 1.12rem/1 Inter,system-ui,sans-serif;letter-spacing:.01em;padding:.78rem 1rem;min-height:52px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:.5rem;transition:background .15s ease,color .15s ease}
+.cc-species button+button{border-left:2px solid rgba(212,175,55,.55)}
+.cc-species button:hover{background:rgba(212,175,55,.14);color:#fff}
+.cc-species button.is-on{background:linear-gradient(180deg,#f5dc92,#d4af37);color:#071330;box-shadow:inset 0 -3px 0 rgba(7,19,48,.18)}
+.cc-species button:focus-visible{outline:3px solid #f0d58c;outline-offset:-4px}
+.cc-sp-ico{width:22px;height:22px;flex:none}
+.cc-species button:not(.is-on) .cc-sp-ico{color:#d4af37}
+#cc-app:not(.is-cat) .cc-chip[data-sp=cat],#cc-app.is-cat .cc-chip[data-sp=dog]{display:none}
+.cc-catnote{display:none;margin:-2px 0 8px;padding:.45rem .7rem;border-radius:10px;border:1px solid rgba(220,47,60,.55);background:rgba(220,47,60,.1);color:#f3d9dc;font-size:.78rem;line-height:1.35;text-align:center}
+.cc-catnote b{color:#ffb3ba}
+#cc-app.is-cat .cc-catnote{display:block}
+@media (max-width:600px){.cc-species{max-width:none}.cc-species button{font-size:1.05rem;min-height:50px;padding:.7rem .6rem}}

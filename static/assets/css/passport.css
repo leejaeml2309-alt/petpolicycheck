@@ -29,3 +29,14 @@
   #pass{display:block!important;position:absolute;left:0;top:0;width:100%}
   header.top,#site-menu,nav,footer,.cookie,.pp-grid form,#out{display:none!important}
 }
+/* 2026-12-03a (Marc): the passport itself (the form you fill in) wears an official dark-red / burgundy passport cover,
+   warm-gold embossed frame and lettering, on the PCC 2.0 deep-navy page. Same file for all 7 languages. */
+html body #ppc-passport form{background:radial-gradient(120% 80% at 50% 0%,#7d1529 0%,#6e1124 38%,#470916 100%)!important;border:1.5px solid #c9a24f!important;
+  box-shadow:inset 0 0 0 5px #5a0d1d,inset 0 0 0 6px rgba(242,208,123,.55),0 12px 28px rgba(0,0,0,.45);color:#fff6e0;padding:16px 16px 14px}
+#ppc-passport form::before{content:"PET PASSPORT \00B7  PETPOLICYCHECK";display:block;margin:0 0 4px;text-align:center;font:700 .66rem/1.2 Inter,system-ui,sans-serif;letter-spacing:.22em;color:#f2d07b;text-shadow:0 1px 0 rgba(0,0,0,.45)}
+html body #ppc-passport form label{color:#f2d07b!important}
+html body #ppc-passport form select,html body #ppc-passport form input{background:#2b0610!important;border-color:rgba(242,208,123,.5)!important;color:#fff6e0!important}
+#ppc-passport form select:focus-visible,#ppc-passport form input:focus-visible{outline:2px solid #f2d07b;outline-offset:1px}
+html body #ppc-passport form button{background:linear-gradient(180deg,#f7dc8f,#d4af37)!important;color:#3a0712!important}
+#ppc-passport form a{color:#f2d07b}
+#ppc-passport form,#ppc-passport form small,#ppc-passport form p{color:#fff6e0}

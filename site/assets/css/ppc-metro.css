@@ -546,3 +546,93 @@ html.ppc-metro-owns-header #ppc-metro.ppc-metro--al{
   #ppc-metro .ppc-metro__brand .lbadge{width:34px;height:26px}
   #ppc-metro .ppc-metro__brand img{width:32px}
 }
+
+/* 2026-12-03a · v11 (Marc): "Main Menu" champagne-gold pill (first stop of every line, pinned outside the
+   scrolling strip, leads to the terminal hub), most-visited stations in PCC 2.0 red, full Military line. */
+#ppc-metro .ppc-mm{order:0;flex:none;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px 0 5px;margin:0 6px 0 0;border-radius:999px;
+  background:linear-gradient(180deg,#f7dc8f,#d99b26);color:#1a1205;text-decoration:none;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-weight:700;font-size:.74rem;line-height:1;font-style:normal;
+  letter-spacing:0;font-kerning:normal;font-feature-settings:"kern" 1;-webkit-font-feature-settings:"kern" 1;font-variant-ligatures:none;white-space:nowrap;
+  box-shadow:0 0 0 1.5px #071330,0 0 0 3px rgba(242,201,109,.55),0 3px 10px rgba(0,0,0,.35)}
+#ppc-metro .ppc-mm__lbl{letter-spacing:0;font-kerning:normal;font-feature-settings:"kern" 1;-webkit-font-feature-settings:"kern" 1;white-space:nowrap;display:inline-block}
+#ppc-metro .ppc-mm__ico{display:grid;place-items:center;width:21px;height:21px;border-radius:50%;background:#071330;color:#f2c96d;flex:none}
+#ppc-metro .ppc-mm:hover,#ppc-metro .ppc-mm:focus-visible{background:linear-gradient(180deg,#fff0c2,#f2c96d);outline:none;box-shadow:0 0 0 1.5px #071330,0 0 0 4px #f2c96d}
+#ppc-metro .ppc-mm[aria-current]{box-shadow:0 0 0 1.5px #071330,0 0 0 4px #f5c84c}
+@media (min-width:821px){
+  #ppc-metro .ppc-metro__brand{order:-1!important}
+  #ppc-metro .ppc-mm{order:0!important}
+  #ppc-metro .ppc-metro__where{order:1!important}
+  #ppc-metro .ppc-al__wrap,#ppc-metro .ppc-hl__wrap{order:2!important}
+  #ppc-metro .ppc-pp{order:3!important}
+  #ppc-metro .ppc-yard__toggle{order:4!important}
+  #ppc-metro .ppc-metro__search{order:5!important}
+}
+@media (max-width:820px){#ppc-metro .ppc-mm{order:1!important;height:28px;padding:0 9px 0 4px;gap:4px;font-size:.68rem;line-height:1;white-space:nowrap;max-width:none;text-align:left}#ppc-metro .ppc-mm__ico{width:18px;height:18px;flex:none}}
+@media (max-width:360px){#ppc-metro .ppc-mm{padding:0 4px}#ppc-metro .ppc-mm__lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+/* the strip now starts on a real station: no gold "home" lead-in */
+.ppc-al__st:first-child::before{background:var(--lc,#d9b765)}
+/* most-visited stations: crimson ring + small red pip; the active station keeps its gold fill */
+.ppc-al__st.is-top .ppc-al__dot{box-shadow:inset 0 0 0 4px #dc2f3c,0 0 0 2px #071330}
+.ppc-al__st.is-top .ppc-al__lbl{color:#ff8f98}
+.ppc-al__st.is-top.is-on .ppc-al__dot{background:#f5c84c;box-shadow:0 0 0 2px #071330,0 0 0 4px #dc2f3c}
+.ppc-al__st.is-top.is-on .ppc-al__lbl{color:#f5c84c}
+.ppc-hl__st.is-top .ppc-hl__dot{box-shadow:0 0 0 2.5px #071330,0 0 0 4.5px #dc2f3c}
+.ppc-hl__st.is-top.is-mil .ppc-hl__dot{box-shadow:0 0 0 2.5px #071330,0 0 0 4.5px #dc2f3c,inset 0 0 0 1.5px #e2c275}
+.ppc-yard__st.is-top .ppc-yard__dot{stroke:#dc2f3c!important;stroke-width:4}
+.ppc-yard__st.is-top .ppc-yard__lbl{fill:#ff9aa2}
+.ppc-yl__st li.is-top::before{box-shadow:inset 0 0 0 3.5px #dc2f3c}
+.ppc-yl__st li.is-top a{color:#ff9aa2}
+/* Packed header (v11): every line with 7+ stations fits at desktop 1280, same idea as Line M's 12 stations.
+   --fit = 7+ stops; --fitx = 13+ stops (Line 1). Military keeps its own mobile 2-row grid. */
+@media (min-width:821px){
+  #ppc-metro.ppc-metro--fit .ppc-metro__where,#ppc-metro.ppc-metro--mil .ppc-metro__where{max-width:190px!important}
+  #ppc-metro.ppc-metro--fit .ppc-metro__you,#ppc-metro.ppc-metro--mil .ppc-metro__you{display:none}
+  #ppc-metro.ppc-metro--fit .ppc-yard__tl,#ppc-metro.ppc-metro--mil .ppc-yard__tl{display:none}
+  #ppc-metro.ppc-metro--fit .ppc-al__wrap,#ppc-metro.ppc-metro--mil .ppc-al__wrap{overflow:hidden}
+  #ppc-metro.ppc-metro--fit .ppc-al,#ppc-metro.ppc-metro--mil .ppc-al{padding:0 1px;min-width:0;width:100%;margin:0}
+  #ppc-metro.ppc-metro--fit .ppc-al__st,#ppc-metro.ppc-metro--mil .ppc-al__st{flex:1 1 0;min-width:0}
+  #ppc-metro.ppc-metro--fit .ppc-al__st a,#ppc-metro.ppc-metro--mil .ppc-al__st a{padding:0 1px}
+  #ppc-metro.ppc-metro--fit .ppc-al__lbl,#ppc-metro.ppc-metro--mil .ppc-al__lbl{white-space:normal;font-size:.6rem;line-height:1.05;max-width:78px;text-align:center;overflow-wrap:anywhere;hyphens:auto}
+  #ppc-metro.ppc-metro--fit .ppc-al__dot,#ppc-metro.ppc-metro--mil .ppc-al__dot{width:18px;height:18px}
+  #ppc-metro.ppc-metro--fit .ppc-al__st::before,#ppc-metro.ppc-metro--mil .ppc-al__st::before{top:7px}
+  #ppc-metro.ppc-metro--fitx .ppc-metro__where{max-width:132px!important}
+  #ppc-metro.ppc-metro--fitx .ppc-al__st a{padding:0}
+  #ppc-metro.ppc-metro--fitx .ppc-al__lbl{font-size:.52rem;line-height:1.05;max-width:none}
+  #ppc-metro.ppc-metro--fitx .ppc-al__dot{width:16px;height:16px}
+  #ppc-metro.ppc-metro--fitx .ppc-al__st::before{top:6px;height:3px}
+}
+@media (max-width:820px){
+  #ppc-metro.ppc-metro--mil .ppc-metro__bar{flex-wrap:wrap!important;row-gap:6px!important}
+  #ppc-metro.ppc-metro--mil .ppc-al__wrap{order:5!important;flex:1 1 100%!important;overflow:visible}
+  #ppc-metro.ppc-metro--mil .ppc-al{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));row-gap:6px;width:100%;min-width:0;padding:0}
+  #ppc-metro.ppc-metro--mil .ppc-al__st{min-width:0}
+  #ppc-metro.ppc-metro--mil .ppc-al__st:nth-child(6n+1)::before{left:50%;border-radius:3px 0 0 3px}
+  #ppc-metro.ppc-metro--mil .ppc-al__st:nth-child(6n)::before{right:50%;border-radius:0 3px 3px 0}
+  #ppc-metro.ppc-metro--mil .ppc-al__st a{padding:0 1px}
+  #ppc-metro.ppc-metro--mil .ppc-al__lbl{white-space:normal;font-size:.56rem;line-height:1.05;text-align:center;overflow-wrap:anywhere}
+  #ppc-metro.ppc-metro--mil .ppc-al__dot{width:16px;height:16px}
+  #ppc-metro.ppc-metro--mil .ppc-al__st::before{top:6px;height:3px}
+  #ppc-metro.ppc-metro--mil .ppc-mm{margin-right:auto}
+}
+@media (max-width:820px){html.ppc-metro-owns-header #ppc-metro.ppc-metro--mil{position:relative}}
+/* quick-translate pill (EN-only top pages) */
+#ppc-metro .ppc-qt__box{position:absolute;right:max(12px, calc((100% - 1200px) / 2));top:calc(100% + 8px);z-index:61}
+#ppc-metro .ppc-qt{position:relative;font:600 .72rem/1 Inter,system-ui,sans-serif}
+#ppc-metro .ppc-qt summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px 0 9px;border-radius:999px;border:1px solid rgba(143,201,238,.6);background:#0b1d45e6;color:#cfe8ff;box-shadow:0 3px 10px rgba(0,0,0,.3);white-space:nowrap}
+#ppc-metro .ppc-qt summary::-webkit-details-marker{display:none}
+#ppc-metro .ppc-qt summary small{font-size:.6rem;color:#8fc9ee;letter-spacing:.04em}
+#ppc-metro .ppc-qt summary:hover,#ppc-metro .ppc-qt[open] summary,#ppc-metro .ppc-qt summary:focus-visible{background:#123067;color:#fff;outline:none;border-color:#cfe8ff}
+#ppc-metro .ppc-qt__menu{position:absolute;right:0;top:calc(100% + 6px);margin:0;padding:6px;list-style:none;min-width:168px;border-radius:12px;border:1px solid rgba(143,201,238,.5);background:#071330;box-shadow:0 10px 26px rgba(0,0,0,.45)}
+#ppc-metro .ppc-qt__menu a{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:8px;color:#e3e8f7;text-decoration:none;font:500 .8rem/1.1 Inter,system-ui,sans-serif}
+#ppc-metro .ppc-qt__menu a b{display:inline-grid;place-items:center;min-width:26px;height:18px;border-radius:5px;background:#123067;color:#cfe8ff;font-size:.62rem;font-weight:800}
+#ppc-metro .ppc-qt__menu a i{margin-left:auto;font-style:normal;color:#8fc9ee;font-size:.7rem}
+#ppc-metro .ppc-qt__menu a:hover,#ppc-metro .ppc-qt__menu a:focus-visible{background:#123067;outline:none}
+@media (max-width:820px){#ppc-metro .ppc-qt__box{right:10px;top:calc(100% + 6px)}#ppc-metro .ppc-qt summary small{display:none}}
+
+/* 2026-12-03a2 · desktop 1280: a 6–7 station line must fit inside the bar, first label never clipped */
+@media (min-width:821px){
+  #ppc-metro.ppc-metro--al:not(.ppc-metro--mil) .ppc-al{
+    padding:0 2px;margin:0 auto;justify-content:safe center;box-sizing:border-box;
+  }
+  #ppc-metro.ppc-metro--al:not(.ppc-metro--mil) .ppc-al__st a{padding:0 5px}
+}

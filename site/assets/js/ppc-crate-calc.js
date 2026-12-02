@@ -1,4 +1,4 @@
-/*! PetPolicyCheck · IATA CR82 crate calculator (preview 2026-12-02)
+/*! PetPolicyCheck · IATA CR82 crate calculator (preview 2026-12-02, presets per blueprint 2026-12-03)
  *  Live A + B/2, C x 2, D calculation, cabin / hold verdict and crate series recommendation.
  *  Airline figures are copied from the verified PetPolicyCheck airline records
  *  (assets/data/planner/airlines.json, airlines/data/compare-airlines.json). Nothing is estimated.
@@ -318,10 +318,14 @@
     { n: 500, i: [36.25, 24.75, 28.8], e: [40, 27, 30] },
     { n: 700, i: [44, 29, 32.5], e: [48, 32, 35] }
   ];
+  /* 3 Dec 2026: one preset per blueprint (Marc's drawings); art = which blueprint + A/B/C/D overlay is shown */
   var PRESETS = {
-    smallcat: { sp: 'cat', kg: 4, A: 38, B: 14, C: 11, D: 23 },
-    meddog: { sp: 'dog', kg: 14, A: 60, B: 22, C: 22, D: 42 },
-    husky: { sp: 'dog', kg: 26, A: 85, B: 32, C: 26, D: 60 }
+    shihtzu: { sp: 'dog', art: 'shihtzu', kg: 6, A: 40, B: 13, C: 15, D: 25, brachy: true },
+    meddog: { sp: 'dog', art: 'dog', kg: 14, A: 60, B: 22, C: 22, D: 42 },
+    husky: { sp: 'dog', art: 'dog', kg: 26, A: 85, B: 32, C: 26, D: 60 },
+    smallcat: { sp: 'cat', art: 'cat', kg: 4, A: 38, B: 14, C: 11, D: 23 },
+    bengal: { sp: 'cat', art: 'bengal', kg: 7, A: 48, B: 18, C: 14, D: 29 },
+    mainecoon: { sp: 'cat', art: 'mainecoon', kg: 9.5, A: 58, B: 22, C: 19, D: 36 }
   };
 
   function $(s, r) { return (r || document).querySelector(s); }
@@ -332,7 +336,7 @@
   function r1(x) { return Math.round(x * 10) / 10; }
   function nf(x) { var s = String(r1(x)); return s; }
 
-  var st = { sp: 'dog', imp: false, air: 'any', brachy: false };
+  var st = { sp: 'dog', art: 'dog', imp: false, air: 'any', brachy: false };
   var el = {
     A: $('#cc-A'), B: $('#cc-B'), C: $('#cc-C'), D: $('#cc-D'), kg: $('#cc-weight'),
     wl: $('#cc-wlbl'), air: $('#cc-airline'), br: $('#cc-brachy'), svg: $('#cc-svg')
@@ -516,11 +520,12 @@
     root.classList.toggle('is-cat', st.sp === 'cat');
     el.svg.setAttribute('data-species', st.sp);
     var fig = $('.cc-fig', root);
-    if (fig) fig.setAttribute('data-species', st.sp);
+    if (fig) { fig.setAttribute('data-species', st.sp); fig.setAttribute('data-art', st.art); }
   }
   function applyPreset(key) {
     var p = PRESETS[key]; if (!p) return;
-    st.sp = p.sp;
+    st.sp = p.sp; st.art = p.art || p.sp;
+    el.br.checked = !!p.brachy; st.brachy = el.br.checked;
     FIELDS.forEach(function (k) { setField(k, p[k], false); });
     setField('kg', p.kg, true);
     $$('[data-preset]').forEach(function (b) { b.classList.toggle('is-on', b.getAttribute('data-preset') === key); });
