@@ -47,20 +47,7 @@
 <link rel="stylesheet" href="../assets/site-search.css?v=20261117sb2">
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261201al11"><link rel="stylesheet" id="ppc-ticket-css" href="/assets/css/ppc-ticket.css?v=20261128tk8">
 </head>
-<body><!-- Admin-only chrome (shown only with ?admin=1 or ?view=moderation) -->
-<div class="pvbar admin-only" hidden><div class="wrap">
- <span class="tag">Admin · staged preview</span>
- <span class="muted">Unified Hub (#4 + #9 + #11) · Moderation tools</span>
- <nav class="sw" aria-label="Admin views">
-  <a href="?view=gallery" data-view="gallery">Public gallery</a>
-  <a href="?view=submit" data-view="submit">Submit door</a>
-  <a href="?view=moderation" data-view="moderation">Moderation queue</a>
- </nav>
- <div class="rt">
-  <button type="button" id="resetDemo" title="Restore the Preview-seed data set">Reset demo data</button>
- </div>
-</div></div>
-
+<body>
 <header class="top"><div class="wrap">
 <a class="brand" href="../" aria-label="PetPolicyCheck — Home"><span class="lbadge"><img src="../assets/img/logo-mark-header.png" width="62" height="48" alt="PetPolicyCheck"></span></a>
 <nav class="nav menu" id="site-menu" aria-label="Main"><a href="../?view=map" data-i18n="site.nav.map">World map</a><a href="../countries/usa.html#federal">Laws</a><a href="../vet-info/">Vet</a><a href="../airlines/">Plane</a><a href="../hotels/">Hotel</a><a href="../grooming/" data-i18n="site.nav.grooming">Grooming</a><a href="/products/gifts/" data-i18n="site.nav.products" class="ppc-xmas-products" aria-label="Products — Christmas gifts for pets"><span class="ppc-xmas-lbl">Products</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a href="../taxi/" data-i18n="site.nav.rides">Rides</a><span class="nav-group-sep" aria-hidden="true"></span><a href="../forum/" data-i18n="site.nav.forum">Forum</a><a href="../k9/">K9</a><a href="../veterans/#service-dog-support">Service dogs</a><a class="nav-vet" href="../veterans/" data-i18n="site.nav.veterans">Veterans</a><a href="../adoptions/" data-i18n="site.nav.adoptions">Adoptions</a><a href="../news/" data-i18n="site.nav.news">News</a><a class="nav-biz" href="../pro/" data-i18n="site.nav.pro">For Business</a><a class="menu-only sub" href="../#compare">Compare</a><a class="menu-only sub" href="../#gear">Guides</a><a class="menu-only sub" href="../updates.html">Updates</a><a class="menu-only sub" href="../about.html">About</a></nav><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><span data-i18n="site.nav.menu">Menu</span></button>
@@ -205,23 +192,6 @@
  </div>
 </main>
 
-<!-- (b) MODERATION -->
-<main class="view wrap" id="v-moderation" hidden>
- <div class="mod-head">
-  <div><div class="dept">Admin · Content &amp; Community · human review required</div>
-  <h1 class="ttl">Unified moderation queue — Hub 3-in-1</h1>
-  <p class="lead">Clips (#4), rule checks (#9) and City Scout packs (#11) share one queue. Everything enters at <b>L0 (internal only)</b>; nothing goes public until a moderator ticks all 4 checks and clicks <b>Approve &amp; Publish</b> (L2 Field-verified). Data lives in this browser (localStorage); export the approved JSON for the static site.</p></div>
-  <div class="counts" id="counts"></div>
- </div>
- <div class="toolbar">
-  <label style="display:flex;gap:8px;align-items:center"><span class="fl" style="margin:0">Status</span><select id="fStatus"><option value="all">All statuses</option><option value="pending">Pending L0 (Internal only)</option><option value="approved">Approved L2 — Field-Verified</option><option value="rejected">Rejected</option></select></label>
-  <label style="display:flex;gap:8px;align-items:center"><span class="fl" style="margin:0">Corridor</span><select id="fCorr"><option value="all">All</option><option>United States</option><option>Canada</option><option>Mexico</option><option>United Kingdom</option><option>Germany</option><option>Dominican Republic</option><option>France</option></select></label>
-  <label style="display:flex;gap:8px;align-items:center"><span class="fl" style="margin:0">Type</span><select id="fType"><option value="all">All Queue</option><option value="clip">30s Clips (#4)</option><option value="rule">Rule Checks (#9)</option><option value="scout">City Scout Packs (#11)</option><option value="grooming">Grooming &amp; Care (any type)</option></select></label>
-  <div class="sp"><button class="btn ghost sm" type="button" id="exportJson">Export Approved JSON</button></div>
- </div>
- <div id="queue"></div>
-</main>
-
 <!-- (c) GALLERY -->
 <main class="view wrap" id="v-gallery" hidden>
  <section class="hero">
@@ -254,7 +224,7 @@
 </div>
 <div class="wrap"><p class="disc" data-i18n="site.foot.copyright">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="../terms.html">Terms</a>.</p></div>
 </footer>
-<script src="ugc.js?v=20261202es1"></script>
+<script src="ugc.js?v=20261202fg1"></script>
 <script src="../assets/site-search.js?v=20261129b1" defer></script>
 <script src="../assets/ppc-header.js?v=20261110footerk9" defer></script>
 <script src="/assets/js/ppc-metro.js?v=20261202es1" defer></script><script src="/assets/js/ppc-ticket-frames.js?v=20261202es1" defer></script>

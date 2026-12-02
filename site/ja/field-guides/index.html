@@ -54,16 +54,7 @@
 <link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261201al11">
 </head>
-<body><!-- Admin-only chrome (shown only with ?admin=1 or ?view=moderation) -->
-<div class="pvbar admin-only" hidden=""><div class="wrap">
-<span class="tag">管理者 · 段階的プレビュー</span> <span class="muted">統合ハブ（#4 + #9 + #11） · モデレーションツール</span>
-<nav aria-label="管理者ビュー" class="sw">
-<a data-view="gallery" href="?view=gallery">公開ギャラリー</a> <a data-view="submit" href="?view=submit">投稿の入口</a> <a data-view="moderation" href="?view=moderation">モデレーションの待ち行列</a>
-</nav>
-<div class="rt">
-<button id="resetDemo" title="プレビュー用のサンプルデータを復元" type="button">デモデータをリセット</button>
-</div>
-</div></div>
+<body>
 <header class="top"><div class="wrap">
 <a aria-label="PetPolicyCheck — ホーム" class="brand" href="/ja/"><span class="lbadge"><img alt="PetPolicyCheck" height="48" src="/assets/img/logo-mark-header.png" width="62"/></span></a>
 <nav aria-label="メイン" class="nav menu" id="site-menu"><a data-i18n="site.nav.map" href="/ja/?view=map">世界地図</a><a href="/ja/countries/usa.html#federal">法規</a><a href="/ja/vet-info/">獣医</a><a href="/ja/airlines/">飛行機</a><a href="/ja/hotels/">ホテル</a><a data-i18n="site.nav.grooming" href="/ja/grooming/">グルーミング</a><a data-i18n="site.nav.products" href="/products/gifts/" class="ppc-xmas-products" aria-label="製品 — ペットへのクリスマスギフト"><span class="ppc-xmas-lbl">製品</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a data-i18n="site.nav.rides" href="/ja/taxi/">移動</a><span aria-hidden="true" class="nav-group-sep"></span><a data-i18n="site.nav.forum" href="/ja/forum/">フォーラム</a><a href="/ja/k9/">K9</a><a href="/ja/veterans/#service-dog-support">補助犬</a><a class="nav-vet" data-i18n="site.nav.veterans" href="/ja/veterans/">退役軍人</a><a data-i18n="site.nav.adoptions" href="/adoptions/">里親</a><a data-i18n="site.nav.news" href="/news/">ニュース</a><a class="nav-biz" data-i18n="site.nav.pro" href="/ja/pro/">法人向け</a><a class="menu-only sub" href="/ja/#compare">比較</a><a class="menu-only sub" href="/ja/#gear">ガイド</a><a class="menu-only sub" href="/ja/updates.html">更新情報</a><a class="menu-only sub" href="/ja/about.html">概要</a></nav><button aria-controls="site-menu" aria-expanded="false" class="menu-btn" type="button"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><span data-i18n="site.nav.menu">メニュー</span></button>
@@ -205,22 +196,7 @@
 </aside>
 </div>
 </main>
-<!-- (b) MODERATION -->
-<main class="view wrap" hidden="" id="v-moderation">
-<div class="mod-head">
-<div><div class="dept">管理者 · コンテンツとコミュニティ · 人による確認が必要</div>
-<h1 class="ttl">統合モデレーション待ち行列 — 3-in-1ハブ</h1>
-<p class="lead">クリップ（#4）、規定の確認（#9）、City Scoutパック（#11）は1つの待ち行列を共有します。すべての投稿は<b>L0（内部のみ）</b>で受け付けられ、モデレーターが4つの確認項目すべてにチェックを入れて<b>承認して公開</b>（L2 現地確認済み）をクリックするまで公開されません。データはこのブラウザ（localStorage）に保存されます。静的サイト用に承認済みのJSONをエクスポートしてください。</p></div>
-<div class="counts" id="counts"></div>
-</div>
-<div class="toolbar">
-<label style="display:flex;gap:8px;align-items:center"><span class="fl" style="margin:0">ステータス</span><select id="fStatus"><option value="all">すべてのステータス</option><option value="pending">保留中 L0（内部のみ）</option><option value="approved">Approved L2 — Field-Verified</option><option value="rejected">不承認</option></select></label>
-<label style="display:flex;gap:8px;align-items:center"><span class="fl" style="margin:0">ルート</span><select id="fCorr"><option value="all">すべて</option><option>米国</option><option>カナダ</option><option>メキシコ</option><option>英国</option><option>ドイツ</option><option>ドミニカ共和国</option><option>フランス</option></select></label>
-<label style="display:flex;gap:8px;align-items:center"><span class="fl" style="margin:0">タイプ</span><select id="fType"><option value="all">すべての待ち行列</option><option value="clip">30秒のクリップ（#4）</option><option value="rule">Rule Checks (#9)</option><option value="scout">City Scout Packs (#11)</option><option value="grooming">グルーミング・ケア（すべての種類）</option></select></label>
-<div class="sp"><button class="btn ghost sm" id="exportJson" type="button">承認済みをJSONでエクスポート</button></div>
-</div>
-<div id="queue"></div>
-</main>
+
 <!-- (c) GALLERY -->
 <main class="view wrap" hidden="" id="v-gallery">
 <section class="hero">
@@ -252,7 +228,7 @@
 </div>
 <div class="wrap"><p class="disc" data-i18n="site.foot.copyright">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/ja/terms.html">Terms</a>.</p></div>
 </footer>
-<script src="/field-guides/ugc.js?v=20261202es1"></script>
+<script src="/field-guides/ugc.js?v=20261202fg1"></script>
 <script defer="" src="/assets/site-search.js?v=20261129b1"></script>
 <script defer="" src="/assets/ppc-header.js?v=20261110footerk9"></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261129b1"></script>

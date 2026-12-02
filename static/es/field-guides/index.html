@@ -49,16 +49,6 @@
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261201al11"/>
 </head>
 <body>
-<!-- Admin-only chrome (shown only with ?admin=1 or ?view=moderation) -->
-<div class="pvbar admin-only" hidden=""><div class="wrap">
-<span class="tag">Administración · vista previa preparada</span> <span class="muted">Centro unificado (#4 + #9 + #11) · Herramientas de moderación</span>
-<nav aria-label="Vistas de administración" class="sw">
-<a data-view="gallery" href="?view=gallery">Galería pública</a> <a data-view="submit" href="?view=submit">Puerta de envío</a> <a data-view="moderation" href="?view=moderation">Cola de moderación</a>
-</nav>
-<div class="rt">
-<button id="resetDemo" title="Restaurar el conjunto de datos de vista previa" type="button">Restablecer datos de demostración</button>
-</div>
-</div></div>
 <header class="top"><div class="wrap">
 <a aria-label="PetPolicyCheck — Inicio" class="brand" href="/es/"><span class="lbadge"><img alt="PetPolicyCheck" height="48" src="/assets/img/logo-mark-header.png" width="62"/></span></a>
 <nav aria-label="Principal" class="nav menu" id="site-menu"><a data-i18n="site.nav.map" href="/es/?view=map">Mapa mundial</a><a href="/es/countries/usa.html#federal">Leyes</a><a href="/es/vet-info/">Veterinario</a><a href="/es/airlines/">Avión</a><a href="/es/hotels/">Hotel</a><a data-i18n="site.nav.grooming" href="/es/grooming/">Peluquería</a><a data-i18n="site.nav.products" href="/es/products/gifts/" class="ppc-xmas-products" aria-label="Productos — Regalos de Navidad para mascotas"><span class="ppc-xmas-lbl">Productos</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewbox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"></path><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"></path><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"></rect><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"></circle><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"></circle><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"></circle></svg></a><a data-i18n="site.nav.rides" href="/es/taxi/">Traslados</a><span aria-hidden="true" class="nav-group-sep"></span><a data-i18n="site.nav.forum" href="/es/forum/">Foro</a><a href="/es/k9/">K9</a><a href="/es/veterans/#service-dog-support">Perros de servicio</a><a class="nav-vet" data-i18n="site.nav.veterans" href="/es/veterans/">Veteranos</a><a href="/es/adoptions/" data-i18n="site.nav.adoptions">Adopciones</a><a href="/es/news/" data-i18n="site.nav.news">Noticias</a><a class="nav-biz" data-i18n="site.nav.pro" href="/es/pro/">Para empresas</a><a class="menu-only sub" href="/es/#compare">Comparar</a><a class="menu-only sub" href="/es/#gear">Guías</a><a class="menu-only sub" href="/es/updates.html">Actualizaciones</a><a class="menu-only sub" href="/es/about.html">Acerca de</a></nav><button aria-controls="site-menu" aria-expanded="false" class="menu-btn" type="button"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><span data-i18n="site.nav.menu">Menú</span></button>
@@ -200,22 +190,7 @@
 </aside>
 </div>
 </main>
-<!-- (b) MODERATION -->
-<main class="view wrap" hidden="" id="v-moderation">
-<div class="mod-head">
-<div><div class="dept">Administración · Contenido y comunidad · revisión humana obligatoria</div>
-<h1 class="ttl">Cola de moderación unificada: Hub 3 en 1</h1>
-<p class="lead">Los clips (#4), las comprobaciones de regla (#9) y los paquetes de City Scout (#11) comparten una sola cola. Todo entra en <b>L0 (solo interno)</b>; nada se hace público hasta que un moderador marca las 4 comprobaciones y hace clic en <b>Aprobar y publicar</b> (L2 Verificado en campo). Los datos se guardan en este navegador (localStorage); exporte el JSON aprobado para el sitio estático.</p></div>
-<div class="counts" id="counts"></div>
-</div>
-<div class="toolbar">
-<label style="display:flex;gap:8px;align-items:center"><span class="fl" style="margin:0">Estado</span><select id="fStatus"><option value="all">Todos los estados</option><option value="pending">Pendiente L0 (solo interno)</option><option value="approved">Aprobado L2: verificado en campo</option><option value="rejected">Rechazado</option></select></label>
-<label style="display:flex;gap:8px;align-items:center"><span class="fl" style="margin:0">Corredor</span><select id="fCorr"><option value="all">Todos</option><option>Estados Unidos</option><option>Canadá</option><option>México</option><option>Reino Unido</option><option>Alemania</option><option>República Dominicana</option><option>Francia</option></select></label>
-<label style="display:flex;gap:8px;align-items:center"><span class="fl" style="margin:0">Tipo</span><select id="fType"><option value="all">Toda la cola</option><option value="clip">Clips de 30 s (#4)</option><option value="rule">Comprobaciones de regla (#9)</option><option value="scout">Paquetes City Scout (#11)</option><option value="grooming">Peluquería y cuidados (cualquier tipo)</option></select></label>
-<div class="sp"><button class="btn ghost sm" id="exportJson" type="button">Exportar JSON aprobado</button></div>
-</div>
-<div id="queue"></div>
-</main>
+
 <!-- (c) GALLERY -->
 <main class="view wrap" hidden="" id="v-gallery">
 <section class="hero">
@@ -247,7 +222,7 @@
 </div>
 <div class="wrap"><p class="disc" data-i18n="site.foot.copyright">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/es/terms.html">Terms</a>.</p></div>
 </footer>
-<script src="/field-guides/ugc.js?v=20261202es1"></script>
+<script src="/field-guides/ugc.js?v=20261202fg1"></script>
 <script defer="" src="/assets/site-search.js?v=20261129b1"></script>
 <script defer="" src="/assets/ppc-header.js?v=20261111vetinfo"></script>
 <script defer="" src="/assets/js/ppc-cookie.js?v=20261129b1"></script>

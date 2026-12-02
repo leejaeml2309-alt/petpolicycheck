@@ -1,7 +1,7 @@
-/* Paw Passport · Community, Field Checks & City Scouts Hub (#4 + #9 + #11) — STAGED LAUNCH CANDIDATE.
-   Public gallery/submit are customer-ready. Admin chrome (?admin=1 or ?view=moderation) stays hidden.
+/* Paw Passport · Community, Field Checks & City Scouts Hub (#4 + #9 + #11).
+   Public gallery/submit only. Admin chrome and the moderation queue are not shipped on the public site.
    Zero backend: visitor submissions download a JSON payload + offer a mailto handoff to contact@petpolicycheck.com
-   (no auto-send). Moderators still export approved JSON for the static site merge. */
+   (no auto-send). */
 (function(){
 'use strict';
 var KEY='ppc_hub_v5', LKEY='ppc_lang';
@@ -258,7 +258,7 @@ function mailtoFor(it){
   return 'mailto:'+INTAKE.email+'?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body).slice(0,1800);
 }
 function queueSubmission(it){
-  /* Always persist locally so the admin queue on THIS browser can demo moderation. */
+  /* Persist locally so a visitor can see their own pending tip in this browser. */
   DB.unshift(it);save(DB);
   var packet={generated:new Date().toISOString(),source:'petpolicycheck.com/field-guides',intake:'visitor-submission',status:'pending-L0',item:it};
   var fname='field-guides-submission-'+it.id+'.json';
@@ -276,7 +276,7 @@ function doneMsg(form,k,handoff){
       '<li>A JSON file <code>'+esc(handoff.filename)+'</code> just downloaded — keep it.</li>'+
       '<li><a class="btn gold sm" id="mailHandoff" href="'+esc(handoff.mailto)+'">Email it to '+esc(INTAKE.email)+'</a> <small>(opens your mail app — nothing is sent automatically)</small></li>'+
       '<li>Or paste the JSON into any message to that address. A moderator reviews before anything goes live.</li></ol>'+
-      '<p class="mini">Example note: this browser also saved a local copy so Marc can demo <a href="?view=moderation&amp;admin=1">Moderation</a> here. On the live static site, only the JSON / email handoff reaches the team.</p></div>';
+      '<p class="mini">A local copy stays in this browser until you clear site data. On the live site, only the JSON / email handoff reaches the team.</p></div>';
   } else {
     html+=' <span class="mini">(local-only mode — nothing left this browser)</span>';
   }
@@ -284,23 +284,13 @@ function doneMsg(form,k,handoff){
 }
 
 /* ---------- views ---------- */
-var view=q.get('view')||'gallery'; if(['gallery','submit','moderation'].indexOf(view)<0)view='gallery';
-var isAdmin = (q.get('admin')==='1' || view==='moderation');
-function applyAdminChrome(){
-  document.body.classList.toggle('admin-mode', isAdmin);
-  $$('.admin-only').forEach(function(el){el.hidden=!isAdmin});
-  /* Public never lands on moderation without an explicit admin URL */
-  if(view==='moderation' && q.get('admin')!=='1' && q.get('view')!=='moderation'){view='gallery'}
-}
+var view=q.get('view')||'gallery'; if(['gallery','submit'].indexOf(view)<0)view='gallery';
 function show(){
-  applyAdminChrome();
-  if(view==='moderation' && !isAdmin){view='gallery'}
-  isAdmin = (q.get('admin')==='1' || view==='moderation');
-  applyAdminChrome();
+  if(view!=='gallery' && view!=='submit') view='gallery';
   $$('.view').forEach(function(v){v.hidden=v.id!=='v-'+view});
-  $$('.pvbar [data-view], .pubtabs [data-view]').forEach(function(a){if(a.getAttribute('data-view')===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  $$('.pubtabs [data-view], a[data-view]').forEach(function(a){if(a.getAttribute('data-view')===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   $$('.top .nav [data-nav]').forEach(function(a){if(a.getAttribute('data-nav')===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
-  if(view==='gallery')renderGallery(); if(view==='moderation'&&isAdmin)renderQueue();
+  if(view==='gallery')renderGallery();
 }
 
 /* (c) gallery */
@@ -473,24 +463,13 @@ function exportJson(){
 /* boot */
 $$('[data-lang]').forEach(function(b){b.onclick=function(){lang=b.getAttribute('data-lang');localStorage.setItem(LKEY,lang);applyI18n();show();if(window.PPC_LANG)try{window.PPC_LANG.set(lang,true);}catch(e){}}});
 window.addEventListener('ppc:lang',function(ev){if(ev.detail&&ev.detail.lang&&ev.detail.lang!==lang){lang=ev.detail.lang;localStorage.setItem(LKEY,lang);applyI18n();show();}});
-var rd=$('#resetDemo'); if(rd) rd.onclick=function(){DB=seed();save(DB);show()};
-var fs=$('#fStatus'); if(fs) fs.onchange=function(){fS=this.value;renderQueue()};
-var fc=$('#fCorr'); if(fc) fc.onchange=function(){fCo=this.value;renderQueue()};
-var ft=$('#fType'); if(ft) ft.onchange=function(){fTy=this.value;renderQueue()};
-var ej=$('#exportJson'); if(ej) ej.onclick=exportJson;
-function goView(v,admin){
-  view=v; isAdmin=(admin||v==='moderation'||q.get('admin')==='1');
-  var qs='?view='+v+(isAdmin&&v==='moderation'?'':'')+(q.get('admin')==='1'||(admin&&v!=='gallery'&&v!=='submit')?'&admin=1':'');
-  if(v==='moderation') qs='?view=moderation';
-  else if(q.get('admin')==='1') qs='?view='+v+'&admin=1';
-  else qs='?view='+v;
-  history.pushState(null,'',qs);
-  /* refresh q from URL */
+function goView(v){
+  view=(v==='submit'?'submit':'gallery');
+  history.pushState(null,'','?view='+view);
   q=new URLSearchParams(location.search);
-  isAdmin=(q.get('admin')==='1'||view==='moderation');
   show();scrollTo(0,0);
 }
-$$('.pvbar [data-view], .pubtabs [data-view]').forEach(function(a){a.onclick=function(e){e.preventDefault();goView(a.getAttribute('data-view'))}});
-window.addEventListener('popstate',function(){q=new URLSearchParams(location.search);view=q.get('view')||'gallery';if(['gallery','submit','moderation'].indexOf(view)<0)view='gallery';isAdmin=(q.get('admin')==='1'||view==='moderation');show()});
+$$('.pubtabs [data-view], a[data-view]').forEach(function(a){a.onclick=function(e){e.preventDefault();goView(a.getAttribute('data-view'))}});
+window.addEventListener('popstate',function(){q=new URLSearchParams(location.search);view=q.get('view')||'gallery';if(['gallery','submit'].indexOf(view)<0)view='gallery';show()});
 initSubmit();applyI18n();show();
 })();
