@@ -1,4 +1,4 @@
-/*! PetPolicyCheck · IATA CR82 crate calculator (preview 2026-12-02, presets per blueprint 2026-12-03)
+/*! PetPolicyCheck · IATA CR82 crate calculator (preview 2026-12-02, presets per blueprint 2026-12-03, true-scale drawings 2026-12-03 c4, v2 pencil cats + harmonious visual ratios + consistent front right margin)
  *  Live A + B/2, C x 2, D calculation, cabin / hold verdict and crate series recommendation.
  *  Airline figures are copied from the verified PetPolicyCheck airline records
  *  (assets/data/planner/airlines.json, airlines/data/compare-airlines.json). Nothing is estimated.
@@ -318,12 +318,12 @@
     { n: 500, i: [36.25, 24.75, 28.8], e: [40, 27, 30] },
     { n: 700, i: [44, 29, 32.5], e: [48, 32, 35] }
   ];
-  /* 3 Dec 2026: one preset per blueprint (Marc's drawings); art = which blueprint + A/B/C/D overlay is shown */
+  /* 3 Dec 2026: one preset per drawing (Marc's drawings); art = which drawing pair is shown */
   var PRESETS = {
     shihtzu: { sp: 'dog', art: 'shihtzu', kg: 6, A: 40, B: 13, C: 15, D: 25, brachy: true },
-    meddog: { sp: 'dog', art: 'dog', kg: 14, A: 60, B: 22, C: 22, D: 42 },
-    husky: { sp: 'dog', art: 'dog', kg: 26, A: 85, B: 32, C: 26, D: 60 },
-    smallcat: { sp: 'cat', art: 'cat', kg: 4, A: 38, B: 14, C: 11, D: 23 },
+    meddog: { sp: 'dog', art: 'meddog', kg: 14, A: 60, B: 22, C: 22, D: 42 },
+    husky: { sp: 'dog', art: 'husky', kg: 26, A: 85, B: 32, C: 26, D: 60 },
+    smallcat: { sp: 'cat', art: 'smallcat', kg: 4, A: 38, B: 14, C: 11, D: 23 },
     bengal: { sp: 'cat', art: 'bengal', kg: 7, A: 48, B: 18, C: 14, D: 29 },
     mainecoon: { sp: 'cat', art: 'mainecoon', kg: 9.5, A: 58, B: 22, C: 19, D: 36 }
   };
@@ -336,12 +336,138 @@
   function r1(x) { return Math.round(x * 10) / 10; }
   function nf(x) { var s = String(r1(x)); return s; }
 
-  var st = { sp: 'dog', art: 'dog', imp: false, air: 'any', brachy: false };
+  var st = { sp: 'dog', art: 'meddog', imp: false, air: 'any', brachy: false };
   var el = {
     A: $('#cc-A'), B: $('#cc-B'), C: $('#cc-C'), D: $('#cc-D'), kg: $('#cc-weight'),
     wl: $('#cc-wlbl'), air: $('#cc-airline'), br: $('#cc-brachy'), svg: $('#cc-svg')
   };
   var FIELDS = ['A', 'B', 'C', 'D'];
+
+  /* 3 Dec 2026 (c2): Marc's own 12 drawings (assets/img/crate-refs/*.png, light-line on transparent) drawn at true scale.
+   * One cm->px scale per species (largest preset fills the frame), shared ground line, profile + front at the same height.
+   * Landmarks are normalized (0..1) positions measured on each processed PNG:
+   *   profile: nx/ny nose tip, tx/ty tail base, ex/ey elbow, hy head top (ear tips), py paw line
+   *   front:   lx/rx widest shoulders, sy shoulder height, hy head top, py paw line */
+  var ART = {
+    smallcat: { p: { w: 1271, h: 720, nx: .012, ny: .265, tx: .685, ty: .385, ex: .250, ey: .660, hy: .022, py: .955 }, f: { w: 306, h: 720, lx: .09, rx: .91, sy: .42, hy: .020, py: .965 } },
+    bengal: { p: { w: 1321, h: 720, nx: .012, ny: .25, tx: .695, ty: .40, ex: .235, ey: .675, hy: .020, py: .945 }, f: { w: 280, h: 720, lx: .12, rx: .88, sy: .42, hy: .018, py: .960 } },
+    mainecoon: { p: { w: 1153, h: 720, nx: .022, ny: .26, tx: .70, ty: .45, ex: .28, ey: .70, hy: .015, py: .950 }, f: { w: 335, h: 720, lx: .08, rx: .92, sy: .48, hy: .015, py: .960 } },
+    shihtzu: { p: { w: 897, h: 720, nx: .04, ny: .22, tx: .72, ty: .35, ex: .40, ey: .74, hy: .031, py: .965 }, f: { w: 459, h: 720, lx: .12, rx: .88, sy: .45, hy: .025, py: .97 } },
+    meddog: { p: { w: 1110, h: 720, nx: .012, ny: .17, tx: .80, ty: .33, ex: .36, ey: .64, hy: .015, py: .965 }, f: { w: 355, h: 720, lx: .12, rx: .90, sy: .45, hy: .010, py: .98 } },
+    husky: { p: { w: 754, h: 720, nx: .03, ny: .25, tx: .73, ty: .37, ex: .40, ey: .65, hy: .013, py: .975 }, f: { w: 285, h: 720, lx: .10, rx: .89, sy: .50, hy: .010, py: .98 } }
+  };
+  var ART_V = '20261203c5';
+  var FIG = { G: 640, X0: 95, X1: 944, GAP: 28, HMAX: 520, HMIN: 110 }; /* X1 inset so every front view keeps a generous, consistent right margin */
+  /* Harmonious visual scale (3 Dec 2026 c3): a smooth quadratic of D that hits
+     the target preset ratios — cats 74 / 87 / 100 %, dogs 62 / 80 / 100 % —
+     so small breeds stay clearly smaller than medium/large without looking lost.
+     The largest preset of each species still fills the frame. Manual A/B/C/D edits stay smooth. */
+  var VISQ = {
+    cat: { a: 0.0828571429, b: 0.0340476190, c: -0.0002380952 },
+    dog: { a: 0.3709803922, b: 0.0095873016, c:  0.0000149393 }
+  };
+  function visRatio(sp, Dcm) {
+    var q = VISQ[sp], r = q.a + q.b * Dcm + q.c * Dcm * Dcm;
+    return r;
+  }
+  var SCALE = {};
+  ['cat', 'dog'].forEach(function (sp) {
+    var best = FIG.HMAX;
+    Object.keys(PRESETS).forEach(function (k) {
+      var p = PRESETS[k], a = ART[k]; if (p.sp !== sp || !a) return;
+      var hp = a.p.py - a.p.hy, hf = a.f.py - a.f.hy;
+      var wTot = (a.p.w / a.p.h) / hp + (a.f.w / a.f.h) / hf;
+      var fit = (FIG.X1 - FIG.X0 - FIG.GAP) / (wTot * visRatio(sp, p.D));
+      best = Math.min(best, fit);
+    });
+    SCALE[sp] = best;
+  });
+  var SVGNS = 'http://www.w3.org/2000/svg';
+  function sv(tag, attrs, parent) { var n = document.createElementNS(SVGNS, tag); Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); }); if (parent) parent.appendChild(n); return n; }
+  var figEl = $('.cc-fig', root), artP = $('.cc-art-p', root), artF = $('.cc-art-f', root), dimsG = $('#cc-dims', root), tbEl = $('#cc-tb', root);
+  var D_ = {};
+  if (dimsG) {
+    D_.floor = sv('line', { 'class': 'cc-floorl' }, sv('g', { 'class': 'cc-floor' }, dimsG));
+    ['A', 'B', 'C', 'D'].forEach(function (k) {
+      var o = D_[k] = {};
+      o.e1 = sv('line', { 'class': 'cc-ext' }, dimsG); o.e2 = sv('line', { 'class': 'cc-ext' }, dimsG);
+      var g = sv('g', { 'class': 'cc-dim', 'data-dim': k }, dimsG);
+      o.ln = sv('line', {}, g); o.ah = sv('path', { 'class': 'cc-ah' }, g);
+      var lg = sv('g', { 'class': 'cc-lab' }, dimsG);
+      o.c = sv('circle', { r: 20 }, lg); o.t = sv('text', { 'text-anchor': 'middle' }, lg); o.t.textContent = k;
+      o.v = sv('text', { 'class': 'cc-val', 'data-val': k }, dimsG);
+    });
+  }
+  function f1(x) { return (Math.round(x * 10) / 10).toFixed(1); }
+  function L(n, x1, y1, x2, y2) { n.setAttribute('x1', f1(x1)); n.setAttribute('y1', f1(y1)); n.setAttribute('x2', f1(x2)); n.setAttribute('y2', f1(y2)); }
+  function T(n, x, y, anchor) { n.setAttribute('x', f1(x)); n.setAttribute('y', f1(y)); if (anchor) n.setAttribute('text-anchor', anchor); }
+  function vArrow(o, x, yTop, yBot) {
+    L(o.ln, x, yTop, x, yBot);
+    o.ah.setAttribute('d', 'M' + f1(x) + ',' + f1(yTop) + ' l-5.5,12 h11 z M' + f1(x) + ',' + f1(yBot) + ' l-5.5,-12 h11 z');
+  }
+  function hArrow(o, x1, x2, y) {
+    L(o.ln, x1, y, x2, y);
+    o.ah.setAttribute('d', 'M' + f1(x1) + ',' + f1(y) + ' l12,-5.5 v11 z M' + f1(x2) + ',' + f1(y) + ' l-12,-5.5 v11 z');
+  }
+  function lab(o, x, y) { o.c.setAttribute('cx', f1(x)); o.c.setAttribute('cy', f1(y)); T(o.t, x, y + 8); }
+  function place(img, x, y, w) {
+    img.style.left = (x / 10) + '%'; img.style.top = (y / 7.5) + '%'; img.style.width = (w / 10) + '%';
+  }
+  function clamp(x, a, b) { return Math.max(a, Math.min(b, x)); }
+  function setArt(key) {
+    if (!artP || !artF) return;
+    var a = ART[key]; if (!a) return;
+    var ps = '/assets/img/crate-refs/' + key + '-profile.png?v=' + ART_V, fs = '/assets/img/crate-refs/' + key + '-front.png?v=' + ART_V;
+    if (artP.getAttribute('src') !== ps) { artP.setAttribute('width', a.p.w); artP.setAttribute('height', a.p.h); artP.setAttribute('src', ps); }
+    if (artF.getAttribute('src') !== fs) { artF.setAttribute('width', a.f.w); artF.setAttribute('height', a.f.h); artF.setAttribute('src', fs); }
+    artP.setAttribute('data-art', key); artF.setAttribute('data-art', key);
+  }
+  function preload(sp) {
+    Object.keys(PRESETS).forEach(function (k) { if (PRESETS[k].sp === sp) ['profile', 'front'].forEach(function (v) { var i = new Image(); i.src = '/assets/img/crate-refs/' + k + '-' + v + '.png?v=' + ART_V; }); });
+  }
+  /* Draws the current art at true scale and anchors A/B/C/D on the drawing's landmarks. */
+  function layoutFig(v) {
+    if (!dimsG || !ART[st.art]) return;
+    var key = st.art, a = ART[key], p = PRESETS[key], G = FIG.G;
+    var Dcm = v.D !== null && v.D > 0 ? v.D : p.D;
+    var span = clamp(visRatio(p.sp, Dcm) * SCALE[p.sp], FIG.HMIN, FIG.HMAX);
+    var hp = a.p.py - a.p.hy, hf = a.f.py - a.f.hy;
+    var pH = span / hp, pW = pH * a.p.w / a.p.h, fH = span / hf, fW = fH * a.f.w / a.f.h;
+    var room = FIG.X1 - FIG.X0 - FIG.GAP;
+    if (pW + fW > room) { var k2 = room / (pW + fW); span *= k2; pH *= k2; pW *= k2; fH *= k2; fW *= k2; }
+    var pX = FIG.X0, pY = G - a.p.py * pH, fX = FIG.X1 - fW, fY = G - a.f.py * fH;
+    place(artP, pX, pY, pW); place(artF, fX, fY, fW);
+    if (figEl) figEl.setAttribute('data-span', f1(span));
+    var top = G - span;
+    L(D_.floor, 70, G, 975, G);
+    /* D: ground -> top of head / ear tips */
+    var dx = 55, hx = pX + pW * 0.12;
+    L(D_.D.e1, hx, top, dx - 8, top); L(D_.D.e2, dx - 8, G, dx + 30, G);
+    vArrow(D_.D, dx, top, G); lab(D_.D, dx, (top + G) / 2);
+    T(D_.D.v, dx + 26, (top + G) / 2 + 52, 'start');
+    /* A: nose tip -> base of tail (stretches with the typed value) */
+    var rA = clamp(v.A !== null && p.A ? v.A / p.A : 1, 0.5, 1.6);
+    var nX = pX + a.p.nx * pW, nY = pY + a.p.ny * pH, tX = pX + a.p.tx * pW, tY = pY + a.p.ty * pH;
+    var aEnd = clamp(nX + (tX - nX) * rA, nX + 60, fX - 12), aY = G + 46;
+    L(D_.A.e1, nX, nY, nX, aY + 12); L(D_.A.e2, aEnd, tY, aEnd, aY + 12);
+    hArrow(D_.A, nX, aEnd, aY); var am = (nX + aEnd) / 2; lab(D_.A, am, aY);
+    T(D_.A.v, am, aY + 42, 'middle');
+    /* B: ground -> elbow */
+    var rB = clamp(v.B !== null && p.B ? v.B / p.B : 1, 0.5, 1.6);
+    var eX = pX + a.p.ex * pW, eY0 = pY + a.p.ey * pH, eY = clamp(G - (G - eY0) * rB, top + 30, G - 40);
+    L(D_.B.e1, eX - 28, eY, eX + 4, eY); L(D_.B.e2, eX, G, eX, G);
+    vArrow(D_.B, eX, eY, G); lab(D_.B, eX, (eY + G) / 2);
+    T(D_.B.v, eX + 26, (eY + G) / 2 + 7, 'start');
+    /* C: shoulder width, front view (centred, stretches with the typed value) */
+    var rC = clamp(v.C !== null && p.C ? v.C / p.C : 1, 0.5, 1.6);
+    var lX = fX + a.f.lx * fW, rX = fX + a.f.rx * fW, cMid = (lX + rX) / 2, half = (rX - lX) / 2 * rC;
+    var c1 = clamp(cMid - half, fX - 10, 990), c2 = clamp(cMid + half, c1 + 30, 992), sY = fY + a.f.sy * fH;
+    var cY = Math.max(top - 34, 64);
+    L(D_.C.e1, c1, sY, c1, cY - 10); L(D_.C.e2, c2, sY, c2, cY - 10);
+    hArrow(D_.C, c1, c2, cY); lab(D_.C, (c1 + c2) / 2, cY);
+    T(D_.C.v, (c1 + c2) / 2, cY - 28, 'middle');
+    if (tbEl) T(tbEl, fX + fW / 2, G + 34, 'middle');
+  }
 
   function lenU() { return st.imp ? 'in' : 'cm'; }
   function wU() { return st.imp ? 'lb' : 'kg'; }
@@ -421,6 +547,7 @@
 
     /* diagram values */
     var vals = { A: v.A, B: v.B, C: v.C, D: v.D };
+    layoutFig(vals);
     $$('[data-val]', el.svg).forEach(function (t) { var k = t.getAttribute('data-val'); t.textContent = vals[k] === null ? '' : showLen(vals[k]); });
 
     /* verdict */
@@ -524,7 +651,9 @@
   }
   function applyPreset(key) {
     var p = PRESETS[key]; if (!p) return;
-    st.sp = p.sp; st.art = p.art || p.sp;
+    if (p.sp !== st.sp) preload(p.sp);
+    st.sp = p.sp; st.art = p.art || key;
+    setArt(st.art);
     el.br.checked = !!p.brachy; st.brachy = el.br.checked;
     FIELDS.forEach(function (k) { setField(k, p[k], false); });
     setField('kg', p.kg, true);
@@ -548,5 +677,6 @@
   el.br.addEventListener('change', function () { st.brachy = el.br.checked; render(); });
 
   /* default: Medium dog (14 kg) */
+  preload('dog');
   applyPreset('meddog');
 })();
