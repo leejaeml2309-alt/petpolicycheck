@@ -1,0 +1,98 @@
+{
+  "_about": "PetPolicyCheck shared fees & trip rules: single source of truth for /planner/ (trip cost & itinerary generator) and /pet-travel-cost/. Official fees are dated and come from the official sources listed on /pet-travel-cost/; Field-Verified ranges are observed clinic/relocator price ranges (Dec 2026); 'estimates' are planning ranges only (never live prices). Airline eligibility (cabin yes/no, weight limit, carrier size, verified date) is read from /airlines/data/compare-airlines.json.",
+  "version": "2026-12-03",
+  "verified": { "official_fees": "2026-12-02", "field_ranges": "2026-12-02", "airlines": "2026-10-22", "routes": "2026-11-09" },
+  "official": {
+    "cdc_dog_import_form_usd": 0,
+    "aphis_endorsement_no_tests_usd": 101,
+    "aphis_endorsement_1_2_tests_usd": 160,
+    "aphis_endorsement_3_6_tests_usd": 206,
+    "aphis_endorsement_7plus_tests_usd": 275,
+    "favn_lab_only_mu_vmdl_usd": 79
+  },
+  "field": {
+    "clinic_health_certificate_usd": [325, 550],
+    "clinic_favn_titer_usd": [396, 510],
+    "return_label_overnight_usd": [60, 193],
+    "relocator_us_europe_uk_usd": [2850, 3395]
+  },
+  "sources": {
+    "aphis": "https://www.aphis.usda.gov/pet-travel/us-to-foreign-country/cost-to-endorse",
+    "cdc": "https://www.cdc.gov/importation/dogs/rabies-free-low-risk-countries.html",
+    "vmdl": "https://cvmweb.missouri.edu/VMDLFeeGuide.pdf"
+  },
+  "airline_fees": {
+    "air-france": { "cabin_usd": null, "hold": "yes", "hold_max_kg": 75, "hold_usd": null },
+    "delta": { "cabin_usd": [200, 200], "hold": "no", "hold_usd": null },
+    "united": { "cabin_usd": [150, 150], "hold": "no", "hold_usd": null },
+    "american": { "cabin_usd": null, "region_limited": true, "hold": "cargo", "hold_usd": null },
+    "british-airways": { "cabin_usd": null, "hold": "cargo", "hold_usd": null },
+    "ana": { "cabin_usd": null, "hold": "yes", "hold_usd": [400, 400] },
+    "jal": { "cabin_usd": null, "hold": "yes", "hold_usd": null },
+    "korean-air": { "cabin_usd": null, "hold": "check", "hold_usd": null },
+    "lufthansa": { "cabin_usd": [145, 165], "hold": "yes", "hold_usd": null }
+  },
+  "origins": {
+    "JFK": { "city": "New York JFK", "lat": 40.6413, "lon": -73.7781, "zone": "east" },
+    "EWR": { "city": "Newark", "lat": 40.6895, "lon": -74.1745, "zone": "east" },
+    "BOS": { "city": "Boston", "lat": 42.3656, "lon": -71.0096, "zone": "east" },
+    "IAD": { "city": "Washington Dulles", "lat": 38.9531, "lon": -77.4565, "zone": "east" },
+    "ATL": { "city": "Atlanta", "lat": 33.6407, "lon": -84.4277, "zone": "east" },
+    "MIA": { "city": "Miami", "lat": 25.7959, "lon": -80.287, "zone": "east" },
+    "ORD": { "city": "Chicago O'Hare", "lat": 41.9742, "lon": -87.9073, "zone": "central" },
+    "DFW": { "city": "Dallas/Fort Worth", "lat": 32.8998, "lon": -97.0403, "zone": "central" },
+    "IAH": { "city": "Houston", "lat": 29.9902, "lon": -95.3368, "zone": "central" },
+    "DEN": { "city": "Denver", "lat": 39.8561, "lon": -104.6737, "zone": "central" },
+    "LAX": { "city": "Los Angeles", "lat": 33.9416, "lon": -118.4085, "zone": "west" },
+    "SFO": { "city": "San Francisco", "lat": 37.6213, "lon": -122.379, "zone": "west" },
+    "SEA": { "city": "Seattle", "lat": 47.4502, "lon": -122.3088, "zone": "west" }
+  },
+  "routes": {
+    "FR": {
+      "rules": "eu", "needs_titer": false, "cabin_into": true,
+      "airlines": ["air-france", "delta", "united", "american"],
+      "arrival": { "iata": "CDG", "city": "Paris", "lat": 49.0097, "lon": 2.5479, "center": "Paris (Hôtel de Ville)", "clat": 48.8566, "clon": 2.3522 },
+      "route_page": "/routes/usa-france.html", "country_page": "/countries/france.html",
+      "trip_pass": "https://petpolicycheck.gumroad.com/l/us-france-pet-travel-trip-pass"
+    },
+    "GB": {
+      "rules": "gb", "needs_titer": false, "cabin_into": false,
+      "airlines": ["british-airways", "united", "delta", "american"],
+      "arrival": { "iata": "LHR", "city": "London", "lat": 51.47, "lon": -0.4543, "center": "London (Charing Cross)", "clat": 51.5074, "clon": -0.1278 },
+      "route_page": "/routes/usa-uk.html", "country_page": "/countries/uk.html",
+      "trip_pass": "https://petpolicycheck.gumroad.com/l/us-uk-pet-travel-trip-pass"
+    },
+    "JP": {
+      "rules": "jp", "needs_titer": true, "cabin_into": true,
+      "airlines": ["united", "delta", "american", "korean-air", "ana", "jal"],
+      "arrival": { "iata": "HND", "city": "Tokyo", "lat": 35.5494, "lon": 139.7798, "center": "Tokyo Station", "clat": 35.6812, "clon": 139.7671 },
+      "route_page": "/routes/usa-to-japan.html", "country_page": "/countries/japan.html",
+      "trip_pass": "https://petpolicycheck.gumroad.com/l/us-japan-pet-travel-trip-pass"
+    },
+    "DE": {
+      "rules": "eu", "needs_titer": false, "cabin_into": true,
+      "airlines": ["lufthansa", "united", "delta", "american"],
+      "arrival": { "iata": "FRA", "city": "Frankfurt", "lat": 50.0379, "lon": 8.5622, "center": "Frankfurt (Hauptbahnhof)", "clat": 50.1071, "clon": 8.6638 },
+      "route_page": "/routes/usa-to-germany-lufthansa.html", "country_page": "/countries/germany.html",
+      "trip_pass": "https://petpolicycheck.gumroad.com/l/us-germany-pet-travel-trip-pass"
+    }
+  },
+  "estimates": {
+    "_note": "Planning ranges only, USD, 1 adult. Flights = round trip from the U.S. East Coast (zone factor applied for central/west). Hotels = per night, pet-friendly room. Taxi = airport <-> city centre, per ride, per-km estimate. Never a live or bookable price.",
+    "zone_factor": { "FR": { "east": 1, "central": 1.15, "west": 1.25 }, "GB": { "east": 1, "central": 1.15, "west": 1.25 }, "DE": { "east": 1, "central": 1.15, "west": 1.25 }, "JP": { "east": 1.1, "central": 1, "west": 0.85 } },
+    "flight_rt": {
+      "FR": { "eco": [600, 1100], "comfort": [1100, 2000], "premium": [3200, 6000] },
+      "GB": { "eco": [550, 1050], "comfort": [1000, 1900], "premium": [3000, 5800] },
+      "DE": { "eco": [600, 1150], "comfort": [1150, 2100], "premium": [3200, 6200] },
+      "JP": { "eco": [900, 1700], "comfort": [1800, 3200], "premium": [4500, 9000] }
+    },
+    "hotel_night": {
+      "FR": { "eco": [110, 180], "comfort": [220, 340], "premium": [550, 950] },
+      "GB": { "eco": [120, 190], "comfort": [230, 360], "premium": [580, 1000] },
+      "DE": { "eco": [95, 160], "comfort": [170, 290], "premium": [400, 750] },
+      "JP": { "eco": [95, 160], "comfort": [190, 320], "premium": [500, 900] }
+    },
+    "taxi_rate": { "eco": { "base": 5, "per_km": 1.6 }, "comfort": { "base": 8, "per_km": 2.2 }, "premium": { "base": 25, "per_km": 3.5 } },
+    "road_factor": 1.3
+  }
+}

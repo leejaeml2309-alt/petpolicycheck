@@ -1,4 +1,4 @@
-/* PetPolicyCheck · /fit/ under-seat carrier fit check · v2 2026-11-07
+/* PetPolicyCheck · under-seat carrier fit check (now the "I already have a carrier" tab of /crate-calculator/#have-carrier; PCC 2.0 navy palette 2026-12-03) · v2 2026-11-07
    Data: window.PPC_COMPARATOR (assets/js/airlines-comparator-data.js — same sourced rows as /airlines/compare/).
    Two views (front L×H, side W×H) drawn to scale per view; airline limit = dashed gold outline, carrier = teal fill,
    overage = red with "+X" delta. No values are invented: anything that does not parse shows "Check with airline". */
@@ -9,7 +9,7 @@
   var EN = (window.PPC_I18N && window.PPC_I18N.strings && window.PPC_I18N.strings.en) || {};
   var NS = 'http://www.w3.org/2000/svg';
   var RE = /(\d+(?:\.\d+)?)\s*(?:L\s*)?x\s*(\d+(?:\.\d+)?)\s*(?:W\s*|H\s*)?x\s*(\d+(?:\.\d+)?)\s*(?:H\s*|W\s*)?(cm|in)/i;
-  var C = { gold: '#d9b765', teal: '#8fc9c9', tealFill: 'rgba(143,201,201,.38)', over: '#e07a6e', overFill: 'rgba(224,122,110,.38)', ink: '#ece4d0', mut: '#a9b3a4', bg: '#0b1719', paper: '#11252a' };
+  var C = { gold: '#d4af37', teal: '#8fc9ee', tealFill: 'rgba(143,201,238,.34)', over: '#e5484d', overFill: 'rgba(220,47,60,.36)', ink: '#f6efd8', mut: '#c3cbe6', bg: '#071330', paper: '#0b1d45' };
   function $(id) { return document.getElementById(id); }
   function t(k, vars) {
     var v = (window.PPC_LANG && window.PPC_LANG.t && window.PPC_LANG.t(k)) || EN[k] || k;
@@ -225,7 +225,7 @@
         var q = new URLSearchParams(location.search);
         q.set('airline', a.id); q.set('L', $('fL').value); q.set('W', $('fW').value); q.set('H', $('fH').value); q.set('u', c.unit); q.set('soft', c.soft ? '1' : '0');
         if (st.auto) q.delete('size'); else q.set('size', String(st.v.i));
-        history.replaceState(null, '', location.pathname + '?' + q.toString());
+        history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash);
       } catch (e) {}
     }
   }
@@ -282,7 +282,7 @@
         });
       }
       ctx.fillStyle = C.mut; ctx.font = '22px ' + F;
-      ctx.fillText((a && a.last_verified ? t('fit.checked', { d: a.last_verified }) + ' · ' : '') + 'petpolicycheck.com/fit', P, fy);
+      ctx.fillText((a && a.last_verified ? t('fit.checked', { d: a.last_verified }) + ' · ' : '') + 'petpolicycheck.com/crate-calculator', P, fy);
       ctx.font = '20px ' + F; wrapText(ctx, t('fit.disclaimer'), P, fy + 30, W - 2 * P, 24);
       var link = document.createElement('a'); link.download = name; link.href = cv.toDataURL('image/png');
       document.body.appendChild(link); link.click(); link.remove();

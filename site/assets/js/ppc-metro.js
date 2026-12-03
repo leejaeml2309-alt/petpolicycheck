@@ -23,8 +23,8 @@
       ["Airline policies", "/airlines/"], ["Compare airlines", "/airlines/compare/"], ["Crate calculator", "/crate-calculator/"], ["Airports", "/airport/"],
       ["Policy updates", "/updates.html"], ["Flight volunteers", "/flight-volunteer/"] ] },
     { id: "faq", n: "4", name: "Top questions", c: "#dfa572", st: [
-      ["How to fly with a pet", "/how-to-fly-with-a-pet/"], ["Board now", "/board-now/"],
-      ["Under-seat sizes", "/products/under-seat-carrier-size-by-airline.html"], ["Fit check", "/fit/"],
+      ["How to fly with a pet", "/how-to-fly-with-a-pet/"],
+      ["Under-seat sizes", "/products/under-seat-carrier-size-by-airline.html"], ["Fit check", "/crate-calculator/#have-carrier"],
       ["Snub-nosed breeds", "/airlines/snub-nosed-breeds.html"], ["Dog over 8 kg", "/dog-over-8kg/"],
       ["Real cost", "/pet-travel-cost/"], ["Calm your pet", "/calm-pet-on-flight/"] ] },
     { id: "guides", n: "5", name: "Guides & routes", c: "#3e8e8a", st: [

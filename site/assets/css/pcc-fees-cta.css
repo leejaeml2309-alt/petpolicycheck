@@ -1,0 +1,24 @@
+/* PCC 2.0 · /pet-travel-cost/ "Plan your own budget" CTA to /planner/ · 3 Dec 2026.
+   Navy #071330/#0b1d45, gold #d4af37/#f0d58c, PCC red #dc2f3c, Inter. Fee figures come from /assets/data/pcc-fees-rules.json. */
+.gcard.pfc{background:linear-gradient(180deg,#0b1d45 0%,#071330 100%);color:#e8ecf8;border:1.5px solid rgba(212,175,55,.55);border-radius:14px;padding:16px 18px;text-align:center;font-family:Inter,system-ui,sans-serif}
+.gcard.pfc h2{color:#f0d58c;margin:0 0 6px;font:800 1.25rem/1.2 Inter,system-ui,sans-serif;letter-spacing:-.01em}
+.pfc-lead{margin:0 auto 12px;max-width:60ch;color:#c3cbe6;font-size:.92rem;line-height:1.45}
+.pfc-chips{list-style:none;margin:0 0 12px!important;padding:0!important;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.pfc-chip{margin:0!important;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;background:rgba(7,19,48,.75);border:1px solid rgba(212,175,55,.35);border-radius:10px;padding:8px 6px}
+.pfc-k{font-size:.72rem;font-weight:600;color:#c3cbe6;line-height:1.25}
+.pfc-chip b{font:800 1.05rem/1.1 Inter,system-ui,sans-serif;color:#fff}
+.pfc-b{font-size:.62rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 7px}
+.pfc-b--off{background:rgba(212,175,55,.18);color:#f0d58c;border:1px solid rgba(212,175,55,.5)}
+.pfc-b--fld{background:rgba(220,47,60,.16);color:#ffb3b9;border:1px solid rgba(220,47,60,.5)}
+.pfc-go{margin:0 0 8px}
+.pfc-btn{display:inline-flex;align-items:center;gap:6px;background:linear-gradient(180deg,#f0d58c,#d4af37);color:#071330!important;font:800 .95rem/1 Inter,system-ui,sans-serif;text-decoration:none!important;border-radius:999px;padding:.72rem 1.2rem;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.pfc-btn:hover{filter:brightness(1.06)}
+.pfc-btn:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.pfc-note{margin:0 0 10px;font-size:.72rem;color:#98a3c6}
+.pfc-more{border-top:1px solid rgba(212,175,55,.25);padding-top:10px;text-align:left}
+.pfc-more__h{margin:0 0 4px;font-weight:700;font-size:.82rem;color:#f0d58c}
+.pfc-more ul{margin:0 0 6px;padding-left:1.1rem;font-size:.85rem;color:#e8ecf8}
+.pfc-more a{color:#f0d58c}
+.pfc-more .related{font-size:.82rem;margin:0;color:#c3cbe6}
+.pfc-more .related b{color:#e8ecf8}
+@media (max-width:700px){.pfc-chips{grid-template-columns:repeat(2,minmax(0,1fr))}.gcard.pfc{padding:14px 12px}}

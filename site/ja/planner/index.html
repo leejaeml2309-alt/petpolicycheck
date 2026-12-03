@@ -28,7 +28,7 @@
 })();
 </script>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>ペット旅行プランナー：航空会社、クレート、健康手続きのスケジュール | PetPolicyCheck</title><link href="https://petpolicycheck.com/ja/planner/" rel="canonical"/>
+<title>ペット同伴旅行の費用・旅程ジェネレーター（無料）：航空会社・料金・日付入りチェックリスト | PetPolicyCheck</title><link href="https://petpolicycheck.com/ja/planner/" rel="canonical"/>
 <link href="https://petpolicycheck.com/planner/" hreflang="en" rel="alternate"/>
 <link href="https://petpolicycheck.com/es/planner/" hreflang="es" rel="alternate"/>
 <link href="https://petpolicycheck.com/it/planner/" hreflang="it" rel="alternate"/>
@@ -36,9 +36,9 @@
 <link href="https://petpolicycheck.com/de/planner/" hreflang="de" rel="alternate"/>
 <link href="https://petpolicycheck.com/ja/planner/" hreflang="ja" rel="alternate"/>
 <link href="https://petpolicycheck.com/planner/" hreflang="x-default" rel="alternate"/>
-<meta content="ペットとのフライトを段階的に計画できます：機内・貨物室・貨物の規定、キャリーと重量の確認、料金、制限、渡航日から逆算した渡航先の健康手続きのスケジュール。すべての行に公式情報源と確認日を記載しています。印刷またはPDFで保存できます。" name="description"/>
-<meta content="ペット旅行プランナー：航空会社、クレート、健康手続きのスケジュール | PetPolicyCheck" property="og:title"/>
-<meta content="ペットとのフライトを段階的に計画できます：機内・貨物室・貨物の規定、キャリーと重量の確認、料金、制限、渡航日から逆算した渡航先の健康手続きのスケジュール。すべての行に公式情報源と確認日を記載しています。印刷またはPDFで保存できます。" property="og:description"/>
+<meta name="description" content="無料の旅程ジェネレーター：米国の出発空港、渡航先（フランス・英国・日本・ドイツ）、犬または猫、体重、機内か貨物室かを選ぶと、受け入れ可能な航空会社、公式料金、航空券・ホテル・タクシーの概算費用、日付入りチェックリストを表示します。">
+<meta property="og:title" content="ペット同伴旅行の費用・旅程ジェネレーター（無料）：航空会社・料金・日付入りチェックリスト | PetPolicyCheck">
+<meta property="og:description" content="無料の旅程ジェネレーター：米国の出発空港、渡航先（フランス・英国・日本・ドイツ）、犬または猫、体重、機内か貨物室かを選ぶと、受け入れ可能な航空会社、公式料金、航空券・ホテル・タクシーの概算費用、日付入りチェックリストを表示します。">
 <meta content="https://petpolicycheck.com/ja/planner/" property="og:url"/>
 <meta content="website" property="og:type"/>
 
@@ -51,32 +51,64 @@
 <link href="/assets/css/theme.css?v=20261126xmas2" rel="stylesheet"/>
 <link href="/style.css?v=20261201hc" rel="stylesheet"/>
 <link href="/assets/css/ppc-i18n.css?v=20261113nav1" rel="stylesheet"/>
-<link href="/assets/css/planner.css?v=20261129b1" rel="stylesheet"/>
+<link rel="stylesheet" href="/assets/css/ppc-crate-calc.css?v=20261203a"><link rel="stylesheet" href="/assets/css/pcc-planner.css?v=20261203p">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ペット同伴旅行の費用・旅程ジェネレーター", "url": "https://petpolicycheck.com/ja/planner/", "description": "無料の旅程ジェネレーター：米国の出発空港、渡航先（フランス・英国・日本・ドイツ）、犬または猫、体重、機内か貨物室かを選ぶと、受け入れ可能な航空会社、公式料金、航空券・ホテル・タクシーの概算費用、日付入りチェックリストを表示します。", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <script defer="" src="/assets/i18n/ui.js?v=20261124ja1"></script>
 <script defer="" src="/assets/js/ppc-i18n.js?v=20261202es1"></script>
-<script defer="" src="/assets/js/pastilles.js?v=20261202es1"></script>
+<script defer="" src="/assets/js/pastilles.js?v=20261203p"></script>
 <link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261203a">
 </head>
-<body class="v-c"><a class="skip" href="#main">本文へスキップ</a>
+<body class="v-c cc-page pl2-page"><a class="skip" href="#main">本文へスキップ</a>
 <header class="top"><div class="wrap">
 <a aria-label="PetPolicyCheck — ホーム" class="brand" href="/ja/"><span class="lbadge"><img alt="PetPolicyCheck" height="48" src="/assets/img/logo-mark-header.png" width="62"/></span></a>
 <nav aria-label="メイン" class="nav menu" id="site-menu"><a data-i18n="site.nav.map" href="/ja/?view=map">世界地図</a><a href="/ja/countries/usa.html#federal">法規</a><a href="/ja/vet-info/">獣医</a><a href="/ja/airlines/">飛行機</a><a href="/ja/hotels/">ホテル</a><a data-i18n="site.nav.grooming" href="/ja/grooming/">グルーミング</a><a data-i18n="site.nav.products" href="/products/gifts/" class="ppc-xmas-products" aria-label="製品 — ペットへのクリスマスギフト"><span class="ppc-xmas-lbl">製品</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a data-i18n="site.nav.rides" href="/ja/taxi/">移動</a><span aria-hidden="true" class="nav-group-sep"></span><a data-i18n="site.nav.forum" href="/ja/forum/">フォーラム</a><a href="/ja/k9/">K9</a><a href="/ja/veterans/#service-dog-support">補助犬</a><a class="nav-vet" data-i18n="site.nav.veterans" href="/ja/veterans/">退役軍人</a><a data-i18n="site.nav.adoptions" href="/adoptions/">里親</a><a data-i18n="site.nav.news" href="/news/">ニュース</a><a class="nav-biz" data-i18n="site.nav.pro" href="/ja/pro/">法人向け</a><a class="menu-only sub" href="/ja/#compare">比較</a><a class="menu-only sub" href="/ja/#gear">ガイド</a><a class="menu-only sub" href="/ja/updates.html">更新情報</a><a class="menu-only sub" href="/ja/about.html">概要</a></nav><button aria-controls="site-menu" aria-expanded="false" class="menu-btn" type="button"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><span data-i18n="site.nav.menu">メニュー</span></button>
 </div></header>
 <main class="wrap" id="main">
-<div class="pl-page">
-<section aria-labelledby="pl-title" class="pl-hero"><span aria-hidden="true" class="pl-corner tl"></span><span aria-hidden="true" class="pl-corner tr"></span><span aria-hidden="true" class="pl-corner bl"></span><span aria-hidden="true" class="pl-corner br"></span><svg aria-hidden="true" class="pl-hero-sprig" fill="none" focusable="false" stroke="#e2c275" stroke-linecap="round" viewbox="0 0 210 120"><path d="M2 118C58 118 66 66 116 56S194 34 208 2" stroke-width="1.3"></path><path d="M58 104c8-22 30-28 42-17 7 6 3 15-5 14-6-1-6-8-1-9" stroke-width="1.1"></path><path d="M150 44c-4-16 4-30 18-34 4 14-4 28-18 34z" fill="#a9c3a0" fill-opacity=".38" stroke-width=".8"></path><path d="M118 56c-14-8-18-22-12-34 12 6 16 22 12 34z" fill="#8f9a5e" fill-opacity=".4" stroke-width=".8"></path><path d="M176 24c10-4 20 0 26 8-10 4-20 2-26-8z" fill="#a9c3a0" fill-opacity=".3" stroke-width=".8"></path><path d="M86 74c-6-12-2-24 8-30 6 10 2 24-8 30z" fill="#a9c3a0" fill-opacity=".3" stroke-width=".8"></path><circle cx="116" cy="56" fill="#e2c275" r="3" stroke="none"></circle><circle cx="196" cy="16" fill="#e2c275" r="2" stroke="none"></circle></svg><p class="pl-eyebrow">ツール · プランナー</p><h1 id="pl-title">ペット旅行<em>プランナー</em></h1><p class="pl-lead">ペットとの空の旅を段階的に計画できます：航空会社が機内・貨物室・貨物で認めている内容、キャリーと重量の確認、料金と制限、渡航日から逆算した渡航先の健康手続きのスケジュール。すべての行は公式情報源から引用し、確認日を記載しています。</p><ul class="pl-facts"><li>航空会社35社 · 渡航先ガイド11件</li><li>すべての行に公式情報源と日付を記載</li><li>印刷またはPDFで保存</li></ul></section>
-<div aria-live="off" class="pl-app" id="planner-app"><noscript><p class="pl-noscript">プランナーを使うにはJavaScriptが必要です。すべての規定は航空会社と国のガイドでもお読みいただけます。<a href="/ja/airlines/">→</a></p></noscript></div>
+<section class="cc-hero"><p class="cc-eyebrow">無料ツール・費用と旅程</p><h1>ペット同伴旅行の費用・旅程ジェネレーター</h1><p class="cc-sub">空港・渡航先・ペットを選ぶだけで、受け入れ可能な航空会社、公式料金、旅行予算の概算、日付入りチェックリストがわかります。</p></section>
+<div class="pl2" id="pl2-app" data-lang="ja">
+<noscript><p class="pl2-alert is-info">このジェネレーターには JavaScript が必要です。すべてのルールは航空会社・国別ガイドでもご覧いただけます。 <a href="/ja/airlines/">→</a></p></noscript>
+<p class="pl2-alert is-bad" id="pl2-err" hidden></p>
+<div class="pl2-work">
+<section class="cc-card pl2-in" aria-labelledby="pl2-in-h"><h2 id="pl2-in-h">ご旅行の内容</h2>
+<div class="pl2-grid">
+<label class="pl2-f" for="pl2-from"><span>出発空港</span><select id="pl2-from"></select></label>
+<label class="pl2-f" for="pl2-to"><span>渡航先</span><select id="pl2-to"></select></label>
+<div class="pl2-f"><span id="pl2-sp-l">ペット</span><div class="cc-seg" id="pl2-sp" role="group" aria-labelledby="pl2-sp-l"><button type="button" data-v="dog" aria-pressed="false">犬</button><button type="button" data-v="cat" aria-pressed="false">猫</button></div></div>
+<div class="pl2-f"><span id="pl2-mode-l">移動方法</span><div class="cc-seg" id="pl2-mode" role="group" aria-labelledby="pl2-mode-l"><button type="button" data-v="cabin" aria-pressed="false">機内</button><button type="button" data-v="hold" aria-pressed="false">貨物室／貨物</button></div></div>
+<label class="pl2-f" for="pl2-w"><span>ペットの体重</span><span class="pl2-num"><input id="pl2-w" type="number" inputmode="decimal" min="0.1" max="99" step="0.1" value="6"><b>kg</b><small id="pl2-wlb"></small></span></label>
+<label class="pl2-f" for="pl2-cw"><span>キャリーの重さ</span><span class="pl2-num"><input id="pl2-cw" type="number" inputmode="decimal" min="0" max="29" step="0.1" value="1.5"><b>kg</b><small id="pl2-cwlb"></small></span></label>
+<p class="pl2-total pl2-span" id="pl2-total" aria-live="polite"></p>
+<label class="pl2-f" for="pl2-date"><span>渡航日（任意）</span><input id="pl2-date" type="date"></label>
+<label class="pl2-f" for="pl2-n"><span>泊数</span><input id="pl2-n" type="number" inputmode="numeric" min="1" max="60" step="1" value="7"></label>
+<label class="pl2-f pl2-span" for="pl2-titer" id="pl2-titer-wrap" hidden><span>日本：抗体価検査の採血日（任意）</span><input id="pl2-titer" type="date"></label>
+<div class="pl2-span"><div class="pl2-f"><span id="pl2-bud-l">予算レベル</span><div class="cc-seg" id="pl2-bud" role="group" aria-labelledby="pl2-bud-l"><button type="button" data-v="eco" aria-pressed="false">エコノミー</button><button type="button" data-v="comfort" aria-pressed="false">コンフォート</button><button type="button" data-v="premium" aria-pressed="false">プレミアム</button><button type="button" data-v="all" aria-pressed="false">すべて比較</button></div></div></div>
 </div>
-<script defer="" src="/assets/js/crate-core.js?v=20261119pl5"></script>
-<script defer="" src="/assets/js/planner-i18n.js?v=20261124ja1"></script>
-<script defer="" src="/assets/js/planner.js?v=20261129b1"></script>
+<p class="pl2-note">ブラウザ内で計算します。データの送信・保存は一切ありません。</p>
+</section>
+<section class="cc-card pl2-out" aria-labelledby="pl2-res-h" aria-live="polite"><h2 id="pl2-res-h">このペットに対応する航空会社</h2>
+<p class="pl2-route" id="pl2-route"></p>
+<div id="pl2-warn"></div>
+<div id="pl2-airlines"></div>
+</section>
+</div>
+<div class="pl2-work2">
+<section class="cc-card" aria-labelledby="pl2-b-h"><h2 id="pl2-b-h">旅行予算</h2><div id="pl2-budget"></div></section>
+<section class="cc-card" aria-labelledby="pl2-t-h"><h2 id="pl2-t-h">日付入りチェックリスト</h2><div id="pl2-timeline"></div></section>
+</div>
+<section class="cc-card pl2-cta" aria-labelledby="pl2-c-h"><h2 id="pl2-c-h">次のステップ</h2>
+<div class="pl2-passes"><a class="pl2-pass" data-to="FR" href="https://petpolicycheck.gumroad.com/l/us-france-pet-travel-trip-pass" rel="noopener" target="_blank"><b>フランス A〜Z Trip Pass</b><small>日付入り13ページ PDF・$14.99</small></a><a class="pl2-pass" data-to="GB" href="https://petpolicycheck.gumroad.com/l/us-uk-pet-travel-trip-pass" rel="noopener" target="_blank"><b>英国 A〜Z Trip Pass</b><small>日付入り13ページ PDF・$14.99</small></a><a class="pl2-pass" data-to="JP" href="https://petpolicycheck.gumroad.com/l/us-japan-pet-travel-trip-pass" rel="noopener" target="_blank"><b>日本 A〜Z Trip Pass</b><small>日付入り13ページ PDF・$14.99</small></a><a class="pl2-pass" data-to="DE" href="https://petpolicycheck.gumroad.com/l/us-germany-pet-travel-trip-pass" rel="noopener" target="_blank"><b>ドイツ A〜Z Trip Pass</b><small>日付入り13ページ PDF・$14.99</small></a></div>
+<div class="cc-ctas"><a class="pl2-red" href="/ja/trip-passes/">4つの Trip Pass を見る</a><a class="cc-cta" id="pl2-passport" href="/ja/passport/">パスポートを印刷</a><a class="cc-ghost" id="pl2-titer-link" href="/ja/titer-calculator/" hidden>日本 180日 抗体価カウントダウン</a><a class="cc-ghost" id="pl2-route-link" href="/ja/routes/">ルートガイド全文</a><a class="cc-ghost" href="/ja/airlines/compare/">航空会社を比較</a><a class="cc-ghost" id="pl2-crate" href="/ja/crate-calculator/">クレート・キャリーのサイズ</a></div>
+</section>
+</div>
+<script src="/assets/js/pcc-planner-i18n.js?v=20261203p" defer></script>
+<script src="/assets/js/pcc-planner.js?v=20261203p" defer></script>
 </main>
 <footer class="foot foot-compact">
 <div class="wrap cols">
 <div class="fbrand"><p class="wm">PetPolicyCheck</p><p data-i18n="site.foot.rules">航空会社のペット規定は頻繁に変わります。予約前に必ず航空会社と渡航先の公的機関にご確認ください。ここに掲載している情報は、法的助言や獣医学的助言ではありません。</p><p class="soc"><a aria-label="Facebook" href="https://www.facebook.com/profile.php?id=61596615981846" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 24 24" width="20"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.83c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.78-.75 8.44-4.91 8.44-9.93z"></path></svg></a><a aria-label="X" href="https://x.com/PetPolicyCheck" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 24 24" width="20"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.725-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a></p></div>
 <div><h4><a data-i18n="site.foot.vet_info" href="/ja/vet-info/">獣医情報</a></h4><ul><li><a data-i18n="site.foot.vet_prep" href="/ja/vet-prep/">獣医の準備</a></li><li><a data-i18n="site.nav.health" href="/ja/countries/usa.html#federal">健康証明書</a></li><li><a data-i18n="home.tools.titer" href="/ja/titer-calculator/">抗体価カウントダウン</a></li><li><a data-i18n="site.foot.vets" href="/ja/partner-vets/">提携獣医</a></li><li><a data-i18n="site.foot.clinics_usa" href="/ja/clinics/usa.html">米国クリニック</a></li></ul></div>
-<div><h4 data-i18n="site.foot.explore">探す</h4><ul><li><a data-i18n="site.nav.map" href="/ja/?view=map">世界地図</a></li><li><a data-i18n="site.foot.airlines" href="/ja/airlines/">航空会社の規定</a></li><li><a data-i18n="site.nav.compare" href="/ja/airlines/compare/">比較</a></li><li><a data-i18n="site.nav.guides" href="/ja/#gear">ガイド</a></li><li><a data-i18n="site.nav.updates" href="/ja/updates.html">更新情報</a></li><li><a href="/ja/routes/">ルート</a></li><li><a data-i18n="site.foot.k9" href="/ja/k9/">K9</a></li><li><a data-i18n="site.foot.service_dogs_veterans" href="/ja/veterans/">補助犬・退役軍人</a></li><li><a data-i18n="site.foot.adoptions" href="/adoptions/">譲渡</a></li><li><a data-i18n="site.foot.news" href="/news/">ニュース</a></li><li><a href="/ja/fit/">キャリーのサイズ確認</a></li><li><a href="/ja/planner/">ペット旅行プランナー</a></li><li><a href="/ja/airport/">空港のペット旅行ガイド</a></li></ul></div>
+<div><h4 data-i18n="site.foot.explore">探す</h4><ul><li><a data-i18n="site.nav.map" href="/ja/?view=map">世界地図</a></li><li><a data-i18n="site.foot.airlines" href="/ja/airlines/">航空会社の規定</a></li><li><a data-i18n="site.nav.compare" href="/ja/airlines/compare/">比較</a></li><li><a data-i18n="site.nav.guides" href="/ja/#gear">ガイド</a></li><li><a data-i18n="site.nav.updates" href="/ja/updates.html">更新情報</a></li><li><a href="/ja/routes/">ルート</a></li><li><a data-i18n="site.foot.k9" href="/ja/k9/">K9</a></li><li><a data-i18n="site.foot.service_dogs_veterans" href="/ja/veterans/">補助犬・退役軍人</a></li><li><a data-i18n="site.foot.adoptions" href="/adoptions/">譲渡</a></li><li><a data-i18n="site.foot.news" href="/news/">ニュース</a></li><li><a href="/ja/crate-calculator/#have-carrier">キャリーのサイズ確認</a></li><li><a href="/ja/planner/">ペット旅行プランナー</a></li><li><a href="/ja/airport/">空港のペット旅行ガイド</a></li></ul></div>
 <div><h4 data-i18n="site.foot.shop">ショップ＆コミュニティ</h4><ul><li><a data-i18n="site.nav.products" href="/ja/products/">製品</a></li><li><a data-i18n="nav.forum" href="/ja/forum/">フォーラム</a></li><li><a data-i18n="site.foot.stories" href="/ja/forum/pet-travel-stories/">体験談</a></li><li><a data-i18n="site.foot.pro" href="/ja/pro/">B2B Pet Desk</a></li></ul></div>
 <div><h4 data-i18n="site.foot.aboutcol">概要</h4><ul><li><a data-i18n="site.foot.about" href="/ja/about.html">概要と免責事項</a></li><li><a data-i18n="site.foot.terms" href="/ja/terms.html">利用規約</a></li><li><a data-i18n="site.foot.refund" href="/ja/refund-policy.html">返金ポリシー</a></li><li><a data-i18n="site.foot.privacy" href="/ja/privacy.html">プライバシー</a></li><li><a data-i18n="site.foot.contact" href="/ja/contact.html">お問い合わせ</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">旅行ブログ</a></li></ul></div>
 </div>
@@ -85,5 +117,5 @@
 <script defer="" src="/assets/site-search.js?v=20261129b1"></script>
 <script defer="" src="/assets/ppc-header.js?v=20261110footerk9"></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261129b1"></script>
-<script src="/assets/js/ppc-metro.js?v=20261203a" defer></script>
+<script src="/assets/js/ppc-metro.js?v=20261203p" defer></script>
 </body></html>
