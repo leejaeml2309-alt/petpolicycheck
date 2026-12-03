@@ -73,6 +73,7 @@
 <link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261203a">
 <link rel="stylesheet" href="/assets/css/ppc-trip-pass.css?v=20261202tp2">
+<link rel="stylesheet" href="/assets/css/pcc-jour5.css?v=20261203j5">
 </head>
 <body class="v-c theme-navy">
 <a class="skip" data-i18n="site.skip" href="#main">Vai al contenuto</a>
@@ -87,13 +88,14 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList
 document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target))set(false)});
 m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main">
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap pj5 pj5-pass" id="main">
 <link href="/assets/css/passport.css?v=20261203a" rel="stylesheet"/>
 <link rel="stylesheet" href="/assets/css/pcc-faq-2026.css?v=20261202f1">
 <section class="wrap" id="ppc-passport" style="padding:18px 0 40px;max-width:1200px;margin:0 auto">
 <p class="eyebrow" style="color:var(--gold,#d9b765);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px">Pianificatore di viaggio</p>
 <h1 data-i18n="passport.h1" style="font-family:var(--disp,Marcellus,serif);font-weight:400;color:var(--head,#f5efe0);margin:0 0 8px">Pet Travel Passport</h1>
 <p class="sub" style="color:var(--mut,#a9b3a4);max-width:62ch;margin:0 0 16px">Il Suo percorso, il Suo animale, la Sua compagnia → una lista di controllo datata, le trappole e un PDF di una pagina in stile carta d’imbarco. Le norme provengono da fonti ufficiali CDC, USDA APHIS, CFIA, GOV.UK, UE e SENASICA. Non costituisce consulenza legale o veterinaria: verifichi di nuovo prima di ogni passaggio.</p>
+<div class="pj5-cta no-print"><a class="pj5-btn" href="#f">Inserisci il mio percorso ↓</a><a class="pj5-btn alt" href="/it/trip-passes/">A-to-Z Trip Pass · $14.99</a><a class="pj5-btn alt" href="/it/planner/">Pianifica questo viaggio</a></div>
 <div class="pp-grid">
 <form aria-label="Percorso" id="f">
 <div class="row"><div><label for="from">Da</label><select id="from"></select></div><div><label for="to">A</label><select id="to"></select></div></div>
