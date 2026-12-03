@@ -1,4 +1,4 @@
-/*! PetPolicyCheck · IATA CR82 crate calculator (preview 2026-12-02, presets per blueprint 2026-12-03, true-scale drawings 2026-12-03 c4, v2 pencil cats + harmonious visual ratios)
+/*! PetPolicyCheck · IATA CR82 crate calculator (preview 2026-12-02, presets per blueprint 2026-12-03, true-scale drawings 2026-12-03 c4, v2 pencil cats + harmonious visual ratios + consistent front right margin)
  *  Live A + B/2, C x 2, D calculation, cabin / hold verdict and crate series recommendation.
  *  Airline figures are copied from the verified PetPolicyCheck airline records
  *  (assets/data/planner/airlines.json, airlines/data/compare-airlines.json). Nothing is estimated.
@@ -356,8 +356,8 @@
     meddog: { p: { w: 1110, h: 720, nx: .012, ny: .17, tx: .80, ty: .33, ex: .36, ey: .64, hy: .015, py: .965 }, f: { w: 355, h: 720, lx: .12, rx: .90, sy: .45, hy: .010, py: .98 } },
     husky: { p: { w: 754, h: 720, nx: .03, ny: .25, tx: .73, ty: .37, ex: .40, ey: .65, hy: .013, py: .975 }, f: { w: 285, h: 720, lx: .10, rx: .89, sy: .50, hy: .010, py: .98 } }
   };
-  var ART_V = '20261203c4';
-  var FIG = { G: 640, X0: 95, X1: 980, GAP: 28, HMAX: 520, HMIN: 110 };
+  var ART_V = '20261203c5';
+  var FIG = { G: 640, X0: 95, X1: 944, GAP: 28, HMAX: 520, HMIN: 110 }; /* X1 inset so every front view keeps a generous, consistent right margin */
   /* Harmonious visual scale (3 Dec 2026 c3): a smooth quadratic of D that hits
      the target preset ratios — cats 74 / 87 / 100 %, dogs 62 / 80 / 100 % —
      so small breeds stay clearly smaller than medium/large without looking lost.
