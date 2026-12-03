@@ -416,6 +416,129 @@
     box._viewer.draw();
   }
   var fontsReady = false;
+  /* ---------- v12: country-map metro line (11 maps + Country guides) ---------- */
+  var MAP_SLUGS = ["usa", "canada", "mexico", "uk", "france", "germany", "italy", "spain", "japan", "south-korea", "australia"];
+  var MAP_CODES = ["US", "CA", "MX", "UK", "FR", "DE", "IT", "ES", "JP", "KR", "AU"];
+  var MAP_EN = ["USA", "Canada", "Mexico", "UK", "France", "Germany", "Italy", "Spain", "Japan", "South Korea", "Australia"];
+  var MAP_NAMES = { /* compact labels (desktop); full localized names go in title / aria-label */
+    "": ["USA", "Canada", "Mexico", "UK", "France", "Germany", "Italy", "Spain", "Japan", "S. Korea", "Australia"],
+    es: ["EE. UU.", "Canadá", "México", "R. Unido", "Francia", "Alemania", "Italia", "España", "Japón", "Corea", "Australia"],
+    fr: ["États-Unis", "Canada", "Mexique", "R.-Uni", "France", "Allemagne", "Italie", "Espagne", "Japon", "Corée", "Australie"],
+    de: ["USA", "Kanada", "Mexiko", "UK", "Frankreich", "Deutschland", "Italien", "Spanien", "Japan", "Südkorea", "Australien"],
+    it: ["USA", "Canada", "Messico", "UK", "Francia", "Germania", "Italia", "Spagna", "Giappone", "Corea", "Australia"],
+    ja: ["米国", "カナダ", "メキシコ", "英国", "フランス", "ドイツ", "イタリア", "スペイン", "日本", "韓国", "豪州"]
+  };
+  var MAP_ALL = { "": "All", es: "Todas", fr: "Tous", de: "Alle", it: "Tutte", ja: "一覧" };
+  function mapsLine(slug, base) {
+    var idx = MAP_SLUGS.indexOf(slug);
+    if (idx < 0) return null;
+    var pre = LANG ? "/" + LANG : "", names = MAP_NAMES[LANG] || MAP_NAMES[""];
+    var st = MAP_SLUGS.map(function (sl, i) {
+      return [names[i], pre + "/countries/" + sl + "-map.html", MAP_CODES[i], LANG ? T(MAP_EN[i]) : MAP_EN[i]];
+    });
+    var gl = LANG ? T("Country guides") : "Country guides";
+    st.push([gl, locUrl("/countries/"), MAP_ALL[LANG] || MAP_ALL[""], gl]);
+    return { line: { id: base.id, n: base.n, c: base.c, name: base.name, en: base.en, st: st }, si: idx };
+  }
+  function injectCss(id, css) {
+    if (document.getElementById(id)) return;
+    var st = document.createElement("style"); st.id = id; st.textContent = css;
+    (document.head || document.documentElement).appendChild(st);
+  }
+  injectCss("ppc-maps-line-css", [
+    "#ppc-metro.ppc-metro--maps .ppc-metro__where{display:none!important}",
+    "#ppc-metro.ppc-metro--maps .ppc-al__wrap{overflow:hidden;-webkit-mask-image:none;mask-image:none;flex:1 1 auto;min-width:0}",
+    "#ppc-metro.ppc-metro--maps .ppc-al{width:100%;min-width:0;padding:0 2px;margin:0}",
+    "#ppc-metro.ppc-metro--maps .ppc-al__st{flex:1 1 auto;min-width:0}",
+    "#ppc-metro.ppc-metro--maps .ppc-al__st a{padding:0 5px}",
+    "#ppc-metro.ppc-metro--maps .ppc-al__lbl{font-size:.68rem;white-space:nowrap}",
+    "#ppc-metro.ppc-metro--maps .pm-m{display:none}",
+    "@media (min-width:821px) and (max-width:1100px){#ppc-metro.ppc-metro--maps .ppc-yard__tl,#ppc-metro.ppc-metro--maps .ppc-yard__tm{display:none}}",
+    "@media (max-width:820px){",
+    " #ppc-metro.ppc-metro--maps .pm-d{display:none}#ppc-metro.ppc-metro--maps .pm-m{display:inline}",
+    " #ppc-metro.ppc-metro--maps .ppc-mm{padding:0 5px;margin-right:0}#ppc-metro.ppc-metro--maps .ppc-mm__lbl{display:none}",
+    " #ppc-metro.ppc-metro--maps .ppc-yard__toggle{display:none!important}",
+    " #ppc-metro.ppc-metro--maps .ppc-al__st a{padding:0 1px;gap:2px}",
+    " #ppc-metro.ppc-metro--maps .ppc-al__lbl{font-size:.58rem;letter-spacing:0}",
+    " #ppc-metro.ppc-metro--maps .ppc-al__dot{width:12px;height:12px;box-shadow:inset 0 0 0 2.5px var(--lc,#d9b765),0 0 0 1.5px #071330}",
+    " #ppc-metro.ppc-metro--maps .ppc-al__st.is-on .ppc-al__dot{box-shadow:0 0 0 1.5px #071330,0 0 0 3px #f5c84c}",
+    " #ppc-metro.ppc-metro--maps .ppc-al__st::before{top:4px;height:3px}",
+    "}"
+  ].join("\n"));
+
+  /* ---------- v12: fixed language switcher on every page that declares hreflang alternates ---------- */
+  var LSW_ORDER = ["en", "es", "it", "fr", "ko", "ja", "de"];
+  var LSW_LBL = { en: "EN", es: "ES", it: "IT", fr: "FR", ko: "KR", ja: "JP", de: "DE" };
+  var LSW_NATIVE = { en: "English", es: "Español", it: "Italiano", fr: "Français", ko: "한국어", ja: "日本語", de: "Deutsch" };
+  var LSW_ARIA = { "": "Language", es: "Idioma", fr: "Langue", de: "Sprache", it: "Lingua", ja: "言語", ko: "언어" };
+  injectCss("ppc-lsw-css", [
+    ".ppc-lsw{position:fixed;z-index:58;top:calc(var(--ppc-sticky-top,50px) + 6px);right:max(10px,calc((100% - 1200px) / 2));display:inline-flex;align-items:center;gap:0;margin:0;border:1px solid rgba(217,183,101,.45);border-radius:999px;overflow:hidden;background:rgba(11,23,25,.92);box-shadow:0 3px 10px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}",
+    ".ppc-lsw a{display:block;color:#c9c2b4;padding:.38rem .55rem;font:700 .68rem/1 Inter,system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;min-width:2rem;text-align:center;box-sizing:border-box}",
+    ".ppc-lsw a:hover{color:#fff;background:rgba(217,183,101,.18)}",
+    ".ppc-lsw a[aria-current=\"true\"]{background:#d9b765;color:#0b1719;cursor:default}",
+    ".ppc-lsw a:focus-visible{outline:2px solid #d9b765;outline-offset:-2px}",
+    "@media (max-width:820px){.ppc-lsw{top:auto;bottom:max(12px,env(safe-area-inset-bottom,0px));right:10px}.ppc-lsw a{padding:.4rem .42rem;font-size:.62rem;min-width:1.7rem}}",
+    "@media print{.ppc-lsw{display:none}}"
+  ].join("\n"));
+  function langSwitch() {
+    if (document.getElementById("ppc-lsw") || window.top !== window.self) return;
+    if (/print\.html$/.test(location.pathname)) return;
+    var root = document.documentElement;
+    /* the homepage / world map own their language bar: never a second one */
+    if (root.classList.contains("intro-lock") || document.querySelector(".ppc-lang-bar-intro, .ppc-lang-sw, #ppc-lsw") || norm(basePath()) === "/") return;
+    var alt = {};
+    document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) {
+      var c = (l.getAttribute("hreflang") || "").toLowerCase().slice(0, 2), h = l.getAttribute("href") || "";
+      if (!c || c === "x-" || l.getAttribute("hreflang") === "x-default" || !h) return;
+      h = h.replace(/^https?:\/\/(www\.)?petpolicycheck\.com(?=\/|$)/, "") || "/";
+      if (!alt[c]) alt[c] = h;
+    });
+    var cur = LANG || "en", codes = LSW_ORDER.filter(function (c) { return alt[c]; });
+    if (codes.length < 2 || !alt[cur]) return;
+    var nav = document.createElement("div");
+    nav.id = "ppc-lsw"; nav.className = "ppc-lsw"; nav.setAttribute("role", "group"); nav.setAttribute("aria-label", LSW_ARIA[LANG] || LSW_ARIA[""]);
+    nav.innerHTML = codes.map(function (c) {
+      var on = c === cur;
+      return '<a href="' + esc(alt[c]) + '" hreflang="' + c + '" lang="' + c + '" title="' + esc(LSW_NATIVE[c]) + '" aria-label="' + esc(LSW_NATIVE[c]) + '"' + (on ? ' aria-current="true"' : "") + ">" + LSW_LBL[c] + "</a>";
+    }).join("");
+    nav.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest("a[hreflang]"); if (!a) return;
+      try { localStorage.setItem("ppc_lang", a.getAttribute("hreflang")); localStorage.setItem("ppc_lang_explicit", "1"); } catch (x) {}
+    });
+    document.body.appendChild(nav);
+    root.classList.add("ppc-lsw-on");
+    /* placement: fixed pill; prefer the corner under the metro bar (desktop) / bottom-right (phones), above the first-visit cookie notice;
+       if the text or media of the first screen would sit under it, try the next free corner. Re-run on load/resize only (never while scrolling). */
+    function textHits(r) {
+      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, rg = document.createRange(), hit = function (b) { return b.width > 1 && b.height > 1 && b.left < r.right && b.right > r.left && b.top < r.bottom && b.bottom > r.top; };
+      while ((n = w.nextNode())) {
+        if (!n.nodeValue.trim()) continue;
+        var e = n.parentElement; if (!e || nav.contains(e) || e.closest("#ppc-metro,#ppc-cookie,script,style,noscript,[hidden]")) continue;
+        var cs = getComputedStyle(e); if (cs.visibility === "hidden" || cs.display === "none") continue;
+        rg.selectNodeContents(n); var rs = rg.getClientRects(); for (var k = 0; k < rs.length; k++) if (hit(rs[k])) return true;
+      }
+      var ms = document.querySelectorAll("img,canvas,video,input,select,button,svg#map");
+      for (var q = 0; q < ms.length; q++) { var m = ms[q]; if (nav.contains(m) || m.closest("#ppc-metro,#ppc-cookie")) continue; var c2 = getComputedStyle(m); if (c2.visibility === "hidden" || c2.display === "none" || +c2.opacity === 0) continue; if (hit(m.getBoundingClientRect())) return true; }
+      return false;
+    }
+    function place() {
+      var vw = window.innerWidth, vh = window.innerHeight, mob = vw <= 820, w = nav.offsetWidth, h = nav.offsetHeight, m = document.getElementById("ppc-metro") || document.querySelector("header.top");
+      var bt = m ? Math.round(m.getBoundingClientRect().bottom) : 0; bt = bt > 0 && bt < 140 ? bt + 6 : 50;
+      var ck = document.getElementById("ppc-cookie"), bb = ck && ck.offsetHeight && mob ? ck.offsetHeight + 22 : 12, rt = mob ? 10 : Math.max(10, Math.round((vw - 1200) / 2));
+      var cands = mob ? [{ b: bb, r: rt }, { b: bb, l: 10 }, { t: bt, r: rt }] : [{ t: bt, r: rt }, { b: 12, r: rt }, { b: 12, l: rt }, { t: bt, l: rt }];
+      var pick = cands[0];
+      if (window.scrollY < 40) for (var i = 0; i < cands.length; i++) {
+        var c = cands[i], L = c.l !== undefined ? c.l : vw - c.r - w, T = c.t !== undefined ? c.t : vh - c.b - h;
+        if (!textHits({ left: L, right: L + w, top: T, bottom: T + h })) { pick = c; break; }
+      }
+      nav.style.top = pick.t !== undefined ? pick.t + "px" : "auto"; nav.style.bottom = pick.b !== undefined ? pick.b + "px" : "auto";
+      nav.style.left = pick.l !== undefined ? pick.l + "px" : "auto"; nav.style.right = pick.r !== undefined ? pick.r + "px" : "auto";
+    }
+    place(); setTimeout(place, 500); setTimeout(place, 1800); window.addEventListener("load", place);
+    var rzT; window.addEventListener("resize", function () { clearTimeout(rzT); rzT = setTimeout(place, 150); });
+    if (window.MutationObserver) new MutationObserver(function () { clearTimeout(rzT); rzT = setTimeout(place, 60); }).observe(document.body, { childList: true });
+  }
+
   function build() {
     if (document.getElementById("ppc-metro")) return;
     var path = location.pathname;
@@ -438,9 +561,12 @@
       LINES.concat([PRODUCTS]).forEach(function (x) { x.en = x.name; x.name = T(x.name); x.st.forEach(function (s) { s[0] = T(s[0]); s[1] = locUrl(s[1]); }); });
       hereUrl = cur.si > -1 ? L.st[cur.si][1] : "";
     }
+    /* v12 (Marc 03/12): on every country map (*-map.html) the line shows Main Menu + the 11 country maps + Country guides. */
+    var isMaps = false, MPM = !isHome && /^\/countries\/([a-z-]+)-map\.html$/.exec(norm(basePath()));
+    if (MPM) { var mlr = mapsLine(MPM[1], AL); if (mlr) { AL = mlr.line; alSi = mlr.si; isMaps = true; } }
     var mmPill = "";
     var nav = document.createElement("nav"); if (atTop) nav.setAttribute("data-top", "1");
-    nav.id = "ppc-metro"; nav.className = "ppc-metro ppc-metro--v9" + (isHome ? "" : " ppc-metro--al") + (!isHome && AL.mil ? " ppc-metro--mil" : "") + (!isHome && AL.st.length >= 7 ? " ppc-metro--fit" : "") + (!isHome && AL.st.length >= 13 ? " ppc-metro--fitx" : ""); nav.setAttribute("aria-label", T("@Metro map of the site"));
+    nav.id = "ppc-metro"; nav.className = "ppc-metro ppc-metro--v9" + (isHome ? "" : " ppc-metro--al") + (!isHome && AL.mil ? " ppc-metro--mil" : "") + (!isHome && !isMaps && AL.st.length >= 7 ? " ppc-metro--fit" : "") + (!isHome && !isMaps && AL.st.length >= 13 ? " ppc-metro--fitx" : "") + (isMaps ? " ppc-metro--maps" : ""); nav.setAttribute("aria-label", T("@Metro map of the site"));
     if (LANG) nav.setAttribute("lang", LANG);
     /* v9b (Marc 01/12): one continuous metro line in the header, one station per main section (head station of each line) */
     var SHORT = ["USA & world", "Vet & clinics", "Airlines", "Questions", "Guides", "Rides & stays", "Community", "Pro", "Military"];
@@ -458,7 +584,7 @@
       bul = '<ol class="ppc-al" style="--lc:' + AL.c + '">' +
         AL.st.map(function (s, i) {
           var on = i === alSi;
-          return '<li class="ppc-al__st' + (on ? " is-on" : "") + (AL.mil ? " is-mil" : "") + (isTop(s[1]) ? " is-top" : "") + '"><a href="' + s[1] + '"' + (on ? ' aria-current="page"' : "") + '><span class="ppc-al__dot" aria-hidden="true"></span><span class="ppc-al__lbl">' + esc(s[0]) + "</span></a></li>";
+          return '<li class="ppc-al__st' + (on ? " is-on" : "") + (AL.mil ? " is-mil" : "") + (isTop(s[1]) ? " is-top" : "") + '"><a href="' + s[1] + '"' + (on ? ' aria-current="page"' : "") + (s[3] ? ' title="' + esc(s[3]) + '" aria-label="' + esc(s[3]) + '"' : "") + '><span class="ppc-al__dot" aria-hidden="true"></span><span class="ppc-al__lbl">' + (s[2] ? '<span class="pm-d">' + esc(s[0]) + '</span><span class="pm-m" aria-hidden="true">' + esc(s[2]) + "</span>" : esc(s[0])) + "</span></a></li>";
         }).join("") + "</ol>";
     }
     /* /terminal/ already paints the full yard in [data-ppc-yard-full]. Do not also
@@ -723,6 +849,7 @@
 
   function bootMetro() {
     build();
+    langSwitch();
     buildTerminalYard();
     if (document.fonts && document.fonts.load) {
       document.fonts.load("700 11.5px Inter").then(function () {

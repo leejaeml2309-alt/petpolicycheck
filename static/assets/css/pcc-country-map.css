@@ -123,3 +123,5 @@ html body main.wrap .pcm-list summary h2::after,html body main.wrap .pcm-list su
 .pcm-alert>p:not(.pcm-src){margin:0;font-size:.8rem;line-height:1.45;color:#e8ecf7}
 /* Tall maps (e.g. Germany) stay fully visible on a 1280x800 first screen. */
 @media (min-width:980px){html #country-map.pcm-root .mapcard svg#map{max-height:max(420px,calc(100vh - var(--hh,67px) - 190px))}}
+/* v12: the global fixed language switcher (ppc-metro.js) sits just under the metro bar at the right edge - keep the sticky side panel clear of it */
+@media (min-width:980px){html.ppc-lsw-on .pcm-side{top:calc(var(--hh,67px) + 28px)}html.ppc-lsw-on .pcm-panel{max-height:calc(100vh - var(--hh,67px) - 44px)}}
