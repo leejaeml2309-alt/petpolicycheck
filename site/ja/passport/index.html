@@ -76,6 +76,7 @@
 <link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261203a">
 <link rel="stylesheet" href="/assets/css/ppc-trip-pass.css?v=20261202tp2">
+<link rel="stylesheet" href="/assets/css/pcc-jour5.css?v=20261203j5">
 </head>
 <body class="v-c theme-navy"><a class="skip" data-i18n="site.skip" href="#main">本文へスキップ</a>
 <header class="top"><div class="wrap">
@@ -89,13 +90,14 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList
 document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target))set(false)});
 m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main">
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap pj5 pj5-pass" id="main">
 <link href="/assets/css/passport.css?v=20261203a" rel="stylesheet"/>
 <link rel="stylesheet" href="/assets/css/pcc-faq-2026.css?v=20261202f1">
 <section class="wrap" id="ppc-passport" style="padding:18px 0 40px;max-width:1200px;margin:0 auto">
 <p class="eyebrow" style="color:var(--gold,#d9b765);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px">旅行プランナー</p>
 <h1 data-i18n="passport.h1" style="font-family:var(--disp,Marcellus,serif);font-weight:400;color:var(--head,#f5efe0);margin:0 0 8px">ペット旅行パスポート</h1>
 <p class="sub" style="color:var(--mut,#a9b3a4);max-width:62ch;margin:0 0 16px">ルート、ペット、航空会社を選ぶと、日付入りのチェックリスト、落とし穴、1ページの搭乗券風PDFを作成できます。規則はCDC、USDA APHIS、CFIA、GOV.UK、EU、SENASICAの公式情報源に基づいています。法的助言・獣医学的助言ではありません。各手順の前に再確認してください。</p>
+<div class="pj5-cta no-print"><a class="pj5-btn" href="#f">ルートを入力 ↓</a><a class="pj5-btn alt" href="/ja/trip-passes/">A-to-Z Trip Pass · $14.99</a><a class="pj5-btn alt" href="/ja/planner/">この旅を計画する</a></div>
 <div class="pp-grid">
 <form aria-label="ルート" id="f">
 <div class="row"><div><label for="from">出発地</label><select id="from"></select></div><div><label for="to">到着地</label><select id="to"></select></div></div>
@@ -155,7 +157,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </tbody></table></div>
 <p>航空会社とAVMAからのアドバイス：夏は早朝または夜遅くの便、冬は昼頃または午後の便を選び、可能であれば直行便をご利用ください。</p>
 <h3>関連ページ</h3>
-<ul><li>抗体検査の日程のカウントダウン：<a href="/ja/titer-calculator/">180-Day Rabies Titer &amp; Entry Reverse Countdown</a></li><li>獣医師での手順：<a href="/ja/vet-prep/">ペットとの旅行：獣医師が準備すべきこと</a></li><li>航空会社の料金の比較：<a href="/ja/airlines/compare/">航空会社料金・機内比較</a></li><li>短頭種：<a href="/ja/airlines/snub-nosed-breeds.html">短頭種（鼻の短い犬種・猫種）：航空会社の規則</a></li><li>犬の米国入国：<a href="/ja/cdc-dog-import-form/">CDC Dog Import Form</a> · <a href="/ja/countries/usa.html#federal">米国の連邦規則</a></li><li>関連ガイド: <a href="/ja/calm-pet-on-flight/">鎮静剤を使わずに飛行機で犬や猫を落ち着かせる方法</a></li></ul>
+<ul><li>抗体検査の日程のカウントダウン：<a href="/ja/titer-calculator/">180日 狂犬病抗体価・入国逆算カウントダウン</a></li><li>獣医師での手順：<a href="/ja/vet-prep/">ペットとの旅行：獣医師が準備すべきこと</a></li><li>航空会社の料金の比較：<a href="/ja/airlines/compare/">航空会社料金・機内比較</a></li><li>短頭種：<a href="/ja/airlines/snub-nosed-breeds.html">短頭種（鼻の短い犬種・猫種）：航空会社の規則</a></li><li>犬の米国入国：<a href="/ja/cdc-dog-import-form/">CDC Dog Import Form</a> · <a href="/ja/countries/usa.html#federal">米国の連邦規則</a></li><li>関連ガイド: <a href="/ja/calm-pet-on-flight/">鎮静剤を使わずに飛行機で犬や猫を落ち着かせる方法</a></li></ul>
 <details class="pp-src"><summary>出典（13）</summary>
 <ul><li><a href="https://www.aphis.usda.gov/pet-travel/us-to-foreign-country/cost-to-endorse" target="_blank" rel="noopener">USDA APHIS：ペットの健康証明書の裏書き費用</a></li><li><a href="https://www.aphis.usda.gov/pet-travel/pet-travel-process-overview" target="_blank" rel="noopener">USDA APHIS：ペット旅行の手続きの概要（VEHCS、発送、前払い伝票）</a></li><li><a href="https://www.aphis.usda.gov/working-aphis-endorsement-office" target="_blank" rel="noopener">USDA APHIS：APHIS裏書き窓口の利用方法（受付時間、持ち込み不可、進捗状況の問い合わせ不可）</a></li><li><a href="https://vehcs-training.aphis.usda.gov/VEHCSHelp/Frequently_Asked_Questions_(FAQ).pdf" target="_blank" rel="noopener">USDA APHIS：VEHCSのよくある質問（PDF）</a></li><li><a href="https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-canada" target="_blank" rel="noopener">USDA APHIS：米国からカナダへのペット旅行（デジタルの裏書きが認められます）</a></li><li><a href="https://www.cbp.gov/sites/default/files/documents/WelcomeToTheUS.pdf" target="_blank" rel="noopener">U.S. CBP：米国へようこそ、乗り継ぎ便（PDF）</a></li><li><a href="https://www.cdc.gov/importation/dogs/faqs.html" target="_blank" rel="noopener">CDC：犬の輸入に関するよくある質問（入国地、途中降機）</a></li><li><a href="https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/pets-in-baggage-compartment" target="_blank" rel="noopener">Alaska AirlinesとHawaiian Airlines：手荷物室のペット</a></li><li><a href="https://www.aa.com/web/i18n/travel-info/special-assistance/pets.html" target="_blank" rel="noopener">American Airlines：ペット（乗り継ぎ、料金、気温による制限）</a></li><li><a href="https://www.aircanada.com/ca/en/aco/home/plan/special-assistance/pets.html" target="_blank" rel="noopener">Air Canada：ペットとの旅行（コードシェア、夏季・冬季の制限）</a></li><li><a href="https://img.static-af.com/m/28d3345af68762f/original/EN-Discharge-responsibility.pdf" target="_blank" rel="noopener">Air France：免責同意書と貨物室での輸送条件（PDF）</a></li><li><a href="https://www.alaskacargo.com/petconnect/restrictions" target="_blank" rel="noopener">Alaska Air Cargo：Pet Connectの制限（天候）</a></li><li><a href="https://www.ecfr.gov/current/title-9/chapter-I/subchapter-A/part-3/subpart-A/subject-group-ECFR4a6ea7a6a9bf9a2/section-3.19" target="_blank" rel="noopener">eCFR：9 CFR 3.19、ターミナル施設</a></li></ul>
 <p>本文中のその他のリンク： <a href="https://www.united.com/en/us/fly/travel/animals.html" target="_blank" rel="noopener">United Airlines：ペットとの旅行</a> · <a href="https://www.delta.com/us/en/pet-travel/overview" target="_blank" rel="noopener">Delta：ペット旅行の概要</a> · <a href="https://www.lufthansa.com/us/en/travelling-with-animals" target="_blank" rel="noopener">Lufthansa：動物との旅行</a> · <a href="https://www.avma.org/resources-tools/pet-owners/petcare/traveling-your-pet-faq" target="_blank" rel="noopener">AVMA：ペットとの旅行に関するよくある質問</a></p>

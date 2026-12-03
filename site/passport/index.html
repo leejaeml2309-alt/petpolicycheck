@@ -71,6 +71,7 @@
 <link rel="stylesheet" href="../assets/site-search.css?v=20261117sb2">
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261203a"><link rel="stylesheet" id="ppc-ticket-css" href="/assets/css/ppc-ticket.css?v=20261128tk8">
 <link rel="stylesheet" href="/assets/css/ppc-trip-pass.css?v=20261202tp2">
+<link rel="stylesheet" href="/assets/css/pcc-jour5.css?v=20261203j5">
 </head>
 <body class="v-c theme-navy"><a class="skip" href="#main" data-i18n="site.skip">Skip to content</a>
 <header class="top"><div class="wrap">
@@ -84,13 +85,14 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList
 document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target))set(false)});
 m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main">
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap pj5 pj5-pass" id="main">
 <link rel="stylesheet" href="../assets/css/passport.css?v=20261203a">
 <link rel="stylesheet" href="/assets/css/pcc-faq-2026.css?v=20261202f1">
 <section class="wrap" id="ppc-passport" style="padding:18px 0 40px;max-width:1200px;margin:0 auto">
 <p class="eyebrow" style="color:var(--gold,#d9b765);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;margin:0 0 6px">Trip planner</p>
 <h1 style="font-family:var(--disp,Marcellus,serif);font-weight:400;color:var(--head,#f5efe0);margin:0 0 8px" data-i18n="passport.h1">Pet Travel Passport</h1>
 <p class="sub" style="color:var(--mut,#a9b3a4);max-width:62ch;margin:0 0 16px">Your route, your pet, your airline → a dated checklist, the traps, and a 1-page boarding-style PDF. Rules are drawn from official CDC, USDA APHIS, CFIA, GOV.UK, EU and SENASICA sources. Not legal or veterinary advice — re-check before each step.</p>
+<div class="pj5-cta no-print"><a class="pj5-btn" href="#f">Fill in my route ↓</a><a class="pj5-btn alt" href="/trip-passes/">A-to-Z Trip Pass · $14.99</a><a class="pj5-btn alt" href="/planner/">Plan this trip</a></div>
 <div class="pp-grid">
 <form id="f" aria-label="Route">
   <div class="row"><div><label for="from">From</label><select id="from"></select></div><div><label for="to">To</label><select id="to"></select></div></div>
