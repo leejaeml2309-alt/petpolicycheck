@@ -119,3 +119,7 @@ html body main.wrap .pcm-list summary h2::after,html body main.wrap .pcm-list su
  #usa-map.pcm-root .pcm-list .grid,#country-map.pcm-root .pcm-list .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
  .pcm-btn{padding:6px 10px;font-size:.78rem;white-space:normal;text-align:center}
 }
+.pcm-alert h3{color:#f0b45a!important;text-transform:none!important;letter-spacing:.02em!important;font-size:.76rem!important}
+.pcm-alert>p:not(.pcm-src){margin:0;font-size:.8rem;line-height:1.45;color:#e8ecf7}
+/* Tall maps (e.g. Germany) stay fully visible on a 1280x800 first screen. */
+@media (min-width:980px){html #country-map.pcm-root .mapcard svg#map{max-height:max(420px,calc(100vh - var(--hh,67px) - 190px))}}

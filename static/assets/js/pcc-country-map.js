@@ -6,7 +6,7 @@
    free Google Maps search links (no API key).
    Page config: <script type="application/json" id="pcm-config">{...}</script>
      lang, name (localised country name), q (country term for Google Maps queries),
-     unit ("state" | "prefecture" | "province" | "region"), guide, planner,
+     unit ("state" | "prefecture" | "province" | "region" | "community" | "land" | "provter"), guide, planner,
      natTitle, rules [[label, text], ...], src, pickHint, names {code: localised name},
      qnames {code: English name used in Google Maps queries},
      stateRules (true = read window.USA_RULES[code]), legacyMore (true = keep the
@@ -19,13 +19,13 @@
   try { C = JSON.parse(cfgEl.textContent); } catch (e) { return; }
 
   var DICT = {
-    en: { state: 'State', prefecture: 'Prefecture', province: 'Province', region: 'Region', city: 'City', airport: 'Airport', country: 'Country overview', stateRules: 'State entry rules', cvi: 'Health certificate (CVI)', rabies: 'Rabies', airports: 'Airports', hubs: 'Main international airports', noAp: 'No airport marked here on the map.', gm: 'Open in Google Maps', gVet: 'Vets & clinics', gAir: 'Airport & pet relief areas', gHotel: 'Pet-friendly hotels', plan: 'Plan this trip', guide: 'Full country guide', newTab: 'opens in a new tab', source: 'Source' },
-    fr: { state: 'État', prefecture: 'Préfecture', province: 'Province', region: 'Région', city: 'Ville', airport: 'Aéroport', country: 'Vue d’ensemble du pays', stateRules: 'Règles d’entrée de l’État', cvi: 'Certificat sanitaire (CVI)', rabies: 'Rage', airports: 'Aéroports', hubs: 'Principaux aéroports internationaux', noAp: 'Aucun aéroport indiqué ici sur la carte.', gm: 'Ouvrir dans Google Maps', gVet: 'Vétérinaires et cliniques', gAir: 'Aéroport et espaces animaux', gHotel: 'Hôtels acceptant les animaux', plan: 'Planifier ce voyage', guide: 'Guide complet du pays', newTab: 's’ouvre dans un nouvel onglet', source: 'Source' },
-    es: { state: 'Estado', prefecture: 'Prefectura', province: 'Provincia', region: 'Región', city: 'Ciudad', airport: 'Aeropuerto', country: 'Vista general del país', stateRules: 'Reglas de entrada del estado', cvi: 'Certificado sanitario (CVI)', rabies: 'Rabia', airports: 'Aeropuertos', hubs: 'Principales aeropuertos internacionales', noAp: 'No hay ningún aeropuerto marcado aquí en el mapa.', gm: 'Abrir en Google Maps', gVet: 'Veterinarios y clínicas', gAir: 'Aeropuerto y zonas para mascotas', gHotel: 'Hoteles que admiten mascotas', plan: 'Planificar este viaje', guide: 'Guía completa del país', newTab: 'se abre en una pestaña nueva', source: 'Fuente' },
-    de: { state: 'Bundesstaat', prefecture: 'Präfektur', province: 'Provinz', region: 'Region', city: 'Stadt', airport: 'Flughafen', country: 'Länderüberblick', stateRules: 'Einreiseregeln des Bundesstaats', cvi: 'Gesundheitszeugnis (CVI)', rabies: 'Tollwut', airports: 'Flughäfen', hubs: 'Wichtigste internationale Flughäfen', noAp: 'Hier ist auf der Karte kein Flughafen markiert.', gm: 'In Google Maps öffnen', gVet: 'Tierärzte & Kliniken', gAir: 'Flughafen & Tierbereiche', gHotel: 'Haustierfreundliche Hotels', plan: 'Diese Reise planen', guide: 'Länderleitfaden', newTab: 'öffnet in neuem Tab', source: 'Quelle' },
-    it: { state: 'Stato', prefecture: 'Prefettura', province: 'Provincia', region: 'Regione', city: 'Città', airport: 'Aeroporto', country: 'Panoramica del Paese', stateRules: 'Regole d’ingresso dello Stato', cvi: 'Certificato sanitario (CVI)', rabies: 'Rabbia', airports: 'Aeroporti', hubs: 'Principali aeroporti internazionali', noAp: 'Nessun aeroporto segnato qui sulla mappa.', gm: 'Apri in Google Maps', gVet: 'Veterinari e cliniche', gAir: 'Aeroporto e aree per animali', gHotel: 'Hotel che accettano animali', plan: 'Pianifica questo viaggio', guide: 'Guida completa del Paese', newTab: 'si apre in una nuova scheda', source: 'Fonte' },
-    ja: { state: '州', prefecture: '都道府県', province: '州', region: '地域', city: '都市', airport: '空港', country: '国の概要', stateRules: '州の入国規則', cvi: '健康証明書（CVI）', rabies: '狂犬病', airports: '空港', hubs: '主な国際空港', noAp: 'この地域には地図上の空港がありません。', gm: 'Google マップで開く', gVet: '獣医・動物病院', gAir: '空港とペットリリーフエリア', gHotel: 'ペット可のホテル', plan: 'この旅を計画する', guide: '国別ガイド（完全版）', newTab: '新しいタブで開きます', source: '出典' },
-    ko: { state: '주', prefecture: '현', province: '주', region: '지역', city: '도시', airport: '공항', country: '국가 개요', stateRules: '주 입국 규정', cvi: '건강증명서(CVI)', rabies: '광견병', airports: '공항', hubs: '주요 국제공항', noAp: '지도에 표시된 공항이 없습니다.', gm: 'Google 지도에서 열기', gVet: '동물병원·수의사', gAir: '공항 반려동물 구역', gHotel: '반려동물 동반 호텔', plan: '이 여행 계획하기', guide: '국가 전체 가이드', newTab: '새 탭에서 열림', source: '출처' }
+    en: { community: 'Autonomous community', land: 'State (Land)', provter: 'Province / territory', alert: 'Regional rule', state: 'State', prefecture: 'Prefecture', province: 'Province', region: 'Region', city: 'City', airport: 'Airport', country: 'Country overview', stateRules: 'State entry rules', cvi: 'Health certificate (CVI)', rabies: 'Rabies', airports: 'Airports', hubs: 'Main international airports', noAp: 'No airport marked here on the map.', gm: 'Open in Google Maps', gVet: 'Vets & clinics', gAir: 'Airport & pet relief areas', gHotel: 'Pet-friendly hotels', plan: 'Plan this trip', guide: 'Full country guide', newTab: 'opens in a new tab', source: 'Source' },
+    fr: { community: 'Communauté autonome', land: 'Land', provter: 'Province / territoire', alert: 'Règle régionale', state: 'État', prefecture: 'Préfecture', province: 'Province', region: 'Région', city: 'Ville', airport: 'Aéroport', country: 'Vue d’ensemble du pays', stateRules: 'Règles d’entrée de l’État', cvi: 'Certificat sanitaire (CVI)', rabies: 'Rage', airports: 'Aéroports', hubs: 'Principaux aéroports internationaux', noAp: 'Aucun aéroport indiqué ici sur la carte.', gm: 'Ouvrir dans Google Maps', gVet: 'Vétérinaires et cliniques', gAir: 'Aéroport et espaces animaux', gHotel: 'Hôtels acceptant les animaux', plan: 'Planifier ce voyage', guide: 'Guide complet du pays', newTab: 's’ouvre dans un nouvel onglet', source: 'Source' },
+    es: { community: 'Comunidad autónoma', land: 'Estado federado', provter: 'Provincia / territorio', alert: 'Regla regional', state: 'Estado', prefecture: 'Prefectura', province: 'Provincia', region: 'Región', city: 'Ciudad', airport: 'Aeropuerto', country: 'Vista general del país', stateRules: 'Reglas de entrada del estado', cvi: 'Certificado sanitario (CVI)', rabies: 'Rabia', airports: 'Aeropuertos', hubs: 'Principales aeropuertos internacionales', noAp: 'No hay ningún aeropuerto marcado aquí en el mapa.', gm: 'Abrir en Google Maps', gVet: 'Veterinarios y clínicas', gAir: 'Aeropuerto y zonas para mascotas', gHotel: 'Hoteles que admiten mascotas', plan: 'Planificar este viaje', guide: 'Guía completa del país', newTab: 'se abre en una pestaña nueva', source: 'Fuente' },
+    de: { community: 'Autonome Gemeinschaft', land: 'Bundesland', provter: 'Provinz / Territorium', alert: 'Regionale Regel', state: 'Bundesstaat', prefecture: 'Präfektur', province: 'Provinz', region: 'Region', city: 'Stadt', airport: 'Flughafen', country: 'Länderüberblick', stateRules: 'Einreiseregeln des Bundesstaats', cvi: 'Gesundheitszeugnis (CVI)', rabies: 'Tollwut', airports: 'Flughäfen', hubs: 'Wichtigste internationale Flughäfen', noAp: 'Hier ist auf der Karte kein Flughafen markiert.', gm: 'In Google Maps öffnen', gVet: 'Tierärzte & Kliniken', gAir: 'Flughafen & Tierbereiche', gHotel: 'Haustierfreundliche Hotels', plan: 'Diese Reise planen', guide: 'Länderleitfaden', newTab: 'öffnet in neuem Tab', source: 'Quelle' },
+    it: { community: 'Comunità autonoma', land: 'Land', provter: 'Provincia / territorio', alert: 'Regola regionale', state: 'Stato', prefecture: 'Prefettura', province: 'Provincia', region: 'Regione', city: 'Città', airport: 'Aeroporto', country: 'Panoramica del Paese', stateRules: 'Regole d’ingresso dello Stato', cvi: 'Certificato sanitario (CVI)', rabies: 'Rabbia', airports: 'Aeroporti', hubs: 'Principali aeroporti internazionali', noAp: 'Nessun aeroporto segnato qui sulla mappa.', gm: 'Apri in Google Maps', gVet: 'Veterinari e cliniche', gAir: 'Aeroporto e aree per animali', gHotel: 'Hotel che accettano animali', plan: 'Pianifica questo viaggio', guide: 'Guida completa del Paese', newTab: 'si apre in una nuova scheda', source: 'Fonte' },
+    ja: { community: '自治州', land: '州', provter: '州・準州', alert: '地域の規則', state: '州', prefecture: '都道府県', province: '州', region: '地域', city: '都市', airport: '空港', country: '国の概要', stateRules: '州の入国規則', cvi: '健康証明書（CVI）', rabies: '狂犬病', airports: '空港', hubs: '主な国際空港', noAp: 'この地域には地図上の空港がありません。', gm: 'Google マップで開く', gVet: '獣医・動物病院', gAir: '空港とペットリリーフエリア', gHotel: 'ペット可のホテル', plan: 'この旅を計画する', guide: '国別ガイド（完全版）', newTab: '新しいタブで開きます', source: '出典' },
+    ko: { community: '자치공동체', land: '주', provter: '주·준주', alert: '지역 규정', state: '주', prefecture: '현', province: '주', region: '지역', city: '도시', airport: '공항', country: '국가 개요', stateRules: '주 입국 규정', cvi: '건강증명서(CVI)', rabies: '광견병', airports: '공항', hubs: '주요 국제공항', noAp: '지도에 표시된 공항이 없습니다.', gm: 'Google 지도에서 열기', gVet: '동물병원·수의사', gAir: '공항 반려동물 구역', gHotel: '반려동물 동반 호텔', plan: '이 여행 계획하기', guide: '국가 전체 가이드', newTab: '새 탭에서 열림', source: '출처' }
   };
   var T = DICT[C.lang] || DICT.en;
   var GM_TERMS = { vet: 'veterinarian', air: 'airport pet relief area', hotel: 'pet friendly hotels' };
@@ -131,6 +131,14 @@
     return h + '</div>';
   }
 
+  /* Region-specific rule from the page's own verified map data (e.g. breed bans). */
+  function specialHtml(a) {
+    var d = window.PPC_MAP && window.PPC_MAP.data;
+    var sp = a && d && d.special && d.special[a];
+    if (!sp || !sp.title || !sp.rule) return '';
+    var src = sp.src ? '<p class="pcm-src">' + esc(T.source) + (C.lang === 'fr' ? ' : ' : ': ') + '<a href="' + esc(sp.src) + '" target="_blank" rel="noopener noreferrer">' + esc(sp.src.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]) + '</a></p>' : '';
+    return '<div class="pcm-block pcm-alert"><h3>⚠ ' + esc(T.alert) + ' · ' + esc(sp.title) + '</h3><p>' + esc(sp.rule) + '</p>' + src + '</div>';
+  }
   function nationalHtml(collapsed) {
     if (!C.rules || !C.rules.length) return '';
     var body = '<ul class="pcm-rules">' + C.rules.map(function (r) {
@@ -170,6 +178,15 @@
     ['States', 'États', 'Estados', 'Bundesstaaten', 'Stati', '州'],
     ['Cities', 'Villes', 'Ciudades', 'Städte', 'Città', '都市'],
     ['Capital', 'Capitale', 'Capital', 'Hauptstadt', 'Capitale', '州都'],
+    ['Regions', 'Régions', 'Regiones', 'Regionen', 'Regioni', '地域'],
+    ['International airports', 'Aéroports internationaux', 'Aeropuertos internacionales', 'Internationale Flughäfen', 'Aeroporti internazionali', '国際空港'],
+    ['Label colour legend', 'Légende des couleurs', 'Leyenda de colores', 'Legende der Beschriftungen', 'Legenda dei colori', 'ラベルの凡例'],
+    ['Airport, linked to its city', 'Aéroport, relié à sa ville', 'Aeropuerto, unido a su ciudad', 'Flughafen, mit seiner Stadt verbunden', 'Aeroporto, collegato alla sua città', '空港（都市と線で結ばれています）'],
+    ['German flag colours (north → south)', 'Couleurs du drapeau allemand (nord → sud)', 'Colores de la bandera alemana (norte → sur)', 'Farben der deutschen Flagge (Nord → Süd)', 'Colori della bandiera tedesca (nord → sud)', 'ドイツ国旗の色（北→南）'],
+    ['Main city', 'Ville principale', 'Ciudad principal', 'Wichtige Stadt', 'Città principale', '主要都市'],
+    ['Alert', 'Alerte', 'Alerta', 'Warnung', 'Avviso', '注意'],
+    ['Province / territory', 'Province / territoire', 'Provincia / territorio', 'Provinz / Territorium', 'Provincia / territorio', '州・準州'],
+    ['Division', 'Division administrative', 'División', 'Verwaltungseinheit', 'Divisione', '行政区域'],
     ['Airports', 'Aéroports', 'Aeropuertos', 'Flughäfen', 'Aeroporti', '空港'],
     ['Map zoom', 'Zoom de la carte', 'Zoom del mapa', 'Karten-Zoom', 'Zoom della mappa', '地図のズーム'],
     ['Zoom in', 'Zoom avant', 'Acercar', 'Vergrößern', 'Ingrandisci', '拡大'],
@@ -276,6 +293,7 @@
     if (!z.a && C.pickHint) h += '<p class="pcm-hint">' + esc(C.pickHint) + '</p>';
     h += gmapsHtml(z);
     h += stateRulesHtml(z.a);
+    if (!C.stateRules) h += specialHtml(z.a);
     h += nationalHtml(!!hasState);
     h += airportsHtml(z);
     h += '<div class="pcm-links"><a class="pcm-btn" href="' + esc(C.planner) + '">' + esc(T.plan) + '</a><a class="pcm-btn alt" href="' + esc(C.guide) + '">' + esc(T.guide) + '</a></div>';
