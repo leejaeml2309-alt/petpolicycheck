@@ -1,0 +1,120 @@
+/* pcc-jour3 20261203j3 — /forum/, /forum/pet-travel-stories/, /airlines/compare/ and /terminal/ on the PCC 2.0 layout
+   (same tokens as pcc-top-answer.css / pcc-pro-hotels.css: navy cards, gold rules, crimson primary buttons, centred hero).
+   Scoped to main.pj3 so the metro header, footer and every forum / comparator script stay untouched. */
+main.pj3{--pj3-gold:#c9a24f;--pj3-gold-l:#f0d58c;--pj3-ink:#f6efd8;--pj3-txt:#c3cbe6;--pj3-mut:#aab4d4;--pj3-red:#dc2f3c}
+/* ---- hero ---- */
+.pj3-hero{text-align:center;padding:6px 0 2px;max-width:1040px;margin:0 auto}
+html body main.pj3 .pj3-hero .sec-eyebrow,html[class*="theme-"] body main.pj3 .sec-eyebrow{display:none!important}
+.pj3-eyebrow{margin:0 0 2px;font:700 .72rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d4af37}
+html body main.pj3 .pj3-hero h1,html body main.pj3 #ppc-compare>h1{margin:0 0 4px;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:clamp(1.45rem,2.5vw,1.95rem);line-height:1.15;color:var(--pj3-ink);text-align:center}
+html body main.pj3 .pj3-hero h1::after,html body main.pj3 #ppc-compare>h1::after{content:none;display:none}
+html body main.pj3 .pj3-sub{margin:0 auto;max-width:64rem;font-size:.84rem;line-height:1.4;color:var(--pj3-mut);text-align:center}
+/* ---- quick-access card ---- */
+.pj3-card{box-sizing:border-box;margin:10px 0;padding:12px 14px;border:1.5px solid rgba(212,175,55,.4);border-radius:14px;background:linear-gradient(180deg,#0b2a4a,#072448);box-shadow:0 10px 26px rgba(0,0,0,.35);color:#e3e8f7}
+.pj3-tag{display:inline-block;margin:0 8px 0 0;padding:2px 9px;border-radius:999px;background:var(--pj3-gold);color:#072448;font:800 .68rem/1.5 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;vertical-align:2px}
+.pj3-direct{margin:0 auto 10px;max-width:72rem;text-align:center;font-size:.95rem;line-height:1.45;color:#eef1fa}
+.pj3-direct b{color:var(--pj3-ink)}
+.pj3-tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:8px}
+.pj3-tiles>li{margin:0;min-width:0;padding:0}
+.pj3-tiles>li::before,.pj3-tiles>li::marker{content:none}
+html body main.pj3 .pj3-tiles a{box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;height:100%;padding:9px 10px 10px;border:1px solid rgba(212,175,55,.32);border-radius:11px;background:rgba(4,16,40,.55);text-align:center;text-decoration:none;color:var(--pj3-txt);transition:border-color .15s,background .15s}
+html body main.pj3 .pj3-tiles a:hover,html body main.pj3 .pj3-tiles a:focus-visible{border-color:#d4af37;background:rgba(201,162,79,.1);text-decoration:none}
+html body main.pj3 .pj3-tiles a:focus-visible{outline:2px solid #f0d58c;outline-offset:2px}
+html body main.pj3 .pj3-tiles a[aria-current]{border-color:#d4af37;box-shadow:inset 0 0 0 1px rgba(212,175,55,.55)}
+.pj3-tiles .k{display:block;font:700 .64rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--pj3-gold)}
+.pj3-tiles .t{display:block;margin:2px 0 2px;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.1rem;line-height:1.2;color:var(--pj3-ink)}
+.pj3-tiles .d{display:block;font-size:.79rem;line-height:1.35;color:var(--pj3-txt)}
+.pj3-tiles .go{display:inline-flex;margin-top:auto;padding-top:6px;font:700 .78rem/1.2 Inter,system-ui,sans-serif;color:var(--pj3-gold-l)}
+html body main.pj3 .pj3-tiles a.pri{border-color:rgba(220,47,60,.75);background:linear-gradient(180deg,rgba(220,47,60,.2),rgba(4,16,40,.55))}
+html body main.pj3 .pj3-tiles a.pri .go{color:#ffd3d6}
+.pj3-chips{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px 6px;margin:10px 0 0}
+.pj3-chips>span{font:700 .68rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--pj3-gold);margin-right:4px}
+html body main.pj3 .pj3-chips a{padding:2px 11px;border:1px solid rgba(201,162,79,.5);border-radius:999px;font-size:.8rem;line-height:1.55;color:var(--pj3-gold-l);text-decoration:none;background:rgba(4,16,40,.5)}
+html body main.pj3 .pj3-chips a:hover,html body main.pj3 .pj3-chips a:focus-visible{background:rgba(201,162,79,.16)}
+/* ---- buttons ---- */
+.pj3-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin:10px 0 0}
+html body main.pj3 .pj3-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 18px;border-radius:999px;background:var(--pj3-red);border:1.5px solid var(--pj3-red);color:#fff!important;font:700 .9rem/1.2 Inter,system-ui,sans-serif;text-decoration:none!important;box-shadow:0 6px 16px rgba(220,47,60,.28);box-sizing:border-box}
+html body main.pj3 .pj3-btn:hover,html body main.pj3 .pj3-btn:focus-visible{background:#c22533;border-color:#c22533}
+html body main.pj3 .pj3-btn.alt{background:transparent;border-color:var(--pj3-gold);color:var(--pj3-gold-l)!important;box-shadow:none}
+html body main.pj3 .pj3-btn.alt:hover,html body main.pj3 .pj3-btn.alt:focus-visible{background:rgba(201,162,79,.14)}
+html body main.pj3 .pj3-btn::after{content:none}
+/* ---- click-to-open detail ---- */
+.pj3-more{margin:10px 0;border:1.5px solid rgba(212,175,55,.3);border-radius:14px;background:rgba(7,36,72,.55)}
+.pj3-more>summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 14px;cursor:pointer;list-style:none;font-family:Marcellus,Georgia,serif;font-size:1.06rem;color:var(--pj3-ink)}
+.pj3-more>summary::-webkit-details-marker{display:none}
+.pj3-more>summary::before{content:"";flex:none;width:9px;height:9px;border-right:2px solid var(--pj3-gold);border-bottom:2px solid var(--pj3-gold);transform:rotate(-45deg);transition:transform .15s}
+.pj3-more[open]>summary::before{transform:rotate(45deg)}
+.pj3-more>summary:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+.pj3-more>.fintro{margin:0;padding:0 16px 12px;color:var(--pj3-txt);font-size:.9rem;line-height:1.5}
+.pj3-more>.fintro>h2:first-child{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pj3-more>.fintro h3{margin:10px 0 4px;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1rem;color:var(--pj3-ink)}
+.pj3-more>.fintro a{color:#e9cf86}
+
+/* ================= forum (index + Pet Travel Stories): green forum accents -> navy / gold ================= */
+html body main.pj3 .fnav{justify-content:center;margin:8px 0 10px;padding:6px 8px;background:rgba(4,16,40,.6)!important;background-image:none!important;border:1px solid rgba(212,175,55,.4)!important;border-radius:999px;box-shadow:none!important}
+html body main.pj3 .fnav a{color:#e3e8f7!important;font-size:.86rem;background:transparent!important}
+html body main.pj3 .fnav a:hover,html body main.pj3 .fnav a:focus-visible{background:rgba(201,162,79,.16)!important;color:var(--pj3-ink)!important}
+html body main.pj3 .fnav a[aria-current]{background:var(--pj3-gold)!important;color:#072448!important}
+html body main.pj3 .ftopics{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:10px 0}
+html body main.pj3 .ftopics .fh{font:700 .68rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--pj3-gold);margin-right:4px}
+html body main.pj3 .ftopic{padding:3px 12px;border:1px solid rgba(201,162,79,.5)!important;border-radius:999px;background:rgba(4,16,40,.5)!important;color:var(--pj3-gold-l)!important;font-size:.82rem;text-decoration:none;box-shadow:none!important}
+html body main.pj3 .ftopic:hover,html body main.pj3 .ftopic:focus-visible{background:rgba(201,162,79,.16)!important}
+html body main.pj3 .ftopic[aria-current],html body main.pj3 .ftopic.on,html body main.pj3 .ftopic.is-on{background:var(--pj3-gold)!important;color:#072448!important}
+html body main.pj3 .ffilters{margin:10px 0;padding:8px 16px 4px;background:linear-gradient(180deg,#0b2a4a,#072448)!important;border:1.5px solid rgba(212,175,55,.4)!important;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+html body main.pj3 .ffilters .fh{margin:2px 0 6px;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.02rem;color:var(--pj3-ink);text-align:center}
+html body main.pj3 .ffilters .fh::after{content:none!important;display:none!important}
+html body main.pj3 .fgrid{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:6px 12px}
+html body main.pj3 .fgrid label{color:var(--pj3-gold);font-size:.74rem;letter-spacing:.04em}
+html body main.pj3 .ffilters input,html body main.pj3 .ffilters select{padding:6px 9px;font-size:.88rem;background:rgba(4,16,40,.75)!important;border:1px solid rgba(212,175,55,.35)!important;color:#eef1fa!important}
+html body main.pj3 .ffilters input::placeholder{color:#8f9bc0}
+html body main.pj3 .ffilters input:focus,html body main.pj3 .ffilters select:focus{outline:2px solid #d4af37;outline-offset:1px}
+html body main.pj3 .fbtns{justify-content:center;margin:8px 0}
+html body main.pj3 .fbtn{background:var(--pj3-red)!important;color:#fff!important;border:1.5px solid var(--pj3-red);box-shadow:0 6px 16px rgba(220,47,60,.25)!important}
+html body main.pj3 .fbtn:hover,html body main.pj3 .fbtn:focus-visible{background:#c22533!important}
+html body main.pj3 .fbtn.alt{background:transparent!important;color:var(--pj3-gold-l)!important;border-color:var(--pj3-gold);box-shadow:none!important}
+html body main.pj3 .fbtn.alt:hover,html body main.pj3 .fbtn.alt:focus-visible{background:rgba(201,162,79,.14)!important}
+html body main.pj3 #fstatus,html body main.pj3 #sstatus{text-align:center;color:var(--pj3-mut)}
+html body main.pj3 .ftag{background:rgba(4,16,40,.6)!important;color:var(--pj3-gold-l)!important;border:1px solid rgba(201,162,79,.45)!important}
+html body main.pj3 .ftag.t-transport{background:rgba(201,162,79,.18)!important;color:var(--pj3-ink)!important}
+html body main.pj3 .squote{background:rgba(4,16,40,.55)!important;border-left-color:var(--pj3-gold)!important}
+html body main.pj3 .flist>li:not(.ppc-ticket){background:linear-gradient(180deg,#0b2a4a,#072448)!important;border:1.5px solid rgba(212,175,55,.4)!important;border-radius:14px;box-shadow:0 10px 26px rgba(0,0,0,.3);color:var(--pj3-txt)}
+html body main.pj3 .flist>li:not(.ppc-ticket) .sh,html body main.pj3 .flist>li:not(.ppc-ticket) h2,html body main.pj3 .flist>li:not(.ppc-ticket) h3{color:var(--pj3-ink)!important}
+html body main.pj3 .flist>li:not(.ppc-ticket) a{color:#e9cf86!important}
+html body main.pj3 .flist>li:not(.ppc-ticket) .fmeta{color:var(--pj3-mut)!important}
+html body main.pj3>p.small,html body main.pj3>p.note{text-align:center;color:var(--pj3-mut)}
+html body main.pj3>p.small a,html body main.pj3>p.note a{color:#e9cf86}
+
+/* ================= /airlines/compare/ ================= */
+html body main.pj3 #ppc-compare{padding-top:4px}
+html body main.pj3 #ppc-compare>.eyebrow{margin:0 0 2px;text-align:center;font:700 .72rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d4af37}
+html body main.pj3 #ppc-compare>.cmp-lead{margin:0 auto;max-width:60rem;font-size:.86rem;line-height:1.4;color:var(--pj3-mut);text-align:center}
+html body main.pj3 #ppc-compare>.pj3-cta{margin:8px 0 10px}
+html body main.pj3 #ppc-compare>.pj3-cta .pj3-btn{min-height:36px;padding:6px 16px;font-size:.86rem}
+html body main.pj3 .cmp-uk{border:1.5px solid rgba(212,175,55,.35);border-left:4px solid var(--pj3-gold);border-radius:12px;background:rgba(7,36,72,.55);padding:8px 14px;color:var(--pj3-txt)}
+html body main.pj3 .ppc-src{border:1.5px solid rgba(212,175,55,.35)!important;border-radius:14px;background:linear-gradient(180deg,#0b2a4a,#072448)!important;color:var(--pj3-txt)}
+html body main.pj3 .ppc-src a{color:#e9cf86}
+html body main.pj3 .ppc-src__flag{background:rgba(4,16,40,.55)!important;border-color:rgba(220,47,60,.55)!important}
+html body main.pj3 .ppc-next>h2,html body main.pj3 #ppc-growth-discover>h2{text-align:center}
+html body main.pj3 #ppc-growth-discover>p.sub{text-align:center;color:var(--pj3-mut)!important}
+html body main.pj3 #ppc-growth-discover>p:last-child{justify-content:center}
+html body main.pj3 .ppc-next__pro{text-align:center}
+
+/* ================= /terminal/ ================= */
+html body main.pj3.tp .pj3-hero{padding-top:8px}
+html body main.pj3.tp .pj3-card{margin:10px 0 14px}
+html body main.pj3.tp .tp-plan{margin-top:6px}
+
+@media (max-width:1020px){.pj3-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){
+ .pj3-card{padding:10px 10px 12px}
+ .pj3-tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ html body main.pj3 .pj3-tiles a{padding:7px 8px 8px}
+ .pj3-tiles .t{font-size:.98rem}
+ .pj3-tiles .d,.pj3-tiles .go{display:none}
+ .pj3-direct{font-size:.88rem;margin-bottom:8px}
+ html body main.pj3 .pj3-btn{flex:0 1 auto;min-height:36px;padding:6px 12px;font-size:.84rem}
+ html body main.pj3 .pj3-sub{font-size:.8rem}
+ html body main.pj3.tp .pj3-hero{padding-top:34px}
+ html body main.pj3 .fnav{border-radius:14px}
+ html body main.pj3 .fgrid{grid-template-columns:1fr 1fr}
+}

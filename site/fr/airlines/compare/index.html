@@ -69,6 +69,7 @@
 <link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261203a">
 <link rel="stylesheet" href="/assets/css/ppc-crate-calc.css?v=20261202cc4">
+<link rel="stylesheet" href="/assets/css/pcc-jour3.css?v=20261203j3">
 </head>
 <body class="v-c"><a class="skip" data-i18n="site.skip" href="#main">Aller au contenu</a>
 <header class="top"><div class="wrap">
@@ -82,13 +83,13 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList
 document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target))set(false)});
 m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main">
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap pj3" id="main">
 <link rel="stylesheet" href="/assets/css/airlines-comparator.css?v=20261201cmp10">
 <section class="wrap" id="ppc-compare">
 <p class="eyebrow" data-i18n="compare.eyebrow">Compagnies · Comparateur</p>
 <h1 id="comparator-heading" data-i18n="compare.h1">Comparateur frais &amp; cabine compagnies</h1>
 <p class="sub cmp-lead" data-i18n="compare.ui.sub">Choisissez 2 ou 3 compagnies, indiquez la taille de votre sac, et voyez s’il passe sous le siège — à l’échelle.</p>
-<p class="cc-pill"><a href="/fr/crate-calculator/" data-ppc-ev="crate_calc_click" data-cta="compare_to_crate">Calculer la taille de ma caisse IATA →</a></p>
+<div class="pj3-cta"><a class="pj3-btn" href="/fr/planner/" data-cta="compare_to_planner">Planifier mon voyage</a><a class="pj3-btn" href="/fr/crate-calculator/" data-ppc-ev="crate_calc_click" data-cta="compare_to_crate">Calculer la taille de ma caisse IATA</a><a class="pj3-btn alt" href="/fr/crate-calculator/#have-carrier" data-cta="compare_to_have_carrier">J’ai déjà un sac de transport</a></div>
 
 <div class="cmp-selected" id="cmpSelected"></div>
 
