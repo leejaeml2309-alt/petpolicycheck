@@ -1,0 +1,121 @@
+/* pcc-country-map 20261203m1 — PCC 2.0 "Cockpit" country-map template (shared).
+   Option A "Carte en vedette": centred hero, 1-line key strip with 2 red CTAs,
+   map (≈63%) + live cockpit panel (≈37%) side by side from 980px, stacked below.
+   Applies to any *-map.html page whose map root (#usa-map or #country-map) has
+   class "pcm-root". Loaded after the legacy map CSS. */
+.pcm-root{display:flex;flex-direction:column}
+.pcm-root>*{min-width:0}
+.pcm-root>.pcm-hero{order:1}.pcm-root>.pcm-strip{order:2}.pcm-root>.app{order:3}.pcm-root>.pcm-list{order:4}.pcm-root>#map-switch{order:5}
+/* hero */
+.pcm-hero{text-align:center;padding:2px 0 0;margin:0 auto;max-width:1040px}
+html body main.wrap .pcm-hero .sec-eyebrow,html[class*="theme-"] body .pcm-hero .sec-eyebrow{display:none!important}
+html body main.wrap .pcm-hero h1{margin:0 0 2px;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:clamp(1.4rem,2.3vw,1.8rem);line-height:1.15;color:#f6efd8;text-align:center}
+html body main.wrap .pcm-hero h1::after{content:none;display:none}
+.pcm-hero .pcm-subt{margin:0 auto;max-width:60rem;font-size:.84rem;line-height:1.35;color:#aab4d4}
+.pcm-hero .pcm-subt::before{content:"\2713\00a0";color:#d4af37}
+/* key strip */
+.pcm-strip{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 10px;padding:6px 8px;border:1px solid rgba(212,175,55,.35);border-radius:999px;background:linear-gradient(180deg,#0b2a4a,#072448);box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.pcm-facts{display:flex;gap:6px;list-style:none;margin:0;padding:0;min-width:0;flex:1 1 auto}
+.pcm-facts>li{display:flex;align-items:baseline;gap:6px;margin:0;padding:4px 10px;min-width:0;flex:1 1 auto;border-radius:999px;background:rgba(4,16,40,.55);border:1px solid rgba(212,175,55,.22);white-space:nowrap;overflow:hidden}
+.pcm-facts .k{flex:none;font:700 .62rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#c9a24f}
+.pcm-facts .v{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:.8rem;line-height:1.3;color:#eef1fa}
+.pcm-cta{display:flex;gap:6px;flex:none}
+.pcm-btn{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 14px;border-radius:999px;background:#dc2f3c;border:1.5px solid #dc2f3c;color:#fff!important;font:700 .82rem/1.2 Inter,system-ui,sans-serif;text-decoration:none!important;box-shadow:0 6px 16px rgba(220,47,60,.28);white-space:nowrap;box-sizing:border-box}
+.pcm-btn:hover,.pcm-btn:focus-visible{background:#c22533;border-color:#c22533}
+.pcm-btn:focus-visible,.pcm-gbtn:focus-visible,.pcm-chip:focus-visible,.pcm-list summary:focus-visible{outline:2px solid #f0d58c;outline-offset:2px}
+.pcm-btn.alt{background:transparent;border-color:#c9a24f;color:#f0d58c!important;box-shadow:none}
+.pcm-btn.alt:hover,.pcm-btn.alt:focus-visible{background:rgba(201,162,79,.14)}
+.pcm-btn::after{content:none!important}
+/* cockpit grid */
+#usa-map.pcm-root .app,#country-map.pcm-root .app{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
+@media (min-width:980px){
+ #usa-map.pcm-root .app,#country-map.pcm-root .app{grid-template-columns:minmax(0,63fr) minmax(0,37fr)}
+}
+#usa-map.pcm-root .mapcard,#country-map.pcm-root .mapcard{margin:0;padding:8px 10px 6px;border:1px solid rgba(212,175,55,.35);border-radius:14px;background:linear-gradient(180deg,#0b2a4a,#072448);box-shadow:0 10px 26px rgba(0,0,0,.35)}
+#usa-map.pcm-root .maptools,#country-map.pcm-root .maptools{margin:0 2px 4px;gap:8px;flex-wrap:nowrap}
+#usa-map.pcm-root .legend,#country-map.pcm-root .legend{font-size:.72rem;gap:4px 10px;color:#aab4d4}
+#usa-map.pcm-root .mapnote,#country-map.pcm-root .mapnote{margin:4px 4px 0;font-size:.72rem;color:#aab4d4}
+/* right column */
+.pcm-side{min-width:0;display:flex;flex-direction:column;gap:10px}
+@media (min-width:980px){.pcm-side{position:sticky;top:calc(var(--hh,67px) + 8px)}}
+.pcm-panel{box-sizing:border-box;margin:0;padding:12px 14px 14px;border:1px solid rgba(212,175,55,.35);border-radius:14px;background:linear-gradient(180deg,#0b2a4a,#072448);box-shadow:0 10px 26px rgba(0,0,0,.35);color:#e3e8f7;scroll-margin-top:calc(var(--hh,67px) + 10px)}
+@media (min-width:980px){.pcm-panel{max-height:calc(100vh - var(--hh,67px) - 24px);overflow:auto;scrollbar-width:thin;scrollbar-color:#3a5a8a transparent}}
+.pcm-eye{margin:0;font:700 .66rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#c9a24f}
+html body main.wrap .pcm-panel h2.pcm-h{margin:2px 0 0;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.45rem;line-height:1.15;color:#f6efd8;text-align:left}
+html body main.wrap .pcm-panel h2.pcm-h::after,html body main.wrap .pcm-panel h2.pcm-h::before{content:none;display:none}
+.pcm-sub{margin:2px 0 8px;font-size:.78rem;color:#aab4d4}
+.pcm-hint{margin:-2px 0 8px;font-size:.8rem;line-height:1.4;color:#c3cbe6}
+.pcm-block{margin:8px 0 0;padding:8px 0 0;border-top:1px solid rgba(212,175,55,.18)}
+html body main.wrap .pcm-block h3,.pcm-nat>summary{margin:0 0 6px;font:700 .68rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#c9a24f}
+html body main.wrap .pcm-block h3::after{content:none;display:none}
+.pcm-nat>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:28px}
+.pcm-nat>summary::-webkit-details-marker{display:none}
+.pcm-nat>summary::before{content:"";flex:none;width:7px;height:7px;border-right:2px solid #c9a24f;border-bottom:2px solid #c9a24f;transform:rotate(-45deg);transition:transform .15s}
+.pcm-nat[open]>summary::before{transform:rotate(45deg)}
+.pcm-kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0;font-size:.82rem;line-height:1.35}
+.pcm-kv dt{color:#aab4d4}
+.pcm-kv dd{margin:0;color:#f6efd8}
+.pcm-note{margin:6px 0 0;font-size:.8rem;line-height:1.4;color:#c3cbe6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pcm-src{margin:4px 0 0;font-size:.72rem;color:#8e9abd}
+.pcm-src a,.pcm-panel .pcm-rules a{color:#e9cf86}
+.pcm-rules{list-style:none;margin:0;padding:0}
+.pcm-rules li{position:relative;margin:0 0 5px;padding-left:16px;font-size:.8rem;line-height:1.38;color:#c3cbe6}
+.pcm-rules li::before{content:"\2713";position:absolute;left:0;top:0;color:#d4af37;font-weight:700}
+.pcm-rules li b{color:#f6efd8}
+.pcm-muted{margin:0;font-size:.8rem;color:#aab4d4}
+.pcm-chips{display:flex;flex-wrap:wrap;gap:5px}
+.pcm-chip{appearance:none;cursor:pointer;margin:0;padding:4px 10px;min-height:30px;border-radius:999px;border:1px solid rgba(120,170,230,.55);background:rgba(4,16,40,.55);color:#dbe6ff;font:600 .76rem/1.2 Inter,system-ui,sans-serif}
+.pcm-chip:hover,.pcm-chip[aria-pressed="true"]{border-color:#d4af37;color:#f6efd8;background:rgba(212,175,55,.16)}
+.pcm-gbtns{display:grid;grid-template-columns:1fr;gap:6px}
+.pcm-gbtn{display:flex;align-items:center;gap:8px;min-height:38px;padding:6px 12px;border-radius:10px;border:1px solid rgba(212,175,55,.38);background:rgba(4,16,40,.6);color:#f6efd8!important;text-decoration:none!important;font:600 .84rem/1.25 Inter,system-ui,sans-serif;box-sizing:border-box;min-width:0}
+.pcm-gbtn:hover,.pcm-gbtn:focus-visible{border-color:#d4af37;background:rgba(212,175,55,.14)}
+.pcm-gbtn::after{content:"\2197";margin-left:auto;color:#d4af37;font-weight:700}
+.pcm-gi{flex:none;font-size:1rem}
+.pcm-gl{flex:none}
+.pcm-gz{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;font-size:.76rem;color:#aab4d4}
+.pcm-gz::before{content:"· "}
+.pcm-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pcm-links{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding-top:10px;border-top:1px solid rgba(212,175,55,.18)}
+.pcm-links .pcm-btn{flex:1 1 auto}
+/* legacy detail drawer (USA: city booking guides) */
+.pcm-more{border:1px solid rgba(212,175,55,.3);border-radius:12px;background:rgba(4,16,40,.55)}
+.pcm-more>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;font:600 .84rem/1.3 Inter,system-ui,sans-serif;color:#f0d58c}
+.pcm-more>summary::-webkit-details-marker{display:none}
+.pcm-more>summary::before{content:"";flex:none;width:7px;height:7px;border-right:2px solid #c9a24f;border-bottom:2px solid #c9a24f;transform:rotate(-45deg);transition:transform .15s}
+.pcm-more[open]>summary::before{transform:rotate(45deg)}
+#usa-map.pcm-root .pcm-more .panel,#country-map.pcm-root .pcm-more .panel{position:static;max-height:none;overflow:visible;margin:0;border:0;border-top:1px solid rgba(212,175,55,.2);border-radius:0 0 12px 12px;box-shadow:none}
+.pcm-root .pcm-more .panel .sec[data-sec="5"],.pcm-root .pcm-more .panel .empty>.disc:last-child{display:none!important}
+.pcm-root #panel[hidden]{display:none!important}
+/* list of states / prefectures below the map */
+#usa-map.pcm-root .pcm-list,#country-map.pcm-root .pcm-list{margin:16px 0 8px}
+.pcm-list>details{border:1px solid rgba(212,175,55,.3);border-radius:14px;background:linear-gradient(180deg,#0b2a4a,#072448);padding:0 12px}
+.pcm-list summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:46px}
+.pcm-list summary::-webkit-details-marker{display:none}
+.pcm-list summary::before{content:"";flex:none;width:8px;height:8px;border-right:2px solid #c9a24f;border-bottom:2px solid #c9a24f;transform:rotate(-45deg);transition:transform .15s}
+.pcm-list details[open]>summary::before{transform:rotate(45deg)}
+html body main.wrap .pcm-list summary h2{margin:0;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.15rem;color:#f6efd8}
+html body main.wrap .pcm-list summary h2::after,html body main.wrap .pcm-list summary h2::before{content:none;display:none}
+#usa-map.pcm-root .pcm-list .grid,#country-map.pcm-root .pcm-list .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:0 0 12px}
+#usa-map.pcm-root .pcm-list .grid button,#country-map.pcm-root .pcm-list .grid button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:row;align-items:center;gap:6px;min-height:36px;padding:5px 9px;border:1px solid rgba(212,175,55,.22);border-radius:9px;background:rgba(4,16,40,.55);font-size:.8rem;line-height:1.2;color:#dbe2f5;text-align:left;min-width:0}
+#usa-map.pcm-root .pcm-list .grid button:hover,#country-map.pcm-root .pcm-list .grid button:hover,#usa-map.pcm-root .pcm-list .grid button.sel,#country-map.pcm-root .pcm-list .grid button.sel{border-color:#d4af37;background:rgba(212,175,55,.16);color:#f6efd8}
+#usa-map.pcm-root .pcm-list .grid button:focus-visible,#country-map.pcm-root .pcm-list .grid button:focus-visible{outline:2px solid #f0d58c;outline-offset:1px}
+#usa-map.pcm-root .pcm-list .grid button>*,#country-map.pcm-root .pcm-list .grid button>*{min-width:0}
+#usa-map.pcm-root .pcm-list .grid button svg,#usa-map.pcm-root .pcm-list .grid button img{width:22px!important;height:22px!important;flex:none}
+#country-map.pcm-root .pcm-list .grid button b{flex:none;font:700 .7rem/1 Inter,system-ui,sans-serif;color:#c9a24f;letter-spacing:.06em}
+#country-map.pcm-root .pcm-list .grid button em{margin-left:auto;font-style:normal;font-size:.66rem;color:#e9cf86}
+#usa-map.pcm-root #map-switch,#country-map.pcm-root #map-switch{margin:6px 0 4px;justify-content:center}
+/* mobile */
+@media (max-width:979px){
+ .pcm-strip{flex-direction:column;align-items:stretch;border-radius:16px}
+ .pcm-facts{flex-direction:column}
+ .pcm-facts>li{white-space:normal;border-radius:10px}
+ .pcm-facts .v{overflow:visible}
+ .pcm-cta .pcm-btn{flex:1 1 0}
+}
+@media (max-width:480px){
+ html body main.wrap .pcm-hero h1{font-size:1.3rem}
+ .pcm-hero .pcm-subt{font-size:.8rem}
+ #usa-map.pcm-root .maptools,#country-map.pcm-root .maptools{flex-wrap:wrap}
+ #usa-map.pcm-root .pcm-list .grid,#country-map.pcm-root .pcm-list .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .pcm-btn{padding:6px 10px;font-size:.78rem;white-space:normal;text-align:center}
+}
