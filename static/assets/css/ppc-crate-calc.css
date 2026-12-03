@@ -33,19 +33,16 @@ html body.cc-page main.wrap .cc-hero .sec-eyebrow{display:none!important}
 .cc-meas{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:12px;align-items:center}
 .cc-fig{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#072448;box-shadow:0 0 0 1px rgba(212,175,55,.45)}
 .cc-fig::before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(to right,rgba(79,211,255,.08) 1px,transparent 1px),linear-gradient(to bottom,rgba(79,211,255,.08) 1px,transparent 1px),linear-gradient(to right,rgba(79,211,255,.22) 1px,transparent 1px),linear-gradient(to bottom,rgba(79,211,255,.22) 1px,transparent 1px);background-size:12px 12px,12px 12px,60px 60px,60px 60px}
-.cc-bp{position:absolute;inset:0;z-index:1;width:100%;height:100%;object-fit:fill;pointer-events:none;display:block}
-/* 3 Dec 2026: one blueprint + one A/B/C/D overlay per preset (data-art = dog | cat | shihtzu | bengal | mainecoon) */
-.cc-fig .cc-bp{display:none}
-.cc-fig[data-art=dog] .cc-bp-dog,.cc-fig[data-art=cat] .cc-bp-cat,.cc-fig[data-art=shihtzu] .cc-bp-shihtzu,.cc-fig[data-art=bengal] .cc-bp-bengal,.cc-fig[data-art=mainecoon] .cc-bp-mainecoon{display:block}
+/* 3 Dec 2026 (c2): Marc's drawings (light line on transparent PNG) placed at true scale by ppc-crate-calc.js; A/B/C/D drawn on their landmarks */
+.cc-art{position:absolute;z-index:1;height:auto;max-width:none;pointer-events:none;display:block;user-select:none}
+.cc-art-p{left:9.5%;top:23%;width:54%}.cc-art-f{left:79.5%;top:17%;width:18.5%}
 .cc-svg{position:absolute;inset:0;z-index:2;width:100%;height:100%;display:block;pointer-events:none}
-.cc-fig .cc-dims{display:none}
-.cc-fig[data-art=dog] .cc-dims-dog,.cc-fig[data-art=cat] .cc-dims-cat,.cc-fig[data-art=shihtzu] .cc-dims-shihtzu,.cc-fig[data-art=bengal] .cc-dims-bengal,.cc-fig[data-art=mainecoon] .cc-dims-mainecoon{display:inline}
+.cc-floor line{stroke:#cfe8ff;stroke-width:1.6;opacity:.85}
 .cc-dim line{stroke:#f0d58c;stroke-width:2.2}.cc-ah{fill:#f0d58c}
 .cc-ext{stroke:#8fc9ee;stroke-width:1.2;stroke-dasharray:6 5;opacity:.85}
 .cc-lab circle{fill:#072448;stroke:#d4af37;stroke-width:2}.cc-lab text{fill:#f0d58c;font:700 22px Inter,Arial,sans-serif}
 .cc-val{fill:#fff;font:600 20px Inter,Arial,sans-serif;paint-order:stroke;stroke:#072448;stroke-width:4px}
 .cc-tb{fill:#8fc9ee;font:600 14px Inter,Arial,sans-serif;letter-spacing:.12em}
-.cc-floor line{stroke:#cfe8ff;stroke-width:1.6;opacity:.85}
 .cc-frame{fill:none;stroke:#d4af37;stroke-opacity:.55;stroke-width:1.2}
 .cc-flds{display:grid;gap:7px}
 .cc-fld{display:grid;grid-template-columns:1.7rem minmax(0,1fr);column-gap:8px;align-items:center}
