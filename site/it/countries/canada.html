@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-ppc-locale="it" lang="it" class="theme-law" data-section="law">
+<html data-ppc-locale="it" lang="it" class="theme-law pcc-guide" data-section="law">
 <head>
 <meta charset="utf-8"/>
 <script>/* ppc-lang-guard 20261129b1: the page language follows the URL (or ?lang=, or a language the visitor clicked), never the browser language. */(function(){var d=document.documentElement,m=location.pathname.match(/^\/(es|it|fr|de|ja)(?=\/|$)/);try{var s=localStorage,L=['en','es','it','fr','de','ja'],q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2).toLowerCase();if(m)s.setItem('ppc_lang',m[1]);else if(L.indexOf(q)>=0)s.setItem('ppc_lang',q);else if(s.getItem('ppc_lang_explicit')!=='1'||L.indexOf(s.getItem('ppc_lang')||'')<0)s.setItem('ppc_lang','en');}catch(e){}d.classList.add('ppc-boot');document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){d.classList.remove('ppc-boot');},0);});})();</script><style>/* ppc-boot 20261129b1: inner content stays hidden until the metro strip and boarding-pass frames are built (no layout jump); CSS fallback after 2.5s. */html.ppc-boot body>*:not(header):not(.skip){visibility:hidden;animation:ppcBootReveal 0s linear 2.5s forwards}@keyframes ppcBootReveal{to{visibility:visible}}</style>
@@ -70,6 +70,8 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://petpolicycheck.com/it/"}, {"@type": "ListItem", "position": 2, "name": "Norme di viaggio con animali per il Canada", "item": "https://petpolicycheck.com/it/countries/canada.html"}]}</script>
 <link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261203a">
+<link rel="stylesheet" href="/assets/css/pcc-top-answer.css?v=20261203t5">
+<link rel="stylesheet" href="/assets/css/pcc-country-guide.css?v=20261203g1">
 </head>
 <body class="v-c">
 <a class="skip" data-i18n="site.skip" href="#main">Vai al contenuto</a>
@@ -86,8 +88,12 @@ m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main">
 <nav class="crumbs"><a href="/it/">Home</a> › Canada</nav>
-<aside aria-label="Mappa del viaggio con animali in Canada" class="usa-map-tease"><p>Mappa interattiva di tutte le 10 province e i 3 territori. Apra una regione per le regole CFIA, poi un hub per le aree di sollievo, i veterinari, VIA Rail, gli hotel e la toelettatura.</p><p><a class="btn" href="/it/countries/canada-map.html">Apra la mappa dei viaggi con animali in Canada</a> · <a href="/it/countries/usa-map.html">Mappa USA</a> · <a href="/countries/mexico-map.html">Mappa del Messico</a></p></aside>
+<section class="tqa-hero pcg-hero"><p class="tqa-eyebrow">Linea 1 · Guida paese</p>
 <h1>Norme di viaggio con animali per il Canada: ingresso CFIA, hub e rientro negli Stati Uniti</h1>
+<p class="tqa-sub">Regole ufficiali d’ingresso per cani e gatti, con fonti e date di verifica più sotto.</p></section>
+<section class="tqa-card pcg-express" aria-label="Riepilogo express e prossimi passi"><p class="pcg-tagrow"><span class="tqa-tag">Riepilogo express</span> <span class="pcg-note">Tratto dalle regole ufficiali di questa pagina. Verificate sempre con l’autorità e la compagnia prima del volo.</span></p>
+<ul class="tqa-facts"><li><span class="k">Microchip</span><span class="v">Non richiesto dalla CFIA</span><span class="d">La compagnia può richiederlo; necessario per il rientro negli USA (CDC)</span></li><li><span class="k">Rabbia e titolazione</span><span class="v">Certificato da 3 mesi</span><span class="d">Cani da 3 mesi: certificato antirabbico valido (EN/FR) di un veterinario abilitato</span></li><li><span class="k">Certificato sanitario</span><span class="v">Nessuno per cani da 8 mesi</span><span class="d">Cani non accompagnati sotto gli 8 mesi: certificato veterinario entro 72 h</span></li><li><span class="k">Permesso d’importazione</span><span class="v">Animali personali: nessuno</span><span class="d">Cani commerciali (rivendita, adozione, soccorso): permesso d’importazione</span></li></ul>
+<div class="tqa-cta"><a class="tqa-btn" href="/it/countries/canada-map.html">Apri la mappa interattiva del paese</a><a class="tqa-btn" href="/it/planner/">Pianifica questo viaggio</a></div></section>
 <p class="lead">Norme federali della Canadian Food Inspection Agency (CFIA), con controlli di frontiera della CBSA. Verificato il 2026-11-06. Confermi sempre con la CFIA e con la Sua compagnia aerea prima di volare.</p>
 <section id="federal"><h2>Norme federali (CFIA)</h2>
 <p>Autorità: <a href="https://inspection.canada.ca/en/importing-food-plants-animals/pets" rel="noopener" target="_blank">Canadian Food Inspection Agency (CFIA) — controlli di frontiera della CBSA</a>.</p>
@@ -155,7 +161,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><h4 data-i18n="site.foot.aboutcol">Chi siamo</h4><ul><li><a href="/it/about.html" data-i18n="site.foot.about">Chi siamo e avvertenze</a></li><li><a href="/it/terms.html" data-i18n="site.foot.terms">Termini</a></li><li><a href="/it/refund-policy.html" data-i18n="site.foot.refund">Politica di rimborso</a></li><li><a href="/it/privacy.html" data-i18n="site.foot.privacy">Privacy</a></li><li><a href="/it/contact.html" data-i18n="site.foot.contact">Contatti</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">Il nostro blog di viaggio</a></li></ul></div>
 </div>
 
-<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/it/terms.html">Terms</a>.</p></div></footer>
+<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. Tutti i diritti riservati. Contenuti, dati, grafica e immagini non possono essere copiati o riprodotti senza autorizzazione scritta. Vedere i <a href="/it/terms.html">Termini</a>.</p></div></footer>
 <script defer="" src="/assets/site-search.js?v=20261129b1"></script>
 <script defer="" src="/assets/ppc-header.js?v=20261111itespguides"></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261129b1"></script>

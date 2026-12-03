@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="theme-law" data-ppc-locale="es" lang="es" data-section="law">
+<html class="theme-law pcc-guide" data-ppc-locale="es" lang="es" data-section="law">
 <head>
 <meta charset="utf-8"/>
 <script>/* ppc-lang-guard 20261129b1: the page language follows the URL (or ?lang=, or a language the visitor clicked), never the browser language. */(function(){var d=document.documentElement,m=location.pathname.match(/^\/(es|it|fr|de|ja)(?=\/|$)/);try{var s=localStorage,L=['en','es','it','fr','de','ja'],q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2).toLowerCase();if(m)s.setItem('ppc_lang',m[1]);else if(L.indexOf(q)>=0)s.setItem('ppc_lang',q);else if(s.getItem('ppc_lang_explicit')!=='1'||L.indexOf(s.getItem('ppc_lang')||'')<0)s.setItem('ppc_lang','en');}catch(e){}d.classList.add('ppc-boot');document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){d.classList.remove('ppc-boot');},0);});})();</script><style>/* ppc-boot 20261129b1: inner content stays hidden until the metro strip and boarding-pass frames are built (no layout jump); CSS fallback after 2.5s. */html.ppc-boot body>*:not(header):not(.skip){visibility:hidden;animation:ppcBootReveal 0s linear 2.5s forwards}@keyframes ppcBootReveal{to{visibility:visible}}</style>
@@ -69,6 +69,8 @@
 <link href="/assets/css/ppc-pro-banner.css?v=20261110petdesk" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261203a"/>
 <link rel="stylesheet" href="/assets/css/ppc-trip-pass.css?v=20261202tp2"/>
+<link rel="stylesheet" href="/assets/css/pcc-top-answer.css?v=20261203t5">
+<link rel="stylesheet" href="/assets/css/pcc-country-guide.css?v=20261203g1">
 </head>
 <body class="v-c"><a class="skip" data-i18n="site.skip" href="#main">Saltar al contenido</a>
 <header class="top"><div class="wrap">
@@ -84,12 +86,12 @@ m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main">
 <nav class="crumbs"><a href="/es/">Inicio</a> › Japón</nav>
-<aside aria-label="Mapa de viaje con mascotas de Japón" class="usa-map-tease">
-<p>Mapa interactivo de las prefecturas de Japón, las principales ciudades y los aeropuertos internacionales oficiales. Las normas de entrada al país figuran más abajo.</p>
-<p><a class="btn" href="/es/countries/japan-map.html">Abra el mapa de viaje con mascotas de Japón</a></p>
-<p><a href="/es/countries/usa-map.html">Mapa EE. UU.</a> · <a href="/es/countries/canada-map.html">Mapa Canadá</a> · <a href="/es/countries/mexico-map.html">Mapa México</a> · <a href="/es/countries/france-map.html">Mapa Francia</a> · <a href="/es/countries/italy-map.html">Mapa Italia</a> · <a href="/es/countries/spain-map.html">Mapa España</a> · <a href="/es/countries/south-korea-map.html">Mapa Corea</a> · <a href="/es/countries/japan-map.html">Mapa Japón</a> · <a href="/es/countries/australia-map.html">Mapa Australia</a></p>
-</aside>
+<section class="tqa-hero pcg-hero"><p class="tqa-eyebrow">Línea 1 · Guía de país</p>
 <h1>Normas de viaje con mascotas para Japón: importación AQS desde regiones no designadas</h1>
+<p class="tqa-sub">Normas oficiales de entrada de perros y gatos, con fuentes y fechas de verificación más abajo.</p></section>
+<section class="tqa-card pcg-express" aria-label="Resumen exprés y próximos pasos"><p class="pcg-tagrow"><span class="tqa-tag">Resumen exprés</span> <span class="pcg-note">Extraído de las normas oficiales de esta página. Confirme siempre con la autoridad y su aerolínea antes de volar.</span></p>
+<ul class="tqa-facts"><li><span class="k">Microchip</span><span class="v">ISO, antes de la 1.ª vacuna</span><span class="d">Chip ISO 11784/11785 de 15 dígitos; por ahora no se aceptan los que empiezan por 900 202</span></li><li><span class="k">Rabia y titulación</span><span class="v">2 vacunas + titulación ≥ 0,5</span><span class="d">Después, 180 días o más de espera tras la muestra de sangre (regiones no designadas)</span></li><li><span class="k">Plazos</span><span class="v">Avisar al AQS 40 días antes</span><span class="d">Examen clínico veterinario en los 10 días previos al embarque</span></li><li><span class="k">Cuarentena</span><span class="v">Hasta 180 días</span><span class="d">Si los certificados tienen fallos, a cargo del importador (o devolución)</span></li></ul>
+<div class="tqa-cta"><a class="tqa-btn" href="/es/countries/japan-map.html">Abrir el mapa interactivo del país</a><a class="tqa-btn" href="/es/planner/">Planificar este viaje</a><a class="tqa-btn alt" href="/es/countries/">Todas las guías de país</a></div></section>
 <p class="lead">El Animal Quarantine Service (AQS) de Japón clasifica los países de origen en regiones designadas y no designadas. Los pasos siguientes son las normas oficiales para importar un perro o un gato desde una región no designada. Consulte la lista actual de regiones designadas en las páginas de AQS antes de planificar el viaje. Comprobado el 14 de noviembre de 2026. Confirme siempre con AQS y con su aerolínea antes de viajar.</p>
 <p class="small">Cada norma de entrada lleva la etiqueta <span class="badge-off">Norma oficial</span>. Nada de lo que sigue constituye asesoramiento jurídico ni veterinario.</p>
 <section id="entry-rules">
@@ -154,10 +156,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 <section id="faq">
 <h2>Preguntas frecuentes</h2>
-<h3>¿Puede mi perro volar en cabina a Japón como mascota ordinaria?</h3>
+
+<details class="pcg-faq"><summary>¿Puede mi perro volar en cabina a Japón como mascota ordinaria?</summary>
 <p><span class="badge-off">Norma oficial</span> En los vuelos internacionales operados por ANA y en los vuelos internacionales de JAL, una mascota ordinaria se transporta como carga, no en cabina. Los perros de asistencia certificados son un producto de cabina distinto, gratuito en las páginas de los operadores citadas más arriba. <span class="small">Comprobado el 14 nov 2026</span></p>
-<h3>¿Necesito un título de rabia para entrar en Japón desde Estados Unidos?</h3>
+</details>
+
+<details class="pcg-faq"><summary>¿Necesito un título de rabia para entrar en Japón desde Estados Unidos?</summary>
 <p><span class="badge-off">Norma oficial</span> Si su origen es una región no designada, sí: un título de al menos 0,5 UI/ml y una espera de 180 días después de la toma de sangre, además de los demás pasos de AQS. Consulte la lista actual de regiones designadas en las páginas de AQS. <span class="small">Comprobado el 14 nov 2026</span></p>
+</details>
 </section>
 <aside class="ppc-trip-pass" id="us-japan-trip-pass" aria-label="US to Japan A-to-Z Trip Pass (PDF en inglés)">
 <p class="ppc-trip-pass__note">PDF de 13 páginas en inglés · US → Japan A-to-Z Trip Pass · $14.99</p>
@@ -173,7 +179,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><h4 data-i18n="site.foot.aboutcol">Acerca de</h4><ul><li><a data-i18n="site.foot.about" href="/es/about.html">Acerca de y descargo de responsabilidad</a></li><li><a data-i18n="site.foot.terms" href="/es/terms.html">Términos</a></li><li><a data-i18n="site.foot.refund" href="/es/refund-policy.html">Política de reembolso</a></li><li><a data-i18n="site.foot.privacy" href="/es/privacy.html">Privacidad</a></li><li><a data-i18n="site.foot.contact" href="/es/contact.html">Contacto</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">Nuestro blog de viajes</a></li></ul></div>
 <div><h4><a data-i18n="site.foot.vet_info" href="/es/vet-info/">Info veterinaria</a></h4><ul><li><a data-i18n="site.foot.vet_prep" href="/es/vet-prep/">Preparación veterinaria</a></li><li><a data-i18n="site.nav.health" href="/es/countries/usa.html#federal">Certificado de salud</a></li><li><a href="/es/titer-calculator/">Cuenta atrás del test de anticuerpos</a></li><li><a data-i18n="site.foot.vets" href="/es/partner-vets/">Veterinarios asociados</a></li><li><a data-i18n="site.foot.clinics_usa" href="/es/clinics/usa.html">Clínicas de EE. UU.</a></li></ul></div>
 </div>
-<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/es/terms.html">Terms</a>.</p></div></footer>
+<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. Todos los derechos reservados. El contenido, los datos, el diseño y las imágenes no pueden copiarse ni reproducirse sin permiso por escrito. Consulte los <a href="/es/terms.html">Términos</a>.</p></div></footer>
 <script defer="" src="/assets/site-search.js?v=20261129b1"></script>
 <script defer="" src="/assets/ppc-header.js?v=20261111vetinfo"></script>
 <script defer="" src="/assets/js/ppc-cookie.js?v=20261129b1"></script>

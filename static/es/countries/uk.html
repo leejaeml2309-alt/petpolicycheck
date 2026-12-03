@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="theme-law" data-ppc-locale="es" lang="es" data-section="law">
+<html class="theme-law pcc-guide" data-ppc-locale="es" lang="es" data-section="law">
 <head>
 <meta charset="utf-8"/>
 <script>/* ppc-lang-guard 20261129b1: the page language follows the URL (or ?lang=, or a language the visitor clicked), never the browser language. */(function(){var d=document.documentElement,m=location.pathname.match(/^\/(es|it|fr|de|ja)(?=\/|$)/);try{var s=localStorage,L=['en','es','it','fr','de','ja'],q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2).toLowerCase();if(m)s.setItem('ppc_lang',m[1]);else if(L.indexOf(q)>=0)s.setItem('ppc_lang',q);else if(s.getItem('ppc_lang_explicit')!=='1'||L.indexOf(s.getItem('ppc_lang')||'')<0)s.setItem('ppc_lang','en');}catch(e){}d.classList.add('ppc-boot');document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){d.classList.remove('ppc-boot');},0);});})();</script><style>/* ppc-boot 20261129b1: inner content stays hidden until the metro strip and boarding-pass frames are built (no layout jump); CSS fallback after 2.5s. */html.ppc-boot body>*:not(header):not(.skip){visibility:hidden;animation:ppcBootReveal 0s linear 2.5s forwards}@keyframes ppcBootReveal{to{visibility:visible}}</style>
@@ -68,6 +68,8 @@
 <link href="/assets/css/ppc-pro-banner.css?v=20261110petdesk" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261203a"/>
 <link rel="stylesheet" href="/assets/css/ppc-trip-pass.css?v=20261202tp2"/>
+<link rel="stylesheet" href="/assets/css/pcc-top-answer.css?v=20261203t5">
+<link rel="stylesheet" href="/assets/css/pcc-country-guide.css?v=20261203g1">
 </head>
 <body class="v-c"><a class="skip" data-i18n="site.skip" href="#main">Saltar al contenido</a>
 <header class="top"><div class="wrap">
@@ -83,11 +85,12 @@ m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main">
 <nav class="crumbs"><a href="/es/">Inicio</a> › Reino Unido</nav>
-<aside aria-label="Mapa de viaje con mascotas del Reino Unido" class="usa-map-tease">
-<p>Mapa interactivo de los principales hubs de Gran Bretaña. Abra un hub para ver notas del aeropuerto, veterinarios, hoteles y peluquerías.</p>
-<p><a class="btn" href="/es/countries/uk-map.html">Abrir el mapa de viaje con mascotas del Reino Unido</a> · <a href="/es/countries/usa-map.html">Mapa de EE. UU.</a> · <a href="/es/countries/canada-map.html">Mapa de Canadá</a> · <a href="/es/countries/mexico-map.html">Mapa de México</a></p>
-</aside>
+<section class="tqa-hero pcg-hero"><p class="tqa-eyebrow">Línea 1 · Guía de país</p>
 <h1>Normas para viajar con mascotas al Reino Unido: entrar en Gran Bretaña con un perro o un gato</h1>
+<p class="tqa-sub">Normas oficiales de entrada de perros y gatos, con fuentes y fechas de verificación más abajo.</p></section>
+<section class="tqa-card pcg-express" aria-label="Resumen exprés y próximos pasos"><p class="pcg-tagrow"><span class="tqa-tag">Resumen exprés</span> <span class="pcg-note">Extraído de las normas oficiales de esta página. Confirme siempre con la autoridad y su aerolínea antes de volar.</span></p>
+<ul class="tqa-facts"><li><span class="k">Microchip</span><span class="v">Antes de la vacuna antirrábica</span><span class="d">Si el chip se pone después de la vacuna, hay que revacunar</span></li><li><span class="k">Rabia y titulación</span><span class="v">21 días tras la 1.ª dosis</span><span class="d">Sin titulación desde EE. UU., Canadá o México (países listados)</span></li><li><span class="k">Plazos</span><span class="v">Certificado: 10 días</span><span class="d">Entrar en Gran Bretaña en 10 días; perros: tratamiento contra la tenia 24 h–5 días antes</span></li><li><span class="k">Cuarentena</span><span class="v">Hasta 4 meses</span><span class="d">Si no se cumplen las normas, a su cargo (o entrada denegada por mar)</span></li></ul><ul class="tqa-warn"><li>Tipos de perro prohibidos: necesitan un certificado de exención</li></ul>
+<div class="tqa-cta"><a class="tqa-btn" href="/es/countries/uk-map.html">Abrir el mapa interactivo del país</a><a class="tqa-btn" href="/es/planner/">Planificar este viaje</a><a class="tqa-btn alt" href="/es/countries/">Todas las guías de país</a></div></section>
 <p class="lead">Normas de GOV.UK (Defra / APHA) para introducir un perro, un gato o un hurón de compañía en Gran Bretaña (Inglaterra, Escocia y Gales). Irlanda del Norte sigue las normas de la UE para mascotas (DAERA), no estas normas de GB. Verificado el 10 de noviembre de 2026. Confirme siempre con GOV.UK y su aerolínea antes de volar.</p>
 <p class="small">Cada norma de entrada que figura a continuación está etiquetada como <span class="badge-off">Norma oficial</span>. Nada en esta página está etiquetado como verificado en campo. Cuando una tarifa o un detalle no figura en la página oficial que consultamos, lo decimos en lugar de suponerlo.</p>
 <div class="warn" id="uk-eu-sps-update">
@@ -264,14 +267,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 <section id="faq">
 <h2>FAQ</h2>
-<h3>¿Puede mi perro volar en cabina a Londres?</h3>
+
+<details class="pcg-faq"><summary>¿Puede mi perro volar en cabina a Londres?</summary>
 <p><span class="badge-off">Norma oficial</span> No en un vuelo comercial con destino a Gran Bretaña, salvo que viaje con un perro guía o de asistencia o en un avión privado fletado. Las mascotas viajan como carga en rutas aprobadas. <span class="small">Verificado el 10 nov 2026</span></p>
-<h3>¿Necesita un perro de EE. UU. una titulación antirrábica para Gran Bretaña?</h3>
+</details>
+
+<details class="pcg-faq"><summary>¿Necesita un perro de EE. UU. una titulación antirrábica para Gran Bretaña?</summary>
 <p><span class="badge-off">Norma oficial</span> No. EE. UU. es un país incluido en la lista. Corea del Sur no lo está, por lo que desde Corea se aplican una titulación y una espera de 3 meses. <span class="small">Verificado el 10 nov 2026</span></p>
-<h3>¿Puedo tomar el Eurostar con mi mascota?</h3>
+</details>
+
+<details class="pcg-faq"><summary>¿Puedo tomar el Eurostar con mi mascota?</summary>
 <p><span class="badge-off">Norma oficial</span> No como mascota común en los trenes hacia o desde Londres (ni en Bruselas/Países Bajos–Lille, ni en Eurostar Sun and Snow). Los perros y gatos de asistencia pueden viajar en los trenes de Londres si contacta con Eurostar con al menos 24 horas de antelación. Las mascotas son bienvenidas en las demás rutas de Eurostar entre Bélgica, Francia, Alemania y los Países Bajos (animales pequeños de menos de 6 kg gratis en una transportadora de 45 × 30 × 25 cm; perros más grandes €30). Es una norma del transportista, distinta de las normas de entrada de GOV.UK. <a href="https://www.eurostar.com/uk-en/travel-info/travel-planning/travel-with-pets" rel="noopener" target="_blank">Eurostar</a> <span class="small">Verificado el 10 nov 2026</span></p>
-<h3>¿Irlanda del Norte es lo mismo que Gran Bretaña?</h3>
+</details>
+
+<details class="pcg-faq"><summary>¿Irlanda del Norte es lo mismo que Gran Bretaña?</summary>
 <p><span class="badge-off">Norma oficial</span> No. Contacte con DAERA para viajar a Irlanda del Norte. No mezcle los dos regímenes. <a href="https://www.daera-ni.gov.uk/articles/travelling-pets" rel="noopener" target="_blank">DAERA</a></p>
+</details>
 </section>
 <section id="usa-route-guide">
 <aside class="plink-callout" data-plink-callout="1">
@@ -296,7 +307,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><h4 data-i18n="site.foot.shop">Tienda y comunidad</h4><ul><li><a data-i18n="site.nav.products" href="/es/products/">Productos</a></li><li><a data-i18n="nav.forum" href="/es/forum/">Foro</a></li><li><a data-i18n="site.foot.stories" href="/es/forum/pet-travel-stories/">Historias</a></li><li><a data-i18n="site.foot.pro" href="/es/pro/">B2B Pet Desk</a></li></ul></div>
 <div><h4 data-i18n="site.foot.aboutcol">Acerca de</h4><ul><li><a data-i18n="site.foot.about" href="/es/about.html">Acerca de y descargo de responsabilidad</a></li><li><a data-i18n="site.foot.terms" href="/es/terms.html">Términos</a></li><li><a data-i18n="site.foot.refund" href="/es/refund-policy.html">Política de reembolso</a></li><li><a data-i18n="site.foot.privacy" href="/es/privacy.html">Privacidad</a></li><li><a data-i18n="site.foot.contact" href="/es/contact.html">Contacto</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">Nuestro blog de viajes</a></li></ul></div>
 </div>
-<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/es/terms.html">Terms</a>.</p></div></footer>
+<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. Todos los derechos reservados. El contenido, los datos, el diseño y las imágenes no pueden copiarse ni reproducirse sin permiso por escrito. Consulte los <a href="/es/terms.html">Términos</a>.</p></div></footer>
 <script defer="" src="/assets/site-search.js?v=20261129b1"></script>
 <script defer="" src="/assets/ppc-header.js?v=20261111vetinfo"></script>
 <script defer="" src="/assets/js/ppc-cookie.js?v=20261129b1"></script>

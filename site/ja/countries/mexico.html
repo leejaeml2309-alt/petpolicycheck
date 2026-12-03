@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html class="theme-law" data-ppc-locale="ja" data-section="law" lang="ja">
+<html class="theme-law pcc-guide" data-ppc-locale="ja" data-section="law" lang="ja">
 <head>
 <meta charset="utf-8"/>
 <script>/* ppc-lang-guard 20261129b1: the page language follows the URL (or ?lang=, or a language the visitor clicked), never the browser language. */(function(){var d=document.documentElement,m=location.pathname.match(/^\/(es|it|fr|de|ja)(?=\/|$)/);try{var s=localStorage,L=['en','es','it','fr','de','ja'],q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2).toLowerCase();if(m)s.setItem('ppc_lang',m[1]);else if(L.indexOf(q)>=0)s.setItem('ppc_lang',q);else if(s.getItem('ppc_lang_explicit')!=='1'||L.indexOf(s.getItem('ppc_lang')||'')<0)s.setItem('ppc_lang','en');}catch(e){}d.classList.add('ppc-boot');document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){d.classList.remove('ppc-boot');},0);});})();</script><style>/* ppc-boot 20261129b1: inner content stays hidden until the metro strip and boarding-pass frames are built (no layout jump); CSS fallback after 2.5s. */html.ppc-boot body>*:not(header):not(.skip){visibility:hidden;animation:ppcBootReveal 0s linear 2.5s forwards}@keyframes ppcBootReveal{to{visibility:visible}}</style>
@@ -74,6 +74,8 @@
 <link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
 <link href="/assets/css/ppc-pro-banner.css?v=20261110petdesk" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261203a">
+<link rel="stylesheet" href="/assets/css/pcc-top-answer.css?v=20261203t5">
+<link rel="stylesheet" href="/assets/css/pcc-country-guide.css?v=20261203g1">
 </head>
 <body class="v-c"><a class="skip" data-i18n="site.skip" href="#main">本文へスキップ</a>
 <header class="top"><div class="wrap">
@@ -89,8 +91,12 @@ m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main">
 <nav class="crumbs"><a href="/ja/">ホーム</a> › メキシコ</nav>
-<aside aria-label="メキシコのペット旅行地図" class="usa-map-tease"><p>メキシコの州のインタラクティブマップ。州を開くとSENASICA／OISAの規則（2026年8月のNWS（ラセンウジバエ）証明書を含む）を確認でき、動物病院、ホテル、グルーミングのハブもご覧いただけます。</p><p><a class="btn" href="/ja/countries/mexico-map.html">メキシコのペット旅行マップを開く</a> · <a href="/ja/countries/usa-map.html">米国の地図</a> · <a href="/ja/countries/canada-map.html">カナダの地図</a></p></aside>
+<section class="tqa-hero pcg-hero"><p class="tqa-eyebrow">1号線 · 国別ガイド</p>
 <h1>メキシコのペット旅行の規則：SENASICA、OISA、NWS（ラセンウジバエ）証明書</h1>
+<p class="tqa-sub">犬・猫の公式入国ルール。出典と確認日は下記に掲載しています。</p></section>
+<section class="tqa-card pcg-express" aria-label="早わかりと次のステップ"><p class="pcg-tagrow"><span class="tqa-tag">早わかり</span> <span class="pcg-note">このページの公式ルールから抜粋。出発前に必ず当局と航空会社にご確認ください。</span></p>
+<ul class="tqa-facts"><li><span class="k">マイクロチップ</span><span class="v">メキシコは不要</span><span class="d">米国への帰国時はCDCが要求</span></li><li><span class="k">狂犬病・抗体検査</span><span class="v">米国・カナダから：不要</span><span class="d">その他の国から：出発前15日以内の健康証明書に有効な接種記録</span></li><li><span class="k">期限</span><span class="v">NWS証明書は5日以内</span><span class="d">2026年8月3日以降の米国発の犬。USDA認定獣医師が署名</span></li><li><span class="k">到着時</span><span class="v">OISA検査＋CZI</span><span class="d">身体検査の後にCertificado Zoosanitarioを発行</span></li></ul>
+<div class="tqa-cta"><a class="tqa-btn" href="/ja/countries/mexico-map.html">国別インタラクティブマップを開く</a><a class="tqa-btn" href="/ja/planner/">この旅を計画する</a></div></section>
 <p class="lead">SENASICAによる連邦の規則と、入国地点でのOISAの検査。2026-11-06確認。搭乗前に必ずSENASICAとご利用の航空会社にご確認ください。</p>
 <section id="federal"><h2>連邦の規則（SENASICA／OISA）</h2>
 <p>当局：<a href="https://www.gob.mx/senasica" rel="noopener" target="_blank">SENASICA（Servicio Nacional de Sanidad, Inocuidad y Calidad Agroalimentaria） — 入国地点のOISA検査事務所</a>。</p>
@@ -145,7 +151,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><h4 data-i18n="site.foot.shop">ショップ＆コミュニティ</h4><ul><li><a data-i18n="site.nav.products" href="/ja/products/">製品</a></li><li><a data-i18n="nav.forum" href="/ja/forum/">フォーラム</a></li><li><a data-i18n="site.foot.stories" href="/ja/forum/pet-travel-stories/">体験談</a></li><li><a data-i18n="site.foot.pro" href="/ja/pro/">B2B Pet Desk</a></li></ul></div>
 <div><h4 data-i18n="site.foot.aboutcol">概要</h4><ul><li><a data-i18n="site.foot.about" href="/ja/about.html">概要と免責事項</a></li><li><a data-i18n="site.foot.terms" href="/ja/terms.html">利用規約</a></li><li><a data-i18n="site.foot.refund" href="/ja/refund-policy.html">返金ポリシー</a></li><li><a data-i18n="site.foot.privacy" href="/ja/privacy.html">プライバシー</a></li><li><a data-i18n="site.foot.contact" href="/ja/contact.html">お問い合わせ</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">旅行ブログ</a></li></ul></div>
 </div>
-<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/ja/terms.html">Terms</a>.</p></div></footer>
+<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. 無断転載を禁じます。コンテンツ、データ、デザイン、画像を書面による許可なく複製・転載することはできません。<a href="/ja/terms.html">利用規約</a>をご覧ください。</p></div></footer>
 <script defer="" src="/assets/site-search.js?v=20261129b1"></script>
 <script defer="" src="/assets/ppc-header.js?v=20261110footerk9"></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261129b1"></script>

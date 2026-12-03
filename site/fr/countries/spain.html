@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html data-ppc-locale="fr" lang="fr">
+<html data-ppc-locale="fr" lang="fr" class="pcc-guide">
 <head>
 <meta charset="utf-8"/>
 <script>/* ppc-lang-guard 20261129b1: the page language follows the URL (or ?lang=, or a language the visitor clicked), never the browser language. */(function(){var d=document.documentElement,m=location.pathname.match(/^\/(es|it|fr|de|ja)(?=\/|$)/);try{var s=localStorage,L=['en','es','it','fr','de','ja'],q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2).toLowerCase();if(m)s.setItem('ppc_lang',m[1]);else if(L.indexOf(q)>=0)s.setItem('ppc_lang',q);else if(s.getItem('ppc_lang_explicit')!=='1'||L.indexOf(s.getItem('ppc_lang')||'')<0)s.setItem('ppc_lang','en');}catch(e){}d.classList.add('ppc-boot');document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){d.classList.remove('ppc-boot');},0);});})();</script><style>/* ppc-boot 20261129b1: inner content stays hidden until the metro strip and boarding-pass frames are built (no layout jump); CSS fallback after 2.5s. */html.ppc-boot body>*:not(header):not(.skip){visibility:hidden;animation:ppcBootReveal 0s linear 2.5s forwards}@keyframes ppcBootReveal{to{visibility:visible}}</style>
@@ -68,6 +68,8 @@
 <link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
 <link href="/assets/css/ppc-pro-banner.css?v=20261110petdesk" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261203a">
+<link rel="stylesheet" href="/assets/css/pcc-top-answer.css?v=20261203t5">
+<link rel="stylesheet" href="/assets/css/pcc-country-guide.css?v=20261203g1">
 </head>
 <body class="v-c"><a class="skip" data-i18n="site.skip" href="#main">Aller au contenu</a>
 <header class="top"><div class="wrap">
@@ -83,12 +85,12 @@ m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main">
 <nav class="crumbs"><a href="/fr/">Accueil</a> › Espagne</nav>
-<aside aria-label="Carte du voyage avec un animal en Espagne" class="usa-map-tease">
-<p>Carte interactive des 17 communautés autonomes d’Espagne plus Ceuta et Melilla, des grandes villes et des aéroports internationaux officiels. Les règles d’entrée dans le pays figurent ci-dessous.</p>
-<p><a class="btn" href="/fr/countries/spain-map.html">Ouvrir la carte du voyage avec un animal en Espagne</a></p>
-<p><a href="/fr/countries/usa-map.html">Carte des États-Unis</a> · <a href="/fr/countries/canada-map.html">Carte du Canada</a> · <a href="/fr/countries/mexico-map.html">Carte du Mexique</a> · <a href="/fr/countries/uk-map.html">Carte du Royaume-Uni</a> · <a href="/fr/countries/france-map.html">Carte de la France</a> · <a href="/fr/countries/germany-map.html">Carte de l’Allemagne</a> · <a href="/fr/countries/south-korea-map.html">Carte de la Corée</a> · <a href="/fr/countries/japan-map.html">Carte du Japon</a> · <a href="/fr/countries/italy-map.html">Carte de l’Italie</a></p>
-</aside>
+<section class="tqa-hero pcg-hero"><p class="tqa-eyebrow">Ligne 1 · Guide pays</p>
 <h1>Règles de voyage avec un animal pour l’Espagne : entrée dans l’UE, points d’entrée des voyageurs et chiens potentiellement dangereux</h1>
+<p class="tqa-sub">Règles officielles d’entrée des chiens et chats, avec sources et dates de vérification ci-dessous.</p></section>
+<section class="tqa-card pcg-express" aria-label="Résumé express et prochaines étapes"><p class="pcg-tagrow"><span class="tqa-tag">Résumé express</span> <span class="pcg-note">Tiré des règles officielles de cette page. Vérifiez toujours auprès de l’autorité et de votre compagnie avant le vol.</span></p>
+<ul class="tqa-facts"><li><span class="k">Puce</span><span class="v">ISO, avant le vaccin</span><span class="d">Tatouage accepté seulement s’il date d’avant le 3 juillet 2011 et reste lisible</span></li><li><span class="k">Rage et titrage</span><span class="v">12 semaines + 21 jours</span><span class="d">Pas de titrage depuis les États-Unis, le Canada, le Mexique ou la G.-B. ; pays non listés (ex. Corée) : titrage + 90 jours</span></li><li><span class="k">Délais</span><span class="v">Certificat UE : 10 jours</span><span class="d">Valable 10 jours jusqu’aux contrôles ; présenté au moins en espagnol</span></li><li><span class="k">Âge et races</span><span class="v">Moins de 15 semaines : refusé</span><span class="d">Règles nationales sur les chiens potentiellement dangereux (loi 50/1999)</span></li></ul>
+<div class="tqa-cta"><a class="tqa-btn" href="/fr/countries/spain-map.html">Ouvrir la carte interactive du pays</a><a class="tqa-btn" href="/fr/planner/">Planifier ce trajet</a></div></section>
 <p class="lead">L’Espagne applique les règles de l’UE sur l’entrée des chiens, chats et furets, et y ajoute ses propres exigences nationales : le certificat de l’UE doit être présenté au moins en espagnol, les animaux de moins de 15 semaines ne sont pas admis, et l’Espagne conserve des règles nationales sur les chiens potentiellement dangereux. Le cadre de l’UE en vigueur depuis le 22 avril 2026 est le règlement délégué (UE) 2026/131 et les règlements d’exécution (UE) 2026/705 (modèles de certificat) et 2026/636 (pays listés). Le ministère espagnol (MAPA) cite déjà ces actes de 2026. Vérifié le 11 novembre 2026. Vérifiez toujours auprès du MAPA, du point d’entrée des voyageurs et de votre compagnie avant de voyager.</p>
 <p class="small">Chaque règle d’entrée ci-dessous porte l’étiquette <span class="badge-off">Règle officielle</span>. Aucun élément de cette page ne porte l’étiquette « Vérifié sur le terrain ». L’USDA APHIS, sur sa page Espagne modifiée pour la dernière fois le 2 septembre 2026, fait encore référence à l’« EU 576/2013 Annex III » pour les exigences relatives à la rage, tout en décrivant les nouveaux certificats de l’UE au titre du règlement UE 2026/131. Lorsque cela a de l’importance, c’est signalé. Suivez les modèles de certificat actuels de la Commission, du MAPA et de l’APHIS.</p>
 <div class="warn" id="uk-eu-sps-update">
@@ -479,14 +481,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 <section id="faq">
 <h2>FAQ</h2>
-<h3>Faut-il un titrage antirabique pour l’Espagne depuis les États-Unis, le Canada ou le Japon ?</h3>
+
+<details class="pcg-faq"><summary>Faut-il un titrage antirabique pour l’Espagne depuis les États-Unis, le Canada ou le Japon ?</summary>
 <p><span class="badge-off">Règle officielle</span> Non. Ces pays figurent dans le règlement d’exécution (UE) 2026/636. La Corée du Sud n’y figure pas : un titrage et un délai de 90 jours s’appliquent au départ de la Corée.</p>
-<h3>Quel modèle de certificat utiliser en 2026, et dans quelle langue ?</h3>
+</details>
+
+<details class="pcg-faq"><summary>Quel modèle de certificat utiliser en 2026, et dans quelle langue ?</summary>
 <p><span class="badge-off">Règle officielle</span> Le modèle actuel de l’UE pour les mouvements non commerciaux est le certificat de l’annexe III du règlement d’exécution (UE) 2026/705, applicable depuis le 22 avril 2026. L’APHIS impose le nouveau formulaire non commercial depuis le 1er octobre 2026. Le MAPA exige que le certificat soit présenté au moins en espagnol. Utilisez le modèle bilingue publié par le MAPA.</p>
-<h3>Peut-on arriver avec un animal depuis les États-Unis dans n’importe lequel des 43 aéroports passagers d’Aena ?</h3>
+</details>
+
+<details class="pcg-faq"><summary>Peut-on arriver avec un animal depuis les États-Unis dans n’importe lequel des 43 aéroports passagers d’Aena ?</summary>
 <p>Non. Depuis un pays tiers, l’animal doit entrer par un point d’entrée des voyageurs autorisé. Plusieurs grands aéroports d’Aena ne figurent pas comme points d’entrée aéroportuaires sur la liste du MAPA du 26 octobre 2026. Vérifiez cette liste, ainsi qu’auprès de votre compagnie, avant de réserver.</p>
-<h3>Ceuta et Melilla sont-elles traitées comme l’Espagne continentale pour un retour ultérieur aux États-Unis ?</h3>
+</details>
+
+<details class="pcg-faq"><summary>Ceuta et Melilla sont-elles traitées comme l’Espagne continentale pour un retour ultérieur aux États-Unis ?</summary>
 <p>Pas pour le CDC. Les deux figurent sur la liste du CDC des pays à haut risque de rage canine. Un chien ayant séjourné dans l’une de ces villes au cours des 6 derniers mois suit la procédure d’entrée américaine pour pays à haut risque.</p>
+</details>
 </section>
 <p class="disc">Ceci n’est pas un avis juridique ni vétérinaire. Les règles évoluent ; vérifiez auprès du MAPA, sur les pages de la Commission européenne, auprès de l’USDA APHIS et du CDC pour les voyageurs vers les États-Unis, et auprès de votre compagnie.</p>
 </main>
@@ -499,7 +509,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><h4 data-i18n="site.foot.shop">Boutique et communauté</h4><ul><li><a data-i18n="site.nav.products" href="/fr/products/">Produits</a></li><li><a data-i18n="nav.forum" href="/fr/forum/">Forum</a></li><li><a data-i18n="site.foot.stories" href="/fr/forum/pet-travel-stories/">Récits</a></li><li><a data-i18n="site.foot.pro" href="/fr/pro/">B2B Pet Desk</a></li></ul></div>
 <div><h4 data-i18n="site.foot.aboutcol">À propos</h4><ul><li><a data-i18n="site.foot.about" href="/fr/about.html">À propos et mentions légales</a></li><li><a data-i18n="site.foot.terms" href="/fr/terms.html">Conditions</a></li><li><a data-i18n="site.foot.refund" href="/fr/refund-policy.html">Politique de remboursement</a></li><li><a data-i18n="site.foot.privacy" href="/fr/privacy.html">Confidentialité</a></li><li><a data-i18n="site.foot.contact" href="/fr/contact.html">Contact</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">Notre blog de voyage</a></li></ul></div>
 </div>
-<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/fr/terms.html">Terms</a>.</p></div></footer>
+<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. Tous droits réservés. Les contenus, données, visuels et images ne peuvent être copiés ni reproduits sans autorisation écrite. Voir les <a href="/fr/terms.html">Conditions</a>.</p></div></footer>
 <script defer="" src="/assets/site-search.js?v=20261129b1"></script>
 <script defer="" src="/assets/ppc-header.js?v=20261111itespguides"></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261129b1"></script>
