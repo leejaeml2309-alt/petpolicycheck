@@ -1,0 +1,89 @@
+/* pcc-jour4 20261203j4 — /products/ and /routes/ hubs on the PCC 2.0 layout.
+   Same tokens as pcc-top-answer.css / pcc-country-guide.css / pcc-jour3.css: navy cards, gold rules,
+   crimson primary buttons, centred hero, quick-access card with search + chips.
+   Scoped to main.pj4 so the metro header, language pill, footer and every other script stay untouched. */
+main.pj4{--pj4-gold:#c9a24f;--pj4-gold-l:#f0d58c;--pj4-ink:#f6efd8;--pj4-txt:#c3cbe6;--pj4-mut:#aab4d4;--pj4-red:#dc2f3c;--pj4-line:rgba(212,175,55,.32)}
+/* ---- hero ---- */
+main.pj4 .pj4-hero{text-align:center;padding:6px 0 2px;max-width:1040px;margin:0 auto}
+html body main.pj4 .sec-eyebrow,html[class*="theme-"] body main.pj4 .sec-eyebrow{display:none!important}
+main.pj4 .pj4-eyebrow{margin:0 0 2px;font:700 .72rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d4af37}
+html body main.pj4 .pj4-hero h1{margin:0 0 4px;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:clamp(1.45rem,2.5vw,1.95rem);line-height:1.15;color:var(--pj4-ink);text-align:center}
+html body main.pj4 .pj4-hero h1::after{content:none;display:none}
+html body main.pj4 .pj4-sub{margin:0 auto;max-width:60rem;font-size:.84rem;line-height:1.4;color:var(--pj4-mut);text-align:center}
+main.pj4 .pj4-sub::before{content:"\2713\00a0";color:#d4af37}
+/* ---- cards ---- */
+main.pj4 .pj4-card{box-sizing:border-box;margin:10px 0;padding:12px 16px 14px;border:1.5px solid rgba(212,175,55,.4);border-radius:14px;background:linear-gradient(180deg,#0b2a4a,#072448);box-shadow:0 10px 26px rgba(0,0,0,.35);color:#e3e8f7}
+main.pj4 .pj4-tagrow{margin:0 0 8px;text-align:center;font-size:.84rem;line-height:1.4;color:var(--pj4-txt)}
+main.pj4 .pj4-tag{display:inline-block;margin:0 8px 0 0;padding:2px 9px;border-radius:999px;background:var(--pj4-gold);color:#072448;font:800 .68rem/1.5 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;vertical-align:2px}
+main.pj4 .pj4-note{color:var(--pj4-mut)}
+html body main.pj4 .pj4-card h2{margin:0;text-align:center;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.15rem;line-height:1.25;color:var(--pj4-ink)}
+html body main.pj4 .pj4-card h2::after,html body main.pj4 .pj4-card h2::before{content:none!important;display:none!important}
+/* ---- search + chips ---- */
+main.pj4 .pj4-tools{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;margin:0 0 10px}
+main.pj4 .pj4-search input{box-sizing:border-box;width:260px;max-width:100%;min-height:38px;padding:6px 14px;border:1.5px solid rgba(201,162,79,.55);border-radius:999px;background:rgba(4,16,40,.7);color:var(--pj4-ink);font:500 .9rem/1.2 Inter,system-ui,sans-serif}
+main.pj4 .pj4-search input::placeholder{color:#8f9bc0}
+main.pj4 .pj4-search input:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+main.pj4 .pj4-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+main.pj4 .pj4-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px}
+main.pj4 .pj4-chips button{appearance:none;cursor:pointer;min-height:34px;padding:4px 14px;border:1.5px solid rgba(201,162,79,.55);border-radius:999px;background:rgba(4,16,40,.55);color:var(--pj4-gold-l);font:700 .8rem/1.2 Inter,system-ui,sans-serif}
+main.pj4 .pj4-chips button[aria-pressed="true"]{background:var(--pj4-gold);color:#072448;border-color:var(--pj4-gold)}
+main.pj4 .pj4-chips button:focus-visible{outline:2px solid var(--pj4-gold-l);outline-offset:2px}
+main.pj4 [hidden]{display:none!important}
+main.pj4 .pj4-none{margin:8px 0 0;text-align:center;color:var(--pj4-mut)}
+/* ---- crimson / gold buttons ---- */
+main.pj4 .pj4-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 10px;margin:12px 0 0}
+html body main.pj4 a.pj4-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 18px;border-radius:999px;background:var(--pj4-red);border:1.5px solid var(--pj4-red);color:#fff;font:700 .88rem/1.2 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 6px 16px rgba(220,47,60,.28);box-sizing:border-box}
+html body main.pj4 a.pj4-btn:hover,html body main.pj4 a.pj4-btn:focus-visible{background:#c22533;border-color:#c22533;color:#fff}
+html body main.pj4 a.pj4-btn.alt{background:transparent;border-color:var(--pj4-gold);color:var(--pj4-gold-l);box-shadow:none}
+html body main.pj4 a.pj4-btn.alt:hover,html body main.pj4 a.pj4-btn.alt:focus-visible{background:rgba(201,162,79,.14);color:var(--pj4-gold-l)}
+/* ---- /products/ : shelf cards ---- */
+main.pj4 ul.pj4-shelves{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+main.pj4 ul.pj4-shelves>li{margin:0;padding:0;min-width:0}
+main.pj4 ul.pj4-shelves>li::before,main.pj4 ul.pj4-shelves>li::marker{content:none}
+html body main.pj4 a.pj4-door{box-sizing:border-box;display:grid;grid-template-columns:128px minmax(0,1fr);gap:0;height:100%;min-height:112px;overflow:hidden;border:1px solid var(--pj4-line);border-radius:12px;background:rgba(4,16,40,.55);color:var(--pj4-txt);text-decoration:none;transition:border-color .15s,transform .15s}
+html body main.pj4 a.pj4-door:hover,html body main.pj4 a.pj4-door:focus-visible{border-color:var(--pj4-gold);transform:translateY(-1px)}
+html body main.pj4 a.pj4-door:focus-visible{outline:2px solid var(--pj4-gold-l);outline-offset:2px}
+main.pj4 a.pj4-door .ppc-door-art{display:block;min-width:0;background:#2a0a0a;border-right:1px solid var(--pj4-line)}
+main.pj4 a.pj4-door .ppc-door-art img{display:block;width:100%;height:100%;object-fit:cover}
+main.pj4 a.pj4-door .pj4-door-body{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-width:0;padding:8px 10px 9px}
+html body main.pj4 a.pj4-door h2.ppc-ticket__title{margin:0;text-align:left;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.02rem;line-height:1.2;color:var(--pj4-ink)}
+main.pj4 a.pj4-door .ppc-door-desc{margin:0;font-size:.76rem;line-height:1.35;color:var(--pj4-txt)}
+main.pj4 a.pj4-door .ppc-door-count{margin:0;font:700 .66rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.06em;color:var(--pj4-gold)}
+main.pj4 a.pj4-door .pj4-door-cta{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding:3px 11px;border-radius:999px;background:var(--pj4-red);color:#fff;font:700 .72rem/1.3 Inter,system-ui,sans-serif}
+main.pj4 a.pj4-door:hover .pj4-door-cta{background:#c22533}
+main.pj4 a.pj4-door .pj4-door-body>.ppc-door-count+.pj4-door-cta{margin-top:5px}
+main.pj4 .pj4-disc{margin:10px auto 0;max-width:62rem;text-align:center;font-size:.76rem;line-height:1.4;color:#8f9bc0}
+/* ---- /routes/ : corridor cards ---- */
+main.pj4 .pj4-corrs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:stretch}
+main.pj4 .pj4-corrs>li{margin:0;padding:0}
+main.pj4 .pj4-corrs>li::before,main.pj4 .pj4-corrs>li::marker{content:none}
+main.pj4 .pj4-corr{box-sizing:border-box;height:100%;min-width:0;padding:8px 10px 9px;border:1px solid var(--pj4-line);border-radius:11px;background:rgba(4,16,40,.55)}
+html body main.pj4 .pj4-corr h2{margin:0 0 4px;font-size:1.02rem;text-align:center;color:var(--pj4-ink)}
+main.pj4 .pj4-dir{margin:5px 0 0;text-align:left}
+main.pj4 .pj4-dn{display:block;margin:0 0 2px;font:700 .66rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase;color:var(--pj4-gold)}
+main.pj4 .pj4-pills{display:flex;flex-wrap:wrap;gap:4px}
+html body main.pj4 .pj4-pills a{display:inline-flex;align-items:center;min-height:24px;padding:1px 9px;border:1px solid rgba(201,162,79,.55);border-radius:999px;color:var(--pj4-gold-l);font:600 .72rem/1.25 Inter,system-ui,sans-serif;text-decoration:none}
+html body main.pj4 .pj4-pills a:hover,html body main.pj4 .pj4-pills a:focus-visible{background:var(--pj4-red);border-color:var(--pj4-red);color:#fff}
+main.pj4 .pj4-ov-intro{margin:0 0 8px;text-align:center;font-size:.8rem;line-height:1.4;color:var(--pj4-mut)}
+main.pj4 .pj4-ovs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+main.pj4 .pj4-ovs>li{margin:0;padding:0;min-width:0}
+main.pj4 .pj4-ovs>li::before,main.pj4 .pj4-ovs>li::marker{content:none}
+html body main.pj4 .pj4-ovs a{box-sizing:border-box;display:flex;flex-direction:column;gap:2px;height:100%;padding:8px 11px 9px;border:1px solid var(--pj4-line);border-radius:11px;background:rgba(4,16,40,.55);text-decoration:none;color:var(--pj4-txt);font-size:.8rem;line-height:1.4;transition:border-color .15s}
+html body main.pj4 .pj4-ovs a:hover,html body main.pj4 .pj4-ovs a:focus-visible{border-color:var(--pj4-gold)}
+html body main.pj4 .pj4-ovs a b{font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1rem;line-height:1.25;color:var(--pj4-ink)}
+main.pj4 .pj4-ovs a b::after{content:" \2192";color:var(--pj4-gold)}
+main.pj4 .pj4-card.pj4-ov{padding-top:10px}
+@media (max-width:1020px){
+ main.pj4 ul.pj4-shelves{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main.pj4 .pj4-corrs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main.pj4 .pj4-ovs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+ main.pj4 .pj4-card{padding:10px 10px 12px}
+ main.pj4 .pj4-tagrow{text-align:left}
+ main.pj4 .pj4-tools{justify-content:stretch}
+ main.pj4 .pj4-search,main.pj4 .pj4-search input{width:100%}
+ main.pj4 ul.pj4-shelves,main.pj4 .pj4-corrs,main.pj4 .pj4-ovs{grid-template-columns:1fr}
+ html body main.pj4 a.pj4-door{grid-template-columns:110px minmax(0,1fr)}
+ html body main.pj4 a.pj4-btn{flex:1 1 100%;max-width:360px}
+}
