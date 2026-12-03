@@ -1,4 +1,4 @@
-/*! PetPolicyCheck · IATA CR82 crate calculator (preview 2026-12-02, presets per blueprint 2026-12-03, true-scale drawings 2026-12-03 c2)
+/*! PetPolicyCheck · IATA CR82 crate calculator (preview 2026-12-02, presets per blueprint 2026-12-03, true-scale drawings 2026-12-03 c4, v2 pencil cats + harmonious visual ratios)
  *  Live A + B/2, C x 2, D calculation, cabin / hold verdict and crate series recommendation.
  *  Airline figures are copied from the verified PetPolicyCheck airline records
  *  (assets/data/planner/airlines.json, airlines/data/compare-airlines.json). Nothing is estimated.
@@ -349,26 +349,36 @@
    *   profile: nx/ny nose tip, tx/ty tail base, ex/ey elbow, hy head top (ear tips), py paw line
    *   front:   lx/rx widest shoulders, sy shoulder height, hy head top, py paw line */
   var ART = {
-    smallcat: { p: { w: 951, h: 720, nx: .025, ny: .25, tx: .76, ty: .44, ex: .24, ey: .62, hy: .017, py: .975 }, f: { w: 291, h: 720, lx: .06, rx: .93, sy: .48, hy: .011, py: .98 } },
-    bengal: { p: { w: 1007, h: 720, nx: .025, ny: .25, tx: .75, ty: .40, ex: .30, ey: .65, hy: .019, py: .965 }, f: { w: 264, h: 720, lx: .12, rx: .88, sy: .45, hy: .018, py: .975 } },
-    mainecoon: { p: { w: 921, h: 720, nx: .02, ny: .27, tx: .80, ty: .45, ex: .32, ey: .72, hy: .028, py: .965 }, f: { w: 323, h: 720, lx: .07, rx: .92, sy: .45, hy: .028, py: .975 } },
+    smallcat: { p: { w: 1271, h: 720, nx: .012, ny: .265, tx: .685, ty: .385, ex: .250, ey: .660, hy: .022, py: .955 }, f: { w: 306, h: 720, lx: .09, rx: .91, sy: .42, hy: .020, py: .965 } },
+    bengal: { p: { w: 1321, h: 720, nx: .012, ny: .25, tx: .695, ty: .40, ex: .235, ey: .675, hy: .020, py: .945 }, f: { w: 280, h: 720, lx: .12, rx: .88, sy: .42, hy: .018, py: .960 } },
+    mainecoon: { p: { w: 1153, h: 720, nx: .022, ny: .26, tx: .70, ty: .45, ex: .28, ey: .70, hy: .015, py: .950 }, f: { w: 335, h: 720, lx: .08, rx: .92, sy: .48, hy: .015, py: .960 } },
     shihtzu: { p: { w: 897, h: 720, nx: .04, ny: .22, tx: .72, ty: .35, ex: .40, ey: .74, hy: .031, py: .965 }, f: { w: 459, h: 720, lx: .12, rx: .88, sy: .45, hy: .025, py: .97 } },
     meddog: { p: { w: 1110, h: 720, nx: .012, ny: .17, tx: .80, ty: .33, ex: .36, ey: .64, hy: .015, py: .965 }, f: { w: 355, h: 720, lx: .12, rx: .90, sy: .45, hy: .010, py: .98 } },
     husky: { p: { w: 754, h: 720, nx: .03, ny: .25, tx: .73, ty: .37, ex: .40, ey: .65, hy: .013, py: .975 }, f: { w: 285, h: 720, lx: .10, rx: .89, sy: .50, hy: .010, py: .98 } }
   };
-  var ART_V = '20261203c2';
+  var ART_V = '20261203c4';
   var FIG = { G: 640, X0: 95, X1: 980, GAP: 28, HMAX: 520, HMIN: 110 };
-  /* px per cm for each species: the biggest preset (Maine Coon / Husky) fills the frame, others follow their real D */
+  /* Harmonious visual scale (3 Dec 2026 c3): a smooth quadratic of D that hits
+     the target preset ratios — cats 74 / 87 / 100 %, dogs 62 / 80 / 100 % —
+     so small breeds stay clearly smaller than medium/large without looking lost.
+     The largest preset of each species still fills the frame. Manual A/B/C/D edits stay smooth. */
+  var VISQ = {
+    cat: { a: 0.0828571429, b: 0.0340476190, c: -0.0002380952 },
+    dog: { a: 0.3709803922, b: 0.0095873016, c:  0.0000149393 }
+  };
+  function visRatio(sp, Dcm) {
+    var q = VISQ[sp], r = q.a + q.b * Dcm + q.c * Dcm * Dcm;
+    return r;
+  }
   var SCALE = {};
   ['cat', 'dog'].forEach(function (sp) {
-    var best = Infinity;
+    var best = FIG.HMAX;
     Object.keys(PRESETS).forEach(function (k) {
       var p = PRESETS[k], a = ART[k]; if (p.sp !== sp || !a) return;
-      var span = FIG.HMAX / p.D; /* px/cm if this preset filled HMAX */
       var hp = a.p.py - a.p.hy, hf = a.f.py - a.f.hy;
-      var wTot = (a.p.w / a.p.h) / hp + (a.f.w / a.f.h) / hf; /* width per px of D */
-      var fitW = (FIG.X1 - FIG.X0 - FIG.GAP) / (wTot * p.D);
-      best = Math.min(best, span, fitW);
+      var wTot = (a.p.w / a.p.h) / hp + (a.f.w / a.f.h) / hf;
+      var fit = (FIG.X1 - FIG.X0 - FIG.GAP) / (wTot * visRatio(sp, p.D));
+      best = Math.min(best, fit);
     });
     SCALE[sp] = best;
   });
@@ -418,9 +428,9 @@
   /* Draws the current art at true scale and anchors A/B/C/D on the drawing's landmarks. */
   function layoutFig(v) {
     if (!dimsG || !ART[st.art]) return;
-    var key = st.art, a = ART[key], p = PRESETS[key], s = SCALE[p.sp], G = FIG.G;
+    var key = st.art, a = ART[key], p = PRESETS[key], G = FIG.G;
     var Dcm = v.D !== null && v.D > 0 ? v.D : p.D;
-    var span = clamp(Dcm * s, FIG.HMIN, FIG.HMAX);
+    var span = clamp(visRatio(p.sp, Dcm) * SCALE[p.sp], FIG.HMIN, FIG.HMAX);
     var hp = a.p.py - a.p.hy, hf = a.f.py - a.f.hy;
     var pH = span / hp, pW = pH * a.p.w / a.p.h, fH = span / hf, fW = fH * a.f.w / a.f.h;
     var room = FIG.X1 - FIG.X0 - FIG.GAP;
