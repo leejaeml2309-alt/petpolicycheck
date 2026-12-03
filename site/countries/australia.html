@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-US" class="theme-law ppc-pp2" data-section="law">
+<html lang="en-US" class="theme-law ppc-pp2 pcc-guide" data-section="law">
 <head>
 <meta charset="utf-8">
 <script>/* ppc-lang-guard 20261129b1: the page language follows the URL (or ?lang=, or a language the visitor clicked), never the browser language. */(function(){var d=document.documentElement,m=location.pathname.match(/^\/(es|it|fr|de|ja)(?=\/|$)/);try{var s=localStorage,L=['en','es','it','fr','de','ja'],q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2).toLowerCase();if(m)s.setItem('ppc_lang',m[1]);else if(L.indexOf(q)>=0)s.setItem('ppc_lang',q);else if(s.getItem('ppc_lang_explicit')!=='1'||L.indexOf(s.getItem('ppc_lang')||'')<0)s.setItem('ppc_lang','en');}catch(e){}if(!m){d.classList.add('ppc-v2','ppc-boot');document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){d.classList.remove('ppc-boot');},0);});}})();</script><style>/* ppc-boot 20261129b1: inner content stays hidden until the metro strip and boarding-pass frames are built (no layout jump); CSS fallback after 2.5s. */html.ppc-boot body>*:not(header):not(.skip){visibility:hidden;animation:ppcBootReveal 0s linear 2.5s forwards}@keyframes ppcBootReveal{to{visibility:visible}}</style>
@@ -70,6 +70,8 @@
 <link rel="stylesheet" href="/assets/css/ppc-pp2.css?v=20261128p4">
 <script src="/assets/js/ppc-split.js?v=20261128p4" defer></script>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261203a"><link rel="stylesheet" id="ppc-ticket-css" href="/assets/css/ppc-ticket.css?v=20261128tk8">
+<link rel="stylesheet" href="/assets/css/pcc-top-answer.css?v=20261203t5">
+<link rel="stylesheet" href="/assets/css/pcc-country-guide.css?v=20261203g1">
 </head>
 
 <body class="v-c"><a class="skip" href="#main" data-i18n="site.skip">Skip to content</a>
@@ -86,12 +88,12 @@ m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main" data-ppc-split="sections" data-ppc-split-label="Topics on this page">
 <nav class="crumbs"><a href="../">Entrance</a> &rsaquo; Australia</nav>
-<aside class="usa-map-tease" aria-label="Australia pet-travel map">
-  <p>Interactive map of Australia’s states and territories, major cities and official international airports. Country entry rules are below.</p>
-  <p><a class="btn" href="australia-map.html">Open the Australia pet-travel map</a></p>
-  <p><a href="usa-map.html">USA map</a> · <a href="canada-map.html">Canada map</a> · <a href="mexico-map.html">Mexico map</a> · <a href="uk-map.html">UK map</a> · <a href="france-map.html">France map</a> · <a href="germany-map.html">Germany map</a> · <a href="italy-map.html">Italy map</a> · <a href="spain-map.html">Spain map</a> · <a href="south-korea-map.html">Korea map</a> · <a href="japan-map.html">Japan map</a> · <a href="australia-map.html">Australia map</a></p>
-</aside>
+<section class="tqa-hero pcg-hero"><p class="tqa-eyebrow">Line 1 · Country guide</p>
 <h1>Pet travel rules for Australia: DAFF import, Melbourne arrival and Mickleham quarantine</h1>
+<p class="tqa-sub">Official dog and cat entry rules, with sources and check dates below.</p></section>
+<section class="tqa-card pcg-express" aria-label="Express summary and next steps"><p class="pcg-tagrow"><span class="tqa-tag">Express summary</span> <span class="pcg-note">From the official rules on this page. Always confirm with the authority and your airline before you fly.</span></p>
+<ul class="tqa-facts"><li><span class="k">Microchip</span><span class="v">ISO, 10 or 15 digits</span><span class="d">Numbers starting 999 and 9-digit AVID chips are not accepted</span></li><li><span class="k">Rabies &amp; titer</span><span class="v">RNATT ≥ 0.5 + 180 days</span><span class="d">Group 3 (incl. mainland US): vaccine from 84 days of age</span></li><li><span class="k">Lead time</span><span class="v">About 6–7 months</span><span class="d">BICON import permit; arrival as cargo at Melbourne only</span></li><li><span class="k">Quarantine</span><span class="v">Mickleham: 30 days</span><span class="d">10 days with the official identity check (Group 3); no home quarantine</span></li></ul>
+<div class="tqa-cta"><a class="tqa-btn" href="/countries/australia-map.html">Open interactive country map</a><a class="tqa-btn" href="/planner/">Plan this trip</a><a class="tqa-btn alt" href="/countries/">All country guides</a></div></section>
 <p class="lead">Australia only accepts cats and dogs from approved countries, in three groups. For most origins, including the United States (except Hawaii and Guam), you should plan on about six to seven months, a BICON import permit, a rabies titre and a stay at the Mickleham post-entry quarantine facility after a cargo arrival at Melbourne. Checked against official DAFF pages (pack of 12 November 2026) and re-checked assistance-dog, Victorian public-transport, taxi and airline pages on 14 November 2026. Always confirm with the Department of Agriculture, Fisheries and Forestry (DAFF) and your airline before you travel.</p>
 <p class="small">Every entry rule below is labelled <span class="badge-off">Official rule</span>. Nothing here is legal or veterinary advice.</p>
 
@@ -171,10 +173,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <section id="faq">
 <h2>FAQ</h2>
-<h3>Can my dog arrive in the cabin in Melbourne as an ordinary pet?</h3>
+
+<details class="pcg-faq"><summary>Can my dog arrive in the cabin in Melbourne as an ordinary pet?</summary>
 <p><span class="badge-off">Official rule</span> For a PEQ import, no: DAFF requires manifested cargo in an IATA crate at Melbourne. Eligible assistance dogs may be exempt from that cabin rule — use the official assistance-dog pathway. <span class="small">Checked 12–14 Nov 2026</span></p>
-<h3>Can I take a dog on a Melbourne tram without a carrier?</h3>
+</details>
+
+<details class="pcg-faq"><summary>Can I take a dog on a Melbourne tram without a carrier?</summary>
 <p><span class="badge-off">Official rule</span> Not as an ordinary pet: on metropolitan trams and buses, only small animals in a suitable container are allowed. Guide dogs and assistance animals travel free on all Victorian public transport services. <span class="small">Checked 14 Nov 2026</span></p>
+</details>
 </section>
 </main>
 <footer class="foot foot-compact">

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html data-ppc-locale="fr" lang="fr">
+<html data-ppc-locale="fr" lang="fr" class="pcc-guide">
 <head>
 <meta charset="utf-8"/>
 <script>/* ppc-lang-guard 20261129b1: the page language follows the URL (or ?lang=, or a language the visitor clicked), never the browser language. */(function(){var d=document.documentElement,m=location.pathname.match(/^\/(es|it|fr|de|ja)(?=\/|$)/);try{var s=localStorage,L=['en','es','it','fr','de','ja'],q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2).toLowerCase();if(m)s.setItem('ppc_lang',m[1]);else if(L.indexOf(q)>=0)s.setItem('ppc_lang',q);else if(s.getItem('ppc_lang_explicit')!=='1'||L.indexOf(s.getItem('ppc_lang')||'')<0)s.setItem('ppc_lang','en');}catch(e){}d.classList.add('ppc-boot');document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){d.classList.remove('ppc-boot');},0);});})();</script><style>/* ppc-boot 20261129b1: inner content stays hidden until the metro strip and boarding-pass frames are built (no layout jump); CSS fallback after 2.5s. */html.ppc-boot body>*:not(header):not(.skip){visibility:hidden;animation:ppcBootReveal 0s linear 2.5s forwards}@keyframes ppcBootReveal{to{visibility:visible}}</style>
@@ -69,6 +69,8 @@
 <link href="/assets/css/ppc-pro-banner.css?v=20261110petdesk" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261203a">
 <link rel="stylesheet" href="/assets/css/ppc-trip-pass.css?v=20261202tp2">
+<link rel="stylesheet" href="/assets/css/pcc-top-answer.css?v=20261203t5">
+<link rel="stylesheet" href="/assets/css/pcc-country-guide.css?v=20261203g1">
 </head>
 <body class="v-c"><a class="skip" data-i18n="site.skip" href="#main">Aller au contenu</a>
 <header class="top"><div class="wrap">
@@ -84,11 +86,12 @@ m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main">
 <nav class="crumbs"><a href="/fr/">Accueil</a> › Allemagne</nav>
-<aside aria-label="Carte du voyage avec un animal en Allemagne" class="usa-map-tease">
-<p>Carte interactive des principaux hubs d’Allemagne. Ouvrez un aéroport pour les notes, les vétérinaires, les hôtels et le toilettage.</p>
-<p><a class="btn" href="/fr/countries/germany-map.html">Ouvrir la carte du voyage avec un animal en Allemagne</a> · <a href="/fr/countries/usa-map.html">Carte États-Unis</a> · <a href="/fr/countries/canada-map.html">Carte Canada</a> · <a href="/fr/countries/mexico-map.html">Carte Mexique</a></p>
-</aside>
+<section class="tqa-hero pcg-hero"><p class="tqa-eyebrow">Ligne 1 · Guide pays</p>
 <h1>Règles de voyage avec un animal en Allemagne : entrée dans l’UE, points désignés et interdiction d’importation de certaines races</h1>
+<p class="tqa-sub">Règles officielles d’entrée des chiens et chats, avec sources et dates de vérification ci-dessous.</p></section>
+<section class="tqa-card pcg-express" aria-label="Résumé express et prochaines étapes"><p class="pcg-tagrow"><span class="tqa-tag">Résumé express</span> <span class="pcg-note">Tiré des règles officielles de cette page. Vérifiez toujours auprès de l’autorité et de votre compagnie avant le vol.</span></p>
+<ul class="tqa-facts"><li><span class="k">Puce</span><span class="v">ISO, avant le vaccin</span><span class="d">Posée avant ou le jour même du vaccin antirabique</span></li><li><span class="k">Rage et titrage</span><span class="v">12 semaines + 21 jours</span><span class="d">Pas de titrage depuis les États-Unis, le Canada, le Mexique ou la G.-B. ; pays non listés (ex. Corée) : titrage + 3 mois</span></li><li><span class="k">Délais</span><span class="v">Certificat UE : 10 jours</span><span class="d">Valable 10 jours jusqu’aux contrôles, plus une déclaration écrite</span></li><li><span class="k">Races</span><span class="v">Interdiction fédérale</span><span class="d">Interdiction d’importer certains types de chiens (HundVerbrEinfG), plus listes des Länder</span></li></ul>
+<div class="tqa-cta"><a class="tqa-btn" href="/fr/countries/germany-map.html">Ouvrir la carte interactive du pays</a><a class="tqa-btn" href="/fr/planner/">Planifier ce trajet</a></div></section>
 <p class="lead">L’Allemagne applique les règles de l’UE relatives à l’entrée des animaux, ainsi qu’une interdiction fédérale d’importation de certains types de chiens (HundVerbrEinfG) et des listes propres aux Länder. Depuis le 22 avril 2026, le cadre de l’UE est le règlement délégué (UE) 2026/131 — la page du BMLEH publiée le 24 juillet 2026 l’indique clairement. Vérifié le 10 novembre 2026. Vérifiez toujours auprès du BMLEH, de la douane (Zoll) et de votre compagnie avant votre vol.</p>
 <p class="small">Chaque règle d’entrée ci-dessous porte l’étiquette <span class="badge-off">Règle officielle</span>. Rien sur cette page ne porte l’étiquette « Vérifié sur le terrain ».</p>
 <div class="warn" id="uk-eu-sps-update">
@@ -246,14 +249,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 <section id="faq">
 <h2>FAQ</h2>
-<h3>Faut-il un titrage des anticorps antirabiques pour l’Allemagne au départ des États-Unis ?</h3>
+
+<details class="pcg-faq"><summary>Faut-il un titrage des anticorps antirabiques pour l’Allemagne au départ des États-Unis ?</summary>
 <p><span class="badge-off">Règle officielle</span> Non. Les États-Unis sont listés. La Corée du Sud n’est pas listée : depuis la Corée, un titrage et un délai de 3 mois s’appliquent.</p>
-<h3>Puis-je arriver dans n’importe quel aéroport allemand avec mon animal ?</h3>
+</details>
+
+<details class="pcg-faq"><summary>Puis-je arriver dans n’importe quel aéroport allemand avec mon animal ?</summary>
 <p><span class="badge-off">Règle officielle</span> Depuis la plupart des pays tiers, vous devez passer par un point d’entrée des voyageurs désigné et présenter l’animal aux contrôles. Utilisez la page officielle Einreiseorte du BMLEH plutôt qu’une liste non officielle.</p>
-<h3>Je viens seulement pour deux semaines avec un American Staffordshire Terrier. Est-ce autorisé ?</h3>
+</details>
+
+<details class="pcg-faq"><summary>Je viens seulement pour deux semaines avec un American Staffordshire Terrier. Est-ce autorisé ?</summary>
 <p><span class="badge-off">Règle officielle</span> L’interdiction fédérale d’importation inclut l’American Staffordshire-Terrier. La HundVerbrEinfVO prévoit une exception pour les visiteurs séjournant quatre semaines au plus, s’ils ont sur eux les documents originaux et une traduction allemande certifiée et peuvent prouver le but du séjour ou le fait que le chien n’est pas dangereux. Les règles du Land de destination peuvent encore ajouter des races. Renseignez-vous auprès de la douane (Zoll) et de l’Ordnungsamt local avant votre voyage — ceci n’est pas un conseil juridique.</p>
-<h3>Qu’est-ce qui a changé le 22 avril 2026 ?</h3>
+</details>
+
+<details class="pcg-faq"><summary>Qu’est-ce qui a changé le 22 avril 2026 ?</summary>
 <p><span class="badge-off">Règle officielle</span> De nouvelles règles de l’UE pour les voyages privés avec chiens, chats et furets s’appliquent depuis cette date (règlement délégué (UE) 2026/131). Les modèles de certificats figurent dans le règlement d’exécution (UE) 2026/705. Les anciens règlements (UE) 576/2013 et 577/2013 ne constituent plus le cadre en vigueur.</p>
+</details>
 </section>
 <section id="usa-route-guide">
 <aside class="plink-callout" data-plink-callout="1">
@@ -279,7 +290,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><h4 data-i18n="site.foot.shop">Boutique et communauté</h4><ul><li><a data-i18n="site.nav.products" href="/fr/products/">Produits</a></li><li><a data-i18n="nav.forum" href="/fr/forum/">Forum</a></li><li><a data-i18n="site.foot.stories" href="/fr/forum/pet-travel-stories/">Récits</a></li><li><a data-i18n="site.foot.pro" href="/fr/pro/">B2B Pet Desk</a></li></ul></div>
 <div><h4 data-i18n="site.foot.aboutcol">À propos</h4><ul><li><a data-i18n="site.foot.about" href="/fr/about.html">À propos et mentions légales</a></li><li><a data-i18n="site.foot.terms" href="/fr/terms.html">Conditions</a></li><li><a data-i18n="site.foot.refund" href="/fr/refund-policy.html">Politique de remboursement</a></li><li><a data-i18n="site.foot.privacy" href="/fr/privacy.html">Confidentialité</a></li><li><a data-i18n="site.foot.contact" href="/fr/contact.html">Contact</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">Notre blog de voyage</a></li></ul></div>
 </div>
-<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/fr/terms.html">Terms</a>.</p></div></footer>
+<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. Tous droits réservés. Les contenus, données, visuels et images ne peuvent être copiés ni reproduits sans autorisation écrite. Voir les <a href="/fr/terms.html">Conditions</a>.</p></div></footer>
 <script defer="" src="/assets/site-search.js?v=20261129b1"></script>
 <script defer="" src="/assets/ppc-header.js?v=20261110footerk9"></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261129b1"></script>

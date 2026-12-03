@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html data-ppc-locale="fr" lang="fr">
+<html data-ppc-locale="fr" lang="fr" class="pcc-guide">
 <head>
 <meta charset="utf-8"/>
 <script>/* ppc-lang-guard 20261129b1: the page language follows the URL (or ?lang=, or a language the visitor clicked), never the browser language. */(function(){var d=document.documentElement,m=location.pathname.match(/^\/(es|it|fr|de|ja)(?=\/|$)/);try{var s=localStorage,L=['en','es','it','fr','de','ja'],q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2).toLowerCase();if(m)s.setItem('ppc_lang',m[1]);else if(L.indexOf(q)>=0)s.setItem('ppc_lang',q);else if(s.getItem('ppc_lang_explicit')!=='1'||L.indexOf(s.getItem('ppc_lang')||'')<0)s.setItem('ppc_lang','en');}catch(e){}d.classList.add('ppc-boot');document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){d.classList.remove('ppc-boot');},0);});})();</script><style>/* ppc-boot 20261129b1: inner content stays hidden until the metro strip and boarding-pass frames are built (no layout jump); CSS fallback after 2.5s. */html.ppc-boot body>*:not(header):not(.skip){visibility:hidden;animation:ppcBootReveal 0s linear 2.5s forwards}@keyframes ppcBootReveal{to{visibility:visible}}</style>
@@ -68,6 +68,8 @@
 <link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
 <link href="/assets/css/ppc-pro-banner.css?v=20261110petdesk" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261203a">
+<link rel="stylesheet" href="/assets/css/pcc-top-answer.css?v=20261203t5">
+<link rel="stylesheet" href="/assets/css/pcc-country-guide.css?v=20261203g1">
 </head>
 <body class="v-c"><a class="skip" data-i18n="site.skip" href="#main">Aller au contenu</a>
 <header class="top"><div class="wrap">
@@ -83,12 +85,12 @@ m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main">
 <nav class="crumbs"><a href="/fr/">Accueil</a> › Corée du Sud</nav>
-<aside aria-label="Carte du voyage avec un animal en Corée du Sud" class="usa-map-tease">
-<p>Carte interactive des divisions administratives de la Corée du Sud, des grandes villes et des aéroports internationaux officiels. Les règles d’entrée dans le pays figurent ci-dessous.</p>
-<p><a class="btn" href="/fr/countries/south-korea-map.html">Ouvrir la carte des voyages avec animaux en Corée du Sud</a></p>
-<p><a href="/fr/countries/usa-map.html">Carte des États-Unis</a> · <a href="/fr/countries/canada-map.html">Carte du Canada</a> · <a href="/fr/countries/mexico-map.html">Carte du Mexique</a> · <a href="/fr/countries/uk-map.html">Carte du Royaume-Uni</a> · <a href="/fr/countries/france-map.html">Carte de la France</a> · <a href="/fr/countries/germany-map.html">Carte de l’Allemagne</a> · <a href="/fr/countries/italy-map.html">Carte de l’Italie</a> · <a href="/fr/countries/spain-map.html">Carte de l’Espagne</a> · <a href="/fr/countries/south-korea-map.html">Carte de la Corée</a> · <a href="/fr/countries/japan-map.html">Carte du Japon</a> · <a href="/fr/countries/australia-map.html">Carte de l’Australie</a></p>
-</aside>
+<section class="tqa-hero pcg-hero"><p class="tqa-eyebrow">Ligne 1 · Guide pays</p>
 <h1>Règles de voyage avec un animal en Corée du Sud : importation APQA des chiens et des chats</h1>
+<p class="tqa-sub">Règles officielles d’entrée des chiens et chats, avec sources et dates de vérification ci-dessous.</p></section>
+<section class="tqa-card pcg-express" aria-label="Résumé express et prochaines étapes"><p class="pcg-tagrow"><span class="tqa-tag">Résumé express</span> <span class="pcg-note">Tiré des règles officielles de cette page. Vérifiez toujours auprès de l’autorité et de votre compagnie avant le vol.</span></p>
+<ul class="tqa-facts"><li><span class="k">Puce</span><span class="v">ISO 11784/11785</span><span class="d">Autre puce : apportez un lecteur compatible</span></li><li><span class="k">Rage et titrage</span><span class="v">Titrage ≥ 0,5 UI/ml</span><span class="d">Animaux de 90 jours et plus venant de pays non indemnes ; prise de sang de moins de 24 mois</span></li><li><span class="k">Certificat sanitaire</span><span class="v">Certificat officiel</span><span class="d">Doit indiquer le numéro de puce et le résultat du titrage</span></li><li><span class="k">Quarantaine</span><span class="v">Libération le jour même</span><span class="d">Si papiers et examen sont en règle ; quarantaine prolongée de 10 jours en moyenne</span></li></ul>
+<div class="tqa-cta"><a class="tqa-btn" href="/fr/countries/south-korea-map.html">Ouvrir la carte interactive du pays</a><a class="tqa-btn" href="/fr/planner/">Planifier ce trajet</a></div></section>
 <p class="lead">L’Agence de quarantaine animale et végétale (APQA) fixe les règles officielles pour faire entrer un chien ou un chat en République de Corée. Les exigences dépendent de l’âge de l’animal et du fait que le pays d’origine est désigné ou non comme indemne de rage. Vérifié le 14 novembre 2026. Vérifiez toujours auprès de l’APQA et de votre compagnie avant de voyager.</p>
 <p class="small">Chaque règle d’entrée ci-dessous porte la mention <span class="badge-off">Règle officielle</span>. Rien ici ne constitue un conseil juridique ou vétérinaire.</p>
 <section id="entry-rules">
@@ -157,10 +159,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 <section id="faq">
 <h2>FAQ</h2>
-<h3>Mon chien sera-t-il libéré le jour de notre arrivée en Corée du Sud ?</h3>
+
+<details class="pcg-faq"><summary>Mon chien sera-t-il libéré le jour de notre arrivée en Corée du Sud ?</summary>
 <p><span class="badge-off">Règle officielle</span> L’APQA répond oui, si les documents sont vérifiés et qu’un examen clinique au point d’entrée confirme la santé de l’animal. Une puce absente ou ne correspondant pas, l’absence de certificat sanitaire ou de titrage, ou un titrage inférieur à 0,5 UI/ml peuvent entraîner une quarantaine prolongée ou un renvoi, à vos frais. <span class="small">Vérifié le 14 nov. 2026</span></p>
-<h3>Un grand chien peut-il voyager dans le SRT sans sac de transport ?</h3>
+</details>
+
+<details class="pcg-faq"><summary>Un grand chien peut-il voyager dans le SRT sans sac de transport ?</summary>
 <p><span class="badge-off">Règle officielle</span> Pas comme animal de compagnie ordinaire selon l’avis officiel de SR du 8 août 2022 (longueur maximale 60 cm ; poids cumulé de l’animal et du sac 10 kg, dans un sac de transport). Les chiens d’assistance des personnes ayant une déficience visuelle, auditive ou physique peuvent voyager sans sac de transport. Vérifiez les conditions en vigueur avant de voyager. <span class="small">Vérifié le 14 nov. 2026</span></p>
+</details>
 </section>
 </main>
 <footer class="foot foot-compact">
@@ -172,7 +178,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><h4 data-i18n="site.foot.shop">Boutique et communauté</h4><ul><li><a data-i18n="site.nav.products" href="/fr/products/">Produits</a></li><li><a data-i18n="nav.forum" href="/fr/forum/">Forum</a></li><li><a data-i18n="site.foot.stories" href="/fr/forum/pet-travel-stories/">Récits</a></li><li><a data-i18n="site.foot.pro" href="/fr/pro/">B2B Pet Desk</a></li></ul></div>
 <div><h4 data-i18n="site.foot.aboutcol">À propos</h4><ul><li><a data-i18n="site.foot.about" href="/fr/about.html">À propos et mentions légales</a></li><li><a data-i18n="site.foot.terms" href="/fr/terms.html">Conditions</a></li><li><a data-i18n="site.foot.refund" href="/fr/refund-policy.html">Politique de remboursement</a></li><li><a data-i18n="site.foot.privacy" href="/fr/privacy.html">Confidentialité</a></li><li><a data-i18n="site.foot.contact" href="/fr/contact.html">Contact</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">Notre blog de voyage</a></li></ul></div>
 </div>
-<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/fr/terms.html">Terms</a>.</p></div></footer>
+<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. Tous droits réservés. Les contenus, données, visuels et images ne peuvent être copiés ni reproduits sans autorisation écrite. Voir les <a href="/fr/terms.html">Conditions</a>.</p></div></footer>
 <script defer="" src="/assets/site-search.js?v=20261129b1"></script>
 <script defer="" src="/assets/ppc-header.js?v=20261111itespguides"></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261129b1"></script>

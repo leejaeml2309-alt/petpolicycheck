@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-US" class="theme-law ppc-pp2" data-section="law">
+<html lang="en-US" class="theme-law ppc-pp2 pcc-guide" data-section="law">
 <head>
 <meta charset="utf-8">
 <script>/* ppc-lang-guard 20261129b1: the page language follows the URL (or ?lang=, or a language the visitor clicked), never the browser language. */(function(){var d=document.documentElement,m=location.pathname.match(/^\/(es|it|fr|de|ja)(?=\/|$)/);try{var s=localStorage,L=['en','es','it','fr','de','ja'],q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2).toLowerCase();if(m)s.setItem('ppc_lang',m[1]);else if(L.indexOf(q)>=0)s.setItem('ppc_lang',q);else if(s.getItem('ppc_lang_explicit')!=='1'||L.indexOf(s.getItem('ppc_lang')||'')<0)s.setItem('ppc_lang','en');}catch(e){}if(!m){d.classList.add('ppc-v2','ppc-boot');document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){d.classList.remove('ppc-boot');},0);});}})();</script><style>/* ppc-boot 20261129b1: inner content stays hidden until the metro strip and boarding-pass frames are built (no layout jump); CSS fallback after 2.5s. */html.ppc-boot body>*:not(header):not(.skip){visibility:hidden;animation:ppcBootReveal 0s linear 2.5s forwards}@keyframes ppcBootReveal{to{visibility:visible}}</style>
@@ -70,6 +70,8 @@
 <link rel="stylesheet" href="/assets/css/ppc-pp2.css?v=20261128p4">
 <script src="/assets/js/ppc-split.js?v=20261128p4" defer></script>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261203a"><link rel="stylesheet" id="ppc-ticket-css" href="/assets/css/ppc-ticket.css?v=20261128tk8">
+<link rel="stylesheet" href="/assets/css/pcc-top-answer.css?v=20261203t5">
+<link rel="stylesheet" href="/assets/css/pcc-country-guide.css?v=20261203g1">
 </head>
 
 <body class="v-c"><a class="skip" href="#main" data-i18n="site.skip">Skip to content</a>
@@ -86,12 +88,12 @@ m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main" data-ppc-split="sections" data-ppc-split-label="Topics on this page">
 <nav class="crumbs"><a href="../">Entrance</a> &rsaquo; South Korea</nav>
-<aside class="usa-map-tease" aria-label="South Korea pet-travel map">
-  <p>Interactive map of South Korea’s divisions, major cities and official international airports. Country entry rules are below.</p>
-  <p><a class="btn" href="south-korea-map.html">Open the South Korea pet-travel map</a></p>
-  <p><a href="usa-map.html">USA map</a> · <a href="canada-map.html">Canada map</a> · <a href="mexico-map.html">Mexico map</a> · <a href="uk-map.html">UK map</a> · <a href="france-map.html">France map</a> · <a href="germany-map.html">Germany map</a> · <a href="italy-map.html">Italy map</a> · <a href="spain-map.html">Spain map</a> · <a href="south-korea-map.html">Korea map</a> · <a href="japan-map.html">Japan map</a> · <a href="australia-map.html">Australia map</a></p>
-</aside>
+<section class="tqa-hero pcg-hero"><p class="tqa-eyebrow">Line 1 · Country guide</p>
 <h1>Pet travel rules for South Korea: APQA import of dogs and cats</h1>
+<p class="tqa-sub">Official dog and cat entry rules, with sources and check dates below.</p></section>
+<section class="tqa-card pcg-express" aria-label="Express summary and next steps"><p class="pcg-tagrow"><span class="tqa-tag">Express summary</span> <span class="pcg-note">From the official rules on this page. Always confirm with the authority and your airline before you fly.</span></p>
+<ul class="tqa-facts"><li><span class="k">Microchip</span><span class="v">ISO 11784/11785</span><span class="d">Any other chip: bring a scanner that can read it</span></li><li><span class="k">Rabies &amp; titer</span><span class="v">Titre ≥ 0.5 IU/ml</span><span class="d">Pets 90 days or older from non-rabies-free countries; blood taken within 24 months</span></li><li><span class="k">Health certificate</span><span class="v">Government certificate</span><span class="d">Must confirm the microchip number and the antibody-test result</span></li><li><span class="k">Quarantine</span><span class="v">Same-day release</span><span class="d">If papers and exam are in order; extended quarantine averages 10 days</span></li></ul>
+<div class="tqa-cta"><a class="tqa-btn" href="/countries/south-korea-map.html">Open interactive country map</a><a class="tqa-btn" href="/planner/">Plan this trip</a><a class="tqa-btn alt" href="/countries/">All country guides</a></div></section>
 <p class="lead">The Animal and Plant Quarantine Agency (APQA) sets the official rules for bringing a dog or cat into the Republic of Korea. Requirements depend on the animal’s age and on whether the country of origin is designated rabies-free. Checked 14 November 2026. Always confirm with APQA and your airline before you travel.</p>
 <p class="small">Every entry rule below is labelled <span class="badge-off">Official rule</span>. Nothing here is legal or veterinary advice.</p>
 
@@ -172,10 +174,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <section id="faq">
 <h2>FAQ</h2>
-<h3>Will my dog be released on the day we arrive in South Korea?</h3>
+
+<details class="pcg-faq"><summary>Will my dog be released on the day we arrive in South Korea?</summary>
 <p><span class="badge-off">Official rule</span> APQA says yes, if the documents are verified and a clinical examination at the port of entry confirms the animal’s health. Missing or mismatched microchips, a missing health certificate, a missing antibody test, or a titre below 0.5 IU/ml can lead to extended quarantine or return, at your cost. <span class="small">Checked 14 Nov 2026</span></p>
-<h3>Can a large dog ride SRT without a carrier?</h3>
+</details>
+
+<details class="pcg-faq"><summary>Can a large dog ride SRT without a carrier?</summary>
 <p><span class="badge-off">Official rule</span> Not as an ordinary pet on the official SR notice of 8 August 2022 (maximum length 60 cm; combined weight of animal and carrier 10 kg, in a carrier). Assistance dogs for people with visual, hearing or physical disabilities may ride without a carrier. Confirm the current conditions before you travel. <span class="small">Checked 14 Nov 2026</span></p>
+</details>
 </section>
 </main>
 <footer class="foot foot-compact">

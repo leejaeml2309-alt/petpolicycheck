@@ -1,0 +1,113 @@
+/* pcc-country-guide 20261203g1 — Ligne 1 PCC 2.0: /countries/ index + 14 country guides.
+   Builds on pcc-top-answer.css (hero, quick-answer card, fact tiles, crimson/gold CTAs).
+   Restyles the existing guide sections as navy/gold cards; no content is hidden or removed. */
+html.pcc-guide body main.wrap{--pcg-gold:#d4af37;--pcg-gold2:#c9a24f;--pcg-txt:#c3cbe6;--pcg-head:#f6efd8;--pcg-link:#e9cf86}
+html.pcc-guide body main.wrap .crumbs{margin:2px 0 0;text-align:center;font-size:.78rem;color:#8f9bc0;border:0;padding:0}
+html.pcc-guide body main.wrap .crumbs a{color:var(--pcg-link)}
+/* the i18n "stays in reference English" notice is wrong on these fully translated guides */
+html.pcc-guide #ppc-ref-notice{display:none!important}
+/* hero + express card */
+html.pcc-guide .pcg-hero{padding-top:4px}
+html.pcc-guide body main.wrap .pcg-hero h1{font-size:clamp(1.4rem,2.35vw,1.85rem)}
+html.pcc-guide .pcg-hero .tqa-sub{font-size:.82rem}
+html.pcc-guide .pcg-express{margin:8px 0 12px}
+html.pcc-guide .pcg-tagrow{margin:0 0 8px;text-align:center;font-size:.84rem;line-height:1.4;color:var(--pcg-txt)}
+html.pcc-guide .pcg-tagrow .pcg-note{color:#aab4d4}
+html.pcc-guide .pcg-express .tqa-facts .v{font-size:1.12rem}
+html.pcc-guide .pcg-express .tqa-facts .d{font-size:.78rem}
+html.pcc-guide .pcg-express .tqa-cta{margin-top:10px}
+/* intro paragraphs under the express card */
+html.pcc-guide body main.wrap>p.lead,html.pcc-guide body main.wrap>.ppc-split__panel>p.lead{max-width:62rem;margin:12px auto 6px;text-align:center;font-size:.95rem;line-height:1.55;color:var(--pcg-txt)}
+html.pcc-guide body main.wrap>p.small{max-width:62rem;margin:4px auto 10px;text-align:center;color:#8f9bc0}
+/* sections → navy/gold cards */
+html.pcc-guide body main.wrap section[id]:not(.tqa-card):not(.tqa-hero),
+html.pcc-guide body main.wrap .usa-quick,
+html.pcc-guide body main.wrap .book{box-sizing:border-box;margin:12px 0;padding:12px 18px 14px;border:1.5px solid rgba(212,175,55,.32)!important;border-radius:14px;background:linear-gradient(180deg,#0b2a4a,#072448)!important;box-shadow:0 10px 26px rgba(0,0,0,.3);color:#e3e8f7}
+html.pcc-guide body main.wrap section#usa-route-guide{padding:8px 14px}
+html.pcc-guide body main.wrap section[id]>h2,html.pcc-guide body main.wrap .usa-quick>h2,html.pcc-guide body main.wrap .book>h2,html.pcc-guide body main.wrap>h2,html.pcc-guide body main.wrap .ppc-split__panel>h2{margin:2px 0 10px;text-align:center;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.3rem;line-height:1.25;color:var(--pcg-head)}
+html.pcc-guide body main.wrap section h2::after,html.pcc-guide body main.wrap>h2::after{content:none!important;display:none!important}
+html.pcc-guide body main.wrap section h3,html.pcc-guide body main.wrap .ppc-split__panel h3{margin:14px 0 6px;font:700 .95rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.02em;color:var(--pcg-link)}
+html.pcc-guide body main.wrap section h4{color:var(--pcg-head)}
+html.pcc-guide body main.wrap section p,html.pcc-guide body main.wrap section li,html.pcc-guide body main.wrap section dd,html.pcc-guide body main.wrap .usa-quick li{font-size:.9rem;line-height:1.5;color:var(--pcg-txt)}
+html.pcc-guide body main.wrap section b,html.pcc-guide body main.wrap section strong{color:var(--pcg-head)}
+html.pcc-guide body main.wrap section a:not(.btn):not(.tqa-btn):not(.plink):not([class*="ppc-trip-pass"]):not([class*="ppc-pro"]){color:var(--pcg-link)}
+html.pcc-guide body main.wrap section:not(.tqa-card) ul{padding-left:1.15em}
+html.pcc-guide body main.wrap ul.tqa-facts,html.pcc-guide body main.wrap ul.tqa-warn,html.pcc-guide body main.wrap ul.pcg-grid{padding:0}
+html.pcc-guide body main.wrap section li::marker{color:var(--pcg-gold2)}
+html.pcc-guide body main.wrap .small{color:#8f9bc0}
+/* key/value rule lists → structured two-column table */
+html.pcc-guide body main.wrap dl.kv{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr);gap:0;margin:6px 0 10px;border:1px solid rgba(212,175,55,.28);border-radius:12px;overflow:hidden;background:rgba(4,16,40,.45)}
+html.pcc-guide body main.wrap dl.kv>dt{margin:0;padding:9px 12px;border-top:1px solid rgba(212,175,55,.16);background:rgba(11,42,74,.7);font:700 .74rem/1.35 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--pcg-gold2)}
+html.pcc-guide body main.wrap dl.kv>dd{margin:0;padding:9px 12px;border-top:1px solid rgba(212,175,55,.16);min-width:0}
+html.pcc-guide body main.wrap dl.kv>dt:first-of-type,html.pcc-guide body main.wrap dl.kv>dt:first-of-type+dd{border-top:0}
+/* official-rule badge */
+html.pcc-guide body main.wrap .badge-off{display:inline-block;margin:0 6px 0 0;padding:1px 8px;border-radius:999px;border:1px solid rgba(201,162,79,.6);background:rgba(201,162,79,.14);color:#f0d58c!important;font:700 .66rem/1.5 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;vertical-align:1px}
+/* warnings and notes */
+html.pcc-guide body main.wrap .warn,html.pcc-guide body main.wrap .note,html.pcc-guide body main.wrap .usa-warn,html.pcc-guide body main.wrap .verified{margin:10px 0;padding:10px 14px;border:1px solid rgba(220,47,60,.45)!important;border-left:4px solid #dc2f3c!important;border-radius:12px;background:rgba(40,10,26,.55)!important;color:#e3e8f7}
+html.pcc-guide body main.wrap .note,html.pcc-guide body main.wrap .verified{border-color:rgba(212,175,55,.35)!important;border-left-color:#c9a24f!important;background:rgba(4,16,40,.55)!important}
+html.pcc-guide body main.wrap .warn p,html.pcc-guide body main.wrap .note p{color:#e3e8f7;margin:.35em 0}
+html.pcc-guide body main.wrap>.warn{max-width:none}
+/* tables */
+html.pcc-guide body main.wrap .tablewrap,html.pcc-guide body main.wrap .tbl-wrap{border:1.5px solid rgba(212,175,55,.32)!important;border-radius:12px;background:rgba(4,16,40,.45)!important;overflow-x:auto;max-width:100%}
+html.pcc-guide body main.wrap table{background:transparent!important;border-collapse:collapse;max-width:100%}
+html.pcc-guide body main.wrap table tr{background:transparent!important}
+html.pcc-guide body main.wrap table thead th,html.pcc-guide body main.wrap table th{position:static!important;background:#0b2a4a!important;color:var(--pcg-gold2)!important;border-bottom:1px solid rgba(212,175,55,.45);font-size:.76rem;letter-spacing:.06em;text-transform:uppercase}
+html.pcc-guide body main.wrap table td{background:transparent!important;color:var(--pcg-txt);border-top:1px solid rgba(212,175,55,.16);font-size:.86rem}
+html.pcc-guide body main.wrap table tbody tr:nth-child(even) td{background:rgba(4,16,40,.35)!important}
+html.pcc-guide body main.wrap table td b,html.pcc-guide body main.wrap table td strong{color:var(--pcg-head)}
+html.pcc-guide body main.wrap table a{color:var(--pcg-link)}
+/* sub-section tabs (English guides): same navy/gold language */
+html.pcc-guide .ppc-split{justify-content:safe center;background:rgba(4,16,40,.92)!important;border-bottom-color:rgba(212,175,55,.3)!important;border-radius:0 0 12px 12px}
+html.pcc-guide .ppc-split__tab{border-color:rgba(201,162,79,.5)!important;background:rgba(7,36,72,.9)!important;color:#f0d58c!important}
+html.pcc-guide .ppc-split__tab[aria-selected="true"]{background:#c9a24f!important;color:#072448!important;border-color:#c9a24f!important}
+html.pcc-guide .ppc-split__panel>section[id]:first-child{margin-top:4px}
+/* FAQ accordions */
+html.pcc-guide body main.wrap details.pcg-faq{margin:0;border-top:1px solid rgba(212,175,55,.2)}
+html.pcc-guide body main.wrap details.pcg-faq:last-of-type{border-bottom:1px solid rgba(212,175,55,.2)}
+html.pcc-guide body main.wrap details.pcg-faq>summary{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 4px;cursor:pointer;list-style:none;font:600 .93rem/1.35 Inter,system-ui,sans-serif;color:var(--pcg-head)}
+html.pcc-guide body main.wrap details.pcg-faq>summary::-webkit-details-marker{display:none}
+html.pcc-guide body main.wrap details.pcg-faq>summary::before{content:"";flex:none;width:8px;height:8px;border-right:2px solid #c9a24f;border-bottom:2px solid #c9a24f;transform:rotate(-45deg);transition:transform .15s}
+html.pcc-guide body main.wrap details.pcg-faq[open]>summary::before{transform:rotate(45deg)}
+html.pcc-guide body main.wrap details.pcg-faq>summary:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+html.pcc-guide body main.wrap details.pcg-faq>p{margin:0;padding:0 4px 12px 22px}
+/* long words, URLs and wide blocks never push the page sideways */
+html.pcc-guide body main.wrap section,html.pcc-guide body main.wrap .warn{overflow-wrap:anywhere}
+html.pcc-guide body main.wrap img,html.pcc-guide body main.wrap svg{max-width:100%}
+/* ---------- /countries/ index ---------- */
+html.pcc-guide main.pcg-index .tqa-hero h1{font-size:clamp(1.6rem,2.8vw,2.1rem)}
+.pcg-tools{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;margin:0 0 10px}
+.pcg-search input{box-sizing:border-box;width:260px;max-width:100%;min-height:38px;padding:6px 14px;border:1.5px solid rgba(201,162,79,.55);border-radius:999px;background:rgba(4,16,40,.7);color:#f6efd8;font:500 .9rem/1.2 Inter,system-ui,sans-serif}
+.pcg-search input::placeholder{color:#8f9bc0}
+.pcg-search input:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+.pcg-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pcg-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pcg-chips button{appearance:none;cursor:pointer;min-height:34px;padding:4px 14px;border:1.5px solid rgba(201,162,79,.55);border-radius:999px;background:rgba(4,16,40,.55);color:#f0d58c;font:700 .8rem/1.2 Inter,system-ui,sans-serif}
+.pcg-chips button[aria-pressed="true"]{background:#c9a24f;color:#072448;border-color:#c9a24f}
+.pcg-chips button:focus-visible{outline:2px solid #f0d58c;outline-offset:2px}
+.pcg-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pcg-cty{box-sizing:border-box;min-width:0;margin:0;padding:8px 10px 9px;border:1px solid rgba(212,175,55,.32);border-radius:11px;background:rgba(4,16,40,.55);text-align:center}
+.pcg-cty[hidden]{display:none}
+html.pcc-guide body main.wrap .pcg-cty h2{margin:0;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.05rem;line-height:1.2;color:#f6efd8;text-align:center}
+html.pcc-guide body main.wrap .pcg-cty h2::after,html.pcc-guide body main.wrap .pcg-cty h2::before{content:none!important;display:none!important}
+.pcg-auth{margin:1px 0 5px;font:600 .7rem/1.3 Inter,system-ui,sans-serif;color:#c9a24f!important}
+.pcg-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px;margin:0}
+.pcg-links a{display:inline-flex;align-items:center;min-height:26px;padding:1px 9px;border-radius:999px;font:700 .74rem/1.2 Inter,system-ui,sans-serif;text-decoration:none!important}
+.pcg-links a.pcg-go{background:#dc2f3c;border:1px solid #dc2f3c;color:#fff!important}
+.pcg-links a.pcg-map{border:1px solid rgba(201,162,79,.7);color:#f0d58c!important}
+.pcg-links a.pcg-rt{border:1px solid rgba(170,180,212,.45);color:#c3cbe6!important;font-weight:600}
+.pcg-links a:hover,.pcg-links a:focus-visible{filter:brightness(1.12);text-decoration:underline!important}
+.pcg-none{text-align:center;color:#aab4d4;margin:8px 0 0}
+.pcg-foot-note{margin:4px auto 16px;text-align:center;font-size:.82rem;color:#8f9bc0}
+@media (max-width:1020px){.pcg-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:820px){
+ html.pcc-guide body main.wrap dl.kv{grid-template-columns:1fr}
+ html.pcc-guide body main.wrap dl.kv>dt{border-top:1px solid rgba(212,175,55,.16)}
+ html.pcc-guide body main.wrap dl.kv>dd{border-top:0}
+ html.pcc-guide body main.wrap section[id]:not(.tqa-card):not(.tqa-hero){padding:10px 12px 12px}
+ .pcg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:480px){
+ html.pcc-guide .pcg-tagrow{text-align:left}
+ .pcg-search,.pcg-search input{width:100%}
+ .pcg-tools{justify-content:stretch}
+}

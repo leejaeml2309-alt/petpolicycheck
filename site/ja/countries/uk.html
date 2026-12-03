@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html class="theme-law" data-ppc-locale="ja" data-section="law" lang="ja">
+<html class="theme-law pcc-guide" data-ppc-locale="ja" data-section="law" lang="ja">
 <head>
 <meta charset="utf-8"/>
 <script>/* ppc-lang-guard 20261129b1: the page language follows the URL (or ?lang=, or a language the visitor clicked), never the browser language. */(function(){var d=document.documentElement,m=location.pathname.match(/^\/(es|it|fr|de|ja)(?=\/|$)/);try{var s=localStorage,L=['en','es','it','fr','de','ja'],q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2).toLowerCase();if(m)s.setItem('ppc_lang',m[1]);else if(L.indexOf(q)>=0)s.setItem('ppc_lang',q);else if(s.getItem('ppc_lang_explicit')!=='1'||L.indexOf(s.getItem('ppc_lang')||'')<0)s.setItem('ppc_lang','en');}catch(e){}d.classList.add('ppc-boot');document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){d.classList.remove('ppc-boot');},0);});})();</script><style>/* ppc-boot 20261129b1: inner content stays hidden until the metro strip and boarding-pass frames are built (no layout jump); CSS fallback after 2.5s. */html.ppc-boot body>*:not(header):not(.skip){visibility:hidden;animation:ppcBootReveal 0s linear 2.5s forwards}@keyframes ppcBootReveal{to{visibility:visible}}</style>
@@ -75,6 +75,8 @@
 <link href="/assets/css/ppc-pro-banner.css?v=20261110petdesk" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261203a">
 <link rel="stylesheet" href="/assets/css/ppc-trip-pass.css?v=20261202tp2">
+<link rel="stylesheet" href="/assets/css/pcc-top-answer.css?v=20261203t5">
+<link rel="stylesheet" href="/assets/css/pcc-country-guide.css?v=20261203g1">
 </head>
 <body class="v-c"><a class="skip" data-i18n="site.skip" href="#main">本文へスキップ</a>
 <header class="top"><div class="wrap">
@@ -90,11 +92,12 @@ m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main">
 <nav class="crumbs"><a href="/ja/">ホーム</a> › 英国</nav>
-<aside aria-label="英国のペット旅行地図" class="usa-map-tease">
-<p>グレートブリテンの主要ハブのインタラクティブ地図。ハブを開くと、空港の注記、獣医師、ホテル、グルーミングを確認できます。</p>
-<p><a class="btn" href="/ja/countries/uk-map.html">英国のペット旅行地図を開く</a> · <a href="/ja/countries/usa-map.html">米国の地図</a> · <a href="/ja/countries/canada-map.html">カナダの地図</a> · <a href="/ja/countries/mexico-map.html">メキシコの地図</a></p>
-</aside>
+<section class="tqa-hero pcg-hero"><p class="tqa-eyebrow">1号線 · 国別ガイド</p>
 <h1>英国のペット旅行規定：犬や猫を連れたグレートブリテンへの入国</h1>
+<p class="tqa-sub">犬・猫の公式入国ルール。出典と確認日は下記に掲載しています。</p></section>
+<section class="tqa-card pcg-express" aria-label="早わかりと次のステップ"><p class="pcg-tagrow"><span class="tqa-tag">早わかり</span> <span class="pcg-note">このページの公式ルールから抜粋。出発前に必ず当局と航空会社にご確認ください。</span></p>
+<ul class="tqa-facts"><li><span class="k">マイクロチップ</span><span class="v">狂犬病ワクチンの前</span><span class="d">ワクチン後に装着した場合は再接種が必要</span></li><li><span class="k">狂犬病・抗体検査</span><span class="v">初回接種から21日</span><span class="d">米国・カナダ・メキシコ（リスト掲載国）からは抗体検査不要</span></li><li><span class="k">期限</span><span class="v">証明書は10日間</span><span class="d">発行後10日以内に英国へ入国。犬は到着の24時間〜5日前に条虫駆除</span></li><li><span class="k">検疫</span><span class="v">最長4か月</span><span class="d">規則違反の場合は飼い主負担（海路では入国拒否も）</span></li></ul><ul class="tqa-warn"><li>禁止犬種は適用除外証明書が必要</li></ul>
+<div class="tqa-cta"><a class="tqa-btn" href="/ja/countries/uk-map.html">国別インタラクティブマップを開く</a><a class="tqa-btn" href="/ja/planner/">この旅を計画する</a></div></section>
 <p class="lead">犬、猫、フェレットをグレートブリテン（イングランド、スコットランド、ウェールズ）に持ち込むためのGOV.UK（Defra／APHA）の規定です。北アイルランドはこれらのGBの規定ではなく、EUのペット規則（DAERA）に従います。2026年11月10日確認。ご出発前に必ずGOV.UKとご利用の航空会社にご確認ください。</p>
 <p class="small">以下の入国規定には、すべて<span class="badge-off">公式規定</span>のラベルを付けています。このページには「現地確認済み」のラベルが付いた情報はありません。確認した公式ページに料金や詳細が記載されていない場合は、推測せずにその旨を記載しています。</p>
 <div class="warn" id="uk-eu-sps-update">
@@ -270,14 +273,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 <section id="faq">
 <h2>FAQ</h2>
-<h3>ロンドン行きの機内に犬を同伴できますか？</h3>
+
+<details class="pcg-faq"><summary>ロンドン行きの機内に犬を同伴できますか？</summary>
 <p><span class="badge-off">公式規定</span> 盲導犬・介助犬と一緒に移動する場合やチャーターの自家用機の場合を除き、英国（グレートブリテン）への商業便ではできません。ペットは承認された経路で貨物として移動します。<span class="small">2026年11月10日確認</span></p>
-<h3>米国の犬がグレートブリテンに入国するには、狂犬病抗体価検査が必要ですか？</h3>
+</details>
+
+<details class="pcg-faq"><summary>米国の犬がグレートブリテンに入国するには、狂犬病抗体価検査が必要ですか？</summary>
 <p><span class="badge-off">公式規定</span> いいえ。米国はリスト掲載国です。韓国はリストにないため、韓国からは抗体価検査と3か月の待機が適用されます。<span class="small">2026年11月10日確認</span></p>
-<h3>ペットを連れてEurostarに乗れますか？</h3>
+</details>
+
+<details class="pcg-faq"><summary>ペットを連れてEurostarに乗れますか？</summary>
 <p><span class="badge-off">公式規定</span> いいえ、ロンドン発着の列車（またはブリュッセル／オランダ–リール、Eurostar SunおよびSnow）では、一般のペットとしては乗車できません。盲導犬・補助犬および補助猫は、少なくとも24時間前にEurostarへご連絡いただければ、ロンドン発着の列車に乗車できます。ベルギー、フランス、ドイツ、オランダ間のその他のEurostar路線ではペットが歓迎されます（6 kg未満の小型動物は45 × 30 × 25 cmのキャリーに入れて無料。それより大きい犬は30ユーロ）。これはキャリーに関する規定であり、GOV.UKの入国規定とは別です。<a href="https://www.eurostar.com/uk-en/travel-info/travel-planning/travel-with-pets" rel="noopener" target="_blank">Eurostar</a> <span class="small">2026年11月10日確認</span></p>
-<h3>北アイルランドはグレートブリテンと同じですか？</h3>
+</details>
+
+<details class="pcg-faq"><summary>北アイルランドはグレートブリテンと同じですか？</summary>
 <p><span class="badge-off">公式規定</span> いいえ。北アイルランドへの渡航についてはDAERAにお問い合わせください。2つの制度を混同しないでください。<a href="https://www.daera-ni.gov.uk/articles/travelling-pets" rel="noopener" target="_blank">DAERA</a></p>
+</details>
 </section>
 <section id="usa-route-guide">
 <aside class="plink-callout" data-plink-callout="1">
@@ -302,7 +313,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><h4 data-i18n="site.foot.shop">ショップ＆コミュニティ</h4><ul><li><a data-i18n="site.nav.products" href="/ja/products/">製品</a></li><li><a data-i18n="nav.forum" href="/ja/forum/">フォーラム</a></li><li><a data-i18n="site.foot.stories" href="/ja/forum/pet-travel-stories/">体験談</a></li><li><a data-i18n="site.foot.pro" href="/ja/pro/">B2B Pet Desk</a></li></ul></div>
 <div><h4 data-i18n="site.foot.aboutcol">概要</h4><ul><li><a data-i18n="site.foot.about" href="/ja/about.html">概要と免責事項</a></li><li><a data-i18n="site.foot.terms" href="/ja/terms.html">利用規約</a></li><li><a data-i18n="site.foot.refund" href="/ja/refund-policy.html">返金ポリシー</a></li><li><a data-i18n="site.foot.privacy" href="/ja/privacy.html">プライバシー</a></li><li><a data-i18n="site.foot.contact" href="/ja/contact.html">お問い合わせ</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">旅行ブログ</a></li></ul></div>
 </div>
-<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/ja/terms.html">Terms</a>.</p></div></footer>
+<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. 無断転載を禁じます。コンテンツ、データ、デザイン、画像を書面による許可なく複製・転載することはできません。<a href="/ja/terms.html">利用規約</a>をご覧ください。</p></div></footer>
 <script defer="" src="/assets/site-search.js?v=20261129b1"></script>
 <script defer="" src="/assets/ppc-header.js?v=20261110footerk9"></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261129b1"></script>

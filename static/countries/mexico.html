@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-US" class="theme-law ppc-pp2" data-section="law">
+<html lang="en-US" class="theme-law ppc-pp2 pcc-guide" data-section="law">
 <head>
 <meta charset="utf-8">
 <script>/* ppc-lang-guard 20261129b1: the page language follows the URL (or ?lang=, or a language the visitor clicked), never the browser language. */(function(){var d=document.documentElement,m=location.pathname.match(/^\/(es|it|fr|de|ja)(?=\/|$)/);try{var s=localStorage,L=['en','es','it','fr','de','ja'],q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2).toLowerCase();if(m)s.setItem('ppc_lang',m[1]);else if(L.indexOf(q)>=0)s.setItem('ppc_lang',q);else if(s.getItem('ppc_lang_explicit')!=='1'||L.indexOf(s.getItem('ppc_lang')||'')<0)s.setItem('ppc_lang','en');}catch(e){}if(!m){d.classList.add('ppc-v2','ppc-boot');document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){d.classList.remove('ppc-boot');},0);});}})();</script><style>/* ppc-boot 20261129b1: inner content stays hidden until the metro strip and boarding-pass frames are built (no layout jump); CSS fallback after 2.5s. */html.ppc-boot body>*:not(header):not(.skip){visibility:hidden;animation:ppcBootReveal 0s linear 2.5s forwards}@keyframes ppcBootReveal{to{visibility:visible}}</style>
@@ -72,6 +72,8 @@
 <link rel="stylesheet" href="/assets/css/ppc-pp2.css?v=20261128p4">
 <script src="/assets/js/ppc-split.js?v=20261128p4" defer></script>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261203a"><link rel="stylesheet" id="ppc-ticket-css" href="/assets/css/ppc-ticket.css?v=20261128tk8">
+<link rel="stylesheet" href="/assets/css/pcc-top-answer.css?v=20261203t5">
+<link rel="stylesheet" href="/assets/css/pcc-country-guide.css?v=20261203g1">
 </head>
 <body class="v-c"><a class="skip" href="#main" data-i18n="site.skip">Skip to content</a>
 <header class="top" data-no-menu="1"><div class="wrap">
@@ -85,9 +87,12 @@ document.addEventListener('click',function(e){if(m.classList.contains('open')&&!
 m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main" data-ppc-split="sections" data-ppc-split-label="Topics on this page">
-
-<aside class="usa-map-tease" aria-label="Mexico pet-travel map"><p>Interactive map of Mexico&rsquo;s states. Open any state for SENASICA/OISA rules (including the Aug 2026 NWS screwworm certificate), then a hub for vets, hotels and grooming.</p><p class="ppc-tease-links"><a class="btn" href="mexico-map.html">Open the Mexico pet-travel map</a><a class="ppc-rel__chip" href="usa-map.html">USA map</a><a class="ppc-rel__chip" href="canada-map.html">Canada map</a></p></aside>
+<section class="tqa-hero pcg-hero"><p class="tqa-eyebrow">Line 1 · Country guide</p>
 <h1>Pet travel rules for Mexico: SENASICA, OISA and the NWS screwworm certificate</h1>
+<p class="tqa-sub">Official dog and cat entry rules, with sources and check dates below.</p></section>
+<section class="tqa-card pcg-express" aria-label="Express summary and next steps"><p class="pcg-tagrow"><span class="tqa-tag">Express summary</span> <span class="pcg-note">From the official rules on this page. Always confirm with the authority and your airline before you fly.</span></p>
+<ul class="tqa-facts"><li><span class="k">Microchip</span><span class="v">Not required by Mexico</span><span class="d">The CDC requires one for the return to the US</span></li><li><span class="k">Rabies &amp; titer</span><span class="v">From US/Canada: not asked</span><span class="d">Other origins: current vaccine on a health certificate issued no more than 15 days before travel</span></li><li><span class="k">Lead time</span><span class="v">NWS certificate ≤ 5 days</span><span class="d">US pet dogs since 3 Aug 2026, signed by a USDA-accredited vet</span></li><li><span class="k">On arrival</span><span class="v">OISA inspection + CZI</span><span class="d">Certificado Zoosanitario issued after a physical inspection</span></li></ul>
+<div class="tqa-cta"><a class="tqa-btn" href="/countries/mexico-map.html">Open interactive country map</a><a class="tqa-btn" href="/planner/">Plan this trip</a><a class="tqa-btn alt" href="/countries/">All country guides</a></div></section>
 <p class="lead">Federal rules from SENASICA with OISA inspection at ports of entry. Federal rules re-verified 28 Nov 2026 (sources at the end of the page). Always confirm with SENASICA and your airline before you fly.</p>
 <!-- ppc-journey:rel --><nav class="ppc-rel" aria-label="Related pages"><span class="ppc-rel__lbl">Related</span><a class="ppc-rel__chip" href="/routes/usa-to-mexico-delta.html">USA → Mexico on Delta</a><a class="ppc-rel__chip" href="/routes/usa-to-mexico-united.html">United</a><a class="ppc-rel__chip" href="/routes/usa-to-mexico-american.html">American</a><a class="ppc-rel__chip" href="/routes/usa-to-mexico-alaska.html">Alaska</a></nav>
 
