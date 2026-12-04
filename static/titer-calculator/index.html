@@ -27,8 +27,8 @@
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-i18n="titer.meta.title" data-i18n-html>180-Day Rabies Titer Countdown | PetPolicyCheck</title>
-<meta name="description" content="Reverse-plan microchip, rabies vaccine, FAVN titer and entry windows for Japan, Korea, EU, UK, USA, Canada, Mexico." data-i18n-content="titer.meta.description">
+<title data-i18n="titer.meta.title" data-i18n-html>Rabies titer countdown | PetPolicyCheck</title>
+<meta name="description" content="Count the days from your pet’s rabies antibody test to your flight. Waiting times vary by destination; official rules prevail." data-i18n-content="titer.meta.description">
 <link rel="canonical" href="https://petpolicycheck.com/titer-calculator/">
 <link rel="alternate" hreflang="en" href="https://petpolicycheck.com/titer-calculator/"/>
 <link rel="alternate" hreflang="es" href="https://petpolicycheck.com/es/titer-calculator/"/>
@@ -43,7 +43,7 @@
 <link rel="stylesheet" href="../style.css?v=20261201hc">
 <link rel="stylesheet" href="../assets/css/ppc-i18n.css?v=20261113nav1">
 <script src="../assets/i18n/ui.js?v=20261124ja1" defer></script>
-<script src="../assets/i18n/titer-calculator-ui.js?v=20261204tc1" defer></script>
+<script src="../assets/i18n/titer-calculator-ui.js?v=20261204tc4" defer></script>
 <script src="../assets/js/ppc-i18n.js?v=20261202es1" defer></script>
 <script src="../assets/js/pastilles.js?v=20261203p" defer></script>
 
@@ -66,7 +66,7 @@ input,select,textarea{width:100%;max-width:420px;padding:8px 10px;border-radius:
 @media print{header,footer,.ppc-lang-sw,.no-print{display:none!important} body{background:#fff;color:#000} .print-only{display:block!important}}
 </style>
 <link rel="stylesheet" href="../assets/site-search.css?v=20261117sb2">
-<link rel="stylesheet" href="../assets/css/pcc-titer.css?v=20261204tc2">
+<link rel="stylesheet" href="../assets/css/pcc-titer.css?v=20261204tc4">
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261203a"><link rel="stylesheet" id="ppc-ticket-css" href="/assets/css/ppc-ticket.css?v=20261128tk8">
 </head>
 <body class="v-c"><a class="skip" href="#main">Skip to content</a>
@@ -79,12 +79,13 @@ input,select,textarea{width:100%;max-width:420px;padding:8px 10px;border-radius:
 
 <section class="growth-hero">
 <p class="eyebrow" style="color:#d9b765;letter-spacing:.08em;text-transform:uppercase" data-i18n="titer.hero.eyebrow" data-i18n-html>Tools · Countdown</p>
-<h1 data-i18n="titer.hero.h1" data-i18n-html>180-Day Rabies Titer & Entry Reverse Countdown</h1>
-<p class="sub" data-i18n="titer.hero.sub" data-i18n-html>Work backward from your flight date for APQA, MAFF, EU/UK, CDC, CFIA, or SENASICA pathways. Shareable link + PNG card. Planning aid only.</p>
+<!-- PCC-EDITEUR-TITLE: filled 2026-12-04 from /workspace/pcc-texts-20261205/titer.md (recommended title / H1). -->
+<h1 data-ppc-editeur-slot="titer.hero.h1" data-i18n="titer.hero.h1" data-i18n-html>Rabies titer countdown</h1>
+<p class="sub" data-i18n="titer.hero.sub" data-i18n-html>Count the days from your pet’s rabies antibody blood test to your flight. A waiting period may apply, and it varies by destination — always follow the official rules.</p>
 </section>
 <section class="gcard">
 <div class="row">
-<div><label for="dest" data-i18n="titer.form.label.dest" data-i18n-html>Destination pathway</label>
+<div><label for="dest" data-i18n="titer.form.label.dest" data-i18n-html>Destination</label>
 <select id="dest">
 <option value="JP" data-i18n="titer.dest.JP" data-i18n-html>Japan (MAFF / AQS)</option>
 <option value="KR" data-i18n="titer.dest.KR" data-i18n-html>South Korea (APQA)</option>
@@ -93,9 +94,13 @@ input,select,textarea{width:100%;max-width:420px;padding:8px 10px;border-radius:
 <option value="US" data-i18n="titer.dest.US" data-i18n-html>USA (CDC)</option>
 <option value="CA" data-i18n="titer.dest.CA" data-i18n-html>Canada (CFIA)</option>
 <option value="MX" data-i18n="titer.dest.MX" data-i18n-html>Mexico (SENASICA)</option>
-</select></div>
+</select>
+<p class="ptiter-help" data-i18n="titer.form.help.dest" data-i18n-html>The country or region your pet is entering.</p></div>
 <div><label for="pet" data-i18n="titer.form.label.pet" data-i18n-html>Pet</label><select id="pet"><option value="Dog" data-i18n="titer.pet.dog" data-i18n-html>Dog</option><option value="Cat" data-i18n="titer.pet.cat" data-i18n-html>Cat</option></select></div>
-<div><label for="fly" data-i18n="titer.form.label.fly" data-i18n-html>Target flight date</label><input type="date" id="fly"></div>
+<div><label for="test" data-i18n="titer.form.label.test" data-i18n-html>Blood test date</label><input type="date" id="test">
+<p class="ptiter-help" data-i18n="titer.form.help.test" data-i18n-html>The day the blood sample was taken.</p></div>
+<div><label for="fly" data-i18n="titer.form.label.fly" data-i18n-html>Flight date</label><input type="date" id="fly">
+<p class="ptiter-help" data-i18n="titer.form.help.fly" data-i18n-html>The day you plan to fly.</p></div>
 </div>
 <p class="ptiter-actions">
 <button class="btn" type="button" id="go" data-i18n="titer.btn.go" data-i18n-html>Build timeline</button>
@@ -133,59 +138,103 @@ function subDays(d,n){return addDays(d,-n)}
 function fmt(d){return d.toISOString().slice(0,10)}
 function dayUTC(d){return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())}
 function daysBetween(a,b){return Math.round((dayUTC(b)-dayUTC(a))/86400000)}
+function parseDay(id){const v=$(id).value; if(!v) return null; const d=new Date(v+'T12:00:00'); return isNaN(d)?null:d}
+function deltaVs(stepDate, ref){
+  if(!stepDate||!ref) return '';
+  const k=daysBetween(stepDate, ref);
+  if(k===0) return '';
+  const lab=k===1? T('titer.out.day_before','1 day before'): T('titer.out.days_before','{n} days before').replace('{n}',k);
+  return ' <span class="ptiter-delta">'+lab+'</span>';
+}
+function renderSteps(items, ref){
+  return items.map((it,i)=>'<li><span class="ptiter-n" aria-hidden="true">'+(i+1)+'</span><div><p class="ptiter-date"><time>'+it.dateStr+'</time>'+deltaVs(it.dateObj, ref)+'</p><p class="ptiter-step-title">'+it.title+'</p></div></li>').join('');
+}
 function run(){
-  const dest=$('dest').value, pet=$('pet').value, fly=new Date($('fly').value+'T12:00:00');
-  if(!$('fly').value||isNaN(fly)){ $('out').innerHTML='<p class="bad">'+T('titer.out.err.nodate','Pick a flight date.')+'</p>'; return; }
+  const dest=$('dest').value, pet=$('pet').value;
+  const fly=parseDay('fly'), test=parseDay('test');
+  if(!fly && !test){ $('out').innerHTML='<p class="bad">'+T('titer.out.err.nodate','Pick a flight date.')+'</p>'; return; }
   const D=DEST[dest]; const wait=D.wait;
-  const blood= wait? subDays(fly, wait+14): subDays(fly, 45);
-  const vax= subDays(blood, 30);
-  const chip= subDays(vax, 1);
-  const cert= subDays(fly, 10);
-  const rows=[
-    [T('titer.row.chip','ISO microchip (before rabies)'), fmt(chip), chip],
-    [T('titer.row.vax','Rabies vaccination (inactivated)'), fmt(vax), vax],
-    [T('titer.row.blood','FAVN / RNATT blood draw (if required)'), fmt(blood), blood],
-    [wait? T('titer.row.wait','{wait}-day wait window ends / eligible entry').replace('{wait}',wait):T('titer.row.confirm','Confirm titer pathway for this destination'), wait? fmt(addDays(blood, wait)): '—', wait? addDays(blood, wait): null],
-    [T('titer.row.cert','Health certificate / endorsement window (typical ≤10 days)'), fmt(cert)+' → '+fmt(fly), cert],
-    [T('titer.row.fly','Target flight date'), fmt(fly), fly]
-  ];
-  const n=daysBetween(new Date(), fly);
-  let countLbl, countNum=String(Math.abs(n));
-  if(n>1) countLbl=T('titer.out.days_label','Days until flight');
-  else if(n===1) countLbl=T('titer.out.day_label','Day until flight');
-  else if(n===0){ countLbl=T('titer.out.today','Flight day'); countNum='0'; }
-  else countLbl=T('titer.out.past_label','Flight date has passed');
-  function delta(stepDate){
-    if(!stepDate) return '';
-    const k=daysBetween(stepDate, fly);
-    if(k===0) return '';
-    const lab=k===1? T('titer.out.day_before','1 day before'): T('titer.out.days_before','{n} days before').replace('{n}',k);
-    return ' <span class="ptiter-delta">'+lab+'</span>';
+  const destLine=T('titer.dest.'+dest,D.name)+' · '+T('titer.pet.'+pet.toLowerCase(),pet);
+  const note=T('titer.note.'+dest,D.note);
+  const disc=T('titer.out.disclaimer','Planning aid only — official pages prevail. Waiting periods and entry rules vary by destination; confirm them on the destination’s official site before you book.');
+  const sChip=T('titer.step.chip','Microchip');
+  const sVax=T('titer.step.vax','Rabies vaccine');
+  const sBlood=T('titer.step.blood','Blood sample (titer test)');
+  const sWait=T('titer.step.waitcert','End of waiting period and health certificate');
+  let countNum, countLbl, entryHtml='', items, refDate;
+  if(test){
+    const blood=test;
+    const vax=subDays(blood, 30);
+    const chip=subDays(vax, 1);
+    const entry=addDays(blood, wait);
+    const cert=subDays(entry, 10);
+    const n=daysBetween(new Date(), entry);
+    countLbl=T('titer.form.label.remaining','Days remaining');
+    countNum=n<0?'0':String(n);
+    const earliest=T('titer.out.earliest','Earliest entry');
+    entryHtml='<p class="ptiter-entry">'+earliest+': <time datetime="'+fmt(entry)+'">'+fmt(entry)+'</time></p>';
+    const step4=wait? fmt(entry): (fmt(cert)+' → '+fmt(entry));
+    items=[
+      {title:sChip, dateStr:fmt(chip), dateObj:chip},
+      {title:sVax, dateStr:fmt(vax), dateObj:vax},
+      {title:sBlood, dateStr:fmt(blood), dateObj:blood},
+      {title:sWait, dateStr:step4, dateObj:entry}
+    ];
+    refDate=entry;
+  } else {
+    const blood= wait? subDays(fly, wait+14): subDays(fly, 45);
+    const vax= subDays(blood, 30);
+    const chip= subDays(vax, 1);
+    const cert= subDays(fly, 10);
+    const waitEnd=wait? addDays(blood, wait): null;
+    const n=daysBetween(new Date(), fly);
+    countNum=String(Math.abs(n));
+    if(n>1) countLbl=T('titer.out.days_label','Days until flight');
+    else if(n===1) countLbl=T('titer.out.day_label','Day until flight');
+    else if(n===0){ countLbl=T('titer.out.today','Flight day'); countNum='0'; }
+    else countLbl=T('titer.out.past_label','Flight date has passed');
+    const step4=wait? fmt(waitEnd): (fmt(cert)+' → '+fmt(fly));
+    items=[
+      {title:sChip, dateStr:fmt(chip), dateObj:chip},
+      {title:sVax, dateStr:fmt(vax), dateObj:vax},
+      {title:sBlood, dateStr:fmt(blood), dateObj:blood},
+      {title:sWait, dateStr:step4, dateObj:wait? waitEnd: cert}
+    ];
+    refDate=fly;
   }
-  const steps=rows.map((r,i)=>'<li><span class="ptiter-n" aria-hidden="true">'+(i+1)+'</span><div><p class="ptiter-date"><time>'+r[1]+'</time>'+delta(r[2])+'</p><p class="ptiter-step-title">'+r[0]+'</p></div></li>').join('');
-  $('out').innerHTML='<div class="ptiter-result"><div class="ptiter-count" aria-live="polite"><p class="ptiter-num">'+countNum+'</p><p class="ptiter-lbl">'+countLbl+'</p><p class="ptiter-dest">'+T('titer.dest.'+dest,D.name)+' · '+T('titer.pet.'+pet.toLowerCase(),pet)+'</p></div><ol class="ptiter-steps">'+
-    steps+'</ol><p class="ptiter-note">'+T('titer.note.'+dest,D.note)+'</p><p class="privacy">'+T('titer.out.disclaimer','Planning aid only — official APQA/MAFF/CDC/CFIA/SENASICA/EU pages win.')+'</p></div>';
-  const u=new URL(location.href); u.searchParams.set('dest',dest); u.searchParams.set('fly',$('fly').value); u.searchParams.set('pet',pet);
+  const countHtml='<div class="ptiter-count" aria-live="polite"><p class="ptiter-num">'+countNum+'</p><p class="ptiter-lbl">'+countLbl+'</p>'+entryHtml+'<p class="ptiter-dest">'+destLine+'</p></div>';
+  $('out').innerHTML='<div class="ptiter-result">'+countHtml+'<ol class="ptiter-steps">'+renderSteps(items, refDate)+'</ol><p class="ptiter-note">'+note+'</p><p class="privacy">'+disc+'</p></div>';
+  const u=new URL(location.href); u.searchParams.set('dest',dest); u.searchParams.set('pet',pet);
+  if(fly) u.searchParams.set('fly',$('fly').value); else u.searchParams.delete('fly');
+  if(test) u.searchParams.set('test',$('test').value); else u.searchParams.delete('test');
   if(window.PPC_LANG) u.searchParams.set('lang', window.PPC_LANG.get());
   history.replaceState(null,'',u); $('share').value=u.toString();
 }
 function card(){
   const c=$('cv'), ctx=c.getContext('2d');
-  ctx.fillStyle='#050d26'; ctx.fillRect(0,0,c.width,c.height);
-  ctx.fillStyle='#d9b765'; ctx.font='bold 42px sans-serif'; ctx.fillText(T('titer.png.title','Rabies / Titer Countdown'),48,70);
-  ctx.fillStyle='#f5efe0'; ctx.font='28px sans-serif';
+  const navy='rgb(5,13,38)', acc='#a7b1d3', ink='#f6efd8';
+  ctx.fillStyle=navy; ctx.fillRect(0,0,c.width,c.height);
+  ctx.fillStyle=acc; ctx.fillRect(0,0,c.width,10);
+  ctx.fillStyle=acc; ctx.font='bold 42px sans-serif'; ctx.fillText(T('titer.png.title','Rabies / Titer Countdown'),48,80);
+  ctx.fillStyle=ink; ctx.font='28px sans-serif';
   const max=c.width-96, lines=[];
   $('out').innerText.split('\n').forEach(l=>{let cur='';for(const w of l.split(/(?<= )/)){if(ctx.measureText(cur+w).width<=max){cur+=w;continue}if(cur){lines.push(cur.trimEnd());cur=''}if(ctx.measureText(w).width<=max){cur=w;continue}for(const ch of w){if(ctx.measureText(cur+ch).width>max&&cur){lines.push(cur);cur=ch}else cur+=ch}}lines.push(cur.trimEnd())});
-  let y=130; lines.slice(0,Math.floor((c.height-200)/36)).forEach(l=>{ctx.fillText(l,48,y); y+=36});
-  ctx.fillStyle='#aab4d4'; ctx.font='22px sans-serif'; ctx.fillText('petpolicycheck.com/titer-calculator',48,c.height-48);
+  let y=140; lines.slice(0,Math.floor((c.height-200)/36)).forEach(l=>{ctx.fillText(l,48,y); y+=36});
+  ctx.fillStyle=acc; ctx.font='22px sans-serif'; ctx.fillText('petpolicycheck.com/titer-calculator',48,c.height-48);
   const a=document.createElement('a'); a.download='ppc-titer-countdown.png'; a.href=c.toDataURL('image/png'); a.click();
 }
 window.addEventListener('DOMContentLoaded',()=>{
   const q=new URLSearchParams(location.search);
   if(q.get('dest')&&DEST[q.get('dest')]) $('dest').value=q.get('dest');
   if(q.get('fly')) $('fly').value=q.get('fly');
+  if(q.get('test')) $('test').value=q.get('test');
   if(q.get('pet')) $('pet').value=q.get('pet');
-  $('go').onclick=run; $('png').onclick=card; if(q.get('fly')) run();
+  $('go').onclick=run; $('png').onclick=card;
+  const onFields=()=>{ if($('fly').value||$('test').value) run(); else $('out').innerHTML=''; };
+  ['input','change'].forEach(ev=>{
+    ['fly','test','dest','pet'].forEach(function(id){ $(id).addEventListener(ev,onFields); });
+  });
+  if(q.get('fly')||q.get('test')) run();
 });
 window.addEventListener('ppc:lang',()=>{ if($('out').innerHTML) run(); });
 })();
