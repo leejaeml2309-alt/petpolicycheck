@@ -130,7 +130,7 @@ html body main.pj8-desk .pd-card :is(input,select){border-color:var(--pj8-acc-b)
 
 /* one-line compact metro header on Jour 8 pages: long localized station names stay on max. two lines (no 3-4 line hyphenated stacks) */
 @media (min-width:821px){
-  html:has(main.pj8) #ppc-metro.ppc-metro--fit:not(.ppc-metro--fitx) .ppc-al__lbl{hyphens:manual;overflow-wrap:normal;word-break:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;font-size:.56rem;line-height:1.08}
+  html:has(main.pj8) #ppc-metro.ppc-metro--fit:not(.ppc-metro--fitx) .ppc-al__lbl{hyphens:none;overflow-wrap:normal;word-break:normal;display:block;-webkit-line-clamp:unset;line-clamp:unset;overflow:visible;font-size:.52rem;letter-spacing:-.06em;line-height:1.08}
 }
 @media (max-width:700px){
   html body main.pj8:is(.pj8-core,.pj8-vet:not(:has(>section.gcard))){width:auto;max-width:none;margin:10px 8px 18px;padding:14px 16px 16px;border-radius:14px}

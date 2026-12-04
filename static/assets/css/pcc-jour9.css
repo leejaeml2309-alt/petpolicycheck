@@ -62,7 +62,7 @@ html body main.pj9 a.btn.ghost{border-color:var(--pj9-acc)!important;color:var(-
 html body main.pj9 section.gcard p:has(>a.btn){text-align:center;margin:8px 0 2px}
 /* one-line compact metro header on Jour 8 pages: long localized station names stay on max. two lines (no 3-4 line hyphenated stacks) */
 @media (min-width:821px){
-  html:has(main:is(.pj9,.pj9-lite)) #ppc-metro.ppc-metro--fit:not(.ppc-metro--fitx) .ppc-al__lbl{hyphens:manual;overflow-wrap:normal;word-break:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;font-size:.56rem;line-height:1.08}
+  html:has(main:is(.pj9,.pj9-lite)) #ppc-metro.ppc-metro--fit:not(.ppc-metro--fitx) .ppc-al__lbl{hyphens:none;overflow-wrap:normal;word-break:normal;display:block;-webkit-line-clamp:unset;line-clamp:unset;overflow:visible;font-size:.52rem;letter-spacing:-.06em;line-height:1.08}
 }
 
 /* ---------- shared: sec-eyebrow pills, lead blocks, warn strips, FAQ accordions, extra cards ---------- */
