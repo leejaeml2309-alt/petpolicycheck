@@ -1,4 +1,4 @@
-/* pcc-titer 20261204tc4 — PCC 2.0 readability for /titer-calculator/ (Line 2 Vet & clinics, #a7b1d3)
+/* pcc-titer 20261204tc5 — PCC 2.0 readability for /titer-calculator/ (Line 2 Vet & clinics, #a7b1d3)
    in EN, ES, FR, DE, IT, JA. Title, countdown and steps made clear on navy rgb(5,13,38).
    Accent = the page's own metro line (--ppc-acc / --ppc-line). Gold for titles.
    Layout layer only: existing copy is unchanged. Secondary tools sit in a click-to-open block. */
@@ -151,13 +151,8 @@ html body main.ptiter:has(.sec-eyebrow) .growth-hero>p.eyebrow{display:none!impo
   html body main.ptiter{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 }
 
-/* On small screens, show title → countdown → steps first; the form sits underneath. */
+/* Form stays above the result at every width (DOM order: hero, form, #out). */
 @media(max-width:700px){
-  html body main.ptiter{display:flex;flex-direction:column}
-  html body main.ptiter .growth-hero{order:1}
-  html body main.ptiter #out{order:2}
-  html body main.ptiter section.gcard{order:3}
-  html body main.ptiter :is(canvas,script){order:4}
   html body main.ptiter #out:empty{display:none}
   html body main.ptiter .sec-eyebrow{margin-top:.35em!important;margin-bottom:.15em!important}
   html body main.ptiter .growth-hero h1{font-size:1.4rem;margin:2px auto 4px}

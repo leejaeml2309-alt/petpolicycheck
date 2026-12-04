@@ -63,7 +63,7 @@ input,select,textarea{width:100%;max-width:420px;padding:8px 10px;border-radius:
 @media print{header,footer,.ppc-lang-sw,.no-print{display:none!important} body{background:#fff;color:#000} .print-only{display:block!important}}
 </style>
 <link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
-<link href="/assets/css/pcc-titer.css?v=20261204tc4" rel="stylesheet"/>
+<link href="/assets/css/pcc-titer.css?v=20261204tc5" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261203a"/>
 </head>
 <body class="v-c"><a class="skip" href="#main">Saltar al contenido</a>
@@ -204,16 +204,159 @@ function run(){
   history.replaceState(null,'',u); $('share').value=u.toString();
 }
 function card(){
-  const c=$('cv'), ctx=c.getContext('2d');
-  const navy='rgb(5,13,38)', acc='#a7b1d3', ink='#f6efd8';
-  ctx.fillStyle=navy; ctx.fillRect(0,0,c.width,c.height);
-  ctx.fillStyle=acc; ctx.fillRect(0,0,c.width,10);
-  ctx.fillStyle=acc; ctx.font='bold 42px sans-serif'; ctx.fillText(T('titer.png.title','Rabies / Titer Countdown'),48,80);
-  ctx.fillStyle=ink; ctx.font='28px sans-serif';
-  const max=c.width-96, lines=[];
-  $('out').innerText.split('\n').forEach(l=>{let cur='';for(const w of l.split(/(?<= )/)){if(ctx.measureText(cur+w).width<=max){cur+=w;continue}if(cur){lines.push(cur.trimEnd());cur=''}if(ctx.measureText(w).width<=max){cur=w;continue}for(const ch of w){if(ctx.measureText(cur+ch).width>max&&cur){lines.push(cur);cur=ch}else cur+=ch}}lines.push(cur.trimEnd())});
-  let y=140; lines.slice(0,Math.floor((c.height-200)/36)).forEach(l=>{ctx.fillText(l,48,y); y+=36});
-  ctx.fillStyle=acc; ctx.font='22px sans-serif'; ctx.fillText('petpolicycheck.com/titer-calculator',48,c.height-48);
+  const root=document.querySelector('#out .ptiter-result');
+  if(!root) return;
+  const navy='rgb(5,13,38)', acc='#a7b1d3', gold='#d9b765', ink='#f6efd8', txt='#c9d0e8', mut='#aab4d4';
+  const W=1080, pad=56, bar=10, max=W-pad*2;
+  const c=$('cv');
+  const measure=document.createElement('canvas').getContext('2d');
+  const fontNum='400 108px Marcellus,Georgia,serif';
+  const fontLbl='700 22px Inter,system-ui,sans-serif';
+  const fontDest='400 28px Inter,system-ui,sans-serif';
+  const fontDate='400 28px Marcellus,Georgia,serif';
+  const fontPill='700 18px Inter,system-ui,sans-serif';
+  const fontStep='600 24px Inter,system-ui,sans-serif';
+  const fontNote='400 22px Inter,system-ui,sans-serif';
+  const fontUrl='700 20px Inter,system-ui,sans-serif';
+  const fontN='700 16px Inter,system-ui,sans-serif';
+  function wrap(ctx,text,width,font){
+    ctx.font=font;
+    text=String(text||'').replace(/\s+/g,' ').trim();
+    if(!text) return [];
+    const words=text.split(' '), lines=[];
+    let cur='';
+    const flush=()=>{ if(cur){ lines.push(cur); cur=''; } };
+    for(let i=0;i<words.length;i++){
+      const w=words[i], trial=cur?cur+' '+w:w;
+      if(ctx.measureText(trial).width<=width){ cur=trial; continue; }
+      flush();
+      if(ctx.measureText(w).width<=width){ cur=w; continue; }
+      let chunk='';
+      for(const ch of w){
+        if(ctx.measureText(chunk+ch).width>width && chunk){ lines.push(chunk); chunk=ch; }
+        else chunk+=ch;
+      }
+      cur=chunk;
+    }
+    flush();
+    return lines;
+  }
+  function rr(ctx,x,y,w,h,r){
+    const rad=Math.min(r,w/2,h/2);
+    ctx.beginPath();
+    ctx.moveTo(x+rad,y);
+    ctx.arcTo(x+w,y,x+w,y+h,rad);
+    ctx.arcTo(x+w,y+h,x,y+h,rad);
+    ctx.arcTo(x,y+h,x,y,rad);
+    ctx.arcTo(x,y,x+w,y,rad);
+    ctx.closePath();
+  }
+  const num=(root.querySelector('.ptiter-num')&&root.querySelector('.ptiter-num').textContent||'').trim();
+  const lbl=(root.querySelector('.ptiter-lbl')&&root.querySelector('.ptiter-lbl').textContent||'').trim();
+  const entry=(root.querySelector('.ptiter-entry')&&root.querySelector('.ptiter-entry').textContent||'').trim();
+  const dest=(root.querySelector('.ptiter-dest')&&root.querySelector('.ptiter-dest').textContent||'').trim();
+  const note=(root.querySelector('.ptiter-note')&&root.querySelector('.ptiter-note').textContent||'').trim();
+  const disc=(root.querySelector('.privacy')&&root.querySelector('.privacy').textContent||'').trim();
+  const steps=[].slice.call(root.querySelectorAll('.ptiter-steps > li')).map(function(li){
+    const dateEl=li.querySelector('.ptiter-date');
+    let date='';
+    if(dateEl){
+      const t=dateEl.querySelector('time');
+      date=((t&&t.textContent)||(dateEl.childNodes[0]&&dateEl.childNodes[0].textContent)||'').trim();
+    }
+    return {
+      n:(li.querySelector('.ptiter-n')&&li.querySelector('.ptiter-n').textContent||'').trim(),
+      date:date,
+      pill:(li.querySelector('.ptiter-delta')&&li.querySelector('.ptiter-delta').textContent||'').trim(),
+      title:(li.querySelector('.ptiter-step-title')&&li.querySelector('.ptiter-step-title').textContent||'').trim()
+    };
+  });
+  const circle=40, left=pad+circle+16;
+  const stepLayouts=steps.map(function(s){
+    measure.font=fontDate;
+    const dw=measure.measureText(s.date).width;
+    let pillW=0;
+    if(s.pill){ measure.font=fontPill; pillW=measure.measureText(s.pill).width+28; }
+    const afterDate=left+dw+12+(s.pill?pillW+12:0);
+    const sameLineMax=max-(afterDate-pad);
+    measure.font=fontStep;
+    const fits=s.title && measure.measureText(s.title).width<=sameLineMax;
+    const titleLines=wrap(measure,s.title,fits?sameLineMax:max-(left-pad),fontStep);
+    const titleH=Math.max(28, titleLines.length*30);
+    const h=fits? Math.max(40, titleH+4) : 40+8+titleH;
+    return {s:s, dw:dw, pillW:pillW, titleLines:titleLines, fits:fits, h:h, afterDate:afterDate};
+  });
+  const destLines=wrap(measure,dest,max,fontDest);
+  const entryLines=entry?wrap(measure,entry,max,fontDest):[];
+  const noteLines=note?wrap(measure,note,max,fontNote):[];
+  const discLines=wrap(measure,disc,max,fontNote);
+  let H=bar+48+108+12+28;
+  if(entryLines.length) H+=entryLines.length*34+4;
+  H+=destLines.length*34+24;
+  stepLayouts.forEach(function(L){ H+=L.h+18; });
+  H+=16;
+  if(noteLines.length) H+=noteLines.length*28+16;
+  if(discLines.length) H+=discLines.length*28+16;
+  H+=28+56;
+  H=Math.ceil(H);
+  c.width=W; c.height=H;
+  const ctx=c.getContext('2d');
+  ctx.textBaseline='top';
+  ctx.fillStyle=navy; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=acc; ctx.fillRect(0,0,W,bar);
+  let y=bar+48;
+  ctx.fillStyle=gold; ctx.font=fontNum; ctx.textAlign='center';
+  ctx.fillText(num, W/2, y); y+=108+12;
+  ctx.fillStyle=acc; ctx.font=fontLbl;
+  ctx.fillText((lbl||'').toUpperCase(), W/2, y); y+=28;
+  if(entryLines.length){
+    y+=8; ctx.fillStyle=ink; ctx.font=fontDest;
+    entryLines.forEach(function(line){ ctx.fillText(line, W/2, y); y+=34; });
+  }
+  ctx.fillStyle=ink; ctx.font=fontDest;
+  destLines.forEach(function(line){ ctx.fillText(line, W/2, y); y+=34; });
+  y+=8;
+  ctx.strokeStyle='rgba(167,177,211,0.45)'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(pad,y); ctx.lineTo(W-pad,y); ctx.stroke();
+  y+=16;
+  ctx.textAlign='left';
+  stepLayouts.forEach(function(L){
+    const s=L.s, mid=y+20;
+    ctx.strokeStyle=acc; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.arc(pad+16, mid, 16, 0, Math.PI*2); ctx.stroke();
+    ctx.fillStyle=acc; ctx.font=fontN; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(s.n, pad+16, mid);
+    ctx.textBaseline='top'; ctx.textAlign='left';
+    ctx.fillStyle=gold; ctx.font=fontDate;
+    ctx.fillText(s.date, left, y+8);
+    let x=left+L.dw+12;
+    if(s.pill){
+      const py=y+6, ph=28, pw=L.pillW;
+      ctx.fillStyle='rgba(167,177,211,0.16)';
+      rr(ctx,x,py,pw,ph,14); ctx.fill();
+      ctx.strokeStyle=acc; ctx.lineWidth=1.5; rr(ctx,x,py,pw,ph,14); ctx.stroke();
+      ctx.fillStyle=acc; ctx.font=fontPill;
+      ctx.fillText(s.pill, x+14, py+5);
+      x+=pw+12;
+    }
+    ctx.fillStyle=txt; ctx.font=fontStep;
+    if(L.fits){
+      L.titleLines.forEach(function(line,i){ ctx.fillText(line, x, y+8+i*30); });
+    } else {
+      L.titleLines.forEach(function(line,i){ ctx.fillText(line, left, y+40+i*30); });
+    }
+    y+=L.h+18;
+  });
+  y+=8;
+  ctx.fillStyle=mut; ctx.font=fontNote;
+  noteLines.forEach(function(line){ ctx.fillText(line, pad, y); y+=28; });
+  if(noteLines.length) y+=8;
+  discLines.forEach(function(line){ ctx.fillText(line, pad, y); y+=28; });
+  y+=16;
+  ctx.fillStyle=acc; ctx.font=fontUrl;
+  ctx.fillText('petpolicycheck.com/titer-calculator', pad, y);
+  y+=24;
+  window.__ppcTiterCardMeta={width:W,height:H,lastY:y,gap:H-y,steps:steps.length,discLines:discLines.length,noteLines:noteLines.length,fitted:y<=H-24};
   const a=document.createElement('a'); a.download='ppc-titer-countdown.png'; a.href=c.toDataURL('image/png'); a.click();
 }
 window.addEventListener('DOMContentLoaded',()=>{
