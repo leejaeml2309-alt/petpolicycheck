@@ -38,7 +38,7 @@
       ["Adoptions", "/adoptions/"], ["Why adopt", "/adoptions/why-adopt/"], ["Adoption guide", "/adoptions/guide/"],
       ["US adoption rules", "/adoptions/usa/"] ] },
     { id: "pro", n: "8", name: "Pro & partners", c: "#8b9ce2", st: [
-      ["Pet Desk", "/pro/"], ["Plans", "/pro/#plans"],
+      ["Pet Desk", "/pro/desk/"], ["Plans", "/pro/"],
       ["Partner contact", "/pro/#contact"], ["Free widgets", "/widgets/"] ] },
     { id: "military", n: "M", name: "Military", c: "#0a2e5c", mil: true, st: [
       ["Military gate", "/military/"], ["PCS moves", "/military-pcs/"], ["Military flights", "/airlines/compare/?military=1"],
