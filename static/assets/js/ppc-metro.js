@@ -564,6 +564,14 @@
     /* v12 (Marc 03/12): on every country map (*-map.html) the line shows Main Menu + the 11 country maps + Country guides. */
     var isMaps = false, MPM = !isHome && /^\/countries\/([a-z-]+)-map\.html$/.exec(norm(basePath()));
     if (MPM) { var mlr = mapsLine(MPM[1], AL); if (mlr) { AL = mlr.line; alSi = mlr.si; isMaps = true; } }
+    /* 2026-12-04 (Marc): each section wears the official colour of its own metro line. Exposed as --ppc-line / html[data-ppc-line]
+       (read by ppc-metro.css "line accents"); /products/* = Line 5, /airlines/* = Line 3; Jour 6/7 sheets (main.pj6 / main.pj7) carry their own copy. */
+    if (!isHome) {
+      var accL = AL, accP = norm(basePath());
+      if (accP.indexOf("/products/") === 0) accL = PRODUCTS; else if (accP.indexOf("/airlines/") === 0) accL = LINES[2];
+      document.documentElement.style.setProperty("--ppc-line", accL.c);
+      if (!document.querySelector("main.pj6, main.pj7")) document.documentElement.setAttribute("data-ppc-line", accL.id);
+    }
     var mmPill = "";
     var nav = document.createElement("nav"); if (atTop) nav.setAttribute("data-top", "1");
     nav.id = "ppc-metro"; nav.className = "ppc-metro ppc-metro--v9" + (isHome ? "" : " ppc-metro--al") + (!isHome && AL.mil ? " ppc-metro--mil" : "") + (!isHome && !isMaps && AL.st.length >= 7 ? " ppc-metro--fit" : "") + (!isHome && !isMaps && AL.st.length >= 13 ? " ppc-metro--fitx" : "") + (isMaps ? " ppc-metro--maps" : ""); nav.setAttribute("aria-label", T("@Metro map of the site"));
