@@ -1,0 +1,179 @@
+/* pcc-jour9 20261204j9 — PCC 2.0 Jour 9 (final backlog lot): Line 2 /clinics/usa.html, Line 3 /airport/ (index + 24 airports),
+   Line 6 /hotels/pet-friendly-hotels-*.html + /hotel-pets/, Line 5 /routes/usa-canada|usa-france|usa-uk|usa-to-germany-lufthansa,
+   Line 7 /forum/guidelines|new|admin + /field-guides/, Line 8 /widgets/, Line M /military/ + /k9/, Line 5 /planning-tools/ — every existing language.
+   Same method as pcc-jour8.css: midnight-navy page (unchanged), navy cockpit cards, centred Marcellus hero, every accent from the
+   section's own metro line (--ppc-acc / --ppc-line from ppc-metro.js). main.pj9 = full layer; main.pj9-lite = accents only
+   (pages that already carry their own PCC 2.0 terminal / UGC layout). Airport schematics, JFK blueprint, forms, Supabase/auth
+   scripts and widget embed code are untouched. Layout layer only: no copy, link, form or id is changed. */
+main:is(.pj9,.pj9-lite){--pj9-acc:var(--ppc-acc,var(--ppc-line,#d9b765));--pj9-acc-t:color-mix(in srgb,var(--pj9-acc) 60%,#fff);--pj9-acc-b:color-mix(in srgb,var(--pj9-acc) 58%,transparent);
+  --pj9-acc-s:color-mix(in srgb,var(--pj9-acc) 16%,transparent);--pj9-acc-d:color-mix(in srgb,var(--pj9-acc) 34%,#071429);
+  --pj9-ink:#f6efd8;--pj9-txt:#c9d0e8;--pj9-mut:#aab4d4;--pj9-link:#e9cf86;--pj9-gold:#d9b765;--pj9-red:#dc2f3c;
+  --pj9-card:linear-gradient(180deg,#0b2a4a,#072448);--pj9-shadow:inset 0 2px 0 var(--pj9-acc),0 10px 24px rgba(0,0,0,.26)}
+html:has(main.pj9) #ppc-ref-notice{display:none!important}
+
+/* ---------- crumbs, eyebrow pill, centred hero ---------- */
+html body main.pj9 .crumbs{margin:4px 0 2px;padding:0;border:0!important;background:none!important;text-align:center;font-size:.78rem;line-height:1.4;color:#8f9bc0}
+html body main.pj9 .crumbs a{color:var(--pj9-link)}
+html body main.pj9 .sec-eyebrow,html[class*="theme-"] body main.pj9 .sec-eyebrow{display:flex!important;width:fit-content;max-width:100%;margin:8px auto 4px!important;box-sizing:border-box;
+  background:rgba(4,16,40,.62)!important;border:1.5px solid var(--pj9-acc-b)!important;box-shadow:none!important;color:var(--pj9-acc-t)!important}
+html body main.pj9 .sec-eyebrow *{color:inherit}
+html body main.pj9 .growth-hero,html body main.pj9 .news-hero{text-align:center}
+html body main.pj9 .growth-hero{max-width:1040px;margin:0 auto 10px;padding:4px 0 0;background:none!important;border:0!important;box-shadow:none!important}
+html body main.pj9 .growth-hero>p.eyebrow,html body main.pj9 .pro-eye{margin:0 0 4px!important;font:700 .72rem/1.3 Inter,system-ui,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase;color:var(--pj9-acc-t)!important;text-align:center}
+html body main.pj9 h1{margin:4px auto 6px;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:clamp(1.5rem,2.6vw,2.05rem);line-height:1.16;color:var(--pj9-ink)!important;text-align:center;max-width:min(940px,100%);text-wrap:balance}
+html body main.pj9 h1::after{content:none!important;display:none!important}
+html body main.pj9 .growth-hero>p.sub,html body main.pj9>p.lead,html body main.pj9 .news-lede{max-width:60rem;margin:2px auto 8px!important;font-size:.92rem;line-height:1.5;color:var(--pj9-mut);text-align:center}
+html body main.pj9:has(.sec-eyebrow) .growth-hero>p.eyebrow{display:none!important}
+html body main.pj9-vet .growth-hero>p.sub{display:block;width:fit-content;padding:3px 14px;border:1px solid var(--pj9-acc-b);border-radius:999px;background:rgba(4,16,40,.55);font-size:.8rem}
+
+/* ---------- cards: navy cockpit + official line liseré (replaces the legacy teal / khaki fills) ---------- */
+html body main.pj9 :is(section.gcard,.usa-quick,.note,.tablewrap,.pd-card,.fform,.fauth>form,.pp-src,.card:not(.ppc-ticket)){box-sizing:border-box;min-width:0;
+  background:var(--pj9-card)!important;border:1.5px solid var(--pj9-acc-b)!important;border-radius:14px!important;box-shadow:var(--pj9-shadow)!important;color:var(--pj9-txt)}
+html body main.pj9 section.gcard{margin:0!important;padding:14px 18px 12px!important}
+html body main.pj9 section.gcard::before,html body main.pj9 section.gcard::after{content:none!important;display:none!important}
+html body main.pj9 :is(section.gcard,.usa-quick,.pd-card)>h2,html body main.pj9 .fform>h2{margin:0 0 8px!important;padding:0!important;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.12rem!important;line-height:1.3;color:var(--pj9-ink)!important;border:0!important}
+html body main.pj9 :is(section.gcard,.usa-quick,.note,.pd-card,.fform) :is(p,li){color:var(--pj9-txt)}
+html body main.pj9 :is(section.gcard,.usa-quick) :is(p,li){max-width:none;font-size:.93rem;line-height:1.55}
+html body main.pj9 :is(section.gcard,.usa-quick,.note,.pd-card,.fform,.tablewrap) a:not(.btn):not(.btn-pro):not(.fbtn){color:var(--pj9-link)}
+html body main.pj9 :is(section.gcard,.usa-quick) ul{margin:0 0 6px;padding-left:1.15em;font-size:.92rem;line-height:1.55}
+html body main.pj9 :is(section.gcard,.usa-quick) li::marker{color:var(--pj9-acc)}
+html body main.pj9 :is(section.gcard,.usa-quick) b,html body main.pj9 :is(section.gcard,.usa-quick) strong{color:#eef1fa}
+
+/* ---------- tables: header in the line colour ---------- */
+html body main.pj9 .tablewrap{padding:0!important;overflow-x:auto}
+html body main.pj9 table thead th{background:var(--pj9-acc-d)!important;color:var(--pj9-acc-t)!important;border-color:var(--pj9-acc-b)!important;font:700 .7rem/1.3 Inter,system-ui,sans-serif!important;letter-spacing:.08em;text-transform:uppercase}
+html body main.pj9 table td{border-color:color-mix(in srgb,var(--pj9-acc) 26%,transparent)!important;color:var(--pj9-txt)}
+html body main.pj9 table tbody tr{background:transparent!important}
+html body main.pj9 table tbody tr:nth-child(even){background:rgba(255,255,255,.025)!important}
+
+/* ---------- buttons: primary stays high-contrast, secondary wears the line ---------- */
+html body main.pj9 a.btn:not(.ghost),html body main.pj9 button.btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:7px 18px;border-radius:999px!important;background:var(--pj9-red)!important;border:1.5px solid var(--pj9-red)!important;color:#fff!important;font:700 .86rem/1.2 Inter,system-ui,sans-serif;text-decoration:none!important;box-shadow:0 6px 16px rgba(220,47,60,.26)!important;max-width:100%;box-sizing:border-box}
+html body main.pj9 a.btn:not(.ghost):hover,html body main.pj9 button.btn:hover{background:#c22533!important;border-color:#c22533!important}
+html body main.pj9 a.btn::after{content:none!important;display:none!important}
+html body main.pj9 a.btn.ghost{border-color:var(--pj9-acc)!important;color:var(--pj9-acc-t)!important;background:transparent!important}
+
+@media (min-width:900px){
+  html body main.pj9:has(>section.gcard){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+  html body main.pj9:has(>section.gcard)>*{grid-column:1/-1}
+  html body main.pj9:has(>section.gcard)>section.gcard:not(.vet-lead):not(:has(table)):not(#card):not(#disclaimer){grid-column:auto}
+  html body main.pj9:has(>section.gcard){align-items:stretch}
+  }
+@media (max-width:899px){html body main.pj9 section.gcard{margin:0 0 12px!important}}
+html body main.pj9 section.gcard p:has(>a.btn){text-align:center;margin:8px 0 2px}
+/* one-line compact metro header on Jour 8 pages: long localized station names stay on max. two lines (no 3-4 line hyphenated stacks) */
+@media (min-width:821px){
+  html:has(main:is(.pj9,.pj9-lite)) #ppc-metro.ppc-metro--fit:not(.ppc-metro--fitx) .ppc-al__lbl{hyphens:manual;overflow-wrap:normal;word-break:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden;font-size:.56rem;line-height:1.08}
+}
+
+/* ---------- shared: sec-eyebrow pills, lead blocks, warn strips, FAQ accordions, extra cards ---------- */
+html body main.pj9>p.warn,html body main.pj9>p.warn.usa-warn{box-sizing:border-box;margin:10px 0!important;padding:8px 14px!important;border:1px solid rgba(240,180,80,.45)!important;border-left:4px solid #e0a040!important;border-radius:12px!important;background:rgba(60,40,10,.35)!important;color:#f3e6c8!important;text-align:center;font-size:.88rem;line-height:1.5}
+html body main.pj9>p.warn *{color:inherit}html body main.pj9>p.warn a{color:var(--pj9-link)!important}
+html body main.pj9 :is(.checklist,.ppc-src,.ppc-links,.ppc-next,.faq details,.ht-card,section.stgrp,.airport-panel,.airport-card,.cdisc,aside.ppc-pro-banner,main.pj9>section:not([class]):not(.wrap),.grid>.card){box-sizing:border-box;min-width:0;background:var(--pj9-card)!important;border:1.5px solid var(--pj9-acc-b)!important;border-radius:14px!important;box-shadow:var(--pj9-shadow)!important;color:var(--pj9-txt)}
+html body main.pj9 :is(.checklist,.ppc-src,.ppc-links,.ppc-next,.ht-card,section.stgrp,.cdisc,.grid>.card){padding:12px 16px!important}
+html body main.pj9 :is(.checklist,.ppc-src,.ppc-links,.ppc-next,.ht-card,section.stgrp,.airport-panel,.grid>.card) :is(h2,h3){color:var(--pj9-ink)!important;font-family:Marcellus,Georgia,serif;font-weight:400}
+html body main.pj9 :is(.checklist,.ppc-src,.ppc-links,.ppc-next,.ht-card,section.stgrp,.airport-panel,.grid>.card,.cdisc) :is(p,li,dd,dt,td){color:var(--pj9-txt)}
+html body main.pj9 :is(.checklist,.ppc-src,.ppc-links,.ppc-next,.ht-card,section.stgrp,.airport-panel,.grid>.card,.cdisc,.faq) a:not(.btn):not(.ppc-ticket):not([class*="btn"]){color:var(--pj9-link)}
+html body main.pj9 :is(.checklist,.ppc-links,.ht-card) li::marker{color:var(--pj9-acc)}
+html body main.pj9 .faq details{margin:0 0 8px!important;padding:0!important;overflow:hidden}
+html body main.pj9 .faq details>summary{padding:10px 16px;color:var(--pj9-ink)!important;font-weight:600;cursor:pointer;list-style-position:inside}
+html body main.pj9 .faq details>summary::marker{color:var(--pj9-acc)}
+html body main.pj9 .faq details[open]>summary{border-bottom:1px solid var(--pj9-acc-b)}
+html body main.pj9 .faq details>:not(summary){padding:0 16px;color:var(--pj9-txt)}
+html body main.pj9 .faq details>:not(summary):last-child{padding-bottom:10px}
+html body main.pj9 :is(nav.ppc-rel,.plink-row){justify-content:center;text-align:center}
+html body main.pj9 :is(nav.ppc-rel,.plink-row) a{border-color:var(--pj9-acc-b)!important;color:var(--pj9-acc-t)!important;background:rgba(4,16,40,.55)!important}
+html body main.pj9 :is(nav.ppc-rel,.plink-row) a:is(:hover,:focus-visible){background:var(--pj9-acc-s)!important;border-color:var(--pj9-acc)!important;color:#fff!important}
+html body main.pj9 nav.ppc-rel>:is(span,b,strong):first-child{color:var(--pj9-acc-t)!important}
+html body main.pj9 :is(select,input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),textarea){border-color:var(--pj9-acc-b)!important;background:rgba(4,16,40,.75)!important;color:#eef1fa}
+html body main.pj9 :is(select,input,textarea):focus-visible{outline:2px solid var(--pj9-acc);outline-offset:1px}
+html body main.pj9>.note,html body main.pj9>p.note{padding:8px 14px!important;font-size:.86rem}
+html body main.pj9>.usa-quick{margin:12px 0!important;padding:14px 18px 10px!important}
+@media (min-width:900px){html body main.pj9>.usa-quick>ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:6px 22px;padding-left:1.1em}}
+html body main.pj9 .flag,html body main.pj9 .badge-off{background:var(--pj9-acc-d)!important;color:var(--pj9-acc-t)!important;border:1px solid var(--pj9-acc-b)!important;border-radius:999px;padding:0 7px}
+html body main.pj9>h2{margin:20px 0 8px!important;padding:0 0 6px!important;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.22rem!important;line-height:1.3;color:var(--pj9-ink)!important;border-bottom:1px solid var(--pj9-acc-b)!important}
+html body main.pj9>:is(p,ul,ol){color:var(--pj9-txt)}
+html body main.pj9>:is(p,ul,ol) a:not(.btn){color:var(--pj9-link)}
+html body main.pj9>ul>li::marker{color:var(--pj9-acc)}
+
+/* ================= Line 2 · /clinics/usa.html: state groups as a card grid ================= */
+html body main.pj9-clin .cdisc{margin:8px auto 10px!important;max-width:980px;text-align:center;font-size:.84rem}
+html body main.pj9-clin>p:has(select#stf){text-align:center}
+html body main.pj9-clin>p:has(select#stf) select#stf{display:block;width:min(360px,100%)!important;max-width:100%;margin:4px auto 0;min-height:36px;border-radius:999px;padding:4px 14px}
+html body main.pj9-clin>h1+p{text-align:center;color:var(--pj9-mut)}
+html body main.pj9-clin section.stgrp{margin:0 0 12px!important}
+html body main.pj9-clin section.stgrp>h2{margin:0 0 8px!important;padding:0 0 4px!important;border-bottom:1px solid var(--pj9-acc-b)!important;font-size:1.08rem!important}
+html body main.pj9-clin section.stgrp>h2 *{color:inherit}
+html body main.pj9-clin ul.clins{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px 14px;margin:0;padding:0;list-style:none}
+html body main.pj9-clin ul.clins>li{margin:0;padding:8px 12px;border:1px solid color-mix(in srgb,var(--pj9-acc) 32%,transparent);border-radius:10px;background:rgba(4,16,40,.5)}
+
+/* ================= Line 3 · /airport/: index tiles + airport panels (schematics / blueprint untouched) ================= */
+html body main.pj9-apt .airport-hero{text-align:center;background:none!important;border:0!important;box-shadow:none!important}
+html body main.pj9-apt .airport-hero>.airport-code{color:var(--pj9-acc-t)!important;text-align:center}
+html body main.pj9-apt .airport-hero :is(p,.airport-sub){margin-left:auto;margin-right:auto;text-align:center;color:var(--pj9-mut)}
+html body main.pj9-apt .airport-hero .airport-actions{justify-content:center}
+html body main.pj9-apt .airport-grid>a{background:var(--pj9-card)!important;border:1.5px solid var(--pj9-acc-b)!important;box-shadow:var(--pj9-shadow)!important}
+html body main.pj9-apt .airport-grid>a:is(:hover,:focus-visible){border-color:var(--pj9-acc)!important}
+html body main.pj9-apt .airport-grid>a :is(b,strong,.code,.airport-tile__code){color:var(--pj9-acc-t)!important}
+html body main.pj9-apt .airport-panel{padding:14px 18px!important}
+html body main.pj9-apt .airport-panel>.airport-code,html body main.pj9-apt .airport-zone :is(.z-tag,.tag,.when){color:var(--pj9-acc-t)!important}
+html body main.pj9-apt .airport-zone{border-color:color-mix(in srgb,var(--pj9-acc) 30%,transparent)!important}
+html body main.pj9-apt :is(.airport-disclaimer,.airport-meta){text-align:center;color:var(--pj9-mut)}
+html body main.pj9-apt .airport-back{color:var(--pj9-link)}
+html body main.pj9-apt :is(.pm-frame,.v2-frame,.jfk-bp,[class*="jfk-"]) *{box-shadow:none}
+
+/* ================= Line 6 · US city hotel pages + /hotel-pets/ ================= */
+html body main.pj9-htl .ht-lux{gap:12px}
+html body main.pj9-htl .ht-card table{background:transparent!important}
+html body main.pj9-htl .ht-card table th{color:var(--pj9-acc-t)!important;background:transparent!important}
+html body main.pj9-htl :is(p.ht-no,ul.ht-no){color:var(--pj9-txt)}
+html body main.pj9-htl aside.ppc-pro-banner{margin:12px 0!important}
+html body main.pj9-htl.guide>section{margin:12px 0!important;padding:14px 18px!important}
+html body main.pj9-htl.guide>section .actions{justify-content:center;text-align:center}
+html body main.pj9-htl.guide>p.eyebrow{text-align:center;color:var(--pj9-acc-t)!important}
+html body main.pj9-htl.guide:has(.sec-eyebrow)>p.eyebrow{display:none!important}
+
+/* ================= Line 5 · routes ================= */
+html body main.pj9-rte>section.wrap{padding:0!important;max-width:none}
+html body main.pj9-rte>section.wrap>.grid{gap:12px}
+html body main.pj9-rte>section.wrap>section>h2{text-align:center;color:var(--pj9-ink)!important;font-family:Marcellus,Georgia,serif;font-weight:400}
+html body main.pj9-rte>section.wrap>section>details{margin:0 0 8px;padding:0;border:1.5px solid var(--pj9-acc-b)!important;border-radius:14px;background:var(--pj9-card)!important;box-shadow:var(--pj9-shadow)!important;overflow:hidden}
+html body main.pj9-rte>section.wrap>section>details>summary{padding:10px 16px;color:var(--pj9-ink)!important;font-weight:600;cursor:pointer}
+html body main.pj9-rte>section.wrap>section>details>summary::marker{color:var(--pj9-acc)}
+html body main.pj9-rte>section.wrap>section>details>:not(summary){padding:0 16px 10px;color:var(--pj9-txt)}
+html body main.pj9-rte .ppc-next__grid a{border-color:var(--pj9-acc-b)!important}
+html body main.pj9-rte .card .btn,html body main.pj9-rte .card a.btn{margin:4px 4px 0 0}
+
+/* ================= Line 7 · forum subpages (forms + Supabase scripts untouched, only boxes) ================= */
+html body main.pj9-frm .fnav{justify-content:center;border-color:var(--pj9-acc-b)!important;background:rgba(4,16,40,.55)!important}
+html body main.pj9-frm .fnav a[aria-current]{background:var(--pj9-acc)!important;color:#06142b!important}
+html body main.pj9-frm .fform{max-width:980px;margin:12px auto!important;padding:16px 20px!important}
+html body main.pj9-frm .fform label{color:var(--pj9-acc-t)}
+html body main.pj9-frm .fbtn.alt{border-color:var(--pj9-acc)!important;color:var(--pj9-acc-t)!important}
+html body main.pj9-frm>:is(#nf-signin,#nf-done,#adm-only){max-width:760px;margin:10px auto!important;text-align:center}
+html body main.pj9-frm>:is(h2,p,ul):not(.warn){max-width:940px;margin-left:auto;margin-right:auto}
+html body main.pj9-frm>h1+nav.fnav+p,html body main.pj9-frm>nav.fnav+p{text-align:center}
+
+/* ================= Line 8 · /widgets/ (embed code, selects, copy buttons and preview untouched) ================= */
+html body main.pj9-wdg section.gcard{max-width:980px;margin:0 auto 14px!important}
+html body main.pj9-wdg section.gcard label{display:block;margin:8px 0 3px;font:600 .8rem/1.3 Inter,system-ui,sans-serif;color:var(--pj9-acc-t)}
+html body main.pj9-wdg section.gcard select{width:100%;max-width:420px;min-height:36px;border-radius:10px;padding:4px 10px}
+html body main.pj9-wdg section.gcard pre{border:1px solid var(--pj9-acc-b)!important;border-radius:10px;background:rgba(2,8,24,.85)!important;color:#dfe6ff;white-space:pre-wrap;overflow-wrap:anywhere}
+html body main.pj9-wdg section.gcard button.btn{margin:10px 0 6px}
+
+/* ================= Line M · /k9/ ================= */
+html body main.pj9-k9>section.gcard.k9-lead{border-left:4px solid var(--pj9-acc)!important}
+html body main.pj9-k9 section.gcard h3{margin:12px 0 4px;color:var(--pj9-acc-t)!important;font-size:1rem}
+
+/* ================= accents only (main.pj9-lite): /military/, /planning-tools/, /field-guides/ keep their own PCC 2.0 layout ================= */
+html body main.pj9-lite .sec-eyebrow,html[class*="theme-"] body main.pj9-lite .sec-eyebrow{border-color:var(--pj9-acc-b)!important;color:var(--pj9-acc-t)!important}
+html body main.pj9-fg :is(.panel,.feat){background:var(--pj9-card)!important;border:1.5px solid var(--pj9-acc-b)!important;box-shadow:var(--pj9-shadow)!important}
+html body main.pj9-fg .fbtn{background:rgba(4,16,40,.6)!important;border:1px solid var(--pj9-acc-b)!important;color:var(--pj9-acc-t)!important}
+html body main.pj9-fg .fbtn.on,html body main.pj9-fg .fbtn[aria-pressed="true"]{background:var(--pj9-acc)!important;border-color:var(--pj9-acc)!important;color:#06142b!important}
+html body main.pj9-fg .dept{color:var(--pj9-acc-t)!important}
+html body main.pj9-lite:is(.pj9-mil,.pj9-pt) :is(.tp-eyebrow,.tp-kicker){color:var(--pj9-acc-t)!important}
+
+@media (max-width:700px){
+  html body main.pj9-clin ul.clins{grid-template-columns:minmax(0,1fr)}
+  html body main.pj9>.usa-quick>ul{padding-left:1.1em}
+}
+@media print{html body main.pj9{display:block!important;box-shadow:none!important;background:none!important}}
