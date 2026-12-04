@@ -597,7 +597,7 @@ html.ppc-metro-owns-header #ppc-metro.ppc-metro--al{
   #ppc-metro.ppc-metro--fit .ppc-al__st::before,#ppc-metro.ppc-metro--mil .ppc-al__st::before{top:7px}
   #ppc-metro.ppc-metro--fitx .ppc-metro__where{max-width:132px!important}
   #ppc-metro.ppc-metro--fitx .ppc-al__st a{padding:0}
-  #ppc-metro.ppc-metro--fitx .ppc-al__lbl{font-size:.52rem;line-height:1.05;max-width:none}
+  #ppc-metro.ppc-metro--fitx .ppc-al__lbl{font-size:.48rem;line-height:1.1;max-width:none;letter-spacing:-.02em;word-break:normal;overflow-wrap:normal;hyphens:none}
   #ppc-metro.ppc-metro--fitx .ppc-al__dot{width:16px;height:16px}
   #ppc-metro.ppc-metro--fitx .ppc-al__st::before{top:6px;height:3px}
 }
