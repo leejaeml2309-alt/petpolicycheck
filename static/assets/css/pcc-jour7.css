@@ -3,11 +3,11 @@
    crimson primary buttons, centred Marcellus hero, sober gold-outline pills.
    Scoped to main.pj7 so the metro header (ppc-metro.js), language switcher, footer, door tickets and every
    existing script stay untouched. Layout layer only: no copy is changed. */
-main.pj7{--pj7-gold:#c9a24f;--pj7-gold2:#d4af37;--pj7-gold-l:#e8c674;--pj7-ink:#f6efd8;--pj7-txt:#c3cbe6;--pj7-mut:#aab4d4;--pj7-link:#e9cf86;--pj7-red:#dc2f3c;--pj7-card:linear-gradient(180deg,#0b2a4a,#072448);--pj7-em:#2ec48f;--pj7-em2:#34d399;--pj7-em-d:#0d3328;--pj7-em-d2:#103d30;--pj7-em-surface:#0b221c;--pj7-em-zebra:#0e2a24;--pj7-em-hover:#12352d;--pj7-door:#2A0A0C;--pj7-door-2:#1c0c0e;
-  /* neutralize theme-shop amber/khaki tokens inside the cockpit, restore PCC gold, tint surfaces with Chakra #4 emerald */
+main.pj7{--pj7-gold:#c9a24f;--pj7-gold2:#d4af37;--pj7-gold-l:#e8c674;--pj7-ink:#f6efd8;--pj7-txt:#c3cbe6;--pj7-mut:#aab4d4;--pj7-link:#e9cf86;--pj7-red:#dc2f3c;--pj7-card:linear-gradient(180deg,#0b2a4a,#072448);--pj7-line:#3e8e8a;--pj7-line-l:#5fb0aa;--pj7-line-d:#0e3336;--pj7-line-d2:#134447;--pj7-line-surface:#0a2326;--pj7-line-zebra:#0c2a2d;--pj7-line-hover:#103437;--pj7-door:#2A0A0C;--pj7-door-2:#1c0c0e;
+  /* neutralize theme-shop amber/khaki tokens inside the cockpit, restore PCC gold, tint surfaces with Line 5 teal */
   --gold:#d9b765!important;--gold-l:#e8c674!important;--gold-t:#e8c674!important;
-  --th:var(--pj7-em-d)!important;--zebra:var(--pj7-em-zebra)!important;--paper:var(--pj7-em-surface)!important;
-  --line:rgba(46,196,143,.38)!important;--line2:rgba(52,211,153,.45)!important;--chip:rgba(13,51,40,.85)!important;--panel-h:var(--pj7-em-d)!important;--panel-h-ink:#e8c674!important}
+  --th:var(--pj7-line-d)!important;--zebra:var(--pj7-line-zebra)!important;--paper:var(--pj7-line-surface)!important;
+  --line:rgba(62,142,138,.6)!important;--line2:rgba(95,176,170,.6)!important;--chip:rgba(14,51,54,.85)!important;--panel-h:var(--pj7-line-d)!important;--panel-h-ink:#e8c674!important}
 html body main.pj7 .sec-eyebrow,html[class*="theme-"] body main.pj7 .sec-eyebrow{display:none!important}
 
 /* ---------- crumbs ---------- */
@@ -19,7 +19,7 @@ html body main.pj7 nav.ppc-prod-subnav{display:flex;flex-wrap:wrap;justify-conte
 html body main.pj7 nav.ppc-prod-subnav a{flex:0 0 auto;min-height:0;padding:2px 10px;border:1px solid rgba(201,162,79,.5);border-radius:999px;background:rgba(4,16,40,.5);color:var(--pj7-gold-l);font:600 .78rem/1.55 Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:none;transition:background .15s}
 html body main.pj7 nav.ppc-prod-subnav a:hover,html body main.pj7 nav.ppc-prod-subnav a:focus-visible{background:rgba(201,162,79,.16);border-color:rgba(201,162,79,.7);color:var(--pj7-gold-l)}
 html body main.pj7 nav.ppc-prod-subnav a:focus-visible{outline:2px solid #f0d58c;outline-offset:1px}
-html body main.pj7 nav.ppc-prod-subnav a[aria-current="page"],html body main.pj7 nav.ppc-prod-subnav a[aria-current="page"]:hover{background:var(--pj7-em-d);border-color:rgba(46,196,143,.75);color:var(--pj7-gold-l)}
+html body main.pj7 nav.ppc-prod-subnav a[aria-current="page"],html body main.pj7 nav.ppc-prod-subnav a[aria-current="page"]:hover{background:var(--pj7-line-d);border-color:rgba(62,142,138,.95);color:var(--pj7-gold-l)}
 
 /* ---------- centred hero ---------- */
 .pj7-hero{text-align:center;max-width:1040px;margin:0 auto;padding:2px 0 0}
@@ -63,48 +63,48 @@ html body main.pj7-shelf .ppc-subcats-heading::before{display:none!important}
 html body main.pj7-shelf>.pj7-bridge{display:flex;justify-content:center;margin:4px 0 12px}
 html body main.pj7-gift nav.crumbs{text-align:center}
 
-/* ---------- Chakra #4 emerald: tables (guides + product Dimensions / airline-fit) ---------- */
-html body main.pj7 .tablewrap{background:var(--pj7-em-surface)!important;border:1px solid rgba(46,196,143,.32)!important;box-shadow:0 8px 22px rgba(0,0,0,.28),inset 0 0 0 1px rgba(232,198,116,.08);border-radius:12px;overflow-x:auto}
-html body main.pj7 table.cmp,html body main.pj7 table.facts{background:var(--pj7-em-surface)!important;border-color:rgba(46,196,143,.32)!important;color:#e3e8f7}
-html body main.pj7 table.cmp thead th,html body main.pj7 table.facts thead th{background:var(--pj7-em-d)!important;background-image:linear-gradient(180deg,#103d30,#0d3328)!important;color:#e8c674!important;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid rgba(46,196,143,.7)!important;border-color:rgba(46,196,143,.35)}
-html body main.pj7 table.cmp th,html body main.pj7 table.cmp td,html body main.pj7 table.facts th,html body main.pj7 table.facts td{border-bottom-color:rgba(46,196,143,.22)!important}
-html body main.pj7 table.facts th{background:var(--pj7-em-zebra)!important;color:var(--pj7-ink)}
-html body main.pj7 table.facts thead th{background:linear-gradient(180deg,#103d30,#0d3328)!important;color:#e8c674!important}
-html body main.pj7 table.cmp tbody tr,html body main.pj7 table.facts tbody tr{background:var(--pj7-em-surface)}
-html body main.pj7 table.cmp tbody tr:nth-child(even),html body main.pj7 table.facts tbody tr:nth-child(even){background:var(--pj7-em-zebra)!important}
-html body main.pj7 table.cmp tbody tr:hover,html body main.pj7 table.facts tbody tr:hover{background:var(--pj7-em-hover)!important}
+/* ---------- Line 5 official metro colour (#3e8e8a, ppc-metro.js PRODUCTS.c): tables (guides + product Dimensions / airline-fit) ---------- */
+html body main.pj7 .tablewrap{background:var(--pj7-line-surface)!important;border:1px solid rgba(62,142,138,.55)!important;box-shadow:0 8px 22px rgba(0,0,0,.28),inset 0 0 0 1px rgba(232,198,116,.08);border-radius:12px;overflow-x:auto}
+html body main.pj7 table.cmp,html body main.pj7 table.facts{background:var(--pj7-line-surface)!important;border-color:rgba(62,142,138,.55)!important;color:#e3e8f7}
+html body main.pj7 table.cmp thead th,html body main.pj7 table.facts thead th{background:var(--pj7-line-d)!important;background-image:linear-gradient(180deg,#134447,#0e3336)!important;color:#e8c674!important;font-size:.74rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid rgba(62,142,138,.9)!important;border-color:rgba(62,142,138,.55)}
+html body main.pj7 table.cmp th,html body main.pj7 table.cmp td,html body main.pj7 table.facts th,html body main.pj7 table.facts td{border-bottom-color:rgba(62,142,138,.35)!important}
+html body main.pj7 table.facts th{background:var(--pj7-line-zebra)!important;color:var(--pj7-ink)}
+html body main.pj7 table.facts thead th{background:linear-gradient(180deg,#134447,#0e3336)!important;color:#e8c674!important}
+html body main.pj7 table.cmp tbody tr,html body main.pj7 table.facts tbody tr{background:var(--pj7-line-surface)}
+html body main.pj7 table.cmp tbody tr:nth-child(even),html body main.pj7 table.facts tbody tr:nth-child(even){background:var(--pj7-line-zebra)!important}
+html body main.pj7 table.cmp tbody tr:hover,html body main.pj7 table.facts tbody tr:hover{background:var(--pj7-line-hover)!important}
 html body main.pj7 table.cmp tbody tr:last-child td,html body main.pj7 table.facts tbody tr:last-child>*{border-bottom:0}
 
-html body main.pj7 table thead th{background:linear-gradient(180deg,#103d30,#0d3328)!important;color:#e8c674!important;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid rgba(46,196,143,.7)!important}
-html body main.pj7 .ppc-us-wrap{background:var(--pj7-em-surface)!important;border:1px solid rgba(46,196,143,.32)!important;box-shadow:0 8px 22px rgba(0,0,0,.28),inset 0 0 0 1px rgba(232,198,116,.08);border-radius:12px}
-html body main.pj7 table.ppc-us{background:var(--pj7-em-surface)!important;color:#e3e8f7}
-html body main.pj7 table.ppc-us th,html body main.pj7 table.ppc-us td{border-bottom-color:rgba(46,196,143,.22)!important}
-html body main.pj7 table.ppc-us thead th{background:linear-gradient(180deg,#103d30,#0d3328)!important;color:#e8c674!important}
-html body main.pj7 table.ppc-us thead th:first-child{border-right:1px solid rgba(46,196,143,.3)!important;background:linear-gradient(180deg,#103d30,#0d3328)!important}
-html body main.pj7 table.ppc-us th[scope=row]{background:var(--pj7-em-zebra)!important;color:var(--pj7-ink);border-right:1px solid rgba(46,196,143,.22)}
-html body main.pj7 table.ppc-us tbody tr{background:var(--pj7-em-surface)}
-html body main.pj7 table.ppc-us tbody tr:nth-child(even){background:var(--pj7-em-zebra)!important}
-html body main.pj7 table.ppc-us tbody tr:nth-child(even) th[scope=row]{background:var(--pj7-em-hover)!important}
-html body main.pj7 table.ppc-us tbody tr:hover,html body main.pj7 table.ppc-us tbody tr:hover th[scope=row]{background:var(--pj7-em-hover)!important}
+html body main.pj7 table thead th{background:linear-gradient(180deg,#134447,#0e3336)!important;color:#e8c674!important;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid rgba(62,142,138,.9)!important}
+html body main.pj7 .ppc-us-wrap{background:var(--pj7-line-surface)!important;border:1px solid rgba(62,142,138,.55)!important;box-shadow:0 8px 22px rgba(0,0,0,.28),inset 0 0 0 1px rgba(232,198,116,.08);border-radius:12px}
+html body main.pj7 table.ppc-us{background:var(--pj7-line-surface)!important;color:#e3e8f7}
+html body main.pj7 table.ppc-us th,html body main.pj7 table.ppc-us td{border-bottom-color:rgba(62,142,138,.35)!important}
+html body main.pj7 table.ppc-us thead th{background:linear-gradient(180deg,#134447,#0e3336)!important;color:#e8c674!important}
+html body main.pj7 table.ppc-us thead th:first-child{border-right:1px solid rgba(62,142,138,.5)!important;background:linear-gradient(180deg,#134447,#0e3336)!important}
+html body main.pj7 table.ppc-us th[scope=row]{background:var(--pj7-line-zebra)!important;color:var(--pj7-ink);border-right:1px solid rgba(62,142,138,.35)}
+html body main.pj7 table.ppc-us tbody tr{background:var(--pj7-line-surface)}
+html body main.pj7 table.ppc-us tbody tr:nth-child(even){background:var(--pj7-line-zebra)!important}
+html body main.pj7 table.ppc-us tbody tr:nth-child(even) th[scope=row]{background:var(--pj7-line-hover)!important}
+html body main.pj7 table.ppc-us tbody tr:hover,html body main.pj7 table.ppc-us tbody tr:hover th[scope=row]{background:var(--pj7-line-hover)!important}
 html body main.pj7 table.ppc-us .dims{color:var(--pj7-ink)}
 html body main.pj7 table.ppc-us .lbl,html body main.pj7 .ppc-us-hint{color:var(--pj7-mut)}
-html body main.pj7 table.ppc-us .st-ok{background:rgba(13,51,40,.9)!important;color:#9af0c8!important}
+html body main.pj7 table.ppc-us .st-ok{background:rgba(14,51,54,.9)!important;color:#a6e3de!important}
 html body main.pj7 table.ppc-us .st-chk{background:rgba(59,29,34,.75)!important;color:#f0a3a3!important}
 
 /* ---------- secondary pills, chips, badges, callouts ---------- */
 html body main.pj7 nav.ppc-rel{flex-wrap:wrap;gap:6px 8px;margin:8px auto 12px}
 html body main.pj7 .ppc-rel__lbl{color:var(--pj7-mut)}
-html body main.pj7 a.ppc-rel__chip,html body main.pj7 .ppc-rel__chip,html body main.pj7 .pill,html body main.pj7 .tag,html body main.pj7 a.btn.ghost,html body main.pj7 .btn.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:2px 12px;border-radius:999px;border:1px solid rgba(46,196,143,.55)!important;background:rgba(8,22,43,.72)!important;color:var(--pj7-gold-l)!important;text-decoration:none;box-shadow:none;font:600 .8rem/1.4 Inter,system-ui,sans-serif}
-html body main.pj7 a.ppc-rel__chip:hover,html body main.pj7 .ppc-rel__chip:hover,html body main.pj7 a.ppc-rel__chip:focus-visible{background:rgba(16,61,48,.7)!important;border-color:rgba(52,211,153,.8)!important;color:#f6efd8!important}
+html body main.pj7 a.ppc-rel__chip,html body main.pj7 .ppc-rel__chip,html body main.pj7 .pill,html body main.pj7 .tag,html body main.pj7 a.btn.ghost,html body main.pj7 .btn.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:32px;padding:2px 12px;border-radius:999px;border:1px solid rgba(62,142,138,.85)!important;background:rgba(8,22,43,.72)!important;color:var(--pj7-gold-l)!important;text-decoration:none;box-shadow:none;font:600 .8rem/1.4 Inter,system-ui,sans-serif}
+html body main.pj7 a.ppc-rel__chip:hover,html body main.pj7 .ppc-rel__chip:hover,html body main.pj7 a.ppc-rel__chip:focus-visible{background:rgba(19,68,71,.7)!important;border-color:rgba(95,176,170,.9)!important;color:#f6efd8!important}
 html body main.pj7 a.ppc-rel__chip:focus-visible{outline:2px solid #f0d58c;outline-offset:1px}
-html body main.pj7 .badge{border:1px solid rgba(46,196,143,.45);background:rgba(13,51,40,.7);color:var(--pj7-gold-l)}
-html body main.pj7 .fit-ok{background:rgba(13,51,40,.85)!important;color:#9af0c8!important;box-shadow:inset 0 0 0 1px rgba(46,196,143,.45)}
+html body main.pj7 .badge{border:1px solid rgba(62,142,138,.7);background:rgba(14,51,54,.7);color:var(--pj7-gold-l)}
+html body main.pj7 .fit-ok{background:rgba(14,51,54,.85)!important;color:#a6e3de!important;box-shadow:inset 0 0 0 1px rgba(62,142,138,.7)}
 html body main.pj7 .fit-mid{background:rgba(40,32,10,.7)!important;color:#f0d58c!important;box-shadow:inset 0 0 0 1px rgba(232,198,116,.35)}
 html body main.pj7 .fit-no{background:rgba(59,29,34,.7)!important;color:#f0a3a3!important}
-html body main.pj7 aside.reco,html body main.pj7 .reco{background:linear-gradient(180deg,#0b2a4a,#072448)!important;border:1px solid rgba(46,196,143,.28)!important;border-top:2px solid rgba(232,198,116,.55)!important;box-shadow:0 8px 22px rgba(0,0,0,.25);color:#e3e8f7}
+html body main.pj7 aside.reco,html body main.pj7 .reco{background:linear-gradient(180deg,#0b2a4a,#072448)!important;border:1px solid rgba(62,142,138,.5)!important;border-top:2px solid rgba(232,198,116,.55)!important;box-shadow:0 8px 22px rgba(0,0,0,.25);color:#e3e8f7}
 html body main.pj7 aside.reco h2,html body main.pj7 .reco h2{color:var(--pj7-ink)}
 html body main.pj7 aside.reco h2::before,html body main.pj7 .reco h2::before{display:none!important}
-html body main.pj7 blockquote{background:var(--pj7-em-surface);border-left:3px solid var(--pj7-em);color:var(--pj7-txt);border-radius:0 12px 12px 0}
+html body main.pj7 blockquote{background:var(--pj7-line-surface);border-left:3px solid var(--pj7-line);color:var(--pj7-txt);border-radius:0 12px 12px 0}
 
 /* ---------- subcategory cards & hero banners: keep rich burgundy behind gold line-art (baked into the drawings as #2A0A0C) so the panels stay vivid against midnight navy; only the ticket chrome is retuned ---------- */
 html body main.pj7-shelf,html body main.pj7-gift{--door-bg:var(--pj7-door);--ticket-gold:#d9b765;--ticket-navy:#12080a;--ticket-navy-2:#1c0c0e}
@@ -113,6 +113,27 @@ html body main.pj7-shelf .ppc-cat-hero.is-empty{background:radial-gradient(ellip
 html body main.pj7-shelf .ppc-ticket__cta,html body main.pj7-gift .ppc-ticket__cta{background:#2A0A0C!important;border-color:rgba(217,183,101,.7)!important;color:#e8c674!important}
 html body main.pj7-shelf .ppc-ticket--frame:hover .ppc-ticket__cta,html body main.pj7-gift .ppc-ticket--frame:hover .ppc-ticket__cta{background:#3a1214!important;color:#f3dc98!important;border-color:#f3dc98!important}
 
+
+/* ---------- Line 5 accent on cards, eyebrow, pills (page background stays the identical midnight navy; gold stays on titles/links; Amazon CTA stays crimson) ---------- */
+main.pj7{--pj7-line-t:#9fd3cf;--pj7-line-pill:#d6efec}
+html body main.pj7 .pj7-eyebrow{color:var(--pj7-line-t)!important}
+html body main.pj7 nav.ppc-prod-subnav{border-bottom-color:rgba(62,142,138,.55)}
+html body main.pj7 nav.ppc-prod-subnav a{border-color:rgba(62,142,138,.8);color:var(--pj7-line-pill)}
+html body main.pj7 nav.ppc-prod-subnav a:hover,html body main.pj7 nav.ppc-prod-subnav a:focus-visible{background:rgba(62,142,138,.22);border-color:#5fb0aa;color:#fff}
+html body main.pj7 nav.ppc-prod-subnav a[aria-current="page"],html body main.pj7 nav.ppc-prod-subnav a[aria-current="page"]:hover{background:var(--pj7-line-d2);border-color:var(--pj7-line);color:#fff}
+html body main.pj7 p.verified{border-color:rgba(62,142,138,.6)!important}
+html body main.pj7-prod p.ppc-glance,html body main.pj7-guide p.ppc-glance,html body main.pj7-prod p.ppc-fit-summary{border-color:rgba(62,142,138,.5)}
+html body main.pj7-prod p.ppc-fit-summary{border-left-color:var(--pj7-line)}
+html body main.pj7 .pj7-bridge a{border-color:var(--pj7-line)}
+html body main.pj7 .pj7-bridge a:hover,html body main.pj7 .pj7-bridge a:focus-visible{background:rgba(62,142,138,.2)}
+html body main.pj7 .pj7-bridge-a{color:var(--pj7-line-t)}
+html body main.pj7 a.ppc-rel__chip,html body main.pj7 .ppc-rel__chip{color:var(--pj7-line-pill)!important}
+html body main.pj7 a.ppc-rel__chip:hover,html body main.pj7 .ppc-rel__chip:hover{background:rgba(62,142,138,.25)!important}
+html body main.pj7 aside.reco,html body main.pj7 .reco{border-top-color:var(--pj7-line)!important}
+html body main.pj7 nav.crumbs{border-left:0!important}
+html body main.pj7 .badge{color:var(--pj7-line-pill)}
+html body main.pj7-shelf .ppc-subcats-heading,html body main.pj7-shelf .ppc-subcats-heading::before{color:var(--pj7-line-t)}
+html body main.pj7-shelf .ppc-ticket--frame{border-color:rgba(217,183,101,.85)!important}
 
 /* ---------- keep the first row clear of the fixed language switcher (desktop: top-right, ~270px) ---------- */
 html body main.pj7>#ppc-ref-notice{margin:2px 0 4px;padding:4px 0;border:0;background:none;font-size:.8rem;line-height:1.45;color:var(--pj7-mut);text-align:center}
