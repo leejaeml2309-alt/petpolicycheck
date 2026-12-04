@@ -3,7 +3,7 @@
    navy cockpit cards, gold rules, crimson primary buttons, centred Marcellus hero.
    Scoped to main.pj6 so the metro header (ppc-metro.js), language switcher, footer, Snowflake Airport,
    ticket grid, filters and every existing script stay untouched. Layout layer only: no copy is changed. */
-main.pj6{--pj6-gold:#c9a24f;--pj6-gold2:#d4af37;--pj6-gold-l:#f0d58c;--pj6-ink:#f6efd8;--pj6-txt:#c3cbe6;--pj6-mut:#aab4d4;--pj6-link:#e9cf86;--pj6-red:#dc2f3c;--pj6-card:linear-gradient(180deg,#0b2a4a,#072448)}
+main.pj6{--pj6-line:#98c6cc;--pj6-line-t:#e1f1f3;--pj6-gold:#98c6cc;--pj6-gold2:#98c6cc;--pj6-gold-l:#e1f1f3;--pj6-ink:#f6efd8;--pj6-txt:#c3cbe6;--pj6-mut:#aab4d4;--pj6-link:#e9cf86;--pj6-red:#dc2f3c;--pj6-card:linear-gradient(180deg,#0b2a4a,#072448)}
 html body main.pj6 .sec-eyebrow,html[class*="theme-"] body main.pj6 .sec-eyebrow{display:none!important}
 /* these sheets are fully translated: the "stays in reference English" notice does not apply */
 html:has(main.pj6) #ppc-ref-notice{display:none!important}
@@ -13,10 +13,10 @@ html:has(main.pj6) #ppc-ref-notice{display:none!important}
 html body main.pj6 .crumbs{margin:2px 0 0;padding:0;border:0!important;text-align:center;font-size:.78rem;line-height:1.4;color:#8f9bc0}
 html body main.pj6 .crumbs a{color:var(--pj6-link)}
 .pj6-hero{text-align:center;max-width:1040px;margin:0 auto;padding:4px 0 0}
-.pj6-eyebrow{margin:0 0 2px!important;font:700 .72rem/1.3 Inter,system-ui,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase;color:#d4af37!important;text-align:center}
+.pj6-eyebrow{margin:0 0 2px!important;font:700 .72rem/1.3 Inter,system-ui,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase;color:#98c6cc!important;text-align:center}
 html body main.pj6 .pj6-hero h1,html body main.pj6 .pj6-hero h1#sf-h1{margin:0 0 4px;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:clamp(1.45rem,2.5vw,1.95rem);line-height:1.15;color:var(--pj6-ink);text-align:center;max-width:none}
 html body main.pj6 .pj6-hero h1::after{content:none!important;display:none!important}
-html body main.pj6 .pj6-hero>p.verified,html body main.pj6 .pj6-hero>p.small{display:inline-block;max-width:100%;box-sizing:border-box;margin:2px auto 0;padding:4px 14px;border:1px solid rgba(212,175,55,.35)!important;border-radius:999px;background:rgba(4,16,40,.55)!important;box-shadow:none!important;font-size:.8rem;line-height:1.45;color:var(--pj6-txt);text-align:center}
+html body main.pj6 .pj6-hero>p.verified,html body main.pj6 .pj6-hero>p.small{display:inline-block;max-width:100%;box-sizing:border-box;margin:2px auto 0;padding:4px 14px;border:1px solid rgba(152,198,204,0.59)!important;border-radius:999px;background:rgba(4,16,40,.55)!important;box-shadow:none!important;font-size:.8rem;line-height:1.45;color:var(--pj6-txt);text-align:center}
 html body main.pj6 .pj6-hero>p a{color:var(--pj6-link)}
 html body main.pj6 .pj6-sub,html body main.pj6 .airport-hero .airport-sub,html body main.pj6 .sf-sub{margin:0 auto;max-width:62rem;font-size:.86rem;line-height:1.42;color:var(--pj6-mut);text-align:center}
 
@@ -24,20 +24,20 @@ html body main.pj6 .pj6-sub,html body main.pj6 .airport-hero .airport-sub,html b
 html body main.pj6 .pj6-cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 10px;margin:10px 0 4px;padding:0}
 html body main.pj6 .pj6-btn,html body main.pj6 .pj6-cta>a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:7px 17px;border-radius:999px;background:var(--pj6-red);border:1.5px solid var(--pj6-red);color:#fff!important;font:700 .86rem/1.2 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;text-decoration:none!important;box-shadow:0 6px 16px rgba(220,47,60,.28);box-sizing:border-box;width:auto;max-width:100%;text-align:center}
 html body main.pj6 .pj6-btn:hover,html body main.pj6 .pj6-btn:focus-visible,html body main.pj6 .pj6-cta>a.btn:hover,html body main.pj6 .pj6-cta>a.btn:focus-visible{background:#c22533;border-color:#c22533}
-html body main.pj6 .pj6-btn:focus-visible,html body main.pj6 .pj6-cta>a:focus-visible{outline:2px solid #f0d58c;outline-offset:2px}
+html body main.pj6 .pj6-btn:focus-visible,html body main.pj6 .pj6-cta>a:focus-visible{outline:2px solid #e1f1f3;outline-offset:2px}
 html body main.pj6 .pj6-btn.alt,html body main.pj6 .pj6-cta>a.btn.ghost{background:transparent;border-color:var(--pj6-gold);color:var(--pj6-gold-l)!important;box-shadow:none}
-html body main.pj6 .pj6-btn.alt:hover,html body main.pj6 .pj6-btn.alt:focus-visible,html body main.pj6 .pj6-cta>a.btn.ghost:hover,html body main.pj6 .pj6-cta>a.btn.ghost:focus-visible{background:rgba(201,162,79,.14)}
+html body main.pj6 .pj6-btn.alt:hover,html body main.pj6 .pj6-btn.alt:focus-visible,html body main.pj6 .pj6-cta>a.btn.ghost:hover,html body main.pj6 .pj6-cta>a.btn.ghost:focus-visible{background:rgba(152,198,204,0.24)}
 html body main.pj6 .pj6-btn::after,html body main.pj6 .pj6-cta>a.btn::after{content:none!important;display:none!important}
 /* "most viewed" chips */
 html body main.pj6 .pj6-chips{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px 6px;margin:8px auto 4px;max-width:1040px}
 html body main.pj6 .pj6-chips>span{font:700 .66rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--pj6-gold);margin-right:4px}
-html body main.pj6 .pj6-chips a{padding:2px 10px;border:1px solid rgba(201,162,79,.5);border-radius:999px;font-size:.78rem;line-height:1.55;color:var(--pj6-gold-l);text-decoration:none;background:rgba(4,16,40,.5);white-space:nowrap}
-html body main.pj6 .pj6-chips a:hover,html body main.pj6 .pj6-chips a:focus-visible{background:rgba(201,162,79,.16)}
-html body main.pj6 .pj6-chips a:focus-visible{outline:2px solid #f0d58c;outline-offset:1px}
+html body main.pj6 .pj6-chips a{padding:2px 10px;border:1px solid rgba(152,198,204,0.85);border-radius:999px;font-size:.78rem;line-height:1.55;color:var(--pj6-gold-l);text-decoration:none;background:rgba(4,16,40,.5);white-space:nowrap}
+html body main.pj6 .pj6-chips a:hover,html body main.pj6 .pj6-chips a:focus-visible{background:rgba(152,198,204,0.27)}
+html body main.pj6 .pj6-chips a:focus-visible{outline:2px solid #e1f1f3;outline-offset:1px}
 
 /* ================= airline sheets ================= */
 /* snub-nosed callout + warnings: one compact centred strip */
-html body main.pj6-al aside.brachy-callout{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 10px;margin:10px 0!important;padding:8px 16px!important;border:1px solid rgba(212,175,55,.32)!important;border-left:4px solid var(--pj6-gold)!important;border-radius:12px!important;background:rgba(7,36,72,.62)!important;box-shadow:none!important;text-align:center}
+html body main.pj6-al aside.brachy-callout{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 10px;margin:10px 0!important;padding:8px 16px!important;border:1px solid rgba(152,198,204,0.54)!important;border-left:4px solid var(--pj6-gold)!important;border-radius:12px!important;background:rgba(7,36,72,.62)!important;box-shadow:none!important;text-align:center}
 html body main.pj6-al aside.brachy-callout::before,html body main.pj6-al aside.brachy-callout::after{content:none!important;display:none!important}
 html body main.pj6-al aside.brachy-callout>h2{margin:0!important;padding:0!important;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:.98rem!important;line-height:1.35;color:var(--pj6-ink)}
 html body main.pj6-al aside.brachy-callout>h2::before,html body main.pj6-al aside.brachy-callout>h2::after{content:none!important;display:none!important}
@@ -48,7 +48,7 @@ html body main.pj6-al>p.warn a{color:var(--pj6-link)}
 /* facts table -> cockpit KPI cards (the <table> stays a table for assistive tech; only the boxes are laid out on a grid) */
 html body main.pj6-al table.facts{display:block;width:100%;max-width:none;margin:10px 0 14px;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;overflow:visible}
 html body main.pj6-al table.facts>tbody{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row;gap:8px}
-html body main.pj6-al table.facts tr{display:flex;flex-direction:column;justify-content:flex-start;gap:3px;min-width:0;margin:0;padding:9px 13px 10px;border:1px solid rgba(212,175,55,.3)!important;border-radius:12px;background:var(--pj6-card)!important;box-shadow:0 6px 16px rgba(0,0,0,.22)}
+html body main.pj6-al table.facts tr{display:flex;flex-direction:column;justify-content:flex-start;gap:3px;min-width:0;margin:0;padding:9px 13px 10px;border:1px solid rgba(152,198,204,0.51)!important;border-radius:12px;background:var(--pj6-card)!important;box-shadow:0 6px 16px rgba(0,0,0,.22)}
 html body main.pj6-al table.facts tr.pj6-w2{grid-column:span 2}
 html body main.pj6-al table.facts tr.pj6-w3{grid-column:1/-1}
 html body main.pj6-al table.facts th,html body main.pj6-al table.facts td{display:block;width:auto!important;min-width:0;margin:0;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;text-align:left;overflow-wrap:anywhere}
@@ -61,7 +61,7 @@ html body main.pj6-al table.facts td a{color:var(--pj6-link)}
 html body main.pj6-al table.facts .badge{display:inline-block;margin:1px 0 0;font-size:.8rem}
 /* carriers that fit + gear: two cockpit cards side by side */
 html body main.pj6-al .pj6-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch;margin:12px 0}
-html body main.pj6-al .pj6-duo>aside.reco,html body main.pj6-al .pj6-notes,html body main.pj6-al>aside.reco:not(.brachy-callout):not(.fpromo){box-sizing:border-box;min-width:0;margin:0!important;padding:12px 16px!important;border:1.5px solid rgba(212,175,55,.32)!important;border-radius:14px!important;background:var(--pj6-card)!important;box-shadow:0 10px 24px rgba(0,0,0,.28)!important;color:var(--pj6-txt)}
+html body main.pj6-al .pj6-duo>aside.reco,html body main.pj6-al .pj6-notes,html body main.pj6-al>aside.reco:not(.brachy-callout):not(.fpromo){box-sizing:border-box;min-width:0;margin:0!important;padding:12px 16px!important;border:1.5px solid rgba(152,198,204,0.54)!important;border-radius:14px!important;background:var(--pj6-card)!important;box-shadow:0 10px 24px rgba(0,0,0,.28)!important;color:var(--pj6-txt)}
 html body main.pj6-al>aside.reco:not(.brachy-callout):not(.fpromo){margin:12px 0!important}
 html body main.pj6-al .pj6-duo>aside.reco::before,html body main.pj6-al .pj6-duo>aside.reco::after{content:none!important;display:none!important}
 html body main.pj6-al .pj6-duo>aside.reco>h2,html body main.pj6-al .pj6-notes>h2,html body main.pj6-al>aside.reco>h2{margin:0 0 8px!important;padding:0!important;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.08rem!important;line-height:1.3;color:var(--pj6-ink)!important;text-align:center}
@@ -70,12 +70,12 @@ html body main.pj6-al .pj6-duo a,html body main.pj6-al .pj6-notes a{color:var(--
 html body main.pj6-al .pj6-duo ul{margin:0 0 6px;padding-left:1.1em;font-size:.9rem;line-height:1.5}
 html body main.pj6-al .pj6-duo p{font-size:.88rem;line-height:1.5}
 html body main.pj6-al .pj6-duo ul.gear-list{list-style:none;padding:0;display:grid;gap:8px}
-html body main.pj6-al .pj6-duo ul.gear-list>li{margin:0;padding:8px 10px;border:1px solid rgba(212,175,55,.22);border-radius:10px;background:rgba(4,16,40,.45)}
+html body main.pj6-al .pj6-duo ul.gear-list>li{margin:0;padding:8px 10px;border:1px solid rgba(152,198,204,0.37);border-radius:10px;background:rgba(4,16,40,.45)}
 html body main.pj6-al .pj6-duo ul.gear-list>li::before{content:none}
 html body main.pj6-al .pj6-duo .gear-name{margin:0 0 2px;font-weight:700}
 html body main.pj6-al .pj6-duo .gear-buy{margin:6px 0 0}
 html body main.pj6-al .pj6-duo .gear-buy .btn{display:inline-flex;align-items:center;min-height:34px;padding:5px 14px;border-radius:999px;border:1.5px solid var(--pj6-gold);background:transparent;color:var(--pj6-gold-l)!important;font:700 .8rem/1.2 Inter,system-ui,sans-serif;text-decoration:none}
-html body main.pj6-al .pj6-duo .gear-buy .btn:hover,html body main.pj6-al .pj6-duo .gear-buy .btn:focus-visible{background:rgba(201,162,79,.14)}
+html body main.pj6-al .pj6-duo .gear-buy .btn:hover,html body main.pj6-al .pj6-duo .gear-buy .btn:focus-visible{background:rgba(152,198,204,0.24)}
 /* good to know + recent changes */
 html body main.pj6-al .pj6-notes{margin:12px 0!important}
 html body main.pj6-al .pj6-notes>h2:not(:first-child){margin-top:12px!important}
@@ -83,7 +83,7 @@ html body main.pj6-al .pj6-notes>p,html body main.pj6-al .pj6-notes>ul{max-width
 html body main.pj6-al .pj6-notes ul.changes{padding-left:1.1em}
 html body main.pj6-al .pj6-notes ul.changes time{color:var(--pj6-gold-l);font-weight:600}
 /* forum promo + ticket intro: centred */
-html body main.pj6-al aside.fpromo{margin:12px 0!important;padding:8px 16px!important;border:1px solid rgba(212,175,55,.3)!important;border-radius:999px!important;background:rgba(4,16,40,.55)!important;box-shadow:none!important;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 10px}
+html body main.pj6-al aside.fpromo{margin:12px 0!important;padding:8px 16px!important;border:1px solid rgba(152,198,204,0.51)!important;border-radius:999px!important;background:rgba(4,16,40,.55)!important;box-shadow:none!important;text-align:center;display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;gap:2px 10px}
 html body main.pj6-al aside.fpromo::before,html body main.pj6-al aside.fpromo::after,html body main.pj6-al aside.fpromo>h2::before,html body main.pj6-al aside.fpromo>h2::after{content:none!important;display:none!important}
 html body main.pj6-al aside.fpromo>h2{margin:0!important;padding:0!important;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:.98rem!important;color:var(--pj6-ink)}
 html body main.pj6-al aside.fpromo>p{margin:0!important;font-size:.86rem;color:var(--pj6-txt)}
@@ -104,38 +104,38 @@ html body main.pj6-idx .pj6-hero.airport-hero>p.pj6-cta>a{flex:0 1 auto!importan
 html body main.pj6-idx .pj6-hero.airport-hero::before,html body main.pj6-idx .pj6-hero.airport-hero::after{content:none!important;display:none!important}
 html body main.pj6-idx .pj6-cta.sf-head__a{flex:none;margin:8px 0 0}
 html body main.pj6-idx .pj6-cta.sf-head__a a:not(.pj6-btn){display:inline-flex;align-items:center;min-height:38px;padding:7px 17px;border:1.5px solid var(--pj6-gold);border-radius:999px;background:transparent;color:var(--pj6-gold-l);font:700 .86rem/1.2 Inter,system-ui,sans-serif;text-decoration:none;box-sizing:border-box}
-html body main.pj6-idx .pj6-cta.sf-head__a a:not(.pj6-btn):hover,html body main.pj6-idx .pj6-cta.sf-head__a a:not(.pj6-btn):focus-visible{background:rgba(201,162,79,.14);color:var(--pj6-gold-l)}
+html body main.pj6-idx .pj6-cta.sf-head__a a:not(.pj6-btn):hover,html body main.pj6-idx .pj6-cta.sf-head__a a:not(.pj6-btn):focus-visible{background:rgba(152,198,204,0.24);color:var(--pj6-gold-l)}
 html body main.pj6-idx .pj6-cta.sf-head__a a.pj6-btn{min-height:38px}
 /* translated index: finder toolbar + compact navy cards */
-html body main.pj6-idx section[aria-labelledby="browse-title"]{margin:14px 0 8px;padding:12px 16px 14px;border:1.5px solid rgba(212,175,55,.32);border-radius:16px;background:rgba(7,36,72,.5);text-align:center}
+html body main.pj6-idx section[aria-labelledby="browse-title"]{margin:14px 0 8px;padding:12px 16px 14px;border:1.5px solid rgba(152,198,204,0.54);border-radius:16px;background:rgba(7,36,72,.5);text-align:center}
 html body main.pj6-idx #browse-title{margin:0 0 8px;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.2rem;color:var(--pj6-ink);text-align:center}
 html body main.pj6-idx #browse-title::before,html body main.pj6-idx #browse-title::after{content:none!important;display:none!important}
 html body main.pj6-idx section[aria-labelledby="browse-title"]>label{display:block;margin:0 0 4px;font:700 .68rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--pj6-gold)}
-html body main.pj6-idx section[aria-labelledby="browse-title"] #airline-filter{display:block;box-sizing:border-box;width:100%;max-width:520px;margin:0 auto;padding:8px 14px;border:1px solid rgba(212,175,55,.4)!important;border-radius:999px!important;background:rgba(4,16,40,.75)!important;color:#eef1fa!important;font-size:.92rem}
+html body main.pj6-idx section[aria-labelledby="browse-title"] #airline-filter{display:block;box-sizing:border-box;width:100%;max-width:520px;margin:0 auto;padding:8px 14px;border:1px solid rgba(152,198,204,0.68)!important;border-radius:999px!important;background:rgba(4,16,40,.75)!important;color:#eef1fa!important;font-size:.92rem}
 html body main.pj6-idx section[aria-labelledby="browse-title"] #airline-filter::placeholder{color:#8f9bc0}
-html body main.pj6-idx section[aria-labelledby="browse-title"] #airline-filter:focus{outline:2px solid #d4af37;outline-offset:1px}
+html body main.pj6-idx section[aria-labelledby="browse-title"] #airline-filter:focus{outline:2px solid #98c6cc;outline-offset:1px}
 html body main.pj6-idx #airline-count{margin:6px 0 10px;font-size:.8rem;color:var(--pj6-mut);text-align:center}
 html body main.pj6-idx .airline-grid{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))!important;gap:8px!important;text-align:left}
-html body main.pj6-idx .airline-card{display:flex!important;flex-direction:column;gap:2px;min-width:0;min-height:0!important;margin:0!important;padding:9px 12px 10px!important;border:1px solid rgba(212,175,55,.3)!important;border-radius:12px!important;background:var(--pj6-card)!important;box-shadow:0 6px 14px rgba(0,0,0,.22)!important;text-decoration:none!important;color:var(--pj6-txt)!important;transition:border-color .15s,transform .15s}
-html body main.pj6-idx .airline-card:hover,html body main.pj6-idx .airline-card:focus-visible{border-color:#d4af37!important;transform:translateY(-1px)}
-html body main.pj6-idx .airline-card:focus-visible{outline:2px solid #f0d58c;outline-offset:2px}
+html body main.pj6-idx .airline-card{display:flex!important;flex-direction:column;gap:2px;min-width:0;min-height:0!important;margin:0!important;padding:9px 12px 10px!important;border:1px solid rgba(152,198,204,0.51)!important;border-radius:12px!important;background:var(--pj6-card)!important;box-shadow:0 6px 14px rgba(0,0,0,.22)!important;text-decoration:none!important;color:var(--pj6-txt)!important;transition:border-color .15s,transform .15s}
+html body main.pj6-idx .airline-card:hover,html body main.pj6-idx .airline-card:focus-visible{border-color:#98c6cc!important;transform:translateY(-1px)}
+html body main.pj6-idx .airline-card:focus-visible{outline:2px solid #e1f1f3;outline-offset:2px}
 html body main.pj6-idx .airline-card::before,html body main.pj6-idx .airline-card::after{content:none!important;display:none!important}
 html body main.pj6-idx .airline-card strong{margin:0!important;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.04rem!important;line-height:1.25;color:var(--pj6-ink)!important}
 html body main.pj6-idx .airline-card span{margin:0!important;font-size:.8rem!important;line-height:1.4;color:var(--pj6-txt)!important}
 html body main.pj6-idx .airline-card small{margin-top:auto;padding-top:3px;font:700 .74rem/1.2 Inter,system-ui,sans-serif;color:var(--pj6-gold-l)!important}
 html body main.pj6-idx #airline-empty{text-align:center;color:var(--pj6-mut)}
-html body main.pj6-idx .airline-soon{margin:12px 0;padding:10px 16px;border:1px solid rgba(212,175,55,.25);border-radius:14px;background:rgba(4,16,40,.45);text-align:center}
+html body main.pj6-idx .airline-soon{margin:12px 0;padding:10px 16px;border:1px solid rgba(152,198,204,0.42);border-radius:14px;background:rgba(4,16,40,.45);text-align:center}
 html body main.pj6-idx .airline-soon h2{margin:0 0 4px;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.05rem;color:var(--pj6-ink);text-align:center}
 html body main.pj6-idx .airline-soon h2::before,html body main.pj6-idx .airline-soon h2::after{content:none!important;display:none!important}
 html body main.pj6-idx .airline-soon p,html body main.pj6-idx .airport-disclaimer{margin:0 auto;max-width:62rem;font-size:.84rem;line-height:1.5;color:var(--pj6-mut);text-align:center}
 
 /* ================= snub-nosed breeds ================= */
 html body main.pj6-sn .growth-hero{text-align:center;max-width:1040px;margin:0 auto;padding:4px 0 0}
-html body main.pj6-sn .growth-hero>.eyebrow{margin:0 0 2px;font:700 .72rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#d4af37;text-align:center}
+html body main.pj6-sn .growth-hero>.eyebrow{margin:0 0 2px;font:700 .72rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#98c6cc;text-align:center}
 html body main.pj6-sn .growth-hero>h1{margin:0 0 4px;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:clamp(1.45rem,2.5vw,1.95rem);line-height:1.15;color:var(--pj6-ink);text-align:center}
 html body main.pj6-sn .growth-hero>h1::after{content:none!important;display:none!important}
-html body main.pj6-sn .growth-hero>p.verified{display:inline-block;max-width:100%;box-sizing:border-box;margin:2px auto 0!important;padding:4px 14px!important;border:1px solid rgba(212,175,55,.35)!important;border-radius:999px!important;background:rgba(4,16,40,.55)!important;box-shadow:none!important;font-size:.8rem;color:var(--pj6-txt);text-align:center}
-html body main.pj6-sn .gcard{border-color:rgba(212,175,55,.32)!important;background:var(--pj6-card)!important}
+html body main.pj6-sn .growth-hero>p.verified{display:inline-block;max-width:100%;box-sizing:border-box;margin:2px auto 0!important;padding:4px 14px!important;border:1px solid rgba(152,198,204,0.59)!important;border-radius:999px!important;background:rgba(4,16,40,.55)!important;box-shadow:none!important;font-size:.8rem;color:var(--pj6-txt);text-align:center}
+html body main.pj6-sn .gcard{border-color:rgba(152,198,204,0.54)!important;background:var(--pj6-card)!important}
 html body main.pj6-sn .gcard h2{color:var(--pj6-ink)}
 html body main.pj6-sn .glance__title{text-align:center}
 
@@ -161,3 +161,10 @@ html body main.pj6-sn .glance__title{text-align:center}
 }
 @media (max-width:330px){html body main.pj6-al table.facts>tbody{grid-template-columns:minmax(0,1fr)}}
 @media print{html body main.pj6-al table.facts>tbody{display:block}html body main.pj6-al table.facts tr{display:block;margin:0 0 6px;box-shadow:none}.pj6-cta,.pj6-chips{display:none!important}}
+
+/* Line 3 official metro colour (#98c6cc, ppc-metro.js "air" line): top liseré on KPI/info cards; hero keeps gold-cream title, links stay gold */
+html body main.pj6-al table.facts tr,html body main.pj6-al .pj6-duo>aside.reco,html body main.pj6-al .pj6-notes,html body main.pj6-idx .airline-card{box-shadow:inset 0 2px 0 #98c6cc,0 6px 14px rgba(0,0,0,.22)!important}
+html body main.pj6 .pj6-chips a,html body main.pj6 .pj6-btn.alt,html body main.pj6 .pj6-cta>a.btn.ghost{border-color:#98c6cc}
+html body main.pj6 .pj6-chips a:hover,html body main.pj6 .pj6-chips a:focus-visible{background:rgba(152,198,204,.2);border-color:#98c6cc}
+html body main.pj6 .pj6-btn.alt:hover,html body main.pj6 .pj6-cta>a.btn.ghost:hover{background:rgba(152,198,204,.18)}
+html body main.pj6-idx .airline-card small,html body main.pj6-al .pj6-notes ul.changes time{color:#98c6cc!important}
