@@ -592,7 +592,7 @@ html.ppc-metro-owns-header #ppc-metro.ppc-metro--al{
   #ppc-metro.ppc-metro--fit .ppc-al,#ppc-metro.ppc-metro--mil .ppc-al{padding:0 1px;min-width:0;width:100%;margin:0}
   #ppc-metro.ppc-metro--fit .ppc-al__st,#ppc-metro.ppc-metro--mil .ppc-al__st{flex:1 1 0;min-width:0}
   #ppc-metro.ppc-metro--fit .ppc-al__st a,#ppc-metro.ppc-metro--mil .ppc-al__st a{padding:0 1px}
-  #ppc-metro.ppc-metro--fit .ppc-al__lbl,#ppc-metro.ppc-metro--mil .ppc-al__lbl{white-space:normal;font-size:.6rem;line-height:1.05;max-width:78px;text-align:center;overflow-wrap:anywhere;hyphens:auto}
+  #ppc-metro.ppc-metro--fit .ppc-al__lbl,#ppc-metro.ppc-metro--mil .ppc-al__lbl{white-space:normal;font-size:.54rem;line-height:1.1;max-width:none;text-align:center;letter-spacing:-.02em;word-break:normal;overflow-wrap:normal;hyphens:none}
   #ppc-metro.ppc-metro--fit .ppc-al__dot,#ppc-metro.ppc-metro--mil .ppc-al__dot{width:18px;height:18px}
   #ppc-metro.ppc-metro--fit .ppc-al__st::before,#ppc-metro.ppc-metro--mil .ppc-al__st::before{top:7px}
   #ppc-metro.ppc-metro--fitx .ppc-metro__where{max-width:132px!important}
@@ -609,7 +609,7 @@ html.ppc-metro-owns-header #ppc-metro.ppc-metro--al{
   #ppc-metro.ppc-metro--mil .ppc-al__st:nth-child(6n+1)::before{left:50%;border-radius:3px 0 0 3px}
   #ppc-metro.ppc-metro--mil .ppc-al__st:nth-child(6n)::before{right:50%;border-radius:0 3px 3px 0}
   #ppc-metro.ppc-metro--mil .ppc-al__st a{padding:0 1px}
-  #ppc-metro.ppc-metro--mil .ppc-al__lbl{white-space:normal;font-size:.56rem;line-height:1.05;text-align:center;overflow-wrap:anywhere}
+  #ppc-metro.ppc-metro--mil .ppc-al__lbl{white-space:normal;font-size:.56rem;line-height:1.05;text-align:center;word-break:normal;overflow-wrap:normal;hyphens:none}
   #ppc-metro.ppc-metro--mil .ppc-al__dot{width:16px;height:16px}
   #ppc-metro.ppc-metro--mil .ppc-al__st::before{top:6px;height:3px}
   #ppc-metro.ppc-metro--mil .ppc-mm{margin-right:auto}
