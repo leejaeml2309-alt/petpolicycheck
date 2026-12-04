@@ -569,6 +569,9 @@
     if (!isHome) {
       var accL = AL, accP = norm(basePath());
       if (accP.indexOf("/products/") === 0) accL = PRODUCTS; else if (accP.indexOf("/airlines/") === 0) accL = LINES[2];
+      /* Jour 8 (Marc 04/12): travel insurance = Line 5 teal; about / contact / privacy = core gold (the header line itself is unchanged) */
+      else if (accP.indexOf("/insurance/") === 0) accL = LINES[4];
+      else if (/^\/(about|contact|privacy)\.html$/.test(accP)) accL = { id: "core", c: "#d9b765" };
       document.documentElement.style.setProperty("--ppc-line", accL.c);
       if (!document.querySelector("main.pj6, main.pj7")) document.documentElement.setAttribute("data-ppc-line", accL.id);
     }
