@@ -652,6 +652,7 @@
     dedupeFooter();
     setStickyTop();
     wireHomeMenu();
+    enhanceScroller(nav);
     centerActive(nav);
     quickTranslate(nav);
     var rz, lw = window.innerWidth; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { setStickyTop(); if (window.innerWidth !== lw) { lw = window.innerWidth; if (panel && !panel.hidden) renderYard(panel, sel, hereUrl); } }, 120); });
@@ -715,14 +716,55 @@
     document.addEventListener("click", function (e) { if (d.open && !box.contains(e.target)) d.open = false; });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") d.open = false; });
   }
+  function enhanceScroller(nav) {
+    var w = nav.querySelector(".ppc-al__wrap");
+    if (!w || nav.classList.contains("ppc-metro--mil") || w.parentElement.classList.contains("ppc-al__scroller")) return;
+    var sc = document.createElement("div");
+    sc.className = "ppc-al__scroller";
+    w.parentNode.insertBefore(sc, w);
+    sc.appendChild(w);
+    function cue(dir, label, glyph) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "ppc-al__cue ppc-al__cue--" + dir;
+      b.setAttribute("aria-label", label);
+      b.innerHTML = "<span aria-hidden=\"true\">" + glyph + "</span>";
+      b.addEventListener("click", function () {
+        var step = Math.max(96, w.clientWidth * 0.6);
+        w.scrollBy({ left: dir === "next" ? step : -step, behavior: "smooth" });
+      });
+      return b;
+    }
+    sc.appendChild(cue("prev", T("@Previous stations") || "Previous stations", "‹"));
+    sc.appendChild(cue("next", T("@Next stations") || "Next stations", "›"));
+  }
+  function updateScrollCues(nav) {
+    var sc = nav.querySelector(".ppc-al__scroller");
+    var w = nav.querySelector(".ppc-al__wrap");
+    if (!sc || !w) return;
+    var max = w.scrollWidth - w.clientWidth;
+    var sl = w.scrollLeft;
+    sc.classList.toggle("has-prev", sl > 2);
+    sc.classList.toggle("has-next", sl < max - 2);
+  }
   function centerActive(nav) {
     var w = nav.querySelector(".ppc-al__wrap"), a = nav.querySelector(".ppc-al__st.is-on");
-    if (!w || !a) return;
+    if (!w) return;
     function go() {
-      /* v11: on desktop, packed lines keep scrollLeft at 0 so the first station is never clipped.
-         On smaller screens, centre the active stop using the wrap's own box (not offsetParent). */
-      /* Keep the first station fully visible (no left clip). Visitors can still swipe the strip. */
-      w.scrollLeft = 0;
+      if (a) {
+        var wr = w.getBoundingClientRect();
+        var ar = a.getBoundingClientRect();
+        var pad = 20;
+        if (ar.left < wr.left + pad || ar.right > wr.right - pad) {
+          w.scrollLeft += (ar.left + ar.width / 2) - (wr.left + wr.width / 2);
+        }
+      }
+      updateScrollCues(nav);
+    }
+    if (!w._ppcCueBound) {
+      w._ppcCueBound = true;
+      w.addEventListener("scroll", function () { updateScrollCues(nav); }, { passive: true });
+      window.addEventListener("resize", function () { go(); });
     }
     go(); window.addEventListener("load", go);
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(go);
