@@ -77,7 +77,7 @@
   function stPath(u) { return norm(u.split("#")[0].split("?")[0]); }
 
   function locate() {
-    var path = norm(basePath()).replace(/^(\/countries\/(?!usa-map\.html)[a-z-]+)-map\.html$/, "$1.html"), q = location.search || "", best = null, bestLen = -1; /* a country map belongs to its country station */
+    var path = norm(basePath()).replace(/^(\/countries\/(?!usa-map\.html)[a-z-]+)-map\.html$/, "$1.html"), q = location.search || "", hash = location.hash || "", best = null, bestLen = -1; /* a country map belongs to its country station */
     LINES.forEach(function (L, li) {
       L.st.forEach(function (s, si) {
         var u = s[1], sp = stPath(u), hit = false, bonus = 0;
@@ -85,7 +85,10 @@
         else if (u.indexOf("?") > -1) { hit = sp === path && q.indexOf(u.split("?")[1].split("#")[0]) > -1; bonus = 2000; }
         else if (sp === path) hit = true;
         else if (sp.slice(-1) === "/" && sp !== "/" && path.indexOf(sp) === 0) hit = true;
-        if (u.indexOf("#") > -1) hit = false; /* hash stations never steal the page match */
+        if (u.indexOf("#") > -1) {
+          if (hash === "#" + u.split("#")[1] && sp === path) { hit = true; bonus = 3000; }
+          else hit = false; /* hash stations never steal the page match */
+        }
         var len = hit ? sp.length + (sp === path ? 1000 : 0) + bonus : -1;
         if (len > bestLen) { bestLen = len; best = { li: li, si: si }; }
       });
@@ -569,10 +572,15 @@
        (read by ppc-metro.css "line accents"); /products/* = Line 5, /airlines/* = Line 3; Jour 6/7 sheets (main.pj6 / main.pj7) carry their own copy. */
     if (!isHome) {
       var accL = AL, accP = norm(basePath());
-      if (accP.indexOf("/products/") === 0) accL = PRODUCTS; else if (accP.indexOf("/airlines/") === 0) accL = LINES[2];
       /* Jour 8 (Marc 04/12): travel insurance = Line 5 teal; about / contact / privacy = core gold (the header line itself is unchanged) */
-      else if (accP.indexOf("/insurance/") === 0) accL = LINES[4];
+      if (accP.indexOf("/insurance/") === 0) accL = LINES[4];
       else if (/^\/(about|contact|privacy)\.html$/.test(accP)) accL = { id: "core", c: "#d9b765" };
+      /* Path-prefix accents fill hubs, but must not recolour a station that belongs to another line
+         (L4 Snub-nosed is under /airlines/, L4 Under-seat sizes under /products/). */
+      else if (AL.id !== "faq") {
+        if (accP.indexOf("/products/") === 0) accL = PRODUCTS;
+        else if (accP.indexOf("/airlines/") === 0) accL = LINES[2];
+      }
       document.documentElement.style.setProperty("--ppc-line", accL.c);
       if (!document.querySelector("main.pj6, main.pj7")) document.documentElement.setAttribute("data-ppc-line", accL.id);
     }
@@ -646,6 +654,18 @@
     var rz, lw = window.innerWidth; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () { setStickyTop(); if (window.innerWidth !== lw) { lw = window.innerWidth; if (panel && !panel.hidden) renderYard(panel, sel, hereUrl); } }, 120); });
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fontsReady = true; ctx = null; if (panel && !panel.hidden) renderYard(panel, sel, hereUrl); });
     window.addEventListener("load", setStickyTop);
+    /* Hash stations (Trains, Fit check, Veterans, …): a same-page hash change must rebuild the bar. */
+    nav.setAttribute("data-ppc-loc", String(cur.li) + ":" + String(cur.si));
+    if (!window.__ppcHashLoc) {
+      window.__ppcHashLoc = 1;
+      window.addEventListener("hashchange", function () {
+        var bar = document.getElementById("ppc-metro");
+        if (!bar) return;
+        var next = locate();
+        if (bar.getAttribute("data-ppc-loc") === String(next.li) + ":" + String(next.si)) return;
+        location.reload();
+      });
+    }
   }
 
   /* terminal page: the full yard, always shown (desktop map / mobile list), with zoom */
