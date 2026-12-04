@@ -1,0 +1,83 @@
+/* pcc-jour7 20261204j7 — PCC 2.0 Jour 7: Ligne 5 · Products (/products/* guides, product sheets and shelves,
+   every existing language). Same tokens as pcc-jour4.css / pcc-jour6.css: navy cockpit cards, gold rules,
+   crimson primary buttons, centred Marcellus hero, sober gold-outline pills.
+   Scoped to main.pj7 so the metro header (ppc-metro.js), language switcher, footer, door tickets and every
+   existing script stay untouched. Layout layer only: no copy is changed. */
+main.pj7{--pj7-gold:#c9a24f;--pj7-gold2:#d4af37;--pj7-gold-l:#f0d58c;--pj7-ink:#f6efd8;--pj7-txt:#c3cbe6;--pj7-mut:#aab4d4;--pj7-link:#e9cf86;--pj7-red:#dc2f3c;--pj7-card:linear-gradient(180deg,#0b2a4a,#072448)}
+html body main.pj7 .sec-eyebrow,html[class*="theme-"] body main.pj7 .sec-eyebrow{display:none!important}
+
+/* ---------- crumbs ---------- */
+html body main.pj7 nav.crumbs{margin:4px 0 6px;padding:0;border:0!important;text-align:center;font-size:.78rem;line-height:1.4;color:#8f9bc0}
+html body main.pj7 nav.crumbs a{color:var(--pj7-link)}
+
+/* ---------- sub-category pill bar: sober Cockpit chips (same as "Most viewed" on /airlines/) ---------- */
+html body main.pj7 nav.ppc-prod-subnav{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:5px 6px;margin:4px auto 8px;padding:0 0 8px;max-width:1040px;border-bottom:1px solid rgba(212,175,55,.22);mask-image:none;-webkit-mask-image:none}
+html body main.pj7 nav.ppc-prod-subnav a{flex:0 0 auto;min-height:0;padding:2px 10px;border:1px solid rgba(201,162,79,.5);border-radius:999px;background:rgba(4,16,40,.5);color:var(--pj7-gold-l);font:600 .78rem/1.55 Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;box-shadow:none;transition:background .15s}
+html body main.pj7 nav.ppc-prod-subnav a:hover,html body main.pj7 nav.ppc-prod-subnav a:focus-visible{background:rgba(201,162,79,.16);border-color:rgba(201,162,79,.7);color:var(--pj7-gold-l)}
+html body main.pj7 nav.ppc-prod-subnav a:focus-visible{outline:2px solid #f0d58c;outline-offset:1px}
+html body main.pj7 nav.ppc-prod-subnav a[aria-current="page"],html body main.pj7 nav.ppc-prod-subnav a[aria-current="page"]:hover{background:var(--pj7-gold);border-color:var(--pj7-gold);color:#072448}
+
+/* ---------- centred hero ---------- */
+.pj7-hero{text-align:center;max-width:1040px;margin:0 auto;padding:2px 0 0}
+html body main.pj7 .pj7-eyebrow{margin:0 0 2px!important;font:700 .72rem/1.3 Inter,system-ui,sans-serif!important;letter-spacing:.14em!important;text-transform:uppercase;color:var(--pj7-gold2)!important;text-align:center}
+html body main.pj7 .pj7-hero h1{margin:0 0 4px;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:clamp(1.4rem,2.4vw,1.9rem);line-height:1.18;color:var(--pj7-ink);text-align:center;max-width:none}
+html body main.pj7 .pj7-hero h1::after,html body main.pj7 .pj7-hero h1::before{content:none!important;display:none!important}
+html body main.pj7 p.verified{display:table;max-width:100%;box-sizing:border-box;margin:4px auto 6px!important;padding:4px 14px!important;border:1px solid rgba(212,175,55,.35)!important;border-radius:999px!important;background:rgba(4,16,40,.55)!important;box-shadow:none!important;font-size:.8rem;line-height:1.45;color:var(--pj7-txt);text-align:center}
+html body main.pj7 p.verified::before,html body main.pj7 p.verified::after{content:none!important;display:none!important}
+html body main.pj7 p.verified a{color:var(--pj7-link)}
+
+/* ---------- first-screen CTA row: Amazon button (unchanged link) + crate-calculator bridge ---------- */
+html body main.pj7 .pj7-cta{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 12px;margin:8px auto 12px;max-width:1040px}
+html body main.pj7 .pj7-cta>p{margin:0!important}
+html body main.pj7 .pj7-cta p.buy{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:8px}
+html body main.pj7 .pj7-cta p.buy a.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:auto;max-width:100%;min-height:42px;margin:0;padding:8px 22px;border-radius:999px;background:var(--pj7-red);border:1.5px solid var(--pj7-red);color:#fff!important;font:700 .92rem/1.2 Inter,system-ui,sans-serif;letter-spacing:.02em;text-transform:none;text-decoration:none!important;box-shadow:0 6px 16px rgba(220,47,60,.3);box-sizing:border-box;text-align:center}
+html body main.pj7 .pj7-cta p.buy a.btn:hover,html body main.pj7 .pj7-cta p.buy a.btn:focus-visible{background:#c22533;border-color:#c22533}
+html body main.pj7 .pj7-cta p.buy a.btn:focus-visible{outline:2px solid #f0d58c;outline-offset:2px}
+html body main.pj7 .pj7-cta p.buy a.btn::after{color:#fff}
+html body main.pj7 .pj7-bridge a{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 8px;min-height:42px;padding:7px 18px;border:1.5px solid var(--pj7-gold);border-radius:999px;background:rgba(4,16,40,.6);color:var(--pj7-gold-l)!important;font:600 .86rem/1.25 Inter,system-ui,sans-serif;text-decoration:none!important;box-sizing:border-box;max-width:100%;text-align:center}
+html body main.pj7 .pj7-bridge a:hover,html body main.pj7 .pj7-bridge a:focus-visible{background:rgba(201,162,79,.16)}
+html body main.pj7 .pj7-bridge a:focus-visible{outline:2px solid #f0d58c;outline-offset:2px}
+html body main.pj7 .pj7-bridge a::after{content:none!important;display:none!important}
+html body main.pj7 .pj7-bridge-k{color:var(--pj7-txt);font-weight:500}
+html body main.pj7 .pj7-bridge-a{color:var(--pj7-gold2)}
+html body main.pj7 .pj7-bridge-v{color:var(--pj7-gold-l);font-weight:700}
+
+/* ---------- lead blocks + headings (sheets and guides) ---------- */
+html body main.pj7-prod p.ppc-glance,html body main.pj7-guide p.ppc-glance,html body main.pj7-prod p.ppc-fit-summary{box-sizing:border-box;max-width:62rem;margin:8px auto!important;padding:10px 16px;border:1px solid rgba(212,175,55,.3);border-radius:14px;background:var(--pj7-card);box-shadow:0 6px 16px rgba(0,0,0,.22);color:#e3e8f7;font-size:.92rem;line-height:1.55;text-align:center}
+html body main.pj7-prod p.ppc-fit-summary{border-left:4px solid var(--pj7-gold)}
+html body main.pj7-prod p.ppc-amazon-sizes{text-align:center;margin:4px auto 8px}
+html body main.pj7-prod>h2,html body main.pj7-guide>h2{text-align:center}
+html body main.pj7-prod>h2::before,html body main.pj7-guide>h2::before{display:none!important}
+html body main.pj7 nav.ppc-rel{justify-content:center;text-align:center}
+
+/* ---------- shelves (sub-category pages): centred header, cockpit lead ---------- */
+html body main.pj7-shelf .ppc-cat-header h1{text-align:center;font-family:Marcellus,Georgia,serif;font-weight:400;color:var(--pj7-ink)}
+html body main.pj7-shelf .ppc-cat-header h1::after{content:none!important;display:none!important}
+html body main.pj7-shelf .ppc-cat-header .ppc-cat-lead{text-align:center;color:var(--pj7-txt);font-size:.95rem;line-height:1.5}
+html body main.pj7-shelf .ppc-subcats-heading{text-align:center}
+html body main.pj7-shelf .ppc-subcats-heading::before{display:none!important}
+html body main.pj7-shelf>.pj7-bridge{display:flex;justify-content:center;margin:4px 0 12px}
+html body main.pj7-gift nav.crumbs{text-align:center}
+
+/* ---------- keep the first row clear of the fixed language switcher (desktop: top-right, ~270px) ---------- */
+html body main.pj7>#ppc-ref-notice{margin:2px 0 4px;padding:4px 0;border:0;background:none;font-size:.8rem;line-height:1.45;color:var(--pj7-mut);text-align:center}
+html body main.pj7>#ppc-ref-notice a{color:var(--pj7-link)}
+@media (min-width:821px){
+  html body main.pj7>nav.crumbs{margin-bottom:12px}
+  html body main.pj7>nav.crumbs,html body main.pj7>#ppc-ref-notice,html body main.pj7>nav.ppc-prod-subnav:first-child,html body main.pj7>#ppc-ref-notice+nav.ppc-prod-subnav{box-sizing:border-box;padding-left:max(0px,calc(max(10px,(100vw - 1200px) / 2) + 276px - (100vw - 100%) / 2));padding-right:max(0px,calc(max(10px,(100vw - 1200px) / 2) + 276px - (100vw - 100%) / 2))}
+}
+
+/* ================= responsive ================= */
+@media (max-width:600px){
+  html body main.pj7 nav.ppc-prod-subnav{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 24px 8px 0;margin:2px 0 6px;mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 30px),transparent 100%);-webkit-mask-image:linear-gradient(to right,#000 0,#000 calc(100% - 30px),transparent 100%)}
+  html body main.pj7 nav.ppc-prod-subnav::-webkit-scrollbar{display:none}
+  html body main.pj7 nav.ppc-prod-subnav a{padding:3px 11px;font-size:.78rem}
+  html body main.pj7 .pj7-hero h1{font-size:1.38rem}
+  html body main.pj7 p.verified{border-radius:12px!important;font-size:.78rem}
+  html body main.pj7 .pj7-cta{gap:8px;margin:8px 0 10px}
+  html body main.pj7 .pj7-cta>p,html body main.pj7 .pj7-cta p.buy{width:100%}
+  html body main.pj7 .pj7-cta p.buy a.btn,html body main.pj7 .pj7-bridge a{width:100%;max-width:360px}
+  html body main.pj7-prod p.ppc-glance,html body main.pj7-guide p.ppc-glance,html body main.pj7-prod p.ppc-fit-summary{padding:9px 12px;font-size:.88rem;text-align:left}
+  html body main.pj7 nav.crumbs{margin:2px 0 4px}
+}
+@media print{.pj7-cta .pj7-bridge,nav.ppc-prod-subnav{display:none!important}}
