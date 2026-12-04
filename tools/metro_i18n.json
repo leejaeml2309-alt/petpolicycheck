@@ -122,7 +122,12 @@
     "Calm your pet",
     "Trip Passes",
     "Crate calculator",
-    "@Main Menu"
+    "@Main Menu",
+    "Before you fly",
+    "Before flying",
+    "^Before you fly",
+    "~Before flying",
+    "How to fly"
   ],
   "fr": [
     "USA et monde",
@@ -247,7 +252,12 @@
     "Calmer l’animal",
     "Trip Pass",
     "Calcul de caisse",
-    "Menu principal"
+    "Menu principal",
+    "Avant le vol",
+    "Avant le vol",
+    "Avant le vol",
+    "Avant le vol",
+    "En avion"
   ],
   "es": [
     "EE. UU. y mundo",
@@ -372,7 +382,12 @@
     "Calmar a la mascota",
     "Trip Passes",
     "Calculadora de caja",
-    "Menú principal"
+    "Menú principal",
+    "Antes de volar",
+    "Antes de volar",
+    "Antes de volar",
+    "Antes de volar",
+    "Cómo volar"
   ],
   "de": [
     "USA & Welt",
@@ -497,7 +512,12 @@
     "Tier beruhigen",
     "Trip Passes",
     "Boxenrechner",
-    "Hauptmenü"
+    "Hauptmenü",
+    "Vor dem Flug",
+    "Vor dem Flug",
+    "Vor dem Flug",
+    "Vor dem Flug",
+    "Fliegen"
   ],
   "it": [
     "USA e mondo",
@@ -622,7 +642,12 @@
     "Calmare l’animale",
     "Trip Pass",
     "Calcolo trasportino",
-    "Menu principale"
+    "Menu principale",
+    "Prima di volare",
+    "Prima del volo",
+    "Prima del volo",
+    "Prima del volo",
+    "Come volare"
   ],
   "ja": [
     "米国と世界",
@@ -747,7 +772,12 @@
     "ペットを落ち着かせる",
     "トリップパス",
     "クレート計算",
-    "メインメニュー"
+    "メインメニュー",
+    "出発前に",
+    "出発前",
+    "出発前",
+    "出発前",
+    "搭乗"
   ],
   "ko": [
     "미국과 세계",
@@ -872,6 +902,11 @@
     "반려동물 진정시키기",
     "트립 패스",
     "크레이트 계산기",
-    "메인 메뉴"
+    "메인 메뉴",
+    "비행 전에",
+    "비행 전",
+    "비행 전",
+    "비행 전",
+    "비행기 타기"
   ]
 }

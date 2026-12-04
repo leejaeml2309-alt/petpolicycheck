@@ -706,3 +706,7 @@ html[data-ppc-line][data-ppc-line] :is(main.pj3 .pj3-tiles .k,main.pj3 .fnav a:h
 html[data-ppc-line][data-ppc-line] main.pj3 .fnav a[aria-current]{background:var(--ppc-acc)!important;color:#06142b!important}
 html[data-ppc-line][data-ppc-line] main.pj3 .pj3-tiles a:is(:hover,:focus-visible){background:var(--ppc-acc-s)!important;border-color:var(--ppc-acc)!important}
 html[data-ppc-line][data-ppc-line] main.pj3 .pj3-tiles a[aria-current]{border-color:var(--ppc-acc)!important;box-shadow:inset 0 0 0 1px var(--ppc-acc-b)!important}
+
+/* small Fit check link on How to fly / Under-seat pages */
+.ppc-fitlink{text-align:center;margin:.4rem 0 0;font:600 .82rem/1.3 Inter,system-ui,sans-serif}
+.ppc-fitlink a{color:#f0d58c;text-decoration:underline}
