@@ -636,3 +636,73 @@ html.ppc-metro-owns-header #ppc-metro.ppc-metro--al{
   }
   #ppc-metro.ppc-metro--al:not(.ppc-metro--mil) .ppc-al__st a{padding:0 5px}
 }
+
+/* 2026-12-04 · LINE ACCENTS (Marc final colour decision) — the page background is untouched (same midnight navy everywhere);
+   every section wears the official colour of its own metro line (--ppc-line, set from ppc-metro.js LINES[].c) on table headers,
+   card borders/liserés, eyebrows/labels, secondary + active pills and badges. Gold stays on titles/links/global chrome; Amazon CTAs stay crimson.
+   Pure presentation: no markup, copy or link is touched. Jour 6 (main.pj6, Line 3) and Jour 7 (main.pj7, Line 5) carry their own copy in pcc-jour6/7.css. */
+html[data-ppc-line]{
+  --ppc-acc:var(--ppc-line,#d9b765);
+  --ppc-acc-t:color-mix(in srgb,var(--ppc-acc) 62%,#fff);
+  --ppc-acc-d:color-mix(in srgb,var(--ppc-acc) 34%,#071429);
+  --ppc-acc-d2:color-mix(in srgb,var(--ppc-acc) 22%,#071429);
+  --ppc-acc-b:color-mix(in srgb,var(--ppc-acc) 62%,transparent);
+  --ppc-acc-s:color-mix(in srgb,var(--ppc-acc) 18%,transparent);
+}
+html[data-ppc-line="military"]{--ppc-acc:#5f8fd6}
+/* card borders + liserés */
+html[data-ppc-line][data-ppc-line] :is(
+  .pj3-card,.pj3-tiles a,.pj3-more,.fnav,.ftopic,.ffilters,.flist>li:not(.ppc-ticket),.cmp-uk,.ppc-src,.pj3-chips a,.ftag,
+  .pj4-card,.pj4-search input,.pj4-chips button,.pj4-pills a,
+  main.pj5r .usa-quick,main.pj5r .checklist,main.pj5r .pj5-sec,main.pj5r .note,main.pj5r .tablewrap,main.pj5r .kr-ht .ht-card,main.pj5r .faq details,main.pj5r .reco,main.pj5r .ppc-links,main.pj5r .ppc-next,main.pj5r .badge-off,
+  .pj5-search input,.pj5-chips button,.pj5-upd ul.changes>li,.tp-card,.tp-pro,.tp-banner a,.tp-cta,
+  .pcg-search input,.pcg-chips button,.pcg-cty,.pcg-links a.pcg-map,
+  .pcm-strip,.pcm-facts>li,.pcm-btn.alt,.mapcard,.pcm-panel,.pcm-block,.pcm-chip,.pcm-gbtn,.pcm-links,.pcm-more,.pcm-list>details,
+  .tqa-card,.tqa-tag,.tqa-facts>li,.tqa-btn.alt,.tqa-steps>li,.tqa-split>div,.tqa-more,
+  .pph-c,.pph-bill button,.pph-chips a,.pph-free a,.ht-warn,.ht-cities a:not(.ppc-ticket),
+  .pl2-f input,.pl2-f select,.pl2-alert.is-info,.pl2-tag.is-est,.pl2-tl li,.pl2-pass,
+  .gcard.pfc,.pfc-chip,.pfc-b--off,.pfc-more,.guide-glance .related,
+  .pj3-btn.alt,.pj4-btn.alt,.pj5-btn.alt
+){border-color:var(--ppc-acc-b)!important}
+html[data-ppc-line][data-ppc-line] :is(.pj3-card,.pj4-card,.tqa-card,.tp-card,.pcm-panel,main.pj5r .pj5-sec,.gcard.pfc,.pl2-pass){border-top-color:var(--ppc-acc)!important}
+/* table headers */
+html[data-ppc-line][data-ppc-line] :is(main table thead th,main table.ht-t thead th,.pl2-tbl thead th,main.pj5r table th){
+  background:var(--ppc-acc-d)!important;color:var(--ppc-acc-t)!important;border-color:var(--ppc-acc-b)!important}
+html[data-ppc-line][data-ppc-line] :is(main table td){border-color:color-mix(in srgb,var(--ppc-acc) 30%,transparent)!important}
+/* eyebrows / section labels / small accents */
+html[data-ppc-line][data-ppc-line] :is(.pj3-eyebrow,.pj4-eyebrow,.pj5-eyebrow,.tqa-eyebrow,.tp-eyebrow,.tp-kicker,.pcm-eye,.pj4-sub::before,.tqa-sub::before,.pcm-hero .pcm-subt::before,.pcm-facts .k,.tqa-facts .k,main.pj3 #ppc-compare>.eyebrow,main.pj5-pass #ppc-passport>.eyebrow,.pcm-rules li::before,.pph-chips>span,.pph-c li::before,.tp-pts li::before){color:var(--ppc-acc-t)!important}
+/* secondary pills / chips: text + hover */
+html[data-ppc-line][data-ppc-line] :is(.pj3-chips a,.pj4-chips button,.pj4-pills a,.pj5-chips button,.pcg-chips button,.pph-chips a,.pcm-chip,.ftag,.pfc-chip,.pj3-btn.alt,.pj4-btn.alt,.pj5-btn.alt,.tqa-btn.alt,.pcm-btn.alt,.tp-pro a,.ppc-split__tab,.pph-bill button){color:var(--ppc-acc-t)!important}
+html[data-ppc-line][data-ppc-line] :is(.pj3-chips a,.pj4-chips button,.pj4-pills a,.pj5-chips button,.pcg-chips button,.pph-chips a,.pcm-chip,.pj3-btn.alt,.pj4-btn.alt,.pj5-btn.alt,.tqa-btn.alt,.pcm-btn.alt,.tp-pro a,.pph-free a,.pcm-gbtn):is(:hover,:focus-visible){background:var(--ppc-acc-s)!important;border-color:var(--ppc-acc)!important;color:#fff!important}
+/* active pills / tabs / badges */
+html[data-ppc-line][data-ppc-line] :is(.pj4-chips button,.pj5-chips button,.pcg-chips button,.pcm-chip,.pph-bill button,.ppc-split__tab,.pcm-list .grid button):is([aria-pressed="true"],[aria-selected="true"],.sel,.is-on,.is-active){background:var(--ppc-acc-d)!important;border-color:var(--ppc-acc)!important;color:#fff!important}
+html[data-ppc-line][data-ppc-line] :is(.pj4-pills a[aria-current],.pj3-tiles a[aria-current]){background:var(--ppc-acc-d)!important;border-color:var(--ppc-acc)!important;color:#fff!important}
+html[data-ppc-line][data-ppc-line] :is(.badge-off,.pfc-b--off,.pl2-tag.is-est,.ftag){background:var(--ppc-acc-d2)!important;color:var(--ppc-acc-t)!important}
+html[data-ppc-line][data-ppc-line] .tqa-tag{background:var(--ppc-acc)!important;color:#06142b!important;border-color:transparent!important}
+/* country guides (html.pcc-guide): class sits on <html>, so these need their own prefix */
+html.pcc-guide[data-ppc-line][data-ppc-line] :is(main.wrap section[id]:not(.tqa-card):not(.tqa-hero),main.wrap .usa-quick,main.wrap .book,main.wrap dl.kv,main.wrap .note,main.wrap .verified,main.wrap .tablewrap,main.wrap .tbl-wrap,main.wrap .badge-off,.ppc-split,.ppc-split__tab){border-color:var(--ppc-acc-b)!important}
+html.pcc-guide[data-ppc-line][data-ppc-line] :is(main.wrap table th,main.wrap dl.kv>dt){background:var(--ppc-acc-d)!important;color:var(--ppc-acc-t)!important;border-color:var(--ppc-acc-b)!important}
+html.pcc-guide[data-ppc-line][data-ppc-line] .ppc-split__tab{color:var(--ppc-acc-t)!important}
+html.pcc-guide[data-ppc-line][data-ppc-line] .ppc-split__tab[aria-selected="true"]{background:var(--ppc-acc-d)!important;border-color:var(--ppc-acc)!important;color:#fff!important}
+html.pcc-guide[data-ppc-line][data-ppc-line] main.wrap .badge-off{background:var(--ppc-acc-d2)!important;color:var(--ppc-acc-t)!important}
+/* line accents · part 2: tools, forms, comparator, routes, passport, hotel/forum tables (commercial CTAs — Amazon, Gumroad, pricing — keep their own colours) */
+html[data-ppc-line][data-ppc-line] :is(
+  main .tablewrap,main details:not(.ppc-ticket),main .card,main .pp-src,main a.btn.ghost,main .btn.ghost,main.pj5-pass input,main.pj5-pass select,main.pj5-pass form,
+  .ffilters input,.ffilters select,.fbtn.alt,
+  .cmp-col,.cmp-bar,.cmp-choose,.cmp-chip:not(.is-yes),.cmp-bar button,
+  .pj4-corr,main.pj4 ul>li>a:has(>b),main.pj4 .pj4-tag,
+  .cc-pcard,.cc-card,.cc-detail,.cc-safe,.cc-b2b,.cc-rec,.cc-seg,.cc-species,.cc-tabs,.cc-tile,.cc-chip,.cc-ghost,.cc-seg button,.cc-card input,.cc-card select,.cc-in input,.cc-in select,main .pl2-v.is-chk,.pl2-in input,.pl2-in select,
+  .ppc-yard__zb,.state-picker-btn,.pcm-panel,aside.card.panel,#usa-map.pcm-root .pcm-list .grid button,#country-map.pcm-root .pcm-list .grid button
+){border-color:var(--ppc-acc-b)!important}
+html[data-ppc-line][data-ppc-line] :is(.pj3-tag,.pj4-tag){background:var(--ppc-acc)!important;color:#06142b!important;border-color:transparent!important}
+html[data-ppc-line][data-ppc-line] :is(.cmp-bar button.is-on,.cc-chip.is-on,.cc-seg button.is-on,.cc-tabs .is-on,button.is-on:not(.ppc-yard__zb)){background:var(--ppc-acc-d)!important;border-color:var(--ppc-acc)!important;color:#fff!important}
+html[data-ppc-line][data-ppc-line] :is(.cc-chip,.cc-ghost,main a.btn.ghost,.fbtn.alt,.cmp-chip:not(.is-yes),.cmp-choose){color:var(--ppc-acc-t)!important}
+html[data-ppc-line][data-ppc-line] :is(main details:not(.ppc-ticket))>summary{color:inherit}
+html[data-ppc-line][data-ppc-line] :is(.cc-species button,.cc-tabs button,.cc-seg button){border-color:var(--ppc-acc-b)!important}
+html[data-ppc-line][data-ppc-line] :is(.cc-species button,.cc-tabs button,.cc-seg button):is([aria-pressed="true"],[aria-selected="true"],.is-on,.on,.sel){border-color:var(--ppc-acc)!important}
+/* line accents · part 3: tickets, kickers, forum tabs */
+html[data-ppc-line] .ppc-ticket{--ticket-accent:var(--ppc-acc);--ticket-gold:var(--ppc-acc)}
+html[data-ppc-line][data-ppc-line] :is(main.pj3 .pj3-tiles .k,main.pj3 .fnav a:hover,main.pj3 .fnav a:focus-visible){color:var(--ppc-acc-t)!important}
+html[data-ppc-line][data-ppc-line] main.pj3 .fnav a[aria-current]{background:var(--ppc-acc)!important;color:#06142b!important}
+html[data-ppc-line][data-ppc-line] main.pj3 .pj3-tiles a:is(:hover,:focus-visible){background:var(--ppc-acc-s)!important;border-color:var(--ppc-acc)!important}
+html[data-ppc-line][data-ppc-line] main.pj3 .pj3-tiles a[aria-current]{border-color:var(--ppc-acc)!important;box-shadow:inset 0 0 0 1px var(--ppc-acc-b)!important}
