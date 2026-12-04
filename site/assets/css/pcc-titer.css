@@ -1,4 +1,4 @@
-/* pcc-titer 20261204tc5 — PCC 2.0 readability for /titer-calculator/ (Line 2 Vet & clinics, #a7b1d3)
+/* pcc-titer 20261204tc6 — PCC 2.0 readability for /titer-calculator/ (Line 2 Vet & clinics, #a7b1d3)
    in EN, ES, FR, DE, IT, JA. Title, countdown and steps made clear on navy rgb(5,13,38).
    Accent = the page's own metro line (--ppc-acc / --ppc-line). Gold for titles.
    Layout layer only: existing copy is unchanged. Secondary tools sit in a click-to-open block. */
@@ -166,3 +166,9 @@ html body main.ptiter:has(.sec-eyebrow) .growth-hero>p.eyebrow{display:none!impo
   html body main.ptiter ol.ptiter-steps>li{padding:5px 0}
   html body main.ptiter .ptiter-result{padding-bottom:12px}
 }
+
+/* No mid-word breaks on the longer reviewed titles and labels. */
+html body main.ptiter h1,html body main.ptiter label,html body main.ptiter .ptiter-help,html body main.ptiter .growth-hero>p.sub,html body main.ptiter .ptiter-step-title{
+  overflow-wrap:normal;word-break:normal;hyphens:none;-webkit-hyphens:none
+}
+html body main.ptiter label{max-width:100%;white-space:normal}
