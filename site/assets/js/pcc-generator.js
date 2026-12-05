@@ -18,8 +18,9 @@ function $$(s,r){return [].slice.call((r||document).querySelectorAll(s));}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function host(u){return String(u||'').replace(/^https?:\/\//,'').replace(/\/$/,'');}
 function src(u,label){return u?'<a class="gen-src" href="'+esc(u)+'" target="_blank" rel="noopener">'+esc(label||t('gen_source'))+'</a><span class="gen-url">'+esc(host(u))+'</span>':'';}
-function money(n){return '$'+Math.round(n).toLocaleString('en-US');}
-function fdate(iso){if(!iso)return '';var d=new Date(iso+'T12:00:00Z');return isNaN(d)?iso:d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});}
+var LOC={en:'en-US',es:'es-ES',fr:'fr-FR',de:'de-DE',it:'it-IT',ja:'ja-JP'}[DL]||'en-US';
+function money(n){return '$'+Math.round(n).toLocaleString(LOC);}
+function fdate(iso){if(!iso)return '';var d=new Date(iso+'T12:00:00Z');return isNaN(d)?iso:d.toLocaleDateString(LOC,{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});}
 function today(){return new Date().toISOString().slice(0,10);}
 function days(a,b){return Math.round((Date.parse(a+'T12:00:00Z')-Date.parse(b+'T12:00:00Z'))/86400000);}
 var sess={};try{sess=JSON.parse(localStorage.getItem('petdesk')||'{}')||{};}catch(e){}
@@ -135,7 +136,7 @@ function faresAge(f){
   var m=Math.max(0,Math.round((Date.now()-ts)/60000));if(m<1)return t('pr_fares_agenow');if(m<60)return t('pr_fares_agemin',{n:m});
   var hh=Math.round(m/60);if(hh<24)return t('pr_fares_ageh',{n:hh});var d=Math.floor(m/1440);return d===1?t('pr_fares_aged1'):t('pr_fares_aged',{n:d});}
 function faresUtc(iso){var ts=Date.parse(iso);return isNaN(ts)?'':new Date(ts).toISOString().slice(0,16).replace('T',' ')+' UTC';}
-function live(u){return u?'<a class="gen-live" href="'+esc(u)+'" target="_blank" rel="sponsored noopener">'+esc(t('pr_fares_live'))+'</a><span class="gen-url">'+esc(u)+'</span>':'';}
+function live(u){return u?'<a class="gen-live" href="'+esc(u)+'" target="_blank" rel="sponsored noopener">'+esc(t('gen_check_live'))+'</a><span class="gen-url">'+esc(u)+'</span>':'';}
 function nearLabel(n){return n===0?t('gen_near_same'):t(n>0?(n===1?'gen_near_after1':'gen_near_after'):(n===-1?'gen_near_before1':'gen_near_before'),{n:Math.abs(n)});}
 function faresHtml(j){
   if(!j||j.provider!=='on')return null;var rows=j.fares||[],test=rows.some(function(f){return /^TEST DATA/.test(f.source);});
@@ -241,7 +242,7 @@ function copies(P){
 function openRef(ref){
   $('#gen-out').innerHTML='<p class="gen-wait">'+esc(t('gen_loading'))+'</p>';S._ref=ref;goto(5);
   call('passport',{ref:ref}).then(function(j){
-    if(j._status!==200){$('#gen-out').innerHTML='<p class="gen-msg">'+esc(t('gen_err_open'))+' <a href="../">Pet Desk</a></p>';return;}
+    if(j._status!==200){$('#gen-out').innerHTML='<p class="gen-msg">'+esc(t('gen_err_open'))+' <a href="../">Pet Desk</a>'+(DL==='ja'?'。':'.')+'</p>';return;}
     var P=j.passport,r=P.route||{};
     S.from=r.from||S.from;S.to=r.to||S.to;S.state=r.state||'';S.airline=r.airline||'';S.pet=r.pet||'dog';S.date=r.date||'';S.ret=r.ret==='1'?'1':'0';S.retdate=r.retdate||'';S.pet_name=P.pet_name||'';
     if(S.airline&&!airlineById(S.airline)){var m=(D.airlines||[]).filter(function(a){return a.iata===String(S.airline).toUpperCase();})[0];S.airline=m?m.id:'';}
