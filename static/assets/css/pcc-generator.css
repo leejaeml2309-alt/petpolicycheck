@@ -143,3 +143,37 @@ body.gen-body{background:#050d26}
 .gen label.gen-choice{flex-direction:row!important;align-items:center;text-align:left;font:400 .95rem/1.35 Inter,system-ui,sans-serif;color:var(--g-ink)}
 .gen .gen-field input,.gen .gen-field select{background:#0b1636!important;border:1.5px solid #4a5a96!important;color:var(--g-ink)!important;border-radius:10px!important}
 .gen label.gen-check-all{flex-direction:row!important}
+
+/* 2026-12-05 short + colour: featured short answer, light folds, accents, centred type */
+.gen{--g-l8:#8b9ce2;--g-sage:#9dc2a0;--g-gold:#d9b765;--g-teal:#7eb8c4;--g-amber:#e8c56b;--g-ok:#7fd49b}
+.gen .ppc-ticket{border:1.5px solid color-mix(in srgb,var(--ticket-accent,var(--g-l8)) 85%,#fff)}
+.gen .ppc-ticket__head{background:color-mix(in srgb,var(--ticket-accent,var(--g-l8)) 18%,#050d26)}
+.gen-hero,.gen-lede,.gen h1,.gen h2,.gen h3,.gen-status,.gen-plus,.gen-note,.gen-legal,.gen-test,.gen-nofare{text-align:center}
+.gen-why,.gen-sum,.gen-rows,.gen-legs,.gen-check,.gen-fares,.gen-srcs{max-width:40rem;margin-left:auto;margin-right:auto;text-align:left}
+.gen-featured{max-width:880px;margin-left:auto;margin-right:auto;box-shadow:0 0 0 1px color-mix(in srgb,var(--g-l8) 65%,transparent),0 0 34px rgba(139,156,226,.38)}
+.gen-featured.gen-st-ok{box-shadow:0 0 0 1px color-mix(in srgb,var(--g-ok) 65%,transparent),0 0 34px rgba(127,212,155,.35);--ticket-accent:#7fd49b}
+.gen-featured.gen-st-ok .gen-status{color:var(--g-ok)}
+.gen-featured.gen-st-cond .gen-status{color:var(--g-amber)}
+.gen-featured.gen-st-no .gen-status{color:#ff8f8f}
+.gen-next{justify-content:center;text-align:center;color:var(--g-amber)}
+.gen-answer .gen-clamp,.gen-answer .gen-line,.gen-answer .gen-why{text-align:center}
+.gen-answer .gen-sum{text-align:left}
+.gen-next .gen-lbl,.gen-next b{color:var(--g-amber)}
+.gen-plus{border-color:color-mix(in srgb,var(--g-teal) 70%,#fff)}
+#gen-fares{--ticket-accent:var(--g-teal);max-width:820px}
+#gen-itin{max-width:820px}
+/* collapsed sections: a single line + coloured bullet, not a big ticket */
+.gen-folds{max-width:820px;margin:0 auto 22px;display:grid;gap:8px}
+.gen-foldline{border:0;border-bottom:1px solid color-mix(in srgb,var(--g-l8) 35%,transparent);padding:2px 0 8px;margin:0;background:transparent;box-shadow:none}
+.gen-foldline>summary{display:flex;align-items:center;justify-content:center;gap:10px;cursor:pointer;min-height:36px;font:600 .92rem/1.35 Inter,system-ui,sans-serif;color:var(--g-ink);text-align:center;list-style:none}
+.gen-foldline>summary::-webkit-details-marker{display:none}
+.gen-dot{width:10px;height:10px;border-radius:50%;flex:none;background:var(--g-l8);box-shadow:0 0 0 3px color-mix(in srgb,var(--g-l8) 30%,transparent)}
+.gen-fold-check .gen-dot{background:var(--g-sage);box-shadow:0 0 0 3px color-mix(in srgb,var(--g-sage) 30%,transparent)}
+.gen-foldline .gen-rows,.gen-foldline .gen-check,.gen-foldline .gen-srcs,.gen-foldline .gen-note{text-align:left}
+.gen-near-fold{max-width:40rem;margin:10px auto 0;text-align:center}
+@media print{
+  .gen-folds{break-inside:avoid}
+  .gen-foldline{border:1px solid #bbb;padding:6px 8px;margin:0 0 6mm}
+  .gen-foldline>summary{color:#111}
+  .gen-featured{box-shadow:none}
+}

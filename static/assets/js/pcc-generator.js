@@ -151,7 +151,7 @@ function faresHtml(j){
       '<p class="gen-line">'+live(f.source_url)+'</p></li>';}
   if(exact.length)h+='<h3 class="gen-h3">'+esc(t('gen_fares_exact',{date:fdate(S.date)}))+'</h3><ul class="gen-fares">'+exact.map(function(f){return li(f,false);}).join('')+'</ul>';
   else h+='<p class="gen-nofare"><b>'+esc(t('gen_fares_noexact',{date:fdate(S.date)}))+'</b></p>';
-  if(near.length)h+='<h3 class="gen-h3">'+esc(t('gen_fares_near'))+'</h3><ul class="gen-fares">'+near.map(function(f){return li(f,true);}).join('')+'</ul>';
+  if(near.length)h+='<details class="gen-more gen-near-fold"><summary>'+esc(t('gen_fares_near'))+'</summary><ul class="gen-fares">'+near.map(function(f){return li(f,true);}).join('')+'</ul></details>';
   else if(!exact.length)h+='<p class="gen-nofare"><b>'+esc(t('pr_fares_none'))+'</b></p>'+(j.search_url?'<p class="gen-line">'+live(j.search_url)+'</p>':'');
   return h+'<p class="gen-note">'+esc(t('pr_fares_book'))+' '+esc(t('pr_fares_source'))+': '+esc((rows[0]||{}).source||'Aviasales/Travelpayouts cache')+'.</p>';
 }
@@ -190,7 +190,7 @@ function renderResult(P,J,FJ){
   var short=ticket('gen-answer','#8b9ce2',t('gen_answer_h'),
     '<p class="gen-status gen-status-'+M.status+'">'+ico+'<b>'+esc(stLabel)+'</b></p>'+why+nx+
     plus+fold(t('gen_cost_h'),br+'<p class="gen-note">'+esc(t(E.mode==='included'?'gen_cost_note':'gen_cost_note_fees'))+(unknown?' '+esc(t('gen_cost_unknown')):'')+(S.ret==='1'?' '+esc(t('gen_cost_oneway')):'')+'</p>',false),
-    {cls:'gen-answer',stub:stub,stubH:'118px'});
+    {cls:'gen-answer gen-featured gen-st-'+M.status,stub:stub,stubH:'118px'});
   /* 2 itinerary */
   var it='<ul class="gen-legs">'+M.R.legs.map(function(l){return '<li><span class="gen-lbl">'+esc(t(l.n===1?'gen_leg_out':'gen_leg_back'))+'</span><b>'+esc(C[l.from].name+' → '+C[l.to].name)+'</b> · '+esc(l.date?fdate(l.date):t('gen_no_date'))+'</li>';}).join('')+'</ul>'+
     (a?'<p class="gen-line"><span class="gen-lbl">'+esc(t('gen_airline'))+'</span><b>'+esc(a.name)+'</b> · '+(cabinOk(a,S.pet)?'<span class="gen-ok">✓ '+esc(t('gen_air_cabin'))+'</span>':'<span class="gen-no">✕ '+esc(t('gen_air_nocabin'))+'</span>')+'</p>'+
@@ -209,10 +209,11 @@ function renderResult(P,J,FJ){
   var sl='<ul class="gen-srcs">'+srcs.map(function(s){return '<li>'+src(s[0],s[1])+'</li>';}).join('')+'</ul><p class="gen-note">'+esc(t('pr_src_note'))+'</p>';
   $('#gen-out').innerHTML=hd+short+
     ticket('gen-itin','#8b9ce2',t('gen_itin_h'),it)+
-    ticket('gen-fees','#d9b765',t('gen_fees_h'),fold(t('gen_fees_sum',{n:M.fees.length,total:money(officialSum)}),fe,false))+
-    ticket('gen-check','#7d9c74',t('gen_check_h'),fold(t('gen_check_sum',{n:M.steps.length}),ck,false))+
-    (fh!==null?ticket('gen-fares','#f5ecd6',t('pr_fares_h'),fh):'')+
-    ticket('gen-sources','#d9b765',t('pr_src_h'),fold(t('gen_src_sum',{n:srcs.length}),sl,false))+
+    '<div class="gen-folds">'+
+      '<details class="gen-foldline gen-fold-fees"><summary><span class="gen-dot" aria-hidden="true"></span>'+esc(t('gen_fees_h'))+' · '+esc(t('gen_fees_sum',{n:M.fees.length,total:money(officialSum)}))+'</summary>'+fe+sl+'</details>'+
+      '<details class="gen-foldline gen-fold-check"><summary><span class="gen-dot" aria-hidden="true"></span>'+esc(t('gen_check_h'))+' · '+esc(t('gen_check_sum',{n:M.steps.length}))+'</summary>'+ck+'</details>'+
+    '</div>'+
+    (fh!==null?ticket('gen-fares','#7eb8c4',t('pr_fares_h'),fh):'')+
     '<section class="gen-copies-wrap" id="gen-copies-wrap" hidden><h2 class="gen-copies-h">'+esc(t('gen_copies_h'))+'</h2><div id="gen-copies"></div></section>'+
     '<p class="gen-legal">'+esc(t('note'))+'</p>';
   $('#gen-print').disabled=false;

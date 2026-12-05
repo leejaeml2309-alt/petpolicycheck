@@ -31,3 +31,14 @@ function apply(){
 [].forEach.call(document.querySelectorAll('.pe-bill button'),function(b){b.addEventListener('click',function(){bill=b.getAttribute('data-bill');apply();});});
 apply();
 })();
+document.addEventListener('click',function(e){
+  var a=e.target.closest('[data-pe-lb]'),d=document.getElementById('pe-lb');
+  if(!a||!d)return;
+  e.preventDefault();
+  var img=d.querySelector('img'),src=a.getAttribute('href'),th=a.querySelector('img');
+  img.src=src;img.alt=th?th.getAttribute('alt')||'':'';
+  if(d.showModal)d.showModal();else d.setAttribute('open','');
+});
+(function(){var d=document.getElementById('pe-lb');if(!d)return;
+  d.addEventListener('click',function(e){if(e.target===d||e.target.classList.contains('pe-lb-x')){if(d.close)d.close();else d.removeAttribute('open');}});
+})();
