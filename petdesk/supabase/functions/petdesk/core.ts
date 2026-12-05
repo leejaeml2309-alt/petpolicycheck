@@ -68,6 +68,19 @@ async function logoDataUrl(cfg: Cfg, path: string | null | undefined) {
   if (!path || !cfg.logoStore) return null;
   try { const b = await cfg.logoStore.get(path); if (!b || !b.length) return null; return `data:image/${path.endsWith(".png") ? "png" : "jpeg"};base64,` + b64(b); } catch { return null; }
 }
+// ---- Flight fares integration point (Enterprise only) ----
+// A provider (e.g. the Travelpayouts helper, server-side key) plugs in as cfg.fares. Each row MUST say where the
+// price comes from and when it was collected; real=false rows are shown as « estimation » on the client file.
+export type FareRow = { airline: string; date: string; price: number; currency: string; collected_at: string; source: string; source_url?: string | null; real: boolean };
+export type FaresProvider = (route: Route) => Promise<FareRow[]>;
+export function cleanFares(rows: unknown): FareRow[] {
+  if (!Array.isArray(rows)) return [];
+  return rows.slice(0, 20).flatMap((r: any) => {
+    const price = Number(r?.price); if (!r || !isFinite(price) || price <= 0 || !r.source || !r.collected_at || !r.date) return [];
+    return [{ airline: String(r.airline || "").slice(0, 60), date: String(r.date).slice(0, 10), price, currency: String(r.currency || "USD").slice(0, 3).toUpperCase(),
+      collected_at: String(r.collected_at).slice(0, 25), source: String(r.source).slice(0, 80), source_url: r.source_url ? String(r.source_url).slice(0, 300) : null, real: r.real === true }];
+  });
+}
 export type UpdateItem = { slug: string; name: string; date: string; iso: string | null; text: string; src: string };
 export type Cfg = {
   productIds: string[]; verifyUrl: string; secret: string; origins: string[];
@@ -78,6 +91,7 @@ export type Cfg = {
   siteBase?: string;                 // where /{lang}/updates.html and /verify/ live (default https://petpolicycheck.com)
   updatesFetch?: typeof fetch;       // fetch used for the public Updates page (defaults to fetch)
   logoStore?: LogoStore;
+  fares?: FaresProvider;             // Enterprise flight fares (Travelpayouts helper plugs in here); none = no fares block
 };
 
 // Printable passport languages that exist in the Passport engine today (passport-ui.js has ES and IT overlays).
@@ -144,11 +158,15 @@ export const newVerifyId = () => randB32(20);                       // 100 bits
 export const newSeatKey = () => "PDS-" + [0, 1, 2, 3].map(() => randB32(6).toUpperCase()).join("-"); // 120 bits
 const SEAT_KEY_RE = /^PDS-[A-Z2-7]{6}-[A-Z2-7]{6}-[A-Z2-7]{6}-[A-Z2-7]{6}$/;
 
-export function planOf(cfg: Cfg, productId: string | undefined): Plan | null {
-  if (productId && (cfg.proProductIds ?? []).includes(productId)) return "pro";
-  if (productId && cfg.productIds.includes(productId)) return "starter";
+// A configured id may be Gumroad's product_id (e.g. "Qtlp1phQoytjW-w_I-h0Og==") or the short product
+// permalink/id Gumroad shows (e.g. "qwqzjq"); both are matched against product_id, permalink, product_permalink.
+export function planOf(cfg: Cfg, productId: string | undefined, ...alt: (string | undefined)[]): Plan | null {
+  const ids = [productId, ...alt].filter(Boolean).map((x) => String(x).replace(/^https?:\/\/[^/]+\/l\//, ""));
+  if (ids.some((x) => (cfg.proProductIds ?? []).includes(x))) return "pro";
+  if (ids.some((x) => cfg.productIds.includes(x))) return "starter";
   return null;
 }
+const planOfP = (cfg: Cfg, p: any) => p ? planOf(cfg, p.product_id, p.permalink, p.product_permalink, p.short_product_id) : null;
 
 // Map a Gumroad verify response to an access decision.
 // subscription_*_at are "the membership end date, not the cancellation requested date" (help article 76).
@@ -180,6 +198,16 @@ export async function gumroadVerify(cfg: Cfg, key: string) {
       headers: { "content-type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({ product_id: pid, license_key: key, increment_uses_count: "false" }),
     });
+    if (r.status === 404 && !/=$/.test(pid)) {
+      // short id / permalink (e.g. "qwqzjq"): Gumroad's legacy product_permalink parameter
+      await r.body?.cancel();
+      const r2 = await f(cfg.verifyUrl, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ product_permalink: pid, license_key: key, increment_uses_count: "false" }) });
+      if (r2.status === 404) { await r2.body?.cancel(); continue; }
+      if (!r2.ok) throw new Error("gumroad_unavailable");
+      const j2 = await r2.json(); if (j2 && j2.success && j2.purchase) return { short_product_id: pid, ...j2.purchase };
+      continue;
+    }
     if (r.status === 404) { await r.body?.cancel(); continue; }
     if (!r.ok) throw new Error("gumroad_unavailable");
     const j = await r.json();
@@ -275,13 +303,13 @@ export async function handlePing(store: Store, cfg: Cfg, f: Record<string, strin
   let a: Account | null = null;
   if (lk) a = await store.getByHash(await sha256hex(lk));
   if (!a && f.subscription_id) a = await store.bySubscription(f.subscription_id);
-  const pidPlan = f.product_id ? planOf(cfg, f.product_id) : null;
+  const pidPlan = planOf(cfg, f.product_id, f.permalink, f.product_permalink);
   if (!a && !pidPlan) return "ignored:product";
   // 1) Re-read from Gumroad when we have (or can decrypt) the license key.
   let k = lk; if (!k && a?.license_enc) k = (await openKey(cfg.secret, a.license_enc)) || "";
   if (k) {
     let p: any = null; try { p = await gumroadVerify(cfg, k); } catch { return "retry:gumroad_unavailable"; }
-    const plan = p ? planOf(cfg, p.product_id) : null;
+    const plan = planOfP(cfg, p);
     if (p && plan) {
       const d = decide(p, now, plan);
       const patch = { status: (d.ok ? d.status : d.status) as Account["status"], access_until: (d as any).access_until ?? null, last_verified_at: now.toISOString() };
@@ -364,7 +392,7 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
     const key = clean(body.license_key, 64).toUpperCase();
     if (!/^[A-Z0-9]{8}-[A-Z0-9]{8}-[A-Z0-9]{8}-[A-Z0-9]{8}$/.test(key)) return json(400, { error: "bad_key_format" }, origin, cfg);
     let p: any; try { p = await gumroadVerify(cfg, key); } catch { return json(503, { error: "gumroad_unavailable" }, origin, cfg); }
-    const plan = p ? planOf(cfg, p.product_id) : null;
+    const plan = planOfP(cfg, p);
     const d = plan ? decide(p, now, plan) : decide(null, now);
     if (!d.ok) return json(403, { error: d.status, access_until: (d as any).access_until ?? null }, origin, cfg);
     const nonce = crypto.randomUUID();
@@ -418,6 +446,14 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
   const proOnly = () => json(403, { error: "pro_only" }, origin, cfg);
   const ownerOnly = () => json(403, { error: "owner_only" }, origin, cfg);
 
+  // Enterprise: dated flight fares for one of the agency's passports (route read server-side, never from the browser).
+  if (action === "fares") {
+    if (!pro) return json(403, { error: "enterprise_only" }, origin, cfg);
+    const p = await store.getPassport(a.id, clean(body.ref, 40)); if (!p) return json(404, { error: "not_found" }, origin, cfg);
+    if (!cfg.fares) return json(200, { fares: [], provider: null }, origin, cfg);
+    let rows: FareRow[] = []; try { rows = cleanFares(await cfg.fares(p.route)); } catch { return json(200, { fares: [], provider: "error" }, origin, cfg); }
+    return json(200, { fares: rows, provider: "on" }, origin, cfg);
+  }
   if (action === "me") return json(200, { account: await summary(store, a, now, seat) }, origin, cfg);
 
   if (action === "passport") {

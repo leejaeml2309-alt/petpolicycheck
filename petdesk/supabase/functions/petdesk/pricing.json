@@ -1,0 +1,15 @@
+{
+  "_comment": "SINGLE SOURCE for Pet Desk plan prices + Gumroad products. Used by: the petdesk function (product → plan mapping), petdesk/make_pro_page.py (/pro/ copy, pcc-pro.js constants, refund-policy table). Change a price here, re-run make_pro_page.py, then change the price on Gumroad too.",
+  "currency": "USD",
+  "starter": {
+    "monthly": 49, "yearly": 468, "trial": "1 month",
+    "gumroad_url": "https://petpolicycheck.gumroad.com/l/petdesk-starter",
+    "gumroad_product_ids": ["Qtlp1phQoytjW-w_I-h0Og=="],
+    "buy_button_enabled": false
+  },
+  "enterprise": {
+    "monthly": 249, "yearly": 2490, "seats": 5, "client_files": "unlimited",
+    "gumroad_url": "https://petpolicycheck.gumroad.com/l/petdesk-enterprise",
+    "gumroad_product_ids": ["qwqzjq"]
+  }
+}

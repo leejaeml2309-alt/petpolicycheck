@@ -100,3 +100,39 @@ for (const kind of BACKENDS) {
     } finally { await done(); }
   });
 }
+
+// Marc's real Enterprise product (5 Dec 2026): short id "qwqzjq" (pricing.json). Gumroad may know it as a
+// product_permalink rather than a product_id: the function retries verify with product_permalink.
+import pricing from "../supabase/functions/petdesk/pricing.json" with { type: "json" };
+Deno.test("pricing.json: Enterprise qwqzjq → plan pro (5 seats); Starter id kept; prices are the single source", async () => {
+  assertEquals(pricing.enterprise.gumroad_product_ids, ["qwqzjq"]);
+  assertEquals([pricing.starter.monthly, pricing.starter.yearly, pricing.enterprise.monthly, pricing.enterprise.yearly], [49, 468, 249, 2490]);
+  const KEY = "QWQZJQ00-AAAA1111-BBBB2222-EEEE0001";
+  const purchase = { seller_id: "TESTSELLER", product_id: "LongGumroadId123==", permalink: "qwqzjq", product_permalink: "https://petpolicycheck.gumroad.com/l/petdesk-enterprise",
+    sale_id: "S-q", subscription_id: "SUB-q", email: "a@example.com", recurrence: "yearly", price: pricing.enterprise.yearly * 100, sale_timestamp: new Date(now.getTime() - 86400e3).toISOString(),
+    refunded: false, disputed: false, chargebacked: false, subscription_ended_at: null, subscription_cancelled_at: null, subscription_failed_at: null };
+  const f = (async (_u: string, init: RequestInit) => { const b = new URLSearchParams(String(init.body));
+    const ok = b.get("license_key") === KEY && (b.get("product_permalink") === "qwqzjq");
+    return ok ? new Response(JSON.stringify({ success: true, purchase }), { status: 200 }) : new Response(JSON.stringify({ success: false }), { status: 404 }); }) as unknown as typeof fetch;
+  const store = memoryStore();
+  const cfg: Cfg = { ...cfgFor(), productIds: pricing.starter.gumroad_product_ids, proProductIds: pricing.enterprise.gumroad_product_ids, fetch: f };
+  assertEquals((await ping(store, cfg, { seller_id: "TESTSELLER", product_id: "LongGumroadId123==", permalink: "qwqzjq", license_key: KEY, sale_id: "S-q", subscription_id: "SUB-q" })).text, "activated:pro:active");
+  const l = await call(store, cfg, "login", { license_key: KEY }); assertEquals(l.status, 200); assertEquals(l.j.account.plan, "pro");
+});
+
+// Fares integration point: Enterprise only, rows cleaned, real=false kept as estimation, no provider → empty.
+Deno.test("fares action: Enterprise only; provider rows cleaned; no provider → []", async () => {
+  const store = memoryStore(); const base = cfgFor();
+  const l = await call(store, base, "login", { license_key: PK.monthly }); await call(store, base, "profile", { token: l.j.token, agency_name: "Test Agency" });
+  const iss = await call(store, base, "issue", { token: l.j.token, route: { from: "US", to: "FR", airline: "DL", pet: "dog", date: "2027-07-15" }, langs: ["en", "es"], pet_name: "Sample", species: "dog" });
+  assertEquals((await call(store, base, "fares", { token: l.j.token, ref: iss.j.ref })).j, { fares: [], provider: null });
+  let seen: any = null;
+  const cfg: Cfg = { ...base, fares: async (r) => { seen = r; return [
+    { airline: "Delta", date: "2027-07-15", price: 612, currency: "usd", collected_at: "2026-12-05T10:00:00Z", source: "Travelpayouts (Aviasales data)", source_url: "https://www.travelpayouts.com/", real: true },
+    { airline: "Air France", date: "2027-07-15", price: 700, currency: "USD", collected_at: "2026-12-05", source: "estimate", real: false },
+    { airline: "bad row", price: -1 } ] as any; } };
+  const r = await call(store, cfg, "fares", { token: l.j.token, ref: iss.j.ref });
+  assertEquals(r.j.fares.length, 2); assertEquals(r.j.fares[0].currency, "USD"); assertEquals(r.j.fares[1].real, false); assertEquals(seen.to, "FR");
+  const s = await call(store, cfg, "login", { license_key: "ACTIVE00-AAAA1111-BBBB2222-CCCC4444" });
+  assertEquals((await call(store, cfg, "fares", { token: s.j.token, ref: iss.j.ref })).status, 403);
+});

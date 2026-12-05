@@ -9,7 +9,7 @@
    ======================================================================= */
 (function(){
 'use strict';
-var ENTERPRISE_GUMROAD_URL='';
+var ENTERPRISE_GUMROAD_URL='https://petpolicycheck.gumroad.com/l/petdesk-enterprise';
 var STARTER_GUMROAD_URL='https://petpolicycheck.gumroad.com/l/petdesk-starter';
 var STARTER_BUY_ENABLED=false;
 /* Local preview only (127.0.0.1 / localhost): ?ent_url=… and ?starter_buy=1 show the "on" states for captures. */

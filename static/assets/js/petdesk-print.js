@@ -37,6 +37,20 @@ function sourcesBlock(P,host){
   if(!rows.length)return;var s=document.createElement('section');s.className='pd-sources';s.id='pd-sources';
   s.innerHTML='<h2>'+esc(tr('pr_src_h'))+'</h2><ul>'+rows.join('')+'</ul><p>'+esc(tr('pr_src_note'))+'</p>';host.appendChild(s);
 }
+/* Enterprise flight fares (integration point): the function's "fares" action returns rows from the server-side
+   provider (Travelpayouts helper). Each row: airline, date, price, currency, collected_at, source, source_url, real.
+   No provider / no rows → no block. real=false → labelled « estimation ». */
+function faresBlock(P,host){
+  var b={token:sess.token,ref:P.ref};if(sess.key)b.license_key=sess.key;
+  fetch(API+'fares',{method:'POST',headers:h,body:JSON.stringify(b)}).then(function(r){return r.ok?r.json():null;}).then(function(j){
+    if(!j||!j.fares||!j.fares.length)return;
+    var s=document.createElement('section');s.className='pd-fares';s.id='pd-fares';
+    s.innerHTML='<h2>'+esc(tr('pr_fares_h'))+'</h2><div class="pd-fares-scroll"><table><thead><tr><th>'+esc(tr('pr_fares_airline'))+'</th><th>'+esc(tr('pr_fares_date'))+'</th><th>'+esc(tr('pr_fares_price'))+'</th><th>'+esc(tr('pr_fares_collected'))+'</th><th>'+esc(tr('pr_fares_source'))+'</th></tr></thead><tbody>'+
+      j.fares.map(function(f){return '<tr'+(f.real?'':' class="est"')+'><td>'+esc(f.airline)+'</td><td>'+esc(f.date)+'</td><td><b>'+esc(f.currency+' '+f.price)+'</b>'+(f.real?'':' <span class="pd-est">'+esc(tr('pr_fares_est'))+'</span>')+'</td><td>'+esc(String(f.collected_at).slice(0,10))+'</td><td>'+(f.source_url?'<a href="'+esc(f.source_url)+'">'+esc(f.source)+'</a>':esc(f.source))+'</td></tr>';}).join('')+
+      '</tbody></table></div><p>'+esc(tr('pr_fares_note'))+'</p>';
+    var src=document.getElementById('pd-sources');if(src)host.insertBefore(s,src);else host.appendChild(s);
+  }).catch(function(){});
+}
 var head=document.getElementById('pd-head');
 function fail(){head.innerHTML='<div><b>Pet Desk</b></div><div>'+esc(document.documentElement.getAttribute('data-msg-denied'))+' <a href="./">Pet Desk</a></div>';document.getElementById('pd-print').hidden=true;}
 if(!sess.token){fail();return;}
@@ -78,7 +92,7 @@ fetch(API+'passport',{method:'POST',headers:h,body:JSON.stringify(req)})
             if(head.classList.contains('pro'))[].slice.call(host.querySelectorAll('.pd-copy')).slice(1).forEach(function(sec){
               var c=head.cloneNode(true);c.removeAttribute('id');[].slice.call(c.querySelectorAll('[id]')).forEach(function(e){e.removeAttribute('id');});
               c.classList.add('pd-head-repeat');sec.insertBefore(c,sec.firstChild);});
-            if(head.classList.contains('pro'))sourcesBlock(P,host);
+            if(head.classList.contains('pro')){sourcesBlock(P,host);faresBlock(P,host);}
             document.body.classList.add('pd-ready');document.getElementById('pd-print').disabled=false;}
           return;}
       }catch(e){}

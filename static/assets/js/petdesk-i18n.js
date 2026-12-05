@@ -132,7 +132,7 @@ note:"パスポートは公開版Passportツールと同じ公式情報源に基
    alerts are "Unlimited airline rule-change alerts in your Desk", in-Desk only, no email. */
 (function(E){if(!E)return;var P={
 pro_h1:"Your Pet Desk · Pro",seat_login_help:"Team member? Enter the seat key your agency gave you (it starts with PDS-).",
-b_pro:"Pro",st_pro_mo:"Pet Desk Pro, $149/month, billed through Gumroad.",st_pro_yr:"Pet Desk Pro, $1,428/year, billed through Gumroad.",
+b_pro:"Pro",st_pro_mo:"Enterprise · Agency, $249/month, billed through Gumroad.",st_pro_yr:"Enterprise · Agency, $2,490/year, billed through Gumroad.",
 who_owner:"{email} · key ••••{last4} · owner · {used} of {max} seats in use",who_member:"Team seat: {label} · {agency}",
 quota_pro:"{used} passports issued this month · unlimited on Pro",pass_lead_pro:"Choose the route, the pet and two languages, then issue. Pro passports are unlimited and carry your agency name, your logo and a verification QR code.",
 f_petname:"Pet name (printed and shown when the QR code is scanned)",
@@ -154,5 +154,6 @@ err_session_replaced_pro:"This seat was opened on another device, so this sessio
 pro_tools:"Your Pro tools",
 qr_caption:"Scan to verify this passport",pr_pet:"Pet",pr_revoked:"REVOKED by the agency",pr_foot_pro:"Co-branded passport issued by {agency} with PetPolicyCheck Pro.",
 /* Enterprise sources block (2026-12-05) — EN only, keys listed in i18n-todo.md for the Traducteur */
-pr_src_h:"Fees and official sources",pr_src_airline:"Airline fee",pr_src_entry:"Entry rules",pr_src_checked:"checked {date}",pr_src_note:"Fees and rules as published by the airline and the authorities on the date shown. Re-check before booking."
+pr_src_h:"Fees and official sources",pr_src_airline:"Airline fee",pr_src_entry:"Entry rules",pr_src_checked:"checked {date}",pr_src_note:"Fees and rules as published by the airline and the authorities on the date shown. Re-check before booking.",
+pr_fares_h:"Flight fares",pr_fares_airline:"Airline",pr_fares_date:"Flight date",pr_fares_price:"Price",pr_fares_collected:"Price collected",pr_fares_source:"Source",pr_fares_est:"estimation",pr_fares_note:"Fares change quickly. Prices are as collected on the date shown, before pet fees."
 };for(var k in P)if(!(k in E))E[k]=P[k];})(window.PETDESK_I18N&&window.PETDESK_I18N.en);

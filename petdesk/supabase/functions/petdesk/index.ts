@@ -6,11 +6,12 @@
 //   two production origins), PETDESK_PING_SECRET (no default: /gumroad-ping stays closed until it is set). SUPABASE_URL and
 //   SUPABASE_SERVICE_ROLE_KEY are injected by Supabase automatically.
 // ENTERPRISE · AGENCY (= plan "pro"; not deployed, local build 2026-12-05): GUMROAD_ENTERPRISE_PRODUCT_IDS (alias: GUMROAD_PRO_PRODUCT_IDS;
-//   optional GUMROAD_SELLER_ID) — no default: the Enterprise tier stays CLOSED
+//   optional GUMROAD_SELLER_ID) — default: pricing.json enterprise.gumroad_product_ids (qwqzjq); formerly the tier stayed CLOSED
 //   until Marc creates the Gumroad Pro product and this secret is set), PETDESK_SITE_BASE (default production site),
 //   logos go to the private Storage bucket "petdesk-logos" (to create at go-live).
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { handle, type Store, type LogoStore } from "./core.ts";
+import pricing from "./pricing.json" with { type: "json" };
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 // Passport columns + the Pro verify record (one-to-one, embedded by PostgREST; null for Starter passports).
@@ -93,7 +94,9 @@ const logoStore: LogoStore = {
 };
 
 // Pet Desk Starter product on Gumroad (public id, not a secret). The secret overrides it if set.
-const STARTER_PRODUCT_ID = "Qtlp1phQoytjW-w_I-h0Og==";
+const STARTER_PRODUCT_ID = pricing.starter.gumroad_product_ids.join(",");
+// Enterprise · Agency (plan "pro"): Gumroad product created by Marc 5 Dec 2026 (not published yet). Secrets override.
+const ENTERPRISE_PRODUCT_IDS = pricing.enterprise.gumroad_product_ids.join(",");
 // Session key: DESK_SESSION_SECRET if set; otherwise derived (HMAC-SHA256) from the service-role key
 // that Supabase injects server-side, so the key is never weak or missing and never leaves the server.
 async function sessionKey() {
@@ -112,8 +115,8 @@ const cfg = {
   secret: await sessionKey(),
   origins: (Deno.env.get("PETDESK_ALLOWED_ORIGINS") || "https://petpolicycheck.com,https://www.petpolicycheck.com").split(","),
   pingSecret: Deno.env.get("PETDESK_PING_SECRET") || undefined,
-  // Enterprise · Agency ($149/mo · $1,490/yr). Internally the plan is still called "pro". Either secret works.
-  proProductIds: [Deno.env.get("GUMROAD_ENTERPRISE_PRODUCT_IDS") || "", Deno.env.get("GUMROAD_PRO_PRODUCT_IDS") || ""].join(",").split(",").map((s) => s.trim()).filter(Boolean),
+  // Enterprise · Agency (prices: pricing.json). Internally the plan is still called "pro". Either secret works.
+  proProductIds: [Deno.env.get("GUMROAD_ENTERPRISE_PRODUCT_IDS") || ENTERPRISE_PRODUCT_IDS, Deno.env.get("GUMROAD_PRO_PRODUCT_IDS") || ""].join(",").split(",").map((s) => s.trim()).filter(Boolean),
   sellerId: Deno.env.get("GUMROAD_SELLER_ID") || undefined,
   siteBase: Deno.env.get("PETDESK_SITE_BASE") || "https://petpolicycheck.com",
   logoStore,

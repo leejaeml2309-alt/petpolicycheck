@@ -51,7 +51,7 @@ async function proOwner(call: any, key = PK.monthly, agency = "Blue Sky Pet Relo
 const GUMROAD_CASES: Array<[string, string, number, string, string]> = [
   // name, key, http, plan or "", status-or-error
   ["Pro monthly, day 3 = active (no free trial)", PK.monthly, 200, "pro", "active"],
-  ["Pro yearly ($1,428) = active", PK.yearly, 200, "pro", "active"],
+  ["Pro yearly = active", PK.yearly, 200, "pro", "active"],
   ["Pro cancelled, period not over = cancelling", PK.cancelling, 200, "pro", "cancelling"],
   ["Pro expired (ended 2 days ago) = refused", PK.expired, 403, "", "ended"],
   ["Pro failed payment in the past = refused", PK.failed, 403, "", "ended"],

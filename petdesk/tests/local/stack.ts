@@ -54,7 +54,7 @@ globalThis.fetch = (async (input: string | URL | Request, init?: RequestInit) =>
 Deno.env.set("SUPABASE_URL", "http://127.0.0.1:54330");
 Deno.env.set("SUPABASE_SERVICE_ROLE_KEY", await jwt("service_role"));
 Deno.env.set("GUMROAD_STARTER_PRODUCT_IDS", "TEST_STARTER_PRODUCT_ID==");
-Deno.env.set("GUMROAD_PRO_PRODUCT_IDS", "TEST_PRO_PRODUCT_ID==");
+Deno.env.set("GUMROAD_ENTERPRISE_PRODUCT_IDS", "TEST_PRO_PRODUCT_ID=="); // overrides the pricing.json default (qwqzjq) for the mocked stack
 Deno.env.set("PETDESK_ALLOWED_ORIGINS", "http://127.0.0.1:8765");
 await import("../../supabase/functions/petdesk/index.ts");
 console.log("petdesk local stack ready on http://127.0.0.1:8000/petdesk/");

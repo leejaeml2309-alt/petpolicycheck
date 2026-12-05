@@ -4,6 +4,8 @@ Every request to a host other than 127.0.0.1 is blocked (GA answered 204), and r
 /verify/ must work with NO third-party request (QR library is vendored).
 python3 petdesk/tests/e2e_pro.py  → PASS/FAIL lines, screenshots in /workspace/shots/petdesk-pro-s2-20261126/"""
 import re, subprocess, pathlib, sys
+import json
+PRICING = json.loads((pathlib.Path(__file__).resolve().parents[1] / "supabase/functions/petdesk/pricing.json").read_text())
 from playwright.sync_api import sync_playwright
 B = "http://127.0.0.1:8766"; HERE = pathlib.Path(__file__).resolve().parent
 SH = pathlib.Path("/workspace/shots/petdesk-pro-s2-20261126"); SH.mkdir(parents=True, exist_ok=True)
@@ -40,7 +42,7 @@ with sync_playwright() as p:
     ok("Pro owner: h1 says Pro", "Pro" in pg.inner_text("#pd-h1"))
     ok("Pro owner: seats + logo cards visible", pg.is_visible("#pd-seats-card") and pg.is_visible("#pd-brand-card"))
     ok("Pro: unlimited quota line, no bar", "unlimited on Pro" in pg.inner_text("#pd-quota") and not pg.is_visible(".pd-bar"))
-    ok("Pro status shows $149/month", "$149/month" in pg.inner_text("#pd-status"))
+    ok("Enterprise status shows the pricing.json monthly price", "${:,}/month".format(PRICING["enterprise"]["monthly"]) in pg.inner_text("#pd-status"))
     pg.fill("#pd-agency", "Blue Sky Pet Relocation"); pg.click("#pd-save-agency"); pg.wait_for_selector("#pd-profile-msg:not([hidden])")
     pg.set_input_files("#pd-logo-file", str(LOGO)); pg.wait_for_selector("#pd-logo-img:not([hidden])", timeout=10000)
     ok("logo uploaded and previewed", pg.get_attribute("#pd-logo-img", "src").startswith("data:image/png;base64,"))

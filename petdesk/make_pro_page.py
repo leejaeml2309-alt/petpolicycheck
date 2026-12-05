@@ -6,10 +6,21 @@ import re, json, html, pathlib, shutil
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = pathlib.Path("/workspace/pcc-texts-20261205/pro.md")
 V = "20261205ent1"
+PRICING = json.loads((ROOT / "petdesk/supabase/functions/petdesk/pricing.json").read_text())
+def usd(n): return "${:,}".format(n)
+# The Éditeur copy is written with these figures; they are swapped for pricing.json (single source).
+COPY_PRICES = {"starter": (49, 468), "enterprise": (249, 2490)}
+def reprice(txt):
+    for plan, (mo, yr) in COPY_PRICES.items():
+        txt = re.sub(r"(?<![\d,])" + re.escape(usd(yr)) + r"(?![\d,])", "\x00" + plan + "yr\x00", txt)
+        txt = re.sub(r"(?<![\d,])" + re.escape(usd(mo)) + r"(?![\d,])", "\x00" + plan + "mo\x00", txt)
+    for plan in COPY_PRICES:
+        txt = txt.replace("\x00" + plan + "mo\x00", usd(PRICING[plan]["monthly"])).replace("\x00" + plan + "yr\x00", usd(PRICING[plan]["yearly"]))
+    return txt
 T = {}
 for line in SRC.read_text().splitlines():
     m = re.match(r"\s*-\s*(?:\[MORE\]\s*)?`(pro\.[a-z0-9.]+)`\s*—\s*(.+)$", line)
-    if m: T[m.group(1)] = m.group(2).strip()
+    if m: T[m.group(1)] = reprice(m.group(2).strip())
 def t(k): return html.escape(T[k], quote=False)
 def a(k): return html.escape(T[k], quote=True)
 MAILTO = "mailto:contact@petpolicycheck.com?subject=Enterprise%20%C2%B7%20Agency%20onboarding"
@@ -71,7 +82,7 @@ offers = (f'<section class="pe-offers" id="plans" aria-label="Plans">{bill}<div 
 
 soon = ticket("#e3cfa5", "pro.soon.title",
     f'<p class="pe-lead" data-i18n-key="pro.soon.lead">{t("pro.soon.lead")}</p><ul class="pe-soon">'
-    + "".join(f'<li><span data-i18n-key="{k}">{t(k)}</span> <em class="pe-chip sand" data-i18n-key="pro.soon.title">{html.escape(SOON_CHIP)}</em></li>' for k in ["pro.soon.link", "pro.soon.widget", "pro.soon.forms", "pro.soon.fares"])
+    + "".join(f'<li><span data-i18n-key="{k}">{t(k)}</span> <em class="pe-chip sand" data-i18n-key="pro.soon.title">{html.escape(SOON_CHIP)}</em></li>' for k in ["pro.soon.link", "pro.soon.widget", "pro.soon.forms"])
     + "</ul>", tid="soon")
 
 faq_items = ""
@@ -104,4 +115,22 @@ s = re.sub(r'<script type="application/ld\+json">\{"@context": "https://schema.o
 if "pcc-pro.css" not in s:
     s = s.replace('<link rel="stylesheet" href="/assets/css/pcc-pro-hotels.css', f'<link rel="stylesheet" href="/assets/css/pcc-pro.css?v={V}">\n<link rel="stylesheet" href="/assets/css/pcc-pro-hotels.css')
 p.write_text(s); shutil.copyfile(p, ROOT / "static/pro/index.html")
+# pcc-pro.js constants from pricing.json
+js = ROOT / "site/assets/js/pcc-pro.js"; j = js.read_text()
+j = re.sub(r"var ENTERPRISE_GUMROAD_URL='[^']*';", "var ENTERPRISE_GUMROAD_URL='" + PRICING["enterprise"]["gumroad_url"] + "';", j)
+j = re.sub(r"var STARTER_GUMROAD_URL='[^']*';", "var STARTER_GUMROAD_URL='" + PRICING["starter"]["gumroad_url"] + "';", j)
+j = re.sub(r"var STARTER_BUY_ENABLED=(true|false);", "var STARTER_BUY_ENABLED=" + ("true" if PRICING["starter"]["buy_button_enabled"] else "false") + ";", j)
+js.write_text(j); shutil.copyfile(js, ROOT / "static/assets/js/pcc-pro.js")
+# Desk status line (EN; other Desk languages fall back to EN for Pro strings) from pricing.json
+for d in ("site", "static"):
+    f = ROOT / d / "assets/js/petdesk-i18n.js"; x = f.read_text()
+    x = re.sub(r'st_pro_mo:"[^"]*"', 'st_pro_mo:"Enterprise · Agency, ' + usd(PRICING["enterprise"]["monthly"]) + '/month, billed through Gumroad."', x)
+    x = re.sub(r'st_pro_yr:"[^"]*"', 'st_pro_yr:"Enterprise · Agency, ' + usd(PRICING["enterprise"]["yearly"]) + '/year, billed through Gumroad."', x)
+    f.write_text(x)
+# refund-policy (EN) price table from pricing.json
+rp = ROOT / "site/refund-policy.html"; r = rp.read_text()
+for name, plan in (("Starter", "starter"), ("Enterprise · Agency", "enterprise")):
+    r = re.sub(r"(<tr><td>" + re.escape(name) + r"</td><td>)\$[\d,]+( per month</td><td>)\$[\d,]+( per year)",
+               lambda m: m.group(1) + usd(PRICING[plan]["monthly"]) + m.group(2) + usd(PRICING[plan]["yearly"]) + m.group(3), r)
+rp.write_text(r); shutil.copyfile(rp, ROOT / "static/refund-policy.html")
 print("ok", len(T), "strings")
