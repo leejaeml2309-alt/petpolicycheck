@@ -1,10 +1,10 @@
-// Gumroad mock for Pet Desk PRO ($149/month or $1,428/year, NO free trial). The Gumroad Pro product does
+// Gumroad mock for Pet Desk PRO ($149/month or $1,490/year, NO free trial). The Gumroad Pro product does
 // not exist yet (Manager/Marc will create it): the product id below is a placeholder used only in tests.
 import { fixtures as starterFixtures, STARTER_PID } from "./fixtures.ts";
 export const PRO_PID = "TEST_PRO_PRODUCT_ID==";
 const day = 86400e3;
 const pro = (over: Record<string, unknown>) => ({
-  seller_id: "TESTSELLER", product_id: PRO_PID, product_name: "Pet Desk Pro · Agency", email: "agency@example.com",
+  seller_id: "TESTSELLER", product_id: PRO_PID, product_name: "PetPolicyCheck Pro · Enterprise · Agency", email: "agency@example.com",
   price: 14900, currency: "usd", recurrence: "monthly", sale_id: "SALE-" + Math.random().toString(36).slice(2, 8),
   subscription_id: "SUB-" + Math.random().toString(36).slice(2, 8), refunded: false, disputed: false, chargebacked: false,
   subscription_ended_at: null, subscription_cancelled_at: null, subscription_failed_at: null, ...over,
@@ -20,7 +20,7 @@ export function proFixtures(now = Date.now()) {
   return {
     ...starterFixtures(now),
     [PK.monthly]: pro({ sale_timestamp: iso(now - 3 * day) }),                                   // day 3: must be ACTIVE (no trial)
-    [PK.yearly]: pro({ sale_timestamp: iso(now - 40 * day), recurrence: "yearly", price: 142800 }),
+    [PK.yearly]: pro({ sale_timestamp: iso(now - 40 * day), recurrence: "yearly", price: 149000 }),
     [PK.cancelling]: pro({ sale_timestamp: iso(now - 20 * day), subscription_cancelled_at: iso(now + 10 * day) }),
     [PK.expired]: pro({ sale_timestamp: iso(now - 70 * day), subscription_ended_at: iso(now - 2 * day) }),
     [PK.failed]: pro({ sale_timestamp: iso(now - 70 * day), subscription_failed_at: iso(now - 1 * day) }),

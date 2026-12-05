@@ -5,7 +5,8 @@
 //   DESK_SESSION_SECRET (default: derived from the service-role key), PETDESK_ALLOWED_ORIGINS (default: the
 //   two production origins), PETDESK_PING_SECRET (no default: /gumroad-ping stays closed until it is set). SUPABASE_URL and
 //   SUPABASE_SERVICE_ROLE_KEY are injected by Supabase automatically.
-// PRO (not deployed; S1 local build 2026-11-26): GUMROAD_PRO_PRODUCT_IDS (no default: the Pro tier stays CLOSED
+// ENTERPRISE · AGENCY (= plan "pro"; not deployed, local build 2026-12-05): GUMROAD_ENTERPRISE_PRODUCT_IDS (alias: GUMROAD_PRO_PRODUCT_IDS;
+//   optional GUMROAD_SELLER_ID) — no default: the Enterprise tier stays CLOSED
 //   until Marc creates the Gumroad Pro product and this secret is set), PETDESK_SITE_BASE (default production site),
 //   logos go to the private Storage bucket "petdesk-logos" (to create at go-live).
 import { createClient } from "npm:@supabase/supabase-js@2";
@@ -111,7 +112,9 @@ const cfg = {
   secret: await sessionKey(),
   origins: (Deno.env.get("PETDESK_ALLOWED_ORIGINS") || "https://petpolicycheck.com,https://www.petpolicycheck.com").split(","),
   pingSecret: Deno.env.get("PETDESK_PING_SECRET") || undefined,
-  proProductIds: (Deno.env.get("GUMROAD_PRO_PRODUCT_IDS") || "").split(",").map((s) => s.trim()).filter(Boolean),
+  // Enterprise · Agency ($149/mo · $1,490/yr). Internally the plan is still called "pro". Either secret works.
+  proProductIds: [Deno.env.get("GUMROAD_ENTERPRISE_PRODUCT_IDS") || "", Deno.env.get("GUMROAD_PRO_PRODUCT_IDS") || ""].join(",").split(",").map((s) => s.trim()).filter(Boolean),
+  sellerId: Deno.env.get("GUMROAD_SELLER_ID") || undefined,
   siteBase: Deno.env.get("PETDESK_SITE_BASE") || "https://petpolicycheck.com",
   logoStore,
 };

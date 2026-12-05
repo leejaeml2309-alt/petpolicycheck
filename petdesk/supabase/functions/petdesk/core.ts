@@ -73,7 +73,8 @@ export type Cfg = {
   productIds: string[]; verifyUrl: string; secret: string; origins: string[];
   pingSecret?: string; now?: () => Date; fetch?: typeof fetch; reverifyHours?: number;
   // Pro (all optional: with no Pro product id the Pro tier stays closed)
-  proProductIds?: string[];
+  proProductIds?: string[];         // Enterprise · Agency product ids (GUMROAD_ENTERPRISE_PRODUCT_IDS + legacy GUMROAD_PRO_PRODUCT_IDS)
+  sellerId?: string;                 // optional GUMROAD_SELLER_ID: ignore pings from another seller
   siteBase?: string;                 // where /{lang}/updates.html and /verify/ live (default https://petpolicycheck.com)
   updatesFetch?: typeof fetch;       // fetch used for the public Updates page (defaults to fetch)
   logoStore?: LogoStore;
@@ -256,6 +257,59 @@ async function summary(store: Store, a: Account, now: Date, seat: Seat | null = 
 
 const secretOk = (cfg: Cfg) => typeof cfg.secret === "string" && cfg.secret.length >= 32;
 
+// ---- Gumroad Ping + resource subscriptions (form-encoded, unsigned → secret in the URL) ----
+// Starter AND Enterprise (plan "pro"). The payload is only a TRIGGER: access is granted from a fresh
+// /licenses/verify read (Gumroad's advice), never from the payload. A payload WITHOUT a license key
+// (cancellation, subscription_ended, …) can only REDUCE access, never open it.
+//   sale / subscription_restarted / subscription_updated (with key) → activation: the account is pre-created
+//     (Enterprise: seats=5, unlimited client files) so the buyer's first Desk login just works.
+//   refund / dispute / cancellation / subscription_ended → status refunded / cancelling / ended.
+// Unknown product → ignored. Optional GUMROAD_SELLER_ID: pings from another seller are ignored.
+const truthy = (v: unknown) => v === true || v === "true" || v === "1";
+export async function handlePing(store: Store, cfg: Cfg, f: Record<string, string>, now: Date): Promise<string> {
+  if (cfg.sellerId && f.seller_id && f.seller_id !== cfg.sellerId) return "ignored:seller";
+  const rn = f.resource_name || "sale"; const key = f.sale_id || f.subscription_id || "";
+  const fresh = await store.addEvent(rn, key + ":" + (f.refunded || "") + (f.disputed || "") + ":" + (f.cancelled_at || f.ended_at || f.restarted_at || f.updated_at || ""), f);
+  if (!fresh) return "duplicate";
+  const lk = String(f.license_key || "").trim().toUpperCase();
+  let a: Account | null = null;
+  if (lk) a = await store.getByHash(await sha256hex(lk));
+  if (!a && f.subscription_id) a = await store.bySubscription(f.subscription_id);
+  const pidPlan = f.product_id ? planOf(cfg, f.product_id) : null;
+  if (!a && !pidPlan) return "ignored:product";
+  // 1) Re-read from Gumroad when we have (or can decrypt) the license key.
+  let k = lk; if (!k && a?.license_enc) k = (await openKey(cfg.secret, a.license_enc)) || "";
+  if (k) {
+    let p: any = null; try { p = await gumroadVerify(cfg, k); } catch { return "retry:gumroad_unavailable"; }
+    const plan = p ? planOf(cfg, p.product_id) : null;
+    if (p && plan) {
+      const d = decide(p, now, plan);
+      const patch = { status: (d.ok ? d.status : d.status) as Account["status"], access_until: (d as any).access_until ?? null, last_verified_at: now.toISOString() };
+      if (a) { await store.update(a.id, { ...patch, plan, seats: plan === "pro" ? PRO_SEATS : 1, gumroad_product_id: p.product_id, subscription_id: p.subscription_id ?? a.subscription_id ?? null }); return "updated:" + plan + ":" + patch.status; }
+      if (!d.ok) return "ignored:not_active";
+      await store.upsert({ license_hash: await sha256hex(k), license_last4: k.slice(-4), plan, gumroad_product_id: p.product_id,
+        gumroad_sale_id: p.sale_id ?? null, subscription_id: p.subscription_id ?? null, email: p.email ?? null, recurrence: p.recurrence ?? null,
+        sale_timestamp: p.sale_timestamp ?? null, ...patch, seats: plan === "pro" ? PRO_SEATS : 1, session_nonce: null,
+        ...(plan === "pro" ? { license_enc: await sealKey(cfg.secret, k) } : {}) });
+      return "activated:" + plan + ":" + patch.status;
+    }
+    if (!a) return "ignored:not_verified";
+  }
+  // 2) No key (or Gumroad doesn't know it): downgrade-only from the payload.
+  if (!a) return "ignored:unknown_account";
+  if (truthy(f.refunded) || truthy(f.disputed) || truthy(f.chargebacked) || rn === "refund" || rn === "dispute") {
+    await store.update(a.id, { status: "refunded", last_verified_at: now.toISOString() }); return "downgraded:refunded";
+  }
+  const endIso = f.ended_at || (rn === "cancellation" ? (f.cancelled_at || null) : null);
+  if (rn === "subscription_ended" || rn === "cancellation") {
+    const end = endIso ? new Date(endIso) : now;
+    const st = end.getTime() <= now.getTime() || rn === "subscription_ended" ? "ended" : "cancelling";
+    if (a.status === "ended" || a.status === "refunded") return "unchanged:" + a.status;
+    await store.update(a.id, { status: st, access_until: end.toISOString() }); return "downgraded:" + st;
+  }
+  return "noop";
+}
+
 export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Response> {
   const now = cfg.now ? cfg.now() : new Date();
   const origin = req.headers.get("origin");
@@ -298,15 +352,8 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
   if (action === "gumroad-ping") {
     if (!cfg.pingSecret || !safeEq(url.searchParams.get("s") || "", cfg.pingSecret)) return new Response("no", { status: 403 });
     const raw = await req.text(); const f = Object.fromEntries(new URLSearchParams(raw));
-    const rn = f.resource_name || "sale"; const key = f.sale_id || f.subscription_id || "";
-    const fresh = await store.addEvent(rn, key + ":" + (f.cancelled_at || f.ended_at || f.restarted_at || ""), f);
-    if (fresh && f.license_key) {
-      // treat as trigger only: re-read from Gumroad, as Gumroad advises
-      const p = await gumroadVerify(cfg, f.license_key).catch(() => null);
-      const a = await store.getByHash(await sha256hex(f.license_key));
-      if (a && p) { const d = decide(p, now, a.plan); await store.update(a.id, { status: d.status as any, access_until: (d as any).access_until ?? null, last_verified_at: now.toISOString() }); }
-    }
-    return new Response("ok");
+    const r = await handlePing(store, cfg, f, now);
+    return new Response(r, { status: 200 });
   }
 
   if (req.method !== "POST") return json(405, { error: "method" }, origin, cfg);

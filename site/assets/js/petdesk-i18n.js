@@ -152,5 +152,7 @@ err_pet_name:"Enter the pet's name.",err_species:"Choose dog or cat.",err_agency
 err_logo_size:"The logo must be 200 KB or less.",err_logo_type:"Use a PNG or JPEG file.",err_owner_reverify:"Your agency's subscription needs a new check. Ask the license holder to open the Desk once.",
 err_session_replaced_pro:"This seat was opened on another device, so this session was closed. Each seat works on one device at a time.",
 pro_tools:"Your Pro tools",
-qr_caption:"Scan to verify this passport",pr_pet:"Pet",pr_revoked:"REVOKED by the agency",pr_foot_pro:"Co-branded passport issued by {agency} with PetPolicyCheck · Pet Desk Pro."
+qr_caption:"Scan to verify this passport",pr_pet:"Pet",pr_revoked:"REVOKED by the agency",pr_foot_pro:"Co-branded passport issued by {agency} with PetPolicyCheck Pro.",
+/* Enterprise sources block (2026-12-05) — EN only, keys listed in i18n-todo.md for the Traducteur */
+pr_src_h:"Fees and official sources",pr_src_airline:"Airline fee",pr_src_entry:"Entry rules",pr_src_checked:"checked {date}",pr_src_note:"Fees and rules as published by the airline and the authorities on the date shown. Re-check before booking."
 };for(var k in P)if(!(k in E))E[k]=P[k];})(window.PETDESK_I18N&&window.PETDESK_I18N.en);

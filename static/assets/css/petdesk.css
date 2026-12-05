@@ -100,3 +100,8 @@
 .vf-list dt{color:#a7b0a2;font-size:.88rem}.vf-list dd{margin:0;color:#f3efe6;font-weight:600}
 #vf-ok.revoked .vf-list dd{color:#c9c2b4}
 @media(max-width:520px){.vf-list div{grid-template-columns:1fr;gap:.15rem}}
+/* Enterprise: fees + official sources block on the print sheet (2026-12-05) */
+.pd-sources{max-width:760px;margin:18px auto;padding:14px 18px;border:1.5px solid #050d26;border-radius:12px;background:#fff;color:#050d26;font-size:13px;line-height:1.45;break-inside:avoid}
+.pd-sources h2{font-size:15px;margin:0 0 8px;text-align:center}
+.pd-sources ul{margin:0;padding-left:18px}.pd-sources li{margin:0 0 6px;overflow-wrap:anywhere;word-break:normal;hyphens:manual}
+.pd-sources a{color:#0b3a8c}.pd-sources p{margin:8px 0 0;font-size:12px;color:#38405a}

@@ -24,6 +24,19 @@ function tr(k,v){var s=TT[k]||TE[k]||k;if(v)Object.keys(v).forEach(function(x){s
 /* QR drawn locally with the vendored qrcode-generator (no CDN, no network at print time) */
 function qrSvg(text){if(typeof qrcode!=='function')return '';var q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true});}
 var h={'content-type':'application/json'};if(!LOCAL){h.apikey=PUBKEY;h.authorization='Bearer '+PUBKEY;}
+/* Enterprise (plan pro): exact fee + official source of every figure on the file, from the same
+   PPC_PASSPORT_DATA the Passport engine uses (airline official_policy_url + last_verified; country entry authorities). */
+function sourcesBlock(P,host){
+  var D=window.PPC_PASSPORT_DATA;if(!D||!D.frame)return;var r=P.route||{},rows=[];
+  var al=(D.airlines||[]).filter(function(a){return r.airline&&(a.iata===String(r.airline).toUpperCase()||a.id===String(r.airline).toLowerCase());})[0];
+  if(al&&al.cabin_fee_usd_or_local)rows.push('<li><b>'+esc(tr('pr_src_airline'))+' · '+esc(al.name)+'</b><br>'+esc(al.cabin_fee_usd_or_local)+
+    (al.official_policy_url?'<br><a href="'+esc(al.official_policy_url)+'">'+esc(al.official_policy_url.replace(/^https?:\/\//,''))+'</a>':'')+
+    (al.last_verified?' · '+esc(tr('pr_src_checked',{date:al.last_verified})):'')+'</li>');
+  var seen={};[r.to,r.ret&&r.ret!=='0'?r.from:null].forEach(function(c){var C=c&&D.frame.countries[String(c).toUpperCase()];if(!C||seen[c])return;seen[c]=1;
+    (C.entry_authority||[]).forEach(function(e){rows.push('<li><b>'+esc(tr('pr_src_entry'))+' · '+esc(C.name)+'</b> · '+esc(e[0])+'<br><a href="'+esc(e[1])+'">'+esc(String(e[1]).replace(/^https?:\/\//,''))+'</a></li>');});});
+  if(!rows.length)return;var s=document.createElement('section');s.className='pd-sources';s.id='pd-sources';
+  s.innerHTML='<h2>'+esc(tr('pr_src_h'))+'</h2><ul>'+rows.join('')+'</ul><p>'+esc(tr('pr_src_note'))+'</p>';host.appendChild(s);
+}
 var head=document.getElementById('pd-head');
 function fail(){head.innerHTML='<div><b>Pet Desk</b></div><div>'+esc(document.documentElement.getAttribute('data-msg-denied'))+' <a href="./">Pet Desk</a></div>';document.getElementById('pd-print').hidden=true;}
 if(!sess.token){fail();return;}
@@ -65,6 +78,7 @@ fetch(API+'passport',{method:'POST',headers:h,body:JSON.stringify(req)})
             if(head.classList.contains('pro'))[].slice.call(host.querySelectorAll('.pd-copy')).slice(1).forEach(function(sec){
               var c=head.cloneNode(true);c.removeAttribute('id');[].slice.call(c.querySelectorAll('[id]')).forEach(function(e){e.removeAttribute('id');});
               c.classList.add('pd-head-repeat');sec.insertBefore(c,sec.firstChild);});
+            if(head.classList.contains('pro'))sourcesBlock(P,host);
             document.body.classList.add('pd-ready');document.getElementById('pd-print').disabled=false;}
           return;}
       }catch(e){}
