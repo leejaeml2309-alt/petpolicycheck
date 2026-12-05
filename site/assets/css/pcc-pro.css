@@ -129,3 +129,112 @@ main.pe .ppc-ticket .ppc-ticket__title{color:#f6efd8}
 }
 /* keep the shared metro strip from overflowing the 344px viewport on /pro/ only */
 header .ppc-al{max-width:100%;overflow:hidden;box-sizing:border-box}
+
+/* 2026-12-05 short2: SOLID non-blue section fills. L8 is a small badge only.
+   Palette: sand, teal, coral, sage, gold. Navy only in the gaps. Dark text on light fills. */
+html body main.pe{
+  --c-sand:#ecd9a8;--c-sand-d:#d9c07a;
+  --c-teal:#7eb8c4;--c-teal-d:#4e8f9a;
+  --c-coral:#c97b63;--c-coral-d:#a35e4a;
+  --c-sage:#9dc2a0;--c-sage-d:#6e9572;
+  --c-gold:#d9b765;--c-gold-d:#b8953d;
+  --c-ink:#050d26;--c-l8:#8b9ce2;
+}
+/* hero is a sand panel so it is not navy-on-navy; gold CTA stays distinct */
+html body main.pe .pe-hero{
+  background:var(--c-sand);color:var(--c-ink);border:4px solid var(--c-sand-d);
+  border-radius:18px;padding:18px 22px 20px;margin:0 auto 24px;
+}
+html body main.pe .pe-hero h1,html body main.pe .pe-lede,html body main.pe .pe-qa,html body main.pe .pe-sub{color:var(--c-ink)!important}
+html body main.pe .pe-lede{color:#6a5420!important}
+html body main.pe .pe-btn.pri,html body main.pe a.pe-btn.pri{
+  background:var(--c-gold)!important;border-color:var(--c-gold-d)!important;color:var(--c-ink)!important;
+}
+html body main.pe .pe-btn.ghost,html body main.pe a.pe-btn.ghost{
+  background:transparent!important;border:2px solid var(--c-ink)!important;color:var(--c-ink)!important;
+}
+/* small L8 badge only — not a card fill */
+html body main.pe .pe-hero h1::before{
+  content:"";display:inline-block;width:14px;height:14px;margin:0 8px 0 0;border-radius:50%;
+  background:var(--c-l8);vertical-align:middle;box-shadow:0 0 0 3px color-mix(in srgb,var(--c-l8) 40%,transparent);
+}
+/* beat ppc-ticket--frame navy !important */
+html body main.pe .ppc-ticket,
+html body main.pe .ppc-ticket.ppc-ticket--frame,
+html body main.pe .ppc-ticket.ppc-ticket--frame.ppc-ticket--frame{
+  background:var(--card)!important;background-image:none!important;background-color:var(--card)!important;
+  border:4px solid var(--edge)!important;color:var(--c-ink)!important;
+}
+html body main.pe .ppc-ticket .ppc-ticket__main,
+html body main.pe .ppc-ticket .ppc-ticket__body,
+html body main.pe .ppc-ticket .ppc-ticket__stub,
+html body main.pe .ppc-ticket .ppc-ticket__head{
+  background:transparent!important;background-image:none!important;color:var(--c-ink)!important;
+}
+html body main.pe .ppc-ticket .ppc-ticket__head{
+  background:var(--band)!important;border-bottom:0!important;
+}
+html body main.pe .ppc-ticket .ppc-ticket__head::before{display:none!important;content:none!important;height:0!important}
+html body main.pe .ppc-ticket .ppc-ticket__title,
+html body main.pe .ppc-ticket .ppc-ticket__title *,
+html body main.pe .ppc-ticket .ppc-ticket__body,
+html body main.pe .ppc-ticket .ppc-ticket__body :where(p,li,span,b,strong,em,small,div,h2,h3,h4,label,summary),
+html body main.pe .ppc-ticket .pe-price,html body main.pe .ppc-ticket .pe-amt,
+html body main.pe .ppc-ticket .pe-access,html body main.pe .ppc-ticket .pe-ent-mail,
+html body main.pe .ppc-ticket .pe-facts li,html body main.pe .ppc-ticket .pe-demo-cap,
+html body main.pe .ppc-ticket .pe-more summary,html body main.pe .ppc-ticket .pe-more p,
+html body main.pe .ppc-ticket .pe-q summary,html body main.pe .ppc-ticket .pe-q > p{
+  color:var(--c-ink)!important;-webkit-text-fill-color:var(--c-ink)!important;
+}
+html body main.pe .ppc-ticket .ppc-ticket__body a:not(.ppc-ticket__cta):not(.pe-btn),
+html body main.pe .ppc-ticket .ppc-ticket__body a:not(.ppc-ticket__cta):not(.pe-btn):link{
+  color:var(--c-ink)!important;-webkit-text-fill-color:var(--c-ink)!important;text-decoration:underline;
+}
+html body main.pe .ppc-ticket .ppc-ticket__stub{border-left:2px dashed var(--edge)!important}
+/* offer = teal (not blue); gold CTA */
+html body main.pe #plans,html body main.pe .pe-ent,html body main.pe .pe-ent-glow{
+  --card:var(--c-teal);--band:var(--c-teal-d);--edge:var(--c-teal-d);
+}
+html body main.pe .pe-ent-glow{box-shadow:0 10px 28px rgba(0,0,0,.28)}
+html body main.pe .pe-facts li::before{background:var(--c-ink)!important;box-shadow:none}
+html body main.pe .pe-bill{
+  background:var(--c-sand);border:3px solid var(--c-sand-d);border-radius:999px;padding:6px;
+  width:max-content;margin:0 auto 12px;
+}
+html body main.pe .pe-bill button{
+  background:transparent;border:2px solid var(--c-ink)!important;color:var(--c-ink)!important;
+}
+html body main.pe .pe-bill button[data-bill="mo"]{background:var(--c-gold)!important;border-color:var(--c-gold-d)!important}
+html body main.pe .pe-bill button[data-bill="yr"]{background:var(--c-coral)!important;border-color:var(--c-coral-d)!important;color:var(--c-ink)!important}
+html body main.pe .pe-bill button[aria-pressed="false"]{background:transparent!important;opacity:1}
+html body main.pe .pe-chip.gold{background:var(--c-gold)!important;color:var(--c-ink)!important}
+html body main.pe .pe-ent .ppc-ticket__cta,
+html body main.pe .pe-ent-glow .ppc-ticket__cta,
+html body main.pe .ppc-ticket--frame.ppc-ticket--frame .pe-ent .ppc-ticket__cta,
+html body main.pe .pe-ent.ppc-ticket--frame.ppc-ticket--frame .ppc-ticket__cta.ppc-ticket__cta,
+html body main.pe .ppc-ticket.pe-ent .ppc-ticket__cta.ppc-ticket__cta{
+  background:var(--c-gold)!important;background-image:none!important;
+  border:2px solid var(--c-gold-d)!important;color:var(--c-ink)!important;-webkit-text-fill-color:var(--c-ink)!important;
+}
+/* Trip Pass = coral, between teal offer and sage sample */
+html body main.pe .pe-trip,html body main.pe #trip-pass{
+  --card:var(--c-coral);--band:var(--c-coral-d);--edge:var(--c-coral-d);
+}
+html body main.pe .pe-trip-line,html body main.pe .pe-trip-line a,
+html body main.pe #trip-pass a,html body main.pe #trip-pass p{color:var(--c-ink)!important;-webkit-text-fill-color:var(--c-ink)!important}
+/* sample = sage; 3 benefits gold / teal / coral */
+html body main.pe .pe-demo-t,html body main.pe #demo{
+  --card:var(--c-sage);--band:var(--c-sage-d);--edge:var(--c-sage-d);
+}
+html body main.pe .pe-benefits li{color:var(--c-ink)!important;border-width:3px!important}
+html body main.pe .pe-benefits li:nth-child(1){background:var(--c-gold)!important;border-color:var(--c-gold-d)!important}
+html body main.pe .pe-benefits li:nth-child(2){background:var(--c-teal)!important;border-color:var(--c-teal-d)!important}
+html body main.pe .pe-benefits li:nth-child(3){background:var(--c-coral)!important;border-color:var(--c-coral-d)!important}
+html body main.pe .pe-benefits li::before{background:var(--c-ink)!important;box-shadow:none}
+html body main.pe .pe-thumb-a{border:4px solid var(--c-sage-d)!important}
+/* FAQ = gold */
+html body main.pe #faq{
+  --card:var(--c-gold);--band:var(--c-gold-d);--edge:var(--c-gold-d);
+}
+html body main.pe #faq .pe-q{border-top-color:var(--c-gold-d)!important}
+html body main.pe .pe-legal,html body main.pe .pph-op{color:#d9d2bf}
