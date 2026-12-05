@@ -5,7 +5,7 @@ site/pro/index.html, then copies it to static/pro/index.html. Does NOT run build
 import re, json, html, pathlib, shutil
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 SRC = pathlib.Path("/workspace/pcc-texts-20261205/pro.md")
-V = "20261205one1"
+V = "20261205ko1"
 PRICING = json.loads((ROOT / "petdesk/supabase/functions/petdesk/pricing.json").read_text())
 def usd(n): return "${:,}".format(n)
 # The Éditeur copy is written with these figures; they are swapped for pricing.json (single source).

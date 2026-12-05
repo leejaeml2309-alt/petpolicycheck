@@ -1,20 +1,20 @@
-"""Build /{es,fr,de,it,ja}/pro/index.html from the EN structure (petdesk/make_pro_page.py, Enterprise · Agency only)
+"""Build /{es,fr,de,it,ja,ko}/pro/index.html from the EN structure (petdesk/make_pro_page.py, Enterprise · Agency only)
 and the Translator files /workspace/pcc-texts-20261205/pro-i18n/<lang>/pro.md. Keeps each page's existing <head>
 (canonical, hreflang, og:locale, header/footer), swaps title/meta/main/JSON-LD. Prices come from pricing.json in local formats
-(FR 249 $ / 2 490 $; ES/DE/IT 249 $ / 2.490 $; JA $249 / $2,490). Does NOT run build.py.   python3 petdesk/make_pro_i18n.py"""
+(FR 249 $ / 2 490 $; ES/DE/IT 249 $ / 2.490 $; JA/KO $249 / $2,490). Does NOT run build.py.   python3 petdesk/make_pro_i18n.py"""
 import re, json, html, pathlib, shutil
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 TXT = pathlib.Path("/workspace/pcc-texts-20261205/pro-i18n")
 PRICING = json.loads((ROOT / "petdesk/supabase/functions/petdesk/pricing.json").read_text())["enterprise"]
 MO, YR = PRICING["monthly"], PRICING["yearly"]
-V = "20261205one1"
+V = "20261205ko1"
 OLD_REV = "fcd547ec5"   # commit that still has the old translated /pro/ pages
 NB = "\u00a0"
 def fmt(lang, n):
-    if lang == "ja": return "${:,}".format(n)
+    if lang in ("ja", "ko"): return "${:,}".format(n)
     return "{:,}".format(n).replace(",", NB if lang == "fr" else ".") + NB + "$"
 # UI labels with no Translator string yet (not new sentences): the « More details » toggle (the Translator header names it). Listed in the report.
-MORE = {"es": "Más detalles", "fr": "Plus de détails", "de": "Mehr Details", "it": "Più dettagli", "ja": "詳細を見る"}
+MORE = {"es": "Más detalles", "fr": "Plus de détails", "de": "Mehr Details", "it": "Più dettagli", "ja": "詳細を見る", "ko": "자세히 보기"}
 FALLBACK_EN = "Available on request by email."   # pro.ent.fallback: no Translator string yet → EN kept, listed
 MAILTO = "mailto:contact@petpolicycheck.com?subject=Enterprise%20%C2%B7%20Agency%20onboarding"
 en = (ROOT / "site/pro/index.html").read_text()
@@ -48,6 +48,9 @@ def build(lang):
     bill_label = re.search(r'pph-bill" role="group" aria-label="([^"]*)"', old).group(1)
     trip_href, trip_html = re.search(r'class="pph-trip"><a href="([^"]*)">(.*?)</a>', old).groups()
     trip_txt = T["pro.trippass.line"]
+    # typographic space between the price and the name (JA: $14.99のA-to-Z → $14.99の A-to-Z; KO already has a space)
+    trip_txt = re.sub(r"(\$\d+(?:\.\d+)?)(の)(?=\S)", r"\1\2 ", trip_txt)
+    trip_txt = re.sub(r"(\$\d+(?:\.\d+)?)(?=[A-Za-z])", r"\1 ", trip_txt)
     hero = (f'<section class="pe-hero"><h1 data-i18n-key="pro.h1">{t("pro.h1")}</h1><p class="pe-lede" data-i18n-key="pro.lede">{t("pro.lede")}</p>'
             f'<p class="pe-qa" data-i18n-key="pro.hero.benefit">{t("pro.hero.benefit")}</p><p class="pe-sub" data-i18n-key="pro.hero.sub">{t("pro.hero.sub")}</p>'
             f'<div class="pe-ctas"><a class="pe-btn pri pe-ent-buy" href="{MAILTO}" data-i18n-key="pro.cta.enterprise">{t("pro.cta.enterprise")}</a>'
