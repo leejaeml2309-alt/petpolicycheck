@@ -1,33 +1,33 @@
 {
-  "generated": "2026-11-28T23:41:32Z",
+  "generated": "2026-12-05T02:34:25Z",
   "langs": {
     "en": {
-      "pages": 292,
-      "bytes": 446815,
-      "gzip": 86533,
+      "pages": 302,
+      "bytes": 473096,
+      "gzip": 95175,
       "types": {
         "Airlines": 36,
         "Airports": 59,
         "Cities": 52,
-        "Countries": 25,
-        "Guides": 26,
+        "Countries": 27,
+        "Guides": 35,
         "Legal": 6,
         "Routes": 53,
-        "Tools": 9,
+        "Tools": 8,
         "Transport": 23,
         "Veterans": 3
       }
     },
     "es": {
-      "pages": 266,
-      "bytes": 412145,
-      "gzip": 70826,
+      "pages": 302,
+      "bytes": 496378,
+      "gzip": 93487,
       "types": {
-        "Airlines": 28,
+        "Airlines": 36,
         "Airports": 59,
         "Cities": 52,
-        "Countries": 22,
-        "Guides": 13,
+        "Countries": 26,
+        "Guides": 37,
         "Legal": 5,
         "Routes": 53,
         "Tools": 8,
@@ -36,69 +36,69 @@
       }
     },
     "it": {
-      "pages": 267,
-      "bytes": 412186,
-      "gzip": 70590,
+      "pages": 277,
+      "bytes": 437051,
+      "gzip": 78144,
       "types": {
         "Airlines": 28,
         "Airports": 59,
         "Cities": 52,
         "Countries": 22,
-        "Guides": 13,
+        "Guides": 24,
         "Legal": 6,
         "Routes": 53,
-        "Tools": 8,
+        "Tools": 7,
         "Transport": 23,
         "Veterans": 3
       }
     },
     "fr": {
-      "pages": 266,
-      "bytes": 422543,
-      "gzip": 70720,
+      "pages": 276,
+      "bytes": 447591,
+      "gzip": 78751,
       "types": {
         "Airlines": 28,
         "Airports": 59,
         "Cities": 52,
         "Countries": 22,
-        "Guides": 13,
+        "Guides": 24,
         "Legal": 5,
         "Routes": 53,
-        "Tools": 8,
+        "Tools": 7,
         "Transport": 23,
         "Veterans": 3
       }
     },
     "de": {
-      "pages": 266,
-      "bytes": 416404,
-      "gzip": 73399,
+      "pages": 276,
+      "bytes": 441580,
+      "gzip": 81673,
       "types": {
         "Airlines": 28,
         "Airports": 59,
         "Cities": 52,
         "Countries": 22,
-        "Guides": 13,
+        "Guides": 24,
         "Legal": 5,
         "Routes": 53,
-        "Tools": 8,
+        "Tools": 7,
         "Transport": 23,
         "Veterans": 3
       }
     },
     "ja": {
-      "pages": 268,
-      "bytes": 609509,
-      "gzip": 107477,
+      "pages": 278,
+      "bytes": 654872,
+      "gzip": 121535,
       "types": {
         "Airlines": 28,
         "Airports": 59,
         "Cities": 54,
         "Countries": 22,
-        "Guides": 13,
+        "Guides": 24,
         "Legal": 5,
         "Routes": 53,
-        "Tools": 8,
+        "Tools": 7,
         "Transport": 23,
         "Veterans": 3
       }
@@ -106,12 +106,12 @@
   },
   "excluded": {
     "en": {
-      "count": 106,
+      "count": 160,
       "by_reason": {
-        "hotels/pro/redirect/fragment (bugfix 2026-11-29)": 10,
+        "hotels/pro/redirect/fragment (bugfix 2026-11-29)": 12,
         "commercial hotel listing": 18,
         "partner page": 1,
-        "affiliate/product page": 73,
+        "affiliate/product page": 125,
         "forum tool or partner page": 4
       },
       "examples": {
@@ -120,10 +120,10 @@
           "/hotels/",
           "/passport/",
           "/pro/",
+          "/crate-calculator/",
           "/hotels/",
           "/pro/",
-          "/pro/desk/",
-          "/pro/desk/print.html"
+          "/crate-calculator/#have-carrier"
         ],
         "commercial hotel listing": [
           "/hotels/pet-friendly-hotels-orlando.html",
@@ -139,14 +139,14 @@
           "/partner-vets/"
         ],
         "affiliate/product page": [
-          "/products/orvis-tough-trail-tote.html",
+          "/products/luggage/",
           "/products/health/",
           "/products/chuckit-travel-pillow-bed.html",
+          "/products/teamoy-2-layer-dog-travel-bag.html",
+          "/products/dog-first-aid-kit.html",
           "/products/kurgo-kibble-carrier.html",
-          "/products/sleepypod-go-bag.html",
-          "/products/iata-hard-crates-for-cargo.html",
-          "/products/best-airline-approved-soft-carriers.html",
-          "/products/mobile-dog-gear-week-away-bag.html"
+          "/products/luggage/",
+          "/products/iata-hard-crates-for-cargo.html"
         ],
         "forum tool or partner page": [
           "/forum/new.html",
@@ -157,14 +157,14 @@
       }
     },
     "es": {
-      "count": 104,
+      "count": 157,
       "by_reason": {
         "hotels/pro/redirect/fragment (bugfix 2026-11-29)": 6,
         "commercial hotel listing": 18,
         "removed extension page": 1,
         "partner page": 2,
         "booking page": 1,
-        "affiliate/product page": 72,
+        "affiliate/product page": 125,
         "forum tool or partner page": 4
       },
       "examples": {
@@ -197,14 +197,14 @@
           "/es/book/"
         ],
         "affiliate/product page": [
-          "/es/products/orvis-tough-trail-tote.html",
+          "/es/products/luggage/",
           "/es/products/health/",
           "/es/products/chuckit-travel-pillow-bed.html",
+          "/es/products/teamoy-2-layer-dog-travel-bag.html",
+          "/es/products/dog-first-aid-kit.html",
           "/es/products/kurgo-kibble-carrier.html",
-          "/es/products/sleepypod-go-bag.html",
-          "/es/products/iata-hard-crates-for-cargo.html",
-          "/es/products/best-airline-approved-soft-carriers.html",
-          "/es/products/mobile-dog-gear-week-away-bag.html"
+          "/es/products/luggage/",
+          "/es/products/iata-hard-crates-for-cargo.html"
         ],
         "forum tool or partner page": [
           "/es/forum/new.html",
@@ -215,13 +215,13 @@
       }
     },
     "it": {
-      "count": 103,
+      "count": 156,
       "by_reason": {
         "hotels/pro/redirect/fragment (bugfix 2026-11-29)": 7,
         "commercial hotel listing": 18,
         "removed extension page": 1,
         "partner page": 1,
-        "affiliate/product page": 72,
+        "affiliate/product page": 125,
         "forum tool or partner page": 4
       },
       "examples": {
@@ -251,14 +251,14 @@
           "/it/partner-vets/"
         ],
         "affiliate/product page": [
-          "/it/products/orvis-tough-trail-tote.html",
+          "/it/products/luggage/",
           "/it/products/health/",
           "/it/products/chuckit-travel-pillow-bed.html",
+          "/it/products/teamoy-2-layer-dog-travel-bag.html",
+          "/it/products/dog-first-aid-kit.html",
           "/it/products/kurgo-kibble-carrier.html",
-          "/it/products/sleepypod-go-bag.html",
-          "/it/products/iata-hard-crates-for-cargo.html",
-          "/it/products/best-airline-approved-soft-carriers.html",
-          "/it/products/mobile-dog-gear-week-away-bag.html"
+          "/it/products/luggage/",
+          "/it/products/iata-hard-crates-for-cargo.html"
         ],
         "forum tool or partner page": [
           "/it/forum/new.html",
