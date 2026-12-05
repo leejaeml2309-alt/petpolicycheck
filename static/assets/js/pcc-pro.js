@@ -12,9 +12,9 @@
 var ENTERPRISE_GUMROAD_URL='https://petpolicycheck.gumroad.com/l/petdesk-enterprise';
 var STARTER_GUMROAD_URL='https://petpolicycheck.gumroad.com/l/petdesk-starter';
 var STARTER_BUY_ENABLED=false;
-/* Local preview only (127.0.0.1 / localhost): ?ent_url=… and ?starter_buy=1 show the "on" states for captures. */
+/* Local preview only (127.0.0.1 / localhost): ?ent_url=…|none and ?starter_buy=1 switch the states for captures. */
 try{if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)){var q=new URLSearchParams(location.search);
-  if(q.get('ent_url'))ENTERPRISE_GUMROAD_URL=q.get('ent_url');if(q.get('starter_buy')==='1')STARTER_BUY_ENABLED=true;}}catch(e){}
+  if(q.get('ent_url'))ENTERPRISE_GUMROAD_URL=q.get('ent_url')==='none'?'':q.get('ent_url');if(q.get('starter_buy')==='1')STARTER_BUY_ENABLED=true;}}catch(e){}
 var bill='mo';
 function gum(base,yr){if(!base)return '';var u=base+(base.indexOf('?')<0?'?':'&')+'wanted=true';return yr?u+'&yearly=true':u;}
 function apply(){
