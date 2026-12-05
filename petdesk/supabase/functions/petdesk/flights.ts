@@ -90,7 +90,9 @@ export async function getFares(c: FlightsCfg, p: { origin: string; destination: 
                    : c.fixture!.month_matrix;
     } catch { mm = null; }
   }
-  const mmRows: any[] = Array.isArray(mm?.data) ? mm.data : [];
+  const mmRows: any[] = Array.isArray(mm?.data) ? mm.data : (Array.isArray(mm) ? mm : (mm?.data && typeof mm.data === "object" ? Object.values(mm.data).flat() : []));
+  const mmDate = (x: any) => String(x?.depart_date || x?.departure_at || "").slice(0, 10);
+  const mmPrice = (x: any) => Number(x?.value ?? x?.price);
   fetched_at = now.toISOString();
   const all: Fare[] = [];
   for (const r of rows) {
@@ -100,7 +102,10 @@ export async function getFares(c: FlightsCfg, p: { origin: string; destination: 
     const iata = String(r.airline || "").toUpperCase();
     let found_at: string | null = r.found_at ? String(r.found_at) : null, basis: Fare["found_at_basis"] = found_at ? "api" : "within_48h";
     if (!found_at) {
-      const m = mmRows.find((x) => String(x.depart_date) === date && Number(x.value) === price && x.found_at);
+      const same = mmRows.filter((x) => mmDate(x) === date && x.found_at);
+      const m = same.find((x) => mmPrice(x) === price)
+        || same.find((x) => String(x.airline || "").toUpperCase() === iata && iata)
+        || same.find((x) => isFinite(mmPrice(x)) && Math.abs(mmPrice(x) - price) < 1);
       if (m) { found_at = String(m.found_at); basis = "month_matrix"; }
     }
     const link = String(r.link || searchPath(origin, destination, date));
