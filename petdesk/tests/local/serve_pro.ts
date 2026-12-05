@@ -7,6 +7,8 @@ import { handle, type LogoStore } from "../../supabase/functions/petdesk/core.ts
 import { mockFetch } from "../fixtures.ts";
 import { proFixtures, PRO_PID, STARTER_PID } from "../pro_fixtures.ts";
 import { pgStore } from "./pg_store.ts";
+import { travelpayoutsProvider, travelpayoutsSearchUrl } from "../../supabase/functions/petdesk/flights.ts";
+import { flightsFixture } from "../flights_fixture.ts";
 
 const port = Number(Deno.args[0] || 8766);
 const root = new URL("../../../site/", import.meta.url).pathname;
@@ -21,6 +23,10 @@ const store = pgStore();
 const cfg = { productIds: [STARTER_PID], proProductIds: [PRO_PID], verifyUrl: "mock://gumroad/v2/licenses/verify",
   secret: "local-preview-secret-not-for-prod-0123456789", origins: [origin, `http://localhost:${port}`], fetch: mockFetch(proFixtures()),
   siteBase: Deno.env.get("PETDESK_DEMO_SITEBASE") || origin, logoStore, updatesFetch: (async () => new Response(await Deno.readTextFile(root + "updates.html"))) as typeof fetch };
+// Fares: PETDESK_FARES=fixture -> labelled TEST DATA (preview only); PETDESK_FARES=live -> TRAVELPAYOUTS_TOKEN from env.
+const FM = Deno.env.get("PETDESK_FARES") || "";
+if (FM) { const tp = FM === "live" ? { token: Deno.env.get("TRAVELPAYOUTS_TOKEN"), marker: "793434", trs: "588802" } : { fixture: flightsFixture(), marker: "793434", trs: "588802" };
+  (cfg as any).fares = travelpayoutsProvider(tp); (cfg as any).faresSearchUrl = travelpayoutsSearchUrl(tp); }
 const types: Record<string, string> = { html: "text/html; charset=utf-8", js: "text/javascript", css: "text/css", json: "application/json", svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", webp: "image/webp", woff2: "font/woff2", ico: "image/x-icon", xml: "application/xml", txt: "text/plain" };
 Deno.serve({ port, hostname: "127.0.0.1" }, async (req) => {
   const u = new URL(req.url);

@@ -9,8 +9,12 @@
 //   optional GUMROAD_SELLER_ID) — default: pricing.json enterprise.gumroad_product_ids (qwqzjq); formerly the tier stayed CLOSED
 //   until Marc creates the Gumroad Pro product and this secret is set), PETDESK_SITE_BASE (default production site),
 //   logos go to the private Storage bucket "petdesk-logos" (to create at go-live).
+// ENTERPRISE real dated fares (local build 2026-12-05): TRAVELPAYOUTS_TOKEN (Travelpayouts dashboard > Profile > API token;
+//   server-side only, never sent to the browser), TRAVELPAYOUTS_MARKER (default 793434), optional TRAVELPAYOUTS_TRS
+//   (default 588802). Without the token cfg.fares stays unset: the "fares" action returns [] and no fares block is shown (never test data).
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { handle, type Store, type LogoStore } from "./core.ts";
+import { travelpayoutsProvider, travelpayoutsSearchUrl } from "./flights.ts";
 import pricing from "./pricing.json" with { type: "json" };
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
@@ -121,6 +125,11 @@ const cfg = {
   siteBase: Deno.env.get("PETDESK_SITE_BASE") || "https://petpolicycheck.com",
   logoStore,
 };
+
+const TP_TOKEN = Deno.env.get("TRAVELPAYOUTS_TOKEN");
+if (TP_TOKEN) { const tp = { token: TP_TOKEN, marker: Deno.env.get("TRAVELPAYOUTS_MARKER") || "793434",
+  trs: Deno.env.get("TRAVELPAYOUTS_TRS") || "588802", cacheHours: 6 };
+  (cfg as any).fares = travelpayoutsProvider(tp); (cfg as any).faresSearchUrl = travelpayoutsSearchUrl(tp); }
 
 Deno.serve(async (req) => {
   try { return await handle(req, store, cfg); }

@@ -39,18 +39,34 @@ function sourcesBlock(P,host){
 }
 /* Enterprise flight fares (integration point): the function's "fares" action returns rows from the server-side
    provider (Travelpayouts helper). Each row: airline, date, price, currency, collected_at, source, source_url, real.
-   No provider / no rows → no block. real=false → labelled « estimation ». */
+   No provider → no block. Empty cache → « No recent fare recorded » + Check live price. Prices are exact cached prices. */
+function faresAge(f){
+  if(f.age_basis==='within_48h'||!f.collected_at)return tr('pr_fares_age48');var t=Date.parse(f.collected_at);if(isNaN(t))return tr('pr_fares_age48');
+  var m=Math.max(0,Math.round((Date.now()-t)/60000));if(m<1)return tr('pr_fares_agenow');if(m<60)return tr('pr_fares_agemin',{n:m});
+  var hh=Math.round(m/60);if(hh<24)return tr('pr_fares_ageh',{n:hh});var d=Math.floor(m/1440);return d===1?tr('pr_fares_aged1'):tr('pr_fares_aged',{n:d});
+}
+function faresUtc(iso){var t=Date.parse(iso);if(isNaN(t))return '';return new Date(t).toISOString().slice(0,16).replace('T',' ')+' UTC';}
+function liveLink(u){return '<a class="pd-live" href="'+esc(u)+'" target="_blank" rel="sponsored noopener">'+esc(tr('pr_fares_live'))+'</a><span class="pd-live-url">'+esc(u)+'</span>';}
 function faresBlock(P,host){
   var b={token:sess.token,ref:P.ref};if(sess.key)b.license_key=sess.key;
   fetch(API+'fares',{method:'POST',headers:h,body:JSON.stringify(b)}).then(function(r){return r.ok?r.json():null;}).then(function(j){
-    if(!j||!j.fares||!j.fares.length)return;
-    var s=document.createElement('section');s.className='pd-fares';s.id='pd-fares';
-    s.innerHTML='<h2>'+esc(tr('pr_fares_h'))+'</h2><div class="pd-fares-scroll"><table><thead><tr><th>'+esc(tr('pr_fares_airline'))+'</th><th>'+esc(tr('pr_fares_date'))+'</th><th>'+esc(tr('pr_fares_price'))+'</th><th>'+esc(tr('pr_fares_collected'))+'</th><th>'+esc(tr('pr_fares_source'))+'</th></tr></thead><tbody>'+
-      j.fares.map(function(f){return '<tr'+(f.real?'':' class="est"')+'><td>'+esc(f.airline)+'</td><td>'+esc(f.date)+'</td><td><b>'+esc(f.currency+' '+f.price)+'</b>'+(f.real?'':' <span class="pd-est">'+esc(tr('pr_fares_est'))+'</span>')+'</td><td>'+esc(String(f.collected_at).slice(0,10))+'</td><td>'+(f.source_url?'<a href="'+esc(f.source_url)+'">'+esc(f.source)+'</a>':esc(f.source))+'</td></tr>';}).join('')+
-      '</tbody></table></div><p>'+esc(tr('pr_fares_note'))+'</p>';
+    if(!j||j.provider!=='on'||!j.fares)return;   /* no provider (no token) or provider error: no block */
+    var s=document.createElement('section');s.className='pd-fares';s.id='pd-fares';var body='';
+    var test=j.fares.some(function(f){return /^TEST DATA/.test(f.source);});
+    if(test)body+='<p class="pd-test"><b>TEST DATA</b> · sample in the documented Aviasales API format, not real fares</p>';
+    if(!j.fares.length)body+='<p class="pd-nofare"><b>'+esc(tr('pr_fares_none'))+'</b></p>'+(j.search_url?'<p>'+liveLink(j.search_url)+'</p>':'');
+    else body+='<ul class="pd-fare-list">'+j.fares.map(function(f){
+      var pet=[];if(f.pet&&f.pet.cabin)pet.push(tr('pr_fares_cabin'));if(f.pet&&f.pet.hold)pet.push(tr('pr_fares_hold'));
+      return '<li class="pd-fare'+(f.real?'':' est')+'"><div class="pd-fare-top"><span><b>'+esc(f.airline)+'</b>'+(f.flight?' · '+esc(f.flight):'')+' · '+esc(f.date)+'</span>'+
+        '<span class="pd-fare-price">'+esc(f.currency+' '+f.price)+(f.real?'':' <span class="pd-est">'+esc(tr('pr_fares_est'))+'</span>')+'</span></div>'+
+        '<p class="pd-fare-age"><b>'+esc(faresAge(f))+'</b>'+(f.collected_at?' · '+esc(tr('pr_fares_recorded',{date:faresUtc(f.collected_at)})):'')+' · '+esc(tr('pr_fares_source'))+': '+esc(f.source)+'</p>'+
+        (pet.length?'<p class="pd-fare-pet">'+esc(pet.join(' · '))+' — <i>'+esc(tr('pr_fares_confirm'))+'</i>'+(f.pet.policy_url?' · <a href="'+esc(f.pet.policy_url)+'">'+esc(tr('pr_fares_policy'))+'</a>':'')+'</p>':'')+
+        (f.source_url?'<p>'+liveLink(f.source_url)+'</p>':'')+'</li>';}).join('')+'</ul>';
+    s.innerHTML='<h2>'+esc(tr('pr_fares_h'))+'</h2>'+body+'<p class="pd-fare-note">'+esc(tr('pr_fares_book'))+'</p>';
     var src=document.getElementById('pd-sources');if(src)host.insertBefore(s,src);else host.appendChild(s);
   }).catch(function(){});
 }
+
 var head=document.getElementById('pd-head');
 function fail(){head.innerHTML='<div><b>Pet Desk</b></div><div>'+esc(document.documentElement.getAttribute('data-msg-denied'))+' <a href="./">Pet Desk</a></div>';document.getElementById('pd-print').hidden=true;}
 if(!sess.token){fail();return;}

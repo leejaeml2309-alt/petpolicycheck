@@ -71,14 +71,19 @@ async function logoDataUrl(cfg: Cfg, path: string | null | undefined) {
 // ---- Flight fares integration point (Enterprise only) ----
 // A provider (e.g. the Travelpayouts helper, server-side key) plugs in as cfg.fares. Each row MUST say where the
 // price comes from and when it was collected; real=false rows are shown as « estimation » on the client file.
-export type FareRow = { airline: string; date: string; price: number; currency: string; collected_at: string; source: string; source_url?: string | null; real: boolean };
+export type FareRow = { airline: string; date: string; price: number; currency: string; collected_at: string; source: string; source_url?: string | null; real: boolean;
+  // optional (Travelpayouts provider): age basis of collected_at, flight number, pet acceptance from PCC airline data
+  age_basis?: "found_at" | "within_48h"; flight?: string; pet?: { cabin: boolean; hold: boolean; policy_url: string; checked: string } };
 export type FaresProvider = (route: Route) => Promise<FareRow[]>;
 export function cleanFares(rows: unknown): FareRow[] {
   if (!Array.isArray(rows)) return [];
   return rows.slice(0, 20).flatMap((r: any) => {
-    const price = Number(r?.price); if (!r || !isFinite(price) || price <= 0 || !r.source || !r.collected_at || !r.date) return [];
+    const price = Number(r?.price), w48 = r?.age_basis === "within_48h"; if (!r || !isFinite(price) || price <= 0 || !r.source || (!r.collected_at && !w48) || !r.date) return [];
     return [{ airline: String(r.airline || "").slice(0, 60), date: String(r.date).slice(0, 10), price, currency: String(r.currency || "USD").slice(0, 3).toUpperCase(),
-      collected_at: String(r.collected_at).slice(0, 25), source: String(r.source).slice(0, 80), source_url: r.source_url ? String(r.source_url).slice(0, 300) : null, real: r.real === true }];
+      collected_at: String(r.collected_at || "").slice(0, 25), source: String(r.source).slice(0, 80), source_url: r.source_url ? String(r.source_url).slice(0, 300) : null, real: r.real === true,
+      ...(w48 ? { age_basis: "within_48h" as const } : r.age_basis === "found_at" ? { age_basis: "found_at" as const } : {}),
+      ...(r.flight ? { flight: String(r.flight).slice(0, 10) } : {}),
+      ...(r.pet ? { pet: { cabin: !!r.pet.cabin, hold: !!r.pet.hold, policy_url: String(r.pet.policy_url || "").slice(0, 300), checked: String(r.pet.checked || "").slice(0, 10) } } : {}) }];
   });
 }
 export type UpdateItem = { slug: string; name: string; date: string; iso: string | null; text: string; src: string };
@@ -91,7 +96,8 @@ export type Cfg = {
   siteBase?: string;                 // where /{lang}/updates.html and /verify/ live (default https://petpolicycheck.com)
   updatesFetch?: typeof fetch;       // fetch used for the public Updates page (defaults to fetch)
   logoStore?: LogoStore;
-  fares?: FaresProvider;             // Enterprise flight fares (Travelpayouts helper plugs in here); none = no fares block
+  fares?: FaresProvider;
+  faresSearchUrl?: (route: Route) => string | null; // "Check live price" link for the route (affiliate), also used when the cache is empty             // Enterprise flight fares (Travelpayouts helper plugs in here); none = no fares block
 };
 
 // Printable passport languages that exist in the Passport engine today (passport-ui.js has ES and IT overlays).
@@ -347,7 +353,7 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
 
   // Health check: no data, no secret values; only whether the function is configured.
   if (action === "health") {
-    return json(200, { ok: true, service: "petdesk", configured: { session_key: secretOk(cfg), product_ids: cfg.productIds.length, pro_product_ids: (cfg.proProductIds ?? []).length, ping: !!cfg.pingSecret } }, origin, cfg);
+    return json(200, { ok: true, service: "petdesk", configured: { session_key: secretOk(cfg), product_ids: cfg.productIds.length, pro_product_ids: (cfg.proProductIds ?? []).length, ping: !!cfg.pingSecret, fares: !!cfg.fares } }, origin, cfg);
   }
 
   // PUBLIC (no session): QR verification of a Pro passport. Returns EXACTLY the 6 allowed fields.
@@ -452,7 +458,7 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
     const p = await store.getPassport(a.id, clean(body.ref, 40)); if (!p) return json(404, { error: "not_found" }, origin, cfg);
     if (!cfg.fares) return json(200, { fares: [], provider: null }, origin, cfg);
     let rows: FareRow[] = []; try { rows = cleanFares(await cfg.fares(p.route)); } catch { return json(200, { fares: [], provider: "error" }, origin, cfg); }
-    return json(200, { fares: rows, provider: "on" }, origin, cfg);
+    return json(200, { fares: rows, provider: "on", search_url: cfg.faresSearchUrl ? cfg.faresSearchUrl(p.route) : null }, origin, cfg);
   }
   if (action === "me") return json(200, { account: await summary(store, a, now, seat) }, origin, cfg);
 
@@ -510,7 +516,7 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
   }
 
   // ------------------------------ Pro-only actions ------------------------------
-  const PRO_ACTIONS = ["seats", "seat-add", "seat-revoke", "seat-reset", "passport-status", "alerts", "export", "logo", "logo-get", "badge"];
+  const PRO_ACTIONS = ["fares", "seats", "seat-add", "seat-revoke", "seat-reset", "passport-status", "alerts", "export", "logo", "logo-get", "badge"];
   if (PRO_ACTIONS.includes(action) && !pro) return proOnly();
 
   if (action === "seats") {
