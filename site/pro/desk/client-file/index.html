@@ -45,7 +45,7 @@
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261204r1"><link rel="stylesheet" id="ppc-ticket-css" href="/assets/css/ppc-ticket.css?v=20261128tk8">
 <link rel="canonical" href="https://petpolicycheck.com/pro/desk/client-file/">
 <link rel="stylesheet" href="/assets/css/pcc-jour8.css?v=20261204r1">
-<link rel="stylesheet" href="/assets/css/pcc-generator.css?v=20261205gen1">
+<link rel="stylesheet" href="/assets/css/pcc-generator.css?v=20261205gen2">
 </head>
 <body class="v-c pd-body gen-body"><a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
@@ -63,35 +63,35 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <main class="wrap pd pj8 pj8-desk gen" id="main">
 <section class="pro-sign theme-b2b pd-hero gen-hero" aria-labelledby="gen-h1">
   <div class="pro-eye"><span>Paw Passport · Pet Desk · <span id="gen-agency">Enterprise · Agency</span></span></div>
-  <h1 id="gen-h1">Client file generator</h1>
-  <p class="gen-lede">Pet, route, airline, dates. One clear client file with official fees, a dated checklist and recorded flight fares.</p>
+  <h1 id="gen-h1" data-gen-t="gen_h1">Client file generator</h1>
+  <p class="gen-lede" data-gen-t="gen_lede">Pet, route, airline, dates. One clear client file with official fees, a dated checklist and recorded flight fares.</p>
 </section>
-<nav aria-label="Steps"><ol class="gen-steps"><li><button type="button"><span class="gen-n">1</span><span class="gen-sl">Pet</span></button></li><li><button type="button" disabled><span class="gen-n">2</span><span class="gen-sl">Route</span></button></li><li><button type="button" disabled><span class="gen-n">3</span><span class="gen-sl">Airline</span></button></li><li><button type="button" disabled><span class="gen-n">4</span><span class="gen-sl">Dates</span></button></li><li><button type="button" disabled><span class="gen-n">5</span><span class="gen-sl">Result</span></button></li></ol></nav>
-<section class="ppc-ticket gen-t" id="gen-login" style="--ticket-accent:#8b9ce2" hidden><div class="ppc-ticket__main"><div class="ppc-ticket__head"><h2 class="ppc-ticket__title">Open your Pet Desk first</h2></div><div class="ppc-ticket__body"><p>The generator uses your Enterprise · Agency access. Sign in on your Pet Desk, then come back here.</p><p class="gen-nav"><span></span><a class="btn-pro pri" href="../">Open my Pet Desk</a></p></div></div></section>
+<nav aria-label="Steps"><ol class="gen-steps"><li><button type="button"><span class="gen-n">1</span><span class="gen-sl" data-gen-t="gen_step1">Pet</span></button></li><li><button type="button" disabled><span class="gen-n">2</span><span class="gen-sl" data-gen-t="gen_step2">Route</span></button></li><li><button type="button" disabled><span class="gen-n">3</span><span class="gen-sl" data-gen-t="gen_step3">Airline</span></button></li><li><button type="button" disabled><span class="gen-n">4</span><span class="gen-sl" data-gen-t="gen_step4">Dates</span></button></li><li><button type="button" disabled><span class="gen-n">5</span><span class="gen-sl" data-gen-t="gen_step5">Result</span></button></li></ol></nav>
+<section class="ppc-ticket gen-t" id="gen-login" style="--ticket-accent:#8b9ce2" hidden><div class="ppc-ticket__main"><div class="ppc-ticket__head"><h2 class="ppc-ticket__title" data-gen-t="gen_login_h">Open your Pet Desk first</h2></div><div class="ppc-ticket__body"><p data-gen-t="gen_login_p">The generator uses your Enterprise · Agency access. Sign in on your Pet Desk, then come back here.</p><p class="gen-nav"><span></span><a class="btn-pro pri" href="../" data-gen-t="gen_login_btn">Open my Pet Desk</a></p></div></div></section>
 <section class="ppc-ticket gen-t gen-wiz" id="gen-wizard" style="--ticket-accent:#8b9ce2" hidden><div class="ppc-ticket__main"><div class="ppc-ticket__body">
-<div class="gen-panel" data-step="1"><h2 tabindex="-1">Which pet is travelling?</h2>
-<p class="gen-last" id="gen-last" hidden><span></span> <button type="button" class="gen-linkbtn">Use the same trip</button></p>
-<div class="gen-choices two" role="radiogroup" aria-label="Pet"><label class="gen-choice"><input type="radio" name="gen-pet" value="dog" checked><span class="gen-choice-main"><b>Dog</b></span></label><label class="gen-choice"><input type="radio" name="gen-pet" value="cat"><span class="gen-choice-main"><b>Cat</b></span></label></div>
-<label class="gen-field">Pet name (printed on the file and shown when the QR code is scanned)<input type="text" id="gen-petname" maxlength="40" autocomplete="off"></label>
-<label class="gen-field">Client reference (optional)<input type="text" id="gen-client" maxlength="60" autocomplete="off"></label>
-<p class="gen-msg" role="alert" hidden></p><div class="gen-nav"><span></span><button type="button" class="btn-pro pri gen-next-btn" data-to="2">Next: route</button></div></div>
-<div class="gen-panel" data-step="2" hidden><h2 tabindex="-1">Where from, where to?</h2>
-<div class="gen-grid"><label class="gen-field">From<select id="gen-from"></select></label><label class="gen-field">To<select id="gen-to"></select></label>
-<label class="gen-field" id="gen-state-wrap">US state<select id="gen-state"></select></label></div>
-<div class="gen-choices two" role="radiogroup" aria-label="Trip"><label class="gen-choice"><input type="radio" name="gen-trip" value="0" checked><span class="gen-choice-main"><b>One way</b></span></label><label class="gen-choice"><input type="radio" name="gen-trip" value="1"><span class="gen-choice-main"><b>Round trip</b></span></label></div>
-<p class="gen-msg" role="alert" hidden></p><div class="gen-nav"><button type="button" class="gen-back" data-to="1">← Back</button><button type="button" class="btn-pro pri gen-next-btn" data-to="3">Next: airline</button></div></div>
-<div class="gen-panel" data-step="3" hidden><h2 tabindex="-1">Which airline?</h2><p class="gen-lead" id="gen-air-lead"></p>
+<div class="gen-panel" data-step="1"><h2 tabindex="-1" data-gen-t="gen_pet_h">Which pet is travelling?</h2>
+<p class="gen-last" id="gen-last" hidden><span></span> <button type="button" class="gen-linkbtn" data-gen-t="gen_last_use">Use the same trip</button></p>
+<div class="gen-choices two" role="radiogroup" aria-label="Pet"><label class="gen-choice"><input type="radio" name="gen-pet" value="dog" checked><span class="gen-choice-main"><b data-gen-t="gen_pet_dog">Dog</b></span></label><label class="gen-choice"><input type="radio" name="gen-pet" value="cat"><span class="gen-choice-main"><b data-gen-t="gen_pet_cat">Cat</b></span></label></div>
+<label class="gen-field" data-gen-t="gen_petname">Pet name (printed on the file and shown when the QR code is scanned)<input type="text" id="gen-petname" maxlength="40" autocomplete="off"></label>
+<label class="gen-field" data-gen-t="gen_client">Client reference (optional)<input type="text" id="gen-client" maxlength="60" autocomplete="off"></label>
+<p class="gen-msg" role="alert" hidden></p><div class="gen-nav"><span></span><button type="button" class="btn-pro pri gen-next-btn" data-to="2" data-gen-t="gen_next1">Next: route</button></div></div>
+<div class="gen-panel" data-step="2" hidden><h2 tabindex="-1" data-gen-t="gen_route_h">Where from, where to?</h2>
+<div class="gen-grid"><label class="gen-field" data-gen-t="gen_from">From<select id="gen-from"></select></label><label class="gen-field" data-gen-t="gen_to">To<select id="gen-to"></select></label>
+<label class="gen-field" id="gen-state-wrap" data-gen-t="gen_state">US state<select id="gen-state"></select></label></div>
+<div class="gen-choices two" role="radiogroup" aria-label="Trip"><label class="gen-choice"><input type="radio" name="gen-trip" value="0" checked><span class="gen-choice-main"><b data-gen-t="gen_oneway">One way</b></span></label><label class="gen-choice"><input type="radio" name="gen-trip" value="1"><span class="gen-choice-main"><b data-gen-t="gen_round">Round trip</b></span></label></div>
+<p class="gen-msg" role="alert" hidden></p><div class="gen-nav"><button type="button" class="gen-back" data-to="1" data-gen-t="gen_back" data-gen-pre="← ">← Back</button><button type="button" class="btn-pro pri gen-next-btn" data-to="3" data-gen-t="gen_next2">Next: airline</button></div></div>
+<div class="gen-panel" data-step="3" hidden><h2 tabindex="-1" data-gen-t="gen_air_h">Which airline?</h2><p class="gen-lead" id="gen-air-lead"></p>
 <div class="gen-choices" id="gen-air-list" role="radiogroup" aria-label="Airline"></div>
-<label class="gen-check-all"><input type="checkbox" id="gen-all-air"> Show every airline</label>
-<p class="gen-msg" role="alert" hidden></p><div class="gen-nav"><button type="button" class="gen-back" data-to="2">← Back</button><button type="button" class="btn-pro pri gen-next-btn" data-to="4">Next: dates</button></div></div>
-<div class="gen-panel" data-step="4" hidden><h2 tabindex="-1">When does the pet fly?</h2>
-<div class="gen-grid"><label class="gen-field">Departure date<input type="date" id="gen-date"></label><label class="gen-field" id="gen-ret-wrap" hidden>Return date<input type="date" id="gen-retdate"></label>
-<label class="gen-field">Client copy, language 1<select id="gen-l1"><option value="en" selected>English</option><option value="es">Español</option><option value="it">Italiano</option></select></label>
-<label class="gen-field">Client copy, language 2<select id="gen-l2"><option value="en">English</option><option value="es" selected>Español</option><option value="it">Italiano</option></select></label></div>
-<p class="gen-msg" role="alert" hidden></p><div class="gen-nav"><button type="button" class="gen-back" data-to="3">← Back</button><button type="button" class="btn-pro pri" id="gen-create">Create the client file</button></div></div>
+<label class="gen-check-all"><input type="checkbox" id="gen-all-air"> <span data-gen-t="gen_air_all">Show every airline</span></label>
+<p class="gen-msg" role="alert" hidden></p><div class="gen-nav"><button type="button" class="gen-back" data-to="2" data-gen-t="gen_back" data-gen-pre="← ">← Back</button><button type="button" class="btn-pro pri gen-next-btn" data-to="4" data-gen-t="gen_next3">Next: dates</button></div></div>
+<div class="gen-panel" data-step="4" hidden><h2 tabindex="-1" data-gen-t="gen_dates_h">When does the pet fly?</h2>
+<div class="gen-grid"><label class="gen-field" data-gen-t="gen_date">Departure date<input type="date" id="gen-date"></label><label class="gen-field" id="gen-ret-wrap" hidden data-gen-t="gen_retdate">Return date<input type="date" id="gen-retdate"></label>
+<label class="gen-field" data-gen-t="gen_l1">Client copy, language 1<select id="gen-l1"><option value="en" selected>English</option><option value="es">Español</option><option value="it">Italiano</option></select></label>
+<label class="gen-field" data-gen-t="gen_l2">Client copy, language 2<select id="gen-l2"><option value="en">English</option><option value="es" selected>Español</option><option value="it">Italiano</option></select></label></div>
+<p class="gen-msg" role="alert" hidden></p><div class="gen-nav"><button type="button" class="gen-back" data-to="3" data-gen-t="gen_back" data-gen-pre="← ">← Back</button><button type="button" class="btn-pro pri" id="gen-create" data-gen-t="gen_create">Create the client file</button></div></div>
 </div></div></section>
 <section id="gen-result" hidden tabindex="-1" aria-label="Result">
-<div class="gen-bar no-print"><button type="button" class="gen-back" id="gen-new">← New client file</button><button type="button" class="btn-pro pri" id="gen-print" disabled>Print / Save PDF</button></div>
+<div class="gen-bar no-print"><button type="button" class="gen-back" id="gen-new" data-gen-t="gen_new" data-gen-pre="← ">← New client file</button><button type="button" class="btn-pro pri" id="gen-print" disabled data-gen-t="gen_print">Print / Save PDF</button></div>
 <div id="gen-out"></div></section>
 </main>
 <footer class="foot foot-compact">
@@ -104,11 +104,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div>
 
 <div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/terms.html">Terms</a>.</p></div></footer>
-<script src="/assets/js/petdesk-i18n.js?v=20261205gen1"></script>
+<script src="/assets/js/petdesk-i18n.js?v=20261205gen2"></script>
 <script src="/assets/js/vendor/qrcode-generator-2.0.4.js"></script>
 <script src="/assets/js/passport-data.js"></script>
 <script src="/assets/js/passport-engine.js"></script>
-<script src="/assets/js/pcc-generator.js?v=20261205gen1" defer></script>
+<script src="/assets/js/pcc-estimate.js?v=20261205est1"></script>
+<script src="/assets/js/pcc-generator.js?v=20261205gen2" defer></script>
 <script src="/assets/site-search.js?v=20261129b1" defer></script>
 <script src="/assets/ppc-header.js?v=20261110footerk9" defer></script>
 <script src="/assets/js/ppc-metro.js?v=20261204r1" defer></script><script src="/assets/js/ppc-ticket-frames.js?v=20261202es1" defer></script>

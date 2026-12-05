@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="it" data-ppc-locale="it" data-section="b2b" class="theme-b2b pro-pal" data-desk-lang="it" data-site-root="/">
+<html lang="it" data-gen-url="client-file/" data-ppc-locale="it" data-section="b2b" class="theme-b2b pro-pal" data-desk-lang="it" data-site-root="/">
 <head>
 <meta charset="utf-8">
 <script>/* ppc-lang-guard 20261129b1: the page language follows the URL (or ?lang=, or a language the visitor clicked), never the browser language. */(function(){var d=document.documentElement,m=location.pathname.match(/^\/(es|it|fr|de|ja)(?=\/|$)/);try{var s=localStorage,L=['en','es','it','fr','de','ja'],q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2).toLowerCase();if(m)s.setItem('ppc_lang',m[1]);else if(L.indexOf(q)>=0)s.setItem('ppc_lang',q);else if(s.getItem('ppc_lang_explicit')!=='1'||L.indexOf(s.getItem('ppc_lang')||'')<0)s.setItem('ppc_lang','en');}catch(e){}d.classList.add('ppc-boot');document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){d.classList.remove('ppc-boot');},0);});})();</script><style>/* ppc-boot 20261129b1: inner content stays hidden until the metro strip and boarding-pass frames are built (no layout jump); CSS fallback after 2.5s. */html.ppc-boot body>*:not(header):not(.skip){visibility:hidden;animation:ppcBootReveal 0s linear 2.5s forwards}@keyframes ppcBootReveal{to{visibility:visible}}</style>
@@ -92,31 +92,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p class="pd-actions"><a class="btn-pro ghost" href="https://gumroad.com/library" rel="noopener" target="_blank">Gestisci o disdici su Gumroad</a> <button class="btn-pro ghost" type="button" id="pd-logout">Esci</button></p>
   </section>
 
-  <section class="pd-card" aria-labelledby="pd-pass-h">
-    <h2 class="pd-h2" id="pd-pass-h">Passaporti clienti</h2>
-    <p class="pd-lead">Scegli l'itinerario e due lingue, poi emetti. Ogni passaporto emesso conta nei tuoi 15 al mese.</p>
-    <div class="pd-quota"><span id="pd-quota"></span><span class="pd-bar"><span id="pd-quota-bar"></span></span></div>
-    <div class="pd-grid">
-      <label>Partenza<select id="pd-from"><option value="US">United States</option></select></label>
-      <label>Destinazione<select id="pd-to"><option value="FR">France</option></select></label>
-      <label>Stato USA<select id="pd-state"><option value="">—</option></select></label>
-      <label>Compagnia<select id="pd-airline"><option value="">—</option></select></label>
-      <label>Animale<select id="pd-pet"><option value="dog" selected>Cane</option><option value="cat">Gatto</option></select></label>
-      <label>Viaggio<select id="pd-ret"><option value="0" selected>Solo andata</option><option value="1">Andata e ritorno</option></select></label>
-      <label>Partenza il<input type="date" id="pd-date"></label>
-      <label>Ritorno il<input type="date" id="pd-retdate"></label>
-      <label class="wide pd-pro-only" hidden>Pet name (printed and shown when the QR code is scanned)<input type="text" id="pd-petname" maxlength="40"></label>
-      <label class="wide">Riferimento cliente (facoltativo)<input type="text" id="pd-client" maxlength="60"></label>
-      <label>Lingua 1<select id="pd-l1"><option value="en">English</option><option value="es">Español</option><option value="it" selected>Italiano</option></select></label>
-      <label>Lingua 2<select id="pd-l2"><option value="en" selected>English</option><option value="es">Español</option><option value="it">Italiano</option></select></label>
-      <p class="pd-langs-soon wide" id="pd-langs-soon">Per ora i passaporti sono disponibili in inglese, spagnolo e italiano. Altre lingue in arrivo.</p>
-    </div>
-    <p><button class="btn-pro pri" type="button" id="pd-issue">Emetti passaporto bilingue</button></p>
-    <p class="pd-msg warn" id="pd-quota-full" hidden>Hai usato i tuoi 15 passaporti di questo mese. Il contatore riparte il 1° del mese (UTC).</p>
-    <p class="pd-msg err" id="pd-issue-msg" role="alert" hidden></p>
-    <h3 class="pd-h3">Passaporti recenti</h3>
-    <ul class="pd-list" id="pd-recent"></ul><p class="fine" id="pd-recent-empty">Nessun passaporto emesso finora.</p>
-  </section>
+  <section class="pd-card pd-gen-card" aria-labelledby="pd-pass-h">
+<h2 class="pd-h2" id="pd-pass-h" data-gen-t="gen_desk_h">Fascicoli cliente</h2>
+<p class="pd-lead" data-gen-t="gen_desk_lead">Animale, percorso, compagnia, date: il generatore prepara un fascicolo cliente chiaro, con tariffe ufficiali, una checklist datata, tariffe aeree registrate e il PDF.</p>
+<p><a class="btn-pro pri" href="client-file/" data-gen-t="gen_desk_btn">Crei un fascicolo cliente</a></p>
+<div class="pd-quota"><span id="pd-quota"></span><span class="pd-bar"><span id="pd-quota-bar"></span></span></div>
+<select id="pd-airline" hidden aria-hidden="true" tabindex="-1"><option value="">—</option></select>
+<h3 class="pd-h3" data-gen-t="gen_desk_recent">Fascicoli cliente recenti</h3>
+<ul class="pd-list" id="pd-recent"></ul><p class="fine" id="pd-recent-empty" data-gen-t="gen_desk_none">Nessun fascicolo cliente per ora.</p>
+</section>
 
   <section class="pd-card pd-pro-only" id="pd-seats-card" aria-labelledby="pd-seats-h" hidden>
     <h2 class="pd-h2" id="pd-seats-h">Team seats</h2>
@@ -171,8 +155,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><h4><a data-i18n="site.foot.vet_info" href="/it/vet-info/">Info veterinarie</a></h4><ul><li><a data-i18n="site.foot.vet_prep" href="/it/vet-prep/">Preparazione veterinaria</a></li><li><a data-i18n="site.nav.health" href="/it/countries/usa.html#federal">Certificato sanitario</a></li><li><a href="/it/titer-calculator/">Conto alla rovescia per la titolazione antirabbica</a></li><li><a data-i18n="site.foot.vets" href="/it/partner-vets/">Veterinari partner</a></li><li><a data-i18n="site.foot.clinics_usa" href="/it/clinics/usa.html">Cliniche veterinarie USA</a></li></ul></div>
 </div>
 <div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/it/terms.html">Terms</a>.</p></div></footer>
-<script src="/assets/js/petdesk-i18n.js?v=20261205ko1"></script>
-<script src="/assets/js/petdesk.js?v=20261205ent1" defer></script>
+<script src="/assets/js/petdesk-i18n.js?v=20261205gen2"></script>
+<script src="/assets/js/petdesk.js?v=20261205gen2" defer></script>
 <script src="/assets/site-search.js?v=20261129b1" defer></script>
 <script src="/assets/ppc-header.js?v=20261110footerk9" defer></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261129b1"></script>

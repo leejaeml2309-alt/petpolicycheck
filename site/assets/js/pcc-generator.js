@@ -165,9 +165,9 @@ function ticket(id,accent,title,body,opts){opts=opts||{};
 function fold(sum,inner,open){return '<details class="gen-more"'+(open?' open':'')+'><summary>'+esc(sum)+'</summary>'+inner+'</details>';}
 function clamp(text){return '<p class="gen-clamp">'+esc(text)+'</p>';}
 function renderResult(P,J,FJ){
-  var M=model(),C=D.frame.countries,a=M.a,fare=bestFare(FJ),officialSum=0,unknown=0;
+  var M=model(),C=D.frame.countries,a=M.a,officialSum=0,unknown=0;
   M.fees.forEach(function(f){if(f.amount==null)unknown++;else officialSum+=f.amount;});
-  var total=officialSum+(fare?fare.price:0);
+  var E=PPCEstimate.estimate({officialSum:officialSum,rows:(FJ&&FJ.provider==='on'?FJ.fares:[])||[],chosenIata:a&&a.iata,chosenName:a&&a.name}),fare=E.mode==='included'?E.fare:null,total=E.total;
   var ico={ok:'<span class="gen-ok gen-big" aria-hidden="true">✓</span>',no:'<span class="gen-no gen-big" aria-hidden="true">✕</span>',cond:'<span class="gen-cond gen-big" aria-hidden="true">!</span>'}[M.status];
   var stLabel=t({ok:'gen_st_ok',no:'gen_st_no',cond:'gen_st_cond'}[M.status]);
   /* white-label header (agency, logo, verification QR) */
@@ -180,11 +180,15 @@ function renderResult(P,J,FJ){
   var why=M.why.length?'<ul class="gen-why">'+M.why.slice(0,3).map(function(w){return '<li>'+clamp(w.x)+(w.s?'<p class="gen-line">'+src(w.s)+'</p>':'')+'</li>';}).join('')+'</ul>'+(M.why.length>3?fold(t('gen_more_n',{n:M.why.length-3}),'<ul class="gen-why">'+M.why.slice(3).map(function(w){return '<li><p>'+esc(w.x)+'</p>'+(w.s?'<p class="gen-line">'+src(w.s)+'</p>':'')+'</li>';}).join('')+'</ul>'):''):'';
   var nx=M.next?'<p class="gen-next"><span class="gen-lbl">'+esc(t('gen_next'))+'</span><b>'+esc(fdate(M.next.date))+'</b> · '+esc(t('gen_in_days',{n:days(M.next.date,today())}))+'</p>'+clamp(M.next.text)+'<p class="gen-line">'+src(M.next.source)+'</p>':'<p class="gen-next"><span class="gen-lbl">'+esc(t('gen_next'))+'</span>'+esc(t('gen_next_none'))+'</p>';
   var br='<ul class="gen-sum">'+M.fees.map(function(f){return '<li><span>'+esc(f.label)+(f.qty>1?' × '+f.qty:'')+'</span><b>'+(f.amount==null?esc(t('gen_fee_tbd')):esc(money(f.amount)))+'</b></li>';}).join('')+
-    '<li><span>'+esc(fare?t('gen_sum_fare',{date:fdate(fare.date)}):t('gen_sum_nofare'))+'</span><b>'+(fare?esc(money(fare.price)):'—')+'</b></li></ul>';
-  var stub='<div class="gen-stub"><span class="gen-lbl">'+esc(t('gen_total'))+'</span><b class="gen-total">'+esc(money(total))+'</b><em class="gen-chip gold">'+esc(t('gen_estimate'))+'</em></div>';
+    '<li><span>'+esc(fare?t('gen_sum_fare_air',{airline:a.name,date:fdate(fare.date),age:faresAge(fare)}):t(E.mode==='other'?'gen_sum_notincl':'gen_sum_nofare'))+'</span><b>'+(fare?esc(money(fare.price)):'—')+'</b></li></ul>';
+  var stub='<div class="gen-stub"><span class="gen-lbl">'+esc(t(E.mode==='included'?'gen_total':'gen_total_fees'))+'</span><b class="gen-total">'+esc(money(total))+'</b><em class="gen-chip gold">'+esc(t('gen_estimate'))+'</em></div>';
+  var plus='';
+  if(E.mode==='other'){var pf=E.fare,pk=E.otherName?(E.chosenName?'gen_plus_other':'gen_plus_other_nochosen'):'gen_plus_noname';
+    plus='<p class="gen-plus"><b>'+esc(t(pk,{price:money(pf.price),airline:E.otherName,chosen:E.chosenName}))+'</b> <span class="gen-plus-age">'+esc(fdate(pf.date))+' · '+esc(faresAge(pf))+(pf.collected_at?' · '+esc(t('pr_fares_recorded',{date:faresUtc(pf.collected_at)})):'')+'</span> '+live(pf.source_url)+'</p>';}
+  else if(E.mode==='none'&&FJ&&FJ.provider==='on')plus='<p class="gen-plus"><b>'+esc(t('pr_fares_none'))+'</b>'+(FJ.search_url?' '+live(FJ.search_url):'')+'</p>';
   var short=ticket('gen-answer','#8b9ce2',t('gen_answer_h'),
     '<p class="gen-status gen-status-'+M.status+'">'+ico+'<b>'+esc(stLabel)+'</b></p>'+why+nx+
-    fold(t('gen_cost_h'),br+'<p class="gen-note">'+esc(t('gen_cost_note'))+(unknown?' '+esc(t('gen_cost_unknown')):'')+(S.ret==='1'?' '+esc(t('gen_cost_oneway')):'')+'</p>',false),
+    plus+fold(t('gen_cost_h'),br+'<p class="gen-note">'+esc(t(E.mode==='included'?'gen_cost_note':'gen_cost_note_fees'))+(unknown?' '+esc(t('gen_cost_unknown')):'')+(S.ret==='1'?' '+esc(t('gen_cost_oneway')):'')+'</p>',false),
     {cls:'gen-answer',stub:stub,stubH:'118px'});
   /* 2 itinerary */
   var it='<ul class="gen-legs">'+M.R.legs.map(function(l){return '<li><span class="gen-lbl">'+esc(t(l.n===1?'gen_leg_out':'gen_leg_back'))+'</span><b>'+esc(C[l.from].name+' → '+C[l.to].name)+'</b> · '+esc(l.date?fdate(l.date):t('gen_no_date'))+'</li>';}).join('')+'</ul>'+
@@ -273,7 +277,14 @@ function prefill(){
       lb.querySelector('button').textContent=t('gen_last_done');};}
   var d=new Date();d.setUTCDate(d.getUTCDate()+45);$('#gen-date').min=today();$('#gen-retdate').min=today();if(!$('#gen-date').value)$('#gen-date').value=d.toISOString().slice(0,10);
 }
+/* static text: the page ships translated for the language when the string exists; this keeps it in step (and falls back to EN) */
+function staticText(){
+  $$('[data-gen-t]').forEach(function(el){var s=(el.getAttribute('data-gen-pre')||'')+t(el.getAttribute('data-gen-t'));
+    if(el.children.length){var n=el.firstChild;while(n&&n.nodeType!==3)n=n.nextSibling;if(n)n.nodeValue=s;}else el.textContent=s;});
+  document.title=t('gen_h1')+' · Pet Desk | PetPolicyCheck';
+}
 function init(){
+  staticText();
   if(!D||!ENGINE){return;}
   if(!sess.token){$('#gen-login').hidden=false;$('#gen-wizard').hidden=true;$('.gen-steps').hidden=true;return;}
   Promise.all([fetch(BASE+'assets/data/pcc-fees-rules.json').then(function(r){return r.json();}).catch(function(){return null;}),

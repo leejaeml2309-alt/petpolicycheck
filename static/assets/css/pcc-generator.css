@@ -108,6 +108,9 @@ body.gen-body{background:#050d26}
   .gen-wl{flex-wrap:wrap}.gen-total{font-size:1.7rem}
 }
 @media (max-width:360px){.gen-steps .gen-sl{font-size:.69rem;letter-spacing:0}.gen-choices.two{grid-template-columns:1fr}}
+/* fare shown outside the total */
+.gen-plus{margin:10px 0 0;padding:8px 10px;border:1px dashed rgba(139,156,226,.6);border-radius:10px;font-size:.92rem;line-height:1.45}
+.gen-plus b{color:var(--g-ink)}.gen-plus-age{display:block;font-size:.78rem;opacity:.85;margin:2px 0 4px}
 /* print: same order, everything expanded, white paper */
 @media print{
   @page{size:A4;margin:12mm}
