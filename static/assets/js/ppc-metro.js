@@ -80,6 +80,9 @@
   function norm(p) { p = (p || "/").replace(/index\.html$/, ""); return p || "/"; }
   function stPath(u) { return norm(u.split("#")[0].split("?")[0]); }
 
+  /* When a URL is a station on more than one line, this line wins the bar (the URL stays in the other line's list). */
+  var LOC_PREF = { "/trip-passes/": "pro" };
+
   function locate() {
     var path = norm(basePath()).replace(/^(\/countries\/(?!usa-map\.html)[a-z-]+)-map\.html$/, "$1.html"), q = location.search || "", hash = location.hash || "", best = null, bestLen = -1; /* a country map belongs to its country station */
     LINES.forEach(function (L, li) {
@@ -94,6 +97,7 @@
           else hit = false; /* hash stations never steal the page match */
         }
         var len = hit ? sp.length + (sp === path ? 1000 : 0) + bonus : -1;
+        if (hit && LOC_PREF[path] === L.id) len += 4000; /* /trip-passes/ stays on L5 but L8 wins the bar */
         if (len > bestLen) { bestLen = len; best = { li: li, si: si }; }
       });
     });
