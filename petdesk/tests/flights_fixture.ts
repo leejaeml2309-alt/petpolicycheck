@@ -21,6 +21,11 @@ export function flightsFixture(now = new Date()) {
     ], error: null },
     month_matrix: { success: true, data: [
       { show_to_affiliates: true, trip_class: 0, origin: "NYC", destination: "PAR", depart_date: FX_DATE, return_date: "", number_of_changes: 0, value: 512, found_at: ago(6 * 60), distance: 5834, actual: true },
+      // nearby days (±3) for the nearest-recorded-fares block; 2027-01-19 is +4 days -> excluded
+      { show_to_affiliates: true, trip_class: 0, origin: "NYC", destination: "PAR", depart_date: "2027-01-13", return_date: "", number_of_changes: 1, value: 466, found_at: ago(60 * 30), distance: 5834, actual: true },
+      { show_to_affiliates: true, trip_class: 0, origin: "NYC", destination: "PAR", depart_date: "2027-01-16", return_date: "", number_of_changes: 0, value: 479, found_at: ago(60 * 3), distance: 5834, actual: true },
+      { show_to_affiliates: true, trip_class: 0, origin: "NYC", destination: "PAR", depart_date: "2027-01-18", return_date: "", number_of_changes: 1, value: 452, found_at: ago(60 * 50), distance: 5834, actual: true },
+      { show_to_affiliates: true, trip_class: 0, origin: "NYC", destination: "PAR", depart_date: "2027-01-19", return_date: "", number_of_changes: 0, value: 401, found_at: ago(60 * 5), distance: 5834, actual: true },
     ] },
   };
 }

@@ -73,7 +73,8 @@ async function logoDataUrl(cfg: Cfg, path: string | null | undefined) {
 // price comes from and when it was collected; real=false rows are shown as « estimation » on the client file.
 export type FareRow = { airline: string; date: string; price: number; currency: string; collected_at: string; source: string; source_url?: string | null; real: boolean;
   // optional (Travelpayouts provider): age basis of collected_at, flight number, pet acceptance from PCC airline data
-  age_basis?: "found_at" | "within_48h"; flight?: string; pet?: { cabin: boolean; hold: boolean; policy_url: string; checked: string } };
+  age_basis?: "found_at" | "within_48h"; flight?: string; pet?: { cabin: boolean; hold: boolean; policy_url: string; checked: string };
+  near?: number };   // nearest recorded fare: days from the chosen date (-3..3), airline shown on the partner site
 export type FaresProvider = (route: Route) => Promise<FareRow[]>;
 export function cleanFares(rows: unknown): FareRow[] {
   if (!Array.isArray(rows)) return [];
@@ -83,6 +84,7 @@ export function cleanFares(rows: unknown): FareRow[] {
       collected_at: String(r.collected_at || "").slice(0, 25), source: String(r.source).slice(0, 80), source_url: r.source_url ? String(r.source_url).slice(0, 300) : null, real: r.real === true,
       ...(w48 ? { age_basis: "within_48h" as const } : r.age_basis === "found_at" ? { age_basis: "found_at" as const } : {}),
       ...(r.flight ? { flight: String(r.flight).slice(0, 10) } : {}),
+      ...(Number.isInteger(r.near) && Math.abs(r.near) <= 3 ? { near: r.near as number } : {}),
       ...(r.pet ? { pet: { cabin: !!r.pet.cabin, hold: !!r.pet.hold, policy_url: String(r.pet.policy_url || "").slice(0, 300), checked: String(r.pet.checked || "").slice(0, 10) } } : {}) }];
   });
 }

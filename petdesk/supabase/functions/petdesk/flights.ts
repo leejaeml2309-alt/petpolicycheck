@@ -31,7 +31,13 @@ export type FaresResult = {
   configured: boolean; test_data: string | null; source: string; fetched_at: string; cached: boolean;
   origin: string; destination: string; date: string; currency: string; pet: string;
   fares: Fare[]; hidden_no_pet_data: number; search_url: string; error?: string;
+  // Nearest recorded fares within ±3 days (month-matrix cache): the exact-day cache is often empty.
+  nearby: NearFare[];
 };
+export type NearFare = { date: string; offset: number; price: number; currency: string; found_at: string; live_price_url: string };
+export const NEAR_DAYS = 3;
+function addDays(d: string, n: number) { const t = new Date(d + "T12:00:00Z"); t.setUTCDate(t.getUTCDate() + n); return t.toISOString().slice(0, 10); }
+function dayDiff(a: string, b: string) { return Math.round((Date.parse(a + "T12:00:00Z") - Date.parse(b + "T12:00:00Z")) / 86400000); }
 
 const IATA = /^[A-Z]{3}$/, DATE = /^\d{4}-\d{2}-\d{2}$/;
 const cache = new Map<string, { at: number; v: Omit<FaresResult, "cached"> }>();
@@ -73,7 +79,7 @@ export async function getFares(c: FlightsCfg, p: { origin: string; destination: 
   const search_url = affiliateUrl(c, "https://www.aviasales.com" + searchPath(origin, destination, date));
   const base = { configured: faresConfigured(c), test_data: c.token ? null : (c.fixture?.label ?? null), source: FARES_SOURCE,
     origin, destination, date, currency, pet, search_url };
-  if (!faresConfigured(c)) return { ...base, fetched_at: now.toISOString(), cached: false, fares: [], hidden_no_pet_data: 0 };
+  if (!faresConfigured(c)) return { ...base, fetched_at: now.toISOString(), cached: false, fares: [], hidden_no_pet_data: 0, nearby: [] };
 
   const key = [c.token ? "live" : "fx", origin, destination, date, currency].join("|");
   const ttl = (c.cacheHours ?? 6) * 3600_000, hit = cache.get(key);
@@ -84,13 +90,22 @@ export async function getFares(c: FlightsCfg, p: { origin: string; destination: 
       direct: "false", sorting: "price", unique: "false", currency, limit: "30", page: "1" });
   } else raw = c.fixture!.prices_for_dates;
   const rows: any[] = Array.isArray(raw?.data) ? raw.data : [];
-  if (rows.some((r) => !r.found_at)) {
-    try {
-      mm = c.token ? await getJson(c, "/v2/prices/month-matrix", { origin, destination, month: date.slice(0, 7) + "-01", currency, show_to_affiliates: "true", limit: "31" })
-                   : c.fixture!.month_matrix;
-    } catch { mm = null; }
+  // month-matrix: found_at for exact-day rows AND the nearest recorded fares within ±NEAR_DAYS (one call per month touched)
+  const exactDay = rows.filter((r) => String(r.departure_at || "").slice(0, 10) === date);
+  if (!exactDay.length || exactDay.some((r) => !r.found_at)) {
+    const months = [...new Set([addDays(date, -NEAR_DAYS), date, addDays(date, NEAR_DAYS)].map((d) => d.slice(0, 7)))];
+    const parts: any[] = [];
+    for (const mo of months) {
+      try {
+        const got = c.token ? await getJson(c, "/v2/prices/month-matrix", { origin, destination, month: mo + "-01", currency, show_to_affiliates: "true", limit: "31" })
+                            : (mo === date.slice(0, 7) ? c.fixture!.month_matrix : null);
+        if (got) parts.push(got);
+      } catch { /* one month failing must not hide the other */ }
+      if (!c.token) break;
+    }
+    mm = { data: parts.flatMap((g) => Array.isArray(g?.data) ? g.data : (Array.isArray(g) ? g : (g?.data && typeof g.data === "object" ? Object.values(g.data).flat() : []))) };
   }
-  const mmRows: any[] = Array.isArray(mm?.data) ? mm.data : (Array.isArray(mm) ? mm : (mm?.data && typeof mm.data === "object" ? Object.values(mm.data).flat() : []));
+  const mmRows: any[] = Array.isArray(mm?.data) ? mm.data : [];
   const mmDate = (x: any) => String(x?.depart_date || x?.departure_at || "").slice(0, 10);
   const mmPrice = (x: any) => Number(x?.value ?? x?.price);
   fetched_at = now.toISOString();
@@ -116,7 +131,18 @@ export async function getFares(c: FlightsCfg, p: { origin: string; destination: 
       live_price_url: affiliateUrl(c, "https://www.aviasales.com" + (link.startsWith("/") ? link : "/" + link)),
       pet: { cabin: false, hold: false, status: "to_confirm_with_airline", cabin_fee: "", hold_note: "", policy_url: "", last_verified: "" } });
   }
-  const v = { ...base, fetched_at, fares: all, hidden_no_pet_data: 0 };
+  const seenDay = new Set<string>(), nearby: NearFare[] = [];
+  mmRows.map((x) => ({ x, d: mmDate(x), p: mmPrice(x) }))
+    .filter(({ x, d, p }) => DATE.test(d) && Math.abs(dayDiff(d, date)) <= NEAR_DAYS && isFinite(p) && p > 0 && x.found_at)
+    .sort((a, b) => Math.abs(dayDiff(a.d, date)) - Math.abs(dayDiff(b.d, date)) || a.p - b.p)
+    .forEach(({ x, d, p }) => {
+      if (seenDay.has(d) || nearby.length >= 4) return;
+      if (d === date && all.length) return;                 // exact-day rows already shown with airline + flight
+      seenDay.add(d);
+      nearby.push({ date: d, offset: dayDiff(d, date), price: p, currency: String(mm?.currency || currency).toLowerCase(), found_at: String(x.found_at),
+        live_price_url: affiliateUrl(c, "https://www.aviasales.com" + searchPath(origin, destination, d)) });
+    });
+  const v = { ...base, fetched_at, fares: all, hidden_no_pet_data: 0, nearby };
   cache.set(key, { at: now.getTime(), v });
   if (cache.size > 2000) cache.delete(cache.keys().next().value!);
   return finalize(v, pet, cached);
@@ -161,7 +187,9 @@ export function travelpayoutsProvider(c: FlightsCfg, now: () => Date = () => new
     return r.fares.map((f) => ({ airline: `${f.airline_name} (${f.airline_iata})`, flight: f.airline_iata + f.flight_number, date: f.departure_at.slice(0, 10),
       price: f.price, currency: f.currency.toUpperCase(), collected_at: f.found_at || "", age_basis: (f.found_at ? "found_at" : "within_48h") as "found_at" | "within_48h",
       source: (r.test_data ? "TEST DATA · " : "") + FARES_SOURCE, source_url: f.live_price_url, real: true,
-      pet: { cabin: f.pet.cabin, hold: f.pet.hold, policy_url: f.pet.policy_url, checked: f.pet.last_verified } }));
+      pet: { cabin: f.pet.cabin, hold: f.pet.hold, policy_url: f.pet.policy_url, checked: f.pet.last_verified } }))
+      .concat((r.nearby || []).map((n) => ({ airline: "", flight: "", date: n.date, price: n.price, currency: n.currency.toUpperCase(), collected_at: n.found_at,
+        age_basis: "found_at" as const, source: (r.test_data ? "TEST DATA · " : "") + FARES_SOURCE, source_url: n.live_price_url, real: true, near: n.offset } as any)));
   };
 }
 export function travelpayoutsSearchUrl(c: FlightsCfg) {

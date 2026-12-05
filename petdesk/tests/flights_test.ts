@@ -75,14 +75,22 @@ Deno.test({ name: "handle: provider rows via cfg.fares; Starter refused; empty c
   await call("profile", { token: pro.j.token, agency_name: "Test Agency" });
   const iss = await call("issue", { token: pro.j.token, route: { from: "US", to: "FR", pet: "dog", date: FX_DATE }, langs: ["en", "es"], pet_name: "Milo" }); assertEquals(iss.s, 200);
   const r = await call("fares", { token: pro.j.token, ref: iss.j.ref }); assertEquals(r.s, 200); assertEquals(r.j.provider, "on");
-  assertEquals(r.j.fares.map((f: any) => f.price), [421, 512, 538, 604]); assert(r.j.fares.every((f: any) => f.real === true));
-  assertEquals(r.j.fares[0].age_basis, "found_at"); assertEquals(r.j.fares[2].age_basis, "within_48h"); assertEquals(r.j.fares[2].collected_at, "");
+  const exact = r.j.fares.filter((f: any) => f.near === undefined), near = r.j.fares.filter((f: any) => f.near !== undefined);
+  assertEquals(exact.map((f: any) => f.price), [421, 512, 538, 604]);
+  // nearest recorded fares within ±3 days (month-matrix), each with its own date + found_at; +4 days excluded
+  assertEquals(near.map((f: any) => [f.date, f.near, f.price]), [["2027-01-16", 1, 479], ["2027-01-13", -2, 466], ["2027-01-18", 3, 452]]);
+  assert(near.every((f: any) => f.collected_at && f.age_basis === "found_at" && f.source_url.includes("trs=588802") && decodeURIComponent(f.source_url).includes("NYC"))); assert(r.j.fares.every((f: any) => f.real === true));
+  assertEquals(exact[0].age_basis, "found_at"); assertEquals(exact[2].age_basis, "within_48h"); assertEquals(exact[2].collected_at, "");
   assert(r.j.fares[1].source_url.startsWith("https://tp.media/r?marker=793434") && r.j.fares[1].source_url.includes("trs=588802"));
   assertEquals(r.j.fares[1].airline, "Air France (AF)"); assert(r.j.fares[1].pet.cabin && r.j.fares[1].pet.policy_url);
   assert(!r.t.includes("tok-secret-xyz"));
   // Empty cache on the route -> no rows (the client shows « No recent fare recorded » + Check live price)
   const iss2 = await call("issue", { token: pro.j.token, route: { from: "US", to: "FR", pet: "dog", date: "2027-02-01" }, langs: ["en", "es"], pet_name: "Milo" });
   const e = await call("fares", { token: pro.j.token, ref: iss2.j.ref }); assertEquals([e.s, e.j.fares.length, e.j.provider], [200, 0, "on"]);
+  // exact day empty but nearby days recorded -> only nearby rows (here 2027-01-14: nearest first, cheaper first on a tie)
+  const iss3 = await call("issue", { token: pro.j.token, route: { from: "US", to: "FR", pet: "dog", date: "2027-01-14" }, langs: ["en", "es"], pet_name: "Milo" });
+  const nb = await call("fares", { token: pro.j.token, ref: iss3.j.ref });
+  assertEquals(nb.j.fares.map((f: any) => [f.date, f.near]), [["2027-01-13", -1], ["2027-01-15", 1], ["2027-01-16", 2]]);
   const st = await call("login", { license_key: "TRIAL000-AAAA1111-BBBB2222-CCCC3333" });
   const s2 = await call("fares", { token: st.j.token, ref: iss.j.ref }); assertEquals(s2.s, 403);
   delete cfg.fares; const off = await call("fares", { token: pro.j.token, ref: iss.j.ref }); assertEquals([off.j.fares.length, off.j.provider], [0, null]);

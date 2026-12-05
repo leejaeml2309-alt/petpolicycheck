@@ -63,28 +63,30 @@ function render(){
   [].slice.call(document.querySelectorAll('.pd-pro-only')).forEach(function(el){el.hidden=!pro;});
   [].slice.call(document.querySelectorAll('.pd-owner-only')).forEach(function(el){el.hidden=pro&&!OWNER();});
   [].slice.call(document.querySelectorAll('.pd-member-only')).forEach(function(el){el.hidden=!(pro&&!OWNER());});
-  if(pro){$('#pd-h1').textContent=t('pro_h1');var pl=$('#pd-pass-h').parentNode.querySelector('.pd-lead');if(pl)pl.textContent=t('pass_lead_pro');
+  if(pro){$('#pd-h1').textContent=t('pro_h1');var pl=GEN?null:$('#pd-pass-h').parentNode.querySelector('.pd-lead');if(pl)pl.textContent=t('pass_lead_pro');
     var mg=document.querySelector('.pd-statusbar a[href*="gumroad.com/library"]');if(mg)mg.hidden=!OWNER();
     var th=$('#pd-tools-h');if(th)th.textContent=t('pro_tools');}
   $('#pd-who').textContent=pro?(OWNER()?t('who_owner',{email:a.email_masked||'—',last4:a.license_last4,used:a.seats_used,max:a.seats}):t('who_member',{label:a.seat_label||'',agency:a.agency_name||'—'}))
     :t('who',{email:a.email_masked||'—',last4:a.license_last4});
   $('#pd-agency').value=a.agency_name||'';$('#pd-agency').disabled=pro&&!OWNER();$('#pd-save-agency').hidden=pro&&!OWNER();
   var q=a.quota,bar=$('#pd-quota-bar');
-  if(q.limit===null){$('#pd-quota').textContent=t('quota_pro',{used:q.used});bar.parentNode.hidden=true;$('#pd-issue').disabled=false;$('#pd-quota-full').hidden=true;}
+  if(q.limit===null){$('#pd-quota').textContent=t('quota_pro',{used:q.used});bar.parentNode.hidden=true;if($('#pd-issue')){$('#pd-issue').disabled=false;$('#pd-quota-full').hidden=true;}}
   else{$('#pd-quota').textContent=t('quota',{used:q.used,limit:q.limit});
   bar.style.width=Math.min(100,q.used/q.limit*100)+'%';
-  var full=q.used>=q.limit;$('#pd-issue').disabled=full;$('#pd-quota-full').hidden=!full;}
+  var full=q.used>=q.limit;if($('#pd-issue')){$('#pd-issue').disabled=full;$('#pd-quota-full').hidden=!full;}}
   var ul=$('#pd-recent');ul.innerHTML='';
   (a.passports||[]).forEach(function(p){
     var li=document.createElement('li');
-    li.innerHTML='<code>'+esc(p.ref)+'</code> '+esc(p.route.from+' → '+p.route.to)+(p.client_ref?' · '+esc(p.client_ref):'')+' · '+esc(p.langs.join(' + ').toUpperCase())+' <a href="'+printUrl(p)+'" target="_blank" rel="noopener">'+esc(t('reopen'))+'</a>';
+    li.innerHTML='<code>'+esc(p.ref)+'</code> '+esc(p.route.from+' → '+p.route.to)+(p.client_ref?' · '+esc(p.client_ref):'')+' · '+esc(p.langs.join(' + ').toUpperCase())+' <a href="'+printUrl(p)+'"'+(GEN?'':' target="_blank" rel="noopener"')+'>'+esc(t('reopen'))+'</a>';
     ul.appendChild(li);
   });
   $('#pd-recent-empty').hidden=!!(a.passports||[]).length;
   renderWatch();
   if(pro){renderSeats();renderLogo();}
 }
-function printUrl(p){return 'print.html?ref='+encodeURIComponent(p.ref);}
+/* EN desk: one client-file generator (data-gen-url); other languages keep print.html until translated */
+var GEN=document.documentElement.getAttribute('data-gen-url');
+function printUrl(p){return (GEN||'print.html')+'?ref='+encodeURIComponent(p.ref);}
 function readRoute(){
   var r={};['from','to','state','airline','pet','date','ret'].forEach(function(k){var el=$('#pd-'+k);r[k]=el?el.value:'';});
   r.retdate=$('#pd-retdate').value;return r;
@@ -253,8 +255,8 @@ function fillSelects(){
   fr.onload=function(){
     restoreLang();var tries=0;(function wait(){
       try{var d=fr.contentDocument;var f=d.getElementById('from');
-        if(f&&f.options.length>1){['from','to','state','airline'].forEach(function(k){$('#pd-'+k).innerHTML=d.getElementById(k).innerHTML;});
-          $('#pd-to').value='FR';fr.remove();restoreLang();if(S.acc)renderWatch();return;}
+        if(f&&f.options.length>1){['from','to','state','airline'].forEach(function(k){var el=$('#pd-'+k);if(el)el.innerHTML=d.getElementById(k).innerHTML;});
+          if($('#pd-to'))$('#pd-to').value='FR';fr.remove();restoreLang();if(S.acc)renderWatch();return;}
       }catch(e){}
       if(++tries<60)setTimeout(wait,100);
     })();
@@ -264,7 +266,7 @@ function fillSelects(){
 
 function init(){
   $('#pd-form').addEventListener('submit',doLogin);
-  $('#pd-issue').addEventListener('click',doIssue);
+  if($('#pd-issue'))$('#pd-issue').addEventListener('click',doIssue);
   $('#pd-save-agency').addEventListener('click',doProfile);
   $('#pd-save-watch').addEventListener('click',doWatch);
   $('#pd-seat-add').addEventListener('click',doSeatAdd);
