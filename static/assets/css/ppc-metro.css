@@ -792,3 +792,11 @@ html.ppc-v2 .ppc-metro--v9 .ppc-metro__you,
 .ppc-al__cue--prev span{margin-left:2px}
 .ppc-al__cue--next span{margin-right:2px}
 .ppc-al__cue:focus-visible{outline:2px solid #f0d58c;outline-offset:-2px}
+
+/* 2026-12-06 L8: 4-station line fits phones down to 320px (labels wrap on whole words, no sideways scroll) */
+@media (max-width:420px){
+  #ppc-metro.ppc-metro--al.ppc-metro--few:not(.ppc-metro--mil) .ppc-al{width:100%;min-width:0;padding:0 4px}
+  #ppc-metro.ppc-metro--al.ppc-metro--few:not(.ppc-metro--mil) .ppc-al__st{flex:1 1 0;min-width:0}
+  #ppc-metro.ppc-metro--al.ppc-metro--few:not(.ppc-metro--mil) .ppc-al__st a{padding:0 2px}
+  #ppc-metro.ppc-metro--al.ppc-metro--few:not(.ppc-metro--mil) .ppc-al__lbl{white-space:normal;text-align:center;max-width:100%;overflow-wrap:normal;word-break:normal;hyphens:none}
+}
