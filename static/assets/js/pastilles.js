@@ -159,7 +159,7 @@ function boot(){
  var brand=document.querySelector('header.top a.brand, header.map-nav a.brand');
  if(brand){
   brand.setAttribute('aria-label', LNG==='ko' ? 'PetPolicyCheck — 홈' : 'PetPolicyCheck — Home');
-  if(ppcLangRoot){ try{ brand.setAttribute('href', ppcLangRoot+'/'); }catch(e){} }
+  if(ppcLangRoot){ try{ brand.setAttribute('href', ppcLangRoot==='/ko' ? '/' : ppcLangRoot+'/'); }catch(e){} }
   if(!brand.querySelector('.lbadge')){
    brand.insertAdjacentHTML('afterbegin','<span class="lbadge"><img src="'+up+'assets/img/logo-mark-header.png" width="62" height="48" alt="PetPolicyCheck"></span>');
   } else {
