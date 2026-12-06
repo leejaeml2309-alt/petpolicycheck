@@ -33,6 +33,34 @@ function ppcPassES(){try{var d=document.documentElement;if((d.getAttribute('data
     } catch (e) {}
     return FEE_SEC[lang];
   }
+  /* Long short-answer warning already added by computePassport (EN + ES today). */
+  const FEE_SEC_WARN = {
+    en: "At least one number for this airline comes from a secondary source: confirm with the airline before paying.",
+    es: "Al menos una cifra de esta aerolínea proviene de una fuente secundaria: confírmela con la aerolínea antes de pagar."
+  };
+  function secondaryAdvicePhrases(lang) {
+    var out = [], seen = Object.create(null);
+    function add(s) { if (s && !seen[s]) { seen[s] = 1; out.push(s); } }
+    add(FEE_SEC_WARN.en); add(FEE_SEC_WARN.es);
+    Object.keys(FEE_SEC).forEach(function (l) { add(FEE_SEC[l]); });
+    try {
+      var packs = (typeof window !== 'undefined' && window.PETDESK_I18N) || {};
+      Object.keys(packs).forEach(function (l) {
+        if (packs[l] && packs[l].gen_fee_secondary) add(packs[l].gen_fee_secondary);
+      });
+    } catch (e) {}
+    if (lang) add(feeSecLabel(lang));
+    return out;
+  }
+  function alreadyHasSecondaryAdvice(text, lang, label) {
+    if (!text) return false;
+    if (label && text.indexOf(label) >= 0) return true;
+    var phrases = secondaryAdvicePhrases(lang);
+    for (var i = 0; i < phrases.length; i++) {
+      if (phrases[i] && text.indexOf(phrases[i]) >= 0) return true;
+    }
+    return false;
+  }
 
   const CARRIER_WORD = {
     en: 'carrier',
@@ -120,7 +148,9 @@ function ppcPassES(){try{var d=document.documentElement;if((d.getAttribute('data
       .replace(/[·,;:\s]+$/g, '')
       .trim();
     var label = feeSecLabel(lang);
-    if (hadSec && out.indexOf(label) < 0) out = (out ? out.replace(/[.\s]+$/, '') + '. ' : '') + label;
+    /* Don't append the short secondary-source label when the long warning
+       ("At least one number…") — or its ES/FR/DE/IT/JA equivalent — is already in the text. */
+    if (hadSec && !alreadyHasSecondaryAdvice(out, lang, label)) out = (out ? out.replace(/[.\s]+$/, '') + '. ' : '') + label;
     if (INTERNAL_RE.test(out)) {
       INTERNAL_RE.lastIndex = 0;
       out = out.replace(INTERNAL_RE, '').replace(/\s{2,}/g, ' ').trim();
@@ -196,7 +226,7 @@ function ppcPassES(){try{var d=document.documentElement;if((d.getAttribute('data
         const names = legs.flatMap(l => [F.countries[l.to] && F.countries[l.to].name, F.countries[l.from] && F.countries[l.from].name]).filter(Boolean);
         const br = (a.banned_routes || '').split(a.name.replace(/ \(.*\)/, '')).join('');
         names.forEach(nm => { const short = nm.replace(/ \(.*\)/, ''); if (short !== 'United States' && br.toLowerCase().includes(short.toLowerCase())) warn.push(`Route restriction on ${a.name}: "${a.banned_routes}"`); });
-        if (/needs_review|secondary|recheck/.test(a.verification_level)) warn.push((ppcPassES()?'Al menos una cifra de esta aerolínea proviene de una fuente secundaria: confírmela con la aerolínea antes de pagar.':'At least one number for this airline comes from a secondary source: confirm with the airline before paying.'));
+        if (/needs_review|secondary|recheck/.test(a.verification_level)) warn.push(FEE_SEC_WARN[passLang()] || FEE_SEC_WARN.en);
         airline = Object.assign({ cabinOK, warn: [...new Set(warn)] }, a);
         if (cabinOK) timeline.push({ leg: 1, legLabel: `${legs[0].from} → ${legs[0].to}`, when: 'D-30', date: minus(legs[0].date, 30), id: 'airline_specific',
           text: `${a.name}: cabin fee ${a.cabin_fee_usd_or_local || 'n/a'} · weight ${a.max_weight_cabin_lb_kg} · ${formatDimList(a.underseat_soft_dims_in_cm, passLang())}`, source: a.official_policy_url });

@@ -82,7 +82,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </form>
   <p class="pd-msg err" id="pd-login-msg" role="alert" hidden></p>
   <p class="fine">Ihr Schlüssel steht in der Gumroad-Quittung per E-Mail und auf der Inhaltsseite des Produkts. Verloren? Nutzen Sie die <a href="https://gumroad.com/license-key-lookup" rel="noopener" target="_blank">Gumroad-Schlüsselsuche</a>.</p>
-  <p class="fine">Team member? Enter the seat key your agency gave you (it starts with PDS-).</p>
+  <p class="fine">Teammitglied? Geben Sie den Platzschlüssel ein, den Ihnen Ihre Agentur gegeben hat (er beginnt mit PDS-).</p>
   <p class="fine">Noch kein Abo? <a href="../">Zum Starter-Tarif</a>: Der erste Monat ist kostenlos.</p>
 </section>
 
@@ -104,13 +104,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 
   <section class="pd-card pd-pro-only" id="pd-seats-card" aria-labelledby="pd-seats-h" hidden>
-    <h2 class="pd-h2" id="pd-seats-h">Team seats</h2>
-    <p class="pd-lead">Pet Desk Pro includes 5 seats: you (the license holder) and up to 4 team members. Each seat works on one device at a time; signing in on a new device signs the old one out.</p>
+    <h2 class="pd-h2" id="pd-seats-h">Teamplätze</h2>
+    <p class="pd-lead">Pet Desk Enterprise umfasst 5 Plätze: Sie (der Lizenzinhaber) und bis zu 4 Teammitglieder. Jeder Platz funktioniert jeweils auf einem Gerät; die Anmeldung auf einem neuen Gerät meldet das alte ab.</p>
     <p class="pd-quota" id="pd-seats-count"></p>
     <ul class="pd-seats" id="pd-seats-list"></ul>
-    <div class="pd-seatadd pd-owner-only"><label>Seat name<input type="text" id="pd-seat-label" maxlength="40" placeholder="e.g. Front desk 2"></label><button class="btn-pro pri" type="button" id="pd-seat-add">Add a seat</button></div>
-    <div class="pd-keybox" id="pd-seat-keybox" role="status" hidden><span id="pd-seat-keytxt"></span><br><code id="pd-seat-key"></code><button class="btn-pro ghost sm" type="button" id="pd-seat-copy">Copy</button></div>
-    <p class="fine pd-member-only" hidden>Only the license holder can add or remove seats.</p>
+    <div class="pd-seatadd pd-owner-only"><label>Platzname<input type="text" id="pd-seat-label" maxlength="40" placeholder="z. B. Empfang 2"></label><button class="btn-pro pri" type="button" id="pd-seat-add">Einen Platz hinzufügen</button></div>
+    <div class="pd-keybox" id="pd-seat-keybox" role="status" hidden><span id="pd-seat-keytxt"></span><br><code id="pd-seat-key"></code><button class="btn-pro ghost sm" type="button" id="pd-seat-copy">Kopieren</button></div>
+    <p class="fine pd-member-only" hidden>Nur der Lizenzinhaber kann Plätze hinzufügen oder entfernen.</p>
     <p class="pd-msg err" id="pd-seats-msg" role="alert" hidden></p>
   </section>
 
@@ -120,10 +120,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   </section>
 
   <section class="pd-card pd-pro-only" id="pd-brand-card" aria-labelledby="pd-brand-h" hidden>
-    <h2 class="pd-h2" id="pd-brand-h">Agency logo on passports</h2>
-    <p class="pd-lead">Your logo is printed next to your agency name on every Pro passport. PNG or JPEG, up to 200 KB. A wide logo on a white or transparent background prints best.</p>
-    <div class="pd-logo-row"><img id="pd-logo-img" class="pd-logo-prev" alt="" hidden><span class="fine" id="pd-logo-none">No logo yet: passports show your agency name only.</span></div>
-    <p class="pd-row pd-owner-only"><input class="pd-file" type="file" id="pd-logo-file" accept="image/png,image/jpeg"><label for="pd-logo-file" class="btn-pro ghost" style="flex-direction:row">Upload logo</label> <button class="btn-pro ghost" type="button" id="pd-logo-remove" hidden>Remove logo</button> <span class="pd-msg ok" id="pd-logo-ok" hidden></span></p>
+    <h2 class="pd-h2" id="pd-brand-h">Agenturlogo auf den Pässen</h2>
+    <p class="pd-lead">Ihr Logo wird neben dem Namen Ihrer Agentur auf jedem Enterprise-Pass gedruckt. PNG oder JPEG, bis 200 KB. Ein breites Logo auf weißem oder transparentem Hintergrund druckt am besten.</p>
+    <div class="pd-logo-row"><img id="pd-logo-img" class="pd-logo-prev" alt="" hidden><span class="fine" id="pd-logo-none">Noch kein Logo: Auf den Pässen erscheint nur der Name Ihrer Agentur.</span></div>
+    <p class="pd-row pd-owner-only"><input class="pd-file" type="file" id="pd-logo-file" accept="image/png,image/jpeg"><label for="pd-logo-file" class="btn-pro ghost" style="flex-direction:row">Logo hochladen</label> <button class="btn-pro ghost" type="button" id="pd-logo-remove" hidden>Logo entfernen</button> <span class="pd-msg ok" id="pd-logo-ok" hidden></span></p>
     <p class="pd-msg err" id="pd-logo-msg" role="alert" hidden></p>
   </section>
 
@@ -156,8 +156,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><h4 data-i18n="site.foot.aboutcol">Über uns</h4><ul><li><a data-i18n="site.foot.about" href="/de/about.html">Über uns &amp; Hinweis</a></li><li><a data-i18n="site.foot.terms" href="/de/terms.html">AGB</a></li><li><a data-i18n="site.foot.refund" href="/de/refund-policy.html">Rückerstattung</a></li><li><a data-i18n="site.foot.privacy" href="/de/privacy.html">Datenschutz</a></li><li><a data-i18n="site.foot.contact" href="/de/contact.html">Kontakt</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">Unser Reiseblog</a></li></ul></div>
 </div>
 <div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/de/terms.html">Terms</a>.</p></div></footer>
-<script src="/assets/js/petdesk-i18n.js?v=20261206ent1"></script>
-<script src="/assets/js/petdesk.js?v=20261206ent1" defer></script>
+<script src="/assets/js/petdesk-i18n.js?v=20261207desk1"></script>
+<script src="/assets/js/petdesk.js?v=20261207desk1" defer></script>
 <script src="/assets/js/petdesk-crate.js?v=20261206ent1" defer></script>
 <script src="/assets/js/petdesk-alerts.js?v=20261206ent1" defer></script>
 <script src="/assets/site-search.js?v=20261129b1" defer></script>
