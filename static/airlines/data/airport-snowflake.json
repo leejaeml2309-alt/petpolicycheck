@@ -1341,5 +1341,199 @@
    "route": "Flies Tokyo-US/Canada/Korea; no pets at all",
    "snub": null
   }
+ },
+ {
+  "slug": "aegean",
+  "name": "Aegean",
+  "status": "verified",
+  "verified": "Last verified Dec 6, 2026",
+  "source": "https://en.aegeanair.com/travel-info/travelling-with-aegean/special-assistance/traveling-with-pet/",
+  "summary": "Cabin: Yes · Hold: Yes",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes. One cat or dog in the cabin, up to 8 kg with the container.",
+   "species": "Cats and dogs in the cabin. Larger cats and dogs may use the hold.",
+   "size": "Cabin: 55 × 40 × 23 cm. DH8-100 and ATR: 40 × 25 × 25 cm.",
+   "weight": "Cabin: 8 kg, pet and container together.",
+   "size_cabin": [
+    "Cabin: 55 × 40 × 23 cm. DH8-100 and ATR: 40 × 25 × 25 cm."
+   ],
+   "weight_cabin": [
+    "Cabin: 8 kg, pet and container together."
+   ],
+   "carrier_type": [
+    "Aegean recommends a soft carrier; a hard carrier may not fit every aircraft."
+   ]
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "Cats and dogs over 8 kg can travel in the hold.",
+   "crate": [
+    "Food and water cups must be reachable from outside."
+   ],
+   "size_hold": [
+    "Hold, medium (8–25 kg including the container): at most 71 × 52 × 55 cm. Hold, large (over 25 kg): at most 105 × 75 × 79 cm."
+   ],
+   "weight_hold": [
+    "Hold medium is 8–25 kg including the container. Hold large is over 25 kg including the container."
+   ],
+   "breed": "",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "Dogs and cats to Dubai, Abu Dhabi and Saudi Arabia travel only as cargo. Into the UK, only London Heathrow, and only as cargo. From the UK, cabin or hold is allowed except from London Gatwick, which is cargo only.",
+   "snub": null
+  }
+ },
+ {
+  "slug": "air-europa",
+  "name": "Air Europa",
+  "status": "verified",
+  "verified": "Last verified Dec 6, 2026",
+  "source": "https://www.aireuropa.com/us/en/aea/travel-information/passengers/pets.html",
+  "summary": "Cabin: Yes · Hold: Yes",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes. Dogs and cats in a soft carrier. The pet itself may not exceed 8 kg.",
+   "species": "Dogs and cats in the cabin. Other species go as cargo on long-haul.",
+   "size": "Cabin: soft carrier, 40 × 30 × 30 cm. No rigid plastic.",
+   "weight": "The pet may not exceed 8 kg. Pet plus carrier may not exceed 10 kg.",
+   "size_cabin": [
+    "Cabin: soft carrier, 40 × 30 × 30 cm."
+   ],
+   "weight_cabin": [
+    "The pet may not exceed 8 kg. Pet plus carrier may not exceed 10 kg."
+   ],
+   "carrier_type": [
+    "The carrier is soft, flexible, ventilated and waterproof. Rigid plastic carriers are not allowed in the cabin."
+   ]
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "Cats and dogs can travel in the hold, up to 50 kg with the kennel.",
+   "crate": [
+    "Wire-mesh containers are not allowed."
+   ],
+   "size_hold": [
+    "Hold kennels are rigid, with a metal door, IATA-approved, up to 83 cm high × 121 cm wide × 134 cm long."
+   ],
+   "weight_hold": [
+    "In the hold, pet plus kennel may not exceed 50 kg."
+   ],
+   "breed": "",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "Pets to or from the United Kingdom travel with Air Europa Cargo.",
+   "snub": null
+  }
+ },
+ {
+  "slug": "brussels-airlines",
+  "name": "Brussels Airlines",
+  "status": "verified",
+  "verified": "Last verified Dec 6, 2026",
+  "source": "https://www.brusselsairlines.com/us/en/special-care/pets/cats-and-small-dogs-in-the-cabin",
+  "summary": "Cabin: Yes · Hold: Check with airline",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes. Cats and small dogs, up to 8 kg / 18 lb with the bag.",
+   "species": "Only cats and small dogs are described for the cabin.",
+   "size": "55 × 40 × 23 cm, or 22 × 16 × 9 in. Soft enough to go under the seat.",
+   "weight": "8 kg / 18 lb, including the bag.",
+   "size_cabin": [
+    "55 × 40 × 23 cm, or 22 × 16 × 9 in."
+   ],
+   "weight_cabin": [
+    "8 kg / 18 lb, including the bag."
+   ],
+   "carrier_type": [
+    "The bag has no sturdy frame, wheels or telescopic handle."
+   ]
+  },
+  "hold": {
+   "status": "Check with airline",
+   "option": "Hold weights and hold fees are not on the cabin page. Check with the airline.",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "No cabin pets on flights to the United Kingdom. From the United Kingdom, pets are accepted except from London Gatwick.",
+   "snub": null
+  }
+ },
+ {
+  "slug": "condor",
+  "name": "Condor",
+  "status": "verified",
+  "verified": "Last verified Dec 6, 2026",
+  "source": "https://www.condor.com/eu/flight-preparation/baggage-and-animals/travelling-with-pets/pets-in-cabin.jsp",
+  "summary": "Cabin: Yes · Hold: Yes",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes. Small cats and dogs only, one animal per carrier, up to 8 kg.",
+   "species": "Cats and dogs. The number in the cabin is limited.",
+   "size": "Cabin: 55 cm long × 40 cm wide × 23 cm high.",
+   "weight": "Cabin: 8 kg, box and animal together.",
+   "size_cabin": [
+    "Cabin: 55 cm long × 40 cm wide × 23 cm high."
+   ],
+   "weight_cabin": [
+    "Cabin: 8 kg, box and animal together."
+   ],
+   "carrier_type": [
+    "The carrier is ventilated, waterproof, lockable and within IATA Live Animal Regulations."
+   ]
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "On direct Condor flights, a dog or cat can travel in the hold.",
+   "crate": [
+    "On direct flights the animal travels in an IATA crate."
+   ],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "Hold pets do not transfer onto partner airlines.",
+   "snub": null
+  }
+ },
+ {
+  "slug": "lot",
+  "name": "LOT Polish Airlines",
+  "status": "verified",
+  "verified": "Last verified Dec 6, 2026",
+  "source": "https://www.lot.com/pl/en/journey/special-services/traveling-with-pets",
+  "summary": "Cabin: Yes · Hold: Yes",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes. A dog, cat or ferret, up to 8 kg with the container.",
+   "species": "Dogs, cats and ferrets in the cabin. Other animals only as cargo.",
+   "size": "B787, B777 and B737: 55 × 40 × 20 cm. E-Jets: 45 × 30 × 20 cm.",
+   "weight": "8 kg, animal and container together.",
+   "size_cabin": [
+    "B787, B777 and B737: 55 × 40 × 20 cm. E-Jets: 45 × 30 × 20 cm."
+   ],
+   "weight_cabin": [
+    "8 kg, animal and container together."
+   ],
+   "carrier_type": [
+    "The animal stays in a transporter or a soft bag."
+   ]
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "Pets can also travel in the baggage hold, or as cargo.",
+   "crate": [],
+   "size_hold": [],
+   "weight_hold": [],
+   "breed": "",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "The United Kingdom and the UAE are cargo only. Iceland is not allowed.",
+   "snub": null
+  }
  }
 ]

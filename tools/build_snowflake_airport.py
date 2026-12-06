@@ -209,12 +209,14 @@ SHORT = {'american': 'American', 'delta': 'Delta', 'united': 'United', 'alaska':
          'aeromexico': 'Aeromexico', 'volaris': 'Volaris', 'viva-aerobus': 'Viva Aerobus',
          'air-france': 'Air France', 'british-airways': 'British Airways', 'lufthansa': 'Lufthansa',
          'iberia': 'Iberia', 'ita-airways': 'ITA Airways', 'finnair': 'Finnair', 'sas': 'SAS',
+         'aegean': 'Aegean', 'air-europa': 'Air Europa', 'brussels-airlines': 'Brussels',
+         'condor': 'Condor', 'lot': 'LOT',
          'ana': 'ANA', 'jal': 'JAL', 'peach': 'Peach', 'zipair': 'ZIPAIR', 'korean-air': 'Korean Air',
          'asiana': 'Asiana', 'jeju-air': 'Jeju Air', 'tway': 'T’way Air', 'air-premia': 'Air Premia'}
 # angle in screen degrees (0 = right, 90 = down)
 BRANCHES = [
     ('A', 'Top USA', -90, ['delta', 'united', 'american', 'southwest', 'alaska', 'jetblue']),
-    ('B', 'Europe', -30, ['iberia', 'ita-airways', 'finnair', 'sas']),
+    ('B', 'Europe', -30, ['iberia', 'ita-airways', 'finnair', 'sas', 'aegean', 'air-europa', 'brussels-airlines', 'condor', 'lot']),
     ('C', 'Asia', 30, ['asiana', 'air-premia', 'jeju-air', 'tway', 'peach', 'zipair']),
     ('D', 'Top World', 90, ['air-france', 'british-airways', 'lufthansa', 'korean-air', 'ana', 'jal']),
     ('E', 'Canada & Mexico', 150, ['air-canada', 'westjet', 'porter', 'air-transat', 'aeromexico', 'volaris', 'viva-aerobus']),
@@ -304,14 +306,15 @@ def build_svg(data):
                     f(sx), f(sy), f(px - nx * 14), f(py - ny * 14),
                     f(px), f(py), f(rot), PLANE,
                     f(lx), f(ly), anc, gate, html.escape(SHORT[slug])))
+    n_air = sum(len(ss) for _, _, _, ss in BRANCHES)
     ra = P['hall'] - 11
     hall = ('<g class="sf-hall" aria-hidden="true"><circle cx="{cx}" cy="{cy}" r="{r}" class="sf-hall-c"/>'
             '<circle cx="{cx}" cy="{cy}" r="{r2}" class="sf-hall-i"/>'
             '<path id="sf-arc-top" d="M {x1},{cy} A {ra},{ra} 0 0 1 {x2},{cy}" fill="none"/>'
             '<path id="sf-arc-bot" d="M {bx1},{cy} A {rb},{rb} 0 0 0 {bx2},{cy}" fill="none"/>'
             '<text class="sf-hall-t"><textPath href="#sf-arc-top" startOffset="50%" text-anchor="middle">CENTRAL HALL</textPath></text>'
-            '<text class="sf-hall-t"><textPath href="#sf-arc-bot" startOffset="50%" text-anchor="middle">· 35 AIRLINES ·</textPath></text>'
-            ).format(cx=f(cx), cy=f(cy), r=P['hall'], r2=P['hall'] - 22, ra=ra, rb=ra + 7,
+            '<text class="sf-hall-t"><textPath href="#sf-arc-bot" startOffset="50%" text-anchor="middle">· {n_air} AIRLINES ·</textPath></text>'
+            ).format(cx=f(cx), cy=f(cy), r=P['hall'], r2=P['hall'] - 22, ra=ra, rb=ra + 7, n_air=n_air,
                      x1=f(cx - ra), x2=f(cx + ra), bx1=f(cx - ra - 7), bx2=f(cx + ra + 7))
     star = []
     for k in range(6):
@@ -325,8 +328,8 @@ def build_svg(data):
     hall += '<g class="sf-flake">%s</g><circle cx="%s" cy="%s" r="4" class="sf-hub"/>' % (''.join(star), f(cx), f(cy))
     hall += '<text x="%s" y="%s" class="sf-n">N</text></g>' % (f(cx), f(cy - P['hall'] - 6))
     svg = ('<svg class="sf-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" role="group" '
-           'aria-labelledby="sf-title"><title id="sf-title">Snowflake Airport: Central Hall · 35 airlines parked on six concourses</title>%s%s%s%s<g class="sf-planes">%s</g></svg>') % (
-        W, H, W, H, ''.join(g), ''.join(spines), hall, ''.join(signs), ''.join(planes))
+           'aria-labelledby="sf-title"><title id="sf-title">Snowflake Airport: Central Hall · %d airlines parked on six concourses</title>%s%s%s%s<g class="sf-planes">%s</g></svg>') % (
+        W, H, W, H, n_air, ''.join(g), ''.join(spines), hall, ''.join(signs), ''.join(planes))
     return svg
 
 # ---------- 3. page ----------
@@ -364,7 +367,7 @@ def build_main(data, svg):
 
 def main():
     data = build_data()
-    assert len(data) == 35, len(data)
+    assert len(data) == sum(len(b[3]) for b in BRANCHES), len(data)
     blob = json.dumps(data, ensure_ascii=False)
     assert '®' not in blob
     svg = build_svg(data)
