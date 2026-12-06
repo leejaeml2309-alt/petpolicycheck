@@ -216,6 +216,10 @@ SHORT = {'american': 'American', 'delta': 'Delta', 'united': 'United', 'alaska':
 # angle in screen degrees (0 = right, 90 = down)
 BRANCHES = [
     ('A', 'Top USA', -90, ['delta', 'united', 'american', 'southwest', 'alaska', 'jetblue']),
+    # B is sized for 14 gates (see EUROPE_SLOTS). B1–B9 are the slugs below.
+    # Next Europe PR: append these slugs, in order, after "lot". They occupy
+    # B10–B14 at europe_radius(9)..europe_radius(13) and must not reflow B1–B9:
+    #   swiss, austrian, tap-air-portugal, eurowings, klm
     ('B', 'Europe', -30, ['iberia', 'ita-airways', 'finnair', 'sas', 'aegean', 'air-europa', 'brussels-airlines', 'condor', 'lot']),
     ('C', 'Asia', 30, ['asiana', 'air-premia', 'jeju-air', 'tway', 'peach', 'zipair']),
     ('D', 'Top World', 90, ['air-france', 'british-airways', 'lufthansa', 'korean-air', 'ana', 'jal']),
@@ -227,12 +231,26 @@ P = dict(hall=62, off=30, lab=19)
 # hexagon at exactly -90/-30/30/90/150/210 deg. Gates are spread evenly (cell-centred) over the same
 # zone [ZA, ZB] of every pier, so a 4-gate pier and a 7-gate pier have the identical silhouette.
 R_CAP, ZA, ZB = 318.0, 94.0, 311.0
+# Europe is extended past the hexagon. Slots 0–8 are filled; 9–13 stay empty.
+EUROPE_SLOTS = 14
+# More USA (F) uses (ZB-ZA)/6 ≈ 36px. Fourteen gates at that step run off the
+# sheet, so Europe uses the widest step that still keeps B14 and the pier name
+# inside the map. Gates sit on the open side of the pier (away from concourse C).
+EUROPE_STEP = 34.5
+EUROPE_R0 = 145.0
+def europe_radius(slot):
+    """slot 0 = gate B1 (innermost). B10–B14 are slots 9–13 (next PR)."""
+    return EUROPE_R0 + (slot + 0.5) * EUROPE_STEP
+EUROPE_CAP = europe_radius(EUROPE_SLOTS - 1) + EUROPE_STEP
 # label side per branch: 'alt' = alternate both sides (vertical concourses A/D);
 # +1/-1 = single side, chosen so every label lies in the wide right/left wedges.
 ALT_FIRST = {'D': -1}  # D starts on the right so its 3rd gate label clears the E concourse title
 SIDES = {'A': 'alt', 'D': 'alt', 'B': 1, 'C': -1, 'E': 1, 'F': -1}
 PLANE = 'M0,-13 C1.6,-13 2.4,-11 2.4,-8.5 L2.4,-3 L13,3 L13,5.6 L2.4,2.6 L2.2,8.6 L5.6,11.2 L5.6,13 L0,11.8 L-5.6,13 L-5.6,11.2 L-2.2,8.6 L-2.4,2.6 L-13,5.6 L-13,3 L-2.4,-3 L-2.4,-8.5 C-2.4,-11 -1.6,-13 0,-13 Z'
 W, H = 860, 680
+# Wider canvas so the extended Europe pier (past the hexagon) stays on the sheet.
+# Hall centre stays at W/2, H/2. Do not change W or the other five piers move.
+VIEW_X, VIEW_Y, VIEW_W, VIEW_H = 0, -48, 1080, 740
 CAPS = {}
 
 def f(x): return ('%.1f' % x).rstrip('0').rstrip('.')
@@ -244,7 +262,7 @@ def build_svg(data):
     cx, cy = W / 2, H / 2
     g = []
     g.append('<g class="sf-deco" aria-hidden="true">')
-    g.append('<rect x="6" y="6" width="%d" height="%d" rx="18" class="sf-border"/>' % (W - 12, H - 12))
+    g.append('<rect x="%d" y="%d" width="%d" height="%d" rx="18" class="sf-border"/>' % (VIEW_X + 6, VIEW_Y + 6, VIEW_W - 12, VIEW_H - 12))
     ring = []
     for k in range(6):  # regular hexagon through the six terminal caps
         ang = math.radians(-90 + 60 * k)
@@ -260,21 +278,33 @@ def build_svg(data):
     for (letter, title, ang, slugs) in BRANCHES:
         a = math.radians(ang); d = (math.cos(a), math.sin(a)); n = (-d[1], d[0])
         mode = SIDES[letter]
-        step = (ZB - ZA) / len(slugs)
-        radii = [ZA + (i + 0.5) * step for i in range(len(slugs))]
-        ex, ey = cx + R_CAP * d[0], cy + R_CAP * d[1]
+        # Europe keeps fixed slots so B10–B14 can be appended without moving B1–B9.
+        if letter == 'B':
+            cap_r = EUROPE_CAP
+            radii = [europe_radius(i) for i in range(len(slugs))]
+        else:
+            cap_r = R_CAP
+            step = (ZB - ZA) / len(slugs)
+            radii = [ZA + (i + 0.5) * step for i in range(len(slugs))]
+        ex, ey = cx + cap_r * d[0], cy + cap_r * d[1]
         CAPS[letter] = (ex, ey, ang)
-        # one identical pier drawn along +x and rotated by exactly `ang` about the hall centre:
-        # spine, crystal arms and terminal cap are the same geometry on all six concourses
-        pier = ['<line x1="%s" y1="%s" x2="%s" y2="%s" class="sf-spine"/>' % (f(cx + P['hall']), f(cy), f(cx + R_CAP), f(cy))]
-        for (rr, ln) in [(ZA - 8, 13), (R_CAP - 22, 15)]:
+        # Pier drawn along +x and rotated by `ang` about the hall centre.
+        # Europe's spine runs past the shared hexagon; the other five stop at R_CAP.
+        pier = ['<line x1="%s" y1="%s" x2="%s" y2="%s" class="sf-spine"/>' % (f(cx + P['hall']), f(cy), f(cx + cap_r), f(cy))]
+        for (rr, ln) in [(ZA - 8, 13), (cap_r - 22, 15)]:
             for s_ in (1, -1):
                 b = math.radians(s_ * 60)
                 pier.append('<line x1="%s" y1="%s" x2="%s" y2="%s" class="sf-arm"/>' % (f(cx + rr), f(cy), f3(cx + rr + ln * math.cos(b)), f3(cy + ln * math.sin(b))))
         spines.append('<g class="sf-pier" data-c="%s" transform="rotate(%d %s %s)">%s</g>' % (letter, ang, f(cx), f(cy), ''.join(pier)))
         signs.append('<g class="sf-sign" data-c="%s"><g transform="rotate(%d %s %s)"><circle cx="%s" cy="%s" r="11" class="sf-sign-c"/></g><text x="%s" y="%s" class="sf-sign-l">%s</text></g>' % (
-            letter, ang, f(cx), f(cy), f(cx + R_CAP), f(cy), f3(ex), f3(ey + 4.2), letter))
-        if mode == 'alt':   # vertical concourses: title beside the cap
+            letter, ang, f(cx), f(cy), f(cx + cap_r), f(cy), f3(ex), f3(ey + 4.2), letter))
+        if letter == 'B':
+            # Gates sit in the open wedge (away from concourse C). The pier name
+            # stays on the other side of the cap so it never covers a gate label.
+            fx, fy = n[0], n[1]
+            tx, ty = ex + fx * 22 + (8 if fx > 0 else -8), ey + fy * 22 + 4
+            anchor = 'start' if fx > 0 else 'end'
+        elif mode == 'alt':   # vertical concourses: title beside the cap
             tx, ty, anchor = ex + 18, ey + 4, 'start'
         else:
             fx, fy = -n[0] * mode, -n[1] * mode          # the free (label-less) side
@@ -283,7 +313,7 @@ def build_svg(data):
         signs.append('<text x="%s" y="%s" text-anchor="%s" class="sf-conc">%s · %s</text>' % (f(tx), f(ty), anchor, letter, html.escape(title.upper())))
         for i, slug in enumerate(slugs):
             r = radii[i]
-            side = (1 if i % 2 == 0 else -1) * ALT_FIRST.get(letter, 1) if mode == 'alt' else mode
+            side = -1 if letter == 'B' else ((1 if i % 2 == 0 else -1) * ALT_FIRST.get(letter, 1) if mode == 'alt' else mode)
             nx, ny = n[0] * side, n[1] * side
             sx, sy = cx + r * d[0], cy + r * d[1]
             px, py = sx + nx * P['off'], sy + ny * P['off']
@@ -327,9 +357,11 @@ def build_svg(data):
             star.append('<line x1="%s" y1="%s" x2="%s" y2="%s"/>' % (f(mx), f(my), f(mx + 8 * math.cos(c)), f(my + 8 * math.sin(c))))
     hall += '<g class="sf-flake">%s</g><circle cx="%s" cy="%s" r="4" class="sf-hub"/>' % (''.join(star), f(cx), f(cy))
     hall += '<text x="%s" y="%s" class="sf-n">N</text></g>' % (f(cx), f(cy - P['hall'] - 6))
-    svg = ('<svg class="sf-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" role="group" '
-           'aria-labelledby="sf-title"><title id="sf-title">Snowflake Airport: Central Hall · %d airlines parked on six concourses</title>%s%s%s%s<g class="sf-planes">%s</g></svg>') % (
-        W, H, W, H, n_air, ''.join(g), ''.join(spines), hall, ''.join(signs), ''.join(planes))
+    svg = ('<svg class="sf-svg" xmlns="http://www.w3.org/2000/svg" viewBox="%d %d %d %d" width="%d" height="%d" role="group" '
+           'aria-labelledby="sf-title"><title id="sf-title">Snowflake Airport: Central Hall · %d airlines parked on six concourses</title>%s%s%s%s'
+           '<!-- Europe slots B10-B14 (after lot): swiss, austrian, tap-air-portugal, eurowings, klm. Radii via europe_radius(9)..europe_radius(13). -->'
+           '<g class="sf-planes">%s</g></svg>') % (
+        VIEW_X, VIEW_Y, VIEW_W, VIEW_H, VIEW_W, VIEW_H, n_air, ''.join(g), ''.join(spines), hall, ''.join(signs), ''.join(planes))
     return svg
 
 # ---------- 3. page ----------

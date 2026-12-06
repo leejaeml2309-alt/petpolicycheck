@@ -169,30 +169,30 @@ html body main.pj6 .pj6-chips a:hover,html body main.pj6 .pj6-chips a:focus-visi
 html body main.pj6 .pj6-btn.alt:hover,html body main.pj6 .pj6-cta>a.btn.ghost:hover{background:rgba(152,198,204,.18)}
 html body main.pj6-idx .airline-card small,html body main.pj6-al .pj6-notes ul.changes time{color:#98c6cc!important}
 
-/* Lot A airline sheets: midnight navy page stays; each rubric is its own ticket
-   in the air-line glacier plus coral, amber and green. Dark text on the fills. */
+/* Lot A sheets: real boarding-pass frames (.ppc-ticket) filled with the air-line
+   glacier plus coral, amber and green. Navy shows only in the gaps and the notches. */
 html body main.pj6-al.pj6-vivid{--v1:#98c6cc;--v2:#f27d6b;--v3:#f0c14a;--v4:#3dbe8c}
-html body main.pj6-al.pj6-vivid table.facts tr,html body main.pj6-al.pj6-vivid .pj6-duo>aside.reco,html body main.pj6-al.pj6-vivid .pj6-notes,html body main.pj6-al.pj6-vivid aside.fpromo{position:relative;border-radius:18px!important;color:#102018!important}
-html body main.pj6-al.pj6-vivid table.facts tr::after,html body main.pj6-al.pj6-vivid .pj6-duo>aside.reco::after,html body main.pj6-al.pj6-vivid .pj6-notes::after{content:"";display:block;margin:8px 8px 0;border-top:2px dashed rgba(11,23,25,.38)}
-html body main.pj6-al.pj6-vivid table.facts tr:nth-child(4n+1){background:var(--v1)!important;box-shadow:inset 0 0 0 2px rgba(11,23,25,.18),0 8px 16px rgba(0,0,0,.18)!important}
-html body main.pj6-al.pj6-vivid table.facts tr:nth-child(4n+2){background:var(--v2)!important;box-shadow:inset 0 0 0 2px rgba(11,23,25,.18),0 8px 16px rgba(0,0,0,.18)!important}
-html body main.pj6-al.pj6-vivid table.facts tr:nth-child(4n+3){background:var(--v3)!important;box-shadow:inset 0 0 0 2px rgba(11,23,25,.18),0 8px 16px rgba(0,0,0,.18)!important}
-html body main.pj6-al.pj6-vivid table.facts tr:nth-child(4n){background:var(--v4)!important;box-shadow:inset 0 0 0 2px rgba(11,23,25,.18),0 8px 16px rgba(0,0,0,.18)!important}
-html body main.pj6-al.pj6-vivid table.facts th,html body main.pj6-al.pj6-vivid table.facts td{text-align:center;color:#102018!important}
-html body main.pj6-al.pj6-vivid table.facts th{color:#102018!important}
-html body main.pj6-al.pj6-vivid table.facts td a,html body main.pj6-al.pj6-vivid .pj6-duo a,html body main.pj6-al.pj6-vivid .pj6-notes a,html body main.pj6-al.pj6-vivid aside.fpromo a{color:#0b2a4a!important;text-decoration:underline}
-html body main.pj6-al.pj6-vivid .pj6-lead{max-width:38rem;margin:.2rem auto 0;font-size:.92rem;line-height:1.35}
-html body main.pj6-al.pj6-vivid details{margin:.45rem auto 0;max-width:40rem;text-align:center}
+html body main.pj6-al.pj6-vivid .pj6-tickets{display:flex;flex-direction:column;gap:12px;margin:10px 0 14px}
+html body main.pj6-al.pj6-vivid .pj6-ticket.ppc-ticket.ppc-ticket--frame.ppc-ticket--frame{
+  background:var(--ticket-fill,#98c6cc)!important;background-image:none!important;
+  border:1.5px solid rgba(16,32,24,.4)!important;border-radius:16px!important;
+  box-shadow:0 8px 16px rgba(0,0,0,.22)!important;color:#102018!important;
+  text-align:center;margin:0}
+html body main.pj6-al.pj6-vivid .pj6-ticket .ppc-ticket__head{border-bottom-color:rgba(16,32,24,.28);justify-content:center}
+html body main.pj6-al.pj6-vivid .pj6-ticket .ppc-ticket__title,
+html body main.pj6-al.pj6-vivid .pj6-ticket .ppc-ticket__body,
+html body main.pj6-al.pj6-vivid .pj6-ticket .ppc-ticket__body :where(p,li,span,b,strong,em,small,h2,h3),
+html body main.pj6-al.pj6-vivid .pj6-ticket .ppc-ticket__lbl{color:#102018!important;text-align:center}
+html body main.pj6-al.pj6-vivid .pj6-ticket .ppc-ticket__title{font-size:1.05rem}
+html body main.pj6-al.pj6-vivid .pj6-ticket .ppc-ticket__body a,
+html body main.pj6-al.pj6-vivid .pj6-duo a,html body main.pj6-al.pj6-vivid .pj6-notes a,html body main.pj6-al.pj6-vivid aside.fpromo a{color:#0b2a4a!important;text-decoration:underline}
+html body main.pj6-al.pj6-vivid .pj6-ticket .ppc-ticket__stub::before{border-color:rgba(16,32,24,.45)}
+html body main.pj6-al.pj6-vivid .pj6-lead{max-width:38rem;margin:.15rem auto 0;font-size:.92rem;line-height:1.35}
+html body main.pj6-al.pj6-vivid details{margin:.4rem auto 0;max-width:40rem;text-align:center}
 html body main.pj6-al.pj6-vivid summary{cursor:pointer;display:inline-block;font:700 .74rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase}
 html body main.pj6-al.pj6-vivid details p,html body main.pj6-al.pj6-vivid details li{font-size:.86rem;line-height:1.45}
-html body main.pj6-al.pj6-vivid details ul{display:inline-block;margin:.4rem auto 0;padding-left:1.1em;text-align:left}
-html body main.pj6-al.pj6-vivid .pj6-duo>aside.reco:first-child{background:var(--v1)!important}
-html body main.pj6-al.pj6-vivid .pj6-duo>aside.reco.gear{background:var(--v2)!important}
-html body main.pj6-al.pj6-vivid .pj6-duo ul.gear-list>li{background:rgba(255,255,255,.42)!important;border-color:rgba(16,32,24,.28)!important;color:#102018}
-html body main.pj6-al.pj6-vivid .pj6-duo .gear-buy .btn{border-color:#102018;color:#102018!important}
-html body main.pj6-al.pj6-vivid .pj6-notes{background:var(--v3)!important}
-html body main.pj6-al.pj6-vivid .pj6-notes>h2,html body main.pj6-al.pj6-vivid .pj6-duo>aside.reco>h2{color:#102018!important}
-html body main.pj6-al.pj6-vivid .pj6-notes>p,html body main.pj6-al.pj6-vivid .pj6-duo p,html body main.pj6-al.pj6-vivid .pj6-duo li{color:#102018}
-html body main.pj6-al.pj6-vivid aside.fpromo{background:var(--v4)!important;border-radius:999px!important;color:#102018!important}
-html body main.pj6-al.pj6-vivid aside.fpromo>h2,html body main.pj6-al.pj6-vivid aside.fpromo>p{color:#102018!important}
-html body main.pj6-al.pj6-vivid .badge{background:#102018;color:#f6efd8}
+html body main.pj6-al.pj6-vivid details ul{display:inline-block;margin:.35rem auto 0;padding-left:1.1em;text-align:left}
+html body main.pj6-al.pj6-vivid .pj6-duo ul.gear-list>li{background:rgba(255,255,255,.38)!important;border-color:rgba(16,32,24,.28)!important;color:#102018}
+html body main.pj6-al.pj6-vivid .pj6-duo .gear-buy .btn{border-color:#102018;color:#102018!important;background:transparent}
+html body main.pj6-al.pj6-vivid .pj6-ticket .badge{align-self:center;width:auto;max-width:100%;background:#102018!important;color:#f6efd8!important}
+html body main.pj6-al.pj6-vivid aside.fpromo.pj6-ticket{border-radius:16px!important;display:flex}
