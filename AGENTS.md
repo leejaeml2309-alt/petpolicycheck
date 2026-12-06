@@ -1,0 +1,34 @@
+# PETPOLICYCHECK SITE RULES
+
+Mandatory for every change. Read this before editing the site.
+
+## Colors and frames
+
+1. Use the same midnight-navy page background everywhere. Navy is only the background, and it shows only between cards. Never put navy cards on navy.
+2. Each page uses its metro-line color, and that color stays clearly visible: section title bars, borders, chips, badges, and icons.
+3. Each rubric gets its own vivid, saturated fill, different from the one next to it, plus 2–3 harmonious complementary accents that alternate for rhythm. Do not create a rainbow effect.
+4. When the line color is close to navy (for example pale L2), the complementary accents must contrast clearly with it.
+5. Every rubric and sub-rubric is a ticket-shaped card in the PetPolicyCheck house style. Ticket frames are for PetPolicyCheck only. Pawpartout keeps its own style and is never restyled.
+6. On the homepage, the Military boarding gate is military khaki and the Civil gate is dark red. Each homepage quick question uses the color of the line that answers it.
+
+## Text and structure
+
+7. Center the text and keep it short: about two visible lines per paragraph at most. Put details in collapsible sections. Do not leave long text blocks on the page.
+8. Structure content in sub-rubrics, and lead with the short answer.
+9. State only facts from official sources. Never invent a rule, fee, or limit. If a fact is unverified, say to check with the airline or the authority. Adapt translations for each country.
+
+## Header and navigation
+
+10. Keep the metro header on one line: the current rubric’s stations, plus a Home station that returns to the metro map.
+11. The header includes the Pawpartout rosace icon, linking to https://pawpartout.com/.
+12. Keep a sticky translation button that stays visible while scrolling and links to the real translated pages.
+13. Do not duplicate links. The footer never repeats the header.
+14. On the airline index map, space gates evenly, one after another along each pier, as on the F · More USA pier. No label may overlap another label, a pier label, or a neighbouring pier.
+
+## Before and after publishing
+
+15. Work only on a branch and a pull request. Never push or merge to `main` without the owner’s explicit OK after he has seen desktop and mobile (390px) screenshots.
+16. Before asking for that OK, provide a link table: every link and button on the touched pages, in every language, with its actual destination.
+17. Run an SEO precheck: no duplicate pages or URLs, correct canonicals, 301 redirects from replaced pages, a sitemap that lists only valid URLs, and previews and tests set to noindex.
+18. After publishing, update the sitemap and resubmit it in Google Search Console. Translate any new information into all site languages (ES, FR, KO, DE, IT, JA) at the same time.
+19. Do not use paid tools or services.
