@@ -1,0 +1,369 @@
+{
+ "_about": "Field labels reused from site/assets/js/planner-i18n.js (en it es fr de ja). Korean: new strings for the Desk alerts.",
+ "airline": {
+  "en": {
+   "cabin": "In the cabin",
+   "hold": "In the hold (checked)",
+   "species": "Species",
+   "weight": "Cabin weight",
+   "carrier": "Carrier size",
+   "fees": "Fees",
+   "brachy": "Snub-nosed breeds",
+   "breeds": "Breed restrictions",
+   "routes": "Route restrictions",
+   "service": "Service animals"
+  },
+  "es": {
+   "cabin": "En cabina",
+   "hold": "En bodega (facturada)",
+   "species": "Especie",
+   "weight": "Peso en cabina",
+   "carrier": "Tamaño de la transportadora",
+   "fees": "Tarifas",
+   "brachy": "Razas braquicéfalas",
+   "breeds": "Restricciones de raza",
+   "routes": "Restricciones de ruta",
+   "service": "Animales de servicio"
+  },
+  "fr": {
+   "cabin": "En cabine",
+   "hold": "En soute (enregistré)",
+   "species": "Espèce",
+   "weight": "Poids en cabine",
+   "carrier": "Taille du sac de transport",
+   "fees": "Frais",
+   "brachy": "Races à face écrasée",
+   "breeds": "Restrictions de races",
+   "routes": "Restrictions d’itinéraires",
+   "service": "Animaux d’assistance"
+  },
+  "de": {
+   "cabin": "In der Kabine",
+   "hold": "Im Frachtraum (aufgegeben)",
+   "species": "Tierart",
+   "weight": "Kabinengewicht",
+   "carrier": "Größe der Transporttasche",
+   "fees": "Gebühren",
+   "brachy": "Kurzköpfige Rassen",
+   "breeds": "Rassebeschränkungen",
+   "routes": "Streckenbeschränkungen",
+   "service": "Assistenztiere"
+  },
+  "it": {
+   "cabin": "In cabina",
+   "hold": "In stiva (bagaglio registrato)",
+   "species": "Specie",
+   "weight": "Peso in cabina",
+   "carrier": "Misure del trasportino",
+   "fees": "Tariffe",
+   "brachy": "Razze brachicefale",
+   "breeds": "Restrizioni di razza",
+   "routes": "Restrizioni di rotta",
+   "service": "Animali di servizio"
+  },
+  "ja": {
+   "cabin": "機内",
+   "hold": "貨物室（受託手荷物）",
+   "species": "動物の種類",
+   "weight": "機内の重量",
+   "carrier": "キャリーのサイズ",
+   "fees": "料金",
+   "brachy": "短頭種",
+   "breeds": "品種の制限",
+   "routes": "路線の制限",
+   "service": "補助動物"
+  },
+  "ko": {
+   "cabin": "기내",
+   "hold": "화물칸(위탁 수하물)",
+   "species": "동물 종류",
+   "weight": "기내 무게",
+   "carrier": "캐리어 크기",
+   "fees": "요금",
+   "brachy": "단두종",
+   "breeds": "품종 제한",
+   "routes": "노선 제한",
+   "service": "보조 동물"
+  }
+ },
+ "country": {
+  "en": {
+   "microchip": "Microchip",
+   "rabies_vaccine": "Rabies vaccine",
+   "waiting_period": "Waiting period",
+   "titer_test": "Titer test",
+   "health_certificate": "Health certificate",
+   "endorsement": "Official endorsement",
+   "import_permit": "Import permit",
+   "quarantine": "Quarantine",
+   "tapeworm_treatment": "Tapeworm treatment"
+  },
+  "es": {
+   "microchip": "Microchip",
+   "rabies_vaccine": "Vacuna antirrábica",
+   "waiting_period": "Período de espera",
+   "titer_test": "Prueba de anticuerpos",
+   "health_certificate": "Certificado sanitario",
+   "endorsement": "Endoso oficial",
+   "import_permit": "Permiso de importación",
+   "quarantine": "Cuarentena",
+   "tapeworm_treatment": "Tratamiento contra la tenia"
+  },
+  "fr": {
+   "microchip": "Micropuce",
+   "rabies_vaccine": "Vaccin antirabique",
+   "waiting_period": "Période d’attente",
+   "titer_test": "Titrage antirabique",
+   "health_certificate": "Certificat sanitaire",
+   "endorsement": "Visa officiel",
+   "import_permit": "Permis d’importation",
+   "quarantine": "Quarantaine",
+   "tapeworm_treatment": "Traitement contre le ténia"
+  },
+  "de": {
+   "microchip": "Mikrochip",
+   "rabies_vaccine": "Tollwutimpfung",
+   "waiting_period": "Wartezeit",
+   "titer_test": "Titertest",
+   "health_certificate": "Gesundheitszeugnis",
+   "endorsement": "Amtliche Bestätigung",
+   "import_permit": "Einfuhrgenehmigung",
+   "quarantine": "Quarantäne",
+   "tapeworm_treatment": "Bandwurmbehandlung"
+  },
+  "it": {
+   "microchip": "Microchip",
+   "rabies_vaccine": "Vaccino antirabbico",
+   "waiting_period": "Periodo di attesa",
+   "titer_test": "Titolazione anticorpale",
+   "health_certificate": "Certificato sanitario",
+   "endorsement": "Convalida ufficiale",
+   "import_permit": "Permesso di importazione",
+   "quarantine": "Quarantena",
+   "tapeworm_treatment": "Trattamento contro la tenia"
+  },
+  "ja": {
+   "microchip": "マイクロチップ",
+   "rabies_vaccine": "狂犬病ワクチン",
+   "waiting_period": "待機期間",
+   "titer_test": "抗体価検査",
+   "health_certificate": "健康証明書",
+   "endorsement": "公的な裏書",
+   "import_permit": "輸入許可",
+   "quarantine": "検疫",
+   "tapeworm_treatment": "条虫駆除"
+  },
+  "ko": {
+   "microchip": "마이크로칩",
+   "rabies_vaccine": "광견병 백신",
+   "waiting_period": "대기 기간",
+   "titer_test": "항체가 검사",
+   "health_certificate": "건강 증명서",
+   "endorsement": "공식 확인",
+   "import_permit": "수입 허가",
+   "quarantine": "검역",
+   "tapeworm_treatment": "촌충 구제"
+  }
+ },
+ "country_names": {
+  "en": {
+   "australia": "Australia",
+   "canada": "Canada",
+   "france": "France",
+   "germany": "Germany",
+   "italy": "Italy",
+   "japan": "Japan",
+   "mexico": "Mexico",
+   "south-korea": "South Korea",
+   "spain": "Spain",
+   "uk": "United Kingdom",
+   "usa": "United States"
+  },
+  "es": {
+   "australia": "Australia",
+   "canada": "Canadá",
+   "france": "Francia",
+   "germany": "Alemania",
+   "italy": "Italia",
+   "japan": "Japón",
+   "mexico": "México",
+   "south-korea": "Corea del Sur",
+   "spain": "España",
+   "uk": "Reino Unido",
+   "usa": "Estados Unidos"
+  },
+  "fr": {
+   "australia": "Australie",
+   "canada": "Canada",
+   "france": "France",
+   "germany": "Allemagne",
+   "italy": "Italie",
+   "japan": "Japon",
+   "mexico": "Mexique",
+   "south-korea": "Corée du Sud",
+   "spain": "Espagne",
+   "uk": "Royaume-Uni",
+   "usa": "États-Unis"
+  },
+  "de": {
+   "australia": "Australien",
+   "canada": "Kanada",
+   "france": "Frankreich",
+   "germany": "Deutschland",
+   "italy": "Italien",
+   "japan": "Japan",
+   "mexico": "Mexiko",
+   "south-korea": "Südkorea",
+   "spain": "Spanien",
+   "uk": "Vereinigtes Königreich",
+   "usa": "USA"
+  },
+  "it": {
+   "australia": "Australia",
+   "canada": "Canada",
+   "france": "Francia",
+   "germany": "Germania",
+   "italy": "Italia",
+   "japan": "Giappone",
+   "mexico": "Messico",
+   "south-korea": "Corea del Sud",
+   "spain": "Spagna",
+   "uk": "Regno Unito",
+   "usa": "Stati Uniti"
+  },
+  "ja": {
+   "australia": "オーストラリア",
+   "canada": "カナダ",
+   "france": "フランス",
+   "germany": "ドイツ",
+   "italy": "イタリア",
+   "japan": "日本",
+   "mexico": "メキシコ",
+   "south-korea": "韓国",
+   "spain": "スペイン",
+   "uk": "英国",
+   "usa": "米国"
+  },
+  "ko": {
+   "australia": "호주",
+   "canada": "캐나다",
+   "france": "프랑스",
+   "germany": "독일",
+   "italy": "이탈리아",
+   "japan": "일본",
+   "mexico": "멕시코",
+   "south-korea": "대한민국",
+   "spain": "스페인",
+   "uk": "영국",
+   "usa": "미국"
+  }
+ },
+ "local_pages_missing": {
+  "es": [],
+  "fr": [
+   "airlines/air-transat",
+   "airlines/avelo",
+   "airlines/breeze",
+   "airlines/finnair",
+   "airlines/iberia",
+   "airlines/ita-airways",
+   "airlines/sas",
+   "airlines/sun-country"
+  ],
+  "de": [
+   "airlines/air-transat",
+   "airlines/avelo",
+   "airlines/breeze",
+   "airlines/finnair",
+   "airlines/iberia",
+   "airlines/ita-airways",
+   "airlines/sas",
+   "airlines/sun-country"
+  ],
+  "it": [
+   "airlines/air-transat",
+   "airlines/avelo",
+   "airlines/breeze",
+   "airlines/finnair",
+   "airlines/iberia",
+   "airlines/ita-airways",
+   "airlines/sas",
+   "airlines/sun-country"
+  ],
+  "ja": [
+   "airlines/air-transat",
+   "airlines/avelo",
+   "airlines/breeze",
+   "airlines/finnair",
+   "airlines/iberia",
+   "airlines/ita-airways",
+   "airlines/sas",
+   "airlines/sun-country"
+  ]
+ },
+ "email": {
+  "en": {
+   "subject": "Pet rule change: {names}",
+   "intro": "A rule you follow in your Pet Desk has changed. Here is what is different:",
+   "now": "Now",
+   "before": "Before",
+   "source": "Official source",
+   "desk": "See all changes in your Pet Desk:",
+   "foot": "Always confirm with the airline and the official authority before your client travels. This is not legal or veterinary advice."
+  },
+  "es": {
+   "subject": "Cambio de norma para mascotas: {names}",
+   "intro": "Ha cambiado una norma que sigue en su Pet Desk. Esto es lo que es diferente:",
+   "now": "Ahora",
+   "before": "Antes",
+   "source": "Fuente oficial",
+   "desk": "Vea todos los cambios en su Pet Desk:",
+   "foot": "Confirme siempre con la aerolínea y con la autoridad oficial antes del viaje de su cliente. Esto no es asesoramiento legal ni veterinario."
+  },
+  "fr": {
+   "subject": "Changement de règle animaux : {names}",
+   "intro": "Une règle que vous suivez dans votre Pet Desk a changé. Voici ce qui est différent :",
+   "now": "Maintenant",
+   "before": "Avant",
+   "source": "Source officielle",
+   "desk": "Tous les changements dans votre Pet Desk :",
+   "foot": "Confirmez toujours auprès de la compagnie et de l'autorité officielle avant le voyage de votre client. Ceci n'est pas un avis juridique ou vétérinaire."
+  },
+  "de": {
+   "subject": "Geänderte Haustier-Regel: {names}",
+   "intro": "Eine Regel, der Sie in Ihrem Pet Desk folgen, hat sich geändert. Das ist neu:",
+   "now": "Jetzt",
+   "before": "Vorher",
+   "source": "Offizielle Quelle",
+   "desk": "Alle Änderungen in Ihrem Pet Desk:",
+   "foot": "Bestätigen Sie vor der Reise Ihres Kunden immer bei der Airline und der zuständigen Behörde. Dies ist keine Rechts- oder Tierarztberatung."
+  },
+  "it": {
+   "subject": "Regola per animali cambiata: {names}",
+   "intro": "Una regola che segui nel tuo Pet Desk è cambiata. Ecco cosa è diverso:",
+   "now": "Ora",
+   "before": "Prima",
+   "source": "Fonte ufficiale",
+   "desk": "Tutti i cambiamenti nel tuo Pet Desk:",
+   "foot": "Conferma sempre con la compagnia aerea e con l'autorità ufficiale prima del viaggio del cliente. Non è una consulenza legale o veterinaria."
+  },
+  "ja": {
+   "subject": "ペットのルール変更：{names}",
+   "intro": "Pet Desk でフォローしているルールが変更されました。変更点は次のとおりです。",
+   "now": "変更後",
+   "before": "変更前",
+   "source": "公式情報源",
+   "desk": "すべての変更は Pet Desk で確認できます：",
+   "foot": "お客様の渡航前に、必ず航空会社と公的機関に確認してください。法的・獣医学的な助言ではありません。"
+  },
+  "ko": {
+   "subject": "반려동물 규정 변경: {names}",
+   "intro": "Pet Desk에서 팔로우하는 규정이 변경되었습니다. 달라진 내용은 다음과 같습니다.",
+   "now": "변경 후",
+   "before": "변경 전",
+   "source": "공식 출처",
+   "desk": "모든 변경 사항은 Pet Desk에서 확인하세요:",
+   "foot": "고객이 여행하기 전에 항상 항공사와 공식 기관에 확인하세요. 법률 또는 수의학적 조언이 아닙니다."
+  }
+ }
+}

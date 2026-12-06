@@ -17,6 +17,8 @@ import { handle, type Store, type LogoStore } from "./core.ts";
 import type { CrateStore } from "./crate.ts";
 import { travelpayoutsProvider, travelpayoutsSearchUrl } from "./flights.ts";
 import pricing from "./pricing.json" with { type: "json" };
+import { alertMailer, ruleAlertActions } from "./rule_alerts.ts";
+import { sbRulesStore } from "./rule_alerts_sb.ts";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 // Passport columns + the Pro verify record (one-to-one, embedded by PostgREST; null for Starter passports).
@@ -142,6 +144,9 @@ const cfg = {
   siteBase: Deno.env.get("PETDESK_SITE_BASE") || "https://petpolicycheck.com",
   logoStore,
   crateStore,
+  // Enterprise rule-change alerts (migration 20261206120100_petdesk_rule_alerts.sql; daily scan = function petdesk-rules).
+  // Email stays off unless PETDESK_ALERT_EMAIL=on + RESEND_API_KEY + PETDESK_ALERT_FROM are set.
+  extraActions: ruleAlertActions(sbRulesStore(sb), { emailAvailable: !!alertMailer((k) => Deno.env.get(k) || undefined) }),
 };
 
 const TP_TOKEN = Deno.env.get("TRAVELPAYOUTS_TOKEN");
