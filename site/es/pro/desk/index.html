@@ -28,7 +28,7 @@
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Pet Desk · Legacy | PetPolicyCheck</title>
+<title>Pet Desk | PetPolicyCheck</title>
 <link rel="icon" href="/assets/img/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon-180.png">
 <link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="preload" href="/assets/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin="">
@@ -42,6 +42,7 @@
 <script src="/assets/js/ppc-i18n.js?v=20261202es1" defer=""></script>
 <link rel="stylesheet" href="/assets/site-search.css?v=20261117sb2">
 <link rel="stylesheet" href="/assets/css/petdesk.css?v=20261205fl1">
+<link rel="stylesheet" href="/assets/css/petdesk-crate.css?v=20261206cr1">
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261206l8b">
 <link rel="alternate" hreflang="en" href="https://petpolicycheck.com/pro/desk/"/>
 <link rel="alternate" hreflang="es" href="https://petpolicycheck.com/es/pro/desk/"/>
@@ -68,11 +69,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <main class="wrap pd pj8 pj8-desk" id="main">
 <section class="pro-sign theme-b2b pd-hero" aria-labelledby="pd-h1">
 <div class="pro-eye"><span>Paw Passport · Pet Desk</span></div>
-<h1 id="pd-h1">Su Pet Desk · Legacy</h1>
+<h1 id="pd-h1">Su Pet Desk</h1>
 </section>
 <section id="pd-login" class="pd-card pd-login" aria-labelledby="pd-login-h" hidden="">
 <h2 id="pd-login-h" class="pd-h2">Abrir mi Desk</h2>
-<p class="pd-lead">Introduzca la clave de licencia de su recibo de Gumroad para abrir su espacio Legacy.</p>
+<p class="pd-lead">Introduzca la clave de licencia de su recibo de Gumroad para abrir su espacio.</p>
 <form id="pd-form" autocomplete="off">
 <label for="pd-key">Clave de licencia</label>
 <input id="pd-key" name="key" type="text" inputmode="text" spellcheck="false" autocapitalize="characters" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" required="" maxlength="40">
@@ -80,6 +81,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </form>
 <p class="pd-msg err" id="pd-login-msg" role="alert" hidden=""></p>
 <p class="fine">Su clave está en el correo del recibo de Gumroad y en la página de contenido del producto. ¿La ha perdido? Use la <a href="https://gumroad.com/license-key-lookup" rel="noopener" target="_blank">búsqueda de claves de Gumroad</a>.</p>
+<p class="fine">¿Es miembro del equipo? Introduzca la clave de puesto que le dio su agencia (empieza por PDS-).</p>
 <p class="fine">¿Aún no tiene suscripción? <a href="../">Vea el plan Starter</a>: el primer mes es gratis.</p>
 </section>
 <div id="pd-app" hidden="">
@@ -97,9 +99,26 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h3 class="pd-h3" data-gen-t="gen_desk_recent">Expedientes de cliente recientes</h3>
 <ul class="pd-list" id="pd-recent"></ul><p class="fine" id="pd-recent-empty" data-gen-t="gen_desk_none">Todavía no hay ningún expediente de cliente.</p>
 </section>
+<section class="pd-card pd-pro-only" id="pd-seats-card" aria-labelledby="pd-seats-h" hidden="">
+<h2 class="pd-h2" id="pd-seats-h">Puestos del equipo</h2>
+<p class="pd-lead">Pet Desk Pro incluye 5 puestos: usted (el titular de la licencia) y hasta 4 miembros del equipo. Cada puesto funciona en un dispositivo a la vez; al iniciar sesión en un dispositivo nuevo, se cierra la sesión en el anterior.</p>
+<p class="pd-quota" id="pd-seats-count"></p>
+<ul class="pd-seats" id="pd-seats-list"></ul>
+<div class="pd-seatadd pd-owner-only"><label>Nombre del puesto<input type="text" id="pd-seat-label" maxlength="40" placeholder="p. ej. Recepción 2"></label><button class="btn-pro pri" type="button" id="pd-seat-add">Añadir un puesto</button></div>
+<div class="pd-keybox" id="pd-seat-keybox" role="status" hidden=""><span id="pd-seat-keytxt"></span><br><code id="pd-seat-key"></code><button class="btn-pro ghost sm" type="button" id="pd-seat-copy">Copiar</button></div>
+<p class="fine pd-member-only" hidden="">Solo el titular de la licencia puede añadir o quitar puestos.</p>
+<p class="pd-msg err" id="pd-seats-msg" role="alert" hidden=""></p>
+</section>
 <section class="pd-card" aria-labelledby="pd-prof-h">
 <h2 class="pd-h2" id="pd-prof-h">Nombre de la agencia impreso en los pasaportes</h2>
 <p class="pd-row"><input type="text" id="pd-agency" maxlength="80" placeholder="p. ej. Blue Sky Pet Travel" aria-labelledby="pd-prof-h"> <button class="btn-pro ghost" type="button" id="pd-save-agency">Guardar</button> <span class="pd-msg ok" id="pd-profile-msg" hidden=""></span></p>
+</section>
+<section class="pd-card pd-pro-only" id="pd-brand-card" aria-labelledby="pd-brand-h" hidden="">
+<h2 class="pd-h2" id="pd-brand-h">Logotipo de la agencia en los pasaportes</h2>
+<p class="pd-lead">Su logotipo se imprime junto al nombre de su agencia en cada pasaporte Pro. PNG o JPEG, hasta 200 KB. Un logotipo ancho sobre fondo blanco o transparente se imprime mejor.</p>
+<div class="pd-logo-row"><img id="pd-logo-img" class="pd-logo-prev" alt="" hidden=""><span class="fine" id="pd-logo-none">Todavía no hay logotipo: los pasaportes muestran solo el nombre de su agencia.</span></div>
+<p class="pd-row pd-owner-only"><input class="pd-file" type="file" id="pd-logo-file" accept="image/png,image/jpeg"><label for="pd-logo-file" class="btn-pro ghost" style="flex-direction:row">Subir logotipo</label> <button class="btn-pro ghost" type="button" id="pd-logo-remove" hidden="">Quitar logotipo</button> <span class="pd-msg ok" id="pd-logo-ok" hidden=""></span></p>
+<p class="pd-msg err" id="pd-logo-msg" role="alert" hidden=""></p>
 </section>
 <section class="pd-card" aria-labelledby="pd-watch-h">
 <h2 class="pd-h2" id="pd-watch-h">Aerolíneas seguidas (hasta 5)</h2>
@@ -110,7 +129,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p><button class="btn-pro ghost" type="button" id="pd-save-watch">Guardar lista</button> <span class="pd-msg" id="pd-watch-msg" hidden=""></span></p>
 </section>
 <section class="pd-card" aria-labelledby="pd-tools-h">
-<h2 class="pd-h2" id="pd-tools-h">Sus herramientas Legacy</h2>
+<h2 class="pd-h2" id="pd-tools-h">Sus herramientas</h2>
 <ul class="pd-tools">
 <li><a href="/es/?view=map">Mapas interactivos: mundo, 50 estados de EE. UU., aeropuertos, veterinarios, hoteles y peluquería</a></li>
 <li><a href="/es/airlines/compare/">Comparador de tarifas y transportines bajo el asiento de 30 aerolíneas</a></li>
@@ -129,8 +148,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><h4 data-i18n="site.foot.aboutcol">Acerca de</h4><ul><li><a href="/es/about.html" data-i18n="site.foot.about">Acerca de y aviso</a></li><li><a href="/es/terms.html" data-i18n="site.foot.terms">Términos</a></li><li><a href="/es/refund-policy.html" data-i18n="site.foot.refund">Reembolsos</a></li><li><a href="/es/privacy.html" data-i18n="site.foot.privacy">Privacidad</a></li><li><a href="/es/contact.html" data-i18n="site.foot.contact">Contacto</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">Nuestro blog de viajes</a></li></ul></div>
 </div>
 <div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/es/terms.html">Terms</a>.</p></div></footer>
-<script src="/assets/js/petdesk-i18n.js?v=20261205gen3"></script>
-<script src="/assets/js/petdesk.js?v=20261205gen3" defer=""></script>
+<script src="/assets/js/petdesk-i18n.js?v=20261206cr1"></script>
+<script src="/assets/js/petdesk.js?v=20261206cr1" defer=""></script>
+<script src="/assets/js/petdesk-crate.js?v=20261206cr1" defer></script>
 <script src="/assets/site-search.js?v=20261129b1" defer=""></script>
 <script src="/assets/ppc-header.js?v=20261110footerk9" defer=""></script>
 <script defer="" src="/assets/js/ppc-cookie.js?v=20261129b1"></script>

@@ -14,6 +14,7 @@
 //   (default 588802). Without the token cfg.fares stays unset: the "fares" action returns [] and no fares block is shown (never test data).
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { handle, type Store, type LogoStore } from "./core.ts";
+import type { CrateStore } from "./crate.ts";
 import { travelpayoutsProvider, travelpayoutsSearchUrl } from "./flights.ts";
 import pricing from "./pricing.json" with { type: "json" };
 
@@ -97,6 +98,22 @@ const logoStore: LogoStore = {
   },
 };
 
+// Enterprise crate sizes: table petdesk_crates (migration 20261206120000_petdesk_crates.sql, NOT applied yet).
+const CSEL = "id,created_at,pet_name,input,result";
+const passportId = async (aid: string, ref: string) =>
+  (await one(sb.from("petdesk_passports").select("id").eq("account_id", aid).eq("ref", ref).maybeSingle()))?.id ?? null;
+const crateStore: CrateStore = {
+  async save(aid, ref, rec, seatId) {
+    const pid = await passportId(aid, ref); if (pid === null) return null;
+    const r = await one(sb.from("petdesk_crates").insert({ account_id: aid, passport_id: pid, seat_id: seatId, pet_name: rec.pet_name, input: rec.input, result: rec.result }).select(CSEL).single());
+    return { ...r, ref };
+  },
+  async list(aid, ref) {
+    const pid = await passportId(aid, ref); if (pid === null) return [];
+    return (await one(sb.from("petdesk_crates").select(CSEL).eq("account_id", aid).eq("passport_id", pid).order("created_at", { ascending: false }).limit(20))).map((r: any) => ({ ...r, ref }));
+  },
+};
+
 // Pet Desk Starter product on Gumroad (public id, not a secret). The secret overrides it if set.
 const STARTER_PRODUCT_ID = pricing.starter.gumroad_product_ids.join(",");
 // Enterprise · Agency (plan "pro"): Gumroad product created by Marc 5 Dec 2026 (not published yet). Secrets override.
@@ -124,6 +141,7 @@ const cfg = {
   sellerId: Deno.env.get("GUMROAD_SELLER_ID") || undefined,
   siteBase: Deno.env.get("PETDESK_SITE_BASE") || "https://petpolicycheck.com",
   logoStore,
+  crateStore,
 };
 
 const TP_TOKEN = Deno.env.get("TRAVELPAYOUTS_TOKEN");

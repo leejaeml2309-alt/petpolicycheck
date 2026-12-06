@@ -12,9 +12,10 @@ $P -d petdesk_pro_local -f tests/local/bootstrap.sql
 $P -d petdesk_pro_local -f sql/001_petdesk_starter.sql 2>/dev/null           # = what is live today
 $P -d petdesk_pro_local -f supabase/migrations/20261126000000_petdesk_pro.sql 2>/dev/null
 $P -d petdesk_pro_local -f supabase/migrations/20261126000000_petdesk_pro.sql 2>/dev/null   # idempotent re-run
+$P -d petdesk_pro_local -f supabase/migrations/20261206120000_petdesk_crates.sql 2>/dev/null   # Enterprise crate sizes (not applied live yet)
 echo "== SQL: Starter checks";  $P -d petdesk_pro_local -f tests/sql_test.sql 2>&1 | grep -c "NOTICE:  ok" | sed 's/^/notices ok: /'
 echo "== SQL: Pro checks";      $P -d petdesk_pro_local -f tests/sql_pro_test.sql 2>&1 | grep -c "NOTICE:  ok" | sed 's/^/notices ok: /'
-echo "== Deno: Starter (unchanged tests) + Pro (memory + Postgres) + Gumroad ping Starter/Enterprise (memory + Postgres)"; deno test -A tests/core_test.ts tests/pro_test.ts 2>&1 | grep -E "passed|FAILED"; PETDESK_PG=1 deno test -A tests/ping_test.ts 2>&1 | grep -E "passed|FAILED"
+echo "== Deno: Starter (unchanged tests) + Pro (memory + Postgres) + Gumroad ping Starter/Enterprise (memory + Postgres)"; deno test -A tests/core_test.ts tests/pro_test.ts tests/crate_test.ts 2>&1 | grep -E "passed|FAILED"; PETDESK_PG=1 deno test -A tests/ping_test.ts 2>&1 | grep -E "passed|FAILED"
 echo "== Local stack: real index.ts + supabase-js + PostgREST + Postgres"
 $P -d petdesk_pro_local -c "truncate petdesk_accounts, petdesk_gumroad_events restart identity cascade" 2>/dev/null
 deno run -A tests/local/stack.ts > /tmp/petdesk-stack.log 2>&1 & SP=$!

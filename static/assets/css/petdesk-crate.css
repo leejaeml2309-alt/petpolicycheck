@@ -1,0 +1,37 @@
+/* Pet Desk Enterprise · IATA crate size (2026-12-06). Card uses the existing Desk components (.pd-card, .pd-grid,
+   .btn-pro, .pd-list); this file only adds the result tiles and the white printable sheet (also used inside the print iframe). */
+.pd-crate .pd-grid .pd-chk{align-self:end}
+.pd-crate-dims{list-style:none;margin:.2rem 0 .6rem;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6rem}
+.pd-crate-dims li{border:1px solid rgba(217,183,101,.3);border-radius:12px;padding:.6rem .75rem;display:flex;flex-direction:column;gap:.1rem;color:#d7d0c3;font-size:.85rem}
+.pd-crate-dims b{color:#f3efe6;font-size:1.25rem;font-weight:700}
+.pd-crate-dims small{color:#a7b0a2}
+.pd-crate-rec{color:#efdcae;margin:.4rem 0;line-height:1.5}
+.pd-crate-sheetwrap{margin:1rem 0 .4rem}
+.pd-crate-frame{position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden}
+@media(max-width:520px){.pd-crate-dims{grid-template-columns:1fr}}
+/* printable sheet (white, same look as the Pro passport header) */
+.pd-crate-print{max-width:760px;margin:0 auto;background:#fff;color:#050d26;border:1.5px solid #050d26;border-radius:12px;padding:16px 20px;font:13px/1.45 Inter,system-ui,sans-serif}
+.pd-crate-print .pd-head{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.6rem 1rem;border:2px solid #0b1719;border-radius:10px;padding:.6rem .8rem;margin:0 0 12px}
+.pd-crate-print .pd-hlogo{max-height:64px;max-width:180px;object-fit:contain}
+.pd-crate-print .pd-hagency{font-size:1.1rem;font-weight:700;color:#0b1719}
+.pd-crate-print .pd-hmeta{font-size:.82rem;color:#333;line-height:1.45}
+.pd-crate-print h1{font-size:18px;margin:4px 0 10px;text-align:center;color:#050d26;font-family:Inter,system-ui,sans-serif;font-weight:800}
+.pd-crate-print h2{font-size:14px;margin:12px 0 6px;color:#050d26;font-family:Inter,system-ui,sans-serif;font-weight:700}
+.pd-crate-print table{width:100%;border-collapse:collapse}
+.pd-crate-print th,.pd-crate-print td{text-align:left;padding:4px 6px;border-bottom:1px solid #d9dce6;font-size:12px;vertical-align:top}
+.pd-crate-print th{font-weight:500;color:#38405a}.pd-crate-print td{font-weight:700;white-space:nowrap}
+.pd-crate-print p{margin:6px 0}.pd-crate-print ul{margin:0;padding-left:18px}.pd-crate-print li{margin:0 0 4px}
+.pd-crate-big{font-size:20px;font-weight:800}.pd-crate-big small{font-size:12px;font-weight:500;color:#38405a}
+.pd-crate-small{font-size:11px;color:#38405a}
+.pd-crate-disc{border:1px solid #d9b765;background:#fbf4e2;border-radius:8px;padding:6px 10px;font-weight:600}
+.pd-crate-print footer{margin-top:10px;font-size:11px;color:#38405a;text-align:right}
+.pd-crate-printbody{margin:0;padding:12px;background:#fff}
+@media print{.pd-crate-printbody{padding:0}.pd-crate-print{border:0;padding:0;max-width:none}}
+/* keep the sheet dark-on-white inside the Desk theme */
+.pd .pd-crate-print,.pd .pd-crate-print h1,.pd .pd-crate-print h2,.pd .pd-crate-print p,.pd .pd-crate-print li,.pd .pd-crate-print td,.pd .pd-crate-print b{color:#050d26!important;text-shadow:none!important;background-image:none}
+.pd .pd-crate-print th,.pd .pd-crate-print .pd-crate-small,.pd .pd-crate-print footer,.pd .pd-crate-print small,.pd .pd-crate-print .pd-hmeta{color:#38405a!important}
+.pd .pd-crate-print h1,.pd .pd-crate-print h2{font-family:Inter,system-ui,sans-serif!important;letter-spacing:0;text-transform:none}
+.pd .pd-crate-print h1::before,.pd .pd-crate-print h2::before,.pd .pd-crate-print h1::after,.pd .pd-crate-print h2::after{content:none!important;display:none!important}
+.pd .pd-crate-print .pd-crate-disc{color:#050d26!important}
+html body main.pj8-desk .pd-card .pd-crate-print :is(h1,h2,h3){color:#050d26!important}
+.pd-crate .pd-grid label:not(.pd-chk){justify-content:space-between}

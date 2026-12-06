@@ -27,6 +27,7 @@ function call(action,body){
   }).catch(function(){return {_status:0,error:'network'};});
 }
 function errMsg(e){return t('err_'+(e||'generic'));}
+window.PetDesk={call:call,onAuthError:function(j){handleErr(j,$('#pd-issue-msg'));}}; /* read-only bridge for petdesk-crate.js; session stays in this file */
 
 /* ---------- login ---------- */
 function showLogin(msg){
@@ -83,6 +84,7 @@ function render(){
   $('#pd-recent-empty').hidden=!!(a.passports||[]).length;
   renderWatch();
   if(pro){renderSeats();renderLogo();}
+  try{document.dispatchEvent(new CustomEvent('petdesk:render',{detail:{account:a}}));}catch(e){} /* Enterprise add-ons (petdesk-crate.js) */
 }
 /* EN desk: one client-file generator (data-gen-url); other languages keep print.html until translated */
 var GEN=document.documentElement.getAttribute('data-gen-url');
@@ -177,6 +179,7 @@ function renderAlerts(){
 
 /* ---------- Pro: team seats ---------- */
 function renderSeats(){
+  if(!$('#pd-seats-list'))return;
   call('seats').then(function(j){
     if(j._status!==200)return;
     $('#pd-seats-count').textContent=t('seats_count',{used:j.used,max:j.max});
@@ -218,6 +221,7 @@ function seatAction(act,s){
 
 /* ---------- Pro: agency logo ---------- */
 function renderLogo(){
+  if(!$('#pd-logo-img'))return;
   call('logo-get').then(function(j){
     var img=$('#pd-logo-img'),has=!!(j&&j.logo_data_url);
     if(has)img.src=j.logo_data_url;img.hidden=!has;$('#pd-logo-none').hidden=has;$('#pd-logo-remove').hidden=!has||!OWNER();
@@ -265,16 +269,18 @@ function fillSelects(){
 }
 
 function init(){
-  $('#pd-form').addEventListener('submit',doLogin);
-  if($('#pd-issue'))$('#pd-issue').addEventListener('click',doIssue);
-  $('#pd-save-agency').addEventListener('click',doProfile);
-  $('#pd-save-watch').addEventListener('click',doWatch);
-  $('#pd-seat-add').addEventListener('click',doSeatAdd);
-  $('#pd-seat-label').addEventListener('keydown',function(e){if(e.key==='Enter')doSeatAdd();});
-  $('#pd-seat-copy').addEventListener('click',function(){var k=$('#pd-seat-key').textContent;try{navigator.clipboard.writeText(k).then(function(){$('#pd-seat-copy').textContent=t('seat_copied');});}catch(e){}});
-  $('#pd-logo-file').addEventListener('change',doLogo);
-  $('#pd-logo-remove').addEventListener('click',doLogoRemove);
-  $('#pd-logout').addEventListener('click',function(){call('logout').then(function(){clear();showLogin(t('bye'));});});
+  /* optional elements (seats, logo...) may be missing on a page: bind only what exists */
+  function on(sel,ev,fn){var el=$(sel);if(el)el.addEventListener(ev,fn);}
+  on('#pd-form','submit',doLogin);
+  on('#pd-issue','click',doIssue);
+  on('#pd-save-agency','click',doProfile);
+  on('#pd-save-watch','click',doWatch);
+  on('#pd-seat-add','click',doSeatAdd);
+  on('#pd-seat-label','keydown',function(e){if(e.key==='Enter')doSeatAdd();});
+  on('#pd-seat-copy','click',function(){var k=$('#pd-seat-key').textContent;try{navigator.clipboard.writeText(k).then(function(){$('#pd-seat-copy').textContent=t('seat_copied');});}catch(e){}});
+  on('#pd-logo-file','change',doLogo);
+  on('#pd-logo-remove','click',doLogoRemove);
+  on('#pd-logout','click',function(){call('logout').then(function(){clear();showLogin(t('bye'));});});
   fillSelects();
   load();
   if(S.token){call('me').then(function(j){if(j._status===200){S.acc=j.account;render();}else{clear();showLogin(j._status===401&&j.error==='session_replaced'?errMsg('session_replaced'):'');}});}

@@ -8,6 +8,7 @@
 // passports with a public QR verify record (6 fields), unlimited airline rule-change alert subscriptions flagged
 // from the dated Updates log, and hooks for logo / export / partner badge. No free trial on Pro.
 
+import { crateAction, type CrateStore } from "./crate.ts";
 export type Plan = "starter" | "pro";
 export type Account = {
   id: string; license_hash: string; license_last4: string; plan: Plan;
@@ -98,6 +99,7 @@ export type Cfg = {
   siteBase?: string;                 // where /{lang}/updates.html and /verify/ live (default https://petpolicycheck.com)
   updatesFetch?: typeof fetch;       // fetch used for the public Updates page (defaults to fetch)
   logoStore?: LogoStore;
+  crateStore?: CrateStore;           // Enterprise: IATA crate sizes attached to client files (crate.ts)
   fares?: FaresProvider;
   faresSearchUrl?: (route: Route) => string | null; // "Check live price" link for the route (affiliate), also used when the cache is empty             // Enterprise flight fares (Travelpayouts helper plugs in here); none = no fares block
 };
@@ -516,6 +518,9 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
       throw e;
     }
   }
+
+  // Enterprise: IATA crate size calculator + "save to client file" (crate.ts)
+  if (action.startsWith("crate-")) return pro ? await crateAction(action, body, { accountId: a.id, seatId: seat?.id ?? null, store, crateStore: cfg.crateStore, reply: (s, o) => json(s, o, origin, cfg) }) : proOnly();
 
   // ------------------------------ Pro-only actions ------------------------------
   const PRO_ACTIONS = ["fares", "seats", "seat-add", "seat-revoke", "seat-reset", "passport-status", "alerts", "export", "logo", "logo-get", "badge"];
