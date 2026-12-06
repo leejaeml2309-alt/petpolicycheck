@@ -1,5 +1,5 @@
 -- Pet Desk Enterprise · daily rule-change scan schedule. NOT APPLIED: run only after Marc's go-ahead,
--- AFTER the migration 20261206120000_petdesk_rule_alerts.sql and `supabase functions deploy petdesk-rules`.
+-- AFTER the migration 20261206120100_petdesk_rule_alerts.sql and `supabase functions deploy petdesk-rules`.
 -- Needs the pg_cron and pg_net extensions (Supabase Dashboard > Database > Extensions) and the same random value
 -- (32+ characters) stored twice, never in git:
 --   1. as the function secret:  supabase secrets set PETDESK_CRON_SECRET=<value>

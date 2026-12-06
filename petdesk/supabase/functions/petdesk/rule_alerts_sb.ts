@@ -1,4 +1,4 @@
-// RulesStore on Supabase (supabase-js, service role). Tables: migration 20261206120000_petdesk_rule_alerts.sql.
+// RulesStore on Supabase (supabase-js, service role). Tables: migration 20261206120100_petdesk_rule_alerts.sql.
 import type { RuleChange, RulesStore } from "./rule_alerts.ts";
 const one = async (q: any) => { const { data, error } = await q; if (error) throw error; return data; };
 const row = (r: any): RuleChange => ({ id: String(r.id), kind: r.kind, slug: r.slug, name: r.name, detected_at: new Date(r.detected_at).toISOString(),

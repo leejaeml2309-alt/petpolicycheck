@@ -3,8 +3,7 @@
 //   "Guidance on Calculating Minimum Container Dimensions" (minimum INTERNAL dimensions, single animal):
 //   length = A + ½ B · width = C × 2 · height E = D + bedding · snub-nosed breeds: container 10% larger.
 //   https://www.iata.org/contentassets/b0016da92c86449f850fe9560827bbea/pet-container-requirements.pdf
-//   (also https://www.iata.org/en/programs/cargo/live-animals/pets/). The feature was requested as "CR82"; in the LAR,
-//   CR82 covers wild canids and felids (wolf, fox, lynx...), dogs and cats are CR1 — same A/B/C/D formula.
+//   (also https://www.iata.org/en/programs/cargo/live-animals/pets/). In the LAR, dogs and cats are Container Requirement 1 (CR1).
 // Crate series: Petmate Sky Kennel inside / outside sizes in inches (same table as the public /crate-calculator/).
 // The browser computes the same numbers for the live preview, but a SAVED crate is always recomputed here.
 

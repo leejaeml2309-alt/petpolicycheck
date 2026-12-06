@@ -16,7 +16,7 @@ Files
 - supabase/functions/petdesk/rule_alerts.ts (logic, labels, memory store, email builder), rule_alerts_labels.json (labels reused from planner-i18n.js + ko),
   rule_alerts_sb.ts (supabase-js store); core.ts: `cfg.extraActions` hook (6 lines); index.ts: wiring (5 lines)
 - supabase/functions/petdesk-rules/index.ts (daily scan function, secret header)
-- supabase/migrations/20261206120000_petdesk_rule_alerts.sql (additive; copies existing petdesk_alert_subs airlines into the new tracks)
+- supabase/migrations/20261206120100_petdesk_rule_alerts.sql (additive; copies existing petdesk_alert_subs airlines into the new tracks)
 - sql/rule_alerts_cron.sql (schedule, run by hand after go-ahead)
 - site|static/assets/js/petdesk-alerts.js + one <script> line on the 6 Desk pages
 - tests/rule_alerts_test.ts, tests/local/pg_rules_store.ts, tests/local/serve_alerts.ts (preview with SAMPLE changes)

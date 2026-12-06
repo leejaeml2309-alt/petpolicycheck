@@ -20,7 +20,7 @@ sec_tools:"Your tools",t_maps:"Interactive maps: world, 50 US states, airports, 
 sec_watch:"Watched airlines (up to 5)",watch_lead:"Pick up to 5 airlines. Every rule change we log for them on our Updates page is flagged here. Email alerts are not included.",
 watch_pick:"Pick your airlines below.",watch_none:"No logged change for your airlines yet.",watch_save:"Save watchlist",watch_limit:"You can watch up to 5 airlines.",source:"source",
 help:"Help: <a href=\"mailto:contact@petpolicycheck.com?subject=Pet%20Desk%20Starter\">contact@petpolicycheck.com</a>",
-note:"Passports use the same official-source rules as our public Passport tool. They are not legal or veterinary advice; re-check each step with the airline and the official authority.",print:"Print / Save PDF",denied:"Open this passport from your Pet Desk."},
+note:"Passports use the same official-source rules as our public Passport tool. They are not legal or veterinary advice; re-check each step with the airline and the official authority.",print:"Print / Save PDF",denied:"Open this passport from your Pet Desk.",pro_h1:"Your Pet Desk · Enterprise",pro_tools:"Your Enterprise tools"},
 fr:{h1:"Votre Pet Desk",lead:"Saisissez la clé de licence de votre reçu Gumroad pour ouvrir votre espace.",key_label:"Clé de licence",open:"Ouvrir mon Desk",opening:"Vérification…",
 key_help:"Votre clé figure dans l'email de reçu Gumroad et sur la page de contenu du produit. Perdue ? Utilisez la <a href=\"https://gumroad.com/license-key-lookup\" rel=\"noopener\" target=\"_blank\">recherche de clé Gumroad</a>.",
 no_plan:"Pas encore abonné ? <a href=\"../\">Voir l'offre Starter</a> : le premier mois est gratuit.",
@@ -41,7 +41,7 @@ sec_tools:"Vos outils",t_maps:"Cartes interactives : monde, 50 États américain
 sec_watch:"Compagnies suivies (5 maximum)",watch_lead:"Choisissez jusqu'à 5 compagnies. Chaque changement de règle que nous consignons pour elles sur notre page Mises à jour est signalé ici. Les alertes par email ne sont pas incluses.",
 watch_pick:"Choisissez vos compagnies ci-dessous.",watch_none:"Aucun changement consigné pour vos compagnies pour l'instant.",watch_save:"Enregistrer la liste",watch_limit:"Vous pouvez suivre 5 compagnies au maximum.",source:"source",
 help:"Aide : <a href=\"mailto:contact@petpolicycheck.com?subject=Pet%20Desk%20Starter\">contact@petpolicycheck.com</a>",
-note:"Les passeports reposent sur les mêmes sources officielles que notre outil Passport public. Ce n'est pas un avis juridique ou vétérinaire : vérifiez chaque étape auprès de la compagnie et de l'autorité officielle.",print:"Imprimer / PDF",denied:"Ouvrez ce passeport depuis votre Pet Desk."},
+note:"Les passeports reposent sur les mêmes sources officielles que notre outil Passport public. Ce n'est pas un avis juridique ou vétérinaire : vérifiez chaque étape auprès de la compagnie et de l'autorité officielle.",print:"Imprimer / PDF",denied:"Ouvrez ce passeport depuis votre Pet Desk.",pro_h1:"Votre Pet Desk · Enterprise",pro_tools:"Vos outils Enterprise"},
 es:{h1:"Su Pet Desk",lead:"Introduzca la clave de licencia de su recibo de Gumroad para abrir su espacio.",key_label:"Clave de licencia",open:"Abrir mi Desk",opening:"Comprobando…",
 key_help:"Su clave está en el correo del recibo de Gumroad y en la página de contenido del producto. ¿La ha perdido? Use la <a href=\"https://gumroad.com/license-key-lookup\" rel=\"noopener\" target=\"_blank\">búsqueda de claves de Gumroad</a>.",
 no_plan:"¿Aún no tiene suscripción? <a href=\"../\">Vea el plan Starter</a>: el primer mes es gratis.",
@@ -62,7 +62,7 @@ sec_tools:"Sus herramientas",t_maps:"Mapas interactivos: mundo, 50 estados de EE
 sec_watch:"Aerolíneas seguidas (hasta 5)",watch_lead:"Elija hasta 5 aerolíneas. Cada cambio de normas que registramos para ellas en nuestra página de Actualizaciones se señala aquí. No incluye alertas por correo.",
 watch_pick:"Elija sus aerolíneas abajo.",watch_none:"Aún no hay cambios registrados para sus aerolíneas.",watch_save:"Guardar lista",watch_limit:"Puede seguir hasta 5 aerolíneas.",source:"fuente",
 help:"Ayuda: <a href=\"mailto:contact@petpolicycheck.com?subject=Pet%20Desk%20Starter\">contact@petpolicycheck.com</a>",
-note:"Los pasaportes usan las mismas fuentes oficiales que nuestra herramienta Passport pública. No son asesoramiento legal ni veterinario: compruebe cada paso con la aerolínea y la autoridad oficial.",print:"Imprimir / PDF",denied:"Abra este pasaporte desde su Pet Desk."},
+note:"Los pasaportes usan las mismas fuentes oficiales que nuestra herramienta Passport pública. No son asesoramiento legal ni veterinario: compruebe cada paso con la aerolínea y la autoridad oficial.",print:"Imprimir / PDF",denied:"Abra este pasaporte desde su Pet Desk.",pro_h1:"Su Pet Desk · Enterprise",pro_tools:"Sus herramientas Enterprise"},
 de:{h1:"Ihr Pet Desk",lead:"Geben Sie den Lizenzschlüssel aus Ihrer Gumroad-Quittung ein, um Ihren Bereich zu öffnen.",key_label:"Lizenzschlüssel",open:"Meinen Desk öffnen",opening:"Wird geprüft…",
 key_help:"Ihr Schlüssel steht in der Gumroad-Quittung per E-Mail und auf der Inhaltsseite des Produkts. Verloren? Nutzen Sie die <a href=\"https://gumroad.com/license-key-lookup\" rel=\"noopener\" target=\"_blank\">Gumroad-Schlüsselsuche</a>.",
 no_plan:"Noch kein Abo? <a href=\"../\">Zum Starter-Tarif</a>: Der erste Monat ist kostenlos.",
@@ -83,7 +83,7 @@ sec_tools:"Ihre Werkzeuge",t_maps:"Interaktive Karten: Welt, 50 US-Bundesstaaten
 sec_watch:"Beobachtete Airlines (bis zu 5)",watch_lead:"Wählen Sie bis zu 5 Airlines. Jede Regeländerung, die wir für sie auf unserer Updates-Seite erfassen, wird hier markiert. E-Mail-Benachrichtigungen sind nicht enthalten.",
 watch_pick:"Wählen Sie unten Ihre Airlines.",watch_none:"Noch keine erfasste Änderung für Ihre Airlines.",watch_save:"Liste speichern",watch_limit:"Sie können bis zu 5 Airlines beobachten.",source:"Quelle",
 help:"Hilfe: <a href=\"mailto:contact@petpolicycheck.com?subject=Pet%20Desk%20Starter\">contact@petpolicycheck.com</a>",
-note:"Die Pässe nutzen dieselben offiziellen Quellen wie unser öffentliches Passport-Tool. Sie sind keine Rechts- oder Tierarztberatung; prüfen Sie jeden Schritt bei der Airline und der zuständigen Behörde.",print:"Drucken / PDF",denied:"Öffnen Sie diesen Pass aus Ihrem Pet Desk."},
+note:"Die Pässe nutzen dieselben offiziellen Quellen wie unser öffentliches Passport-Tool. Sie sind keine Rechts- oder Tierarztberatung; prüfen Sie jeden Schritt bei der Airline und der zuständigen Behörde.",print:"Drucken / PDF",denied:"Öffnen Sie diesen Pass aus Ihrem Pet Desk.",pro_h1:"Ihr Pet Desk · Enterprise",pro_tools:"Ihre Enterprise-Werkzeuge"},
 it:{h1:"Il tuo Pet Desk",lead:"Inserisci la chiave di licenza della ricevuta Gumroad per aprire il tuo spazio.",key_label:"Chiave di licenza",open:"Apri il mio Desk",opening:"Verifica…",
 key_help:"La chiave è nell'email di ricevuta Gumroad e nella pagina dei contenuti del prodotto. L'hai persa? Usa la <a href=\"https://gumroad.com/license-key-lookup\" rel=\"noopener\" target=\"_blank\">ricerca chiavi di Gumroad</a>.",
 no_plan:"Non sei ancora abbonato? <a href=\"../\">Scopri il piano Starter</a>: il primo mese è gratuito.",
@@ -104,7 +104,7 @@ sec_tools:"I tuoi strumenti",t_maps:"Mappe interattive: mondo, 50 stati USA, aer
 sec_watch:"Compagnie seguite (fino a 5)",watch_lead:"Scegli fino a 5 compagnie. Ogni cambio di regole che registriamo per loro nella pagina Aggiornamenti viene segnalato qui. Gli avvisi via email non sono inclusi.",
 watch_pick:"Scegli le tue compagnie qui sotto.",watch_none:"Ancora nessun cambiamento registrato per le tue compagnie.",watch_save:"Salva elenco",watch_limit:"Puoi seguire fino a 5 compagnie.",source:"fonte",
 help:"Aiuto: <a href=\"mailto:contact@petpolicycheck.com?subject=Pet%20Desk%20Starter\">contact@petpolicycheck.com</a>",
-note:"I passaporti usano le stesse fonti ufficiali del nostro strumento Passport pubblico. Non sono consulenza legale o veterinaria: verifica ogni passaggio con la compagnia e l'autorità ufficiale.",print:"Stampa / PDF",denied:"Apri questo passaporto dal tuo Pet Desk."},
+note:"I passaporti usano le stesse fonti ufficiali del nostro strumento Passport pubblico. Non sono consulenza legale o veterinaria: verifica ogni passaggio con la compagnia e l'autorità ufficiale.",print:"Stampa / PDF",denied:"Apri questo passaporto dal tuo Pet Desk.",pro_h1:"Il tuo Pet Desk · Enterprise",pro_tools:"I tuoi strumenti Enterprise"},
 ja:{h1:"Pet Desk",lead:"Gumroadの領収書にあるライセンスキーを入力して、デスクを開きます。",key_label:"ライセンスキー",open:"デスクを開く",opening:"確認中…",
 key_help:"キーはGumroadの領収書メールと、商品のコンテンツページに記載されています。紛失した場合は<a href=\"https://gumroad.com/license-key-lookup\" rel=\"noopener\" target=\"_blank\">Gumroadのライセンスキー検索</a>をご利用ください。",
 no_plan:"まだご契約がない場合は<a href=\"../\">Starterプランをご覧ください</a>。最初の1か月は無料です。",
@@ -125,13 +125,13 @@ sec_tools:"ご利用のツール",t_maps:"インタラクティブ地図：世�
 sec_watch:"ウォッチする航空会社（最大5社）",watch_lead:"最大5社を選べます。更新情報ページに記録した規定変更がここに表示されます。メール通知は含まれません。",
 watch_pick:"下から航空会社を選んでください。",watch_none:"選んだ航空会社の記録済みの変更はまだありません。",watch_save:"リストを保存",watch_limit:"ウォッチできるのは最大5社です。",source:"出典",
 help:"お問い合わせ：<a href=\"mailto:contact@petpolicycheck.com?subject=Pet%20Desk%20Starter\">contact@petpolicycheck.com</a>",
-note:"パスポートは公開版Passportツールと同じ公式情報源に基づきます。法律や獣医学上の助言ではありません。各手順は航空会社と公的機関で必ず確認してください。",print:"印刷 / PDF保存",denied:"このパスポートはPet Deskから開いてください。"}
+note:"パスポートは公開版Passportツールと同じ公式情報源に基づきます。法律や獣医学上の助言ではありません。各手順は航空会社と公的機関で必ず確認してください。",print:"印刷 / PDF保存",denied:"このパスポートはPet Deskから開いてください。",pro_h1:"Pet Desk · Enterprise",pro_tools:"Enterpriseのツール"}
 };
 /* Pet Desk PRO strings (S2, 26/11/2026). EN only for now: the other languages fall back to these
    English strings until the Traducteur pass (go-live item). Wording approved by Marc 26/11 13:08:
    alerts are "Unlimited airline rule-change alerts in your Desk", in-Desk only, no email. */
 (function(E){if(!E)return;var P={
-pro_h1:"Your Pet Desk · Pro",seat_login_help:"Team member? Enter the seat key your agency gave you (it starts with PDS-).",
+pro_h1:"Your Pet Desk · Enterprise",seat_login_help:"Team member? Enter the seat key your agency gave you (it starts with PDS-).",
 b_pro:"Pro",st_pro_mo:"Enterprise · Agency, $249/month, billed through Gumroad.",st_pro_yr:"Enterprise · Agency, $2,490/year, billed through Gumroad.",
 who_owner:"{email} · key ••••{last4} · owner · {used} of {max} seats in use",who_member:"Team seat: {label} · {agency}",
 quota_pro:"{used} passports issued this month · unlimited on Pro",pass_lead_pro:"Choose the route, the pet and two languages, then issue. Pro passports are unlimited and carry your agency name, your logo and a verification QR code.",
@@ -151,7 +151,7 @@ err_bad_seat_key:"This doesn't look like a seat key (PDS- followed by 4 groups o
 err_pet_name:"Enter the pet's name.",err_species:"Choose dog or cat.",err_agency_name_required:"Save your agency name first: it is printed on every Pro passport.",
 err_logo_size:"The logo must be 200 KB or less.",err_logo_type:"Use a PNG or JPEG file.",err_owner_reverify:"Your agency's subscription needs a new check. Ask the license holder to open the Desk once.",
 err_session_replaced_pro:"This seat was opened on another device, so this session was closed. Each seat works on one device at a time.",
-pro_tools:"Your Pro tools",
+pro_tools:"Your Enterprise tools",
 qr_caption:"Scan to verify this passport",pr_pet:"Pet",pr_revoked:"REVOKED by the agency",pr_foot_pro:"Co-branded passport issued by {agency} with PetPolicyCheck Pro.",
 /* Enterprise sources block (2026-12-05) — EN only, keys listed in i18n-todo.md for the Traducteur */
 pr_src_h:"Fees and official sources",pr_src_airline:"Airline fee",pr_src_entry:"Entry rules",pr_src_checked:"checked {date}",pr_src_note:"Fees and rules as published by the airline and the authorities on the date shown. Re-check before booking.",

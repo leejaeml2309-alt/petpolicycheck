@@ -1,4 +1,4 @@
-/*! PetPolicyCheck · IATA CR82 crate calculator (preview 2026-12-02, presets per blueprint 2026-12-03, true-scale drawings 2026-12-03 c4, v2 pencil cats + harmonious visual ratios + consistent front right margin)
+/*! PetPolicyCheck · IATA CR1 crate calculator (preview 2026-12-02, presets per blueprint 2026-12-03, true-scale drawings 2026-12-03 c4, v2 pencil cats + harmonious visual ratios + consistent front right margin)
  *  Live A + B/2, C x 2, D calculation, cabin / hold verdict and crate series recommendation.
  *  Airline figures are copied from the verified PetPolicyCheck airline records
  *  (assets/data/planner/airlines.json, airlines/data/compare-airlines.json). Nothing is estimated.
@@ -28,7 +28,7 @@
   "cabinNote": "Cabin travel means a soft-sided under-seat carrier; the gate agent has the final say.",
   "scopeAny": "Reference: 8 kg pet + carrier and a 46 × 28 × 24 cm under-seat carrier (Air France, Lufthansa).",
   "scopeAir": "{air} rules as verified on {d}.",
-  "recCustom": "Custom wooden IATA CR82 crate required (larger than Series 700)",
+  "recCustom": "Custom wooden IATA CR1 crate required (larger than Series 700)",
   "series": "Series {n}",
   "intLbl": "Interior",
   "extLbl": "Exterior",
@@ -70,7 +70,7 @@
   "cabinNote": "Viajar en cabina significa un transportín blando bajo el asiento; el agente de embarque tiene la última palabra.",
   "scopeAny": "Referencia: 8 kg mascota + transportín y un transportín bajo el asiento de 46 × 28 × 24 cm (Air France, Lufthansa).",
   "scopeAir": "Normas de {air} verificadas el {d}.",
-  "recCustom": "Se requiere una caja IATA CR82 de madera a medida (mayor que la serie 700)",
+  "recCustom": "Se requiere una caja IATA CR1 de madera a medida (mayor que la serie 700)",
   "series": "Serie {n}",
   "intLbl": "Interior",
   "extLbl": "Exterior",
@@ -112,7 +112,7 @@
   "cabinNote": "Voyager en cabine signifie un sac souple sous le siège ; l’agent d’embarquement a le dernier mot.",
   "scopeAny": "Référence : 8 kg animal + sac et sac sous le siège de 46 × 28 × 24 cm (Air France, Lufthansa).",
   "scopeAir": "Règles {air} vérifiées le {d}.",
-  "recCustom": "Caisse IATA CR82 en bois sur mesure requise (plus grande que la série 700)",
+  "recCustom": "Caisse IATA CR1 en bois sur mesure requise (plus grande que la série 700)",
   "series": "Série {n}",
   "intLbl": "Intérieur",
   "extLbl": "Extérieur",
@@ -154,7 +154,7 @@
   "cabinNote": "Reisen in der Kabine heißt: weicher Transporter unter dem Sitz; das Bodenpersonal hat das letzte Wort.",
   "scopeAny": "Referenz: 8 kg Tier + Transporter und ein Transporter unter dem Sitz von 46 × 28 × 24 cm (Air France, Lufthansa).",
   "scopeAir": "Regeln von {air}, geprüft am {d}.",
-  "recCustom": "Maßgefertigte IATA-CR82-Holzbox nötig (größer als Serie 700)",
+  "recCustom": "Maßgefertigte IATA-CR1-Holzbox nötig (größer als Serie 700)",
   "series": "Serie {n}",
   "intLbl": "Innen",
   "extLbl": "Außen",
@@ -196,7 +196,7 @@
   "cabinNote": "Viaggiare in cabina significa un trasportino morbido sotto il sedile; l’agente al gate ha l’ultima parola.",
   "scopeAny": "Riferimento: 8 kg animale + trasportino e un trasportino sotto il sedile di 46 × 28 × 24 cm (Air France, Lufthansa).",
   "scopeAir": "Regole {air} verificate il {d}.",
-  "recCustom": "Serve un trasportino IATA CR82 in legno su misura (oltre la serie 700)",
+  "recCustom": "Serve un trasportino IATA CR1 in legno su misura (oltre la serie 700)",
   "series": "Serie {n}",
   "intLbl": "Interno",
   "extLbl": "Esterno",
@@ -238,7 +238,7 @@
   "cabinNote": "客室は座席の下に入るソフトキャリーが前提です。最終判断は搭乗口の係員が行います。",
   "scopeAny": "基準：ペット + キャリーで8 kg、座席下の46 × 28 × 24 cmキャリー（エールフランス、ルフトハンザ）。",
   "scopeAir": "{air}のルール（{d}確認）。",
-  "recCustom": "特注の木製IATA CR82クレートが必要です（シリーズ700より大きい）",
+  "recCustom": "特注の木製IATA CR1クレートが必要です（シリーズ700より大きい）",
   "series": "シリーズ {n}",
   "intLbl": "内寸",
   "extLbl": "外寸",
@@ -532,7 +532,10 @@
     var a = st.air === 'any' ? ANY : AIR[st.air];
     var complete = v.A !== null && v.B !== null && v.C !== null && v.D !== null;
     var badge = $('#cc-badge'), reason = $('#cc-reason');
-    var Lm = complete ? v.A + v.B / 2 : null, Wm = complete ? v.C * 2 : null, Hm = complete ? v.D : null;
+    /* IATA LAR CR1: L = A + 1/2 B, W = C x 2, H = D + bedding (default 5 cm, same as the Desk); snub-nosed +10%. */
+    var bed = 5, kMul = st.brachy ? 1.1 : 1;
+    function up1(x){ return Math.ceil(x * 10 - 1e-9) / 10; }
+    var Lm = complete ? up1((v.A + v.B / 2) * kMul) : null, Wm = complete ? up1(v.C * 2 * kMul) : null, Hm = complete ? up1((v.D + bed) * kMul) : null;
 
     /* tiles */
     function tile(id, cm) {
@@ -543,7 +546,7 @@
     }
     tile('cc-L', Lm); tile('cc-Wd', Wm); tile('cc-Hd', Hm);
     var buf = $('#cc-buf-v');
-    buf.textContent = Hm === null ? '\u2014' : (st.imp ? nf((Hm + 5) / IN) + ' in (' + nf(Hm + 5) + ' cm)' : nf(Hm + 5) + ' cm (' + nf((Hm + 5) / IN) + ' in)');
+    buf.textContent = Hm === null ? '\u2014' : (st.imp ? nf(Hm / IN) + ' in (' + nf(Hm) + ' cm)' : nf(Hm) + ' cm (' + nf(Hm / IN) + ' in)');
 
     /* diagram values */
     var vals = { A: v.A, B: v.B, C: v.C, D: v.D };
@@ -568,8 +571,8 @@
 
     /* recommended crate */
     var rec = $('#cc-rec'), recd = $('#cc-recd'), bump = $('#cc-bump');
-    var k = complete ? pickSeries(Lm, Wm, Hm + 5) : -1;
-    var kExact = complete ? pickSeries(Lm, Wm, Hm) : -1;
+    var k = complete ? pickSeries(Lm, Wm, Hm) : -1;
+    var kExact = k;
     $$('#cc-table tbody tr').forEach(function (tr) { tr.classList.remove('is-rec', 'is-bump'); });
     bump.textContent = '';
     if (!complete) { rec.textContent = '\u2014'; recd.textContent = ''; }
@@ -581,7 +584,7 @@
       var tr = $('#cc-table tr[data-series="' + s.n + '"]'); if (tr) tr.classList.add('is-rec');
     }
     if (complete && kExact >= 0 && k >= 0 && kExact !== k) bump.innerHTML = '<span>' + esc(tpl(S.exactNote, { n: SERIES[kExact].n })) + '</span>';
-    var showBump = st.brachy && complete && !cabinOK;
+    var showBump = false; /* snub-nosed +10% is already in L/W/H (IATA CR1); do not also bump a series */
     if (showBump) {
       var k2 = k < 0 ? -1 : k + 1;
       var msg;
