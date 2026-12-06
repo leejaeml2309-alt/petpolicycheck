@@ -1,5 +1,9 @@
 # PETPOLICYCHECK SITE RULES
 
+## Scope
+
+These rules take effect on 2026-12-07 and are not retroactive. Apply them to new pages and to the sections you create or modify. Never restyle or refactor existing pages or untouched sections just to make them comply, unless the owner explicitly asks for it.
+
 Mandatory for every change. Read this before editing the site.
 
 ## Colors and frames
