@@ -198,11 +198,11 @@ function renderResult(P,J,FJ){
     (C[S.to].entry_summary?fold(t('gen_entry_h',{country:C[S.to].name}),clamp(C[S.to].entry_summary)+(C[S.to].entry_authority||[]).map(function(e){return '<p class="gen-line">'+src(e[1],e[0])+'</p>';}).join('')):'');
   /* 3 official fees */
   var fe='<ul class="gen-rows">'+M.fees.map(function(f){return '<li><div class="gen-row-top"><span>'+esc(f.label)+(f.qty>1?' · '+esc(t('gen_per_dir',{n:f.qty,unit:money(f.unit)})):'')+'</span><b>'+(f.amount==null?esc(t('gen_fee_tbd')):esc(money(f.amount)))+'</b></div>'+
-    (f.note?clamp(f.note):'')+'<p class="gen-line">'+src(f.src)+(f.checked?' · '+esc(t('pr_src_checked',{date:f.checked})):'')+'</p></li>';}).join('')+'</ul><p class="gen-note">'+esc(t('gen_fees_note'))+'</p>';
+    (f.note?clamp(ENGINE.clientText?ENGINE.clientText(f.note,DL):f.note):'')+'<p class="gen-line">'+src(f.src)+(f.checked?' · '+esc(t('pr_src_checked',{date:f.checked})):'')+'</p></li>';}).join('')+'</ul><p class="gen-note">'+esc(t('gen_fees_note'))+'</p>';
   /* 4 dated checklist */
   var ck='<ol class="gen-check">'+M.steps.map(function(s){var late=s.date&&s.date<today();
     return '<li class="'+(late?'late':'')+'"><div class="gen-row-top"><span><em class="gen-chip">'+esc(s.when)+'</em> <b>'+esc(s.date?fdate(s.date):t('gen_no_date'))+'</b>'+(late?' <span class="gen-no">✕ '+esc(t('gen_late'))+'</span>':'')+'</span><span class="gen-leg">'+esc(s.legLabel)+'</span></div>'+
-      clamp(s.text)+'<p class="gen-line">'+src(s.source)+'</p></li>';}).join('')+'</ol>';
+      clamp((ENGINE.clientText?ENGINE.clientText(s.text,DL):s.text))+'<p class="gen-line">'+src(s.source)+'</p></li>';}).join('')+'</ol>';
   var fh=faresHtml(FJ);
   var srcs=[];function addS(u,l){if(u&&!srcs.some(function(x){return x[0]===u;}))srcs.push([u,l]);}
   M.fees.forEach(function(f){addS(f.src,f.label);});M.steps.forEach(function(s){addS(s.source,host(s.source).split('/')[0]);});(C[S.to].entry_authority||[]).forEach(function(e){addS(e[1],e[0]);});
@@ -226,7 +226,7 @@ function restoreLang(){try{if(KEPT===null)localStorage.removeItem('ppc_lang');el
 window.addEventListener('pagehide',restoreLang);
 function copies(P){
   var langs=(P.langs||[]).filter(function(l){return LP.hasOwnProperty(l);});if(!langs.length)return;
-  var params=new URLSearchParams();['from','to','state','airline','pet','date','ret','retdate'].forEach(function(k){if(P.route[k])params.set(k,P.route[k]);});
+  var params=new URLSearchParams(),r=P.route||{};['from','to','state','airline','pet','date','retdate'].forEach(function(k){if(r[k]!=null&&r[k]!=='')params.set(k,r[k]);});params.set('return',(r.ret==='1'||r.ret===1||r.ret===true)?'1':'0');
   fetch(BASE+'assets/css/passport.css').then(function(r){return r.text();}).then(function(css){
     css=css.replace(/@media print\{[\s\S]*?\n\}/,'').replace(/#ppc-passport #pass\{display:none\}/g,'').replace(/#pass\{display:none\}/g,'').replace(/#pass/g,'.gen-pass');
     var st=document.createElement('style');st.textContent='@media print{'+css+'}';document.head.appendChild(st);}).catch(function(){});

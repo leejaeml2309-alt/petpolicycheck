@@ -8,7 +8,7 @@
 // ENTERPRISE · AGENCY (= plan "pro"; not deployed, local build 2026-12-05): GUMROAD_ENTERPRISE_PRODUCT_IDS (alias: GUMROAD_PRO_PRODUCT_IDS;
 //   optional GUMROAD_SELLER_ID) — default: pricing.json enterprise.gumroad_product_ids (qwqzjq); formerly the tier stayed CLOSED
 //   until Marc creates the Gumroad Pro product and this secret is set), PETDESK_SITE_BASE (default production site),
-//   logos go to the private Storage bucket "petdesk-logos" (to create at go-live).
+//   logos go to the private Storage bucket "petdesk-logos" (created 2026-12-06).
 // ENTERPRISE real dated fares (local build 2026-12-05): TRAVELPAYOUTS_TOKEN (Travelpayouts dashboard > Profile > API token;
 //   server-side only, never sent to the browser), TRAVELPAYOUTS_MARKER (default 793434), optional TRAVELPAYOUTS_TRS
 //   (default 588802). Without the token cfg.fares stays unset: the "fares" action returns [] and no fares block is shown (never test data).
@@ -85,7 +85,7 @@ const store: Store = {
   async badgePublic(pid) { const { data, error } = await sb.rpc("petdesk_badge_public", { p_public_id: pid }); if (error) throw error; return data?.[0] ?? null; },
 };
 
-// Agency logos: private bucket "petdesk-logos" (create at go-live; not created yet).
+// Agency logos: private bucket "petdesk-logos" (created 2026-12-06, migration 20261206000000_petdesk_logos_bucket.sql).
 const logoStore: LogoStore = {
   async put(path, bytes, contentType) {
     const { error } = await sb.storage.from("petdesk-logos").upload(path.replace(/^logos\//, ""), bytes, { contentType, upsert: true });

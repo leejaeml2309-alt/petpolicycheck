@@ -5,6 +5,73 @@ function ppcPassES(){try{var d=document.documentElement;if((d.getAttribute('data
  * No network, no storage: works on GitHub Pages and file://. */
 (function (g) {
   const OFF = { 'D-180': 180, 'D-30': 30, 'D-21': 21, 'D-10': 10, 'D-5': 5, 'Airport Day': 0 };
+
+  const FEE_SEC = {
+    en: "From a secondary source: confirm with the airline before paying.",
+    es: "De una fuente secundaria: confirme con la aerolínea antes de pagar.",
+    fr: "Source secondaire : confirmez auprès de la compagnie avant de payer.",
+    de: "Aus einer sekundären Quelle: Bestätigen Sie den Betrag vor der Zahlung bei der Airline.",
+    it: "Da una fonte secondaria: confermi con la compagnia prima di pagare.",
+    ja: "二次情報源です。お支払い前に航空会社へご確認ください。",
+    ko: "2차 출처입니다. 결제 전에 항공사에 확인하십시오."
+  };
+  const INTERNAL_RE = /needs[_-]?review|fetcher|verification_level|verified_at|\bTODO\b|\bFIXME\b/gi;
+  const SEC_HINT = /secondary source|fuente secundaria|fonte secondaria|sekundär|二次|2차 출처|needs[_-]?review|fetcher|recheck/i;
+  function passLang() {
+    try {
+      var d = document.documentElement;
+      var l = ((d.getAttribute('data-desk-lang') || d.getAttribute('data-ppc-locale') || d.lang || '') + '').slice(0, 2).toLowerCase();
+      if (FEE_SEC[l]) return l;
+    } catch (e) {}
+    return 'en';
+  }
+  function feeSecLabel(lang) {
+    lang = FEE_SEC[lang] ? lang : 'en';
+    try {
+      var pack = (typeof window !== 'undefined' && window.PETDESK_I18N && (window.PETDESK_I18N[lang] || window.PETDESK_I18N.en)) || null;
+      if (pack && pack.gen_fee_secondary) return pack.gen_fee_secondary;
+    } catch (e) {}
+    return FEE_SEC[lang];
+  }
+  /* Render-time mapping: never show raw internal notes/statuses to the client. Does not edit source data. */
+  function clientText(s, lang) {
+    lang = lang || passLang();
+    if (s == null) return '';
+    var raw = String(s);
+    if (/^(null|undefined)$/i.test(raw.trim())) return '';
+    var hadSec = SEC_HINT.test(raw);
+    var out = raw
+      .replace(/\((?:[^()]*\([^()]*\))*[^()]*(?:needs[_-]?review|fetcher|did not render|no se renderiz|verification_level|verified_at)[^()]*\)/gi, '')
+      .replace(/(?:[;·]|,\s*)?[^.·;]*\b(?:needs[_-]?review|fetcher|verification_level|verified_at|did not render for our fetcher)[^·.;]*/gi, '')
+      .replace(INTERNAL_RE, '')
+      .replace(/\(\s*\)/g, '')
+      .replace(/\s{2,}/g, ' ')
+      .replace(/[ \t]+([,;])/g, '$1').replace(/([^\s])·/g, '$1 ·')
+      .replace(/[·,;:\s]+$/g, '')
+      .trim();
+    var label = feeSecLabel(lang);
+    if (hadSec && out.indexOf(label) < 0) out = (out ? out.replace(/[.\s]+$/, '') + '. ' : '') + label;
+    if (INTERNAL_RE.test(out)) {
+      INTERNAL_RE.lastIndex = 0;
+      out = out.replace(INTERNAL_RE, '').replace(/\s{2,}/g, ' ').trim();
+    }
+    return out;
+  }
+  /* Prefer a full sentence; otherwise a word boundary. Never cut mid-word. */
+  function clipText(s, max) {
+    s = clientText(s == null ? '' : String(s));
+    max = max == null ? 190 : max;
+    if (s.length <= max) return s;
+    var cut = s.slice(0, max);
+    var sent = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('! '), cut.lastIndexOf('? '), cut.lastIndexOf('。'));
+    if (sent >= Math.min(60, Math.floor(max * 0.4))) return s.slice(0, sent + 1).trim();
+    /* If the first sentence is only slightly over the cap, keep it whole. */
+    var first = s.search(/[.!?](?:\s|$)|。/);
+    if (first >= 0 && first + 1 <= max + 80) return s.slice(0, first + 1).trim();
+    var sp = cut.lastIndexOf(' ');
+    if (sp > 40) return cut.slice(0, sp).replace(/[.,;:·\-\s]+$/, '') + '…';
+    return cut.replace(/[.,;:·\-\s]+$/, '') + '…';
+  }
   const iso = d => d.toISOString().slice(0, 10);
   function minus(dateStr, n) { if (!dateStr) return null; const d = new Date(dateStr + 'T12:00:00Z'); d.setUTCDate(d.getUTCDate() - n); return iso(d); }
   function match(rule, leg, inp, F) {
@@ -74,8 +141,12 @@ function ppcPassES(){try{var d=document.documentElement;if((d.getAttribute('data
       text: (paES ? 'Dentro de las 24 a 72 h posteriores al aterrizaje: una revisión veterinaria rápida (estrés, hidratación, orejas y patas después de la transportadora) y, si hace falta, un baño puntual después del vuelo con un PPC Verified Groomer (sin membresía; acepta su certificado internacional de vacunación antirrábica). ' : 'Within 24-72 h of landing: a quick vet check (stress, hydration, ears/paws after the carrier) and, if needed, a one-off post-flight bath at a PPC Verified Groomer (no membership, accepts your international rabies certificate). ') +
         (inRoute('MX') && inp.pet === 'dog' ? (paES ? 'México: pida al veterinario que revise si hay heridas por gusano barrenador; necesitará un certificado oficial de NWS emitido dentro de los 5 días previos a su vuelo de regreso.' : 'Mexico: ask the vet to check for screwworm wounds; you will need an official NWS certificate within 5 days of flying back.') : ''),
       slots: ['verified_vet', 'verified_groomer'] };
+    const lang = passLang();
+    timeline.forEach(function (t) { t.text = clientText(t.text, lang); });
+    if (airline && airline.warn) airline.warn = airline.warn.map(function (w) { return clientText(w, lang); });
+    if (airline && airline.cabin_fee_usd_or_local) airline.cabin_fee_usd_or_local = clientText(airline.cabin_fee_usd_or_local, lang);
     return { legs, timeline, traps, airline, url, postArrival, qrUrl: url + '&utm_source=passport_qr&utm_medium=print' };
   }
-  g.PPCPassport = { computePassport, buckets: Object.keys(OFF) };
+  g.PPCPassport = { computePassport, buckets: Object.keys(OFF), clientText, clipText, passLang };
   if (typeof module !== 'undefined') module.exports = g.PPCPassport;
 })(typeof window !== 'undefined' ? window : globalThis);

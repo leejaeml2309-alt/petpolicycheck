@@ -86,7 +86,7 @@ fetch(API+'passport',{method:'POST',headers:h,body:JSON.stringify(req)})
   } else
   head.innerHTML='<div><b>'+esc(j.agency_name||'Pet Desk')+'</b>'+(P.client_ref?' · '+esc(P.client_ref):'')+'</div>'+
     '<div>Ref <code>'+esc(P.ref)+'</code> · '+esc(P.created_at.slice(0,10))+' · '+langs.map(function(l){return NAMES[l];}).join(' + ')+'</div>';
-  var params=new URLSearchParams();['from','to','state','airline','pet','date','ret','retdate'].forEach(function(k){if(P.route[k])params.set(k,P.route[k]);});
+  var params=new URLSearchParams(),r=P.route||{};['from','to','state','airline','pet','date','retdate'].forEach(function(k){if(r[k]!=null&&r[k]!=='')params.set(k,r[k]);});params.set('return',(r.ret==='1'||r.ret===1||r.ret===true)?'1':'0');
   fetch(BASE+'assets/css/passport.css').then(function(r){return r.text();}).then(function(css){
     css=css.replace(/@media print\{[\s\S]*?\n\}/,'').replace(/#ppc-passport #pass\{display:none\}/g,'').replace(/#pass\{display:none\}/g,'').replace(/#pass/g,'.pd-pass');
     var st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
