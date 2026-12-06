@@ -2,7 +2,7 @@
 
 ## Scope
 
-These rules take effect on 2026-12-07 and are not retroactive. Apply them to new pages and to the sections you create or modify. Never restyle or refactor existing pages or untouched sections just to make them comply, unless the owner explicitly asks for it.
+Rules take effect on 2026-12-07 and are not retroactive for untouched pages. Any page you create or modify must comply in full: if you change one section of an existing page, harmonize the entire page to these rules in the same PR. Never restyle pages you are not otherwise changing unless the owner asks.
 
 Mandatory for every change. Read this before editing the site.
 
