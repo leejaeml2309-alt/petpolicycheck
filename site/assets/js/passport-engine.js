@@ -33,6 +33,76 @@ function ppcPassES(){try{var d=document.documentElement;if((d.getAttribute('data
     } catch (e) {}
     return FEE_SEC[lang];
   }
+
+  const CARRIER_WORD = {
+    en: 'carrier',
+    es: 'transportín',
+    fr: 'caisse de transport',
+    de: 'Transportbox',
+    it: 'trasportino',
+    ja: 'キャリー',
+    ko: '이동장'
+  };
+  const MODE_WORD = {
+    cabin: { en: 'cabin', es: 'cabina', fr: 'cabine', de: 'Kabine', it: 'cabina', ja: '機内', ko: '기내' },
+    hold: { en: 'hold', es: 'bodega', fr: 'soute', de: 'Frachtraum', it: 'stiva', ja: '貨物室', ko: '화물칸' }
+  };
+  const MODE_NAME_RE = 'Cabin|Hold|Cabina|Cabine|Kabine|Bodega|Soute|Frachtraum|Stiva|機内|貨物室|기내|화물칸';
+  const HOLD_NAME_RE = /^(Hold|Bodega|Soute|Frachtraum|Stiva|貨物室|화물칸)$/i;
+  const CARRIER_NAME_RE = 'carrier|transport[ií]n|transportadora|trasportino|caisse de transport|Transportbox|Transporttasche|キャリー|이동장';
+  function lowerI18n(s, lang) {
+    s = String(s || '').trim();
+    if (!s) return s;
+    if (lang === 'de' || lang === 'ja' || lang === 'ko') return s;
+    return s.charAt(0).toLowerCase() + s.slice(1);
+  }
+  function carrierModeLabel(lang, mode) {
+    lang = FEE_SEC[lang] ? lang : 'en';
+    mode = mode === 'hold' ? 'hold' : 'cabin';
+    var carrier = CARRIER_WORD[lang] || CARRIER_WORD.en;
+    var modeWord = MODE_WORD[mode][lang] || MODE_WORD[mode].en;
+    try {
+      var pack = (typeof window !== 'undefined' && window.PETDESK_I18N && window.PETDESK_I18N[lang]) || null;
+      if (pack) {
+        if (mode === 'cabin' && pack.gen_air_cabin) modeWord = lowerI18n(pack.gen_air_cabin, lang);
+        if (mode === 'hold' && pack.gen_air_hold) modeWord = lowerI18n(pack.gen_air_hold, lang);
+      }
+    } catch (e) {}
+    return carrier + ' (' + modeWord + '):';
+  }
+  /* "Cabin: 46 x 28 x 24 cm (soft only)" → "carrier (cabin): 46 x 28 x 24 cm (soft only)". Render-time only. */
+  function formatDimPart(part, lang) {
+    part = String(part == null ? '' : part).trim();
+    if (!part) return part;
+    var m = part.match(new RegExp('^(?:(?:' + CARRIER_NAME_RE + ')\\s+)?(' + MODE_NAME_RE + ')(?:\\s*(\\([^)]+\\)))?\\s*:\\s*([\\s\\S]*)$', 'i'));
+    if (!m) return part;
+    var mode = HOLD_NAME_RE.test(m[1]) ? 'hold' : 'cabin';
+    var rest = (m[3] || '').trim();
+    if (m[2] && rest.indexOf(m[2]) < 0) rest = (rest ? rest + ' ' : '') + m[2];
+    return carrierModeLabel(lang, mode) + (rest ? ' ' + rest : '');
+  }
+  function formatDimList(arr, lang) {
+    lang = lang || passLang();
+    if (!arr || !arr.length) return (CARRIER_WORD[lang] || 'carrier') + ' not published';
+    return arr.map(function (d) {
+      var part = String(d == null ? '' : d);
+      var formatted = formatDimPart(part, lang);
+      if (formatted === part) return 'carrier ' + part;
+      return formatted;
+    }).join(' / ');
+  }
+  /* Rewrite "carrier Cabin:" / "carrier Cabina:" etc. already baked into a sentence. Leaves fee "Cabin: domestic:" alone. */
+  function formatCarrierPhrase(s, lang) {
+    lang = lang || passLang();
+    if (s == null) return '';
+    var raw = String(s);
+    var re = new RegExp('(?:' + CARRIER_NAME_RE + ')\\s+(' + MODE_NAME_RE + ')(?:\\s*(\\([^)]+\\)))?\\s*:', 'gi');
+    return raw.replace(re, function (full, modeWord, qual) {
+      var mode = HOLD_NAME_RE.test(modeWord) ? 'hold' : 'cabin';
+      return carrierModeLabel(lang, mode);
+    });
+  }
+
   /* Render-time mapping: never show raw internal notes/statuses to the client. Does not edit source data. */
   function clientText(s, lang) {
     lang = lang || passLang();
@@ -129,7 +199,7 @@ function ppcPassES(){try{var d=document.documentElement;if((d.getAttribute('data
         if (/needs_review|secondary|recheck/.test(a.verification_level)) warn.push((ppcPassES()?'Al menos una cifra de esta aerolínea proviene de una fuente secundaria: confírmela con la aerolínea antes de pagar.':'At least one number for this airline comes from a secondary source: confirm with the airline before paying.'));
         airline = Object.assign({ cabinOK, warn: [...new Set(warn)] }, a);
         if (cabinOK) timeline.push({ leg: 1, legLabel: `${legs[0].from} → ${legs[0].to}`, when: 'D-30', date: minus(legs[0].date, 30), id: 'airline_specific',
-          text: `${a.name}: cabin fee ${a.cabin_fee_usd_or_local || 'n/a'} · weight ${a.max_weight_cabin_lb_kg} · carrier ${(a.underseat_soft_dims_in_cm || ['not published']).join(' / ')}`, source: a.official_policy_url });
+          text: `${a.name}: cabin fee ${a.cabin_fee_usd_or_local || 'n/a'} · weight ${a.max_weight_cabin_lb_kg} · ${formatDimList(a.underseat_soft_dims_in_cm, passLang())}`, source: a.official_policy_url });
         timeline.sort((x, y) => x.leg - y.leg || OFF[y.when] - OFF[x.when]);
       }
     }
@@ -142,11 +212,11 @@ function ppcPassES(){try{var d=document.documentElement;if((d.getAttribute('data
         (inRoute('MX') && inp.pet === 'dog' ? (paES ? 'México: pida al veterinario que revise si hay heridas por gusano barrenador; necesitará un certificado oficial de NWS emitido dentro de los 5 días previos a su vuelo de regreso.' : 'Mexico: ask the vet to check for screwworm wounds; you will need an official NWS certificate within 5 days of flying back.') : ''),
       slots: ['verified_vet', 'verified_groomer'] };
     const lang = passLang();
-    timeline.forEach(function (t) { t.text = clientText(t.text, lang); });
+    timeline.forEach(function (t) { t.text = formatCarrierPhrase(clientText(t.text, lang), lang); });
     if (airline && airline.warn) airline.warn = airline.warn.map(function (w) { return clientText(w, lang); });
     if (airline && airline.cabin_fee_usd_or_local) airline.cabin_fee_usd_or_local = clientText(airline.cabin_fee_usd_or_local, lang);
     return { legs, timeline, traps, airline, url, postArrival, qrUrl: url + '&utm_source=passport_qr&utm_medium=print' };
   }
-  g.PPCPassport = { computePassport, buckets: Object.keys(OFF), clientText, clipText, passLang };
+  g.PPCPassport = { computePassport, buckets: Object.keys(OFF), clientText, clipText, passLang, formatDimPart, formatDimList, formatCarrierPhrase, carrierModeLabel };
   if (typeof module !== 'undefined') module.exports = g.PPCPassport;
 })(typeof window !== 'undefined' ? window : globalThis);

@@ -194,7 +194,7 @@ function renderResult(P,J,FJ){
   /* 2 itinerary */
   var it='<ul class="gen-legs">'+M.R.legs.map(function(l){return '<li><span class="gen-lbl">'+esc(t(l.n===1?'gen_leg_out':'gen_leg_back'))+'</span><b>'+esc(C[l.from].name+' → '+C[l.to].name)+'</b> · '+esc(l.date?fdate(l.date):t('gen_no_date'))+'</li>';}).join('')+'</ul>'+
     (a?'<p class="gen-line"><span class="gen-lbl">'+esc(t('gen_airline'))+'</span><b>'+esc(a.name)+'</b> · '+(cabinOk(a,S.pet)?'<span class="gen-ok">✓ '+esc(t('gen_air_cabin'))+'</span>':'<span class="gen-no">✕ '+esc(t('gen_air_nocabin'))+'</span>')+'</p>'+
-      clamp((a.max_weight_cabin_lb_kg||'')+(a.underseat_soft_dims_in_cm?' · '+a.underseat_soft_dims_in_cm.join(' / '):''))+'<p class="gen-line">'+src(a.official_policy_url,t('gen_src_airline'))+(a.last_verified?' · '+esc(t('pr_src_checked',{date:a.last_verified})):'')+'</p>':'')+
+      clamp((a.max_weight_cabin_lb_kg||'')+(a.underseat_soft_dims_in_cm?' · '+(ENGINE.formatDimList?ENGINE.formatDimList(a.underseat_soft_dims_in_cm,DL):a.underseat_soft_dims_in_cm.join(' / ')):'' ))+'<p class="gen-line">'+src(a.official_policy_url,t('gen_src_airline'))+(a.last_verified?' · '+esc(t('pr_src_checked',{date:a.last_verified})):'')+'</p>':'')+
     (C[S.to].entry_summary?fold(t('gen_entry_h',{country:C[S.to].name}),clamp(C[S.to].entry_summary)+(C[S.to].entry_authority||[]).map(function(e){return '<p class="gen-line">'+src(e[1],e[0])+'</p>';}).join('')):'');
   /* 3 official fees */
   var fe='<ul class="gen-rows">'+M.fees.map(function(f){return '<li><div class="gen-row-top"><span>'+esc(f.label)+(f.qty>1?' · '+esc(t('gen_per_dir',{n:f.qty,unit:money(f.unit)})):'')+'</span><b>'+(f.amount==null?esc(t('gen_fee_tbd')):esc(money(f.amount)))+'</b></div>'+
