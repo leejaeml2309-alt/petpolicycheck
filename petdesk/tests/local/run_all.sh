@@ -14,6 +14,8 @@ $P -d petdesk_pro_local -f supabase/migrations/20261126000000_petdesk_pro.sql 2>
 $P -d petdesk_pro_local -f supabase/migrations/20261126000000_petdesk_pro.sql 2>/dev/null   # idempotent re-run
 $P -d petdesk_pro_local -f supabase/migrations/20261206120000_petdesk_crates.sql 2>/dev/null   # Enterprise crate sizes (not applied live yet)
 $P -d petdesk_pro_local -f supabase/migrations/20261206120100_petdesk_rule_alerts.sql 2>/dev/null   # Enterprise rule-change alerts (not applied live yet)
+$P -d petdesk_pro_local -c "create schema if not exists vault; create table if not exists vault.secrets(name text, secret text); create or replace view vault.decrypted_secrets as select name, secret as decrypted_secret from vault.secrets" 2>/dev/null   # local stand-in for Supabase Vault
+$P -d petdesk_pro_local -f supabase/migrations/20261206130000_petdesk_cron_vault.sql 2>/dev/null   # Enterprise cron caller check (Vault)
 echo "== SQL: Starter checks";  $P -d petdesk_pro_local -f tests/sql_test.sql 2>&1 | grep -c "NOTICE:  ok" | sed 's/^/notices ok: /'
 echo "== SQL: Pro checks";      $P -d petdesk_pro_local -f tests/sql_pro_test.sql 2>&1 | grep -c "NOTICE:  ok" | sed 's/^/notices ok: /'
 echo "== Deno: Starter (unchanged tests) + Pro (memory + Postgres) + Gumroad ping Starter/Enterprise (memory + Postgres)"; deno test -A tests/core_test.ts tests/pro_test.ts tests/crate_test.ts tests/rule_alerts_test.ts 2>&1 | grep -E "passed|FAILED"; PETDESK_PG=1 deno test -A tests/ping_test.ts 2>&1 | grep -E "passed|FAILED"

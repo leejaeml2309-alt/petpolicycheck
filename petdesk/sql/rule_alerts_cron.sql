@@ -1,12 +1,13 @@
--- Pet Desk Enterprise · daily rule-change scan schedule. NOT APPLIED: run only after Marc's go-ahead,
--- AFTER the migration 20261206120100_petdesk_rule_alerts.sql and `supabase functions deploy petdesk-rules`.
--- Needs the pg_cron and pg_net extensions (Supabase Dashboard > Database > Extensions) and the same random value
--- (32+ characters) stored twice, never in git:
---   1. as the function secret:  supabase secrets set PETDESK_CRON_SECRET=<value>
---   2. in Vault, so the cron job can read it:  select vault.create_secret('<value>', 'petdesk_cron_secret');
--- Runs every day at 21:00 UTC (06:00 Seoul), after the site's daily data refresh.
+-- Pet Desk Enterprise · daily rule-change scan schedule (Vault variant).
+-- Order: migrations 20261206120100 + 20261206130000, then deploy petdesk-rules, then this file.
+-- The cron secret is generated INSIDE the database and kept in Vault (never printed, never in git, no env var needed):
+--   petdesk-rules checks the caller with public.petdesk_cron_secret_ok(); pg_net reads the same secret from vault.decrypted_secrets at run time.
+-- Optional override: if the function secret PETDESK_CRON_SECRET (32+ chars) is set, it is used instead of Vault.
+-- Runs every day at 21:00 UTC (06:00 Seoul). Safe to re-run (the secret is created only once).
 create extension if not exists pg_cron;
 create extension if not exists pg_net;
+select vault.create_secret(encode(extensions.gen_random_bytes(32), 'hex'), 'petdesk_cron_secret', 'Pet Desk rule scan caller secret')
+  where not exists (select 1 from vault.secrets where name = 'petdesk_cron_secret');
 select cron.unschedule('petdesk-rule-scan') where exists (select 1 from cron.job where jobname = 'petdesk-rule-scan');
 select cron.schedule('petdesk-rule-scan', '0 21 * * *', $$
   select net.http_post(
@@ -17,4 +18,5 @@ select cron.schedule('petdesk-rule-scan', '0 21 * * *', $$
     timeout_milliseconds := 30000)
 $$);
 -- First run = baseline (every rule is recorded, no alert). Alerts start with the first real change after that.
--- Check:  select * from cron.job_run_details where jobid = (select jobid from cron.job where jobname='petdesk-rule-scan') order by start_time desc limit 5;
+-- Check:  select jobname, schedule, active from cron.job where jobname='petdesk-rule-scan';
+--         select * from cron.job_run_details where jobid = (select jobid from cron.job where jobname='petdesk-rule-scan') order by start_time desc limit 5;
