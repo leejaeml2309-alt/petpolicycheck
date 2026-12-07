@@ -1,0 +1,140 @@
+/* Pet Desk (/pro/desk/) · AGENTS.md charter (2026-12-07 desk2).
+   Every Desk section is a solid vivid-fill PCC ticket: side notches, dashed perforation, stub.
+   Palette: L8 "Pro & partners" (#8b9ce2) + sage, gold, sand, alternating section by section. Navy only in the gaps.
+   Dark ink on every fill (AA). Green ✓ / red ✕ for status only. Inputs white, ink text, clear focus ring.
+   CSS only: no id, class hook or script behaviour changes. Loaded after pcc-jour8.css. */
+html body main.pj8-desk.pd{
+  --t-ink:#050d26;--t-ink2:#1b2542;
+  --t-l8:#8b9ce2;--t-l8-d:#5d6fc0;--t-l8-s:#c5cdf1;
+  --t-sage:#9dc2a0;--t-sage-d:#6e9572;--t-sage-s:#cfe1d0;
+  --t-gold:#d9b765;--t-gold-d:#b8953d;--t-gold-s:#ecdbb2;
+  --t-sand:#ecd9a8;--t-sand-d:#d9c07a;--t-sand-s:#f6ecd3;
+  --t-ok:#1d6b3a;--t-bad:#a3262a;
+  --t-notch:12px;--t-stub:38px;
+  max-width:980px;margin-left:auto;margin-right:auto;
+}
+/* ---------- section → ticket ---------- */
+html body main.pj8-desk.pd :is(.pd-hero,.pd-card){
+  --card:var(--t-sand);--edge:var(--t-sand-d);--soft:var(--t-sand-s);
+  position:relative;box-sizing:border-box;
+  background:var(--card)!important;background-image:none!important;
+  border:4px solid var(--edge)!important;border-radius:16px!important;box-shadow:0 8px 22px rgba(0,0,0,.28)!important;
+  color:var(--t-ink)!important;text-align:center;
+  padding:16px 20px calc(var(--t-stub) + 14px)!important;margin:18px auto!important;
+  -webkit-mask:radial-gradient(circle var(--t-notch) at 0 calc(100% - var(--t-stub)),#0000 calc(var(--t-notch) - .5px),#000 var(--t-notch)) left/51% 100% no-repeat,
+               radial-gradient(circle var(--t-notch) at 100% calc(100% - var(--t-stub)),#0000 calc(var(--t-notch) - .5px),#000 var(--t-notch)) right/51% 100% no-repeat;
+          mask:radial-gradient(circle var(--t-notch) at 0 calc(100% - var(--t-stub)),#0000 calc(var(--t-notch) - .5px),#000 var(--t-notch)) left/51% 100% no-repeat,
+               radial-gradient(circle var(--t-notch) at 100% calc(100% - var(--t-stub)),#0000 calc(var(--t-notch) - .5px),#000 var(--t-notch)) right/51% 100% no-repeat;
+}
+html body main.pj8-desk.pd :is(.pd-hero,.pd-card)[hidden]{display:none!important}
+/* dashed perforation between the notches */
+html body main.pj8-desk.pd :is(.pd-hero,.pd-card)::after{
+  content:""!important;display:block!important;position:absolute;left:calc(var(--t-notch) + 6px);right:calc(var(--t-notch) + 6px);
+  bottom:var(--t-stub);height:0;border-top:2px dashed var(--edge);pointer-events:none;
+}
+/* stub: brand + line, language-neutral */
+html body main.pj8-desk.pd :is(.pd-hero,.pd-card)::before{
+  content:"✈  PET DESK · PETPOLICYCHECK"!important;display:flex!important;align-items:center;justify-content:center;
+  position:absolute;left:0;right:0;top:auto!important;bottom:0!important;height:var(--t-stub);margin:0;
+  font:700 .66rem/1 Inter,system-ui,sans-serif;letter-spacing:.14em;color:var(--t-ink);opacity:1;pointer-events:none;
+  background:none!important;border:0!important;width:auto!important;
+}
+/* colour rotation: neighbours always differ (Starter and Enterprise) */
+html body main.pj8-desk.pd .pd-hero{--card:var(--t-sand);--edge:var(--t-sand-d);--soft:var(--t-sand-s);max-width:760px;display:flex!important;flex-direction:column;align-items:center}
+html body main.pj8-desk.pd .pd-login,
+html body main.pj8-desk.pd .pd-statusbar,
+html body main.pj8-desk.pd .pd-card:has(#pd-watch-h),
+html body main.pj8-desk.pd #pd-rules-card{--card:var(--t-l8);--edge:var(--t-l8-d);--soft:var(--t-l8-s)}
+html body main.pj8-desk.pd .pd-gen-card,
+html body main.pj8-desk.pd #pd-brand-card,
+html body main.pj8-desk.pd .pd-foot-card{--card:var(--t-sage);--edge:var(--t-sage-d);--soft:var(--t-sage-s)}
+html body main.pj8-desk.pd #pd-crate-card,
+html body main.pj8-desk.pd .pd-card:has(#pd-prof-h){--card:var(--t-gold);--edge:var(--t-gold-d);--soft:var(--t-gold-s)}
+html body main.pj8-desk.pd #pd-seats-card,
+html body main.pj8-desk.pd .pd-card:has(#pd-tools-h){--card:var(--t-sand);--edge:var(--t-sand-d);--soft:var(--t-sand-s)}
+html body main.pj8-desk.pd .pd-login{max-width:640px}
+/* ---------- type: centred, dark ink ---------- */
+html body main.pj8-desk.pd :is(.pd-hero,.pd-card) :is(h1,h2,h3,.pd-h2,.pd-h3){
+  color:var(--t-ink)!important;-webkit-text-fill-color:var(--t-ink)!important;text-align:center!important;text-shadow:none!important;
+}
+html body main.pj8-desk.pd :is(.pd-hero,.pd-card) :is(h1,h2,.pd-h2)::before,
+html body main.pj8-desk.pd :is(.pd-hero,.pd-card) :is(h1,h2,.pd-h2)::after{content:none!important;display:none!important}
+html body main.pj8-desk.pd .pd-hero h1{font-size:clamp(1.5rem,3vw,2rem)!important;margin:4px auto 0!important}
+html body main.pj8-desk.pd .pd-hero .pro-eye{display:flex;justify-content:center;margin:0 auto 4px!important}
+html body main.pj8-desk.pd .pd-hero .pro-eye,html body main.pj8-desk.pd .pd-hero .pro-eye *{color:var(--t-ink)!important;-webkit-text-fill-color:var(--t-ink)!important;background:none!important;border-color:var(--t-ink)!important}
+html body main.pj8-desk.pd .pd-hero .sec-eyebrow{background:var(--t-ink)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:var(--t-ink)!important;margin:2px auto 4px!important}
+html body main.pj8-desk.pd .pd-hero .sec-eyebrow>span:not(.pst){color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body main.pj8-desk.pd .pd-card :is(p,li,span,label,small,b,strong,em,time,code,summary,div,dd,dt){color:var(--t-ink)!important;-webkit-text-fill-color:var(--t-ink)!important;text-shadow:none!important}
+html body main.pj8-desk.pd .pd-card :is(.pd-lead,.fine,.pd-status,.pd-msg,.pd-crate-rec){text-align:center;max-width:76ch;margin-left:auto;margin-right:auto}
+html body main.pj8-desk.pd .pd-card .fine{color:var(--t-ink2)!important;-webkit-text-fill-color:var(--t-ink2)!important}
+html body main.pj8-desk.pd .pd-card a:not(.btn-pro){color:var(--t-ink)!important;-webkit-text-fill-color:var(--t-ink)!important;text-decoration:underline;text-underline-offset:2px;font-weight:600}
+html body main.pj8-desk.pd .pd-card :is(.pd-actions,.pd-row,.pd-quota,.pd-logo-row,.pd-seatadd){justify-content:center}
+html body main.pj8-desk.pd .pd-card > p:has(> .btn-pro){text-align:center}
+html body main.pj8-desk.pd .pd-card :is(.pd-list,.pd-tools){display:block;text-align:left;max-width:62ch;margin-left:auto;margin-right:auto}
+/* collapsed details (petdesk-fold.js) */
+html body main.pj8-desk.pd .pd-card details.pd-more{max-width:76ch;margin:-.4rem auto .8rem;text-align:center}
+html body main.pj8-desk.pd .pd-card details.pd-more>summary{cursor:pointer;display:inline-flex;align-items:center;gap:.35rem;min-height:32px;font:700 .82rem/1.2 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
+html body main.pj8-desk.pd .pd-card details.pd-more>p{margin:.35rem auto 0;font-size:.9rem;line-height:1.5}
+html body main.pj8-desk.pd .pd-card details.pd-more>summary:focus-visible{outline:3px solid var(--t-ink);outline-offset:2px;border-radius:6px}
+/* ---------- forms: white fields, ink text, strong focus ---------- */
+html body main.pj8-desk.pd .pd-card :is(input[type=text],input[type=date],input:not([type]),select){
+  background:#fff!important;color:var(--t-ink)!important;-webkit-text-fill-color:var(--t-ink)!important;
+  border:2px solid var(--t-ink)!important;border-radius:10px!important;min-height:44px;text-align:left;
+}
+html body main.pj8-desk.pd .pd-card input::placeholder{color:#4d5670!important;-webkit-text-fill-color:#4d5670!important;opacity:1}
+html body main.pj8-desk.pd .pd-card :is(input,select,button,a,label.btn-pro,summary):focus-visible,
+html body main.pj8-desk.pd .pd-card .pd-file:focus-visible+label{outline:3px solid var(--t-ink)!important;outline-offset:2px!important;box-shadow:0 0 0 6px #fff!important}
+html body main.pj8-desk.pd .pd-card label:not(.btn-pro){color:var(--t-ink)!important;font-weight:700;text-align:left}
+html body main.pj8-desk.pd .pd-card .pd-chk input,html body main.pj8-desk.pd .pd-card input[type=checkbox]{accent-color:var(--t-ink);width:18px;height:18px}
+html body main.pj8-desk.pd .pd-card .pd-chks{max-width:760px;margin-left:auto;margin-right:auto;text-align:left}
+html body main.pj8-desk.pd .pd-card .pd-chk{background:var(--soft);border:2px solid var(--edge);border-radius:10px;padding:4px 8px}
+/* buttons */
+html body main.pj8-desk.pd .pd-card .btn-pro.pri{background:var(--t-ink)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:2px solid var(--t-ink)!important}
+html body main.pj8-desk.pd .pd-card .btn-pro.ghost{background:#fff!important;color:var(--t-ink)!important;-webkit-text-fill-color:var(--t-ink)!important;border:2px solid var(--t-ink)!important}
+html body main.pj8-desk.pd .pd-card .btn-pro:hover{filter:none;box-shadow:0 0 0 3px rgba(5,13,38,.25)}
+html body main.pj8-desk.pd .pd-card .btn-pro:disabled{opacity:.55}
+/* status: green ✓ / red ✕ only for states */
+html body main.pj8-desk.pd .pd-card .pd-badge{color:#fff!important;-webkit-text-fill-color:#fff!important;background:var(--t-ink)!important}
+html body main.pj8-desk.pd .pd-card .pd-badge.ok{background:var(--t-ok)!important}
+html body main.pj8-desk.pd .pd-card .pd-badge.warn{background:var(--t-bad)!important}
+html body main.pj8-desk.pd .pd-card .pd-badge.pro{background:var(--t-ink)!important;box-shadow:0 0 0 2px #fff}
+html body main.pj8-desk.pd .pd-card .pd-msg{border-radius:10px}
+html body main.pj8-desk.pd .pd-card .pd-msg.err{background:#fff!important;border:2px solid var(--t-bad)!important;color:#7a1a10!important;-webkit-text-fill-color:#7a1a10!important}
+html body main.pj8-desk.pd .pd-card .pd-msg.warn{background:#fff!important;border:2px solid var(--t-ink)!important}
+html body main.pj8-desk.pd .pd-card :is(.pd-msg.ok,#pd-watch-msg){color:var(--t-ok)!important;-webkit-text-fill-color:var(--t-ok)!important;font-weight:700;background:none!important}
+html body main.pj8-desk.pd .pd-card :is(.pd-msg.ok,#pd-watch-msg):not(:empty){background:#fff!important;border:2px solid var(--t-ok)!important;padding:.2rem .6rem!important;border-radius:999px;display:inline-block}
+html body main.pj8-desk.pd .pd-card .pd-msg.ok:not(:empty)::before{content:"✓ "}
+html body main.pj8-desk.pd .pd-card .pd-msg.err:not(:empty)::before{content:"✕ ";color:var(--t-bad)}
+/* quota bar */
+html body main.pj8-desk.pd .pd-card .pd-bar{background:rgba(5,13,38,.18)!important;border:1px solid var(--t-ink)}
+html body main.pj8-desk.pd .pd-card .pd-bar span{background:var(--t-ink)!important}
+/* ---------- sub-sections → mini tickets (seat rows, crate tiles, key box, alert hits) ---------- */
+html body main.pj8-desk.pd .pd-card :is(.pd-seat,.pd-crate-dims li,.pd-keybox){
+  --n:7px;background:var(--soft)!important;border:2px solid var(--edge)!important;border-radius:12px!important;position:relative;
+  -webkit-mask:radial-gradient(circle var(--n) at 0 50%,#0000 calc(var(--n) - .5px),#000 var(--n)) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 50%,#0000 calc(var(--n) - .5px),#000 var(--n)) right/51% 100% no-repeat;
+          mask:radial-gradient(circle var(--n) at 0 50%,#0000 calc(var(--n) - .5px),#000 var(--n)) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 50%,#0000 calc(var(--n) - .5px),#000 var(--n)) right/51% 100% no-repeat;
+  padding-left:18px!important;padding-right:18px!important;
+}
+html body main.pj8-desk.pd .pd-card .pd-keybox{border-style:dashed!important;text-align:center}
+html body main.pj8-desk.pd .pd-card .pd-seats{max-width:760px;margin-left:auto;margin-right:auto}
+html body main.pj8-desk.pd .pd-card .pd-crate-dims li{text-align:center;align-items:center}
+html body main.pj8-desk.pd .pd-card .pd-seat .pd-role{background:var(--t-ink)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body main.pj8-desk.pd .pd-card .pd-seat .pd-role.owner{background:#fff!important;color:var(--t-ink)!important;-webkit-text-fill-color:var(--t-ink)!important;border:2px solid var(--t-ink)}
+html body main.pj8-desk.pd .pd-card .pd-seat .pd-dot{background:#59606f!important}
+html body main.pj8-desk.pd .pd-card .pd-seat .pd-dot.on{background:var(--t-ok)!important}
+html body main.pj8-desk.pd .pd-card .pd-newtag{background:var(--t-ink)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body main.pj8-desk.pd .pd-card .pd-hits time{color:var(--t-ink)!important;font-weight:800}
+html body main.pj8-desk.pd .pd-card .pd-logo-prev{border:2px solid var(--edge)}
+/* the printable crate sheet stays white */
+html body main.pj8-desk.pd .pd-card .pd-crate-print{background:#fff!important;text-align:left}
+/* fine notes at the end of the Desk become their own ticket */
+html body main.pj8-desk.pd .pd-foot-card .fine{margin:.3rem auto}
+@media (max-width:640px){
+  html body main.pj8-desk.pd{--t-notch:10px;--t-stub:34px}
+  html body main.pj8-desk.pd :is(.pd-hero,.pd-card){padding:14px 14px calc(var(--t-stub) + 12px)!important;margin:14px 8px!important;border-width:3px!important}
+  html body main.pj8-desk.pd :is(.pd-hero,.pd-card)::before{font-size:.58rem;letter-spacing:.1em}
+  html body main.pj8-desk.pd .pd-card .pd-row input{min-width:0;width:100%}
+}
+@media print{
+  html body main.pj8-desk.pd :is(.pd-hero,.pd-card){-webkit-mask:none;mask:none;box-shadow:none!important}
+}
