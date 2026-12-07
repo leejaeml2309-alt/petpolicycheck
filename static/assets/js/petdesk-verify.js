@@ -1,4 +1,4 @@
-/* Public Pet Desk Pro passport verification (/verify/?v=…). Reads ONLY the minimum public record:
+/* Public Pet Desk passport verification (/verify/?v=…). Reads ONLY the minimum public record:
    pet name, species, corridor, date of issue, agency, status. No session, no cookie, nothing stored. */
 (function(){
 'use strict';

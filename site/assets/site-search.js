@@ -14,37 +14,37 @@
       Countries: "Countries", Cities: "Cities", Airports: "Airports",
       Transport: "Transport", Airlines: "Airlines", Routes: "Routes",
       Hotels: "Hotels", Guides: "Guides", Veterans: "Veterans",
-      Pro: "Pet Desk Pro", Tools: "Tools", Legal: "Legal"
+      Pro: "Pet Desk", Tools: "Tools", Legal: "Legal"
     },
     es: {
       Countries: "Países", Cities: "Ciudades", Airports: "Aeropuertos",
       Transport: "Transporte", Airlines: "Aerolíneas", Routes: "Rutas",
       Hotels: "Hoteles", Guides: "Guías", Veterans: "Veteranos",
-      Pro: "Pet Desk Pro", Tools: "Herramientas", Legal: "Legal"
+      Pro: "Pet Desk", Tools: "Herramientas", Legal: "Legal"
     }    ,
     it: {
       Countries: "Paesi", Cities: "Città", Airports: "Aeroporti",
       Transport: "Trasporto", Airlines: "Compagnie aeree", Routes: "Percorsi",
       Hotels: "Hotel", Guides: "Guide", Veterans: "Veterani",
-      Pro: "Pet Desk Pro", Tools: "Strumenti", Legal: "Legale"
+      Pro: "Pet Desk", Tools: "Strumenti", Legal: "Legale"
     },
     fr: {
       Countries: "Pays", Cities: "Villes", Airports: "Aéroports",
       Transport: "Transport", Airlines: "Compagnies aériennes", Routes: "Itinéraires",
       Hotels: "Hôtels", Guides: "Guides", Veterans: "Anciens combattants",
-      Pro: "Pet Desk Pro", Tools: "Outils", Legal: "Mentions légales"
+      Pro: "Pet Desk", Tools: "Outils", Legal: "Mentions légales"
     },
     de: {
       Countries: "Länder", Cities: "Städte", Airports: "Flughäfen",
       Transport: "Transport", Airlines: "Airlines", Routes: "Strecken",
       Hotels: "Hotels", Guides: "Leitfäden", Veterans: "Veteranen",
-      Pro: "Pet Desk Pro", Tools: "Tools", Legal: "Rechtliches"
+      Pro: "Pet Desk", Tools: "Tools", Legal: "Rechtliches"
     },
     ja: {
       Countries: "国", Cities: "都市", Airports: "空港",
       Transport: "交通", Airlines: "航空会社", Routes: "ルート",
       Hotels: "ホテル", Guides: "ガイド", Veterans: "退役軍人",
-      Pro: "Pet Desk Pro", Tools: "ツール", Legal: "法的情報"
+      Pro: "Pet Desk", Tools: "ツール", Legal: "法的情報"
     }
   };
   var ICONS = {
