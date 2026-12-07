@@ -701,7 +701,10 @@
   var QT_ROUTES = { "/terminal/": 1, "/military/": 1, "/adoptions/": 1, "/adoptions/usa/": 1, "/adoptions/guide/": 1, "/adoptions/why-adopt/": 1 };
   var QT_LANGS = [["es", "Español"], ["fr", "Français"], ["de", "Deutsch"], ["it", "Italiano"], ["ja", "日本語"], ["ko", "한국어"], ["pt", "Português"]];
   function quickTranslate(nav) {
-    if (LANG || !QT_ROUTES[norm(location.pathname)]) return;
+    var path = norm(location.pathname);
+    /* English airline sheets that do not yet have fr/de/it/ja pages keep the same translate pill. */
+    var airlineSheet = /^\/airlines\/(aegean|air-europa|brussels-airlines|condor|lot|swiss|austrian|tap-air-portugal|eurowings|klm)\.html$/.test(path);
+    if (LANG || (!QT_ROUTES[path] && !airlineSheet)) return;
     var alt = {};
     document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) { alt[l.getAttribute("hreflang")] = l.getAttribute("href"); });
     if (alt.es && alt.fr && alt.de && alt.it && alt.ja) return; /* fully translated page: never shown */

@@ -213,14 +213,15 @@ SHORT = {'american': 'American', 'delta': 'Delta', 'united': 'United', 'alaska':
          'air-canada': 'Air Canada', 'westjet': 'WestJet', 'porter': 'Porter', 'air-transat': 'Air Transat',
          'aeromexico': 'Aeromexico', 'volaris': 'Volaris', 'viva-aerobus': 'Viva Aerobus',
          'air-france': 'Air France', 'british-airways': 'British Airways', 'lufthansa': 'Lufthansa',
-         'iberia': 'Iberia', 'ita-airways': 'ITA Airways', 'finnair': 'Finnair', 'sas': 'SAS',
+         'iberia': 'Iberia', 'ita-airways': 'ITA', 'finnair': 'Finnair', 'sas': 'SAS',
          'swiss': 'SWISS', 'austrian': 'Austrian', 'tap-air-portugal': 'TAP', 'eurowings': 'Eurowings', 'klm': 'KLM',
+         'aegean': 'Aegean', 'air-europa': 'Air Europa', 'brussels-airlines': 'Brussels', 'condor': 'Condor', 'lot': 'LOT',
          'ana': 'ANA', 'jal': 'JAL', 'peach': 'Peach', 'zipair': 'ZIPAIR', 'korean-air': 'Korean Air',
          'asiana': 'Asiana', 'jeju-air': 'Jeju Air', 'tway': 'T’way Air', 'air-premia': 'Air Premia'}
 # angle in screen degrees (0 = right, 90 = down)
 BRANCHES = [
     ('A', 'Top USA', -90, ['delta', 'united', 'american', 'southwest', 'alaska', 'jetblue']),
-    ('B', 'Europe', -30, ['iberia', 'ita-airways', 'finnair', 'sas', 'swiss', 'austrian', 'tap-air-portugal', 'eurowings', 'klm']),
+    ('B', 'Europe', -30, ['iberia', 'ita-airways', 'finnair', 'sas', 'swiss', 'austrian', 'tap-air-portugal', 'eurowings', 'klm', 'aegean', 'air-europa', 'brussels-airlines', 'condor', 'lot']),
     ('C', 'Asia', 30, ['asiana', 'air-premia', 'jeju-air', 'tway', 'peach', 'zipair']),
     ('D', 'Top World', 90, ['air-france', 'british-airways', 'lufthansa', 'korean-air', 'ana', 'jal']),
     ('E', 'Canada & Mexico', 150, ['air-canada', 'westjet', 'porter', 'air-transat', 'aeromexico', 'volaris', 'viva-aerobus']),
@@ -234,15 +235,20 @@ R_CAP, ZA, ZB = 318.0, 94.0, 311.0
 # Gate slots per pier: Europe keeps 14 evenly spaced slots (room for the 4 original + lot A + lot B airlines) so the
 # pier spacing stays regular like the other concourses and does not change as pages are added; gates fill from the hub outward.
 SLOTS = {'B': 14}
-# Europe is the long pier: 14 gate slots at the same ~36px per-side pitch as the F pier, so its cap sits further out.
-RC = {'B': 353.0}
+# Europe is one row, same along-pier step as F (More USA): (ZB-ZA)/6.
+# It starts at 110 so B1 clears concourse C, and the cap sits past B14.
+RC = {'B': 624.0}
+ZAS = {'B': 110.0}
 def rc(letter): return RC.get(letter, R_CAP)
 # label side per branch: 'alt' = alternate both sides (vertical concourses A/D);
 # +1/-1 = single side, chosen so every label lies in the wide right/left wedges.
 ALT_FIRST = {'D': -1}  # D starts on the right so its 3rd gate label clears the E concourse title
-SIDES = {'A': -1, 'D': 'alt', 'B': 'alt', 'C': -1, 'E': 1, 'F': -1}
+# B is a single side (the open wedge, away from C), not alternating: an even gate was landing on A1 Delta.
+SIDES = {'A': -1, 'D': 'alt', 'B': -1, 'C': -1, 'E': 1, 'F': -1}
 PLANE = 'M0,-13 C1.6,-13 2.4,-11 2.4,-8.5 L2.4,-3 L13,3 L13,5.6 L2.4,2.6 L2.2,8.6 L5.6,11.2 L5.6,13 L0,11.8 L-5.6,13 L-5.6,11.2 L-2.2,8.6 L-2.4,2.6 L-13,5.6 L-13,3 L-2.4,-3 L-2.4,-8.5 C-2.4,-11 -1.6,-13 0,-13 Z'
 W, H = 860, 680
+# Europe's cap and the B · EUROPE label sit past the old 860×680 sheet.
+VIEW_X, VIEW_Y, VIEW_W, VIEW_H = 0, -40, 1120, 720
 CAPS = {}
 
 def f(x): return ('%.1f' % x).rstrip('0').rstrip('.')
@@ -254,7 +260,7 @@ def build_svg(data):
     cx, cy = W / 2, H / 2
     g = []
     g.append('<g class="sf-deco" aria-hidden="true">')
-    g.append('<rect x="6" y="6" width="%d" height="%d" rx="18" class="sf-border"/>' % (W - 12, H - 12))
+    g.append('<rect x="%d" y="%d" width="%d" height="%d" rx="18" class="sf-border"/>' % (VIEW_X + 6, VIEW_Y + 6, VIEW_W - 12, VIEW_H - 12))
     ring = []
     for k in range(6):  # hexagon through the six terminal caps (Europe's cap is further out)
         ang = math.radians(-90 + 60 * k); rr_ = rc(BRANCHES[k][0])
@@ -270,8 +276,9 @@ def build_svg(data):
     for (letter, title, ang, slugs) in BRANCHES:
         a = math.radians(ang); d = (math.cos(a), math.sin(a)); n = (-d[1], d[0])
         mode = SIDES[letter]
-        step = ((rc(letter) - 7) - ZA) / max(len(slugs), SLOTS.get(letter, 0))
-        radii = [ZA + (i + 0.5) * step for i in range(len(slugs))]
+        za = ZAS.get(letter, ZA)
+        step = ((rc(letter) - 7) - za) / max(len(slugs), SLOTS.get(letter, 0))
+        radii = [za + (i + 0.5) * step for i in range(len(slugs))]
         ex, ey = cx + rc(letter) * d[0], cy + rc(letter) * d[1]
         CAPS[letter] = (ex, ey, ang)
         # one identical pier drawn along +x and rotated by exactly `ang` about the hall centre:
@@ -337,9 +344,9 @@ def build_svg(data):
             star.append('<line x1="%s" y1="%s" x2="%s" y2="%s"/>' % (f(mx), f(my), f(mx + 8 * math.cos(c)), f(my + 8 * math.sin(c))))
     hall += '<g class="sf-flake">%s</g><circle cx="%s" cy="%s" r="4" class="sf-hub"/>' % (''.join(star), f(cx), f(cy))
     hall += '<text x="%s" y="%s" class="sf-n">N</text></g>' % (f(cx), f(cy - P['hall'] - 6))
-    svg = ('<svg class="sf-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" role="group" '
+    svg = ('<svg class="sf-svg" xmlns="http://www.w3.org/2000/svg" viewBox="%d %d %d %d" width="%d" height="%d" role="group" '
            'aria-labelledby="sf-title"><title id="sf-title">Snowflake Airport: Central Hall · %d airlines parked on six concourses</title>%s%s%s%s<g class="sf-planes">%s</g></svg>') % (
-        W, H, W, H, n_air, ''.join(g), ''.join(spines), hall, ''.join(signs), ''.join(planes))
+        VIEW_X, VIEW_Y, VIEW_W, VIEW_H, VIEW_W, VIEW_H, n_air, ''.join(g), ''.join(spines), hall, ''.join(signs), ''.join(planes))
     return svg
 
 # ---------- 3. page ----------

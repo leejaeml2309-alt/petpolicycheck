@@ -7,37 +7,37 @@ var API=LOCAL?'/fn/petdesk/':'https://uouccgyeujtmbeeneuwq.supabase.co/functions
 var PUBKEY='sb_publishable_J3NaUoRdx7d5FBDfsFqGFQ__GY9uwYo';
 var L=document.documentElement.getAttribute('data-desk-lang')||'en';
 var I={
-en:{h:"Rule-change alerts",lead:"Choose the airline pet policies and country entry rules you follow. Every day we compare them with the version we saw the day before. When something changes, it appears here with the date, what changed and the official source.",
+en:{h:"Rule-change alerts",lead:"For rules you follow, daily changes appear here: date, what changed, official source.",lead_full:"Choose the airline pet policies and country entry rules you follow. Every day we compare them with the version we saw the day before. When something changes, it appears here with the date, what changed and the official source.",
 count:"{n} rules followed",count_new:"{n} new",latest:"Latest changes",none:"No change for the rules you follow yet.",pick:"Choose the rules to follow below.",
 air:"Airline pet policies",ctry:"Country entry rules",now:"Now",before:"Before",empty:"not stated",source:"Official source",page:"Our rule page",checked:"checked against the official source on {date}",
 newtag:"New",seen:"Mark all as read",save:"Save my rules",saved:"Saved.",err:"Alerts could not be loaded. Please try again later.",
 email:"Also email me when a rule I follow changes",email_note:"Sent to the email address of your Enterprise purchase.",email_owner:"Only the license holder can change email alerts.",
 start:"A newly chosen rule is compared from the next daily check.",quoted:"Rule wording is quoted as recorded on our English rule pages."},
-fr:{h:"Alertes de changement de règles",lead:"Choisissez les règles des compagnies pour les animaux et les règles d'entrée des pays que vous suivez. Chaque jour, nous les comparons à la version vue la veille. Quand quelque chose change, le changement s'affiche ici avec la date, ce qui a changé et la source officielle.",
+fr:{h:"Alertes de changement de règles",lead:"Les changements du jour apparaissent ici : date, détail, source officielle.",lead_full:"Choisissez les règles des compagnies pour les animaux et les règles d'entrée des pays que vous suivez. Chaque jour, nous les comparons à la version vue la veille. Quand quelque chose change, le changement s'affiche ici avec la date, ce qui a changé et la source officielle.",
 count:"{n} règles suivies",count_new:"{n} à lire",latest:"Derniers changements",none:"Aucun changement pour les règles que vous suivez pour l'instant.",pick:"Choisissez ci-dessous les règles à suivre.",
 air:"Règles des compagnies pour les animaux",ctry:"Règles d'entrée des pays",now:"Maintenant",before:"Avant",empty:"non précisé",source:"Source officielle",page:"Notre page sur la règle",checked:"vérifié auprès de la source officielle le {date}",
 newtag:"Nouveau",seen:"Tout marquer comme lu",save:"Enregistrer mes règles",saved:"Enregistré.",err:"Impossible de charger les alertes. Réessayez plus tard.",
 email:"M'envoyer aussi un e-mail quand une règle suivie change",email_note:"Envoyé à l'adresse e-mail de votre achat Enterprise.",email_owner:"Seul le titulaire de la licence peut modifier les alertes par e-mail.",
 start:"Une règle choisie aujourd'hui est comparée dès la prochaine vérification quotidienne.",quoted:"Le texte des règles est cité tel qu'il figure sur nos pages de règles en anglais."},
-es:{h:"Alertas de cambios de normas",lead:"Elija las políticas de mascotas de las aerolíneas y las normas de entrada de los países que sigue. Cada día las comparamos con la versión del día anterior. Cuando algo cambia, aparece aquí con la fecha, qué cambió y la fuente oficial.",
+es:{h:"Alertas de cambios de normas",lead:"Los cambios diarios aparecen aquí, con la fecha, qué cambió y la fuente oficial.",lead_full:"Elija las políticas de mascotas de las aerolíneas y las normas de entrada de los países que sigue. Cada día las comparamos con la versión del día anterior. Cuando algo cambia, aparece aquí con la fecha, qué cambió y la fuente oficial.",
 count:"{n} normas seguidas",count_new:"{n} sin leer",latest:"Últimos cambios",none:"Aún no hay cambios en las normas que sigue.",pick:"Elija abajo las normas que quiere seguir.",
 air:"Políticas de mascotas de las aerolíneas",ctry:"Normas de entrada de los países",now:"Ahora",before:"Antes",empty:"no indicado",source:"Fuente oficial",page:"Nuestra página de la norma",checked:"comprobado con la fuente oficial el {date}",
 newtag:"Nuevo",seen:"Marcar todo como leído",save:"Guardar mis normas",saved:"Guardado.",err:"No se pudieron cargar las alertas. Inténtelo más tarde.",
 email:"Enviarme también un correo cuando cambie una norma que sigo",email_note:"Se envía al correo de su compra Enterprise.",email_owner:"Solo el titular de la licencia puede cambiar las alertas por correo.",
 start:"Una norma elegida hoy se compara desde la próxima revisión diaria.",quoted:"El texto de las normas se cita tal como figura en nuestras páginas de normas en inglés."},
-de:{h:"Benachrichtigungen bei Regeländerungen",lead:"Wählen Sie die Haustierregeln der Airlines und die Einreiseregeln der Länder, denen Sie folgen. Jeden Tag vergleichen wir sie mit der Fassung vom Vortag. Wenn sich etwas ändert, erscheint es hier mit Datum, Änderung und offizieller Quelle.",
+de:{h:"Benachrichtigungen bei Regeländerungen",lead:"Die Änderungen des Tages erscheinen hier: Datum, Änderung, offizielle Quelle.",lead_full:"Wählen Sie die Haustierregeln der Airlines und die Einreiseregeln der Länder, denen Sie folgen. Jeden Tag vergleichen wir sie mit der Fassung vom Vortag. Wenn sich etwas ändert, erscheint es hier mit Datum, Änderung und offizieller Quelle.",
 count:"{n} Regeln gefolgt",count_new:"{n} neu",latest:"Letzte Änderungen",none:"Noch keine Änderung bei den Regeln, denen Sie folgen.",pick:"Wählen Sie unten die Regeln, denen Sie folgen möchten.",
 air:"Haustierregeln der Airlines",ctry:"Einreiseregeln der Länder",now:"Jetzt",before:"Vorher",empty:"nicht angegeben",source:"Offizielle Quelle",page:"Unsere Seite zur Regel",checked:"am {date} mit der offiziellen Quelle abgeglichen",
 newtag:"Neu",seen:"Alle als gelesen markieren",save:"Meine Regeln speichern",saved:"Gespeichert.",err:"Die Benachrichtigungen konnten nicht geladen werden. Bitte versuchen Sie es später erneut.",
 email:"Mir auch eine E-Mail senden, wenn sich eine gefolgte Regel ändert",email_note:"Wird an die E-Mail-Adresse Ihres Enterprise-Kaufs gesendet.",email_owner:"Nur der Lizenzinhaber kann E-Mail-Benachrichtigungen ändern.",
 start:"Eine heute gewählte Regel wird ab der nächsten täglichen Prüfung verglichen.",quoted:"Der Wortlaut der Regeln wird so zitiert, wie er auf unseren englischen Regelseiten steht."},
-it:{h:"Avvisi di cambio regole",lead:"Scegli le regole delle compagnie aeree per gli animali e le regole di ingresso dei paesi che segui. Ogni giorno le confrontiamo con la versione del giorno prima. Quando qualcosa cambia, compare qui con la data, cosa è cambiato e la fonte ufficiale.",
+it:{h:"Avvisi di cambio regole",lead:"I cambiamenti del giorno compaiono qui, con la data, il dettaglio e la fonte ufficiale.",lead_full:"Scegli le regole delle compagnie aeree per gli animali e le regole di ingresso dei paesi che segui. Ogni giorno le confrontiamo con la versione del giorno prima. Quando qualcosa cambia, compare qui con la data, cosa è cambiato e la fonte ufficiale.",
 count:"{n} regole seguite",count_new:"{n} da leggere",latest:"Ultimi cambiamenti",none:"Ancora nessun cambiamento per le regole che segui.",pick:"Scegli qui sotto le regole da seguire.",
 air:"Regole delle compagnie per gli animali",ctry:"Regole di ingresso dei paesi",now:"Ora",before:"Prima",empty:"non indicato",source:"Fonte ufficiale",page:"La nostra pagina sulla regola",checked:"verificato con la fonte ufficiale il {date}",
 newtag:"Nuovo",seen:"Segna tutto come letto",save:"Salva le mie regole",saved:"Salvato.",err:"Impossibile caricare gli avvisi. Riprova più tardi.",
 email:"Inviami anche un'e-mail quando cambia una regola che seguo",email_note:"Inviata all'indirizzo e-mail del tuo acquisto Enterprise.",email_owner:"Solo il titolare della licenza può modificare gli avvisi via e-mail.",
 start:"Una regola scelta oggi viene confrontata dal prossimo controllo giornaliero.",quoted:"Il testo delle regole è citato come compare nelle nostre pagine delle regole in inglese."},
-ja:{h:"ルール変更アラート",lead:"フォローする航空会社のペット規定と各国の入国ルールを選んでください。毎日、前日の内容と比較します。変更があると、日付、変更内容、公式情報源とともにここに表示されます。",
+ja:{h:"ルール変更アラート",lead:"ペット規定と入国ルールを選び、毎日の変更を日付・内容・公式情報源で表示します。",lead_full:"フォローする航空会社のペット規定と各国の入国ルールを選んでください。毎日、前日の内容と比較します。変更があると、日付、変更内容、公式情報源とともにここに表示されます。",
 count:"{n}件のルールをフォロー中",count_new:"新着{n}件",latest:"最近の変更",none:"フォロー中のルールに変更はまだありません。",pick:"フォローするルールを下から選んでください。",
 air:"航空会社のペット規定",ctry:"各国の入国ルール",now:"変更後",before:"変更前",empty:"記載なし",source:"公式情報源",page:"当サイトのルールページ",checked:"{date}に公式情報源で確認",
 newtag:"新着",seen:"すべて既読にする",save:"ルールを保存",saved:"保存しました。",err:"アラートを読み込めませんでした。しばらくしてからもう一度お試しください。",
@@ -52,6 +52,8 @@ start:"오늘 선택한 규정은 다음 일일 확인부터 비교됩니다.",q
 };
 var T=I[L]||I.en;
 function t(k,v){var s=T[k]||I.en[k]||k;if(v)Object.keys(v).forEach(function(x){s=s.split('{'+x+'}').join(v[x]);});return s;}
+function moreLbl(){return {en:"More details",es:"Más detalles",fr:"Plus de détails",de:"Mehr Details",it:"Altri dettagli",ja:"詳細を表示"}[L]||"More details";}
+function leadBlock(){var h='<p class="pd-lead">'+esc(t('lead'))+'</p>';if(T.lead_full)h+='<details class="pd-more"><summary>'+esc(moreLbl())+'</summary><p>'+esc(T.lead_full)+'</p></details>';return h;}
 function $(s,r){return (r||document).querySelector(s);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function fmtDate(iso){try{return new Date(iso+(iso.length===10?'T12:00:00Z':'')).toLocaleDateString(L==='en'?'en-US':L,{year:'numeric',month:'long',day:'numeric'});}catch(e){return iso;}}
@@ -72,7 +74,7 @@ function catalog(){
 var card=null,oldCard=null,state=null;
 function build(){
   var s=document.createElement('section');s.className='pd-card';s.id='pd-rules-card';s.setAttribute('aria-labelledby','pd-rules-h');
-  s.innerHTML='<h2 class="pd-h2" id="pd-rules-h">'+esc(t('h'))+'</h2><p class="pd-lead">'+esc(t('lead'))+'</p>'+
+  s.innerHTML='<h2 class="pd-h2" id="pd-rules-h">'+esc(t('h'))+'</h2>'+leadBlock()+
     '<p class="pd-quota" id="pd-rules-count"></p><h3 class="pd-h3">'+esc(t('latest'))+'</h3>'+
     '<ul class="pd-list pd-hits" id="pd-rules-hits"></ul><p class="fine" id="pd-rules-none" hidden></p>'+
     '<p id="pd-rules-seen-row" hidden><button class="btn-pro ghost" type="button" id="pd-rules-seen">'+esc(t('seen'))+'</button></p>'+

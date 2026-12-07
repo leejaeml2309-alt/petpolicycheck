@@ -36,3 +36,15 @@ Mandatory for every change. Read this before editing the site.
 17. Run an SEO precheck: no duplicate pages or URLs, correct canonicals, 301 redirects from replaced pages, a sitemap that lists only valid URLs, and previews and tests set to noindex.
 18. After publishing, update the sitemap and resubmit it in Google Search Console. Translate any new information into all site languages (ES, FR, KO, DE, IT, JA) at the same time.
 19. Do not use paid tools or services.
+
+## Indexing after publication
+
+20. Indexing goes through the sitemap, not through clicks. Before each publication, run `pcc_precheck.py pre` (link table, SEO, an exact `<lastmod>` taken from the git commit date of each touched page, sitemap validity, and internal-link orphans). After publication, run `pcc_precheck.py post`, then resubmit the sitemap in Google Search Console.
+21. The sitemap must list only valid final URLs: HTTP 200, a self-referencing canonical, and no `noindex`. Fail the check if any sitemap URL breaks those rules. Do not list key files, previews, or test pages. The box script prints the exact Search Console property and sitemap URL; it cannot submit. The agent resubmits with the connector: `submit_sitemap` on `siteUrl=https://petpolicycheck.com/` and `feedpath=https://petpolicycheck.com/sitemap.xml`. The next day at the earliest, run `pcc_precheck.py followup` and inspect the touched URLs with `inspect_url`.
+22. Do not use the Google Indexing API. It is reserved for job postings and livestreams, and misusing it risks sanctions. Do not send routine “Request indexing” batches. A manual “Request indexing” in the Search Console UI is an emergency only: a fixed broken page, a 301, or Desk Pro, and only within the daily quota. Track those rare URLs in `tools/indexing/queue.json`.
+23. Every new page must have at least one visible internal link from a page that is already in the sitemap (a hub or index). The `pre` check fails on orphans.
+24. IndexNow (Bing and others) is optional and dry-run by default (`post --indexnow`). Do not POST the payload unless the owner asked.
+
+## Repeated remarks
+
+25. When one of the owner’s remarks comes up twice, add it to this file in the same delivery and flag it in the report.

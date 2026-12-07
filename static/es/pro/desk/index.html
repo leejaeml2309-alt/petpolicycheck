@@ -28,7 +28,8 @@
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Pet Desk | PetPolicyCheck</title>
+<title>Su Pet Desk | PetPolicyCheck</title>
+<link rel="canonical" href="https://petpolicycheck.com/es/pro/desk/">
 <link rel="icon" href="/assets/img/favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32.png"><link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon-180.png">
 <link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="preload" href="/assets/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin="">
@@ -52,6 +53,7 @@
 <link rel="alternate" hreflang="ja" href="https://petpolicycheck.com/ja/pro/desk/"/>
 <link rel="alternate" hreflang="x-default" href="https://petpolicycheck.com/pro/desk/"/>
 <link rel="stylesheet" href="/assets/css/pcc-jour8.css?v=20261204r1">
+<link rel="stylesheet" id="pd-tickets-css" href="/assets/css/petdesk-tickets.css?v=20261207desk3">
 </head>
 <body class="v-c pd-body"><a class="skip" href="#main">Saltar al contenido</a>
 <header class="top"><div class="wrap">
@@ -81,7 +83,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </form>
 <p class="pd-msg err" id="pd-login-msg" role="alert" hidden=""></p>
 <p class="fine">Su clave está en el correo del recibo de Gumroad y en la página de contenido del producto. ¿La ha perdido? Use la <a href="https://gumroad.com/license-key-lookup" rel="noopener" target="_blank">búsqueda de claves de Gumroad</a>.</p>
-<p class="fine">¿Es miembro del equipo? Introduzca la clave de puesto que le dio su agencia (empieza por PDS-).</p>
+<p class="fine">¿Miembro del equipo? Introduzca la clave de puesto de su agencia (empieza por PDS-).</p>
 <p class="fine">¿Aún no tiene suscripción? <a href="../">Vea el plan Starter</a>: el primer mes es gratis.</p>
 </section>
 <div id="pd-app" hidden="">
@@ -92,7 +94,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 <section class="pd-card pd-gen-card" aria-labelledby="pd-pass-h">
 <h2 class="pd-h2" id="pd-pass-h" data-gen-t="gen_desk_h">Expedientes de cliente</h2>
-<p class="pd-lead" data-gen-t="gen_desk_lead">Mascota, ruta, aerolínea, fechas: el generador elabora un expediente de cliente claro, con tarifas oficiales, una lista de verificación fechada, tarifas de vuelo registradas y el PDF.</p>
+<p class="pd-lead" data-gen-t="gen_desk_lead">Mascota, ruta, aerolínea, fechas — un expediente: tarifas, lista fechada y PDF.</p>
+<details class="pd-more"><summary>Más detalles</summary><p>Mascota, ruta, aerolínea, fechas: el generador elabora un expediente de cliente claro, con tarifas oficiales, una lista de verificación fechada, tarifas de vuelo registradas y el PDF.</p></details>
 <p><a class="btn-pro pri" href="client-file/" data-gen-t="gen_desk_btn">Crear un expediente de cliente</a></p>
 <div class="pd-quota"><span id="pd-quota"></span><span class="pd-bar"><span id="pd-quota-bar"></span></span></div>
 <select id="pd-airline" hidden aria-hidden="true" tabindex="-1"><option value="">—</option></select>
@@ -101,7 +104,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 <section class="pd-card pd-pro-only" id="pd-seats-card" aria-labelledby="pd-seats-h" hidden="">
 <h2 class="pd-h2" id="pd-seats-h">Puestos del equipo</h2>
-<p class="pd-lead">Pet Desk Pro incluye 5 puestos: usted (el titular de la licencia) y hasta 4 miembros del equipo. Cada puesto funciona en un dispositivo a la vez; al iniciar sesión en un dispositivo nuevo, se cierra la sesión en el anterior.</p>
+<p class="pd-lead">5 puestos (usted y 4), un dispositivo: el acceso nuevo cierra el anterior.</p>
+<details class="pd-more"><summary>Más detalles</summary><p>Pet Desk Enterprise incluye 5 puestos: usted (el titular de la licencia) y hasta 4 miembros del equipo. Cada puesto funciona en un dispositivo a la vez; al iniciar sesión en un dispositivo nuevo, se cierra la sesión en el anterior.</p></details>
 <p class="pd-quota" id="pd-seats-count"></p>
 <ul class="pd-seats" id="pd-seats-list"></ul>
 <div class="pd-seatadd pd-owner-only"><label>Nombre del puesto<input type="text" id="pd-seat-label" maxlength="40" placeholder="p. ej. Recepción 2"></label><button class="btn-pro pri" type="button" id="pd-seat-add">Añadir un puesto</button></div>
@@ -115,14 +119,16 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </section>
 <section class="pd-card pd-pro-only" id="pd-brand-card" aria-labelledby="pd-brand-h" hidden="">
 <h2 class="pd-h2" id="pd-brand-h">Logotipo de la agencia en los pasaportes</h2>
-<p class="pd-lead">Su logotipo se imprime junto al nombre de su agencia en cada pasaporte Pro. PNG o JPEG, hasta 200 KB. Un logotipo ancho sobre fondo blanco o transparente se imprime mejor.</p>
+<p class="pd-lead">Logo Enterprise junto al nombre de la agencia (PNG/JPEG, 200 KB).</p>
+<details class="pd-more"><summary>Más detalles</summary><p>Su logotipo se imprime junto al nombre de su agencia en cada pasaporte Enterprise. PNG o JPEG, hasta 200 KB. Un logotipo ancho sobre fondo blanco o transparente se imprime mejor.</p></details>
 <div class="pd-logo-row"><img id="pd-logo-img" class="pd-logo-prev" alt="" hidden=""><span class="fine" id="pd-logo-none">Todavía no hay logotipo: los pasaportes muestran solo el nombre de su agencia.</span></div>
 <p class="pd-row pd-owner-only"><input class="pd-file" type="file" id="pd-logo-file" accept="image/png,image/jpeg"><label for="pd-logo-file" class="btn-pro ghost" style="flex-direction:row">Subir logotipo</label> <button class="btn-pro ghost" type="button" id="pd-logo-remove" hidden="">Quitar logotipo</button> <span class="pd-msg ok" id="pd-logo-ok" hidden=""></span></p>
 <p class="pd-msg err" id="pd-logo-msg" role="alert" hidden=""></p>
 </section>
 <section class="pd-card" aria-labelledby="pd-watch-h">
 <h2 class="pd-h2" id="pd-watch-h">Aerolíneas seguidas (hasta 5)</h2>
-<p class="pd-lead">Elija hasta 5 aerolíneas. Cada cambio de normas que registramos para ellas en nuestra página de Actualizaciones se señala aquí. No incluye alertas por correo.</p>
+<p class="pd-lead">Hasta 5 aerolíneas: los cambios de Actualizaciones aparecen aquí, sin email.</p>
+<details class="pd-more"><summary>Más detalles</summary><p>Elija hasta 5 aerolíneas. Cada cambio de normas que registramos para ellas en nuestra página de Actualizaciones se señala aquí. No incluye alertas por correo.</p></details>
 <ul class="pd-list pd-hits" id="pd-watch-hits"></ul>
 <p class="fine" id="pd-watch-none" hidden="">Aún no hay cambios registrados para sus aerolíneas.</p><p class="fine" id="pd-watch-pick">Elija sus aerolíneas abajo.</p>
 <div class="pd-chks" id="pd-watch-list"></div>
@@ -135,8 +141,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><a href="/es/airlines/compare/">Comparador de tarifas y transportines bajo el asiento de 30 aerolíneas</a></li>
 </ul>
 </section>
-<p class="fine">Los pasaportes usan las mismas fuentes oficiales que nuestra herramienta Passport pública. No son asesoramiento legal ni veterinario: compruebe cada paso con la aerolínea y la autoridad oficial.</p>
-<p class="fine">Ayuda: <a href="mailto:contact@petpolicycheck.com?subject=Pet%20Desk%20Starter">contact@petpolicycheck.com</a></p>
+<section class="pd-card pd-foot-card" aria-label="Pet Desk">
+  <p class="fine pd-split">Los pasaportes usan las mismas fuentes oficiales que nuestra herramienta Passport pública. No son asesoramiento legal ni veterinario: compruebe cada paso con la aerolínea y la autoridad oficial.</p>
+  <p class="fine">Ayuda: <a href="mailto:contact@petpolicycheck.com?subject=Pet%20Desk%20Starter">contact@petpolicycheck.com</a></p>
+</section>
 </div>
 </main>
 <footer class="foot foot-compact">
@@ -148,10 +156,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><h4 data-i18n="site.foot.aboutcol">Acerca de</h4><ul><li><a href="/es/about.html" data-i18n="site.foot.about">Acerca de y aviso</a></li><li><a href="/es/terms.html" data-i18n="site.foot.terms">Términos</a></li><li><a href="/es/refund-policy.html" data-i18n="site.foot.refund">Reembolsos</a></li><li><a href="/es/privacy.html" data-i18n="site.foot.privacy">Privacidad</a></li><li><a href="/es/contact.html" data-i18n="site.foot.contact">Contacto</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">Nuestro blog de viajes</a></li></ul></div>
 </div>
 <div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/es/terms.html">Terms</a>.</p></div></footer>
-<script src="/assets/js/petdesk-i18n.js?v=20261206ent1"></script>
-<script src="/assets/js/petdesk.js?v=20261206ent1" defer=""></script>
-<script src="/assets/js/petdesk-crate.js?v=20261206ent1" defer></script>
-<script src="/assets/js/petdesk-alerts.js?v=20261206ent1" defer=""></script>
+<script src="/assets/js/petdesk-i18n.js?v=20261207desk3"></script>
+<script src="/assets/js/petdesk.js?v=20261207desk3" defer=""></script>
+<script src="/assets/js/petdesk-crate.js?v=20261207desk3" defer></script>
+<script src="/assets/js/petdesk-alerts.js?v=20261207desk3" defer=""></script><script src="/assets/js/petdesk-fold.js?v=20261207desk3" defer></script>
 <script src="/assets/site-search.js?v=20261129b1" defer=""></script>
 <script src="/assets/ppc-header.js?v=20261110footerk9" defer=""></script>
 <script defer="" src="/assets/js/ppc-cookie.js?v=20261129b1"></script>

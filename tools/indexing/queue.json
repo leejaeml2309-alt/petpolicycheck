@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "note": "Urgent-only list for a manual Search Console 'Request indexing'. Not a routine batch queue. Allowed reasons: a fixed broken page, a 301, or Desk Pro. Stay within the daily quota. Do not use the Google Indexing API.",
+  "entries": [
+    {
+      "url": "https://petpolicycheck.com/de/pro/",
+      "priority": "urgent",
+      "reason": "Line 8 leftover after the 7/12 daily quota cut-off",
+      "added": "2026-12-07",
+      "scheduled_for": "2026-12-08T09:00:00+09:00",
+      "requested_at": null,
+      "status": "scheduled"
+    },
+    {
+      "url": "https://petpolicycheck.com/de/trip-passes/",
+      "priority": "urgent",
+      "reason": "Line 8 leftover after the 7/12 daily quota cut-off",
+      "added": "2026-12-07",
+      "scheduled_for": "2026-12-08T09:00:00+09:00",
+      "requested_at": null,
+      "status": "scheduled"
+    },
+    {
+      "url": "https://petpolicycheck.com/it/trip-passes/",
+      "priority": "urgent",
+      "reason": "Line 8 leftover after the 7/12 daily quota cut-off",
+      "added": "2026-12-07",
+      "scheduled_for": "2026-12-08T09:00:00+09:00",
+      "requested_at": null,
+      "status": "scheduled"
+    }
+  ]
+}
