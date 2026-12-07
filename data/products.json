@@ -90,37 +90,6 @@
       ]
     },
     {
-      "slug": "sleepypod-atom",
-      "name": "Sleepypod Atom",
-      "brand": "Sleepypod",
-      "category": "soft_carrier",
-      "official_url": "https://sleepypod.com/products/atom",
-      "amazon_asins": [
-        {
-          "asin": "B005G5WF7A",
-          "size": "One size",
-          "variant": "Black",
-          "amazon_title": "Sleepypod Atom, Airline Approved Cat/Dog Carrier, Crash Tested, Black",
-          "verified": "2026-10-23"
-        }
-      ],
-      "construction": null,
-      "dims_note": "Exterior carrier dimensions as listed by Sleepypod (long x wide x tall). Interior: 16 x 8 x 9.5 in.",
-      "maker_says": [
-        "Sleepypod lists a Center for Pet Safety certification for pets up to 12 lb and says it can be used as a car seat."
-      ],
-      "sizes": [
-        {
-          "name": "One size",
-          "L": 17,
-          "W": 8.5,
-          "H": 10.5,
-          "unit": "in",
-          "pet": "recommended for pets 12 lb or less"
-        }
-      ]
-    },
-    {
       "slug": "sherpa-elevation-backpack",
       "name": "Sherpa Elevation Pet Backpack (Medium)",
       "brand": "Sherpa",
@@ -1389,40 +1358,6 @@
       ]
     },
     {
-      "slug": "petsafe-happy-ride-travel-bag",
-      "name": "PetSafe Happy Ride Travel Bag",
-      "brand": "PetSafe",
-      "category": "travel_gear",
-      "official_url": "",
-      "pets": [
-        "dog"
-      ],
-      "dims_note": "Figures below are taken from the Amazon product page, checked on 26 November 2026. We have not tested the product ourselves.",
-      "summary": "Travel bag with bowl and poop-bag dispenser; Amazon lists 16 × 12 × 7 in, 1 lb",
-      "maker_says": [
-        "The Amazon listing describes a durable travel bag with a water and food bowl, zipper pockets and a poop-bag dispenser."
-      ],
-      "spec_rows": [
-        [
-          "Product dimensions",
-          "Amazon lists 16 × 12 × 7 in, 1 lb"
-        ],
-        [
-          "Included, per the listing",
-          "Water and food pet bowl, zipper pockets and a poop-bag dispenser"
-        ]
-      ],
-      "amazon_asins": [
-        {
-          "asin": "B005DGINGO",
-          "size": null,
-          "variant": null,
-          "amazon_title": "PetSafe Happy Ride Travel Bag - Water and Food Pet Bowl Included - Great for Hiking and Adventure with Your Dog - Zipper Pockets and Poop Bag Dispenser - Durable Material and Comfortable",
-          "verified": "2026-11-26"
-        }
-      ]
-    },
-    {
       "slug": "sleepypod-mobile-pet-bed",
       "name": "Sleepypod Mobile Pet Bed",
       "brand": "Sleepypod",
@@ -2430,6 +2365,178 @@
           "verified": "2026-12-02"
         }
       ]
+    },
+    {
+      "slug": "henkelion-soft-sided-carrier",
+      "name": "Henkelion Soft-Sided Carrier",
+      "brand": "Henkelion",
+      "category": "soft_carrier",
+      "official_url": "",
+      "pets": [
+        "dog",
+        "cat"
+      ],
+      "amazon_asins": [
+        {
+          "asin": "B07JZ31KX9",
+          "size": null,
+          "variant": "Grey",
+          "amazon_title": "Henkelion Cat Carriers Dog Carrier Pet Carrier For Small / Medium Cats Dogs Puppies (Up To 15lbs), TSA Airline Approved Small Dog Carrier Soft Sided, Collapsible Waterproof Travel Puppy Carrier - Grey",
+          "verified": "2026-12-07"
+        }
+      ],
+      "dims_note": "Dimensions from the Amazon listing (checked 7 Dec 2026). The listing also says the pet should be within 15 × 9 × 9 in.",
+      "summary": "Soft-sided carrier; Amazon lists 17 × 11 × 11 in, up to 15 lb",
+      "maker_says": [
+        "The listing describes a collapsible polyester soft-sided carrier with mesh sides, handles and a shoulder strap, for small and medium pets up to 15 lb."
+      ],
+      "spec_rows": [
+        [
+          "One size",
+          "17 × 11 × 11 in (43 × 28 × 28 cm), for pets up to 15 lb"
+        ],
+        [
+          "Color in this listing",
+          "Grey"
+        ],
+        [
+          "Material",
+          "Polyester, per the listing"
+        ]
+      ],
+      "construction": "Soft-sided, per the Amazon listing",
+      "sizes": [
+        {
+          "name": "One size",
+          "L": 17,
+          "W": 11,
+          "H": 11,
+          "unit": "in",
+          "pet": "pets up to 15 lb; listing also says pet should be within 15 × 9 × 9 in"
+        }
+      ],
+      "glance": {
+        "en": "Henkelion Soft-Sided Carrier is listed with these specifications on Amazon. One size: 17 × 11 × 11 in (43 × 28 × 28 cm), for pets up to 15 lb. The listing also says the pet should be within 15 × 9 × 9 in, smaller than the carrier. It is described as a soft-sided cabin carrier; check the dimensions with your airline. Use the details below to judge whether it fits your pet and your trip; we have not tested the product ourselves.",
+        "es": "Henkelion Soft-Sided Carrier aparece en Amazon con estas especificaciones. Talla única: 17 × 11 × 11 in (43 × 28 × 28 cm), para mascotas de hasta 15 lb. La ficha también indica que el animal debe caber en 15 × 9 × 9 in, menos que la transportadora. Se describe como una transportadora blanda de cabina; confirme las dimensiones con su aerolínea. Utilice la información que aparece a continuación para valorar si se ajusta a su mascota y a su viaje; no hemos probado el producto nosotros mismos.",
+        "fr": "Henkelion Soft-Sided Carrier est indiqué sur Amazon avec ces caractéristiques. Taille unique : 17 × 11 × 11 in (43 × 28 × 28 cm), pour les animaux jusqu’à 15 lb. La fiche indique aussi que l’animal doit tenir dans 15 × 9 × 9 in, soit moins que le sac. Il est décrit comme un sac souple pour la cabine ; vérifiez les dimensions auprès de votre compagnie. Utilisez les informations ci-dessous pour juger si le produit convient à votre animal et à votre voyage ; nous n’avons pas testé le produit nous-mêmes.",
+        "de": "Henkelion Soft-Sided Carrier ist auf Amazon mit diesen Angaben gelistet. Einheitsgröße: 17 × 11 × 11 in (43 × 28 × 28 cm), für Haustiere bis 15 lb. Das Angebot nennt außerdem, das Tier solle innerhalb von 15 × 9 × 9 in bleiben, also kleiner als die Tasche. Er wird als weiche Kabinen-Transporttasche beschrieben; prüfen Sie die Maße bei Ihrer Airline. Nutzen Sie die Angaben unten, um zu beurteilen, ob das Produkt zu Ihrem Tier und Ihrer Reise passt; wir haben das Produkt nicht selbst getestet.",
+        "it": "Henkelion Soft-Sided Carrier è indicato su Amazon con queste caratteristiche. Taglia unica: 17 × 11 × 11 in (43 × 28 × 28 cm), per animali fino a 15 lb. La scheda indica anche che l’animale dovrebbe stare entro 15 × 9 × 9 in, meno del trasportino. È descritto come un trasportino morbido da cabina; verifichi le dimensioni con la compagnia. Usi i dettagli qui sotto per valutare se è adatto al suo animale e al viaggio; non abbiamo testato il prodotto.",
+        "ja": "Henkelion Soft-Sided Carrierは、Amazonに次の仕様で掲載されています。フリーサイズ: 17 × 11 × 11 in（43 × 28 × 28 cm）、15 lbまでのペット向け。出品ページでは、ペットはキャリーより小さい15 × 9 × 9 in以内とされています。機内持ち込み向けのソフトキャリーと説明されています。サイズは航空会社にご確認ください。以下の情報で、ペットと旅程に合うかご判断ください。当サイトではこの製品をテストしていません。"
+      }
+    },
+    {
+      "slug": "yummy-sam-small-crate-bowls",
+      "name": "Yummy Sam Small Dog Crate Bowls",
+      "brand": "Yummy Sam",
+      "category": "travel_gear",
+      "official_url": "",
+      "pets": [
+        "dog",
+        "cat"
+      ],
+      "amazon_asins": [
+        {
+          "asin": "B0C48YP1VQ",
+          "size": null,
+          "variant": "Silver",
+          "amazon_title": "2 Pcs Stainless Steel Small Dog Crate Food Water Bowl, 19 & 12 OZ | Non-Spill, Detectable, Hanging Cage, Feeder Dish with Clamp Holder for Small Pets, Size 4.7x1.9'' & 3.9x1.7''",
+          "verified": "2026-12-07"
+        }
+      ],
+      "dims_note": "Figures from the Amazon product page, checked on 7 December 2026. We have not tested the product ourselves. The listing's product-details table also gave placeholder 1 × 1 × 1 in dimensions, which we have omitted.",
+      "summary": "Set of 2 stainless crate bowls; Amazon lists 19 oz and 12 oz (4.7 × 1.9 in and 3.9 × 1.7 in)",
+      "maker_says": [
+        "The listing describes two stainless-steel bowls with clamp holders that attach to a crate or kennel, in 19 oz and 12 oz sizes, aimed at small pets."
+      ],
+      "spec_rows": [
+        [
+          "Capacity",
+          "The listing is a set of two bowls, 19 oz and 12 oz"
+        ],
+        [
+          "Product dimensions",
+          "Amazon lists 4.7 × 1.9 in and 3.9 × 1.7 in"
+        ],
+        [
+          "Material",
+          "Stainless steel, per the listing"
+        ],
+        [
+          "Color in this listing",
+          "Silver"
+        ],
+        [
+          "Included, per the listing",
+          "Two hanging bowls with clamp holders, per the listing"
+        ]
+      ],
+      "glance": {
+        "en": "Yummy Sam Small Dog Crate Bowls is listed as a set of two stainless-steel hanging bowls for a small-dog crate, 19 oz and 12 oz (4.7 × 1.9 in and 3.9 × 1.7 in). Use the details below to judge whether they fit your crate and your trip; we have not tested the product ourselves.",
+        "es": "Yummy Sam Small Dog Crate Bowls aparece como un juego de dos cuencos colgantes de acero inoxidable para una jaula de perro pequeño, de 19 oz y 12 oz (4.7 × 1.9 in y 3.9 × 1.7 in). Utilice la información que aparece a continuación para valorar si encajan en su jaula y en su viaje; no hemos probado el producto nosotros mismos.",
+        "fr": "Yummy Sam Small Dog Crate Bowls est indiqué comme un lot de deux bols suspendus en acier inoxydable pour une caisse de petit chien, de 19 oz et 12 oz (4.7 × 1.9 in et 3.9 × 1.7 in). Utilisez les informations ci-dessous pour juger s’ils conviennent à votre caisse et à votre voyage ; nous n’avons pas testé le produit nous-mêmes.",
+        "de": "Yummy Sam Small Dog Crate Bowls ist als Set aus zwei hängenden Edelstahlnäpfen für eine Hundebox für kleine Hunde gelistet, 19 oz und 12 oz (4.7 × 1.9 in und 3.9 × 1.7 in). Nutzen Sie die Angaben unten, um zu beurteilen, ob sie zu Ihrer Box und Ihrer Reise passen; wir haben das Produkt nicht selbst getestet.",
+        "it": "Yummy Sam Small Dog Crate Bowls è indicato come un set di due ciotole sospese in acciaio inossidabile per un kennel da cane piccolo, da 19 oz e 12 oz (4.7 × 1.9 in e 3.9 × 1.7 in). Usi i dettagli qui sotto per valutare se sono adatte al kennel e al viaggio; non abbiamo testato il prodotto.",
+        "ja": "Yummy Sam Small Dog Crate Bowlsは、小型犬用クレート向けのステンレス製ハンギングボウル2個セット（19 ozと12 oz、4.7 × 1.9 inと3.9 × 1.7 in）として掲載されています。以下の情報で、クレートと旅程に合うかご判断ください。当サイトではこの製品をテストしていません。"
+      }
+    },
+    {
+      "slug": "mechpia-kennel-crate-bowls",
+      "name": "Mechpia Stainless Steel Pet Kennel Bowls",
+      "brand": "Mechpia",
+      "category": "travel_gear",
+      "official_url": "",
+      "pets": [
+        "dog",
+        "cat"
+      ],
+      "amazon_asins": [
+        {
+          "asin": "B09XGGWBT5",
+          "size": null,
+          "variant": "Blue, Green",
+          "amazon_title": "Mechpia 2 Pieces Crate Dog Bowl, Stainless Steel Pet Kennel Water Food Bowl | Dog Crate Water Bowl No Spill Hanging Kennel Food Feeder Bowl Cup for Puppy Medium Dog Cat Rabbit Ferret Bird (Blue,Green)",
+          "verified": "2026-12-07"
+        }
+      ],
+      "dims_note": "Figures from the Amazon product page, checked on 7 December 2026. We have not tested the product ourselves.",
+      "summary": "Set of 2 stainless kennel bowls; Amazon lists 4.92 in diameter × 2.16 in high, 12 oz",
+      "maker_says": [
+        "The listing describes a two-pack of hanging stainless-steel kennel bowls, 4.92 in diameter × 2.16 in high, that attach to a crate. It names dogs, cats and other small pets."
+      ],
+      "spec_rows": [
+        [
+          "Capacity",
+          "Amazon lists 12 oz"
+        ],
+        [
+          "Product dimensions",
+          "Amazon lists 4.92 in diameter × 2.16 in high"
+        ],
+        [
+          "Weight",
+          "Amazon lists 9.92 oz"
+        ],
+        [
+          "Material",
+          "Stainless steel, per the listing"
+        ],
+        [
+          "Color in this listing",
+          "Blue, Green"
+        ],
+        [
+          "Included, per the listing",
+          "Two hanging kennel bowls, per the listing"
+        ]
+      ],
+      "glance": {
+        "en": "Mechpia Stainless Steel Pet Kennel Bowls is listed as a set of two hanging kennel bowls. Amazon lists 4.92 in diameter × 2.16 in high, 12 oz capacity, in Blue and Green. Use the details below to judge whether they fit your crate and your trip; we have not tested the product ourselves.",
+        "es": "Mechpia Stainless Steel Pet Kennel Bowls aparece como un juego de dos cuencos colgantes para jaula. Amazon indica 4.92 in de diámetro × 2.16 in de alto, capacidad de 12 oz, en azul y verde. Utilice la información que aparece a continuación para valorar si encajan en su jaula y en su viaje; no hemos probado el producto nosotros mismos.",
+        "fr": "Mechpia Stainless Steel Pet Kennel Bowls est indiqué comme un lot de deux bols suspendus pour caisse. Amazon indique 4.92 in de diamètre × 2.16 in de haut, une capacité de 12 oz, en bleu et vert. Utilisez les informations ci-dessous pour juger s’ils conviennent à votre caisse et à votre voyage ; nous n’avons pas testé le produit nous-mêmes.",
+        "de": "Mechpia Stainless Steel Pet Kennel Bowls ist als Set aus zwei hängenden Boxennäpfen gelistet. Amazon nennt 4.92 in Durchmesser × 2.16 in Höhe, 12 oz Fassungsvermögen, in Blau und Grün. Nutzen Sie die Angaben unten, um zu beurteilen, ob sie zu Ihrer Box und Ihrer Reise passen; wir haben das Produkt nicht selbst getestet.",
+        "it": "Mechpia Stainless Steel Pet Kennel Bowls è indicato come un set di due ciotole sospese per kennel. Amazon indica 4.92 in di diametro × 2.16 in di altezza, capacità 12 oz, in blu e verde. Usi i dettagli qui sotto per valutare se sono adatte al kennel e al viaggio; non abbiamo testato il prodotto.",
+        "ja": "Mechpia Stainless Steel Pet Kennel Bowlsは、ハンギングケンネルボウル2個セットとして掲載されています。Amazonの記載は直径 4.92 in × 高さ 2.16 in、容量 12 oz、色はBlue, Greenです。以下の情報で、クレートと旅程に合うかご判断ください。当サイトではこの製品をテストしていません。"
+      }
     }
   ],
   "guides": [
@@ -2574,6 +2681,16 @@
       "name": "Red Dingo Personalized Bone Pet ID Tag",
       "reason": "Amazon US rating or review count is below the 4.2-star and 300-review threshold (checked 30 Nov 2026).",
       "slug": "red-dingo-id-tag"
+    },
+    {
+      "name": "Sleepypod Atom",
+      "reason": "Amazon US rating or review count is below the 4.2-star and 300-review threshold (checked 7 Dec 2026).",
+      "slug": "sleepypod-atom"
+    },
+    {
+      "name": "PetSafe Happy Ride Travel Bag",
+      "reason": "Amazon US rating or review count is below the 4.2-star and 300-review threshold (checked 7 Dec 2026).",
+      "slug": "petsafe-happy-ride-travel-bag"
     }
   ]
 }
