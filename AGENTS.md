@@ -54,3 +54,7 @@ Mandatory for every change. Read this before editing the site.
 ## Global figures
 
 28. Global figures (number of airlines, countries, and the like) are never typed by hand in copy. They come from the source data through `tools/sync_figures.py`, which rewrites only the number in the HTML and JS strings in every language (a correct static number stays in the page for SEO and no-JS) and mirrors it to `static/`. Each tool states its own count (airline pages published, comparator rows, under-seat fit rows, Desk alert rows); never write one tool's total for another. When an airline, country, or comparator row is added or removed, run `python3 tools/sync_figures.py`, then `python3 scripts/build_search_index.py`. Before every publication run `python3 tools/sync_figures.py --check`: it exits 1 on any drift, and the PR is not ready until it exits 0.
+
+## Language with the owner
+
+29. Toujours parler à Marc en français, dans le chat comme dans les rapports. Seuls les textes destinés à un public étranger (pages EN, copies) restent dans leur langue. (07/12/2026, Marc via Manager.)
