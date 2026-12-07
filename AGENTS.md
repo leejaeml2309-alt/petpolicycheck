@@ -48,3 +48,5 @@ Mandatory for every change. Read this before editing the site.
 ## Repeated remarks
 
 25. When one of the owner’s remarks comes up twice, add it to this file in the same delivery and flag it in the report.
+26. Visible leads and short intros must stay within about two lines at a 390 px viewport. Put the rest in a `<details>` block. Do not leave a long first paragraph on the page. (Owner remark, twice, on `/pro/desk/`.)
+27. A sticky language switcher or a form `<select>` must not cover, clip, or truncate fields or labels at 390 px. Both must stay fully readable and usable. (Owner remark, twice, on `/pro/desk/`: language-bar overlap and a cut-off client-file select.)
