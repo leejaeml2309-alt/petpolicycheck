@@ -2,7 +2,7 @@
 
 ## Scope
 
-Rules take effect on 2026-12-07 and are not retroactive for untouched pages. Any page you create or modify must comply in full: if you change one section of an existing page, harmonize the entire page to these rules in the same PR. Never restyle pages you are not otherwise changing unless the owner asks.
+Rules take effect on 2026-12-07 and are not retroactive for untouched pages. Any page you create or modify must comply in full: if you change one section of an existing page, harmonize the entire page to these rules in the same PR. Never restyle pages you are not otherwise changing unless the owner asks. Micro-fixes do not trigger page harmonization: a typo fix, a broken-link fix, or a product replacement changes only that item and leaves the rest of the page as is.
 
 Mandatory for every change. Read this before editing the site.
 
