@@ -1,4 +1,4 @@
-/* pcc-airline-tickets.css 20261207tk1: airline sheets lot B (SWISS, Austrian, TAP, Eurowings, KLM; EN + ES).
+/* pcc-airline-tickets.css 20261207tk2: airline sheets lot B (SWISS, Austrian, TAP, Eurowings, KLM; EN + ES).
    Ticket tree on the navy page: every rubric is a ticket (head band + body + perforated stub, side notches by CSS mask)
    built on the shared /assets/css/ppc-ticket.css base (.ppc-ticket). Fills are vivid and distinct (glacier, coral, amber, green),
    text is dark ink for AA contrast. Green check / red cross appear only inside status pills. Scoped to main.pj6-tk. */
@@ -43,6 +43,8 @@ html body main.pj6-tk .tk-mini .ppc-ticket__head{padding:8px 14px 6px}
 html body main.pj6-tk .tk-mini .ppc-ticket__head .ppc-ticket__title,html body main.pj6-tk .tk-mini .ppc-ticket__head .ppc-ticket__title a{font-size:.98rem}
 html body main.pj6-tk .tk-mini .ppc-ticket__body{padding:6px 12px 10px}
 html body main.pj6-tk .tk-mini .tk-small{font-size:.8rem;line-height:1.4}
+/* .small is globally muted (--mut, pale grey) and fails AA on the vivid ticket fills; use the same ink as the card body. */
+html body main.pj6-tk .tk .small{color:var(--tk-ink)}
 html body main.pj6-tk .tk-mini .ppc-ticket__stub{padding:8px 10px 8px 14px}
 html body main.pj6-tk .tk .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:40px;padding:6px 10px;border:0;border-radius:10px;background:var(--tk-ink);color:#f6efd8!important;font:700 .8rem/1.25 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:center;text-decoration:none}
 html body main.pj6-tk .tk .btn:hover,html body main.pj6-tk .tk .btn:focus-visible{background:#0b2a4a}
