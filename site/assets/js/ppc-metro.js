@@ -703,7 +703,7 @@
   function quickTranslate(nav) {
     var path = norm(location.pathname);
     /* English airline sheets that do not yet have fr/de/it/ja pages keep the same translate pill. */
-    var airlineSheet = /^\/airlines\/(aegean|air-europa|brussels-airlines|condor|lot)\.html$/.test(path);
+    var airlineSheet = /^\/airlines\/(aegean|air-europa|brussels-airlines|condor|lot|swiss|austrian|tap-air-portugal|eurowings|klm)\.html$/.test(path);
     if (LANG || (!QT_ROUTES[path] && !airlineSheet)) return;
     var alt = {};
     document.querySelectorAll('link[rel="alternate"][hreflang]').forEach(function (l) { alt[l.getAttribute("hreflang")] = l.getAttribute("href"); });
