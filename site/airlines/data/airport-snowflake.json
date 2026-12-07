@@ -366,6 +366,54 @@
   }
  },
  {
+  "slug": "austrian",
+  "name": "Austrian",
+  "status": "verified",
+  "verified": "Last verified Dec 7, 2026",
+  "source": "https://www.austrian.com/us/en/plan/special-requirements/travelling-with-animals",
+  "summary": "Cabin: Yes · Hold: Yes",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes Cats and dogs up to 8 kg, soft carrier included, travel in the cabin. Cabin rules The carrier must be soft, bite-proof, leak-proof, insulated against odours and ventilated, with room to stand, turn and lie down. It should have no solid frame, wheels or telescopic handle. Up to two healthy pets may share an approved container. Pets must be at least twelve weeks old and weaned; pregnant animals are not accepted. Animals stay in the closed bag for the whole flight. Add the pet in My Bookings (except flights to the USA) or through the Service Centre, and present two printed, signed copies of the cabin form at check-in.",
+   "species": "Only cats and dogs travel in the cabin. Which animals Other species cannot go in the cabin for safety, health and hygiene reasons. Birds are not carried on Lufthansa Group flights, and rabbits and small rodents are excluded. Special conditions apply to fighting dogs and snub-nosed (brachycephalic) breeds, which are not permitted in the hold.",
+   "size": "Cabin: 55 × 40 × 23 cm (118 cm in total), soft carrier. Sizes The cabin carrier must fit under the seat in front. Hold containers must follow IATA rules: no wheels, ventilation on all four sides, vents at most 25 × 25 mm for dogs and 19 × 19 mm for cats, separate food and water bowls attached. Hold prices depend on whether the container is within 60 × 45 × 40 cm. Since 4 May 2026 checked containers must meet extra ventilation rules; non-compliant ones are rejected at check-in.",
+   "weight": "Cabin: 8 kg for the animal and the soft carrier together. Weight bands In the hold, up to two pets may share one container if they are used to each other and weigh no more than 14 kg each. Maximum hold weight per container: check with the airline.",
+   "size_cabin": [
+    "Cabin: 55 × 40 × 23 cm (118 cm in total), soft carrier.",
+    "Sizes The cabin carrier must fit under the seat in front."
+   ],
+   "weight_cabin": [
+    "Cabin: 8 kg for the animal and the soft carrier together."
+   ],
+   "carrier_type": [
+    "Cabin: 55 × 40 × 23 cm (118 cm in total), soft carrier."
+   ]
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "Yes Cats and dogs can fly in the hold if there is no space in the cabin. Hold and cargo Give the size and weight of the IATA-compliant container when you book. Austrian may inspect the container and the pet’s behaviour at check-in. Snub-nosed breeds are not permitted in the hold. Animals that are too large or travel unaccompanied go through Lufthansa Cargo.",
+   "crate": [
+    "Hold and cargo Give the size and weight of the IATA-compliant container when you book.",
+    "Austrian may inspect the container and the pet’s behaviour at check-in.",
+    "Since 4 May 2026 checked containers must meet extra ventilation rules"
+   ],
+   "size_hold": [
+    "Hold containers must follow IATA rules: no wheels, ventilation on all four sides, vents at most 25 × 25 mm for dogs and 19 × 19 mm for cats, separate food and water bowls attached.",
+    "Hold prices depend on whether the container is within 60 × 45 × 40 cm.",
+    "Since 4 May 2026 checked containers must meet extra ventilation rules; non-compliant ones are rejected at check-in."
+   ],
+   "weight_hold": [
+    "Weight bands In the hold, up to two pets may share one container if they are used to each other and weigh no more than 14 kg each.",
+    "Maximum hold weight per container: check with the airline."
+   ],
+   "breed": "",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "In some countries, such as the UK and South Africa, animals travel as freight. Routes to check Large animals cannot be carried as cargo to certain destinations. These rules apply to Austrian-operated flights only: for codeshare flights follow the operating airline, and check that every airline on your trip accepts the pet. Dogs entering Canada need separate documents.",
+   "snub": null
+  }
+ },
+ {
   "slug": "avelo",
   "name": "Avelo Airlines",
   "status": "verified",
@@ -513,6 +561,48 @@
      "acclimation certificate 20–45°F."
     ]
    }
+  }
+ },
+ {
+  "slug": "eurowings",
+  "name": "Eurowings",
+  "status": "verified",
+  "verified": "Last verified Dec 7, 2026",
+  "source": "https://www.eurowings.com/en/information/baggage/travel-with-pets.html",
+  "summary": "Cabin: Yes · Hold: Check with airline",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes Pets travel in the cabin in a closed bag, up to 8 kg with the bag. Cabin rules The bag must be leak-proof, bite-proof, closed but air-permeable (not a hard-sided container) and stay under the seat in front for the whole flight; the animal may not be taken out. The pet must be able to stand, turn and lie down in a natural position, and the bag must fit sideways under the seat. Fill in the form and present it at check-in; a Pet-in-Cabin label is then put on the bag. Eurowings must refuse a pet if these conditions are not met.",
+   "species": "Check with airline The page does not list which species are accepted. Which animals The official page describes carrying “pets” in the cabin but does not name accepted species. Check with the airline before you book. Two animals are allowed per bag and per person. Minimum age is 12 weeks (15 weeks from or to Germany).",
+   "size": "Cabin: 55 × 40 × 23 cm, soft bag only. Sizes The 23 cm height is the space between the floor and the seat in front; the bag must not be turned if that makes it no longer leak-proof or air-permeable. Hold crate size: check with the airline.",
+   "weight": "Cabin: 8 kg for the animal and the bag together. Weight bands The animal must be able to stand upright in the bag. Hold weight limit: check with the airline.",
+   "size_cabin": [
+    "Cabin: 55 × 40 × 23 cm, soft bag only.",
+    "Sizes The 23 cm height is the space between the floor and the seat in front; the bag must not be turned if that makes it no longer leak-proof or air-permeable."
+   ],
+   "weight_cabin": [
+    "Cabin: 8 kg for the animal and the bag together.",
+    "Weight bands The animal must be able to stand upright in the bag."
+   ],
+   "carrier_type": [
+    "Cabin: 55 × 40 × 23 cm, soft bag only."
+   ]
+  },
+  "hold": {
+   "status": "Check with airline",
+   "option": "Check with airline The page covers cabin carriage only; hold carriage is not described. Hold and cargo Hold or cargo options are not described on the official page. Check with the airline.",
+   "crate": [],
+   "size_hold": [
+    "Hold crate size: check with the airline."
+   ],
+   "weight_hold": [
+    "Hold weight limit: check with the airline."
+   ],
+   "breed": "",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "No pets to or from the UK and Ireland; some cabin bans elsewhere. Routes to check No pets in the cabin to or from Dubai, Marsa Alam (RMF) or Keflavík (KEF). No carriage of animals to or from the UK and Ireland. Seats in the first row and in emergency exit rows cannot be booked when travelling with an animal.",
+   "snub": null
   }
  },
  {
@@ -838,6 +928,49 @@
   }
  },
  {
+  "slug": "klm",
+  "name": "KLM",
+  "status": "verified",
+  "verified": "Last verified Dec 7, 2026",
+  "source": "https://www.klm.com/information/pets",
+  "summary": "Cabin: Yes · Hold: Yes",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes One cat or dog per passenger, up to 8 kg with the carrier, travels in the cabin. Cabin rules Cabin pets travel in Economy and European Business, in a closed container under the seat in front, and may not be taken out during the flight. The pet must be at least 15 weeks old. Print, fill in and sign the checklist and bring one copy to the airport. Pets are not allowed in the cabin in Premium Comfort or Intercontinental Business Class because there is no under-seat space for the carrier.",
+   "species": "KLM carries cats and dogs only. Which animals Rabbits, birds and other animals are not carried. If the pet and crate together exceed 75 kg (165 lb), contact a specialised shipping agent. Snub-nosed dogs and cats such as pugs, boxers and Persian cats cannot travel in the hold but may go in the cabin or through Cargo, subject to the rules.",
+   "size": "Cabin: 46 × 28 × 24 cm. Hold: 122 × 81 × 89 cm. Sizes On KLM European flights operated with Boeing 737 and Embraer aircraft, the maximum hold kennel is 102 × 69 × 76 cm. Hold kennels must meet IATA rules: a fibreglass or rigid plastic shell (two-part shells joined with bolts), a centralised door lock with pins at least 1.6 cm beyond the door edges, wheels removed or blocked, an absorbent base without straw, and two empty food and water dishes fillable from outside.",
+   "weight": "Cabin: 8 kg with the carrier. Hold: 75 kg with the kennel. Weight bands Hold kennels can be shared if each pet weighs no more than 14 kg: two adult pets of similar size, or three young pets up to 6 months old from the same litter.",
+   "size_cabin": [
+    "Cabin: 46 × 28 × 24 cm."
+   ],
+   "weight_cabin": [
+    "Cabin: 8 kg with the carrier."
+   ],
+   "carrier_type": []
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "Yes Hold up to 75 kg with the kennel, in Economy, Premium Comfort or Intercontinental Business. Hold and cargo No hold carriage on Boeing 787-9, Boeing 787-10 or Airbus A321neo, on German Airways flights, or on KLM Cityhopper flights longer than 2 hours. If your connection at Amsterdam Schiphol is 3 hours or longer, the pet must go through KLM Cargo. In Paris (CDG, ORY) you collect your pet and check it in again. Hold breeds not allowed include Pugs, Boxers, Bulldogs, Shih Tzu, Boston Terriers and Persian, Burmese, Exotic and Himalayan cats (full list on the official page).",
+   "crate": [
+    "Yes Hold up to 75 kg with the kennel, in Economy, Premium Comfort or Intercontinental Business."
+   ],
+   "size_hold": [
+    "Hold: 122 × 81 × 89 cm.",
+    "Sizes On KLM European flights operated with Boeing 737 and Embraer aircraft, the maximum hold kennel is 102 × 69 × 76 cm.",
+    "Hold kennels must meet IATA rules: a fibreglass or rigid plastic shell (two-part shells joined with bolts), a centralised door lock with pins at least 1.6 cm beyond the door edges, wheels removed or blocked, an absorbent base without straw, and two empty food and water dishes fillable from outside."
+   ],
+   "weight_hold": [
+    "Hold: 75 kg with the kennel.",
+    "Weight bands Hold kennels can be shared if each pet weighs no more than 14 kg: two adult pets of similar size, or three young pets up to 6 months old from the same litter."
+   ],
+   "breed": "",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "No pets enter the UK as baggage on KLM; UK departures are fine. Routes to check Dogs to the USA must be at least 6 months old and microchipped, with the CDC Dog Import Form receipt (fill it in at least 15 days ahead if the dog is 6 to 12 months old). In the EU the pet needs an electronic microchip and a European Pet Passport with a valid rabies vaccination. Arrive at least 2 hours before European flights and 3 hours before intercontinental flights. At Shanghai Pudong pets stay in their carriers and go through X-ray.",
+   "snub": null
+  }
+ },
+ {
   "slug": "korean-air",
   "name": "Korean Air",
   "status": "unconfirmed",
@@ -1120,6 +1253,99 @@
    "seasonal": "",
    "season_notes": [],
    "route": "Pets are not accepted on international flights or on flights to or from Anchorage, Alaska; Hawaii; or Puerto Rico. Pets are not accepted for interline travel.",
+   "snub": null
+  }
+ },
+ {
+  "slug": "swiss",
+  "name": "SWISS",
+  "status": "verified",
+  "verified": "Last verified Dec 7, 2026",
+  "source": "https://www.swiss.com/in/en/prepare/special-care/animals-travelling",
+  "summary": "Cabin: Yes · Hold: Yes",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes Dogs and cats up to 8 kg, soft carrier included, travel in the cabin. Cabin rules The soft carrier must be clean, leak-proof and scratch-resistant, with room to stand, turn and lie down. The pet stays inside it, closed, for the whole stay on board and under the seat in front for taxi, take-off, landing and turbulence. The pet must be 12 weeks or older, clean, healthy, odourless and not pregnant. Add the pet in My bookings (not for USA flights) or through the Service Centre, and bring two printed, signed copies of the cabin form to check-in. No animals in First and Business class on Airbus A350-900. Pets per flight are limited.",
+   "species": "Dogs and cats only in the cabin or the hold. Which animals Animals other than dogs and cats are not permitted in the hold; some species may travel as freight (see the official page under Extended regulations). Each passenger may bring a maximum of two animals: one in the cabin and one in the hold, or up to two in the hold in one or two approved containers. Larger dogs are accepted in the cabin only as trained assistance dogs.",
+   "size": "Cabin: 55 × 40 × 23 cm (118 cm in total), soft carrier. Sizes The cabin carrier should not have a solid frame. Hold crates must follow IATA rules: no wheels, ventilation on all four sides, vents at most 25 × 25 mm for dogs and 19 × 19 mm for cats, food and water bowls fixed to the crate. The official page lists hold crate sizes 1 to 5, from 57 × 37 × 36 cm to 125 × 75 × 85 cm, each paired with a weight of 4 to 14 kg. Since 4 May 2026 checked crates must meet extra ventilation rules; non-compliant crates are refused at check-in.",
+   "weight": "Cabin: 8 kg for the pet and the soft carrier together. Weight bands Dogs and cats over 8 kg including the carrier, or in a carrier larger than the cabin size, travel in the hold. Maximum hold weight: check with the airline.",
+   "size_cabin": [
+    "Cabin: 55 × 40 × 23 cm (118 cm in total), soft carrier.",
+    "Sizes The cabin carrier should not have a solid frame."
+   ],
+   "weight_cabin": [
+    "Cabin: 8 kg for the pet and the soft carrier together.",
+    "Weight bands Dogs and cats over 8 kg including the carrier, or in a carrier larger than the cabin size, travel in the hold."
+   ],
+   "carrier_type": [
+    "Cabin: 55 × 40 × 23 cm (118 cm in total), soft carrier."
+   ]
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "Yes Dogs and cats over 8 kg go in the hold; snub-nosed breeds do not. Hold and cargo Check in with the pet at the desk, in an IATA-compliant crate with absorbent material and the IATA Live Animals label, 2 to 3 hours before departure. Snub-nosed (brachycephalic) dogs and cats are accepted only in the cabin. Animals travelling without a passenger, or to countries that require it by law, go as cargo through Swiss WorldCargo.",
+   "crate": [
+    "Hold and cargo Check in with the pet at the desk, in an IATA-compliant crate with absorbent material and the IATA Live Animals label, 2 to 3 hours before departure.",
+    "Since 4 May 2026 checked crates must meet extra ventilation rules",
+    "non-compliant crates are refused at check-in."
+   ],
+   "size_hold": [
+    "Hold crates must follow IATA rules: no wheels, ventilation on all four sides, vents at most 25 × 25 mm for dogs and 19 × 19 mm for cats, food and water bowls fixed to the crate.",
+    "The official page lists hold crate sizes 1 to 5, from 57 × 37 × 36 cm to 125 × 75 × 85 cm, each paired with a weight of 4 to 14 kg.",
+    "Since 4 May 2026 checked crates must meet extra ventilation rules; non-compliant crates are refused at check-in."
+   ],
+   "weight_hold": [
+    "Weight bands Dogs and cats over 8 kg including the carrier, or in a carrier larger than the cabin size, travel in the hold.",
+    "Maximum hold weight: check with the airline."
+   ],
+   "breed": "",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "Cargo only into Hong Kong, Ireland, the UAE, the UK and South Africa. Routes to check Dogs entering the USA: new bookings only to Atlanta, Los Angeles, Miami, New York-JFK, Philadelphia and Washington DC, plus Newark if the dog has not been in a high-risk rabies region in the previous six months. Dogs must be at least 6 months old and carry the CDC Dog Import Form confirmation. Rules differ by country and airport: ask the Service Centre.",
+   "snub": null
+  }
+ },
+ {
+  "slug": "tap-air-portugal",
+  "name": "TAP Air Portugal",
+  "status": "verified",
+  "verified": "Last verified Dec 7, 2026",
+  "source": "https://www.flytap.com/en-us/information/traveling-with-animals/pets",
+  "summary": "Cabin: Yes · Hold: Yes",
+  "cabin": {
+   "status": "Yes",
+   "pets_in_cabin": "Yes Pets up to 8 kg with the carrier travel in the cabin; request 24 hours ahead. Cabin rules Each passenger may bring one soft, flexible, closable carrier holding up to two animals of the same species, kept under the seat in front. Pets must be at least 10 weeks old, clean, healthy and free of odours, must not occupy a seat and must stay fully inside the carrier, head and tail included. Pregnant pets are not allowed. Pets are not allowed in the Business cabin on long-haul flights, except assistance pets in specific circumstances. TAP may move a pet to the hold if the conditions are not met.",
+   "species": "Only dogs and cats; all other species travel as cargo. Which animals Up to five pets can travel at the same time in the cabin and the hold. Pet transport is not available on GOL and Azul flights. To carry another person’s pet, the owner must also travel (up to 5 days before or after) and you need the owner’s signed authorisation, a copy of the owner’s ID and proof of the owner’s trip.",
+   "size": "Cabin: 45 × 30 × 23 cm (18 × 12 × 9 in). Sizes Hold carriers must be sturdy, lockable, ventilated on all four sides and lined with absorbent material, with no wheels. The pet must be able to stand with its head fully raised and lie down comfortably. Food and water containers must be attached to the door and reachable from outside. Maximum hold carrier dimensions: check with the airline.",
+   "weight": "Cabin: 8 kg (17 lb). Hold: 45 kg, or 32 kg on some routes. Weight bands Cabin: 8 kg for the pets and the carrier together. Hold: up to 32 kg (70 lb) on flights to, from or with a stopover in the US, Hungary, France and the Netherlands, or up to 45 kg (99 lb) for other destinations, pets and carrier together. Above the limit the pet travels as cargo.",
+   "size_cabin": [
+    "Cabin: 45 × 30 × 23 cm (18 × 12 × 9 in)."
+   ],
+   "weight_cabin": [
+    "Cabin: 8 kg (17 lb).",
+    "Weight bands Cabin: 8 kg for the pets and the carrier together."
+   ],
+   "carrier_type": []
+  },
+  "hold": {
+   "status": "Yes",
+   "option": "Yes Hold up to 45 kg with the carrier (32 kg on some routes); snub-nosed breeds not allowed. Hold and cargo Each passenger can bring up to five carriers (subject to confirmation on some aircraft). The pet must be at least 12 weeks old (10 weeks for the Azores, Madeira and Spain). Breeds not allowed in the hold include Boston Terrier, Boxer, Bulldog, Pug, Shih Tzu, Chihuahua and others on the official list, and the cats Burmese, Exotic, Himalayan, Persian and Scottish Fold, unless a vet certificate is provided. Potentially dangerous breeds such as Pit Bull Terrier and Rottweiler need a CR82 wooden or metal container. Lisbon–Luanda pets always go as cargo.",
+   "crate": [],
+   "size_hold": [
+    "Sizes Hold carriers must be sturdy, lockable, ventilated on all four sides and lined with absorbent material, with no wheels.",
+    "The pet must be able to stand with its head fully raised and lie down comfortably.",
+    "Food and water containers must be attached to the door and reachable from outside.",
+    "Maximum hold carrier dimensions: check with the airline."
+   ],
+   "weight_hold": [
+    "Hold: 45 kg, or 32 kg on some routes.",
+    "Hold: up to 32 kg (70 lb) on flights to, from or with a stopover in the US, Hungary, France and the Netherlands, or up to 45 kg (99 lb) for other destinations, pets and carrier together.",
+    "Above the limit the pet travels as cargo."
+   ],
+   "breed": "",
+   "seasonal": "",
+   "season_notes": [],
+   "route": "No pets as baggage to the UK; none from London Gatwick. Routes to check To the UK pets cannot travel in the cabin or the hold (assistance pets may go in the cabin). From the UK, pets can fly except from Northern Ireland and London Gatwick. Flights to Brazil need the International Veterinary Certificate and cannot connect on GOL or Azul. Dogs to the USA must be over 6 months old, microchipped and carry the CDC receipt. Ireland must be told of the pet’s arrival 24 hours ahead.",
    "snub": null
   }
  },
