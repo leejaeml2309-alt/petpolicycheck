@@ -1,0 +1,64 @@
+/* pcc-airline-tickets.css 20261207tk1: airline sheets lot B (SWISS, Austrian, TAP, Eurowings, KLM; EN + ES).
+   Ticket tree on the navy page: every rubric is a ticket (head band + body + perforated stub, side notches by CSS mask)
+   built on the shared /assets/css/ppc-ticket.css base (.ppc-ticket). Fills are vivid and distinct (glacier, coral, amber, green),
+   text is dark ink for AA contrast. Green check / red cross appear only inside status pills. Scoped to main.pj6-tk. */
+html body main.pj6-tk{--v1:#98c6cc;--v2:#f27d6b;--v3:#f0c14a;--v4:#3dbe8c;--tk-ink:#102018;--tk-link:#0b2a4a}
+html body main.pj6-tk .tk-grid{list-style:none;margin:14px 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+html body main.pj6-tk .tk-grid>li{display:flex;min-width:0;margin:0;padding:0}
+html body main.pj6-tk .tk-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:16px 0;align-items:stretch}
+html body main.pj6-tk .tk-duo>.tk,html body main.pj6-tk .tk-one{margin:0}
+html body main.pj6-tk .tk-one{margin:16px 0}
+/* ticket skin on top of .ppc-ticket (mask, notches, stub, perforation come from ppc-ticket.css) */
+html body main.pj6-tk .tk.ppc-ticket{
+  --ticket-stub:clamp(128px,30%,172px);--ticket-stub-h:62px;--ticket-notch:11px;--ticket-accent:var(--tk-ink);--ticket-gold:var(--tk-ink);--ticket-ink:var(--tk-ink);--ticket-muted:var(--tk-ink);
+  background:linear-gradient(180deg,color-mix(in srgb,var(--tkc) 86%,#fff),var(--tkc));
+  border:1.5px solid rgba(16,32,24,.55);border-radius:16px;color:var(--tk-ink);width:100%;min-height:0;
+  box-shadow:0 8px 16px rgba(0,0,0,.2);
+}
+html body main.pj6-tk .tk .ppc-ticket__head{justify-content:center;text-align:center;padding:12px 38px 10px;border-bottom:1.5px dashed rgba(16,32,24,.4)}
+html body main.pj6-tk .tk .ppc-ticket__head::before{background:var(--tk-ink);opacity:.5;border-radius:14px 0 0 0}
+html body main.pj6-tk .tk .ppc-ticket__head .ppc-ticket__title,html body main.pj6-tk .tk .ppc-ticket__head .ppc-ticket__title a{flex:1 1 auto;text-align:center;font-size:1.12rem;color:var(--tk-ink)!important;margin:0!important}
+html body main.pj6-tk .tk .ppc-ticket__plane{position:absolute;right:13px;top:50%;margin-top:-8px;color:var(--tk-ink)!important;opacity:.75}
+html body main.pj6-tk .tk .ppc-ticket__body{align-items:center;justify-content:flex-start;gap:6px;text-align:center;padding:10px 16px 14px;color:var(--tk-ink)}
+html body main.pj6-tk .tk .ppc-ticket__body p,html body main.pj6-tk .tk .ppc-ticket__body li{color:var(--tk-ink);margin:0}
+html body main.pj6-tk .tk .tk-lead{font-size:.92rem;line-height:1.4;max-width:34rem;margin:0 auto}
+html body main.pj6-tk .tk a:not(.btn){color:var(--tk-link);text-decoration:underline;text-underline-offset:2px}
+html body main.pj6-tk .tk details{margin:2px auto 0;max-width:36rem;text-align:center}
+html body main.pj6-tk .tk summary{cursor:pointer;display:inline-block;padding:2px 10px;border-radius:999px;border:1.5px solid rgba(16,32,24,.55);font:700 .72rem/1.5 Inter,system-ui,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--tk-ink)}
+html body main.pj6-tk .tk summary:focus-visible{outline:3px solid var(--tk-ink);outline-offset:2px}
+html body main.pj6-tk .tk details>p,html body main.pj6-tk .tk details li{font-size:.86rem;line-height:1.45;text-align:left;margin-top:8px}
+html body main.pj6-tk .tk details>ul{margin:8px auto 0;padding-left:1.1em;display:inline-block;text-align:left}
+html body main.pj6-tk .tk details>ul li{margin-top:5px}
+html body main.pj6-tk .tk .ppc-ticket__stub{background:rgba(16,32,24,.12);padding:12px 14px 12px 18px;justify-content:center;align-items:center;gap:8px;border-radius:0 14px 14px 0}
+html body main.pj6-tk .tk .ppc-ticket__stub::before{border-left:2px dashed rgba(16,32,24,.6)}
+html body main.pj6-tk .tk-pill{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:40px;padding:6px 10px;border-radius:10px;background:var(--tk-ink);color:#f6efd8;font:700 .84rem/1.25 Inter,system-ui,sans-serif;text-align:center;overflow-wrap:anywhere}
+html body main.pj6-tk .tk-pill b{font-size:1.05rem;line-height:1}
+html body main.pj6-tk .tk-ok b{color:#6ff0ae}
+html body main.pj6-tk .tk-no b{color:#ff9d9d}
+/* nested tickets: gear items sit inside the gear ticket */
+html body main.pj6-tk .tk-mini{list-style:none;display:grid;gap:10px;margin:2px 0 0;padding:0;width:100%}
+html body main.pj6-tk .tk-mini>li{margin:0;padding:0;display:flex}
+html body main.pj6-tk .tk-mini .tk.ppc-ticket{--ticket-notch:8px;--ticket-stub:clamp(112px,32%,140px);--ticket-stub-h:52px;background:rgba(255,255,255,.5);border:1.5px solid rgba(16,32,24,.5);box-shadow:none;border-radius:12px}
+html body main.pj6-tk .tk-mini .ppc-ticket__head{padding:8px 14px 6px}
+html body main.pj6-tk .tk-mini .ppc-ticket__head .ppc-ticket__title,html body main.pj6-tk .tk-mini .ppc-ticket__head .ppc-ticket__title a{font-size:.98rem}
+html body main.pj6-tk .tk-mini .ppc-ticket__body{padding:6px 12px 10px}
+html body main.pj6-tk .tk-mini .tk-small{font-size:.8rem;line-height:1.4}
+html body main.pj6-tk .tk-mini .ppc-ticket__stub{padding:8px 10px 8px 14px}
+html body main.pj6-tk .tk .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:40px;padding:6px 10px;border:0;border-radius:10px;background:var(--tk-ink);color:#f6efd8!important;font:700 .8rem/1.25 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none;text-align:center;text-decoration:none}
+html body main.pj6-tk .tk .btn:hover,html body main.pj6-tk .tk .btn:focus-visible{background:#0b2a4a}
+html body main.pj6-tk .tk .btn:focus-visible{outline:3px solid var(--tk-ink);outline-offset:2px}
+html body main.pj6-tk .tk-carr{list-style:none;margin:0;padding:0}
+html body main.pj6-tk .tk-small{font-size:.82rem;line-height:1.4}
+@media (max-width:900px){
+  html body main.pj6-tk .tk-grid,html body main.pj6-tk .tk-duo{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:640px){
+  html body main.pj6-tk .tk.ppc-ticket{--ticket-stub-h:62px}
+  html body main.pj6-tk .tk .ppc-ticket__stub{border-radius:0 0 14px 14px;padding:10px 16px}
+  html body main.pj6-tk .tk .ppc-ticket__stub::before{border-left:0;border-top:2px dashed rgba(16,32,24,.6)}
+  html body main.pj6-tk .tk-mini .tk.ppc-ticket{--ticket-stub-h:56px}
+  html body main.pj6-tk .tk .ppc-ticket__head{padding:11px 34px 9px}
+}
+html body main.pj6-tk .tk-mini .ppc-ticket__plane{display:none}
+html body main.pj6-tk .tk-mini .ppc-ticket__head{padding:8px 12px 6px}
+html body main.pj6-tk .tk .ppc-ticket__title::before,html body main.pj6-tk .tk .ppc-ticket__title::after{content:none!important;display:none!important}
