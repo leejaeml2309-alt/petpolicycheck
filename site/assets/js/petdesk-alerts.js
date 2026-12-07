@@ -2,6 +2,10 @@
    server answers `rule-alerts` (until then the existing Desk is left exactly as it is). Reuses the Desk classes. */
 (function(){
 'use strict';
+/* TEMPORARILY HIDDEN (2026-12-07): the panel stays out of the Desk until the journal feed (updates.json) and the validated labels are wired.
+   The Desk keeps the existing watch card (validated texts, journal source). To show the panel again set PANEL_HIDDEN=false and bump ?v=. */
+var PANEL_HIDDEN=true;
+if(PANEL_HIDDEN)return;
 var LOCAL=/^(127\.0\.0\.1|localhost)$/.test(location.hostname);
 var API=LOCAL?'/fn/petdesk/':'https://uouccgyeujtmbeeneuwq.supabase.co/functions/v1/petdesk/';
 var PUBKEY='sb_publishable_J3NaUoRdx7d5FBDfsFqGFQ__GY9uwYo';
