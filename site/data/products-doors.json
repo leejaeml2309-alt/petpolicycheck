@@ -1,5 +1,5 @@
 {
-  "version": "20261202lug3",
+  "version": "20261207lot4",
   "note": "Preview-only products doors (v3 polish). Existing translated strings are unchanged. New ticket.* labels are English until Traducteur delivers. Category order is GA4 screenPageViews (1 Sep–29 Nov 2026), original order as tie-break.",
   "langs": [
     "en",
@@ -40,7 +40,7 @@
         "crates": {
           "title": "Crates & airline-approved",
           "blurb": "Hard crates for the hold or cargo, with IATA notes.",
-          "count": "4 products · 1 guide",
+          "count": "6 products · 1 guide",
           "lead": "Hard airline-style crates for the hold or cargo, with published interior sizes and IATA notes. Always confirm with your airline.",
           "meta_desc": "IATA-style hard pet crates for the hold or cargo, with published interior sizes from the manufacturer.",
           "alt": "Vintage dark-red and gold line drawing: a Maine Coon sitting unimpressed inside a hard airline crate, and a German shepherd sitting beside it looking skeptically at the kennel"
@@ -48,7 +48,7 @@
         "luggage": {
           "title": "Luggage & travel bags",
           "blurb": "Travel bags for pet food, supplies and organizers.",
-          "count": "9 products",
+          "count": "8 products",
           "lead": "Travel bags for pet food, supplies and organizers. Soft carriers live under Travel carriers. Always confirm with your airline.",
           "meta_desc": "Travel bags for pet food, supplies and organizers, with published sizes from official manufacturer pages.",
           "alt": "Vintage dark-red and gold line drawing: a shih tzu sitting in an open suitcase and a cat perched on a travel bag"
@@ -183,7 +183,7 @@
         "crates": {
           "title": "Jaulas y tipo IATA",
           "blurb": "Jaulas rígidas para bodega o carga, con notas IATA.",
-          "count": "4 productos · 1 guía",
+          "count": "6 productos · 1 guía",
           "lead": "Jaulas rígidas tipo aerolínea para bodega o carga, con medidas interiores publicadas y notas IATA. Confirme siempre con la aerolínea.",
           "meta_desc": "Jaulas rígidas tipo IATA para bodega o carga, con medidas interiores publicadas por el fabricante.",
           "alt": "Dibujo lineal vintage en rojo oscuro y oro: un Maine Coon impasible dentro de una jaula rígida de aerolínea, y un pastor alemán a su lado que mira la jaula con escepticismo"
@@ -191,7 +191,7 @@
         "luggage": {
           "title": "Equipaje y bolsas",
           "blurb": "Bolsas para alimento, suministros y organizadores.",
-          "count": "9 productos",
+          "count": "8 productos",
           "lead": "Bolsas de viaje para alimento, suministros y organizadores. Las transportadoras blandas están en Transportadoras. Confirme siempre con la aerolínea.",
           "meta_desc": "Bolsas de viaje para alimento, suministros y organizadores, con medidas de las páginas oficiales de los fabricantes.",
           "alt": "Dibujo lineal vintage en rojo oscuro y oro: un Shih Tzu sentado en una maleta abierta y un gato encaramado a una bolsa de viaje"
@@ -326,7 +326,7 @@
         "crates": {
           "title": "Caisses et norme IATA",
           "blurb": "Caisses rigides pour la soute ou le fret, notes IATA.",
-          "count": "4 produits · 1 guide",
+          "count": "6 produits · 1 guide",
           "lead": "Caisses rigides de type compagnie pour la soute ou le fret, avec dimensions intérieures publiées et notes IATA. Vérifiez toujours auprès de votre compagnie.",
           "meta_desc": "Caisses rigides de type IATA pour la soute ou le fret, avec les dimensions intérieures publiées par le fabricant.",
           "alt": "Dessin au trait vintage rouge foncé et or : un Maine Coon impassible dans une caisse rigide d’avion, et un berger allemand assis à côté qui regarde la caisse avec scepticisme"
@@ -334,7 +334,7 @@
         "luggage": {
           "title": "Bagages et sacs",
           "blurb": "Sacs de voyage pour nourriture, fournitures et rangement.",
-          "count": "9 produits",
+          "count": "8 produits",
           "lead": "Sacs de voyage pour nourriture, fournitures et range-tout. Les sacs souples se trouvent sous Sacs de transport. Vérifiez toujours auprès de votre compagnie.",
           "meta_desc": "Sacs de voyage pour nourriture, fournitures et range-tout, avec les dimensions publiées sur les pages officielles des fabricants.",
           "alt": "Dessin au trait vintage rouge foncé et or : un Shih Tzu assis dans une valise ouverte et un chat perché sur un sac de voyage"
@@ -469,7 +469,7 @@
         "crates": {
           "title": "크레이트 & IATA 승인",
           "blurb": "수하물칸·화물용 하드 크레이트. IATA 참고 포함.",
-          "count": "제품 4개 · 가이드 1개",
+          "count": "제품 6개 · 가이드 1개",
           "lead": "수하물칸 또는 화물용 항공사형 하드 크레이트. 공개된 내부 치수와 IATA 참고가 있습니다. 항상 항공사에 확인하십시오.",
           "meta_desc": "수하물칸 또는 화물용 IATA형 하드 크레이트. 제조사가 공개한 내부 치수 포함.",
           "alt": "빈티지 짙은 빨강과 금색 선화: 항공용 하드 크레이트 안에서 심드렁한 메인쿤, 그리고 옆에서 크레이트를 의심스레 바라보는 저먼 셰퍼드"
@@ -477,7 +477,7 @@
         "luggage": {
           "title": "여행 가방",
           "blurb": "사료, 용품, 정리함을 담는 여행 가방.",
-          "count": "제품 9개",
+          "count": "제품 8개",
           "lead": "사료, 용품, 정리함을 담는 여행 가방. 소프트 캐리어는 ‘여행용 캐리어’에 있습니다. 항상 항공사에 확인하십시오.",
           "meta_desc": "사료, 용품, 정리함을 담는 여행 가방. 제조사 공식 페이지의 공개 크기 포함.",
           "alt": "빈티지 짙은 빨강과 금색 선화: 열린 スーツケース에 앉은 시추와 여행 가방 위에 올라앉은 고양이"
@@ -612,7 +612,7 @@
         "crates": {
           "title": "Boxen & IATA-zugelassen",
           "blurb": "Hartschalenboxen für Frachtraum oder Fracht, mit IATA-Hinweisen.",
-          "count": "4 Produkte · 1 Guide",
+          "count": "6 Produkte · 1 Guide",
           "lead": "Hartschalen-Transportboxen im Airline-Stil für Frachtraum oder Fracht, mit veröffentlichten Innenmaßen und IATA-Hinweisen. Bestätigen Sie stets bei Ihrer Airline.",
           "meta_desc": "Hartschalen-Transportboxen im IATA-Stil für Frachtraum oder Fracht, mit veröffentlichten Innenmaßen des Herstellers.",
           "alt": "Vintage-Strichzeichnung in Dunkelrot und Gold: ein unbeeindruckter Maine Coon in einer Hartschalen-Transportbox, und ein Deutscher Schäferhund daneben, der die Box skeptisch betrachtet"
@@ -620,7 +620,7 @@
         "luggage": {
           "title": "Gepäck & Reisetaschen",
           "blurb": "Reisetaschen für Futter, Zubehör und zum Sortieren.",
-          "count": "9 Produkte",
+          "count": "8 Produkte",
           "lead": "Reisetaschen für Futter, Zubehör und zum Sortieren. Weiche Transporttaschen finden Sie unter Transporttaschen. Bestätigen Sie stets bei Ihrer Airline.",
           "meta_desc": "Reisetaschen für Futter, Zubehör und zum Sortieren, mit veröffentlichten Maßen von den offiziellen Herstellerseiten.",
           "alt": "Vintage-Strichzeichnung in Dunkelrot und Gold: ein Shih Tzu in einem offenen Koffer und eine Katze, die auf einer Reisetasche sitzt"
@@ -755,7 +755,7 @@
         "crates": {
           "title": "Gabbie e norme IATA",
           "blurb": "Gabbie rigide per la stiva o il cargo, con note IATA.",
-          "count": "4 prodotti · 1 guida",
+          "count": "6 prodotti · 1 guida",
           "lead": "Gabbie rigide in stile compagnia per la stiva o il cargo, con misure interne pubblicate e note IATA. Confermi sempre con la Sua compagnia aerea.",
           "meta_desc": "Gabbie rigide tipo IATA per la stiva o il cargo, con le misure interne pubblicate dal produttore.",
           "alt": "Disegno a tratto vintage rosso scuro e oro: un Maine Coon imperturbabile dentro una gabbia rigida da aereo, e un pastore tedesco seduto accanto che guarda la gabbia con scetticismo"
@@ -763,7 +763,7 @@
         "luggage": {
           "title": "Bagagli e borse",
           "blurb": "Borse da viaggio per cibo, scorte e portaoggetti.",
-          "count": "9 prodotti",
+          "count": "8 prodotti",
           "lead": "Borse da viaggio per cibo, scorte e portaoggetti. I trasportini morbidi si trovano in Trasportini. Confermi sempre con la Sua compagnia aerea.",
           "meta_desc": "Borse da viaggio per cibo, scorte e portaoggetti, con le misure pubblicate dalle pagine ufficiali dei produttori.",
           "alt": "Disegno a tratto vintage rosso scuro e oro: uno Shih Tzu seduto in una valigia aperta e un gatto arrampicato su una borsa da viaggio"
@@ -898,7 +898,7 @@
         "crates": {
           "title": "クレート・IATA対応",
           "blurb": "貨物室・貨物用のハードクレート。IATAの注記付き。",
-          "count": "4製品 · 1ガイド",
+          "count": "6製品 · 1ガイド",
           "lead": "貨物室または貨物用の航空会社型ハードクレート。公表された内寸とIATAの注記付き。必ず航空会社にご確認ください。",
           "meta_desc": "貨物室または貨物用のIATA型ハードクレート。メーカーが公表する内寸付き。",
           "alt": "ビンテージの濃赤と金の線画：ハードな航空用クレートの中で関心なさそうなメインクーンと、その横でクレートを疑わしく見るジャーマン・シェパード"
@@ -906,7 +906,7 @@
         "luggage": {
           "title": "荷物・旅行バッグ",
           "blurb": "フード、用品、整理用の旅行バッグ。",
-          "count": "9製品",
+          "count": "8製品",
           "lead": "ペットフード、用品、整理用の旅行バッグ。ソフトキャリーは「旅行用キャリー」にあります。必ず航空会社にご確認ください。",
           "meta_desc": "ペットフード、用品、整理用の旅行バッグ。メーカー公式ページの公表サイズ付き。",
           "alt": "ビンテージの濃赤と金の線画：開いたスーツケースに座るシーズーと、旅行バッグの上に乗った猫"
@@ -1030,9 +1030,9 @@
           "blurb": ""
         },
         {
-          "href": "sleepypod-atom.html",
-          "title": "Sleepypod Atom",
-          "blurb": ""
+          "href": "henkelion-soft-sided-carrier.html",
+          "title": "Henkelion Soft-Sided Carrier",
+          "blurb": "One size: 17 × 11 × 11 in, up to 15 lb"
         },
         {
           "href": "sleepypod-mini.html",
@@ -1112,7 +1112,7 @@
           "products": [
             "sherpa-original-deluxe.html",
             "sleepypod-air.html",
-            "sleepypod-atom.html",
+            "henkelion-soft-sided-carrier.html",
             "amazon-basics-soft-sided-mesh-carrier.html",
             "petsfit-medium-expandable-carrier.html"
           ],
@@ -1495,6 +1495,16 @@
           "href": "petmate-vari-kennel.html",
           "title": "Petmate Vari Kennel™",
           "blurb": "Petmate Vari Kennel™ (classic model, distinct from the Ultra Vari Kennel already in this catalogue) is listed with these official sizes. The 28 in listing: exterior 28 × 20.5 × 21.5 in; interior 24.25 × 18.25 × 19.5 in; Petmate lists a 25–30 lb weight range. The 24 in size: interior 21.5 × 15 × 13.5 in; 10–20 lb. Confirm crate rules with your airline before you book."
+        },
+        {
+          "href": "yummy-sam-small-crate-bowls.html",
+          "title": "Yummy Sam Small Dog Crate Bowls",
+          "blurb": "Set of 2: 19 oz (4.7 × 1.9 in) and 12 oz (3.9 × 1.7 in)"
+        },
+        {
+          "href": "mechpia-kennel-crate-bowls.html",
+          "title": "Mechpia Stainless Steel Pet Kennel Bowls",
+          "blurb": "Set of 2: 4.92 in diameter × 2.16 in high, 12 oz"
         }
       ],
       "guides": [
@@ -1524,13 +1534,15 @@
         {
           "id": "travel_kit",
           "products": [
-            "petmate-kennel-airline-travel-kit.html"
+            "petmate-kennel-airline-travel-kit.html",
+            "yummy-sam-small-crate-bowls.html",
+            "mechpia-kennel-crate-bowls.html"
           ],
           "guides": []
         }
       ],
       "visible": {
-        "products": 4,
+        "products": 6,
         "guides": 1
       }
     },
@@ -1733,11 +1745,6 @@
           "blurb": ""
         },
         {
-          "href": "petsafe-happy-ride-travel-bag.html",
-          "title": "PetSafe Happy Ride Travel Bag",
-          "blurb": ""
-        },
-        {
           "href": "modoker-weekend-dog-travel-bag-set.html",
           "title": "Modoker Weekend Dog Travel Bag Set",
           "blurb": "Weekend dog travel tote set; Amazon lists 16 × 8 × 14 in, 2.8 lb"
@@ -1768,8 +1775,7 @@
           "products": [
             "mobile-dog-gear-weekender-backpack.html",
             "mobile-dog-gear-week-away-bag.html",
-            "mobile-dog-gear-rolling-week-away.html",
-            "petsafe-happy-ride-travel-bag.html"
+            "mobile-dog-gear-rolling-week-away.html"
           ],
           "guides": []
         },
@@ -1784,7 +1790,7 @@
         }
       ],
       "visible": {
-        "products": 9,
+        "products": 8,
         "guides": 0
       }
     }
