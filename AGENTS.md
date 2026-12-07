@@ -50,3 +50,7 @@ Mandatory for every change. Read this before editing the site.
 25. When one of the owner’s remarks comes up twice, add it to this file in the same delivery and flag it in the report.
 26. Visible leads and short intros must stay within about two lines at a 390 px viewport. Put the rest in a `<details>` block. Do not leave a long first paragraph on the page. (Owner remark, twice, on `/pro/desk/`.)
 27. A sticky language switcher or a form `<select>` must not cover, clip, or truncate fields or labels at 390 px. Both must stay fully readable and usable. (Owner remark, twice, on `/pro/desk/`: language-bar overlap and a cut-off client-file select.)
+
+## Global figures
+
+28. Global figures (number of airlines, countries, and the like) are never typed by hand in copy. They come from the source data through `tools/sync_figures.py`, which rewrites only the number in the HTML and JS strings in every language (a correct static number stays in the page for SEO and no-JS) and mirrors it to `static/`. Each tool states its own count (airline pages published, comparator rows, under-seat fit rows, Desk alert rows); never write one tool's total for another. When an airline, country, or comparator row is added or removed, run `python3 tools/sync_figures.py`, then `python3 scripts/build_search_index.py`. Before every publication run `python3 tools/sync_figures.py --check`: it exits 1 on any drift, and the PR is not ready until it exits 0.
