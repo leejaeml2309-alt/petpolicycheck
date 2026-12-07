@@ -1,12 +1,12 @@
 {
-  "generated": "2026-12-05T02:34:25Z",
+  "generated": "2026-12-07T01:07:38Z",
   "langs": {
     "en": {
-      "pages": 302,
-      "bytes": 473096,
-      "gzip": 95175,
+      "pages": 312,
+      "bytes": 497913,
+      "gzip": 101328,
       "types": {
-        "Airlines": 36,
+        "Airlines": 46,
         "Airports": 59,
         "Cities": 52,
         "Countries": 27,
@@ -19,11 +19,11 @@
       }
     },
     "es": {
-      "pages": 302,
-      "bytes": 496378,
-      "gzip": 93487,
+      "pages": 312,
+      "bytes": 523067,
+      "gzip": 99565,
       "types": {
-        "Airlines": 36,
+        "Airlines": 46,
         "Airports": 59,
         "Cities": 52,
         "Countries": 26,
@@ -37,8 +37,8 @@
     },
     "it": {
       "pages": 277,
-      "bytes": 437051,
-      "gzip": 78144,
+      "bytes": 437031,
+      "gzip": 78146,
       "types": {
         "Airlines": 28,
         "Airports": 59,
@@ -54,8 +54,8 @@
     },
     "fr": {
       "pages": 276,
-      "bytes": 447591,
-      "gzip": 78751,
+      "bytes": 447580,
+      "gzip": 78749,
       "types": {
         "Airlines": 28,
         "Airports": 59,
@@ -71,8 +71,8 @@
     },
     "de": {
       "pages": 276,
-      "bytes": 441580,
-      "gzip": 81673,
+      "bytes": 441563,
+      "gzip": 81664,
       "types": {
         "Airlines": 28,
         "Airports": 59,
@@ -88,8 +88,8 @@
     },
     "ja": {
       "pages": 278,
-      "bytes": 654872,
-      "gzip": 121535,
+      "bytes": 654891,
+      "gzip": 121555,
       "types": {
         "Airlines": 28,
         "Airports": 59,
@@ -106,9 +106,9 @@
   },
   "excluded": {
     "en": {
-      "count": 160,
+      "count": 162,
       "by_reason": {
-        "hotels/pro/redirect/fragment (bugfix 2026-11-29)": 12,
+        "hotels/pro/redirect/fragment (bugfix 2026-11-29)": 14,
         "commercial hotel listing": 18,
         "partner page": 1,
         "affiliate/product page": 125,
@@ -157,9 +157,9 @@
       }
     },
     "es": {
-      "count": 157,
+      "count": 159,
       "by_reason": {
-        "hotels/pro/redirect/fragment (bugfix 2026-11-29)": 6,
+        "hotels/pro/redirect/fragment (bugfix 2026-11-29)": 8,
         "commercial hotel listing": 18,
         "removed extension page": 1,
         "partner page": 2,
@@ -174,7 +174,9 @@
           "/es/pro/",
           "/es/b2b-pet-desk/",
           "/es/pro/desk/",
-          "/es/pro/desk/print.html"
+          "/es/pro/desk/client-file/",
+          "/es/pro/partner/",
+          "/es/pro/desk/client-file/"
         ],
         "commercial hotel listing": [
           "/es/hotels/pet-friendly-hotels-orlando.html",
@@ -215,9 +217,9 @@
       }
     },
     "it": {
-      "count": 156,
+      "count": 158,
       "by_reason": {
-        "hotels/pro/redirect/fragment (bugfix 2026-11-29)": 7,
+        "hotels/pro/redirect/fragment (bugfix 2026-11-29)": 9,
         "commercial hotel listing": 18,
         "removed extension page": 1,
         "partner page": 1,
@@ -232,7 +234,8 @@
           "/it/hotels/",
           "/it/b2b-pet-desk/",
           "/it/pro/desk/",
-          "/it/pro/desk/print.html"
+          "/it/pro/desk/client-file/",
+          "/it/pro/partner/"
         ],
         "commercial hotel listing": [
           "/it/hotels/pet-friendly-hotels-orlando.html",
