@@ -158,7 +158,7 @@ function loadUpdates(){
 /* Pro: unlimited airline rule-change alerts in the Desk (no email), flagged from the dated Updates log */
 function renderAlerts(){
   var box=$('#pd-watch-list');box.innerHTML='';var w=S.acc.watch||[];
-  $('#pd-watch-h').textContent=t('sec_alerts');var ld=$('#pd-watch-h').parentNode.querySelector('.pd-lead');if(ld)ld.textContent=t('alerts_lead');
+  $('#pd-watch-h').textContent=t('sec_alerts');var ld=$('#pd-watch-h').parentNode.querySelector('.pd-lead');if(ld){ld.textContent=t('alerts_lead');var det=ld.nextElementSibling;if(!det||!det.classList||!det.classList.contains('pd-more')){det=document.createElement('details');det.className='pd-more';var sm=document.createElement('summary');sm.textContent=({en:'More details',es:'Más detalles',fr:'Plus de détails',de:'Mehr Details',it:'Altri dettagli',ja:'詳細を表示'}[(document.documentElement.getAttribute('data-desk-lang')||'en')]||'More details');det.appendChild(sm);det.appendChild(document.createElement('p'));ld.insertAdjacentElement('afterend',det);}var dp=det.querySelector('p');if(dp)dp.textContent=t('alerts_lead_full')||dp.textContent;}
   airlines().forEach(function(a){
     var id='pdw-'+a[0];var lab=document.createElement('label');lab.className='pd-chk';
     lab.innerHTML='<input type="checkbox" id="'+id+'" value="'+esc(a[0])+'"'+(w.indexOf(a[0])>=0?' checked':'')+'> '+esc(a[1]);

@@ -7,7 +7,7 @@
 (function(){
 'use strict';
 var STR={
-en:{h:"IATA crate size",lead:"Measure the pet standing up, in centimetres. The calculator applies the IATA formula for dogs and cats, suggests a crate size and prints a sheet with your agency logo.",
+en:{h:"IATA crate size",lead:"Measure the pet standing, in cm, for an IATA crate size and a logo sheet.",lead_full:"Measure the pet standing up, in centimetres. The calculator applies the IATA formula for dogs and cats, suggests a crate size and prints a sheet with your agency logo.",
 pet:"Pet name",file:"Client file",file_pick:"Choose a client file",file_none:"Create a client file first to save a crate size to it.",
 A:"A · Length: tip of the nose to the base of the tail",B:"B · Height: floor to the elbow",C:"C · Width across the shoulders or the widest point",D:"D · Height standing: floor to the top of the head or the ear tips",
 bed:"Bedding thickness (cm)",kg:"Pet weight in kg (optional)",snub:"Snub-nosed breed (IATA asks for a 10% larger crate)",calc:"Calculate",
@@ -24,7 +24,7 @@ sheet_btn:"Show printable sheet",print:"Print / Save PDF",save:"Save to client f
 saved_h:"Crate sizes saved in this client file",saved_none:"No crate size saved in this client file yet.",open_sheet:"Sheet",
 sheet_h:"Crate size sheet",s_pet:"Pet",s_file:"Client file",s_date:"Date",s_meas:"Pet measurements",s_snub:"Snub-nosed breed",s_yes:"yes",s_by:"Prepared by {agency}",
 err_meas:"Enter A, B, C and D in centimetres (numbers above 0).",err_file:"Choose a client file first.",err_save:"The crate size could not be saved. Please try again in a minute."},
-fr:{h:"Taille de caisse IATA",lead:"Mesurez l'animal debout, en centimètres. Le calculateur applique la formule IATA pour les chiens et les chats, propose une taille de caisse et imprime une fiche avec le logo de votre agence.",
+fr:{h:"Taille de caisse IATA",lead:"Mesurez l'animal debout, en cm, pour une taille de caisse IATA et une fiche logo.",lead_full:"Mesurez l'animal debout, en centimètres. Le calculateur applique la formule IATA pour les chiens et les chats, propose une taille de caisse et imprime une fiche avec le logo de votre agence.",
 pet:"Nom de l'animal",file:"Dossier client",file_pick:"Choisissez un dossier client",file_none:"Créez d'abord un dossier client pour y enregistrer une taille de caisse.",
 A:"A · Longueur : du bout du nez à la base de la queue",B:"B · Hauteur : du sol au coude",C:"C · Largeur aux épaules ou au point le plus large",D:"D · Hauteur debout : du sol au sommet de la tête ou au bout des oreilles",
 bed:"Épaisseur de la litière (cm)",kg:"Poids de l'animal en kg (facultatif)",snub:"Race à museau court (l'IATA demande une caisse 10 % plus grande)",calc:"Calculer",
@@ -41,7 +41,7 @@ sheet_btn:"Afficher la fiche imprimable",print:"Imprimer / Enregistrer en PDF",s
 saved_h:"Tailles de caisse enregistrées dans ce dossier client",saved_none:"Aucune taille de caisse enregistrée dans ce dossier client pour le moment.",open_sheet:"Fiche",
 sheet_h:"Fiche taille de caisse",s_pet:"Animal",s_file:"Dossier client",s_date:"Date",s_meas:"Mesures de l'animal",s_snub:"Race à museau court",s_yes:"oui",s_by:"Préparé par {agency}",
 err_meas:"Saisissez A, B, C et D en centimètres (nombres supérieurs à 0).",err_file:"Choisissez d'abord un dossier client.",err_save:"La taille de caisse n'a pas pu être enregistrée. Réessayez dans une minute."},
-es:{h:"Tamaño de caja IATA",lead:"Mida a la mascota de pie, en centímetros. La calculadora aplica la fórmula de la IATA para perros y gatos, propone un tamaño de caja e imprime una ficha con el logotipo de su agencia.",
+es:{h:"Tamaño de caja IATA",lead:"Mida a la mascota de pie, en cm, para un tamaño de caja IATA y una ficha con logo.",lead_full:"Mida a la mascota de pie, en centímetros. La calculadora aplica la fórmula de la IATA para perros y gatos, propone un tamaño de caja e imprime una ficha con el logotipo de su agencia.",
 pet:"Nombre de la mascota",file:"Expediente de cliente",file_pick:"Elija un expediente de cliente",file_none:"Cree primero un expediente de cliente para guardar en él un tamaño de caja.",
 A:"A · Largo: de la punta de la nariz a la base de la cola",B:"B · Alto: del suelo al codo",C:"C · Ancho de los hombros o del punto más ancho",D:"D · Alto de pie: del suelo a la parte superior de la cabeza o la punta de las orejas",
 bed:"Grosor de la cama (cm)",kg:"Peso de la mascota en kg (opcional)",snub:"Raza de hocico chato (la IATA pide una caja un 10 % más grande)",calc:"Calcular",
@@ -58,7 +58,7 @@ sheet_btn:"Mostrar la ficha imprimible",print:"Imprimir / Guardar PDF",save:"Gua
 saved_h:"Tamaños de caja guardados en este expediente",saved_none:"Todavía no hay ningún tamaño de caja guardado en este expediente.",open_sheet:"Ficha",
 sheet_h:"Ficha de tamaño de caja",s_pet:"Mascota",s_file:"Expediente de cliente",s_date:"Fecha",s_meas:"Medidas de la mascota",s_snub:"Raza de hocico chato",s_yes:"sí",s_by:"Preparado por {agency}",
 err_meas:"Introduzca A, B, C y D en centímetros (números mayores que 0).",err_file:"Elija primero un expediente de cliente.",err_save:"No se pudo guardar el tamaño de caja. Inténtelo de nuevo en un minuto."},
-de:{h:"IATA-Boxengröße",lead:"Messen Sie das Tier im Stehen, in Zentimetern. Der Rechner wendet die IATA-Formel für Hunde und Katzen an, schlägt eine Boxengröße vor und druckt ein Blatt mit dem Logo Ihrer Agentur.",
+de:{h:"IATA-Boxengröße",lead:"Messen Sie das Tier im Stehen, in cm, für eine IATA-Box und ein Logo-Blatt.",lead_full:"Messen Sie das Tier im Stehen, in Zentimetern. Der Rechner wendet die IATA-Formel für Hunde und Katzen an, schlägt eine Boxengröße vor und druckt ein Blatt mit dem Logo Ihrer Agentur.",
 pet:"Name des Tieres",file:"Kundenakte",file_pick:"Kundenakte wählen",file_none:"Erstellen Sie zuerst eine Kundenakte, um darin eine Boxengröße zu speichern.",
 A:"A · Länge: Nasenspitze bis Schwanzansatz",B:"B · Höhe: Boden bis Ellenbogen",C:"C · Breite über die Schultern oder an der breitesten Stelle",D:"D · Höhe im Stehen: Boden bis Oberkante Kopf oder Ohrenspitzen",
 bed:"Dicke der Einstreu (cm)",kg:"Gewicht des Tieres in kg (optional)",snub:"Kurzköpfige Rasse (die IATA verlangt eine 10 % größere Box)",calc:"Berechnen",
@@ -75,7 +75,7 @@ sheet_btn:"Druckblatt anzeigen",print:"Drucken / Als PDF speichern",save:"In der
 saved_h:"In dieser Kundenakte gespeicherte Boxengrößen",saved_none:"In dieser Kundenakte ist noch keine Boxengröße gespeichert.",open_sheet:"Blatt",
 sheet_h:"Blatt Boxengröße",s_pet:"Tier",s_file:"Kundenakte",s_date:"Datum",s_meas:"Maße des Tieres",s_snub:"Kurzköpfige Rasse",s_yes:"ja",s_by:"Erstellt von {agency}",
 err_meas:"Geben Sie A, B, C und D in Zentimetern ein (Zahlen größer als 0).",err_file:"Wählen Sie zuerst eine Kundenakte.",err_save:"Die Boxengröße konnte nicht gespeichert werden. Bitte versuchen Sie es in einer Minute erneut."},
-it:{h:"Misura del trasportino IATA",lead:"Misuri l'animale in piedi, in centimetri. Il calcolatore applica la formula IATA per cani e gatti, propone una misura di trasportino e stampa una scheda con il logo della Sua agenzia.",
+it:{h:"Misura del trasportino IATA",lead:"Misuri l'animale in piedi, in cm, per una misura IATA e una scheda con il Suo logo.",lead_full:"Misuri l'animale in piedi, in centimetri. Il calcolatore applica la formula IATA per cani e gatti, propone una misura di trasportino e stampa una scheda con il logo della Sua agenzia.",
 pet:"Nome dell'animale",file:"Fascicolo cliente",file_pick:"Scelga un fascicolo cliente",file_none:"Crei prima un fascicolo cliente per salvarvi una misura di trasportino.",
 A:"A · Lunghezza: dalla punta del naso alla base della coda",B:"B · Altezza: dal pavimento al gomito",C:"C · Larghezza alle spalle o nel punto più largo",D:"D · Altezza in piedi: dal pavimento alla sommità della testa o alla punta delle orecchie",
 bed:"Spessore della lettiera (cm)",kg:"Peso dell'animale in kg (facoltativo)",snub:"Razza brachicefala (la IATA chiede un trasportino più grande del 10%)",calc:"Calcola",
@@ -92,7 +92,7 @@ sheet_btn:"Mostra la scheda stampabile",print:"Stampa / Salva PDF",save:"Salva n
 saved_h:"Misure di trasportino salvate in questo fascicolo",saved_none:"Nessuna misura di trasportino salvata in questo fascicolo per ora.",open_sheet:"Scheda",
 sheet_h:"Scheda misura del trasportino",s_pet:"Animale",s_file:"Fascicolo cliente",s_date:"Data",s_meas:"Misure dell'animale",s_snub:"Razza brachicefala",s_yes:"sì",s_by:"Preparato da {agency}",
 err_meas:"Inserisca A, B, C e D in centimetri (numeri maggiori di 0).",err_file:"Scelga prima un fascicolo cliente.",err_save:"Non è stato possibile salvare la misura del trasportino. Riprovi tra un minuto."},
-ja:{h:"IATAクレートサイズ",lead:"ペットを立たせた状態でセンチメートル単位で測ってください。犬と猫のためのIATAの計算式でクレートサイズを提案し、代理店のロゴ入りシートを印刷できます。",
+ja:{h:"IATAクレートサイズ",lead:"立位をcmで測り、犬・猫のIATAでクレートサイズとロゴ入りシートを提案します。",lead_full:"ペットを立たせた状態でセンチメートル単位で測ってください。犬と猫のためのIATAの計算式でクレートサイズを提案し、代理店のロゴ入りシートを印刷できます。",
 pet:"ペットの名前",file:"お客様ファイル",file_pick:"お客様ファイルを選択",file_none:"クレートサイズを保存するには、先にお客様ファイルを作成してください。",
 A:"A・体長：鼻先から尾の付け根まで",B:"B・高さ：床から肘まで",C:"C・肩幅または体の最も広い部分の幅",D:"D・立った時の高さ：床から頭頂部または耳の先まで",
 bed:"敷物の厚さ（cm）",kg:"ペットの体重（kg・任意）",snub:"短頭種（IATAでは10%大きいクレートが必要）",calc:"計算する",
@@ -129,6 +129,8 @@ err_meas:"A, B, C, D를 센티미터로 입력하십시오(0보다 큰 숫자)."
 };
 var L=document.documentElement.getAttribute('data-desk-lang')||'en';var S=STR[L]||STR.en;
 function t(k,v){var s=S[k]||STR.en[k]||'';if(v)Object.keys(v).forEach(function(x){s=s.split('{'+x+'}').join(v[x]);});return s;}
+function moreLbl(){return {en:"More details",es:"Más detalles",fr:"Plus de détails",de:"Mehr Details",it:"Altri dettagli",ja:"詳細を表示"}[L]||"More details";}
+function leadBlock(){var h='<p class="pd-lead">'+esc(t('lead'))+'</p>';if(S.lead_full)h+='<details class="pd-more"><summary>'+esc(moreLbl())+'</summary><p>'+esc(S.lead_full)+'</p></details>';return h;}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function $(s,r){return (r||document).querySelector(s);}
 var LOC=L==='en'?'en-US':L;
@@ -150,8 +152,8 @@ function field(id,label,ph,extra){return '<label for="'+id+'">'+esc(label)+'<inp
 function build(){
   if($('#pd-crate-card'))return;var anchor=$('.pd-gen-card');if(!anchor)return;
   var c=document.createElement('section');c.className='pd-card pd-pro-only pd-crate';c.id='pd-crate-card';c.hidden=true;c.setAttribute('aria-labelledby','pd-crate-h');
-  c.innerHTML='<h2 class="pd-h2" id="pd-crate-h">'+esc(t('h'))+'</h2><p class="pd-lead">'+esc(t('lead'))+'</p>'+
-    '<div class="pd-grid"><label for="pd-crate-file" class="wide">'+esc(t('file'))+'<select id="pd-crate-file"></select></label>'+field('pd-crate-pet',t('pet'),'','  maxlength="40" inputmode="text"').replace('inputmode="decimal" ','')+'</div>'+
+  c.innerHTML='<h2 class="pd-h2" id="pd-crate-h">'+esc(t('h'))+'</h2>'+leadBlock()+
+    '<div class="pd-grid"><div class="wide pd-crate-filewrap"><label for="pd-crate-file">'+esc(t('file'))+'<select id="pd-crate-file"></select></label><p class="fine" id="pd-crate-file-hint" hidden></p></div>'+field('pd-crate-pet',t('pet'),'','  maxlength="40" inputmode="text"').replace('inputmode="decimal" ','')+'</div>'+
     '<div class="pd-grid">'+field('pd-crate-A',t('A'),'60')+field('pd-crate-B',t('B'),'22')+field('pd-crate-C',t('C'),'22')+field('pd-crate-D',t('D'),'42')+'</div>'+
     '<div class="pd-grid">'+field('pd-crate-bed',t('bed'),'5',' value="5"')+field('pd-crate-kg',t('kg'),'14')+
     '<label class="pd-chk wide" for="pd-crate-snub"><input type="checkbox" id="pd-crate-snub"> '+esc(t('snub'))+'</label></div>'+
@@ -172,10 +174,12 @@ function build(){
 function files(){return (ACC&&ACC.passports)||[];}
 function fillFiles(){
   var sel=$('#pd-crate-file');if(!sel)return;var cur=sel.value;var fs=files();
-  sel.innerHTML='<option value="">'+esc(fs.length?t('file_pick'):t('file_none'))+'</option>'+fs.map(function(p){
+  sel.innerHTML='<option value="">'+esc(t('file_pick'))+'</option>'+fs.map(function(p){
     var lbl=p.ref+' · '+(p.pet_name?p.pet_name+' · ':'')+p.route.from+' → '+p.route.to+(p.client_ref?' · '+p.client_ref:'');
     return '<option value="'+esc(p.ref)+'">'+esc(lbl)+'</option>';}).join('');
   if(cur&&fs.some(function(p){return p.ref===cur;}))sel.value=cur;
+  var hint=document.getElementById('pd-crate-file-hint');
+  if(hint){hint.textContent=fs.length?'':t('file_none');hint.hidden=!!fs.length;}
 }
 function fillPet(){var ref=$('#pd-crate-file').value,p=files().filter(function(x){return x.ref===ref;})[0];var pe=$('#pd-crate-pet');if(p&&p.pet_name&&!pe.value)pe.value=p.pet_name;}
 function read(){
