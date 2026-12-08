@@ -58,3 +58,4 @@ Mandatory for every change. Read this before editing the site.
 ## Forms
 
 29. No form field may show dark text on a dark fill. Every form is checked for a contrast of at least 4.5:1 (WCAG AA): typed text, placeholder, `<select>` options, radio and checkbox labels, and the browser autofill state. Fields on navy use white or cream text; the focus ring must stay visible against the card around the field. (Client remark, Timothy/Transcon, 08/12/2026, on the Pet Desk client file generator.)
+30. A form field on a navy fill takes white (or cream) text, placeholder included, at 4.5:1 or more. Never rely on a text colour inherited from the card around the field: set the field text colour explicitly. (Client remark, Timothy/Transcon, 08/12/2026.)
