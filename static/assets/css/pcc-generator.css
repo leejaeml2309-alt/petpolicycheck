@@ -377,3 +377,9 @@ html body main.gen .ppc-ticket .gen-check-all:has(input:focus-visible){outline:3
   html body main.gen :is(.gen-rows li,.gen-check li,.gen-fare,.gen-srcs) a.gen-src{text-decoration:underline!important;text-underline-offset:2px;font-weight:600}
   html body main.gen .gen-chip,html body main.gen .gen-chip.gold{background:var(--c-ink,#050d26)!important;color:var(--c-gold,#d9b765)!important;-webkit-text-fill-color:var(--c-gold,#d9b765)!important}
 }
+
+/* 2026-12-08: the "For Business" pill on the sand hero was a translucent grey with pale-blue text (4.43:1 measured). Same as the Desk hero: solid ink pill, white text. */
+@media screen{
+  html body main.gen .gen-hero .sec-eyebrow{background:var(--gt-ink,#050d26)!important;border-color:var(--gt-ink,#050d26)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+  html body main.gen .gen-hero .sec-eyebrow>span:not(.pst){color:#fff!important;-webkit-text-fill-color:#fff!important}
+}
