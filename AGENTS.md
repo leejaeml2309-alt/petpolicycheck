@@ -54,3 +54,7 @@ Mandatory for every change. Read this before editing the site.
 ## Global figures
 
 28. Global figures (number of airlines, countries, and the like) are never typed by hand in copy. They come from the source data through `tools/sync_figures.py`, which rewrites only the number in the HTML and JS strings in every language (a correct static number stays in the page for SEO and no-JS) and mirrors it to `static/`. Each tool states its own count (airline pages published, comparator rows, under-seat fit rows, Desk alert rows); never write one tool's total for another. When an airline, country, or comparator row is added or removed, run `python3 tools/sync_figures.py`, then `python3 scripts/build_search_index.py`. Before every publication run `python3 tools/sync_figures.py --check`: it exits 1 on any drift, and the PR is not ready until it exits 0.
+
+## Forms
+
+29. No form field may show dark text on a dark fill. Every form is checked for a contrast of at least 4.5:1 (WCAG AA): typed text, placeholder, `<select>` options, radio and checkbox labels, and the browser autofill state. Fields on navy use white or cream text; the focus ring must stay visible against the card around the field. (Client remark, Timothy/Transcon, 08/12/2026, on the Pet Desk client file generator.)

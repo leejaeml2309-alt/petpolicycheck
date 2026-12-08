@@ -266,3 +266,114 @@ html body main.gen .gen-live{border:2px solid var(--c-ink)!important;color:var(-
   html body main.gen .ppc-ticket .ppc-ticket__title,html body main.gen .ppc-ticket .ppc-ticket__body,
   html body main.gen .ppc-ticket .ppc-ticket__body *{color:#111!important;-webkit-text-fill-color:#111!important}
 }
+
+/* 2026-12-08 contrast fix (client remark): the ticket-body ink rule above (:where(...label...) with
+   -webkit-text-fill-color) is inherited by the navy fields and choice cards, so typed text, placeholders and
+   Dog/Cat labels rendered #050d26 on #0b1636 (1.08:1). Field styles only: light text on the navy fields. */
+html body main.gen .ppc-ticket .gen-field :is(input,select,textarea),
+html body main.gen .ppc-ticket label.gen-choice,
+html body main.gen .ppc-ticket label.gen-choice :is(b,span,small,em,strong){
+  color:var(--g-ink)!important;-webkit-text-fill-color:var(--g-ink)!important;caret-color:var(--g-ink);
+}
+html body main.gen .ppc-ticket label.gen-choice .gen-choice-sub{color:var(--g-muted)!important;-webkit-text-fill-color:var(--g-muted)!important}
+html body main.gen .ppc-ticket .gen-field :is(input,textarea)::placeholder{color:#c3c9de!important;-webkit-text-fill-color:#c3c9de!important;opacity:1}
+html body main.gen .ppc-ticket .gen-field select option{background:#0b1636;color:var(--g-ink);-webkit-text-fill-color:var(--g-ink)}
+html body main.gen .ppc-ticket .gen-field :is(input,select,textarea):-webkit-autofill,
+html body main.gen .ppc-ticket .gen-field :is(input,select,textarea):-webkit-autofill:hover,
+html body main.gen .ppc-ticket .gen-field :is(input,select,textarea):-webkit-autofill:focus{
+  -webkit-text-fill-color:var(--g-ink)!important;caret-color:var(--g-ink);
+  -webkit-box-shadow:0 0 0 1000px #0b1636 inset!important;box-shadow:0 0 0 1000px #0b1636 inset!important;transition:background-color 9999s ease-out 0s;
+}
+html body main.gen .ppc-ticket .gen-field :is(input,select,textarea):autofill{-webkit-text-fill-color:var(--g-ink)!important}
+/* focus: the old gold ring (#f3d98f) disappeared on the sand card (1.01:1); ink ring + gold inner ring */
+html body main.gen .ppc-ticket .gen-field :is(input,select,textarea):focus-visible{
+  outline:3px solid #050d26!important;outline-offset:2px!important;border-color:#f3d98f!important;box-shadow:0 0 0 2px #f3d98f inset!important;
+}
+html body main.gen .ppc-ticket .gen-field :is(input,select,textarea):-webkit-autofill:focus-visible{box-shadow:0 0 0 1000px #0b1636 inset,0 0 0 2px #f3d98f inset!important}
+html body main.gen .ppc-ticket .gen-choice:has(input:focus-visible),
+html body main.gen .ppc-ticket .gen-check-all:has(input:focus-visible){outline:3px solid #050d26!important;outline-offset:2px!important}
+
+/* 2026-12-08 charter lot (AGENTS.md rules 1–5, 7): the generator uses the Desk ticket house style of
+   petdesk-tickets.css (bottom side notches, dashed perforation, "PET DESK · PETPOLICYCHECK" stub, ink buttons).
+   CSS only: no markup, id or script change. Print keeps the plain white layout. */
+@media screen{
+  html body main.gen{
+    --gt-notch:12px;--gt-stub:38px;
+    --gt-ink:#050d26;--gt-l8:#8b9ce2;--gt-l8-d:#5d6fc0;--gt-sage:#9dc2a0;--gt-sage-d:#6e9572;
+    --gt-gold:#d9b765;--gt-gold-d:#b8953d;--gt-sand:#ecd9a8;--gt-sand-d:#d9c07a;
+  }
+  /* hero → sand ticket */
+  html body main.gen .gen-hero,
+  /* wizard, login, result tickets without a side stub → bottom-stub tickets */
+  html body main.gen .ppc-ticket:not(:has(> .ppc-ticket__main > .ppc-ticket__stub)):not(:has(> .ppc-ticket__stub)),
+  html body main.gen .gen-wl{
+    --card:var(--gt-sand);--edge:var(--gt-sand-d);
+    position:relative;
+    padding-bottom:calc(var(--gt-stub) + 16px)!important;
+    border:4px solid var(--edge)!important;border-radius:16px!important;
+    -webkit-mask:radial-gradient(circle var(--gt-notch) at 0 calc(100% - var(--gt-stub)),#0000 calc(var(--gt-notch) - .5px),#000 var(--gt-notch)) left/51% 100% no-repeat,
+                 radial-gradient(circle var(--gt-notch) at 100% calc(100% - var(--gt-stub)),#0000 calc(var(--gt-notch) - .5px),#000 var(--gt-notch)) right/51% 100% no-repeat!important;
+            mask:radial-gradient(circle var(--gt-notch) at 0 calc(100% - var(--gt-stub)),#0000 calc(var(--gt-notch) - .5px),#000 var(--gt-notch)) left/51% 100% no-repeat,
+                 radial-gradient(circle var(--gt-notch) at 100% calc(100% - var(--gt-stub)),#0000 calc(var(--gt-notch) - .5px),#000 var(--gt-notch)) right/51% 100% no-repeat!important;
+  }
+  html body main.gen .gen-hero{
+    background:var(--gt-sand)!important;color:var(--gt-ink)!important;max-width:760px;
+    padding:18px 20px calc(var(--gt-stub) + 16px)!important;margin:10px auto 18px!important;box-shadow:0 8px 22px rgba(0,0,0,.28);
+  }
+  html body main.gen .gen-hero h1,html body main.gen .gen-hero .gen-lede,
+  html body main.gen .gen-hero .pro-eye,html body main.gen .gen-hero .pro-eye *{color:var(--gt-ink)!important;-webkit-text-fill-color:var(--gt-ink)!important}
+  html body main.gen .gen-hero::after,
+  html body main.gen .ppc-ticket:not(:has(> .ppc-ticket__main > .ppc-ticket__stub)):not(:has(> .ppc-ticket__stub))::after,
+  html body main.gen .gen-wl::after{
+    content:""!important;display:block!important;position:absolute;left:calc(var(--gt-notch) + 6px);right:calc(var(--gt-notch) + 6px);
+    bottom:var(--gt-stub);height:0;border-top:2px dashed var(--edge,#d9c07a);pointer-events:none;background:none!important;width:auto!important;
+  }
+  html body main.gen .gen-hero::before,
+  html body main.gen .ppc-ticket:not(:has(> .ppc-ticket__main > .ppc-ticket__stub)):not(:has(> .ppc-ticket__stub))::before,
+  html body main.gen .gen-wl::before{
+    content:"✈  PET DESK · PETPOLICYCHECK"!important;display:flex!important;align-items:center;justify-content:center;
+    position:absolute;left:0;right:0;top:auto!important;bottom:0!important;height:var(--gt-stub);margin:0;
+    font:700 .66rem/1 Inter,system-ui,sans-serif;letter-spacing:.14em;color:var(--gt-ink)!important;-webkit-text-fill-color:var(--gt-ink)!important;
+    background:none!important;border:0!important;width:auto!important;opacity:1;pointer-events:none;
+  }
+  /* buttons: Desk ink buttons (white label) */
+  html body main.gen .gen-nav .btn-pro.pri,html body main.gen .gen-bar .btn-pro.pri,html body main.gen #gen-print,
+  html body main.gen #gen-login .btn-pro.pri{
+    background:var(--gt-ink)!important;border:2px solid var(--gt-ink)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+  }
+  html body main.gen .btn-pro.pri:hover{filter:none;box-shadow:0 0 0 3px rgba(5,13,38,.25)}
+  html body main.gen .btn-pro:focus-visible,html body main.gen .gen-back:focus-visible,html body main.gen .gen-linkbtn:focus-visible{
+    outline:3px solid #050d26!important;outline-offset:3px!important;box-shadow:0 0 0 6px #f3d98f!important;
+  }
+  /* stepper on navy: inactive numbers readable (white), current = L8 */
+  html body main.gen .gen-steps .gen-n{color:#fff!important;-webkit-text-fill-color:#fff!important;border-color:#8b9ce2}
+  html body main.gen .gen-steps li.on .gen-n{color:#050d26!important;-webkit-text-fill-color:#050d26!important}
+  html body main.gen .gen-steps .gen-sl{color:#d9d2bf!important;-webkit-text-fill-color:#d9d2bf!important}
+  html body main.gen .gen-steps li.on .gen-sl{color:#fff!important;-webkit-text-fill-color:#fff!important}
+  @media (max-width:640px){
+    html body main.gen{--gt-notch:10px;--gt-stub:34px}
+    html body main.gen .gen-hero{margin:8px 0 14px!important;padding:14px 14px calc(var(--gt-stub) + 12px)!important;border-width:3px!important}
+    html body main.gen .gen-hero::before,
+    html body main.gen .ppc-ticket:not(:has(> .ppc-ticket__main > .ppc-ticket__stub)):not(:has(> .ppc-ticket__stub))::before,
+    html body main.gen .gen-wl::before{font-size:.58rem;letter-spacing:.1em}
+  }
+}
+
+/* 2026-12-08 charter lot, result step: the fee rows, checklist rows and fare tiles inside the gold/coral folds
+   kept the old navy fill (#0b1636) while the fold ink rule paints their text #050d26 (1.08:1); the sources list
+   under the fees was pale gold #f3dc98 on gold (1.42:1). Sub-sections become light mini-tickets (Desk style:
+   side notches, soft fill of the parent colour), ink text, underlined ink source links. Screen only. */
+@media screen{
+  html body main.gen :is(.gen-rows li,.gen-check li,.gen-fare){
+    --n:7px;background:rgba(255,255,255,.55)!important;border:2px solid var(--edge,#d9c07a)!important;border-radius:12px!important;
+    padding-left:18px!important;padding-right:18px!important;
+    -webkit-mask:radial-gradient(circle var(--n) at 0 50%,#0000 calc(var(--n) - .5px),#000 var(--n)) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 50%,#0000 calc(var(--n) - .5px),#000 var(--n)) right/51% 100% no-repeat;
+            mask:radial-gradient(circle var(--n) at 0 50%,#0000 calc(var(--n) - .5px),#000 var(--n)) left/51% 100% no-repeat,radial-gradient(circle var(--n) at 100% 50%,#0000 calc(var(--n) - .5px),#000 var(--n)) right/51% 100% no-repeat;
+  }
+  html body main.gen .gen-check li.late{border-color:#7a1a10!important}
+  html body main.gen :is(.gen-rows li,.gen-check li,.gen-fare,.gen-srcs,.gen-srcs li,.gen-foldline) :is(span,b,p,li,em,small,div,a,time):not(.gen-chip){
+    color:var(--c-ink,#050d26)!important;-webkit-text-fill-color:var(--c-ink,#050d26)!important;
+  }
+  html body main.gen :is(.gen-rows li,.gen-check li,.gen-fare,.gen-srcs) a.gen-src{text-decoration:underline!important;text-underline-offset:2px;font-weight:600}
+  html body main.gen .gen-chip,html body main.gen .gen-chip.gold{background:var(--c-ink,#050d26)!important;color:var(--c-gold,#d9b765)!important;-webkit-text-fill-color:var(--c-gold,#d9b765)!important}
+}
