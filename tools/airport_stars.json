@@ -1,0 +1,13 @@
+{
+ "_doc": "Snowflake Airport /airlines/: 3 regional stars (Marc 08/12 + 11/12/2026). To add an airline: publish its /airlines/<slug>.html page, add its slug at the END of its region list (one slug, one region: duplicates fail the build), add its short label to 'short', then run python3 tools/build_airport_stars.py --refresh-data. Every star has the same 6 branches x 'slots' gates; airlines fill the branches in turn (gate 1 of each branch first), so a star stays symmetric as it grows. Max per star = 6 x slots.",
+ "slots": 4,
+ "regions": [
+  {"key": "A", "title": "Americas", "color": "#e3a15c",
+   "slugs": ["delta", "united", "american", "southwest", "alaska", "jetblue", "hawaiian", "spirit", "frontier", "breeze", "avelo", "sun-country", "air-canada", "westjet", "porter", "air-transat", "aeromexico", "volaris", "viva-aerobus"]},
+  {"key": "E", "title": "Europe & Middle East", "color": "#8f9ee8",
+   "slugs": ["air-france", "british-airways", "lufthansa", "klm", "iberia", "swiss", "ita-airways", "finnair", "sas", "austrian", "tap-air-portugal", "eurowings", "aegean", "air-europa", "brussels-airlines", "condor", "lot"]},
+  {"key": "P", "title": "Asia-Pacific", "color": "#6fc2a6",
+   "slugs": ["korean-air", "ana", "jal", "asiana", "air-premia", "jeju-air", "tway", "peach", "zipair"]}
+ ],
+ "short": {"american": "American", "delta": "Delta", "united": "United", "alaska": "Alaska", "hawaiian": "Hawaiian", "southwest": "Southwest", "jetblue": "JetBlue", "spirit": "Spirit", "frontier": "Frontier", "avelo": "Avelo", "breeze": "Breeze", "sun-country": "Sun Country", "air-canada": "Air Canada", "westjet": "WestJet", "porter": "Porter", "air-transat": "Air Transat", "aeromexico": "Aeromexico", "volaris": "Volaris", "viva-aerobus": "Viva Aerobus", "air-france": "Air France", "british-airways": "British Airways", "lufthansa": "Lufthansa", "iberia": "Iberia", "ita-airways": "ITA", "finnair": "Finnair", "sas": "SAS", "swiss": "SWISS", "austrian": "Austrian", "tap-air-portugal": "TAP", "eurowings": "Eurowings", "klm": "KLM", "aegean": "Aegean", "air-europa": "Air Europa", "brussels-airlines": "Brussels", "condor": "Condor", "lot": "LOT", "ana": "ANA", "jal": "JAL", "peach": "Peach", "zipair": "ZIPAIR", "korean-air": "Korean Air", "asiana": "Asiana", "jeju-air": "Jeju Air", "tway": "T’way Air", "air-premia": "Air Premia"}
+}

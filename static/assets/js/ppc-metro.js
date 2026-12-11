@@ -73,6 +73,20 @@
   function homeUrl() { return LANG && LOCAVAIL[LANG] && LOCAVAIL[LANG]["/"] ? "/" + LANG + "/" : "/"; }
   function basePath() { return LANG ? location.pathname.slice(LANG.length + 1) || "/" : location.pathname; }
 
+  /* 2026-12-11 (Marc): Transfer badge on crossings, in every site language */
+  var XI18N = { Transfer: { es: "Correspondencia", fr: "Correspondance", de: "Umstieg", it: "Interscambio", ja: "乗り換え", ko: "환승" },
+    "Choose your line": { es: "Elija su línea", fr: "Choisissez votre ligne", de: "Wählen Sie Ihre Linie", it: "Scelga la sua linea", ja: "路線を選択", ko: "노선 선택" } };
+  function XT(k) { return (LANG && XI18N[k] && XI18N[k][LANG]) || k; }
+  /* brand and product names are never machine-translated */
+  var BRANDS = { "Trip Passes": 1, "Pet Desk": 1 };
+  function brandNo(t) { return BRANDS[t] ? ' translate="no"' : ""; }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest("a[data-ppc-l]");
+    if (!a || a.classList.contains("ppc-metro__xd")) return;
+    var u; try { u = new URL(a.getAttribute("href"), location.href); } catch (x) { return; }
+    if (u.origin === location.origin) savePref(stripLang(u.pathname), a.getAttribute("data-ppc-l"), stripLang(location.pathname));
+  }, true);
+
   /* v11 (Marc 03/12): most-visited stations in PCC 2.0 red; English paths (language prefix stripped) */
   var TOP = { "/airlines/": 1, "/airlines/compare/": 1, "/crate-calculator/": 1, "/passport/": 1, "/countries/": 1, "/?view=map": 1, "/trip-passes/": 1, "/military/": 1, "/pro/": 1 };
   function isTop(u) { return !!TOP[String(u).replace(/^\/(es|fr|de|it|ja|ko)(?=\/)/, "")]; }
@@ -80,8 +94,56 @@
   function norm(p) { p = (p || "/").replace(/index\.html$/, ""); return p || "/"; }
   function stPath(u) { return norm(u.split("#")[0].split("?")[0]); }
 
-  /* When a URL is a station on more than one line, this line wins the bar (the URL stays in the other line's list). */
+  /* When a URL is a station on more than one line, this line wins the bar (the URL stays in the other line's list).
+     2026-12-11 (Marc): only for a visitor who arrives from outside the network. Coming from a station of the other
+     line (metro link or the page before), he stays on his line; the header shows the Transfer badge to switch. */
   var LOC_PREF = { "/trip-passes/": "pro" };
+  var XKEY = "ppc_metro_line";
+  function stripLang(p) { return norm(String(p || "/").replace(/^\/(es|fr|de|it|ja|ko)(?=\/)/, "")); }
+  function lineIdx(id) { for (var i = 0; i < LINES.length; i++) if (LINES[i].id === id) return i; return -1; }
+  /* every line that has a station on this page (one entry per line; the plain station first, then a #/? station) */
+  function crossings(path) {
+    var out = [];
+    LINES.forEach(function (L, li) {
+      var plain = -1, any = -1;
+      L.st.forEach(function (s, si) {
+        if (stPath(s[1]) !== path) return;
+        if (any < 0) any = si;
+        if (plain < 0 && s[1].indexOf("#") < 0 && s[1].indexOf("?") < 0) plain = si;
+      });
+      if (any > -1) out.push({ li: li, si: plain > -1 ? plain : any, plain: plain > -1 });
+    });
+    return out;
+  }
+  function readPref() { try { return JSON.parse(sessionStorage.getItem(XKEY) || "null"); } catch (e) { return null; } }
+  /* p = station page, l = line id, f = page where the visitor chose it (the page itself for a Transfer dot) */
+  function savePref(p, id, from) { try { sessionStorage.setItem(XKEY, JSON.stringify({ p: p, l: id, f: from })); } catch (e) {} }
+  /* line of the page the visitor came from (same site only) */
+  function refLine() {
+    var r; try { r = new URL(document.referrer); } catch (e) { return null; }
+    if (r.origin !== location.origin) return null;
+    var rp = stripLang(r.pathname), best = null, bl = -1;
+    LINES.forEach(function (L) {
+      L.st.forEach(function (s) {
+        if (s[1].indexOf("#") > -1 || s[1].indexOf("?") > -1) return;
+        var sp = stPath(s[1]), len = sp === rp ? 1000 + sp.length : (sp.slice(-1) === "/" && sp !== "/" && rp.indexOf(sp) === 0 ? sp.length : -1);
+        if (len > bl) { bl = len; best = { id: L.id, p: rp }; }
+      });
+    });
+    return best;
+  }
+  /* on a page that is a plain station of 2+ lines, keep the visitor's line */
+  function keepLine(best, path) {
+    var xs = crossings(path).filter(function (x) { return x.plain; });
+    if (xs.length < 2 || !best) return best;
+    function pick(id) { for (var i = 0; i < xs.length; i++) if (LINES[xs[i].li].id === id) return { li: xs[i].li, si: xs[i].si }; return null; }
+    /* 1. the metro station he clicked on the page he comes from, 2. the line of that page, 3. his own Transfer choice here */
+    var pr = readPref(), rl = refLine(), hit = null;
+    if (pr && pr.p === path && rl && pr.f === rl.p) hit = pick(pr.l);
+    if (!hit && rl && rl.p !== path) hit = pick(rl.id);
+    if (!hit && pr && pr.p === path && pr.f === path) hit = pick(pr.l);
+    return hit || best;
+  }
 
   function locate() {
     var path = norm(basePath()).replace(/^(\/countries\/(?!usa-map\.html)[a-z-]+)-map\.html$/, "$1.html"), q = location.search || "", hash = location.hash || "", best = null, bestLen = -1; /* a country map belongs to its country station */
@@ -101,7 +163,7 @@
         if (len > bestLen) { bestLen = len; best = { li: li, si: si }; }
       });
     });
-    if (best) return best;
+    if (best) return keepLine(best, path);
     var sec = document.documentElement.getAttribute("data-section");
     for (var i = 0; i < LINES.length; i++) if (LINES[i].id === SEC[sec]) return { li: i, si: -1 };
     return { li: 0, si: -1 };
@@ -256,7 +318,7 @@
         var j = i + 1, x = Math.round(r.x[j] * 10) / 10, q = r.boxes[j], isHere = here && s[1] === here;
         var base = (q.b - r.h * 0.24).toFixed(1);
         var top = isTop(s[1]);
-        h += '<a class="ppc-yard__st' + (isHere ? " is-here" : "") + (top ? " is-top" : "") + '" href="' + s[1] + '"' + (isHere ? ' aria-current="page"' : "") + ">" +
+        h += '<a class="ppc-yard__st' + (isHere ? " is-here" : "") + (top ? " is-top" : "") + '" href="' + s[1] + '" data-ppc-l="' + L.id + '"' + (isHere ? ' aria-current="page"' : "") + ">" +
           '<circle class="ppc-yard__dot" cx="' + x + '" cy="' + r.y + '" r="' + r.g.r + '" style="stroke:' + (top ? "#dc2f3c" : L.mil ? "#e2c275" : L.c) + '"/>' +
           (isHere ? '<circle class="ppc-yard__here" cx="' + x + '" cy="' + r.y + '" r="' + (r.g.r + 3.5) + '"/>' : "") +
           '<text class="ppc-yard__lbl' + (L.mil ? " is-mil" : "") + '" x="' + x + '" y="' + base + '" text-anchor="middle" style="font-size:' + r.g.fs + 'px">' + esc(s[0]) + "</text></a>";
@@ -279,7 +341,7 @@
         '<span class="ppc-yl__bar" aria-hidden="true"></span></summary><ol class="ppc-yl__st">';
       L.st.forEach(function (s) {
         var isHere = here && s[1] === here;
-        h += '<li class="' + (isHere ? "is-here" : "") + (isTop(s[1]) ? " is-top" : "") + '"><a href="' + s[1] + '"' + (isHere ? ' aria-current="page"' : "") + ">" + esc(s[0]) + "</a></li>";
+        h += '<li class="' + (isHere ? "is-here" : "") + (isTop(s[1]) ? " is-top" : "") + '"><a href="' + s[1] + '" data-ppc-l="' + L.id + '"' + (isHere ? ' aria-current="page"' : "") + ">" + esc(s[0]) + "</a></li>";
       });
       h += "</ol></details>";
     });
@@ -561,6 +623,7 @@
     if (!hdr || hdr.closest(".intro")) return;
     var cur = locate(), L = LINES[cur.li], hereUrl = cur.si > -1 ? L.st[cur.si][1] : "";
     var isHome = norm(basePath()) === "/";
+    var XS = isHome ? [] : crossings(norm(basePath()));
     /* Products aisles: the "Gear guides" station (/products/ and everything under it) opens the products line */
     var AL = L, alSi = cur.si;
     if (!isHome && L.id === "guides" && cur.si > -1 && L.st[cur.si][1] === "/products/") {
@@ -578,7 +641,7 @@
     if (MPM) { var mlr = mapsLine(MPM[1], AL); if (mlr) { AL = mlr.line; alSi = mlr.si; isMaps = true; } }
     /* 2026-12-04 (Marc): each section wears the official colour of its own metro line. Exposed as --ppc-line / html[data-ppc-line]
        (read by ppc-metro.css "line accents"); /products/* = Line 5, /airlines/* = Line 3; Jour 6/7 sheets (main.pj6 / main.pj7) carry their own copy. */
-    if (!isHome) {
+    function accent(AL) {
       var accL = AL, accP = norm(basePath());
       /* about / contact / privacy = core gold (the header line itself is unchanged). Insurance follows its L2 station. */
       if (/^\/(about|contact|privacy)\.html$/.test(accP)) accL = { id: "core", c: "#d9b765" };
@@ -591,9 +654,11 @@
       document.documentElement.style.setProperty("--ppc-line", accL.c);
       if (!document.querySelector("main.pj6, main.pj7")) document.documentElement.setAttribute("data-ppc-line", accL.id);
     }
+    if (!isHome) accent(AL);
     var mmPill = "";
     var nav = document.createElement("nav"); if (atTop) nav.setAttribute("data-top", "1");
-    nav.id = "ppc-metro"; nav.className = "ppc-metro ppc-metro--v9" + (isHome ? "" : " ppc-metro--al") + (!isHome && AL.mil ? " ppc-metro--mil" : "") + (!isHome && !isMaps && AL.st.length >= 7 ? " ppc-metro--fit" : "") + (!isHome && !isMaps && AL.st.length >= 13 ? " ppc-metro--fitx" : "") + (!isHome && !isMaps && AL.st.length <= 4 ? " ppc-metro--few" : "") + (isMaps ? " ppc-metro--maps" : ""); nav.setAttribute("aria-label", T("@Metro map of the site"));
+    function navClass(AL) { return "ppc-metro ppc-metro--v9" + (isHome ? "" : " ppc-metro--al") + (!isHome && AL.mil ? " ppc-metro--mil" : "") + (!isHome && !isMaps && AL.st.length >= 7 ? " ppc-metro--fit" : "") + (!isHome && !isMaps && AL.st.length >= 13 ? " ppc-metro--fitx" : "") + (!isHome && !isMaps && AL.st.length <= 4 ? " ppc-metro--few" : "") + (isMaps ? " ppc-metro--maps" : ""); }
+    nav.id = "ppc-metro"; nav.className = navClass(AL); nav.setAttribute("aria-label", T("@Metro map of the site"));
     if (LANG) nav.setAttribute("lang", LANG);
     /* v9b (Marc 01/12): one continuous metro line in the header, one station per main section (head station of each line) */
     var SHORT = ["USA & world", "Vet & clinics", "Airlines", "Before flying", "Guides", "Rides & stays", "Community", "Pro", "Military"];
@@ -608,24 +673,44 @@
          scrolling strip (never scrolled away), leading to the terminal hub: world map + gates + the full metro map. */
       var mmUrl = LANG ? locUrl("/terminal/") : "/terminal/", mmHere = norm(location.pathname) === norm(mmUrl);
       mmPill = '<a class="ppc-mm" href="' + mmUrl + '"' + (mmHere ? ' aria-current="page"' : "") + ' title="' + esc(T("@Metro map of the site")) + '"><span class="ppc-mm__ico" aria-hidden="true">' + HOUSE + '</span><span class="ppc-mm__lbl">' + esc(T("@Main Menu")) + "</span></a>";
-      bul = '<ol class="ppc-al" style="--lc:' + AL.c + '">' +
+      bul = alHtml(AL, alSi);
+    }
+    function alHtml(AL, alSi) {
+      return '<ol class="ppc-al" style="--lc:' + AL.c + '">' +
         AL.st.map(function (s, i) {
           var on = i === alSi;
-          return '<li class="ppc-al__st' + (on ? " is-on" : "") + (AL.mil ? " is-mil" : "") + (isTop(s[1]) ? " is-top" : "") + '"><a href="' + s[1] + '"' + (on ? ' aria-current="page"' : "") + (s[3] ? ' title="' + esc(s[3]) + '" aria-label="' + esc(s[3]) + '"' : "") + '><span class="ppc-al__dot" aria-hidden="true"></span><span class="ppc-al__lbl">' + (s[2] ? '<span class="pm-d">' + esc(s[0]) + '</span><span class="pm-m" aria-hidden="true">' + esc(s[2]) + "</span>" : esc(s[0])) + "</span></a></li>";
+          return '<li class="ppc-al__st' + (on ? " is-on" : "") + (AL.mil ? " is-mil" : "") + (isTop(s[1]) ? " is-top" : "") + '"><a href="' + s[1] + '" data-ppc-l="' + AL.id + '"' + (on ? ' aria-current="page"' : "") + (s[3] ? ' title="' + esc(s[3]) + '" aria-label="' + esc(s[3]) + '"' : "") + '><span class="ppc-al__dot" aria-hidden="true"></span><span class="ppc-al__lbl"' + brandNo(s[0]) + '>' + (s[2] ? '<span class="pm-d">' + esc(s[0]) + '</span><span class="pm-m" aria-hidden="true">' + esc(s[2]) + "</span>" : esc(s[0])) + "</span></a></li>";
         }).join("") + "</ol>";
+    }
+    /* "Line n · name" + "You are at" + (on a crossing) the Transfer badge: one dot per line, the visitor picks his line */
+    function xferHtml(AL) {
+      var x = "";
+      if (!isHome && !isMaps && XS.length > 1 && XS.some(function (c) { return LINES[c.li] === AL; })) {
+        x = '<span class="ppc-metro__xfer" role="group" aria-label="' + esc(XT("Transfer")) + " · " + esc(XT("Choose your line")) + '"><span class="ppc-metro__xfer-l">' + esc(XT("Transfer")) + "</span>" +
+          XS.map(function (c) {
+            var X = LINES[c.li], on = X === AL, lab = T("@Line") + " " + X.n + " · " + X.name;
+            return '<a class="ppc-metro__xd' + (on ? " is-on" : "") + (X.mil ? " is-mil" : "") + '" href="' + X.st[c.si][1] + '" data-ppc-l="' + X.id + '" data-ppc-x="' + c.li + '" style="--c:' + X.c + '" translate="no" title="' + esc(lab) + '" aria-label="' + esc(lab) + '"' + (on ? ' aria-current="true"' : "") + ">" + X.n + "</a>";
+          }).join("") + "</span>";
+      }
+      return x;
+    }
+    function whereHtml(AL, alSi) {
+      var x = xferHtml(AL);
+      return '<span class="ppc-metro__line">' + (isHome ? "" : '<span class="ppc-metro__bul' + (AL.mil ? " is-mil" : "") + ' ppc-al__bul" style="--c:' + AL.c + '" aria-hidden="true">' + AL.n + "</span>") + esc(T("@Line")) + " " + AL.n + " &middot; " + esc(headerName(AL)) + "</span>" +
+        (alSi > -1 ? '<span class="ppc-metro__you">' + esc(T("@You are at")) + " <b" + brandNo(AL.st[alSi][0]) + ">" + esc(AL.st[alSi][0]) + "</b></span>" : "") + x;
     }
     /* /terminal/ already paints the full yard in [data-ppc-yard-full]. Do not also
        mount #ppc-yard-panel in the header — that produced a second complete metro map. */
     var pageYard = document.querySelector("[data-ppc-yard-full]");
     nav.innerHTML =
       '<div class="ppc-metro__bar">' +
-        '<p class="ppc-metro__where"><span class="ppc-metro__line">' + (isHome ? "" : '<span class="ppc-metro__bul' + (AL.mil ? " is-mil" : "") + ' ppc-al__bul" style="--c:' + AL.c + '" aria-hidden="true">' + AL.n + "</span>") + esc(T("@Line")) + " " + AL.n + " &middot; " + esc(headerName(AL)) + "</span>" +
-          (alSi > -1 ? '<span class="ppc-metro__you">' + esc(T("@You are at")) + " <b>" + esc(AL.st[alSi][0]) + "</b></span>" : "") + "</p>" +
+        '<p class="ppc-metro__where' + (xferHtml(AL) ? " has-xfer" : "") + '">' + whereHtml(AL, alSi) + "</p>" +
         (isHome ? '<div class="ppc-hl__wrap" role="group" aria-label="Main sections">' + bul + "</div>"
                 : mmPill + '<div class="ppc-al__wrap" role="group" aria-label="' + esc(T("@Stations of this line")) + '">' + bul + "</div>") +
         '<a class="ppc-pp" href="https://pawpartout.com/" target="_blank" rel="noopener" aria-label="Pawpartout" title="Pawpartout"><picture><source type="image/svg+xml" srcset="/assets/img/pawpartout-rosace.svg?v=20261201ro1"><img class="ppc-pp__mark" src="/assets/img/pawpartout-rosace-64.png?v=20261201ro1" width="34" height="34" alt="" decoding="async"></picture></a>' +
         '<button class="ppc-yard__toggle" type="button"' + (pageYard ? ' aria-controls="tp-metro-h"' : ' aria-expanded="false" aria-controls="ppc-yard-panel"') + ' aria-label="' + esc(T("@Open the metro map")) + '"><span class="ppc-yard__tl">' + esc(T("@Open the metro map")) + '</span><span class="ppc-yard__tm">' + esc(T("@Lines")) + '</span></button>' +
       "</div>" +
+      (xferHtml(AL) ? '<div class="ppc-metro__xrow">' + xferHtml(AL) + "</div>" : "") +
       (pageYard ? "" : '<div class="ppc-yard ppc-yard--strip" id="ppc-yard-panel" hidden>' + frameHtml() + listHtml(hereUrl, cur.li) + "</div>");
     if (atTop) document.body.insertBefore(nav, document.body.firstChild); else hdr.parentNode.insertBefore(nav, hdr.nextSibling);
     if (!isHome) {
@@ -664,6 +749,28 @@
     window.addEventListener("load", setStickyTop);
     /* Hash stations (Trains, Fit check, Veterans, …): a same-page hash change must rebuild the bar. */
     nav.setAttribute("data-ppc-loc", String(cur.li) + ":" + String(cur.si));
+    /* Transfer badge: a dot whose station is this very page switches the bar in place (no page change);
+       a dot for a #/? station of the other line opens that station. */
+    nav.addEventListener("click", function (e) {
+      var d = e.target.closest && e.target.closest(".ppc-metro__xd");
+      if (!d || d.classList.contains("is-on")) return;
+      var li = +d.getAttribute("data-ppc-x"), c = null;
+      XS.forEach(function (x) { if (x.li === li) c = x; });
+      if (!c || !c.plain) return;
+      e.preventDefault();
+      var NL = LINES[li];
+      savePref(norm(basePath()), NL.id, norm(basePath()));
+      AL = NL; alSi = c.si; sel = li; cur = { li: li, si: c.si };
+      nav.className = navClass(AL);
+      var wh = nav.querySelector(".ppc-metro__where"); if (wh) wh.innerHTML = whereHtml(AL, alSi);
+      var xr = nav.querySelector(".ppc-metro__xrow"); if (xr) xr.innerHTML = xferHtml(AL);
+      var wr = nav.querySelector(".ppc-al__wrap"); if (wr) wr.innerHTML = alHtml(AL, alSi);
+      accent(AL);
+      nav.setAttribute("data-ppc-loc", String(li) + ":" + String(c.si));
+      var nds = nav.querySelectorAll('.ppc-metro__xd[data-ppc-x="' + li + '"]');
+      for (var k = 0; k < nds.length; k++) if (nds[k].offsetParent) { nds[k].focus(); break; }
+      centerActive(nav); setStickyTop();
+    });
     if (!window.__ppcHashLoc) {
       window.__ppcHashLoc = 1;
       window.addEventListener("hashchange", function () {
