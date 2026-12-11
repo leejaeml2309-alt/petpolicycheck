@@ -160,3 +160,17 @@ html.sf-lock,html.sf-lock body{overflow:hidden}
 .sf-head h1,
 .sf-sub{text-align:center;}
 .sf-head__a{justify-content:center;}
+/* 2026-12-11 lot urgent (Marc): three regional stars, same geometry, one colour per star (--sc). Only the map changes. */
+.sf-svg--stars .sf-spine{stroke:var(--sc,#d9b765);stroke-width:4.5}
+.sf-svg--stars .sf-arm{stroke:var(--sc,#8fb6e0);opacity:.6}
+.sf-svg--stars .sf-cap{fill:var(--sc,#d9b765);stroke:#081426;stroke-width:2}
+.sf-svg--stars .sf-ring{stroke:var(--sc,#8fb6e0);opacity:.38}
+.sf-svg--stars .sf-ring2{stroke:var(--sc,#d9b765);opacity:.3}
+.sf-svg--stars .sf-hall-c{stroke:var(--sc,#d9b765)}
+.sf-svg--stars .sf-hall-i{stroke:var(--sc,#d9b765);opacity:.45}
+.sf-hall-k{fill:var(--sc,#f0d78c);font:800 22px Inter,system-ui,sans-serif;text-anchor:middle}
+.sf-hall-n{fill:#e6ebf5;font:700 9px Inter,system-ui,sans-serif;letter-spacing:.8px;text-anchor:middle;text-transform:uppercase}
+.sf-svg--stars .sf-conc{fill:var(--sc,#d9b765);font-size:15px;letter-spacing:1.8px}
+.sf-svg--stars .sf-gate{fill:var(--sc,#b9973f)}
+.sf-svg--stars .sf-jet{stroke:var(--sc,#5d79a6);opacity:.55}
+.sf-svg--stars .sf-lab{font-size:15px}.sf-svg--stars .sf-gate{font-size:10.5px}

@@ -44,8 +44,19 @@
     var ns = Math.max(st.fit, Math.min(st.max, st.s * f)), k = ns / st.s;
     st.tx = cx - (cx - st.tx) * k; st.ty = cy - (cy - st.ty) * k; st.s = ns; apply();
   }
+  /* 2026-12-11 (Marc): three regional stars. Desktop = one row, mobile (<= 820 px) = stacked; the builder
+     writes both layouts (data-row / data-col on the svg, data-row-t / data-col-t on each star). */
+  var stars = [].slice.call(svg.querySelectorAll(".sf-star"));
+  function arrange(mob) {
+    var k = mob ? "col" : "row", d = (svg.getAttribute("data-" + k) || "").split(" ");
+    if (!stars.length || d.length < 2) return;
+    W = +d[0]; H = +d[1];
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H);
+    stars.forEach(function (g) { g.setAttribute("transform", g.getAttribute("data-" + k + "-t")); });
+  }
   function layout() {
     var vw = vp.clientWidth || 1000, mob = window.innerWidth <= 820, vh;
+    arrange(mob);
     stage.style.width = W + "px"; stage.style.height = H + "px";
     if (mob) {
       vh = Math.round(vw * H / W);
