@@ -134,8 +134,8 @@ function buildMap(){
     gs.appendChild(p);
     /* KR/JP: English names (USA uses 2-letter codes). Tiny regions get
        USA-style leader lines when geo[a].callout is set by the geo pack. */
-    const useNames = !!(DATA && /^(KR|JP|UK|FR|DE|IT|ES|AU)$/.test(DATA.country||''));
-    const sameNameCity = /^(JP|KR)$/.test((DATA&&DATA.country)||'') && (g.cities||[]).some(c => c.n===g.name || c.n===g.name+' City' || g.name===(c.n||'').replace(/ City$/,''));
+    const useNames = !!(DATA && /^(KR|JP|UK|FR|DE|IT|ES|AU|PH)$/.test(DATA.country||''));
+    const sameNameCity = /^(JP|KR|PH)$/.test((DATA&&DATA.country)||'') && (g.cities||[]).some(c => c.n===g.name || c.n===g.name+' City' || g.name===(c.n||'').replace(/ City$/,''));
     if(sameNameCity){
       /* City marker already carries this name (Tokyo, Seoul, Osaka…). */
     } else if(g.callout && g.lx!=null && g.ly!=null){
@@ -148,7 +148,7 @@ function buildMap(){
       t.textContent = useNames ? g.name : a; gl.appendChild(t);
     }
   }
-  if(DATA && DATA.country==='JP' && Array.isArray(DATA.regionGroups)){
+  if(DATA && /^(JP|PH)$/.test(DATA.country||'') && Array.isArray(DATA.regionGroups)){
     for(const rg of DATA.regionGroups){
       const t=el('text',{id:'lg-'+(rg.id||rg.name),class:'lbl lbl-group','data-group':rg.name,x:rg.x,y:rg.y,'data-x0':rg.x,'data-y0':rg.y,'text-anchor':rg.anchor||'middle'});
       t.textContent=rg.name;
@@ -279,7 +279,7 @@ function buildAirports(){
     const g = el('g', {class:'ap'+(ap.zoomOnly?' ap-zoomonly':'')+(ap.major?' ap-major':''), role:'button', tabindex:ap.zoomOnly?'-1':'0', 'data-code':ap.code, 'data-region':region, 'data-citykey':region+'|'+ap.city, 'aria-label':ap.code+', '+ap.city});
     const mark=el('g',{class:'ap-mark'});
     const rootAp=document.getElementById('country-map');
-    const compactAp=!!(document.documentElement.classList.contains('accent-unionjack')||document.documentElement.classList.contains('accent-italy')||document.documentElement.classList.contains('accent-tricolore')||document.documentElement.classList.contains('accent-rojigualda')||document.documentElement.classList.contains('accent-hinomaru')||document.documentElement.classList.contains('accent-taegeuk')||document.documentElement.classList.contains('accent-ausflag')||(rootAp&&(rootAp.classList.contains('accent-unionjack')||rootAp.classList.contains('accent-italy')||rootAp.classList.contains('accent-tricolore')||rootAp.classList.contains('accent-rojigualda')||rootAp.classList.contains('accent-hinomaru')||rootAp.classList.contains('accent-taegeuk')||rootAp.classList.contains('accent-ausflag'))));
+    const compactAp=!!(document.documentElement.classList.contains('accent-unionjack')||document.documentElement.classList.contains('accent-italy')||document.documentElement.classList.contains('accent-tricolore')||document.documentElement.classList.contains('accent-rojigualda')||document.documentElement.classList.contains('accent-hinomaru')||document.documentElement.classList.contains('accent-taegeuk')||document.documentElement.classList.contains('accent-ausflag')||document.documentElement.classList.contains('accent-phflag')||(rootAp&&(rootAp.classList.contains('accent-unionjack')||rootAp.classList.contains('accent-italy')||rootAp.classList.contains('accent-tricolore')||rootAp.classList.contains('accent-rojigualda')||rootAp.classList.contains('accent-hinomaru')||rootAp.classList.contains('accent-taegeuk')||rootAp.classList.contains('accent-ausflag')||rootAp.classList.contains('accent-phflag'))));
     const aps=compactAp?0.62:1;
     mark.appendChild(el('rect', {class:'pad', x:(-8*aps).toFixed(2), y:(-8*aps).toFixed(2), width:(16*aps).toFixed(2), height:(16*aps).toFixed(2), rx:(2*aps).toFixed(2), transform:'rotate(45)'}));
     mark.appendChild(el('path', {class:'glyph', d:PLANE, transform:`translate(${(-6.2*aps).toFixed(3)},${(-6.2*aps).toFixed(3)}) scale(${(0.52*aps).toFixed(4)})`}));
@@ -712,7 +712,7 @@ function resolveLabelOverlaps(){
   if(window.PPC_LABEL_PLAN) return;
   const m=$('#map'); if(!m) return;
   const _cc0=(typeof DATA!=='undefined' && DATA.country)||'';
-  if(/^(FR|UK|DE|IT|ES|JP|KR)$/.test(_cc0)){
+  if(/^(FR|UK|DE|IT|ES|JP|KR|PH)$/.test(_cc0)){
     m.querySelectorAll('#g-lb text.lbl').forEach(t=>{
       const ts=t.querySelectorAll('tspan');
       if(!ts.length) return;
@@ -760,7 +760,7 @@ function resolveLabelOverlaps(){
   const nAp=[...m.querySelectorAll('#g-ap .ap')].filter(g=>getComputedStyle(g).display!=='none').length;
   const cc=(typeof DATA!=='undefined' && DATA.country)||(document.getElementById('usa-map')&&'US')||'';
   /* Marc 09:03 KST: at 390, crowded maps keep capitals + major airports; region names wait for zoom. */
-  const crowdedMobile=full && mapBox.width<500 && (/^(FR|UK|DE|US|IT|ES|JP|KR)$/.test(cc));
+  const crowdedMobile=full && mapBox.width<500 && (/^(FR|UK|DE|US|IT|ES|JP|KR|PH)$/.test(cc));
   const items=[];
   m.querySelectorAll('#g-lb text.lbl').forEach(t=>{
     _restorePos(t);
@@ -778,8 +778,8 @@ function resolveLabelOverlaps(){
       orig:{x:+(t.dataset.ox), y:+(t.dataset.oy), anchor:t.dataset.ota||t.getAttribute('text-anchor')||'middle'}});
   });
   const tight=/^(IT|ES)$/.test(cc);
-  const compact=/^(FR|UK|DE|IT|ES|JP|KR)$/.test(cc);
-  const jpkr=/^(JP|KR)$/.test(cc);
+  const compact=/^(FR|UK|DE|IT|ES|JP|KR|PH)$/.test(cc);
+  const jpkr=/^(JP|KR|PH)$/.test(cc);
   function pushCity(t,g){
     if(!t) return;
     _restorePos(t);
@@ -992,7 +992,7 @@ function resolveLabelOverlaps(){
    markers and borders) so type is never hidden by a later region's fill. */
 function hoistMapLabels(){
   const cc=(typeof DATA!=='undefined' && DATA.country)||'';
-  if(!/^(JP|KR|IT|ES|FR|CA|MX)$/.test(cc)) return;
+  if(!/^(JP|KR|IT|ES|FR|CA|MX|PH)$/.test(cc)) return;
   const svg=$('#map'); if(!svg) return;
   const top=$('#g-lb'); if(!top) return;
   svg.appendChild(top);
@@ -1184,6 +1184,7 @@ function empty(){
 function defaultRegion(){
   if(DATA.country==='KR' && GEO['11']) return '11'; /* Seoul */
   if(DATA.country==='JP' && GEO['13']) return '13'; /* Tokyo */
+  if(DATA.country==='PH' && GEO['NCR']) return 'NCR'; /* Manila, MNL */
   if(DATA.country==='AU' && GEO['VIC']) return 'VIC'; /* Melbourne PEQ arrival */
 
   if(DATA.country==='CA') return 'ON';

@@ -1,0 +1,177 @@
+/* Philippines map (phflag) 2026-12-12 — loaded only on /countries/philippines-map.html (EN + ES).
+   Japan "Cockpit" template, flag fills (blue / red / sky tint), gold selection unchanged.
+   Label code = USA option A: ivory regions (uppercase), amber italic cities,
+   bold gold capital, cyan mono IATA codes, dark ink halo only.
+   The packer (tools/pack-philippines-labels.py) is the source of truth for rest/zoom visibility. */
+
+#map-switch .msw-tab.accent-phflag i,
+.accent-phflag i{background:linear-gradient(180deg,#0038A8 50%,#CE1126 50%);box-shadow:inset 0 0 0 1.5px #FCD116,0 0 0 2px #0b1719,0 0 0 3px rgba(0,56,168,.45)}
+#map-switch .msw-tab.accent-phflag.is-current,
+.accent-phflag.is-current{border-color:#FCD116;background:color-mix(in srgb,#0038A8 16%,#0f2226)}
+html.accent-phflag #country-map{--accent:#0038A8;--accent-ink:#f4efe6}
+
+html.accent-phflag #country-map.map-lbl-sm,
+#country-map.accent-phflag.map-lbl-sm,
+html.accent-phflag #country-map.map-lbl-sm svg#map,
+#country-map.accent-phflag.map-lbl-sm svg#map{
+  --lbl-region-px:7px;
+  --lbl-city-px:8.5px;
+  --lbl-capital-px:9.5px;
+  --lbl-airport-px:8.5px;
+  --lbl-group-px:7px;
+  --lbl-region:#F4EFE6;
+  --lbl-city:#FFB547;
+  --lbl-capital:#FFD56A;
+  --lbl-airport:#7ED0E6;
+  --lbl-region-on-dark:#F4EFE6;
+  --lbl-city-on-dark:#FFB547;
+  --lbl-capital-on-dark:#FFD56A;
+  --lbl-airport-on-dark:#7ED0E6;
+  --lbl-halo:#0B1719;
+}
+@media (max-width:640px){
+  html.accent-phflag #country-map.map-lbl-sm,
+  #country-map.accent-phflag.map-lbl-sm,
+  html.accent-phflag #country-map.map-lbl-sm svg#map,
+  #country-map.accent-phflag.map-lbl-sm svg#map{
+    --lbl-region-px:6px;
+    --lbl-city-px:7.4px;
+    --lbl-capital-px:8.2px;
+    --lbl-airport-px:7.4px;
+    --lbl-group-px:6px;
+  }
+}
+
+/* Flag fills: Philippine blue, red and a sky-blue tint (ivory type ≥3:1 even before the halo). */
+html.accent-phflag #country-map.map-lbl-sm .st.st-t1,
+#country-map.accent-phflag.map-lbl-sm .st.st-t1,
+html.accent-phflag #country-map .st.st-t1{fill:#0038A8 !important}
+html.accent-phflag #country-map.map-lbl-sm .st.st-t2,
+#country-map.accent-phflag.map-lbl-sm .st.st-t2,
+html.accent-phflag #country-map .st.st-t2{fill:#4A72C2 !important}
+html.accent-phflag #country-map.map-lbl-sm .st.st-t3,
+#country-map.accent-phflag.map-lbl-sm .st.st-t3,
+html.accent-phflag #country-map .st.st-t3{fill:#C8102E !important}
+html.accent-phflag #country-map.map-lbl-sm .st.st-t4,
+#country-map.accent-phflag.map-lbl-sm .st.st-t4,
+html.accent-phflag #country-map .st.st-t4{fill:#8E0E22 !important}
+html.accent-phflag #country-map .st{stroke:#0B1719;stroke-width:.6}
+html.accent-phflag #country-map .st:hover{filter:brightness(1.12) !important;stroke:#f4efe6 !important;stroke-width:1.15 !important}
+html.accent-phflag #country-map.map-lbl-sm .st.sel,
+html.accent-phflag #country-map.map-lbl-sm .st.sel:hover,
+#country-map.accent-phflag.map-lbl-sm .st.sel,
+#country-map.accent-phflag.map-lbl-sm .st.sel:hover{
+  fill:#6d5a2c !important;
+  stroke:#f0d58c !important;
+  stroke-width:2 !important;
+  filter:none !important;
+}
+
+/* Common halo for every label */
+html.accent-phflag #country-map.map-lbl-sm .lbl,
+html.accent-phflag #country-map.map-lbl-sm .lbl.sel,
+html.accent-phflag #country-map.map-lbl-sm .lbl.lbl-on-dark,
+html.accent-phflag #country-map.map-lbl-sm .ct text,
+html.accent-phflag #country-map.map-lbl-sm .ap text,
+html.accent-phflag #country-map.map-lbl-sm .ap text.map-label,
+html.accent-phflag #country-map.map-lbl-sm .ap text.map-name,
+html.accent-phflag #country-map.map-lbl-sm #g-lb text.lbl,
+html.accent-phflag #country-map.map-lbl-sm #g-lb text.ct-label,
+html.accent-phflag #country-map.map-lbl-sm #g-lb text.ap-label{
+  stroke:#0B1719 !important;
+  stroke-width:calc(2.6px * 975 / var(--map-w-px, 975) * var(--kt, 1)) !important;
+  stroke-linejoin:round !important;
+  stroke-linecap:round !important;
+  paint-order:stroke fill !important;
+  -webkit-text-stroke:0 !important;
+  text-shadow:none !important;
+  filter:none !important;
+}
+/* Regions: ivory, uppercase, Inter 600 */
+html.accent-phflag #country-map.map-lbl-sm .lbl,
+html.accent-phflag #country-map.map-lbl-sm .lbl.lbl-on-dark,
+html.accent-phflag #country-map.map-lbl-sm #g-lb text.lbl{
+  fill:#F4EFE6 !important;
+  font-family:Inter,system-ui,sans-serif !important;
+  font-weight:600 !important;
+  font-style:normal !important;
+  text-transform:uppercase;
+  letter-spacing:.03em;
+}
+html.accent-phflag #country-map.map-lbl-sm .lbl.sel{fill:#fff7df !important}
+/* Cities: amber italic 500 */
+html.accent-phflag #country-map.map-lbl-sm .ct text,
+html.accent-phflag #country-map.map-lbl-sm .ct text.lbl-on-dark,
+html.accent-phflag #country-map.map-lbl-sm #g-lb text.ct-label,
+html.accent-phflag #country-map.map-lbl-sm #g-lb text.ct-label.lbl-on-dark{
+  fill:#FFB547 !important;
+  font-family:Inter,system-ui,sans-serif !important;
+  font-style:italic !important;
+  font-weight:500 !important;
+}
+/* Capital: bold gold, upright */
+html.accent-phflag #country-map.map-lbl-sm .ct.cap text,
+html.accent-phflag #country-map.map-lbl-sm .ct.cap text.lbl-on-dark,
+html.accent-phflag #country-map.map-lbl-sm #g-lb text.ct-label.is-cap,
+html.accent-phflag #country-map.map-lbl-sm #g-lb text.ct-label.is-cap.lbl-on-dark,
+html.accent-phflag #country-map.map-lbl-sm .lbl-cap{
+  fill:#FFD56A !important;
+  font-style:normal !important;
+  font-weight:700 !important;
+}
+/* Airports: cyan mono 700 */
+html.accent-phflag #country-map.map-lbl-sm .ap text,
+html.accent-phflag #country-map.map-lbl-sm .ap text.map-label,
+html.accent-phflag #country-map.map-lbl-sm .ap text.map-name,
+html.accent-phflag #country-map.map-lbl-sm .ap text.lbl-on-dark,
+html.accent-phflag #country-map.map-lbl-sm #g-lb text.ap-label,
+html.accent-phflag #country-map.map-lbl-sm #g-lb text.ap-label.lbl-on-dark{
+  fill:#7ED0E6 !important;
+  font-family:ui-monospace,"Cascadia Mono","Segoe UI Mono",Menlo,Consolas,monospace !important;
+  font-style:normal !important;
+  font-weight:700 !important;
+  letter-spacing:.04em;
+}
+
+/* Markers */
+html.accent-phflag #country-map.map-lbl-sm .ap .pad{fill:#0B1719 !important;stroke:#7ED0E6 !important;stroke-width:1.3 !important}
+html.accent-phflag #country-map.map-lbl-sm .ap .glyph{fill:#7ED0E6 !important}
+html.accent-phflag #country-map.map-lbl-sm .ap.sel .pad{fill:#6d5a2c !important;stroke:#f0d58c !important}
+html.accent-phflag #country-map.map-lbl-sm .ct circle:not(.ring){fill:#e9dfc6 !important;stroke:#0B1719 !important;stroke-width:1.2 !important}
+html.accent-phflag #country-map.map-lbl-sm .ct.cap circle:not(.ring){fill:#FFD56A !important;stroke:#0B1719 !important;stroke-width:1.4 !important}
+html.accent-phflag #country-map.map-lbl-sm .ct.cap .ring{stroke:#FFD56A !important;fill:none !important}
+html.accent-phflag #country-map.map-lbl-sm #g-ap-link line.ap-link,
+html.accent-phflag #country-map.map-lbl-sm line.ap-link{
+  fill:none !important;stroke:#7ED0E6 !important;stroke-opacity:.6 !important;stroke-width:.8px !important;
+  vector-effect:non-scaling-stroke !important;pointer-events:none !important;stroke-linecap:round !important;
+}
+html.accent-phflag #country-map.map-lbl-sm #g-ap-link line.ap-link.ppc-lbl-hide{display:none !important}
+html.accent-phflag #country-map.map-lbl-sm .lbl-lead{stroke:#F4EFE6 !important;stroke-opacity:.75 !important}
+
+/* Symbol legend + typography key (same chips as USA / Canada / Mexico option A) */
+html.accent-phflag #country-map .legend .lg-sel{background:#6d5a2c !important;border:0 !important;box-shadow:0 0 0 1px #f0d58c !important;width:10px;height:10px;border-radius:50%;display:inline-block;vertical-align:-1px;margin-right:5px}
+html.accent-phflag #country-map .legend .lg-cap{background:#FFD56A !important;border:0 !important;box-shadow:0 0 0 1.4px #0B1719 !important;width:10px;height:10px;border-radius:50%;display:inline-block;vertical-align:-1px;margin-right:5px}
+html.accent-phflag #country-map .legend .lg-city{background:#e9dfc6 !important;border:0 !important;box-shadow:0 0 0 1px #0B1719 !important;width:10px;height:10px;border-radius:50%;display:inline-block;vertical-align:-1px;margin-right:5px}
+html.accent-phflag #country-map .legend .lg-ap{color:#7ED0E6}
+html.accent-phflag #country-map .lbl-legend{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:10px 16px;align-items:center;
+  margin:10px 4px 0;padding:8px 4px 0;border-top:1px solid rgba(255,255,255,.08);
+  font:600 12px/1.3 Inter,system-ui,sans-serif;color:#d7ddd8;
+}
+html.accent-phflag #country-map .lbl-legend span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap;background:transparent !important;padding:0 !important;border-radius:0 !important;box-shadow:none !important;color:#d7ddd8}
+html.accent-phflag #country-map .lbl-legend i,
+html.accent-phflag #country-map .lbl-legend b{display:inline-block;width:auto !important;height:auto !important;margin:0;vertical-align:baseline;box-shadow:none !important;border:0}
+html.accent-phflag #country-map .lbl-legend .ll-r i{color:#F4EFE6;background:#0B1719 !important;border-radius:2px !important;padding:1px 5px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;font-style:normal}
+html.accent-phflag #country-map .lbl-legend .ll-c i{color:#FFB547;background:#0B1719 !important;border-radius:2px !important;padding:1px 5px;font-size:10px;font-style:italic;font-weight:500}
+html.accent-phflag #country-map .lbl-legend .ll-k i{color:#FFD56A;background:#0B1719 !important;border-radius:2px !important;padding:1px 5px;font-size:10px;font-style:normal;font-weight:700}
+html.accent-phflag #country-map .lbl-legend .ll-a b{color:#7ED0E6;background:#0B1719;border-radius:3px;padding:1px 6px;font-size:10px;font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-style:normal}
+@media (max-width:900px){html.accent-phflag #country-map .lbl-legend{margin-top:8px;font-size:11px}}
+
+/* Japan pattern: the three island groups at full view, region names on zoom only. */
+#country-map.accent-phflag.map-lbl-sm svg#map:not(.is-zoomed) #g-lb text.lbl:not(.lbl-group),
+#country-map.accent-phflag.map-lbl-sm svg#map:not(.is-zoomed) #g-lb .lbl-lead{display:none !important}
+#country-map.accent-phflag.map-lbl-sm svg#map.is-zoomed .lbl-group{display:none !important}
+html.accent-phflag #country-map.map-lbl-sm .lbl.lbl-group{letter-spacing:.22em !important;fill:#F4EFE6 !important}
+#country-map.accent-phflag.map-lbl-sm svg#map:not(.is-zoomed) #g-ct .ct:not(.cap):not(.major),
+#country-map.accent-phflag.map-lbl-sm svg#map:not(.is-zoomed) #g-ct .ct:not(.cap):not(.major) text,
+#country-map.accent-phflag.map-lbl-sm svg#map:not(.is-zoomed) #g-lb text.ct-label:not(.is-cap):not(.is-major){display:none !important}
