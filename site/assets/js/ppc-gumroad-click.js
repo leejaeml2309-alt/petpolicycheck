@@ -16,7 +16,7 @@
     if(DBG)p.debug_mode=true;
     try{ if(typeof window.gtag==='function') window.gtag('event','gumroad_click',p); window.__ppcLastGumroad=p; }catch(e){}
     /* Meta Pixel: Gumroad checkout start (independent of GA4). */
-    try{ if(typeof window.fbq==='function') window.fbq('track','InitiateCheckout'); }catch(e){}
+    try{ var ok=false; try{ ok=localStorage.getItem('ppc-cookie-consent')==='granted'; }catch(e){} if(ok && typeof window.fbq==='function') window.fbq('track','InitiateCheckout'); }catch(e){}
   }
   document.addEventListener('click',on,true);
   document.addEventListener('auxclick',on,true);

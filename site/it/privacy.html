@@ -67,24 +67,28 @@
 <link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261211xfer1">
 <link rel="stylesheet" href="/assets/css/pcc-jour8.css?v=20261204r1">
-<!-- Meta Pixel Code -->
+<!-- Meta Pixel Code (Meta Pixel 1150421140952610): loads only after the visitor accepts optional cookies in the cookie banner (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). No noscript pixel, so no hit without consent. -->
 <script>
-if(!window.__pccMetaPixelInit){window.__pccMetaPixelInit=1;
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1150421140952610');
-fbq('track', 'PageView');
-}
+(function(){
+  function granted(){ try{ return localStorage.getItem('ppc-cookie-consent')==='granted'; }catch(e){ return false; } }
+  window.__pccMetaPixelLoad=function(){
+    if(!granted()||window.__pccMetaPixelInit) return;
+    window.__pccMetaPixelInit=1;
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('consent', 'grant');
+    fbq('init', '1150421140952610');
+    fbq('track', 'PageView');
+  };
+  window.__pccMetaPixelLoad();
+})();
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1150421140952610&ev=PageView&noscript=1"
-/></noscript>
 <!-- End Meta Pixel Code -->
 </head>
 <body class="v-c">
@@ -128,7 +132,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h2>Hosting (GitHub Pages)</h2>
 <p>Il sito è ospitato su GitHub Pages, un servizio di GitHub, Inc. Quando carica una pagina, i server di GitHub possono registrare informazioni tecniche come il Suo indirizzo IP, il tipo di browser e la pagina richiesta, per motivi di sicurezza e operativi. Non riceviamo né controlliamo tali registri. Si veda la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" rel="noopener" target="_blank">GitHub Privacy Statement</a>.</p>
 <h2>Cookie</h2>
-<p>Il nostro codice non imposta cookie. Il servizio di analisi di terzi descritto di seguito, e Amazon Associates su alcune pagine prodotto, possono impostare e leggere cookie, o usare tecnologie simili come web beacon e identificatori del dispositivo, quando visita le nostre pagine o fa clic su un collegamento. Può bloccare o eliminare i cookie nelle impostazioni del browser.</p>
+<p>Il nostro codice non imposta cookie. I servizi di misurazione di terzi descritti di seguito (<span translate="no">Google Analytics</span> e, solo se accetta i cookie facoltativi, il <span translate="no">Meta Pixel</span>), e Amazon Associates su alcune pagine prodotto, possono impostare e leggere cookie, o usare tecnologie simili come web beacon e identificatori del dispositivo, quando visita le nostre pagine o fa clic su un collegamento. Può bloccare o eliminare i cookie nelle impostazioni del browser.</p>
 <h2>Google AdSense</h2>
 <p>Al momento non carichiamo Google AdSense su queste pagine, quindi oggi da questo sito non vengono impostati cookie di AdSense. Se mostreremo di nuovo unità AdSense, Google e i suoi fornitori potranno usare cookie per mostrare annunci basati su visite precedenti. Può utilizzare <a href="https://adssettings.google.com" rel="noopener" target="_blank">Google Ads Settings</a> e <a href="https://www.aboutads.info" rel="noopener" target="_blank">www.aboutads.info</a>. Se usa tali controlli, eventuali unità future non sarebbero personalizzate.</p>
 <p>Per saperne di più, si veda <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">How Google uses information from sites or apps that use our services</a>.</p>
@@ -138,6 +142,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h2>Analisi</h2>
 <p>Utilizziamo Google Analytics 4 per vedere quali pagine vengono aperte. Il flusso di misurazione è relativo a petpolicycheck.com (ID di misurazione G-K45B2WNXMC). Raccoglie visualizzazioni di pagina ed eventi, ad esempio la pagina che Lei ha aperto. Google può trattare tali dati, compresi dettagli tecnici come il Suo indirizzo IP, il browser e il dispositivo. Si veda <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google's Privacy Policy</a> e <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">How Google uses information from sites or apps that use our services</a>.</p>
 <p>Può rinunciare a Google Analytics con il <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">Google Analytics Opt-out Browser Add-on</a>, oppure bloccando i cookie nel browser. Se aggiungeremo un altro strumento di analisi, questa pagina sarà aggiornata prima, per indicarne il nome, che cosa raccoglie e come rinunciare.</p>
+<p>Utilizziamo anche il <span translate="no">Meta Pixel</span> (Meta Platforms) per misurare le visite e le conversioni pubblicitarie, ad esempio i clic verso un pagamento <span translate="no">Gumroad</span>, per capire come funzionano i nostri annunci. Il <span translate="no">Meta Pixel</span> si carica solo dopo che Lei accetta i cookie facoltativi nell'avviso sui cookie; se rifiuta, o finché non ha scelto, non viene caricato. Può modificare o revocare la Sua scelta in qualsiasi momento: <button type="button" data-ppc-cookie-settings style="font:inherit;font-size:.95em;padding:6px 14px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;cursor:pointer">Impostazioni cookie</button>. Si veda l'<a href="https://www.facebook.com/privacy/policy/" rel="noopener" target="_blank">Informativa sulla privacy di Meta</a>.</p>
 <h2 data-pd="pet-desk">Pet Desk Enterprise · Agency: abbonamento, chiave di licenza e accesso al Desk</h2>
 <p>Quando si abbona, Gumroad, Inc. raccoglie i Suoi dati di pagamento, compresi l'indirizzo email e la carta, in qualità di Merchant of Record. Non vediamo mai i dati della Sua carta. Gumroad ci comunica l'email di acquisto, la chiave di licenza e lo stato dell'abbonamento (attivo, disdetto, terminato o rimborsato).</p>
 <p>Quando apre il Suo Pet Desk su petpolicycheck.com/pro/desk/, il nostro server (una Edge Function di Supabase, con database ospitato a Seul, Repubblica di Corea) verifica la chiave di licenza tramite l'API delle licenze di Gumroad. Conserviamo solo un'impronta (hash) della chiave e i suoi ultimi 4 caratteri, l'email di acquisto, lo stato e le date dell'abbonamento, il nome dell'agenzia che inserisce, le compagnie che segue e i passaporti che emette (itinerario, lingue, riferimento cliente facoltativo e data). Il Suo browser conserva sessione e chiave nella memoria locale fino alla disconnessione. Usiamo questi dati solo per darLe accesso, gestire il Suo account (i fascicoli cliente che crea e le postazioni in uso) e assisterLa. Non li vendiamo e non li usiamo per la pubblicità.</p>
@@ -168,6 +173,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/it/terms.html">Terms</a>.</p></div></footer>
 <script defer="" src="/assets/site-search.js?v=20261207name1"></script>
 <script defer="" src="/assets/ppc-header.js?v=20261110footerk9"></script>
-<script defer src="/assets/js/ppc-cookie.js?v=20261129b1"></script>
+<script defer src="/assets/js/ppc-cookie.js?v=20261212ck1"></script>
 <script src="/assets/js/ppc-metro.js?v=20261211xfer1" defer></script>
 </body></html>

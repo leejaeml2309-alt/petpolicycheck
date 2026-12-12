@@ -62,24 +62,28 @@
 <link rel="stylesheet" href="../assets/site-search.css?v=20261117sb2">
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261211xfer1"><link rel="stylesheet" id="ppc-ticket-css" href="/assets/css/ppc-ticket.css?v=20261128tk8">
 <link rel="stylesheet" href="/assets/css/pcc-jour6.css?v=20261204j6">
-<!-- Meta Pixel Code -->
+<!-- Meta Pixel Code (Meta Pixel 1150421140952610): loads only after the visitor accepts optional cookies in the cookie banner (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). No noscript pixel, so no hit without consent. -->
 <script>
-if(!window.__pccMetaPixelInit){window.__pccMetaPixelInit=1;
-!function(f,b,e,v,n,t,s)
-{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-n.queue=[];t=b.createElement(e);t.async=!0;
-t.src=v;s=b.getElementsByTagName(e)[0];
-s.parentNode.insertBefore(t,s)}(window, document,'script',
-'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '1150421140952610');
-fbq('track', 'PageView');
-}
+(function(){
+  function granted(){ try{ return localStorage.getItem('ppc-cookie-consent')==='granted'; }catch(e){ return false; } }
+  window.__pccMetaPixelLoad=function(){
+    if(!granted()||window.__pccMetaPixelInit) return;
+    window.__pccMetaPixelInit=1;
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('consent', 'grant');
+    fbq('init', '1150421140952610');
+    fbq('track', 'PageView');
+  };
+  window.__pccMetaPixelLoad();
+})();
 </script>
-<noscript><img height="1" width="1" style="display:none"
-src="https://www.facebook.com/tr?id=1150421140952610&ev=PageView&noscript=1"
-/></noscript>
 <!-- End Meta Pixel Code -->
 </head>
 <body class="v-c"><a class="skip" href="#main" data-i18n="site.skip">Skip to content</a>
@@ -118,5 +122,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="../assets/site-search.js?v=20261207name1" defer=""></script>
 <script src="../assets/ppc-header.js?v=20261110footerk9" defer=""></script>
 <script src="/assets/js/ppc-metro.js?v=20261211xfer1" defer=""></script><script src="/assets/js/ppc-ticket-frames.js?v=20261202es1" defer=""></script>
-<script defer="" src="/assets/js/ppc-cookie.js?v=20261129b1"></script>
+<script defer="" src="/assets/js/ppc-cookie.js?v=20261212ck1"></script>
 </body></html>
