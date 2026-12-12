@@ -15,6 +15,12 @@
   if(navigator.webdriver===true) skip=true;
   if(/HeadlessChrome|Headless|PhantomJS|Lighthouse|Chrome-Lighthouse|PageSpeed|GTmetrix|bot|crawler|spider|Playwright|Puppeteer/i.test(navigator.userAgent||'')) skip=true;
   if(skip) return;
+  /* Option B (2026-12-12): GA4 loads only after the visitor accepts optional cookies (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). */
+  window.__pccLoadGA4=function(){
+    if(window.__pccGA4Init) return;
+    var ok=false; try{ ok=localStorage.getItem('ppc-cookie-consent')==='granted'; }catch(e){}
+    if(!ok) return;
+    window.__pccGA4Init=1;
   var s=document.createElement('script');
   s.async=true;
   s.src='https://www.googletagmanager.com/gtag/js?id=G-K45B2WNXMC';
@@ -24,6 +30,8 @@
   window.gtag=gtag;
   gtag('js',new Date());
   gtag('config','G-K45B2WNXMC');
+  };
+  window.__pccLoadGA4();
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -141,7 +149,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h2>Analytics</h2>
 <p>We use Google Analytics 4 to see which pages people open. The measurement stream is for petpolicycheck.com (measurement ID G-K45B2WNXMC). It collects page views and events, such as the page you opened. Google may process that data, including technical details such as your IP address, browser and device. See <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Google's Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">How Google uses information from sites or apps that use our services</a>.</p>
 <p>You can opt out of Google Analytics with the <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">Google Analytics Opt-out Browser Add-on</a>, or by blocking cookies in your browser. If we add another analytics tool, this page will be updated first to name it, what it collects and how to opt out.</p>
-<p>We also use the <span translate="no">Meta Pixel</span> (Meta Platforms) to measure visits and advertising conversions, such as clicks to a <span translate="no">Gumroad</span> checkout, so we can see how our ads perform. The <span translate="no">Meta Pixel</span> loads only after you accept optional cookies in the cookie banner; if you decline, or until you choose, it is not loaded. You can change or withdraw your choice at any time: <button type="button" data-ppc-cookie-settings style="font:inherit;font-size:.95em;padding:6px 14px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;cursor:pointer">Cookie settings</button>. See <a href="https://www.facebook.com/privacy/policy/" rel="noopener" target="_blank">Meta's Privacy Policy</a>.</p>
+<p>We also use the <span translate="no">Meta Pixel</span> (Meta Platforms) to measure visits and advertising conversions, such as clicks to a <span translate="no">Gumroad</span> checkout, so we can see how our ads perform. <span translate="no">Google Analytics</span> and the <span translate="no">Meta Pixel</span> both load only after you accept optional cookies in the cookie banner; if you decline, or until you choose, neither is loaded. You can change or withdraw your choice at any time: <button type="button" data-ppc-cookie-settings style="font:inherit;font-size:.95em;padding:6px 14px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;cursor:pointer">Cookie settings</button>. See <a href="https://www.facebook.com/privacy/policy/" rel="noopener" target="_blank">Meta's Privacy Policy</a>.</p>
 <h2 data-pd="pet-desk">Pet Desk Enterprise · Agency: subscription, license key and desk access</h2>
 <p>When you subscribe, Gumroad, Inc. collects your checkout details, including your email address and payment card, as Merchant of Record. We never see your card details. Gumroad gives us your purchase email, your license key and the status of your subscription (active, cancelled, ended or refunded).</p>
 <p>When you open your Pet Desk at petpolicycheck.com/pro/desk/, our server (a Supabase Edge Function, database hosted in Seoul, Republic of Korea) checks your license key with Gumroad's license API. We store only a fingerprint (hash) of the key and its last 4 characters, your purchase email, the subscription status and dates, the agency name you enter, your watched airlines, and the passports you issue (route, languages, optional client reference and date). Your browser keeps your session and key in its local storage until you log out. We use this data only to give you access, run your account (the client files you create and the seats in use) and support you. We do not sell it or use it for advertising.</p>
@@ -174,5 +182,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="assets/site-search.js?v=20261207name1" defer></script>
 <script src="assets/ppc-header.js?v=20261110footerk9" defer></script>
 <script src="/assets/js/ppc-metro.js?v=20261211xfer1" defer></script><script src="/assets/js/ppc-ticket-frames.js?v=20261202es1" defer></script>
-<script defer src="/assets/js/ppc-cookie.js?v=20261212ck1"></script>
+<script defer src="/assets/js/ppc-cookie.js?v=20261212ck2"></script>
 </body></html>

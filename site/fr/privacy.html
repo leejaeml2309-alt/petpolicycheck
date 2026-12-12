@@ -17,6 +17,12 @@
   if(navigator.webdriver===true) skip=true;
   if(/HeadlessChrome|Headless|PhantomJS|Lighthouse|Chrome-Lighthouse|PageSpeed|GTmetrix|bot|crawler|spider|Playwright|Puppeteer/i.test(navigator.userAgent||'')) skip=true;
   if(skip) return;
+  /* Option B (2026-12-12): GA4 loads only after the visitor accepts optional cookies (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). */
+  window.__pccLoadGA4=function(){
+    if(window.__pccGA4Init) return;
+    var ok=false; try{ ok=localStorage.getItem('ppc-cookie-consent')==='granted'; }catch(e){}
+    if(!ok) return;
+    window.__pccGA4Init=1;
   var s=document.createElement('script');
   s.async=true;
   s.src='https://www.googletagmanager.com/gtag/js?id=G-K45B2WNXMC';
@@ -26,6 +32,8 @@
   window.gtag=gtag;
   gtag('js',new Date());
   gtag('config','G-K45B2WNXMC');
+  };
+  window.__pccLoadGA4();
 })();
 </script>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
@@ -140,7 +148,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h2>Mesure d’audience</h2>
 <p>Nous utilisons Google Analytics 4 pour savoir quelles pages sont consultées. Le flux de mesure concerne petpolicycheck.com (ID de mesure G-K45B2WNXMC). Il collecte les pages vues et les événements, comme la page que vous avez ouverte. Google peut traiter ces données, y compris des détails techniques tels que votre adresse IP, votre navigateur et votre appareil. Consultez les <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">règles de confidentialité de Google</a> et <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">Comment Google utilise les informations des sites ou applications qui utilisent ses services</a>.</p>
 <p>Vous pouvez désactiver Google Analytics avec le <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">module complémentaire de navigateur pour la désactivation de Google Analytics</a>, ou en bloquant les cookies dans votre navigateur. Si nous ajoutons un autre outil de mesure d’audience, cette page sera d’abord mise à jour pour indiquer son nom, ce qu’il collecte et comment le désactiver.</p>
-<p>Nous utilisons également le <span translate="no">Meta Pixel</span> (Meta Platforms) pour mesurer les visites et les conversions publicitaires, comme les clics vers un paiement <span translate="no">Gumroad</span>, afin de voir comment nos publicités fonctionnent. Le <span translate="no">Meta Pixel</span> ne se charge qu’après votre acceptation des cookies optionnels dans le bandeau cookies ; si vous refusez, ou tant que vous n’avez pas choisi, il n’est pas chargé. Vous pouvez modifier ou retirer votre choix à tout moment : <button type="button" data-ppc-cookie-settings style="font:inherit;font-size:.95em;padding:6px 14px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;cursor:pointer">Paramètres des cookies</button>. Consultez la <a href="https://www.facebook.com/privacy/policy/" rel="noopener" target="_blank">politique de confidentialité de Meta</a>.</p>
+<p>Nous utilisons également le <span translate="no">Meta Pixel</span> (Meta Platforms) pour mesurer les visites et les conversions publicitaires, comme les clics vers un paiement <span translate="no">Gumroad</span>, afin de voir comment nos publicités fonctionnent. <span translate="no">Google Analytics</span> et le <span translate="no">Meta Pixel</span> ne se chargent tous les deux qu’après votre acceptation des cookies optionnels dans le bandeau cookies ; si vous refusez, ou tant que vous n’avez pas choisi, aucun des deux n’est chargé. Vous pouvez modifier ou retirer votre choix à tout moment : <button type="button" data-ppc-cookie-settings style="font:inherit;font-size:.95em;padding:6px 14px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;cursor:pointer">Paramètres des cookies</button>. Consultez la <a href="https://www.facebook.com/privacy/policy/" rel="noopener" target="_blank">politique de confidentialité de Meta</a>.</p>
 <h2 data-pd="pet-desk">Pet Desk Enterprise · Agency : abonnement, clé de licence et accès au Desk</h2>
 <p>Lorsque vous vous abonnez, Gumroad, Inc. collecte vos informations de paiement, dont votre adresse email et votre carte, en tant que Merchant of Record. Nous ne voyons jamais les données de votre carte. Gumroad nous transmet votre email d’achat, votre clé de licence et le statut de votre abonnement (actif, résilié, terminé ou remboursé).</p>
 <p>Lorsque vous ouvrez votre Pet Desk sur petpolicycheck.com/pro/desk/, notre serveur (une Edge Function Supabase, base de données hébergée à Séoul, République de Corée) vérifie votre clé de licence auprès de l’API de licences de Gumroad. Nous conservons uniquement une empreinte (hachage) de la clé et ses 4 derniers caractères, votre email d’achat, le statut et les dates de l’abonnement, le nom d’agence que vous saisissez, vos compagnies suivies et les passeports que vous émettez (itinéraire, langues, référence client facultative et date). Votre navigateur garde votre session et votre clé dans son stockage local jusqu’à votre déconnexion. Nous utilisons ces données uniquement pour vous donner accès, gérer votre compte (les dossiers client que vous créez et les postes en cours d’utilisation) et vous assister. Nous ne les vendons pas et ne les utilisons pas pour la publicité.</p>
@@ -172,6 +180,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/fr/terms.html">Terms</a>.</p></div></footer>
 <script defer="" src="/assets/site-search.js?v=20261207name1"></script>
 <script defer="" src="/assets/ppc-header.js?v=20261110footerk9"></script>
-<script defer src="/assets/js/ppc-cookie.js?v=20261212ck1"></script>
+<script defer src="/assets/js/ppc-cookie.js?v=20261212ck2"></script>
 <script src="/assets/js/ppc-metro.js?v=20261211xfer1" defer></script>
 </body></html>

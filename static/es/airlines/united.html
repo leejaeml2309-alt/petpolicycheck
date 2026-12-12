@@ -16,6 +16,12 @@
   if(navigator.webdriver===true) skip=true;
   if(/HeadlessChrome|Headless|PhantomJS|Lighthouse|Chrome-Lighthouse|PageSpeed|GTmetrix|bot|crawler|spider|Playwright|Puppeteer/i.test(navigator.userAgent||'')) skip=true;
   if(skip) return;
+  /* Option B (2026-12-12): GA4 loads only after the visitor accepts optional cookies (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). */
+  window.__pccLoadGA4=function(){
+    if(window.__pccGA4Init) return;
+    var ok=false; try{ ok=localStorage.getItem('ppc-cookie-consent')==='granted'; }catch(e){}
+    if(!ok) return;
+    window.__pccGA4Init=1;
   var s=document.createElement('script');
   s.async=true;
   s.src='https://www.googletagmanager.com/gtag/js?id=G-K45B2WNXMC';
@@ -25,6 +31,8 @@
   window.gtag=gtag;
   gtag('js',new Date());
   gtag('config','G-K45B2WNXMC');
+  };
+  window.__pccLoadGA4();
 })();
 </script>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
@@ -123,6 +131,6 @@
 <div class="wrap"><p class="disc"><span data-i18n="site.foot.aff">Algunos enlaces pueden ser de afiliados; podemos ganar una comisión sin costo extra para usted. Eso nunca afecta nuestros datos.</span> © 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/es/terms.html">Terms</a>.</p></div></footer>
 <script defer="" src="/assets/site-search.js?v=20261207name1"></script>
 <script defer="" src="/assets/ppc-header.js?v=20261111vetinfo"></script>
-<script defer="" src="/assets/js/ppc-cookie.js?v=20261212ck1"></script>
+<script defer="" src="/assets/js/ppc-cookie.js?v=20261212ck2"></script>
 <script src="/assets/js/ppc-metro.js?v=20261211xfer1" defer=""></script>
 </body></html>

@@ -17,6 +17,12 @@
   if(navigator.webdriver===true) skip=true;
   if(/HeadlessChrome|Headless|PhantomJS|Lighthouse|Chrome-Lighthouse|PageSpeed|GTmetrix|bot|crawler|spider|Playwright|Puppeteer/i.test(navigator.userAgent||'')) skip=true;
   if(skip) return;
+  /* Option B (2026-12-12): GA4 loads only after the visitor accepts optional cookies (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). */
+  window.__pccLoadGA4=function(){
+    if(window.__pccGA4Init) return;
+    var ok=false; try{ ok=localStorage.getItem('ppc-cookie-consent')==='granted'; }catch(e){}
+    if(!ok) return;
+    window.__pccGA4Init=1;
   var s=document.createElement('script');
   s.async=true;
   s.src='https://www.googletagmanager.com/gtag/js?id=G-K45B2WNXMC';
@@ -26,6 +32,8 @@
   window.gtag=gtag;
   gtag('js',new Date());
   gtag('config','G-K45B2WNXMC');
+  };
+  window.__pccLoadGA4();
 })();
 </script>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
@@ -146,7 +154,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h2>Analyse</h2>
 <p>Wir verwenden Google Analytics 4, um zu sehen, welche Seiten aufgerufen werden. Der Datenstream gilt für petpolicycheck.com (Mess-ID G-K45B2WNXMC). Er erfasst Seitenaufrufe und Ereignisse, etwa die aufgerufene Seite. Google kann diese Daten verarbeiten, einschließlich technischer Angaben wie Ihrer IP-Adresse, Ihres Browsers und Geräts. Siehe die <a href="https://policies.google.com/privacy" rel="noopener" target="_blank">Datenschutzerklärung von Google</a> und <a href="https://policies.google.com/technologies/partner-sites" rel="noopener" target="_blank">Wie Google Informationen von Websites oder Apps verwendet, die unsere Dienste nutzen</a>.</p>
 <p>Sie können Google Analytics mit dem <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener" target="_blank">Browser-Add-on zur Deaktivierung von Google Analytics</a> oder durch Blockieren von Cookies in Ihrem Browser deaktivieren. Wenn wir ein weiteres Analysewerkzeug hinzufügen, wird diese Seite zuvor aktualisiert, um es zu nennen und anzugeben, was es erfasst und wie Sie widersprechen können.</p>
-<p>Wir verwenden außerdem das <span translate="no">Meta Pixel</span> (Meta Platforms), um Besuche und Werbe-Conversions zu messen, etwa Klicks zu einem <span translate="no">Gumroad</span>-Checkout, damit wir sehen können, wie unsere Anzeigen wirken. Das <span translate="no">Meta Pixel</span> wird erst geladen, wenn Sie optionale Cookies im Cookie-Hinweis akzeptieren; wenn Sie ablehnen oder noch keine Wahl getroffen haben, wird es nicht geladen. Sie können Ihre Wahl jederzeit ändern oder widerrufen: <button type="button" data-ppc-cookie-settings style="font:inherit;font-size:.95em;padding:6px 14px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;cursor:pointer">Cookie-Einstellungen</button>. Siehe die <a href="https://www.facebook.com/privacy/policy/" rel="noopener" target="_blank">Datenschutzrichtlinie von Meta</a>.</p>
+<p>Wir verwenden außerdem das <span translate="no">Meta Pixel</span> (Meta Platforms), um Besuche und Werbe-Conversions zu messen, etwa Klicks zu einem <span translate="no">Gumroad</span>-Checkout, damit wir sehen können, wie unsere Anzeigen wirken. <span translate="no">Google Analytics</span> und das <span translate="no">Meta Pixel</span> werden beide erst geladen, wenn Sie optionale Cookies im Cookie-Hinweis akzeptieren; wenn Sie ablehnen oder noch keine Wahl getroffen haben, wird keines von beiden geladen. Sie können Ihre Wahl jederzeit ändern oder widerrufen: <button type="button" data-ppc-cookie-settings style="font:inherit;font-size:.95em;padding:6px 14px;border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;cursor:pointer">Cookie-Einstellungen</button>. Siehe die <a href="https://www.facebook.com/privacy/policy/" rel="noopener" target="_blank">Datenschutzrichtlinie von Meta</a>.</p>
 <h2 data-pd="pet-desk">Pet Desk Enterprise · Agency: Abonnement, Lizenzschlüssel und Desk-Zugang</h2>
 <p>Wenn Sie ein Abonnement abschließen, erhebt Gumroad, Inc. als Merchant of Record Ihre Bezahldaten, einschließlich E-Mail-Adresse und Zahlungskarte. Ihre Kartendaten sehen wir nie. Gumroad übermittelt uns Ihre Kauf-E-Mail, Ihren Lizenzschlüssel und den Status Ihres Abonnements (aktiv, gekündigt, beendet oder erstattet).</p>
 <p>Wenn Sie Ihren Pet Desk unter petpolicycheck.com/pro/desk/ öffnen, prüft unser Server (eine Supabase Edge Function, Datenbank in Seoul, Republik Korea) Ihren Lizenzschlüssel über die Lizenz-API von Gumroad. Wir speichern nur einen Fingerabdruck (Hash) des Schlüssels und seine letzten 4 Zeichen, Ihre Kauf-E-Mail, Status und Daten des Abonnements, den von Ihnen eingegebenen Agenturnamen, Ihre beobachteten Airlines und die von Ihnen ausgestellten Pässe (Route, Sprachen, optionale Kundenreferenz und Datum). Ihr Browser speichert Sitzung und Schlüssel im lokalen Speicher, bis Sie sich abmelden. Wir nutzen diese Daten nur, um Ihnen Zugang zu geben, Ihr Konto zu verwalten (die Kundenakten, die Sie erstellen, und die genutzten Plätze) und Sie zu unterstützen. Wir verkaufen sie nicht und nutzen sie nicht für Werbung.</p>
@@ -177,6 +185,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/de/terms.html">Terms</a>.</p></div></footer>
 <script defer="" src="/assets/site-search.js?v=20261207name1"></script>
 <script defer="" src="/assets/ppc-header.js?v=20261110footerk9"></script>
-<script defer src="/assets/js/ppc-cookie.js?v=20261212ck1"></script>
+<script defer src="/assets/js/ppc-cookie.js?v=20261212ck2"></script>
 <script src="/assets/js/ppc-metro.js?v=20261211xfer1" defer></script>
 </body></html>

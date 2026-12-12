@@ -1,6 +1,6 @@
 /* Paw Passport - optional-cookies consent banner (Google Analytics audience measurement + Meta Pixel ad/conversion measurement).
    Shown on arrival until the visitor chooses Accept or Decline; the choice is remembered in localStorage on this device
-   (ppc-cookie-consent = 'granted' | 'denied'). The Meta Pixel (head snippet) loads only when the choice is 'granted'.
+   (ppc-cookie-consent = 'granted' | 'denied'). Google Analytics (head snippet) and the Meta Pixel (head snippet) load only when the choice is 'granted'.
    "Cookie settings" links ([data-ppc-cookie-settings], e.g. on privacy.html) clear the choice and show the banner again.
    Fixed position (no layout shift); sits below menus/overlays and above any sticky bottom CTA. */
 (function(){
@@ -57,10 +57,11 @@
         var v=b.getAttribute('data-ppc-consent');
         try{ localStorage.setItem(K,v); }catch(e){}
         if(v==='granted'){
+          if(typeof window.__pccLoadGA4==='function'){ try{ window.__pccLoadGA4(); }catch(e){} }
           if(typeof window.__pccMetaPixelLoad==='function'){ try{ window.__pccMetaPixelLoad(); }catch(e){} }
-        } else if(window.__pccMetaPixelInit && typeof window.fbq==='function'){
-          /* choice changed to Decline after the Meta Pixel was loaded on this page: stop its tracking and reload without it */
-          try{ window.fbq('consent','revoke'); }catch(e){}
+        } else if((window.__pccMetaPixelInit && typeof window.fbq==='function') || window.__pccGA4Init){
+          /* choice changed to Decline after GA4 or the Meta Pixel was loaded on this page: stop Meta tracking and reload without them */
+          if(typeof window.fbq==='function'){ try{ window.fbq('consent','revoke'); }catch(e){} }
           close(); location.reload(); return;
         }
         close();
