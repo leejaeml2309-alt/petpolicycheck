@@ -15,6 +15,8 @@
     var p={tier:String(tier),billing:String(bill),lang:String(lang()),cta_position:String(pos),link_url:u,transport_type:'beacon'};
     if(DBG)p.debug_mode=true;
     try{ if(typeof window.gtag==='function') window.gtag('event','gumroad_click',p); window.__ppcLastGumroad=p; }catch(e){}
+    /* Meta Pixel: Gumroad checkout start (independent of GA4). */
+    try{ if(typeof window.fbq==='function') window.fbq('track','InitiateCheckout'); }catch(e){}
   }
   document.addEventListener('click',on,true);
   document.addEventListener('auxclick',on,true);
