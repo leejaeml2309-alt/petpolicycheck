@@ -14,7 +14,11 @@
     var pos=a.getAttribute('data-cta')||(a.classList.contains('tp-cover')?'cover':a.closest('.ppc-ticket__stub')?'stub':a.closest('.pe-hero')?'hero':'plan');
     var p={tier:String(tier),billing:String(bill),lang:String(lang()),cta_position:String(pos),link_url:u,transport_type:'beacon'};
     if(DBG)p.debug_mode=true;
-    try{ if(typeof window.gtag==='function') window.gtag('event','gumroad_click',p); window.__ppcLastGumroad=p; }catch(e){}
+    var granted=false; try{ granted=localStorage.getItem('ppc-cookie-consent')==='granted'; }catch(e){}
+    /* Option B: GA4 gumroad_click only with consent */
+    try{ if(granted && typeof window.gtag==='function') window.gtag('event','gumroad_click',p); window.__ppcLastGumroad=p; }catch(e){}
+    /* Meta Pixel: Gumroad checkout start (independent of GA4). */
+    try{ if(granted && typeof window.fbq==='function') window.fbq('track','InitiateCheckout'); }catch(e){}
   }
   document.addEventListener('click',on,true);
   document.addEventListener('auxclick',on,true);

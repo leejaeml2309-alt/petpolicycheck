@@ -14,6 +14,12 @@
   if(navigator.webdriver===true) skip=true;
   if(/HeadlessChrome|Headless|PhantomJS|Lighthouse|PageSpeed|GTmetrix|bot|crawler|spider|Playwright|Puppeteer/i.test(navigator.userAgent||'')) skip=true;
   if(skip) return;
+  /* Option B (2026-12-12): GA4 loads only after the visitor accepts optional cookies (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). */
+  window.__pccLoadGA4=function(){
+    if(window.__pccGA4Init) return;
+    var ok=false; try{ ok=localStorage.getItem('ppc-cookie-consent')==='granted'; }catch(e){}
+    if(!ok) return;
+    window.__pccGA4Init=1;
   var s=document.createElement('script');
   s.async=true;
   s.src='https://www.googletagmanager.com/gtag/js?id=G-K45B2WNXMC';
@@ -23,6 +29,8 @@
   window.gtag=gtag;
   gtag('js',new Date());
   gtag('config','G-K45B2WNXMC');
+  };
+  window.__pccLoadGA4();
 })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -60,6 +68,29 @@
 <link rel="stylesheet" href="../../assets/site-search.css?v=20261117sb2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "NewsArticle", "headline": "Japan sets a 14-day export inspection deadline for dogs and rabbits from 1 January 2027", "datePublished": "2026-11-20", "dateModified": "2026-11-20", "description": "From 1 January 2027, people taking a dog or a rabbit out of Japan must apply to the Animal Quarantine Service for export inspection at least 14 days before departure. The change comes from an amendment to the rules that implement Japan’s law on domestic animal infectious diseases. Slots for dogs, cats and rabbits are limited, so the service advises applying earlier than the minimum. A second rule starts the same day: rabbits arriving in Japan as cargo must be reported to AQS a minimum of 40 days ahead of import. Owners bringing a rabbit as accompanied baggage are encouraged to give notice as early as they can, because quarantine space depends on what is available.", "articleSection": "Countries & quarantine", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://petpolicycheck.com/news/japan-export-inspection-deadline-2027/"}, "author": {"@type": "Organization", "name": "PetPolicyCheck", "url": "https://petpolicycheck.com/"}, "publisher": {"@type": "Organization", "name": "PetPolicyCheck", "logo": {"@type": "ImageObject", "url": "https://petpolicycheck.com/assets/img/logo-full.png"}}, "citation": {"@type": "CreativeWork", "name": "Animal Quarantine Service (AQS), Ministry of Agriculture, Forestry and Fisheries (MAFF), Japan", "url": "https://www.maff.go.jp/aqs/languages/info.html", "datePublished": "2027-01-01"}, "image": "https://petpolicycheck.com/img/og-default.jpg"}</script>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261211xfer1"><link rel="stylesheet" id="ppc-ticket-css" href="/assets/css/ppc-ticket.css?v=20261128tk8">
+<!-- Meta Pixel Code (Meta Pixel 1150421140952610): loads only after the visitor accepts optional cookies in the cookie banner (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). No noscript pixel, so no hit without consent. -->
+<script>
+(function(){
+  function granted(){ try{ return localStorage.getItem('ppc-cookie-consent')==='granted'; }catch(e){ return false; } }
+  window.__pccMetaPixelLoad=function(){
+    if(!granted()||window.__pccMetaPixelInit) return;
+    window.__pccMetaPixelInit=1;
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('consent', 'grant');
+    fbq('init', '1150421140952610');
+    fbq('track', 'PageView');
+  };
+  window.__pccMetaPixelLoad();
+})();
+</script>
+<!-- End Meta Pixel Code -->
 </head>
 <body class="v-c news-page"><a class="skip" href="#main" data-i18n="site.skip">Skip to content</a>
 <header class="top"><div class="wrap">
@@ -92,5 +123,5 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="../../assets/site-search.js?v=20261207name1" defer=""></script>
 <script src="../../assets/ppc-header.js?v=20261110footerk9" defer=""></script>
 <script src="/assets/js/ppc-metro.js?v=20261211xfer1" defer=""></script><script src="/assets/js/ppc-ticket-frames.js?v=20261202es1" defer=""></script>
-<script defer="" src="/assets/js/ppc-cookie.js?v=20261129b1"></script>
+<script defer="" src="/assets/js/ppc-cookie.js?v=20261212ck2"></script>
 </body></html>
