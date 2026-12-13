@@ -632,6 +632,7 @@
       cmp.href = P.cmp + '?' + q.join('&');
     }
     root.setAttribute('data-verdict', !complete ? 'wait' : cabinOK ? 'cabin' : 'hold');
+    if (matchOpen) renderMatch();
   }
 
   function setUnits(imp) {
@@ -678,6 +679,182 @@
   });
   el.air.addEventListener('change', function () { st.air = el.air.value; render(); });
   el.br.addEventListener('change', function () { st.brachy = el.br.checked; render(); });
+
+
+  /* ---- 13 Dec 2026: "Show matching crate" inline panel (same page). Products = verified ASINs already in the repo
+     (site/products/sherpa-original-deluxe.html, sleepypod-air.html, petmate-sky-kennel.html, petmate-ultra-vari-kennel.html, petmate-vari-kennel.html), all with tag=petpolicychec-20.
+     Accents: official colour of metro Line 3 "Airlines" (#98c6cc, ppc-metro.js LINES). ---- */
+  var MATCH_PROD = {
+    sherpaS: { name: 'Sherpa Original Deluxe', size: 'Small', asin: 'B07D5DFTRN', img: '/assets/pp/img/illus/sherpa-original-deluxe.webp',
+      dims: '38 \u00d7 25 \u00d7 22 cm (15 \u00d7 10 \u00d7 8.5 in)', maxKg: 8 * LB, maxA: 13 * IN, maxD: 7.5 * IN, lim: '8 lb \u00b7 3.6 kg' },
+    sherpaM: { name: 'Sherpa Original Deluxe', size: 'Medium', asin: 'B07D5FTGP7', img: '/assets/pp/img/illus/sherpa-original-deluxe.webp',
+      dims: '43 \u00d7 28 \u00d7 27 cm (17 \u00d7 11 \u00d7 10.5 in)', maxKg: 16 * LB, maxA: 16 * IN, maxD: 9.5 * IN, lim: '16 lb \u00b7 7.3 kg' },
+    sleepy: { name: 'Sleepypod Air', size: '', asin: 'B002Z6005M', img: '/assets/pp/img/illus/sleepypod-air.webp',
+      dims: '41\u201356 \u00d7 27 \u00d7 27 cm (16\u201322 \u00d7 10.5 \u00d7 10.5 in)', maxKg: 8, maxA: null, maxD: null, lim: '18 lb \u00b7 8 kg' },
+    sky21: { name: 'Petmate Sky Kennel', size: '21"', asin: 'B003WQTT1A', img: '/assets/img/nav/prod-skykennel.webp', series: 100, int: [48, 34, 37], intIn: '18.75 \u00d7 13.5 \u00d7 14.5 in' },
+    uv21: { name: 'Petmate Ultra Vari Kennel', size: '21"', asin: 'B006P4AT7Y', img: '', series: 100, int: [48, 34, 37], intIn: '18.75 \u00d7 13.5 \u00d7 14.5 in' },
+    uv28: { name: 'Petmate Ultra Vari Kennel', size: '28"', asin: 'B006P4ATMY', img: '', series: 200, int: [62, 46, 50], intIn: '24.25 \u00d7 18.25 \u00d7 19.5 in' },
+    vari28: { name: 'Petmate Vari Kennel', size: '28"', asin: 'B00DJR9X40', img: '', series: 200, int: [62, 46, 50], intIn: '24.25 \u00d7 18.25 \u00d7 19.5 in' },
+    uv32: { name: 'Petmate Ultra Vari Kennel', size: '32"', asin: 'B00062KOTO', img: '', series: 300, int: [75, 50, 60], intIn: '29.5 \u00d7 19.75 \u00d7 23.5 in' },
+    sky36: { name: 'Petmate Sky Kennel', size: '36"', asin: 'B003E77OG4', img: '/assets/img/nav/prod-skykennel.webp', series: 400, int: [83, 56, 66], intIn: '32.5 \u00d7 22 \u00d7 26 in' },
+    uv40: { name: 'Petmate Ultra Vari Kennel', size: '40"', asin: 'B00186XALG', img: '', series: 500, int: [92, 63, 73], intIn: '36.25 \u00d7 24.75 \u00d7 28.8 in' },
+    uv48: { name: 'Petmate Ultra Vari Kennel', size: '48"', asin: 'B09ZCQQHFR', img: '', series: 700, int: [112, 74, 83], intIn: '44 \u00d7 29 \u00d7 32.5 in' }
+  };
+  var HOLD_BY_SERIES = { 100: ['sky21', 'uv21'], 200: ['uv28', 'vari28'], 300: ['uv32'], 400: ['sky36'], 500: ['uv40'], 700: ['uv48'] };
+  var MS = {
+   en: { btn: 'Show matching crate', browse: 'Browse all crates \u2192', title: 'Matching crate for your pet', cabin: 'Cabin', hold: 'Hold / Cargo', wait: 'Enter A, B, C, D and the weight to see the matching crate.',
+     wt: 'Pet weight', dimsC: 'Pet size A \u00b7 C \u00d7 D', dimsH: 'Minimum IATA crate L \u00d7 W \u00d7 H', series: 'Recommended series',
+     fitCab: 'Maker limit: pets up to {lim}; max pet length {a}, height {d}. Your pet: {w}, A {pa}, D {pd}.',
+     fitSleepy: 'Maker: pets 18 lb (8 kg) or less. Your pet: {w}.',
+     nearCab: 'Your pet is above this maker limit ({lim}); check the interior space before buying.',
+     fitHold: 'Interior {i} cm ({ii}): fits the minimum {l} \u00d7 {w} \u00d7 {h} cm.',
+     custom: 'This pet is larger than Series 700, the largest standard size in our catalogue: it needs a custom wooden IATA CR1 crate. Largest verified size in our catalogue:',
+     none: 'No verified carrier in our catalogue matches this pet within the makers\u2019 limits.',
+     buy: 'View on Amazon', close: 'Hide', disc: 'As an Amazon Associate I earn from qualifying purchases. Prices and stock live on Amazon, never here.' },
+   es: { btn: 'Ver transport\u00edn compatible', browse: 'Ver todas las cajas \u2192', title: 'Transport\u00edn compatible con tu mascota', cabin: 'Cabina', hold: 'Bodega / carga', wait: 'Introduce A, B, C, D y el peso para ver el transport\u00edn compatible.',
+     wt: 'Peso de la mascota', dimsC: 'Medidas A \u00b7 C \u00d7 D', dimsH: 'Caja IATA m\u00ednima L \u00d7 An \u00d7 Al', series: 'Serie recomendada',
+     fitCab: 'L\u00edmite del fabricante: mascotas hasta {lim}; largo m\u00e1x. {a}, altura {d}. Tu mascota: {w}, A {pa}, D {pd}.',
+     fitSleepy: 'Fabricante: mascotas de 18 lb (8 kg) o menos. Tu mascota: {w}.',
+     nearCab: 'Tu mascota supera este l\u00edmite del fabricante ({lim}); comprueba el espacio interior antes de comprar.',
+     fitHold: 'Interior {i} cm ({ii}): cubre el m\u00ednimo {l} \u00d7 {w} \u00d7 {h} cm.',
+     custom: 'Esta mascota supera la serie 700, la mayor talla est\u00e1ndar de nuestro cat\u00e1logo: necesita una caja IATA CR1 de madera a medida. Mayor talla verificada de nuestro cat\u00e1logo:',
+     none: 'Ning\u00fan transport\u00edn verificado de nuestro cat\u00e1logo se ajusta a esta mascota dentro de los l\u00edmites del fabricante.',
+     buy: 'Ver en Amazon', close: 'Ocultar', disc: 'Como Afiliado de Amazon, gano con las compras que cumplen los requisitos. Precios y existencias solo en Amazon, nunca aqu\u00ed.' },
+   fr: { btn: 'Voir la cage adapt\u00e9e', browse: 'Voir toutes les caisses \u2192', title: 'Cage adapt\u00e9e \u00e0 votre animal', cabin: 'Cabine', hold: 'Soute / fret', wait: 'Saisissez A, B, C, D et le poids pour voir la cage adapt\u00e9e.',
+     wt: 'Poids de l\u2019animal', dimsC: 'Dimensions A \u00b7 C \u00d7 D', dimsH: 'Caisse IATA minimale L \u00d7 l \u00d7 H', series: 'S\u00e9rie recommand\u00e9e',
+     fitCab: 'Limite du fabricant : animaux jusqu\u2019\u00e0 {lim} ; longueur max. {a}, hauteur {d}. Votre animal : {w}, A {pa}, D {pd}.',
+     fitSleepy: 'Fabricant : animaux de 18 lb (8 kg) ou moins. Votre animal : {w}.',
+     nearCab: 'Votre animal d\u00e9passe cette limite du fabricant ({lim}) ; v\u00e9rifiez l\u2019espace int\u00e9rieur avant d\u2019acheter.',
+     fitHold: 'Int\u00e9rieur {i} cm ({ii}) : couvre le minimum {l} \u00d7 {w} \u00d7 {h} cm.',
+     custom: 'Cet animal d\u00e9passe la s\u00e9rie 700, la plus grande taille standard de notre catalogue : il faut une caisse IATA CR1 en bois sur mesure. Plus grande taille v\u00e9rifi\u00e9e de notre catalogue :',
+     none: 'Aucun sac v\u00e9rifi\u00e9 de notre catalogue ne correspond \u00e0 cet animal dans les limites du fabricant.',
+     buy: 'Voir sur Amazon', close: 'Masquer', disc: 'En tant que Partenaire Amazon, je per\u00e7ois une commission sur les achats \u00e9ligibles. Prix et stock sur Amazon uniquement, jamais ici.' },
+   de: { btn: 'Passende Box anzeigen', browse: 'Alle Boxen ansehen \u2192', title: 'Passende Box f\u00fcr Ihr Tier', cabin: 'Kabine', hold: 'Frachtraum / Cargo', wait: 'Geben Sie A, B, C, D und das Gewicht ein, um die passende Box zu sehen.',
+     wt: 'Tiergewicht', dimsC: 'Ma\u00dfe A \u00b7 C \u00d7 D', dimsH: 'IATA-Mindestbox L \u00d7 B \u00d7 H', series: 'Empfohlene Serie',
+     fitCab: 'Herstellerlimit: Tiere bis {lim}; max. L\u00e4nge {a}, H\u00f6he {d}. Ihr Tier: {w}, A {pa}, D {pd}.',
+     fitSleepy: 'Hersteller: Tiere bis 18 lb (8 kg). Ihr Tier: {w}.',
+     nearCab: 'Ihr Tier liegt \u00fcber diesem Herstellerlimit ({lim}); pr\u00fcfen Sie den Innenraum vor dem Kauf.',
+     fitHold: 'Innen {i} cm ({ii}): deckt das Minimum {l} \u00d7 {w} \u00d7 {h} cm ab.',
+     custom: 'Dieses Tier ist gr\u00f6\u00dfer als Serie 700, die gr\u00f6\u00dfte Standardgr\u00f6\u00dfe in unserem Katalog: Es braucht eine ma\u00dfgefertigte IATA-CR1-Holzbox. Gr\u00f6\u00dfte gepr\u00fcfte Gr\u00f6\u00dfe in unserem Katalog:',
+     none: 'Kein gepr\u00fcfter Transporter in unserem Katalog passt zu diesem Tier innerhalb der Herstellerlimits.',
+     buy: 'Bei Amazon ansehen', close: 'Ausblenden', disc: 'Als Amazon-Partner verdiene ich an qualifizierten Verk\u00e4ufen. Preise und Verf\u00fcgbarkeit nur bei Amazon, nie hier.' },
+   it: { btn: 'Mostra trasportino adatto', browse: 'Vedi tutti i trasportini \u2192', title: 'Trasportino adatto al tuo animale', cabin: 'Cabina', hold: 'Stiva / cargo', wait: 'Inserisci A, B, C, D e il peso per vedere il trasportino adatto.',
+     wt: 'Peso dell\u2019animale', dimsC: 'Misure A \u00b7 C \u00d7 D', dimsH: 'Trasportino IATA minimo L \u00d7 P \u00d7 H', series: 'Serie consigliata',
+     fitCab: 'Limite del produttore: animali fino a {lim}; lunghezza max {a}, altezza {d}. Il tuo animale: {w}, A {pa}, D {pd}.',
+     fitSleepy: 'Produttore: animali fino a 18 lb (8 kg). Il tuo animale: {w}.',
+     nearCab: 'Il tuo animale supera questo limite del produttore ({lim}); controlla lo spazio interno prima di acquistare.',
+     fitHold: 'Interno {i} cm ({ii}): copre il minimo {l} \u00d7 {w} \u00d7 {h} cm.',
+     custom: 'Questo animale supera la serie 700, la misura standard pi\u00f9 grande del nostro catalogo: serve un trasportino IATA CR1 in legno su misura. Misura verificata pi\u00f9 grande del nostro catalogo:',
+     none: 'Nessun trasportino verificato del nostro catalogo corrisponde a questo animale entro i limiti del produttore.',
+     buy: 'Vedi su Amazon', close: 'Nascondi', disc: 'In qualit\u00e0 di Affiliato Amazon ricevo un guadagno dagli acquisti idonei. Prezzi e disponibilit\u00e0 solo su Amazon, mai qui.' },
+   ja: { btn: '\u9069\u5408\u3059\u308b\u30af\u30ec\u30fc\u30c8\u3092\u898b\u308b', browse: '\u3059\u3079\u3066\u306e\u30af\u30ec\u30fc\u30c8\u3092\u898b\u308b \u2192', title: '\u3042\u306a\u305f\u306e\u30da\u30c3\u30c8\u306b\u5408\u3046\u30af\u30ec\u30fc\u30c8', cabin: '\u5ba2\u5ba4', hold: '\u8ca8\u7269\u5ba4 / \u8ca8\u7269', wait: 'A\u30fbB\u30fbC\u30fbD\u3068\u4f53\u91cd\u3092\u5165\u529b\u3059\u308b\u3068\u3001\u5408\u3046\u30af\u30ec\u30fc\u30c8\u304c\u8868\u793a\u3055\u308c\u307e\u3059\u3002',
+     wt: '\u30da\u30c3\u30c8\u306e\u4f53\u91cd', dimsC: '\u30b5\u30a4\u30ba A \u00b7 C \u00d7 D', dimsH: 'IATA\u6700\u5c0f\u30af\u30ec\u30fc\u30c8 \u9577 \u00d7 \u5e45 \u00d7 \u9ad8', series: '\u63a8\u5968\u30b7\u30ea\u30fc\u30ba',
+     fitCab: '\u30e1\u30fc\u30ab\u30fc\u57fa\u6e96\uff1a{lim}\u307e\u3067\u3001\u6700\u5927\u4f53\u9577 {a}\u30fb\u9ad8\u3055 {d}\u3002\u3042\u306a\u305f\u306e\u30da\u30c3\u30c8\uff1a{w}\u3001A {pa}\u3001D {pd}\u3002',
+     fitSleepy: '\u30e1\u30fc\u30ab\u30fc\u57fa\u6e96\uff1a18 lb\uff088 kg\uff09\u4ee5\u4e0b\u3002\u3042\u306a\u305f\u306e\u30da\u30c3\u30c8\uff1a{w}\u3002',
+     nearCab: '\u3042\u306a\u305f\u306e\u30da\u30c3\u30c8\u306f\u3053\u306e\u30e1\u30fc\u30ab\u30fc\u57fa\u6e96\uff08{lim}\uff09\u3092\u8d85\u3048\u3066\u3044\u307e\u3059\u3002\u8cfc\u5165\u524d\u306b\u5185\u5bf8\u3092\u3054\u78ba\u8a8d\u304f\u3060\u3055\u3044\u3002',
+     fitHold: '\u5185\u5bf8 {i} cm\uff08{ii}\uff09\uff1a\u6700\u5c0f {l} \u00d7 {w} \u00d7 {h} cm \u3092\u6e80\u305f\u3057\u307e\u3059\u3002',
+     custom: '\u3053\u306e\u30da\u30c3\u30c8\u306f\u5f53\u30b5\u30a4\u30c8\u306e\u6700\u5927\u6a19\u6e96\u30b5\u30a4\u30ba\u3067\u3042\u308b\u30b7\u30ea\u30fc\u30ba700\u3092\u8d85\u3048\u308b\u305f\u3081\u3001\u7279\u6ce8\u306e\u6728\u88fdIATA CR1\u30af\u30ec\u30fc\u30c8\u304c\u5fc5\u8981\u3067\u3059\u3002\u5f53\u30b5\u30a4\u30c8\u3067\u78ba\u8a8d\u6e08\u307f\u306e\u6700\u5927\u30b5\u30a4\u30ba\uff1a',
+     none: '\u30e1\u30fc\u30ab\u30fc\u57fa\u6e96\u306e\u7bc4\u56f2\u3067\u3053\u306e\u30da\u30c3\u30c8\u306b\u5408\u3046\u78ba\u8a8d\u6e08\u307f\u306e\u30ad\u30e3\u30ea\u30fc\u306f\u3042\u308a\u307e\u305b\u3093\u3002',
+     buy: 'Amazon \u3067\u898b\u308b', close: '\u9589\u3058\u308b', disc: 'Amazon\u30a2\u30bd\u30b7\u30a8\u30a4\u30c8\u3068\u3057\u3066\u3001\u9069\u683c\u8ca9\u58f2\u306b\u3088\u308a\u53ce\u5165\u3092\u5f97\u3066\u3044\u307e\u3059\u3002\u4fa1\u683c\u30fb\u5728\u5eab\u306f Amazon \u306e\u307f\u3067\u8868\u793a\u3057\u307e\u3059\u3002' }
+  };
+  var M = MS[LANG] || MS.en;
+  var matchOpen = false, matchPanel = null, matchBtn = null;
+
+  function amz(asin) { return 'https://www.amazon.com/dp/' + asin + '?tag=petpolicychec-20'; }
+  function cardHtml(key, why) {
+    var p = MATCH_PROD[key];
+    var nm = '<span translate="no">' + esc(p.name) + '</span>' + (p.size ? ' \u00b7 <span translate="no">' + esc(p.size) + '</span>' : '');
+    return '<article class="cc-mcard" data-asin="' + p.asin + '">' +
+      (p.img ? '<img src="' + p.img + '" alt="" width="120" height="72" loading="lazy" decoding="async">' : '') +
+      '<div class="cc-mbody"><b class="cc-mname">' + nm + '</b><small class="cc-mdims">' + esc(p.dims || (p.int.join(' \u00d7 ') + ' cm (' + p.intIn + ')')) + '</small>' +
+      '<p class="cc-mwhy">' + esc(why) + '</p>' +
+      '<a class="cc-mbuy" href="' + amz(p.asin) + '" rel="sponsored noopener noreferrer" target="_blank" data-asin="' + p.asin + '">' + esc(M.buy) + '</a></div></article>';
+  }
+  function cabinPick(v) {
+    var out = [], near = [];
+    ['sherpaS', 'sherpaM', 'sleepy'].forEach(function (k) {
+      var p = MATCH_PROD[k];
+      var wOk = v.kg === null || v.kg <= p.maxKg + 1e-9;
+      var aOk = p.maxA === null || v.A <= p.maxA + 1e-9, dOk = p.maxD === null || v.D <= p.maxD + 1e-9;
+      if (wOk && aOk && dOk) out.push(k); else near.push(k);
+    });
+    return { fit: out.slice(0, 3), near: near };
+  }
+  function renderMatch() {
+    if (!matchPanel) return;
+    var v = readInputs(), a = st.air === 'any' ? ANY : AIR[st.air];
+    var complete = v.A !== null && v.B !== null && v.C !== null && v.D !== null;
+    var h = '<div class="cc-mhead"><h3>' + esc(M.title) + '</h3><button type="button" class="cc-mclose" aria-label="' + esc(M.close) + '">\u2715</button></div>';
+    if (!complete) { matchPanel.innerHTML = h + '<p class="cc-mwait">' + esc(M.wait) + '</p>'; return; }
+    var cc = cabinCheck(a, v), cabinOK = cc.ok;
+    var bed = 5, kMul = st.brachy ? 1.1 : 1;
+    function up1(x) { return Math.ceil(x * 10 - 1e-9) / 10; }
+    var Lm = up1((v.A + v.B / 2) * kMul), Wm = up1(v.C * 2 * kMul), Hm = up1((v.D + bed) * kMul);
+    var k = pickSeries(Lm, Wm, Hm);
+    var rule = cc.reasons.length ? cc.reasons[0] : '';
+    if (!cabinOK) { var bad = cc.reasons.filter(function (x) { return x !== tpl(S.rWOk, { w: showKg(v.kg), lim: a.kg !== null && a.kg !== undefined ? showKg(a.kg) : '' }); }); if (bad.length) rule = bad[0]; }
+    if (!cabinOK && !a.any && a.hold === 'no') rule += ' ' + tpl(S.hNo, { air: a.name });
+    h += '<div class="cc-msum" data-mode="' + (cabinOK ? 'cabin' : 'hold') + '"><span class="cc-mbadge ' + (cabinOK ? 'is-cabin' : 'is-hold') + '">' + esc(cabinOK ? M.cabin : M.hold) + '</span><dl>' +
+      '<div><dt>' + esc(M.wt) + '</dt><dd>' + esc(v.kg === null ? '\u2014' : showKg(v.kg)) + '</dd></div>' +
+      (cabinOK ? '<div><dt>' + esc(M.dimsC) + '</dt><dd>' + esc(showLen(v.A) + ' \u00b7 ' + showLen(v.C) + ' \u00d7 ' + showLen(v.D)) + '</dd></div>'
+               : '<div><dt>' + esc(M.dimsH) + '</dt><dd>' + esc(nf(Lm)) + ' \u00d7 ' + esc(nf(Wm)) + ' \u00d7 ' + esc(nf(Hm)) + ' cm \u00b7 ' + esc(nf(Lm / IN)) + ' \u00d7 ' + esc(nf(Wm / IN)) + ' \u00d7 ' + esc(nf(Hm / IN)) + ' in</dd></div>' +
+                 '<div><dt>' + esc(M.series) + '</dt><dd>' + esc(k < 0 ? S.recCustom : tpl(S.series, { n: SERIES[k].n })) + '</dd></div>') +
+      '</dl>' + (rule ? '<p class="cc-mrule">' + esc(a.any ? '' : a.name + ' \u00b7 ') + esc(rule) + '</p>' : '') + '</div>';
+    var cards = [];
+    if (cabinOK) {
+      var pick = cabinPick(v);
+      pick.fit.forEach(function (key) {
+        var p = MATCH_PROD[key];
+        cards.push(cardHtml(key, key === 'sleepy' ? tpl(M.fitSleepy, { w: v.kg === null ? '\u2014' : showKg(v.kg) }) :
+          tpl(M.fitCab, { lim: p.lim, a: showLen(p.maxA), d: showLen(p.maxD), w: v.kg === null ? '\u2014' : showKg(v.kg), pa: showLen(v.A), pd: showLen(v.D) })));
+      });
+      if (!pick.fit.length) {
+        h += '<p class="cc-mnote">' + esc(M.none) + '</p>';
+        ['sherpaM', 'sleepy'].forEach(function (key) { cards.push(cardHtml(key, tpl(M.nearCab, { lim: MATCH_PROD[key].lim }))); });
+      }
+    } else if (k < 0) {
+      h += '<p class="cc-mnote">' + esc(M.custom) + '</p>';
+      cards.push(cardHtml('uv48', tpl(M.fitHold, { i: '112 \u00d7 74 \u00d7 83', ii: MATCH_PROD.uv48.intIn, l: nf(Lm), w: nf(Wm), h: nf(Hm) })));
+    } else {
+      (HOLD_BY_SERIES[SERIES[k].n] || []).forEach(function (key) {
+        var p = MATCH_PROD[key];
+        cards.push(cardHtml(key, tpl(M.fitHold, { i: p.int.join(' \u00d7 '), ii: p.intIn, l: nf(Lm), w: nf(Wm), h: nf(Hm) })));
+      });
+    }
+    h += '<div class="cc-mgrid">' + cards.join('') + '</div><p class="cc-mdisc">' + esc(M.disc) + '</p>';
+    matchPanel.innerHTML = h;
+    var cb = $('.cc-mclose', matchPanel);
+    if (cb) cb.addEventListener('click', function () { setMatch(false); if (matchBtn) matchBtn.focus(); });
+  }
+  function setMatch(open, scroll) {
+    matchOpen = open;
+    if (!matchPanel || !matchBtn) return;
+    matchPanel.hidden = !open;
+    matchBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) {
+      renderMatch();
+      if (scroll) { try { matchPanel.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) { matchPanel.scrollIntoView(); } }
+    }
+  }
+  function initMatch() {
+    var shop = $('#cc-shop'), ctas = $('.cc-ctas', root);
+    if (!shop || !ctas) return;
+    matchBtn = document.createElement('button');
+    matchBtn.type = 'button'; matchBtn.id = 'cc-match'; matchBtn.className = 'cc-match-btn';
+    matchBtn.setAttribute('aria-expanded', 'false'); matchBtn.setAttribute('aria-controls', 'cc-match-panel');
+    matchBtn.textContent = M.btn;
+    shop.parentNode.replaceChild(matchBtn, shop);
+    var br = document.createElement('p'); br.className = 'cc-browse';
+    shop.className = 'cc-browse-link'; shop.removeAttribute('title'); shop.textContent = M.browse;
+    br.appendChild(shop);
+    matchPanel = document.createElement('section');
+    matchPanel.id = 'cc-match-panel'; matchPanel.className = 'cc-match'; matchPanel.hidden = true;
+    matchPanel.setAttribute('aria-live', 'polite'); matchPanel.setAttribute('aria-label', M.title);
+    ctas.parentNode.insertBefore(br, ctas.nextSibling);
+    br.parentNode.insertBefore(matchPanel, br.nextSibling);
+    matchBtn.addEventListener('click', function () { setMatch(!matchOpen, !matchOpen); });
+  }
+  initMatch();
 
   /* default: Medium dog (14 kg) */
   preload('dog');
