@@ -10,12 +10,12 @@
   function choice(){ try{ var v=localStorage.getItem(K); return (v==='granted'||v==='denied')?v:''; }catch(e){ return ''; } }
   var GA='<span translate="no">Google Analytics</span>', MP='<span translate="no">Meta Pixel</span>';
   var T={
-    en:['Optional cookies help us measure visits ('+GA+') and ad results and conversions ('+MP+'). They are used only if you accept.','Privacy','Accept','Decline','Cookie consent','Cookie settings'],
-    fr:['Des cookies optionnels nous aident à mesurer les visites ('+GA+') ainsi que les résultats publicitaires et les conversions ('+MP+'). Ils ne sont utilisés que si vous acceptez.','Confidentialité','Accepter','Refuser','Consentement aux cookies','Paramètres des cookies'],
-    es:['Las cookies opcionales nos ayudan a medir las visitas ('+GA+') y los resultados publicitarios y las conversiones ('+MP+'). Solo se usan si usted acepta.','Privacidad','Aceptar','Rechazar','Consentimiento de cookies','Configuración de cookies'],
-    de:['Optionale Cookies helfen uns, Besuche ('+GA+') sowie Werbeergebnisse und Conversions ('+MP+') zu messen. Sie werden nur verwendet, wenn Sie zustimmen.','Datenschutz','Akzeptieren','Ablehnen','Cookie-Einwilligung','Cookie-Einstellungen'],
-    it:['I cookie facoltativi ci aiutano a misurare le visite ('+GA+') e i risultati pubblicitari e le conversioni ('+MP+'). Vengono usati solo se accetta.','Privacy','Accetta','Rifiuta','Consenso ai cookie','Impostazioni cookie'],
-    ja:[GA+'による訪問数の計測と、'+MP+'による広告効果・コンバージョンの計測のために、任意のCookieを使用します。これらは同意いただいた場合にのみ使用されます。','プライバシー','同意する','拒否する','Cookieへの同意','Cookieの設定']
+    en:['We use '+GA+' to measure visits and, if you accept, the '+MP+'. In Europe, no analytics cookies without your consent.','Privacy','Accept','Decline','Cookie consent','Cookie settings'],
+    fr:['Nous utilisons '+GA+' pour mesurer l’audience et, si vous acceptez, le '+MP+'. En Europe, aucun cookie de mesure sans votre accord.','Confidentialité','Accepter','Refuser','Consentement aux cookies','Paramètres des cookies'],
+    es:['Usamos '+GA+' para medir las visitas y, si usted acepta, el '+MP+'. En Europa, ninguna cookie de analítica sin su consentimiento.','Privacidad','Aceptar','Rechazar','Consentimiento de cookies','Configuración de cookies'],
+    de:['Wir nutzen '+GA+' zur Besuchsmessung und, wenn Sie zustimmen, das '+MP+'. In Europa keine Analyse-Cookies ohne Ihre Zustimmung.','Datenschutz','Akzeptieren','Ablehnen','Cookie-Einwilligung','Cookie-Einstellungen'],
+    it:['Usiamo '+GA+' per misurare le visite e, se accetta, il '+MP+'. In Europa, nessun cookie di analisi senza il Suo consenso.','Privacy','Accetta','Rifiuta','Consenso ai cookie','Impostazioni cookie'],
+    ja:['訪問数の計測に'+GA+'を使用し、同意いただいた場合は'+MP+'も使用します。欧州では、同意なしに分析用Cookieを使用しません。','プライバシー','同意する','拒否する','Cookieへの同意','Cookieの設定']
   };
   var m=location.pathname.match(/^\/(fr|es|de|it|ja)(\/|$)/);
   var de=document.documentElement, L=m?m[1]:(de.getAttribute('data-ppc-locale')||de.getAttribute('lang')||'en').slice(0,2).toLowerCase();
