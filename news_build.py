@@ -285,6 +285,7 @@ def badge(post: Post) -> str:
     return f'<span class="news-badge cat-{e(post.category)}">{e(post.cat_label)}</span>'
 
 def ga_head() -> str:
+    # Consent Mode v2 by region (PR #21, a1141972): byte-identical to the GA4 <head> script on the prod /news/ pages.
     return """<script>
 (function(){
   var skip=false;
@@ -297,15 +298,31 @@ def ga_head() -> str:
   if(navigator.webdriver===true) skip=true;
   if(/HeadlessChrome|Headless|PhantomJS|Lighthouse|PageSpeed|GTmetrix|bot|crawler|spider|Playwright|Puppeteer/i.test(navigator.userAgent||'')) skip=true;
   if(skip) return;
+  /* Consent Mode v2 by region (2026-12-14): consent defaults are set BEFORE gtag.js loads.
+     EU/EEA + GB + CH: analytics_storage denied (banner choice applies). Elsewhere: analytics_storage granted.
+     ad_storage, ad_user_data and ad_personalization stay denied everywhere. GA4 loads on every page without a click;
+     an explicit Decline (localStorage ppc-cookie-consent = 'denied', set by ppc-cookie.js) forces analytics_storage denied. */
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag=gtag;
+  gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','wait_for_update':500,'region':['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+  gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'granted'});
+  try{
+    var ppcChoice=localStorage.getItem('ppc-cookie-consent');
+    if(ppcChoice==='denied') gtag('consent','update',{'analytics_storage':'denied'});
+    else if(ppcChoice==='granted') gtag('consent','update',{'analytics_storage':'granted'});
+  }catch(e){}
+  window.__pccLoadGA4=function(){
+    if(window.__pccGA4Init) return;
+    window.__pccGA4Init=1;
   var s=document.createElement('script');
   s.async=true;
   s.src='https://www.googletagmanager.com/gtag/js?id=G-K45B2WNXMC';
   document.head.appendChild(s);
-  window.dataLayer=window.dataLayer||[];
-  function gtag(){dataLayer.push(arguments);}
-  window.gtag=gtag;
   gtag('js',new Date());
   gtag('config','G-K45B2WNXMC');
+  };
+  window.__pccLoadGA4();
 })();
 </script>"""
 
