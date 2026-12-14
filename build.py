@@ -155,31 +155,46 @@ def ga4_head(cfg):
     if not re.fullmatch(r"G-[A-Za-z0-9]+", mid):
         print(f"  WARNING: ga4_measurement_id {mid!r} is not a GA4 measurement id; analytics tag skipped")
         return ""
-    return (
-        "<script>\n"
-        "(function(){\n"
-        "  var skip=false;\n"
-        "  try{\n"
-        "    var p=new URLSearchParams(location.search);\n"
-        "    if(p.get('qa')==='0') localStorage.removeItem('ppc_qa');\n"
-        "    else if(p.get('qa')==='1') localStorage.setItem('ppc_qa','1');\n"
-        "    if(p.get('qa')==='1'||localStorage.getItem('ppc_qa')==='1') skip=true;\n"
-        "  }catch(e){}\n"
-        "  if(navigator.webdriver===true) skip=true;\n"
-        "  if(/HeadlessChrome|Headless|PhantomJS|Lighthouse|Chrome-Lighthouse|PageSpeed|GTmetrix|bot|crawler|spider|Playwright|Puppeteer/i.test(navigator.userAgent||'')) skip=true;\n"
-        "  if(skip) return;\n"
-        "  var s=document.createElement('script');\n"
-        "  s.async=true;\n"
-        f"  s.src='https://www.googletagmanager.com/gtag/js?id={mid}';\n"
-        "  document.head.appendChild(s);\n"
-        "  window.dataLayer=window.dataLayer||[];\n"
-        "  function gtag(){dataLayer.push(arguments);}\n"
-        "  window.gtag=gtag;\n"
-        "  gtag('js',new Date());\n"
-        f"  gtag('config','{mid}');\n"
-        "})();\n"
-        "</script>"
-    )
+    # Consent Mode v2 by region (PR #21, a1141972): byte-identical to the GA4 <head> script served in prod.
+    return """<script>
+(function(){
+  var skip=false;
+  try{
+    var p=new URLSearchParams(location.search);
+    if(p.get('qa')==='0') localStorage.removeItem('ppc_qa');
+    else if(p.get('qa')==='1') localStorage.setItem('ppc_qa','1');
+    if(p.get('qa')==='1'||localStorage.getItem('ppc_qa')==='1') skip=true;
+  }catch(e){}
+  if(navigator.webdriver===true) skip=true;
+  if(/HeadlessChrome|Headless|PhantomJS|Lighthouse|Chrome-Lighthouse|PageSpeed|GTmetrix|bot|crawler|spider|Playwright|Puppeteer/i.test(navigator.userAgent||'')) skip=true;
+  if(skip) return;
+  /* Consent Mode v2 by region (2026-12-14): consent defaults are set BEFORE gtag.js loads.
+     EU/EEA + GB + CH: analytics_storage denied (banner choice applies). Elsewhere: analytics_storage granted.
+     ad_storage, ad_user_data and ad_personalization stay denied everywhere. GA4 loads on every page without a click;
+     an explicit Decline (localStorage ppc-cookie-consent = 'denied', set by ppc-cookie.js) forces analytics_storage denied. */
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag=gtag;
+  gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','wait_for_update':500,'region':['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+  gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'granted'});
+  try{
+    var ppcChoice=localStorage.getItem('ppc-cookie-consent');
+    if(ppcChoice==='denied') gtag('consent','update',{'analytics_storage':'denied'});
+    else if(ppcChoice==='granted') gtag('consent','update',{'analytics_storage':'granted'});
+  }catch(e){}
+  window.__pccLoadGA4=function(){
+    if(window.__pccGA4Init) return;
+    window.__pccGA4Init=1;
+  var s=document.createElement('script');
+  s.async=true;
+  s.src='https://www.googletagmanager.com/gtag/js?id=G-K45B2WNXMC';
+  document.head.appendChild(s);
+  gtag('js',new Date());
+  gtag('config','G-K45B2WNXMC');
+  };
+  window.__pccLoadGA4();
+})();
+</script>"""
 
 
 GA4_SKIP_PARTS = ()

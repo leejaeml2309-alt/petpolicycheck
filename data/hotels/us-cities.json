@@ -2704,7 +2704,7 @@
   "loews": "https://www.loewshotels.com/loews-loves-pets",
   "jfk": "https://www.jfkairport.com/explore-jfk/accessibility-services",
   "nycparks": "https://www.nycgovparks.org/facilities/dogareas",
-  "laquinta": "https://www.wyndhamhotels.com/laquinta/about-us/pet-friendly/pet-policy-details",
+  "laquinta": "https://www.wyndhamhotels.com/laquinta/about-us/pet-friendly",
   "fs_nyd": "https://www.fourseasons.com/newyorkdowntown/services-and-amenities/pet-friendly-stays/",
   "mia": "https://www.miami-airport.com/map-animal-relief-areas.asp",
   "mdparks": "https://www.miamidade.gov/global/service.page?Mduid_service=ser1470943010772421",
@@ -2715,11 +2715,11 @@
   },
   "ord": {
    "name": "Chicago Department of Aviation (O'Hare)",
-   "url": "https://www.flychicago.com/ohare/servicesamenities/petrelief/pages/default.aspx"
+   "url": "https://www.flychicago.com/ohare/ServicesAmenities/accessibility/Pages/Terminal-Accessibility.aspx"
   },
   "aus": {
    "name": "Austin-Bergstrom International Airport",
-   "url": "https://www.austintexas.gov/department/airport"
+   "url": "https://www.flyaustin.com/aus-all-accessibility-services"
   },
   "dtw": {
    "name": "Detroit Metro Airport (DTW)",
