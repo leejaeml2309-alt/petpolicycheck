@@ -1,6 +1,8 @@
 /* Paw Passport - optional-cookies consent banner (Google Analytics audience measurement + Meta Pixel ad/conversion measurement).
    Shown on arrival until the visitor chooses Accept or Decline; the choice is remembered in localStorage on this device
-   (ppc-cookie-consent = 'granted' | 'denied'). Google Analytics (head snippet) and the Meta Pixel (head snippet) load only when the choice is 'granted'.
+   (ppc-cookie-consent = 'granted' | 'denied'). Google Analytics 4 (head snippet) loads on every page with Consent Mode v2 defaults by region
+   (EU/EEA + GB + CH: analytics_storage denied; elsewhere: granted); Accept/Decline/Cookie settings here send the matching gtag('consent','update').
+   The Meta Pixel (head snippet) loads only when the choice is 'granted'.
    "Cookie settings" links ([data-ppc-cookie-settings], e.g. on privacy.html) clear the choice and show the banner again.
    Fixed position (no layout shift); sits below menus/overlays and above any sticky bottom CTA. */
 (function(){
@@ -57,10 +59,16 @@
         var v=b.getAttribute('data-ppc-consent');
         try{ localStorage.setItem(K,v); }catch(e){}
         if(v==='granted'){
+          /* Consent Mode v2: allow GA4 analytics cookies (needed in the EU/EEA + GB + CH, where the default is denied) */
+          if(typeof window.gtag==='function'){ try{ window.gtag('consent','update',{analytics_storage:'granted'}); }catch(e){} }
           if(typeof window.__pccLoadGA4==='function'){ try{ window.__pccLoadGA4(); }catch(e){} }
           if(typeof window.__pccMetaPixelLoad==='function'){ try{ window.__pccMetaPixelLoad(); }catch(e){} }
-        } else if((window.__pccMetaPixelInit && typeof window.fbq==='function') || window.__pccGA4Init){
-          /* choice changed to Decline after GA4 or the Meta Pixel was loaded on this page: stop Meta tracking and reload without them */
+        } else {
+          /* Decline: GA4 analytics cookies denied, whatever the region */
+          if(typeof window.gtag==='function'){ try{ window.gtag('consent','update',{analytics_storage:'denied'}); }catch(e){} }
+        }
+        if(v!=='granted' && ((window.__pccMetaPixelInit && typeof window.fbq==='function') || window.__pccGA4Init)){
+          /* choice changed to Decline after the Meta Pixel was loaded on this page (or GA4 was loaded): stop Meta tracking and reload */
           if(typeof window.fbq==='function'){ try{ window.fbq('consent','revoke'); }catch(e){} }
           close(); location.reload(); return;
         }
@@ -81,7 +89,10 @@
     Array.prototype.forEach.call(document.querySelectorAll('[data-ppc-cookie-settings]'),function(b){
       b.textContent=T[L][5];
       b.addEventListener('click',function(){
-        try{ localStorage.removeItem(K); }catch(e){}
+        /* Consent Mode v2: withdrawing the choice stops GA4 analytics cookies until the visitor accepts again;
+           the withdrawal is remembered as 'denied' so the next page load does not fall back to the regional default */
+        try{ localStorage.setItem(K,'denied'); }catch(e){}
+        if(typeof window.gtag==='function'){ try{ window.gtag('consent','update',{analytics_storage:'denied'}); }catch(e){} }
         init(true);
         var d=document.getElementById('ppc-cookie'); if(d){ var f=d.querySelector('button'); if(f) f.focus(); }
       });

@@ -15,8 +15,10 @@
     var p={tier:String(tier),billing:String(bill),lang:String(lang()),cta_position:String(pos),link_url:u,transport_type:'beacon'};
     if(DBG)p.debug_mode=true;
     var granted=false; try{ granted=localStorage.getItem('ppc-cookie-consent')==='granted'; }catch(e){}
-    /* Option B: GA4 gumroad_click only with consent */
-    try{ if(granted && typeof window.gtag==='function') window.gtag('event','gumroad_click',p); window.__ppcLastGumroad=p; }catch(e){}
+    /* Consent Mode v2 (2026-12-14): GA4 loads on every page; send gumroad_click unless the visitor explicitly declined.
+       Outside the EU/EEA + GB + CH analytics_storage is granted by default; where it is denied, Consent Mode handles the event without cookies. */
+    var declined=false; try{ declined=localStorage.getItem('ppc-cookie-consent')==='denied'; }catch(e){}
+    try{ if(!declined && typeof window.gtag==='function') window.gtag('event','gumroad_click',p); window.__ppcLastGumroad=p; }catch(e){}
     /* Meta Pixel: Gumroad checkout start (independent of GA4). */
     try{ if(granted && typeof window.fbq==='function') window.fbq('track','InitiateCheckout'); }catch(e){}
   }
