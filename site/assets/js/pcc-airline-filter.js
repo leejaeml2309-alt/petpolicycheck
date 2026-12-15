@@ -18,6 +18,9 @@
 
   function holdState(a) {
     if (!a) return 'unverified';
+    /* 15/12/2026 cible 2 point 5: British Airways pets travel in the hold only through partners (PetAir UK from the UK, IAG Cargo to the UK), not as checked baggage.
+       https://www.britishairways.com/content/information/travel-assistance/travelling-with-pets (read 2026-12-15) */
+    if (a.slug === 'british-airways') return 'cargo';
     var h = String(a.hold_text || '').trim();
     if (!h) return 'unverified';
     if (/^yes\b/i.test(h) || /travel in the hold/i.test(h)) return 'yes';

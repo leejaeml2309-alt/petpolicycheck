@@ -831,7 +831,9 @@
         "de": true,
         "it": true,
         "ja": true
-      }
+      },
+      "hold_mode": "cargo",
+      "hold_source": "https://www.britishairways.com/content/information/travel-assistance/travelling-with-pets (read 2026-12-15): \"Your pet will travel in the hold of our aircraft.\" Arranged by partners: PetAir UK (from the UK) or IAG Cargo (to the UK); not accepted as checked baggage. Assistance dogs excepted."
     },
     {
       "slug": "jal",
