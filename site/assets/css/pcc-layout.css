@@ -138,3 +138,4 @@
 #gen-out #gen-answer{border-top:8px solid #d9b765}
 #gen-out #gen-itin{border-top:8px solid #5d6fc0}
 #pl2-app #pcc-summary .pcc-sum-total .pl2-tag.is-est{color:#050d26!important;background:#f5ecd6!important}
+#gen-out #gen-answer .ppc-ticket__stub b.gen-total, #gen-out #gen-answer .ppc-ticket__stub b.gen-total *{-webkit-text-fill-color:#f0d58c!important}
