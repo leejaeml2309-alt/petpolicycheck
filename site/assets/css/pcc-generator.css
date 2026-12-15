@@ -383,3 +383,15 @@ html body main.gen .ppc-ticket .gen-check-all:has(input:focus-visible){outline:3
   html body main.gen .gen-hero .sec-eyebrow{background:var(--gt-ink,#050d26)!important;border-color:var(--gt-ink,#050d26)!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
   html body main.gen .gen-hero .sec-eyebrow>span:not(.pst){color:#fff!important;-webkit-text-fill-color:#fff!important}
 }
+
+/* 2026-12-15 independent check E1: the "not published" badge in the Desk airline list inherited the cream ink of the choice card (#f6efd8 on #e6e8ee, unreadable). Dark status ink on the grey badge (AA). */
+@media screen{
+  html body main.gen .ppc-ticket label.gen-choice .gen-choice-sub .pcc-status-np,
+  html body main.gen .ppc-ticket label.gen-choice .pcc-status-np{color:#3b4152!important;-webkit-text-fill-color:#3b4152!important}
+}
+/* 2026-12-15 independent check E2: the class pill in the itinerary line was ink on ink (the ticket-body ink rule beat the chip gold rule). Gold text on the ink pill (AA). */
+@media screen{
+  html body main.gen .ppc-ticket .ppc-ticket__body .gen-chip,
+  html body main.gen .ppc-ticket .ppc-ticket__body .gen-chip.gold,
+  html body main.gen .ppc-ticket .ppc-ticket__body .gen-chip.gen-cls{background:var(--c-ink,#050d26)!important;color:var(--c-gold,#d9b765)!important;-webkit-text-fill-color:var(--c-gold,#d9b765)!important}
+}
