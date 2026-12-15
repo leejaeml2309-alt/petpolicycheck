@@ -151,3 +151,5 @@ html[data-ppc-line][data-ppc-line][data-ppc-line] body #pl2-app section.cc-card.
 html[data-ppc-line][data-ppc-line][data-ppc-line] body #pl2-app section.cc-card.pcc-sec.pcc-sec-budget{border-color:var(--pcc-acc-budget)!important;border-top-color:var(--pcc-acc-budget)!important}
 html[data-ppc-line][data-ppc-line][data-ppc-line] body #pl2-app section.cc-card.pcc-sec.pcc-sec-check{border-color:var(--pcc-acc-check)!important;border-top-color:var(--pcc-acc-check)!important}
 html[data-ppc-line][data-ppc-line][data-ppc-line] body #pl2-app section.cc-card.pcc-sec.pcc-sec-rules, html body #pl2-app #pcc-rules.pcc-sec-rules.pcc-sec{border-color:var(--pcc-acc-rules)!important;border-top-color:var(--pcc-acc-rules)!important}
+/* cible 4 (16/12/2026): Desk Turkish Business label is long ("250 USD + 50 % en Business (règle officielle)"); .gen-row-top b is nowrap, which widened the page to 479 px at 390. Allow wrapping only for this value. */
+#gen-out .gen-row-top b:has(> .pcc-fee-val), #gen-out .gen-sum b:has(> .pcc-fee-val){white-space:normal}
