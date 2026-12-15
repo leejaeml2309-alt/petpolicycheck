@@ -344,8 +344,30 @@
     if (c) c.forEach(function (x) { var s = x.airline || x; if (!seen[s]) { seen[s] = 1; serves.push(s); } });
     var AIR = {};
     ((D.compare && D.compare.airlines) || []).forEach(function (a) { AIR[a.slug] = a; });
-    /* 15/12/2026: an airline with a confirmed direct flight to this country from ANY departure airport serves the country;
-       from another airport it stays listed, in the unconfirmed group (never marked direct unless confirmed from THIS airport). */
+    /* 15/12/2026 (independent check E4): the earlier rule "confirmed direct to the country from ANY airport" was too broad.
+       An airline stays in the unconfirmed group only if it really serves THIS departure:
+       - confirmed direct route from THIS airport to the destination (direct group), or
+       - documented as flying from the departure country (pcc-departure-countries.json: home country/hub, confirmed route
+         departing an airport of that country, route-page corridor, official airline destinations page).
+       Without departure data, nothing is filtered (previous behaviour). */
+    var depC = D.depCountry === 'HI' ? 'US' : D.depCountry;
+    var DC = D.departureCountries && D.departureCountries.airlines;
+    function fliesFromDep(slug) {
+      if (!DC || !depC) return true;
+      var e = DC[slug] || DC[ALIAS[slug]];
+      var c = e && e[depC];
+      if (!c) return false;
+      var dst = to === 'HI' ? 'HI' : to;
+      /* home country / hub carrier: any destination; otherwise a documented route from the departure country
+         toward the destination country (either direction of the corridor) */
+      return !!(c['*'] || c[dst] || (dst === 'HI' && c.US) || (dst === 'US' && c.HI));
+    }
+    function fromThisAirport(slug) {
+      if (!D.direct || typeof D.direct !== 'object') return false;
+      var m = D.direct[from];
+      if (!m || typeof m !== 'object' || Array.isArray(m)) return false;
+      return Object.keys(m).some(function (k) { return Array.isArray(m[k]) && m[k].some(function (x) { return x && x.airline === slug && typeof x.source === 'string' && /^https?:/.test(x.source); }); });
+    }
     if (D.direct && typeof D.direct === 'object') {
       Object.keys(D.direct).forEach(function (dep) {
         if (dep.charAt(0) === '_' || !D.direct[dep] || typeof D.direct[dep] !== 'object' || Array.isArray(D.direct[dep])) return;
@@ -354,6 +376,7 @@
         arr.forEach(function (x) { if (x && x.airline && typeof x.source === 'string' && /^https?:/.test(x.source) && !seen[x.airline]) { seen[x.airline] = 1; serves.push(x.airline); } });
       });
     }
+    serves = serves.filter(function (s) { return fliesFromDep(s) || fromThisAirport(s); });
     function carriesPets(slug) {
       if (slug === 'zipair') return false;
       var a = AIR[slug], f = (R.airline_fees || {})[slug] || {};
