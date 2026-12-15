@@ -234,7 +234,8 @@
 
     var h = '<table class="pl2-tbl pl2-air"><thead><tr><th>' + esc(t('col.airline')) + '</th><th>' + esc(t('col.verdict')) + '</th><th>' + esc(t('col.why')) + '</th><th>' + esc(t('col.fee')) + '</th></tr></thead><tbody>';
     rows.forEach(function (r) {
-      var fee = r.v === 'no' ? '—' : (r.fee ? t('fee.each', { fee: rng(r.fee[0], r.fee[1]) }) : t('fee.check'));
+      var zf = zfee(r.slug);
+      var fee = zf.state === 'verified' ? t('fee.each', { fee: zfeeText(zf) }) : zf.state === 'not_published' ? (window.PCCStatus ? window.PCCStatus.label('airline', LANG) : t('x.unverified')) : t('x.unverified');
       h += '<tr' + (best && r.slug === best.slug ? ' class="is-best"' : '') + '><td data-l="' + esc(t('col.airline')) + '">' + (r.page ? '<a href="' + esc(r.page) + '">' + esc(r.name) + '</a>' : '<span class="pl2-nolink">' + esc(r.name) + '</span>') + (best && r.slug === best.slug ? ' <em class="pl2-best">' + esc(t('best')) + '</em>' : '') +
         (r.verified ? '<small>' + esc(t('verified', { date: fmtD(parseD(r.verified)) })) + '</small>' : '') + '</td>' +
         '<td data-l="' + esc(t('col.verdict')) + '"><span class="pl2-v ' + BADGE[r.v] + '">' + esc(t('v.' + r.v)) + '</span></td>' +
@@ -540,6 +541,7 @@
   }
 
   /* ================= 15/12/2026 12:00-12:06 · pair airlines, airline selection, cabin class ================= */
+  var ZNX = null;   /* airline-zones.json (lot7 parts 1+2 merged): fees by zone, banned zones */
   var CAX = null;   /* pcc-country-airlines.json: airlines documented as serving a destination country */
   var DRX = null;   /* pcc-direct-routes.json (PCC Manager lot5): confirmed direct routes, keyed FROM>TO */
   var CLX = null;   /* cabin-class.json (PCC Manager lot6): per-airline, per-class cabin acceptance */
@@ -624,7 +626,7 @@
   }
   function filterCtx(slug) {
     return { mode: st.mode, cls: st.cls, airline: AIR[slug], fee: (R.airline_fees || {})[slug] || {}, route: (R.routes && R.routes[st.to]) || {},
-      originCountry: originCountry(st.from), destCountry: st.to, totalKg: Math.round((st.weight + st.carrier) * 10) / 10, cabinClass: CLX };
+      originCountry: originCountry(st.from), destCountry: st.to, totalKg: Math.round((st.weight + st.carrier) * 10) / 10, cabinClass: CLX, zones: ZNX, from: st.from, toIata: null };
   }
   function classifyPair(slug) { return window.PCCAirlineFilter.classify(slug, filterCtx(slug)); }
   function statusHtml(state, src, checked) {
@@ -670,7 +672,8 @@
     slugs.forEach(function (slug) {
       var r = fitPair(slug);
       var ca = classAccept(slug);
-      var fee = r.v === 'no' ? '—' : (r.fee ? t('fee.each', { fee: rng(r.fee[0], r.fee[1]) }) : t('fee.check'));
+      var zf = zfee(slug);
+      var fee = zf.state === 'verified' ? t('fee.each', { fee: zfeeText(zf) }) : zf.state === 'not_published' ? (window.PCCStatus ? window.PCCStatus.label('airline', LANG) : t('x.unverified')) : t('x.unverified');
       var on = sel === slug;
       h += '<tr class="pl2-arow' + (on ? ' is-sel' : '') + '" data-airline="' + esc(slug) + '">' +
         '<td data-l="' + esc(t('col.airline')) + '"><button type="button" class="pl2-asel" data-airline="' + esc(slug) + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span translate="no">' + esc(r.name) + '</span></button>' +
@@ -686,6 +689,30 @@
   }
 
   function feeDetail(slug) { return (R.airline_fees_detail || {})[slug] || null; }
+  /* lot7 fee by zone (shared helper). Returns helper result. */
+  function zfee(slug) {
+    var c = filterCtx(slug); c.mode = st.mode;
+    return window.PCCAirlineFilter.zoneFee(slug, c, ZNX);
+  }
+  function zfeeText(z) {
+    var cur = z.currency ? ' ' + z.currency : '';
+    var pre = z.from ? t('f.from_amount') + ' ' : '';
+    if (z.amount != null) return pre + z.amount + cur;
+    if (z.min != null && z.max != null) return z.min + '–' + z.max + cur;
+    return '';
+  }
+  function zfeeUsd(z) { return z.state === 'verified' && /(^|\/)USD(\/|$)/.test(z.currency || ''); }
+  function zfeeHtml(z) {
+    if (z.state === 'verified') return esc(t('fee.each', { fee: zfeeText(z) })) + ' ' + statusHtml('verified', z.source, z.read_at) + (z.zone ? ' <small class="pl2-rmeta">' + esc(z.zone) + '</small>' : '') + zfeeExtra(z);
+    if (z.state === 'not_published') return statusHtml('not_published', z.source, z.read_at);
+    return statusHtml('unverified', z.source, null);
+  }
+  function zfeeExtra(z) {
+    var h = '';
+    if (z.classMultiplier) h += ' <small class="pl2-rmeta">' + esc(t('f.class_mult', { cls: t('cls2.' + st.cls), pct: Math.round((z.classMultiplier - 1) * 100) })) + (z.base_amount != null ? ' (' + esc(String(z.base_amount) + (z.currency ? ' ' + z.currency : '')) + ')' : '') + (z.classNote ? ' · <span lang="en">' + esc(z.classNote) + '</span>' : '') + '</small>';
+    if (z.state === 'verified' && z.public_note) h += ' <small class="pl2-rmeta" lang="en">' + esc(z.public_note) + (z.calculator ? ' <a href="' + esc(z.calculator) + '" target="_blank" rel="noopener">' + esc(t('f.calculator')) + '</a>' : '') + '</small>';
+    return h;
+  }
   function detailPlan(slug, direct) {
     var r = fitPair(slug), fd = feeDetail(slug), fees = (R.airline_fees || {})[slug] || {};
     var h = '<div class="pl2-plan" id="pl2-plan"><p class="pl2-rh">' + esc(t('k.plan', { airline: r.name, cls: t('cls2.' + st.cls) })) + '</p>';
@@ -693,13 +720,7 @@
     h += '<table class="pl2-tbl pl2-rules pl2-costs"><tbody>';
     /* cabin / hold pet fee of this airline */
     var mode = st.mode;
-    var feeArr = mode === 'hold' ? fees.hold_usd : fees.cabin_usd;
-    var feeClsD = feeByClass(slug, fd); if (feeClsD) feeArr = feeClsD;
-    h += '<tr><th scope="row">' + esc(t(mode === 'hold' ? 'k.fee_hold' : 'k.fee_cabin', { airline: r.name })) + '</th><td>';
-    if (feeArr && feeArr.length) h += esc(t('fee.each', { fee: rng(feeArr[0], feeArr[1]) })) + ' ' + statusHtml('verified');
-    else if (fd && fd.verified === true && fd.fee_as_stated) h += esc(fd.fee_as_stated) + ' ' + statusHtml('verified', fd.source, fd.checked);
-    else if (fd && (fd.status === 'not_published')) h += statusHtml('not_published', fd.source, fd.checked);
-    else h += statusHtml('unverified', fd && fd.source, null);
+    h += '<tr><th scope="row">' + esc(t(mode === 'hold' ? 'k.fee_hold' : 'k.fee_cabin', { airline: r.name })) + '</th><td>' + zfeeHtml(zfee(slug));
     h += '</td></tr>';
     /* weight limits (verified comparator data) */
     var a = AIR[slug];
@@ -743,14 +764,15 @@
   }
   function pairBudget(slug) {
     var r = fitPair(slug), fees = (R.airline_fees || {})[slug] || {}, fd = feeDetail(slug);
-    var feeArr = st.mode === 'hold' ? fees.hold_usd : fees.cabin_usd;
-    var feeCls = feeByClass(slug, fd);
-    if (feeCls) feeArr = feeCls;
+    var lines = [], offTot = [0, 0], offKnown = true;
     var E = R.estimates || {}, O = R.official || {};
-    var lines = [];
-    var offTot = [0, 0], offKnown = true;
-    if (feeArr && feeArr.length) { lines.push({ k: 'off', label: t(st.mode === 'hold' ? 'k.fee_hold' : 'k.fee_cabin', { airline: r.name }) + ' × 2', v: [feeArr[0] * 2, feeArr[1] * 2] }); offTot[0] += feeArr[0] * 2; offTot[1] += feeArr[1] * 2; }
-    else { lines.push({ k: 'off', label: t(st.mode === 'hold' ? 'k.fee_hold' : 'k.fee_cabin', { airline: r.name }), txt: fd && fd.status === 'not_published' ? 'NP' : 'U' }); offKnown = false; }
+    var ZF = zfee(slug), feeLabel = t(st.mode === 'hold' ? 'k.fee_hold' : 'k.fee_cabin', { airline: r.name });
+    if (ZF.state === 'verified' && zfeeUsd(ZF) && !ZF.from) {
+      var lo = ZF.amount != null ? ZF.amount : ZF.min, hi = ZF.amount != null ? ZF.amount : ZF.max;
+      lines.push({ k: 'off', label: feeLabel + ' × 2' + (ZF.classMultiplier ? ' (' + t('f.class_mult', { cls: t('cls2.' + st.cls), pct: Math.round((ZF.classMultiplier - 1) * 100) }) + ')' : ''), v: [lo * 2, hi * 2] }); offTot[0] += lo * 2; offTot[1] += hi * 2;
+    } else if (ZF.state === 'verified') {
+      lines.push({ k: 'off', label: feeLabel + ' × 2', text: zfeeText(ZF) + ' × 2' + (ZF.classMultiplier ? ' (' + t('f.class_mult', { cls: t('cls2.' + st.cls), pct: Math.round((ZF.classMultiplier - 1) * 100) }) + ')' : '') }); offKnown = false;
+    } else { lines.push({ k: 'off', label: feeLabel, txt: ZF.state === 'not_published' ? 'NP' : 'U' }); offKnown = false; }
     var rt = R.routes && R.routes[st.to];
     if (rt && originCountry(st.from) === 'US' && O.aphis_endorsement_no_tests_usd != null) {
       var aph = rt.needs_titer ? O.aphis_endorsement_1_2_tests_usd : O.aphis_endorsement_no_tests_usd;
@@ -775,6 +797,7 @@
     lines.forEach(function (l) {
       h += '<tr><td><span class="pl2-tag ' + TAG[l.k][1] + '">' + esc(t(TAG[l.k][0])) + '</span> ' + esc(l.label) + '</td><td class="num">';
       if (l.v) h += l.free ? esc(t('b.free')) : esc(rng(l.v[0], l.v[1]));
+      else if (l.text) h += esc(l.text);
       else if (l.txt === 'NP') h += (window.PCCStatus ? window.PCCStatus.badge('airline', LANG) : esc(t('x.unverified')));
       else if (l.txt === 'NA') h += '<span class="pl2-v is-chk pl2-nofare">' + esc(t('f.nofare')) + '</span>';
       else h += '<span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span>';
@@ -828,6 +851,7 @@
     all = P.direct.concat(P.unconfirmed);
     rows = all.map(fitPair);
     P.filteredOut = beforeFilter > 0 && !all.length && !collapsed.length;
+    var unavail = pairAirlines().direct.concat(pairAirlines().unconfirmed).filter(function (x) { return CLS[x].bucket === 'unavailable'; });
     var selectable = all.concat(collapsed);
     var best = bestOf(rows);
     var sel = st.airline && selectable.indexOf(st.airline) > -1 ? st.airline : (best ? best.slug : (collapsed.length ? collapsed[0] : null));
@@ -851,6 +875,7 @@
       if (cu.length) h += '<p class="pl2-grp is-unconf">' + esc(t('k.grp_unconf')) + '</p>' + airlineTable(cu, sel, P.info, false);
       h += '</details>';
     }
+    unavail.forEach(function (x) { h += '<p class="pl2-unavail" data-airline-unavailable="' + esc(x) + '"><b><span translate="no">' + esc(airlineName(x)) + '</span>:</b> ' + esc((LANG === 'en' && window.PCCAirlineFilter.unavailableNote && window.PCCAirlineFilter.unavailableNote(x, ZNX)) || t('f.va_unavailable')) + ' <small><a href="https://www.virginatlantic.com/en-US/help/articles/can-i-book-a-flight-to-travel-with-my-pet----291a6729-8e4d-4ada-92b3-c8553503694a" target="_blank" rel="noopener">' + esc(t('x.source')) + '</a></small></p>'; });
     if (sel) h += detailPlan(sel, pairAirlines().direct.indexOf(sel) > -1);
     var dst = DST[st.to], cp = pageOf(dst), links = [];
     if (cp) links.push('<a class="cc-ghost" href="' + esc(cp) + '">' + esc(t('u.country', { country: destName(st.to) })) + '</a>');
@@ -909,10 +934,10 @@
   }
   /* lot5: every direct-routes*.json listed in direct-routes-index.json (a browser cannot list a folder); fallback pcc-direct-routes.json */
   function loadDirect() {
-    return getOpt('/assets/data/direct-routes-index.json?v=20261215p6').then(function (idx) {
+    return getOpt('/assets/data/direct-routes-index.json?v=20261215p8').then(function (idx) {
       var files = idx && Array.isArray(idx.files) ? idx.files : [];
-      if (!files.length) return getOpt('/assets/data/pcc-direct-routes.json?v=20261215p6');
-      return Promise.all(files.map(function (f) { return getOpt('/assets/data/' + f + '?v=20261215p6'); })).then(function (parts) {
+      if (!files.length) return getOpt('/assets/data/pcc-direct-routes.json?v=20261215p8');
+      return Promise.all(files.map(function (f) { return getOpt('/assets/data/' + f + '?v=20261215p8'); })).then(function (parts) {
         var m = {}, any = false;
         parts.forEach(function (d) {
           if (!d || typeof d !== 'object') return;
@@ -928,14 +953,14 @@
             });
           });
         });
-        return any ? m : getOpt('/assets/data/pcc-direct-routes.json?v=20261215p6');
+        return any ? m : getOpt('/assets/data/pcc-direct-routes.json?v=20261215p8');
       });
     });
   }
   function getJSON(u) { return fetch(u, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
   function getOpt(u) { return getJSON(u).catch(function () { return null; }); }
-  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261215p6'), getJSON('/airlines/data/compare-airlines.json?v=20261203p'), getOpt('/assets/data/pcc-airports.json?v=20261215p6'), getOpt('/assets/data/pcc-countries.json?v=20261215p6'), getOpt('/assets/data/pcc-airlines.json?v=20261215p6'), getOpt('/assets/data/pcc-country-airlines.json?v=20261215p6'), loadDirect(), getOpt('/assets/data/cabin-class.json?v=20261215p6')]).then(function (x) {
-    CAX = x[5]; DRX = x[6]; CLX = x[7];
+  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261215p8'), getJSON('/airlines/data/compare-airlines.json?v=20261203p'), getOpt('/assets/data/pcc-airports.json?v=20261215p8'), getOpt('/assets/data/pcc-countries.json?v=20261215p8'), getOpt('/assets/data/pcc-airlines.json?v=20261215p8'), getOpt('/assets/data/pcc-country-airlines.json?v=20261215p8'), loadDirect(), getOpt('/assets/data/cabin-class.json?v=20261215p8'), getOpt('/assets/data/airline-zones.json?v=20261215p8')]).then(function (x) {
+    CAX = x[5]; DRX = x[6]; CLX = x[7]; ZNX = x[8]; if (window.PCCAirlineFilter.setZones) window.PCCAirlineFilter.setZones(ZNX);
     R = x[0]; APX = x[2]; CTX = x[3]; ALX = x[4];
     (x[1].airlines || []).forEach(function (a) { AIR[a.slug] = a; });
     init();
