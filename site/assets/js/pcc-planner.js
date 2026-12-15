@@ -718,14 +718,14 @@
   }
   function pairBudget(slug) {
     var r = fitPair(slug), fees = (R.airline_fees || {})[slug] || {}, fd = feeDetail(slug);
-    var lines = [], offTot = [0, 0], offKnown = true;
+    var lines = [], offTot = [0, 0], offKnown = true, offText = [];
     var E = R.estimates || {}, O = R.official || {};
     var ZF = zfee(slug), feeLabel = t(st.mode === 'hold' ? 'k.fee_hold' : 'k.fee_cabin', { airline: r.name });
     if (ZF.state === 'verified' && zfeeUsd(ZF) && !ZF.from) {
       var lo = ZF.amount != null ? ZF.amount : ZF.min, hi = ZF.amount != null ? ZF.amount : ZF.max;
       lines.push({ k: 'off', label: feeLabel + ' × 2' + (ZF.classMultiplier ? ' (' + t('f.class_mult', { cls: t('cls2.' + st.cls), pct: Math.round((ZF.classMultiplier - 1) * 100) }) + ')' : ''), v: [lo * 2, hi * 2] }); offTot[0] += lo * 2; offTot[1] += hi * 2;
     } else if (ZF.state === 'verified') {
-      lines.push({ k: 'off', label: feeLabel + ' × 2', text: zfeeText(ZF) + ' × 2' + (ZF.classMultiplier ? ' (' + t('f.class_mult', { cls: t('cls2.' + st.cls), pct: Math.round((ZF.classMultiplier - 1) * 100) }) + ')' : '') }); offKnown = false;
+      lines.push({ k: 'off', label: feeLabel + ' × 2', text: zfeeText(ZF) + ' × 2' + (ZF.classMultiplier ? ' (' + t('f.class_mult', { cls: t('cls2.' + st.cls), pct: Math.round((ZF.classMultiplier - 1) * 100) }) + ')' : '') }); offKnown = false; offText.push(zfeeText(ZF) + ' × 2');
     } else { lines.push({ k: 'off', label: feeLabel, txt: ZF.state === 'not_published' ? 'NP' : 'U' }); offKnown = false; }
     var rt = R.routes && R.routes[st.to];
     if (rt && originCountry(st.from) === 'US' && O.aphis_endorsement_no_tests_usd != null) {
@@ -763,7 +763,8 @@
     else if (ticket) h += esc(rng(r10(ticket[0] + offTot[0]), r10(ticket[1] + offTot[1]))) + '<small class="pl2-tip">' + esc(t('k.partial')) + '</small>';
     else h += '<span class="pl2-v is-chk pl2-nofare">' + esc(t('f.nofare')) + '</span>';
     h += '</td></tr>';
-    h += '<tr class="pl2-off"><th>' + esc(t('b.total_off')) + '</th><td class="num">' + (offKnown ? esc(rng(offTot[0], offTot[1])) : esc(rng(offTot[0], offTot[1])) + ' <small class="pl2-tip">' + esc(t('k.partial')) + '</small>') + '</td></tr>';
+    var offStr = offText.length ? ((offTot[0] > 0 || offTot[1] > 0) ? rng(offTot[0], offTot[1]) + ' + ' : '') + offText.join(' + ') : rng(offTot[0], offTot[1]);
+    h += '<tr class="pl2-off"><th>' + esc(t('b.total_off')) + '</th><td class="num">' + (offKnown ? esc(offStr) : esc(offStr) + ' <small class="pl2-tip">' + esc(t('k.partial')) + '</small>') + '</td></tr>';
     h += '</tfoot></table>';
     /* optional lines, estimates */
     var opt = [];
