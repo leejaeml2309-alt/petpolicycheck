@@ -64,7 +64,7 @@
 <link href="/assets/css/theme.css?v=20261126xmas2" rel="stylesheet"/>
 <link href="/style.css?v=20261201hc" rel="stylesheet"/>
 <link href="/assets/css/ppc-i18n.css?v=20261113nav1" rel="stylesheet"/>
-<link rel="stylesheet" href="/assets/css/ppc-crate-calc.css?v=20261203a"><link rel="stylesheet" href="/assets/css/pcc-planner.css?v=20261203p">
+<link rel="stylesheet" href="/assets/css/ppc-crate-calc.css?v=20261203a"><link rel="stylesheet" href="/assets/css/pcc-planner.css?v=20261215p24"><link rel="stylesheet" href="/assets/css/pcc-status.css?v=20261215p10">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Generatore di costi e itinerario per viaggiare con il Suo animale", "url": "https://petpolicycheck.com/it/planner/", "description": "Generatore gratuito: scelga il Suo aeroporto negli USA, la destinazione (Francia, Regno Unito, Giappone, Germania), cane o gatto, il peso e cabina o stiva. Veda quali compagnie accettano il Suo animale, le tariffe ufficiali, una stima di voli, hotel e taxi e una checklist datata.", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "inLanguage": "it", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <script defer="" src="/assets/i18n/ui.js?v=20261124ja1"></script>
 <script defer="" src="/assets/js/ppc-i18n.js?v=20261202es1"></script>
@@ -94,7 +94,7 @@
 })();
 </script>
 <!-- End Meta Pixel Code -->
-</head>
+<link rel="stylesheet" href="/assets/css/pcc-layout.css?v=20261215l6"></head>
 <body class="v-c cc-page pl2-page">
 <a class="skip" data-i18n="site.skip" href="#main">Vai al contenuto</a>
 <header class="top"><div class="wrap">
@@ -119,7 +119,7 @@
 <label class="pl2-f" for="pl2-date"><span>Data del viaggio (facoltativa)</span><input id="pl2-date" type="date"></label>
 <label class="pl2-f" for="pl2-n"><span>Notti</span><input id="pl2-n" type="number" inputmode="numeric" min="1" max="60" step="1" value="7"></label>
 <label class="pl2-f pl2-span" for="pl2-titer" id="pl2-titer-wrap" hidden><span>Giappone: data del prelievo per la titolazione (facoltativa)</span><input id="pl2-titer" type="date"></label>
-<div class="pl2-span"><div class="pl2-f"><span id="pl2-bud-l">Livello di budget</span><div class="cc-seg" id="pl2-bud" role="group" aria-labelledby="pl2-bud-l"><button type="button" data-v="eco" aria-pressed="false">Economico</button><button type="button" data-v="comfort" aria-pressed="false">Comfort</button><button type="button" data-v="premium" aria-pressed="false">Premium</button><button type="button" data-v="all" aria-pressed="false">Confronta tutto</button></div></div></div>
+<div class="pl2-span"><div class="pl2-f"><span id="pl2-bud-l">Classe di viaggio</span><div class="cc-seg" id="pl2-bud" role="group" aria-labelledby="pl2-bud-l"><button type="button" data-v="economy" aria-pressed="true">Economy</button><button type="button" data-v="business" aria-pressed="false">Business</button><button type="button" data-v="first" aria-pressed="false">Prima</button></div></div></div>
 </div>
 <p class="pl2-note">Funziona nel Suo browser: nulla viene inviato o salvato.</p>
 </section>
@@ -138,8 +138,9 @@
 <div class="cc-ctas"><a class="pl2-red" href="/it/trip-passes/">Vedi i 4 Trip Pass</a><a class="cc-cta" id="pl2-passport" href="/it/passport/">Stampa il mio passaporto</a><a class="cc-ghost" id="pl2-titer-link" href="/it/titer-calculator/" hidden>Conto alla rovescia titolazione Giappone (180 giorni)</a><a class="cc-ghost" id="pl2-route-link" href="/it/routes/">Guida completa della rotta</a><a class="cc-ghost" href="/it/airlines/compare/">Confronta le compagnie</a><a class="cc-ghost" id="pl2-crate" href="/it/crate-calculator/">Misura di gabbia e trasportino</a></div>
 </section>
 </div>
-<script src="/assets/js/pcc-planner-i18n.js?v=20261215sp1" defer></script>
-<script src="/assets/js/pcc-planner.js?v=20261215sp1" defer></script>
+<script src="/assets/js/pcc-status.js?v=20261215p10" defer></script><script src="/assets/js/pcc-airline-filter.js?v=20261215p23" defer></script>
+<script src="/assets/js/pcc-planner-i18n.js?v=20261215p24" defer></script>
+<script src="/assets/js/pcc-planner.js?v=20261215p24" defer></script><script src="/assets/js/pcc-text-i18n.js?v=20261215l2" defer></script><script src="/assets/js/pcc-layout.js?v=20261215l7" defer></script>
 </main>
 <footer class="foot foot-compact">
 <div class="wrap cols">

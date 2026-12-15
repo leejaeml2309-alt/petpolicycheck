@@ -661,8 +661,8 @@
     },
     {
       "slug": "tway",
-      "name": "T’way Air",
-      "short": "T’way Air",
+      "name": "Trinity Airways (formerly T’way Air)",
+      "short": "Trinity Airways (formerly T’way Air)",
       "branch": "C",
       "region": "asia",
       "cabin": "yes",
@@ -831,7 +831,9 @@
         "de": true,
         "it": true,
         "ja": true
-      }
+      },
+      "hold_mode": "cargo",
+      "hold_source": "https://www.britishairways.com/content/information/travel-assistance/travelling-with-pets (read 2026-12-15): \"Your pet will travel in the hold of our aircraft.\" Arranged by partners: PetAir UK (from the UK) or IAG Cargo (to the UK); not accepted as checked baggage. Assistance dogs excepted."
     },
     {
       "slug": "jal",
@@ -883,7 +885,7 @@
       "weight_lb": null,
       "weight_alts": [],
       "fee_text": "Check with airline",
-      "hold_text": "Check with airline",
+      "hold_text": "Yes: hold as checked baggage, pets 16 weeks or older, up to 45 kg with crate (verified sheet /airlines/korean-air.html, Dec 15, 2026)",
       "snub_text": "Check with airline",
       "verified_iso": "2026-10-22",
       "verified_text": "Not yet verified. Last check attempt: Oct 22, 2026",

@@ -8,7 +8,7 @@
   function usd(v) { return '$' + Number(v).toLocaleString('en-US'); }
   function rng(a, b) { return a === b ? usd(a) : usd(a) + '\u2013' + usd(b); }
   function set(k, txt) { var el = box.querySelector('[data-pfc="' + k + '"]'); if (el && txt) el.textContent = txt; }
-  fetch('/assets/data/pcc-fees-rules.json?v=20261203p', { credentials: 'same-origin' })
+  fetch('/assets/data/pcc-fees-rules.json?v=20261215tr1', { credentials: 'same-origin' })
     .then(function (r) { return r.ok ? r.json() : null; })
     .then(function (d) {
       if (!d || !d.official) return;

@@ -67,7 +67,7 @@
 <link href="/assets/css/theme.css?v=20261126xmas2" rel="stylesheet"/>
 <link href="/style.css?v=20261201hc" rel="stylesheet"/>
 <link href="/assets/css/ppc-i18n.css?v=20261113nav1" rel="stylesheet"/>
-<link rel="stylesheet" href="/assets/css/ppc-crate-calc.css?v=20261203a"><link rel="stylesheet" href="/assets/css/pcc-planner.css?v=20261203p">
+<link rel="stylesheet" href="/assets/css/ppc-crate-calc.css?v=20261203a"><link rel="stylesheet" href="/assets/css/pcc-planner.css?v=20261215p24"><link rel="stylesheet" href="/assets/css/pcc-status.css?v=20261215p10">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "ペット同伴旅行の費用・旅程ジェネレーター", "url": "https://petpolicycheck.com/ja/planner/", "description": "無料の旅程ジェネレーター：米国の出発空港、渡航先（フランス・英国・日本・ドイツ）、犬または猫、体重、機内か貨物室かを選ぶと、受け入れ可能な航空会社、公式料金、航空券・ホテル・タクシーの概算費用、日付入りチェックリストを表示します。", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "inLanguage": "ja", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <script defer="" src="/assets/i18n/ui.js?v=20261124ja1"></script>
 <script defer="" src="/assets/js/ppc-i18n.js?v=20261202es1"></script>
@@ -97,7 +97,7 @@
 })();
 </script>
 <!-- End Meta Pixel Code -->
-</head>
+<link rel="stylesheet" href="/assets/css/pcc-layout.css?v=20261215l6"></head>
 <body class="v-c cc-page pl2-page"><a class="skip" href="#main">本文へスキップ</a>
 <header class="top"><div class="wrap">
 <a aria-label="PetPolicyCheck — ホーム" class="brand" href="/ja/"><span class="lbadge"><img alt="PetPolicyCheck" height="48" src="/assets/img/logo-mark-header.png" width="62"/></span></a>
@@ -121,7 +121,7 @@
 <label class="pl2-f" for="pl2-date"><span>渡航日（任意）</span><input id="pl2-date" type="date"></label>
 <label class="pl2-f" for="pl2-n"><span>泊数</span><input id="pl2-n" type="number" inputmode="numeric" min="1" max="60" step="1" value="7"></label>
 <label class="pl2-f pl2-span" for="pl2-titer" id="pl2-titer-wrap" hidden><span>日本：抗体価検査の採血日（任意）</span><input id="pl2-titer" type="date"></label>
-<div class="pl2-span"><div class="pl2-f"><span id="pl2-bud-l">予算レベル</span><div class="cc-seg" id="pl2-bud" role="group" aria-labelledby="pl2-bud-l"><button type="button" data-v="eco" aria-pressed="false">エコノミー</button><button type="button" data-v="comfort" aria-pressed="false">コンフォート</button><button type="button" data-v="premium" aria-pressed="false">プレミアム</button><button type="button" data-v="all" aria-pressed="false">すべて比較</button></div></div></div>
+<div class="pl2-span"><div class="pl2-f"><span id="pl2-bud-l">座席クラス</span><div class="cc-seg" id="pl2-bud" role="group" aria-labelledby="pl2-bud-l"><button type="button" data-v="economy" aria-pressed="true">エコノミー</button><button type="button" data-v="business" aria-pressed="false">ビジネス</button><button type="button" data-v="first" aria-pressed="false">ファースト</button></div></div></div>
 </div>
 <p class="pl2-note">ブラウザ内で計算します。データの送信・保存は一切ありません。</p>
 </section>
@@ -140,8 +140,9 @@
 <div class="cc-ctas"><a class="pl2-red" href="/ja/trip-passes/">4つの Trip Pass を見る</a><a class="cc-cta" id="pl2-passport" href="/ja/passport/">パスポートを印刷</a><a class="cc-ghost" id="pl2-titer-link" href="/ja/titer-calculator/" hidden>日本 180日 抗体価カウントダウン</a><a class="cc-ghost" id="pl2-route-link" href="/ja/routes/">ルートガイド全文</a><a class="cc-ghost" href="/ja/airlines/compare/">航空会社を比較</a><a class="cc-ghost" id="pl2-crate" href="/ja/crate-calculator/">クレート・キャリーのサイズ</a></div>
 </section>
 </div>
-<script src="/assets/js/pcc-planner-i18n.js?v=20261215sp1" defer></script>
-<script src="/assets/js/pcc-planner.js?v=20261215sp1" defer></script>
+<script src="/assets/js/pcc-status.js?v=20261215p10" defer></script><script src="/assets/js/pcc-airline-filter.js?v=20261215p23" defer></script>
+<script src="/assets/js/pcc-planner-i18n.js?v=20261215p24" defer></script>
+<script src="/assets/js/pcc-planner.js?v=20261215p24" defer></script><script src="/assets/js/pcc-text-i18n.js?v=20261215l2" defer></script><script src="/assets/js/pcc-layout.js?v=20261215l7" defer></script>
 </main>
 <footer class="foot foot-compact">
 <div class="wrap cols">

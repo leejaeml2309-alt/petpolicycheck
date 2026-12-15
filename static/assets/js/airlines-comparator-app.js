@@ -8,6 +8,8 @@
   var A = DATA.airlines;
   var BY = {};
   A.forEach(function (a) { BY[a.slug] = a; });
+  /* 15/12/2026 cible 2 point 3: Trinity Airways (formerly T’way Air) localised like the airline pages */
+  (function () { var L = {"fr": "Trinity Airways (anciennement T’way Air)", "de": "Trinity Airways (früher T’way Air)", "es": "Trinity Airways (antes T’way Air)", "it": "Trinity Airways (già T’way Air)", "ja": "Trinity Airways（旧T’way Air）"}; var lc = (document.documentElement.getAttribute('data-ppc-locale') || document.documentElement.lang || 'en').slice(0, 2); if (!L[lc]) return; A.forEach(function (a) { if (a.slug === 'tway') { ['name', 'short'].forEach(function (k) { if (typeof a[k] === 'string') a[k] = a[k].replace(/Trinity Airways \(formerly T’way Air\)/g, L[lc]); }); } }); })();
 
   var INCH = 2.54;
   var LB = 0.45359237;
