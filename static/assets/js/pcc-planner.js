@@ -559,55 +559,9 @@
     return c && c !== k ? k + ' · ' + c : k;
   };
 
-  /* airlines documented as serving the destination country */
-  function countryAirlines(to) {
-    var out = [], seen = {};
-    var rt = R.routes && R.routes[to];
-    if (rt && Array.isArray(rt.airlines)) rt.airlines.forEach(function (s) { if (!seen[s]) { seen[s] = 1; out.push(s); } });
-    var c = CAX && CAX.countries && CAX.countries[to];
-    if (c) c.forEach(function (x) { var s = x.airline || x; if (!seen[s]) { seen[s] = 1; out.push(s); } });
-    return out;
-  }
-  /* confirmed direct routes for FROM>TO: only entries with an official source */
-  /* lot5 format: {DEP: {COUNTRY: [{airline, dest_airport, source, checked_at, seasonal}]}}; legacy {links:{'FROM>TO':[...]}} also read */
-  function directFor(from, to) {
-    if (!DRX) return [];
-    var arr = null;
-    if (DRX[from] && typeof DRX[from] === 'object' && !Array.isArray(DRX[from])) arr = DRX[from][to];
-    if (!Array.isArray(arr)) { var L = DRX.links || DRX.routes; arr = L && L[from + '>' + to]; }
-    if (!Array.isArray(arr)) return [];
-    var out = [], by = {};
-    arr.forEach(function (x) {
-      if (!x || !x.airline || typeof x.source !== 'string' || !/^https?:\/\//.test(x.source)) return;
-      if (by[x.airline]) { var o = by[x.airline]; if (x.dest_airport && o.dests.indexOf(x.dest_airport) < 0) o.dests.push(x.dest_airport); if (!x.seasonal) o.seasonal = false; return; }
-      var o = { airline: x.airline, source: x.source, checked: x.checked_at || x.checked, seasonal: !!x.seasonal, dests: x.dest_airport ? [x.dest_airport] : [] };
-      by[x.airline] = o; out.push(o);
-    });
-    return out;
-  }
-  function coveredDep(from) {
-    if (!DRX) return false;
-    if (DRX[from] && typeof DRX[from] === 'object' && !Array.isArray(DRX[from])) return true;
-    var L = DRX.links || DRX.routes;
-    return !!(L && Object.keys(L).some(function (k) { return k.indexOf(from + '>') === 0; }));
-  }
-  /* ZIPAIR (and any airline whose policy is no pets in cabin AND no pets in hold) stays out */
-  function carriesPets(slug) {
-    if (slug === 'zipair') return false;
-    var a = AIR[slug], f = (R.airline_fees || {})[slug] || {};
-    if (a && a.cabin === 'no' && f.hold === 'no') return false;
-    return true;
-  }
-  function pairAirlines() {
-    var serves = countryAirlines(st.to).filter(carriesPets), direct = directFor(st.from, st.to).filter(function (x) { return carriesPets(x.airline); });
-    var covered = coveredDep(st.from);
-    var dset = {};
-    direct.forEach(function (x) { dset[x.airline] = x; });
-    var d = direct.map(function (x) { return x.airline; });
-    /* group 1 = confirmed direct only; group 2 = the other airlines serving the country, always labelled unconfirmed */
-    var u = serves.filter(function (s) { return !dset[s]; });
-    return { direct: d, unconfirmed: u, info: dset, serves: serves, covered: covered };
-  }
+  /* shared with Pet Desk: PCCAirlineFilter.pairGroups (pcc-airline-filter.js) */
+  function pairAirlines() { return window.PCCAirlineFilter.pairGroups(st.from, st.to, { fees: R, countryAirlines: CAX, direct: DRX, compare: { airlines: Object.keys(AIR).map(function (k) { return AIR[k]; }) } }); }
+  function directFor(from, to) { return window.PCCAirlineFilter.directFor(DRX, from, to); }
   function airlineName(slug) { var a = AIR[slug]; return a ? (a.short || a.name) : ((R.airline_fees_detail || {})[slug] || {}).name || (ALX && (ALX.airlines || []).filter(function (x) { return x.slug === slug; })[0] || {}).name || slug; }
 
   /* per-class cabin acceptance: {state:'yes'|'no'|'not_published'|'unverified', src, checked} */
