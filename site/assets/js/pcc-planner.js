@@ -597,7 +597,10 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   /* shared with Pet Desk: PCCAirlineFilter.pairGroups (pcc-airline-filter.js) */
   function pairAirlines() { return window.PCCAirlineFilter.pairGroups(st.from, st.to, { fees: R, countryAirlines: CAX, direct: DRX, depCountry: originCountry(st.from), departureCountries: DPX, operators: OPX, compare: { airlines: Object.keys(AIR).map(function (k) { return AIR[k]; }) } }); }
   function directFor(from, to) { return window.PCCAirlineFilter.directFor(DRX, from, to); }
-  function airlineName(slug) { var a = AIR[slug]; return a ? (a.short || a.name) : ((R.airline_fees_detail || {})[slug] || {}).name || (ALX && (ALX.airlines || []).filter(function (x) { return x.slug === slug; })[0] || {}).name || slug; }
+  /* 15/12/2026 cible 2 point 3: Trinity Airways localised like the airline pages */
+  var TW_LOC = {"fr": "Trinity Airways (anciennement T’way Air)", "de": "Trinity Airways (früher T’way Air)", "es": "Trinity Airways (antes T’way Air)", "it": "Trinity Airways (già T’way Air)", "ja": "Trinity Airways（旧T’way Air）"};
+  function twName(n) { n = String(n == null ? '' : n); return (TW_LOC[LANG] && n.indexOf('formerly T’way Air') >= 0) ? n.replace(/Trinity Airways \(formerly T’way Air\)/g, TW_LOC[LANG]) : n; }
+  function airlineName(slug) { var a = AIR[slug]; return twName(a ? (a.short || a.name) : ((R.airline_fees_detail || {})[slug] || {}).name || (ALX && (ALX.airlines || []).filter(function (x) { return x.slug === slug; })[0] || {}).name || slug); }
 
   /* per-class cabin acceptance: {state:'yes'|'no'|'not_published'|'unverified', src, checked} */
   function classAccept(slug) {

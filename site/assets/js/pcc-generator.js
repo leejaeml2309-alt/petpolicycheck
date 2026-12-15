@@ -179,8 +179,11 @@ function validate(step){readInputs();
 /* "Alaska Airlines (and Hawaiian Airlines)": only the word "and" is localised; both brands stay translate="no" */
 var AK_AND={fr:'et',de:'und',es:'y',it:'e',ja:'と'};
 var AK_RE=/^(Alaska Airlines) \(and (Hawaiian Airlines)\)$/;
-function akText(n){n=String(n==null?'':n);var m=n.match(AK_RE);if(!m||DL==='en'||!AK_AND[DL])return n;return DL==='ja'?m[1]+'（'+m[2]+AK_AND.ja+'）':m[1]+' ('+AK_AND[DL]+' '+m[2]+')';}
-function akHtml(n){n=String(n==null?'':n);var m=n.match(AK_RE);if(!m)return esc(n);var w=(DL!=='en'&&AK_AND[DL])?AK_AND[DL]:'and';
+/* 15/12/2026 cible 2 point 3: Trinity Airways (formerly T’way Air) localised like the airline pages */
+var TW_LOC={"fr": "Trinity Airways (anciennement T’way Air)", "de": "Trinity Airways (früher T’way Air)", "es": "Trinity Airways (antes T’way Air)", "it": "Trinity Airways (già T’way Air)", "ja": "Trinity Airways（旧T’way Air）"};
+function twText(n){n=String(n==null?'':n);return (TW_LOC[DL]&&n.indexOf("formerly T’way Air")>=0)?n.replace(/Trinity Airways \(formerly T’way Air\)/g,TW_LOC[DL]):n;}
+function akText(n){n=String(n==null?'':n);n=twText(n);var m=n.match(AK_RE);if(!m||DL==='en'||!AK_AND[DL])return n;return DL==='ja'?m[1]+'（'+m[2]+AK_AND.ja+'）':m[1]+' ('+AK_AND[DL]+' '+m[2]+')';}
+function akHtml(n){n=String(n==null?'':n);n=twText(n);var m=n.match(AK_RE);if(!m)return esc(n);var w=(DL!=='en'&&AK_AND[DL])?AK_AND[DL]:'and';
   if(DL==='ja'&&AK_AND.ja)return '<span translate="no">'+esc(m[1])+'</span>（<span translate="no">'+esc(m[2])+'</span>'+w+'）';
   return '<span translate="no">'+esc(m[1])+'</span> ('+esc(w)+' <span translate="no">'+esc(m[2])+'</span>)';}
 function airlineLabelRaw(slug){var a=airlineById(slug);if(a)return a.name;var c=cmpAirline(slug);return c?(c.short||c.name):slug;}
