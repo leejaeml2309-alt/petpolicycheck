@@ -33,11 +33,14 @@
     return b ? TKRULE[lg].replace('{b}', b) : rule;
   }
   /* cible 4 minor: the route line repeated "Chien 6 kg · Cabine" (already shown in the Animal and Mode cells) */
+  /* cible 5 (16/12/2026): the summary route line shows only departure -> destination. The planner appends " · <animal> <weight> kg" (and, on verified routes, " · <mode>"),
+     sometimes after only one separator (YYZ -> France · Chien 6 kg). Drop every trailing pet segment (ends with "kg") and every trailing mode segment, whatever the number of parts. */
+  var MODES = ['Cabin', 'Hold / cargo', 'Cabine', 'Soute / fret', 'Kabine', 'Frachtraum / Cargo', 'Cabina', 'Bodega / carga', 'Stiva / cargo', '機内', '貨物室／貨物'];
   function routeHtml(route) {
     var c = route.cloneNode(true), tn = [].slice.call(c.childNodes).filter(function (n) { return n.nodeType === 3 && n.nodeValue.indexOf(' · ') >= 0; }).pop();
     if (tn) {
       var parts = tn.nodeValue.split(' · ');
-      while (parts.length >= 3 && (/\d\s*kg\s*$/.test(parts[parts.length - 1].trim()) || parts.length >= 4)) parts.pop();
+      while (parts.length >= 2 && (/\d\s*kg\s*$/.test(parts[parts.length - 1].trim()) || MODES.indexOf(parts[parts.length - 1].trim()) >= 0)) parts.pop();
       tn.nodeValue = parts.join(' · ');
     }
     return c.innerHTML.replace(/\s+$/, '');

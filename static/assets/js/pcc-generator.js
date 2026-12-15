@@ -272,7 +272,12 @@ function applyLot7(R){
   }
   if(fromCanadaToFR()&&!R.timeline.some(function(x){return x.id==='cfia_endorse';})){
     var lg0=R.legs[0]||{};
-    R.timeline.push({leg:1,legLabel:(lg0.from||'CA')+' → '+(lg0.to||'FR'),when:CFIA_WHEN[DL]||CFIA_WHEN.en,date:lg0.date||S.date||null,text:CFIA_STEP[DL]||CFIA_STEP.en,source:CFIA_EU_URL,id:'cfia_endorse'});
+    var cfiaStep={leg:1,legLabel:(lg0.from||'CA')+' → '+(lg0.to||'FR'),when:CFIA_WHEN[DL]||CFIA_WHEN.en,date:lg0.date||S.date||null,text:CFIA_STEP[DL]||CFIA_STEP.en,source:CFIA_EU_URL,id:'cfia_endorse'};
+    /* cible 5 (16/12/2026): chronological order - "Before departure" goes before the flight-day step (same date), not at the end of the list */
+    var dayIdx=-1;
+    R.timeline.forEach(function(x,i){if(dayIdx<0&&(x.id==='day_carrier'||/^(D-0|Jour du vol|Airport Day|Flight day)/.test(String(x.when||''))))dayIdx=i;});
+    if(dayIdx<0&&cfiaStep.date){R.timeline.forEach(function(x,i){if(dayIdx<0&&x.date&&x.date>=cfiaStep.date)dayIdx=i;});}
+    if(dayIdx<0)R.timeline.push(cfiaStep);else R.timeline.splice(dayIdx,0,cfiaStep);
   }
   R.timeline.forEach(function(s){if(ENGINE.clientText)s.text=ENGINE.clientText(s.text,DL);s.text=dxText(s.text);s.when=dxWhen(s.when);});
 }
