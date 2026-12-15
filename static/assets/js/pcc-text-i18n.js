@@ -2984,5 +2984,26 @@ window.PCC_TEXT_I18N = {
 "es": "No se admiten mascotas en un asiento United Premium Plus, en una fila de salida de emergencia ni en la primera fila de cada cabina. Los límites para mascotas en cabinas premium solo se indican para determinados aviones.",
 "it": "Gli animali non sono ammessi su un sedile United Premium Plus, in una fila con uscita di emergenza o nella prima fila di ogni cabina. I limiti per animali nelle cabine premium sono indicati solo per alcuni aeromobili.",
 "ja": "ユナイテッドのプレミアムプラス席、非常口座席、各キャビンの最前列にはペットを同伴できません。プレミアムキャビンのペット制限は一部の機材についてのみ記載されています。"
+},
+"Between the United States/Canada and Europe, Cayenne, Fort-de-France, Pointe-à-Pitre, Saint-Denis de La Réunion, Nouméa and Tel Aviv": {
+"fr": "Entre les États-Unis/le Canada et l’Europe, Cayenne, Fort-de-France, Pointe-à-Pitre, Saint-Denis de La Réunion, Nouméa et Tel-Aviv",
+"de": "Zwischen den USA/Kanada und Europa, Cayenne, Fort-de-France, Pointe-à-Pitre, Saint-Denis de La Réunion, Nouméa und Tel Aviv",
+"es": "Entre Estados Unidos/Canadá y Europa, Cayena, Fort-de-France, Pointe-à-Pitre, Saint-Denis de La Réunion, Numea y Tel Aviv",
+"it": "Tra Stati Uniti/Canada ed Europa, Caienna, Fort-de-France, Pointe-à-Pitre, Saint-Denis de La Réunion, Nouméa e Tel Aviv",
+"ja": "米国／カナダと、ヨーロッパ、カイエンヌ、フォール・ド・フランス、ポワント・ア・ピートル、サン＝ドニ・ド・ラ・レユニオン、ヌメア、テルアビブとの間"
+},
+"USA to Europe via Istanbul (per-segment or per-trip not stated)": {
+"fr": "États-Unis vers l’Europe via Istanbul (par tronçon ou par trajet non précisé)",
+"de": "USA nach Europa über Istanbul (pro Teilstrecke oder pro Reise nicht angegeben)",
+"es": "EE. UU. a Europa vía Estambul (no se indica si es por tramo o por trayecto)",
+"it": "USA verso l’Europa via Istanbul (non specificato se per tratta o per viaggio)",
+"ja": "イスタンブール経由で米国からヨーロッパへ（区間ごとか片道ごとかの記載なし）"
+},
+"All routes where pets are allowed": {
+"fr": "Toutes les liaisons où les animaux sont admis",
+"de": "Alle Strecken, auf denen Tiere erlaubt sind",
+"es": "Todas las rutas donde se admiten mascotas",
+"it": "Tutte le rotte in cui gli animali sono ammessi",
+"ja": "ペットが許可されているすべての路線"
 }
 };

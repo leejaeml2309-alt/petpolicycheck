@@ -128,6 +128,7 @@
         }
         groups.transport.push(n);
       });
+      plan.hidden = true;
       /* mark exit headings: headings after entry heading that mention departure airport */
       var order = [['docs', T.docs], ['vacc', T.vacc], ['transport', T.transport], ['arrival', T.arrival]];
       var first = true;
