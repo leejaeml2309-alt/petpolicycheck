@@ -212,6 +212,10 @@ function renderAirlines(){
   readInputs();
   var G=deskGroups(),box=$('#gen-air-list');
   var selectable=G.direct.concat(G.unconfirmed).concat(G.collapsed);
+  /* 15/12/2026 layout: ?airline= selects that airline when it is in the list (also inside a collapsed group) */
+  var wantQ=(function(){try{return (new URLSearchParams(location.search).get('airline')||'').toLowerCase();}catch(e){return '';}})();
+  if(!S.airline&&wantQ&&selectable.indexOf(wantQ)>-1&&!S.airTouched)S.airline=wantQ;
+  S.wantMissing=!!(wantQ&&selectable.indexOf(wantQ)<0&&G.unavail.indexOf(wantQ)<0);
   if(!S.airline||selectable.indexOf(S.airline)<0)S.airline=G.direct[0]||G.unconfirmed[0]||G.collapsed[0]||'';
   var h='';
   var routeTxt=S.dep+' → '+cname(S.to);
@@ -222,7 +226,7 @@ function renderAirlines(){
     h+='<details class="gen-collapsed gen-unconf-grp" id="gen-unconf"'+(openU?' open':'')+'><summary><span class="gen-grp is-unconf">'+esc(t('gen_grp_unconf'))+'</span> <span class="gen-unconf-n">'+esc(t(G.unconfirmed.length===1?'gen_unconf_n1':'gen_unconf_n',{n:G.unconfirmed.length}))+'</span></summary>'+
       '<p class="gen-conn-warn">'+esc(t('gen_conn_warn'))+'</p>'+G.unconfirmed.map(function(x){return airlineRow(x,G);}).join('')+'</details>';}
   if(G.collapsed.length){var isCls=S.mode==='cabin'&&(S.cls==='business'||S.cls==='first');
-    h+='<details class="gen-collapsed" id="gen-collapsed"><summary>'+esc(t((isCls?'gen_collapsed_class':'gen_collapsed_accept')+(G.collapsed.length===1?'1':''),{n:G.collapsed.length}))+'</summary>'+G.collapsed.map(function(x){return airlineRow(x,G);}).join('')+'</details>';}
+    h+='<details class="gen-collapsed" id="gen-collapsed"'+(!!S.collapsedOpen||G.collapsed.indexOf(S.airline)>-1?' open':'')+'><summary>'+esc(t((isCls?'gen_collapsed_class':'gen_collapsed_accept')+(G.collapsed.length===1?'1':''),{n:G.collapsed.length}))+'</summary>'+G.collapsed.map(function(x){return airlineRow(x,G);}).join('')+'</details>';}
   var want=(function(){try{return (new URLSearchParams(location.search).get('airline')||'').toLowerCase();}catch(e){return '';}})();
   G.unavail.forEach(function(x){if(want!==x)return;var note=(DL==='en'&&F.unavailableNote&&F.unavailableNote(x,ZNX))||t('gen_va_unavailable');
     h+='<p class="gen-unavail" data-airline-unavailable="'+esc(x)+'"><b>'+akHtml(airlineLabelRaw(x))+'</b>: '+esc(note)+'</p>';});
@@ -438,6 +442,7 @@ function renderResult(P,J,FJ){
     (fh!==null?ticket('gen-fares','#7eb8c4',t('pr_fares_h'),fh):'')+
     '<section class="gen-copies-wrap" id="gen-copies-wrap" hidden><h2 class="gen-copies-h">'+esc(t('gen_copies_h'))+'</h2><div id="gen-copies"></div></section>'+
     '<p class="gen-legal">'+esc(t('note'))+'</p>';
+  if(window.PCCLayout&&window.PCCLayout.desk)window.PCCLayout.desk();
   $('#gen-print').disabled=false;
   copies(P);
 }
@@ -542,8 +547,8 @@ function init(){
   ['gen-weight','gen-crate','gen-mode','gen-class'].forEach(function(id){var e=$('#'+id);if(e)e.addEventListener('change',function(){readInputs();renderAirlines();});});$('#gen-to').addEventListener('change',function(){S.to=this.value;syncState();});
   $$('input[name="gen-trip"]').forEach(function(x){x.addEventListener('change',function(){$('#gen-ret-wrap').hidden=this.value!=='1';});});
   $('#gen-all-air').addEventListener('change',function(){readInputs();renderAirlines();});
-  $('#gen-air-list').addEventListener('change',function(e){if(e.target.name==='gen-airline')S.airline=e.target.value;});
-  $('#gen-air-list').addEventListener('toggle',function(e){if(e.target&&e.target.id==='gen-unconf')S.unconfOpen=e.target.open;},true);
+  $('#gen-air-list').addEventListener('change',function(e){if(e.target.name==='gen-airline'){S.airline=e.target.value;S.airTouched=true;}});
+  $('#gen-air-list').addEventListener('toggle',function(e){if(e.target&&e.target.id==='gen-unconf')S.unconfOpen=e.target.open;if(e.target&&e.target.id==='gen-collapsed')S.collapsedOpen=e.target.open;},true);
   $('#gen-create').addEventListener('click',create);
   $('#gen-out').addEventListener('click',function(e){var c=e.target.closest('.gen-clamp');if(c&&!e.target.closest('a'))c.classList.toggle('open');});
   $('#gen-print').addEventListener('click',function(){$$('#gen-out details').forEach(function(d){d.setAttribute('data-was',d.open?'1':'0');d.open=true;});window.print();});

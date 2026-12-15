@@ -1,0 +1,108 @@
+/* pcc-layout 15/12/2026 — planner + Pet Desk file presentation. Palette: existing PCC colours only
+   (navy #050d26 page, sand #f5ecd6, gold #d9b765/#e8c56b, sage #9dc2a0, teal #7eb8c4, line-8 blue #8b9ce2, coral #c97b63, green #7fd49b, red #e08a8a). */
+:root{
+  --pcc-ink:#050d26;
+  --pcc-acc-summary:#d9b765; --pcc-bg-summary:#f5ecd6;
+  --pcc-acc-air:#5d6fc0;     --pcc-bg-air:#dfe3fa;
+  --pcc-acc-budget:#4e8f9a;  --pcc-bg-budget:#d9eef1;
+  --pcc-acc-check:#c97b63;   --pcc-bg-check:#f6e3dc;
+  --pcc-acc-rules:#6e9572;   --pcc-bg-rules:#e3efe0;
+  /* status colours, identical in planner and Desk */
+  --pcc-st-ok-bg:#1f7a4d;  --pcc-st-ok-fg:#ffffff;
+  --pcc-st-warn-bg:#e8c56b; --pcc-st-warn-fg:#050d26;
+  --pcc-st-np-bg:#e6e8ee;  --pcc-st-np-fg:#3b4152; --pcc-st-np-bd:#8b93a7;
+  --pcc-st-no-bg:#b3262f;  --pcc-st-no-fg:#ffffff;
+}
+/* ---------- sections: vivid fills, coloured accent, never navy on navy ---------- */
+#pl2-app .pcc-sec, #gen-out .pcc-sec-rules, #gen-out > .pcc-missing{border-radius:14px}
+#pl2-app .pcc-sec-summary{background:var(--pcc-bg-summary)!important;border:2px solid var(--pcc-acc-summary)!important;border-top:8px solid var(--pcc-acc-summary)!important;color:var(--pcc-ink)!important}
+#pl2-app .pcc-sec-air{background:var(--pcc-bg-air)!important;border:2px solid var(--pcc-acc-air)!important;border-top:8px solid var(--pcc-acc-air)!important;color:var(--pcc-ink)!important}
+#pl2-app .pcc-sec-budget{background:var(--pcc-bg-budget)!important;border:2px solid var(--pcc-acc-budget)!important;border-top:8px solid var(--pcc-acc-budget)!important;color:var(--pcc-ink)!important}
+#pl2-app .pcc-sec-check{background:var(--pcc-bg-check)!important;border:2px solid var(--pcc-acc-check)!important;border-top:8px solid var(--pcc-acc-check)!important;color:var(--pcc-ink)!important}
+#pl2-app .pcc-sec-rules{background:var(--pcc-bg-rules)!important;border:2px solid var(--pcc-acc-rules)!important;border-top:8px solid var(--pcc-acc-rules)!important;color:var(--pcc-ink)!important}
+#pl2-app .pcc-sec :is(p,li,td,th,dd,dt,small,span,summary,div,a,b,strong,em,h2,h3,label){color:var(--pcc-ink)}
+#pl2-app .pcc-sec a{color:#0a2e5c;text-decoration:underline}
+#pl2-app .pcc-sec h2, #pl2-app .pcc-sec .pcc-sec-h{color:var(--pcc-ink)!important;text-align:center}
+#pl2-app .pcc-sec table, #pl2-app .pcc-sec tr, #pl2-app .pcc-sec td, #pl2-app .pcc-sec th{background:transparent!important;border-color:rgba(5,13,38,.22)!important}
+#pl2-app .pcc-sec thead th{background:rgba(5,13,38,.08)!important}
+#pl2-app .pcc-sec details, #pl2-app .pcc-sec .pl2-arow, #pl2-app .pcc-sec li{background:rgba(255,255,255,.45)!important}
+#pl2-app .pcc-sec details{border:1px solid rgba(5,13,38,.25);border-radius:10px;padding:4px 8px;margin:6px 0}
+#pl2-app .pcc-sec .pl2-alert{background:rgba(255,255,255,.6)!important;color:var(--pcc-ink)!important;border-color:rgba(5,13,38,.3)!important}
+#pl2-app .pcc-sec button.pl2-asel{color:#0a2e5c!important}
+#pl2-app .pcc-sec input, #pl2-app .pcc-sec select{color:inherit}
+
+/* summary */
+#pcc-summary .pcc-sum-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px 14px;margin:6px 0 12px}
+#pcc-summary .pcc-sum-grid div{text-align:center}
+#pcc-summary dt{font-size:.74rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#3b3418!important}
+#pcc-summary dd{margin:2px 0 0;font-size:1rem;font-weight:600}
+.pcc-sum-total{display:flex;flex-direction:column;align-items:center;gap:4px;margin:8px auto 4px;padding:12px 14px;border-radius:12px;background:var(--pcc-ink);border:3px solid var(--pcc-acc-summary);text-align:center}
+.pcc-sum-total .pcc-sum-total-l, #pl2-app #pcc-summary .pcc-sum-total .pcc-sum-total-l, #pl2-app #pcc-summary .pcc-sum-total .pcc-sum-total-l *{color:#f5ecd6!important;font-size:.86rem;font-weight:600}
+.pcc-sum-total .pcc-sum-total-v, #pl2-app #pcc-summary .pcc-sum-total .pcc-sum-total-v{color:#f0d58c!important;font-size:2rem;font-weight:800;line-height:1.15}
+.pcc-missing, #pl2-app #pcc-summary .pcc-missing, #gen-out > .pcc-missing{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--pcc-st-warn-bg);border:2px solid #b8953d;color:var(--pcc-ink)!important;text-align:center}
+.pcc-missing *{color:var(--pcc-ink)!important}
+
+/* airlines: one header, compact */
+.pcc-air-head{width:100%;margin:4px 0 2px}
+.pcc-dup-head{display:none!important}
+#pl2-app .pcc-sec-air .pl2-arow td{padding-top:5px;padding-bottom:5px}
+#pl2-route[hidden]{display:none!important}
+
+/* budget lines: label / value / sub-line */
+.pcc-fee-val{display:block;font-weight:700}
+.pcc-fee-sub, #pl2-app .pcc-sec small.pcc-fee-sub{display:block;margin-top:2px;font-weight:500;font-size:.8rem;opacity:.95}
+#pl2-app .pl2-bud td.num{text-align:right}
+.gen-sum b .pcc-fee-val, .gen-rows b .pcc-fee-val{display:block}
+.gen-sum b small.pcc-fee-sub, .gen-rows b small.pcc-fee-sub{display:block;font-weight:500}
+
+/* order on wide screens: budget then checklist stacked full width under airlines */
+@media (min-width:901px){
+  #pl2-app .pl2-work2.pcc-stack{grid-template-columns:1fr!important}
+}
+
+/* collapsible rules */
+.pcc-rsec{margin:8px 0;border-radius:10px;overflow:hidden;border:1px solid rgba(5,13,38,.25);background:rgba(255,255,255,.5)}
+.pcc-rsec-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:10px 14px;border:0;border-left:8px solid var(--pcc-acc-rules);background:transparent;color:var(--pcc-ink);font:700 1rem/1.3 Inter,system-ui,sans-serif;text-align:left;cursor:pointer}
+.pcc-acc-docs .pcc-rsec-btn{border-left-color:var(--pcc-acc-summary)}
+.pcc-acc-vacc .pcc-rsec-btn{border-left-color:var(--pcc-acc-air)}
+.pcc-acc-transport .pcc-rsec-btn{border-left-color:var(--pcc-acc-budget)}
+.pcc-acc-arrival .pcc-rsec-btn{border-left-color:var(--pcc-acc-check)}
+.pcc-rsec-btn:focus-visible{outline:3px solid #0a2e5c;outline-offset:-3px}
+.pcc-rsec-ico{width:.6em;height:.6em;border-right:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(-45deg);transition:transform .15s;flex:none}
+.pcc-rsec-btn[aria-expanded="true"] .pcc-rsec-ico{transform:rotate(45deg)}
+.pcc-rsec-panel{padding:4px 12px 10px}
+.pcc-rsec-panel[hidden]{display:none!important}
+.pcc-rsub{font-weight:700;text-align:center}
+
+/* ---------- centralised statuses (planner + Desk) ---------- */
+.pcc-st-ok, #pl2-app .pl2-v.is-ok, #pl2-app .pl2-tag.is-off{background:var(--pcc-st-ok-bg)!important;color:var(--pcc-st-ok-fg)!important;border-color:var(--pcc-st-ok-bg)!important}
+.pcc-st-warn, #pl2-app .pl2-v.is-warn, #pl2-app .pl2-v.is-chk, #pl2-app .pl2-alert.is-warn{background:var(--pcc-st-warn-bg)!important;color:var(--pcc-st-warn-fg)!important;border-color:#b8953d!important}
+.pcc-st-np, .pcc-status-np{background:var(--pcc-st-np-bg)!important;color:var(--pcc-st-np-fg)!important;border:1px solid var(--pcc-st-np-bd)!important}
+.pcc-st-no, #pl2-app .pl2-v.is-no{background:var(--pcc-st-no-bg)!important;color:var(--pcc-st-no-fg)!important;border-color:var(--pcc-st-no-bg)!important}
+#pl2-app .pl2-v.is-chk{border:1px solid #b8953d!important}
+/* "Sélectionnée" is not a refusal: gold, not red */
+#pl2-app .pl2-best{background:#d9b765!important;color:#050d26!important}
+#pl2-app .pl2-tag.is-est{background:#fff!important;color:#050d26!important;border:1px solid #8b93a7!important}
+.pcc-sum-total .pl2-tag.is-est{background:#f5ecd6!important;color:#050d26!important}
+
+/* ---------- Desk ---------- */
+#gen-out > .pcc-missing{margin:0 auto 12px;max-width:760px}
+#gen-out .pcc-sec-rules{margin:14px auto;max-width:760px;padding:12px 14px;background:var(--pcc-bg-rules);border:2px solid var(--pcc-acc-rules);border-top:8px solid var(--pcc-acc-rules);color:var(--pcc-ink)}
+#gen-out .pcc-sec-rules :is(p,li,a,span,small,b){color:var(--pcc-ink)}
+#gen-out .pcc-sec-rules h2{color:var(--pcc-ink);text-align:center}
+#gen-out #gen-answer .ppc-ticket__stub, #gen-out #gen-answer .gen-stub-total, #gen-out #gen-answer [class*="stub"]{font-weight:800}
+#gen-out .gen-folds > details.gen-fold-fees{border-left:8px solid var(--pcc-acc-budget)}
+#gen-out .gen-folds > details.gen-fold-check{border-left:8px solid var(--pcc-acc-check)}
+#gen-out #gen-itin{--ticket-accent:var(--pcc-acc-air)}
+
+@media (max-width:480px){
+  #pcc-summary .pcc-sum-grid{grid-template-columns:1fr 1fr}
+  .pcc-sum-total .pcc-sum-total-v, #pl2-app #pcc-summary .pcc-sum-total .pcc-sum-total-v{font-size:1.7rem}
+  #pl2-app .pcc-sec{padding:10px}
+}
+@media print{
+  .pcc-rsec-panel[hidden]{display:block!important}
+}
+/* fixed top-to-bottom order on every width: form, summary, airlines, budget, checklist, rules */
+#pl2-app .pl2-work{grid-template-columns:minmax(0,1fr)!important}
+#pl2-app .pcc-sec-summary{max-width:980px;margin-left:auto;margin-right:auto;width:100%}
