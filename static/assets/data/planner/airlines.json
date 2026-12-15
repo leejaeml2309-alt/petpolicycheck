@@ -2000,47 +2000,6 @@
     "verification_as_stated": "✓ Last verified Oct 22, 2026 against the official Southwest Airlines pet policy page ."
   },
   {
-    "id": "spirit",
-    "name": "Spirit Airlines",
-    "iata": "NK",
-    "iata_source": "https://www.prnewswire.com/news-releases/spirit-airlines-unveils-its-first-ever-pink-uniform-collection-in-honor-of-breast-cancer-awareness-month-302263371.html",
-    "page_url": "https://petpolicycheck.com/airlines/spirit.html",
-    "cabin": null,
-    "hold": null,
-    "cargo": null,
-    "cabin_as_stated": "To be confirmed with the airline",
-    "hold_or_cargo_as_stated": "To be confirmed with the airline",
-    "species_allowed": null,
-    "species_as_stated": "To be confirmed with the airline",
-    "cabin_max_weight": {
-      "kg": null,
-      "lb": null,
-      "as_stated": "To be confirmed with the airline",
-      "scope": null,
-      "notes": null,
-      "conditions": [],
-      "weight_includes": null
-    },
-    "carrier_dimensions_as_stated": "To be confirmed with the airline",
-    "hold_limits_as_stated": null,
-    "weight_as_stated": "To be confirmed with the airline",
-    "fees": [],
-    "fees_as_stated": "To be confirmed with the airline",
-    "restrictions": {
-      "brachycephalic_as_stated": "To be confirmed with the airline",
-      "breeds_as_stated": "To be confirmed with the airline",
-      "routes_as_stated": "To be confirmed with the airline",
-      "cargo_only_as_stated": null
-    },
-    "service_animals_as_stated": "To be confirmed with the airline",
-    "official_source_urls": [
-      "https://foundation.spirit.com/en-us/category/article/KA-01181"
-    ],
-    "verified_date": "2026-11-07",
-    "verification_status": "checked",
-    "verification_as_stated": "Checked 7 Nov 2026"
-  },
-  {
     "id": "sun-country",
     "name": "Sun Country Airlines",
     "iata": "SY",

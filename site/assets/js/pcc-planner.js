@@ -205,7 +205,7 @@
     var warn = [];
     if (!rows.some(function (r) { return r.v === 'yes' || r.v === 'borderline'; })) warn.push({ c: 'bad', s: t('w.none') });
     if (st.mode === 'hold') warn.push({ c: 'info', s: t('w.snub') });
-    $('pl2-airlines').innerHTML = h;
+    $('pl2-airlines').innerHTML = '<p class="pl2-alert is-info pl2-route-note">' + esc(t('route.note')) + '</p>' + h;
 
     var B = budget(best, rows);
     var bh = '<p class="pl2-bsub">' + esc(t('b.sub', { n: st.nights })) + '</p><table class="pl2-tbl pl2-bud' + (B.tiers.length > 1 ? ' is-multi' : '') + '"><thead><tr><th>' + esc(t('b.item')) + '</th>';
