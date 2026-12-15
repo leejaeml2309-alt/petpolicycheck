@@ -40,6 +40,7 @@ function cname(c){var x=CTXP&&(CTXP.countries||CTXP);if(Array.isArray(x)){var m=
   return D.frame.countries[c]?D.frame.countries[c].name:c;}
 function countries(){var L=(CTXP&&(CTXP.countries||CTXP))||[];var codes=Array.isArray(L)?L.map(function(y){return y.code;}):Object.keys(D.frame.countries);
   if(codes.indexOf('HI')<0&&D.frame.countries.HI)codes.push('HI');
+  if(codes.indexOf('DO')<0&&D.frame.countries.DO)codes.push('DO'); /* Dominican Republic: in desk data, absent from pcc-countries.json */
   codes=codes.filter(function(c){return D.frame.countries[c];});
   return codes.map(function(c){return [c,cname(c)];}).sort(function(a,b){return a[1].localeCompare(b[1],LOC);});}
 function airports(){return (APX&&APX.airports)||[];}
@@ -346,6 +347,9 @@ function classLabel(){return t({economy:'gen_cls_eco',business:'gen_cls_bus',fir
 function renderResult(P,J,FJ){
   var M=model(),C=D.frame.countries,a=M.a,officialSum=0,unknown=0;
   M.fees.forEach(function(f){if(f.amount==null)unknown++;else officialSum+=f.amount;});
+  /* verified fees in a currency other than USD (MXN, TRY, CAD...) are never converted: show their own amount instead of a misleading $0 */
+  var nonUsd=M.fees.filter(function(f){return f.amount==null&&f.zstate==='verified'&&f.text;}).map(function(f){return f.text;});
+  function totalText(n){var parts=[];if(n>0||!nonUsd.length)parts.push(money(n));return parts.concat(nonUsd).join(' + ');}
   var E=PPCEstimate.estimate({officialSum:officialSum,rows:classFares(FJ),chosenIata:a&&a.iata,chosenName:a&&a.name}),fare=E.mode==='included'?E.fare:null,total=E.total;
   var ico={ok:'<span class="gen-ok gen-big" aria-hidden="true">✓</span>',no:'<span class="gen-no gen-big" aria-hidden="true">✕</span>',cond:'<span class="gen-cond gen-big" aria-hidden="true">!</span>'}[M.status];
   var stLabel=t({ok:'gen_st_ok',no:'gen_st_no',cond:'gen_st_cond'}[M.status]);
@@ -360,7 +364,7 @@ function renderResult(P,J,FJ){
   var nx=M.next?'<p class="gen-next"><span class="gen-lbl">'+esc(t('gen_next'))+'</span><b>'+esc(fdate(M.next.date))+'</b> · '+esc(t('gen_in_days',{n:days(M.next.date,today())}))+'</p>'+clamp(M.next.text)+'<p class="gen-line">'+src(M.next.source)+'</p>':'<p class="gen-next"><span class="gen-lbl">'+esc(t('gen_next'))+'</span>'+esc(t('gen_next_none'))+'</p>';
   var br='<ul class="gen-sum">'+M.fees.map(function(f){return '<li><span>'+esc(f.label)+(f.qty>1?' × '+f.qty:'')+'</span><b>'+(f.zstate?feeShow(f):f.amount==null?esc(t('gen_fee_tbd')):esc(money(f.amount)))+'</b></li>';}).join('')+
     '<li><span>'+esc(fare?t('gen_sum_fare_air',{airline:a.name,date:fdate(fare.date),age:faresAge(fare)}):t(E.mode==='other'?'gen_sum_notincl':'gen_sum_nofare'))+'</span><b>'+(fare?esc(money(fare.price)):'—')+'</b></li></ul>';
-  var stub='<div class="gen-stub"><span class="gen-lbl">'+esc(t(E.mode==='included'?'gen_total':'gen_total_fees'))+'</span><b class="gen-total">'+esc(money(total))+'</b><em class="gen-chip gold">'+esc(t('gen_estimate'))+'</em></div>';
+  var stub='<div class="gen-stub"><span class="gen-lbl">'+esc(t(E.mode==='included'?'gen_total':'gen_total_fees'))+'</span><b class="gen-total">'+esc(totalText(total))+'</b><em class="gen-chip gold">'+esc(t('gen_estimate'))+'</em></div>';
   var plus='';
   if(E.mode==='other'){var pf=E.fare,pk=E.otherName?(E.chosenName?'gen_plus_other':'gen_plus_other_nochosen'):'gen_plus_noname';
     plus='<p class="gen-plus"><b>'+esc(t(pk,{price:money(pf.price),airline:E.otherName,chosen:E.chosenName}))+'</b> <span class="gen-plus-age">'+esc(fdate(pf.date))+' · '+esc(faresAge(pf))+(pf.collected_at?' · '+esc(t('pr_fares_recorded',{date:faresUtc(pf.collected_at)})):'')+'</span> '+live(pf.source_url)+'</p>';}
@@ -391,7 +395,7 @@ function renderResult(P,J,FJ){
   $('#gen-out').innerHTML=hd+short+
     ticket('gen-itin','#8b9ce2',t('gen_itin_h'),it)+
     '<div class="gen-folds">'+
-      '<details class="gen-foldline gen-fold-fees"><summary><span class="gen-dot" aria-hidden="true"></span>'+esc(t('gen_fees_h'))+' · '+esc(t('gen_fees_sum',{n:M.fees.length,total:money(officialSum)}))+'</summary>'+fe+sl+'</details>'+
+      '<details class="gen-foldline gen-fold-fees"><summary><span class="gen-dot" aria-hidden="true"></span>'+esc(t('gen_fees_h'))+' · '+esc(t('gen_fees_sum',{n:M.fees.length,total:totalText(officialSum)}))+'</summary>'+fe+sl+'</details>'+
       '<details class="gen-foldline gen-fold-check"><summary><span class="gen-dot" aria-hidden="true"></span>'+esc(t('gen_check_h'))+' · '+esc(t('gen_check_sum',{n:M.steps.length}))+'</summary>'+ck+'</details>'+
     '</div>'+
     (fh!==null?ticket('gen-fares','#7eb8c4',t('pr_fares_h'),fh):'')+

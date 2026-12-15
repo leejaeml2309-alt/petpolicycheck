@@ -40,6 +40,7 @@ function cname(c){var x=CTXP&&(CTXP.countries||CTXP);if(Array.isArray(x)){var m=
   return D.frame.countries[c]?D.frame.countries[c].name:c;}
 function countries(){var L=(CTXP&&(CTXP.countries||CTXP))||[];var codes=Array.isArray(L)?L.map(function(y){return y.code;}):Object.keys(D.frame.countries);
   if(codes.indexOf('HI')<0&&D.frame.countries.HI)codes.push('HI');
+  if(codes.indexOf('DO')<0&&D.frame.countries.DO)codes.push('DO'); /* Dominican Republic: in desk data, absent from pcc-countries.json */
   codes=codes.filter(function(c){return D.frame.countries[c];});
   return codes.map(function(c){return [c,cname(c)];}).sort(function(a,b){return a[1].localeCompare(b[1],LOC);});}
 function airports(){return (APX&&APX.airports)||[];}
@@ -49,6 +50,55 @@ function depLabel(a){return a.iata+' · '+(a.city||a.name||'')+' ('+cname(a.coun
 function fillDep(){var sel=$('#gen-dep');if(!sel)return;var list=airports().slice().sort(function(a,b){return depLabel(a).localeCompare(depLabel(b),LOC);});
   sel.innerHTML=list.map(function(a){return '<option value="'+esc(a.iata)+'"'+(a.iata===S.dep?' selected':'')+'>'+esc(depLabel(a))+'</option>';}).join('');}
 function setDep(i){if(!airportById(i))return;S.dep=i;var c=originCountryOf(i);S.from=c==='HI'?'US':(c||S.from);var sel=$('#gen-dep');if(sel)sel.value=i;}
+/* desk-i18n.json (15/12/2026): Passport engine rules/traps, entry summaries, airline detail lines and labels in FR/DE/JA/ES/IT.
+   Exact-match translation of English data strings; unknown strings stay as they are (never machine-guessed at runtime). */
+var DX=null;
+function dxNorm(x){return String(x==null?'':x).replace(/\s+/g,' ').trim();}
+var DXMAP=null;
+function dxMap(){if(DXMAP)return DXMAP;DXMAP={};if(!DX)return DXMAP;
+  ['rules','traps'].forEach(function(sec){var o=DX[sec]||{};Object.keys(o).forEach(function(id){var e=o[id];if(e&&e.en)DXMAP[dxNorm(e.en)]=e;});});
+  var a=DX.airline||{};Object.keys(a).forEach(function(k){DXMAP[dxNorm(k)]=a[k];});
+  return DXMAP;}
+function dxTr(n){var m=dxMap(), e=m[dxNorm(n)];return e&&e[DL]?e[DL]:null;}
+function dxCarrier(rest){var w=(DX.phrases&&DX.phrases.carrier&&DX.phrases.carrier[DL])||'carrier';var q=dxTr(rest);return w+' '+(q||rest);}
+/* a formatDimList output: parts joined by " / ", each either "carrier <part>" or a localised "carrier (mode): ..." */
+function dxDims(n){
+  if(!/(^|\s\/\s)carrier /.test(n))return null;
+  var items=n.split(' / '), out=[], i=0, changed=false;
+  while(i<items.length){
+    var it=items[i];
+    if(/^carrier /.test(it)){
+      var buf=it.replace(/^carrier /,''), j=i+1, found=null, k=j;
+      if(dxTr(buf))found=[buf,i];
+      while(!found&&k<items.length&&!/^carrier /.test(items[k])){buf+=' / '+items[k];if(dxTr(buf))found=[buf,k];k++;}
+      if(!found){ /* take until next "carrier " item */ buf=it.replace(/^carrier /,''); k=i+1; while(k<items.length&&!/^carrier /.test(items[k])){buf+=' / '+items[k];k++;} found=[buf,k-1]; }
+      var tr=dxTr(found[0]); if(tr)changed=true;
+      out.push(dxCarrier(found[0])); i=found[1]+1; continue;
+    }
+    var q=dxTr(it); if(q){changed=true;out.push(q);} else out.push(it);
+    i++;
+  }
+  return changed||out.length?out.join(' / '):null;
+}
+function dxOne(x){
+  if(DL==='en'||!DX||x==null)return x;
+  var s=String(x), n=dxNorm(s), q=dxTr(n);
+  if(q)return q;
+  if(n.indexOf(' · ')>0)return n.split(' · ').map(function(p){return dxOne(p);}).join(' · ');
+  var d=dxDims(n); if(d)return d;
+  return s;}
+function dxText(x){
+  if(DL==='en'||!DX||x==null)return x;
+  var s=String(x), one=dxOne(s);
+  if(one!==s)s=one;
+  else if(s.indexOf(' · ')>0){s=s.split(' · ').map(function(p){return dxOne(p);}).join(' · ');}
+  var ph=DX.phrases||{};
+  Object.keys(ph).forEach(function(k){if(k==='carrier')return;if(ph[k]&&ph[k][DL]&&s.indexOf(k)>=0)s=s.split(k).join(ph[k][DL]);});
+  return s;}
+function dxAuth(l){if(DL==='en'||!DX||!DX.authority)return l;var k=String(l||''),a=DX.authority;if(a[k]&&a[k][DL])return a[k][DL];for(var key in a){if(k.indexOf(key)===0&&a[key][DL])return a[key][DL]+k.slice(key.length);}return l;}
+function dxWhen(w){if(DL==='en'||!DX)return w;var ph=DX.phrases||{};return ph[w]&&ph[w][DL]?ph[w][DL]:w;}
+function dxCname(c){if(DX&&DX.countries&&DX.countries[c]&&DX.countries[c][DL])return DX.countries[c][DL];return cname(c);}
+function dxApplyLabels(){if(!DX||!DX.labels)return;Object.keys(DX.labels).forEach(function(k){var v=DX.labels[k]&&DX.labels[k][DL];if(v)TT[k]=v;});}
 function txt(o){if(!o)return '';if(typeof o==='string')return o;return o[DL]||o.en||'';}
 function fix(id){return TXT&&(TXT.fixes||[]).filter(function(f){return f.id===id;})[0]||null;}
 function cmpAirline(slug){return ((CMP&&CMP.airlines)||[]).filter(function(a){return a.slug===slug||(slug==='tap'&&a.slug==='tap-air-portugal');})[0]||null;}
@@ -195,12 +245,12 @@ function applyLot7(R){
       R.timeline.push({leg:l.n,legLabel:l.from+' → '+l.to,when:'D-5',date:l.date?null:null,text:txt(fa.text),source:fa.source,id:'af_48h'});
     }});
   }
-  R.timeline.forEach(function(s){if(ENGINE.clientText)s.text=ENGINE.clientText(s.text,DL);});
+  R.timeline.forEach(function(s){if(ENGINE.clientText)s.text=ENGINE.clientText(s.text,DL);s.text=dxText(s.text);s.when=dxWhen(s.when);});
 }
 function entrySummary(to){
   var C=D.frame.countries[to]||{};
   if(to==='FR'){var f=fix('fr_entry_summary');if(f){var v=(f.variants||[]).filter(function(x){return x.id===(S.from==='US'?'fr_entry_from_us':'fr_entry_from_other');})[0];if(v)return txt(v.text);}}
-  var es=C.entry_summary;if(es&&typeof es==='object')es=es[DL]||es.en;return es||'';
+  var es=C.entry_summary;if(es&&typeof es==='object')es=es[DL]||es.en;if(es&&DL!=='en'&&DX&&DX.entry&&DX.entry[to]&&DX.entry[to][DL])return DX.entry[to][DL];return es?dxText(es):'';
 }
 function model(){
   var inp={from:S.from,to:S.to,state:S.state||null,airline:S.airline||null,pet:S.pet,ret:S.ret==='1',date:S.date||null,retDate:S.retdate||null};
@@ -231,6 +281,7 @@ function model(){
     (R.airline&&R.airline.warn||[]).forEach(function(w){if(!/does not take|Route restriction/.test(w))cond.push({x:w,s:a.official_policy_url});});}
   var lead=S.date?days(S.date,now):null;
   if(S.to==='JP'&&lead!==null&&lead<180)bad.push({x:t('gen_why_jp',{n:lead}),s:(R.traps.filter(function(q){return q.source;})[0]||{}).source||(steps[0]||{}).source});
+  R.traps.forEach(function(tr){tr.text=dxText(tr.text);});
   R.traps.forEach(function(tr){(tr.level==='critical'&&tr.id==='gb_no_cabin'&&a&&cabinOk(a,S.pet)&&!(holdOf(a)==='yes'||holdOf(a)==='cargo')?bad:cond).push({x:tr.text,s:tr.source});});
   var past=steps.filter(function(s){return s.date&&s.date<now;});
   if(past.length)cond.push({x:t('gen_why_past',{n:past.length}),s:past[0].source});
@@ -296,13 +347,16 @@ function classLabel(){return t({economy:'gen_cls_eco',business:'gen_cls_bus',fir
 function renderResult(P,J,FJ){
   var M=model(),C=D.frame.countries,a=M.a,officialSum=0,unknown=0;
   M.fees.forEach(function(f){if(f.amount==null)unknown++;else officialSum+=f.amount;});
+  /* verified fees in a currency other than USD (MXN, TRY, CAD...) are never converted: show their own amount instead of a misleading $0 */
+  var nonUsd=M.fees.filter(function(f){return f.amount==null&&f.zstate==='verified'&&f.text;}).map(function(f){return f.text;});
+  function totalText(n){var parts=[];if(n>0||!nonUsd.length)parts.push(money(n));return parts.concat(nonUsd).join(' + ');}
   var E=PPCEstimate.estimate({officialSum:officialSum,rows:classFares(FJ),chosenIata:a&&a.iata,chosenName:a&&a.name}),fare=E.mode==='included'?E.fare:null,total=E.total;
   var ico={ok:'<span class="gen-ok gen-big" aria-hidden="true">✓</span>',no:'<span class="gen-no gen-big" aria-hidden="true">✕</span>',cond:'<span class="gen-cond gen-big" aria-hidden="true">!</span>'}[M.status];
   var stLabel=t({ok:'gen_st_ok',no:'gen_st_no',cond:'gen_st_cond'}[M.status]);
   /* white-label header (agency, logo, verification QR) */
   var wl=(J&&J.white_label)||{},hd='';
   if(J){hd='<header class="gen-wl">'+(wl.logo_data_url?'<img class="gen-wl-logo" alt="'+esc(wl.agency_name)+'" src="'+esc(wl.logo_data_url)+'">':'')+
-    '<div class="gen-wl-txt"><b>'+esc(wl.agency_name||J.agency_name||'')+'</b><span>'+esc(t('pr_pet'))+': '+esc(P.pet_name||S.pet_name)+' · '+esc(C[S.from].name+' → '+C[S.to].name)+(P.client_ref?' · '+esc(P.client_ref):'')+'</span>'+
+    '<div class="gen-wl-txt"><b>'+esc(wl.agency_name||J.agency_name||'')+'</b><span>'+esc(t('pr_pet'))+': '+esc(P.pet_name||S.pet_name)+' · '+esc(dxCname(S.from)+' → '+dxCname(S.to))+(P.client_ref?' · '+esc(P.client_ref):'')+'</span>'+
     '<span>Ref <code>'+esc(P.ref)+'</code> · '+esc(fdate((P.created_at||'').slice(0,10)))+'</span></div>'+
     (J.verify_url&&typeof qrcode==='function'?'<div class="gen-qr">'+(function(){var q=qrcode(0,'M');q.addData(J.verify_url);q.make();return q.createSvgTag({cellSize:3,margin:1,scalable:true});})()+'<span>'+esc(t('qr_caption'))+'</span></div>':'')+'</header>';}
   /* 1 short answer */
@@ -310,7 +364,7 @@ function renderResult(P,J,FJ){
   var nx=M.next?'<p class="gen-next"><span class="gen-lbl">'+esc(t('gen_next'))+'</span><b>'+esc(fdate(M.next.date))+'</b> · '+esc(t('gen_in_days',{n:days(M.next.date,today())}))+'</p>'+clamp(M.next.text)+'<p class="gen-line">'+src(M.next.source)+'</p>':'<p class="gen-next"><span class="gen-lbl">'+esc(t('gen_next'))+'</span>'+esc(t('gen_next_none'))+'</p>';
   var br='<ul class="gen-sum">'+M.fees.map(function(f){return '<li><span>'+esc(f.label)+(f.qty>1?' × '+f.qty:'')+'</span><b>'+(f.zstate?feeShow(f):f.amount==null?esc(t('gen_fee_tbd')):esc(money(f.amount)))+'</b></li>';}).join('')+
     '<li><span>'+esc(fare?t('gen_sum_fare_air',{airline:a.name,date:fdate(fare.date),age:faresAge(fare)}):t(E.mode==='other'?'gen_sum_notincl':'gen_sum_nofare'))+'</span><b>'+(fare?esc(money(fare.price)):'—')+'</b></li></ul>';
-  var stub='<div class="gen-stub"><span class="gen-lbl">'+esc(t(E.mode==='included'?'gen_total':'gen_total_fees'))+'</span><b class="gen-total">'+esc(money(total))+'</b><em class="gen-chip gold">'+esc(t('gen_estimate'))+'</em></div>';
+  var stub='<div class="gen-stub"><span class="gen-lbl">'+esc(t(E.mode==='included'?'gen_total':'gen_total_fees'))+'</span><b class="gen-total">'+esc(totalText(total))+'</b><em class="gen-chip gold">'+esc(t('gen_estimate'))+'</em></div>';
   var plus='';
   if(E.mode==='other'){var pf=E.fare,pk=E.otherName?(E.chosenName?'gen_plus_other':'gen_plus_other_nochosen'):'gen_plus_noname';
     plus='<p class="gen-plus"><b>'+esc(t(pk,{price:money(pf.price),airline:E.otherName,chosen:E.chosenName}))+'</b> <span class="gen-plus-age">'+esc(fdate(pf.date))+' · '+esc(faresAge(pf))+(pf.collected_at?' · '+esc(t('pr_fares_recorded',{date:faresUtc(pf.collected_at)})):'')+'</span> '+live(pf.source_url)+'</p>';}
@@ -320,14 +374,14 @@ function renderResult(P,J,FJ){
     plus+fold(t('gen_cost_h'),br+'<p class="gen-note">'+esc(t(E.mode==='included'?'gen_cost_note':'gen_cost_note_fees'))+(S.ret==='1'?' '+esc(t('gen_cost_oneway')):'')+'</p>',false),
     {cls:'gen-answer gen-featured gen-st-'+M.status,stub:stub,stubH:'118px'});
   /* 2 itinerary */
-  var it='<ul class="gen-legs">'+M.R.legs.map(function(l){return '<li><span class="gen-lbl">'+esc(t(l.n===1?'gen_leg_out':'gen_leg_back'))+'</span><b>'+esc(C[l.from].name+' → '+C[l.to].name)+'</b> · '+esc(l.date?fdate(l.date):t('gen_no_date'))+'</li>';}).join('')+'</ul>'+
+  var it='<ul class="gen-legs">'+M.R.legs.map(function(l){return '<li><span class="gen-lbl">'+esc(t(l.n===1?'gen_leg_out':'gen_leg_back'))+'</span><b>'+esc(dxCname(l.from)+' → '+dxCname(l.to))+'</b> · '+esc(l.date?fdate(l.date):t('gen_no_date'))+'</li>';}).join('')+'</ul>'+
     (a?'<p class="gen-line"><span class="gen-lbl">'+esc(t('gen_airline'))+'</span><b>'+esc(a.name)+'</b>'+' · <span class="gen-chip gen-cls">'+esc(classLabel())+'</span> · '+((S.mode==='hold'?(holdOf(a)==='yes'||holdOf(a)==='cargo'):cabinOk(a,S.pet))?'<span class="gen-ok">✓ '+esc(t(S.mode==='hold'?'gen_air_hold':'gen_air_cabin'))+'</span>':'<span class="gen-no">✕ '+esc(t(S.mode==='hold'?'gen_air_nohold':'gen_air_nocabin'))+'</span>')+'</p>'+
     overHtml()+
-      clamp((a.max_weight_cabin_lb_kg||'')+(a.underseat_soft_dims_in_cm?' · '+(ENGINE.formatDimList?ENGINE.formatDimList(a.underseat_soft_dims_in_cm,DL):a.underseat_soft_dims_in_cm.join(' / ')):'' ))+'<p class="gen-line">'+src(a.official_policy_url,t('gen_src_airline'))+(a.last_verified?' · '+esc(t('pr_src_checked',{date:a.last_verified})):'')+'</p>':'')+
-    (entrySummary(S.to)?fold(t('gen_entry_h',{country:cname(S.to)}),clamp(entrySummary(S.to))+(C[S.to].entry_authority||[]).map(function(e){return '<p class="gen-line">'+src(e[1],e[0])+'</p>';}).join('')):'');
+      clamp(dxText((a.max_weight_cabin_lb_kg||'')+(a.underseat_soft_dims_in_cm?' · '+(ENGINE.formatDimList?ENGINE.formatDimList(a.underseat_soft_dims_in_cm,DL):a.underseat_soft_dims_in_cm.join(' / ')):'' )))+'<p class="gen-line">'+src(a.official_policy_url,t('gen_src_airline'))+(a.last_verified?' · '+esc(t('pr_src_checked',{date:a.last_verified})):'')+'</p>':'')+
+    (entrySummary(S.to)?fold(t('gen_entry_h',{country:cname(S.to)}),clamp(entrySummary(S.to))+(C[S.to].entry_authority||[]).map(function(e){return '<p class="gen-line">'+src(e[1],dxAuth(e[0]))+'</p>';}).join('')):'');
   /* 3 official fees */
   var fe='<ul class="gen-rows">'+M.fees.map(function(f){return '<li><div class="gen-row-top"><span>'+esc(f.label)+(f.qty>1&&!f.zstate?' · '+esc(t('gen_per_dir',{n:f.qty,unit:money(f.unit)})):'')+'</span><b>'+(f.zstate?feeShow(f):f.amount==null?esc(t('gen_fee_tbd')):esc(money(f.amount)))+'</b></div>'+
-    (f.note?clamp(ENGINE.clientText?ENGINE.clientText(f.note,DL):f.note):'')+'<p class="gen-line">'+src(f.src)+(f.checked?' · '+esc(t('pr_src_checked',{date:f.checked})):'')+'</p></li>';}).join('')+'</ul><p class="gen-note">'+esc(t('gen_fees_note'))+'</p>';
+    (f.note?clamp(dxText(ENGINE.clientText?ENGINE.clientText(f.note,DL):f.note)):'')+'<p class="gen-line">'+src(f.src)+(f.checked?' · '+esc(t('pr_src_checked',{date:f.checked})):'')+'</p></li>';}).join('')+'</ul><p class="gen-note">'+esc(t('gen_fees_note'))+'</p>';
   /* 4 dated checklist */
   var ck='<ol class="gen-check">'+M.steps.map(function(s){var late=s.date&&s.date<today();
     return '<li class="'+(late?'late':'')+'"><div class="gen-row-top"><span><em class="gen-chip">'+esc(s.when)+'</em> <b>'+esc(s.date?fdate(s.date):t('gen_no_date'))+'</b>'+(late?' <span class="gen-no">✕ '+esc(t('gen_late'))+'</span>':'')+'</span><span class="gen-leg">'+esc(s.legLabel)+'</span></div>'+
@@ -336,12 +390,12 @@ function renderResult(P,J,FJ){
   if(fh&&S.cls!=='economy'&&!classFares(FJ).length)fh='<p class="gen-nofare"><b>'+esc(t('gen_fare_noclass',{cls:classLabel()}))+'</b></p>';
   if(fh)fh='<p class="gen-line gen-clsline"><span class="gen-lbl">'+esc(t('gen_class'))+'</span><b>'+esc(classLabel())+'</b></p>'+fh;
   var srcs=[];function addS(u,l){if(u&&!srcs.some(function(x){return x[0]===u;}))srcs.push([u,l]);}
-  M.fees.forEach(function(f){addS(f.src,f.label);});M.steps.forEach(function(s){addS(s.source,host(s.source).split('/')[0]);});(C[S.to].entry_authority||[]).forEach(function(e){addS(e[1],e[0]);});
+  M.fees.forEach(function(f){addS(f.src,f.label);});M.steps.forEach(function(s){addS(s.source,host(s.source).split('/')[0]);});(C[S.to].entry_authority||[]).forEach(function(e){addS(e[1],dxAuth(e[0]));});
   var sl='<ul class="gen-srcs">'+srcs.map(function(s){return '<li>'+src(s[0],s[1])+'</li>';}).join('')+'</ul><p class="gen-note">'+esc(t('pr_src_note'))+'</p>';
   $('#gen-out').innerHTML=hd+short+
     ticket('gen-itin','#8b9ce2',t('gen_itin_h'),it)+
     '<div class="gen-folds">'+
-      '<details class="gen-foldline gen-fold-fees"><summary><span class="gen-dot" aria-hidden="true"></span>'+esc(t('gen_fees_h'))+' · '+esc(t('gen_fees_sum',{n:M.fees.length,total:money(officialSum)}))+'</summary>'+fe+sl+'</details>'+
+      '<details class="gen-foldline gen-fold-fees"><summary><span class="gen-dot" aria-hidden="true"></span>'+esc(t('gen_fees_h'))+' · '+esc(t('gen_fees_sum',{n:M.fees.length,total:totalText(officialSum)}))+'</summary>'+fe+sl+'</details>'+
       '<details class="gen-foldline gen-fold-check"><summary><span class="gen-dot" aria-hidden="true"></span>'+esc(t('gen_check_h'))+' · '+esc(t('gen_check_sum',{n:M.steps.length}))+'</summary>'+ck+'</details>'+
     '</div>'+
     (fh!==null?ticket('gen-fares','#7eb8c4',t('pr_fares_h'),fh):'')+
@@ -436,8 +490,8 @@ function init(){
       return any?m:gj('assets/data/pcc-direct-routes.json');});});};
   Promise.all([gj('assets/data/pcc-fees-rules.json'),
     gj('airlines/data/compare-airlines.json'),call('me'),gj('assets/data/pcc-airports.json'),gj('assets/data/pcc-country-airlines.json'),loadDirect(),
-    gj('assets/data/cabin-class.json'),gj('assets/data/airline-zones.json'),gj('assets/data/pcc-countries.json'),gj('assets/data/desk-texts.json')]).then(function(v){
-    FEES=v[0]||{};CMP=v[1]||{airlines:[]};APX=v[3];CAX=v[4];DRX=v[5];CLX=v[6];ZNX=v[7];CTXP=v[8];TXT=v[9];
+    gj('assets/data/cabin-class.json'),gj('assets/data/airline-zones.json'),gj('assets/data/pcc-countries.json'),gj('assets/data/desk-texts.json'),gj('assets/data/desk-i18n.json')]).then(function(v){
+    FEES=v[0]||{};CMP=v[1]||{airlines:[]};APX=v[3];CAX=v[4];DRX=v[5];CLX=v[6];ZNX=v[7];CTXP=v[8];TXT=v[9];DX=v[10];dxApplyLabels();
     if(F&&F.setZones)F.setZones(ZNX);
     var me=v[2];if(me._status!==200){$('#gen-login').hidden=false;$('#gen-wizard').hidden=true;$('.gen-steps').hidden=true;return;}
     ACC=me.account;if(ACC&&ACC.agency_name)$('#gen-agency').textContent=ACC.agency_name;
