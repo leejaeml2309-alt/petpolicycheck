@@ -395,3 +395,8 @@ html body main.gen .ppc-ticket .gen-check-all:has(input:focus-visible){outline:3
   html body main.gen .ppc-ticket .ppc-ticket__body .gen-chip.gold,
   html body main.gen .ppc-ticket .ppc-ticket__body .gen-chip.gen-cls{background:var(--c-ink,#050d26)!important;color:var(--c-gold,#d9b765)!important;-webkit-text-fill-color:var(--c-gold,#d9b765)!important}
 }
+
+/* 2026-12-15 cible 2 R1: Turkish Business rule mention must wrap at 390 instead of widening the page */
+html body main.gen .gen-sum b:has(small),html body main.gen .gen-row-top b:has(small){white-space:normal;overflow-wrap:break-word;min-width:0;text-align:right}
+html body main.gen .gen-sum b small,html body main.gen .gen-row-top b small{white-space:normal;overflow-wrap:break-word}
+html body main.gen .gen-sum li,html body main.gen .gen-rows li,html body main.gen .gen-row-top{min-width:0;max-width:100%}

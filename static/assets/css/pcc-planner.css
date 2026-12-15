@@ -149,3 +149,8 @@
   .pl2-bud .num{white-space:normal}
   .pl2-bud .num .pl2-v{white-space:normal}
 }
+
+/* 2026-12-15 cible 2 R2: Turkish Business rule mention must wrap inside the budget frame (desktop too) */
+.pl2-bud{max-width:100%}
+.pl2-bud td.num,.pl2-bud th.num{white-space:normal;overflow-wrap:break-word;min-width:0}
+.pl2-bud .num small,.pl2-bud .num .pl2-tip{white-space:normal;overflow-wrap:break-word}
