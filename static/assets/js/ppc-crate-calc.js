@@ -354,9 +354,9 @@
     mainecoon: { p: { w: 1153, h: 720, nx: .022, ny: .26, tx: .70, ty: .45, ex: .28, ey: .70, hy: .015, py: .950 }, f: { w: 335, h: 720, lx: .08, rx: .92, sy: .48, hy: .015, py: .960 } },
     shihtzu: { p: { w: 897, h: 720, nx: .04, ny: .22, tx: .72, ty: .35, ex: .40, ey: .74, hy: .031, py: .965 }, f: { w: 459, h: 720, lx: .12, rx: .88, sy: .45, hy: .025, py: .97 } },
     meddog: { p: { w: 1110, h: 720, nx: .012, ny: .17, tx: .80, ty: .33, ex: .36, ey: .64, hy: .015, py: .965 }, f: { w: 355, h: 720, lx: .12, rx: .90, sy: .45, hy: .010, py: .98 } },
-    husky: { p: { w: 754, h: 720, nx: .03, ny: .25, tx: .73, ty: .37, ex: .40, ey: .65, hy: .013, py: .975 }, f: { w: 285, h: 720, lx: .10, rx: .89, sy: .50, hy: .010, py: .98 } }
+    husky: { p: { w: 746, h: 720, nx: .012, ny: .245, tx: .78, ty: .385, ex: .345, ey: .60, hy: .015, py: .957 }, f: { w: 308, h: 720, lx: .065, rx: .85, sy: .50, hy: .014, py: .957 } }
   };
-  var ART_V = '20261203c5';
+  var ART_V = '20261215h2';
   var FIG = { G: 640, X0: 95, X1: 944, GAP: 28, HMAX: 520, HMIN: 110 }; /* X1 inset so every front view keeps a generous, consistent right margin */
   /* Harmonious visual scale (3 Dec 2026 c3): a smooth quadratic of D that hits
      the target preset ratios — cats 74 / 87 / 100 %, dogs 62 / 80 / 100 % —
