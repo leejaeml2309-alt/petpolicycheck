@@ -1,0 +1,312 @@
+/* pcc-airline-filter 20261215 · shared airline filters for PetPolicyCheck generators (planner, later Pet Desk).
+   Marc's rules 15/12/2026:
+   12:27 pet acceptance: show only airlines that accept pets in the cabin and/or in the hold or cargo. An airline that accepts
+         pets in neither (service dogs aside) never appears (ZIPAIR, Peach).
+         Cabin mode: hide airlines that refuse the cabin on THIS route, including banned zones (American: cabin only
+         US / Canada / Mexico / Central America / Caribbean). Hold mode: hide airlines that refuse both hold and cargo.
+         If the airline accepts the mode but the pet exceeds its weight limit, keep it visible with the reason and a tip.
+         An airline whose acceptance is not verified goes to the collapsed "to check" row: never in the main list, never hidden.
+   12:26 cabin class: Economy shows all; Business / First put only verified+accepted at the top, exclude verified refusals,
+         and put not_published / non vérifié in the same collapsed row.
+   Never returns "accepted" by default: missing data is "unverified". */
+(function (w) {
+  'use strict';
+  var ALIAS = { 'tap-air-portugal': 'tap', 'tap': 'tap-air-portugal' };
+  var AMERICAS = { US: 1, HI: 1, CA: 1, MX: 1 };
+  /* Central America + Caribbean destination codes, if they are added to the planner later */
+  ['GT', 'BZ', 'SV', 'HN', 'NI', 'CR', 'PA', 'CU', 'DO', 'PR', 'JM', 'BS', 'BB', 'TT', 'AW', 'KY', 'VI'].forEach(function (c) { AMERICAS[c] = 1; });
+
+  function holdState(a) {
+    if (!a) return 'unverified';
+    var h = String(a.hold_text || '').trim();
+    if (!h) return 'unverified';
+    if (/^yes\b/i.test(h) || /travel in the hold/i.test(h)) return 'yes';
+    if (/^no\b/i.test(h) || /does not (transport|allow|accept)/i.test(h) || /cabin only/i.test(h) || /not in (the )?(hold|baggage)/i.test(h)) return 'no';
+    if (/cargo/i.test(h) && !/military|state department/i.test(h.replace(/Others:[^.]*Cargo[^.]*\./i, ''))) return 'cargo';
+    if (/Others:[^.]*Cargo/i.test(h)) return 'cargo';           /* American: checked hold military only, cargo PetEmbark for others */
+    if (/military|state department/i.test(h)) return 'no';      /* Delta, United: hold/cargo for military / State Dept only */
+    return 'unverified';
+  }
+  function cabinState(slug, a, ctx) {
+    if (ctx && ctx.route && ctx.route.cabin_into === false) return 'no';
+    if (!a) return 'unverified';
+    if (ctx && ctx.route && ctx.route.cabin_into === false) return 'no';
+    if (a.cabin === 'no') return 'no';
+    if (slug === 'american' && ctx) {
+      var oc = ctx.originCountry === 'HI' ? 'US' : ctx.originCountry, dc = ctx.destCountry;
+      if (!oc || !dc) return 'unverified';
+      if (!AMERICAS[oc] || !AMERICAS[dc]) return 'no';
+    }
+    if (a.cabin === 'yes') return 'yes';
+    return 'unverified';
+  }
+  function classEntry(cls, slug, cabinClass) {
+    var C = cabinClass && (cabinClass.airlines || cabinClass);
+    var A = C && (C[slug] || C[ALIAS[slug]]);
+    var e = A && A[cls];
+    if (!e || typeof e !== 'object') return { state: 'unverified' };
+    var out = { src: e.source || A.source, checked: e.checked_at || A.checked_at, note: publicNote(e, A) };
+    if (e.status === 'verified' && e.value === 'accepted') out.state = 'yes';
+    else if (e.status === 'verified' && e.value === 'not_accepted') out.state = 'no';
+    else if (e.status === 'verified' && e.value === 'no_such_cabin') out.state = 'nocabin';
+    else if (e.status === 'not_published') out.state = 'not_published';
+    else out.state = 'unverified';
+    return out;
+  }
+  /* ctx: {mode:'cabin'|'hold', cls:'economy'|'business'|'first', airline, fee, route, originCountry, destCountry, totalKg, cabinClass}
+     returns {bucket:'main'|'collapsed'|'hidden', why, over:null|{limit,total,tip:'hold'|'cabin'|null}, cabin, hold, cls} */
+  function classify(slug, ctx) {
+    var a = ctx.airline, cab = cabinState(slug, a, ctx), hold = holdState(a);
+    var r = { bucket: 'main', why: '', over: null, cabin: cab, hold: hold, cls: null };
+    if (unavailable(slug)) { r.bucket = 'unavailable'; r.why = 'pet_service_unavailable'; return r; }
+    if (slug === 'zipair' || slug === 'peach' || (cab === 'no' && hold === 'no')) { r.bucket = 'hidden'; r.why = 'no_pets'; return r; }
+    var zb = ctx.zones ? zoneBan(slug, ctx, ctx.zones) : null;
+    r.zoneBan = zb;
+    if (zb && zb.all) { r.bucket = 'hidden'; r.why = 'zone_pets_banned'; return r; }
+    if (zb && ctx.mode !== 'hold' && zb.cabin && cab !== 'no') { cab = 'no'; r.cabin = 'no'; }
+    if (zb && ctx.mode === 'hold' && zb.hold && hold !== 'no') { hold = 'no'; r.hold = 'no'; }
+    if (ctx.mode === 'hold') {
+      if (hold === 'no') { r.bucket = 'hidden'; r.why = 'no_hold'; return r; }
+      if (hold === 'unverified') { r.bucket = 'collapsed'; r.why = 'accept_unverified'; }
+      var hm = ctx.fee && ctx.fee.hold_max_kg;
+      if (r.bucket === 'main' && hm && ctx.totalKg > hm) r.over = { limit: hm, total: ctx.totalKg, tip: cab === 'yes' ? 'cabin' : null };
+    } else {
+      if (cab === 'no') { r.bucket = 'hidden'; r.why = 'no_cabin_route'; return r; }
+      if (cab === 'unverified') { r.bucket = 'collapsed'; r.why = 'accept_unverified'; }
+      if (zb && zb.check && cab === 'yes' && r.bucket === 'main') { r.bucket = 'collapsed'; r.why = 'zone_check'; }
+      if (r.bucket === 'main' && a && (a.weight_mode === 'max' || a.weight_mode === 'varies') && a.weight_kg && ctx.totalKg > a.weight_kg) {
+        r.over = { limit: a.weight_kg, total: ctx.totalKg, tip: (hold === 'yes' || hold === 'cargo') ? 'hold' : null };
+      }
+      if (ctx.cls === 'business' || ctx.cls === 'first') {
+        var ce = classEntry(ctx.cls, slug, ctx.cabinClass);
+        r.cls = ce;
+        if (ce.state === 'no' || ce.state === 'nocabin') { r.bucket = 'hidden'; r.why = 'class_refused'; return r; }
+        if (ce.state !== 'yes' && r.bucket === 'main') { r.bucket = 'collapsed'; r.why = 'class_unspecified'; }
+      }
+    }
+    return r;
+  }
+  /* ================= lot7 airline-zones (fees by zone, banned zones) · shared by planner and Desk ================= */
+  var EUR = { FR: 1, DE: 1, IT: 1, ES: 1, GB: 1, IE: 1, NL: 1, BE: 1, PT: 1, AT: 1, CH: 1, PL: 1, SE: 1, DK: 1, NO: 1, FI: 1, GR: 1 };
+  var AMER = { US: 1, HI: 1, CA: 1, MX: 1 };
+  var NAM = { US: 1, CA: 1 };
+  var ASIA = { JP: 1, KR: 1, PH: 1, TH: 1, IN: 1 };
+  function ends(o, d, A, B) { return (A[o] && B[d]) || (A[d] && B[o]); }
+  function hiAirport(iata) { return ['HNL', 'OGG', 'KOA', 'LIH', 'ITO'].indexOf(iata) > -1; }
+  function isHI(cc, iata) { return cc === 'HI' || hiAirport(iata); }
+  /* returns list of zone labels (lowercase) that match, most specific first; null = cannot decide */
+  var ZONE_RULES = {
+    'aeromexico': function (o, d) { return o === 'MX' && d === 'MX' ? ['domestic, low season'] : ['international, low season']; },
+    'air-canada': function (o, d) { return (NAM[o] && NAM[d] && !(o === 'US' && d === 'US')) ? ['within canada and canada/u.s.'] : ['international']; },
+    'air-france': function (o, d) {
+      if (NAM[o] && EUR[d] || NAM[d] && EUR[o]) return ['between the united states/canada and europe'];
+      if (NAM[o] || NAM[d]) return ['between the united states/canada and the rest of the world'];
+      if (EUR[o] && EUR[d]) return ['flights within europe'];
+      return ['other flights'];
+    },
+    'alaska': function (o, d, c) { return isHI(o, c.from) && isHI(d, c.toIata) ? ['wholly within the state of hawaii'] : ['all routes where cabin pets are allowed']; },
+    'hawaiian': function (o, d, c) { return isHI(o, c.from) && isHI(d, c.toIata) ? ['wholly within the state of hawaii'] : ['all routes where cabin pets are allowed']; },
+    'american': function (o, d) { return AMER[o] && AMER[d] ? ['within and between the united states and canada, mexico'] : null; },
+    'ana': function (o, d) { return ASIA[o] && ASIA[d] ? ['within one area'] : ['across two areas']; },
+    'avelo': function (o, d) { return o === d && o === 'US' ? ['domestic flights'] : null; },
+    'delta': function (o, d) { return (o === 'US' || o === 'HI' || o === 'CA') && (d === 'US' || d === 'HI' || d === 'CA') ? ['u.s./canada/puerto rico'] : ['international']; },
+    'jetblue': function () { return ['routes where jetblue accepts pets']; },
+    'porter': function () { return ['all routes where pets are accepted']; },
+    'united': function () { return ['all routes where pets are allowed']; },
+    'korean-air': function (o, d) { var other = o === 'KR' ? d : (d === 'KR' ? o : null); if (other === 'JP') return ['short-haul']; if (other && (AMER[other] || EUR[other] || other === 'AU')) return ['long-haul']; if (other && ASIA[other]) return ['medium-haul']; return null; },
+    'lufthansa': function (o, d) { if (o === d) return ['domestic']; if (EUR[o] && EUR[d]) return ['europe']; if (ends(o, d, EUR, NAM) || ends(o, d, EUR, { AU: 1, JP: 1 }) || (EUR[o] || EUR[d])) return ['intercontinental long haul']; return null; },
+    'southwest': function (o, d, c) { if (isHI(o, c.from) && isHI(d, c.toIata)) return ['between hawaiian islands']; if ((o === 'US' || o === 'HI') && (d === 'US' || d === 'HI')) return ['u.s. mainland']; return null; },
+    'klm': function () { return ['all routes (range only)']; },
+    'eurowings': function () { return ['depending on the route']; },
+    'breeze': function (o, d) { return o === 'US' && d === 'US' ? ['domestic flights'] : null; },
+    'copa': function (o, d) { return o === d ? ['domestic flights'] : ['international flights']; },
+    'aegean': function (o, d) { return o === d ? ['domestic flights'] : ['international flights']; },
+    'air-europa': function (o, d) { if (ends(o, d, { ES: 1 }, NAM)) return ['long-haul (miami']; if (EUR[o] && EUR[d]) return ['canary islands, europe, africa']; return null; },
+    'austrian': function (o, d) { if (o === d) return ['domestic flights within austria']; if (EUR[o] && EUR[d]) return ['europe']; if (ends(o, d, EUR, { US: 1, CA: 1 })) return ['intercontinental long haul: between europe and chicago']; if (EUR[o] || EUR[d]) return null; return null; },
+    'brussels-airlines': function (o, d) { if (EUR[o] && EUR[d]) return ['within europe']; if (ends(o, d, EUR, NAM)) return ['united states (east coast)']; return null; },
+    'finnair': function (o, d) { if (EUR[o] && EUR[d]) return ['within europe']; if (EUR[o] || EUR[d]) return ['intercontinental (including middle east']; return null; },
+    'iberia': function (o, d) { if (o === 'ES' && d === 'ES') return ['spain (except canary islands)']; if (EUR[o] && EUR[d]) return ['canary islands, europe, north africa']; if (AMER[o] || AMER[d] || ASIA[o] || ASIA[d]) return ['america, asia and qatar']; return null; },
+    'sas': function (o, d) { if (o === d) return ['domestic']; if (EUR[o] && EUR[d]) return ['scandinavia, europe and middle east']; if (ends(o, d, EUR, NAM) || ends(o, d, EUR, ASIA)) return ['asia, canada and us']; return null; },
+    'swiss': function (o, d) { if (o === d) return ['within switzerland']; if (EUR[o] && EUR[d]) return ['europe']; if (EUR[o] || EUR[d]) return ['long-haul intercontinental']; return null; },
+    'ita-airways': function (o, d, c) {
+      if (o === 'IT' && d === 'IT') return ['domestic flights'];
+      var us = o === 'US' || o === 'HI' ? c.from : (d === 'US' ? c.toIata : null);
+      if ((o === 'US' || o === 'HI' || d === 'US') && us) {
+        if (['MIA', 'BOS', 'JFK', 'EWR', 'LGA', 'IAD', 'DCA', 'ORD', 'YYZ'].indexOf(us) > -1) return ['miami, boston, delhi'];
+        if (['LAX', 'IAH', 'HOU', 'SFO'].indexOf(us) > -1) return ['los angeles, houston'];
+        return null;
+      }
+      if (d === 'CA' || o === 'CA') return ['miami, boston, delhi'];
+      if (EUR[o] && EUR[d]) return ['to/from europe'];
+      if (d === 'JP' || o === 'JP' || d === 'TH' || o === 'TH') return ['los angeles, houston'];
+      if (d === 'IN' || o === 'IN') return ['miami, boston, delhi'];
+      return null;
+    },
+    'air-transat': function (o, d) { if (d === 'US' || (o === 'US' && d === 'CA')) return ['to the usa']; if (o === 'CA' && d === 'CA') return ['within canada']; if (EUR[d] || EUR[o]) return ['europe and africa']; return null; },
+    'asiana': function (o, d) { if (o === 'KR' && d === 'KR') return ['domestic']; var other = o === 'KR' ? d : o; if (other === 'JP') return ['korea round-trip japan']; if (AMER[other] || EUR[other] || other === 'AU') return ['u.s. routes/europe/oceania']; return null; },
+    'air-premia': function (o, d) { if (o !== 'KR') return null; if (d === 'JP') return ['departures from korea: northeast asia']; if (d === 'TH' || d === 'PH') return ['departures from korea: southeast asia']; if (d === 'US' || d === 'HI') return ['departures from korea: us']; return null; },
+    'jeju-air': function (o, d) { if (o === d) return ['domestic']; var other = o === 'KR' ? d : o; if (other === 'JP') return ['international: japan, china']; if (other === 'TH' || other === 'PH') return ['international: southeast asia']; return null; },
+    'tway': function (o, d) { if (o === d) return ['domestic']; var other = o === 'KR' ? d : o; if (other === 'JP') return ['international: japan/china short-haul']; if (other === 'TH' || other === 'PH') return ['international: southeast asia/guam/saipan']; return null; },
+    'frontier': function (o, d) { return o === 'US' && d === 'US' ? ['flights within the u.s.'] : null; },
+    'sun-country': function () { return ['domestic flights where pets are accepted']; },
+    'viva-aerobus': function () { return ['all routes']; },
+    'volaris': function () { return ['all routes']; },
+    'westjet': function () { return ['all routes where pets are accepted']; },
+    'british-airways': function () { return ['all routes']; },
+    'jal': function () { return ['all routes']; },
+    'virgin-atlantic': function () { return ['all routes']; },
+    'latam': function (o, d, c) {
+      if ((c.from === 'MIA' && c.toIata === 'PUJ') || (c.from === 'PUJ' && c.toIata === 'MIA')) return ['regional flights'];
+      if (o === 'MX' || d === 'MX') return c.from === 'CUN' || c.toIata === 'CUN' ? ['regional flights'] : null;
+      return null; /* our countries never give a LATAM "within <South American country>" or long-haul pair that is certain */
+    },
+    'lot': function () { return ['depending on the flight']; },
+    'turkish': function (o, d) {
+      if (o === 'TR' && d === 'TR') return ['turkey domestic'];
+      if (o === 'TR' && EUR[d]) return ['istanbul to europe'];
+      if (o === 'TR' && (d === 'US' || d === 'HI')) return ['istanbul to usa'];
+      if (o === 'TR' && ASIA[d]) return ['istanbul to asia'];
+      if ((o === 'US' || o === 'HI') && d === 'TR') return ['usa to istanbul'];
+      if ((o === 'US' || o === 'HI') && EUR[d]) return ['usa to europe via istanbul'];
+      return null;
+    },
+    'qatar': function (o, d) { return null; },
+    'condor': function (o, d) {
+      var Z = [['zone 2:', ['EG','GR','MA','TR','CY']], ['zone 3:', ['AG','BB','CN','DO','GD','JM','KE','MX','PA','TZ','TH','TT']], ['zone 4:', ['MV','MU','SC','ZA']], ['zone 5:', ['CA','US','HI']], ['zone 6:', ['AM','LB','IQ']], ['zone 7:', ['AE']]];
+      for (var i = 0; i < Z.length; i++) if (Z[i][1].indexOf(d) > -1 || Z[i][1].indexOf(o) > -1) return [Z[i][0]];
+      if (EUR[d] || d === 'PT') return ['flight zone 1'];
+      return null;
+    },
+    'tap': function (o, d) { if (o === d) return ['domestic flights (portugal)']; if (EUR[o] && EUR[d]) return ['europe, morocco, tunisia']; return ['intercontinental flights']; }
+  };
+  function zonesAirline(zones, slug) {
+    var A = zones && (zones.airlines || zones);
+    if (!A) return null;
+    return A[slug] || A[ALIAS[slug]] || null;
+  }
+  function svcMatch(service, mode) {
+    var s = String(service || '').toLowerCase();
+    if (mode === 'hold') return /hold|baggage|checked|cargo/.test(s) || /cabin or hold|per segment|pet \(/.test(s);
+    return /cabin/.test(s) || /per segment|^pet \(|>/.test(s) || s === 'per segment';
+  }
+  /* fee for departure x destination zone. ctx: {mode, originCountry, destCountry, from, toIata}
+     returns {state:'verified'|'not_published'|'unverified', amount, min, max, currency, zone, source, read_at, banned:null|type} */
+  function zoneFee(slug, ctx, zones) {
+    var A = zonesAirline(zones, slug);
+    var out = { state: 'unverified', amount: null, min: null, max: null, currency: null, zone: null, source: null, read_at: null };
+    if (!A) return out;
+    var o = ctx.originCountry === 'HI' ? 'US' : ctx.originCountry, d = ctx.destCountry;
+    if (!o || !d) return out;
+    var rule = ZONE_RULES[A.id] || ZONE_RULES[slug];
+    if (!rule) return out;
+    var want = rule(o, d, ctx);
+    if (!want) return out;
+    var fees = (A.fees || []).filter(function (f) { return svcMatch(f.service, ctx.mode) && !/supplement|interline/i.test(String(f.service)); });
+    var hit = null;
+    want.some(function (w) {
+      return fees.some(function (f) {
+        if ((f.zones || []).some(function (z) { return String(z).toLowerCase().indexOf(w) > -1; })) { hit = f; return true; }
+        return false;
+      });
+    });
+    if (!hit && ctx.mode === 'hold') {
+      /* hold fee not listed for this zone: unverified */
+      return out;
+    }
+    if (!hit) return out;
+    out.state = hit.status === 'verified' ? 'verified' : hit.status === 'not_published' ? 'not_published' : 'unverified';
+    out.amount = typeof hit.amount === 'number' ? hit.amount : null;
+    out.min = typeof hit.amount_min === 'number' ? hit.amount_min : null;
+    out.max = typeof hit.amount_max === 'number' ? hit.amount_max : null;
+    out.currency = hit.currency || null;
+    out.zone = (hit.zones || []).join(' · ');
+    out.source = hit.source_url || null;
+    out.read_at = hit.read_at || null;
+    out.per = hit.per || null;
+    if (out.state === 'verified' && out.amount == null && out.min == null) out.state = 'unverified'; /* e.g. TAP "since (from)" without amount */
+    if (out.state !== 'verified') { out.amount = null; out.min = null; out.max = null; }
+    if (slug === 'eurowings' && d === 'AE') { out.state = 'unverified'; out.amount = null; }
+    out.from = !!hit.from;
+    out.base_amount = out.amount; out.base_min = out.min; out.base_max = out.max;
+    /* generic per-class multiplier from data: class_fee_multiplier: {business: 1.5, first: ..., status, public_note} */
+    var M = A.class_fee_multiplier;
+    if (M && ctx.cls && typeof M[ctx.cls] === 'number' && M.status === 'verified' && out.state === 'verified' && ctx.mode !== 'hold') {
+      var m = M[ctx.cls], r2 = function (x) { return x == null ? null : Math.round(x * m * 100) / 100; };
+      out.amount = r2(out.amount); out.min = r2(out.min); out.max = r2(out.max);
+      out.classMultiplier = m; out.classNote = M.public_note || null;
+    }
+    out.public_note = typeof A.public_note === 'string' ? A.public_note : null;
+    out.calculator = A.fee_calculator_url || null;
+    return out;
+  }
+  /* banned zones for the pair: returns {cabin:bool, hold:bool, all:bool, check:bool, why:[]} */
+  function zoneBan(slug, ctx, zones) {
+    var A = zonesAirline(zones, slug);
+    var r = { cabin: false, hold: false, all: false, check: false, why: [] };
+    if (!A) return r;
+    var o = ctx.originCountry, d = ctx.destCountry;
+    var oHI = isHI(o, ctx.from), dHI = isHI(d, ctx.toIata);
+    (A.cabin_banned_zones || []).forEach(function (z) {
+      var txt = String(z.zone || ''), tl = txt.toLowerCase();
+      if (/codeshare|interline|operated by|connections? with|connecting flights with|vacation packages|partner/.test(tl)) return; /* operator restriction, not a zone */
+      if (/class|business|first|premium comfort/.test(tl) && !/united kingdom|australia/.test(tl)) return; /* class restriction handled by lot6 */
+      var hit = false, check = false;
+      var intl = o && d && o !== d && !(oHI && d === 'HI') && !((o === 'US') && d === 'HI') && !((o === 'HI') && d === 'US');
+      if (/^international flights/.test(tl)) hit = intl;
+      else if (/hawaii \(to\/from mainland\)/.test(tl)) hit = (oHI && d === 'US' && !hiAirport(ctx.toIata)) || (dHI && o === 'US' && !oHI);
+      else if (/hawaii \(to\/from\)|hawaii, puerto rico|to\/from anchorage \(ak\), hawaii/.test(tl)) hit = oHI || dHI || /hawaii/i.test(d);
+      else if (/hawaii \(flights to\)/.test(tl)) hit = dHI;
+      else if (/trans-atlantic/.test(tl)) hit = ends(o, d, NAM, EUR);
+      else if (/trans-pacific/.test(tl)) hit = ends(o, d, NAM, ASIA) || ends(o, d, NAM, { AU: 1 });
+      else if (/jamaica \(to\)/.test(tl)) hit = d === 'JM';
+      else if (/united kingdom|great britain|\(uk\)|u\.k\.|london/.test(tl)) {
+        if (/entering|flights to\)|\(to\)|\(to\/via\)|to\/from|to\/from\/through|terminating|arriving or departing/.test(tl)) hit = d === 'GB' || (/to\/from|arriving or departing/.test(tl) && o === 'GB');
+        else hit = d === 'GB' || o === 'GB';
+        if (/london gatwick \(flights departing|london gatwick \(from\)/.test(tl)) hit = false; /* departure from LGW only */
+      } else if (/^all routes/.test(tl)) hit = true;
+      else if (/incheon → hong kong|hong kong/.test(tl)) hit = false;
+      else if (/europe/.test(tl) && /to\/from/.test(tl) && !/u\.k\./.test(tl)) hit = EUR[d] || EUR[o];
+      else if (/japan \(all locations\)/.test(tl)) hit = d === 'JP' || o === 'JP';
+      else if (/seoul icn/.test(tl)) hit = d === 'KR' || o === 'KR';
+      else if (/sydney/.test(tl)) hit = d === 'AU' || o === 'AU';
+      else {
+        /* list of countries: match destination or origin country name */
+        var NAMES = { AU: 'australia', PH: 'philippines', TH: 'thailand', IN: 'india', JP: 'japan', KR: 'korea', MX: 'mexico', CA: 'canada', FR: 'france', DE: 'germany', IT: 'italy', ES: 'spain' };
+        [d, o].forEach(function (cc) { if (NAMES[cc] && tl.indexOf(NAMES[cc]) > -1) hit = true; });
+        if (/\(partial\)/.test(tl) && hit) { hit = false; check = true; }
+      }
+      if (/may_be_refused|selected_routes_only/.test(z.type) && hit) { check = true; hit = false; }
+      if (z.status !== 'verified' && hit && z.type !== 'cabin_banned') { check = true; }
+      if (hit) {
+        r.why.push(txt);
+        if (z.type === 'pets_banned') r.all = true;
+        if (z.type === 'cargo_only') { r.cargoOnly = true; r.cabin = true; }
+        if (z.type === 'cabin_banned' || z.type === 'pets_banned' || z.type === 'cargo_only') { if (z.scope !== 'hold') r.cabin = true; }
+        if (z.type === 'hold_banned') r.hold = true;
+        if (z.type === 'cargo_only' || z.type === 'pets_banned') r.hold = r.hold || z.type === 'pets_banned';
+        if (z.type === 'cargo_only') r.cargoOnly = true;
+      }
+      if (check) { r.check = true; r.why.push(txt); }
+    });
+    if (d === 'GB' && ctx.mode !== 'hold') r.cabin = true;
+    return r;
+  }
+  /* public class note: ONLY the public_note field (lot6 cabin-class-public.json); null/absent -> no note. Never the internal note. */
+  function publicNote(entry, airline) {
+    var p = entry && typeof entry.public_note === 'string' ? entry.public_note : (airline && typeof airline.public_note === 'string' ? airline.public_note : '');
+    return p.trim();
+  }
+  /* Virgin Atlantic: pet travel service currently unavailable (assistance dogs only). Never a pet option. */
+  var ZONES_REF = null;
+  function setZones(z) { ZONES_REF = z; }
+  function unavailable(slug, zones) {
+    var A = zonesAirline(zones || ZONES_REF, slug);
+    if (A && A.pet_acceptance && A.pet_acceptance.status === 'suspended') return true;
+    return slug === 'virgin-atlantic' && !A; /* data missing: keep the known suspension */
+  }
+  function unavailableNote(slug, zones) {
+    var A = zonesAirline(zones || ZONES_REF, slug);
+    return A && A.pet_acceptance && typeof A.pet_acceptance.public_note === 'string' ? A.pet_acceptance.public_note : '';
+  }
+  w.PCCAirlineFilter = { setZones: setZones, unavailableNote: unavailableNote, unavailable: unavailable, zoneFee: zoneFee, zoneBan: zoneBan, publicNote: publicNote, classify: classify, cabinState: cabinState, holdState: holdState, classEntry: classEntry };
+})(window);

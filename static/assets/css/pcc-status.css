@@ -1,0 +1,2 @@
+/* pcc-status 20261215 · shared "not published" label (one class, reused by every tool). Sober grey, readable on navy and on light fills. */
+.pcc-status-np{display:inline-block;padding:.08rem .45rem;border-radius:6px;border:1px solid #8b93a7;background:#e6e8ee;color:#3b4152;font:600 .72rem/1.35 Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.01em;vertical-align:baseline}

@@ -1,0 +1,757 @@
+{
+  "dataset": "PCC planner — cabin class pet acceptance (Business / First)",
+  "generated": "2026-12-15 KST",
+  "note_public": "public_note: short English text based on the airline's official page; null when no class restriction or condition is stated.",
+  "airlines": {
+    "american": {
+      "name": "American Airlines",
+      "business": {
+        "value": "accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "accepted",
+        "status": "verified"
+      },
+      "source": "https://www.aa.com/i18n/travel-info/special-assistance/pets.jsp",
+      "checked_at": "2026-12-15 12:06 KST",
+      "note": "Tableau « Carry-on pet limits by aircraft type and cabin » : Premium Cabin « Not permitted due to lack of under seat storage space » sur A321XLR, B777-200, B777-300ER, B787-8, B787-9 ; « First and Business seats: Boeing B777-200, B777-300ER, B787-8, B787-9 » interdits. A321T (3 cabines) : animaux admis en First et Business via « 2 dedicated animal-friendly compartments at the front of the plane » (pas de rangement sous le siège en First ; Business : sac souple seulement, 20 lb max pet + sac). American Eagle : 1 sac en Premium Cabin. Lecture prudente : accepted avec exclusions par appareil.",
+      "public_note": "Pets are not permitted in the Premium Cabin on A321XLR, B777-200, B777-300ER, B787-8 and B787-9 aircraft due to lack of under-seat storage space. On the A321T, pets are allowed in First and Business using dedicated animal-friendly compartments at the front of the plane."
+    },
+    "delta": {
+      "name": "Delta Air Lines",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "accepted",
+        "status": "verified"
+      },
+      "source": "https://www.delta.com/us/en/pet-travel/overview",
+      "checked_at": "2026-12-15 12:05 KST",
+      "note": "Tableau par produit, nombre d'animaux en cabine : « Delta First (Domestic) : 2 — *Not allowed in cabins with flat-bed seats » ; « Business Class (International) », « Delta One (Domestic and International) », « Delta Premium (Domestic and International) » : 0, « Not permitted at any time (excludes service animals) ». Sièges exclus : « Flat-bed or Delta One seats ». Business = not_accepted (Business international et Delta One à 0). First = accepted, sauf cabines Delta First à sièges lits à plat.",
+      "public_note": "No pets in Business Class (International), Delta One or Delta Premium. Pets are allowed in Delta First (Domestic), but not in cabins with flat-bed seats."
+    },
+    "united": {
+      "name": "United Airlines",
+      "business": {
+        "value": "accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "accepted",
+        "status": "verified"
+      },
+      "source": "https://www.united.com/en/us/fly/travel/animals.html",
+      "checked_at": "2026-12-15 12:06 KST",
+      "note": "« Up to 2 pets allowed in premium cabins » (A319, A320, B737-700, B737-900, B757-300ER, CRJ-450/550) ; « Up to 1 pet allowed in premium cabin » (ERJ 175). Exclusion : « you cannot sit with a pet in an emergency exit row, a United Premium Plus seat, or in the front row of each cabin ». Polaris non cité : la page ne donne aucune limite « premium cabin » pour les gros porteurs (767/777/787), donc Polaris n'est pas confirmé ; lecture : accepted sur les appareils listés, Premium Plus exclu. United n'a pas de cabine First distincte sur la plupart de ses vols : First = cabine premium avant (United First domestique).",
+      "public_note": "Pets are not allowed in a United Premium Plus seat, an emergency exit row, or the front row of each cabin. Premium cabin pet limits are listed for selected aircraft only."
+    },
+    "alaska": {
+      "name": "Alaska Airlines",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "accepted",
+        "status": "verified"
+      },
+      "source": "https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets/pets-in-cabin",
+      "checked_at": "2026-12-15 12:06 KST",
+      "note": "« the allotments for both First Class and Main Cabin vary by aircraft type » → First accepted. « Business Class on an A330 or 787 aircraft cannot accommodate pet carriers. » → Business not_accepted. Exclusion sièges : rangée de sortie de secours et bulkhead. Même contenu que Hawaiian (programme commun).",
+      "public_note": "Business Class on an A330 or 787 aircraft cannot accommodate pet carriers. Pets are allowed in First Class."
+    },
+    "hawaiian": {
+      "name": "Hawaiian Airlines",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "accepted",
+        "status": "verified"
+      },
+      "source": "https://www.hawaiianairlines.com/content/travel-info/policies/pets-traveling-with-pets/pets-in-cabin",
+      "checked_at": "2026-12-15 12:06 KST",
+      "note": "Même texte que la page Alaska : « the allotments for both First Class and Main Cabin vary by aircraft type » → First accepted. « Business Class on an A330 or 787 aircraft cannot accommodate pet carriers. » → Business not_accepted.",
+      "public_note": "Business Class on an A330 or 787 aircraft cannot accommodate pet carriers. Pets are allowed in First Class."
+    },
+    "jetblue": {
+      "name": "JetBlue",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.jetblue.com/help/traveling-with-pets",
+      "checked_at": "2026-12-15 12:05 KST",
+      "note": "« Customers traveling with pets cannot sit in an emergency exit row, bulkhead seat, Mint seat or any seat that is restricted for under-seat stowage. » Mint = cabine premium de JetBlue → Business not_accepted. BlueFirst existe au menu JetBlue mais la page animaux ne le cite pas → First not_published.",
+      "public_note": "Customers traveling with pets cannot sit in a Mint seat, an emergency exit row or a bulkhead seat."
+    },
+    "southwest": {
+      "name": "Southwest Airlines",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://support.southwest.com/helpcenter/s/article/pet-policy",
+      "checked_at": "2026-12-15 12:07 KST",
+      "note": "Page lue : animaux en cabine sur les vols domestiques, sac sous le siège ; aucune mention de classe de cabine. Southwest n'exploite qu'une seule cabine, mais aucune page officielle lue ne l'écrit → pas de no_such_cabin, not_published.",
+      "public_note": null
+    },
+    "frontier": {
+      "name": "Frontier Airlines",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://faq.flyfrontier.com/help/do-you-allow-pets-on-the-plane",
+      "checked_at": "2026-12-15 12:05 KST",
+      "note": "FAQ lue : animaux en cabine, sac sous le siège ; aucune mention de classe. « First Class » chez Frontier est une option de siège, non traitée par la page animaux → not_published.",
+      "public_note": null
+    },
+    "air-canada": {
+      "name": "Air Canada",
+      "business": {
+        "value": "accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.aircanada.com/ca/en/aco/home/plan/special-assistance/pets.html",
+      "checked_at": "2026-12-15 12:05 KST",
+      "note": "La page donne les dimensions de sac propres à la « Business Class of Airbus A330-300 (333) and Boeing 777-200LR (77L), 777-300ER (77W), 787-8 (788), and 787-9 (789) » → Business accepted. Exclusion : pas d'animal en cabine en « Premium Economy cabin, as the layout of Premium Economy seats does not allow for the safe stowage of a pet carrier », ni en rangée de sortie ou bulkhead. First non mentionnée → not_published.",
+      "public_note": "Pets cannot travel in the cabin in Premium Economy, or in an exit or bulkhead row."
+    },
+    "westjet": {
+      "name": "WestJet",
+      "business": {
+        "value": "accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.westjet.com/en-ca/travel-info/pets",
+      "checked_at": "2026-12-15 12:05 KST",
+      "note": "« Pets are not accepted in Business cabin on the 787 Dreamliner. » → Business accepted sauf en Business sur 787. First non mentionnée → not_published.",
+      "public_note": "Pets are not accepted in Business cabin on the 787 Dreamliner."
+    },
+    "aeromexico": {
+      "name": "Aeroméxico",
+      "business": {
+        "value": null,
+        "status": "non vérifié"
+      },
+      "first": {
+        "value": null,
+        "status": "non vérifié"
+      },
+      "source": "https://www.aeromexico.com/es_mx/vuelos-con-mascotas",
+      "checked_at": "2026-12-15 12:20 KST",
+      "note": "Réessai 12:20 KST : page « Mascotas en cabina » relue avec Firecrawl et le lecteur web. Le texte visible (titre, coûts nationaux et internationaux) ne parle pas de classe, mais les rubriques dépliables « Condiciones de aceptación », « Restricciones », « Documentación » et « Contenedores o transportadoras permitidas » ne livrent toujours pas leur contenu. La page « Transporte aéreo de mascotas » (lue par le lecteur web) ne parle pas non plus de classe. Contenu des rubriques non lu → non vérifié maintenu.",
+      "public_note": null
+    },
+    "lufthansa": {
+      "name": "Lufthansa",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.lufthansa.com/us/en/travelling-with-animals",
+      "checked_at": "2026-12-15 12:12 KST",
+      "note": "Page lue : chiens et chats jusqu'à 8 kg sac compris en cabine ; aucune mention de classe de cabine (First, Business, Premium Economy) → not_published.",
+      "public_note": null
+    },
+    "air-france": {
+      "name": "Air France",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://wwws.airfrance.fr/information/passagers/voyager-avec-son-animal-chien-chat",
+      "checked_at": "2026-12-15 12:10 KST",
+      "note": "Rubrique « En cabine » : « En cabine Business sur les vols intercontinentaux — Air France n'accepte pas les animaux de compagnie en cabine Business sur les vols intercontinentaux. » → Business not_accepted sur les vols intercontinentaux ; Business court/moyen-courrier non mentionnée. La Première non mentionnée → First not_published.",
+      "public_note": "No pets in Business cabin on intercontinental flights."
+    },
+    "british-airways": {
+      "name": "British Airways",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "source": "https://www.britishairways.com/content/information/travel-assistance/travelling-with-pets",
+      "checked_at": "2026-12-15 12:09 KST",
+      "note": "« Your pet will travel in the hold of our aircraft. We don't carry pets in the cabin on any route. » → aucun animal en cabine, not_accepted pour les deux classes.",
+      "public_note": "Pets are not carried in the cabin on any route; they travel in the hold."
+    },
+    "korean-air": {
+      "name": "Korean Air",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets/guide?hl=en",
+      "checked_at": "2026-12-15 12:09 KST",
+      "note": "L'ancienne URL .../special-help/traveling-with-pets renvoie « Page cannot be found ». Page actuelle lue : « Restrictions on traveling with a pet will vary depending on the aircraft, cabin class, and entry/exit regulations at the specific airport. » et siège désigné pour animaux ; aucune classe nommée ni exclue → not_published. Sièges de sortie de secours interdits.",
+      "public_note": "Restrictions on traveling with a pet vary depending on the aircraft, cabin class, and entry/exit regulations at the specific airport."
+    },
+    "jal": {
+      "name": "Japan Airlines (JAL)",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "source": "https://www.jal.co.jp/jp/en/inter/support/pet/",
+      "checked_at": "2026-12-15 12:09 KST",
+      "note": "« If you are planning to transport your pet by air, it will be transported as cargo. » → pas d'animal en cabine, not_accepted pour les deux classes.",
+      "public_note": "Pets are transported as cargo only."
+    },
+    "ana": {
+      "name": "ANA (All Nippon Airways)",
+      "business": {
+        "value": null,
+        "status": "non vérifié"
+      },
+      "first": {
+        "value": null,
+        "status": "non vérifié"
+      },
+      "source": "https://www.ana.co.jp/en/us/travel-information/pet-policy/",
+      "checked_at": "2026-12-15 12:05 KST",
+      "note": "Page lue : « On ANA-operated flights, pets are accepted in the cargo room when traveling on the same flight as their owner. » La page ne dit pas explicitement que la cabine est interdite aux chiens et chats → doute réel, non vérifié (pas déduit).",
+      "public_note": null
+    },
+    "emirates": {
+      "name": "Emirates",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "source": "https://www.emirates.com/us/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/",
+      "checked_at": "2026-12-15 12:09 KST",
+      "note": "« Animals are not permitted in the cabin of Emirates flights, with the exception of falcons between Dubai and certain destinations in Pakistan, and Guide Dogs for the visually impaired. » → chiens et chats non admis en cabine, not_accepted pour les deux classes.",
+      "public_note": "Animals are not permitted in the cabin, except falcons on certain routes and guide dogs."
+    },
+    "qatar": {
+      "name": "Qatar Airways",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "source": "https://www.qatarairways.com/en/baggage/animals.html",
+      "checked_at": "2026-12-15 12:09 KST",
+      "note": "« Falcons and service dogs can travel on Qatar Airways flights with you in the cabin. » ; chiens et chats transportés en soute/cargo → pas de chien ni chat de compagnie en cabine, not_accepted pour les deux classes.",
+      "public_note": "Only falcons and service dogs can travel in the cabin."
+    },
+    "turkish": {
+      "name": "Turkish Airlines",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.turkishairlines.com/en-us/any-questions/traveling-with-pets/transport-in-the-cabin/",
+      "checked_at": "2026-12-15 12:13 KST",
+      "note": "Page « Transport in the cabin » lue : 8 kg sac compris ; « restricted to window seats (with the exception of emergency exit or infant bassinet rows) ». Aucune mention de classe → not_published.",
+      "public_note": null
+    },
+    "porter": {
+      "name": "Porter Airlines",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.flyporter.com/en-ca/travel-information/baggage/pets",
+      "checked_at": "2026-12-15 12:17 KST",
+      "note": "Page lue (Firecrawl) : chats et petits chiens en cabine ; exclusions de siège citées : rangées de sortie de secours, appareil médical sous le siège. Aucune mention de classe → not_published.",
+      "public_note": null
+    },
+    "klm": {
+      "name": "KLM Royal Dutch Airlines",
+      "business": {
+        "value": "accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.klm.com/information/pets/reservation",
+      "checked_at": "2026-12-15 12:17 KST",
+      "note": "Tableau : animaux en cabine (PETC) « Economy Class & European Business Class ». FAQ : « You can bring a pet in the cabin in European Business Class. However, pets are not allowed in the cabin in Premium Comfort Class or Intercontinental Business Class because there is no under-seat storage space ». → Business accepted en Business européenne, not_accepted en Business intercontinentale. First non mentionnée → not_published.",
+      "public_note": "Pets are allowed in the cabin in European Business Class, but not in Premium Comfort Class or Intercontinental Business Class."
+    },
+    "virgin-atlantic": {
+      "name": "Virgin Atlantic",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "source": "https://www.virginatlantic.com/en-US/policies/conditions-of-carriage/article-16",
+      "checked_at": "2026-12-15 12:16 KST",
+      "note": "Conditions of Carriage 16.3 (a) : « only Assistance Dogs accompanying disabled passengers can be taken into the aircraft cabin » → aucun animal de compagnie en cabine, not_accepted pour les deux classes.",
+      "public_note": "Only assistance dogs accompanying disabled passengers can be taken into the aircraft cabin."
+    },
+    "iberia": {
+      "name": "Iberia",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.iberia.com/us/fly-with-iberia/pets/",
+      "checked_at": "2026-12-15 12:17 KST",
+      "note": "Page lue (Firecrawl) : chiens, chats, tortues et oiseaux jusqu'à 8 kg en cabine ; seule exclusion de siège : « you cannot travel with your pet in a seat next to the emergency exit ». Aucune mention de classe → not_published.",
+      "public_note": null
+    },
+    "swiss": {
+      "name": "SWISS International Air Lines",
+      "business": {
+        "value": "accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "accepted",
+        "status": "verified"
+      },
+      "source": "https://www.swiss.com/ch/en/prepare/special-care/animals-travelling",
+      "checked_at": "2026-12-15 12:17 KST",
+      "note": "« Due to the design of the seats, no animals can be accepted for transport in SWISS First and Business class cabins on Airbus A350-900 aircraft. » → First et Business accepted, sauf dans ces deux cabines sur Airbus A350-900.",
+      "public_note": "No animals are accepted in SWISS First and Business class cabins on Airbus A350-900 aircraft."
+    },
+    "tap": {
+      "name": "TAP Air Portugal",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.flytap.com/en-pt/information/traveling-with-animals/pets",
+      "checked_at": "2026-12-15 12:16 KST",
+      "note": "« Pets are not allowed in the Business cabin on long-haul flights, except for assistance pets in specific circumstances. » → Business not_accepted sur les vols long-courriers ; Business court/moyen-courrier non mentionnée. First non mentionnée → not_published.",
+      "public_note": "Pets are not allowed in the Business cabin on long-haul flights."
+    },
+    "copa": {
+      "name": "Copa Airlines",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.copaair.com/assets/eng-com-24-027-update-service-emotional-support-dog-pet-in-cabin-transportation-policy.pdf",
+      "checked_at": "2026-12-15 12:17 KST",
+      "note": "Document officiel « PETS ALLOWED PER CABIN : 0 Business Class ; 3 Main Cabin (Economy) » → Business not_accepted. First non mentionnée → not_published. (Lu via Firecrawl ; le téléchargement direct renvoyait 401.)",
+      "public_note": "Pets allowed per cabin: 0 in Business Class, 3 in Main Cabin (Economy)."
+    },
+    "latam": {
+      "name": "LATAM Airlines",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "source": "https://www.latamairlines.com/us/en/help-center/faq/pets/transport/airplaine-flight",
+      "checked_at": "2026-12-15 12:17 KST",
+      "note": "« your pet can travel with you in the cabin (Economy or Premium Economy) » et « You must have an Economy or Premium Economy Class ticket. » → cabine limitée à Economy et Premium Economy : Business et First not_accepted.",
+      "public_note": "Pets can travel in the cabin only with an Economy or Premium Economy Class ticket."
+    },
+    "asiana": {
+      "name": "Asiana Airlines",
+      "business": {
+        "value": "accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://flyasiana.com/C/US/EN/contents/traveling-with-pets",
+      "checked_at": "2026-12-15 12:17 KST",
+      "note": "« For business class seats, pet transport containers cannot be placed under the seat due to the seat structure and safety regulations. Instead, they must be placed in another area with guidance from a flight attendant, during taxiing, take-off, and landing. » et « Underseat storage for pet transport containers is not available in Business Class seats, except on A321 aircraft. » → Business accepted, avec rangement du sac ailleurs que sous le siège (sauf A321). First non mentionnée → not_published. Rappel : fusion d'Asiana dans Korean Air prévue le 17/12.",
+      "public_note": "In Business Class, pet carriers cannot be placed under the seat (except on A321 aircraft) and are placed in another area with guidance from a flight attendant during taxi, take-off and landing."
+    },
+    "aegean": {
+      "name": "Aegean Airlines",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://en.aegeanair.com/travel-info/travelling-with-aegean/special-assistance/traveling-with-pet/",
+      "checked_at": "2026-12-15 12:18 KST",
+      "note": "Page lue : « must be seated on any window seat, not in the first row or the emergency exit row ». Aucune mention de classe → not_published.",
+      "public_note": null
+    },
+    "air-europa": {
+      "name": "Air Europa",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.aireuropa.com/us/en/aea/travel-information/passengers/pets.html",
+      "checked_at": "2026-12-15 12:16 KST",
+      "note": "« *Except for Business class operated by a Boeing 787, as in this cabin class a pet carrier does not fit under the seat in front. » ; vols long-courriers : « dogs and cats will be allowed to travel, except in Business class, where no animals are permitted. » → Business not_accepted en Business sur Boeing 787 et sur les vols long-courriers. First non mentionnée → not_published. Sièges emergency et XL interdits.",
+      "public_note": "No animals are permitted in Business class on long-haul flights, or in Business class operated by a Boeing 787."
+    },
+    "air-premia": {
+      "name": "Air Premia",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.airpremia.com/a/en/support/need/pet",
+      "checked_at": "2026-12-15 12:16 KST",
+      "note": "Page lue : « Pets are not permitted in the emergency exit row or the front row. » Aucune mention de classe → not_published.",
+      "public_note": null
+    },
+    "air-transat": {
+      "name": "Air Transat",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.airtransat.com/en-CA/travel-information/special-services/pets-and-service-dogs",
+      "checked_at": "2026-12-15 12:19 KST",
+      "note": "« A passenger with a pet in the cabin cannot occupy a seat in Club Class, or the emergency exit or bulkhead seats. » Club Class = cabine premium d'Air Transat → Business not_accepted. First non mentionnée → not_published.",
+      "public_note": "A passenger with a pet in the cabin cannot occupy a seat in Club Class."
+    },
+    "austrian": {
+      "name": "Austrian Airlines",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.austrian.com/us/en/plan/special-requirements/travelling-with-animals",
+      "checked_at": "2026-12-15 12:18 KST",
+      "note": "Page lue (Firecrawl) : 8 kg animal + sac, sac sous le siège ; aucune mention de classe de cabine → not_published.",
+      "public_note": null
+    },
+    "avelo": {
+      "name": "Avelo Airlines",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.aveloair.com/help/pet-policy",
+      "checked_at": "2026-12-15 12:16 KST",
+      "note": "Page lue : petits chats, chiens, lapins et oiseaux en cabine, sac sous le siège ; aucune mention de classe → not_published.",
+      "public_note": null
+    },
+    "breeze": {
+      "name": "Breeze Airways",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://media.flybreeze.com/docs/policies/contractofcarriage.pdf",
+      "checked_at": "2026-12-15 12:16 KST",
+      "note": "Contract of Carriage, section 6.B : le passager avec animal ne peut pas être assis « (i) in the Breeze Ascent section, (ii) in the row immediately behind the Breeze Ascent section, or (iii) in an exit row seat ». Breeze Ascent est une section de sièges premium, pas une classe Business ou First nommée → not_published pour les deux classes ; exclusion Ascent notée.",
+      "public_note": "Guests traveling with a pet cannot sit in the Breeze Ascent section, in the row immediately behind it, or in an exit row seat."
+    },
+    "brussels-airlines": {
+      "name": "Brussels Airlines",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.brusselsairlines.com/us/en/special-care/pets/cats-and-small-dogs-in-the-cabin",
+      "checked_at": "2026-12-15 12:18 KST",
+      "note": "Page lue : siège fenêtre obligatoire ; interdits : « the first row with bulkhead where there is no possibility to stow the PETC bag under the seat in front ». Aucune mention de classe → not_published.",
+      "public_note": null
+    },
+    "condor": {
+      "name": "Condor",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.condor.com/eu/flight-preparation/baggage-and-animals/travelling-with-pets/pets-in-cabin.jsp",
+      "checked_at": "2026-12-15 12:18 KST",
+      "note": "« Unfortunately, you cannot carry your pet with you, if you have booked one of the following seats: In Business Class in our A330neo aircraft ; Any seat at an exit row ; Any seat behind a partition. » → Business not_accepted en Business sur A330neo ; Business sur autres appareils non mentionnée. First non mentionnée → not_published.",
+      "public_note": "Pets are not allowed in Business Class on A330neo aircraft."
+    },
+    "eurowings": {
+      "name": "Eurowings",
+      "business": {
+        "value": "accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.eurowings.com/en/information/baggage/travel-with-pets.html",
+      "checked_at": "2026-12-15 12:18 KST",
+      "note": "« If you are travelling with a pet in cabin and are assigned a Premium BIZ seat in row 2, the pet carrier must be stored underneath the seat in front of you. This means that the footrest cannot be used during the flight. » → Business (Premium BIZ) accepted, repose-pieds inutilisable en rangée 2. Sortie de secours et première rangée interdites. First non mentionnée → not_published.",
+      "public_note": "In a Premium BIZ seat in row 2, the pet carrier must be stored under the seat in front, so the footrest cannot be used."
+    },
+    "finnair": {
+      "name": "Finnair",
+      "business": {
+        "value": "accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.finnair.com/en/pets-on-finnair-flights",
+      "checked_at": "2026-12-15 12:18 KST",
+      "note": "« If you're flying in Business Class on Finnair short-haul flights within Europe or in Premium Economy Class on Finnair long-haul flights, you must contact our customer service to add transportation for your pet. » et « pets cannot travel in Business Class on our long-haul flights, since there is not enough room under the long-haul Business Class seats. » → Business accepted sur court-courrier européen (via le service client), not_accepted sur long-courrier. First non mentionnée → not_published.",
+      "public_note": "Pets cannot travel in Business Class on long-haul flights. In Business Class on short-haul flights within Europe, pet transport must be added through customer service."
+    },
+    "ita-airways": {
+      "name": "ITA Airways",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.ita-airways.com/us/en/book-and-prepare/other-requests/travelling-with-pets/pets-in-cabin",
+      "checked_at": "2026-12-15 12:18 KST",
+      "note": "Page lue (Firecrawl) : chiens et chats en cabine, sac souple sous le siège ; aucune mention de classe → not_published.",
+      "public_note": null
+    },
+    "jeju-air": {
+      "name": "Jeju Air",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.jejuair.net/en/linkService/help/main.do",
+      "checked_at": "2026-12-15 12:18 KST",
+      "note": "Page lue : sièges désignés pour animaux (10A, 13F, 18A, 21F, 25A, 30F) ; pas de siège côté couloir, en premières rangées ni près d'une sortie de secours. Aucune mention de classe → not_published.",
+      "public_note": null
+    },
+    "lot": {
+      "name": "LOT Polish Airlines",
+      "business": {
+        "value": "accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.lot.com/pl/en/journey/special-services/traveling-with-pets/pet-in-cabin",
+      "checked_at": "2026-12-15 12:19 KST",
+      "note": "« we cannot assign you a seat in the front rows for safety reasons. On B787 aircraft, this applies to the first row in each travel class. On other aircraft, it applies to the first row in LOT Business Class. » → la page prévoit des animaux dans chaque classe, dont Business : Business accepted, sauf première rangée. First non mentionnée → not_published.",
+      "public_note": "Passengers with a pet cannot be assigned a seat in the front rows: the first row in each travel class on B787 aircraft, and the first row in Business Class on other aircraft."
+    },
+    "peach": {
+      "name": "Peach Aviation",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "source": "https://cs.flypeach.com/hc/en-us/articles/4659163046558-Can-I-get-aboard-with-my-pets",
+      "checked_at": "2026-12-15 12:18 KST",
+      "note": "« You are not allowed to carry any pet into the cabin nor check it as baggage. » (chiens d'assistance exceptés) → not_accepted pour les deux classes.",
+      "public_note": "Pets are not allowed in the cabin or as checked baggage."
+    },
+    "sas": {
+      "name": "SAS",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.flysas.com/en/travel-info/travel-with-pets/cabin",
+      "checked_at": "2026-12-15 12:18 KST",
+      "note": "« No pets are allowed in the cabin in Business on flights to or from North America and Asia or on SAS charter flights. » → Business not_accepted sur ces vols ; Business sur les autres vols non précisée. First non mentionnée → not_published.",
+      "public_note": "No pets are allowed in the cabin in Business on flights to or from North America and Asia or on SAS charter flights."
+    },
+    "sun-country": {
+      "name": "Sun Country Airlines",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://assets.ctfassets.net/2aov1ouggrmn/6pjlsMvuaBFa9iE7F3qGFF/91b44685006da079165739c0ff850f42/2026-01-27_Contract_of_Carriage.pdf",
+      "checked_at": "2026-12-15 12:16 KST",
+      "note": "Contract of Carriage, Rule 200 : petits chats et chiens en cabine ; « Seating of the passenger in an exit row or a bulkhead row is not permitted. » Aucune mention de classe → not_published.",
+      "public_note": null
+    },
+    "tway": {
+      "name": "T'way Air",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.twayair.com/app/serviceInfo/contents/70",
+      "checked_at": "2026-12-15 12:16 KST",
+      "note": "« 기내반입 가능( 비즈니스 존 기내반입 불가 ) » et « 비즈니스 존 반입 불가 » (domestique et international) ; sièges désignés « 비즈니스 존 및 앞/비상구 좌석 불가 » → Business (« Business Zone ») not_accepted. First non mentionnée → not_published. Compagnie renommée Trinity Airways.",
+      "public_note": "Pets cannot be carried in the cabin in the Business Zone."
+    },
+    "viva-aerobus": {
+      "name": "Viva Aerobus",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.vivaaerobus.com/es-mx/info/preparate-para-volar/viajando-con-animales/mascotas-en-cabina",
+      "checked_at": "2026-12-15 12:18 KST",
+      "note": "Page lue (Firecrawl) : chiens et chats en cabine, sièges côté fenêtre sauf sorties de secours. Aucune mention de classe → not_published.",
+      "public_note": null
+    },
+    "volaris": {
+      "name": "Volaris",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://cms.volaris.com/es/informacion-util/servicios-opcionales/viaja-con-tu-mascota/",
+      "checked_at": "2026-12-15 12:16 KST",
+      "note": "« Los perros pueden viajar en cualquier asiento en ventanilla, excepto premium+, premium y salida de emergencia. Los gatos solo en ventanilla de las últimas 4 filas. » premium / premium+ sont des types de sièges, pas une classe Business ou First nommée → not_published ; exclusion notée.",
+      "public_note": "Dogs may travel in any window seat except premium+, premium and emergency exit seats; cats only in window seats in the last 4 rows."
+    },
+    "zipair": {
+      "name": "ZIPAIR",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "source": "https://www.zipair.net/en/faq/animal/bringingAnimalsOnBoard",
+      "checked_at": "2026-12-15 12:18 KST",
+      "note": "« They are not permitted to be checked in as baggage or carried on board the aircraft. » (chiens d'assistance exceptés) → not_accepted pour les deux classes.",
+      "public_note": "Animals are not permitted to be carried on board or checked in as baggage, except assistance dogs."
+    }
+  }
+}

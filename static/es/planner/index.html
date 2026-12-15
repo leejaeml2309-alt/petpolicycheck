@@ -61,7 +61,7 @@
 <link href="/assets/css/theme.css?v=20261126xmas2" rel="stylesheet"/>
 <link href="/style.css?v=20261201hc" rel="stylesheet"/>
 <link href="/assets/css/ppc-i18n.css?v=20261113nav1" rel="stylesheet"/>
-<link rel="stylesheet" href="/assets/css/ppc-crate-calc.css?v=20261203a"><link rel="stylesheet" href="/assets/css/pcc-planner.css?v=20261203p">
+<link rel="stylesheet" href="/assets/css/ppc-crate-calc.css?v=20261203a"><link rel="stylesheet" href="/assets/css/pcc-planner.css?v=20261215p10"><link rel="stylesheet" href="/assets/css/pcc-status.css?v=20261215p10">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Generador de costos e itinerario para viajar con su mascota", "url": "https://petpolicycheck.com/es/planner/", "description": "Generador gratuito: elija su aeropuerto en EE. UU., el destino (Francia, Reino Unido, Japón, Alemania), perro o gato, el peso y cabina o bodega. Vea qué aerolíneas aceptan a su mascota, las tarifas oficiales, un costo estimado de vuelos, hoteles y taxis y una lista con fechas.", "applicationCategory": "TravelApplication", "operatingSystem": "Any", "inLanguage": "es", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 <script defer="" src="/assets/i18n/ui.js?v=20261124ja1"></script>
 <script defer="" src="/assets/js/ppc-i18n.js?v=20261202es1"></script>
@@ -116,7 +116,7 @@
 <label class="pl2-f" for="pl2-date"><span>Fecha del viaje (opcional)</span><input id="pl2-date" type="date"></label>
 <label class="pl2-f" for="pl2-n"><span>Noches</span><input id="pl2-n" type="number" inputmode="numeric" min="1" max="60" step="1" value="7"></label>
 <label class="pl2-f pl2-span" for="pl2-titer" id="pl2-titer-wrap" hidden><span>Japón: fecha de la extracción de sangre para el título (opcional)</span><input id="pl2-titer" type="date"></label>
-<div class="pl2-span"><div class="pl2-f"><span id="pl2-bud-l">Nivel de presupuesto</span><div class="cc-seg" id="pl2-bud" role="group" aria-labelledby="pl2-bud-l"><button type="button" data-v="eco" aria-pressed="false">Económico</button><button type="button" data-v="comfort" aria-pressed="false">Confort</button><button type="button" data-v="premium" aria-pressed="false">Premium</button><button type="button" data-v="all" aria-pressed="false">Comparar todo</button></div></div></div>
+<div class="pl2-span"><div class="pl2-f"><span id="pl2-bud-l">Clase de cabina</span><div class="cc-seg" id="pl2-bud" role="group" aria-labelledby="pl2-bud-l"><button type="button" data-v="economy" aria-pressed="true">Turista</button><button type="button" data-v="business" aria-pressed="false">Business</button><button type="button" data-v="first" aria-pressed="false">Primera</button></div></div></div>
 </div>
 <p class="pl2-note">Funciona en su navegador: no se envía ni se guarda nada.</p>
 </section>
@@ -135,8 +135,9 @@
 <div class="cc-ctas"><a class="pl2-red" href="/es/trip-passes/">Ver los 4 Trip Passes</a><a class="cc-cta" id="pl2-passport" href="/es/passport/">Imprimir mi pasaporte</a><a class="cc-ghost" id="pl2-titer-link" href="/es/titer-calculator/" hidden>Cuenta atrás de 180 días del título (Japón)</a><a class="cc-ghost" id="pl2-route-link" href="/es/routes/">Guía completa de la ruta</a><a class="cc-ghost" href="/es/airlines/compare/">Comparar aerolíneas</a><a class="cc-ghost" id="pl2-crate" href="/es/crate-calculator/">Tamaño de caja y transportín</a></div>
 </section>
 </div>
-<script src="/assets/js/pcc-planner-i18n.js?v=20261215sp1" defer></script>
-<script src="/assets/js/pcc-planner.js?v=20261215sp1" defer></script>
+<script src="/assets/js/pcc-status.js?v=20261215p10" defer></script><script src="/assets/js/pcc-airline-filter.js?v=20261215p10" defer></script>
+<script src="/assets/js/pcc-planner-i18n.js?v=20261215p10" defer></script>
+<script src="/assets/js/pcc-planner.js?v=20261215p11" defer></script>
 </main>
 <footer class="foot foot-compact">
 <div class="wrap cols">
