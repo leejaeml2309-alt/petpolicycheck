@@ -54,7 +54,7 @@ Deno.test("15 passports per month, dual language validated", async () => {
 Deno.test("watchlist max 5; agency name kept", async () => {
   const { call } = setup();
   const t = (await call("login", { license_key: K.trial })).j.token;
-  assertEquals((await call("watch", { token: t, license_key: K.trial, slugs: ["delta", "united", "american", "alaska", "jetblue", "spirit"] })).j.error, "watch_limit");
+  assertEquals((await call("watch", { token: t, license_key: K.trial, slugs: ["delta", "united", "american", "alaska", "jetblue", "frontier"] })).j.error, "watch_limit");
   assertEquals((await call("watch", { token: t, license_key: K.trial, slugs: ["delta", "air-canada"] })).j.watch, ["delta", "air-canada"]);
   assertEquals((await call("profile", { token: t, license_key: K.trial, agency_name: "<b>Blue Sky</b>" })).j.account.agency_name, "bBlue Sky/b");
 });

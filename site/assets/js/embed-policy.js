@@ -18,7 +18,7 @@
     it:{title:"Sintesi della policy per animali",link:"Dettagli su PetPolicyCheck →"},
     es:{title:"Resumen de la política para mascotas",link:"Verificado en PetPolicyCheck →"}
   };
-  var IT_OK={"aeromexico":1,"air-canada":1,"air-france":1,"air-premia":1,"alaska":1,"american":1,"ana":1,"asiana":1,"british-airways":1,"delta":1,"frontier":1,"hawaiian":1,"jal":1,"jeju-air":1,"jetblue":1,"korean-air":1,"lufthansa":1,"peach":1,"porter":1,"snub-nosed-breeds":1,"southwest":1,"spirit":1,"tway":1,"united":1,"viva-aerobus":1,"volaris":1,"westjet":1,"zipair":1};
+  var IT_OK={"aeromexico":1,"air-canada":1,"air-france":1,"air-premia":1,"alaska":1,"american":1,"ana":1,"asiana":1,"british-airways":1,"delta":1,"frontier":1,"hawaiian":1,"jal":1,"jeju-air":1,"jetblue":1,"korean-air":1,"lufthansa":1,"peach":1,"porter":1,"snub-nosed-breeds":1,"southwest":1,"tway":1,"united":1,"viva-aerobus":1,"volaris":1,"westjet":1,"zipair":1};
   var pack=DATA[airline]||DATA.united;
   var text=pack[lang]||pack.en;
   var chrome=CHROME[lang]||CHROME.en;

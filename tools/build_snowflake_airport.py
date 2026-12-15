@@ -154,7 +154,8 @@ def status_word(v):
 
 def build_data():
     files = sorted(f for f in glob.glob(os.path.join(SITE, 'airlines/*.html'))
-                   if os.path.basename(f) not in ('index.html', 'snub-nosed-breeds.html'))
+                   if os.path.basename(f) not in ('index.html', 'snub-nosed-breeds.html',
+                   'spirit.html'))  # spirit.html kept as archive: Spirit ceased operations on 2 May 2026
     snub = extract_snub()
     # also read the index list so the summary shown matches the live directory
     idx = open(os.path.join(SITE, 'airlines/index.html'), encoding='utf-8').read()
@@ -208,7 +209,7 @@ def build_data():
 
 # ---------- 2. snowflake geometry ----------
 SHORT = {'american': 'American', 'delta': 'Delta', 'united': 'United', 'alaska': 'Alaska',
-         'hawaiian': 'Hawaiian', 'southwest': 'Southwest', 'jetblue': 'JetBlue', 'spirit': 'Spirit',
+         'hawaiian': 'Hawaiian', 'southwest': 'Southwest', 'jetblue': 'JetBlue',
          'frontier': 'Frontier', 'avelo': 'Avelo', 'breeze': 'Breeze', 'sun-country': 'Sun Country',
          'air-canada': 'Air Canada', 'westjet': 'WestJet', 'porter': 'Porter', 'air-transat': 'Air Transat',
          'aeromexico': 'Aeromexico', 'volaris': 'Volaris', 'viva-aerobus': 'Viva Aerobus',
@@ -225,7 +226,7 @@ BRANCHES = [
     ('C', 'Asia', 30, ['asiana', 'air-premia', 'jeju-air', 'tway', 'peach', 'zipair']),
     ('D', 'Top World', 90, ['air-france', 'british-airways', 'lufthansa', 'korean-air', 'ana', 'jal']),
     ('E', 'Canada & Mexico', 150, ['air-canada', 'westjet', 'porter', 'air-transat', 'aeromexico', 'volaris', 'viva-aerobus']),
-    ('F', 'More USA', 210, ['hawaiian', 'spirit', 'frontier', 'breeze', 'avelo', 'sun-country']),
+    ('F', 'More USA', 210, ['hawaiian', 'frontier', 'breeze', 'avelo', 'sun-country']),
 ]
 P = dict(hall=62, off=30, lab=19)
 # Strictly regular snowflake: every concourse is the same pier, hall -> cap at R_CAP, caps on a regular
