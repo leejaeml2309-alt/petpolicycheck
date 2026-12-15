@@ -387,7 +387,29 @@
         arr.forEach(function (x) { if (x && x.airline && typeof x.source === 'string' && /^https?:/.test(x.source) && !seen[x.airline]) { seen[x.airline] = 1; serves.push(x.airline); } });
       });
     }
-    serves = serves.filter(function (s) { return fliesFromDep(s) || fromThisAirport(s); });
+    /* 15/12/2026 (controle cible 2, point 2): corrected E4 rule. Only airlines that do not operate at all from the
+       chosen airport are removed (e.g. Air Canada at JFK). An airline that operates from this airport and serves the
+       destination country (directly or via its network/hubs, i.e. it is a candidate for that country) stays in the
+       unconfirmed group, never in the direct group. "Operates here" = official airport airline directory
+       (pcc-airport-operators.json) or a confirmed direct from THIS airport to any country. */
+    var OPS = D.operators && D.operators.airports && D.operators.airports[from];
+    var hasOps = !!(OPS && Array.isArray(OPS.airlines));
+    function listedHere(slug) { return hasOps && (OPS.airlines.indexOf(slug) !== -1 || (ALIAS[slug] && OPS.airlines.indexOf(ALIAS[slug]) !== -1)); }
+    function servesDest(slug) {
+      if (!DC || !depC) return true;
+      var e = DC[slug] || DC[ALIAS[slug]];
+      if (!e) return true;
+      var home = Object.keys(e).filter(function (c) { return e[c] && e[c]['*']; })[0];
+      if (!home) return true;
+      var h = e[home], dst = to === 'HI' ? 'US' : to;
+      if (home === dst) return true;
+      return Object.keys(h).some(function (k) { return k !== '*' && k !== home && k !== depC && (k === dst || (dst === 'US' && k === 'HI')); });
+    }
+    serves = serves.filter(function (s) {
+      if (fliesFromDep(s) || fromThisAirport(s)) return true;
+      if (hasOps) return listedHere(s) && servesDest(s);
+      return false;
+    });
     function carriesPets(slug) {
       if (slug === 'zipair') return false;
       var a = AIR[slug], f = (R.airline_fees || {})[slug] || {};

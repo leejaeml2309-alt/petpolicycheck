@@ -30,7 +30,7 @@ function call(action,body){body=body||{};body.token=sess.token;if(sess.key)body.
 
 var D=window.PPC_PASSPORT_DATA, ENGINE=window.PPCPassport, FEES=null, PLAN_AIR={}, ACC=null;
 /* shared planner data (same files as /planner/) */
-var APX=null, CMP=null, CAX=null, DPX=null, DRX=null, CLX=null, ZNX=null, CTXP=null, TXT=null;
+var OPX=null, APX=null, CMP=null, CAX=null, DPX=null, DRX=null, CLX=null, ZNX=null, CTXP=null, TXT=null;
 var F=window.PCCAirlineFilter;
 var S={pet:'dog',pet_name:'',client_ref:'',from:'US',dep:'JFK',state:'',to:'FR',ret:'0',airline:'',date:'',retdate:'',l1:'en',l2:'es',weight:6,crate:1.5,mode:'cabin',cls:'economy'};
 var STEP=1, STEPS=5, GOTO_SCROLL=false;
@@ -109,7 +109,7 @@ function deskCtx(slug){
 }
 /* same groups as the planner (shared PCCAirlineFilter.pairGroups), then same pet/class/zone filters (shared classify) */
 function deskGroups(){
-  var P=F.pairGroups(S.dep,S.to,{fees:FEES,countryAirlines:CAX,direct:DRX,depCountry:originCountryOf(S.dep),departureCountries:DPX,compare:CMP});
+  var P=F.pairGroups(S.dep,S.to,{fees:FEES,countryAirlines:CAX,direct:DRX,depCountry:originCountryOf(S.dep),departureCountries:DPX,operators:OPX,compare:CMP});
   var all=P.direct.concat(P.unconfirmed), CLS={};
   all.forEach(function(x){CLS[x]=F.classify(x,deskCtx(x));});
   var unavail=all.filter(function(x){return CLS[x].bucket==='unavailable';});
@@ -517,9 +517,9 @@ function init(){
             d[dep][c].forEach(function(x){if(x&&!seen[x.airline+'>'+x.dest_airport]){seen[x.airline+'>'+x.dest_airport]=1;lst.push(x);}});});});});
       return any?m:gj('assets/data/pcc-direct-routes.json');});});};
   Promise.all([gj('assets/data/pcc-fees-rules.json'),
-    gj('airlines/data/compare-airlines.json'),call('me'),gj('assets/data/pcc-airports.json'),gj('assets/data/pcc-country-airlines.json'),loadDirect(),gj('assets/data/pcc-departure-countries.json'),
+    gj('airlines/data/compare-airlines.json'),call('me'),gj('assets/data/pcc-airports.json'),gj('assets/data/pcc-country-airlines.json'),loadDirect(),gj('assets/data/pcc-departure-countries.json'),gj('assets/data/pcc-airport-operators.json'),
     gj('assets/data/cabin-class.json'),gj('assets/data/airline-zones.json'),gj('assets/data/pcc-countries.json'),gj('assets/data/desk-texts.json'),gj('assets/data/desk-i18n.json')]).then(function(v){
-    FEES=v[0]||{};CMP=v[1]||{airlines:[]};APX=v[3];CAX=v[4];DRX=v[5];DPX=v[6];CLX=v[7];ZNX=v[8];CTXP=v[9];TXT=v[10];DX=v[11];dxApplyLabels();
+    FEES=v[0]||{};CMP=v[1]||{airlines:[]};APX=v[3];CAX=v[4];DRX=v[5];DPX=v[6];OPX=v[7];CLX=v[8];ZNX=v[9];CTXP=v[9];TXT=v[10];DX=v[11];dxApplyLabels();
     if(F&&F.setZones)F.setZones(ZNX);
     var me=v[2];if(me._status!==200){$('#gen-login').hidden=false;$('#gen-wizard').hidden=true;$('.gen-steps').hidden=true;return;}
     ACC=me.account;if(ACC&&ACC.agency_name)$('#gen-agency').textContent=ACC.agency_name;
