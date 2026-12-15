@@ -142,3 +142,12 @@
 
 /* 15/12/2026: TEST DATA banner in the Desk fares block - text fill inherited the ticket ink colour (navy on navy), gold fill restored */
 html body main.gen #gen-fares .gen-test, html body main.gen #gen-fares .gen-test *{color:#d9b765!important;-webkit-text-fill-color:#d9b765!important}
+
+/* cible 4 A1 (16/12/2026): ppc-metro.css sets border-color:var(--ppc-acc-b)!important on .cc-card; its :is() list contains
+   #usa-map/#country-map, so the :is() specificity counts 1 id + 5 classes and beat the section accents (all 5 bands dull teal).
+   Beat it with 3 attribute selectors + 1 id + 3 classes; each section shows its own accent on all 4 sides. */
+html[data-ppc-line][data-ppc-line][data-ppc-line] body #pl2-app section.cc-card.pcc-sec.pcc-sec-summary, html body #pl2-app #pcc-summary.pcc-sec-summary.pcc-sec{border-color:var(--pcc-acc-summary)!important;border-top-color:var(--pcc-acc-summary)!important}
+html[data-ppc-line][data-ppc-line][data-ppc-line] body #pl2-app section.cc-card.pcc-sec.pcc-sec-air{border-color:var(--pcc-acc-air)!important;border-top-color:var(--pcc-acc-air)!important}
+html[data-ppc-line][data-ppc-line][data-ppc-line] body #pl2-app section.cc-card.pcc-sec.pcc-sec-budget{border-color:var(--pcc-acc-budget)!important;border-top-color:var(--pcc-acc-budget)!important}
+html[data-ppc-line][data-ppc-line][data-ppc-line] body #pl2-app section.cc-card.pcc-sec.pcc-sec-check{border-color:var(--pcc-acc-check)!important;border-top-color:var(--pcc-acc-check)!important}
+html[data-ppc-line][data-ppc-line][data-ppc-line] body #pl2-app section.cc-card.pcc-sec.pcc-sec-rules, html body #pl2-app #pcc-rules.pcc-sec-rules.pcc-sec{border-color:var(--pcc-acc-rules)!important;border-top-color:var(--pcc-acc-rules)!important}
