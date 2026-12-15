@@ -61,7 +61,7 @@
 <script src="../assets/i18n/ui.js?v=20261124ja1" defer></script>
 <script src="../assets/i18n/titer-calculator-ui.js?v=20261215t1" defer></script>
 <script src="/assets/js/pcc-status.js?v=20261215t2" defer></script>
-<script src="/assets/js/pcc-titer-dest.js?v=20261215t3" defer></script>
+<script src="/assets/js/pcc-titer-dest.js?v=20261215t4" defer></script>
 <script src="../assets/js/ppc-i18n.js?v=20261202es1" defer></script>
 <script src="../assets/js/pastilles.js?v=20261206ko1" defer></script>
 
@@ -84,7 +84,7 @@ input,select,textarea{width:100%;max-width:420px;padding:8px 10px;border-radius:
 @media print{header,footer,.ppc-lang-sw,.no-print{display:none!important} body{background:#fff;color:#000} .print-only{display:block!important}}
 </style>
 <link rel="stylesheet" href="../assets/site-search.css?v=20261117sb2">
-<link rel="stylesheet" href="../assets/css/pcc-titer.css?v=20261215t3">
+<link rel="stylesheet" href="../assets/css/pcc-titer.css?v=20261215t4">
 <link rel="stylesheet" href="/assets/css/pcc-status.css?v=20261215t1">
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261211xfer1"><link rel="stylesheet" id="ppc-ticket-css" href="/assets/css/ppc-ticket.css?v=20261128tk8">
 <!-- Meta Pixel Code (Meta Pixel 1150421140952610): loads only after the visitor accepts optional cookies in the cookie banner (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). No noscript pixel, so no hit without consent. -->
@@ -331,7 +331,9 @@ function card(){
   const lbl=(root.querySelector('.ptiter-lbl')&&root.querySelector('.ptiter-lbl').textContent||'').trim();
   const entry=(root.querySelector('.ptiter-entry')&&root.querySelector('.ptiter-entry').textContent||'').trim();
   const dest=(root.querySelector('.ptiter-dest')&&root.querySelector('.ptiter-dest').textContent||'').trim();
-  const note=(root.querySelector('.ptiter-note')&&root.querySelector('.ptiter-note').textContent||'').trim();
+  /* 20261215t4: the card includes every visible note (destination note + lab note AU/HI + origin note FR/DE/IT/ES/EU/GB). */
+  const notes=[].slice.call(root.querySelectorAll('.ptiter-note')).map(function(n){return (n.textContent||'').trim();}).filter(Boolean);
+  const note=notes.join(' ');
   const disc=(root.querySelector('.privacy')&&root.querySelector('.privacy').textContent||'').trim();
   const steps=[].slice.call(root.querySelectorAll('.ptiter-steps > li')).map(function(li){
     const dateEl=li.querySelector('.ptiter-date');
@@ -364,7 +366,8 @@ function card(){
   });
   const destLines=wrap(measure,dest,max,fontDest);
   const entryLines=entry?wrap(measure,entry,max,fontDest):[];
-  const noteLines=note?wrap(measure,note,max,fontNote):[];
+  const noteBlocks=notes.map(function(n){return wrap(measure,n,max,fontNote);});
+  const noteLines=[].concat.apply([],noteBlocks);
   const discLines=wrap(measure,disc,max,fontNote);
   let H=bar+48+108+12+28;
   if(entryLines.length) H+=entryLines.length*34+4;
@@ -425,14 +428,15 @@ function card(){
   });
   y+=8;
   ctx.fillStyle=mut; ctx.font=fontNote;
-  noteLines.forEach(function(line){ ctx.fillText(line, pad, y); y+=28; });
+  const noteDrawn=[];
+  noteBlocks.forEach(function(block){ block.forEach(function(line){ ctx.fillText(line, pad, y); noteDrawn.push(line); y+=28; }); });
   if(noteLines.length) y+=8;
   discLines.forEach(function(line){ ctx.fillText(line, pad, y); y+=28; });
   y+=16;
   ctx.fillStyle=acc; ctx.font=fontUrl;
   ctx.fillText('petpolicycheck.com/titer-calculator', pad, y);
   y+=24;
-  window.__ppcTiterCardMeta={width:W,height:H,lastY:y,gap:H-y,steps:steps.length,discLines:discLines.length,noteLines:noteLines.length,fitted:y<=H-24};
+  window.__ppcTiterCardMeta={width:W,height:H,lastY:y,gap:H-y,steps:steps.length,discLines:discLines.length,noteLines:noteLines.length,notes:notes,noteDrawn:noteDrawn,fitted:y<=H-24};
   const a=document.createElement('a'); a.download='ppc-titer-countdown.png'; a.href=c.toDataURL('image/png'); a.click();
 }
 function boot(){
