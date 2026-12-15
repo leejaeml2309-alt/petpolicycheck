@@ -270,8 +270,21 @@ function applyLot7(R){
       R.timeline.push({leg:l.n,legLabel:l.from+' → '+l.to,when:'D-5',date:l.date?null:null,text:txt(fa.text),source:fa.source,id:'af_48h'});
     }});
   }
+  if(fromCanadaToFR()&&!R.timeline.some(function(x){return x.id==='cfia_endorse';})){
+    var lg0=R.legs[0]||{};
+    R.timeline.push({leg:1,legLabel:(lg0.from||'CA')+' → '+(lg0.to||'FR'),when:CFIA_WHEN[DL]||CFIA_WHEN.en,date:lg0.date||S.date||null,text:CFIA_STEP[DL]||CFIA_STEP.en,source:CFIA_EU_URL,id:'cfia_endorse'});
+  }
   R.timeline.forEach(function(s){if(ENGINE.clientText)s.text=ENGINE.clientText(s.text,DL);s.text=dxText(s.text);s.when=dxWhen(s.when);});
 }
+/* cible 4 B1 (16/12/2026): Canada -> France. The France entry sources list "APHIS: US to France" (USDA), which is wrong for a departure from Canada.
+   Replace it with the official CFIA page on non-commercial pet exports from Canada to the EU (inspection.canada.ca, HTTP 200 checked 16/12/2026)
+   and add the CFIA endorsement step (certificate completed by a licensed veterinarian, then endorsed by a CFIA veterinarian before leaving Canada). */
+var CFIA_EU_URL='https://inspection.canada.ca/en/animal-health/terrestrial-animals/exports/pets/eu-non-commercial';
+var CFIA_SRC_LABEL={en:'CFIA: exporting dogs, cats and ferrets from Canada to the EU (non-commercial)',fr:'ACIA : exportation de chiens, chats et furets du Canada vers l’UE (mouvements non commerciaux)',de:'CFIA: Ausfuhr von Hunden, Katzen und Frettchen aus Kanada in die EU (nichtkommerziell)',es:'CFIA: exportación de perros, gatos y hurones de Canadá a la UE (movimientos no comerciales)',it:'CFIA: esportazione di cani, gatti e furetti dal Canada verso l’UE (movimenti non commerciali)',ja:'CFIA：カナダからEUへの犬・猫・フェレットの輸出（非商業的移動）'};
+var CFIA_STEP={en:'Canada: the EU animal health certificate, completed and signed by a licensed veterinarian, must be endorsed by an official CFIA veterinarian before the pet leaves Canada (appointment required).',fr:'Canada : le certificat sanitaire de l’UE, rempli et signé par un vétérinaire agréé, doit être visé par un vétérinaire officiel de l’ACIA avant que l’animal quitte le Canada (rendez-vous requis).',de:'Kanada: Das EU-Tiergesundheitszeugnis, das von einem zugelassenen Tierarzt ausgefüllt und unterschrieben wird, muss vor der Ausreise des Tieres aus Kanada von einem amtlichen CFIA-Tierarzt bestätigt werden (Termin erforderlich).',es:'Canadá: el certificado zoosanitario de la UE, cumplimentado y firmado por un veterinario autorizado, debe ser refrendado por un veterinario oficial de la CFIA antes de que el animal salga de Canadá (se requiere cita).',it:'Canada: il certificato sanitario UE, compilato e firmato da un veterinario autorizzato, deve essere vidimato da un veterinario ufficiale della CFIA prima che l’animale lasci il Canada (appuntamento necessario).',ja:'カナダ：認定獣医師が記入・署名したEU動物衛生証明書は、ペットがカナダを出国する前にCFIAの公式獣医師による裏書きを受ける必要があります（予約が必要）。'};
+var CFIA_WHEN={en:'Before departure',fr:'Avant le départ',de:'Vor der Abreise',es:'Antes de la salida',it:'Prima della partenza',ja:'出発前'};
+function fromCanadaToFR(){return S.to==='FR'&&(originCountryOf(S.dep)||S.from)==='CA';}
+function entryAuth(list){list=list||[];if(!fromCanadaToFR())return list;return list.map(function(e){return /aphis\.usda\.gov/.test(e[1]||'')?[CFIA_SRC_LABEL[DL]||CFIA_SRC_LABEL.en,CFIA_EU_URL]:e;});}
 function entrySummary(to){
   var C=D.frame.countries[to]||{};
   if(to==='FR'){var f=fix('fr_entry_summary');if(f){var v=(f.variants||[]).filter(function(x){return x.id===(S.from==='US'?'fr_entry_from_us':'fr_entry_from_other');})[0];if(v)return txt(v.text);}}
@@ -418,9 +431,9 @@ function renderResult(P,J,FJ){
     (a?'<p class="gen-line"><span class="gen-lbl">'+esc(t('gen_airline'))+'</span><b>'+akHtml(a.name)+'</b>'+' · <span class="gen-chip gen-cls">'+esc(classLabel())+'</span> · '+((S.mode==='hold'?(holdOf(a)==='yes'||holdOf(a)==='cargo'):cabinOk(a,S.pet))?'<span class="gen-ok">✓ '+esc(t(S.mode==='hold'?(holdOf(a)==='cargo'?'gen_air_cargo':'gen_air_hold'):'gen_air_cabin'))+'</span>':(S.mode==='hold'&&holdOf(a)!=='no')?statusBadge('unverified'):'<span class="gen-no">✕ '+esc(t(S.mode==='hold'?'gen_air_nohold':'gen_air_nocabin'))+'</span>')+'</p>'+
     overHtml()+
       clamp(dxText((a.max_weight_cabin_lb_kg||'')+(a.underseat_soft_dims_in_cm?' · '+(ENGINE.formatDimList?ENGINE.formatDimList(a.underseat_soft_dims_in_cm,DL):a.underseat_soft_dims_in_cm.join(' / ')):'' )))+'<p class="gen-line">'+src(a.official_policy_url,t('gen_src_airline'))+(a.last_verified?' · '+esc(t('pr_src_checked',{date:a.last_verified})):'')+'</p>':'')+
-    (entrySummary(S.to)?fold(t('gen_entry_h',{country:cname(S.to)}),clamp(entrySummary(S.to))+(C[S.to].entry_authority||[]).map(function(e){return '<p class="gen-line">'+src(e[1],dxAuth(e[0]))+'</p>';}).join('')):'');
+    (entrySummary(S.to)?fold(t('gen_entry_h',{country:cname(S.to)}),clamp(entrySummary(S.to))+entryAuth(C[S.to].entry_authority).map(function(e){return '<p class="gen-line">'+src(e[1],dxAuth(e[0]))+'</p>';}).join('')):'');
   /* 3 official fees */
-  var fe='<ul class="gen-rows">'+M.fees.map(function(f){return '<li><div class="gen-row-top"><span>'+esc(f.label)+(f.qty>1&&!f.zstate?' · '+esc(t('gen_per_dir',{n:f.qty,unit:money(f.unit)})):'')+'</span><b>'+(f.zstate?feeShow(f):f.amount==null?esc(t('gen_fee_tbd')):esc(money(f.amount)))+'</b></div>'+
+  var fe='<ul class="gen-rows">'+M.fees.map(function(f){return '<li'+(f.zf&&f.zf.businessRule&&f.zf.calc_amount!=null?' data-tk-calc="'+esc(String(f.zf.calc_amount))+'"':'')+'><div class="gen-row-top"><span>'+esc(f.label)+(f.qty>1&&!f.zstate?' · '+esc(t('gen_per_dir',{n:f.qty,unit:money(f.unit)})):'')+'</span><b>'+(f.zstate?feeShow(f):f.amount==null?esc(t('gen_fee_tbd')):esc(money(f.amount)))+'</b></div>'+
     (f.note?clamp(dxText(ENGINE.clientText?ENGINE.clientText(f.note,DL):f.note)):'')+'<p class="gen-line">'+src(f.src)+(f.checked?' · '+esc(t('pr_src_checked',{date:f.checked})):'')+'</p></li>';}).join('')+'</ul><p class="gen-note">'+esc(t('gen_fees_note'))+'</p>';
   /* 4 dated checklist */
   var ck='<ol class="gen-check">'+M.steps.map(function(s){var late=s.date&&s.date<today();
@@ -431,12 +444,12 @@ function renderResult(P,J,FJ){
   if(fh&&noClsFare)fh='<p class="gen-nofare"><b>'+esc(t('gen_fare_noclass',{cls:classLabel()}))+'</b></p>';
   if(fh)fh='<p class="gen-line gen-clsline"><span class="gen-lbl">'+esc(t('gen_class'))+'</span><b>'+esc(classLabel())+'</b></p>'+fh;
   var srcs=[];function addS(u,l){if(u&&!srcs.some(function(x){return x[0]===u;}))srcs.push([u,l]);}
-  M.fees.forEach(function(f){addS(f.src,f.label);});M.steps.forEach(function(s){addS(s.source,host(s.source).split('/')[0]);});(C[S.to].entry_authority||[]).forEach(function(e){addS(e[1],dxAuth(e[0]));});
+  M.fees.forEach(function(f){addS(f.src,f.label);});M.steps.forEach(function(s){addS(s.source,host(s.source).split('/')[0]);});entryAuth(C[S.to].entry_authority).forEach(function(e){addS(e[1],dxAuth(e[0]));});
   var sl='<ul class="gen-srcs">'+srcs.map(function(s){return '<li>'+src(s[0],s[1])+'</li>';}).join('')+'</ul><p class="gen-note">'+esc(t('pr_src_note'))+'</p>';
   $('#gen-out').innerHTML=hd+short+
     ticket('gen-itin','#8b9ce2',t('gen_itin_h'),it)+
     '<div class="gen-folds">'+
-      '<details class="gen-foldline gen-fold-fees"><summary><span class="gen-dot" aria-hidden="true"></span>'+esc(t('gen_fees_h'))+' · '+(unkStates.length?esc(M.fees.length+' · '+totalText(officialSum,officialHi)):esc(t('gen_fees_sum',{n:M.fees.length,total:totalText(officialSum,officialHi)})))+'</summary>'+fe+sl+'</details>'+
+      '<details class="gen-foldline gen-fold-fees"><summary><span class="gen-dot" aria-hidden="true"></span>'+esc(t('gen_fees_h'))+' · '+(unkStates.length?esc(M.fees.length+' · '+totalText(officialSum,officialHi)):esc(t(M.fees.length===1?'gen_fees_sum1':'gen_fees_sum',{n:M.fees.length,total:totalText(officialSum,officialHi)})))+'</summary>'+fe+sl+'</details>'+
       '<details class="gen-foldline gen-fold-check"><summary><span class="gen-dot" aria-hidden="true"></span>'+esc(t('gen_check_h'))+' · '+esc(t('gen_check_sum',{n:M.steps.length}))+'</summary>'+ck+'</details>'+
     '</div>'+
     (fh!==null?ticket('gen-fares','#7eb8c4',t('pr_fares_h'),fh):'')+

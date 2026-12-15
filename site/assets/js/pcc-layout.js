@@ -32,6 +32,16 @@
     if (!b) { var m2 = /\d[\d\s.,]*\s*[A-Z]{3}/.exec(rule || ''); b = m2 ? m2[0].trim() : ''; }
     return b ? TKRULE[lg].replace('{b}', b) : rule;
   }
+  /* cible 4 minor: the route line repeated "Chien 6 kg · Cabine" (already shown in the Animal and Mode cells) */
+  function routeHtml(route) {
+    var c = route.cloneNode(true), tn = [].slice.call(c.childNodes).filter(function (n) { return n.nodeType === 3 && n.nodeValue.indexOf(' · ') >= 0; }).pop();
+    if (tn) {
+      var parts = tn.nodeValue.split(' · ');
+      while (parts.length >= 3 && (/\d\s*kg\s*$/.test(parts[parts.length - 1].trim()) || parts.length >= 4)) parts.pop();
+      tn.nodeValue = parts.join(' · ');
+    }
+    return c.innerHTML.replace(/\s+$/, '');
+  }
   function lang() {
     var h = d.documentElement, l = (h.getAttribute('data-lang') || h.getAttribute('data-desk-lang') || h.lang || 'en').slice(0, 2);
     var app = d.getElementById('pl2-app'); if (app && app.getAttribute('data-lang')) l = app.getAttribute('data-lang').slice(0, 2);
@@ -151,7 +161,7 @@
     var petBtn = d.querySelector('#pl2-sp button[aria-pressed="true"]');
     var wkg = (d.getElementById('pl2-w') || {}).value || '';
     var h = '<h2 class="pcc-sec-h">' + esc(T.summary) + '</h2><dl class="pcc-sum-grid">';
-    h += '<div><dt>' + esc(T.route) + '</dt><dd>' + (route ? route.innerHTML : '') + '</dd></div>';
+    h += '<div><dt>' + esc(T.route) + '</dt><dd>' + (route ? routeHtml(route) : '') + '</dd></div>';
     h += '<div><dt>' + esc(T.pet) + '</dt><dd>' + esc(txt(petBtn)) + (wkg ? ' · ' + esc(wkg) + ' kg' : '') + '</dd></div>';
     h += '<div><dt>' + esc(T.mode) + '</dt><dd>' + esc(txt(modeBtn)) + '</dd></div>';
     if (clsBtn && modeBtn && d.getElementById('pl2-mode').querySelector('button[aria-pressed="true"][data-v="cabin"]')) h += '<div><dt>' + esc(T.cls) + '</dt><dd>' + esc(txt(clsBtn)) + '</dd></div>';
@@ -250,6 +260,19 @@
       [].slice.call(b.childNodes).forEach(function (n) { if (smalls.indexOf(n) < 0) val.appendChild(n); });
       b.insertBefore(val, b.firstChild);
       smalls.forEach(function (s) { s.classList.add('pcc-fee-sub'); b.appendChild(s); });
+      /* cible 4 minor: Turkish Business fee line = same label and sub-line as the planner (display only, same amounts) */
+      var tk = smalls.filter(function (s) { return /50\s?%/.test(s.textContent) && /250\s?USD/.test(s.textContent); })[0];
+      if (tk) {
+        var base = (/250\s?USD/.exec(tk.textContent) || ['250 USD'])[0];
+        var ruleTxt = TKRULE[lg].replace('{b}', base);
+        var dc = li.getAttribute('data-tk-calc');
+        var amt = dc ? dc + ' USD' : '';
+        var calc = amt; /* planner shows the calculated fee per leg */
+        var badge = val.querySelector('.gen-ok,.gen-cond,.gen-no,.pcc-st-ok,.pcc-st-warn');
+        val.textContent = ruleTxt + ' ';
+        if (badge) val.appendChild(badge);
+        if (calc) tk.textContent = CALC[lg] + ' : ' + calc + ' ' + PERLEG[lg]; else tk.remove();
+      }
     });
     translateTree(out, lg);
     if (list) translateTree(list, lg);

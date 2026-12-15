@@ -207,3 +207,9 @@ Object.assign(window.PETDESK_I18N.ja,{"pr_fares_h": "航空券の運賃", "pr_fa
 Object.assign(window.PETDESK_I18N.de,{"gen_cls_eco": "Economy Class", "gen_cls_bus": "Business Class", "gen_cls_first": "First Class"}); /* Desk cabin class labels, 15/12/2026 */
 Object.assign(window.PETDESK_I18N.it,{"gen_cls_eco": "Classe economy", "gen_cls_bus": "Classe business"}); /* Desk cabin class labels, 15/12/2026 */
 Object.assign(window.PETDESK_I18N.es,{"gen_cls_bus": "Business (clase ejecutiva)"}); /* Desk cabin class labels, 15/12/2026 */
+Object.assign(window.PETDESK_I18N.en,{"gen_fees_sum1":"1 fee · {total} known"}); /* cible 4: singular */
+Object.assign(window.PETDESK_I18N.fr,{"gen_fees_sum1":"1 frais · {total} connus"}); /* cible 4: singular */
+Object.assign(window.PETDESK_I18N.de,{"gen_fees_sum1":"1 Gebühr · {total} bekannt"}); /* cible 4: singular */
+Object.assign(window.PETDESK_I18N.es,{"gen_fees_sum1":"1 tarifa · {total} conocida"}); /* cible 4: singular */
+Object.assign(window.PETDESK_I18N.it,{"gen_fees_sum1":"1 tariffa · {total} nota"}); /* cible 4: singular */
+Object.assign(window.PETDESK_I18N.ja,{"gen_fees_sum1":"1件の料金 · 判明分 {total}"}); /* cible 4: singular */
