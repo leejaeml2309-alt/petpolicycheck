@@ -2,7 +2,7 @@
   "meta": {
     "dataset": "PetPolicyCheck airline comparator — Snowflake 35, verbatim from airline pages",
     "generated": "2026-12-01",
-    "count": 35,
+    "count": 34,
     "note": "All prose fields are copied verbatim from the 35 verified /airlines/<slug>.html pages (or the page's Last verified line / airport-snowflake.json verified+source when the page has no verified paragraph). Numeric L×W×H and cabin weight are parsed from those verbatim strings only. Nothing is invented. If a field is not stated, the UI shows “Not listed — check airline”.",
     "branches": {
       "A": {
@@ -69,7 +69,6 @@
         "label": "More USA",
         "slugs": [
           "hawaiian",
-          "spirit",
           "frontier",
           "breeze",
           "avelo",
@@ -1408,38 +1407,6 @@
       "verified_text": "Last verified Oct 23, 2026",
       "source_url": "https://www.hawaiianairlines.com/content/travel-info/pets",
       "guide": "/airlines/hawaiian.html",
-      "has_locale": {
-        "es": true,
-        "fr": true,
-        "de": true,
-        "it": true,
-        "ja": true
-      }
-    },
-    {
-      "slug": "spirit",
-      "name": "Spirit Airlines",
-      "short": "Spirit",
-      "branch": "F",
-      "region": "more-usa",
-      "cabin": "check",
-      "cabin_text": "To be confirmed with the airline",
-      "size_text": "To be confirmed with the airline",
-      "size_mode": "check",
-      "dims": [],
-      "partial": {},
-      "weight_text": "To be confirmed with the airline",
-      "weight_mode": "check",
-      "weight_kg": null,
-      "weight_lb": null,
-      "weight_alts": [],
-      "fee_text": "To be confirmed with the airline",
-      "hold_text": "To be confirmed with the airline",
-      "snub_text": "To be confirmed with the airline",
-      "verified_iso": "2026-11-07",
-      "verified_text": "Checked 7 Nov 2026",
-      "source_url": "https://foundation.spirit.com/en-us/category/article/KA-01181",
-      "guide": "/airlines/spirit.html",
       "has_locale": {
         "es": true,
         "fr": true,

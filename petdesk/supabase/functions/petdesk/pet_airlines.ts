@@ -134,17 +134,6 @@ export const PET_AIRLINES: Record<string, PetAirline> = {
   "policy_url": "https://www.koreanair.com/contents/plan-your-travel/special-help/traveling-with-pets",
   "last_verified": ""
  },
- "NK": {
-  "id": "spirit",
-  "name": "Spirit Airlines",
-  "cabin_dogs": true,
-  "cabin_cats": true,
-  "hold": false,
-  "cabin_fee": "$125 each way (official support page links fee table; amount confirmed by multiple 2026 sources)",
-  "hold_note": "No: Spirit does not transport pets in cargo at any time.",
-  "policy_url": "https://foundation.spirit.com/en-US/category/article/KA-01181",
-  "last_verified": "2026-11-06"
- },
  "F9": {
   "id": "frontier",
   "name": "Frontier Airlines",
