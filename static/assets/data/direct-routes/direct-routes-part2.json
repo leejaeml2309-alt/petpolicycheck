@@ -787,22 +787,6 @@
         "checked_at": "2026-12-15 12:23 KST",
         "seasonal": false
       }
-    ],
-    "FR": [
-      {
-        "airline": "air-france",
-        "dest_airport": "CDG",
-        "source": "https://wwws.airfrance.us/en-us/flights-from-new-york-nyc-to-paris",
-        "checked_at": "2026-12-15 13:55 KST",
-        "seasonal": false
-      },
-      {
-        "airline": "delta",
-        "dest_airport": "CDG",
-        "source": "https://www.delta.com/content/dam/delta-www/responsive/dlv/fact-sheets/downloads/Paris.pdf",
-        "checked_at": "2026-12-15 13:55 KST",
-        "seasonal": false
-      }
     ]
   },
   "ATL": {
@@ -1306,24 +1290,6 @@
         "dest_airport": "BKK",
         "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
         "checked_at": "2026-12-15 12:25 KST",
-        "seasonal": false
-      }
-    ]
-  },
-  "YYZ": {
-    "FR": [
-      {
-        "airline": "air-france",
-        "dest_airport": "CDG",
-        "source": "https://wwws.airfrance.ca/en-ca/flights-from-toronto-to-paris",
-        "checked_at": "2026-12-15 13:55 KST",
-        "seasonal": false
-      },
-      {
-        "airline": "air-canada",
-        "dest_airport": "CDG",
-        "source": "https://www.aircanada.com/en-ca/flights-from-toronto-to-paris",
-        "checked_at": "2026-12-15 13:55 KST",
         "seasonal": false
       }
     ]
