@@ -16,6 +16,7 @@
   var LOC = { en: 'en-US', fr: 'fr-FR', de: 'de-DE', es: 'es-ES', it: 'it-IT', ja: 'ja-JP' }[LANG] || 'en-US';
   var PFX = LANG === 'en' ? '' : '/' + LANG;
   var DESTS = ['FR', 'GB', 'JP', 'DE'];
+  var BADTO = '';
   var TIERS = ['eco', 'comfort', 'premium'];
   var R = null, AIR = {};
   var APX = null, CTX = null, ALX = null; /* + generated airlines index */ /* generated airport / country indexes (null if unavailable) */
@@ -55,7 +56,9 @@
   function readQuery() {
     var q = new URLSearchParams(location.search);
     var f = (q.get('from') || '').toUpperCase(); if (f && (R.origins[f] || DEP[f])) st.from = f;
-    var to = (q.get('to') || '').toUpperCase(); if (to === 'UK') to = 'GB'; if (DESTS.indexOf(to) > -1 || DST[to]) st.to = to;
+    var to = (q.get('to') || '').toUpperCase(); if (to === 'UK') to = 'GB';
+    if (DESTS.indexOf(to) > -1 || DST[to]) { st.to = to; BADTO = ''; }
+    else if (to) BADTO = to; /* unknown destination: never switch silently to another country */
     var sp = (q.get('species') || q.get('pet') || '').toLowerCase(); if (sp === 'dog' || sp === 'cat') st.species = sp;
     var w = parseFloat(q.get('weight')); if (w > 0 && w < 100) st.weight = w;
     var c = parseFloat(q.get('carrier')); if (c >= 0 && c < 30) st.carrier = c;
@@ -198,11 +201,21 @@
 
   /* ---------- render ---------- */
   var BADGE = { yes: 'is-ok', borderline: 'is-warn', check: 'is-chk', no: 'is-no' };
+  function hideBadTo() { var n = $('pl2-badto'); if (n) n.hidden = true; ['pl2-plan', 'pl2-budget', 'pl2-airlines'].forEach(function (id) { var e = $(id); if (e && e.getAttribute('data-badto')) { e.hidden = false; e.removeAttribute('data-badto'); } }); }
+  function showBadTo() {
+    var n = $('pl2-badto');
+    if (!n) { n = document.createElement('p'); n.id = 'pl2-badto'; n.className = 'pl2-badto'; n.setAttribute('role', 'alert'); var f = $('pl2-to'); f.parentNode.parentNode.insertBefore(n, f.parentNode.nextSibling); }
+    n.textContent = t('k.badto', { code: BADTO }); n.hidden = false;
+    ['pl2-plan', 'pl2-budget', 'pl2-airlines'].forEach(function (id) { var e = $(id); if (e) { e.hidden = true; e.setAttribute('data-badto', '1'); } });
+    var sel = $('pl2-to'); if (sel) sel.value = '';
+  }
   function render() {
     if (!R) return;
     st.weight = Math.max(0.1, parseFloat($('pl2-w').value) || st.weight);
     var cw = parseFloat($('pl2-cw').value); st.carrier = isFinite(cw) && cw >= 0 ? cw : 1.5;
     st.from = $('pl2-from').value; st.to = $('pl2-to').value;
+    if (BADTO) { showBadTo(); return; }
+    hideBadTo();
     st.date = $('pl2-date').value || ''; st.titer = $('pl2-titer').value || '';
     st.nights = Math.min(60, Math.max(1, parseInt($('pl2-n').value, 10) || 7));
     CUR = resolve();
@@ -298,6 +311,7 @@
     var nm = a.name && (a.name[LANG] || a.name.en);
     return k + ' · ' + (nm || c);                                     /* e.g. AUS · Austin-Bergstrom International */
   }
+  var DO_NAMES = { en: 'Dominican Republic', fr: 'République dominicaine', de: 'Dominikanische Republik', es: 'República Dominicana', it: 'Repubblica Dominicana', ja: 'ドミニカ共和国' };
   var HI_NAMES = { en: 'Hawaii', es: 'Hawái', fr: 'Hawaï', de: 'Hawaii', it: 'Hawaii', ja: 'ハワイ' };
   function destName(code) {
     var c = DST[code]; if (!c) return t('c.' + code) !== 'c.' + code ? t('c.' + code) : code;
@@ -343,6 +357,8 @@
       if (code === 'HI') DST[code].names = HI_NAMES;
     });
     LEGACY_DESTS.forEach(function (d) { if (!DST[d]) DST[d] = { code: d, slug: d, names: {}, pages: {} }; });
+    /* 15/12/2026 independent check E5: same destinations as the Pet Desk, Dominican Republic included (desk data passport-data-desk.js, names desk-i18n.json) */
+    if (!DST.DO) DST.DO = { code: 'DO', slug: 'dominican-republic', names: DO_NAMES, pages: {} };
     DESTS = Object.keys(DST);
   }
   function fillSelects() {
@@ -878,6 +894,7 @@
     fillSelects();
     $('pl2-from').value = st.from; $('pl2-to').value = st.to;
     ['pl2-from', 'pl2-to'].forEach(function (id) { $(id).addEventListener('change', function () { st.airline = ''; }); });
+    $('pl2-to').addEventListener('change', function () { BADTO = ''; });
     if (APX || Object.keys(DEP).length > 13) addSearch('pl2-from', 's.from');
     if (CTX || Object.keys(DST).length > 4) addSearch('pl2-to', 's.to');
     $('pl2-w').value = st.weight; $('pl2-cw').value = st.carrier; $('pl2-n').value = st.nights;
