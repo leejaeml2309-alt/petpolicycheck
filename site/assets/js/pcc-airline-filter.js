@@ -308,5 +308,52 @@
     var A = zonesAirline(zones || ZONES_REF, slug);
     return A && A.pet_acceptance && typeof A.pet_acceptance.public_note === 'string' ? A.pet_acceptance.public_note : '';
   }
-  w.PCCAirlineFilter = { setZones: setZones, unavailableNote: unavailableNote, unavailable: unavailable, zoneFee: zoneFee, zoneBan: zoneBan, publicNote: publicNote, classify: classify, cabinState: cabinState, holdState: holdState, classEntry: classEntry };
+  /* ================= shared pair grouping (planner + Pet Desk): confirmed direct vs unconfirmed ================= */
+  function directFor(DRX, from, to) {
+    if (!DRX) return [];
+    var arr = null;
+    if (DRX[from] && typeof DRX[from] === 'object' && !Array.isArray(DRX[from])) arr = DRX[from][to];
+    if (!Array.isArray(arr)) { var L = DRX.links || DRX.routes; arr = L && L[from + '>' + to]; }
+    if (!Array.isArray(arr)) return [];
+    var out = [], by = {};
+    arr.forEach(function (x) {
+      if (!x || !x.airline || typeof x.source !== 'string' || !/^https?:\/\//.test(x.source)) return;
+      if (by[x.airline]) { var o = by[x.airline]; if (x.dest_airport && o.dests.indexOf(x.dest_airport) < 0) o.dests.push(x.dest_airport); if (!x.seasonal) o.seasonal = false; return; }
+      var o = { airline: x.airline, source: x.source, checked: x.checked_at || x.checked, seasonal: !!x.seasonal, dests: x.dest_airport ? [x.dest_airport] : [] };
+      by[x.airline] = o; out.push(o);
+    });
+    return out;
+  }
+  function coveredDep(DRX, from) {
+    if (!DRX) return false;
+    if (DRX[from] && typeof DRX[from] === 'object' && !Array.isArray(DRX[from])) return true;
+    var L = DRX.links || DRX.routes;
+    return !!(L && Object.keys(L).some(function (k) { return k.indexOf(from + '>') === 0; }));
+  }
+  /* D: {fees: pcc-fees-rules.json, countryAirlines: pcc-country-airlines.json, direct: lot5 merged, compare: compare-airlines.json}
+     returns {direct:[slug], unconfirmed:[slug], info:{slug:entry}, covered} — same lists as the planner */
+  function pairGroups(from, to, D) {
+    var serves = [], seen = {};
+    var R = D.fees || {};
+    var rt = R.routes && R.routes[to];
+    if (rt && Array.isArray(rt.airlines)) rt.airlines.forEach(function (s) { if (!seen[s]) { seen[s] = 1; serves.push(s); } });
+    var c = D.countryAirlines && D.countryAirlines.countries && D.countryAirlines.countries[to];
+    if (c) c.forEach(function (x) { var s = x.airline || x; if (!seen[s]) { seen[s] = 1; serves.push(s); } });
+    var AIR = {};
+    ((D.compare && D.compare.airlines) || []).forEach(function (a) { AIR[a.slug] = a; });
+    function carriesPets(slug) {
+      if (slug === 'zipair') return false;
+      var a = AIR[slug], f = (R.airline_fees || {})[slug] || {};
+      if (a && a.cabin === 'no' && f.hold === 'no') return false;
+      return true;
+    }
+    serves = serves.filter(carriesPets);
+    var direct = directFor(D.direct, from, to).filter(function (x) { return carriesPets(x.airline); });
+    var dset = {};
+    direct.forEach(function (x) { dset[x.airline] = x; });
+    var d = direct.map(function (x) { return x.airline; });
+    var u = serves.filter(function (s) { return !dset[s]; });
+    return { direct: d, unconfirmed: u, info: dset, serves: serves, covered: coveredDep(D.direct, from) };
+  }
+  w.PCCAirlineFilter = { pairGroups: pairGroups, directFor: directFor, setZones: setZones, unavailableNote: unavailableNote, unavailable: unavailable, zoneFee: zoneFee, zoneBan: zoneBan, publicNote: publicNote, classify: classify, cabinState: cabinState, holdState: holdState, classEntry: classEntry };
 })(window);

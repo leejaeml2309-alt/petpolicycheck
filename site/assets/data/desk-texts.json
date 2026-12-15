@@ -1,0 +1,307 @@
+{
+ "_about": "Lot 7 — textes Passport / générateur Pet Desk corrigés selon le trajet. Textes du site en anglais ; versions ES et IT reprises de site/assets/js/passport-ui.js (seules langues traduites dans le code : FR, DE, JA affichent l'anglais). Les versions FR, DE, JA ci-dessous sont des propositions de traduction, à faire relire. Préparé le 15/12/2026. Rien n'est poussé ni publié.",
+ "languages_in_code": [
+  "en",
+  "es",
+  "it"
+ ],
+ "languages_falling_back_to_english": [
+  "fr",
+  "de",
+  "ja"
+ ],
+ "condition_vocabulary": {
+  "leg.from / leg.to": "pays du segment courant (aller = segment 1, retour = segment 2)",
+  "trip.return": "true si l'utilisateur a choisi un aller-retour",
+  "airline": "id de la compagnie choisie",
+  "origin": "pays de départ du voyage (segment 1)"
+ },
+ "fixes": [
+  {
+   "id": "chip_jp",
+   "problem": "Test B (US → JP) et N : l'étape D-180 micropuce cite la source UE food.ec.europa.eu sur un trajet vers le Japon.",
+   "target": "frame.rules[id=chip]",
+   "current": {
+    "text": {
+     "en": "Check the microchip is ISO 11784/11785 (15-digit) and readable; if not, implant one BEFORE any rabies shot that must count for travel."
+    },
+    "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+    "applies": {
+     "international": true
+    }
+   },
+   "change": "Garder la règle chip actuelle pour les destinations autres que JP, avec sa condition actuelle. Ajouter la règle chip_jp ci-dessous et exclure JP de la règle chip (applies.dest_not = [\"JP\"]).",
+   "new_rule": {
+    "id": "chip_jp",
+    "when": "D-180",
+    "applies": {
+     "dest": [
+      "JP"
+     ],
+     "leg": "outbound to JP"
+    },
+    "display_condition": "leg.to == 'JP'",
+    "text": {
+     "en": "Japan: dogs and cats must be identified by a microchip before the first rabies vaccination. The microchip should comply with ISO 11784 and 11785 (15-digit code, numbers only) and be readable by a microchip reader. If the microchip is not ISO standard, contact the Animal Quarantine Service at the port of entry.",
+     "es": "Japón: los perros y gatos deben estar identificados con un microchip antes de la primera vacuna antirrábica. El microchip debería cumplir las normas ISO 11784 y 11785 (código de 15 dígitos, solo números) y poder leerse con un lector de microchips. Si el microchip no cumple la norma ISO, contacte al Animal Quarantine Service del punto de entrada.",
+     "it": "Giappone: cani e gatti devono essere identificati con un microchip prima della prima vaccinazione antirabbica. Il microchip dovrebbe essere conforme alle norme ISO 11784 e 11785 (codice di 15 cifre, solo numeri) ed essere leggibile da un lettore di microchip. Se il microchip non è conforme alla norma ISO, contatti l’Animal Quarantine Service del punto d’ingresso.",
+     "fr": "Japon : les chiens et les chats doivent être identifiés par une micropuce avant la première vaccination antirabique. La micropuce devrait être conforme aux normes ISO 11784 et 11785 (code à 15 chiffres, chiffres uniquement) et être lisible par un lecteur de micropuces. Si la micropuce n’est pas conforme à la norme ISO, contactez l’Animal Quarantine Service du point d’entrée.",
+     "de": "Japan: Hunde und Katzen müssen vor der ersten Tollwutimpfung mit einem Mikrochip gekennzeichnet sein. Der Mikrochip sollte ISO 11784 und 11785 entsprechen (15-stelliger Code, nur Ziffern) und mit einem Mikrochip-Lesegerät lesbar sein. Entspricht der Mikrochip nicht der ISO-Norm, wenden Sie sich an den Animal Quarantine Service am Einreiseort.",
+     "ja": "日本：犬と猫は、最初の狂犬病ワクチン接種の前にマイクロチップで識別されている必要があります。マイクロチップはISO 11784および11785に準拠し（15桁のコード、数字のみ）、マイクロチップリーダーで読み取れるものであることが望まれます。マイクロチップがISO規格に適合していない場合は、入国地点の動物検疫所（Animal Quarantine Service）にお問い合わせください。"
+    },
+    "translation_status": {
+     "es": "proposition",
+     "it": "proposition",
+     "fr": "proposition (pas de traduction Passport dans le code)",
+     "de": "proposition (pas de traduction Passport dans le code)",
+     "ja": "proposition (pas de traduction Passport dans le code)"
+    },
+    "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
+    "read_at": "2026-12-15 12:25 KST",
+    "status": "verified",
+    "official_quote": "Step 1 Microchip implanting — Dogs and cats must be identified by a microchip before the first rabies vaccination. The microchip should comply with ISO 11784 and 11785 (15 digit microchip code consists only of numbers).",
+    "note": "Page MAFF Animal Quarantine Service « Import dogs and cats into Japan from non-designated regions » (les États-Unis en font partie), HTTP 200 à 12:25 KST."
+   }
+  },
+  {
+   "id": "day_carrier_tsa",
+   "problem": "Test G (CA → FR) : l'étape « Airport Day » parle de la TSA alors que le départ est au Canada. L'URL TSA citée répond 404.",
+   "target": "frame.rules[id=day_carrier]",
+   "current": {
+    "text": {
+     "en": "Pet stays in the carrier from security to arrival; at TSA you carry the pet through the walk-through while the carrier is X-rayed. Find the post-security pet relief area before boarding."
+    },
+    "source": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/pets",
+    "applies": {
+     "always": true,
+     "url_unverified": true
+    }
+   },
+   "variants": [
+    {
+     "id": "day_carrier_tsa",
+     "display_condition": "leg.from == 'US'",
+     "text": {
+      "en": "Keep your pet in its carrier from security to arrival. At the TSA checkpoint, remove your pet from the carrier and carry it through the metal detector while the carrier goes through the X-ray machine. Find the post-security pet relief area before boarding.",
+      "es": "Mantenga a su mascota en su transportín desde el control de seguridad hasta la llegada. En el control de la TSA, saque a su mascota del transportín y llévela en brazos a través del detector de metales mientras el transportín pasa por la máquina de rayos X. Antes de embarcar, localice el área de alivio para mascotas situada después del control de seguridad.",
+      "it": "Tenga il Suo animale nel trasportino dal controllo di sicurezza fino all’arrivo. Al controllo TSA, tolga il Suo animale dal trasportino e lo porti in braccio attraverso il metal detector mentre il trasportino passa nella macchina a raggi X. Prima dell’imbarco, individui l’area per i bisogni degli animali situata dopo il controllo di sicurezza.",
+      "fr": "Gardez votre animal dans sa caisse de transport du contrôle de sécurité jusqu’à l’arrivée. Au point de contrôle de la TSA, sortez votre animal de sa caisse et portez-le dans vos bras en passant sous le détecteur de métaux pendant que la caisse passe dans l’appareil à rayons X. Avant l’embarquement, repérez l’espace de détente pour animaux situé après le contrôle de sécurité.",
+      "de": "Lassen Sie Ihr Tier von der Sicherheitskontrolle bis zur Ankunft in seiner Transportbox. Nehmen Sie Ihr Tier am TSA-Kontrollpunkt aus der Transportbox und tragen Sie es auf dem Arm durch den Metalldetektor, während die Transportbox durch das Röntgengerät läuft. Suchen Sie vor dem Einsteigen die Toilettenstation für Tiere hinter der Sicherheitskontrolle.",
+      "ja": "保安検査から到着まで、ペットはキャリーに入れたままにしてください。TSAの検査場では、ペットをキャリーから出して抱きかかえ、金属探知機を通過してください。その間、キャリーはX線検査装置を通過します。搭乗前に、保安検査後にあるペット用トイレをお確かめください。"
+     },
+     "source": "https://www.tsa.gov/travel/frequently-asked-questions/can-i-take-my-pet-through-security-checkpoint",
+     "read_at": "2026-12-15 12:25 KST",
+     "status": "verified",
+     "official_quote": "Please remove your pet from the carrying case and place the case through the X-ray machine. You should maintain control of your pet with a leash and remember to remove the leash when carrying your pet through the metal detector.",
+     "note": "Texte aligné sur la FAQ TSA : l'animal est sorti de la caisse et la caisse passe aux rayons X. La phrase sur l'aire de soulagement est une recommandation pratique déjà présente dans le texte actuel, sans source TSA. Les textes ES/IT existants disent que l'animal passe « por el arco » / « attraverso l'arco » : la FAQ TSA dit de retirer la laisse en portant l'animal à travers le détecteur de métaux ; les propositions ES/IT ci-dessus sont alignées sur la FAQ.",
+     "existing_translations": {
+      "es": "La mascota permanece en la transportadora desde el control de seguridad hasta la llegada; en la TSA usted lleva a la mascota por el arco mientras la transportadora pasa por rayos X. Localice el área de alivio para mascotas después del control de seguridad antes de embarcar.",
+      "it": "L’animale resta nel trasportino dal controllo di sicurezza fino all’arrivo; alla TSA Lei porta l’animale attraverso l’arco mentre il trasportino passa ai raggi X. Individui l’area di sgambamento dopo il controllo di sicurezza prima di imbarcarsi."
+     }
+    },
+    {
+     "id": "day_carrier_generic",
+     "display_condition": "leg.from != 'US'",
+     "text": {
+      "en": "Keep your pet in its carrier at the airport and on board, except when security staff ask you to take it out for screening.",
+      "es": "Mantenga a su mascota en su transportín en el aeropuerto y a bordo, salvo cuando el personal de seguridad le pida sacarla para la inspección.",
+      "it": "Tenga l’animale nel trasportino in aeroporto e a bordo, salvo quando il personale di sicurezza le chiede di farlo uscire per il controllo.",
+      "fr": "Gardez votre animal dans sa caisse de transport à l’aéroport et à bord, sauf si le personnel de sécurité vous demande de l’en sortir pour le contrôle.",
+      "de": "Lassen Sie Ihr Tier am Flughafen und an Bord in seiner Transportbox, außer das Sicherheitspersonal bittet Sie, es für die Kontrolle herauszunehmen.",
+      "ja": "空港および機内では、保安検査の係員が検査のために出すよう求めた場合を除き、ペットをキャリーに入れたままにしてください。"
+     },
+     "source": null,
+     "status": "non vérifié",
+     "note": "Texte pratique sans mention de la TSA. Aucune source officielle du pays de départ n'a été lue pour cette phrase : le WD peut aussi simplement masquer l'étape hors départ des US. Ne pas citer la TSA hors départ des US."
+    }
+   ],
+   "translation_status": {
+    "es": "proposition adaptée de passport-ui.js",
+    "it": "proposition adaptée de passport-ui.js",
+    "fr": "proposition",
+    "de": "proposition",
+    "ja": "proposition"
+   }
+  },
+  {
+   "id": "fr_entry_summary",
+   "problem": "Tests US → FR et CA → FR : le résumé d'entrée France contient « USDA-endorsed EU health certificate » (propre aux départs des US) et « Air France: register the pet 48 h ahead for dogs to the US », quel que soit le départ et la compagnie. En CA → FR, la liste d'étapes elle-même est correcte (pas d'étape certificat USDA, car eu_cert a origin US).",
+   "target": "frame.countries.FR.entry_summary",
+   "current": {
+    "en": "Same EU rule as Germany: microchip before rabies, 21-day wait, USDA-endorsed EU health certificate within 10 days of arrival. Air France: register the pet 48 h ahead for dogs to the US.",
+    "es": "Misma regla de la UE que en Alemania: microchip antes de la vacuna antirrábica, espera de 21 días, certificado sanitario de la UE refrendado por el USDA dentro de los 10 días previos a la llegada. Air France: registre a la mascota con 48 h de antelación para perros con destino a EE. UU."
+   },
+   "variants": [
+    {
+     "id": "fr_entry_from_us",
+     "display_condition": "leg.to == 'FR' && leg.from == 'US'",
+     "text": {
+      "en": "Same EU rule as Germany: microchip before rabies, 21-day wait, USDA-endorsed EU health certificate within 10 days of arrival.",
+      "es": "Misma regla de la UE que en Alemania: microchip antes de la vacuna antirrábica, espera de 21 días, certificado sanitario de la UE refrendado por el USDA dentro de los 10 días previos a la llegada.",
+      "fr": "Même règle de l’UE que pour l’Allemagne : micropuce avant la vaccination antirabique, délai de 21 jours, certificat sanitaire de l’UE visé par l’USDA dans les 10 jours précédant l’arrivée.",
+      "de": "Gleiche EU-Regel wie für Deutschland: Mikrochip vor der Tollwutimpfung, 21 Tage Wartezeit, vom USDA beglaubigtes EU-Tiergesundheitszeugnis innerhalb von 10 Tagen vor der Ankunft.",
+      "it": "Stessa regola UE della Germania: microchip prima del vaccino antirabbico, attesa di 21 giorni, certificato sanitario UE vistato dall’USDA entro i 10 giorni precedenti l’arrivo.",
+      "ja": "ドイツと同じEU規則：狂犬病ワクチン接種前のマイクロチップ装着、21日間の待機、到着前10日以内にUSDAが裏書きしたEU動物健康証明書。"
+     },
+     "sources": [
+      "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+      "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-france"
+     ],
+     "status": "texte existant, phrase Air France retirée",
+     "translation_status": {
+      "es": "texte ES existant (passport-ui.js), phrase Air France retirée",
+      "it": "proposition",
+      "fr": "proposition",
+      "de": "proposition",
+      "ja": "proposition"
+     }
+    },
+    {
+     "id": "fr_entry_from_other",
+     "display_condition": "leg.to == 'FR' && leg.from != 'US'",
+     "text": {
+      "en": "Same EU rule as Germany: microchip before rabies, 21-day wait, EU health certificate issued in the country of departure, within 10 days of arrival.",
+      "es": "Misma regla de la UE que en Alemania: microchip antes de la vacuna antirrábica, espera de 21 días, certificado sanitario de la UE expedido en el país de salida, dentro de los 10 días previos a la llegada.",
+      "fr": "Même règle de l’UE que pour l’Allemagne : micropuce avant la vaccination antirabique, délai de 21 jours, certificat sanitaire de l’UE délivré dans le pays de départ, dans les 10 jours précédant l’arrivée.",
+      "de": "Gleiche EU-Regel wie für Deutschland: Mikrochip vor der Tollwutimpfung, 21 Tage Wartezeit, im Abreiseland ausgestelltes EU-Tiergesundheitszeugnis innerhalb von 10 Tagen vor der Ankunft.",
+      "it": "Stessa regola UE della Germania: microchip prima del vaccino antirabbico, attesa di 21 giorni, certificato sanitario UE rilasciato nel paese di partenza, entro i 10 giorni precedenti l’arrivo.",
+      "ja": "ドイツと同じEU規則：狂犬病ワクチン接種前のマイクロチップ装着、21日間の待機、出発国で発行されたEU動物健康証明書（到着前10日以内）。"
+     },
+     "sources": [
+      "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en"
+     ],
+     "status": "non vérifié",
+     "note": "La mention « USDA-endorsed » est propre aux départs des États-Unis : retirée hors départ US. Pour CA → FR, le certificat est délivré et visé par l'autorité canadienne (CFIA) ; la page officielle canadienne n'a pas été relue dans ce lot, donc ne pas nommer l'autorité et garder ce statut tant que ce n'est pas fait. Aucune note Air France ni note US ici.",
+     "translation_status": {
+      "es": "proposition adaptée du texte ES existant",
+      "it": "proposition",
+      "fr": "proposition",
+      "de": "proposition",
+      "ja": "proposition"
+     }
+    }
+   ]
+  },
+  {
+   "id": "af_48h_dogs_to_us",
+   "problem": "La note « Air France: register the pet 48 h ahead for dogs to the US » s'affiche sur US → FR avec Delta, United ou American, et sur CA → FR.",
+   "target": "note séparée, à sortir de frame.countries.FR.entry_summary",
+   "display_condition": "airline == 'air-france' && leg.to == 'US' && leg.from != 'US'",
+   "text": {
+    "en": "Air France: if you are traveling with a dog to the United States, please make your booking request 48 hours before your departure.",
+    "es": "Air France: si viaja con un perro a Estados Unidos, haga su solicitud de reserva 48 horas antes de la salida.",
+    "fr": "Air France : si vous voyagez avec un chien à destination des États-Unis, veuillez effectuer votre demande de réservation 48 heures avant votre départ.",
+    "de": "Air France: Wenn Sie mit einem Hund in die Vereinigten Staaten reisen, stellen Sie Ihre Buchungsanfrage bitte 48 Stunden vor Ihrer Abreise.",
+    "it": "Air France: se viaggia con un cane verso gli Stati Uniti, invii la richiesta di prenotazione 48 ore prima della partenza.",
+    "ja": "エールフランス：犬と一緒に米国へ渡航する場合は、出発の48時間前までに予約をリクエストしてください。"
+   },
+   "source": "https://wwws.airfrance.us/information/passagers/voyager-avec-son-animal-chien-chat",
+   "read_at": "2026-12-15 12:06 KST",
+   "status": "verified",
+   "official_quote": "If you are traveling with a dog to the United States ... please make your booking request 48 hours before your departure (96 hours for service dogs traveling from or to the United Kingdom and the United Arab Emirates).",
+   "note": "Copie officielle enregistrée : lot6-classes/raw/air-france.md. Pour un aller-retour US → FR → US, la note peut s'afficher sur le segment retour seulement.",
+   "translation_status": {
+    "es": "proposition",
+    "it": "proposition",
+    "fr": "proposition",
+    "de": "proposition",
+    "ja": "proposition"
+   }
+  },
+  {
+   "id": "cdc_form_fee_label",
+   "problem": "Test M (FR → US, aller simple) : la ligne de frais s'appelle « CDC Dog Import Form (return to the US) » alors que ce n'est pas un retour.",
+   "target": "libellé gen_fee_cdc (petdesk-i18n.js) ; condition d'ajout dans pcc-generator.js ligne 114",
+   "current_condition": "S.pet==='dog' && un segment va vers US depuis un autre pays (juste : le formulaire vaut pour toute entrée de chien aux US)",
+   "rule": "Garder la ligne de frais (0 $) pour tout chien entrant aux US. Utiliser le libellé « return » seulement si trip.return == true et origin == 'US' (le segment vers les US est le retour). Sinon, libellé « entry ».",
+   "labels": {
+    "return": {
+     "display_condition": "trip.return == true && origin == 'US' && leg.to == 'US'",
+     "text": {
+      "en": "CDC Dog Import Form (return to the US)",
+      "es": "CDC Dog Import Form (regreso a EE. UU.)",
+      "fr": "CDC Dog Import Form (retour aux États-Unis)",
+      "de": "CDC Dog Import Form (Rückkehr in die USA)",
+      "it": "CDC Dog Import Form (rientro negli Stati Uniti)",
+      "ja": "CDC Dog Import Form（米国への帰国）"
+     }
+    },
+    "entry": {
+     "display_condition": "leg.to == 'US' && leg.from != 'US' && !(trip.return == true && origin == 'US')",
+     "text": {
+      "en": "CDC Dog Import Form (entry to the US)",
+      "es": "CDC Dog Import Form (entrada a EE. UU.)",
+      "fr": "CDC Dog Import Form (entrée aux États-Unis)",
+      "de": "CDC Dog Import Form (Einreise in die USA)",
+      "it": "CDC Dog Import Form (ingresso negli Stati Uniti)",
+      "ja": "CDC Dog Import Form（米国への入国）"
+     }
+    }
+   },
+   "translation_status": {
+    "return": "libellés existants dans petdesk-i18n.js (6 langues)",
+    "entry": "propositions de traduction sur le modèle des libellés existants"
+   },
+   "source": "https://www.cdc.gov/importation/dogs/index.html",
+   "status": "verified",
+   "note": "Source CDC déjà liée dans les données (règle us_cdc_form). Étape us_cdc_form : texte « Dogs entering the US » déjà neutre, inchangé."
+  },
+  {
+   "id": "af_fee_label_us_france",
+   "problem": "CA → FR (et tout trajet Air France qui n'est pas US ↔ France) : l'étape D-30 affiche « Air France: cabin fee USD 200 one way US-France … From a secondary source ». Ce texte vient du champ passport-data airlines[air-france].cabin_fee_usd_or_local.",
+   "target": "airlines[id=air-france].cabin_fee_usd_or_local (passport-data.js) et son affichage dans la liste d'étapes et l'itinéraire",
+   "current": {
+    "en": "USD 200 one way US-France (secondary sources 2026; official fee section did not render for our fetcher: needs_review)"
+   },
+   "change": "Ne plus afficher ce champ brut. Afficher le tarif cabine Air France de airline-zones.json dont la zone correspond au segment (voir README, règle des tarifs par zone), avec le statut verified et la source officielle. Retirer « secondary sources » et « needs_review » du texte affiché.",
+   "fee_lines": [
+    {
+     "display_condition": "(leg.from in ['US','CA'] && leg.to in EUROPE) || (leg.to in ['US','CA'] && leg.from in EUROPE) || segment US/Canada ↔ Cayenne, Fort-de-France, Pointe-à-Pitre, Saint-Denis de La Réunion, Nouméa, Tel Aviv",
+     "text": {
+      "en": "Air France: cabin fee 200 EUR/USD/CAD one way (between the United States/Canada and Europe).",
+      "es": "Air France: tarifa en cabina 200 EUR/USD/CAD por trayecto (entre Estados Unidos/Canadá y Europa).",
+      "fr": "Air France : tarif en cabine 200 EUR/USD/CAD par trajet (entre les États-Unis/le Canada et l’Europe).",
+      "de": "Air France: Gebühr in der Kabine 200 EUR/USD/CAD pro Strecke (zwischen USA/Kanada und Europa).",
+      "it": "Air France: tariffa in cabina 200 EUR/USD/CAD per tratta (tra Stati Uniti/Canada ed Europa).",
+      "ja": "エールフランス：機内持ち込み料金は片道 200 EUR/USD/CAD（米国・カナダと欧州の間）。"
+     },
+     "status": "verified"
+    },
+    {
+     "display_condition": "aucune zone de airline-zones.json ne correspond au segment",
+     "text": {
+      "en": "Air France cabin fee: check with the airline before booking.",
+      "es": "Tarifa en cabina de Air France: consulte a la aerolínea antes de reservar.",
+      "fr": "Tarif en cabine Air France : renseignez-vous auprès de la compagnie avant de réserver.",
+      "de": "Air France Gebühr in der Kabine: Erkundigen Sie sich vor der Buchung bei der Airline.",
+      "it": "Tariffa in cabina Air France: si informi presso la compagnia prima di prenotare.",
+      "ja": "エールフランスの機内持ち込み料金：予約前に航空会社にお問い合わせください。"
+     },
+     "status": "non vérifié"
+    }
+   ],
+   "translation_status": {
+    "es": "proposition",
+    "fr": "proposition",
+    "de": "proposition",
+    "it": "proposition",
+    "ja": "proposition"
+   },
+   "source": "https://wwws.airfrance.fr/information/passagers/voyager-avec-son-animal-chien-chat",
+   "read_at": "2026-12-15 12:10 KST",
+   "official_quote": "Vols entre les États-Unis/le Canada et l’Europe, Cayenne, Fort-de-France, Pointe-à-Pitre, Saint-Denis de La Réunion, Nouméa et Tel-Aviv ... En cabine : 200 EUR/USD/CAD",
+   "note": "CA → FR relève de la même zone officielle (États-Unis/Canada ↔ Europe) : le montant 200 est juste, mais le libellé « US-France » et la mention « secondary source » sont faux. La copie complète de la page officielle FR enregistrée à 12:10 KST contient la grille tarifaire. EUROPE = pays européens desservis ; pour le Royaume-Uni, Dubaï et Abou Dabi, fret seulement (voir airline-zones.json)."
+  }
+ ],
+ "tsa_url": {
+  "old_url": "https://www.tsa.gov/travel/security-screening/whatcanibring/items/pets",
+  "old_status": "HTTP 404 (contrôlé le 2026-12-15 12:25 KST)",
+  "new_url": "https://www.tsa.gov/travel/frequently-asked-questions/can-i-take-my-pet-through-security-checkpoint",
+  "new_status": "HTTP 200 (contrôlé le 2026-12-15 12:25 KST)",
+  "page_title": "Can I take my pet through the security checkpoint? | Transportation Security Administration",
+  "replace_in": [
+   "frame.rules[id=day_carrier].source (passport-data.js)",
+   "toute autre occurrence de l'ancienne URL dans le dépôt (à rechercher par le WD)"
+  ]
+ }
+}

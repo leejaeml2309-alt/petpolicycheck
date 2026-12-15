@@ -1,0 +1,1278 @@
+{
+ "rules": {
+  "chip": {
+   "en": "Check the microchip is ISO 11784/11785 (15-digit) and readable; if not, implant one BEFORE any rabies shot that must count for travel.",
+   "es": "Compruebe que el microchip sea ISO 11784/11785 (15 dígitos) y legible; si no, implante uno ANTES de cualquier vacuna antirrábica que deba contar para el viaje.",
+   "it": "Verifichi che il microchip sia ISO 11784/11785 (15 cifre) e leggibile; in caso contrario, ne faccia impiantare uno PRIMA di qualsiasi vaccino antirabbico che debba valere per il viaggio.",
+   "fr": "Vérifiez que la micropuce est conforme à la norme ISO 11784/11785 (15 chiffres) et lisible ; sinon, faites-en implanter une AVANT toute vaccination antirabique devant compter pour le voyage.",
+   "de": "Prüfen Sie, ob der Mikrochip ISO 11784/11785 (15-stellig) entspricht und lesbar ist; falls nicht, lassen Sie einen einsetzen, BEVOR eine Tollwutimpfung erfolgt, die für die Reise zählen soll.",
+   "ja": "マイクロチップが ISO 11784/11785（15 桁）に準拠し、読み取れるか確認してください。そうでない場合は、渡航に有効となる狂犬病予防接種の前にマイクロチップを装着してください。"
+  },
+  "jp180": {
+   "en": "Japan: start now. Two rabies shots + FAVN titer, then the waiting period before arrival, plus advance notification to Animal Quarantine Service. See our USA to Japan route.",
+   "es": "Japón: empiece ya. Dos vacunas antirrábicas + título FAVN, luego el periodo de espera antes de la llegada, más la notificación anticipada al Animal Quarantine Service. Consulte nuestra ruta EE. UU. → Japón.",
+   "it": "Giappone: cominci subito. Due vaccini antirabbici + titolo FAVN, poi il periodo di attesa prima dell’arrivo e la notifica anticipata all’Animal Quarantine Service. Consulti il nostro percorso Stati Uniti → Giappone.",
+   "fr": "Japon : commencez dès maintenant. Deux vaccinations antirabiques + titrage FAVN, puis la période d’attente avant l’arrivée, ainsi que la notification préalable à l’Animal Quarantine Service. Consultez notre itinéraire États-Unis → Japon.",
+   "de": "Japan: Beginnen Sie jetzt. Zwei Tollwutimpfungen + FAVN-Titer, dann die Wartezeit vor der Ankunft sowie die Voranmeldung beim Animal Quarantine Service. Siehe unsere Route USA → Japan.",
+   "ja": "日本：今すぐ準備を始めましょう。狂犬病予防接種 2 回＋FAVN 抗体検査、その後到着前の待機期間、さらに動物検疫所（Animal Quarantine Service）への事前届出が必要です。米国から日本へのルートをご覧ください。"
+  },
+  "kr": {
+   "en": "South Korea: microchip, rabies, FAVN titer ≥0.5 IU/ml for dogs/cats, health certificate. Full step list on our USA to South Korea route.",
+   "es": "Corea del Sur: microchip, rabia, título FAVN ≥0,5 UI/ml para perros/gatos, certificado de salud. Lista completa de pasos en nuestra ruta EE. UU. → Corea del Sur.",
+   "it": "Corea del Sud: microchip, rabbia, titolo FAVN ≥ 0,5 UI/ml per cani e gatti, certificato sanitario. Elenco completo dei passaggi nel nostro percorso Stati Uniti → Corea del Sud.",
+   "fr": "Corée du Sud : micropuce, rage, titrage FAVN ≥ 0,5 UI/ml pour les chiens et chats, certificat sanitaire. Liste complète des étapes sur notre itinéraire États-Unis → Corée du Sud.",
+   "de": "Südkorea: Mikrochip, Tollwut, FAVN-Titer ≥ 0,5 IE/ml für Hunde und Katzen, Gesundheitszeugnis. Vollständige Schrittliste auf unserer Route USA → Südkorea.",
+   "ja": "韓国：マイクロチップ、狂犬病、犬・猫の FAVN 抗体価 ≥ 0.5 IU/ml、健康証明書。手順の一覧は米国から韓国へのルートをご覧ください。"
+  },
+  "airline_book": {
+   "en": "Book the pet space with the airline right after your own ticket (pet slots per flight are limited) and check the airline rules shown below.",
+   "es": "Reserve el espacio para la mascota con la aerolínea justo después de su propio boleto (los cupos por vuelo son limitados) y revise las normas de la aerolínea que se muestran abajo.",
+   "it": "Prenoti lo spazio per l’animale presso la compagnia subito dopo il proprio biglietto (i posti per volo sono limitati) e controlli le norme della compagnia riportate sotto.",
+   "fr": "Réservez la place de votre animal auprès de la compagnie juste après votre propre billet (le nombre de places pour animaux est limité par vol) et vérifiez les règles de la compagnie indiquées ci-dessous.",
+   "de": "Buchen Sie den Platz für Ihr Tier bei der Airline direkt nach Ihrem eigenen Ticket (die Plätze für Tiere sind pro Flug begrenzt) und prüfen Sie die unten aufgeführten Regeln der Airline.",
+   "ja": "ご自身の航空券を予約したらすぐに、航空会社でペットのスペースを予約してください（1 便あたりのペット枠には限りがあります）。また、下記の航空会社の規定をご確認ください。"
+  },
+  "ca_rabies": {
+   "en": "Canada: make sure the rabies certificate (licensed vet, English/French, identifies the pet) will be valid on arrival. Pets under 3 months: carry proof of age.",
+   "es": "Canadá: asegúrese de que el certificado antirrábico (veterinario autorizado, inglés/francés, identifica a la mascota) esté vigente a la llegada. Mascotas de menos de 3 meses: lleve prueba de edad.",
+   "it": "Canada: si accerti che il certificato antirabbico (veterinario autorizzato, inglese/francese, identifica l’animale) sia in corso di validità all’arrivo. Animali di meno di 3 mesi: porti la prova dell’età.",
+   "fr": "Canada : assurez-vous que le certificat antirabique (vétérinaire agréé, anglais/français, identifiant l’animal) sera valide à l’arrivée. Animaux de moins de 3 mois : munissez-vous d’une preuve d’âge.",
+   "de": "Kanada: Stellen Sie sicher, dass das Tollwutzeugnis (zugelassener Tierarzt, Englisch/Französisch, mit Identifizierung des Tieres) bei der Ankunft gültig ist. Tiere unter 3 Monaten: Altersnachweis mitführen.",
+   "ja": "カナダ：狂犬病予防接種証明書（認可獣医師による発行、英語またはフランス語、ペットを特定できるもの）が到着時に有効か確認してください。生後 3 か月未満のペットは年齢を証明するものをお持ちください。"
+  },
+  "eu_rabies": {
+   "en": "EU: the rabies vaccine must be given AFTER the microchip and at least 21 days before entry (primary shot).",
+   "es": "UE: la vacuna antirrábica debe aplicarse DESPUÉS del microchip y al menos 21 días antes de la entrada (dosis primaria).",
+   "it": "UE: il vaccino antirabbico deve essere somministrato DOPO il microchip e almeno 21 giorni prima dell’ingresso (dose primaria).",
+   "fr": "UE : le vaccin antirabique doit être administré APRÈS la micropuce et au moins 21 jours avant l’entrée (primo-vaccination).",
+   "de": "EU: Die Tollwutimpfung muss NACH dem Mikrochip und mindestens 21 Tage vor der Einreise erfolgen (Erstimpfung).",
+   "ja": "EU：狂犬病ワクチンはマイクロチップ装着の後に接種し、入国の少なくとも 21 日前までに済ませる必要があります（初回接種）。"
+  },
+  "gb_rabies": {
+   "en": "Great Britain: rabies vaccine after the microchip, then wait 21 days before travel (primary shot).",
+   "es": "Gran Bretaña: vacuna antirrábica después del microchip, luego espere 21 días antes del viaje (dosis primaria).",
+   "it": "Gran Bretagna: vaccino antirabbico dopo il microchip, poi 21 giorni di attesa prima del viaggio (dose primaria).",
+   "fr": "Grande-Bretagne : vaccin antirabique après la micropuce, puis 21 jours d’attente avant le voyage (primo-vaccination).",
+   "de": "Großbritannien: Tollwutimpfung nach dem Mikrochip, dann 21 Tage Wartezeit vor der Reise (Erstimpfung).",
+   "ja": "英国（グレートブリテン）：マイクロチップ装着後に狂犬病ワクチンを接種し、渡航まで 21 日間待ちます（初回接種）。"
+  },
+  "do_rabies": {
+   "en": "Dominican Republic: rabies vaccine with 30 days elapsed before travel (pets 12 weeks+).",
+   "es": "República Dominicana: vacuna antirrábica con 30 días transcurridos antes del viaje (mascotas de 12 semanas o más).",
+   "it": "Repubblica Dominicana: vaccino antirabbico con 30 giorni già trascorsi prima del viaggio (animali di 12 settimane o più).",
+   "fr": "République dominicaine : vaccin antirabique administré au moins 30 jours avant le voyage (animaux de 12 semaines et plus).",
+   "de": "Dominikanische Republik: Tollwutimpfung, seit der vor der Reise 30 Tage vergangen sind (Tiere ab 12 Wochen).",
+   "ja": "ドミニカ共和国：渡航の 30 日以上前に狂犬病ワクチンを接種していること（生後 12 週以上のペット）。"
+  },
+  "eu_cert": {
+   "en": "EU health certificate: USDA-accredited vet exam + certificate, then USDA endorsement in VEHCS. Must be endorsed within 10 days of arrival in the EU.",
+   "es": "Certificado sanitario de la UE: examen y certificado de un veterinario acreditado por USDA, luego refrendo de USDA en VEHCS. Debe refrendarse dentro de los 10 días previos a la llegada a la UE.",
+   "it": "Certificato sanitario UE: visita e certificato di un veterinario accreditato USDA, poi visto USDA su VEHCS. Deve essere vistato entro i 10 giorni precedenti l’arrivo nell’UE.",
+   "fr": "Certificat sanitaire de l’UE : examen et certificat par un vétérinaire accrédité USDA, puis visa USDA dans VEHCS. Le visa doit être délivré dans les 10 jours précédant l’arrivée dans l’UE.",
+   "de": "EU-Gesundheitszeugnis: Untersuchung und Zeugnis durch einen USDA-akkreditierten Tierarzt, dann USDA-Beglaubigung in VEHCS. Die Beglaubigung muss innerhalb von 10 Tagen vor der Ankunft in der EU erfolgen.",
+   "ja": "EU の健康証明書：USDA 認定獣医師による診察と証明書の発行、その後 VEHCS での USDA 裏書き。裏書きは EU 到着前 10 日以内に受ける必要があります。"
+  },
+  "gb_cert": {
+   "en": "GB pet health certificate: USDA-accredited vet + USDA endorsement, within 10 days of arrival in Great Britain.",
+   "es": "Certificado sanitario de mascota para GB: veterinario acreditado por USDA + refrendo de USDA, dentro de los 10 días previos a la llegada a Gran Bretaña.",
+   "it": "Certificato sanitario per animali verso la GB: veterinario accreditato USDA + visto USDA, entro i 10 giorni precedenti l’arrivo in Gran Bretagna.",
+   "fr": "Certificat sanitaire pour animal vers la Grande-Bretagne : vétérinaire accrédité USDA + visa USDA, dans les 10 jours précédant l’arrivée en Grande-Bretagne.",
+   "de": "Gesundheitszeugnis für Tiere nach Großbritannien: USDA-akkreditierter Tierarzt + USDA-Beglaubigung, innerhalb von 10 Tagen vor der Ankunft in Großbritannien.",
+   "ja": "英国向けペット健康証明書：USDA 認定獣医師による発行＋USDA 裏書き、英国到着前 10 日以内。"
+  },
+  "do_cert": {
+   "en": "Dominican Republic: international health certificate (APHIS template) by a USDA-accredited vet, endorsed by USDA (digital endorsement accepted).",
+   "es": "República Dominicana: certificado sanitario internacional (plantilla APHIS) de un veterinario acreditado por USDA, refrendado por USDA (se acepta refrendo digital).",
+   "it": "Repubblica Dominicana: certificato sanitario internazionale (modello APHIS) di un veterinario accreditato USDA, vistato dall’USDA (si accetta il visto digitale).",
+   "fr": "République dominicaine : certificat sanitaire international (modèle APHIS) établi par un vétérinaire accrédité USDA et visé par l’USDA (visa numérique accepté).",
+   "de": "Dominikanische Republik: internationales Gesundheitszeugnis (APHIS-Vorlage) von einem USDA-akkreditierten Tierarzt, vom USDA beglaubigt (digitale Beglaubigung akzeptiert).",
+   "ja": "ドミニカ共和国：USDA 認定獣医師による国際健康証明書（APHIS 様式）、USDA の裏書き付き（電子裏書きも可）。"
+  },
+  "gb_tape": {
+   "en": "Dogs to Great Britain: tapeworm treatment by a vet 24 to 120 hours (1-5 days) before arrival, recorded on the certificate.",
+   "es": "Perros hacia Gran Bretaña: tratamiento contra la tenia por un veterinario entre 24 y 120 horas (1-5 días) antes de la llegada, registrado en el certificado.",
+   "it": "Cani verso la Gran Bretagna: trattamento contro la tenia eseguito da un veterinario tra 24 e 120 ore (1-5 giorni) prima dell’arrivo, annotato sul certificato.",
+   "fr": "Chiens vers la Grande-Bretagne : traitement contre le ténia par un vétérinaire entre 24 et 120 heures (1 à 5 jours) avant l’arrivée, inscrit sur le certificat.",
+   "de": "Hunde nach Großbritannien: Bandwurmbehandlung durch einen Tierarzt 24 bis 120 Stunden (1–5 Tage) vor der Ankunft, im Zeugnis vermerkt.",
+   "ja": "英国へ向かう犬：到着の 24～120 時間前（1～5 日前）に獣医師による条虫駆除を受け、証明書に記載してもらいます。"
+  },
+  "mx_nws": {
+   "en": "Dogs to Mexico: New World Screwworm Inspection Certificate signed by a USDA-accredited vet within 5 days before entry (no USDA endorsement needed).",
+   "es": "Perros hacia México: New World Screwworm Inspection Certificate firmado por un veterinario acreditado por USDA dentro de los 5 días previos a la entrada (no se necesita refrendo de USDA).",
+   "it": "Cani verso il Messico: New World Screwworm Inspection Certificate firmato da un veterinario accreditato USDA entro i 5 giorni precedenti l’ingresso (non serve il visto USDA).",
+   "fr": "Chiens vers le Mexique : New World Screwworm Inspection Certificate signé par un vétérinaire accrédité USDA dans les 5 jours précédant l’entrée (pas de visa USDA nécessaire).",
+   "de": "Hunde nach Mexiko: New World Screwworm Inspection Certificate, unterschrieben von einem USDA-akkreditierten Tierarzt innerhalb von 5 Tagen vor der Einreise (keine USDA-Beglaubigung nötig).",
+   "ja": "メキシコへ向かう犬：入国前 5 日以内に USDA 認定獣医師が署名した New World Screwworm Inspection Certificate（USDA 裏書きは不要）。"
+  },
+  "mx_arrive": {
+   "en": "Mexico arrival: SENASICA inspects every dog and cat: healthy, no ticks/fleas, no fresh or healing wounds, clean carrier (no bedding/food inside).",
+   "es": "Llegada a México: SENASICA inspecciona todo perro y gato: sano, sin garrapatas/pulgas, sin heridas frescas o en cicatrización, transportadora limpia (sin cama/comida adentro).",
+   "it": "Arrivo in Messico: SENASICA ispeziona ogni cane e gatto: in salute, senza zecche/pulci, senza ferite fresche o in cicatrizzazione, trasportino pulito (senza cuccia/cibo all’interno).",
+   "fr": "Arrivée au Mexique : SENASICA inspecte chaque chien et chat : en bonne santé, sans tiques ni puces, sans plaie récente ou en voie de cicatrisation, caisse propre (sans litière ni nourriture à l’intérieur).",
+   "de": "Ankunft in Mexiko: SENASICA untersucht jeden Hund und jede Katze: gesund, ohne Zecken/Flöhe, ohne frische oder heilende Wunden, saubere Transportbox (keine Decke/kein Futter darin).",
+   "ja": "メキシコ到着時：SENASICA がすべての犬と猫を検査します。健康であること、ダニ・ノミがいないこと、新しい傷や治りかけの傷がないこと、キャリーが清潔であること（中に敷物や食べ物がないこと）。"
+  },
+  "us_cdc_form": {
+   "en": "Dogs entering the US: submit the free CDC Dog Import Form (recommended 2-10 days before arrival) and keep the receipt for check-in AND arrival. Dog must be 6 months+ and microchipped.",
+   "es": "Perros que entran a EE. UU.: envíe el CDC Dog Import Form gratuito (se recomienda 2-10 días antes de la llegada) y conserve el recibo para el check-in Y la llegada. El perro debe tener 6 meses o más y microchip.",
+   "it": "Cani in ingresso negli Stati Uniti: invii il CDC Dog Import Form gratuito (si raccomandano 2-10 giorni prima dell’arrivo) e conservi la ricevuta per il check-in E per l’arrivo. Il cane deve avere 6 mesi o più e un microchip.",
+   "fr": "Chiens entrant aux États-Unis : soumettez le CDC Dog Import Form gratuit (recommandé 2 à 10 jours avant l’arrivée) et conservez le reçu pour l’enregistrement ET l’arrivée. Le chien doit avoir au moins 6 mois et être pucé.",
+   "de": "Hunde bei der Einreise in die USA: Reichen Sie das kostenlose CDC Dog Import Form ein (empfohlen 2–10 Tage vor der Ankunft) und bewahren Sie die Bestätigung für den Check-in UND die Ankunft auf. Der Hund muss mindestens 6 Monate alt und gechippt sein.",
+   "ja": "米国に入国する犬：無料の CDC Dog Import Form を提出し（到着の 2～10 日前を推奨）、チェックインと到着の両方で提示できるよう受領書を保管してください。犬は生後 6 か月以上で、マイクロチップが必要です。"
+  },
+  "us_hr_cert": {
+   "en": "HIGH-RISK country: before the dog LEAVES the US, get the \"Certification of U.S.-Issued Rabies Vaccination\" form completed by a USDA-accredited vet and endorsed by USDA. Microchip before the rabies shot, first shot at 12 weeks+ and 28+ days before return.",
+   "es": "País de ALTO RIESGO: antes de que el perro SALGA de EE. UU., obtenga el formulario «Certification of U.S.-Issued Rabies Vaccination» completado por un veterinario acreditado por USDA y refrendado por USDA. Microchip antes de la vacuna antirrábica; primera dosis a las 12 semanas o más y 28 días o más antes del regreso.",
+   "it": "Paese ad ALTO RISCHIO: prima che il cane LASCI gli Stati Uniti, ottenga il modulo «Certification of U.S.-Issued Rabies Vaccination» compilato da un veterinario accreditato USDA e vistato dall’USDA. Microchip prima del vaccino antirabbico; prima dose a 12 settimane o più e 28 giorni o più prima del rientro.",
+   "fr": "Pays à HAUT RISQUE : avant que le chien ne QUITTE les États-Unis, faites remplir le formulaire « Certification of U.S.-Issued Rabies Vaccination » par un vétérinaire accrédité USDA et viser par l’USDA. Micropuce avant la vaccination antirabique, première injection à 12 semaines ou plus et au moins 28 jours avant le retour.",
+   "de": "HOCHRISIKOLAND: Bevor der Hund die USA VERLÄSST, lassen Sie das Formular „Certification of U.S.-Issued Rabies Vaccination“ von einem USDA-akkreditierten Tierarzt ausfüllen und vom USDA beglaubigen. Mikrochip vor der Tollwutimpfung, erste Impfung ab 12 Wochen und mindestens 28 Tage vor der Rückkehr.",
+   "ja": "高リスク国：犬が米国を出発する前に、USDA 認定獣医師が記入し USDA が裏書きした「Certification of U.S.-Issued Rabies Vaccination」を取得してください。狂犬病ワクチンの前にマイクロチップを装着し、初回接種は生後 12 週以降、帰国の 28 日以上前に行います。"
+  },
+  "us_nws": {
+   "en": "Dogs returning to the US from Mexico (NWS-affected): health certificate signed by an OFFICIAL Mexican government vet confirming NWS inspection within 5 days of travel and no infestation.",
+   "es": "Perros que regresan a EE. UU. desde México (afectado por NWS): certificado de salud firmado por un veterinario OFICIAL del gobierno mexicano que confirme la inspección NWS dentro de los 5 días del viaje y la ausencia de infestación.",
+   "it": "Cani che rientrano negli Stati Uniti dal Messico (interessato dal NWS): certificato sanitario firmato da un veterinario UFFICIALE del governo messicano che confermi l’ispezione NWS entro i 5 giorni del viaggio e l’assenza di infestazione.",
+   "fr": "Chiens revenant aux États-Unis depuis le Mexique (touché par le NWS) : certificat sanitaire signé par un vétérinaire OFFICIEL du gouvernement mexicain confirmant l’inspection NWS dans les 5 jours précédant le voyage et l’absence d’infestation.",
+   "de": "Hunde, die aus Mexiko (von NWS betroffen) in die USA zurückkehren: Gesundheitszeugnis, unterschrieben von einem OFFIZIELLEN Tierarzt der mexikanischen Regierung, das die NWS-Untersuchung innerhalb von 5 Tagen vor der Reise und das Fehlen eines Befalls bestätigt.",
+   "ja": "メキシコ（NWS 発生地域）から米国へ戻る犬：旅行前 5 日以内の NWS 検査と寄生がないことを確認した、メキシコ政府の公式獣医師が署名した健康証明書。"
+  },
+  "us_state": {
+   "en": "US state entry: check the state certificate of veterinary inspection (CVI) and rabies rule for {state} (below). Many airlines also ask for a CVI.",
+   "es": "Entrada a un estado de EE. UU.: revise el certificado de inspección veterinaria estatal (CVI) y la norma de rabia de {state} (abajo). Muchas aerolíneas también piden un CVI.",
+   "it": "Ingresso in uno Stato degli Stati Uniti: verifichi il certificato di ispezione veterinaria statale (CVI) e la norma antirabbica di {state} (sotto). Molte compagnie chiedono anche un CVI.",
+   "fr": "Entrée dans un État américain : vérifiez le certificat d’inspection vétérinaire de l’État (CVI) et la règle antirabique de {state} (ci-dessous). De nombreuses compagnies demandent aussi un CVI.",
+   "de": "Einreise in einen US-Bundesstaat: Prüfen Sie das staatliche tierärztliche Untersuchungszeugnis (CVI) und die Tollwutregel von {state} (unten). Viele Airlines verlangen ebenfalls ein CVI.",
+   "ja": "米国の州への入国：{state} の州発行の獣医検査証明書（CVI）と狂犬病に関する規定（下記）をご確認ください。多くの航空会社も CVI を求めます。"
+  },
+  "day_carrier": {
+   "en": "Pet stays in the carrier from security to arrival; at TSA you carry the pet through the walk-through while the carrier is X-rayed. Find the post-security pet relief area before boarding.",
+   "es": "La mascota permanece en la transportadora desde el control de seguridad hasta la llegada; en la TSA usted lleva a la mascota por el arco mientras la transportadora pasa por rayos X. Localice el área de alivio para mascotas después del control de seguridad antes de embarcar.",
+   "it": "L’animale resta nel trasportino dal controllo di sicurezza fino all’arrivo; alla TSA Lei porta l’animale attraverso l’arco mentre il trasportino passa ai raggi X. Individui l’area di sgambamento dopo il controllo di sicurezza prima di imbarcarsi.",
+   "fr": "L’animal reste dans sa caisse du contrôle de sécurité jusqu’à l’arrivée ; à la TSA, vous portez l’animal dans vos bras pour passer le portique pendant que la caisse passe aux rayons X. Repérez avant l’embarquement l’espace de détente pour animaux situé après le contrôle de sécurité.",
+   "de": "Das Tier bleibt von der Sicherheitskontrolle bis zur Ankunft in der Transportbox; an der TSA tragen Sie das Tier durch den Metalldetektor, während die Box geröntgt wird. Suchen Sie vor dem Einsteigen die Toilettenstation für Tiere hinter der Sicherheitskontrolle.",
+   "ja": "ペットは保安検査から到着までキャリーに入れたままにします。TSA では、キャリーを X 線検査に通す間、ペットを抱いて金属探知機を通過します。搭乗前に、保安検査場の先にあるペット用トイレをご確認ください。"
+  },
+  "gb_no_cabin": {
+   "en": "No airline can fly your pet INTO Great Britain in the cabin. Options: (1) cargo/hold on a GOV.UK-approved route, usually booked through a pet shipper (quote needed), or (2) fly in-cabin to Paris CDG / Amsterdam AMS (EU rules), then LeShuttle by car or the IJmuiden-Newcastle ferry.",
+   "fr": "Aucune compagnie ne peut transporter votre animal EN CABINE vers la Grande-Bretagne. Options : (1) fret/soute sur une liaison approuvée par GOV.UK, généralement réservée par l’intermédiaire d’un transporteur d’animaux (devis nécessaire), ou (2) vol en cabine jusqu’à Paris CDG / Amsterdam AMS (règles de l’UE), puis LeShuttle en voiture ou le ferry IJmuiden-Newcastle.",
+   "de": "Keine Airline kann Ihr Tier in der Kabine NACH Großbritannien befördern. Optionen: (1) Fracht/Frachtraum auf einer von GOV.UK zugelassenen Route, meist über einen Tierspediteur gebucht (Angebot erforderlich), oder (2) in der Kabine nach Paris CDG / Amsterdam AMS fliegen (EU-Regeln), dann mit dem Auto per LeShuttle oder mit der Fähre IJmuiden–Newcastle.",
+   "ja": "英国（グレートブリテン）へペットを機内持ち込みで運べる航空会社はありません。選択肢：(1) GOV.UK 承認ルートでの貨物／貨物室輸送（通常はペット輸送業者を通じて予約、見積もりが必要）、または (2) パリ CDG／アムステルダム AMS まで機内持ち込みで飛び（EU 規則）、その後レンタカーで LeShuttle、または IJmuiden–Newcastle 間のフェリーを利用。",
+   "es": "Ninguna aerolínea puede volar su mascota HACIA Gran Bretaña en cabina. Opciones: (1) carga/bodega en una ruta aprobada por GOV.UK, normalmente reservada a través de un transportista de mascotas (se necesita cotización), o (2) volar en cabina a París CDG / Ámsterdam AMS (normas de la UE), luego LeShuttle en auto o el ferry IJmuiden-Newcastle.",
+   "it": "Nessuna compagnia può far volare il Suo animale VERSO la Gran Bretagna in cabina. Opzioni: (1) cargo/stiva su una rotta approvata da GOV.UK, di solito prenotata tramite un trasportatore di animali (serve un preventivo), oppure (2) volare in cabina fino a Parigi CDG / Amsterdam AMS (norme UE), poi LeShuttle in auto o il traghetto IJmuiden–Newcastle."
+  },
+  "mx_return_nws": {
+   "en": "Screwworm trap: to come back into the US, your dog needs a certificate signed by an OFFICIAL Mexican government (SENASICA) vet, NWS inspection within 5 days of the flight. Book that vet in Cancún/CDMX before you fly out.",
+   "fr": "Piège du ver en vis : pour revenir aux États-Unis, votre chien a besoin d’un certificat signé par un vétérinaire OFFICIEL du gouvernement mexicain (SENASICA), avec inspection NWS dans les 5 jours précédant le vol. Réservez ce vétérinaire à Cancún/Mexico avant votre départ.",
+   "de": "Schraubenwurm-Falle: Für die Rückkehr in die USA braucht Ihr Hund ein Zeugnis, unterschrieben von einem OFFIZIELLEN Tierarzt der mexikanischen Regierung (SENASICA), mit NWS-Untersuchung innerhalb von 5 Tagen vor dem Flug. Vereinbaren Sie diesen Tierarzt in Cancún/Mexiko-Stadt, bevor Sie abreisen.",
+   "ja": "ラセンウジバエの注意点：米国へ戻るには、メキシコ政府（SENASICA）の公式獣医師が署名した証明書（フライト前 5 日以内の NWS 検査）が犬に必要です。出発前にカンクン／メキシコシティでその獣医師を予約してください。",
+   "es": "Trampa del gusano barrenador: para regresar a EE. UU., su perro necesita un certificado firmado por un veterinario OFICIAL del gobierno mexicano (SENASICA), inspección NWS dentro de los 5 días del vuelo. Reserve ese veterinario en Cancún/CDMX antes de salir.",
+   "it": "Trappola del verme della vite del Nuovo Mondo: per rientrare negli Stati Uniti, il Suo cane ha bisogno di un certificato firmato da un veterinario UFFICIALE del governo messicano (SENASICA), con ispezione NWS entro i 5 giorni del volo. Prenoti quel veterinario a Cancún/Città del Messico prima di partire."
+  },
+  "ca_return_cdc": {
+   "en": "US ↔ Canada: the dog still needs a CDC Dog Import Form receipt to re-enter the US (Canada is low-risk, so the receipt is enough; valid 6 months for multiple entries).",
+   "fr": "États-Unis ↔ Canada : le chien a tout de même besoin du reçu du CDC Dog Import Form pour rentrer aux États-Unis (le Canada est à faible risque, le reçu suffit donc ; valable 6 mois pour plusieurs entrées).",
+   "de": "USA ↔ Kanada: Der Hund braucht für die Wiedereinreise in die USA dennoch die Bestätigung des CDC Dog Import Form (Kanada gilt als risikoarm, daher genügt die Bestätigung; 6 Monate gültig für mehrere Einreisen).",
+   "ja": "米国 ↔ カナダ：米国へ再入国する際も、犬には CDC Dog Import Form の受領書が必要です（カナダは低リスクのため受領書で足ります。複数回の入国に 6 か月間有効）。",
+   "es": "EE. UU. ↔ Canadá: el perro aún necesita un recibo del CDC Dog Import Form para reingresar a EE. UU. (Canadá es de bajo riesgo, así que el recibo basta; válido 6 meses para múltiples entradas).",
+   "it": "Stati Uniti ↔ Canada: il cane ha comunque bisogno della ricevuta del CDC Dog Import Form per rientrare negli Stati Uniti (il Canada è a basso rischio, quindi basta la ricevuta; valida 6 mesi per più ingressi)."
+  },
+  "do_high_risk": {
+   "en": "Dominican Republic is on the CDC HIGH-RISK dog rabies list (Apr 2026). Get the USDA-endorsed \"Certification of U.S.-Issued Rabies Vaccination\" BEFORE leaving the US, or plan for a CDC Animal Care Facility on return. United carries no pets to/from DR; Delta no in-cabin pets originating in DR.",
+   "fr": "La République dominicaine figure sur la liste CDC des pays à HAUT RISQUE de rage canine (avril 2026). Obtenez le « Certification of U.S.-Issued Rabies Vaccination » visé par l’USDA AVANT de quitter les États-Unis, ou prévoyez un passage par une CDC Animal Care Facility au retour. United ne transporte aucun animal vers ou depuis la République dominicaine ; Delta n’accepte pas d’animal en cabine au départ de la République dominicaine.",
+   "de": "Die Dominikanische Republik steht auf der CDC-Liste der Länder mit HOHEM Risiko für Hundetollwut (April 2026). Besorgen Sie die vom USDA beglaubigte „Certification of U.S.-Issued Rabies Vaccination“ VOR der Abreise aus den USA, oder planen Sie bei der Rückkehr eine CDC Animal Care Facility ein. United befördert keine Tiere von/nach DR; Delta nimmt keine Tiere in der Kabine mit, deren Reise in DR beginnt.",
+   "ja": "ドミニカ共和国は、CDC の犬の狂犬病「高リスク」国リストに掲載されています（2026 年 4 月）。米国を出発する前に USDA 裏書き済みの「Certification of U.S.-Issued Rabies Vaccination」を取得するか、帰国時に CDC Animal Care Facility を利用する計画を立ててください。United はドミニカ共和国との間でペットを運びません。Delta はドミニカ共和国発のペットの機内持ち込みを認めていません。",
+   "es": "La República Dominicana está en la lista de ALTO RIESGO de rabia canina de los CDC (abr 2026). Obtenga el «Certification of U.S.-Issued Rabies Vaccination» refrendado por USDA ANTES de salir de EE. UU., o planifique una CDC Animal Care Facility al regreso. United no transporta mascotas hacia/desde RD; Delta no admite mascotas en cabina con origen en RD.",
+   "it": "La Repubblica Dominicana è sull’elenco CDC dei Paesi ad ALTO RISCHIO di rabbia canina (aprile 2026). Ottenga il «Certification of U.S.-Issued Rabies Vaccination» vistato dall’USDA PRIMA di lasciare gli Stati Uniti, oppure preveda una CDC Animal Care Facility al rientro. United non trasporta animali da/verso la RD; Delta non ammette animali in cabina con origine nella RD."
+  },
+  "hr_transit": {
+   "en": "Turkey and Qatar are on the CDC high-risk list. Check CDC rules for transits via IST/DOH before booking a US-bound dog on this airline.",
+   "fr": "La Turquie et le Qatar figurent sur la liste CDC des pays à haut risque. Vérifiez les règles du CDC pour les transits via IST/DOH avant de réserver, sur cette compagnie, un chien à destination des États-Unis.",
+   "de": "Die Türkei und Katar stehen auf der CDC-Liste der Hochrisikoländer. Prüfen Sie die CDC-Regeln für Transits über IST/DOH, bevor Sie auf dieser Airline einen Hund mit Ziel USA buchen.",
+   "ja": "トルコとカタールは CDC の高リスク国リストに掲載されています。この航空会社で米国行きの犬を予約する前に、IST／DOH 経由の乗り継ぎに関する CDC の規定をご確認ください。",
+   "es": "Turquía y Qatar están en la lista de alto riesgo de los CDC. Revise las normas de los CDC para tránsitos vía IST/DOH antes de reservar un perro con destino a EE. UU. en esta aerolínea.",
+   "it": "Turchia e Qatar sono sull’elenco CDC ad alto rischio. Verifichi le norme CDC per i transiti via IST/DOH prima di prenotare un cane diretto negli Stati Uniti su questa compagnia."
+  },
+  "us_age": {
+   "en": "Dogs must be at least 6 months old to enter the US (CDC), whatever the airline minimum age says.",
+   "fr": "Les chiens doivent avoir au moins 6 mois pour entrer aux États-Unis (CDC), quel que soit l’âge minimum indiqué par la compagnie.",
+   "de": "Hunde müssen mindestens 6 Monate alt sein, um in die USA einzureisen (CDC), unabhängig vom Mindestalter der Airline.",
+   "ja": "米国に入国する犬は、航空会社の最低月齢にかかわらず、生後 6 か月以上である必要があります（CDC）。",
+   "es": "Los perros deben tener al menos 6 meses para entrar a EE. UU. (CDC), sea cual sea la edad mínima que indique la aerolínea.",
+   "it": "I cani devono avere almeno 6 mesi per entrare negli Stati Uniti (CDC), qualunque sia l’età minima indicata dalla compagnia."
+  },
+  "hi_quarantine": {
+   "en": "Hawaii is rabies-free: miss the paperwork and your pet can face up to 120 days of quarantine at your cost. Health certificate ≤14 days before arrival; no animal arrivals in Honolulu after 10 pm.",
+   "fr": "Hawaï est indemne de rage : s’il manque des documents, votre animal peut être placé jusqu’à 120 jours en quarantaine à vos frais. Certificat sanitaire établi au plus tard 14 jours avant l’arrivée ; aucune arrivée d’animaux à Honolulu après 22 h.",
+   "de": "Hawaii ist tollwutfrei: Fehlen Unterlagen, kann Ihr Tier bis zu 120 Tage auf Ihre Kosten in Quarantäne kommen. Gesundheitszeugnis höchstens 14 Tage vor der Ankunft; in Honolulu keine Tieranreisen nach 22 Uhr.",
+   "ja": "ハワイは狂犬病の清浄地域です。書類に不備があると、ペットは最長 120 日間、飼い主負担で検疫される場合があります。健康証明書は到着前 14 日以内に発行されたもの。ホノルルでは午後 10 時以降の動物の到着は受け付けていません。",
+   "es": "Hawái está libre de rabia: si faltan documentos, su mascota puede enfrentar hasta 120 días de cuarentena a su costo. Certificado de salud ≤14 días antes de la llegada; no se admiten llegadas de animales en Honolulu después de las 10 p. m.",
+   "it": "Le Hawaii sono indenni dalla rabbia: se mancano i documenti, l’animale può affrontare fino a 120 giorni di quarantena a Sue spese. Certificato sanitario ≤ 14 giorni prima dell’arrivo; a Honolulu non si accettano arrivi di animali dopo le 22:00."
+  }
+ },
+ "traps": {
+  "gb_no_cabin": {
+   "en": "No airline can fly your pet INTO Great Britain in the cabin. Options: (1) cargo/hold on a GOV.UK-approved route, usually booked through a pet shipper (quote needed), or (2) fly in-cabin to Paris CDG / Amsterdam AMS (EU rules), then LeShuttle by car or the IJmuiden-Newcastle ferry.",
+   "es": "Ninguna aerolínea puede volar su mascota HACIA Gran Bretaña en cabina. Opciones: (1) carga/bodega en una ruta aprobada por GOV.UK, normalmente reservada a través de un transportista de mascotas (se necesita cotización), o (2) volar en cabina a París CDG / Ámsterdam AMS (normas de la UE), luego LeShuttle en auto o el ferry IJmuiden-Newcastle.",
+   "it": "Nessuna compagnia può far volare il Suo animale VERSO la Gran Bretagna in cabina. Opzioni: (1) cargo/stiva su una rotta approvata da GOV.UK, di solito prenotata tramite un trasportatore di animali (serve un preventivo), oppure (2) volare in cabina fino a Parigi CDG / Amsterdam AMS (norme UE), poi LeShuttle in auto o il traghetto IJmuiden–Newcastle.",
+   "fr": "Aucune compagnie ne peut transporter votre animal EN CABINE vers la Grande-Bretagne. Options : (1) fret/soute sur une liaison approuvée par GOV.UK, généralement réservée par l’intermédiaire d’un transporteur d’animaux (devis nécessaire), ou (2) vol en cabine jusqu’à Paris CDG / Amsterdam AMS (règles de l’UE), puis LeShuttle en voiture ou le ferry IJmuiden-Newcastle.",
+   "de": "Keine Airline kann Ihr Tier in der Kabine NACH Großbritannien befördern. Optionen: (1) Fracht/Frachtraum auf einer von GOV.UK zugelassenen Route, meist über einen Tierspediteur gebucht (Angebot erforderlich), oder (2) in der Kabine nach Paris CDG / Amsterdam AMS fliegen (EU-Regeln), dann mit dem Auto per LeShuttle oder mit der Fähre IJmuiden–Newcastle.",
+   "ja": "英国（グレートブリテン）へペットを機内持ち込みで運べる航空会社はありません。選択肢：(1) GOV.UK 承認ルートでの貨物／貨物室輸送（通常はペット輸送業者を通じて予約、見積もりが必要）、または (2) パリ CDG／アムステルダム AMS まで機内持ち込みで飛び（EU 規則）、その後レンタカーで LeShuttle、または IJmuiden–Newcastle 間のフェリーを利用。"
+  },
+  "mx_return_nws": {
+   "en": "Screwworm trap: to come back into the US, your dog needs a certificate signed by an OFFICIAL Mexican government (SENASICA) vet, NWS inspection within 5 days of the flight. Book that vet in Cancún/CDMX before you fly out.",
+   "es": "Trampa del gusano barrenador: para regresar a EE. UU., su perro necesita un certificado firmado por un veterinario OFICIAL del gobierno mexicano (SENASICA), inspección NWS dentro de los 5 días del vuelo. Reserve ese veterinario en Cancún/CDMX antes de salir.",
+   "it": "Trappola del verme della vite del Nuovo Mondo: per rientrare negli Stati Uniti, il Suo cane ha bisogno di un certificato firmato da un veterinario UFFICIALE del governo messicano (SENASICA), con ispezione NWS entro i 5 giorni del volo. Prenoti quel veterinario a Cancún/Città del Messico prima di partire.",
+   "fr": "Piège du ver en vis : pour revenir aux États-Unis, votre chien a besoin d’un certificat signé par un vétérinaire OFFICIEL du gouvernement mexicain (SENASICA), avec inspection NWS dans les 5 jours précédant le vol. Réservez ce vétérinaire à Cancún/Mexico avant votre départ.",
+   "de": "Schraubenwurm-Falle: Für die Rückkehr in die USA braucht Ihr Hund ein Zeugnis, unterschrieben von einem OFFIZIELLEN Tierarzt der mexikanischen Regierung (SENASICA), mit NWS-Untersuchung innerhalb von 5 Tagen vor dem Flug. Vereinbaren Sie diesen Tierarzt in Cancún/Mexiko-Stadt, bevor Sie abreisen.",
+   "ja": "ラセンウジバエの注意点：米国へ戻るには、メキシコ政府（SENASICA）の公式獣医師が署名した証明書（フライト前 5 日以内の NWS 検査）が犬に必要です。出発前にカンクン／メキシコシティでその獣医師を予約してください。"
+  },
+  "ca_return_cdc": {
+   "en": "US ↔ Canada: the dog still needs a CDC Dog Import Form receipt to re-enter the US (Canada is low-risk, so the receipt is enough; valid 6 months for multiple entries).",
+   "es": "EE. UU. ↔ Canadá: el perro aún necesita un recibo del CDC Dog Import Form para reingresar a EE. UU. (Canadá es de bajo riesgo, así que el recibo basta; válido 6 meses para múltiples entradas).",
+   "it": "Stati Uniti ↔ Canada: il cane ha comunque bisogno della ricevuta del CDC Dog Import Form per rientrare negli Stati Uniti (il Canada è a basso rischio, quindi basta la ricevuta; valida 6 mesi per più ingressi).",
+   "fr": "États-Unis ↔ Canada : le chien a tout de même besoin du reçu du CDC Dog Import Form pour rentrer aux États-Unis (le Canada est à faible risque, le reçu suffit donc ; valable 6 mois pour plusieurs entrées).",
+   "de": "USA ↔ Kanada: Der Hund braucht für die Wiedereinreise in die USA dennoch die Bestätigung des CDC Dog Import Form (Kanada gilt als risikoarm, daher genügt die Bestätigung; 6 Monate gültig für mehrere Einreisen).",
+   "ja": "米国 ↔ カナダ：米国へ再入国する際も、犬には CDC Dog Import Form の受領書が必要です（カナダは低リスクのため受領書で足ります。複数回の入国に 6 か月間有効）。"
+  },
+  "do_high_risk": {
+   "en": "Dominican Republic is on the CDC HIGH-RISK dog rabies list (Apr 2026). Get the USDA-endorsed \"Certification of U.S.-Issued Rabies Vaccination\" BEFORE leaving the US, or plan for a CDC Animal Care Facility on return. United carries no pets to/from DR; Delta no in-cabin pets originating in DR.",
+   "es": "La República Dominicana está en la lista de ALTO RIESGO de rabia canina de los CDC (abr 2026). Obtenga el «Certification of U.S.-Issued Rabies Vaccination» refrendado por USDA ANTES de salir de EE. UU., o planifique una CDC Animal Care Facility al regreso. United no transporta mascotas hacia/desde RD; Delta no admite mascotas en cabina con origen en RD.",
+   "it": "La Repubblica Dominicana è sull’elenco CDC dei Paesi ad ALTO RISCHIO di rabbia canina (aprile 2026). Ottenga il «Certification of U.S.-Issued Rabies Vaccination» vistato dall’USDA PRIMA di lasciare gli Stati Uniti, oppure preveda una CDC Animal Care Facility al rientro. United non trasporta animali da/verso la RD; Delta non ammette animali in cabina con origine nella RD.",
+   "fr": "La République dominicaine figure sur la liste CDC des pays à HAUT RISQUE de rage canine (avril 2026). Obtenez le « Certification of U.S.-Issued Rabies Vaccination » visé par l’USDA AVANT de quitter les États-Unis, ou prévoyez un passage par une CDC Animal Care Facility au retour. United ne transporte aucun animal vers ou depuis la République dominicaine ; Delta n’accepte pas d’animal en cabine au départ de la République dominicaine.",
+   "de": "Die Dominikanische Republik steht auf der CDC-Liste der Länder mit HOHEM Risiko für Hundetollwut (April 2026). Besorgen Sie die vom USDA beglaubigte „Certification of U.S.-Issued Rabies Vaccination“ VOR der Abreise aus den USA, oder planen Sie bei der Rückkehr eine CDC Animal Care Facility ein. United befördert keine Tiere von/nach DR; Delta nimmt keine Tiere in der Kabine mit, deren Reise in DR beginnt.",
+   "ja": "ドミニカ共和国は、CDC の犬の狂犬病「高リスク」国リストに掲載されています（2026 年 4 月）。米国を出発する前に USDA 裏書き済みの「Certification of U.S.-Issued Rabies Vaccination」を取得するか、帰国時に CDC Animal Care Facility を利用する計画を立ててください。United はドミニカ共和国との間でペットを運びません。Delta はドミニカ共和国発のペットの機内持ち込みを認めていません。"
+  },
+  "hr_transit": {
+   "en": "Turkey and Qatar are on the CDC high-risk list. Check CDC rules for transits via IST/DOH before booking a US-bound dog on this airline.",
+   "es": "Turquía y Qatar están en la lista de alto riesgo de los CDC. Revise las normas de los CDC para tránsitos vía IST/DOH antes de reservar un perro con destino a EE. UU. en esta aerolínea.",
+   "it": "Turchia e Qatar sono sull’elenco CDC ad alto rischio. Verifichi le norme CDC per i transiti via IST/DOH prima di prenotare un cane diretto negli Stati Uniti su questa compagnia.",
+   "fr": "La Turquie et le Qatar figurent sur la liste CDC des pays à haut risque. Vérifiez les règles du CDC pour les transits via IST/DOH avant de réserver, sur cette compagnie, un chien à destination des États-Unis.",
+   "de": "Die Türkei und Katar stehen auf der CDC-Liste der Hochrisikoländer. Prüfen Sie die CDC-Regeln für Transits über IST/DOH, bevor Sie auf dieser Airline einen Hund mit Ziel USA buchen.",
+   "ja": "トルコとカタールは CDC の高リスク国リストに掲載されています。この航空会社で米国行きの犬を予約する前に、IST／DOH 経由の乗り継ぎに関する CDC の規定をご確認ください。"
+  },
+  "us_age": {
+   "en": "Dogs must be at least 6 months old to enter the US (CDC), whatever the airline minimum age says.",
+   "es": "Los perros deben tener al menos 6 meses para entrar a EE. UU. (CDC), sea cual sea la edad mínima que indique la aerolínea.",
+   "it": "I cani devono avere almeno 6 mesi per entrare negli Stati Uniti (CDC), qualunque sia l’età minima indicata dalla compagnia.",
+   "fr": "Les chiens doivent avoir au moins 6 mois pour entrer aux États-Unis (CDC), quel que soit l’âge minimum indiqué par la compagnie.",
+   "de": "Hunde müssen mindestens 6 Monate alt sein, um in die USA einzureisen (CDC), unabhängig vom Mindestalter der Airline.",
+   "ja": "米国に入国する犬は、航空会社の最低月齢にかかわらず、生後 6 か月以上である必要があります（CDC）。"
+  },
+  "hi_quarantine": {
+   "en": "Hawaii is rabies-free: miss the paperwork and your pet can face up to 120 days of quarantine at your cost. Health certificate ≤14 days before arrival; no animal arrivals in Honolulu after 10 pm.",
+   "es": "Hawái está libre de rabia: si faltan documentos, su mascota puede enfrentar hasta 120 días de cuarentena a su costo. Certificado de salud ≤14 días antes de la llegada; no se admiten llegadas de animales en Honolulu después de las 10 p. m.",
+   "it": "Le Hawaii sono indenni dalla rabbia: se mancano i documenti, l’animale può affrontare fino a 120 giorni di quarantena a Sue spese. Certificato sanitario ≤ 14 giorni prima dell’arrivo; a Honolulu non si accettano arrivi di animali dopo le 22:00.",
+   "fr": "Hawaï est indemne de rage : s’il manque des documents, votre animal peut être placé jusqu’à 120 jours en quarantaine à vos frais. Certificat sanitaire établi au plus tard 14 jours avant l’arrivée ; aucune arrivée d’animaux à Honolulu après 22 h.",
+   "de": "Hawaii ist tollwutfrei: Fehlen Unterlagen, kann Ihr Tier bis zu 120 Tage auf Ihre Kosten in Quarantäne kommen. Gesundheitszeugnis höchstens 14 Tage vor der Ankunft; in Honolulu keine Tieranreisen nach 22 Uhr.",
+   "ja": "ハワイは狂犬病の清浄地域です。書類に不備があると、ペットは最長 120 日間、飼い主負担で検疫される場合があります。健康証明書は到着前 14 日以内に発行されたもの。ホノルルでは午後 10 時以降の動物の到着は受け付けていません。"
+  }
+ },
+ "entry": {
+  "CA": {
+   "en": "Dogs and cats 3 months+: valid rabies vaccination certificate (licensed vet, English or French, identifies the animal). Under 3 months: proof of age. No separate health certificate for accompanied personal dogs over 8 months.",
+   "fr": "Chiens et chats de 3 mois et plus : certificat de vaccination antirabique valide (vétérinaire agréé, en anglais ou en français, identifiant l’animal). Moins de 3 mois : preuve d’âge. Pas de certificat sanitaire distinct pour les chiens de compagnie accompagnés de plus de 8 mois.",
+   "de": "Hunde und Katzen ab 3 Monaten: gültiges Tollwutimpfzeugnis (zugelassener Tierarzt, Englisch oder Französisch, mit Identifizierung des Tieres). Unter 3 Monaten: Altersnachweis. Kein gesondertes Gesundheitszeugnis für begleitete Hunde in Privatbesitz über 8 Monate.",
+   "ja": "生後 3 か月以上の犬と猫：有効な狂犬病予防接種証明書（認可獣医師による発行、英語またはフランス語、動物を特定できるもの）。生後 3 か月未満：年齢を証明するもの。同伴する生後 8 か月超の家庭犬には、別途の健康証明書は不要です。",
+   "it": "Cani e gatti da 3 mesi in su: certificato di vaccinazione antirabbica valido (veterinario autorizzato, in inglese o francese, che identifichi l’animale). Sotto i 3 mesi: prova dell’età. Nessun certificato sanitario separato per i cani da compagnia accompagnati di oltre 8 mesi.",
+   "es": "Perros y gatos de 3 meses o más: certificado de vacunación antirrábica vigente (emitido por un veterinario con licencia, en inglés o francés, que identifique al animal). Menores de 3 meses: comprobante de edad. No se exige un certificado sanitario aparte para perros personales acompañados de más de 8 meses."
+  },
+  "MX": {
+   "en": "Dogs: New World Screwworm (NWS) Inspection Certificate signed by a USDA-accredited vet within 5 days before entry (no APHIS endorsement). Cats: no certificate. Both: SENASICA physical inspection on arrival (healthy, no ectoparasites, no fresh or healing wounds, clean carrier).",
+   "fr": "Chiens : New World Screwworm (NWS) Inspection Certificate signé par un vétérinaire accrédité USDA dans les 5 jours précédant l’entrée (pas de visa APHIS). Chats : aucun certificat. Pour les deux : inspection physique de SENASICA à l’arrivée (en bonne santé, sans parasites externes, sans plaie récente ou en voie de cicatrisation, caisse propre).",
+   "de": "Hunde: New World Screwworm (NWS) Inspection Certificate, unterschrieben von einem USDA-akkreditierten Tierarzt innerhalb von 5 Tagen vor der Einreise (keine APHIS-Beglaubigung). Katzen: kein Zertifikat. Beide: körperliche Untersuchung durch SENASICA bei der Ankunft (gesund, ohne Ektoparasiten, ohne frische oder heilende Wunden, saubere Transportbox).",
+   "ja": "犬：入国前 5 日以内に USDA 認定獣医師が署名した New World Screwworm (NWS) Inspection Certificate（APHIS の裏書き不要）。猫：証明書は不要。犬・猫とも：到着時に SENASICA による検査（健康であること、外部寄生虫がいないこと、新しい傷や治りかけの傷がないこと、キャリーが清潔であること）。",
+   "it": "Cani: New World Screwworm (NWS) Inspection Certificate firmato da un veterinario accreditato USDA entro i 5 giorni precedenti l’ingresso (nessun visto APHIS). Gatti: nessun certificato. Per entrambi: ispezione fisica di SENASICA all’arrivo (in salute, senza ectoparassiti, senza ferite fresche o in cicatrizzazione, trasportino pulito).",
+   "es": "Perros: constancia de inspección contra el gusano barrenador del ganado (NWS) firmada por un veterinario acreditado por el USDA dentro de los 5 días previos al ingreso (sin refrendo de APHIS). Gatos: sin certificado. Ambos: inspección física de SENASICA a la llegada (animal sano, sin ectoparásitos, sin heridas recientes ni en cicatrización, transportadora limpia)."
+  },
+  "GB": {
+   "en": "Microchip, rabies vaccine (wait 21 days after primary), GB pet health certificate (US: USDA-accredited vet + USDA endorsement, within 10 days of arrival), dogs: tapeworm treatment by a vet 24-120 h before arrival. By air: cargo/hold ONLY on an approved route, never in the cabin (assistance dogs excepted).",
+   "fr": "Micropuce, vaccin antirabique (21 jours d’attente après la primo-vaccination), certificat sanitaire pour animal vers la Grande-Bretagne (États-Unis : vétérinaire accrédité USDA + visa USDA, dans les 10 jours précédant l’arrivée), chiens : traitement contre le ténia par un vétérinaire 24 à 120 h avant l’arrivée. Par avion : fret/soute UNIQUEMENT sur une liaison approuvée, jamais en cabine (chiens d’assistance exceptés).",
+   "de": "Mikrochip, Tollwutimpfung (21 Tage Wartezeit nach der Erstimpfung), Gesundheitszeugnis für Tiere nach Großbritannien (USA: USDA-akkreditierter Tierarzt + USDA-Beglaubigung, innerhalb von 10 Tagen vor der Ankunft), Hunde: Bandwurmbehandlung durch einen Tierarzt 24–120 h vor der Ankunft. Per Flugzeug: NUR Fracht/Frachtraum auf einer zugelassenen Route, nie in der Kabine (Assistenzhunde ausgenommen).",
+   "ja": "マイクロチップ、狂犬病ワクチン（初回接種後 21 日間の待機）、英国向けペット健康証明書（米国：USDA 認定獣医師＋USDA 裏書き、到着前 10 日以内）、犬：到着の 24～120 時間前に獣医師による条虫駆除。航空機の場合：承認されたルートでの貨物／貨物室輸送のみ、機内持ち込みは不可（補助犬を除く）。",
+   "it": "Microchip, vaccino antirabbico (attesa di 21 giorni dopo la dose primaria), certificato sanitario per animali verso la Gran Bretagna (Stati Uniti: veterinario accreditato USDA + visto USDA, entro i 10 giorni precedenti l’arrivo), cani: trattamento contro la tenia eseguito da un veterinario 24–120 h prima dell’arrivo. In aereo: SOLO cargo/stiva su una rotta approvata, mai in cabina (cani di assistenza esclusi).",
+   "es": "Microchip, vacuna antirrábica (espera de 21 días tras la primovacunación), certificado sanitario para mascotas de GB (EE. UU.: veterinario acreditado por el USDA + refrendo del USDA, dentro de los 10 días previos a la llegada); perros: tratamiento contra la tenia administrado por un veterinario entre 24 y 120 h antes de la llegada. Por avión: SOLO como carga o en bodega por una ruta aprobada, nunca en cabina (salvo perros de asistencia)."
+  },
+  "DE": {
+   "en": "ISO microchip BEFORE rabies vaccine; wait 21 days after primary rabies; EU health certificate by USDA-accredited vet, USDA-endorsed (VEHCS), within 10 days of arrival. Lufthansa: dogs/cats 15 weeks+ to/from/via Germany.",
+   "fr": "Micropuce ISO AVANT le vaccin antirabique ; 21 jours d’attente après la primo-vaccination antirabique ; certificat sanitaire de l’UE établi par un vétérinaire accrédité USDA et visé par l’USDA (VEHCS), dans les 10 jours précédant l’arrivée. Lufthansa : chiens/chats de 15 semaines et plus à destination, en provenance ou via l’Allemagne.",
+   "de": "ISO-Mikrochip VOR der Tollwutimpfung; 21 Tage Wartezeit nach der Tollwut-Erstimpfung; EU-Gesundheitszeugnis von einem USDA-akkreditierten Tierarzt, vom USDA beglaubigt (VEHCS), innerhalb von 10 Tagen vor der Ankunft. Lufthansa: Hunde/Katzen ab 15 Wochen nach, aus oder über Deutschland.",
+   "ja": "狂犬病ワクチンの前に ISO マイクロチップを装着、狂犬病の初回接種後 21 日間の待機、USDA 認定獣医師による EU 健康証明書と USDA 裏書き（VEHCS）、到着前 10 日以内。Lufthansa：ドイツへ向かう、ドイツから出発する、またはドイツを経由する生後 15 週以上の犬・猫。",
+   "it": "Microchip ISO PRIMA del vaccino antirabbico; attesa di 21 giorni dopo la dose primaria antirabbica; certificato sanitario UE rilasciato da un veterinario accreditato USDA e vistato dall’USDA (VEHCS), entro i 10 giorni precedenti l’arrivo. Lufthansa: cani/gatti da 15 settimane in su verso, dalla o attraverso la Germania.",
+   "es": "Microchip ISO ANTES de la vacuna antirrábica; espera de 21 días tras la primovacunación antirrábica; certificado sanitario de la UE emitido por un veterinario acreditado por el USDA y refrendado por el USDA (VEHCS), dentro de los 10 días previos a la llegada. Lufthansa: perros y gatos de 15 semanas o más con origen, destino o escala en Alemania."
+  },
+  "DO": {
+   "en": "Dogs/cats 12 weeks+: rabies vaccine with 30 days elapsed before travel; international health certificate (APHIS template) by USDA-accredited vet, USDA-endorsed (digital VEHCS accepted).",
+   "fr": "Chiens/chats de 12 semaines et plus : vaccin antirabique administré au moins 30 jours avant le voyage ; certificat sanitaire international (modèle APHIS) établi par un vétérinaire accrédité USDA et visé par l’USDA (visa numérique VEHCS accepté).",
+   "de": "Hunde/Katzen ab 12 Wochen: Tollwutimpfung mindestens 30 Tage vor der Reise; internationales Gesundheitszeugnis (APHIS-Vorlage) von einem USDA-akkreditierten Tierarzt, vom USDA beglaubigt (digitale VEHCS-Beglaubigung akzeptiert).",
+   "ja": "生後 12 週以上の犬・猫：渡航の 30 日以上前に狂犬病ワクチンを接種、USDA 認定獣医師による国際健康証明書（APHIS 様式）と USDA 裏書き（VEHCS の電子裏書きも可）。",
+   "it": "Cani/gatti da 12 settimane in su: vaccino antirabbico somministrato almeno 30 giorni prima del viaggio; certificato sanitario internazionale (modello APHIS) rilasciato da un veterinario accreditato USDA e vistato dall’USDA (si accetta il visto digitale VEHCS).",
+   "es": "Perros y gatos de 12 semanas o más: vacuna antirrábica aplicada al menos 30 días antes del viaje; certificado sanitario internacional (modelo de APHIS) emitido por un veterinario acreditado por el USDA y refrendado por el USDA (se acepta el VEHCS digital)."
+  },
+  "FR": {
+   "en": "Same EU rule as Germany: microchip before rabies, 21-day wait, USDA-endorsed EU health certificate within 10 days of arrival. Air France: register the pet 48 h ahead for dogs to the US.",
+   "es": "Misma regla de la UE que en Alemania: microchip antes de la vacuna antirrábica, espera de 21 días, certificado sanitario de la UE refrendado por el USDA dentro de los 10 días previos a la llegada. Air France: registre a la mascota con 48 h de antelación para perros con destino a EE. UU."
+  },
+  "AU": {
+   "en": "ISO-compatible microchip (10 or 15 digits; numbers starting 999 and 9-digit AVID chips not accepted). Group 3 pathway (incl. US except Hawaii and Guam, Canada, UK, South Korea): rabies vaccine from 84 days of age, RNATT (FAVN or RFFIT) ≥0.5 IU/ml with sample taken 180 days to 12 months before export, then 180-day wait from the date the sample arrives at the lab. Biosecurity import permit (BICON) required in most cases. Post-entry quarantine at Mickleham after cargo arrival at Melbourne only. Plan about 6–7 months.",
+   "fr": "Micropuce compatible ISO (10 ou 15 chiffres ; les numéros commençant par 999 et les puces AVID à 9 chiffres ne sont pas acceptés). Parcours du groupe 3 (dont États-Unis sauf Hawaï et Guam, Canada, Royaume-Uni, Corée du Sud) : vaccin antirabique à partir de 84 jours d’âge, RNATT (FAVN ou RFFIT) ≥ 0,5 UI/ml avec prélèvement effectué entre 180 jours et 12 mois avant l’exportation, puis attente de 180 jours à compter de la date d’arrivée du prélèvement au laboratoire. Permis d’importation de biosécurité (BICON) requis dans la plupart des cas. Quarantaine après l’entrée à Mickleham, après une arrivée en fret à Melbourne uniquement. Prévoyez environ 6 à 7 mois.",
+   "de": "ISO-kompatibler Mikrochip (10- oder 15-stellig; Nummern, die mit 999 beginnen, und 9-stellige AVID-Chips werden nicht akzeptiert). Verfahren der Gruppe 3 (u. a. USA außer Hawaii und Guam, Kanada, Vereinigtes Königreich, Südkorea): Tollwutimpfung ab einem Alter von 84 Tagen, RNATT (FAVN oder RFFIT) ≥ 0,5 IE/ml mit Probenahme 180 Tage bis 12 Monate vor dem Export, dann 180 Tage Wartezeit ab dem Eingang der Probe im Labor. In den meisten Fällen ist eine Biosicherheits-Einfuhrgenehmigung (BICON) erforderlich. Quarantäne nach der Einreise in Mickleham nach Ankunft per Fracht, nur in Melbourne. Planen Sie etwa 6–7 Monate ein.",
+   "ja": "ISO 互換のマイクロチップ（10 桁または 15 桁。999 で始まる番号と 9 桁の AVID チップは不可）。グループ 3 の手続き（ハワイとグアムを除く米国、カナダ、英国、韓国など）：生後 84 日以降の狂犬病ワクチン、輸出前 180 日～12 か月の間に採取したサンプルによる RNATT（FAVN または RFFIT）≥ 0.5 IU/ml、その後サンプルが検査機関に到着した日から 180 日間の待機。ほとんどの場合、バイオセキュリティ輸入許可（BICON）が必要です。貨物でメルボルンに到着した後、Mickleham で入国後検疫。約 6～7 か月を見込んでください。",
+   "it": "Microchip compatibile ISO (10 o 15 cifre; i numeri che iniziano con 999 e i chip AVID a 9 cifre non sono accettati). Percorso del gruppo 3 (tra cui Stati Uniti esclusi Hawaii e Guam, Canada, Regno Unito, Corea del Sud): vaccino antirabbico a partire da 84 giorni di età, RNATT (FAVN o RFFIT) ≥ 0,5 UI/ml con campione prelevato tra 180 giorni e 12 mesi prima dell’esportazione, poi attesa di 180 giorni dalla data di arrivo del campione al laboratorio. Nella maggior parte dei casi è richiesto il permesso di importazione di biosicurezza (BICON). Quarantena post-ingresso a Mickleham dopo l’arrivo via cargo, solo a Melbourne. Preveda circa 6–7 mesi.",
+   "es": "Microchip compatible con ISO (10 o 15 dígitos; no se aceptan los números que empiezan por 999 ni los chips AVID de 9 dígitos). Vía del grupo 3 (incluidos EE. UU. excepto Hawái y Guam, Canadá, Reino Unido y Corea del Sur): vacuna antirrábica a partir de los 84 días de edad, RNATT (FAVN o RFFIT) ≥ 0,5 UI/ml con muestra tomada entre 180 días y 12 meses antes de la exportación, y después espera de 180 días desde la fecha de llegada de la muestra al laboratorio. En la mayoría de los casos se requiere un permiso de importación de bioseguridad (BICON). Cuarentena posterior a la entrada en Mickleham, solo tras la llegada como carga a Melbourne. Planifique unos 6–7 meses."
+  }
+ },
+ "airline": {
+  "No cabin weight limit stated: pet must fit an under-seat kennel (Delta recommends max 18 x 11 x 11 in soft-sided).": {
+   "fr": "Aucune limite de poids en cabine indiquée : l’animal doit tenir dans une caisse placée sous le siège (Delta recommande 18 x 11 x 11 in maximum, souple).",
+   "de": "Kein Kabinengewichtslimit angegeben: Das Tier muss in eine Box unter dem Sitz passen (Delta empfiehlt max. 18 x 11 x 11 in, weich).",
+   "ja": "機内の体重制限の記載なし：座席下に収まるケンネルに入る必要があります（Delta の推奨は最大 18 x 11 x 11 in、ソフトタイプ）。",
+   "es": "No se indica límite de peso en cabina: la mascota debe caber en un kennel bajo el asiento (Delta recomienda máx. 18 x 11 x 11 in, blando).",
+   "it": "Nessun limite di peso in cabina indicato: l’animale deve entrare in un trasportino sotto il sedile (Delta raccomanda max 18 x 11 x 11 in, morbido)."
+  },
+  "Recommended soft-sided kennel: 18 x 11 x 11 in": {
+   "fr": "Caisse souple recommandée : 18 x 11 x 11 in",
+   "de": "Empfohlene weiche Box: 18 x 11 x 11 in",
+   "ja": "推奨ソフトケンネル：18 x 11 x 11 in",
+   "es": "Kennel blando recomendado: 18 x 11 x 11 in",
+   "it": "Trasportino morbido raccomandato: 18 x 11 x 11 in"
+  },
+  "No weight limit: United states there are no weight or breed limitations; pet must fit the carrier.": {
+   "fr": "Pas de limite de poids : United indique qu’il n’y a aucune restriction de poids ou de race ; l’animal doit tenir dans la caisse.",
+   "de": "Kein Gewichtslimit: United gibt an, dass es keine Gewichts- oder Rassebeschränkungen gibt; das Tier muss in die Transportbox passen.",
+   "ja": "体重制限なし：United は体重や犬種の制限はないとしています。ペットがキャリーに収まる必要があります。",
+   "es": "Sin límite de peso: United indica que no hay limitaciones de peso ni de raza; la mascota debe caber en el transportín.",
+   "it": "Nessun limite di peso: United indica che non ci sono limiti di peso o di razza; l’animale deve entrare nel trasportino."
+  },
+  "Soft-sided: 18 x 11 x 11 in": {
+   "fr": "Souple : 18 x 11 x 11 in",
+   "de": "Weich: 18 x 11 x 11 in",
+   "ja": "ソフトタイプ：18 x 11 x 11 in",
+   "es": "Blando: 18 x 11 x 11 in",
+   "it": "Morbido: 18 x 11 x 11 in"
+  },
+  "Soft-sided, Boeing 737 MAX: 18 x 11 x 10 in": {
+   "fr": "Souple, Boeing 737 MAX : 18 x 11 x 10 in",
+   "de": "Weich, Boeing 737 MAX: 18 x 11 x 10 in",
+   "ja": "ソフトタイプ、Boeing 737 MAX：18 x 11 x 10 in",
+   "es": "Blando, Boeing 737 MAX: 18 x 11 x 10 in",
+   "it": "Morbido, Boeing 737 MAX: 18 x 11 x 10 in"
+  },
+  "Hard-sided: 17.5 x 12 x 9 in": {
+   "fr": "Rigide : 17.5 x 12 x 9 in",
+   "de": "Hart: 17.5 x 12 x 9 in",
+   "ja": "ハードタイプ：17.5 x 12 x 9 in",
+   "es": "Rígido: 17.5 x 12 x 9 in",
+   "it": "Rigido: 17.5 x 12 x 9 in"
+  },
+  "No general in-cabin weight limit stated (20 lb pet + carrier only on A321T premium cabins).": {
+   "fr": "Aucune limite générale de poids en cabine indiquée (20 lb animal + caisse uniquement dans les cabines premium de l’A321T).",
+   "de": "Kein allgemeines Kabinengewichtslimit angegeben (20 lb Tier + Box nur in den Premium-Kabinen der A321T).",
+   "ja": "機内の一般的な体重制限の記載なし（A321T のプレミアムキャビンのみ、ペット＋キャリーで 20 lb）。",
+   "es": "No se indica un límite general de peso en cabina (20 lb mascota + transportín solo en las cabinas premium del A321T).",
+   "it": "Nessun limite generale di peso in cabina indicato (20 lb animale + trasportino solo nelle cabine premium dell’A321T)."
+  },
+  "Soft-sided (recommended): 18 x 11 x 11 in": {
+   "fr": "Souple (recommandé) : 18 x 11 x 11 in",
+   "de": "Weich (empfohlen): 18 x 11 x 11 in",
+   "ja": "ソフトタイプ（推奨）：18 x 11 x 11 in",
+   "es": "Blando (recomendado): 18 x 11 x 11 in",
+   "it": "Morbido (raccomandato): 18 x 11 x 11 in"
+  },
+  "Hard-sided, mainline: 19 x 13 x 9 in": {
+   "fr": "Rigide, vols principaux : 19 x 13 x 9 in",
+   "de": "Hart, Hauptstreckenflüge: 19 x 13 x 9 in",
+   "ja": "ハードタイプ、主要機材：19 x 13 x 9 in",
+   "es": "Rígido, vuelos principales: 19 x 13 x 9 in",
+   "it": "Rigido, voli principali: 19 x 13 x 9 in"
+  },
+  "Hard-sided, American Eagle: 16 x 12 x 8 in": {
+   "fr": "Rigide, American Eagle : 16 x 12 x 8 in",
+   "de": "Hart, American Eagle: 16 x 12 x 8 in",
+   "ja": "ハードタイプ、American Eagle：16 x 12 x 8 in",
+   "es": "Rígido, American Eagle: 16 x 12 x 8 in",
+   "it": "Rigido, American Eagle: 16 x 12 x 8 in"
+  },
+  "No weight limit published: pet must fit the carrier under the seat.": {
+   "fr": "Aucune limite de poids publiée : l’animal doit tenir dans la caisse sous le siège.",
+   "de": "Kein Gewichtslimit veröffentlicht: Das Tier muss in die Transportbox unter dem Sitz passen.",
+   "ja": "体重制限の公表なし：座席下のキャリーに収まる必要があります。",
+   "es": "No se publica límite de peso: la mascota debe caber en el transportín bajo el asiento.",
+   "it": "Nessun limite di peso pubblicato: l’animale deve entrare nel trasportino sotto il sedile."
+  },
+  "No in-cabin weight limit stated: soft carrier max 17 x 11 x 9.5 in. Baggage compartment up to 150 lb combined.": {
+   "fr": "Aucune limite de poids en cabine indiquée : sac souple de 17 x 11 x 9.5 in maximum. Soute à bagages jusqu’à 150 lb au total.",
+   "de": "Kein Kabinengewichtslimit angegeben: weiche Tasche max. 17 x 11 x 9.5 in. Gepäckraum bis 150 lb insgesamt.",
+   "ja": "機内の体重制限の記載なし：ソフトキャリーは最大 17 x 11 x 9.5 in。手荷物室は合計 150 lb まで。",
+   "es": "No se indica límite de peso en cabina: transportín blando máx. 17 x 11 x 9.5 in. Bodega de equipaje hasta 150 lb en total.",
+   "it": "Nessun limite di peso in cabina indicato: trasportino morbido max 17 x 11 x 9.5 in. Stiva bagagli fino a 150 lb complessivi."
+  },
+  "Cabin: 17 x 11 x 9.5 in (soft only)": {
+   "fr": "Cabine : 17 x 11 x 9.5 in (souple uniquement)",
+   "de": "Kabine: 17 x 11 x 9.5 in (nur weich)",
+   "ja": "機内：17 x 11 x 9.5 in（ソフトタイプのみ）",
+   "es": "Cabina: 17 x 11 x 9.5 in (solo blando)",
+   "it": "Cabina: 17 x 11 x 9.5 in (solo morbido)"
+  },
+  "No in-cabin weight limit stated: pet must fit the soft carrier (17 x 11 x 9.5 in).": {
+   "fr": "Aucune limite de poids en cabine indiquée : l’animal doit tenir dans le sac souple (17 x 11 x 9.5 in).",
+   "de": "Kein Kabinengewichtslimit angegeben: Das Tier muss in die weiche Tasche passen (17 x 11 x 9.5 in).",
+   "ja": "機内の体重制限の記載なし：ソフトキャリー（17 x 11 x 9.5 in）に収まる必要があります。",
+   "es": "No se indica límite de peso en cabina: la mascota debe caber en el transportín blando (17 x 11 x 9.5 in).",
+   "it": "Nessun limite di peso in cabina indicato: l’animale deve entrare nel trasportino morbido (17 x 11 x 9.5 in)."
+  },
+  "No weight limit stated on the official help page (re-read 2026-12-15): small dogs and cats only, must fit 17\" L x 12.5\" W x 8.5\" H.": {
+   "fr": "Aucune limite de poids indiquée sur la page d’aide officielle (relue le 15/12/2026) : petits chiens et chats uniquement, devant tenir dans 17\" L x 12.5\" W x 8.5\" H.",
+   "de": "Kein Gewichtslimit auf der offiziellen Hilfeseite angegeben (erneut gelesen am 15.12.2026): nur kleine Hunde und Katzen, müssen in 17\" L x 12.5\" W x 8.5\" H passen.",
+   "ja": "公式ヘルプページ（2026-12-15 再確認）に体重制限の記載なし：小型の犬と猫のみ、17\" L x 12.5\" W x 8.5\" H に収まる必要があります。",
+   "es": "No se indica límite de peso en la página oficial de ayuda (releída el 15/12/2026): solo perros y gatos pequeños, deben caber en 17\" L x 12.5\" W x 8.5\" H.",
+   "it": "Nessun limite di peso indicato nella pagina di assistenza ufficiale (riletta il 15/12/2026): solo cani e gatti di piccola taglia, devono entrare in 17\" L x 12.5\" W x 8.5\" H."
+  },
+  "Carriers cannot exceed 17\" L x 12.5\" W x 8.5\" H (43.18 cm L x 31.75 cm W x 21.59 cm H)": {
+   "fr": "Les caisses ne peuvent pas dépasser 17\" L x 12.5\" W x 8.5\" H (43.18 cm L x 31.75 cm W x 21.59 cm H)",
+   "de": "Transportboxen dürfen 17\" L x 12.5\" W x 8.5\" H (43.18 cm L x 31.75 cm W x 21.59 cm H) nicht überschreiten",
+   "ja": "キャリーは 17\" L x 12.5\" W x 8.5\" H（43.18 cm L x 31.75 cm W x 21.59 cm H）以下",
+   "es": "Los transportines no pueden superar 17\" L x 12.5\" W x 8.5\" H (43.18 cm L x 31.75 cm W x 21.59 cm H)",
+   "it": "I trasportini non possono superare 17\" L x 12.5\" W x 8.5\" H (43.18 cm L x 31.75 cm W x 21.59 cm H)"
+  },
+  "No cabin weight figure in our record: pet must fit the soft carrier (mainline 43 x 40 x 20 cm). Baggage compartment up to 45 kg (100 lb).": {
+   "fr": "Aucune valeur de poids en cabine dans nos données : l’animal doit tenir dans le sac souple (vols principaux 43 x 40 x 20 cm). Soute à bagages jusqu’à 45 kg (100 lb).",
+   "de": "Keine Kabinengewichtsangabe in unseren Daten: Das Tier muss in die weiche Tasche passen (Hauptstreckenflüge 43 x 40 x 20 cm). Gepäckraum bis 45 kg (100 lb).",
+   "ja": "当方のデータに機内の体重の記載なし：ソフトキャリー（主要機材 43 x 40 x 20 cm）に収まる必要があります。手荷物室は 45 kg（100 lb）まで。",
+   "es": "No hay dato de peso en cabina en nuestros registros: la mascota debe caber en el transportín blando (vuelos principales 43 x 40 x 20 cm). Bodega de equipaje hasta 45 kg (100 lb).",
+   "it": "Nessun dato di peso in cabina nei nostri archivi: l’animale deve entrare nel trasportino morbido (voli principali 43 x 40 x 20 cm). Stiva bagagli fino a 45 kg (100 lb)."
+  },
+  "Most mainline jets: 43 x 40 x 20 cm (soft only)": {
+   "fr": "La plupart des avions des vols principaux : 43 x 40 x 20 cm (souple uniquement)",
+   "de": "Die meisten Jets auf Hauptstrecken: 43 x 40 x 20 cm (nur weich)",
+   "ja": "主要機材のほとんど：43 x 40 x 20 cm（ソフトタイプのみ）",
+   "es": "La mayoría de los aviones de vuelos principales: 43 x 40 x 20 cm (solo blando)",
+   "it": "La maggior parte dei jet dei voli principali: 43 x 40 x 20 cm (solo morbido)"
+  },
+  "Dash 8-400 / E175 / CRJ900: 55 x 40 x 27 cm (soft only)": {
+   "fr": "Dash 8-400 / E175 / CRJ900 : 55 x 40 x 27 cm (souple uniquement)",
+   "de": "Dash 8-400 / E175 / CRJ900: 55 x 40 x 27 cm (nur weich)",
+   "ja": "Dash 8-400 / E175 / CRJ900：55 x 40 x 27 cm（ソフトタイプのみ）",
+   "es": "Dash 8-400 / E175 / CRJ900: 55 x 40 x 27 cm (solo blando)",
+   "it": "Dash 8-400 / E175 / CRJ900: 55 x 40 x 27 cm (solo morbido)"
+  },
+  "Widebody Business Class: 41 x 21 x 28 cm (soft only)": {
+   "fr": "Classe Affaires des gros-porteurs : 41 x 21 x 28 cm (souple uniquement)",
+   "de": "Business Class der Großraumflugzeuge: 41 x 21 x 28 cm (nur weich)",
+   "ja": "ワイドボディ機のビジネスクラス：41 x 21 x 28 cm（ソフトタイプのみ）",
+   "es": "Clase Business de aviones de fuselaje ancho: 41 x 21 x 28 cm (solo blando)",
+   "it": "Business Class dei velivoli a fusoliera larga: 41 x 21 x 28 cm (solo morbido)"
+  },
+  "8 kg (17.6 lb) pet + carrier in cabin; over 8 kg up to 75 kg in the hold.": {
+   "fr": "8 kg (17.6 lb) animal + sac en cabine ; au-delà de 8 kg et jusqu’à 75 kg en soute.",
+   "de": "8 kg (17.6 lb) Tier + Tasche in der Kabine; über 8 kg bis 75 kg im Frachtraum.",
+   "ja": "機内はペット＋キャリーで 8 kg（17.6 lb）まで。8 kg を超え 75 kg までは貨物室。",
+   "es": "8 kg (17.6 lb) mascota + transportín en cabina; más de 8 kg y hasta 75 kg en bodega.",
+   "it": "8 kg (17.6 lb) animale + trasportino in cabina; oltre 8 kg e fino a 75 kg in stiva."
+  },
+  "Cabin: 46 x 28 x 24 cm (soft only)": {
+   "fr": "Cabine : 46 x 28 x 24 cm (souple uniquement)",
+   "de": "Kabine: 46 x 28 x 24 cm (nur weich)",
+   "ja": "機内：46 x 28 x 24 cm（ソフトタイプのみ）",
+   "es": "Cabina: 46 x 28 x 24 cm (solo blando)",
+   "it": "Cabina: 46 x 28 x 24 cm (solo morbido)"
+  },
+  "8 kg pet + carrier in cabin.": {
+   "fr": "8 kg animal + sac en cabine.",
+   "de": "8 kg Tier + Tasche in der Kabine.",
+   "ja": "機内はペット＋キャリーで 8 kg まで。",
+   "es": "8 kg mascota + transportín en cabina.",
+   "it": "8 kg animale + trasportino in cabina."
+  },
+  "Cabin: 55 x 40 x 23 cm (soft only)": {
+   "fr": "Cabine : 55 x 40 x 23 cm (souple uniquement)",
+   "de": "Kabine: 55 x 40 x 23 cm (nur weich)",
+   "ja": "機内：55 x 40 x 23 cm（ソフトタイプのみ）",
+   "es": "Cabina: 55 x 40 x 23 cm (solo blando)",
+   "it": "Cabina: 55 x 40 x 23 cm (solo morbido)"
+  },
+  "Not applicable: BA carries no pets in the cabin.": {
+   "fr": "Sans objet : BA ne transporte pas d’animaux en cabine.",
+   "de": "Nicht zutreffend: BA befördert keine Tiere in der Kabine.",
+   "ja": "該当なし：BA はペットを機内で運びません。",
+   "es": "No aplica: BA no transporta mascotas en cabina.",
+   "it": "Non applicabile: BA non trasporta animali in cabina."
+  },
+  "Not applicable: BA carries no pets in the cabin": {
+   "fr": "Sans objet : BA ne transporte pas d’animaux en cabine",
+   "de": "Nicht zutreffend: BA befördert keine Tiere in der Kabine",
+   "ja": "該当なし：BA はペットを機内で運びません",
+   "es": "No aplica: BA no transporta mascotas en cabina",
+   "it": "Non applicabile: BA non trasporta animali in cabina"
+  },
+  "Cabin: 7 kg (15 lb) pet + carrier. Hold: 45 kg (99 lb) pet + crate; may be restricted above 32 kg (70 lb) in some countries.": {
+   "fr": "Cabine : 7 kg (15 lb) animal + sac. Soute : 45 kg (99 lb) animal + caisse ; peut être limité au-delà de 32 kg (70 lb) dans certains pays.",
+   "de": "Kabine: 7 kg (15 lb) Tier + Tasche. Frachtraum: 45 kg (99 lb) Tier + Box; in einigen Ländern kann dies über 32 kg (70 lb) eingeschränkt sein.",
+   "ja": "機内：ペット＋キャリーで 7 kg（15 lb）。貨物室：ペット＋クレートで 45 kg（99 lb）。一部の国では 32 kg（70 lb）を超えると制限される場合があります。",
+   "es": "Cabina: 7 kg (15 lb) mascota + transportín. Bodega: 45 kg (99 lb) mascota + jaula; puede estar restringido por encima de 32 kg (70 lb) en algunos países.",
+   "it": "Cabina: 7 kg (15 lb) animale + trasportino. Stiva: 45 kg (99 lb) animale + trasportino; in alcuni Paesi può essere limitato oltre 32 kg (70 lb)."
+  },
+  "Cabin: up to 32 cm (12.5 in) wide x 45 cm (17.5 in) deep x 19 cm (7.5 in) high, wheels included; soft carriers up to 25 cm (10 in) high only if no more than 19 cm when pressed down.": {
+   "fr": "Cabine : jusqu’à 32 cm (12.5 in) de large x 45 cm (17.5 in) de profondeur x 19 cm (7.5 in) de haut, roulettes comprises ; sacs souples jusqu’à 25 cm (10 in) de haut uniquement s’ils ne dépassent pas 19 cm une fois comprimés.",
+   "de": "Kabine: bis zu 32 cm (12.5 in) breit x 45 cm (17.5 in) tief x 19 cm (7.5 in) hoch, einschließlich Rollen; weiche Taschen bis 25 cm (10 in) hoch nur, wenn sie zusammengedrückt höchstens 19 cm messen.",
+   "ja": "機内：幅 32 cm（12.5 in）× 奥行 45 cm（17.5 in）× 高さ 19 cm（7.5 in）まで（車輪を含む）。ソフトキャリーは、押しつぶしたときに 19 cm 以下になる場合のみ高さ 25 cm（10 in）まで可。",
+   "es": "Cabina: hasta 32 cm (12.5 in) de ancho x 45 cm (17.5 in) de fondo x 19 cm (7.5 in) de alto, ruedas incluidas; transportines blandos de hasta 25 cm (10 in) de alto solo si no superan 19 cm al presionarlos.",
+   "it": "Cabina: fino a 32 cm (12.5 in) di larghezza x 45 cm (17.5 in) di profondità x 19 cm (7.5 in) di altezza, ruote incluse; trasportini morbidi fino a 25 cm (10 in) di altezza solo se non superano 19 cm una volta compressi."
+  },
+  "Soft-sided: 18 x 14 x 11 in (45.7 x 35.6 x 27.9 cm)": {
+   "fr": "Souple : 18 x 14 x 11 in (45.7 x 35.6 x 27.9 cm)",
+   "de": "Weich: 18 x 14 x 11 in (45.7 x 35.6 x 27.9 cm)",
+   "ja": "ソフトタイプ：18 x 14 x 11 in（45.7 x 35.6 x 27.9 cm）",
+   "es": "Blando: 18 x 14 x 11 in (45.7 x 35.6 x 27.9 cm)",
+   "it": "Morbido: 18 x 14 x 11 in (45.7 x 35.6 x 27.9 cm)"
+  },
+  "Hard-sided: 18 x 14 x 8 in (45.7 x 35.6 x 20.3 cm)": {
+   "fr": "Rigide : 18 x 14 x 8 in (45.7 x 35.6 x 20.3 cm)",
+   "de": "Hart: 18 x 14 x 8 in (45.7 x 35.6 x 20.3 cm)",
+   "ja": "ハードタイプ：18 x 14 x 8 in（45.7 x 35.6 x 20.3 cm）",
+   "es": "Rígido: 18 x 14 x 8 in (45.7 x 35.6 x 20.3 cm)",
+   "it": "Rigido: 18 x 14 x 8 in (45.7 x 35.6 x 20.3 cm)"
+  },
+  "No cabin weight figure on the pets page: kennel size rule only.": {
+   "fr": "Aucune valeur de poids en cabine sur la page animaux : seule une règle de taille de caisse.",
+   "de": "Keine Kabinengewichtsangabe auf der Tierseite: nur eine Regel zur Boxgröße.",
+   "ja": "ペットのページに機内の体重の記載なし：ケンネルのサイズ規定のみ。",
+   "es": "No hay dato de peso en cabina en la página de mascotas: solo una norma de tamaño del kennel.",
+   "it": "Nessun dato di peso in cabina nella pagina animali: solo una regola sulle dimensioni del trasportino."
+  },
+  "41 L x 25.4 W x 21.5 H cm (16 x 10 x 8.5 in), soft-sided only": {
+   "fr": "41 L x 25.4 W x 21.5 H cm (16 x 10 x 8.5 in), souple uniquement",
+   "de": "41 L x 25.4 W x 21.5 H cm (16 x 10 x 8.5 in), nur weich",
+   "ja": "41 L x 25.4 W x 21.5 H cm（16 x 10 x 8.5 in）、ソフトタイプのみ",
+   "es": "41 L x 25.4 W x 21.5 H cm (16 x 10 x 8.5 in), solo blando",
+   "it": "41 L x 25.4 W x 21.5 H cm (16 x 10 x 8.5 in), solo morbido"
+  },
+  "9 kg / 20 lb pet + carrier (Porter International Tariff Rule 11A, Apr 30 2026)": {
+   "fr": "9 kg / 20 lb animal + sac (Porter International Tariff Rule 11A, 30 avril 2026)",
+   "de": "9 kg / 20 lb Tier + Tasche (Porter International Tariff Rule 11A, 30. April 2026)",
+   "ja": "ペット＋キャリーで 9 kg / 20 lb（Porter International Tariff Rule 11A、2026 年 4 月 30 日）",
+   "es": "9 kg / 20 lb mascota + transportín (Porter International Tariff Rule 11A, 30 de abril de 2026)",
+   "it": "9 kg / 20 lb animale + trasportino (Porter International Tariff Rule 11A, 30 aprile 2026)"
+  },
+  "55 x 40 x 27 cm (21.5 x 15.5 x 10.5 in), soft-sided only": {
+   "fr": "55 x 40 x 27 cm (21.5 x 15.5 x 10.5 in), souple uniquement",
+   "de": "55 x 40 x 27 cm (21.5 x 15.5 x 10.5 in), nur weich",
+   "ja": "55 x 40 x 27 cm（21.5 x 15.5 x 10.5 in）、ソフトタイプのみ",
+   "es": "55 x 40 x 27 cm (21.5 x 15.5 x 10.5 in), solo blando",
+   "it": "55 x 40 x 27 cm (21.5 x 15.5 x 10.5 in), solo morbido"
+  },
+  "8 kg (17.6 lb) pet + carrier": {
+   "fr": "8 kg (17.6 lb) animal + sac",
+   "de": "8 kg (17.6 lb) Tier + Tasche",
+   "ja": "ペット＋キャリーで 8 kg（17.6 lb）",
+   "es": "8 kg (17.6 lb) mascota + transportín",
+   "it": "8 kg (17.6 lb) animale + trasportino"
+  },
+  "46 x 28 x 24 cm (18 x 11 x 9 in), closed bag or kennel": {
+   "fr": "46 x 28 x 24 cm (18 x 11 x 9 in), sac ou caisse fermés",
+   "de": "46 x 28 x 24 cm (18 x 11 x 9 in), geschlossene Tasche oder Box",
+   "ja": "46 x 28 x 24 cm（18 x 11 x 9 in）、閉じられるバッグまたはケンネル",
+   "es": "46 x 28 x 24 cm (18 x 11 x 9 in), bolsa o kennel cerrados",
+   "it": "46 x 28 x 24 cm (18 x 11 x 9 in), borsa o trasportino chiusi"
+  },
+  "Not applicable": {
+   "fr": "Sans objet",
+   "de": "Nicht zutreffend",
+   "ja": "該当なし",
+   "es": "No aplica",
+   "it": "Non applicabile"
+  },
+  "8 kg pet + carrier": {
+   "fr": "8 kg animal + sac",
+   "de": "8 kg Tier + Tasche",
+   "ja": "ペット＋キャリーで 8 kg",
+   "es": "8 kg mascota + transportín",
+   "it": "8 kg animale + trasportino"
+  },
+  "45 x 35 x 25 cm, sum max 105 cm (rigid not allowed on Air Nostrum)": {
+   "fr": "45 x 35 x 25 cm, somme maximale 105 cm (rigide non autorisé sur Air Nostrum)",
+   "de": "45 x 35 x 25 cm, Summe max. 105 cm (hart auf Air Nostrum nicht erlaubt)",
+   "ja": "45 x 35 x 25 cm、3 辺の合計は最大 105 cm（Air Nostrum ではハードタイプ不可）",
+   "es": "45 x 35 x 25 cm, suma máx. 105 cm (rígido no permitido en Air Nostrum)",
+   "it": "45 x 35 x 25 cm, somma max 105 cm (rigido non consentito su Air Nostrum)"
+  },
+  "8 kg pet + soft carrier": {
+   "fr": "8 kg animal + sac souple",
+   "de": "8 kg Tier + weiche Tasche",
+   "ja": "ペット＋ソフトキャリーで 8 kg",
+   "es": "8 kg mascota + transportín blando",
+   "it": "8 kg animale + trasportino morbido"
+  },
+  "55 x 40 x 23 cm (118 cm total), soft without solid frame": {
+   "fr": "55 x 40 x 23 cm (118 cm au total), souple sans armature rigide",
+   "de": "55 x 40 x 23 cm (118 cm gesamt), weich ohne festen Rahmen",
+   "ja": "55 x 40 x 23 cm（合計 118 cm）、硬いフレームのないソフトタイプ",
+   "es": "55 x 40 x 23 cm (118 cm en total), blando sin estructura rígida",
+   "it": "55 x 40 x 23 cm (118 cm totali), morbido senza struttura rigida"
+  },
+  "8 kg / 17 lb pet + carrier": {
+   "fr": "8 kg / 17 lb animal + sac",
+   "de": "8 kg / 17 lb Tier + Tasche",
+   "ja": "ペット＋キャリーで 8 kg / 17 lb",
+   "es": "8 kg / 17 lb mascota + transportín",
+   "it": "8 kg / 17 lb animale + trasportino"
+  },
+  "45 x 30 x 23 cm (18 x 12 x 9 in), soft/flexible only": {
+   "fr": "45 x 30 x 23 cm (18 x 12 x 9 in), souple/flexible uniquement",
+   "de": "45 x 30 x 23 cm (18 x 12 x 9 in), nur weich/flexibel",
+   "ja": "45 x 30 x 23 cm（18 x 12 x 9 in）、ソフト／柔軟タイプのみ",
+   "es": "45 x 30 x 23 cm (18 x 12 x 9 in), solo blando/flexible",
+   "it": "45 x 30 x 23 cm (18 x 12 x 9 in), solo morbido/flessibile"
+  },
+  "8 kg pet + carrier (official page, read 2026-12-15).": {
+   "fr": "8 kg animal + sac (page officielle, lue le 15/12/2026).",
+   "de": "8 kg Tier + Tasche (offizielle Seite, gelesen am 15.12.2026).",
+   "ja": "ペット＋キャリーで 8 kg（公式ページ、2026-12-15 確認）。",
+   "es": "8 kg mascota + transportín (página oficial, leída el 15/12/2026).",
+   "it": "8 kg animale + trasportino (pagina ufficiale, letta il 15/12/2026)."
+  },
+  "Carrier no more than 23 cm high, 30 cm wide and 40 cm long (official page, read 2026-12-15)": {
+   "fr": "Caisse de 23 cm de haut, 30 cm de large et 40 cm de long au maximum (page officielle, lue le 15/12/2026)",
+   "de": "Transportbox höchstens 23 cm hoch, 30 cm breit und 40 cm lang (offizielle Seite, gelesen am 15.12.2026)",
+   "ja": "キャリーは高さ 23 cm、幅 30 cm、長さ 40 cm 以下（公式ページ、2026-12-15 確認）",
+   "es": "Transportín de no más de 23 cm de alto, 30 cm de ancho y 40 cm de largo (página oficial, leída el 15/12/2026)",
+   "it": "Trasportino non oltre 23 cm di altezza, 30 cm di larghezza e 40 cm di lunghezza (pagina ufficiale, letta il 15/12/2026)"
+  },
+  "9 kg pet + carrier (official page, re-read 2026-12-15). Rigid or soft carrier; health certificate; advance booking.": {
+   "fr": "9 kg animal + sac (page officielle, relue le 15/12/2026). Caisse rigide ou souple ; certificat sanitaire ; réservation à l’avance.",
+   "de": "9 kg Tier + Tasche (offizielle Seite, erneut gelesen am 15.12.2026). Harte oder weiche Transportbox; Gesundheitszeugnis; Vorabbuchung.",
+   "ja": "ペット＋キャリーで 9 kg（公式ページ、2026-12-15 再確認）。ハードまたはソフトキャリー、健康証明書、事前予約。",
+   "es": "9 kg mascota + transportín (página oficial, releída el 15/12/2026). Transportín rígido o blando; certificado sanitario; reserva anticipada.",
+   "it": "9 kg animale + trasportino (pagina ufficiale, riletta il 15/12/2026). Trasportino rigido o morbido; certificato sanitario; prenotazione anticipata."
+  },
+  "Up to 10 kg (≈22 lb) pet + container (official PDF, read 2026-12-15).": {
+   "fr": "Jusqu’à 10 kg (≈22 lb) animal + contenant (PDF officiel, lu le 15/12/2026).",
+   "de": "Bis zu 10 kg (≈22 lb) Tier + Behälter (offizielles PDF, gelesen am 15.12.2026).",
+   "ja": "ペット＋容器で 10 kg（≈22 lb）まで（公式 PDF、2026-12-15 確認）。",
+   "es": "Hasta 10 kg (≈22 lb) mascota + contenedor (PDF oficial, leído el 15/12/2026).",
+   "it": "Fino a 10 kg (≈22 lb) animale + contenitore (PDF ufficiale, letto il 15/12/2026)."
+  },
+  "Soft-sided container up to 18\" x 11\" x 11\" (official PDF, read 2026-12-15)": {
+   "fr": "Contenant souple jusqu’à 18\" x 11\" x 11\" (PDF officiel, lu le 15/12/2026)",
+   "de": "Weicher Behälter bis 18\" x 11\" x 11\" (offizielles PDF, gelesen am 15.12.2026)",
+   "ja": "ソフトタイプの容器 18\" x 11\" x 11\" まで（公式 PDF、2026-12-15 確認）",
+   "es": "Contenedor blando de hasta 18\" x 11\" x 11\" (PDF oficial, leído el 15/12/2026)",
+   "it": "Contenitore morbido fino a 18\" x 11\" x 11\" (PDF ufficiale, letto il 15/12/2026)"
+  },
+  "No cabin weight figure on the official FAQ (re-read 2026-12-15): size + \"stand up and turn\" rule only.": {
+   "fr": "Aucune valeur de poids en cabine dans la FAQ officielle (relue le 15/12/2026) : seulement la règle de taille et « se tenir debout et se retourner ».",
+   "de": "Keine Kabinengewichtsangabe in den offiziellen FAQ (erneut gelesen am 15.12.2026): nur die Regel zu Größe und „aufstehen und sich drehen“.",
+   "ja": "公式 FAQ（2026-12-15 再確認）に機内の体重の記載なし：サイズと「立ち上がって向きを変えられること」の規定のみ。",
+   "es": "No hay dato de peso en cabina en las preguntas frecuentes oficiales (releídas el 15/12/2026): solo la norma de tamaño y de «ponerse de pie y darse la vuelta».",
+   "it": "Nessun dato di peso in cabina nelle FAQ ufficiali (rilette il 15/12/2026): solo la regola su dimensioni e «stare in piedi e girarsi»."
+  },
+  "Kennel: 36 cm length, 33 cm width, 19 cm height": {
+   "fr": "Caisse : 36 cm de longueur, 33 cm de largeur, 19 cm de hauteur",
+   "de": "Box: 36 cm Länge, 33 cm Breite, 19 cm Höhe",
+   "ja": "ケンネル：長さ 36 cm、幅 33 cm、高さ 19 cm",
+   "es": "Kennel: 36 cm de largo, 33 cm de ancho, 19 cm de alto",
+   "it": "Trasportino rigido: 36 cm di lunghezza, 33 cm di larghezza, 19 cm di altezza"
+  },
+  "Transport bag: 40 cm length x 28 cm width x 25 cm height": {
+   "fr": "Sac de transport : 40 cm de longueur x 28 cm de largeur x 25 cm de hauteur",
+   "de": "Transporttasche: 40 cm Länge x 28 cm Breite x 25 cm Höhe",
+   "ja": "キャリーバッグ：長さ 40 cm × 幅 28 cm × 高さ 25 cm",
+   "es": "Bolsa de transporte: 40 cm de largo x 28 cm de ancho x 25 cm de alto",
+   "it": "Borsa da trasporto: 40 cm di lunghezza x 28 cm di larghezza x 25 cm di altezza"
+  },
+  "7 kg pet + carrier": {
+   "fr": "7 kg animal + sac",
+   "de": "7 kg Tier + Tasche",
+   "ja": "ペット＋キャリーで 7 kg",
+   "es": "7 kg mascota + transportín",
+   "it": "7 kg animale + trasportino"
+  },
+  "45 x 32 x 21 cm (soft may be 26 cm tall if it compresses to 21)": {
+   "fr": "45 x 32 x 21 cm (un sac souple peut mesurer 26 cm de haut s’il se comprime à 21)",
+   "de": "45 x 32 x 21 cm (weich darf 26 cm hoch sein, wenn es sich auf 21 zusammendrücken lässt)",
+   "ja": "45 x 32 x 21 cm（ソフトタイプは 21 cm まで圧縮できれば高さ 26 cm まで可）",
+   "es": "45 x 32 x 21 cm (el blando puede medir 26 cm de alto si se comprime a 21)",
+   "it": "45 x 32 x 21 cm (il morbido può essere alto 26 cm se si comprime a 21)"
+  },
+  "Not applicable: no pets in the cabin.": {
+   "fr": "Sans objet : pas d’animaux en cabine.",
+   "de": "Nicht zutreffend: keine Tiere in der Kabine.",
+   "ja": "該当なし：機内でのペット同伴不可。",
+   "es": "No aplica: no se admiten mascotas en cabina.",
+   "it": "Non applicabile: nessun animale in cabina."
+  },
+  "Not applicable: cats and dogs never in the cabin. Falcons only (Economy, 1 per passenger, approval 48 h ahead).": {
+   "fr": "Sans objet : chats et chiens jamais en cabine. Faucons uniquement (Économie, 1 par passager, accord 48 h à l’avance).",
+   "de": "Nicht zutreffend: Katzen und Hunde nie in der Kabine. Nur Falken (Economy, 1 pro Passagier, Genehmigung 48 h im Voraus).",
+   "ja": "該当なし：猫と犬は機内同伴不可。鷹のみ可（エコノミー、1 名につき 1 羽、48 時間前までの承認）。",
+   "es": "No aplica: los gatos y perros nunca viajan en cabina. Solo halcones (Turista, 1 por pasajero, aprobación 48 h antes).",
+   "it": "Non applicabile: gatti e cani mai in cabina. Solo falchi (Economy, 1 per passeggero, approvazione 48 h prima)."
+  },
+  "Cabin: 8 kg, pet and container together.": {
+   "fr": "Cabine : 8 kg, animal et contenant compris.",
+   "de": "Kabine: 8 kg, Tier und Behälter zusammen.",
+   "ja": "機内：ペットと容器を合わせて 8 kg。",
+   "es": "Cabina: 8 kg, mascota y contenedor juntos.",
+   "it": "Cabina: 8 kg, animale e contenitore insieme."
+  },
+  "Cabin: 55 × 40 × 23 cm. DH8-100 and ATR: 40 × 25 × 25 cm.": {
+   "fr": "Cabine : 55 × 40 × 23 cm. DH8-100 et ATR : 40 × 25 × 25 cm.",
+   "de": "Kabine: 55 × 40 × 23 cm. DH8-100 und ATR: 40 × 25 × 25 cm.",
+   "ja": "機内：55 × 40 × 23 cm。DH8-100 と ATR：40 × 25 × 25 cm。",
+   "es": "Cabina: 55 × 40 × 23 cm. DH8-100 y ATR: 40 × 25 × 25 cm.",
+   "it": "Cabina: 55 × 40 × 23 cm. DH8-100 e ATR: 40 × 25 × 25 cm."
+  },
+  "The pet may not exceed 8 kg. Pet plus carrier may not exceed 10 kg.": {
+   "fr": "L’animal ne doit pas dépasser 8 kg. L’animal et le sac ensemble ne doivent pas dépasser 10 kg.",
+   "de": "Das Tier darf 8 kg nicht überschreiten. Tier und Tasche zusammen dürfen 10 kg nicht überschreiten.",
+   "ja": "ペットは 8 kg 以下。ペットとキャリーの合計は 10 kg 以下。",
+   "es": "La mascota no puede superar 8 kg. La mascota más el transportín no pueden superar 10 kg.",
+   "it": "L’animale non può superare 8 kg. Animale e trasportino insieme non possono superare 10 kg."
+  },
+  "Cabin: soft carrier, 40 × 30 × 30 cm. No rigid plastic.": {
+   "fr": "Cabine : sac souple, 40 × 30 × 30 cm. Pas de plastique rigide.",
+   "de": "Kabine: weiche Tasche, 40 × 30 × 30 cm. Kein Hartplastik.",
+   "ja": "機内：ソフトキャリー、40 × 30 × 30 cm。硬いプラスチック製は不可。",
+   "es": "Cabina: transportín blando, 40 × 30 × 30 cm. No se admite plástico rígido.",
+   "it": "Cabina: trasportino morbido, 40 × 30 × 30 cm. Niente plastica rigida."
+  },
+  "Non vérifié: official page read 2026-12-15 gives no cabin size or cabin weight; up to 7 pets in the cabin and max 2 in the cargo hold per aircraft.": {
+   "fr": "Non vérifié : la page officielle lue le 15/12/2026 n’indique ni taille ni poids en cabine ; jusqu’à 7 animaux en cabine et 2 au maximum en soute par appareil.",
+   "de": "Nicht verifiziert: Die am 15.12.2026 gelesene offizielle Seite nennt weder Kabinengröße noch Kabinengewicht; bis zu 7 Tiere in der Kabine und höchstens 2 im Frachtraum pro Flugzeug.",
+   "ja": "未確認：2026-12-15 に確認した公式ページには機内のサイズや体重の記載がありません。1 機あたり機内は最大 7 匹、貨物室は最大 2 匹。",
+   "es": "No verificado: la página oficial leída el 15/12/2026 no indica tamaño ni peso en cabina; hasta 7 mascotas en cabina y un máximo de 2 en bodega por avión.",
+   "it": "Non verificato: la pagina ufficiale letta il 15/12/2026 non indica dimensioni né peso in cabina; fino a 7 animali in cabina e al massimo 2 in stiva per aeromobile."
+  },
+  "Cabin: must not exceed 8 kg. Hold: maximum 45 kg (99 lb) including the carrier.": {
+   "fr": "Cabine : ne doit pas dépasser 8 kg. Soute : 45 kg (99 lb) maximum, caisse comprise.",
+   "de": "Kabine: darf 8 kg nicht überschreiten. Frachtraum: höchstens 45 kg (99 lb) einschließlich Box.",
+   "ja": "機内：8 kg 以下。貨物室：キャリーを含めて最大 45 kg（99 lb）。",
+   "es": "Cabina: no debe superar 8 kg. Bodega: máximo 45 kg (99 lb) incluido el transportín.",
+   "it": "Cabina: non deve superare 8 kg. Stiva: massimo 45 kg (99 lb) incluso il trasportino."
+  },
+  "Cabin: soft-sided only, must not exceed 25 cm (10 in) in height × 24 cm (9.5 in) in width × 43 cm (17 in) in length, and must fit under the seat. Hard-sided carriers are not permitted in the cabin.": {
+   "fr": "Cabine : souple uniquement, ne doit pas dépasser 25 cm (10 in) de haut × 24 cm (9.5 in) de large × 43 cm (17 in) de long, et doit tenir sous le siège. Les caisses rigides ne sont pas autorisées en cabine.",
+   "de": "Kabine: nur weich, darf 25 cm (10 in) Höhe × 24 cm (9.5 in) Breite × 43 cm (17 in) Länge nicht überschreiten und muss unter den Sitz passen. Harte Boxen sind in der Kabine nicht erlaubt.",
+   "ja": "機内：ソフトタイプのみ、高さ 25 cm（10 in）× 幅 24 cm（9.5 in）× 長さ 43 cm（17 in）以下で、座席下に収まる必要があります。ハードタイプのキャリーは機内に持ち込めません。",
+   "es": "Cabina: solo blando, no debe superar 25 cm (10 in) de alto × 24 cm (9.5 in) de ancho × 43 cm (17 in) de largo, y debe caber bajo el asiento. No se permiten transportines rígidos en cabina.",
+   "it": "Cabina: solo morbido, non deve superare 25 cm (10 in) di altezza × 24 cm (9.5 in) di larghezza × 43 cm (17 in) di lunghezza e deve entrare sotto il sedile. I trasportini rigidi non sono ammessi in cabina."
+  },
+  "Cabin: 8 kg for the animal and the soft carrier together.": {
+   "fr": "Cabine : 8 kg pour l’animal et le sac souple ensemble.",
+   "de": "Kabine: 8 kg für Tier und weiche Tasche zusammen.",
+   "ja": "機内：ペットとソフトキャリーを合わせて 8 kg。",
+   "es": "Cabina: 8 kg para la mascota y el transportín blando juntos.",
+   "it": "Cabina: 8 kg per l’animale e il trasportino morbido insieme."
+  },
+  "Cabin: 55 × 40 × 23 cm (118 cm in total), soft carrier.": {
+   "fr": "Cabine : 55 × 40 × 23 cm (118 cm au total), sac souple.",
+   "de": "Kabine: 55 × 40 × 23 cm (118 cm insgesamt), weiche Tasche.",
+   "ja": "機内：55 × 40 × 23 cm（合計 118 cm）、ソフトキャリー。",
+   "es": "Cabina: 55 × 40 × 23 cm (118 cm en total), transportín blando.",
+   "it": "Cabina: 55 × 40 × 23 cm (118 cm totali), trasportino morbido."
+  },
+  "Non vérifié: Avelo publishes no weight figure; the pet must fit comfortably and be able to stand and turn in the carrier.": {
+   "fr": "Non vérifié : Avelo ne publie aucune valeur de poids ; l’animal doit être à l’aise et pouvoir se tenir debout et se retourner dans la caisse.",
+   "de": "Nicht verifiziert: Avelo veröffentlicht keine Gewichtsangabe; das Tier muss bequem Platz finden und in der Box stehen und sich drehen können.",
+   "ja": "未確認：Avelo は体重の数値を公表していません。ペットが無理なく収まり、キャリーの中で立ち上がって向きを変えられる必要があります。",
+   "es": "No verificado: Avelo no publica ningún dato de peso; la mascota debe caber cómodamente y poder ponerse de pie y darse la vuelta en el transportín.",
+   "it": "Non verificato: Avelo non pubblica alcun dato di peso; l’animale deve stare comodo e poter stare in piedi e girarsi nel trasportino."
+  },
+  "Hard-sided: 17\"L × 13\"H × 9\"W (43 × 33 × 22 cm); soft-sided containers must fit in the same space": {
+   "fr": "Rigide : 17\"L × 13\"H × 9\"W (43 × 33 × 22 cm) ; les contenants souples doivent tenir dans le même espace",
+   "de": "Hart: 17\"L × 13\"H × 9\"W (43 × 33 × 22 cm); weiche Behälter müssen in denselben Raum passen",
+   "ja": "ハードタイプ：17\"L × 13\"H × 9\"W（43 × 33 × 22 cm）。ソフトタイプの容器も同じスペースに収まる必要があります",
+   "es": "Rígido: 17\"L × 13\"H × 9\"W (43 × 33 × 22 cm); los contenedores blandos deben caber en el mismo espacio",
+   "it": "Rigido: 17\"L × 13\"H × 9\"W (43 × 33 × 22 cm); i contenitori morbidi devono entrare nello stesso spazio"
+  },
+  "The pet must weigh 25 lb or less": {
+   "fr": "L’animal doit peser 25 lb ou moins",
+   "de": "Das Tier darf höchstens 25 lb wiegen",
+   "ja": "ペットは 25 lb 以下",
+   "es": "La mascota debe pesar 25 lb o menos",
+   "it": "L’animale deve pesare 25 lb o meno"
+  },
+  "Soft-sided only, not exceeding 17\" × 8\" × 13\" (L × W × H), and must fit under the seat": {
+   "fr": "Souple uniquement, sans dépasser 17\" × 8\" × 13\" (L × l × H), et doit tenir sous le siège",
+   "de": "Nur weich, höchstens 17\" × 8\" × 13\" (L × B × H), und muss unter den Sitz passen",
+   "ja": "ソフトタイプのみ、17\" × 8\" × 13\"（長さ × 幅 × 高さ）以下で、座席下に収まる必要があります",
+   "es": "Solo blando, sin superar 17\" × 8\" × 13\" (L × A × A), y debe caber bajo el asiento",
+   "it": "Solo morbido, non oltre 17\" × 8\" × 13\" (L × P × A), e deve entrare sotto il sedile"
+  },
+  "Cabin: 8 kg / 18 lb including the bag. Hold: no weight limit for the animal.": {
+   "fr": "Cabine : 8 kg / 18 lb sac compris. Soute : pas de limite de poids pour l’animal.",
+   "de": "Kabine: 8 kg / 18 lb einschließlich Tasche. Frachtraum: kein Gewichtslimit für das Tier.",
+   "ja": "機内：バッグを含めて 8 kg / 18 lb。貨物室：動物の体重制限なし。",
+   "es": "Cabina: 8 kg / 18 lb incluida la bolsa. Bodega: sin límite de peso para la mascota.",
+   "it": "Cabina: 8 kg / 18 lb inclusa la borsa. Stiva: nessun limite di peso per l’animale."
+  },
+  "Cabin: 55 × 40 × 23 cm (22 × 16 × 9 in). Hold: up to 125 × 75 × 85 cm.": {
+   "fr": "Cabine : 55 × 40 × 23 cm (22 × 16 × 9 in). Soute : jusqu’à 125 × 75 × 85 cm.",
+   "de": "Kabine: 55 × 40 × 23 cm (22 × 16 × 9 in). Frachtraum: bis 125 × 75 × 85 cm.",
+   "ja": "機内：55 × 40 × 23 cm（22 × 16 × 9 in）。貨物室：125 × 75 × 85 cm まで。",
+   "es": "Cabina: 55 × 40 × 23 cm (22 × 16 × 9 in). Bodega: hasta 125 × 75 × 85 cm.",
+   "it": "Cabina: 55 × 40 × 23 cm (22 × 16 × 9 in). Stiva: fino a 125 × 75 × 85 cm."
+  },
+  "Cabin: 8 kg, box and animal together.": {
+   "fr": "Cabine : 8 kg, caisse et animal compris.",
+   "de": "Kabine: 8 kg, Box und Tier zusammen.",
+   "ja": "機内：ボックスとペットを合わせて 8 kg。",
+   "es": "Cabina: 8 kg, caja y animal juntos.",
+   "it": "Cabina: 8 kg, trasportino e animale insieme."
+  },
+  "Cabin: 55 × 40 × 23 cm. Hold crate: 80 × 55 × 100 or 125 × 75 × 100 cm.": {
+   "fr": "Cabine : 55 × 40 × 23 cm. Caisse de soute : 80 × 55 × 100 ou 125 × 75 × 100 cm.",
+   "de": "Kabine: 55 × 40 × 23 cm. Frachtraumbox: 80 × 55 × 100 oder 125 × 75 × 100 cm.",
+   "ja": "機内：55 × 40 × 23 cm。貨物室用クレート：80 × 55 × 100 または 125 × 75 × 100 cm。",
+   "es": "Cabina: 55 × 40 × 23 cm. Jaula de bodega: 80 × 55 × 100 o 125 × 75 × 100 cm.",
+   "it": "Cabina: 55 × 40 × 23 cm. Trasportino da stiva: 80 × 55 × 100 o 125 × 75 × 100 cm."
+  },
+  "Cabin: 8 kg for the animal and the bag together.": {
+   "fr": "Cabine : 8 kg pour l’animal et le sac ensemble.",
+   "de": "Kabine: 8 kg für Tier und Tasche zusammen.",
+   "ja": "機内：ペットとバッグを合わせて 8 kg。",
+   "es": "Cabina: 8 kg para la mascota y la bolsa juntos.",
+   "it": "Cabina: 8 kg per l’animale e la borsa insieme."
+  },
+  "Cabin: 55 × 40 × 23 cm, soft bag only.": {
+   "fr": "Cabine : 55 × 40 × 23 cm, sac souple uniquement.",
+   "de": "Kabine: 55 × 40 × 23 cm, nur weiche Tasche.",
+   "ja": "機内：55 × 40 × 23 cm、ソフトバッグのみ。",
+   "es": "Cabina: 55 × 40 × 23 cm, solo bolsa blanda.",
+   "it": "Cabina: 55 × 40 × 23 cm, solo borsa morbida."
+  },
+  "Cabin: maximum total weight of the carrier and the pet is 8 kg (17.6 lb). Hold: 75 kg (165 lb) on Finnair-operated flights; 50 kg (110 lb) on Norra-operated flights.": {
+   "fr": "Cabine : le poids total maximal du sac et de l’animal est de 8 kg (17.6 lb). Soute : 75 kg (165 lb) sur les vols opérés par Finnair ; 50 kg (110 lb) sur les vols opérés par Norra.",
+   "de": "Kabine: Das maximale Gesamtgewicht von Tasche und Tier beträgt 8 kg (17.6 lb). Frachtraum: 75 kg (165 lb) auf von Finnair durchgeführten Flügen; 50 kg (110 lb) auf von Norra durchgeführten Flügen.",
+   "ja": "機内：キャリーとペットの合計重量は最大 8 kg（17.6 lb）。貨物室：Finnair 運航便は 75 kg（165 lb）、Norra 運航便は 50 kg（110 lb）。",
+   "es": "Cabina: el peso total máximo del transportín y la mascota es de 8 kg (17.6 lb). Bodega: 75 kg (165 lb) en vuelos operados por Finnair; 50 kg (110 lb) en vuelos operados por Norra.",
+   "it": "Cabina: il peso totale massimo di trasportino e animale è di 8 kg (17.6 lb). Stiva: 75 kg (165 lb) sui voli operati da Finnair; 50 kg (110 lb) sui voli operati da Norra."
+  },
+  "Cabin, on Finnair- and Norra-operated flights: soft carriers 55 × 40 × 23 cm (21.7 × 15.7 × 9.1 in), with 23 cm the maximum compressed height; hard carriers 35 × 30 × 20 cm (14.8 × 11.9 × 7.9 in).": {
+   "fr": "Cabine, sur les vols opérés par Finnair et Norra : sacs souples 55 × 40 × 23 cm (21.7 × 15.7 × 9.1 in), 23 cm étant la hauteur maximale une fois comprimés ; caisses rigides 35 × 30 × 20 cm (14.8 × 11.9 × 7.9 in).",
+   "de": "Kabine, auf von Finnair und Norra durchgeführten Flügen: weiche Taschen 55 × 40 × 23 cm (21.7 × 15.7 × 9.1 in), wobei 23 cm die maximale Höhe im zusammengedrückten Zustand ist; harte Boxen 35 × 30 × 20 cm (14.8 × 11.9 × 7.9 in).",
+   "ja": "機内（Finnair および Norra 運航便）：ソフトキャリー 55 × 40 × 23 cm（21.7 × 15.7 × 9.1 in）、圧縮時の最大高さは 23 cm。ハードキャリー 35 × 30 × 20 cm（14.8 × 11.9 × 7.9 in）。",
+   "es": "Cabina, en vuelos operados por Finnair y Norra: transportines blandos 55 × 40 × 23 cm (21.7 × 15.7 × 9.1 in), siendo 23 cm la altura máxima comprimido; transportines rígidos 35 × 30 × 20 cm (14.8 × 11.9 × 7.9 in).",
+   "it": "Cabina, sui voli operati da Finnair e Norra: trasportini morbidi 55 × 40 × 23 cm (21.7 × 15.7 × 9.1 in), con 23 cm come altezza massima una volta compressi; trasportini rigidi 35 × 30 × 20 cm (14.8 × 11.9 × 7.9 in)."
+  },
+  "Cabin, including carrier and food: 12 kg on domestic flights and 8 kg on all other flights. Hold, including carrier and food: up to 75 kg.": {
+   "fr": "Cabine, sac et nourriture compris : 12 kg sur les vols intérieurs et 8 kg sur tous les autres vols. Soute, caisse et nourriture comprises : jusqu’à 75 kg.",
+   "de": "Kabine, einschließlich Tasche und Futter: 12 kg auf Inlandsflügen und 8 kg auf allen anderen Flügen. Frachtraum, einschließlich Box und Futter: bis 75 kg.",
+   "ja": "機内（キャリーと餌を含む）：国内線は 12 kg、その他の便は 8 kg。貨物室（クレートと餌を含む）：75 kg まで。",
+   "es": "Cabina, incluidos transportín y comida: 12 kg en vuelos nacionales y 8 kg en todos los demás vuelos. Bodega, incluidos transportín y comida: hasta 75 kg.",
+   "it": "Cabina, trasportino e cibo inclusi: 12 kg sui voli nazionali e 8 kg su tutti gli altri voli. Stiva, trasportino e cibo inclusi: fino a 75 kg."
+  },
+  "Cabin: a soft carrier placed under the seat in front, not exceeding 55 × 40 × 23 cm (maximum total 118 cm).": {
+   "fr": "Cabine : sac souple placé sous le siège avant, ne dépassant pas 55 × 40 × 23 cm (118 cm au total maximum).",
+   "de": "Kabine: weiche Tasche unter dem Vordersitz, höchstens 55 × 40 × 23 cm (insgesamt maximal 118 cm).",
+   "ja": "機内：前の座席下に置くソフトキャリー、55 × 40 × 23 cm 以下（合計最大 118 cm）。",
+   "es": "Cabina: transportín blando colocado bajo el asiento delantero, sin superar 55 × 40 × 23 cm (máximo total 118 cm).",
+   "it": "Cabina: trasportino morbido collocato sotto il sedile anteriore, non oltre 55 × 40 × 23 cm (massimo totale 118 cm)."
+  },
+  "Combined weight of up to 9 kg (pet + carrier).": {
+   "fr": "Poids combiné de 9 kg maximum (animal + sac).",
+   "de": "Gesamtgewicht bis 9 kg (Tier + Tasche).",
+   "ja": "合計重量 9 kg まで（ペット＋キャリー）。",
+   "es": "Peso combinado de hasta 9 kg (mascota + transportín).",
+   "it": "Peso complessivo fino a 9 kg (animale + trasportino)."
+  },
+  "Carry-on cage: total dimension of cage (sum of width, length, height) under 100 cm; width no greater than 37 cm, height no greater than 23 cm. Soft cages are permitted up to 28 cm in height, provided they can be stowed under the seat without difficulty.": {
+   "fr": "Cage cabine : dimensions totales de la cage (somme de la largeur, de la longueur et de la hauteur) inférieures à 100 cm ; largeur de 37 cm maximum, hauteur de 23 cm maximum. Les cages souples sont autorisées jusqu’à 28 cm de haut, à condition de pouvoir être rangées sous le siège sans difficulté.",
+   "de": "Kabinenkäfig: Gesamtmaß des Käfigs (Summe aus Breite, Länge und Höhe) unter 100 cm; Breite höchstens 37 cm, Höhe höchstens 23 cm. Weiche Käfige sind bis 28 cm Höhe erlaubt, sofern sie sich ohne Schwierigkeiten unter dem Sitz verstauen lassen.",
+   "ja": "機内持ち込みケージ：ケージの合計寸法（幅・長さ・高さの合計）は 100 cm 未満、幅 37 cm 以下、高さ 23 cm 以下。ソフトケージは、座席下に無理なく収納できる場合に限り高さ 28 cm まで可。",
+   "es": "Jaula de mano: dimensión total de la jaula (suma de ancho, largo y alto) inferior a 100 cm; ancho no superior a 37 cm, alto no superior a 23 cm. Se permiten jaulas blandas de hasta 28 cm de alto, siempre que puedan guardarse bajo el asiento sin dificultad.",
+   "it": "Trasportino a mano: dimensione totale (somma di larghezza, lunghezza e altezza) inferiore a 100 cm; larghezza non superiore a 37 cm, altezza non superiore a 23 cm. I trasportini morbidi sono ammessi fino a 28 cm di altezza, purché possano essere sistemati sotto il sedile senza difficoltà."
+  },
+  "8 kg, animal and container together.": {
+   "fr": "8 kg, animal et contenant compris.",
+   "de": "8 kg, Tier und Behälter zusammen.",
+   "ja": "動物と容器を合わせて 8 kg。",
+   "es": "8 kg, animal y contenedor juntos.",
+   "it": "8 kg, animale e contenitore insieme."
+  },
+  "B787, B777 and B737: 55 × 40 × 20 cm. E-Jets: 45 × 30 × 20 cm.": {
+   "fr": "B787, B777 et B737 : 55 × 40 × 20 cm. E-Jets : 45 × 30 × 20 cm.",
+   "de": "B787, B777 und B737: 55 × 40 × 20 cm. E-Jets: 45 × 30 × 20 cm.",
+   "ja": "B787、B777、B737：55 × 40 × 20 cm。E-Jets：45 × 30 × 20 cm。",
+   "es": "B787, B777 y B737: 55 × 40 × 20 cm. E-Jets: 45 × 30 × 20 cm.",
+   "it": "B787, B777 e B737: 55 × 40 × 20 cm. E-Jets: 45 × 30 × 20 cm."
+  },
+  "Not applicable: no pets.": {
+   "fr": "Sans objet : pas d’animaux.",
+   "de": "Nicht zutreffend: keine Tiere.",
+   "ja": "該当なし：ペット不可。",
+   "es": "No aplica: no se admiten mascotas.",
+   "it": "Non applicabile: nessun animale."
+  },
+  "Cabin: maximum 8 kg including the pet. Hold: maximum 50 kg including the pet.": {
+   "fr": "Cabine : 8 kg maximum, animal compris. Soute : 50 kg maximum, animal compris.",
+   "de": "Kabine: höchstens 8 kg einschließlich Tier. Frachtraum: höchstens 50 kg einschließlich Tier.",
+   "ja": "機内：ペットを含めて最大 8 kg。貨物室：ペットを含めて最大 50 kg。",
+   "es": "Cabina: máximo 8 kg incluida la mascota. Bodega: máximo 50 kg incluida la mascota.",
+   "it": "Cabina: massimo 8 kg incluso l’animale. Stiva: massimo 50 kg incluso l’animale."
+  },
+  "Cabin: soft-sided, fully closeable, well-ventilated and bite- and leak-proof; maximum 40 × 25 × 23 cm (L × W × H).": {
+   "fr": "Cabine : souple, entièrement fermable, bien ventilée et résistante aux morsures et aux fuites ; 40 × 25 × 23 cm maximum (L × l × H).",
+   "de": "Kabine: weich, vollständig verschließbar, gut belüftet sowie biss- und auslaufsicher; höchstens 40 × 25 × 23 cm (L × B × H).",
+   "ja": "機内：ソフトタイプで、完全に閉じられ、通気性がよく、噛み破りや漏れに強いもの。最大 40 × 25 × 23 cm（長さ × 幅 × 高さ）。",
+   "es": "Cabina: blando, totalmente cerrable, bien ventilado y resistente a mordeduras y fugas; máximo 40 × 25 × 23 cm (L × A × A).",
+   "it": "Cabina: morbido, completamente chiudibile, ben ventilato e resistente a morsi e perdite; massimo 40 × 25 × 23 cm (L × P × A)."
+  },
+  "Small cats and dogs weighing 35 lb or less": {
+   "fr": "Petits chats et chiens pesant 35 lb ou moins",
+   "de": "Kleine Katzen und Hunde mit höchstens 35 lb",
+   "ja": "35 lb 以下の小型の猫と犬",
+   "es": "Gatos y perros pequeños de 35 lb o menos",
+   "it": "Gatti e cani di piccola taglia di 35 lb o meno"
+  },
+  "Must not exceed 17\"L × 12\"W × 9\"H and must remain under the seat in front of the passenger": {
+   "fr": "Ne doit pas dépasser 17\"L × 12\"W × 9\"H et doit rester sous le siège devant le passager",
+   "de": "Darf 17\"L × 12\"W × 9\"H nicht überschreiten und muss unter dem Sitz vor dem Passagier bleiben",
+   "ja": "17\"L × 12\"W × 9\"H 以下で、乗客の前の座席下に収まる必要があります",
+   "es": "No debe superar 17\"L × 12\"W × 9\"H y debe permanecer bajo el asiento delante del pasajero",
+   "it": "Non deve superare 17\"L × 12\"W × 9\"H e deve restare sotto il sedile davanti al passeggero"
+  },
+  "9 kg including carrier": {
+   "fr": "9 kg sac compris",
+   "de": "9 kg einschließlich Tasche",
+   "ja": "キャリーを含めて 9 kg",
+   "es": "9 kg incluido el transportín",
+   "it": "9 kg incluso il trasportino"
+  },
+  "Hard case: width ≤37 cm, height ≤23 cm; soft height ≤26 cm; L + W + H ≤115 cm": {
+   "fr": "Caisse rigide : largeur ≤ 37 cm, hauteur ≤ 23 cm ; souple hauteur ≤ 26 cm ; L + l + H ≤ 115 cm",
+   "de": "Harte Box: Breite ≤ 37 cm, Höhe ≤ 23 cm; weich Höhe ≤ 26 cm; L + B + H ≤ 115 cm",
+   "ja": "ハードケース：幅 37 cm 以下、高さ 23 cm 以下。ソフトタイプは高さ 26 cm 以下。長さ＋幅＋高さ 115 cm 以下",
+   "es": "Caja rígida: ancho ≤ 37 cm, alto ≤ 23 cm; blando alto ≤ 26 cm; L + A + A ≤ 115 cm",
+   "it": "Trasportino rigido: larghezza ≤ 37 cm, altezza ≤ 23 cm; morbido altezza ≤ 26 cm; L + P + A ≤ 115 cm"
+  },
+  "12 kg including carrier; 10 kg to/from Colombia": {
+   "fr": "12 kg sac compris ; 10 kg vers ou depuis la Colombie",
+   "de": "12 kg einschließlich Tasche; 10 kg nach/von Kolumbien",
+   "ja": "キャリーを含めて 12 kg、コロンビア発着は 10 kg",
+   "es": "12 kg incluido el transportín; 10 kg hacia/desde Colombia",
+   "it": "12 kg incluso il trasportino; 10 kg da/per la Colombia"
+  },
+  "44 × 35 × 21 cm; rigid or semi-rigid": {
+   "fr": "44 × 35 × 21 cm ; rigide ou semi-rigide",
+   "de": "44 × 35 × 21 cm; hart oder halbhart",
+   "ja": "44 × 35 × 21 cm、ハードまたはセミハード",
+   "es": "44 × 35 × 21 cm; rígido o semirrígido",
+   "it": "44 × 35 × 21 cm; rigido o semirigido"
+  },
+  "12 kg maximum between the container and the dog (official page, read 2026-12-15).": {
+   "fr": "12 kg maximum pour le contenant et le chien ensemble (page officielle, lue le 15/12/2026).",
+   "de": "Höchstens 12 kg für Behälter und Hund zusammen (offizielle Seite, gelesen am 15.12.2026).",
+   "ja": "容器と犬の合計で最大 12 kg（公式ページ、2026-12-15 確認）。",
+   "es": "Máximo 12 kg entre el contenedor y el perro (página oficial, leída el 15/12/2026).",
+   "it": "Massimo 12 kg tra contenitore e cane (pagina ufficiale, letta il 15/12/2026)."
+  },
+  "Max 44 cm long, 30 cm wide, 19 cm high (17.5 x 12 x 7.5 in); fabric, rigid plastic or bubble container": {
+   "fr": "44 cm de long, 30 cm de large et 19 cm de haut au maximum (17.5 x 12 x 7.5 in) ; tissu, plastique rigide ou contenant bulle",
+   "de": "Max. 44 cm lang, 30 cm breit, 19 cm hoch (17.5 x 12 x 7.5 in); Stoff, Hartplastik oder Bubble-Behälter",
+   "ja": "最大 長さ 44 cm、幅 30 cm、高さ 19 cm（17.5 x 12 x 7.5 in）。布製、硬質プラスチック製またはバブル型の容器",
+   "es": "Máx. 44 cm de largo, 30 cm de ancho, 19 cm de alto (17.5 x 12 x 7.5 in); tela, plástico rígido o contenedor tipo burbuja",
+   "it": "Max 44 cm di lunghezza, 30 cm di larghezza, 19 cm di altezza (17.5 x 12 x 7.5 in); tessuto, plastica rigida o contenitore a bolla"
+  },
+  "carrier not published": {
+   "fr": "caisse non publiée",
+   "de": "Transportbox nicht veröffentlicht",
+   "ja": "キャリーの記載なし",
+   "es": "transportín no publicado",
+   "it": "trasportino non pubblicato"
+  },
+  "not published": {
+   "fr": "non publié",
+   "de": "nicht veröffentlicht",
+   "ja": "記載なし",
+   "es": "no publicado",
+   "it": "non pubblicato"
+  }
+ },
+ "phrases": {
+  "Airport Day": {
+   "fr": "Jour du vol",
+   "de": "Reisetag",
+   "es": "Día del vuelo",
+   "it": "Giorno del volo",
+   "ja": "搭乗日"
+  },
+  "Non vérifié": {
+   "fr": "Non vérifié",
+   "de": "Nicht verifiziert",
+   "es": "No verificado",
+   "it": "Non verificato",
+   "ja": "未確認"
+  },
+  "United States": {
+   "fr": "États-Unis",
+   "de": "USA",
+   "es": "Estados Unidos",
+   "it": "Stati Uniti",
+   "ja": "米国"
+  },
+  "carrier": {
+   "fr": "caisse de transport",
+   "de": "Transportbox",
+   "ja": "キャリー",
+   "es": "transportín",
+   "it": "trasportino"
+  },
+  "(soft only)": {
+   "fr": "(souple uniquement)",
+   "de": "(nur weich)",
+   "ja": "（ソフトタイプのみ）",
+   "es": "(solo blando)",
+   "it": "(solo morbido)"
+  }
+ },
+ "countries": {
+  "AU": {
+   "en": "Australia",
+   "es": "Australia",
+   "fr": "Australie",
+   "de": "Australien",
+   "it": "Australia",
+   "ja": "オーストラリア"
+  },
+  "CA": {
+   "en": "Canada",
+   "es": "Canadá",
+   "fr": "Canada",
+   "de": "Kanada",
+   "it": "Canada",
+   "ja": "カナダ"
+  },
+  "FR": {
+   "en": "France",
+   "es": "Francia",
+   "fr": "France",
+   "de": "Frankreich",
+   "it": "Francia",
+   "ja": "フランス"
+  },
+  "DE": {
+   "en": "Germany",
+   "es": "Alemania",
+   "fr": "Allemagne",
+   "de": "Deutschland",
+   "it": "Germania",
+   "ja": "ドイツ"
+  },
+  "IN": {
+   "en": "India",
+   "es": "India",
+   "fr": "Inde",
+   "de": "Indien",
+   "it": "India",
+   "ja": "インド"
+  },
+  "IT": {
+   "en": "Italy",
+   "es": "Italia",
+   "fr": "Italie",
+   "de": "Italien",
+   "it": "Italia",
+   "ja": "イタリア"
+  },
+  "JP": {
+   "en": "Japan",
+   "es": "Japón",
+   "fr": "Japon",
+   "de": "Japan",
+   "it": "Giappone",
+   "ja": "日本"
+  },
+  "MX": {
+   "en": "Mexico",
+   "es": "México",
+   "fr": "Mexique",
+   "de": "Mexiko",
+   "it": "Messico",
+   "ja": "メキシコ"
+  },
+  "PH": {
+   "en": "Philippines",
+   "es": "Filipinas",
+   "fr": "Philippines",
+   "de": "Philippinen",
+   "it": "Filippine",
+   "ja": "フィリピン"
+  },
+  "KR": {
+   "en": "South Korea",
+   "es": "Corea del Sur",
+   "fr": "Corée du Sud",
+   "de": "Südkorea",
+   "it": "Corea del Sud",
+   "ja": "韓国"
+  },
+  "ES": {
+   "en": "Spain",
+   "es": "España",
+   "fr": "Espagne",
+   "de": "Spanien",
+   "it": "Spagna",
+   "ja": "スペイン"
+  },
+  "TH": {
+   "en": "Thailand",
+   "es": "Tailandia",
+   "fr": "Thaïlande",
+   "de": "Thailand",
+   "it": "Thailandia",
+   "ja": "タイ"
+  },
+  "GB": {
+   "en": "United Kingdom",
+   "es": "Reino Unido",
+   "fr": "Royaume-Uni",
+   "de": "Vereinigtes Königreich",
+   "it": "Regno Unito",
+   "ja": "英国"
+  },
+  "US": {
+   "en": "United States",
+   "es": "Estados Unidos",
+   "fr": "États-Unis",
+   "de": "USA",
+   "it": "Stati Uniti",
+   "ja": "アメリカ合衆国"
+  },
+  "HI": {
+   "en": "Hawaii",
+   "fr": "Hawaï",
+   "de": "Hawaii",
+   "es": "Hawái",
+   "it": "Hawaii",
+   "ja": "ハワイ"
+  },
+  "DO": {
+   "en": "Dominican Republic",
+   "fr": "République dominicaine",
+   "de": "Dominikanische Republik",
+   "es": "República Dominicana",
+   "it": "Repubblica Dominicana",
+   "ja": "ドミニカ共和国"
+  }
+ },
+ "labels": {
+  "pr_src_checked": {
+   "fr": "vérifié le {date}",
+   "de": "geprüft am {date}",
+   "es": "comprobado el {date}",
+   "it": "verificato il {date}",
+   "ja": "{date} 確認"
+  },
+  "pr_fares_h": {
+   "fr": "Tarifs aériens",
+   "de": "Flugpreise",
+   "es": "Tarifas de vuelo",
+   "it": "Tariffe aeree",
+   "ja": "航空券の運賃"
+  },
+  "gen_estimate": {
+   "fr": "Estimation",
+   "de": "Schätzung",
+   "es": "Estimación",
+   "it": "Stima",
+   "ja": "概算"
+  },
+  "gen_cls_eco": {
+   "de": "Economy Class"
+  },
+  "pr_src_note": {
+   "fr": "Frais et règles tels que publiés par la compagnie et les autorités à la date indiquée. Vérifiez à nouveau avant de réserver.",
+   "de": "Gebühren und Regeln wie von der Airline und den Behörden zum angegebenen Datum veröffentlicht. Bitte vor der Buchung erneut prüfen.",
+   "ja": "表示された日付時点で航空会社および当局が公表している料金と規則です。ご予約前に再度ご確認ください。",
+   "es": "Tarifas y normas tal como las publican la aerolínea y las autoridades en la fecha indicada. Vuelva a comprobarlas antes de reservar.",
+   "it": "Tariffe e regole come pubblicate dalla compagnia e dalle autorità alla data indicata. Le verifichi nuovamente prima di prenotare."
+  }
+ },
+ "_about": "Desk generator translations (FR/DE/JA + IT/ES gaps): passport engine rules/traps, entry summaries, airline detail lines, labels. ES/IT rule texts reused from passport-ui.js overlays. 2026-12-15.",
+ "authority": {
+  "APHIS: US to France": {
+   "fr": "APHIS : des États-Unis vers la France",
+   "de": "APHIS: USA nach Frankreich",
+   "ja": "APHIS：米国からフランスへ",
+   "es": "APHIS: de EE. UU. a Francia",
+   "it": "APHIS: dagli USA alla Francia"
+  },
+  "APHIS: US to Canada": {
+   "fr": "APHIS : des États-Unis vers le Canada",
+   "de": "APHIS: USA nach Kanada",
+   "ja": "APHIS：米国からカナダへ",
+   "es": "APHIS: de EE. UU. a Canadá",
+   "it": "APHIS: dagli USA al Canada"
+  },
+  "APHIS: US to Mexico": {
+   "fr": "APHIS : des États-Unis vers le Mexique",
+   "de": "APHIS: USA nach Mexiko",
+   "ja": "APHIS：米国からメキシコへ",
+   "es": "APHIS: de EE. UU. a México",
+   "it": "APHIS: dagli USA al Messico"
+  },
+  "APHIS: US to Germany": {
+   "fr": "APHIS : des États-Unis vers l’Allemagne",
+   "de": "APHIS: USA nach Deutschland",
+   "ja": "APHIS：米国からドイツへ",
+   "es": "APHIS: de EE. UU. a Alemania",
+   "it": "APHIS: dagli USA alla Germania"
+  },
+  "APHIS: US to Dominican Republic": {
+   "fr": "APHIS : des États-Unis vers la République dominicaine",
+   "de": "APHIS: USA in die Dominikanische Republik",
+   "ja": "APHIS：米国からドミニカ共和国へ",
+   "es": "APHIS: de EE. UU. a República Dominicana",
+   "it": "APHIS: dagli USA alla Repubblica Dominicana"
+  },
+  "EU: bringing a pet from a non-EU country": {
+   "fr": "UE : voyager avec un animal depuis un pays hors UE",
+   "de": "EU: Einreise mit einem Tier aus einem Nicht-EU-Land",
+   "ja": "EU：EU 域外の国からペットを同伴して入国する場合",
+   "es": "UE: viajar con una mascota desde un país no perteneciente a la UE",
+   "it": "UE: viaggiare con un animale da un Paese extra UE"
+  },
+  "GOV.UK: bring your pet to Great Britain": {
+   "fr": "GOV.UK : amener votre animal en Grande-Bretagne",
+   "de": "GOV.UK: Mit Ihrem Tier nach Großbritannien reisen",
+   "ja": "GOV.UK：ペットをグレートブリテンへ連れて行く",
+   "es": "GOV.UK: llevar a su mascota a Gran Bretaña",
+   "it": "GOV.UK: portare il proprio animale in Gran Bretagna"
+  },
+  "GOV.UK: approved air routes": {
+   "fr": "GOV.UK : liaisons aériennes autorisées",
+   "de": "GOV.UK: zugelassene Flugrouten",
+   "ja": "GOV.UK：承認された空路",
+   "es": "GOV.UK: rutas aéreas autorizadas",
+   "it": "GOV.UK: rotte aeree autorizzate"
+  },
+  "CFIA: travelling with your dog": {
+   "fr": "ACIA : voyager avec votre chien",
+   "de": "CFIA: Reisen mit Ihrem Hund",
+   "ja": "CFIA：犬との旅行",
+   "es": "CFIA: viajar con su perro",
+   "it": "CFIA: viaggiare con il proprio cane"
+  },
+  "APHIS NWS dog inspection certificate instructions": {
+   "fr": "APHIS : instructions pour le certificat d’inspection NWS des chiens",
+   "de": "APHIS: Anleitung zum NWS-Inspektionszertifikat für Hunde",
+   "ja": "APHIS：犬の NWS 検査証明書の手順",
+   "es": "APHIS: instrucciones del certificado de inspección NWS para perros",
+   "it": "APHIS: istruzioni per il certificato di ispezione NWS per cani"
+  },
+  "DAFF: cats and dogs": {
+   "fr": "DAFF : chats et chiens",
+   "de": "DAFF: Katzen und Hunde",
+   "ja": "DAFF：猫と犬",
+   "es": "DAFF: gatos y perros",
+   "it": "DAFF: gatti e cani"
+  },
+  "DAFF: Group 3 step-by-step guide (dogs)": {
+   "fr": "DAFF : guide étape par étape du groupe 3 (chiens)",
+   "de": "DAFF: Schritt-für-Schritt-Leitfaden Gruppe 3 (Hunde)",
+   "ja": "DAFF：グループ 3 の手順ガイド（犬）",
+   "es": "DAFF: guía paso a paso del grupo 3 (perros)",
+   "it": "DAFF: guida passo passo del gruppo 3 (cani)"
+  }
+ }
+}
