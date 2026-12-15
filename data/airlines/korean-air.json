@@ -3,24 +3,60 @@
   "name": "Korean Air",
   "iata": "KE",
   "country": "South Korea",
-  "official_url": "https://www.koreanair.com/contents/plan-your-travel/special-help/traveling-with-pets",
+  "official_url": "https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets",
   "watch_urls": [
-    "https://www.koreanair.com/contents/plan-your-travel/special-help/traveling-with-pets"
+    "https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets",
+    "https://www.koreanair.com/contents/footer/others/service-fees",
+    "https://www.koreanair.com/contents/plan-your-travel/special-assistance/disability-assistance/service-animal",
+    "https://cargo.koreanair.com/en/products/Specialized/Live"
   ],
-  "fetch_status": "blocked",
-  "in_cabin_allowed": null,
-  "species": null,
-  "max_carrier_dimensions": null,
-  "max_combined_weight": null,
-  "fees": null,
-  "checked_or_cargo": null,
-  "banned_breeds": null,
-  "banned_routes": null,
-  "service_animal_note": null,
-  "recent_changes": [],
-  "notes": "Official pet policy page was blocked on 2026-10-22 (WebFetch: HTTP 500; curl: HTTP 403 Access Denied; headless browser: 'Page cannot be found'). All fields left unconfirmed.",
-  "last_verified": null,
+  "fetch_status": "ok",
+  "in_cabin_allowed": true,
+  "species": "Dogs, cats and pet birds (cabin: 8 weeks or older; hold: 16 weeks or older). One animal per passenger in the cabin, two in the hold, three per passenger in total.",
+  "max_carrier_dimensions": "Cabin: up to 32 cm (12.5 in) wide x 45 cm (17.5 in) deep x 19 cm (7.5 in) high, wheels included; soft carriers up to 25 cm (10 in) high only if no more than 19 cm when pressed down. Hold crate: L+W+H 291 cm (114 in) or less, up to 84 cm (33 in) high.",
+  "max_combined_weight": "Cabin: 7 kg (15 lb) pet + carrier. Hold: 45 kg (99 lb) pet + crate; may be restricted above 32 kg (70 lb) in some countries.",
+  "fees": [
+    {
+      "route": "Long-haul (the Americas, Europe, Middle East, Africa, Oceania), cabin or hold, 32 kg or less, one way",
+      "amount": "USD 300 / KRW 300,000 per cage"
+    },
+    {
+      "route": "Long-haul, hold, 33-45 kg, one way",
+      "amount": "USD 600 / KRW 600,000 per cage"
+    },
+    {
+      "route": "Short-haul (Japan, China, Taiwan, Hong Kong, Macao, Mongolia), 32 kg or less",
+      "amount": "USD 150 / KRW 150,000"
+    },
+    {
+      "route": "Medium-haul (Southeast and Southwest Asia, Guam, Palau), 32 kg or less",
+      "amount": "USD 225 / KRW 225,000"
+    },
+    {
+      "route": "Korea domestic, 32 kg or less",
+      "amount": "KRW 30,000 (hold 33-45 kg: KRW 60,000)"
+    },
+    {
+      "route": "Service dog",
+      "amount": "Free of charge"
+    }
+  ],
+  "checked_or_cargo": "Hold as checked baggage: yes, pets 16 weeks or older, up to 45 kg with crate. Cargo: Korean Air Cargo Specialized-LIVE carries live animals including pets; conditions and rates: check with airline.",
+  "banned_breeds": "Snub-nosed (brachycephalic) breeds and mixes cannot travel in the hold; cabin only if cabin conditions are met. Dogs: Newfoundland, Dogo Argentino, Dogue de Bordeaux, Lhasa Apso, Boston Terrier, Boxer, Bulldog, Brussels Griffon, Shar Pei, English Toy Spaniel, Shih Tzu, American Bully, Affenpinscher, Chihuahua, Japanese Chin, Chow Chow, Cane Corso, King Charles Spaniel, Cavalier King Charles Spaniel, Pug, Pekingese, Tibetan Spaniel. Cats: Burmese, British Shorthair, Scottish Fold, Exotic, Persian, Himalayan. Ferocious dogs and mixes (Tosa, Pit Bull Terrier and related, Rottweiler, Mastiff, Laika, Ovcharka, Kangal, Wolfdog) restricted from traveling.",
+  "banned_routes": "No pets in cabin or as checked baggage to/from Australia, New Zealand, Hong Kong or the UK. Checked pets restricted on Boeing 737 and Airbus A321 on all international flights and on domestic flights June-September. No pets in First and Prestige Class on some aircraft. Dogs with foreign rabies vaccine from high-risk countries to the USA on Korean Air only via IAD and ATL.",
+  "service_animal_note": "Trained service dogs travel free of charge without a carrier. To/from the USA: U.S. DOT rules, at least 6 months old, up to two per passenger, DOT forms at least 48 hours before departure. Emotional support animals not mentioned on official pages.",
+  "recent_changes": [
+    {
+      "date": "2026-12-17",
+      "summary": "New pet fares on some routes from Dec 17, 2026 (e.g. Incheon - London/Istanbul/Sydney: KRW 200,000 / USD 200 for 32 kg or less); no USA-Korea route listed.",
+      "source_url": "https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets",
+      "official": true,
+      "expires": null
+    }
+  ],
+  "notes": "Advance request and approval required: at least 48 hours before international flights, 24 hours before domestic flights.",
+  "last_verified": "2026-12-15",
   "needs_review": false,
   "content_hashes": {},
-  "last_checked": "2026-10-22"
+  "last_checked": "2026-12-15"
 }
