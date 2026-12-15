@@ -259,10 +259,13 @@
       else if (/trans-atlantic/.test(tl)) hit = ends(o, d, NAM, EUR);
       else if (/trans-pacific/.test(tl)) hit = ends(o, d, NAM, ASIA) || ends(o, d, NAM, { AU: 1 });
       else if (/jamaica \(to\)/.test(tl)) hit = d === 'JM';
+      else if (/dominican republic \(pets originating there\)/.test(tl)) hit = o === 'DO'; /* Delta: cabin ban only for pets originating in DR */
       else if (/united kingdom|great britain|\(uk\)|u\.k\.|london/.test(tl)) {
         if (/entering|flights to\)|\(to\)|\(to\/via\)|to\/from|to\/from\/through|terminating|arriving or departing/.test(tl)) hit = d === 'GB' || (/to\/from|arriving or departing/.test(tl) && o === 'GB');
         else hit = d === 'GB' || o === 'GB';
         if (/london gatwick \(flights departing|london gatwick \(from\)/.test(tl)) hit = false; /* departure from LGW only */
+        /* 15/12/2026: JetBlue list 'U.K./Europe (...) (to/from)' also bans pets to/from Europe, not only the UK */
+        if (/europe/.test(tl) && /to\/from/.test(tl)) hit = hit || !!(EUR[d] || EUR[o]);
       } else if (/^all routes/.test(tl)) hit = true;
       else if (/incheon → hong kong|hong kong/.test(tl)) hit = false;
       else if (/europe/.test(tl) && /to\/from/.test(tl) && !/u\.k\./.test(tl)) hit = EUR[d] || EUR[o];
@@ -271,7 +274,7 @@
       else if (/sydney/.test(tl)) hit = d === 'AU' || o === 'AU';
       else {
         /* list of countries: match destination or origin country name */
-        var NAMES = { AU: 'australia', PH: 'philippines', TH: 'thailand', IN: 'india', JP: 'japan', KR: 'korea', MX: 'mexico', CA: 'canada', FR: 'france', DE: 'germany', IT: 'italy', ES: 'spain' };
+        var NAMES = { DO: 'dominican republic', AU: 'australia', PH: 'philippines', TH: 'thailand', IN: 'india', JP: 'japan', KR: 'korea', MX: 'mexico', CA: 'canada', FR: 'france', DE: 'germany', IT: 'italy', ES: 'spain' };
         [d, o].forEach(function (cc) { if (NAMES[cc] && tl.indexOf(NAMES[cc]) > -1) hit = true; });
         if (/\(partial\)/.test(tl) && hit) { hit = false; check = true; }
       }
@@ -341,6 +344,16 @@
     if (c) c.forEach(function (x) { var s = x.airline || x; if (!seen[s]) { seen[s] = 1; serves.push(s); } });
     var AIR = {};
     ((D.compare && D.compare.airlines) || []).forEach(function (a) { AIR[a.slug] = a; });
+    /* 15/12/2026: an airline with a confirmed direct flight to this country from ANY departure airport serves the country;
+       from another airport it stays listed, in the unconfirmed group (never marked direct unless confirmed from THIS airport). */
+    if (D.direct && typeof D.direct === 'object') {
+      Object.keys(D.direct).forEach(function (dep) {
+        if (dep.charAt(0) === '_' || !D.direct[dep] || typeof D.direct[dep] !== 'object' || Array.isArray(D.direct[dep])) return;
+        var arr = D.direct[dep][to];
+        if (!Array.isArray(arr)) return;
+        arr.forEach(function (x) { if (x && x.airline && typeof x.source === 'string' && /^https?:/.test(x.source) && !seen[x.airline]) { seen[x.airline] = 1; serves.push(x.airline); } });
+      });
+    }
     function carriesPets(slug) {
       if (slug === 'zipair') return false;
       var a = AIR[slug], f = (R.airline_fees || {})[slug] || {};
