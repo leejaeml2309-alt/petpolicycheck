@@ -264,15 +264,43 @@
     var norm = function (s) { return s.replace(/\s+/g, ' ').trim(); };
     var walker = d.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
     while ((n = walker.nextNode())) list.push(n);
+    var CHECKED = { fr: 'vérifié le ', de: 'geprüft am ', es: 'comprobado el ', it: 'verificato il ', ja: '確認 ' };
+    function trOne(p) {
+      p = norm(p);
+      var q = map[p]; if (q && q[lg]) return q[lg];
+      var m = /^carrier\s+(.+)$/.exec(p);
+      if (m) { var cw = map.carrier && map.carrier[lg]; var rest = trOne(m[1]) || m[1]; if (cw) return cw + ' ' + rest; }
+      m = /^weight\s+(.+)$/.exec(p);
+      if (m) { var ww = map.weight && map.weight[lg]; if (ww) return ww + ' ' + (trOne(m[1]) || m[1]); }
+      if (p.indexOf(' / ') > 0) {
+        var sp = p.split(' / '), c2 = false;
+        sp = sp.map(function (x) { var y = trOne(x); if (y) { c2 = true; return y; } return x; });
+        if (c2) return sp.join(' / ');
+      }
+      return null;
+    }
     list.forEach(function (t) {
-      var s = norm(t.nodeValue); if (s.length < 3) return;
+      var raw = t.nodeValue, s = norm(raw); if (s.length < 3 && s !== 'Estimate') return;
+      if (/^www\.|^https?:|\.(com|gov|eu|uk)\//.test(s)) return;
+      var out = null;
       var e = map[s];
-      if (e && e[lg]) { t.nodeValue = e[lg]; return; }
-      /* text node may contain the string followed by nothing; try splitting on " · " */
-      if (s.indexOf(' · ') > 0) {
+      if (e && e[lg]) out = e[lg];
+      else {
+        var mc = /^(·\s*)?checked\s+(\d{4}-\d{2}-\d{2}.*)$/.exec(s);
+        if (mc) out = (mc[1] || '') + (lg === 'ja' ? mc[2] + ' ' + CHECKED.ja.trim() : CHECKED[lg] + mc[2]);
+      }
+      if (out == null && s.indexOf(' · ') > 0) {
         var parts = s.split(' · '), ch = false;
-        parts = parts.map(function (p) { var q = map[norm(p)]; if (q && q[lg]) { ch = true; return q[lg]; } return p; });
-        if (ch) t.nodeValue = parts.join(' · ');
+        parts = parts.map(function (p) { var y = trOne(p); if (y) { ch = true; return y; } return p; });
+        if (ch) out = parts.join(' · ');
+      }
+      if (out == null && /^(carrier|weight)\s/.test(s)) out = trOne(s);
+      if (out == null && s.indexOf(' / ') > 0) out = trOne(s);
+      var so = map['(soft only)'] && map['(soft only)'][lg];
+      if (so && (out != null ? out : s).indexOf('(soft only)') > -1) out = (out != null ? out : s).split('(soft only)').join(so);
+      if (out != null) {
+        var lead = /^\s/.test(raw) ? raw.match(/^\s*/)[0] : '', tail = /\s$/.test(raw) ? raw.match(/\s*$/)[0] : '';
+        t.nodeValue = lead + out + tail;
       }
     });
   }
