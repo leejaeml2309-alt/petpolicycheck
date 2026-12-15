@@ -1,7 +1,12 @@
 {
   "_about": "PetPolicyCheck shared fees & trip rules: single source of truth for /planner/ (trip cost & itinerary generator) and /pet-travel-cost/. Official fees are dated and come from the official sources listed on /pet-travel-cost/; Field-Verified ranges are observed clinic/relocator price ranges (Dec 2026); 'estimates' are planning ranges only (never live prices). Airline eligibility (cabin yes/no, weight limit, carrier size, verified date) is read from /airlines/data/compare-airlines.json.",
-  "version": "2026-12-03",
-  "verified": { "official_fees": "2026-12-02", "field_ranges": "2026-12-02", "airlines": "2026-10-22", "routes": "2026-11-09" },
+  "version": "2026-12-15",
+  "verified": {
+    "official_fees": "2026-12-02",
+    "field_ranges": "2026-12-02",
+    "airlines": "2026-10-22",
+    "routes": "2026-11-09"
+  },
   "official": {
     "cdc_dog_import_form_usd": 0,
     "aphis_endorsement_no_tests_usd": 101,
@@ -11,10 +16,22 @@
     "favn_lab_only_mu_vmdl_usd": 79
   },
   "field": {
-    "clinic_health_certificate_usd": [325, 550],
-    "clinic_favn_titer_usd": [396, 510],
-    "return_label_overnight_usd": [60, 193],
-    "relocator_us_europe_uk_usd": [2850, 3395]
+    "clinic_health_certificate_usd": [
+      325,
+      550
+    ],
+    "clinic_favn_titer_usd": [
+      396,
+      510
+    ],
+    "return_label_overnight_usd": [
+      60,
+      193
+    ],
+    "relocator_us_europe_uk_usd": [
+      2850,
+      3395
+    ]
   },
   "sources": {
     "aphis": "https://www.aphis.usda.gov/pet-travel/us-to-foreign-country/cost-to-endorse",
@@ -22,77 +39,3921 @@
     "vmdl": "https://cvmweb.missouri.edu/VMDLFeeGuide.pdf"
   },
   "airline_fees": {
-    "air-france": { "cabin_usd": null, "hold": "yes", "hold_max_kg": 75, "hold_usd": null },
-    "delta": { "cabin_usd": [200, 200], "hold": "no", "hold_usd": null },
-    "united": { "cabin_usd": [150, 150], "hold": "no", "hold_usd": null },
-    "american": { "cabin_usd": null, "region_limited": true, "hold": "cargo", "hold_usd": null },
-    "british-airways": { "cabin_usd": null, "hold": "cargo", "hold_usd": null },
-    "ana": { "cabin_usd": null, "hold": "yes", "hold_usd": [400, 400] },
-    "jal": { "cabin_usd": null, "hold": "yes", "hold_usd": null },
-    "korean-air": { "cabin_usd": null, "hold": "check", "hold_usd": null },
-    "lufthansa": { "cabin_usd": [145, 165], "hold": "yes", "hold_usd": null }
+    "air-france": {
+      "cabin_usd": null,
+      "hold": "yes",
+      "hold_max_kg": 75,
+      "hold_usd": null
+    },
+    "delta": {
+      "cabin_usd": [
+        200,
+        200
+      ],
+      "hold": "no",
+      "hold_usd": null
+    },
+    "united": {
+      "cabin_usd": [
+        150,
+        150
+      ],
+      "hold": "no",
+      "hold_usd": null
+    },
+    "american": {
+      "cabin_usd": null,
+      "region_limited": true,
+      "hold": "cargo",
+      "hold_usd": null
+    },
+    "british-airways": {
+      "cabin_usd": null,
+      "hold": "cargo",
+      "hold_usd": null
+    },
+    "ana": {
+      "cabin_usd": null,
+      "hold": "yes",
+      "hold_usd": [
+        400,
+        400
+      ]
+    },
+    "jal": {
+      "cabin_usd": null,
+      "hold": "yes",
+      "hold_usd": null
+    },
+    "korean-air": {
+      "cabin_usd": null,
+      "hold": "check",
+      "hold_usd": null
+    },
+    "lufthansa": {
+      "cabin_usd": [
+        145,
+        165
+      ],
+      "hold": "yes",
+      "hold_usd": null
+    }
   },
   "origins": {
-    "JFK": { "city": "New York JFK", "lat": 40.6413, "lon": -73.7781, "zone": "east" },
-    "EWR": { "city": "Newark", "lat": 40.6895, "lon": -74.1745, "zone": "east" },
-    "BOS": { "city": "Boston", "lat": 42.3656, "lon": -71.0096, "zone": "east" },
-    "IAD": { "city": "Washington Dulles", "lat": 38.9531, "lon": -77.4565, "zone": "east" },
-    "ATL": { "city": "Atlanta", "lat": 33.6407, "lon": -84.4277, "zone": "east" },
-    "MIA": { "city": "Miami", "lat": 25.7959, "lon": -80.287, "zone": "east" },
-    "ORD": { "city": "Chicago O'Hare", "lat": 41.9742, "lon": -87.9073, "zone": "central" },
-    "DFW": { "city": "Dallas/Fort Worth", "lat": 32.8998, "lon": -97.0403, "zone": "central" },
-    "IAH": { "city": "Houston", "lat": 29.9902, "lon": -95.3368, "zone": "central" },
-    "DEN": { "city": "Denver", "lat": 39.8561, "lon": -104.6737, "zone": "central" },
-    "LAX": { "city": "Los Angeles", "lat": 33.9416, "lon": -118.4085, "zone": "west" },
-    "SFO": { "city": "San Francisco", "lat": 37.6213, "lon": -122.379, "zone": "west" },
-    "SEA": { "city": "Seattle", "lat": 47.4502, "lon": -122.3088, "zone": "west" }
+    "JFK": {
+      "city": "New York JFK",
+      "lat": 40.6413,
+      "lon": -73.7781,
+      "zone": "east"
+    },
+    "EWR": {
+      "city": "Newark",
+      "lat": 40.6895,
+      "lon": -74.1745,
+      "zone": "east"
+    },
+    "BOS": {
+      "city": "Boston",
+      "lat": 42.3656,
+      "lon": -71.0096,
+      "zone": "east"
+    },
+    "IAD": {
+      "city": "Washington Dulles",
+      "lat": 38.9531,
+      "lon": -77.4565,
+      "zone": "east"
+    },
+    "ATL": {
+      "city": "Atlanta",
+      "lat": 33.6407,
+      "lon": -84.4277,
+      "zone": "east"
+    },
+    "MIA": {
+      "city": "Miami",
+      "lat": 25.7959,
+      "lon": -80.287,
+      "zone": "east"
+    },
+    "ORD": {
+      "city": "Chicago O'Hare",
+      "lat": 41.9742,
+      "lon": -87.9073,
+      "zone": "central"
+    },
+    "DFW": {
+      "city": "Dallas/Fort Worth",
+      "lat": 32.8998,
+      "lon": -97.0403,
+      "zone": "central"
+    },
+    "IAH": {
+      "city": "Houston",
+      "lat": 29.9902,
+      "lon": -95.3368,
+      "zone": "central"
+    },
+    "DEN": {
+      "city": "Denver",
+      "lat": 39.8561,
+      "lon": -104.6737,
+      "zone": "central"
+    },
+    "LAX": {
+      "city": "Los Angeles",
+      "lat": 33.9416,
+      "lon": -118.4085,
+      "zone": "west"
+    },
+    "SFO": {
+      "city": "San Francisco",
+      "lat": 37.6213,
+      "lon": -122.379,
+      "zone": "west"
+    },
+    "SEA": {
+      "city": "Seattle",
+      "lat": 47.4502,
+      "lon": -122.3088,
+      "zone": "west"
+    },
+    "AUS": {
+      "city": "Austin",
+      "lat": 30.1945,
+      "lon": -97.6699,
+      "zone": "central",
+      "country": "US",
+      "airport_page": "/airport/AUS/",
+      "geo_source": "Airport reference coordinates (location only, not a regulatory value)"
+    },
+    "BNA": {
+      "city": "Nashville",
+      "lat": 36.1263,
+      "lon": -86.6774,
+      "zone": "central",
+      "country": "US",
+      "airport_page": "/airport/BNA/",
+      "geo_source": "Airport reference coordinates (location only, not a regulatory value)"
+    },
+    "BTV": {
+      "city": "Burlington",
+      "lat": 44.4719,
+      "lon": -73.1533,
+      "zone": "east",
+      "country": "US",
+      "airport_page": "/airport/BTV/",
+      "geo_source": "Airport reference coordinates (location only, not a regulatory value)"
+    },
+    "DTW": {
+      "city": "Detroit",
+      "lat": 42.2124,
+      "lon": -83.3534,
+      "zone": "east",
+      "country": "US",
+      "airport_page": "/airport/DTW/",
+      "geo_source": "Airport reference coordinates (location only, not a regulatory value)"
+    },
+    "MCO": {
+      "city": "Orlando",
+      "lat": 28.4312,
+      "lon": -81.3081,
+      "zone": "east",
+      "country": "US",
+      "airport_page": "/airport/MCO/",
+      "geo_source": "Airport reference coordinates (location only, not a regulatory value)"
+    },
+    "PDX": {
+      "city": "Portland",
+      "lat": 45.5898,
+      "lon": -122.5951,
+      "zone": "west",
+      "country": "US",
+      "airport_page": "/airport/PDX/",
+      "geo_source": "Airport reference coordinates (location only, not a regulatory value)"
+    },
+    "SAN": {
+      "city": "San Diego",
+      "lat": 32.7338,
+      "lon": -117.1933,
+      "zone": "west",
+      "country": "US",
+      "airport_page": "/airport/SAN/",
+      "geo_source": "Airport reference coordinates (location only, not a regulatory value)"
+    },
+    "ICN": {
+      "city": "Seoul Incheon",
+      "lat": 37.4602,
+      "lon": 126.4407,
+      "zone": "asia",
+      "country": "KR",
+      "airport_page": "/airport/ICN/",
+      "geo_source": "Airport reference coordinates (location only, not a regulatory value)"
+    },
+    "NRT": {
+      "city": "Tokyo Narita",
+      "lat": 35.772,
+      "lon": 140.3929,
+      "zone": "asia",
+      "country": "JP",
+      "airport_page": "/airport/NRT/",
+      "geo_source": "Airport reference coordinates (location only, not a regulatory value)"
+    },
+    "HND": {
+      "city": "Tokyo Haneda",
+      "lat": 35.5494,
+      "lon": 139.7798,
+      "zone": "asia",
+      "country": "JP",
+      "airport_page": "/airport/HND/",
+      "geo_source": "Airport reference coordinates (location only, not a regulatory value)"
+    },
+    "KIX": {
+      "city": "Osaka Kansai",
+      "lat": 34.4347,
+      "lon": 135.244,
+      "zone": "asia",
+      "country": "JP",
+      "airport_page": "/airport/KIX/",
+      "geo_source": "Airport reference coordinates (location only, not a regulatory value)"
+    },
+    "YUL": {
+      "city": "Montréal",
+      "lat": 45.4706,
+      "lon": -73.7408,
+      "zone": "canada",
+      "country": "CA",
+      "airport_page": "/airport/YUL/",
+      "geo_source": "Airport reference coordinates (location only, not a regulatory value)"
+    },
+    "YVR": {
+      "city": "Vancouver",
+      "lat": 49.1947,
+      "lon": -123.1792,
+      "zone": "canada",
+      "country": "CA",
+      "airport_page": "/airport/YVR/",
+      "geo_source": "Airport reference coordinates (location only, not a regulatory value)"
+    }
   },
   "routes": {
     "FR": {
-      "rules": "eu", "needs_titer": false, "cabin_into": true,
-      "airlines": ["air-france", "delta", "united", "american"],
-      "arrival": { "iata": "CDG", "city": "Paris", "lat": 49.0097, "lon": 2.5479, "center": "Paris (Hôtel de Ville)", "clat": 48.8566, "clon": 2.3522 },
-      "route_page": "/routes/usa-france.html", "country_page": "/countries/france.html",
+      "rules": "eu",
+      "needs_titer": false,
+      "cabin_into": true,
+      "airlines": [
+        "air-france",
+        "delta",
+        "united",
+        "american"
+      ],
+      "arrival": {
+        "iata": "CDG",
+        "city": "Paris",
+        "lat": 49.0097,
+        "lon": 2.5479,
+        "center": "Paris (Hôtel de Ville)",
+        "clat": 48.8566,
+        "clon": 2.3522
+      },
+      "route_page": "/routes/usa-france.html",
+      "country_page": "/countries/france.html",
       "trip_pass": "https://petpolicycheck.gumroad.com/l/us-france-pet-travel-trip-pass"
     },
     "GB": {
-      "rules": "gb", "needs_titer": false, "cabin_into": false,
-      "airlines": ["british-airways", "united", "delta", "american"],
-      "arrival": { "iata": "LHR", "city": "London", "lat": 51.47, "lon": -0.4543, "center": "London (Charing Cross)", "clat": 51.5074, "clon": -0.1278 },
-      "route_page": "/routes/usa-uk.html", "country_page": "/countries/uk.html",
+      "rules": "gb",
+      "needs_titer": false,
+      "cabin_into": false,
+      "airlines": [
+        "british-airways",
+        "united",
+        "delta",
+        "american"
+      ],
+      "arrival": {
+        "iata": "LHR",
+        "city": "London",
+        "lat": 51.47,
+        "lon": -0.4543,
+        "center": "London (Charing Cross)",
+        "clat": 51.5074,
+        "clon": -0.1278
+      },
+      "route_page": "/routes/usa-uk.html",
+      "country_page": "/countries/uk.html",
       "trip_pass": "https://petpolicycheck.gumroad.com/l/us-uk-pet-travel-trip-pass"
     },
     "JP": {
-      "rules": "jp", "needs_titer": true, "cabin_into": true,
-      "airlines": ["united", "delta", "american", "korean-air", "ana", "jal"],
-      "arrival": { "iata": "HND", "city": "Tokyo", "lat": 35.5494, "lon": 139.7798, "center": "Tokyo Station", "clat": 35.6812, "clon": 139.7671 },
-      "route_page": "/routes/usa-to-japan.html", "country_page": "/countries/japan.html",
+      "rules": "jp",
+      "needs_titer": true,
+      "cabin_into": true,
+      "airlines": [
+        "united",
+        "delta",
+        "american",
+        "korean-air",
+        "ana",
+        "jal"
+      ],
+      "arrival": {
+        "iata": "HND",
+        "city": "Tokyo",
+        "lat": 35.5494,
+        "lon": 139.7798,
+        "center": "Tokyo Station",
+        "clat": 35.6812,
+        "clon": 139.7671
+      },
+      "route_page": "/routes/usa-to-japan.html",
+      "country_page": "/countries/japan.html",
       "trip_pass": "https://petpolicycheck.gumroad.com/l/us-japan-pet-travel-trip-pass"
     },
     "DE": {
-      "rules": "eu", "needs_titer": false, "cabin_into": true,
-      "airlines": ["lufthansa", "united", "delta", "american"],
-      "arrival": { "iata": "FRA", "city": "Frankfurt", "lat": 50.0379, "lon": 8.5622, "center": "Frankfurt (Hauptbahnhof)", "clat": 50.1071, "clon": 8.6638 },
-      "route_page": "/routes/usa-to-germany-lufthansa.html", "country_page": "/countries/germany.html",
+      "rules": "eu",
+      "needs_titer": false,
+      "cabin_into": true,
+      "airlines": [
+        "lufthansa",
+        "united",
+        "delta",
+        "american"
+      ],
+      "arrival": {
+        "iata": "FRA",
+        "city": "Frankfurt",
+        "lat": 50.0379,
+        "lon": 8.5622,
+        "center": "Frankfurt (Hauptbahnhof)",
+        "clat": 50.1071,
+        "clon": 8.6638
+      },
+      "route_page": "/routes/usa-to-germany-lufthansa.html",
+      "country_page": "/countries/germany.html",
       "trip_pass": "https://petpolicycheck.gumroad.com/l/us-germany-pet-travel-trip-pass"
     }
   },
   "estimates": {
     "_note": "Planning ranges only, USD, 1 adult. Flights = round trip from the U.S. East Coast (zone factor applied for central/west). Hotels = per night, pet-friendly room. Taxi = airport <-> city centre, per ride, per-km estimate. Never a live or bookable price.",
-    "zone_factor": { "FR": { "east": 1, "central": 1.15, "west": 1.25 }, "GB": { "east": 1, "central": 1.15, "west": 1.25 }, "DE": { "east": 1, "central": 1.15, "west": 1.25 }, "JP": { "east": 1.1, "central": 1, "west": 0.85 } },
+    "zone_factor": {
+      "FR": {
+        "east": 1,
+        "central": 1.15,
+        "west": 1.25
+      },
+      "GB": {
+        "east": 1,
+        "central": 1.15,
+        "west": 1.25
+      },
+      "DE": {
+        "east": 1,
+        "central": 1.15,
+        "west": 1.25
+      },
+      "JP": {
+        "east": 1.1,
+        "central": 1,
+        "west": 0.85
+      }
+    },
     "flight_rt": {
-      "FR": { "eco": [600, 1100], "comfort": [1100, 2000], "premium": [3200, 6000] },
-      "GB": { "eco": [550, 1050], "comfort": [1000, 1900], "premium": [3000, 5800] },
-      "DE": { "eco": [600, 1150], "comfort": [1150, 2100], "premium": [3200, 6200] },
-      "JP": { "eco": [900, 1700], "comfort": [1800, 3200], "premium": [4500, 9000] }
+      "FR": {
+        "eco": [
+          600,
+          1100
+        ],
+        "comfort": [
+          1100,
+          2000
+        ],
+        "premium": [
+          3200,
+          6000
+        ]
+      },
+      "GB": {
+        "eco": [
+          550,
+          1050
+        ],
+        "comfort": [
+          1000,
+          1900
+        ],
+        "premium": [
+          3000,
+          5800
+        ]
+      },
+      "DE": {
+        "eco": [
+          600,
+          1150
+        ],
+        "comfort": [
+          1150,
+          2100
+        ],
+        "premium": [
+          3200,
+          6200
+        ]
+      },
+      "JP": {
+        "eco": [
+          900,
+          1700
+        ],
+        "comfort": [
+          1800,
+          3200
+        ],
+        "premium": [
+          4500,
+          9000
+        ]
+      }
     },
     "hotel_night": {
-      "FR": { "eco": [110, 180], "comfort": [220, 340], "premium": [550, 950] },
-      "GB": { "eco": [120, 190], "comfort": [230, 360], "premium": [580, 1000] },
-      "DE": { "eco": [95, 160], "comfort": [170, 290], "premium": [400, 750] },
-      "JP": { "eco": [95, 160], "comfort": [190, 320], "premium": [500, 900] }
+      "FR": {
+        "eco": [
+          110,
+          180
+        ],
+        "comfort": [
+          220,
+          340
+        ],
+        "premium": [
+          550,
+          950
+        ]
+      },
+      "GB": {
+        "eco": [
+          120,
+          190
+        ],
+        "comfort": [
+          230,
+          360
+        ],
+        "premium": [
+          580,
+          1000
+        ]
+      },
+      "DE": {
+        "eco": [
+          95,
+          160
+        ],
+        "comfort": [
+          170,
+          290
+        ],
+        "premium": [
+          400,
+          750
+        ]
+      },
+      "JP": {
+        "eco": [
+          95,
+          160
+        ],
+        "comfort": [
+          190,
+          320
+        ],
+        "premium": [
+          500,
+          900
+        ]
+      }
     },
-    "taxi_rate": { "eco": { "base": 5, "per_km": 1.6 }, "comfort": { "base": 8, "per_km": 2.2 }, "premium": { "base": 25, "per_km": 3.5 } },
+    "taxi_rate": {
+      "eco": {
+        "base": 5,
+        "per_km": 1.6
+      },
+      "comfort": {
+        "base": 8,
+        "per_km": 2.2
+      },
+      "premium": {
+        "base": 25,
+        "per_km": 3.5
+      }
+    },
     "road_factor": 1.3
+  },
+  "_extension_20261215": {
+    "about": "Extension of the planner data prepared 15/12/2026. Existing keys are unchanged. New data lives in destinations (entry rules per country, dog and cat, each value with source + checked), origin_export (export rules by origin country) and airline_fees_detail (published fees with source). Any value with verified=false must be displayed as « non vérifié ».",
+    "destinations_count": 15,
+    "destinations_expected_by_brief": 27,
+    "destinations_note": "The repo publishes 14 country guides under /countries/ plus /hawaii/ (15 destinations). No list of 27 country sheets was found in the repo."
+  },
+  "destinations": {
+    "KR": {
+      "name": "South Korea",
+      "country_page": "/countries/south-korea.html",
+      "authority": "APQA (Animal and Plant Quarantine Agency)",
+      "priority": true,
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": "Required for dogs and cats of all ages; ISO 11784/11785. For any other chip the importer must bring a reader.",
+            "verified": true,
+            "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp",
+            "checked": "2026-12-15",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Dogs and cats under 90 days, or from rabies-free areas, do not need prior rabies vaccination. For pets 90 days or older from other countries, USDA APHIS states rabies vaccines must be current and given before arrival.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-korea",
+            "checked": "2026-12-15",
+            "label": "Official rule",
+            "note": "APQA itself frames the requirement for pets aged 90 days or older as microchip + rabies-neutralising antibody test."
+          },
+          "rabies_wait": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "APQA states no waiting period between rabies vaccination and entry; not stated."
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": "Dogs and cats aged 90 days or older from countries not designated rabies-free (the United States is not treated as rabies-free by USDA APHIS for Korea)",
+              "threshold_iu_ml": 0.5,
+              "lab": "Internationally approved laboratory or the competent authority of the exporting country",
+              "validity_months_from_blood_draw": 24,
+              "wait_after_blood_draw_days": 0,
+              "exempt": "Under 90 days, or originating from rabies-free areas"
+            },
+            "verified": true,
+            "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp",
+            "checked": "2026-12-15",
+            "label": "Official rule",
+            "note": "No waiting period after blood sampling is stated by APQA. Below 0.5 IU/ml, missing test or chip problem: extended quarantine at owner expense (average 10 days)."
+          },
+          "health_certificate": {
+            "value": "Health certificate issued by the government agency of the exporting country, stating microchip number and antibody test result (and date of birth). Without it the animal is returned to the exporting country at the owner’s cost.",
+            "verified": true,
+            "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp",
+            "checked": "2026-12-15",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": "From the United States: certificate issued by a USDA-accredited veterinarian and endorsed by USDA APHIS within 30 days of export; dog and cat pet certificates may be digitally endorsed.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-korea",
+            "checked": "2026-12-15",
+            "label": "Official rule",
+            "note": "Applies to departures from the US."
+          },
+          "import_permit": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp",
+            "checked": "2026-12-15",
+            "note": "APQA pages checked do not mention an import permit for personal pet dogs and cats; absence not explicitly confirmed."
+          },
+          "quarantine": {
+            "value": "No routine quarantine: released on the day of arrival if documents are verified and the clinical exam is sound. Extended quarantine (average 10 days, can be longer) if no chip, chip mismatch, no test or titre below 0.5 IU/ml. Advance notification to APQA for quarantine-facility use when bringing 10 or more cats/dogs.",
+            "verified": true,
+            "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp",
+            "checked": "2026-12-15",
+            "label": "Official rule"
+          },
+          "parasite_treatment": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "No parasite treatment mentioned on the APQA pages checked."
+          },
+          "banned_breeds": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "No official Korean entry breed ban found on the APQA pages checked; airline breed rules are separate."
+          },
+          "key_deadlines": {
+            "value": [
+              "Antibody test result valid 24 months from blood collection",
+              "US health certificate endorsed by USDA within 30 days of export",
+              "Under 90 days: no rabies vaccination or antibody test required, microchip and government certificate still required"
+            ],
+            "verified": true,
+            "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp",
+            "checked": "2026-12-15",
+            "label": "Official rule"
+          }
+        },
+        "cat": {
+          "microchip": {
+            "value": "Required for dogs and cats of all ages; ISO 11784/11785. For any other chip the importer must bring a reader.",
+            "verified": true,
+            "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp",
+            "checked": "2026-12-15",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Dogs and cats under 90 days, or from rabies-free areas, do not need prior rabies vaccination. For pets 90 days or older from other countries, USDA APHIS states rabies vaccines must be current and given before arrival.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-korea",
+            "checked": "2026-12-15",
+            "label": "Official rule",
+            "note": "APQA itself frames the requirement for pets aged 90 days or older as microchip + rabies-neutralising antibody test."
+          },
+          "rabies_wait": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "APQA states no waiting period between rabies vaccination and entry; not stated."
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": "Dogs and cats aged 90 days or older from countries not designated rabies-free (the United States is not treated as rabies-free by USDA APHIS for Korea)",
+              "threshold_iu_ml": 0.5,
+              "lab": "Internationally approved laboratory or the competent authority of the exporting country",
+              "validity_months_from_blood_draw": 24,
+              "wait_after_blood_draw_days": 0,
+              "exempt": "Under 90 days, or originating from rabies-free areas"
+            },
+            "verified": true,
+            "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp",
+            "checked": "2026-12-15",
+            "label": "Official rule",
+            "note": "No waiting period after blood sampling is stated by APQA. Below 0.5 IU/ml, missing test or chip problem: extended quarantine at owner expense (average 10 days)."
+          },
+          "health_certificate": {
+            "value": "Health certificate issued by the government agency of the exporting country, stating microchip number and antibody test result (and date of birth). Without it the animal is returned to the exporting country at the owner’s cost.",
+            "verified": true,
+            "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp",
+            "checked": "2026-12-15",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": "From the United States: certificate issued by a USDA-accredited veterinarian and endorsed by USDA APHIS within 30 days of export; dog and cat pet certificates may be digitally endorsed.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-korea",
+            "checked": "2026-12-15",
+            "label": "Official rule",
+            "note": "Applies to departures from the US."
+          },
+          "import_permit": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp",
+            "checked": "2026-12-15",
+            "note": "APQA pages checked do not mention an import permit for personal pet dogs and cats; absence not explicitly confirmed."
+          },
+          "quarantine": {
+            "value": "No routine quarantine: released on the day of arrival if documents are verified and the clinical exam is sound. Extended quarantine (average 10 days, can be longer) if no chip, chip mismatch, no test or titre below 0.5 IU/ml. Advance notification to APQA for quarantine-facility use when bringing 10 or more cats/dogs.",
+            "verified": true,
+            "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp",
+            "checked": "2026-12-15",
+            "label": "Official rule"
+          },
+          "parasite_treatment": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "No parasite treatment mentioned on the APQA pages checked."
+          },
+          "banned_breeds": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "No official Korean entry breed ban found on the APQA pages checked; airline breed rules are separate."
+          },
+          "key_deadlines": {
+            "value": [
+              "Antibody test result valid 24 months from blood collection",
+              "US health certificate endorsed by USDA within 30 days of export",
+              "Under 90 days: no rabies vaccination or antibody test required, microchip and government certificate still required"
+            ],
+            "verified": true,
+            "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp",
+            "checked": "2026-12-15",
+            "label": "Official rule"
+          },
+          "note": {
+            "value": "Cats imported from Australia need an additional Hendra/Nipah certificate (otherwise +21 days quarantine).",
+            "verified": true,
+            "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp",
+            "checked": "2026-12-15",
+            "label": "Official rule"
+          }
+        }
+      },
+      "field_verified": []
+    },
+    "JP": {
+      "name": "Japan",
+      "country_page": "/countries/japan.html",
+      "authority": "MAFF Animal Quarantine Service (AQS)",
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": "ISO 11784/11785 microchip (15-digit) implanted before the first rabies vaccination; numbers starting with 900 202 not accepted for the time being. Applies from non-designated regions.",
+            "verified": true,
+            "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Rabies vaccination at least twice, from non-designated regions.",
+            "verified": true,
+            "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "See titer wait: 180 days after blood sampling."
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": "From non-designated regions (includes the United States mainland)",
+              "threshold_iu_ml": 0.5,
+              "lab": "Designated laboratory",
+              "validity_years_from_blood_draw": 2,
+              "wait_after_blood_draw_days": 180,
+              "wait_note": "Sampling date counts as day 0"
+            },
+            "verified": true,
+            "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "Clinical inspection by a veterinarian, with microchip check, within 10 days before boarding; AQS recommends government-endorsed certificates on recommended Form AC.",
+            "verified": true,
+            "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": "Recommended: government-endorsed certificate issued by the authorities of the exporting country (Form AC).",
+            "verified": true,
+            "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "No import permit; advance notification to AQS at the port of entry at least 40 days before arrival (NACCS or e-mail). Notification under 40 days is in principle not accepted.",
+            "verified": true,
+            "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": "If documents are deficient: detention for quarantine up to 180 days or return, at importer’s cost.",
+            "verified": true,
+            "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "parasite_treatment": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not stated in the site’s verified Japan sheet."
+          },
+          "banned_breeds": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not stated in the site’s verified Japan sheet."
+          },
+          "key_deadlines": {
+            "value": [
+              "Advance notification at least 40 days before arrival",
+              "180 days or more after blood sampling",
+              "Clinical inspection within 10 days before boarding"
+            ],
+            "verified": true,
+            "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          }
+        },
+        "cat": {
+          "microchip": {
+            "value": "ISO 11784/11785 microchip (15-digit) implanted before the first rabies vaccination; numbers starting with 900 202 not accepted for the time being. Applies from non-designated regions.",
+            "verified": true,
+            "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Rabies vaccination at least twice, from non-designated regions.",
+            "verified": true,
+            "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "See titer wait: 180 days after blood sampling."
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": "From non-designated regions (includes the United States mainland)",
+              "threshold_iu_ml": 0.5,
+              "lab": "Designated laboratory",
+              "validity_years_from_blood_draw": 2,
+              "wait_after_blood_draw_days": 180,
+              "wait_note": "Sampling date counts as day 0"
+            },
+            "verified": true,
+            "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "Clinical inspection by a veterinarian, with microchip check, within 10 days before boarding; AQS recommends government-endorsed certificates on recommended Form AC.",
+            "verified": true,
+            "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": "Recommended: government-endorsed certificate issued by the authorities of the exporting country (Form AC).",
+            "verified": true,
+            "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "No import permit; advance notification to AQS at the port of entry at least 40 days before arrival (NACCS or e-mail). Notification under 40 days is in principle not accepted.",
+            "verified": true,
+            "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": "If documents are deficient: detention for quarantine up to 180 days or return, at importer’s cost.",
+            "verified": true,
+            "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "parasite_treatment": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not stated in the site’s verified Japan sheet."
+          },
+          "banned_breeds": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not stated in the site’s verified Japan sheet."
+          },
+          "key_deadlines": {
+            "value": [
+              "Advance notification at least 40 days before arrival",
+              "180 days or more after blood sampling",
+              "Clinical inspection within 10 days before boarding"
+            ],
+            "verified": true,
+            "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          }
+        }
+      },
+      "field_verified": []
+    },
+    "FR": {
+      "name": "France",
+      "country_page": "/countries/france.html",
+      "authority": "EU Commission / Ministère de l’Agriculture",
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": "ISO-compliant transponder implanted before or on the same day as the rabies vaccination (otherwise re-vaccinate); tattoo accepted only if applied before 3 July 2011 and readable.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Inactivated or recombinant rabies vaccine given at 12 weeks of age or older, after identification.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": "At least 21 days after the primary vaccination before entry from a listed third country.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": "Only from third countries not listed in Annex I or II of Implementing Regulation (EU) 2026/636; the United States, Canada, Mexico and Great Britain are listed (no titer); South Korea is not listed",
+              "sample_min_days_after_vaccination": 30,
+              "threshold_iu_ml": 0.5,
+              "lab": "EU-designated laboratory",
+              "wait_after_blood_draw_months": 3
+            },
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "From a non-EU country: EU animal health certificate (Annex III to Implementing Regulation (EU) 2026/705) plus written non-commercial declaration; valid 10 days from issue until the checks at the travellers’ point of entry.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": "From the United States: issued by a USDA-accredited veterinarian and endorsed by USDA APHIS (original ink endorsement); endorsement within 10 days of arrival in the EU.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-france",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "No import permit and no customs appointment. Documents in French (or bilingual) or sworn translation. Dogs imported from a third country must have at least one adult tooth (Code rural L236-1).",
+            "verified": true,
+            "source": "https://agriculture.gouv.fr/faq-modalites-dimportation-des-animaux-de-compagnie-en-provenance-de-pays-tiers",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "No routine quarantine stated; measures for non-compliant animals are decided by the authorities."
+          },
+          "parasite_treatment": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not recorded as an entry requirement in this pass."
+          },
+          "banned_breeds": {
+            "value": "Catégorie 1 dogs (non-LOF dogs of American Staffordshire Terrier / pit-bull morphotype, Mastiff / boerbull morphotype, Tosa): import and transit into France prohibited.",
+            "verified": true,
+            "source": "https://agriculture.gouv.fr/les-chiens-de-categorie-1-et-2-et-les-chiens-dangereux",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "key_deadlines": {
+            "value": [
+              "Rabies vaccine at 12 weeks or older",
+              "At least 21 days after primary vaccination",
+              "Certificate valid 10 days until entry checks",
+              "Unlisted origin: sample 30+ days after vaccination, then 3 months wait"
+            ],
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          }
+        },
+        "cat": {
+          "microchip": {
+            "value": "ISO-compliant transponder implanted before or on the same day as the rabies vaccination (otherwise re-vaccinate); tattoo accepted only if applied before 3 July 2011 and readable.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Inactivated or recombinant rabies vaccine given at 12 weeks of age or older, after identification.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": "At least 21 days after the primary vaccination before entry from a listed third country.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": "Only from third countries not listed in Annex I or II of Implementing Regulation (EU) 2026/636; the United States, Canada, Mexico and Great Britain are listed (no titer); South Korea is not listed",
+              "sample_min_days_after_vaccination": 30,
+              "threshold_iu_ml": 0.5,
+              "lab": "EU-designated laboratory",
+              "wait_after_blood_draw_months": 3
+            },
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "From a non-EU country: EU animal health certificate (Annex III to Implementing Regulation (EU) 2026/705) plus written non-commercial declaration; valid 10 days from issue until the checks at the travellers’ point of entry.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": "From the United States: issued by a USDA-accredited veterinarian and endorsed by USDA APHIS (original ink endorsement); endorsement within 10 days of arrival in the EU.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-france",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "No import permit and no customs appointment. Documents in French (or bilingual) or sworn translation.",
+            "verified": true,
+            "source": "https://agriculture.gouv.fr/faq-modalites-dimportation-des-animaux-de-compagnie-en-provenance-de-pays-tiers",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "No routine quarantine stated; measures for non-compliant animals are decided by the authorities."
+          },
+          "parasite_treatment": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not recorded as an entry requirement in this pass."
+          },
+          "banned_breeds": {
+            "value": "Bengal or Savannah cats of generations F1–F4 are treated as non-domestic (CITES / special permit).",
+            "verified": true,
+            "source": "https://agriculture.gouv.fr/faq-modalites-dimportation-des-animaux-de-compagnie-en-provenance-de-pays-tiers",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "key_deadlines": {
+            "value": [
+              "Rabies vaccine at 12 weeks or older",
+              "At least 21 days after primary vaccination",
+              "Certificate valid 10 days until entry checks",
+              "Unlisted origin: sample 30+ days after vaccination, then 3 months wait"
+            ],
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          }
+        }
+      },
+      "field_verified": []
+    },
+    "DE": {
+      "name": "Germany",
+      "country_page": "/countries/germany.html",
+      "authority": "EU Commission / BMLEH / Zoll",
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": "ISO-compliant transponder implanted before or on the same day as the rabies vaccination (otherwise re-vaccinate); tattoo accepted only if applied before 3 July 2011 and readable.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Inactivated or recombinant rabies vaccine given at 12 weeks of age or older, after identification.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": "At least 21 days after the primary vaccination before entry from a listed third country.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": "Only from third countries not listed in Annex I or II of Implementing Regulation (EU) 2026/636; the United States, Canada, Mexico and Great Britain are listed (no titer); South Korea is not listed",
+              "sample_min_days_after_vaccination": 30,
+              "threshold_iu_ml": 0.5,
+              "lab": "EU-designated laboratory",
+              "wait_after_blood_draw_months": 3
+            },
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "From a non-EU country: EU animal health certificate (Annex III to Implementing Regulation (EU) 2026/705) plus written non-commercial declaration; valid 10 days from issue until the checks at the travellers’ point of entry.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": "From the United States: issued by a USDA-accredited veterinarian and endorsed by USDA APHIS (original ink endorsement); endorsement within 10 days of arrival in the EU.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-germany",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "No import permit for non-commercial movement.",
+            "verified": true,
+            "source": "https://www.bmleh.de/DE/themen/tiere/haus-und-zootiere/reisen-hunde-katzen-frettchen.html",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "No routine quarantine stated; measures for non-compliant animals are decided by the authorities."
+          },
+          "parasite_treatment": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not recorded as an entry requirement in this pass."
+          },
+          "banned_breeds": {
+            "value": "HundVerbrEinfG: Pitbull-Terrier, American Staffordshire-Terrier, Staffordshire-Bullterrier, Bullterrier and their crosses may not be imported or brought into Germany; visitors staying up to four weeks may qualify for the HundVerbrEinfVO exception with papers. Länder may ban further breeds.",
+            "verified": true,
+            "source": "https://www.gesetze-im-internet.de/hundverbreinfg/BJNR053010001.html",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "key_deadlines": {
+            "value": [
+              "Rabies vaccine at 12 weeks or older",
+              "At least 21 days after primary vaccination",
+              "Certificate valid 10 days until entry checks",
+              "Unlisted origin: sample 30+ days after vaccination, then 3 months wait"
+            ],
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          }
+        },
+        "cat": {
+          "microchip": {
+            "value": "ISO-compliant transponder implanted before or on the same day as the rabies vaccination (otherwise re-vaccinate); tattoo accepted only if applied before 3 July 2011 and readable.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Inactivated or recombinant rabies vaccine given at 12 weeks of age or older, after identification.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": "At least 21 days after the primary vaccination before entry from a listed third country.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": "Only from third countries not listed in Annex I or II of Implementing Regulation (EU) 2026/636; the United States, Canada, Mexico and Great Britain are listed (no titer); South Korea is not listed",
+              "sample_min_days_after_vaccination": 30,
+              "threshold_iu_ml": 0.5,
+              "lab": "EU-designated laboratory",
+              "wait_after_blood_draw_months": 3
+            },
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "From a non-EU country: EU animal health certificate (Annex III to Implementing Regulation (EU) 2026/705) plus written non-commercial declaration; valid 10 days from issue until the checks at the travellers’ point of entry.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": "From the United States: issued by a USDA-accredited veterinarian and endorsed by USDA APHIS (original ink endorsement); endorsement within 10 days of arrival in the EU.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-germany",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "No import permit for non-commercial movement.",
+            "verified": true,
+            "source": "https://www.bmleh.de/DE/themen/tiere/haus-und-zootiere/reisen-hunde-katzen-frettchen.html",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "No routine quarantine stated; measures for non-compliant animals are decided by the authorities."
+          },
+          "parasite_treatment": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not recorded as an entry requirement in this pass."
+          },
+          "banned_breeds": {
+            "value": "No German federal breed-style import ban for cats on the pages reviewed.",
+            "verified": true,
+            "source": "https://www.bmleh.de/DE/themen/tiere/haus-und-zootiere/reisen-hunde-katzen-frettchen.html",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "key_deadlines": {
+            "value": [
+              "Rabies vaccine at 12 weeks or older",
+              "At least 21 days after primary vaccination",
+              "Certificate valid 10 days until entry checks",
+              "Unlisted origin: sample 30+ days after vaccination, then 3 months wait"
+            ],
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          }
+        }
+      },
+      "field_verified": []
+    },
+    "IT": {
+      "name": "Italy",
+      "country_page": "/countries/italy.html",
+      "authority": "EU Commission / Ministero della Salute",
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": "ISO-compliant transponder implanted before or on the same day as the rabies vaccination (otherwise re-vaccinate); tattoo accepted only if applied before 3 July 2011 and readable.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Italy does not apply the puppy derogation: dogs, cats and ferrets under 12 weeks not vaccinated against rabies, and animals 12–16 weeks not yet past the 21-day wait, may not enter. Vaccine at 12 weeks or older, after identification.",
+            "verified": true,
+            "source": "https://www.salute.gov.it/new/it/tema/animali-daffezione/viaggio-verso-litalia/",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": "At least 21 days after the primary vaccination before entry from a listed third country.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": "Only from third countries not listed in Annex I or II of Implementing Regulation (EU) 2026/636; the United States, Canada, Mexico and Great Britain are listed (no titer); South Korea is not listed",
+              "sample_min_days_after_vaccination": 30,
+              "threshold_iu_ml": 0.5,
+              "lab": "EU-designated laboratory",
+              "wait_after_blood_draw_months": 3
+            },
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "From a non-EU country: EU animal health certificate (Annex III to Implementing Regulation (EU) 2026/705) plus written non-commercial declaration; valid 10 days from issue until the checks at the travellers’ point of entry.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": "From the United States: issued by a USDA-accredited veterinarian and endorsed by USDA APHIS (original ink endorsement); endorsement within 10 days of arrival in the EU.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-italy",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "No import permit for non-commercial movement.",
+            "verified": true,
+            "source": "https://www.salute.gov.it/new/it/tema/animali-daffezione/viaggio-verso-litalia/",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "No routine quarantine stated; measures for non-compliant animals are decided by the authorities."
+          },
+          "parasite_treatment": {
+            "value": "Preventive tick or Echinococcus treatment not required to enter Italy.",
+            "verified": true,
+            "source": "https://www.salute.gov.it/new/it/tema/animali-daffezione/viaggio-verso-litalia/",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not checked."
+          },
+          "key_deadlines": {
+            "value": [
+              "Rabies vaccine at 12 weeks or older",
+              "At least 21 days after primary vaccination",
+              "Certificate valid 10 days until entry checks",
+              "Unlisted origin: sample 30+ days after vaccination, then 3 months wait"
+            ],
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          }
+        },
+        "cat": {
+          "microchip": {
+            "value": "ISO-compliant transponder implanted before or on the same day as the rabies vaccination (otherwise re-vaccinate); tattoo accepted only if applied before 3 July 2011 and readable.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Inactivated or recombinant rabies vaccine given at 12 weeks of age or older, after identification.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": "At least 21 days after the primary vaccination before entry from a listed third country.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": "Only from third countries not listed in Annex I or II of Implementing Regulation (EU) 2026/636; the United States, Canada, Mexico and Great Britain are listed (no titer); South Korea is not listed",
+              "sample_min_days_after_vaccination": 30,
+              "threshold_iu_ml": 0.5,
+              "lab": "EU-designated laboratory",
+              "wait_after_blood_draw_months": 3
+            },
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "From a non-EU country: EU animal health certificate (Annex III to Implementing Regulation (EU) 2026/705) plus written non-commercial declaration; valid 10 days from issue until the checks at the travellers’ point of entry.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": "From the United States: issued by a USDA-accredited veterinarian and endorsed by USDA APHIS (original ink endorsement); endorsement within 10 days of arrival in the EU.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-italy",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "No import permit for non-commercial movement.",
+            "verified": true,
+            "source": "https://www.salute.gov.it/new/it/tema/animali-daffezione/viaggio-verso-litalia/",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "No routine quarantine stated; measures for non-compliant animals are decided by the authorities."
+          },
+          "parasite_treatment": {
+            "value": "Preventive tick or Echinococcus treatment not required to enter Italy.",
+            "verified": true,
+            "source": "https://www.salute.gov.it/new/it/tema/animali-daffezione/viaggio-verso-litalia/",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not checked."
+          },
+          "key_deadlines": {
+            "value": [
+              "Rabies vaccine at 12 weeks or older",
+              "At least 21 days after primary vaccination",
+              "Certificate valid 10 days until entry checks",
+              "Unlisted origin: sample 30+ days after vaccination, then 3 months wait"
+            ],
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          }
+        }
+      },
+      "field_verified": []
+    },
+    "ES": {
+      "name": "Spain",
+      "country_page": "/countries/spain.html",
+      "authority": "EU Commission / MAPA",
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": "ISO-compliant transponder implanted before or on the same day as the rabies vaccination (otherwise re-vaccinate); tattoo accepted only if applied before 3 July 2011 and readable.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Inactivated or recombinant rabies vaccine given at 12 weeks of age or older, after identification.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": "At least 21 days after the primary vaccination before entry from a listed third country.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": "Only from third countries not listed in Annex I or II of Implementing Regulation (EU) 2026/636; the United States, Canada, Mexico and Great Britain are listed (no titer); South Korea is not listed",
+              "sample_min_days_after_vaccination": 30,
+              "threshold_iu_ml": 0.5,
+              "lab": "EU-designated laboratory",
+              "wait_after_blood_draw_months": 3
+            },
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "EU animal health certificate plus declaration; the certificate must be presented at least in Spanish. Pets under 15 weeks are not admitted.",
+            "verified": true,
+            "source": "https://www.mapa.gob.es/es/ganaderia/temas/comercio-exterior-ganadero/desplazamiento-animales-compania/viajar-perros-gatos-hurones",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": "From the United States: issued by a USDA-accredited veterinarian and endorsed by USDA APHIS (original ink endorsement); endorsement within 10 days of arrival in the EU.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-spain",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "No import permit for non-commercial movement.",
+            "verified": true,
+            "source": "https://www.mapa.gob.es/es/ganaderia/temas/comercio-exterior-ganadero/desplazamiento-animales-compania/viajar-perros-gatos-hurones",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "No routine quarantine stated; measures for non-compliant animals are decided by the authorities."
+          },
+          "parasite_treatment": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not recorded as an entry requirement in this pass."
+          },
+          "banned_breeds": {
+            "value": "Not an import ban: national rules on potentially dangerous dogs (Law 50/1999, RD 287/2002) list Pit Bull Terrier, Staffordshire Bull Terrier, American Staffordshire Terrier, Rottweiler, Dogo Argentino, Fila Brasileiro, Tosa Inu, Akita Inu and crosses; muzzle and leash rules apply in public.",
+            "verified": true,
+            "source": "https://www.boe.es/buscar/act.php?id=BOE-A-2002-6016",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "key_deadlines": {
+            "value": [
+              "Rabies vaccine at 12 weeks or older",
+              "At least 21 days after primary vaccination",
+              "Certificate valid 10 days until entry checks",
+              "Unlisted origin: sample 30+ days after vaccination, then 3 months wait"
+            ],
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          }
+        },
+        "cat": {
+          "microchip": {
+            "value": "ISO-compliant transponder implanted before or on the same day as the rabies vaccination (otherwise re-vaccinate); tattoo accepted only if applied before 3 July 2011 and readable.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Inactivated or recombinant rabies vaccine given at 12 weeks of age or older, after identification.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": "At least 21 days after the primary vaccination before entry from a listed third country.",
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": "Only from third countries not listed in Annex I or II of Implementing Regulation (EU) 2026/636; the United States, Canada, Mexico and Great Britain are listed (no titer); South Korea is not listed",
+              "sample_min_days_after_vaccination": 30,
+              "threshold_iu_ml": 0.5,
+              "lab": "EU-designated laboratory",
+              "wait_after_blood_draw_months": 3
+            },
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "EU animal health certificate plus declaration; the certificate must be presented at least in Spanish. Pets under 15 weeks are not admitted.",
+            "verified": true,
+            "source": "https://www.mapa.gob.es/es/ganaderia/temas/comercio-exterior-ganadero/desplazamiento-animales-compania/viajar-perros-gatos-hurones",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": "From the United States: issued by a USDA-accredited veterinarian and endorsed by USDA APHIS (original ink endorsement); endorsement within 10 days of arrival in the EU.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-spain",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "No import permit for non-commercial movement.",
+            "verified": true,
+            "source": "https://www.mapa.gob.es/es/ganaderia/temas/comercio-exterior-ganadero/desplazamiento-animales-compania/viajar-perros-gatos-hurones",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "No routine quarantine stated; measures for non-compliant animals are decided by the authorities."
+          },
+          "parasite_treatment": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not recorded as an entry requirement in this pass."
+          },
+          "banned_breeds": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not applicable / not stated for cats."
+          },
+          "key_deadlines": {
+            "value": [
+              "Rabies vaccine at 12 weeks or older",
+              "At least 21 days after primary vaccination",
+              "Certificate valid 10 days until entry checks",
+              "Unlisted origin: sample 30+ days after vaccination, then 3 months wait"
+            ],
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-11-11",
+            "label": "Official rule"
+          }
+        }
+      },
+      "field_verified": []
+    },
+    "GB": {
+      "name": "United Kingdom (Great Britain)",
+      "country_page": "/countries/uk.html",
+      "authority": "GOV.UK (Defra / APHA)",
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": "Microchip before the rabies vaccination; if chipped after, vaccinate again.",
+            "verified": true,
+            "source": "https://www.gov.uk/bring-pet-to-great-britain",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Rabies vaccination required.",
+            "verified": true,
+            "source": "https://www.gov.uk/bring-pet-to-great-britain",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": "At least 21 full days after the first vaccination (or last of the first course).",
+            "verified": true,
+            "source": "https://www.gov.uk/bring-pet-to-great-britain",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": "Only from countries not in the EU and not listed; USA, Canada and Mexico are listed (no titer); South Korea not on the listed table",
+              "sample_min_days_after_vaccination": 30,
+              "threshold_iu_ml": 0.5,
+              "lab": "EU-approved laboratory",
+              "wait_after_blood_draw_months": 3
+            },
+            "verified": true,
+            "source": "https://www.gov.uk/bring-pet-to-great-britain/rabies-blood-tests",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "From the rest of the world (incl. USA): Great Britain pet health certificate signed by an official veterinarian; enter GB within 10 days of issue.",
+            "verified": true,
+            "source": "https://www.gov.uk/bring-pet-to-great-britain/great-britain-pet-health-certificate",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": "From the US: USDA-accredited vet completes the GB certificate via VEHCS; original ink APHIS endorsement; arrive within 10 days of endorsement.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-united-kingdom-great-britain-england-scotland",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "No import permit mentioned on GOV.UK pages checked; non-commercial declaration applies."
+          },
+          "quarantine": {
+            "value": "Non-compliant pets may be quarantined up to 4 months, or refused entry if travelling by sea, at owner’s cost.",
+            "verified": true,
+            "source": "https://www.gov.uk/bring-pet-to-great-britain",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "parasite_treatment": {
+            "value": "Dogs: tapeworm treatment by a vet 24–120 hours before arrival, every entry, unless arriving directly from Finland, Ireland, Northern Ireland, Malta or Norway.",
+            "verified": true,
+            "source": "https://www.gov.uk/bring-pet-to-great-britain/tapeworm-treatment-dogs",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": "Banned types cannot enter unless already holding a Certificate of Exemption: Pit Bull Terrier, Japanese Tosa, Dogo Argentino, Fila Brasileiro, XL Bully (judged by appearance).",
+            "verified": true,
+            "source": "https://www.gov.uk/control-dog-public/banned-dogs",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "key_deadlines": {
+            "value": [
+              "21 days after primary rabies vaccination",
+              "Enter within 10 days of certificate issue / APHIS endorsement",
+              "Tapeworm 24 h to 5 days before arrival"
+            ],
+            "verified": true,
+            "source": "https://www.gov.uk/bring-pet-to-great-britain",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "cabin_into": {
+            "value": "Pets cannot arrive in the cabin in Great Britain (existing planner flag cabin_into=false).",
+            "verified": true,
+            "source": "https://www.gov.uk/bring-pet-to-great-britain",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          }
+        },
+        "cat": {
+          "microchip": {
+            "value": "Microchip before the rabies vaccination; if chipped after, vaccinate again.",
+            "verified": true,
+            "source": "https://www.gov.uk/bring-pet-to-great-britain",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Rabies vaccination required.",
+            "verified": true,
+            "source": "https://www.gov.uk/bring-pet-to-great-britain",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": "At least 21 full days after the first vaccination (or last of the first course).",
+            "verified": true,
+            "source": "https://www.gov.uk/bring-pet-to-great-britain",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": "Only from countries not in the EU and not listed; USA, Canada and Mexico are listed (no titer); South Korea not on the listed table",
+              "sample_min_days_after_vaccination": 30,
+              "threshold_iu_ml": 0.5,
+              "lab": "EU-approved laboratory",
+              "wait_after_blood_draw_months": 3
+            },
+            "verified": true,
+            "source": "https://www.gov.uk/bring-pet-to-great-britain/rabies-blood-tests",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "From the rest of the world (incl. USA): Great Britain pet health certificate signed by an official veterinarian; enter GB within 10 days of issue.",
+            "verified": true,
+            "source": "https://www.gov.uk/bring-pet-to-great-britain/great-britain-pet-health-certificate",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": "From the US: USDA-accredited vet completes the GB certificate via VEHCS; original ink APHIS endorsement; arrive within 10 days of endorsement.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-united-kingdom-great-britain-england-scotland",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "No import permit mentioned on GOV.UK pages checked; non-commercial declaration applies."
+          },
+          "quarantine": {
+            "value": "Non-compliant pets may be quarantined up to 4 months, or refused entry if travelling by sea, at owner’s cost.",
+            "verified": true,
+            "source": "https://www.gov.uk/bring-pet-to-great-britain",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "parasite_treatment": {
+            "value": "Not required for cats.",
+            "verified": true,
+            "source": "https://www.gov.uk/bring-pet-to-great-britain/tapeworm-treatment-dogs",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Banned-type rules concern dogs."
+          },
+          "key_deadlines": {
+            "value": [
+              "21 days after primary rabies vaccination",
+              "Enter within 10 days of certificate issue / APHIS endorsement",
+              "Tapeworm 24 h to 5 days before arrival"
+            ],
+            "verified": true,
+            "source": "https://www.gov.uk/bring-pet-to-great-britain",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          },
+          "cabin_into": {
+            "value": "Pets cannot arrive in the cabin in Great Britain (existing planner flag cabin_into=false).",
+            "verified": true,
+            "source": "https://www.gov.uk/bring-pet-to-great-britain",
+            "checked": "2026-11-10",
+            "label": "Official rule"
+          }
+        }
+      },
+      "field_verified": [],
+      "note": "Northern Ireland follows EU rules."
+    },
+    "CA": {
+      "name": "Canada",
+      "country_page": "/countries/canada.html",
+      "authority": "CFIA / CBSA",
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": "Not required by CFIA for personal dogs (airline may require).",
+            "verified": true,
+            "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets",
+            "checked": "2026-11-06",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Personal dogs 3 months or older: valid rabies certificate (English or French, licensed vet, identifies the dog). Under 3 months: none, proof of age.",
+            "verified": true,
+            "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets",
+            "checked": "2026-11-06",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": null,
+            "verified": false,
+            "status": "not_published",
+            "source": "https://inspection.canada.ca/en/node/7059",
+            "checked": "2026-12-15 09:50 KST",
+            "note": "Official page read 15/12/2026 does not state this point: display the not_published label (authority).",
+            "checked_at": "2026-12-15 09:50 KST",
+            "label_key": "authority",
+            "basis": "CFIA pet import tool read 15/12/2026 lists required documents; no waiting period after rabies vaccination is stated."
+          },
+          "titer_test": {
+            "value": {
+              "required": false
+            },
+            "verified": true,
+            "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets",
+            "checked": "2026-11-06",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "Not required for personal dogs 8 months or older; unaccompanied dogs under 8 months: vet health certificate within 72 h.",
+            "verified": true,
+            "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets",
+            "checked": "2026-11-06",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": "Non exigé pour les chiens personnels : the rabies vaccination certificate must be issued and signed by a licensed veterinarian; CFIA lists no government endorsement for personal dogs.",
+            "verified": true,
+            "source": "https://inspection.canada.ca/en/node/7059",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "Personal dogs: none. Commercial imports: permit required.",
+            "verified": true,
+            "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets",
+            "checked": "2026-11-06",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": null,
+            "verified": false,
+            "status": "not_published",
+            "source": "https://inspection.canada.ca/en/node/7059",
+            "checked": "2026-12-15 09:50 KST",
+            "note": "Official page read 15/12/2026 does not state this point: display the not_published label (authority).",
+            "checked_at": "2026-12-15 09:50 KST",
+            "label_key": "authority",
+            "basis": "CFIA pet import tool read 15/12/2026: no mention of quarantine."
+          },
+          "parasite_treatment": {
+            "value": null,
+            "verified": false,
+            "status": "not_published",
+            "source": "https://inspection.canada.ca/en/node/7059",
+            "checked": "2026-12-15 09:50 KST",
+            "note": "Official page read 15/12/2026 does not state this point: display the not_published label (authority).",
+            "checked_at": "2026-12-15 09:50 KST",
+            "label_key": "authority",
+            "basis": "CFIA pet import tool read 15/12/2026: no mention of parasite treatment."
+          },
+          "banned_breeds": {
+            "value": "Hybrid dogs purchased for import as a pet are not permitted entry into Canada (e.g. wolf-dog crosses). CFIA treats hybrid dogs of generations F5 and above as domestic; generations F1–F4 from the wild parental cross are treated as wild, and CFIA may allow F1–F4 pet hybrids travelling with their owner only if very specific additional requirements are met. No ban on domestic dog breeds is stated on this CFIA page.",
+            "verified": true,
+            "source": "https://inspection.canada.ca/en/node/7059",
+            "checked": "2026-12-15 09:57 KST",
+            "note": "Lecture prudente : la page CFIA interdit l’entrée des chiens hybrides achetés pour importation comme animal de compagnie ; aucune interdiction de race domestique n’y figure.",
+            "checked_at": "2026-12-15 09:57 KST",
+            "label": "Official rule",
+            "basis": "CFIA pet import tool, section cat-dog-hybrid, read 15/12/2026."
+          },
+          "key_deadlines": {
+            "value": [
+              "Under 3 months: proof of age from a veterinarian, dog appears healthy",
+              "3 months or older: valid rabies vaccination certificate (if no duration of immunity is stated, valid 1 year from vaccination)",
+              "Unaccompanied personal dogs under 8 months: Veterinary Certificate of Health, examination within the 72 hours before import",
+              "Commercial dogs from high-risk dog-rabies countries: prohibited since 28 Sep 2022"
+            ],
+            "verified": true,
+            "source": "https://inspection.canada.ca/en/node/7059",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          }
+        },
+        "cat": {
+          "microchip": {
+            "value": "Not required by CFIA.",
+            "verified": true,
+            "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets",
+            "checked": "2026-11-06",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Cats 3 months or older: vet certificate (English or French) showing current rabies vaccination, OR 6-month residence in a rabies-free country, OR RNATT. Under 3 months: no restrictions.",
+            "verified": true,
+            "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets",
+            "checked": "2026-11-06",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": "Only as an alternative to a rabies certificate for cats 3 months or older"
+            },
+            "verified": true,
+            "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets",
+            "checked": "2026-11-06",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "Not required.",
+            "verified": true,
+            "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets",
+            "checked": "2026-11-06",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "Personal: none.",
+            "verified": true,
+            "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets",
+            "checked": "2026-11-06",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": null,
+            "verified": false,
+            "status": "not_published",
+            "source": "https://inspection.canada.ca/en/node/7059",
+            "checked": "2026-12-15 09:50 KST",
+            "note": "Official page read 15/12/2026 does not state this point: display the not_published label (authority).",
+            "checked_at": "2026-12-15 09:50 KST",
+            "label_key": "authority",
+            "basis": "CFIA pet import tool read 15/12/2026 lists required documents; no waiting period after rabies vaccination is stated."
+          },
+          "endorsement": {
+            "value": "Non exigé : the rabies vaccination certificate must be issued and signed by a licensed veterinarian; CFIA lists no government endorsement for domestic cats.",
+            "verified": true,
+            "source": "https://inspection.canada.ca/en/node/7059",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": null,
+            "verified": false,
+            "status": "not_published",
+            "source": "https://inspection.canada.ca/en/node/7059",
+            "checked": "2026-12-15 09:50 KST",
+            "note": "Official page read 15/12/2026 does not state this point: display the not_published label (authority).",
+            "checked_at": "2026-12-15 09:50 KST",
+            "label_key": "authority",
+            "basis": "CFIA pet import tool read 15/12/2026: no mention of quarantine."
+          },
+          "parasite_treatment": {
+            "value": null,
+            "verified": false,
+            "status": "not_published",
+            "source": "https://inspection.canada.ca/en/node/7059",
+            "checked": "2026-12-15 09:50 KST",
+            "note": "Official page read 15/12/2026 does not state this point: display the not_published label (authority).",
+            "checked_at": "2026-12-15 09:50 KST",
+            "label_key": "authority",
+            "basis": "CFIA pet import tool read 15/12/2026: no mention of parasite treatment."
+          },
+          "banned_breeds": {
+            "value": "Hybrid cats purchased for import as a pet are not permitted entry into Canada (e.g. Savannah, Bengal). CFIA treats hybrid cats of generations F5 and above as domestic; generations F1–F4 from the wild parental cross are treated as wild, and CFIA may allow F1–F4 pet hybrids travelling with their owner only if very specific additional requirements are met. Non-domestic cats kept as pets are not permitted entry. No ban on domestic cat breeds is stated on this CFIA page.",
+            "verified": true,
+            "source": "https://inspection.canada.ca/en/node/7059",
+            "checked": "2026-12-15 09:57 KST",
+            "note": "Lecture prudente : la page CFIA interdit l’entrée des chats hybrides achetés pour importation comme animal de compagnie et des chats non domestiques ; aucune interdiction de race domestique n’y figure.",
+            "checked_at": "2026-12-15 09:57 KST",
+            "label": "Official rule",
+            "basis": "CFIA pet import tool, sections cat-dog-hybrid and non-domestic cats, read 15/12/2026."
+          },
+          "key_deadlines": {
+            "value": [
+              "Under 3 months: proof of the cat's age",
+              "3 months or older: valid rabies vaccination certificate (if no duration of immunity is stated, valid 1 year from vaccination), or for cats from rabies-free countries a veterinary certificate of 6-month residence"
+            ],
+            "verified": true,
+            "source": "https://inspection.canada.ca/en/node/7059",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          }
+        }
+      },
+      "field_verified": []
+    },
+    "MX": {
+      "name": "Mexico",
+      "country_page": "/countries/mexico.html",
+      "authority": "SENASICA / OISA",
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": "Not required by Mexico.",
+            "verified": true,
+            "source": "https://www.gob.mx/senasica",
+            "checked": "2026-11-06",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "From US/Canada: not checked at entry. From other countries: current rabies vaccination (except under 3 months) on a health certificate of 15 days or less.",
+            "verified": true,
+            "source": "https://www.gob.mx/senasica",
+            "checked": "2026-11-06",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": false
+            },
+            "verified": true,
+            "source": "https://www.gob.mx/senasica",
+            "checked": "2026-11-06",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "From the US: no health certificate, but since 3 August 2026 an NWS Inspection Certificate for Pet Dogs Moving from the US to Mexico signed by a USDA-accredited vet 5 days or less before entry (no APHIS endorsement).",
+            "verified": true,
+            "source": "https://direct.aphis.usda.gov/sites/default/files/pet-dogs-nws-inspection.pdf",
+            "checked": "2026-11-06",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": "NWS certificate from the US does not need APHIS endorsement.",
+            "verified": true,
+            "source": "https://direct.aphis.usda.gov/sites/default/files/pet-dogs-nws-inspection.pdf",
+            "checked": "2026-11-06",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "Certificado Zoosanitario para Importación (CZI) issued at OISA on arrival after inspection.",
+            "verified": true,
+            "source": "https://www.gob.mx/senasica",
+            "checked": "2026-11-06",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": "From the US or Canada: no rabies certificate required at entry, so no waiting period. From other countries: current rabies vaccination (except pets under 3 months) on a health certificate valid 15 days or less; no waiting period stated.",
+            "verified": true,
+            "source": "https://consulmex.sre.gob.mx/yuma/images/stories/pdfs/Requisitos_Importacion_mascotas_Mx.pdf",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule",
+            "sources": [
+              "https://consulmex.sre.gob.mx/yuma/images/stories/pdfs/Requisitos_Importacion_mascotas_Mx.pdf",
+              "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-mexico"
+            ]
+          },
+          "quarantine": {
+            "value": "No routine quarantine: inspection at the OISA on arrival (healthy, free of external parasites, no fresh or healing wounds). If ticks are found, the pet is held at OISA until the lab confirms they are not exotic to Mexico or subject to a control program.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-mexico",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule",
+            "sources": [
+              "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-mexico",
+              "https://consulmex.sre.gob.mx/yuma/images/stories/pdfs/Requisitos_Importacion_mascotas_Mx.pdf"
+            ]
+          },
+          "parasite_treatment": {
+            "value": "From the US or Canada: no treatment certificate required; at the OISA inspection the pet must be free of external parasites (ectoparasites found: owner must have a vet treat the pet; ticks: sample sent to the official lab and pet held at OISA until cleared). From other countries: internal and external deworming within the 6 months before travel, certified on the health certificate.",
+            "verified": true,
+            "source": "https://consulmex.sre.gob.mx/yuma/images/stories/pdfs/Requisitos_Importacion_mascotas_Mx.pdf",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule",
+            "sources": [
+              "https://consulmex.sre.gob.mx/yuma/images/stories/pdfs/Requisitos_Importacion_mascotas_Mx.pdf",
+              "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-mexico"
+            ]
+          },
+          "banned_breeds": {
+            "value": null,
+            "verified": false,
+            "status": "not_published",
+            "source": "https://consulmex.sre.gob.mx/yuma/images/stories/pdfs/Requisitos_Importacion_mascotas_Mx.pdf",
+            "checked": "2026-12-15 09:50 KST",
+            "note": "Official page read 15/12/2026 does not state this point: display the not_published label (authority).",
+            "checked_at": "2026-12-15 09:50 KST",
+            "label_key": "authority",
+            "basis": "SENASICA requirements (consulate PDF) and APHIS US-to-Mexico page read 15/12/2026: no breed restriction stated."
+          },
+          "key_deadlines": {
+            "value": [
+              "From the US: NWS Inspection Certificate signed by a USDA-accredited vet no more than 5 days before entry (since 3 Aug 2026)",
+              "From other countries: health certificate valid 15 days or less; deworming within the previous 6 months",
+              "CZI issued at OISA on arrival"
+            ],
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-mexico",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule",
+            "sources": [
+              "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-mexico",
+              "https://consulmex.sre.gob.mx/yuma/images/stories/pdfs/Requisitos_Importacion_mascotas_Mx.pdf"
+            ]
+          }
+        },
+        "cat": {
+          "microchip": {
+            "value": "Not required.",
+            "verified": true,
+            "source": "https://www.gob.mx/senasica",
+            "checked": "2026-11-06",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "From US/Canada: not required at entry.",
+            "verified": true,
+            "source": "https://www.gob.mx/senasica",
+            "checked": "2026-11-06",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "From the US: none since 16 December 2019; no NWS document for cats.",
+            "verified": true,
+            "source": "https://www.gob.mx/senasica",
+            "checked": "2026-11-06",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": false
+            },
+            "verified": true,
+            "source": "https://www.gob.mx/senasica",
+            "checked": "2026-11-06",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": "From the US or Canada: no rabies certificate required at entry, so no waiting period. From other countries: current rabies vaccination (except pets under 3 months) on a health certificate valid 15 days or less; no waiting period stated.",
+            "verified": true,
+            "source": "https://consulmex.sre.gob.mx/yuma/images/stories/pdfs/Requisitos_Importacion_mascotas_Mx.pdf",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule",
+            "sources": [
+              "https://consulmex.sre.gob.mx/yuma/images/stories/pdfs/Requisitos_Importacion_mascotas_Mx.pdf",
+              "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-mexico"
+            ]
+          },
+          "endorsement": {
+            "value": "Non exigé : no health certificate for cats from the US since 16 Dec 2019; inspection by SENASICA on arrival.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-mexico",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "Certificado Zoosanitario para Importación (CZI): application submitted at the point of entry, issued after the physical inspection.",
+            "verified": true,
+            "source": "https://consulmex.sre.gob.mx/yuma/images/stories/pdfs/Requisitos_Importacion_mascotas_Mx.pdf",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": "No routine quarantine: inspection at the OISA on arrival (healthy, free of external parasites, no fresh or healing wounds). If ticks are found, the pet is held at OISA until the lab confirms they are not exotic to Mexico or subject to a control program.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-mexico",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule",
+            "sources": [
+              "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-mexico",
+              "https://consulmex.sre.gob.mx/yuma/images/stories/pdfs/Requisitos_Importacion_mascotas_Mx.pdf"
+            ]
+          },
+          "parasite_treatment": {
+            "value": "From the US or Canada: no treatment certificate required; at the OISA inspection the pet must be free of external parasites (ectoparasites found: owner must have a vet treat the pet; ticks: sample sent to the official lab and pet held at OISA until cleared). From other countries: internal and external deworming within the 6 months before travel, certified on the health certificate.",
+            "verified": true,
+            "source": "https://consulmex.sre.gob.mx/yuma/images/stories/pdfs/Requisitos_Importacion_mascotas_Mx.pdf",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule",
+            "sources": [
+              "https://consulmex.sre.gob.mx/yuma/images/stories/pdfs/Requisitos_Importacion_mascotas_Mx.pdf",
+              "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-mexico"
+            ]
+          },
+          "banned_breeds": {
+            "value": null,
+            "verified": false,
+            "status": "not_published",
+            "source": "https://consulmex.sre.gob.mx/yuma/images/stories/pdfs/Requisitos_Importacion_mascotas_Mx.pdf",
+            "checked": "2026-12-15 09:50 KST",
+            "note": "Official page read 15/12/2026 does not state this point: display the not_published label (authority).",
+            "checked_at": "2026-12-15 09:50 KST",
+            "label_key": "authority",
+            "basis": "SENASICA requirements (consulate PDF) and APHIS US-to-Mexico page read 15/12/2026: no breed restriction stated."
+          },
+          "key_deadlines": {
+            "value": [
+              "Cats from the US: no health certificate since 16 Dec 2019; inspection on arrival",
+              "From other countries: health certificate valid 15 days or less; deworming within the previous 6 months"
+            ],
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-mexico",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule",
+            "sources": [
+              "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-mexico",
+              "https://consulmex.sre.gob.mx/yuma/images/stories/pdfs/Requisitos_Importacion_mascotas_Mx.pdf"
+            ]
+          }
+        }
+      },
+      "field_verified": []
+    },
+    "AU": {
+      "name": "Australia",
+      "country_page": "/countries/australia.html",
+      "authority": "DAFF",
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": "ISO-compatible microchip (10 or 15 digits); numbers starting with 999 and 9-digit AVID chips not accepted.",
+            "verified": true,
+            "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Group 3 pathway (incl. US except Hawaii and Guam, Canada, UK, South Korea): vaccination from 84 days of age.",
+            "verified": true,
+            "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-dogs",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": "Group 3 origins",
+              "threshold_iu_ml": 0.5,
+              "test": "RNATT (FAVN or RFFIT)",
+              "sample_window": "Between 12 months and 180 days before export",
+              "wait_after_sample_received_by_lab_days": 180
+            },
+            "verified": true,
+            "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-dogs",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "Biosecurity import permit required in most cases, via BICON.",
+            "verified": true,
+            "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": "Post-entry quarantine at Mickleham after cargo arrival at Melbourne only; Group 3: 30 days, or 10 days with official identity check; can extend to 180 days.",
+            "verified": true,
+            "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "key_deadlines": {
+            "value": [
+              "Plan about 6–7 months from most origins",
+              "180-day wait from date sample arrives at laboratory"
+            ],
+            "verified": true,
+            "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-dogs",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "Veterinary health certificate (agreed document between DAFF and the competent authority, blank copy from the competent authority) completed by the government approved vet at the pre-export clinical examination within 5 days before export; must arrive with the dog, linked to the microchip and import permit.",
+            "verified": true,
+            "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-dogs",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": "Health certificate and laboratory reports endorsed by an official government veterinarian of the competent authority in the country of export, within 5 days before export, after the final vet check and second internal parasite treatment.",
+            "verified": true,
+            "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-dogs",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": "Rabies vaccine given at 84 days or older; wait 3–4 weeks between rabies vaccination and the RNATT blood sample (may be sooner for dogs with regular vaccinations, check with the vet); rabies status must stay valid from the RNATT to export.",
+            "verified": true,
+            "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-dogs",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          },
+          "parasite_treatment": {
+            "value": "External parasites (ticks and fleas): treatment started at least 30 days before export (first day = day 0) and kept effective until export. Internal parasites (nematodes and cestodes): two treatments within 45 days before export, at least 14 days apart, the second within 5 days before export. Dogs that have visited mainland Africa: imidocarb dipropionate within 28 days of export.",
+            "verified": true,
+            "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-dogs",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": "Not allowed: pure breeds dogo Argentino, fila Brasileiro, Japanese tosa, American pit bull terrier / pit bull terrier, Perro de Presa Canario; hybrids Czechoslovakian wolfdog, Saarloos wolfdog, Lupo Italiano, Kunming wolfdog. Mixed-breed dogs allowed if all other conditions are met.",
+            "verified": true,
+            "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-dogs",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          }
+        },
+        "cat": {
+          "microchip": {
+            "value": "ISO-compatible microchip (10 or 15 digits); numbers starting with 999 and 9-digit AVID chips not accepted.",
+            "verified": true,
+            "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Group 3 pathway (incl. US except Hawaii and Guam, Canada, UK, South Korea): vaccination from 84 days of age.",
+            "verified": true,
+            "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-dogs",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": "Group 3 origins",
+              "threshold_iu_ml": 0.5,
+              "test": "RNATT (FAVN or RFFIT)",
+              "sample_window": "Between 12 months and 180 days before export",
+              "wait_after_sample_received_by_lab_days": 180
+            },
+            "verified": true,
+            "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-dogs",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "Biosecurity import permit required in most cases, via BICON.",
+            "verified": true,
+            "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": "Post-entry quarantine at Mickleham after cargo arrival at Melbourne only; Group 3: 30 days, or 10 days with official identity check; can extend to 180 days.",
+            "verified": true,
+            "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "key_deadlines": {
+            "value": [
+              "Plan about 6–7 months from most origins",
+              "180-day wait from date sample arrives at laboratory"
+            ],
+            "verified": true,
+            "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-dogs",
+            "checked": "2026-11-14",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "Veterinary health certificate (agreed document between DAFF and the competent authority) completed by the government approved vet at the pre-export clinical examination within 5 days before export.",
+            "verified": true,
+            "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-cats",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": "Health certificate and every document travelling with the cat (e.g. RNATT report) completed, signed and stamped by an official government veterinarian of the country of export.",
+            "verified": true,
+            "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-cats",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": "Wait 3–4 weeks between the (primary) rabies vaccination and the RNATT blood sample; cats regularly vaccinated may not need to wait, check with the vet.",
+            "verified": true,
+            "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-cats",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          },
+          "parasite_treatment": {
+            "value": "External parasites (ticks and fleas): treatment started at least 21 days before export (first day = day 0) and kept effective until export. Internal parasites (nematodes and cestodes): two treatments within 45 days before export, at least 14 days apart, the second within 5 days before export.",
+            "verified": true,
+            "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-cats",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": "Non-domestic cat hybrids and their crossbred offspring are not allowed, including Savannah, Safari, Chausie and Bengal cats (Bengal cats no longer permitted since 1 March 2026).",
+            "verified": true,
+            "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-cats",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          }
+        }
+      },
+      "field_verified": []
+    },
+    "US": {
+      "name": "United States",
+      "country_page": "/countries/usa.html",
+      "authority": "CDC / USDA APHIS",
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": "Dogs entering the US: microchip required, age 6 months or older, healthy appearance.",
+            "verified": true,
+            "source": "https://www.cdc.gov/importation/dogs/index.html",
+            "checked": "2026-10-23",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "CDC Dog Import Form receipt for every dog.",
+            "verified": true,
+            "source": "https://www.cdc.gov/importation/dogs/index.html",
+            "checked": "2026-10-23",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Depends on origin risk: from rabies-free or low-risk countries only the CDC Dog Import Form receipt; from high-risk countries extra forms (US-vaccinated or foreign-vaccinated pathways).",
+            "verified": true,
+            "source": "https://www.cdc.gov/importation/dogs/rabies-free-low-risk-countries.html",
+            "checked": "2026-10-23",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": "Foreign-vaccinated dogs from high-risk countries: valid rabies titer from a CDC-approved lab"
+            },
+            "verified": true,
+            "source": "https://www.cdc.gov/importation/dogs/foreign-vaccinated-high-risk-countries.html",
+            "checked": "2026-10-23",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": "No routine quarantine. Only foreign-vaccinated dogs that have been in a high-risk country in the past 6 months and have no valid rabies serology titer: 28-day quarantine at a CDC-registered animal care facility (all such dogs need a reservation there for examination and revaccination).",
+            "verified": true,
+            "source": "https://www.cdc.gov/importation/dogs/foreign-vaccinated-high-risk-countries.html",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": "Dogs only in dog rabies-free or low-risk countries in the past 6 months: no rabies vaccination required by CDC (only the CDC Dog Import Form receipt). Foreign-vaccinated dogs from high-risk countries: first rabies vaccine at 12 weeks (84 days) or older and at least 28 days before entry; titer blood sample at least 30 days after the first valid rabies vaccine and at least 28 days before entry. Unvaccinated dogs that have been in a high-risk country in the past 6 months are not allowed to enter.",
+            "verified": true,
+            "source": "https://www.cdc.gov/importation/dogs/foreign-vaccinated-high-risk-countries.html",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule",
+            "sources": [
+              "https://www.cdc.gov/importation/dogs/foreign-vaccinated-high-risk-countries.html",
+              "https://www.cdc.gov/importation/dogs/rabies-free-low-risk-countries.html",
+              "https://www.cdc.gov/importation/dogs/index.html"
+            ]
+          },
+          "endorsement": {
+            "value": "Depends on pathway. Low-risk/rabies-free only: none (CDC Dog Import Form receipt only). U.S.-vaccinated dogs from high-risk countries: Certification of U.S.-issued Rabies Vaccination completed by a USDA-accredited vet and endorsed by USDA before the dog leaves the U.S. Foreign-vaccinated dogs from high-risk countries: Certification of Foreign Rabies Vaccination and Microchip completed by a vet and endorsed by an official government veterinarian of the exporting country, no more than 30 days before travel (valid 30 days, single entry).",
+            "verified": true,
+            "source": "https://www.cdc.gov/importation/dogs/us-vaccinated-high-risk-countries.html",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule",
+            "sources": [
+              "https://www.cdc.gov/importation/dogs/us-vaccinated-high-risk-countries.html",
+              "https://www.cdc.gov/importation/dogs/foreign-vaccinated-high-risk-countries.html",
+              "https://www.cdc.gov/importation/dogs/rabies-free-low-risk-countries.html"
+            ]
+          },
+          "import_permit": {
+            "value": null,
+            "verified": false,
+            "status": "not_published",
+            "source": "https://www.cdc.gov/importation/dogs/index.html",
+            "checked": "2026-12-15 09:50 KST",
+            "note": "Official page read 15/12/2026 does not state this point: display the not_published label (authority).",
+            "checked_at": "2026-12-15 09:50 KST",
+            "label_key": "authority",
+            "basis": "CDC dog import pages read 15/12/2026 (index, low-risk, high-risk US-vaccinated and foreign-vaccinated, FAQ) do not mention an import permit."
+          },
+          "parasite_treatment": {
+            "value": null,
+            "verified": false,
+            "status": "not_published",
+            "source": "https://www.cdc.gov/importation/dogs/index.html",
+            "checked": "2026-12-15 09:50 KST",
+            "note": "Official page read 15/12/2026 does not state this point: display the not_published label (authority).",
+            "checked_at": "2026-12-15 09:50 KST",
+            "label_key": "authority",
+            "basis": "CDC dog import pages read 15/12/2026 do not mention a parasite treatment."
+          },
+          "banned_breeds": {
+            "value": null,
+            "verified": false,
+            "status": "not_published",
+            "source": "https://www.cdc.gov/importation/dogs/index.html",
+            "checked": "2026-12-15 09:57 KST",
+            "note": "Pages CDC lues le 15/12/2026, aucune mention de race. Les règles propres aux États ne sont pas couvertes ici.",
+            "checked_at": "2026-12-15 09:57 KST",
+            "label_key": "authority",
+            "basis": "CDC dog import pages read 15/12/2026 (index, low-risk, high-risk, FAQ): no breed restriction stated."
+          },
+          "key_deadlines": {
+            "value": [
+              "At least 6 months old at entry",
+              "CDC Dog Import Form: can be completed on the day of travel; low-risk receipt valid 6 months; high-risk receipt valid for a single entry on the arrival date listed",
+              "Foreign-vaccinated from high-risk: form completed no more than 30 days before travel; titer sample at least 28 days before entry; reservation at a CDC-registered animal care facility",
+              "Requirements depend on the countries the dog has been in during the 6 months before entry"
+            ],
+            "verified": true,
+            "source": "https://www.cdc.gov/importation/dogs/rabies-free-low-risk-countries.html",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule",
+            "sources": [
+              "https://www.cdc.gov/importation/dogs/rabies-free-low-risk-countries.html",
+              "https://www.cdc.gov/importation/dogs/foreign-vaccinated-high-risk-countries.html",
+              "https://www.cdc.gov/importation/dogs/index.html"
+            ]
+          }
+        },
+        "cat": {
+          "rabies_vaccine": {
+            "value": "No federal rabies proof required for pet cats; must look healthy.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/another-country-to-us-import/cats",
+            "checked": "2026-10-23",
+            "label": "Official rule"
+          },
+          "microchip": {
+            "value": "Non exigé au niveau fédéral : APHIS Veterinary Services has no animal health requirements for importing a pet cat into the U.S.; CDC, U.S. Fish and Wildlife Service and the destination State or Territory may have requirements.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/another-country-to-us-import/cats",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "USDA APHIS has no animal health requirements for pet cats; state, airline, Hawaii and Guam rules still apply.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/another-country-to-us-import/cats",
+            "checked": "2026-10-23",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": "Non exigé au niveau fédéral : APHIS Veterinary Services has no animal health requirements for importing a pet cat into the U.S.; CDC, U.S. Fish and Wildlife Service and the destination State or Territory may have requirements.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/another-country-to-us-import/cats",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": false,
+              "note": "Non exigé au niveau fédéral. APHIS Veterinary Services has no animal health requirements for importing a pet cat into the U.S.; CDC, U.S. Fish and Wildlife Service and the destination State or Territory may have requirements."
+            },
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/another-country-to-us-import/cats",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": "Non exigé au niveau fédéral : APHIS Veterinary Services has no animal health requirements for importing a pet cat into the U.S.; CDC, U.S. Fish and Wildlife Service and the destination State or Territory may have requirements.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/another-country-to-us-import/cats",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "Non exigé au niveau fédéral : APHIS Veterinary Services has no animal health requirements for importing a pet cat into the U.S.; CDC, U.S. Fish and Wildlife Service and the destination State or Territory may have requirements.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/another-country-to-us-import/cats",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": "Non exigé au niveau fédéral (sauf territoires comme Hawaï et Guam, règles propres) : APHIS Veterinary Services has no animal health requirements for importing a pet cat into the U.S.; CDC, U.S. Fish and Wildlife Service and the destination State or Territory may have requirements.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/another-country-to-us-import/cats",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          },
+          "parasite_treatment": {
+            "value": "Non exigé au niveau fédéral : APHIS Veterinary Services has no animal health requirements for importing a pet cat into the U.S.; CDC, U.S. Fish and Wildlife Service and the destination State or Territory may have requirements.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/another-country-to-us-import/cats",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          },
+          "key_deadlines": {
+            "value": [
+              "Non exigé au niveau fédéral : APHIS Veterinary Services has no animal health requirements for importing a pet cat into the U.S.; CDC, U.S. Fish and Wildlife Service and the destination State or Territory may have requirements."
+            ],
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/another-country-to-us-import/cats",
+            "checked": "2026-12-15 09:39 KST",
+            "label": "Official rule"
+          }
+        }
+      },
+      "field_verified": []
+    },
+    "HI": {
+      "name": "Hawaii (US state)",
+      "country_page": "/hawaii/",
+      "authority": "Hawaii Department of Agriculture, Animal Quarantine Branch",
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": "Microchip before the FAVN test; unreadable chip means 120 days quarantine.",
+            "verified": true,
+            "source": "https://dab.hawaii.gov/ai/aqs/aqs-info/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Two rabies vaccinations more than 30 days apart; latest over 30 days old and valid on arrival.",
+            "verified": true,
+            "source": "https://dab.hawaii.gov/ai/aqs/aqs-info/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": true,
+              "test": "OIE-FAVN (not RFFIT)",
+              "threshold_iu_ml": 0.5,
+              "lab": "Approved labs (Kansas State, Auburn, Missouri, DOD)",
+              "validity_months": 36,
+              "wait_after_sample_received_by_lab_days": 30
+            },
+            "verified": true,
+            "source": "https://dab.hawaii.gov/ai/aqs/aqs-info/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "Original health certificate in English within 14 days of arrival, with tick treatment and screwworm statement.",
+            "verified": true,
+            "source": "https://dab.hawaii.gov/ai/aqs/aqs-info/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "Neighbor island airports: neighbor island permit; Honolulu: none.",
+            "verified": true,
+            "source": "https://dab.hawaii.gov/ai/aqs/aqs-info/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": "Direct airport release at HNL if all steps done and papers filed on time (USD 185); otherwise 5 Day Or Less (USD 244) or up to 120 days.",
+            "verified": true,
+            "source": "https://dab.hawaii.gov/ai/aqs/aqs-info/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "key_deadlines": {
+            "value": [
+              "File 10+ days ahead (30+ for neighbor islands) on HIPOP",
+              "Wait 30 days after lab receives sample"
+            ],
+            "verified": true,
+            "source": "https://dab.hawaii.gov/ai/aqs/aqs-info/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          },
+          "endorsement": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          },
+          "parasite_treatment": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          },
+          "banned_breeds": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          }
+        },
+        "cat": {
+          "microchip": {
+            "value": "Microchip before the FAVN test; unreadable chip means 120 days quarantine.",
+            "verified": true,
+            "source": "https://dab.hawaii.gov/ai/aqs/aqs-info/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Two rabies vaccinations more than 30 days apart; latest over 30 days old and valid on arrival.",
+            "verified": true,
+            "source": "https://dab.hawaii.gov/ai/aqs/aqs-info/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": true,
+              "test": "OIE-FAVN (not RFFIT)",
+              "threshold_iu_ml": 0.5,
+              "lab": "Approved labs (Kansas State, Auburn, Missouri, DOD)",
+              "validity_months": 36,
+              "wait_after_sample_received_by_lab_days": 30
+            },
+            "verified": true,
+            "source": "https://dab.hawaii.gov/ai/aqs/aqs-info/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "Original health certificate in English within 14 days of arrival, with tick treatment and screwworm statement.",
+            "verified": true,
+            "source": "https://dab.hawaii.gov/ai/aqs/aqs-info/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "Neighbor island airports: neighbor island permit; Honolulu: none.",
+            "verified": true,
+            "source": "https://dab.hawaii.gov/ai/aqs/aqs-info/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": "Direct airport release at HNL if all steps done and papers filed on time (USD 185); otherwise 5 Day Or Less (USD 244) or up to 120 days.",
+            "verified": true,
+            "source": "https://dab.hawaii.gov/ai/aqs/aqs-info/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "key_deadlines": {
+            "value": [
+              "File 10+ days ahead (30+ for neighbor islands) on HIPOP",
+              "Wait 30 days after lab receives sample"
+            ],
+            "verified": true,
+            "source": "https://dab.hawaii.gov/ai/aqs/aqs-info/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          },
+          "endorsement": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          },
+          "parasite_treatment": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          },
+          "banned_breeds": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          }
+        }
+      },
+      "field_verified": [],
+      "note": "Counted as a separate destination because Hawaii has its own quarantine rules."
+    },
+    "IN": {
+      "name": "India",
+      "country_page": "/countries/india.html",
+      "authority": "AQCS / DAHD / CBIC",
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": "Vaccination and microchip certificate uploaded with the Advance NOC request.",
+            "verified": true,
+            "source": "https://aqcsindia.gov.in/Home/ImportPetUnderBaggage",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Vaccinated against rabies more than one month but within 12 months before embarkation; dogs more than 3 months old at vaccination.",
+            "verified": true,
+            "source": "https://aqcsindia.gov.in/pdfs/india-dogs-guidance.pdf",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not stated on the site’s India sheet."
+          },
+          "health_certificate": {
+            "value": "Official health certificate from the country of origin; cats: physical examination within seven days of shipment.",
+            "verified": true,
+            "source": "https://aqcsindia.gov.in/pdfs/india-cats-guidance.pdf",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "Baggage route (transfer of residence after two years abroad): Advance NOC via CBIC ATITHI 2.0 at least seven days before departure, Rs 1,000. Otherwise DGFT licence then AQCS NOC. Up to two pets per passenger.",
+            "verified": true,
+            "source": "https://aqcsindia.gov.in/Home/ImportPetUnderBaggage",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": "If the arrival examination fails: 15 days quarantine at owner’s cost.",
+            "verified": true,
+            "source": "https://aqcsindia.gov.in/Home/ImportPetUnderBaggage",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "key_deadlines": {
+            "value": [
+              "Advance NOC at least 7 days before departure",
+              "Rabies 1–12 months before embarkation"
+            ],
+            "verified": true,
+            "source": "https://aqcsindia.gov.in/Home/ImportPetUnderBaggage",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          },
+          "endorsement": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          },
+          "parasite_treatment": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          },
+          "banned_breeds": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          }
+        },
+        "cat": {
+          "microchip": {
+            "value": "Vaccination and microchip certificate uploaded with the Advance NOC request.",
+            "verified": true,
+            "source": "https://aqcsindia.gov.in/Home/ImportPetUnderBaggage",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Vaccinated against rabies more than one month but within 12 months before embarkation; dogs more than 3 months old at vaccination.",
+            "verified": true,
+            "source": "https://aqcsindia.gov.in/pdfs/india-dogs-guidance.pdf",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not stated on the site’s India sheet."
+          },
+          "health_certificate": {
+            "value": "Official health certificate from the country of origin; cats: physical examination within seven days of shipment.",
+            "verified": true,
+            "source": "https://aqcsindia.gov.in/pdfs/india-cats-guidance.pdf",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "Baggage route (transfer of residence after two years abroad): Advance NOC via CBIC ATITHI 2.0 at least seven days before departure, Rs 1,000. Otherwise DGFT licence then AQCS NOC. Up to two pets per passenger.",
+            "verified": true,
+            "source": "https://aqcsindia.gov.in/Home/ImportPetUnderBaggage",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": "If the arrival examination fails: 15 days quarantine at owner’s cost.",
+            "verified": true,
+            "source": "https://aqcsindia.gov.in/Home/ImportPetUnderBaggage",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "key_deadlines": {
+            "value": [
+              "Advance NOC at least 7 days before departure",
+              "Rabies 1–12 months before embarkation"
+            ],
+            "verified": true,
+            "source": "https://aqcsindia.gov.in/Home/ImportPetUnderBaggage",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          },
+          "endorsement": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          },
+          "parasite_treatment": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          },
+          "banned_breeds": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          }
+        }
+      },
+      "field_verified": []
+    },
+    "PH": {
+      "name": "Philippines",
+      "country_page": "/countries/philippines.html",
+      "authority": "BAI",
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": "Required. From 1 January 2027: ISO-compatible microchip implanted before the RNATT blood draw.",
+            "verified": true,
+            "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Now: required vaccinations including rabies at least 14 days before applying; animal at least 4 months old at application. From 1 January 2027: rabies vaccination at 12 weeks or older.",
+            "verified": true,
+            "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": "Not required now; required for SPSIC applications from 1 January 2027",
+              "threshold_iu_ml": 0.5,
+              "test": "FAVN or RFFIT",
+              "sample_min_days_after_first_vaccination": 30
+            },
+            "verified": true,
+            "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "Approved SPSIC from BAI before travel (DA Trade System). Now 11 working days processing; from 2027 SPSIC valid 60 days, one shipment.",
+            "verified": true,
+            "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "Official veterinary health certificate at the port of entry; US origin: USDA-accredited vet issues it and APHIS endorses it. From 2027: IVHC within 10 days before export.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-philippines",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": "US origin: APHIS endorsement.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-philippines",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "key_deadlines": {
+            "value": [
+              "SPSIC about 11 working days",
+              "New rules from 1 January 2027"
+            ],
+            "verified": true,
+            "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          },
+          "quarantine": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          },
+          "parasite_treatment": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          },
+          "banned_breeds": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          }
+        },
+        "cat": {
+          "microchip": {
+            "value": "Required. From 1 January 2027: ISO-compatible microchip implanted before the RNATT blood draw.",
+            "verified": true,
+            "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Now: required vaccinations including rabies at least 14 days before applying; animal at least 4 months old at application. From 1 January 2027: rabies vaccination at 12 weeks or older.",
+            "verified": true,
+            "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": "Not required now; required for SPSIC applications from 1 January 2027",
+              "threshold_iu_ml": 0.5,
+              "test": "FAVN or RFFIT",
+              "sample_min_days_after_first_vaccination": 30
+            },
+            "verified": true,
+            "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "Approved SPSIC from BAI before travel (DA Trade System). Now 11 working days processing; from 2027 SPSIC valid 60 days, one shipment.",
+            "verified": true,
+            "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "Official veterinary health certificate at the port of entry; US origin: USDA-accredited vet issues it and APHIS endorses it. From 2027: IVHC within 10 days before export.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-philippines",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": "US origin: APHIS endorsement.",
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-philippines",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "key_deadlines": {
+            "value": [
+              "SPSIC about 11 working days",
+              "New rules from 1 January 2027"
+            ],
+            "verified": true,
+            "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
+            "checked": "2026-11-28",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          },
+          "quarantine": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          },
+          "parasite_treatment": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          },
+          "banned_breeds": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          }
+        }
+      },
+      "field_verified": []
+    },
+    "TH": {
+      "name": "Thailand",
+      "country_page": "/countries/thailand.html",
+      "authority": "DLD / AQS",
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": "Microchip required; number on permit application and every certificate.",
+            "verified": true,
+            "source": "http://aqs-suvarn-dld.go.th/wp/en/import-en/importation-of-pet-dog-and-cat/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Rabies vaccination; first shot at 12 weeks or older. Dogs also distemper, hepatitis, parvovirus, leptospirosis; cats feline panleukopenia.",
+            "verified": true,
+            "source": "http://aqs-suvarn-dld.go.th/wp/en/import-en/importation-of-pet-dog-and-cat/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": "21 days after any primary vaccination.",
+            "verified": true,
+            "source": "http://aqs-suvarn-dld.go.th/wp/en/import-en/importation-of-pet-dog-and-cat/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": false,
+              "note": "DLD lists no rabies antibody test"
+            },
+            "verified": true,
+            "source": "http://aqs-suvarn-dld.go.th/wp/en/import-en/importation-of-pet-dog-and-cat/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "Import permit: email the arrival-airport AQS at least 7 working days before arrival; permit valid 60 days.",
+            "verified": true,
+            "source": "http://aqs-suvarn-dld.go.th/wp/en/import-en/importation-of-pet-dog-and-cat/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "Official English health certificate from the exporting government authority with endorsement and stamp; US origin valid 10 days from APHIS endorsement.",
+            "verified": true,
+            "source": "https://direct.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-thailand",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": "Official texts differ: release on arrival with valid documents (Suvarnabhumi AQS, embassy 2025) vs at least 30 days (undated DLD requirements). Ask the arrival AQS in writing.",
+            "verified": true,
+            "source": "http://aqs-suvarn-dld.go.th/wp/en/import-en/importation-of-pet-dog-and-cat/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": "DLD: no dog breed banned from import.",
+            "verified": true,
+            "source": "http://aqs-suvarn-dld.go.th/wp/en/import-en/importation-of-pet-dog-and-cat/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          },
+          "parasite_treatment": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          },
+          "key_deadlines": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          }
+        },
+        "cat": {
+          "microchip": {
+            "value": "Microchip required; number on permit application and every certificate.",
+            "verified": true,
+            "source": "http://aqs-suvarn-dld.go.th/wp/en/import-en/importation-of-pet-dog-and-cat/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Rabies vaccination; first shot at 12 weeks or older. Dogs also distemper, hepatitis, parvovirus, leptospirosis; cats feline panleukopenia.",
+            "verified": true,
+            "source": "http://aqs-suvarn-dld.go.th/wp/en/import-en/importation-of-pet-dog-and-cat/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": "21 days after any primary vaccination.",
+            "verified": true,
+            "source": "http://aqs-suvarn-dld.go.th/wp/en/import-en/importation-of-pet-dog-and-cat/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": false,
+              "note": "DLD lists no rabies antibody test"
+            },
+            "verified": true,
+            "source": "http://aqs-suvarn-dld.go.th/wp/en/import-en/importation-of-pet-dog-and-cat/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "Import permit: email the arrival-airport AQS at least 7 working days before arrival; permit valid 60 days.",
+            "verified": true,
+            "source": "http://aqs-suvarn-dld.go.th/wp/en/import-en/importation-of-pet-dog-and-cat/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "Official English health certificate from the exporting government authority with endorsement and stamp; US origin valid 10 days from APHIS endorsement.",
+            "verified": true,
+            "source": "https://direct.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-thailand",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": "Official texts differ: release on arrival with valid documents (Suvarnabhumi AQS, embassy 2025) vs at least 30 days (undated DLD requirements). Ask the arrival AQS in writing.",
+            "verified": true,
+            "source": "http://aqs-suvarn-dld.go.th/wp/en/import-en/importation-of-pet-dog-and-cat/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": "DLD: no dog breed banned from import.",
+            "verified": true,
+            "source": "http://aqs-suvarn-dld.go.th/wp/en/import-en/importation-of-pet-dog-and-cat/",
+            "checked": "2026-11-29",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          },
+          "parasite_treatment": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          },
+          "key_deadlines": {
+            "value": null,
+            "verified": false,
+            "status": "non vérifié",
+            "source": null,
+            "checked": "2026-12-15",
+            "note": "Not confirmed on an official source during this pass."
+          }
+        }
+      },
+      "field_verified": []
+    }
+  },
+  "origin_export": {
+    "KR": {
+      "authority": "APQA",
+      "rules": {
+        "procedure": {
+          "value": "Meet the destination country’s requirements; apply for export quarantine by visiting the APQA office at the airport or port with the vaccination certificate and health certificate and the pet; the inspector issues the veterinary (export) certificate after document assessment and clinical examination.",
+          "verified": true,
+          "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8_exp.jsp",
+          "checked": "2026-12-15",
+          "label": "Official rule"
+        },
+        "fee": {
+          "value": "KRW 10,000 per case.",
+          "verified": true,
+          "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8_exp.jsp",
+          "checked": "2026-12-15",
+          "label": "Official rule"
+        },
+        "office_hours_icn": {
+          "value": "Incheon T1 and T2 offices: Monday–Sunday incl. public holidays, 09:00–18:00; appointment recommended; arrive before 17:30.",
+          "verified": true,
+          "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8_exp.jsp",
+          "checked": "2026-12-15",
+          "label": "Official rule"
+        }
+      }
+    },
+    "JP": {
+      "authority": "MAFF Animal Quarantine Service",
+      "rules": {
+        "procedure": {
+          "value": "Dogs and cats exported from Japan must undergo export quarantine (Rabies Prevention Act; Act on the Prevention of Infectious Diseases in Livestock).",
+          "verified": true,
+          "source": "https://www.maff.go.jp/aqs/english/animal/dog/export.html",
+          "checked": "2026-12-15",
+          "label": "Official rule"
+        },
+        "application_deadline": {
+          "value": "Apply for export inspection at least 14 days before the export date (NACCS recommended, or e-mail).",
+          "verified": true,
+          "source": "https://www.maff.go.jp/aqs/english/animal/dog/export.html",
+          "checked": "2026-12-15",
+          "label": "Official rule"
+        },
+        "appointment": {
+          "value": "Export inspections by appointment only; appointments made when applying.",
+          "verified": true,
+          "source": "https://www.maff.go.jp/aqs/english/animal/dog/export.html",
+          "checked": "2026-12-15",
+          "label": "Official rule"
+        },
+        "australia_nz": {
+          "value": "For Australia or New Zealand, import permit application generally requires microchip verification by AQS at least six months before export; apply for export inspection and submit the permit at least two months before export.",
+          "verified": true,
+          "source": "https://www.maff.go.jp/aqs/english/animal/dog/export.html",
+          "checked": "2026-12-15",
+          "label": "Official rule"
+        }
+      }
+    },
+    "CA": {
+      "authority": "CFIA",
+      "rules": {
+        "procedure": {
+          "value": "Most pets leaving Canada need an export certificate issued by a licensed veterinarian and endorsed by an official CFIA veterinarian before the animal leaves Canada.",
+          "verified": true,
+          "source": "https://inspection.canada.ca/en/animal-health/terrestrial-animals/exports/pets",
+          "checked": "2026-12-15",
+          "label": "Official rule"
+        },
+        "appointment": {
+          "value": "Appointment required for CFIA endorsement; book with as much notice as possible.",
+          "verified": true,
+          "source": "https://inspection.canada.ca/en/animal-health/terrestrial-animals/exports/pets",
+          "checked": "2026-12-15",
+          "label": "Official rule"
+        },
+        "no_certificate_country": {
+          "value": "If no negotiated certificate exists, the Canadian International Health Certificate may be used if the destination accepts it.",
+          "verified": true,
+          "source": "https://inspection.canada.ca/en/animal-health/terrestrial-animals/exports/pets",
+          "checked": "2026-12-15",
+          "label": "Official rule"
+        },
+        "vaccine_type": {
+          "value": "Some countries do not accept RNA particle rabies vaccines for import certification.",
+          "verified": true,
+          "source": "https://inspection.canada.ca/en/animal-health/terrestrial-animals/exports/pets",
+          "checked": "2026-12-15",
+          "label": "Official rule"
+        }
+      }
+    },
+    "US": {
+      "authority": "USDA APHIS",
+      "rules": {
+        "procedure": {
+          "value": "The destination country sets the rules; a USDA-accredited vet prepares the health certificate and submits it to APHIS for endorsement through VEHCS.",
+          "verified": true,
+          "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export",
+          "checked": "2026-10-23",
+          "label": "Official rule"
+        }
+      }
+    }
+  },
+  "airline_fees_detail": {
+    "alaska": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "In cabin: $100 per carrier each way ($35 wholly within Hawaii) · Baggage compartment: $200 per kennel each way (discounts within Alaska/Hawaii and for active-duty military)",
+      "source": "https://www.alaskaair.com/content/travel-info/policies/pets-traveling-with-pets",
+      "checked": "2026-10-22",
+      "name": "Alaska Airlines (and Hawaiian Airlines)"
+    },
+    "american": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "Carry-on: U.S., Canada, Mexico, Central America, Caribbean: $150 per kennel each way · Checked (active-duty military / State Dept only): $200 per kennel; $150 to/from Brazil · Cargo (PetEmbark): Varies",
+      "source": "https://www.aa.com/i18n/travel-info/special-assistance/pets.jsp",
+      "checked": "2026-10-22",
+      "name": "American Airlines"
+    },
+    "delta": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "U.S./Canada/Puerto Rico/U.S. Virgin Islands: $150 USD/CAD each way (tickets issued on/after Apr 8, 2025; $95 before) · International: $200 USD/CAD/EUR each way · Brazil: $200 USD each way (tickets issued on/after Apr 8, 2025; $75 before)",
+      "source": "https://www.delta.com/us/en/pet-travel/overview",
+      "checked": "2026-10-22",
+      "name": "Delta Air Lines"
+    },
+    "jetblue": {
+      "verified": false,
+      "status": "non vérifié",
+      "fee_as_stated": null,
+      "source": "https://www.jetblue.com/help/traveling-with-pets",
+      "checked": "2026-10-22",
+      "name": "JetBlue",
+      "note": "Check with airline"
+    },
+    "southwest": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "U.S. mainland: $125 per pet carrier each way · Between Hawaiian Islands: $35 per pet carrier each way",
+      "source": "https://support.southwest.com/helpcenter/s/article/pet-policy",
+      "checked": "2026-10-22",
+      "name": "Southwest Airlines"
+    },
+    "united": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "All routes: $150 each way",
+      "source": "https://www.united.com/en/us/fly/travel/traveling-with-pets.html",
+      "checked": "2026-10-22",
+      "name": "United Airlines"
+    },
+    "finnair": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "Fees are per pet carrier or container, per direction, for flights operated by Finnair (AY code on the ticket). When departing from India, local taxes are added. · Cabin, Finland/Scandinavia/Baltics: EUR 60 or 7,800 Avios (7 days or more before departure); EUR 65 or 8,500 Avios (6 days or less). · Cabin, within Europe: EUR 70 or 9,100 Avios (7 days or more); EUR 80 or 10,500 Avios (6 days or less). · Cabin, intercontinental (including the Middle East, excluding Australia): EUR 140 / USD 160 or 18,500 Avios (7 days or more); EUR 170 / USD 190 or 22,500 Avios (6 days or less). · Hold, Finland/Scandinavia/Baltics: EUR 140 or 18,500 Avios. · Hold, within Europe: EUR 160 or 21,100 Avios. · Hold, intercontinental: EUR 650 / USD 750 or 86,500 Avios. · Cargo pricing is on the Finnair Cargo website.",
+      "source": "https://www.finnair.com/en/pets-on-finnair-flights",
+      "checked": "2026-11-18",
+      "name": "Finnair"
+    },
+    "iberia": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "Cabin, per segment, per carrier (if the itinerary connects different zones, the highest-priced zone applies): Spain (except Canary Islands) online EUR 40 / USD 50 / GBP 35, airport EUR 44 / USD 55 / GBP 40; Canary Islands, Europe, North Africa and Israel online EUR 60 / USD 75 / GBP 55, airport EUR 66 / USD 80 / GBP 60; America, Asia and Qatar online EUR 180 / USD 215 / GBP 160, airport EUR 198 / USD 235 / GBP 175. · Hold, payable at the airport only, per segment (connecting-flight prices are higher, as published on the official page): Spain (except Canary Islands) EUR 90 / USD 110 / GBP 80 up to 10 kg, EUR 100 / USD 120 / GBP 90 for 11–25 kg, EUR 110 / USD 130 / GBP 100 for 26–45 kg; Canary Islands, Europe, North Africa and Israel EUR 135 / USD 160 / GBP 120 up to 10 kg, EUR 145 / USD 170 / GBP 130 for 11–25 kg, EUR 155 / USD 185 / GBP 135 for 26–45 kg; America, Asia and Qatar EUR 290 / USD 340 / GBP 255 up to 10 kg, EUR 310 / USD 365 / GBP 270 for 11–25 kg, EUR 330 / USD 390 / GBP 290 for 26–45 kg.",
+      "source": "https://www.iberia.com/us/fly-with-iberia/pets/",
+      "checked": "2026-11-18",
+      "name": "Iberia"
+    },
+    "ita-airways": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "Fees are quoted in euros for departures from Europe and Japan, and in US dollars for departures from the United States and the rest of the world, and refer to a single flight route. The official charges page lists a cabin fee and a hold fee for each zone: · Domestic flights: cabin EUR 73 / USD 85; hold EUR 83 / USD 105. · To/from Europe, Algeria, Tunisia: cabin EUR 95 / USD 120; hold EUR 105 / USD 135. · Cairo, Tel Aviv, Amman, Beirut, Tripoli: cabin EUR 100 / USD 125; hold EUR 120 / USD 150. · Jeddah, Riad, Dakar, Accra, Dubai: cabin EUR 100 / USD 125; hold EUR 120 / USD 150. · Miami, Boston, Delhi, Malè, New York, Washington, Chicago, Toronto: cabin EUR 210 / USD 265; hold EUR 280 / USD 350. · Los Angeles, Houston, Buenos Aires, Rio de Janeiro, San Paolo, Tokyo, Bangkok, San Francisco, Mauritius: cabin EUR 230 / USD 290; hold EUR 300 / USD 375.",
+      "source": "https://www.ita-airways.com/us/en/book-and-prepare/other-requests/travelling-with-pets/pets-in-cabin",
+      "checked": "2026-11-18",
+      "name": "ITA Airways"
+    },
+    "sas": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "Charged per pet container, per one-way flight. Service dogs travel free in the cabin. · Cabin: domestic 420 DKK, 550 NOK, 550 SEK, 55 EUR, 60 USD; Scandinavia, Europe and Middle East 550 DKK, 750 NOK, 750 SEK, 75 EUR, 80 USD; Asia, Canada and US 740 DKK, 990 NOK, 990 SEK, 99 EUR, 105 USD; China 1,100 DKK, 1,540 NOK, 1,540 SEK, 149 EUR, 159 USD. · Hold: domestic 680 DKK, 950 NOK, 950 SEK, 90 EUR, 100 USD; Scandinavia, Europe and Middle East 1,250 DKK, 1,740 NOK, 1,740 SEK, 169 EUR, 195 USD; Asia, Canada and US 2,500 DKK, 3,500 NOK, 3,500 SEK, 340 EUR, 370 USD; China 5,400 DKK, 7,600 NOK, 7,600 SEK, 725 EUR, 775 USD.",
+      "source": "https://www.flysas.com/en/travel-info/travel-with-pets/cabin",
+      "checked": "2026-11-18",
+      "name": "SAS"
+    },
+    "air-premia": {
+      "verified": false,
+      "status": "non vérifié",
+      "fee_as_stated": null,
+      "source": "https://www.airpremia.com/a/en/support/need/pet",
+      "checked": "2026-11-07",
+      "name": "Air Premia",
+      "note": "To be confirmed with the airline"
+    },
+    "asiana": {
+      "verified": false,
+      "status": "non vérifié",
+      "fee_as_stated": null,
+      "source": "https://flyasiana.com/C/KR/EN/contents/traveling-with-pets",
+      "checked": "2026-11-07",
+      "name": "Asiana Airlines",
+      "note": "To be confirmed with the airline"
+    },
+    "jeju-air": {
+      "verified": false,
+      "status": "non vérifié",
+      "fee_as_stated": null,
+      "source": "https://www.jejuair.net/ko/linkService/help/main.do",
+      "checked": "2026-11-07",
+      "name": "Jeju Air",
+      "note": "To be confirmed with the airline"
+    },
+    "peach": {
+      "verified": false,
+      "status": "non vérifié",
+      "fee_as_stated": null,
+      "source": "https://cs.flypeach.com/hc/en-us/articles/4659163046558-Can-I-get-aboard-with-my-pets",
+      "checked": "2026-11-07",
+      "name": "Peach Aviation",
+      "note": "Not applicable — no pets"
+    },
+    "tway": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "Domestic KRW 30,000 (airport). International one-way: Japan/China short-haul KRW 100,000 / JPY 10,000 / USD 100 / CAD 100; long China/Taiwan KRW 150,000; SE Asia/Guam/Saipan KRW 200,000",
+      "source": "https://www.twayair.com/app/serviceInfo/contents/70",
+      "checked": "2026-11-07",
+      "name": "T’way Air"
+    },
+    "zipair": {
+      "verified": false,
+      "status": "non vérifié",
+      "fee_as_stated": null,
+      "source": "https://www.zipair.net/en/faq/animal/bringingAnimalsOnBoard",
+      "checked": "2026-11-07",
+      "name": "ZIPAIR",
+      "note": "Not applicable — no pets"
+    },
+    "air-france": {
+      "verified": false,
+      "status": "non vérifié",
+      "fee_as_stated": null,
+      "source": "https://wwws.airfrance.us/information/passagers/voyager-avec-son-animal-chien-chat",
+      "checked": "2026-10-22",
+      "name": "Air France",
+      "note": "Check with airline"
+    },
+    "ana": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "Per cage, international: across two areas (e.g. Haneda-Los Angeles) JPY 40,000 / USD 400 / CAD 400 / EUR 300; within one area (e.g. Asia incl. Japan-Korea) JPY 25,000 / USD 250 / CAD 250 / EUR 200. Japan domestic JPY 6,600 (JPY 4,400 certain routes) from 2026-05-19",
+      "source": "https://www.ana.co.jp/en/jp/guide/reservation/support/international/pets/",
+      "checked": "2026-11-07",
+      "name": "ANA (All Nippon Airways)"
+    },
+    "british-airways": {
+      "verified": false,
+      "status": "non vérifié",
+      "fee_as_stated": null,
+      "source": "https://www.britishairways.com/content/information/travel-assistance/travelling-with-pets",
+      "checked": "2026-10-22",
+      "name": "British Airways",
+      "note": "Check with airline"
+    },
+    "jal": {
+      "verified": false,
+      "status": "non vérifié",
+      "fee_as_stated": null,
+      "source": "https://www.jal.co.jp/jp/en/inter/support/pet/",
+      "checked": "2026-11-07",
+      "name": "Japan Airlines (JAL)",
+      "note": "To be confirmed with the airline"
+    },
+    "korean-air": {
+      "verified": true,
+      "status": "verified",
+      "name": "Korean Air",
+      "fees": [
+        {
+          "route": "Long-haul (the Americas, Europe, Middle East, Africa, Oceania), cabin or hold, 32 kg or less, one way",
+          "amount": "USD 300 / KRW 300,000 per cage"
+        },
+        {
+          "route": "Long-haul, hold, 33-45 kg, one way",
+          "amount": "USD 600 / KRW 600,000 per cage"
+        },
+        {
+          "route": "Short-haul (Japan, China, Taiwan, Hong Kong, Macao, Mongolia), 32 kg or less",
+          "amount": "USD 150 / KRW 150,000"
+        },
+        {
+          "route": "Medium-haul (Southeast and Southwest Asia, Guam, Palau), 32 kg or less",
+          "amount": "USD 225 / KRW 225,000"
+        },
+        {
+          "route": "Korea domestic, 32 kg or less",
+          "amount": "KRW 30,000 (hold 33-45 kg: KRW 60,000)"
+        },
+        {
+          "route": "Service dog",
+          "amount": "Free of charge"
+        }
+      ],
+      "fee_as_stated": null,
+      "cabin_usd": [
+        300,
+        300
+      ],
+      "hold_usd": [
+        300,
+        600
+      ],
+      "cabin_usd_note": "Long-haul (incl. USA-Korea), cabin or hold, pet + carrier 32 kg or less, one way: USD 300 / KRW 300,000 per cage. Hold 33-45 kg long-haul: USD 600 / KRW 600,000.",
+      "new_fares_note": "Korean Air announces new pet fares from 17 Dec 2026 on some routes (e.g. Incheon-London/Istanbul/Sydney: USD 200 / KRW 200,000 for 32 kg or less); no USA-Korea route listed.",
+      "source": "https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets",
+      "source_fees": "https://www.koreanair.com/contents/footer/others/service-fees",
+      "checked": "2026-12-15",
+      "note": "Repris de la fiche Korean Air vérifiée le 15/12/2026, branche content/korean-air-20261215 (commit f196c056b), poussée sur origin. Pages officielles Korean Air inaccessibles depuis la box (403) : chiffres recoupés avec la copie officielle enregistrée /workspace/korean-air-20261215/sources/pets-en.md."
+    },
+    "lufthansa": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "Cabin: domestic: EUR 65-85 / USD 80-100 · Cabin: Europe: EUR 80-100 / USD 95-115 · Cabin: Levant and Egypt: EUR 100-120 / USD 110-130 · Cabin: intercontinental short haul: EUR 105-125 / USD 120-140 · Cabin: intercontinental medium haul: EUR 115-135 / USD 135-155 · Cabin: intercontinental long haul: EUR 125-145 / USD 145-165",
+      "source": "https://www.lufthansa.com/us/en/travelling-with-animals",
+      "checked": "2026-10-22",
+      "name": "Lufthansa"
+    },
+    "aeromexico": {
+      "verified": false,
+      "status": "non vérifié",
+      "fee_as_stated": null,
+      "source": "https://www.aeromexico.com/es_mx/vuelos-con-mascotas",
+      "checked": "2026-11-07",
+      "name": "Aeromexico",
+      "note": "To be confirmed with the airline"
+    },
+    "air-canada": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "Cabin: within Canada and Canada/U.S.: CA/US $50-$60 one way · Cabin: international: CA/US $100-$120 one way · Baggage compartment: within Canada and Canada/U.S.: CA/US $105-$126 one way · Baggage compartment: international: CA/US $270-$324 one way",
+      "source": "https://www.aircanada.com/ca/en/aco/home/plan/special-assistance/pets.html",
+      "checked": "2026-10-22",
+      "name": "Air Canada"
+    },
+    "air-transat": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "Cabin, per pet, per flight segment (paid up to 24 hours before departure, as published on Air Transat's Canada site): $50 to the USA or within Canada; $100 to Europe and Africa, or South. · Hold, per pet, per flight segment (paid up to 24 hours before departure, as published on the same page): $100 within Canada; $150 to the USA; $275 to Europe and Africa, or South. · Upon entry into Canada, a CAD $30 fee (plus tax, per animal) is required for inspection by the Canadian Food Inspection Agency; arrivals from the USA are exempt.",
+      "source": "https://www.airtransat.com/en-CA/travel-information/special-services/pets-and-service-dogs",
+      "checked": "2026-11-18",
+      "name": "Air Transat"
+    },
+    "porter": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "CAD/USD 50 + tax (50-57.50) per direction, non-refundable",
+      "source": "https://www.flyporter.com/en-ca/travel-information/baggage/pets",
+      "checked": "2026-11-07",
+      "name": "Porter Airlines"
+    },
+    "viva-aerobus": {
+      "verified": false,
+      "status": "non vérifié",
+      "fee_as_stated": null,
+      "source": "https://www.vivaaerobus.com/es-mx/info/preparate-para-volar/viajando-con-animales/mascotas-en-cabina",
+      "checked": "2026-11-07",
+      "name": "Viva Aerobus",
+      "note": "To be confirmed with the airline"
+    },
+    "volaris": {
+      "verified": false,
+      "status": "non vérifié",
+      "fee_as_stated": null,
+      "source": "https://cms.volaris.com/es/informacion-util/servicios-opcionales/viaja-con-tu-mascota/",
+      "checked": "2026-11-07",
+      "name": "Volaris",
+      "note": "To be confirmed with the airline"
+    },
+    "westjet": {
+      "verified": false,
+      "status": "non vérifié",
+      "fee_as_stated": null,
+      "source": "https://www.westjet.com/en-ca/travel-info/pets",
+      "checked": "2026-11-07",
+      "name": "WestJet",
+      "note": "To be confirmed with the airline"
+    },
+    "avelo": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "USD 125 each way, per pet carrier",
+      "source": "https://www.aveloair.com/help/pet-policy",
+      "checked": "2026-11-18",
+      "name": "Avelo Airlines"
+    },
+    "breeze": {
+      "verified": false,
+      "status": "non vérifié",
+      "fee_as_stated": null,
+      "source": "https://media.flybreeze.com/docs/policies/contractofcarriage.pdf",
+      "checked": "2026-11-18",
+      "name": "Breeze Airways",
+      "note": "An additional charge applies, as posted on the Breeze website. The official Contract of Carriage does not publish a dollar amount."
+    },
+    "frontier": {
+      "verified": false,
+      "status": "non vérifié",
+      "fee_as_stated": null,
+      "source": "https://faq.flyfrontier.com/help/do-you-allow-pets-on-the-plane",
+      "checked": "2026-11-07",
+      "name": "Frontier Airlines",
+      "note": "To be confirmed with the airline"
+    },
+    "hawaiian": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "In cabin: $100 per carrier each way ($35 wholly within Hawaii) · Baggage compartment: $200 per kennel each way ($60 wholly within Hawaii; $100 wholly within Alaska or for active-duty U.S. Military and dependents on travel orders)",
+      "source": "https://www.hawaiianairlines.com/content/travel-info/pets",
+      "checked": "2026-10-23",
+      "name": "Hawaiian Airlines"
+    },
+    "spirit": {
+      "verified": false,
+      "status": "non vérifié",
+      "fee_as_stated": null,
+      "source": "https://foundation.spirit.com/en-us/category/article/KA-01181",
+      "checked": "2026-11-07",
+      "name": "Spirit Airlines",
+      "note": "To be confirmed with the airline"
+    },
+    "sun-country": {
+      "verified": false,
+      "status": "non vérifié",
+      "fee_as_stated": null,
+      "source": "https://assets.ctfassets.net/2aov1ouggrmn/6pjlsMvuaBFa9iE7F3qGFF/91b44685006da079165739c0ff850f42/2026-01-27_Contract_of_Carriage.pdf",
+      "checked": "2026-11-18",
+      "name": "Sun Country Airlines",
+      "note": "A non-refundable fee is charged for each flight segment when a reservation is made in advance; pets without an advance reservation are subject to a higher per-segment fee. The official Contract of Carriage (updated 1 January 2026) does not publish the dollar amounts."
+    }
   }
 }

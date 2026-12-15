@@ -98,3 +98,48 @@
   .pl2-in,.pl2-cta{display:none}
   .pl2-work,.pl2-work2{grid-template-columns:1fr}
 }
+
+/* 2026-12-15 · search fields + "not verified" panel (lists extended to the site's airports and countries) */
+.pl2-f .pl2-search{margin:0 0 4px;font-weight:500}
+.pl2-f .pl2-search::placeholder{color:#c3cbe6;opacity:1}
+.pl2-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pl2-from option:disabled,.pl2 select option[hidden],.pl2 select optgroup[hidden]{display:none}
+.pl2-unv{text-align:center;padding:6px 0 2px}
+.pl2-unv-msg{font-size:.86rem;line-height:1.45;text-align:center}
+.pl2-unv-msg b{display:block;margin:0 0 4px;font-size:.95rem}
+.pl2-unv-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:10px 0 0}
+.pl2-unv-short{margin:4px 0;text-align:center;font-size:.84rem;font-weight:700;color:#f6efd8}
+/* 2026-12-15 · entry / exit rules for new combinations */
+.pl2-rh{margin:2px 0 4px;text-align:center;font:800 .92rem/1.3 Inter,system-ui,sans-serif;color:#f6efd8}
+.pl2-rh small{display:block;font-weight:600;font-size:.72rem;color:#98a3c6}
+.pl2-rnote{margin:0 0 8px;text-align:center;font-size:.72rem;line-height:1.4;color:#98a3c6}
+.pl2-rules th[scope=row]{width:30%;color:#f0d58c;font-weight:700;text-align:left;vertical-align:top}
+.pl2-rules td{vertical-align:top}
+.pl2-rules ul.pl2-rl{margin:2px 0 0;padding-left:1.1rem}
+.pl2-rules .pl2-rv{margin-top:4px}
+.pl2-rules small.pl2-rmeta{display:inline;margin-left:6px}
+.pl2-rules small a{color:#f0d58c}
+.pl2-rconf{font-size:.76rem;color:#dfe3fa}
+@media (max-width:600px){
+  .pl2-rules,.pl2-rules tbody,.pl2-rules tr,.pl2-rules th,.pl2-rules td{display:block;width:100%}
+  .pl2-rules th[scope=row]{border-bottom:0;padding-bottom:0}
+}
+/* 2026-12-15 p4 · airline selection, route groups, detailed plan */
+.pl2-asel{background:none;border:0;padding:0;font:inherit;font-weight:800;color:#f0d58c;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+.pl2-asel:focus-visible{outline:2px solid #f0d58c;outline-offset:2px}
+.pl2-arow.is-sel td{background:rgba(212,175,55,.16)}
+.pl2-fiche{display:inline-block;margin-left:6px;font-size:.7rem;font-weight:600;color:#c9d2ee!important;text-decoration:underline!important}
+.pl2-grp{margin:10px 0 4px;text-align:center;font:800 .82rem/1.3 Inter,system-ui,sans-serif;padding:.3rem .6rem;border-radius:8px}
+.pl2-grp.is-direct{background:#2f9e6b;color:#fff}
+.pl2-grp.is-unconf{background:#243562;color:#dfe3fa;border:1px solid rgba(212,175,55,.45)}
+.pl2-plan{margin-top:12px}
+.pl2-opt-h{margin-top:10px}
+.pl2-cnote{display:block;margin-top:4px;font-size:.72rem;line-height:1.35;color:#dfe3fa;text-align:left}
+.pl2-class-note{margin:.45rem 0 0;padding:.4rem .55rem;border-radius:8px;background:rgba(7,19,48,.55);border:1px solid rgba(212,175,55,.35);font-size:.74rem;line-height:1.4;color:#e3e8f7;text-align:left}
+.pl2-collapsed{margin:.7rem 0;border:1px solid rgba(255,255,255,.25);border-radius:10px;background:rgba(255,255,255,.06)}
+.pl2-collapsed>summary{cursor:pointer;padding:.6rem .8rem;text-align:center;font-weight:700;color:#f2f4ff}
+.pl2-collapsed[open]>summary{border-bottom:1px solid rgba(255,255,255,.2)}
+.pl2-collapsed .pl2-tbl{margin:.4rem 0}
+.pl2-cdep{display:block;margin-top:4px;font-size:.72rem;font-weight:700;color:#ffd98a}
+.pl2-over{display:block;font-weight:700}
+.pl2-overtip{display:block;font-style:italic}

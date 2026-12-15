@@ -1,6 +1,9 @@
 /* PetPolicyCheck · /planner/ trip cost & itinerary generator (PCC 2.0) · 2026-12-03
    100% client-side: reads /assets/data/pcc-fees-rules.json (official fees, Field-Verified ranges, routes, estimate
    ranges: shared with /pet-travel-cost/) and /airlines/data/compare-airlines.json (verified airline rows).
+   2026-12-15: departure and destination lists come from the generated indexes /assets/data/pcc-airports.json and
+   /assets/data/pcc-countries.json (tools/gen_indexes.py). A departure x destination without verified data shows
+   "not verified" and never an invented or extrapolated value. Verified data for new combinations: see R.combinations.
    No external API, no key, nothing sent. Estimated ranges are always labelled as such, never as live prices. */
 (function () {
   'use strict';
@@ -15,6 +18,11 @@
   var DESTS = ['FR', 'GB', 'JP', 'DE'];
   var TIERS = ['eco', 'comfort', 'premium'];
   var R = null, AIR = {};
+  var APX = null, CTX = null, ALX = null; /* + generated airlines index */ /* generated airport / country indexes (null if unavailable) */
+  var CUR = null;           /* resolved verified data of the current combination, null = not verified */
+  var DEP = {}, DST = {};   /* departure / destination entries offered in the lists */
+  var LEGACY_FROM = ['JFK', 'EWR', 'BOS', 'IAD', 'ATL', 'MIA', 'ORD', 'DFW', 'IAH', 'DEN', 'LAX', 'SFO', 'SEA']; /* the 13 original departures */
+  var LEGACY_DESTS = DESTS.slice();
 
   function t(k, v) {
     var s = S[k] != null ? S[k] : (EN[k] != null ? EN[k] : k);
@@ -43,11 +51,11 @@
   function r10(n) { return Math.round(n / 10) * 10; }
 
   /* ---------- state ---------- */
-  var st = { from: 'JFK', to: 'FR', species: 'dog', weight: 6, carrier: 1.5, mode: 'cabin', date: '', titer: '', nights: 7, budget: 'all' };
+  var st = { from: 'JFK', to: 'FR', species: 'dog', weight: 6, carrier: 1.5, mode: 'cabin', date: '', titer: '', nights: 7, budget: 'all', cls: 'economy', airline: '' };
   function readQuery() {
     var q = new URLSearchParams(location.search);
-    var f = (q.get('from') || '').toUpperCase(); if (f && R.origins[f]) st.from = f;
-    var to = (q.get('to') || '').toUpperCase(); if (to === 'UK') to = 'GB'; if (DESTS.indexOf(to) > -1) st.to = to;
+    var f = (q.get('from') || '').toUpperCase(); if (f && (R.origins[f] || DEP[f])) st.from = f;
+    var to = (q.get('to') || '').toUpperCase(); if (to === 'UK') to = 'GB'; if (DESTS.indexOf(to) > -1 || DST[to]) st.to = to;
     var sp = (q.get('species') || q.get('pet') || '').toLowerCase(); if (sp === 'dog' || sp === 'cat') st.species = sp;
     var w = parseFloat(q.get('weight')); if (w > 0 && w < 100) st.weight = w;
     var c = parseFloat(q.get('carrier')); if (c >= 0 && c < 30) st.carrier = c;
@@ -55,7 +63,9 @@
     if (parseD(q.get('date'))) st.date = q.get('date');
     if (parseD(q.get('titer'))) st.titer = q.get('titer');
     var n = parseInt(q.get('nights'), 10); if (n > 0 && n < 61) st.nights = n;
-    var b = (q.get('budget') || '').toLowerCase(); if (b === 'confort') b = 'comfort'; if (['eco', 'comfort', 'premium', 'all'].indexOf(b) > -1) st.budget = b;
+    var cl = (q.get('class') || '').toLowerCase(); if (cl === 'economie' || cl === 'économie' || cl === 'eco') cl = 'economy'; if (cl === 'premiere' || cl === 'première') cl = 'first';
+    st.cls = CLASSES.indexOf(cl) > -1 ? cl : 'economy';
+    var al = (q.get('airline') || '').toLowerCase(); if (/^[a-z0-9-]+$/.test(al)) st.airline = al;
   }
   function writeQuery() {
     var q = new URLSearchParams();
@@ -69,11 +79,31 @@
     try { history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash); } catch (e) {}
   }
 
+  /* ---------- verified data of a combination ----------
+     Legacy (unchanged): the 13 original origins x the 4 original routes.
+     New: R.combinations["FROM>TO"] with status "verified" (format: FORMAT-DONNEES.md). Anything else = not verified. */
+  function resolve() {
+    var f = st.from, d = st.to;
+    if (LEGACY_FROM.indexOf(f) > -1 && LEGACY_DESTS.indexOf(d) > -1 && R.origins[f] && R.routes[d]) {
+      return { origin: R.origins[f], route: R.routes[d], key: d, legacy: true };
+    }
+    var C = R.combinations && R.combinations[f + '>' + d];
+    if (!C || C.status !== 'verified') return null;
+    var key = C.estimate_key || d;
+    var route = C.route || R.routes[key];
+    var origin = C.origin || R.origins[f];
+    var E = R.estimates || {};
+    if (!origin || typeof origin.lat !== 'number' || typeof origin.lon !== 'number' || !origin.zone) return null;
+    if (!route || !route.arrival || !Array.isArray(route.airlines) || !route.route_page) return null;
+    if (!E.flight_rt || !E.flight_rt[key] || !E.hotel_night || !E.hotel_night[key]) return null;
+    return { origin: origin, route: route, key: key, legacy: false };
+  }
+
   /* ---------- rules ---------- */
   function fit(slug) {
-    var a = AIR[slug], fee = (R.airline_fees || {})[slug] || {}, route = R.routes[st.to];
+    var a = AIR[slug], fee = (R.airline_fees || {})[slug] || {}, route = CUR.route;
     var total = Math.round((st.weight + st.carrier) * 10) / 10;
-    var o = { slug: slug, name: a ? (a.short || a.name) : slug, verified: a && a.verified_iso, page: loc('/airlines/' + slug + '.html'), fee: null };
+    var o = { slug: slug, name: a ? (a.short || a.name) : slug, verified: a && a.verified_iso, page: airlinePage(slug), fee: null };
     if (!a) { o.v = 'check'; o.why = t('r.cabin_unconf'); return o; }
     if (st.mode === 'hold') {
       o.fee = fee.hold_usd || null;
@@ -107,10 +137,10 @@
   var RANK = { yes: 0, borderline: 1, check: 2, no: 3 };
 
   function budget(best, rows) {
-    var route = R.routes[st.to], E = R.estimates, O = R.official, F = R.field;
-    var org = R.origins[st.from], a = route.arrival;
+    var route = CUR.route, E = R.estimates, O = R.official, F = R.field;
+    var org = CUR.origin, a = route.arrival;
     var km = Math.round(hav(a.lat, a.lon, a.clat, a.clon) * (E.road_factor || 1.3));
-    var zf = (E.zone_factor[st.to] || {})[org.zone] || 1;
+    var zf = (E.zone_factor[CUR.key] || {})[org.zone] || 1;
     var tiers = st.budget === 'all' ? TIERS : [st.budget];
     var lines = [];
     // official
@@ -124,9 +154,9 @@
     if (route.needs_titer && !st.titer) lines.push({ k: 'fld', label: t('b.favn'), v: function () { return F.clinic_favn_titer_usd; } });
     if (route.rules === 'gb') lines.push({ k: 'fld', label: t('b.reloc'), v: function () { return F.relocator_us_europe_uk_usd; } });
     // estimates
-    lines.push({ k: 'est', label: function (tr) { return t('b.flight', { cls: t('cls.' + tr) }); }, v: function (tr) { var f = E.flight_rt[st.to][tr]; return [r10(f[0] * zf), r10(f[1] * zf)]; } });
-    lines.push({ k: 'est', label: t('b.hotel', { n: st.nights }), v: function (tr) { var h = E.hotel_night[st.to][tr]; return [h[0] * st.nights, h[1] * st.nights]; } });
-    lines.push({ k: 'est', label: t('b.taxi', { center: t('ctr.' + st.to), km: km }), v: function (tr) { var x = E.taxi_rate[tr], one = x.base + x.per_km * km; return [r10(one * 0.85 * 2), r10(one * 1.2 * 2)]; } });
+    lines.push({ k: 'est', label: function (tr) { return t('b.flight', { cls: t('cls.' + tr) }); }, v: function (tr) { var f = E.flight_rt[CUR.key][tr]; return [r10(f[0] * zf), r10(f[1] * zf)]; } });
+    lines.push({ k: 'est', label: t('b.hotel', { n: st.nights }), v: function (tr) { var h = E.hotel_night[CUR.key][tr]; return [h[0] * st.nights, h[1] * st.nights]; } });
+    lines.push({ k: 'est', label: t('b.taxi', { center: t('ctr.' + CUR.key), km: km }), v: function (tr) { var x = E.taxi_rate[tr], one = x.base + x.per_km * km; return [r10(one * 0.85 * 2), r10(one * 1.2 * 2)]; } });
     var tot = {}, off = {};
     tiers.forEach(function (tr) {
       tot[tr] = [0, 0]; off[tr] = [0, 0];
@@ -136,7 +166,7 @@
   }
 
   function timeline() {
-    var route = R.routes[st.to], D = parseD(st.date), out = [], warn = [];
+    var route = CUR.route, D = parseD(st.date), out = [], warn = [];
     function by(n) { return D ? t('d.by', { date: fmtD(addD(D, -n)) }) : ''; }
     function win(a, b) { return D ? t('d.win', { a: fmtD(addD(D, -a)), b: fmtD(addD(D, -b)) }) : ''; }
     var now = today();
@@ -175,7 +205,17 @@
     st.from = $('pl2-from').value; st.to = $('pl2-to').value;
     st.date = $('pl2-date').value || ''; st.titer = $('pl2-titer').value || '';
     st.nights = Math.min(60, Math.max(1, parseInt($('pl2-n').value, 10) || 7));
-    var route = R.routes[st.to], arr = route.arrival;
+    CUR = resolve();
+    if (!CUR) { renderRules(); }
+    else { renderLegacyCore(); }
+    renderPair();
+    syncClassButtons();
+    writeQuery2();
+    return;
+  }
+  function renderLegacyCore() {
+    root.classList.remove('is-unverified');
+    var route = CUR.route, arr = route.arrival;
     $('pl2-titer-wrap').hidden = st.to !== 'JP';
     var tot = st.weight + st.carrier;
     $('pl2-total').textContent = t('in.total', { kg: kg(tot), lb: lb(tot) });
@@ -189,13 +229,13 @@
     var okRows = rows.filter(function (r) { return r.v === 'yes' || r.v === 'borderline'; });
     var best = okRows.filter(function (r) { return r.fee; })[0] || okRows[0] || rows.filter(function (r) { return r.v === 'check' && r.fee; })[0] || rows.filter(function (r) { return r.v === 'check'; })[0] || null;
     if (best) rows = [best].concat(rows.filter(function (r) { return r !== best; }));
-    var country = t('c.' + st.to);
+    var country = CUR.legacy ? t('c.' + st.to) : destName(st.to);
     $('pl2-route').innerHTML = '<b>' + esc(st.from) + ' → ' + esc(arr.iata) + '</b> · ' + esc(country) + ' · ' + esc(t(st.species)) + ' ' + kg(st.weight) + ' kg · ' + esc(t('mode.' + st.mode));
 
     var h = '<table class="pl2-tbl pl2-air"><thead><tr><th>' + esc(t('col.airline')) + '</th><th>' + esc(t('col.verdict')) + '</th><th>' + esc(t('col.why')) + '</th><th>' + esc(t('col.fee')) + '</th></tr></thead><tbody>';
     rows.forEach(function (r) {
       var fee = r.v === 'no' ? '—' : (r.fee ? t('fee.each', { fee: rng(r.fee[0], r.fee[1]) }) : t('fee.check'));
-      h += '<tr' + (best && r.slug === best.slug ? ' class="is-best"' : '') + '><td data-l="' + esc(t('col.airline')) + '"><a href="' + esc(r.page) + '">' + esc(r.name) + '</a>' + (best && r.slug === best.slug ? ' <em class="pl2-best">' + esc(t('best')) + '</em>' : '') +
+      h += '<tr' + (best && r.slug === best.slug ? ' class="is-best"' : '') + '><td data-l="' + esc(t('col.airline')) + '">' + (r.page ? '<a href="' + esc(r.page) + '">' + esc(r.name) + '</a>' : '<span class="pl2-nolink">' + esc(r.name) + '</span>') + (best && r.slug === best.slug ? ' <em class="pl2-best">' + esc(t('best')) + '</em>' : '') +
         (r.verified ? '<small>' + esc(t('verified', { date: fmtD(parseD(r.verified)) })) + '</small>' : '') + '</td>' +
         '<td data-l="' + esc(t('col.verdict')) + '"><span class="pl2-v ' + BADGE[r.v] + '">' + esc(t('v.' + r.v)) + '</span></td>' +
         '<td data-l="' + esc(t('col.why')) + '">' + esc(r.why) + (r.tip ? '<small class="pl2-tip">' + esc(r.tip) + '</small>' : '') + '</td>' +
@@ -248,32 +288,655 @@
     writeQuery();
   }
 
+  /* ---------- lists from the generated indexes (2026-12-15) ---------- */
+  function coll(loc) { try { return new Intl.Collator(loc, { sensitivity: 'base' }); } catch (e) { return new Intl.Collator('en'); } }
+  function depName(k) {
+    if (R.origins[k]) return k + ' · ' + R.origins[k].city;           /* original labels kept */
+    var a = DEP[k]; if (!a) return k;
+    var c = (a.city && (a.city[LANG] || a.city.en)) || '';
+    var nm = a.name && (a.name[LANG] || a.name.en);
+    return k + ' · ' + (nm || c);                                     /* e.g. AUS · Austin-Bergstrom International */
+  }
+  var HI_NAMES = { en: 'Hawaii', es: 'Hawái', fr: 'Hawaï', de: 'Hawaii', it: 'Hawaii', ja: 'ハワイ' };
+  function destName(code) {
+    var c = DST[code]; if (!c) return t('c.' + code) !== 'c.' + code ? t('c.' + code) : code;
+    return (c.names && (c.names[LANG] || c.names.en)) || c.slug;
+  }
+  function destLabel(code) {
+    if (LEGACY_DESTS.indexOf(code) > -1 && R.routes[code]) return t('c.' + code) + ' (' + R.routes[code].arrival.iata + ')'; /* original labels kept */
+    return destName(code);
+  }
+  function pageOf(entry) {
+    if (!entry) return null;
+    if (entry.pages && (entry.pages[LANG] || entry.pages.en)) return entry.pages[LANG] || entry.pages.en;
+    return entry.rulePage ? (LANG === 'en' ? entry.rulePage : loc(entry.rulePage)) : null;
+  }
+  /* Airline page link: only when the generated index says the page exists (and is not noindex) in this
+     language or in English; null = no link. If the index is unavailable, keep the legacy URL. */
+  function airlinePage(slug) {
+    if (!ALX || !ALX.airlines) return loc('/airlines/' + slug + '.html');
+    var e = ALX.airlines.filter(function (a) { return a.slug === slug; })[0];
+    return e ? pageOf(e) : null;
+  }
+  var GROUP_ORDER = ['US', 'CA', 'MX', 'JP', 'KR'];
+  function groupName(cc) {
+    var m = CTX && CTX.countries.filter(function (c) { return c.code === cc; })[0];
+    if (m) return m.names[LANG] || m.names.en;
+    return t('g.' + cc) !== 'g.' + cc ? t('g.' + cc) : t('g.ZZ');
+  }
+  function buildLists() {
+    DEP = {}; DST = {};
+    /* departures = every airport of our country maps (pcc-airports.json, generated from usa-airports.js + *-map-geo.js) */
+    if (APX && APX.airports) APX.airports.forEach(function (a) { DEP[a.iata] = a; });
+    if (!Object.keys(DEP).length) LEGACY_FROM.forEach(function (k) { DEP[k] = { iata: k, country: 'US', city: R.origins[k] ? R.origins[k].city : k, name: '' }; });
+    if (CTX && CTX.countries) CTX.countries.forEach(function (c) { DST[c.code] = c; });
+    /* destinations of the rules file (R.destinations, 15/12/2026: 14 countries + Hawaii) */
+    if (R.destinations) Object.keys(R.destinations).forEach(function (code) {
+      var dd = R.destinations[code];
+      if (!DST[code]) DST[code] = { code: code, slug: code, names: {}, pages: {} };
+      if (dd && dd.country_page && !DST[code].pages.en) {
+        var cp = dd.country_page, pg = {};
+        ['en', 'es', 'fr', 'de', 'it', 'ja'].forEach(function (l) { pg[l] = null; });
+        pg.en = cp; DST[code].pages = pg; DST[code].rulePage = cp;
+      }
+      if (code === 'HI') DST[code].names = HI_NAMES;
+    });
+    LEGACY_DESTS.forEach(function (d) { if (!DST[d]) DST[d] = { code: d, slug: d, names: {}, pages: {} }; });
+    DESTS = Object.keys(DST);
+  }
+  function fillSelects() {
+    var col = coll(LOC), fo = '', groups = {};
+    Object.keys(DEP).forEach(function (k) { var g = DEP[k].country || 'ZZ'; (groups[g] = groups[g] || []).push(k); });
+    var gk = Object.keys(groups).sort(function (a, b) {
+      var ia = GROUP_ORDER.indexOf(a), ib = GROUP_ORDER.indexOf(b);
+      if (a === 'ZZ') return 1; if (b === 'ZZ') return -1;
+      if (ia > -1 || ib > -1) return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
+      return col.compare(groupName(a), groupName(b));
+    });
+    var multi = gk.length > 1 && !!APX;
+    gk.forEach(function (g) {
+      var ks = groups[g].sort(function (a, b) { return col.compare(depName(a), depName(b)) || (a < b ? -1 : 1); });
+      if (multi) fo += '<optgroup label="' + esc(groupName(g)) + '">';
+      ks.forEach(function (k) { fo += '<option value="' + k + '">' + esc(depName(k)) + '</option>'; });
+      if (multi) fo += '</optgroup>';
+    });
+    $('pl2-from').innerHTML = fo;
+    var dk = Object.keys(DST).sort(function (a, b) { return col.compare(destName(a), destName(b)); });
+    $('pl2-to').innerHTML = dk.map(function (d) { return '<option value="' + d + '">' + esc(destLabel(d)) + '</option>'; }).join('');
+  }
+  function norm(s) { s = String(s || '').toLowerCase(); try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {} return s; }
+  function addSearch(selId, labelKey) {
+    var sel = $(selId); if (!sel || $(selId + '-q')) return;
+    var inp = document.createElement('input');
+    inp.type = 'search'; inp.id = selId + '-q'; inp.className = 'pl2-search'; inp.autocomplete = 'off';
+    inp.setAttribute('aria-label', t(labelKey)); inp.setAttribute('aria-controls', selId);
+    inp.placeholder = t(labelKey);
+    var live = document.createElement('span'); live.className = 'pl2-sr'; live.id = selId + '-live'; live.setAttribute('aria-live', 'polite');
+    sel.parentNode.insertBefore(inp, sel); sel.parentNode.appendChild(live);
+    function apply() {
+      var q = norm(inp.value.trim()), n = 0;
+      [].forEach.call(sel.querySelectorAll('option'), function (o) {
+        var hit = !q || norm(o.value + ' ' + o.textContent).indexOf(q) > -1;
+        o.hidden = !hit; o.disabled = !hit; if (hit) n++;
+      });
+      [].forEach.call(sel.querySelectorAll('optgroup'), function (g) {
+        var any = [].some.call(g.querySelectorAll('option'), function (o) { return !o.hidden; });
+        g.hidden = !any;
+      });
+      live.textContent = t('s.count', { n: n });
+      var cur = sel.options[sel.selectedIndex];
+      if (q && cur && cur.hidden) {
+        var first = [].filter.call(sel.options, function (o) { return !o.hidden; })[0];
+        if (first) { sel.value = first.value; render(); }
+      }
+    }
+    inp.addEventListener('input', apply);
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { inp.value = ''; apply(); }
+      if (e.key === 'Enter') { e.preventDefault(); sel.focus(); }
+      if (e.key === 'ArrowDown') { e.preventDefault(); sel.focus(); }
+    });
+  }
+
+  /* ---------- not verified ---------- */
+
+  /* ---------- entry / exit rules from R.destinations and R.origin_export (15/12/2026 data) ---------- */
+  var RULE_ORDER = ['microchip', 'rabies_vaccine', 'rabies_wait', 'titer_test', 'health_certificate', 'endorsement', 'import_permit', 'quarantine', 'parasite_treatment', 'banned_breeds', 'cabin_into', 'key_deadlines'];
+  function fmtDate(s) { var m = /^(\d{4}-\d{2}-\d{2})(?:[ T].*)?$/.exec(String(s || '')); var d = m ? parseD(m[1]) : null; return d ? fmtD(d) : esc(s || ''); }
+  function valText(v) {
+    if (v == null) return '';
+    if (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') return esc(String(v));
+    if (Array.isArray(v)) return '<ul class="pl2-rl">' + v.map(function (x) { return '<li>' + valText(x) + '</li>'; }).join('') + '</ul>';
+    if (typeof v === 'object') {
+      return '<ul class="pl2-rl">' + Object.keys(v).map(function (k) {
+        var lab = t('k.' + k); if (lab === 'k.' + k) lab = k.replace(/_/g, ' ');
+        var x = v[k];
+        if (k === 'required' && typeof x === 'boolean') x = t(x ? 'k.yes' : 'k.no');
+        return '<li><b>' + esc(lab) + ':</b> ' + valText(x) + '</li>';
+      }).join('') + '</ul>';
+    }
+    return '';
+  }
+  function ruleRow(label, f, sources, field) {
+    var ok = f && f.verified === true && f.value != null;
+    var h = '<tr><th scope="row">' + esc(label) + '</th><td>';
+    var S = window.PCCStatus;
+    if (!ok && S && S.isNotPublished(f, sources, field)) {
+      /* verified:false + status not_published: sober grey shared label, official source kept */
+      var meta0 = [], src0 = S.source(f, sources, field);
+      if (src0) meta0.push('<a href="' + esc(src0) + '" rel="noopener" target="_blank">' + esc(t('x.source')) + '</a>');
+      if (f.checked) meta0.push(esc(t('x.checked', { date: '' })) + ' ' + fmtDate(f.checked));
+      h += S.badge('authority', LANG) + (meta0.length ? ' <small class="pl2-rmeta">' + meta0.join(' · ') + '</small>' : '');
+      return h + '</td></tr>';
+    }
+    if (ok) {
+      h += valText(f.value);
+      /* note = internal reading note (data team), not displayed */
+      var meta = [];
+      if (f.source && /^https?:/.test(f.source)) meta.push('<a href="' + esc(f.source) + '" rel="noopener" target="_blank">' + esc(t('x.source')) + '</a>');
+      if (f.checked) meta.push(esc(t('x.checked', { date: '' })) + ' ' + fmtDate(f.checked));
+      h += '<span class="pl2-v is-ok pl2-rv">' + esc(t('x.verified')) + '</span>' + (meta.length ? ' <small class="pl2-rmeta">' + meta.join(' · ') + '</small>' : '');
+    } else {
+      h += '<span class="pl2-v is-chk pl2-rv">' + esc(t('x.unverified')) + '</span> <span class="pl2-rconf">' + esc(t('x.confirm')) + '</span>';
+      /* note = internal reading note (data team), not displayed */
+    }
+    return h + '</td></tr>';
+  }
+  function rulesTable(obj, prefix, sources) {
+    var keys = Object.keys(obj || {});
+    keys.sort(function (a, b) { var ia = RULE_ORDER.indexOf(a), ib = RULE_ORDER.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
+    return '<table class="pl2-tbl pl2-rules"><tbody>' + keys.map(function (k) {
+      var lab = t(prefix + k); if (lab === prefix + k) lab = k.replace(/_/g, ' ');
+      return ruleRow(lab, obj[k], sources, k);
+    }).join('') + '</tbody></table>';
+  }
+  function originCountry(f) {
+    var o = R.origins[f];
+    if (o && o.country) return o.country;
+    if (LEGACY_FROM.indexOf(f) > -1) return 'US';
+    var a = DEP[f]; return a && a.country && a.country !== 'ZZ' ? a.country : null;
+  }
+  function renderRules() {
+    root.classList.add('is-unverified');
+    var tot = st.weight + st.carrier;
+    $('pl2-total').textContent = t('in.total', { kg: kg(tot), lb: lb(tot) });
+    $('pl2-wlb').textContent = lb(st.weight) + ' lb';
+    $('pl2-cwlb').textContent = lb(st.carrier) + ' lb';
+    $('pl2-titer-wrap').hidden = st.to !== 'JP';
+    [['pl2-sp', 'species'], ['pl2-mode', 'mode'], ['pl2-bud', 'budget']].forEach(function (p) {
+      [].forEach.call($(p[0]).querySelectorAll('button'), function (b) { var on = b.getAttribute('data-v') === st[p[1]]; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    });
+    var dn = destName(st.to), dep = DEP[st.from], dst = DST[st.to];
+    var depCity = R.origins[st.from] ? R.origins[st.from].city : (dep && dep.city ? (dep.city[LANG] || dep.city.en) : '');
+    $('pl2-route').innerHTML = '<b translate="no">' + esc(st.from) + '</b>' + (depCity && depCity !== st.from ? ' · ' + esc(depCity) : '') + ' → ' + esc(dn) + ' · ' + esc(t(st.species)) + ' ' + kg(st.weight) + ' kg';
+    var D = R.destinations && R.destinations[st.to];
+    var entry = D && D.entry && D.entry[st.species];
+    var links = [];
+    var cp = pageOf(dst); if (cp) links.push('<a class="cc-ghost" href="' + esc(cp) + '">' + esc(t('u.country', { country: dn })) + '</a>');
+    links.push('<a class="cc-ghost" href="' + esc(loc('/airlines/')) + '">' + esc(t('u.airlines')) + '</a>');
+    var h;
+    if (entry) {
+      h = '<p class="pl2-rh">' + esc(t('x.entry', { country: dn, pet: t(st.species) })) + (D.authority ? ' <small>' + esc(D.authority) + '</small>' : '') + '</p>' +
+        '<p class="pl2-rnote">' + esc(t('x.entrynote')) + '</p>' + rulesTable(entry, 'f.', D.sources);
+      if (D.note) h += '<p class="pl2-rnote">' + esc(typeof D.note === 'string' ? D.note : '') + '</p>';
+    } else {
+      h = '<div class="pl2-unv"><p class="pl2-alert is-info pl2-unv-msg"><b>' + esc(t('u.title')) + '</b> ' + esc(t('u.text', { from: st.from, country: dn })) + '</p></div>';
+    }
+    h += '<p class="pl2-unv-links">' + links.join('') + '</p>';
+    $('pl2-airlines').innerHTML = h;
+    $('pl2-warn').innerHTML = '';
+    /* exit rules of the departure country */
+    var oc = originCountry(st.from), X = oc && R.origin_export && R.origin_export[oc];
+    if (X && X.rules) {
+      $('pl2-budget').innerHTML = '<p class="pl2-rh">' + esc(t('x.exit', { from: st.from })) + (X.authority ? ' <small>' + esc(X.authority) + '</small>' : '') + '</p>' + rulesTable(X.rules, 'f.', X.sources);
+    } else {
+      $('pl2-budget').innerHTML = '<p class="pl2-unv-short">' + esc(t('x.exit', { from: st.from })) + '</p><p class="pl2-unv-short"><span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span> ' + esc(t('x.confirm')) + '</p>';
+    }
+    /* budget and dated checklist: only for combinations with verified route data */
+    $('pl2-timeline').innerHTML = '<p class="pl2-unv-short"><span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span> ' + esc(t('u.nobudget')) + '</p>';
+    $('pl2-passport').href = loc('/passport/');
+    $('pl2-route-link').href = cp || loc('/countries/');
+    $('pl2-titer-link').hidden = st.to !== 'JP';
+    $('pl2-crate').href = loc('/crate-calculator/') + (st.mode === 'cabin' ? '#have-carrier' : '');
+    [].forEach.call(document.querySelectorAll('.pl2-pass'), function (p) { p.classList.remove('is-on'); });
+    writeQuery();
+  }
+
+  function renderUnverified() {
+    root.classList.add('is-unverified');
+    var tot = st.weight + st.carrier;
+    $('pl2-total').textContent = t('in.total', { kg: kg(tot), lb: lb(tot) });
+    $('pl2-wlb').textContent = lb(st.weight) + ' lb';
+    $('pl2-cwlb').textContent = lb(st.carrier) + ' lb';
+    $('pl2-titer-wrap').hidden = st.to !== 'JP';
+    [['pl2-sp', 'species'], ['pl2-mode', 'mode'], ['pl2-bud', 'budget']].forEach(function (p) {
+      [].forEach.call($(p[0]).querySelectorAll('button'), function (b) { var on = b.getAttribute('data-v') === st[p[1]]; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    });
+    var dn = destName(st.to), dep = DEP[st.from], dst = DST[st.to];
+    var depCity = dep && dep.city ? (dep.city[LANG] || dep.city.en) : (R.origins[st.from] ? R.origins[st.from].city : '');
+    $('pl2-route').innerHTML = '<b translate="no">' + esc(st.from) + '</b>' + (depCity && depCity !== st.from ? ' · ' + esc(depCity) : '') + ' → ' + esc(dn);
+    var links = [];
+    var cp = pageOf(dst); if (cp) links.push('<a class="cc-ghost" href="' + esc(cp) + '">' + esc(t('u.country', { country: dn })) + '</a>');
+    links.push('<a class="cc-ghost" href="' + esc(loc('/airlines/')) + '">' + esc(t('u.airlines')) + '</a>');
+    var box = '<div class="pl2-unv"><p class="pl2-alert is-info pl2-unv-msg"><b>' + esc(t('u.title')) + '</b> ' + esc(t('u.text', { from: st.from, country: dn })) + '</p>' +
+      '<p class="pl2-unv-links">' + links.join('') + '</p></div>';
+    $('pl2-airlines').innerHTML = box;
+    $('pl2-warn').innerHTML = '';
+    $('pl2-budget').innerHTML = '<p class="pl2-unv-short">' + esc(t('u.title')) + '</p>';
+    $('pl2-timeline').innerHTML = '<p class="pl2-unv-short">' + esc(t('u.title')) + '</p>';
+    $('pl2-passport').href = loc('/passport/');
+    $('pl2-route-link').href = cp || loc('/countries/');
+    $('pl2-titer-link').hidden = st.to !== 'JP';
+    $('pl2-crate').href = loc('/crate-calculator/') + (st.mode === 'cabin' ? '#have-carrier' : '');
+    [].forEach.call(document.querySelectorAll('.pl2-pass'), function (p) { p.classList.remove('is-on'); });
+    writeQuery();
+  }
+
   function seg(id, key) {
     $(id).addEventListener('click', function (e) {
       var b = e.target.closest('button[data-v]'); if (!b) return;
       st[key] = b.getAttribute('data-v'); render();
     });
   }
+
+  /* ================= 15/12/2026 12:00-12:06 · pair airlines, airline selection, cabin class ================= */
+  var CAX = null;   /* pcc-country-airlines.json: airlines documented as serving a destination country */
+  var DRX = null;   /* pcc-direct-routes.json (PCC Manager lot5): confirmed direct routes, keyed FROM>TO */
+  var CLX = null;   /* cabin-class.json (PCC Manager lot6): per-airline, per-class cabin acceptance */
+  var CLASSES = ['economy', 'business', 'first'];
+  var TRIP_CLASS = { economy: 0, business: 1, first: 2 };  /* Travelpayouts trip_class mapped from ?class= */  /* only economy has an existing ticket estimate; business/first: non vérifié */
+
+  function cityOf(a) {
+    if (!a || !a.city) return '';
+    if (typeof a.city === 'string') return a.city;
+    return a.city[LANG] || a.city.en || '';
+  }
+  depName = function (k) {
+    var a = DEP[k];
+    var c = cityOf(a) || (R.origins[k] && R.origins[k].city) || '';
+    return c && c !== k ? k + ' · ' + c : k;
+  };
+
+  /* airlines documented as serving the destination country */
+  function countryAirlines(to) {
+    var out = [], seen = {};
+    var rt = R.routes && R.routes[to];
+    if (rt && Array.isArray(rt.airlines)) rt.airlines.forEach(function (s) { if (!seen[s]) { seen[s] = 1; out.push(s); } });
+    var c = CAX && CAX.countries && CAX.countries[to];
+    if (c) c.forEach(function (x) { var s = x.airline || x; if (!seen[s]) { seen[s] = 1; out.push(s); } });
+    return out;
+  }
+  /* confirmed direct routes for FROM>TO: only entries with an official source */
+  /* lot5 format: {DEP: {COUNTRY: [{airline, dest_airport, source, checked_at, seasonal}]}}; legacy {links:{'FROM>TO':[...]}} also read */
+  function directFor(from, to) {
+    if (!DRX) return [];
+    var arr = null;
+    if (DRX[from] && typeof DRX[from] === 'object' && !Array.isArray(DRX[from])) arr = DRX[from][to];
+    if (!Array.isArray(arr)) { var L = DRX.links || DRX.routes; arr = L && L[from + '>' + to]; }
+    if (!Array.isArray(arr)) return [];
+    var out = [], by = {};
+    arr.forEach(function (x) {
+      if (!x || !x.airline || typeof x.source !== 'string' || !/^https?:\/\//.test(x.source)) return;
+      if (by[x.airline]) { var o = by[x.airline]; if (x.dest_airport && o.dests.indexOf(x.dest_airport) < 0) o.dests.push(x.dest_airport); if (!x.seasonal) o.seasonal = false; return; }
+      var o = { airline: x.airline, source: x.source, checked: x.checked_at || x.checked, seasonal: !!x.seasonal, dests: x.dest_airport ? [x.dest_airport] : [] };
+      by[x.airline] = o; out.push(o);
+    });
+    return out;
+  }
+  function coveredDep(from) {
+    if (!DRX) return false;
+    if (DRX[from] && typeof DRX[from] === 'object' && !Array.isArray(DRX[from])) return true;
+    var L = DRX.links || DRX.routes;
+    return !!(L && Object.keys(L).some(function (k) { return k.indexOf(from + '>') === 0; }));
+  }
+  /* ZIPAIR (and any airline whose policy is no pets in cabin AND no pets in hold) stays out */
+  function carriesPets(slug) {
+    if (slug === 'zipair') return false;
+    var a = AIR[slug], f = (R.airline_fees || {})[slug] || {};
+    if (a && a.cabin === 'no' && f.hold === 'no') return false;
+    return true;
+  }
+  function pairAirlines() {
+    var serves = countryAirlines(st.to).filter(carriesPets), direct = directFor(st.from, st.to).filter(function (x) { return carriesPets(x.airline); });
+    var covered = coveredDep(st.from);
+    var dset = {};
+    direct.forEach(function (x) { dset[x.airline] = x; });
+    var d = direct.map(function (x) { return x.airline; });
+    /* group 1 = confirmed direct only; group 2 = the other airlines serving the country, always labelled unconfirmed */
+    var u = serves.filter(function (s) { return !dset[s]; });
+    return { direct: d, unconfirmed: u, info: dset, serves: serves, covered: covered };
+  }
+  function airlineName(slug) { var a = AIR[slug]; return a ? (a.short || a.name) : ((R.airline_fees_detail || {})[slug] || {}).name || (ALX && (ALX.airlines || []).filter(function (x) { return x.slug === slug; })[0] || {}).name || slug; }
+
+  /* per-class cabin acceptance: {state:'yes'|'no'|'not_published'|'unverified', src, checked} */
+  function classAccept(slug) {
+    if (st.cls === 'economy') {
+      var rt = R.routes && R.routes[st.to];
+      if (rt && rt.cabin_into === false) return { state: 'no' };
+      var a = AIR[slug];
+      if (!a || !a.cabin) return { state: 'unverified' };
+      if (a.cabin === 'yes') return { state: 'yes', src: a.source_url, checked: a.verified_iso };
+      if (a.cabin === 'no') return { state: 'no', src: a.source_url, checked: a.verified_iso };
+      return { state: 'unverified' };
+    }
+    /* lot6 cabin-class.json via shared helper (never accepted by default) */
+    return window.PCCAirlineFilter.classEntry(st.cls, slug, CLX);
+  }
+  function filterCtx(slug) {
+    return { mode: st.mode, cls: st.cls, airline: AIR[slug], fee: (R.airline_fees || {})[slug] || {}, route: (R.routes && R.routes[st.to]) || {},
+      originCountry: originCountry(st.from), destCountry: st.to, totalKg: Math.round((st.weight + st.carrier) * 10) / 10, cabinClass: CLX };
+  }
+  function classifyPair(slug) { return window.PCCAirlineFilter.classify(slug, filterCtx(slug)); }
+  function statusHtml(state, src, checked) {
+    var S = window.PCCStatus, h = '';
+    if (state === 'yes' || state === 'verified') h = '<span class="pl2-v is-ok pl2-rv">' + esc(t('x.verified')) + '</span>';
+    else if (state === 'no') h = '<span class="pl2-v is-no pl2-rv">' + esc(t('v.no')) + '</span>';
+    else if (state === 'nocabin') h = '<span class="pl2-v is-no pl2-rv">' + esc(t('k.nocabin')) + '</span>';
+    else if (state === 'not_published') h = S ? S.badge('airline', LANG) : '<span class="pcc-status-np">' + esc(t('x.unverified')) + '</span>';
+    else h = '<span class="pl2-v is-chk pl2-rv">' + esc(t('x.unverified')) + '</span> <span class="pl2-rconf">' + esc(t('x.confirm_air')) + '</span>';
+    var meta = [];
+    if (src && /^https?:\/\//.test(src)) meta.push('<a href="' + esc(src) + '" rel="noopener" target="_blank">' + esc(t('x.source')) + '</a>');
+    if (checked && state !== 'unverified') meta.push(esc(t('x.checked', { date: '' })) + ' ' + fmtDate(checked));
+    return h + (meta.length ? ' <small class="pl2-rmeta">' + meta.join(' · ') + '</small>' : '');
+  }
+
+  function fitPair(slug) {
+    var save = CUR;
+    CUR = { route: (R.routes && R.routes[st.to]) || {}, origin: R.origins[st.from] || {}, key: st.to, legacy: false };
+    var o;
+    try { o = fit(slug); } catch (e) { o = { slug: slug, name: airlineName(slug), v: 'check', why: '', fee: null, page: airlinePage(slug) }; }
+    CUR = save;
+    o.name = airlineName(slug);
+    return o;
+  }
+  function bestOf(rows) {
+    var okRows = rows.filter(function (r) { return r.v === 'yes' || r.v === 'borderline'; });
+    return okRows.filter(function (r) { return r.fee; })[0] || okRows[0] || rows.filter(function (r) { return r.v === 'check' && r.fee; })[0] || rows.filter(function (r) { return r.v === 'check'; })[0] || rows[0] || null;
+  }
+
+  function verdictHtml(slug, r) {
+    var c = classifyPair(slug);
+    if (c.over) {
+      var h = '<span class="pl2-v is-no pl2-rv">' + esc(t('v.no')) + '</span><small class="pl2-tip pl2-over">' +
+        esc(t(st.mode === 'hold' ? 'f.hold_over' : 'f.cabin_over', { max: kg(c.over.limit), pet: kg(st.weight), total: kg(c.over.total) })) + '</small>';
+      if (c.over.tip) h += '<small class="pl2-tip pl2-overtip">' + esc(t(c.over.tip === 'hold' ? 'f.tip_hold' : 'f.tip_cabin')) + '</small>';
+      return h;
+    }
+    return '<span class="pl2-v ' + BADGE[r.v] + '">' + esc(t('v.' + r.v)) + '</span>' + (r.why ? '<small class="pl2-tip">' + esc(r.why) + '</small>' : '');
+  }
+  function airlineTable(slugs, sel, info, isDirect) {
+    if (!slugs.length) return '';
+    var h = '<table class="pl2-tbl pl2-air pl2-pair"><thead><tr><th>' + esc(t('col.airline')) + '</th><th>' + esc(t('col.verdict')) + '</th><th>' + esc(t('k.class')) + ': ' + esc(t('cls2.' + st.cls)) + '</th><th>' + esc(t('col.fee')) + '</th></tr></thead><tbody>';
+    slugs.forEach(function (slug) {
+      var r = fitPair(slug);
+      var ca = classAccept(slug);
+      var fee = r.v === 'no' ? '—' : (r.fee ? t('fee.each', { fee: rng(r.fee[0], r.fee[1]) }) : t('fee.check'));
+      var on = sel === slug;
+      h += '<tr class="pl2-arow' + (on ? ' is-sel' : '') + '" data-airline="' + esc(slug) + '">' +
+        '<td data-l="' + esc(t('col.airline')) + '"><button type="button" class="pl2-asel" data-airline="' + esc(slug) + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span translate="no">' + esc(r.name) + '</span></button>' +
+        (on ? ' <em class="pl2-best">' + esc(t('k.selected')) + '</em>' : '') +
+        (r.page ? ' <a class="pl2-fiche" href="' + esc(r.page) + '">' + esc(t('k.fiche')) + '</a>' : '') +
+        (isDirect && info[slug] ? '<small>' + esc(t('k.direct')) + ' · <a href="' + esc(info[slug].source) + '" rel="noopener" target="_blank">' + esc(t('x.source')) + '</a>' + (info[slug].dests && info[slug].dests.length ? ' → ' + esc(info[slug].dests.join(', ')) : '') + (info[slug].seasonal ? ' · ' + esc(t('k.seasonal')) : '') + (info[slug].checked ? ' · ' + fmtDate(info[slug].checked) : '') + '</small>' : '') +
+        '</td>' +
+        '<td data-l="' + esc(t('col.verdict')) + '">' + verdictHtml(slug, r) + '</td>' +
+        '<td data-l="' + esc(t('k.class')) + '">' + (ca.state === 'yes' ? esc(t('k.cabin_yes')) + ' ' : ca.state === 'no' ? esc(t('k.cabin_no')) + ' ' : '') + statusHtml(ca.state, ca.src, ca.checked) + (ca.note && st.cls !== 'economy' ? '<small class="pl2-cdep">' + esc(t('f.depends')) + '</small><small class="pl2-cnote"><b>' + esc(t('k.note_prefix')) + '</b> <span lang="en">' + esc(ca.note) + '</span></small>' : '') + '</td>' +
+        '<td data-l="' + esc(t('col.fee')) + '">' + esc(fee) + '</td></tr>';
+    });
+    return h + '</tbody></table>';
+  }
+
+  function feeDetail(slug) { return (R.airline_fees_detail || {})[slug] || null; }
+  function detailPlan(slug, direct) {
+    var r = fitPair(slug), fd = feeDetail(slug), fees = (R.airline_fees || {})[slug] || {};
+    var h = '<div class="pl2-plan" id="pl2-plan"><p class="pl2-rh">' + esc(t('k.plan', { airline: r.name, cls: t('cls2.' + st.cls) })) + '</p>';
+    h += '<p class="pl2-rnote"><b translate="no">' + esc(st.from) + '</b> → ' + esc(destName(st.to)) + ' · ' + esc(direct ? t('k.direct') : t('k.unconf_short')) + (r.page ? ' · <a class="pl2-fiche" href="' + esc(r.page) + '">' + esc(t('k.fiche')) + '</a>' : '') + '</p>';
+    h += '<table class="pl2-tbl pl2-rules pl2-costs"><tbody>';
+    /* cabin / hold pet fee of this airline */
+    var mode = st.mode;
+    var feeArr = mode === 'hold' ? fees.hold_usd : fees.cabin_usd;
+    var feeClsD = feeByClass(slug, fd); if (feeClsD) feeArr = feeClsD;
+    h += '<tr><th scope="row">' + esc(t(mode === 'hold' ? 'k.fee_hold' : 'k.fee_cabin', { airline: r.name })) + '</th><td>';
+    if (feeArr && feeArr.length) h += esc(t('fee.each', { fee: rng(feeArr[0], feeArr[1]) })) + ' ' + statusHtml('verified');
+    else if (fd && fd.verified === true && fd.fee_as_stated) h += esc(fd.fee_as_stated) + ' ' + statusHtml('verified', fd.source, fd.checked);
+    else if (fd && (fd.status === 'not_published')) h += statusHtml('not_published', fd.source, fd.checked);
+    else h += statusHtml('unverified', fd && fd.source, null);
+    h += '</td></tr>';
+    /* weight limits (verified comparator data) */
+    var a = AIR[slug];
+    h += '<tr><th scope="row">' + esc(t('k.weight')) + '</th><td>';
+    if (a && a.weight_text) h += esc(a.weight_text) + ' ' + statusHtml('verified', a.source_url, a.verified_iso);
+    else h += statusHtml('unverified');
+    h += '</td></tr>';
+    /* cabin acceptance in the selected class */
+    var ca = classAccept(slug);
+    h += '<tr><th scope="row">' + esc(t('k.class_accept', { cls: t('cls2.' + st.cls) })) + '</th><td>' + (ca.state === 'yes' ? esc(t('k.cabin_yes')) + ' ' : ca.state === 'no' ? esc(t('k.cabin_no')) + ' ' : '') + statusHtml(ca.state, ca.src, ca.checked) + (ca.note && st.cls !== 'economy' ? '<small class="pl2-cnote"><b>' + esc(t('k.note_prefix')) + '</b> <span lang="en">' + esc(ca.note) + '</span></small>' : '') + '</td></tr>';
+    /* crate / carrier */
+    h += '<tr><th scope="row">' + esc(t(mode === 'hold' ? 'k.crate' : 'k.carrier')) + '</th><td>';
+    if (a && a.size_text) h += esc(a.size_text) + ' ' + statusHtml('verified', a.source_url, a.verified_iso);
+    else h += statusHtml('unverified');
+    h += '</td></tr>';
+    h += '</tbody></table>';
+
+    /* country + document fees and rules of the destination, each with its status */
+    var D = R.destinations && R.destinations[st.to];
+    var entry = D && D.entry && D.entry[st.species];
+    if (entry) {
+      h += '<p class="pl2-rh">' + esc(t('x.entry', { country: destName(st.to), pet: t(st.species) })) + (D.authority ? ' <small>' + esc(D.authority) + '</small>' : '') + '</p>' + rulesTable(entry, 'f.', D.sources);
+    }
+    var oc = originCountry(st.from), X = oc && R.origin_export && R.origin_export[oc];
+    if (X && X.rules) h += '<p class="pl2-rh">' + esc(t('x.exit', { from: st.from })) + (X.authority ? ' <small>' + esc(X.authority) + '</small>' : '') + '</p>' + rulesTable(X.rules, 'f.', X.sources);
+    h += '</div>';
+    return h;
+  }
+
+  /* ONE total for the selected airline + class; official fees total separately; hotel/taxi optional estimates */
+  /* per-class pet fee, when PCC Manager provides fee_by_class: {economy:[..]|number, business:..., first:...} on airline_fees or airline_fees_detail.
+     Absent -> single fee as today. */
+  function feeByClass(slug, fd) {
+    if (st.mode === 'hold') return null;
+    var fees = (R.airline_fees || {})[slug] || {};
+    var fb = fees.fee_by_class || (fd && fd.fee_by_class);
+    var v = fb && fb[st.cls];
+    if (typeof v === 'number') return [v, v];
+    if (Array.isArray(v) && v.length) return [v[0], v[v.length - 1]];
+    return null;
+  }
+  function pairBudget(slug) {
+    var r = fitPair(slug), fees = (R.airline_fees || {})[slug] || {}, fd = feeDetail(slug);
+    var feeArr = st.mode === 'hold' ? fees.hold_usd : fees.cabin_usd;
+    var feeCls = feeByClass(slug, fd);
+    if (feeCls) feeArr = feeCls;
+    var E = R.estimates || {}, O = R.official || {};
+    var lines = [];
+    var offTot = [0, 0], offKnown = true;
+    if (feeArr && feeArr.length) { lines.push({ k: 'off', label: t(st.mode === 'hold' ? 'k.fee_hold' : 'k.fee_cabin', { airline: r.name }) + ' × 2', v: [feeArr[0] * 2, feeArr[1] * 2] }); offTot[0] += feeArr[0] * 2; offTot[1] += feeArr[1] * 2; }
+    else { lines.push({ k: 'off', label: t(st.mode === 'hold' ? 'k.fee_hold' : 'k.fee_cabin', { airline: r.name }), txt: fd && fd.status === 'not_published' ? 'NP' : 'U' }); offKnown = false; }
+    var rt = R.routes && R.routes[st.to];
+    if (rt && originCountry(st.from) === 'US' && O.aphis_endorsement_no_tests_usd != null) {
+      var aph = rt.needs_titer ? O.aphis_endorsement_1_2_tests_usd : O.aphis_endorsement_no_tests_usd;
+      lines.push({ k: 'off', label: t(rt.needs_titer ? 'b.aphis_t' : 'b.aphis'), v: [aph, aph] }); offTot[0] += aph; offTot[1] += aph;
+      if (st.species === 'dog' && st.to !== 'US') lines.push({ k: 'off', label: t('b.cdc'), v: [0, 0], free: 1 });
+    }
+    /* ticket estimate for the class */
+    var tier = { economy: 'eco', business: 'premium' }[st.cls], ticket = null, liveFare = null;
+    var org = R.origins[st.from];
+    var LF = window.PCC_PLANNER_FARES && window.PCC_PLANNER_FARES[st.from + '>' + st.to + '|' + st.cls + '|' + slug];
+    if (LF && typeof LF.price === 'number' && LF.trip_class === TRIP_CLASS[st.cls]) liveFare = LF;
+    var FR = E.flight_rt && E.flight_rt[st.to];
+    if (!liveFare && tier && FR && FR[tier] && org && org.zone && ['east', 'central', 'west'].indexOf(org.zone) > -1 && originCountry(st.from) === 'US') {
+      var zf = ((E.zone_factor || {})[st.to] || {})[org.zone] || 1, f = FR[tier];
+      ticket = [r10(f[0] * zf), r10(f[1] * zf)];
+    }
+    if (liveFare) ticket = [liveFare.price, liveFare.price];
+    lines.push({ k: liveFare ? 'live' : 'est', label: t('k.ticket', { cls: t('cls2.' + st.cls) }), v: ticket, txt: ticket ? null : 'NA' });
+    var h = '<div class="pl2-bud2" id="pl2-bud2"><p class="pl2-rh">' + esc(t('k.budget_for', { airline: r.name, cls: t('cls2.' + st.cls) })) + '</p>';
+    h += '<table class="pl2-tbl pl2-bud"><thead><tr><th>' + esc(t('b.item')) + '</th><th class="num">USD</th></tr></thead><tbody>';
+    var TAG = { off: ['b.official', 'is-off'], est: ['b.est', 'is-est'], live: ['f.live', 'is-off'] };
+    lines.forEach(function (l) {
+      h += '<tr><td><span class="pl2-tag ' + TAG[l.k][1] + '">' + esc(t(TAG[l.k][0])) + '</span> ' + esc(l.label) + '</td><td class="num">';
+      if (l.v) h += l.free ? esc(t('b.free')) : esc(rng(l.v[0], l.v[1]));
+      else if (l.txt === 'NP') h += (window.PCCStatus ? window.PCCStatus.badge('airline', LANG) : esc(t('x.unverified')));
+      else if (l.txt === 'NA') h += '<span class="pl2-v is-chk pl2-nofare">' + esc(t('f.nofare')) + '</span>';
+      else h += '<span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span>';
+      h += '</td></tr>';
+    });
+    h += '</tbody><tfoot>';
+    h += '<tr class="pl2-tot"><th>' + esc(t('k.total_one', { airline: r.name, cls: t('cls2.' + st.cls) })) + ' <span class="pl2-tag is-est">' + esc(t('b.est')) + '</span></th><td class="num">';
+    if (ticket && offKnown) h += esc(rng(r10(ticket[0] + offTot[0]), r10(ticket[1] + offTot[1])));
+    else if (ticket) h += esc(rng(r10(ticket[0] + offTot[0]), r10(ticket[1] + offTot[1]))) + '<small class="pl2-tip">' + esc(t('k.partial')) + '</small>';
+    else h += '<span class="pl2-v is-chk pl2-nofare">' + esc(t('f.nofare')) + '</span>';
+    h += '</td></tr>';
+    h += '<tr class="pl2-off"><th>' + esc(t('b.total_off')) + '</th><td class="num">' + (offKnown ? esc(rng(offTot[0], offTot[1])) : esc(rng(offTot[0], offTot[1])) + ' <small class="pl2-tip">' + esc(t('k.partial')) + '</small>') + '</td></tr>';
+    h += '</tfoot></table>';
+    /* optional lines, estimates */
+    var opt = [];
+    if (E.hotel_night && E.hotel_night[st.to] && E.hotel_night[st.to].eco) { var hn = E.hotel_night[st.to].eco; opt.push([t('b.hotel', { n: st.nights }), [hn[0] * st.nights, hn[1] * st.nights]]); }
+    var arr = rt && rt.arrival;
+    if (arr && E.taxi_rate && E.taxi_rate.eco && typeof arr.clat === 'number') {
+      var km = Math.round(hav(arr.lat, arr.lon, arr.clat, arr.clon) * (E.road_factor || 1.3)), x = E.taxi_rate.eco, one = x.base + x.per_km * km;
+      opt.push([t('b.taxi', { center: t('ctr.' + st.to), km: km }), [r10(one * 0.85 * 2), r10(one * 1.2 * 2)]]);
+    }
+    if (opt.length) {
+      h += '<p class="pl2-rh pl2-opt-h">' + esc(t('k.optional')) + '</p><table class="pl2-tbl pl2-bud pl2-opt"><tbody>';
+      opt.forEach(function (o) { h += '<tr><td><span class="pl2-tag is-est">' + esc(t('b.est')) + '</span> ' + esc(o[0]) + ' <small>' + esc(t('k.optional_note')) + '</small></td><td class="num">' + esc(rng(o[1][0], o[1][1])) + '</td></tr>'; });
+      h += '</tbody></table>';
+    }
+    h += '<p class="pl2-disc">' + esc(t('b.disc')) + '</p></div>';
+    return h;
+  }
+
+  function classNote(sel) {
+    var box = $('pl2-bud').parentNode;
+    var el = $('pl2-class-note');
+    if (!el) { el = document.createElement('p'); el.id = 'pl2-class-note'; el.className = 'pl2-class-note'; box.appendChild(el); }
+    var ca = sel && st.cls !== 'economy' ? classAccept(sel) : null;
+    if (ca && ca.note) { el.hidden = false; el.innerHTML = '<b>' + esc(airlineName(sel)) + ' · ' + esc(t('cls2.' + st.cls)) + ':</b> <b>' + esc(t('k.note_prefix')) + '</b> <span lang="en">' + esc(ca.note) + '</span>'; }
+    else { el.hidden = true; el.innerHTML = ''; }
+  }
+  document.addEventListener('toggle', function (e) { if (e.target && e.target.id === 'pl2-collapsed') st.collapsedOpen = e.target.open; }, true);
+  function renderPair() {
+    var P = pairAirlines();
+    var all = P.direct.concat(P.unconfirmed);
+    var rows = all.map(fitPair);
+    var beforeFilter = all.length;
+    /* shared filters (pcc-airline-filter.js): pet acceptance per mode + route, then cabin class */
+    var CLS = {}, collapsed = [];
+    all.forEach(function (x) { CLS[x] = classifyPair(x); });
+    collapsed = all.filter(function (x) { return CLS[x].bucket === 'collapsed'; });
+    P.direct = P.direct.filter(function (x) { return CLS[x].bucket === 'main'; });
+    P.unconfirmed = P.unconfirmed.filter(function (x) { return CLS[x].bucket === 'main'; });
+    all = P.direct.concat(P.unconfirmed);
+    rows = all.map(fitPair);
+    P.filteredOut = beforeFilter > 0 && !all.length && !collapsed.length;
+    var selectable = all.concat(collapsed);
+    var best = bestOf(rows);
+    var sel = st.airline && selectable.indexOf(st.airline) > -1 ? st.airline : (best ? best.slug : (collapsed.length ? collapsed[0] : null));
+    st.airlineSel = sel;
+    var h = '';
+    if (!all.length && !collapsed.length) {
+      h = beforeFilter ? '<div class="pl2-unv"><p class="pl2-alert is-info pl2-unv-msg">' + esc(t('f.none_mode')) + '</p></div>' : '<div class="pl2-unv"><p class="pl2-alert is-info pl2-unv-msg"><b>' + esc(t('u.title')) + '</b> ' + esc(t('k.no_airlines', { country: destName(st.to) })) + '</p></div>';
+    } else if (!all.length && collapsed.length) {
+      h = '';
+    } else {
+      h += '<p class="pl2-rnote">' + esc(t('k.pick')) + '</p>';
+      if (P.direct.length) h += '<p class="pl2-grp is-direct">' + esc(t('k.grp_direct', { from: st.from, country: destName(st.to) })) + '</p>' + airlineTable(P.direct, sel, P.info, true);
+      if (P.unconfirmed.length) h += '<p class="pl2-grp is-unconf">' + esc(t('k.grp_unconf')) + '</p>' + airlineTable(P.unconfirmed, sel, P.info, false);
+    }
+    if (collapsed.length) {
+      var isCls = st.mode === 'cabin' && (st.cls === 'business' || st.cls === 'first');
+      var cd = collapsed.filter(function (x) { return P.direct.indexOf(x) > -1 || (pairAirlines().direct.indexOf(x) > -1); });
+      var cu = collapsed.filter(function (x) { return cd.indexOf(x) < 0; });
+      h += '<details class="pl2-collapsed" id="pl2-collapsed"' + (st.collapsedOpen ? ' open' : '') + '><summary>' + esc(t((isCls ? 'f.collapsed_class' : 'f.collapsed_accept') + (collapsed.length === 1 ? '1' : ''), { n: collapsed.length })) + '</summary>';
+      if (cd.length) h += '<p class="pl2-grp is-direct">' + esc(t('k.grp_direct', { from: st.from, country: destName(st.to) })) + '</p>' + airlineTable(cd, sel, P.info, true);
+      if (cu.length) h += '<p class="pl2-grp is-unconf">' + esc(t('k.grp_unconf')) + '</p>' + airlineTable(cu, sel, P.info, false);
+      h += '</details>';
+    }
+    if (sel) h += detailPlan(sel, pairAirlines().direct.indexOf(sel) > -1);
+    var dst = DST[st.to], cp = pageOf(dst), links = [];
+    if (cp) links.push('<a class="cc-ghost" href="' + esc(cp) + '">' + esc(t('u.country', { country: destName(st.to) })) + '</a>');
+    links.push('<a class="cc-ghost" href="' + esc(loc('/airlines/')) + '">' + esc(t('u.airlines')) + '</a>');
+    h += '<p class="pl2-unv-links">' + links.join('') + '</p>';
+    $('pl2-airlines').innerHTML = h;
+    classNote(sel);
+    $('pl2-budget').innerHTML = sel ? pairBudget(sel) : '<p class="pl2-unv-short"><span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span> ' + esc(t('k.no_airlines', { country: destName(st.to) })) + '</p>';
+    if (!CUR) {
+      $('pl2-timeline').innerHTML = '<p class="pl2-unv-short"><span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span> ' + esc(t('u.nobudget')) + '</p>';
+    }
+    var pass = $('pl2-passport');
+    if (pass && sel) pass.href = loc('/passport/') + '?from=' + encodeURIComponent(originCountry(st.from) || '') + '&to=' + st.to + '&airline=' + encodeURIComponent(sel) + '&pet=' + st.species;
+  }
+
+  function writeQuery2() {
+    var q = new URLSearchParams();
+    q.set('from', st.from); q.set('to', st.to); q.set('species', st.species); q.set('weight', String(st.weight));
+    if (st.carrier !== 1.5) q.set('carrier', String(st.carrier));
+    q.set('mode', st.mode);
+    if (st.date) q.set('date', st.date);
+    if (st.titer && st.to === 'JP') q.set('titer', st.titer);
+    if (st.nights !== 7) q.set('nights', String(st.nights));
+    q.set('class', st.cls || 'economy');
+    if (st.airline) q.set('airline', st.airline);
+    try { history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash); } catch (e) {}
+  }
+
+  function syncClassButtons() {
+    [].forEach.call($('pl2-bud').querySelectorAll('button'), function (b) { var on = b.getAttribute('data-v') === st.cls; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.pl2-asel[data-airline]');
+    if (!b) return;
+    st.airline = b.getAttribute('data-airline');
+    render();
+    var nb = document.querySelector('.pl2-asel[data-airline="' + st.airline + '"]'); if (nb) nb.focus();
+  });
   function init() {
+    buildLists();
     readQuery();
-    var fo = '';
-    Object.keys(R.origins).forEach(function (k) { fo += '<option value="' + k + '">' + k + ' · ' + esc(R.origins[k].city) + '</option>'; });
-    $('pl2-from').innerHTML = fo;
-    $('pl2-to').innerHTML = DESTS.map(function (d) { return '<option value="' + d + '">' + esc(t('c.' + d)) + ' (' + R.routes[d].arrival.iata + ')</option>'; }).join('');
+    fillSelects();
     $('pl2-from').value = st.from; $('pl2-to').value = st.to;
+    ['pl2-from', 'pl2-to'].forEach(function (id) { $(id).addEventListener('change', function () { st.airline = ''; }); });
+    if (APX || Object.keys(DEP).length > 13) addSearch('pl2-from', 's.from');
+    if (CTX || Object.keys(DST).length > 4) addSearch('pl2-to', 's.to');
     $('pl2-w').value = st.weight; $('pl2-cw').value = st.carrier; $('pl2-n').value = st.nights;
     $('pl2-date').value = st.date; $('pl2-titer').value = st.titer;
     var td = iso(today()); $('pl2-date').min = td; $('pl2-titer').max = td;
-    seg('pl2-sp', 'species'); seg('pl2-mode', 'mode'); seg('pl2-bud', 'budget');
+    seg('pl2-sp', 'species'); seg('pl2-mode', 'mode'); seg('pl2-bud', 'cls');
     ['pl2-from', 'pl2-to', 'pl2-w', 'pl2-cw', 'pl2-date', 'pl2-titer', 'pl2-n'].forEach(function (id) {
       $(id).addEventListener('input', render); $(id).addEventListener('change', render);
     });
     root.classList.add('is-ready');
     render();
   }
+  /* lot5: every direct-routes*.json listed in direct-routes-index.json (a browser cannot list a folder); fallback pcc-direct-routes.json */
+  function loadDirect() {
+    return getOpt('/assets/data/direct-routes-index.json?v=20261215p6').then(function (idx) {
+      var files = idx && Array.isArray(idx.files) ? idx.files : [];
+      if (!files.length) return getOpt('/assets/data/pcc-direct-routes.json?v=20261215p6');
+      return Promise.all(files.map(function (f) { return getOpt('/assets/data/' + f + '?v=20261215p6'); })).then(function (parts) {
+        var m = {}, any = false;
+        parts.forEach(function (d) {
+          if (!d || typeof d !== 'object') return;
+          any = true;
+          Object.keys(d).forEach(function (dep) {
+            if (dep.charAt(0) === '_' || !d[dep] || typeof d[dep] !== 'object' || Array.isArray(d[dep])) return;
+            var tgt = m[dep] = m[dep] || {};
+            Object.keys(d[dep]).forEach(function (c) {
+              if (!Array.isArray(d[dep][c])) return;
+              var lst = tgt[c] = tgt[c] || [], seen = {};
+              lst.forEach(function (x) { seen[x.airline + '>' + x.dest_airport] = 1; });
+              d[dep][c].forEach(function (x) { if (x && !seen[x.airline + '>' + x.dest_airport]) { seen[x.airline + '>' + x.dest_airport] = 1; lst.push(x); } });
+            });
+          });
+        });
+        return any ? m : getOpt('/assets/data/pcc-direct-routes.json?v=20261215p6');
+      });
+    });
+  }
   function getJSON(u) { return fetch(u, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
-  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261203p'), getJSON('/airlines/data/compare-airlines.json?v=20261203p')]).then(function (x) {
-    R = x[0];
+  function getOpt(u) { return getJSON(u).catch(function () { return null; }); }
+  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261215p6'), getJSON('/airlines/data/compare-airlines.json?v=20261203p'), getOpt('/assets/data/pcc-airports.json?v=20261215p6'), getOpt('/assets/data/pcc-countries.json?v=20261215p6'), getOpt('/assets/data/pcc-airlines.json?v=20261215p6'), getOpt('/assets/data/pcc-country-airlines.json?v=20261215p6'), loadDirect(), getOpt('/assets/data/cabin-class.json?v=20261215p6')]).then(function (x) {
+    CAX = x[5]; DRX = x[6]; CLX = x[7];
+    R = x[0]; APX = x[2]; CTX = x[3]; ALX = x[4];
     (x[1].airlines || []).forEach(function (a) { AIR[a.slug] = a; });
     init();
   }).catch(function () {
