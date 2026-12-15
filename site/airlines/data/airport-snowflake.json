@@ -1444,36 +1444,6 @@
   }
  },
  {
-  "slug": "spirit",
-  "name": "Spirit Airlines",
-  "status": "verified",
-  "verified": "Checked 7 Nov 2026",
-  "source": "https://foundation.spirit.com/en-us/category/article/KA-01181",
-  "summary": "See policy",
-  "cabin": {
-   "status": "See rules",
-   "pets_in_cabin": "To be confirmed with the airline",
-   "species": "To be confirmed with the airline",
-   "size": "To be confirmed with the airline",
-   "weight": "To be confirmed with the airline",
-   "size_cabin": [],
-   "weight_cabin": [],
-   "carrier_type": []
-  },
-  "hold": {
-   "status": "See rules",
-   "option": "To be confirmed with the airline",
-   "crate": [],
-   "size_hold": [],
-   "weight_hold": [],
-   "breed": "To be confirmed with the airline",
-   "seasonal": "To be confirmed with the airline",
-   "season_notes": [],
-   "route": "To be confirmed with the airline",
-   "snub": null
-  }
- },
- {
   "slug": "sun-country",
   "name": "Sun Country Airlines",
   "status": "verified",

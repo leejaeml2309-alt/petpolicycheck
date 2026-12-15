@@ -246,7 +246,7 @@
     var warn = [];
     if (!rows.some(function (r) { return r.v === 'yes' || r.v === 'borderline'; })) warn.push({ c: 'bad', s: t('w.none') });
     if (st.mode === 'hold') warn.push({ c: 'info', s: t('w.snub') });
-    $('pl2-airlines').innerHTML = h;
+    $('pl2-airlines').innerHTML = '<p class="pl2-alert is-info pl2-route-note">' + esc(t('route.note')) + '</p>' + h;
 
     var B = budget(best, rows);
     var bh = '<p class="pl2-bsub">' + esc(t('b.sub', { n: st.nights })) + '</p><table class="pl2-tbl pl2-bud' + (B.tiers.length > 1 ? ' is-multi' : '') + '"><thead><tr><th>' + esc(t('b.item')) + '</th>';
@@ -857,6 +857,8 @@
     var sel = st.airline && selectable.indexOf(st.airline) > -1 ? st.airline : (best ? best.slug : (collapsed.length ? collapsed[0] : null));
     st.airlineSel = sel;
     var h = '';
+    /* planner note from main (Spirit hotfix PR #25): shown when the unconfirmed group is present, never above confirmed direct flights */
+    if (P.unconfirmed.length || collapsed.some(function (x) { return pairAirlines().direct.indexOf(x) < 0; })) h += '<p class="pl2-alert is-info pl2-route-note">' + esc(t('route.note')) + '</p>';
     if (!all.length && !collapsed.length) {
       h = beforeFilter ? '<div class="pl2-unv"><p class="pl2-alert is-info pl2-unv-msg">' + esc(t('f.none_mode')) + '</p></div>' : '<div class="pl2-unv"><p class="pl2-alert is-info pl2-unv-msg"><b>' + esc(t('u.title')) + '</b> ' + esc(t('k.no_airlines', { country: destName(st.to) })) + '</p></div>';
     } else if (!all.length && collapsed.length) {

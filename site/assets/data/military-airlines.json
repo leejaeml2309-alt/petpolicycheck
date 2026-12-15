@@ -317,24 +317,6 @@
         }
       ]
     },
-    "spirit": {
-      "name": "Spirit Airlines",
-      "official_policy_url": "https://foundation.spirit.com/en-US/category/article/KA-01181",
-      "service": {
-        "status": "none",
-        "value": null,
-        "url": "https://foundation.spirit.com/en-US/category/article/KA-01181",
-        "checked": "2026-11-20"
-      },
-      "military": [
-        {
-          "status": "none",
-          "value": null,
-          "url": "https://foundation.spirit.com/en-US/category/article/KA-01181",
-          "checked": "2026-11-20"
-        }
-      ]
-    },
     "frontier": {
       "name": "Frontier Airlines",
       "official_policy_url": "https://faq.flyfrontier.com/help/do-you-allow-pets-on-the-plane",
