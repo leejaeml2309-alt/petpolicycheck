@@ -139,3 +139,6 @@
 #gen-out #gen-itin{border-top:8px solid #5d6fc0}
 #pl2-app #pcc-summary .pcc-sum-total .pl2-tag.is-est{color:#050d26!important;background:#f5ecd6!important}
 #gen-out #gen-answer .ppc-ticket__stub b.gen-total, #gen-out #gen-answer .ppc-ticket__stub b.gen-total *{-webkit-text-fill-color:#f0d58c!important}
+
+/* 15/12/2026: TEST DATA banner in the Desk fares block - text fill inherited the ticket ink colour (navy on navy), gold fill restored */
+html body main.gen #gen-fares .gen-test, html body main.gen #gen-fares .gen-test *{color:#d9b765!important;-webkit-text-fill-color:#d9b765!important}
