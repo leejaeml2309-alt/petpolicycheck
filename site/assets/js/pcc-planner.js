@@ -692,7 +692,10 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   function zfeeText(z) {
     var cur = z.currency ? ' ' + z.currency : '';
     var pre = z.from ? t('f.from_amount') + ' ' : '';
-    if (z.amount != null) return pre + z.amount + cur;
+    var suf = '';
+    /* 15/12/2026 cible 2 point 4: JA puts 「から」 after the amount (250 USD から) */
+    if (z.from && LANG === 'ja') { pre = ''; suf = ' から'; }
+    if (z.amount != null) return pre + z.amount + cur + suf;
     if (z.min != null && z.max != null) return z.min + '–' + z.max + cur;
     return '';
   }

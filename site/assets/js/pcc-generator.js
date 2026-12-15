@@ -119,8 +119,10 @@ function deskGroups(){
 }
 function deskSelectable(){var G=deskGroups();return G.direct.concat(G.unconfirmed).concat(G.collapsed);}
 function zoneFeeFor(slug,mode,cls){var c=deskCtx(slug);c.mode=mode||S.mode;c.cls=cls||S.cls;return F.zoneFee(slug,c,ZNX);}
-function feeAmountText(z){var cur=z.currency?' '+z.currency:'';var pre=z.from?t('gen_from_amount')+' ':'';
-  if(z.amount!=null)return pre+z.amount+cur;if(z.min!=null&&z.max!=null)return z.min+'–'+z.max+cur;return '';}
+function feeAmountText(z){var cur=z.currency?' '+z.currency:'';var pre=z.from?t('gen_from_amount')+' ':'';var suf='';
+  /* 15/12/2026 cible 2 point 4: JA puts 「から」 after the amount (250 USD から), never 「～から」 before */
+  if(z.from&&DL==='ja'){pre='';suf=' から';}
+  if(z.amount!=null)return pre+z.amount+cur+suf;if(z.min!=null&&z.max!=null)return z.min+'–'+z.max+cur;return '';}
 function statusBadge(state){
   if(state==='verified'||state==='yes')return '<span class="gen-ok">'+esc(t('gen_st_verified'))+'</span>';
   if(state==='not_published')return window.PCCStatus?window.PCCStatus.badge('airline',DL):esc(t('gen_st_unverified'));
