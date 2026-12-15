@@ -107,7 +107,16 @@
     var a = AIR[slug], fee = (R.airline_fees || {})[slug] || {}, route = CUR.route;
     var total = Math.round((st.weight + st.carrier) * 10) / 10;
     var o = { slug: slug, name: a ? (a.short || a.name) : slug, verified: a && a.verified_iso, page: airlinePage(slug), fee: null };
-    if (!a) { o.v = 'check'; o.why = t('r.cabin_unconf'); return o; }
+    if (!a) {
+      o.v = 'check'; o.why = t(st.mode === 'hold' ? 'r.hold_check' : 'r.cabin_unconf');
+      if (st.mode === 'hold' && window.PCCAirlineFilter && window.PCCAirlineFilter.classify) {
+        var h0 = classifyPair(slug).hold;
+        if (h0 === 'yes') { o.v = 'yes'; o.why = t('r.hold_yes'); }
+        else if (h0 === 'cargo') { o.why = t('r.hold_cargo'); }
+        else if (h0 === 'no') { o.v = 'no'; o.why = t('r.hold_no'); }
+      }
+      return o;
+    }
     if (st.mode === 'hold') {
       o.fee = fee.hold_usd || null;
       if (fee.hold === 'yes') {
@@ -116,6 +125,14 @@
       } else if (fee.hold === 'no') { o.v = 'no'; o.why = t('r.hold_no'); }
       else if (fee.hold === 'cargo') { o.v = 'check'; o.why = t('r.hold_cargo'); }
       else { o.v = 'check'; o.why = t('r.hold_check'); }
+      /* 15/12/2026 E8 residual: verdict follows the same hold status as the HOLD / CARGO column (shared classify) */
+      if (window.PCCAirlineFilter && window.PCCAirlineFilter.classify) {
+        var hs = classifyPair(slug).hold;
+        if (hs === 'yes' && o.v === 'check') { o.v = 'yes'; if (o.why === t('r.hold_check')) o.why = t('r.hold_yes'); }
+        else if (hs === 'cargo' && o.why === t('r.hold_check')) { o.why = t('r.hold_cargo'); }
+        else if (hs === 'no' && o.v !== 'no') { o.v = 'no'; o.why = t('r.hold_no'); }
+        else if ((hs === 'unverified' || hs === 'check') && o.v === 'yes') { o.v = 'check'; o.why = t('r.hold_check'); }
+      }
       return o;
     }
     o.fee = fee.cabin_usd || null;
