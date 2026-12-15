@@ -853,7 +853,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     if (ca && ca.note) { el.hidden = false; el.innerHTML = '<b>' + esc(airlineName(sel)) + ' · ' + esc(t('cls2.' + st.cls)) + ':</b> <b>' + esc(t('k.note_prefix')) + '</b> <span lang="en">' + esc(ca.note) + '</span>'; }
     else { el.hidden = true; el.innerHTML = ''; }
   }
-  document.addEventListener('toggle', function (e) { if (e.target && e.target.id === 'pl2-collapsed') st.collapsedOpen = e.target.open; }, true);
+  document.addEventListener('toggle', function (e) { if (e.target && e.target.id === 'pl2-collapsed') st.collapsedOpen = e.target.open; if (e.target && e.target.id === 'pl2-unconf') st.unconfOpen = e.target.open; }, true);
   function renderPair() {
     var P = pairAirlines();
     var all = P.direct.concat(P.unconfirmed);
@@ -870,7 +870,9 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     P.filteredOut = beforeFilter > 0 && !all.length && !collapsed.length;
     var unavail = pairAirlines().direct.concat(pairAirlines().unconfirmed).filter(function (x) { return CLS[x].bucket === 'unavailable'; });
     var selectable = all.concat(collapsed);
-    var best = bestOf(rows);
+    var dRows = rows.filter(function (x) { return P.direct.indexOf(x.slug) > -1; });
+    /* 15/12/2026 (Marc via Manager): confirmed direct flights first, also for the default selection */
+    var best = (dRows.length ? bestOf(dRows) : null) || bestOf(rows);
     var sel = st.airline && selectable.indexOf(st.airline) > -1 ? st.airline : (best ? best.slug : (collapsed.length ? collapsed[0] : null));
     st.airlineSel = sel;
     var h = '';
@@ -883,7 +885,12 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     } else {
       h += '<p class="pl2-rnote">' + esc(t('k.pick')) + '</p>';
       if (P.direct.length) h += '<p class="pl2-grp is-direct">' + esc(t('k.grp_direct', { from: st.from, country: destName(st.to) })) + '</p>' + airlineTable(P.direct, sel, P.info, true);
-      if (P.unconfirmed.length) h += '<p class="pl2-grp is-unconf">' + esc(t('k.grp_unconf')) + '</p>' + airlineTable(P.unconfirmed, sel, P.info, false);
+      if (P.unconfirmed.length) {
+        /* 15/12/2026 (Marc via Manager): unconfirmed routes / connections in a group collapsed by default, with a warning */
+        var openU = st.unconfOpen || (st.airline && P.unconfirmed.indexOf(st.airline) > -1);
+        h += '<details class="pl2-collapsed pl2-unconf-grp" id="pl2-unconf"' + (openU ? ' open' : '') + '><summary><span class="pl2-grp is-unconf">' + esc(t('k.grp_unconf')) + '</span> <span class="pl2-unconf-n">' + esc(t(P.unconfirmed.length === 1 ? 'k.unconf_n1' : 'k.unconf_n', { n: P.unconfirmed.length })) + '</span></summary>' +
+          '<p class="pl2-alert is-warn pl2-conn-warn">' + esc(t('k.conn_warn')) + '</p>' + airlineTable(P.unconfirmed, sel, P.info, false) + '</details>';
+      }
     }
     if (collapsed.length) {
       var isCls = st.mode === 'cabin' && (st.cls === 'business' || st.cls === 'first');
@@ -891,7 +898,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       var cu = collapsed.filter(function (x) { return cd.indexOf(x) < 0; });
       h += '<details class="pl2-collapsed" id="pl2-collapsed"' + (st.collapsedOpen ? ' open' : '') + '><summary>' + esc(t((isCls ? 'f.collapsed_class' : 'f.collapsed_accept') + (collapsed.length === 1 ? '1' : ''), { n: collapsed.length })) + '</summary>';
       if (cd.length) h += '<p class="pl2-grp is-direct">' + esc(t('k.grp_direct', { from: st.from, country: destName(st.to) })) + '</p>' + airlineTable(cd, sel, P.info, true);
-      if (cu.length) h += '<p class="pl2-grp is-unconf">' + esc(t('k.grp_unconf')) + '</p>' + airlineTable(cu, sel, P.info, false);
+      if (cu.length) h += '<p class="pl2-alert is-warn pl2-conn-warn">' + esc(t('k.conn_warn')) + '</p><p class="pl2-grp is-unconf">' + esc(t('k.grp_unconf')) + '</p>' + airlineTable(cu, sel, P.info, false);
       h += '</details>';
     }
     unavail.forEach(function (x) { if (st.airline !== x) return; /* explanatory line only when the user looks for this airline (?airline=) */ h += '<p class="pl2-unavail" data-airline-unavailable="' + esc(x) + '"><b><span translate="no">' + esc(airlineName(x)) + '</span>:</b> ' + esc((LANG === 'en' && window.PCCAirlineFilter.unavailableNote && window.PCCAirlineFilter.unavailableNote(x, ZNX)) || t('f.va_unavailable')) + ' <small><a href="https://www.virginatlantic.com/en-US/help/articles/can-i-book-a-flight-to-travel-with-my-pet----291a6729-8e4d-4ada-92b3-c8553503694a" target="_blank" rel="noopener">' + esc(t('x.source')) + '</a></small></p>'; });

@@ -216,7 +216,11 @@ function renderAirlines(){
   var h='';
   var routeTxt=S.dep+' → '+cname(S.to);
   if(G.direct.length)h+='<p class="gen-grp is-direct">'+esc(t('gen_grp_direct',{from:S.dep,country:cname(S.to)}))+'</p>'+G.direct.map(function(x){return airlineRow(x,G);}).join('');
-  if(G.unconfirmed.length)h+='<p class="gen-grp is-unconf">'+esc(t('gen_grp_unconf'))+'</p>'+G.unconfirmed.map(function(x){return airlineRow(x,G);}).join('');
+  if(G.unconfirmed.length){/* 15/12/2026 (Marc via Manager): unconfirmed routes / connections collapsed by default, with a warning */
+    var wantU=(function(){try{return (new URLSearchParams(location.search).get('airline')||'').toLowerCase();}catch(e){return '';}})();
+    var openU=!!S.unconfOpen||(wantU&&G.unconfirmed.indexOf(wantU)>-1);
+    h+='<details class="gen-collapsed gen-unconf-grp" id="gen-unconf"'+(openU?' open':'')+'><summary><span class="gen-grp is-unconf">'+esc(t('gen_grp_unconf'))+'</span> <span class="gen-unconf-n">'+esc(t(G.unconfirmed.length===1?'gen_unconf_n1':'gen_unconf_n',{n:G.unconfirmed.length}))+'</span></summary>'+
+      '<p class="gen-conn-warn">'+esc(t('gen_conn_warn'))+'</p>'+G.unconfirmed.map(function(x){return airlineRow(x,G);}).join('')+'</details>';}
   if(G.collapsed.length){var isCls=S.mode==='cabin'&&(S.cls==='business'||S.cls==='first');
     h+='<details class="gen-collapsed" id="gen-collapsed"><summary>'+esc(t((isCls?'gen_collapsed_class':'gen_collapsed_accept')+(G.collapsed.length===1?'1':''),{n:G.collapsed.length}))+'</summary>'+G.collapsed.map(function(x){return airlineRow(x,G);}).join('')+'</details>';}
   var want=(function(){try{return (new URLSearchParams(location.search).get('airline')||'').toLowerCase();}catch(e){return '';}})();
@@ -539,6 +543,7 @@ function init(){
   $$('input[name="gen-trip"]').forEach(function(x){x.addEventListener('change',function(){$('#gen-ret-wrap').hidden=this.value!=='1';});});
   $('#gen-all-air').addEventListener('change',function(){readInputs();renderAirlines();});
   $('#gen-air-list').addEventListener('change',function(e){if(e.target.name==='gen-airline')S.airline=e.target.value;});
+  $('#gen-air-list').addEventListener('toggle',function(e){if(e.target&&e.target.id==='gen-unconf')S.unconfOpen=e.target.open;},true);
   $('#gen-create').addEventListener('click',create);
   $('#gen-out').addEventListener('click',function(e){var c=e.target.closest('.gen-clamp');if(c&&!e.target.closest('a'))c.classList.toggle('open');});
   $('#gen-print').addEventListener('click',function(){$$('#gen-out details').forEach(function(d){d.setAttribute('data-was',d.open?'1':'0');d.open=true;});window.print();});

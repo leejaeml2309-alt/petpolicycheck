@@ -400,3 +400,12 @@ html body main.gen .ppc-ticket .gen-check-all:has(input:focus-visible){outline:3
 html body main.gen .gen-sum b:has(small),html body main.gen .gen-row-top b:has(small){white-space:normal;overflow-wrap:break-word;min-width:0;text-align:right}
 html body main.gen .gen-sum b small,html body main.gen .gen-row-top b small{white-space:normal;overflow-wrap:break-word}
 html body main.gen .gen-sum li,html body main.gen .gen-rows li,html body main.gen .gen-row-top{min-width:0;max-width:100%}
+
+/* 2026-12-15 cible 2 point 2b: unconfirmed group collapsed by default */
+#gen-air-list .gen-unconf-grp{margin:.7rem 0;border:1px solid rgba(128,140,180,.45);border-radius:10px}
+#gen-air-list .gen-unconf-grp>summary{cursor:pointer;padding:.55rem .7rem;text-align:center;font-weight:700;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.3rem .6rem;list-style:none}
+#gen-air-list .gen-unconf-grp>summary::-webkit-details-marker{display:none}
+#gen-air-list .gen-unconf-grp>summary::before{content:'\25B8';display:inline-block}
+#gen-air-list .gen-unconf-grp[open]>summary::before{transform:rotate(90deg)}
+#gen-air-list .gen-unconf-grp .gen-conn-warn{margin:.5rem .7rem;text-align:center;font-weight:600}
+#gen-air-list .gen-unconf-grp>summary:focus-visible{outline:2px solid #d4af37;outline-offset:2px}

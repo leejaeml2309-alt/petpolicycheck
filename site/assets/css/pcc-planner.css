@@ -154,3 +154,13 @@
 .pl2-bud{max-width:100%}
 .pl2-bud td.num,.pl2-bud th.num{white-space:normal;overflow-wrap:break-word;min-width:0}
 .pl2-bud .num small,.pl2-bud .num .pl2-tip{white-space:normal;overflow-wrap:break-word}
+
+/* 2026-12-15 cible 2 point 2b: unconfirmed group collapsed by default */
+.pl2-unconf-grp>summary{list-style:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.4rem .6rem}
+.pl2-unconf-grp>summary::-webkit-details-marker{display:none}
+.pl2-unconf-grp>summary::before{content:'\25B8';display:inline-block;transition:transform .15s}
+.pl2-unconf-grp[open]>summary::before{transform:rotate(90deg)}
+.pl2-unconf-grp>summary .pl2-grp{margin:0;display:inline-block}
+.pl2-unconf-n{font-weight:700;color:#f2f4ff;white-space:nowrap}
+.pl2-conn-warn{margin:.5rem .6rem;text-align:center}
+.pl2-unconf-grp>summary:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
