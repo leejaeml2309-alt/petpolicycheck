@@ -241,15 +241,6 @@ window.PPC_COMPARE_ES = {
     "cabin_text": "Sí: solo vuelos nacionales de EE. UU.",
     "size_text": "Rígida: 18 × 14 × 8 in; blanda: 18 × 14 × 11 in"
   },
-  "spirit": {
-    "cabin_text": "Por confirmar con la aerolínea",
-    "size_text": "Por confirmar con la aerolínea",
-    "weight_text": "Por confirmar con la aerolínea",
-    "fee_text": "Por confirmar con la aerolínea",
-    "hold_text": "Por confirmar con la aerolínea",
-    "snub_text": "Por confirmar con la aerolínea",
-    "verified_text": "Verificado el 7 nov 2026"
-  },
   "peach": {
     "verified_text": "Verificado el 7 nov 2026",
     "size_text": "No aplica: no se aceptan mascotas",
