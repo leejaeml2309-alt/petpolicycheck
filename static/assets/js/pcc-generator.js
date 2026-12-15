@@ -533,7 +533,7 @@ function init(){
   Promise.all([gj('assets/data/pcc-fees-rules.json'),
     gj('airlines/data/compare-airlines.json'),call('me'),gj('assets/data/pcc-airports.json'),gj('assets/data/pcc-country-airlines.json'),loadDirect(),gj('assets/data/pcc-departure-countries.json'),gj('assets/data/pcc-airport-operators.json'),
     gj('assets/data/cabin-class.json'),gj('assets/data/airline-zones.json'),gj('assets/data/pcc-countries.json'),gj('assets/data/desk-texts.json'),gj('assets/data/desk-i18n.json')]).then(function(v){
-    FEES=v[0]||{};CMP=v[1]||{airlines:[]};APX=v[3];CAX=v[4];DRX=v[5];DPX=v[6];OPX=v[7];CLX=v[8];ZNX=v[9];CTXP=v[9];TXT=v[10];DX=v[11];dxApplyLabels();
+    FEES=v[0]||{};CMP=v[1]||{airlines:[]};APX=v[3];CAX=v[4];DRX=v[5];DPX=v[6];OPX=v[7];CLX=v[8];ZNX=v[9];CTXP=v[10];TXT=v[11];DX=v[12];dxApplyLabels(); /* 15/12/2026: indices shifted back after pcc-airport-operators.json was added (5c72eedbf) - desk-i18n.json labels were never applied */
     if(F&&F.setZones)F.setZones(ZNX);
     var me=v[2];if(me._status!==200){$('#gen-login').hidden=false;$('#gen-wizard').hidden=true;$('.gen-steps').hidden=true;return;}
     ACC=me.account;if(ACC&&ACC.agency_name)$('#gen-agency').textContent=ACC.agency_name;
