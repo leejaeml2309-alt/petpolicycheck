@@ -129,7 +129,11 @@ function statusBadge(state){
 function feeCell(z){return (z.state==='verified'?esc(t('fee_each',{fee:feeAmountText(z)}))+' · ':'')+statusBadge(z.state)+
   (z.classMultiplier?' <small>('+esc(t('gen_class_mult',{cls:t('gen_cls_'+{business:'bus',first:'first'}[S.cls]||'eco'),pct:Math.round((z.classMultiplier-1)*100)}))+')</small>':'');}
 function airlineById(id){return (D.airlines||[]).filter(function(a){return a.id===id;})[0]||null;}
-function holdOf(a){var p=PLAN_AIR[a.id]||PLAN_AIR[(a.iata||'').toUpperCase()];var f=FEES&&FEES.airline_fees&&FEES.airline_fees[a.id];
+/* 2026-12-15 independent check E3: same hold logic as the airline list (shared classify: compare-airlines hold_text + lot7 zone bans).
+   Returns 'yes' | 'cargo' | 'no' | 'check'. The old PLAN_AIR table was never filled, so every airline without fees.hold read 'check' -> shown as "No hold". */
+function holdOf(a){var c=null;try{c=F.classify(a.id,deskCtx(a.id));}catch(e){c=null;}
+  if(c&&c.hold)return c.hold==='unverified'?'check':c.hold;
+  var f=FEES&&FEES.airline_fees&&FEES.airline_fees[a.id];
   if(f&&f.hold)return f.hold==='yes'?'yes':(f.hold==='cargo'?'cargo':(f.hold==='no'?'no':'check'));if(p)return p.hold?'yes':'no';return 'check';}
 function cabinOk(a,pet){return pet==='cat'?!!a.cabin_cats:!!a.cabin_dogs;}
 function routeBanned(a){var names=[S.to,S.ret==='1'?S.from:null].map(function(c){return c&&D.frame.countries[c]&&D.frame.countries[c].name.replace(/ \(.*\)/,'');}).filter(Boolean);
@@ -383,7 +387,7 @@ function renderResult(P,J,FJ){
     {cls:'gen-answer gen-featured gen-st-'+M.status,stub:stub,stubH:'118px'});
   /* 2 itinerary */
   var it='<ul class="gen-legs">'+M.R.legs.map(function(l){return '<li><span class="gen-lbl">'+esc(t(l.n===1?'gen_leg_out':'gen_leg_back'))+'</span><b>'+esc(dxCname(l.from)+' → '+dxCname(l.to))+'</b> · '+esc(l.date?fdate(l.date):t('gen_no_date'))+'</li>';}).join('')+'</ul>'+
-    (a?'<p class="gen-line"><span class="gen-lbl">'+esc(t('gen_airline'))+'</span><b>'+akHtml(a.name)+'</b>'+' · <span class="gen-chip gen-cls">'+esc(classLabel())+'</span> · '+((S.mode==='hold'?(holdOf(a)==='yes'||holdOf(a)==='cargo'):cabinOk(a,S.pet))?'<span class="gen-ok">✓ '+esc(t(S.mode==='hold'?'gen_air_hold':'gen_air_cabin'))+'</span>':'<span class="gen-no">✕ '+esc(t(S.mode==='hold'?'gen_air_nohold':'gen_air_nocabin'))+'</span>')+'</p>'+
+    (a?'<p class="gen-line"><span class="gen-lbl">'+esc(t('gen_airline'))+'</span><b>'+akHtml(a.name)+'</b>'+' · <span class="gen-chip gen-cls">'+esc(classLabel())+'</span> · '+((S.mode==='hold'?(holdOf(a)==='yes'||holdOf(a)==='cargo'):cabinOk(a,S.pet))?'<span class="gen-ok">✓ '+esc(t(S.mode==='hold'?(holdOf(a)==='cargo'?'gen_air_cargo':'gen_air_hold'):'gen_air_cabin'))+'</span>':(S.mode==='hold'&&holdOf(a)!=='no')?statusBadge('unverified'):'<span class="gen-no">✕ '+esc(t(S.mode==='hold'?'gen_air_nohold':'gen_air_nocabin'))+'</span>')+'</p>'+
     overHtml()+
       clamp(dxText((a.max_weight_cabin_lb_kg||'')+(a.underseat_soft_dims_in_cm?' · '+(ENGINE.formatDimList?ENGINE.formatDimList(a.underseat_soft_dims_in_cm,DL):a.underseat_soft_dims_in_cm.join(' / ')):'' )))+'<p class="gen-line">'+src(a.official_policy_url,t('gen_src_airline'))+(a.last_verified?' · '+esc(t('pr_src_checked',{date:a.last_verified})):'')+'</p>':'')+
     (entrySummary(S.to)?fold(t('gen_entry_h',{country:cname(S.to)}),clamp(entrySummary(S.to))+(C[S.to].entry_authority||[]).map(function(e){return '<p class="gen-line">'+src(e[1],dxAuth(e[0]))+'</p>';}).join('')):'');
