@@ -172,3 +172,29 @@ html body main.ptiter h1,html body main.ptiter label,html body main.ptiter .ptit
   overflow-wrap:normal;word-break:normal;hyphens:none;-webkit-hyphens:none
 }
 html body main.ptiter label{max-width:100%;white-space:normal}
+
+/* pcc-titer 20261215t1 — sourced destination facts (#titer-facts), same card as the result. Values in English from titer-destinations.json. */
+html body main.ptiter #titer-facts:empty{display:none}
+html body main.ptiter .ptiter-facts-title{
+  margin:0 0 10px;text-align:center;color:var(--ptc-gold);font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.08rem;line-height:1.3
+}
+html body main.ptiter .ptiter-facts-list{margin:0;padding:0}
+html body main.ptiter .ptiter-fact{
+  display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:4px 14px;
+  padding:8px 0;border-top:1px solid var(--ptc-acc-b);text-align:left
+}
+html body main.ptiter .ptiter-fact dt{margin:0;color:var(--ptc-acc-t);font-weight:700;font-size:.86rem;line-height:1.45}
+html body main.ptiter .ptiter-fact dd{margin:0;color:var(--ptc-txt);font-size:.88rem;line-height:1.5;overflow-wrap:anywhere}
+html body main.ptiter .ptiter-fact-qual,html body main.ptiter .ptiter-fact-chk{color:var(--ptc-mut);font-size:.8rem}
+html body main.ptiter .ptiter-src{white-space:nowrap;font-size:.8rem}
+html body main.ptiter .ptiter-unverified{color:var(--ptc-mut);font-style:italic}
+html body main.ptiter .ptiter-facts-guide{margin:10px 0 0;text-align:center}
+html body main.ptiter .ptiter-unverified-dest .ptiter-dest{margin-bottom:8px}
+@media(max-width:700px){
+  html body main.ptiter .ptiter-fact{grid-template-columns:1fr;gap:2px;padding:7px 0}
+}
+
+/* pcc-titer 20261215t3 — country of departure (conditional titer destinations) and extra notes */
+html body main.ptiter #titer-origin-wrap[hidden]{display:none}
+html body main.ptiter #titer-origin-wrap{min-width:0}
+html body main.ptiter .ptiter-xnote{text-align:center}
