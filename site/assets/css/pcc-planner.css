@@ -143,3 +143,9 @@
 .pl2-cdep{display:block;margin-top:4px;font-size:.72rem;font-weight:700;color:#ffd98a}
 .pl2-over{display:block;font-weight:700}
 .pl2-overtip{display:block;font-style:italic}
+
+/* 2026-12-15 p12 - mobile: long fee amounts in another currency (e.g. 3655 MXN x 2) may wrap instead of widening the page */
+@media (max-width:600px){
+  .pl2-bud .num{white-space:normal}
+  .pl2-bud .num .pl2-v{white-space:normal}
+}
