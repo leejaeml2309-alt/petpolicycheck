@@ -235,6 +235,17 @@
       out.amount = r2(out.amount); out.min = r2(out.min); out.max = r2(out.max);
       out.classMultiplier = m; out.classNote = M.public_note || null;
     }
+    /* 15/12/2026 Turkish (PCC Manager captures): the base fee depends on the route. Only JFK->CDG (250 USD cabin, via IST) is sourced
+       for our destinations; any other pair without a route source is "unverified", never an extrapolated amount.
+       Business: Turkish publishes no Business amount, only "+50%". Keep the base amount on the fee line; the calculated
+       amount is only used in totals, marked "calculated according to the official rule". */
+    if (slug === 'turkish' && ctx.mode !== 'hold' && out.state === 'verified') {
+      var tkSourced = ctx.from === 'JFK' && d === 'FR';
+      if (!tkSourced) { out.state = 'unverified'; out.amount = null; out.min = null; out.max = null; out.classMultiplier = null; out.base_amount = null; }
+      else if (out.classMultiplier) {
+        out.calc_amount = out.amount; out.amount = out.base_amount; out.businessRule = true;
+      }
+    }
     out.public_note = typeof A.public_note === 'string' ? A.public_note : null;
     out.calculator = A.fee_calculator_url || null;
     return out;

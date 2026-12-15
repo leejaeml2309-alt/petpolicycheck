@@ -639,10 +639,13 @@
   }
   function airlineTable(slugs, sel, info, isDirect) {
     if (!slugs.length) return '';
-    var h = '<table class="pl2-tbl pl2-air pl2-pair"><thead><tr><th>' + esc(t('col.airline')) + '</th><th>' + esc(t('col.verdict')) + '</th><th>' + esc(t('k.class')) + ': ' + esc(t('cls2.' + st.cls)) + '</th><th>' + esc(t('col.fee')) + '</th></tr></thead><tbody>';
+    var h = '<table class="pl2-tbl pl2-air pl2-pair"><thead><tr><th>' + esc(t('col.airline')) + '</th><th>' + esc(t('col.verdict')) + '</th><th>' + (st.mode === 'hold' ? esc(t('mode.hold')) : esc(t('k.class')) + ': ' + esc(t('cls2.' + st.cls))) + '</th><th>' + esc(t('col.fee')) + '</th></tr></thead><tbody>';
     slugs.forEach(function (slug) {
       var r = fitPair(slug);
       var ca = classAccept(slug);
+      /* 15/12/2026 independent check E8: in hold mode this column shows the hold status, never a cabin refusal */
+      var hc = st.mode === 'hold' ? classifyPair(slug) : null;
+      var holdCell = hc ? (hc.hold === 'yes' ? esc(t('r.hold_yes')) : hc.hold === 'cargo' ? esc(t('r.hold_cargo')) : hc.hold === 'no' ? esc(t('r.hold_no')) : statusHtml('unverified')) : '';
       var zf = zfee(slug);
       var fee = zf.state === 'verified' ? t('fee.each', { fee: zfeeText(zf) }) : zf.state === 'not_published' ? (window.PCCStatus ? window.PCCStatus.label('airline', LANG) : t('x.unverified')) : t('x.unverified');
       var on = sel === slug;
@@ -653,7 +656,7 @@
         (isDirect && info[slug] ? '<small>' + esc(t('k.direct')) + ' · <a href="' + esc(info[slug].source) + '" rel="noopener" target="_blank">' + esc(t('x.source')) + '</a>' + (info[slug].dests && info[slug].dests.length ? ' → ' + esc(info[slug].dests.join(', ')) : '') + (info[slug].seasonal ? ' · ' + esc(t('k.seasonal')) : '') + (info[slug].checked ? ' · ' + fmtDate(info[slug].checked) : '') + '</small>' : '') +
         '</td>' +
         '<td data-l="' + esc(t('col.verdict')) + '">' + verdictHtml(slug, r) + '</td>' +
-        '<td data-l="' + esc(t('k.class')) + '">' + (ca.state === 'yes' ? esc(t('k.cabin_yes')) + ' ' : ca.state === 'no' ? esc(t('k.cabin_no')) + ' ' : '') + statusHtml(ca.state, ca.src, ca.checked) + (ca.note && st.cls !== 'economy' ? '<small class="pl2-cdep">' + esc(t('f.depends')) + '</small><small class="pl2-cnote"><b>' + esc(t('k.note_prefix')) + '</b> <span lang="en">' + esc(ca.note) + '</span></small>' : '') + '</td>' +
+        '<td data-l="' + (st.mode === 'hold' ? esc(t('mode.hold')) : esc(t('k.class'))) + '">' + (hc ? holdCell : (ca.state === 'yes' ? esc(t('k.cabin_yes')) + ' ' : ca.state === 'no' ? esc(t('k.cabin_no')) + ' ' : '') + statusHtml(ca.state, ca.src, ca.checked)) + (ca.note && st.cls !== 'economy' && !hc ? '<small class="pl2-cdep">' + esc(t('f.depends')) + '</small><small class="pl2-cnote"><b>' + esc(t('k.note_prefix')) + '</b> <span lang="en">' + esc(ca.note) + '</span></small>' : '') + '</td>' +
         '<td data-l="' + esc(t('col.fee')) + '">' + esc(fee) + '</td></tr>';
     });
     return h + '</tbody></table>';
@@ -680,7 +683,8 @@
   }
   function zfeeExtra(z) {
     var h = '';
-    if (z.classMultiplier) h += ' <small class="pl2-rmeta">' + esc(t('f.class_mult', { cls: t('cls2.' + st.cls), pct: Math.round((z.classMultiplier - 1) * 100) })) + (z.base_amount != null ? ' (' + esc(String(z.base_amount) + (z.currency ? ' ' + z.currency : '')) + ')' : '') + (z.classNote ? ' · <span lang="en">' + esc(z.classNote) + '</span>' : '') + '</small>';
+    if (z.businessRule) h += ' <small class="pl2-rmeta">' + esc(t('f.tk_bus_rule')) + '</small>';
+    else if (z.classMultiplier) h += ' <small class="pl2-rmeta">' + esc(t('f.class_mult', { cls: t('cls2.' + st.cls), pct: Math.round((z.classMultiplier - 1) * 100) })) + (z.base_amount != null ? ' (' + esc(String(z.base_amount) + (z.currency ? ' ' + z.currency : '')) + ')' : '') + (z.classNote ? ' · <span lang="en">' + esc(z.classNote) + '</span>' : '') + '</small>';
     if (z.state === 'verified' && z.public_note) h += ' <small class="pl2-rmeta" lang="en">' + esc(z.public_note) + (z.calculator ? ' <a href="' + esc(z.calculator) + '" target="_blank" rel="noopener">' + esc(t('f.calculator')) + '</a>' : '') + '</small>';
     return h;
   }
@@ -738,12 +742,17 @@
     var lines = [], offTot = [0, 0], offKnown = true, offText = [];
     var E = R.estimates || {}, O = R.official || {};
     var ZF = zfee(slug), feeLabel = t(st.mode === 'hold' ? 'k.fee_hold' : 'k.fee_cabin', { airline: r.name });
-    if (ZF.state === 'verified' && zfeeUsd(ZF) && !ZF.from) {
+    var offCalc = false, offStates = [];
+    if (ZF.state === 'verified' && zfeeUsd(ZF) && ZF.businessRule) {
+      var blo = ZF.amount != null ? ZF.amount : ZF.min, bhi = ZF.amount != null ? ZF.amount : ZF.max;
+      lines.push({ k: 'off', label: feeLabel + ' × 2', text: zfeeText(ZF) + ' × 2 · ' + t('f.tk_bus_rule') });
+      offTot[0] += ZF.calc_amount * 2; offTot[1] += ZF.calc_amount * 2; offCalc = true;
+    } else if (ZF.state === 'verified' && zfeeUsd(ZF) && !ZF.from) {
       var lo = ZF.amount != null ? ZF.amount : ZF.min, hi = ZF.amount != null ? ZF.amount : ZF.max;
       lines.push({ k: 'off', label: feeLabel + ' × 2' + (ZF.classMultiplier ? ' (' + t('f.class_mult', { cls: t('cls2.' + st.cls), pct: Math.round((ZF.classMultiplier - 1) * 100) }) + ')' : ''), v: [lo * 2, hi * 2] }); offTot[0] += lo * 2; offTot[1] += hi * 2;
     } else if (ZF.state === 'verified') {
       lines.push({ k: 'off', label: feeLabel + ' × 2', text: zfeeText(ZF) + ' × 2' + (ZF.classMultiplier ? ' (' + t('f.class_mult', { cls: t('cls2.' + st.cls), pct: Math.round((ZF.classMultiplier - 1) * 100) }) + ')' : '') }); offKnown = false; offText.push(zfeeText(ZF) + ' × 2');
-    } else { lines.push({ k: 'off', label: feeLabel, txt: ZF.state === 'not_published' ? 'NP' : 'U' }); offKnown = false; }
+    } else { lines.push({ k: 'off', label: feeLabel, txt: ZF.state === 'not_published' ? 'NP' : 'U' }); offKnown = false; offStates.push(ZF.state); }
     var rt = R.routes && R.routes[st.to];
     if (rt && originCountry(st.from) === 'US' && O.aphis_endorsement_no_tests_usd != null) {
       var aph = rt.needs_titer ? O.aphis_endorsement_1_2_tests_usd : O.aphis_endorsement_no_tests_usd;
@@ -761,7 +770,9 @@
       ticket = [r10(f[0] * zf), r10(f[1] * zf)];
     }
     if (liveFare) ticket = [liveFare.price, liveFare.price];
-    lines.push({ k: liveFare ? 'live' : 'est', label: t('k.ticket', { cls: t('cls2.' + st.cls) }), v: ticket, txt: ticket ? null : 'NA' });
+    /* 15/12/2026 independent check E9: no ticket estimate at all for this departure/destination -> say so; "not for this class" only when the pair has estimates for another class */
+    var depHasEst = !!(FR && org && org.zone && ['east', 'central', 'west'].indexOf(org.zone) > -1 && originCountry(st.from) === 'US' && (FR.eco || FR.premium));
+    lines.push({ k: liveFare ? 'live' : 'est', label: t('k.ticket', { cls: t('cls2.' + st.cls) }), v: ticket, txt: ticket ? null : (depHasEst ? 'NA' : 'NADEP') });
     var h = '<div class="pl2-bud2" id="pl2-bud2"><p class="pl2-rh">' + esc(t('k.budget_for', { airline: r.name, cls: t('cls2.' + st.cls) })) + '</p>';
     h += '<table class="pl2-tbl pl2-bud"><thead><tr><th>' + esc(t('b.item')) + '</th><th class="num">USD</th></tr></thead><tbody>';
     var TAG = { off: ['b.official', 'is-off'], est: ['b.est', 'is-est'], live: ['f.live', 'is-off'] };
@@ -771,17 +782,27 @@
       else if (l.text) h += esc(l.text);
       else if (l.txt === 'NP') h += (window.PCCStatus ? window.PCCStatus.badge('airline', LANG) : esc(t('x.unverified')));
       else if (l.txt === 'NA') h += '<span class="pl2-v is-chk pl2-nofare">' + esc(t('f.nofare')) + '</span>';
+      else if (l.txt === 'NADEP') h += '<span class="pl2-v is-chk pl2-nofare">' + esc(t('f.nodep')) + '</span>';
       else h += '<span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span>';
       h += '</td></tr>';
     });
     h += '</tbody><tfoot>';
     h += '<tr class="pl2-tot"><th>' + esc(t('k.total_one', { airline: r.name, cls: t('cls2.' + st.cls) })) + ' <span class="pl2-tag is-est">' + esc(t('b.est')) + '</span></th><td class="num">';
-    if (ticket && offKnown) h += esc(rng(r10(ticket[0] + offTot[0]), r10(ticket[1] + offTot[1])));
+    if (ticket && offKnown) h += esc(rng(r10(ticket[0] + offTot[0]), r10(ticket[1] + offTot[1]))) + (offCalc ? ' <small class="pl2-tip">' + esc(t('f.tk_calc')) + '</small>' : '');
     else if (ticket) h += esc(rng(r10(ticket[0] + offTot[0]), r10(ticket[1] + offTot[1]))) + '<small class="pl2-tip">' + esc(t('k.partial')) + '</small>';
-    else h += '<span class="pl2-v is-chk pl2-nofare">' + esc(t('f.nofare')) + '</span>';
+    else h += '<span class="pl2-v is-chk pl2-nofare">' + esc(t(depHasEst ? 'f.nofare' : 'f.nodep')) + '</span>';
     h += '</td></tr>';
     var offStr = offText.length ? ((offTot[0] > 0 || offTot[1] > 0) ? rng(offTot[0], offTot[1]) + ' + ' : '') + offText.join(' + ') : rng(offTot[0], offTot[1]);
-    h += '<tr class="pl2-off"><th>' + esc(t('b.total_off')) + '</th><td class="num">' + (offKnown ? esc(offStr) : esc(offStr) + ' <small class="pl2-tip">' + esc(t('k.partial')) + '</small>') + '</td></tr>';
+    /* 15/12/2026 independent check E6: an unknown pet fee is never counted as 0 */
+    var offHtml;
+    if (offKnown) offHtml = esc(offStr);
+    else {
+      var stTxt = !offStates.length ? '' : offStates.indexOf('not_published') > -1 && offStates.every(function (x) { return x === 'not_published'; }) ? (window.PCCStatus ? window.PCCStatus.badge('airline', LANG) : esc(t('x.unverified'))) : '<span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span>';
+      var knownPart = (offTot[0] > 0 || offTot[1] > 0 || offText.length) ? esc(offStr) + ' + ' : '';
+      offHtml = (stTxt ? knownPart : knownPart.replace(/ \+ $/, '')) + stTxt + (stTxt ? ' ' : '') + '<small class="pl2-tip">' + esc(t('k.partial')) + '</small>';
+    }
+    if (offCalc) offHtml += ' <small class="pl2-tip">' + esc(t('f.tk_calc')) + '</small>';
+    h += '<tr class="pl2-off"><th>' + esc(t('b.total_off')) + '</th><td class="num">' + offHtml + '</td></tr>';
     h += '</tfoot></table>';
     /* optional lines, estimates */
     var opt = [];
