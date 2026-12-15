@@ -193,3 +193,8 @@ html body main.ptiter .ptiter-unverified-dest .ptiter-dest{margin-bottom:8px}
 @media(max-width:700px){
   html body main.ptiter .ptiter-fact{grid-template-columns:1fr;gap:2px;padding:7px 0}
 }
+
+/* pcc-titer 20261215t3 — country of departure (conditional titer destinations) and extra notes */
+html body main.ptiter #titer-origin-wrap[hidden]{display:none}
+html body main.ptiter #titer-origin-wrap{min-width:0}
+html body main.ptiter .ptiter-xnote{text-align:center}

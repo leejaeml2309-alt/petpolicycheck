@@ -60,7 +60,7 @@
 <script defer="" src="/assets/i18n/ui.js?v=20261124ja1"></script>
 <script defer="" src="/assets/i18n/titer-calculator-ui.js?v=20261215t1"></script>
 <script src="/assets/js/pcc-status.js?v=20261215t2" defer></script>
-<script src="/assets/js/pcc-titer-dest.js?v=20261215t2" defer></script>
+<script src="/assets/js/pcc-titer-dest.js?v=20261215t3" defer></script>
 <script defer="" src="/assets/js/ppc-i18n.js?v=20261202es1"></script>
 <script defer="" src="/assets/js/pastilles.js?v=20261206ko1"></script>
 <style>
@@ -82,7 +82,7 @@ input,select,textarea{width:100%;max-width:420px;padding:8px 10px;border-radius:
 @media print{header,footer,.ppc-lang-sw,.no-print{display:none!important} body{background:#fff;color:#000} .print-only{display:block!important}}
 </style>
 <link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
-<link href="/assets/css/pcc-titer.css?v=20261215t1" rel="stylesheet"/>
+<link href="/assets/css/pcc-titer.css?v=20261215t3" rel="stylesheet"/>
 <link rel="stylesheet" href="/assets/css/pcc-status.css?v=20261215t1">
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261211xfer1">
 <!-- Meta Pixel Code (Meta Pixel 1150421140952610): loads only after the visitor accepts optional cookies in the cookie banner (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). No noscript pixel, so no hit without consent. -->
@@ -188,6 +188,7 @@ function deltaVs(stepDate, ref){
 function renderSteps(items, ref){
   return items.map((it,i)=>'<li><span class="ptiter-n" aria-hidden="true">'+(i+1)+'</span><div><p class="ptiter-date"><time>'+it.dateStr+'</time>'+deltaVs(it.dateObj, ref)+'</p><p class="ptiter-step-title">'+it.title+'</p></div></li>').join('');
 }
+function entryAfterFly(blood){return window.PPCTiterDest.entryAfterSample(blood)}
 function run(){
   const dest=$('dest').value, pet=$('pet').value;
   const fly=parseDay('fly'), test=parseDay('test');
@@ -196,6 +197,8 @@ function run(){
   if(!fly && !test && !noDateUnverified){ $('out').innerHTML='<p class="bad">'+T('titer.out.err.nodate','Pick a flight date.')+'</p>'; return; }
   const XD=window.PPCTiterDest;
   const isNew=!!(XD && !XD.isLegacy(dest) && XD.has(dest));
+  const isCond=!!(XD && XD.isCond && XD.isCond(dest));
+  const C0=isCond?XD.calc(dest):null;
   if(isNew){
     const C=XD.calc(dest);
     if(C.unverified){
@@ -204,13 +207,15 @@ function run(){
       if(fly) u0.searchParams.set('fly',$('fly').value); else u0.searchParams.delete('fly');
       if(test) u0.searchParams.set('test',$('test').value); else u0.searchParams.delete('test');
       if(window.PPC_LANG) u0.searchParams.set('lang', window.PPC_LANG.get());
+      u0.searchParams.delete('origin');
       history.replaceState(null,'',u0); $('share').value=u0.toString();
       XD.renderFacts(dest); return;
     }
   }
-  const D=isNew?{name:XD.calc(dest).name,wait:XD.calc(dest).wait,note:XD.calc(dest).note}:DEST[dest]; const wait=D.wait;
+  const D=isCond?{name:C0.name,wait:0,note:C0.note}:isNew?{name:XD.calc(dest).name,wait:XD.calc(dest).wait,note:XD.calc(dest).note}:DEST[dest]; const wait=D.wait;
+  const condReq=isCond && C0.titerRequired;
   const destLine=(isNew?XD.label(dest):T('titer.dest.'+dest,D.name))+' · '+T('titer.pet.'+pet.toLowerCase(),pet);
-  const note=String(isNew?D.note:T('titer.note.'+dest,D.note)).replace(/\{days\}/g,String(wait)).replace(/\{wait\}/g,String(wait));
+  const note=String((isNew||(isCond&&D.note))?D.note:T('titer.note.'+dest,D.note)).replace(/\{days\}/g,String(isCond?21:wait)).replace(/\{wait\}/g,String(isCond?21:wait));
   const disc=T('titer.out.disclaimer','Planning aid only — official pages prevail. Waiting periods and entry rules vary by destination; confirm them on the destination’s official site before you book.');
   const sChip=T('titer.step.chip','Microchip');
   const sVax=T('titer.step.vax','Rabies vaccine');
@@ -221,40 +226,42 @@ function run(){
     const blood=test;
     const vax=subDays(blood, 30);
     const chip=subDays(vax, 1);
-    const entry=addDays(blood, wait);
+    const entry=condReq? XD.entryAfterSample(blood) : addDays(blood, wait);
     const cert=subDays(entry, 10);
     const n=daysBetween(new Date(), entry);
     countLbl=T('titer.form.label.remaining','Days remaining');
     countNum=n<0?'0':String(n);
     const earliest=T('titer.out.earliest','Earliest entry');
     entryHtml='<p class="ptiter-entry">'+earliest+': <time datetime="'+fmt(entry)+'">'+fmt(entry)+'</time></p>';
-    const step4=wait? fmt(entry): (fmt(cert)+' → '+fmt(entry));
+    const step4=(wait||condReq)? fmt(entry): (fmt(cert)+' → '+fmt(entry));
     items=[
       {title:sChip, dateStr:fmt(chip), dateObj:chip},
       {title:sVax, dateStr:fmt(vax), dateObj:vax},
       {title:sBlood, dateStr:fmt(blood), dateObj:blood},
-      {title:sWait, dateStr:step4, dateObj:entry}
+      {title:(isCond&&condReq)?XD.tx('step_sample_wait'):sWait, dateStr:step4, dateObj:entry}
     ];
+    if(isCond&&C0.twoSteps){ const v21=addDays(vax,21); items.splice(2,0,{title:XD.tx('step_vax21'), dateStr:fmt(v21), dateObj:v21}); }
     refDate=entry;
   } else {
-    const blood= wait? subDays(fly, wait+14): subDays(fly, 45);
+    const blood= condReq? XD.latestSampleFor(fly) : wait? subDays(fly, wait+14): subDays(fly, 45);
     const vax= subDays(blood, 30);
     const chip= subDays(vax, 1);
     const cert= subDays(fly, 10);
-    const waitEnd=wait? addDays(blood, wait): null;
+    const waitEnd=condReq? entryAfterFly(blood) : wait? addDays(blood, wait): null;
     const n=daysBetween(new Date(), fly);
     countNum=String(Math.abs(n));
     if(n>1) countLbl=T('titer.out.days_label','Days until flight');
     else if(n===1) countLbl=T('titer.out.day_label','Day until flight');
     else if(n===0){ countLbl=T('titer.out.today','Flight day'); countNum='0'; }
     else countLbl=T('titer.out.past_label','Flight date has passed');
-    const step4=wait? fmt(waitEnd): (fmt(cert)+' → '+fmt(fly));
+    const step4=(wait||condReq)? fmt(waitEnd): (fmt(cert)+' → '+fmt(fly));
     items=[
       {title:sChip, dateStr:fmt(chip), dateObj:chip},
       {title:sVax, dateStr:fmt(vax), dateObj:vax},
       {title:sBlood, dateStr:fmt(blood), dateObj:blood},
-      {title:sWait, dateStr:step4, dateObj:wait? waitEnd: cert}
+      {title:(isCond&&condReq)?XD.tx('step_sample_wait'):sWait, dateStr:step4, dateObj:(wait||condReq)? waitEnd: cert}
     ];
+    if(isCond&&C0.twoSteps){ const v21=addDays(vax,21); items.splice(2,0,{title:XD.tx('step_vax21'), dateStr:fmt(v21), dateObj:v21}); }
     refDate=fly;
   }
   const countHtml='<div class="ptiter-count" aria-live="polite"><p class="ptiter-num">'+countNum+'</p><p class="ptiter-lbl">'+countLbl+'</p>'+entryHtml+'<p class="ptiter-dest">'+destLine+'</p></div>';
@@ -263,8 +270,10 @@ function run(){
   if(fly) u.searchParams.set('fly',$('fly').value); else u.searchParams.delete('fly');
   if(test) u.searchParams.set('test',$('test').value); else u.searchParams.delete('test');
   if(window.PPC_LANG) u.searchParams.set('lang', window.PPC_LANG.get());
+  if(isCond&&XD.getOrigin()) u.searchParams.set('origin', XD.getOrigin()); else u.searchParams.delete('origin');
   history.replaceState(null,'',u); $('share').value=u.toString();
   if(XD) XD.renderFacts(dest);
+  if(XD&&XD.renderNotes) XD.renderNotes(dest);
 }
 function card(){
   const root=document.querySelector('#out .ptiter-result');
@@ -426,6 +435,7 @@ function boot(){
   const q=new URLSearchParams(location.search);
   const XD=window.PPCTiterDest;
   if(q.get('dest')&&(DEST[q.get('dest')]||(XD&&XD.has(q.get('dest'))))) $('dest').value=q.get('dest');
+  if(XD&&XD.buildOrigin) XD.buildOrigin();
   if(q.get('fly')) $('fly').value=q.get('fly');
   if(q.get('test')) $('test').value=q.get('test');
   if(q.get('pet')) $('pet').value=q.get('pet');
@@ -433,11 +443,12 @@ function boot(){
   const onFields=()=>{ if($('fly').value||$('test').value) run(); else { $('out').innerHTML=''; if(XD) XD.renderFacts($('dest').value); } };
   ['input','change'].forEach(ev=>{
     ['fly','test','dest','pet'].forEach(function(id){ $(id).addEventListener(ev,onFields); });
+  if(ev==='change'){ const os=$('titer-origin'); if(os) os.addEventListener('change',()=>{ if(XD&&XD.setOrigin) XD.setOrigin(os.value); onFields(); }); }
   });
   if(q.get('fly')||q.get('test')||(q.get('dest')&&XD&&XD.has(q.get('dest'))&&!XD.isLegacy(q.get('dest'))&&XD.calc(q.get('dest')).unverified)) run();
 }
 window.addEventListener('DOMContentLoaded',()=>{ const XD=window.PPCTiterDest; if(XD&&XD.ready) XD.ready.then(boot,boot); else boot(); });
-window.addEventListener('ppc:lang',()=>{ const XD=window.PPCTiterDest; if(XD) XD.addOptions(); if($('out').innerHTML) run(); });
+window.addEventListener('ppc:lang',()=>{ const XD=window.PPCTiterDest; if(XD) XD.addOptions(); if(XD&&XD.buildOrigin) XD.buildOrigin(); if($('out').innerHTML) run(); });
 })();
 </script>
 </main>
