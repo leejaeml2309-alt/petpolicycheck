@@ -42,7 +42,7 @@ function countries(){var L=(CTXP&&(CTXP.countries||CTXP))||[];var codes=Array.is
   if(codes.indexOf('HI')<0&&D.frame.countries.HI)codes.push('HI');
   if(codes.indexOf('DO')<0&&D.frame.countries.DO)codes.push('DO'); /* Dominican Republic: in desk data, absent from pcc-countries.json */
   codes=codes.filter(function(c){return D.frame.countries[c];});
-  return codes.map(function(c){return [c,cname(c)];}).sort(function(a,b){return a[1].localeCompare(b[1],LOC);});}
+  return codes.map(function(c){return [c,dxCname(c)];}) /* 15/12/2026: localised names (desk-i18n.json countries) for DO / HI too */.sort(function(a,b){return a[1].localeCompare(b[1],LOC);});}
 function airports(){return (APX&&APX.airports)||[];}
 function airportById(i){return airports().filter(function(a){return a.iata===i;})[0]||null;}
 function originCountryOf(i){var a=airportById(i);if(!a)return null;var o=FEES&&FEES.origins&&FEES.origins[i];if(o&&o.country)return o.country;return a.country&&a.country!=='ZZ'?a.country:null;}
