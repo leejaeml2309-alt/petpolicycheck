@@ -936,10 +936,10 @@
   }
   /* lot5: every direct-routes*.json listed in direct-routes-index.json (a browser cannot list a folder); fallback pcc-direct-routes.json */
   function loadDirect() {
-    return getOpt('/assets/data/direct-routes-index.json?v=20261215p8').then(function (idx) {
+    return getOpt('/assets/data/direct-routes-index.json?v=20261215p11').then(function (idx) {
       var files = idx && Array.isArray(idx.files) ? idx.files : [];
-      if (!files.length) return getOpt('/assets/data/pcc-direct-routes.json?v=20261215p8');
-      return Promise.all(files.map(function (f) { return getOpt('/assets/data/' + f + '?v=20261215p8'); })).then(function (parts) {
+      if (!files.length) return getOpt('/assets/data/pcc-direct-routes.json?v=20261215p11');
+      return Promise.all(files.map(function (f) { return getOpt('/assets/data/' + f + '?v=20261215p11'); })).then(function (parts) {
         var m = {}, any = false;
         parts.forEach(function (d) {
           if (!d || typeof d !== 'object') return;
@@ -955,13 +955,13 @@
             });
           });
         });
-        return any ? m : getOpt('/assets/data/pcc-direct-routes.json?v=20261215p8');
+        return any ? m : getOpt('/assets/data/pcc-direct-routes.json?v=20261215p11');
       });
     });
   }
   function getJSON(u) { return fetch(u, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
   function getOpt(u) { return getJSON(u).catch(function () { return null; }); }
-  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261215p8'), getJSON('/airlines/data/compare-airlines.json?v=20261203p'), getOpt('/assets/data/pcc-airports.json?v=20261215p8'), getOpt('/assets/data/pcc-countries.json?v=20261215p8'), getOpt('/assets/data/pcc-airlines.json?v=20261215p8'), getOpt('/assets/data/pcc-country-airlines.json?v=20261215p8'), loadDirect(), getOpt('/assets/data/cabin-class.json?v=20261215p8'), getOpt('/assets/data/airline-zones.json?v=20261215p8')]).then(function (x) {
+  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261215p11'), getJSON('/airlines/data/compare-airlines.json?v=20261203p'), getOpt('/assets/data/pcc-airports.json?v=20261215p11'), getOpt('/assets/data/pcc-countries.json?v=20261215p11'), getOpt('/assets/data/pcc-airlines.json?v=20261215p11'), getOpt('/assets/data/pcc-country-airlines.json?v=20261215p11'), loadDirect(), getOpt('/assets/data/cabin-class.json?v=20261215p11'), getOpt('/assets/data/airline-zones.json?v=20261215p11')]).then(function (x) {
     CAX = x[5]; DRX = x[6]; CLX = x[7]; ZNX = x[8]; if (window.PCCAirlineFilter.setZones) window.PCCAirlineFilter.setZones(ZNX);
     R = x[0]; APX = x[2]; CTX = x[3]; ALX = x[4];
     (x[1].airlines || []).forEach(function (a) { AIR[a.slug] = a; });
