@@ -16,6 +16,7 @@
   };
   var CSS = '.pcc-ds-note{display:block;margin:4px 0 0;font-size:.82rem;line-height:1.35;font-weight:500;color:inherit;opacity:.92}' +
     '.pcc-ds-note.is-none{font-weight:700;opacity:1;color:#ffd58a}.pcc-ds-note:empty{display:none}' +
+    '.gen-field .pcc-ds-note{opacity:1}.gen-field .pcc-ds-note.is-none{color:#8a3300}' +
     'input.pcc-ds-q[aria-invalid="true"]{border-color:#ffd58a!important}' +
     '.pcc-ds-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}';
   function norm(s) {
@@ -54,20 +55,21 @@
     });
     return terms;
   }
-  /* -> { codes: [...], tier: 'exact' | 'prefix' | 'none' }  (no random pick: only exact names, then exact IATA + word-prefix matches) */
+  /* -> { codes: [...], tier: 1 | 2 | 3 | 0 }. Tier 1: the full text is a country name, synonym or city. Tier 2: full IATA code or the start of a country name (2+ letters).
+     Tier 3: the start of a city name (3+ letters). The first tier with a result wins. Matching is always from the START of the term, never inside it
+     ("pa" no longer finds "Japan"), and a text that matches nothing returns no country at all. */
   function search(terms, q) {
-    var n = norm(q), exact = {}, soft = {};
-    if (!n) return { codes: [], tier: 'none' };
+    var n = norm(q), t1 = {}, t2 = {}, t3 = {};
+    if (!n) return { codes: [], tier: 0 };
     terms.forEach(function (e) {
-      if (e.t === n) { if (e.k === 'iata') soft[e.c] = 1; else exact[e.c] = 1; return; }
-      if (e.k === 'iata') return;                       /* an IATA code matches only when typed in full */
-      if (e.k === 'city' && n.length < 3) return;       /* 1-2 letters never match a city */
-      if (e.t.indexOf(n) === 0 || (' ' + e.t).indexOf(' ' + n) > -1) soft[e.c] = 1;
+      if (e.t === n) { if (e.k === 'iata') t2[e.c] = 1; else t1[e.c] = 1; return; }
+      if (e.k === 'iata' || e.t.indexOf(n) !== 0) return;      /* an IATA code matches only when typed in full */
+      if (e.k === 'name' && n.length >= 2) t2[e.c] = 1;
+      else if (e.k === 'city' && n.length >= 3) t3[e.c] = 1;
     });
-    var ex = Object.keys(exact);
-    if (ex.length) return { codes: ex, tier: 'exact' };
-    var so = Object.keys(soft);
-    return { codes: so, tier: so.length ? 'prefix' : 'none' };
+    var tiers = [t1, t2, t3];
+    for (var i = 0; i < 3; i++) { var k = Object.keys(tiers[i]); if (k.length) return { codes: k, tier: i + 1 }; }
+    return { codes: [], tier: 0 };
   }
   function attach(sel, o) {
     o = o || {};
@@ -94,6 +96,7 @@
       if (!terms) { loadAliases(o.dataUrl).then(function (AL) { terms = buildIndex(optList().map(function (x) { return x.value; }), o, AL); apply(); }); return; }
       if (base === null) base = sel.value;                /* selection before this search started */
       var r = search(terms, q);
+      if (norm(q).length < 2) { showOnly(r.codes.length ? r.codes : null); note.textContent = ''; note.className = 'pcc-ds-note'; inp.removeAttribute('aria-invalid'); setValue(base); return; } /* 1 letter: only narrows the list, never changes the selection */
       if (r.codes.length === 1) {
         showOnly(r.codes); setValue(r.codes[0]); inp.removeAttribute('aria-invalid');
         note.className = 'pcc-ds-note'; note.textContent = fmt(L.one, { q: q, c: names(r.codes[0]) });
