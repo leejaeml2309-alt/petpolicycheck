@@ -8,6 +8,9 @@
 // passports with a public QR verify record (6 fields), unlimited airline rule-change alert subscriptions flagged
 // from the dated Updates log, and hooks for logo / export / partner badge. No free trial on Pro.
 
+import { getSeen, listedFares, monthOf, refreshSeen, seenAllowed, validRoute, DEST_AIRPORTS, SEEN_SOURCE, type SeenStore } from "./seen_fares.ts";
+import { affiliateUrl, searchPath, type FlightsCfg } from "./flights.ts";
+import { PET_AIRLINES } from "./pet_airlines.ts";
 import { crateAction, type CrateStore } from "./crate.ts";
 export type Plan = "starter" | "pro";
 export type Account = {
@@ -24,7 +27,7 @@ export type Seat = {
   id: string; account_id: string; label: string; key_hash: string; key_last4: string;
   session_nonce?: string | null; created_at: string; last_login_at?: string | null; revoked_at?: string | null;
 };
-export type Route = { from: string; to: string; state?: string; airline?: string; pet?: string; date?: string; ret?: string; retdate?: string };
+export type Route = { from: string; dep?: string; to: string; state?: string; airline?: string; pet?: string; date?: string; ret?: string; retdate?: string };
 export type PassportRow = { ref: string; route: Route; langs: string[]; client_ref: string | null; created_at: string; verify_id?: string | null; verify_status?: string | null; pet_name?: string | null };
 // The ONLY fields the public QR verify endpoint may return.
 export const VERIFY_FIELDS = ["pet_name", "species", "corridor", "date", "agency", "status"] as const;
@@ -77,7 +80,7 @@ async function logoDataUrl(cfg: Cfg, path: string | null | undefined) {
 export type FareRow = { airline: string; date: string; price: number; currency: string; collected_at: string; source: string; source_url?: string | null; real: boolean;
   // optional (Travelpayouts provider): age basis of collected_at, flight number, pet acceptance from PCC airline data
   age_basis?: "found_at" | "within_48h"; flight?: string; pet?: { cabin: boolean; hold: boolean; policy_url: string; checked: string };
-  near?: number };   // nearest recorded fare: days from the chosen date (-3..3), airline shown on the partner site
+  near?: number; transfers?: number; trip_class?: number };   // nearest recorded fare: days from the chosen date (-3..3), airline shown on the partner site
 export type FaresProvider = (route: Route) => Promise<FareRow[]>;
 export function cleanFares(rows: unknown): FareRow[] {
   if (!Array.isArray(rows)) return [];
@@ -87,12 +90,16 @@ export function cleanFares(rows: unknown): FareRow[] {
       collected_at: String(r.collected_at || "").slice(0, 25), source: String(r.source).slice(0, 80), source_url: r.source_url ? String(r.source_url).slice(0, 300) : null, real: r.real === true,
       ...(w48 ? { age_basis: "within_48h" as const } : r.age_basis === "found_at" ? { age_basis: "found_at" as const } : {}),
       ...(r.flight ? { flight: String(r.flight).slice(0, 10) } : {}),
+      ...(Number.isInteger(r.transfers) && r.transfers >= 0 && r.transfers < 6 ? { transfers: r.transfers as number } : {}),
+      ...(r.trip_class === 0 ? { trip_class: 0 } : {}),
       ...(Number.isInteger(r.near) && Math.abs(r.near) <= 3 ? { near: r.near as number } : {}),
       ...(r.pet ? { pet: { cabin: !!r.pet.cabin, hold: !!r.pet.hold, policy_url: String(r.pet.policy_url || "").slice(0, 300), checked: String(r.pet.checked || "").slice(0, 10) } } : {}) }];
   });
 }
 export type UpdateItem = { slug: string; name: string; date: string; iso: string | null; text: string; src: string };
 export type Cfg = {
+  // 16/12/2026 recently seen prices (seen_fares.ts): Travelpayouts config (server-side token), cache store, cron caller check
+  seenCfg?: FlightsCfg | null; seenStore?: SeenStore; cronOk?: (header: string) => Promise<boolean>;
   productIds: string[]; verifyUrl: string; secret: string; origins: string[];
   pingSecret?: string; now?: () => Date; fetch?: typeof fetch; reverifyHours?: number;
   // Pro (all optional: with no Pro product id the Pro tier stays closed)
@@ -387,6 +394,33 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
     return json(200, { badge: "verified-pet-friendly-partner", kind: "subscription", agency: b.agency, active: b.active, member_since: b.member_since }, null, cfg, { "access-control-allow-origin": "*" });
   }
 
+  // PUBLIC (no session, read-only, rate-limited): the single cheapest RECENTLY SEEN price for departure airport -> destination
+  // country among the airlines listed by the planner. Token stays server-side; served from the cache (fetched on demand when stale).
+  if (action === "seen-fare") {
+    let b: any = {}; try { b = await req.clone().json(); } catch { b = {}; }
+    const from = String(b.from || "").toUpperCase().slice(0, 8), to = String(b.to || "").toUpperCase().slice(0, 8);
+    const slugs: string[] = Array.isArray(b.airlines) ? b.airlines.slice(0, 40).map((x: unknown) => String(x).toLowerCase().slice(0, 30)) : [];
+    const cls = ["economy", "business", "first"].includes(b.cls) ? b.cls : "economy";
+    if (!validRoute(from, to)) return json(400, { error: "bad_route" }, origin, cfg);
+    if (!cfg.seenStore) return json(200, { status: "off" }, origin, cfg);
+    if (cls !== "economy") return json(200, { status: "no_class", cls }, origin, cfg);   // the Data API carries economy prices only
+    const ip = (req.headers.get("x-forwarded-for") || req.headers.get("cf-connecting-ip") || "anon").split(",")[0].trim().slice(0, 64);
+    if (!seenAllowed("ip:" + ip, now)) return json(200, { status: "busy" }, origin, cfg);   // 200 + busy: no console error in the browser
+    const e = await getSeen(cfg.seenCfg ?? null, cfg.seenStore, from, to, "", now);
+    const f = listedFares(e, slugs)[0];
+    if (!f) return json(200, { status: "none", fetched_at: e?.fetched_at ?? null }, origin, cfg);
+    return json(200, { status: "ok", source: SEEN_SOURCE, fetched_at: e!.fetched_at, fare: { airline_iata: f.airline_iata, airline_slug: f.airline_slug, price: f.price,
+      currency: f.currency, departure_at: f.departure_at, transfers: f.transfers, origin_airport: f.origin_airport, destination_airport: f.destination_airport,
+      collected_at: f.collected_at, url: f.url } }, origin, cfg);
+  }
+  // CRON (pg_cron, once a day): refresh the seen-price cache. Caller checked against the Vault secret (x-petdesk-cron).
+  if (action === "fares-refresh") {
+    const ok = cfg.cronOk ? await cfg.cronOk(req.headers.get("x-petdesk-cron") || "") : false;
+    if (!ok) return json(403, { error: "forbidden" }, origin, cfg);
+    if (!cfg.seenStore || !cfg.seenCfg?.token) return json(200, { status: "off" }, origin, cfg);
+    return json(200, { status: "ok", ...(await refreshSeen(cfg.seenCfg, cfg.seenStore, now)) }, origin, cfg);
+  }
+
   // Fail closed: never sign or read sessions with a weak or missing key.
   if (!secretOk(cfg)) return json(503, { error: "not_configured" }, origin, cfg);
 
@@ -465,6 +499,21 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
   if (action === "fares") {
     if (!pro) return json(403, { error: "enterprise_only" }, origin, cfg);
     const p = await store.getPassport(a.id, clean(body.ref, 40)); if (!p) return json(404, { error: "not_found" }, origin, cfg);
+    // 16/12/2026: recently seen prices for EACH airline listed on the Desk (departure airport from the form, destination country
+    // from the stored passport). Month of the travel date when given. Economy only (trip_class 0).
+    if (cfg.seenStore) {
+      const dep = String(body.dep || p.route.dep || "").toUpperCase().slice(0, 8), country = String(p.route.to || "").toUpperCase();
+      const slugs: string[] = Array.isArray(body.airlines) ? body.airlines.slice(0, 40).map((x: unknown) => String(x).toLowerCase().slice(0, 30)) : [];
+      if (!validRoute(dep, country)) return json(200, { fares: [], provider: "on", seen: true, error: "bad_route" }, origin, cfg);
+      const month = monthOf(p.route.date);
+      const e = await getSeen(cfg.seenCfg ?? null, cfg.seenStore, dep, country, month, now);
+      const rows = cleanFares(listedFares(e, slugs).map((f) => ({ airline: (PET_AIRLINES[f.airline_iata]?.name || f.airline_slug || f.airline_iata) + " (" + f.airline_iata + ")",
+        flight: f.airline_iata, date: f.departure_at.slice(0, 10), price: f.price, currency: f.currency, collected_at: f.collected_at, source: SEEN_SOURCE,
+        source_url: f.url, real: true, transfers: f.transfers, trip_class: 0 })));
+      const d0 = (DEST_AIRPORTS[country] || [])[0], sdate = p.route.date && /^\d{4}-\d{2}-\d{2}$/.test(p.route.date) ? p.route.date : "";
+      const search_url = cfg.seenCfg && d0 && sdate ? affiliateUrl(cfg.seenCfg, "https://www.aviasales.com" + searchPath(dep, d0, sdate)) : null;
+      return json(200, { fares: rows, provider: "on", seen: true, fetched_at: e?.fetched_at ?? null, search_url }, origin, cfg);
+    }
     if (!cfg.fares) return json(200, { fares: [], provider: null }, origin, cfg);
     let rows: FareRow[] = []; try { rows = cleanFares(await cfg.fares(p.route)); } catch { return json(200, { fares: [], provider: "error" }, origin, cfg); }
     return json(200, { fares: rows, provider: "on", search_url: cfg.faresSearchUrl ? cfg.faresSearchUrl(p.route) : null }, origin, cfg);
@@ -492,7 +541,7 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
     const ref = clean(body.ref, 40); if (!ref) return json(400, { error: "route" }, origin, cfg);
     const r = body.route || {};
     const route: Route = { from: clean(r.from, 40), to: clean(r.to, 40), state: clean(r.state, 40), airline: clean(r.airline, 40),
-      pet: clean(r.pet, 10), date: clean(r.date, 10), ret: clean(r.ret, 10), retdate: clean(r.retdate, 10) };
+      pet: clean(r.pet, 10), date: clean(r.date, 10), ret: clean(r.ret, 10), retdate: clean(r.retdate, 10), ...(/^[A-Z]{3}$/.test(String(r.dep || "")) ? { dep: String(r.dep) } : {}) };
     if (!route.from || !route.to) return json(400, { error: "route" }, origin, cfg);
     const langs = Array.isArray(body.langs) ? body.langs.map((x: unknown) => clean(x, 2)) : [];
     if (langs.length !== 2 || langs[0] === langs[1] || !langs.every((l: string) => LANGS.includes(l))) return json(400, { error: "langs" }, origin, cfg);
@@ -526,7 +575,7 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
   if (action === "issue") {
     const r = body.route || {};
     const route: Route = { from: clean(r.from, 40), to: clean(r.to, 40), state: clean(r.state, 40), airline: clean(r.airline, 40),
-      pet: clean(r.pet, 10), date: clean(r.date, 10), ret: clean(r.ret, 10), retdate: clean(r.retdate, 10) };
+      pet: clean(r.pet, 10), date: clean(r.date, 10), ret: clean(r.ret, 10), retdate: clean(r.retdate, 10), ...(/^[A-Z]{3}$/.test(String(r.dep || "")) ? { dep: String(r.dep) } : {}) };
     if (!route.from || !route.to) return json(400, { error: "route" }, origin, cfg);
     const langs = Array.isArray(body.langs) ? body.langs.map((x: unknown) => clean(x, 2)) : [];
     if (langs.length !== 2 || langs[0] === langs[1] || !langs.every((l: string) => LANGS.includes(l))) return json(400, { error: "langs" }, origin, cfg);

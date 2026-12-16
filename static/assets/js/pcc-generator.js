@@ -37,6 +37,8 @@ var STEP=1, STEPS=5, GOTO_SCROLL=false;
 
 /* ---------- data ---------- */
 function cname(c){var x=CTXP&&(CTXP.countries||CTXP);if(Array.isArray(x)){var m=x.filter(function(y){return y.code===c;})[0];if(m&&m.names)return m.names[DL]||m.names.en;}
+  /* 16/12/2026: DO / HI are not in pcc-countries.json -> localised desk-i18n.json name, never the English frame name ("Hawaii (US state)") */
+  if(typeof DX!=='undefined'&&DX&&DX.countries&&DX.countries[c]&&DX.countries[c][DL])return DX.countries[c][DL];
   return D.frame.countries[c]?D.frame.countries[c].name:c;}
 function countries(){var L=(CTXP&&(CTXP.countries||CTXP))||[];var codes=Array.isArray(L)?L.map(function(y){return y.code;}):Object.keys(D.frame.countries);
   if(codes.indexOf('HI')<0&&D.frame.countries.HI)codes.push('HI');
@@ -114,7 +116,7 @@ function deskGroups(){
   all.forEach(function(x){CLS[x]=F.classify(x,deskCtx(x));});
   var unavail=all.filter(function(x){return CLS[x].bucket==='unavailable';});
   var collapsed=all.filter(function(x){return CLS[x].bucket==='collapsed';});
-  return {direct:P.direct.filter(function(x){return CLS[x].bucket==='main';}),unconfirmed:P.unconfirmed.filter(function(x){return CLS[x].bucket==='main';}),
+  return {raw:all.length,direct:P.direct.filter(function(x){return CLS[x].bucket==='main';}),unconfirmed:P.unconfirmed.filter(function(x){return CLS[x].bucket==='main';}),
     collapsed:collapsed,unavail:unavail,CLS:CLS,info:P.info,allDirect:P.direct};
 }
 function deskSelectable(){var G=deskGroups();return G.direct.concat(G.unconfirmed).concat(G.collapsed);}
@@ -189,6 +191,8 @@ function akHtml(n){n=String(n==null?'':n);n=twText(n);var m=n.match(AK_RE);if(!m
   if(DL==='ja'&&AK_AND.ja)return '<span translate="no">'+esc(m[1])+'</span>（<span translate="no">'+esc(m[2])+'</span>'+w+'）';
   return '<span translate="no">'+esc(m[1])+'</span> ('+esc(w)+' <span translate="no">'+esc(m[2])+'</span>)';}
 function airlineLabelRaw(slug){var a=airlineById(slug);if(a)return a.name;var c=cmpAirline(slug);return c?(c.short||c.name):slug;}
+/* 16/12/2026 NO-GO PR #32: fare rows come from the server as Name (IATA); localise the name (Alaska / Hawaiian, Trinity) */
+function fareName(s){s=String(s==null?'':s);var m=/^(.*) \(([A-Z0-9]{2})\)$/.exec(s);return m?akText(m[1])+' ('+m[2]+')':akText(s);}
 function airlineLabel(slug){var a=airlineById(slug);if(a)return akText(a.name);var c=cmpAirline(slug);return c?(c.short||c.name):slug;}
 function airlineRow(slug,G,kind){
   var c=G.CLS[slug], direct=G.allDirect.indexOf(slug)>-1, info=G.info[slug];
@@ -216,7 +220,9 @@ function renderAirlines(){
   var wantQ=(function(){try{return (new URLSearchParams(location.search).get('airline')||'').toLowerCase();}catch(e){return '';}})();
   if(!S.airline&&wantQ&&selectable.indexOf(wantQ)>-1&&!S.airTouched)S.airline=wantQ;
   S.wantMissing=!!(wantQ&&selectable.indexOf(wantQ)<0&&G.unavail.indexOf(wantQ)<0);
-  if(!S.airline||selectable.indexOf(S.airline)<0)S.airline=G.direct[0]||G.unconfirmed[0]||G.collapsed[0]||'';
+  /* 16/12/2026 missing-prices fix: default choice = first airline with a verified official fee in each group (as the planner), never one without a price when a priced one is listed */
+  var fv=function(l){for(var i=0;i<l.length;i++){try{if(zoneFeeFor(l[i]).state==='verified')return l[i];}catch(e){}}return '';};
+  if(!S.airline||selectable.indexOf(S.airline)<0)S.airline=G.direct.length?(fv(G.direct)||G.direct[0]):G.unconfirmed.length?(fv(G.unconfirmed)||G.unconfirmed[0]):(fv(G.collapsed)||G.collapsed[0]||'');
   var h='';
   var routeTxt=S.dep+' → '+cname(S.to);
   if(G.direct.length)h+='<p class="gen-grp is-direct">'+esc(t('gen_grp_direct',{from:S.dep,country:cname(S.to)}))+'</p>'+G.direct.map(function(x){return airlineRow(x,G);}).join('');
@@ -230,7 +236,8 @@ function renderAirlines(){
   var want=(function(){try{return (new URLSearchParams(location.search).get('airline')||'').toLowerCase();}catch(e){return '';}})();
   G.unavail.forEach(function(x){if(want!==x)return;var note=(DL==='en'&&F.unavailableNote&&F.unavailableNote(x,ZNX))||t('gen_va_unavailable');
     h+='<p class="gen-unavail" data-airline-unavailable="'+esc(x)+'"><b>'+akHtml(airlineLabelRaw(x))+'</b>: '+esc(note)+'</p>';});
-  box.innerHTML=h||'<p class="gen-empty">'+esc(t('gen_none_mode'))+'</p>';
+  /* 16/12/2026 missing-prices fix: say why the list is empty (no documented airline for the country vs none accepts in this mode/class) */
+  box.innerHTML=h||(G.raw?'<p class="gen-empty">'+esc(t('gen_none_mode'))+'</p>':'<p class="gen-empty"><b>'+esc(t('gen_unv_title'))+'</b> '+esc(t('gen_no_airlines',{country:cname(S.to)}))+'</p>');
   $('#gen-air-lead').textContent=t('gen_air_lead',{pet:t(S.pet==='cat'?'gen_pet_cat_l':'gen_pet_dog_l'),route:routeTxt})+' · '+t('gen_total_w',{kg:Math.round((S.weight+S.crate)*10)/10});
   var all=$('#gen-all-air');if(all&&all.parentNode)all.parentNode.hidden=true;
 }
@@ -289,7 +296,7 @@ var CFIA_SRC_LABEL={en:'CFIA: exporting dogs, cats and ferrets from Canada to th
 var CFIA_STEP={en:'Canada: the EU animal health certificate, completed and signed by a licensed veterinarian, must be endorsed by an official CFIA veterinarian before the pet leaves Canada (appointment required).',fr:'Canada : le certificat sanitaire de l’UE, rempli et signé par un vétérinaire agréé, doit être visé par un vétérinaire officiel de l’ACIA avant que l’animal quitte le Canada (rendez-vous requis).',de:'Kanada: Das EU-Tiergesundheitszeugnis, das von einem zugelassenen Tierarzt ausgefüllt und unterschrieben wird, muss vor der Ausreise des Tieres aus Kanada von einem amtlichen CFIA-Tierarzt bestätigt werden (Termin erforderlich).',es:'Canadá: el certificado zoosanitario de la UE, cumplimentado y firmado por un veterinario autorizado, debe ser refrendado por un veterinario oficial de la CFIA antes de que el animal salga de Canadá (se requiere cita).',it:'Canada: il certificato sanitario UE, compilato e firmato da un veterinario autorizzato, deve essere vidimato da un veterinario ufficiale della CFIA prima che l’animale lasci il Canada (appuntamento necessario).',ja:'カナダ：認定獣医師が記入・署名したEU動物衛生証明書は、ペットがカナダを出国する前にCFIAの公式獣医師による裏書きを受ける必要があります（予約が必要）。'};
 var CFIA_WHEN={en:'Before departure',fr:'Avant le départ',de:'Vor der Abreise',es:'Antes de la salida',it:'Prima della partenza',ja:'出発前'};
 function fromCanadaToFR(){return S.to==='FR'&&(originCountryOf(S.dep)||S.from)==='CA';}
-function entryAuth(list){list=list||[];if(!fromCanadaToFR())return list;return list.map(function(e){return /aphis\.usda\.gov/.test(e[1]||'')?[CFIA_SRC_LABEL[DL]||CFIA_SRC_LABEL.en,CFIA_EU_URL]:e;});}
+function entryAuth(list){/* 16/12/2026: IN, IT, PH, ES, TH, HI store the authority as a plain name without URL -> no source link (crashed the Desk result) */list=Array.isArray(list)?list:[];if(!fromCanadaToFR())return list;return list.map(function(e){return /aphis\.usda\.gov/.test(e[1]||'')?[CFIA_SRC_LABEL[DL]||CFIA_SRC_LABEL.en,CFIA_EU_URL]:e;});}
 function entrySummary(to){
   var C=D.frame.countries[to]||{};
   if(to==='FR'){var f=fix('fr_entry_summary');if(f){var v=(f.variants||[]).filter(function(x){return x.id===(S.from==='US'?'fr_entry_from_us':'fr_entry_from_other');})[0];if(v)return txt(v.text);}}
@@ -343,7 +350,22 @@ function faresAge(f){
 function faresUtc(iso){var ts=Date.parse(iso);return isNaN(ts)?'':new Date(ts).toISOString().slice(0,16).replace('T',' ')+' UTC';}
 function live(u){return u?'<a class="gen-live" href="'+esc(u)+'" target="_blank" rel="sponsored noopener">'+esc(t('gen_check_live'))+'</a><span class="gen-url">'+esc(u)+'</span>':'';}
 function nearLabel(n){return n===0?t('gen_near_same'):t(n>0?(n===1?'gen_near_after1':'gen_near_after'):(n===-1?'gen_near_before1':'gen_near_before'),{n:Math.abs(n)});}
+/* 16/12/2026 Aviasales: recently SEEN prices, one per airline listed on the Desk (server action fares, seen mode). Never « live », never an in-house range. */
+function stopsTxt(n){return n===0?t('gen_stops0'):n===1?t('gen_stops1'):n>1?t('gen_stopsn',{n:n}):'';}
+function seenLink(u,k){return u?'<a class="gen-live" href="'+esc(u)+'" target="_blank" rel="noopener sponsored">'+esc(t(k||'gen_seen_cta'))+' ↗</a>':'';}
+function seenMsg(){return S.cls!=='economy'?t('gen_seen_noclass',{cls:classLabel(),eco:t('gen_cls_eco')}):t('gen_seen_none');}
+function seenFaresHtml(j){var rows=j.fares||[],chosen=(airlineById(S.airline)||{}).iata;
+  var h='<p class="gen-line"><em class="gen-chip gold">'+esc(t('gen_seen_label'))+'</em></p>';
+  if(!rows.length)return h+'<p class="gen-nofare"><b>'+esc(seenMsg())+'</b></p>'+(j.search_url?'<p class="gen-line">'+seenLink(j.search_url,'gen_seen_search')+'</p>':'');
+  h+='<h3 class="gen-h3">'+esc(t('gen_seen_h'))+'</h3><ul class="gen-fares">'+rows.map(function(f){
+    return '<li class="gen-fare'+(chosen&&f.flight===chosen?' is-sel':'')+'"><div class="gen-fare-top"><span class="gen-fare-what"><b>'+esc(fareName(f.airline||''))+'</b> · '+esc(t('gen_seen_flight',{date:fdate(f.date),route:S.dep+' → '+cname(S.to)}))+'</span>'+
+      '<span class="gen-fare-price">'+esc(money(f.price))+' <small>'+esc(f.currency)+'</small></span></div>'+
+      '<p class="gen-fare-age"><b>'+esc(f.collected_at?t('gen_seen_on',{date:fdate(String(f.collected_at).slice(0,10))}):faresAge(f))+'</b>'+(f.transfers!=null?' · '+esc(stopsTxt(f.transfers)):'')+'</p>'+
+      '<p class="gen-line">'+seenLink(f.source_url)+'</p></li>';}).join('')+'</ul>';
+  return h+'<p class="gen-note">'+esc(t('gen_seen_note'))+' '+esc(t('pr_fares_source'))+': Aviasales.</p>';
+}
 function faresHtml(j){
+  if(j&&j.provider==='on'&&j.seen)return seenFaresHtml(j);
   if(!j||j.provider!=='on')return null;var rows=j.fares||[],test=rows.some(function(f){return /^TEST DATA/.test(f.source);});
   var exact=rows.filter(function(f){return f.near===undefined;}),near=rows.filter(function(f){return f.near!==undefined;});
   var h=test?'<p class="gen-test"><b>TEST DATA</b> · '+esc(t('gen_test_note'))+'</p>':'';
@@ -390,7 +412,7 @@ function overHtml(){if(!S.airline||!F)return '';var c=F.classify(S.airline,deskC
   var mode=S.mode;return '<p class="gen-line gen-over"><b>'+esc(t(mode==='hold'?'gen_hold_over':'gen_cabin_over',{max:c.over.limit,total:c.over.total,pet:S.weight}))+'</b>'+(c.over.tip?' · '+esc(t(c.over.tip==='hold'?'gen_tip_hold':'gen_tip_cabin')):'')+'</p>';}
 function classLabel(){return t({economy:'gen_cls_eco',business:'gen_cls_bus',first:'gen_cls_first'}[S.cls]||'gen_cls_eco');}
 function renderResult(P,J,FJ){
-  var noClsFare=S.cls!=='economy'&&!classFares(FJ).length;
+  var noClsFare=S.cls!=='economy'&&!classFares(FJ).length,SEEN=!!(FJ&&FJ.provider==='on'&&FJ.seen);
   var M=model(),C=D.frame.countries,a=M.a,officialSum=0,unknown=0;
   var officialHi=0;
   M.fees.forEach(function(f){if(f.calcAmount!=null){officialSum+=f.calcAmount;officialHi+=f.calcAmount;}else if(f.amount==null)unknown++;else{officialSum+=f.amount;officialHi+=(f.amountHi!=null?f.amountHi:f.amount);}});
@@ -421,10 +443,13 @@ function renderResult(P,J,FJ){
   var why=M.why.length?'<ul class="gen-why">'+M.why.slice(0,3).map(function(w){return '<li>'+clamp(w.x)+(w.s?'<p class="gen-line">'+src(w.s)+'</p>':'')+'</li>';}).join('')+'</ul>'+(M.why.length>3?fold(t('gen_more_n',{n:M.why.length-3}),'<ul class="gen-why">'+M.why.slice(3).map(function(w){return '<li><p>'+esc(w.x)+'</p>'+(w.s?'<p class="gen-line">'+src(w.s)+'</p>':'')+'</li>';}).join('')+'</ul>'):''):'';
   var nx=M.next?'<p class="gen-next"><span class="gen-lbl">'+esc(t('gen_next'))+'</span><b>'+esc(fdate(M.next.date))+'</b> · '+esc(t('gen_in_days',{n:days(M.next.date,today())}))+'</p>'+clamp(M.next.text)+'<p class="gen-line">'+src(M.next.source)+'</p>':'<p class="gen-next"><span class="gen-lbl">'+esc(t('gen_next'))+'</span>'+esc(t('gen_next_none'))+'</p>';
   var br='<ul class="gen-sum">'+M.fees.map(function(f){return '<li><span>'+esc(f.label)+(f.qty>1?' × '+f.qty:'')+'</span><b>'+(f.zstate?feeShow(f):f.amount==null?esc(t('gen_fee_tbd')):esc(money(f.amount)))+'</b></li>';}).join('')+
-    '<li><span>'+esc(fare?t('gen_sum_fare_air',{airline:akText(a.name),date:fdate(fare.date),age:faresAge(fare)}):t(E.mode==='other'?'gen_sum_notincl':noClsFare?'gen_fare_noclass':'gen_sum_nofare',{cls:classLabel()}))+'</span><b>'+(fare?esc(money(fare.price)):'—')+'</b></li></ul>';
+    '<li><span>'+esc(SEEN?(fare?t('gen_seen_sum',{airline:akText(a.name),date:fdate(fare.date)}):noClsFare?seenMsg():t('gen_seen_nofare_air',{airline:a?akText(a.name):''})):
+      fare?t('gen_sum_fare_air',{airline:akText(a.name),date:fdate(fare.date),age:faresAge(fare)}):t(E.mode==='other'?'gen_sum_notincl':noClsFare?'gen_fare_noclass':'gen_sum_nofare',{cls:classLabel()}))+'</span><b>'+(fare?esc(money(fare.price)):esc(t('gen_fare_notincl')))+'</b></li></ul>';
   var stub='<div class="gen-stub"><span class="gen-lbl">'+esc(t(E.mode==='included'?'gen_total':'gen_total_fees'))+'</span><b class="gen-total">'+esc(totalText(total,total+(officialHi-officialSum)))+'</b><em class="gen-chip gold">'+esc(t('gen_estimate'))+'</em></div>';
   var plus='';
-  if(E.mode==='other'){var pf=E.fare,pk=E.otherName?(E.chosenName?'gen_plus_other':'gen_plus_other_nochosen'):'gen_plus_noname';
+  if(SEEN&&E.mode==='other'){var sf=E.fare;plus='<p class="gen-plus"><b>'+esc(t('gen_seen_other',{airline:fareName(E.otherName||sf.airline),price:money(sf.price),date:fdate(sf.date),chosen:E.chosenName||''}))+'</b> <em class="gen-chip gold">'+esc(t('gen_seen_label'))+'</em> '+seenLink(sf.source_url)+'</p>';}
+  else if(SEEN&&E.mode==='none')plus='<p class="gen-plus"><b>'+esc(seenMsg())+'</b>'+(FJ.search_url?' '+seenLink(FJ.search_url,'gen_seen_search'):'')+'</p>';
+  else if(E.mode==='other'){var pf=E.fare,pk=E.otherName?(E.chosenName?'gen_plus_other':'gen_plus_other_nochosen'):'gen_plus_noname';
     plus='<p class="gen-plus"><b>'+esc(t(pk,{price:money(pf.price),airline:E.otherName,chosen:E.chosenName}))+'</b> <span class="gen-plus-age">'+esc(fdate(pf.date))+' · '+esc(faresAge(pf))+(pf.collected_at?' · '+esc(t('pr_fares_recorded',{date:faresUtc(pf.collected_at)})):'')+'</span> '+live(pf.source_url)+'</p>';}
   else if(E.mode==='none'&&FJ&&FJ.provider==='on')plus='<p class="gen-plus"><b>'+esc(noClsFare?t('gen_fare_noclass',{cls:classLabel()}):t('pr_fares_none'))+'</b>'+(FJ.search_url?' '+live(FJ.search_url):'')+'</p>';
   var short=ticket('gen-answer','#8b9ce2',t('gen_answer_h'),
@@ -446,7 +471,7 @@ function renderResult(P,J,FJ){
       clamp((ENGINE.clientText?ENGINE.clientText(s.text,DL):s.text))+'<p class="gen-line">'+src(s.source)+'</p></li>';}).join('')+'</ol>';
   var FJc=FJ?Object.assign({},FJ,{fares:classFares(FJ)}):FJ,fh=faresHtml(FJc);
   /* minor (independent check): one coherent fare message. Business/First without fares for that class -> "Fare not available for this class" everywhere */
-  if(fh&&noClsFare)fh='<p class="gen-nofare"><b>'+esc(t('gen_fare_noclass',{cls:classLabel()}))+'</b></p>';
+  if(fh&&noClsFare)fh=SEEN?seenFaresHtml({fares:[],search_url:FJ.search_url}):'<p class="gen-nofare"><b>'+esc(t('gen_fare_noclass',{cls:classLabel()}))+'</b></p>';
   if(fh)fh='<p class="gen-line gen-clsline"><span class="gen-lbl">'+esc(t('gen_class'))+'</span><b>'+esc(classLabel())+'</b></p>'+fh;
   var srcs=[];function addS(u,l){if(u&&!srcs.some(function(x){return x[0]===u;}))srcs.push([u,l]);}
   M.fees.forEach(function(f){addS(f.src,f.label);});M.steps.forEach(function(s){addS(s.source,host(s.source).split('/')[0]);});entryAuth(C[S.to].entry_authority).forEach(function(e){addS(e[1],dxAuth(e[0]));});
@@ -491,10 +516,11 @@ function openRef(ref){
   call('passport',{ref:ref}).then(function(j){
     if(j._status!==200){$('#gen-out').innerHTML='<p class="gen-msg">'+esc(t('gen_err_open'))+' <a href="../">Pet Desk</a>'+(DL==='ja'?'。':'.')+'</p>';return;}
     var P=j.passport,r=P.route||{};
+    if(r.dep&&airportById(r.dep))setDep(r.dep);
     S.from=r.from||S.from;S.to=r.to||S.to;S.state=r.state||'';S.airline=r.airline||'';S.pet=r.pet||'dog';S.date=r.date||'';S.ret=r.ret==='1'?'1':'0';S.retdate=r.retdate||'';S.pet_name=P.pet_name||'';
     if(S.airline&&!airlineById(S.airline)){var m=(D.airlines||[]).filter(function(a){return a.iata===String(S.airline).toUpperCase();})[0];S.airline=m?m.id:'';}
     var go=function(FJ){renderResult(P,j,FJ);};
-    if(j.plan==='pro')call('fares',{ref:ref}).then(function(f){go(f._status===200?f:null);});else go(null);
+    if(j.plan==='pro')call('fares',{ref:ref,dep:S.dep,airlines:deskSelectable()}).then(function(f){go(f._status===200?f:null);});else go(null);
     try{history.replaceState(null,'','?ref='+encodeURIComponent(ref));}catch(e){}
   });
 }
@@ -506,7 +532,7 @@ function create(forceNew){
   if(!validate(4))return;
   if(S._ref&&forceNew!==true)return updateOpen();
 var b=$('#gen-create');b.disabled=true;b.textContent=t('gen_creating');
-  var route={from:S.from,to:S.to,state:S.state,airline:S.airline,pet:S.pet,date:S.date,ret:S.ret,retdate:S.ret==='1'?S.retdate:''};
+  var route={from:S.from,dep:S.dep,to:S.to,state:S.state,airline:S.airline,pet:S.pet,date:S.date,ret:S.ret,retdate:S.ret==='1'?S.retdate:''};
   call('issue',{route:route,langs:[S.l1,S.l2],client_ref:S.client_ref,pet_name:S.pet_name,species:S.pet}).then(function(j){
     b.disabled=false;b.textContent=t('gen_create');
     if(j._status===200&&j.ref){try{localStorage.setItem('pd_home',S.from);}catch(e){}openRef(j.ref);}
@@ -515,7 +541,7 @@ var b=$('#gen-create');b.disabled=true;b.textContent=t('gen_creating');
 }
 function updateOpen(){
   var ref=S._ref,b=$('#gen-create');b.disabled=true;b.textContent=t('gen_creating');
-  var route={from:S.from,to:S.to,state:S.state,airline:S.airline,pet:S.pet,date:S.date,ret:S.ret,retdate:S.ret==='1'?S.retdate:''};
+  var route={from:S.from,dep:S.dep,to:S.to,state:S.state,airline:S.airline,pet:S.pet,date:S.date,ret:S.ret,retdate:S.ret==='1'?S.retdate:''};
   call('passport-update',{ref:ref,route:route,langs:[S.l1,S.l2],client_ref:S.client_ref,pet_name:S.pet_name,species:S.pet}).then(function(j){
     b.disabled=false;b.textContent=t('gen_create');
     if(j._status===200&&j.ref){openRef(j.ref);return;}
@@ -570,7 +596,7 @@ function init(){
             d[dep][c].forEach(function(x){if(x&&!seen[x.airline+'>'+x.dest_airport]){seen[x.airline+'>'+x.dest_airport]=1;lst.push(x);}});});});});
       return any?m:gj('assets/data/pcc-direct-routes.json');});});};
   Promise.all([gj('assets/data/pcc-fees-rules.json'),
-    gj('airlines/data/compare-airlines.json'),call('me'),gj('assets/data/pcc-airports.json'),gj('assets/data/pcc-country-airlines.json'),loadDirect(),gj('assets/data/pcc-departure-countries.json'),gj('assets/data/pcc-airport-operators.json'),
+    gj('airlines/data/compare-airlines.json'),call('me'),gj('assets/data/pcc-airports.json'),gj('assets/data/pcc-country-airlines.json?v=20261216ke1'),loadDirect(),gj('assets/data/pcc-departure-countries.json?v=20261216ke1'),gj('assets/data/pcc-airport-operators.json'),
     gj('assets/data/cabin-class.json'),gj('assets/data/airline-zones.json'),gj('assets/data/pcc-countries.json'),gj('assets/data/desk-texts.json'),gj('assets/data/desk-i18n.json')]).then(function(v){
     FEES=v[0]||{};CMP=v[1]||{airlines:[]};APX=v[3];CAX=v[4];DRX=v[5];DPX=v[6];OPX=v[7];CLX=v[8];ZNX=v[9];CTXP=v[10];TXT=v[11];DX=v[12];dxApplyLabels(); /* 15/12/2026: indices shifted back after pcc-airport-operators.json was added (5c72eedbf) - desk-i18n.json labels were never applied */
     if(F&&F.setZones)F.setZones(ZNX);
