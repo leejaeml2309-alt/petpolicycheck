@@ -415,7 +415,7 @@ function renderResult(P,J,FJ){
   var wl=(J&&J.white_label)||{},hd='';
   if(J){hd='<header class="gen-wl">'+(wl.logo_data_url?'<img class="gen-wl-logo" alt="'+esc(wl.agency_name)+'" src="'+esc(wl.logo_data_url)+'">':'')+
     '<div class="gen-wl-txt"><b>'+esc(wl.agency_name||J.agency_name||'')+'</b><span>'+esc(t('pr_pet'))+': '+esc(P.pet_name||S.pet_name)+' · '+esc(dxCname(S.from)+' → '+dxCname(S.to))+(P.client_ref?' · '+esc(P.client_ref):'')+'</span>'+
-    '<span>Ref <code>'+esc(P.ref)+'</code> · '+esc(fdate((P.created_at||'').slice(0,10)))+'</span></div>'+
+    '<span>Ref <code>'+esc(P.ref)+'</code> · '+esc(fdate((P.created_at||'').slice(0,10)))+(P.updated_at&&String(P.updated_at).slice(0,10)!==String(P.created_at||'').slice(0,10)?' · '+esc(UPD_LBL[DL]||UPD_LBL.en)+' '+esc(fdate(String(P.updated_at).slice(0,10))):'')+'</span></div>'+
     (J.verify_url&&typeof qrcode==='function'?'<div class="gen-qr">'+(function(){var q=qrcode(0,'M');q.addData(J.verify_url);q.make();return q.createSvgTag({cellSize:3,margin:1,scalable:true});})()+'<span>'+esc(t('qr_caption'))+'</span></div>':'')+'</header>';}
   /* 1 short answer */
   var why=M.why.length?'<ul class="gen-why">'+M.why.slice(0,3).map(function(w){return '<li>'+clamp(w.x)+(w.s?'<p class="gen-line">'+src(w.s)+'</p>':'')+'</li>';}).join('')+'</ul>'+(M.why.length>3?fold(t('gen_more_n',{n:M.why.length-3}),'<ul class="gen-why">'+M.why.slice(3).map(function(w){return '<li><p>'+esc(w.x)+'</p>'+(w.s?'<p class="gen-line">'+src(w.s)+'</p>':'')+'</li>';}).join('')+'</ul>'):''):'';
@@ -498,13 +498,30 @@ function openRef(ref){
     try{history.replaceState(null,'','?ref='+encodeURIComponent(ref));}catch(e){}
   });
 }
-function create(){
-  if(!validate(4))return;var b=$('#gen-create');b.disabled=true;b.textContent=t('gen_creating');
+/* 16/12/2026 (Marc via Manager, point H): a recalculation updates the open client file (same reference, same QR code,
+   modification date updated) instead of creating a new one. A new file is created only on the first calculation,
+   after « New client file », or with « Save as new client file » (forceNew). */
+var UPD_LBL={en:'updated',fr:'modifié le',es:'modificado el',de:'geändert am',it:'modificato il',ja:'更新日'};
+function create(forceNew){
+  if(!validate(4))return;
+  if(S._ref&&forceNew!==true)return updateOpen();
+var b=$('#gen-create');b.disabled=true;b.textContent=t('gen_creating');
   var route={from:S.from,to:S.to,state:S.state,airline:S.airline,pet:S.pet,date:S.date,ret:S.ret,retdate:S.ret==='1'?S.retdate:''};
   call('issue',{route:route,langs:[S.l1,S.l2],client_ref:S.client_ref,pet_name:S.pet_name,species:S.pet}).then(function(j){
     b.disabled=false;b.textContent=t('gen_create');
     if(j._status===200&&j.ref){try{localStorage.setItem('pd_home',S.from);}catch(e){}openRef(j.ref);}
     else msg(4,t('err_'+(j.error==='quota_reached'?'quota':(j.error||'generic'))));
+  });
+}
+function updateOpen(){
+  var ref=S._ref,b=$('#gen-create');b.disabled=true;b.textContent=t('gen_creating');
+  var route={from:S.from,to:S.to,state:S.state,airline:S.airline,pet:S.pet,date:S.date,ret:S.ret,retdate:S.ret==='1'?S.retdate:''};
+  call('passport-update',{ref:ref,route:route,langs:[S.l1,S.l2],client_ref:S.client_ref,pet_name:S.pet_name,species:S.pet}).then(function(j){
+    b.disabled=false;b.textContent=t('gen_create');
+    if(j._status===200&&j.ref){openRef(j.ref);return;}
+    if(j._status===404&&j.error==='action'){ /* server not yet updated: previous behaviour (a new file) */ S._ref=null;create(true);return;}
+    if(j._status===404){S._ref=null;create(true);return;}
+    msg(4,t('err_'+(j.error||'generic')));
   });
 }
 function prefill(){
@@ -574,6 +591,7 @@ function init(){
   $('#gen-create').addEventListener('click',create);
   window.PCCDesk={call:call,validate:validate,create:create,renderAirlines:function(){readInputs();renderAirlines();},
     /* a dossier opened by ?ref= : show its choices in the form next to it */
+    openRef:function(){return S._ref||null;},
     fillForm:function(){var v=function(id,x){var e=$('#'+id);if(e&&x!=null&&x!=='')e.value=x;};
       if($('#gen-dep')&&S.dep)v('gen-dep',S.dep);v('gen-to',S.to);v('gen-state',S.state);v('gen-date',S.date);v('gen-retdate',S.retdate);if(S.pet_name)v('gen-petname',S.pet_name);
       $$('input[name="gen-pet"]').forEach(function(x){x.checked=x.value===S.pet;});$$('input[name="gen-trip"]').forEach(function(x){x.checked=x.value===S.ret;});

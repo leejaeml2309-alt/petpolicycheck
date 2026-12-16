@@ -58,6 +58,8 @@ export interface Store {
   setAlertSubs(id: string, slugs: string[]): Promise<void>;
   exportPassports(id: string, from?: string | null, to?: string | null): Promise<ExportRow[]>;
   badgePublic(publicId: string): Promise<{ agency: string; active: boolean; member_since: string } | null>;
+  // 16/12/2026 (Marc): recalculation updates the open client file (same ref, same QR verify_id, updated_at set)
+  updatePassport?(accountId: string, ref: string, route: Route, langs: string[], clientRef: string, v: { pet_name: string; species: string; corridor: string }): Promise<{ ref: string; verify_id: string | null; updated_at: string } | null>;
 }
 // S2 hook: where agency logos go. Local = a folder; go-live = private Supabase Storage bucket "petdesk-logos".
 export interface LogoStore {
@@ -476,10 +478,31 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
   if (action === "passport") {
     const p = await store.getPassport(a.id, clean(body.ref, 40));
     if (!p) return json(404, { error: "no_passport" }, origin, cfg);
+    if (p.route && (p.route as any)._updated_at) { // 16/12/2026: modification date kept inside the route JSON (no schema change)
+      (p as any).updated_at = (p.route as any)._updated_at; const { _updated_at, ...rest } = p.route as any; p.route = rest; }
     if (!pro) return json(200, { passport: p, agency_name: a.agency_name ?? "" }, origin, cfg);
     return json(200, { passport: p, agency_name: a.agency_name ?? "", plan: "pro",
       white_label: { agency_name: a.agency_name ?? "", has_logo: !!a.logo_path, logo_data_url: await logoDataUrl(cfg, a.logo_path) },
       verify_url: p.verify_id ? verifyUrl(cfg, p.verify_id) : null }, origin, cfg);
+  }
+
+  if (action === "passport-update") { // 16/12/2026 (Marc): update the open Pro client file instead of issuing a new one
+    if (!pro) return proOnly();
+    if (!store.updatePassport) return json(404, { error: "action" }, origin, cfg);
+    const ref = clean(body.ref, 40); if (!ref) return json(400, { error: "route" }, origin, cfg);
+    const r = body.route || {};
+    const route: Route = { from: clean(r.from, 40), to: clean(r.to, 40), state: clean(r.state, 40), airline: clean(r.airline, 40),
+      pet: clean(r.pet, 10), date: clean(r.date, 10), ret: clean(r.ret, 10), retdate: clean(r.retdate, 10) };
+    if (!route.from || !route.to) return json(400, { error: "route" }, origin, cfg);
+    const langs = Array.isArray(body.langs) ? body.langs.map((x: unknown) => clean(x, 2)) : [];
+    if (langs.length !== 2 || langs[0] === langs[1] || !langs.every((l: string) => LANGS.includes(l))) return json(400, { error: "langs" }, origin, cfg);
+    const pet_name = clean(body.pet_name, 40), species = clean(body.species || route.pet, 10).toLowerCase();
+    if (!pet_name) return json(400, { error: "pet_name" }, origin, cfg);
+    if (!SPECIES.includes(species)) return json(400, { error: "species" }, origin, cfg);
+    const corridor = `${route.from}${route.state ? " (" + route.state + ")" : ""} → ${route.to}`.slice(0, 90);
+    const out = await store.updatePassport(a.id, ref, route, langs, clean(body.client_ref, 60), { pet_name, species, corridor });
+    if (!out) return json(404, { error: "no_passport" }, origin, cfg);
+    return json(200, { ref: out.ref, updated_at: out.updated_at, verify_url: out.verify_id ? verifyUrl(cfg, out.verify_id) : null }, origin, cfg);
   }
 
   if (action === "profile") {

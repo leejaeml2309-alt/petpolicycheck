@@ -75,6 +75,13 @@ const store: Store = {
       p_pet_name: v.pet_name, p_species: v.species, p_corridor: v.corridor, p_agency: v.agency, p_verify_id: v.verify_id, p_seat: seatId });
     if (error) throw new Error(error.message); return data[0];
   },
+  async updatePassport(aid, ref, route, langs, clientRef, v) {
+    const p = await one(sb.from("petdesk_passports").select("id").eq("account_id", aid).eq("ref", ref).maybeSingle()); if (!p) return null;
+    const updated_at = new Date().toISOString();
+    await one(sb.from("petdesk_passports").update({ route: { ...route, _updated_at: updated_at }, langs, client_ref: clientRef || null }).eq("id", p.id).select("id"));
+    const vr = await one(sb.from("petdesk_passport_verify").update({ pet_name: v.pet_name, species: v.species, corridor: v.corridor }).eq("passport_id", p.id).select("verify_id"));
+    return { ref, verify_id: vr[0]?.verify_id ?? null, updated_at };
+  },
   async verifyPublic(vid) { const { data, error } = await sb.rpc("petdesk_verify_public", { p_verify_id: vid }); if (error) throw error; return data?.[0] ?? null; },
   async setVerifyStatus(aid, ref, status) {
     const p = await one(sb.from("petdesk_passports").select("id").eq("account_id", aid).eq("ref", ref).maybeSingle()); if (!p) return false;

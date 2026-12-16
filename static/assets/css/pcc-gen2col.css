@@ -72,3 +72,9 @@
 /* 16/12/2026 (Manager check 7): Desk validation messages keep their light text on the burgundy box (ticket ink rule forced navy) */
 html body main.gen .ppc-ticket .ppc-ticket__body .gen-msg,html body main.gen .ppc-ticket .ppc-ticket__body p.gen-msg{color:#ffd6d6!important;-webkit-text-fill-color:#ffd6d6!important}
 html body main.gen .ppc-ticket .ppc-ticket__body .gen-msg a{color:#f3dc98!important;-webkit-text-fill-color:#f3dc98!important}
+
+/* 16/12/2026 (point H): « Save as new client file » under « Calculate my plan », secondary outline button (existing gold on navy) */
+.pcc2-savenew{display:inline-block;margin:8px 0 0;min-height:40px;padding:8px 18px;border-radius:999px;border:2px solid #d9b765;background:transparent;color:#f0d58c;font:700 .88rem/1.2 Inter,system-ui,sans-serif;cursor:pointer}
+.pcc2-savenew:hover{background:rgba(217,183,101,.16)}
+.pcc2-savenew:focus-visible{outline:3px solid #f0d58c;outline-offset:3px}
+.pcc2-savenew[hidden]{display:none!important}

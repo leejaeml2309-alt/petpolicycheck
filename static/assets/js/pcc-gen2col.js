@@ -12,7 +12,9 @@
     edit: { en: 'Edit my choices', fr: 'Modifier mes choix', de: 'Meine Auswahl ändern', es: 'Modificar mis opciones', it: 'Modifica le mie scelte', ja: '選択を変更' },
     emptyH: { en: 'Your plan will appear here', fr: 'Votre plan s’affichera ici', de: 'Ihr Plan erscheint hier', es: 'Su plan aparecerá aquí', it: 'Il suo piano apparirà qui', ja: 'ここにプランが表示されます' },
     emptyP: { en: 'Choose the departure, destination and pet, then click “Calculate my plan”.', fr: 'Choisissez le départ, la destination et l’animal, puis cliquez sur « Calculer mon plan ».', de: 'Wählen Sie Abflugort, Ziel und Tier und klicken Sie dann auf „Meinen Plan berechnen“.', es: 'Elija la salida, el destino y el animal y luego haga clic en «Calcular mi plan».', it: 'Scelga partenza, destinazione e animale, poi clicchi su «Calcola il mio piano».', ja: '出発地・目的地・ペットを選び、「プランを計算」をクリックしてください。' },
-    deskNote: { en: 'Creates the client file (reference and QR code).', fr: 'Crée le dossier client (référence et QR code).', de: 'Erstellt die Kundenakte (Referenz und QR-Code).', es: 'Crea el expediente del cliente (referencia y código QR).', it: 'Crea il fascicolo cliente (riferimento e codice QR).', ja: 'お客様ファイル（参照番号とQRコード）を作成します。' }
+    /* 16/12/2026 (point H): a recalculation updates the open client file; a new file only on the first calculation, after « New client file », or with « Save as new client file » */
+    deskNote: { en: 'The first calculation creates the client file (reference and QR code); recalculating updates this file.', fr: 'Le premier calcul crée le dossier client (référence et QR code) ; un nouveau calcul met ce dossier à jour.', de: 'Die erste Berechnung erstellt die Kundenakte (Referenz und QR-Code); eine neue Berechnung aktualisiert diese Akte.', es: 'El primer cálculo crea el expediente del cliente (referencia y código QR); un nuevo cálculo actualiza este expediente.', it: 'Il primo calcolo crea il fascicolo cliente (riferimento e codice QR); un nuovo calcolo aggiorna questo fascicolo.', ja: '最初の計算でお客様ファイル（参照番号とQRコード）が作成され、再計算するとこのファイルが更新されます。' },
+    saveNew: { en: 'Save as new client file', fr: 'Enregistrer comme nouveau dossier', de: 'Als neue Kundenakte speichern', es: 'Guardar como nuevo expediente', it: 'Salva come nuovo fascicolo', ja: '新しいファイルとして保存' }
   };
   function lang() {
     var h = d.documentElement, l = (h.getAttribute('data-desk-lang') || h.getAttribute('data-lang') || h.lang || 'en').slice(0, 2);
@@ -70,7 +72,11 @@
     var b = el('button', 'pcc2-calc-btn', tx('calc')); b.type = 'button'; b.id = 'pcc2-calc';
     var st = el('p', 'pcc2-stale', tx('stale')); st.id = 'pcc2-stale-f'; st.hidden = true; st.setAttribute('role', 'status');
     box.appendChild(b);
-    if (isDesk) box.appendChild(el('p', 'pcc2-note', tx('deskNote')));
+    if (isDesk) {
+      var sn = el('button', 'pcc2-savenew', tx('saveNew')); sn.type = 'button'; sn.id = 'pcc2-save-new'; sn.hidden = true;
+      box.appendChild(sn);
+      box.appendChild(el('p', 'pcc2-note', tx('deskNote')));
+    }
     box.appendChild(st);
     return box;
   }
@@ -202,8 +208,23 @@
     function run() {
       var api = w.PCCDesk; if (!api) return;
       for (var s = 1; s <= 3; s++) { if (!api.validate(s)) { var m = d.querySelector('.gen-panel[data-step="' + s + '"]'); if (m) scrollToEl(m); return; } }
-      busy = true; w.PCCDeskAfter = function () { busy = false; setStale(false); if (!wide()) scrollToEl(resCol.querySelector('.pcc2-restop') || d.getElementById('gen-answer') || res); else resCol.scrollTop = 0; };
+      busy = true; w.PCCDeskAfter = function () { busy = false; setStale(false); syncNew(); if (!wide()) scrollToEl(resCol.querySelector('.pcc2-restop') || d.getElementById('gen-answer') || res); else resCol.scrollTop = 0; };
       api.create();
+    }
+    /* point H: « Save as new client file » keeps a variant as a separate file */
+    var snb = d.getElementById('pcc2-save-new');
+    function openFile() { var a = w.PCCDesk; return !!(a && a.openRef && a.openRef() && hasResult()); }
+    function syncNew() { if (snb) snb.hidden = !openFile(); }
+    function runNew() {
+      var api = w.PCCDesk; if (!api) return;
+      for (var s = 1; s <= 3; s++) { if (!api.validate(s)) { var m = d.querySelector('.gen-panel[data-step="' + s + '"]'); if (m) scrollToEl(m); return; } }
+      busy = true; w.PCCDeskAfter = function () { busy = false; setStale(false); syncNew(); if (!wide()) scrollToEl(resCol.querySelector('.pcc2-restop') || d.getElementById('gen-answer') || res); else resCol.scrollTop = 0; };
+      api.create(true);
+    }
+    if (snb) snb.addEventListener('click', runNew);
+    if (snb) {
+      var gn = d.getElementById('gen-new'); if (gn) gn.addEventListener('click', function () { setTimeout(syncNew, 0); });
+      if (w.MutationObserver) new MutationObserver(syncNew).observe(res, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
     }
     box.querySelector('button').addEventListener('click', run);
     top.again.addEventListener('click', run);
