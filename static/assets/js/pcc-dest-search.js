@@ -134,6 +134,15 @@
     });
     return Object.keys(best).sort(function (a, b) { return best[a] - best[b]; }).slice(0, kind === 'dep' ? 5 : 3);
   }
+  /* 16/12/2026 (Manager check, obs. 1): 1-2 letters never show "No result"; codes whose name / city / airport starts with those letters (suggestions only) */
+  function prefixCodes(kind, E, q) {
+    var n = norm(q), best = {}; if (!n) return [];
+    E.forEach(function (e) {
+      if (e.k === 'iata') { if (kind === 'dep' && e.t.indexOf(n) === 0) { if (best[e.c] == null || e.r < best[e.c]) best[e.c] = e.r; } return; }
+      if (e.t.indexOf(n) === 0 || (e.k === 'apt' && wordPrefix(e.t, n))) { if (best[e.c] == null || e.r < best[e.c]) best[e.c] = e.r; }
+    });
+    return Object.keys(best).sort(function (a, b) { return best[a] - best[b]; });
+  }
   function attach(sel, o) {
     o = o || {};
     if (!sel || document.getElementById(sel.id + '-q')) return null;
@@ -179,6 +188,13 @@
       if (!E) return;                                         /* index not ready yet: apply() runs again when it is */
       if (base === null) base = sel.value;                   /* selection before this search started */
       var r = search(kind, E, q);
+      if (norm(q).length < 3 && !r.codes.length) { /* 1-2 letters without a match: never "No result"; suggestions starting with those letters, selection unchanged */
+        var pc = prefixCodes(kind, E, q); setValue(base); showOnly(pc.length ? pc : null);
+        if (pc.length > 1) { msg('', fmt(L.many, { n: pc.length, q: q })); chips(pc.length <= 6 ? L.pick : '', pc.length <= 6 ? pc : []); }
+        else if (pc.length === 1) { msg('', ''); chips(L.pick, pc); }
+        else { msg('', ''); chips('', []); }
+        return;
+      }
       if (norm(q).length < 2) { setValue(base); showOnly(r.codes.length ? r.codes : null); msg('', ''); chips('', []); return; } /* 1 character: never moves the selection */
       if (r.codes.length === 1) { setValue(r.codes[0]); showOnly(r.codes); msg('', fmt(L.one, { q: q, c: label(r.codes[0]) })); chips('', []); return; }
       if (r.codes.length > 1 && kind === 'dep' && r.exactPlace) { /* a city: its main airport, the others proposed */
