@@ -8,7 +8,7 @@
 // passports with a public QR verify record (6 fields), unlimited airline rule-change alert subscriptions flagged
 // from the dated Updates log, and hooks for logo / export / partner badge. No free trial on Pro.
 
-import { getSeen, listedFares, monthOf, refreshSeen, seenAllowed, validRoute, DEST_AIRPORTS, SEEN_SOURCE, type SeenStore } from "./seen_fares.ts";
+import { getSeen, listedFares, monthOf, refreshSeen, seenAllowed, validRoute, DEST_AIRPORTS, SEEN_SOURCE, SLUG_IATA, type SeenStore } from "./seen_fares.ts";
 import { affiliateUrl, searchPath, type FlightsCfg } from "./flights.ts";
 import { PET_AIRLINES } from "./pet_airlines.ts";
 import { crateAction, type CrateStore } from "./crate.ts";
@@ -407,11 +407,17 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
     const ip = (req.headers.get("x-forwarded-for") || req.headers.get("cf-connecting-ip") || "anon").split(",")[0].trim().slice(0, 64);
     if (!seenAllowed("ip:" + ip, now)) return json(200, { status: "busy" }, origin, cfg);   // 200 + busy: no console error in the browser
     const e = await getSeen(cfg.seenCfg ?? null, cfg.seenStore, from, to, "", now);
-    const f = listedFares(e, slugs)[0];
-    if (!f) return json(200, { status: "none", fetched_at: e?.fetched_at ?? null }, origin, cfg);
+    const listed = listedFares(e, slugs), f = listed[0];
+    // 17/12/2026 comparison columns: optional per-airline seen fares (body.per_airline === true), keyed by the listed slug.
+    // Additive and opt-in: callers that do not ask get exactly the previous answer.
+    const pick = (x: any) => ({ airline_iata: x.airline_iata, airline_slug: x.airline_slug, price: x.price, currency: x.currency, departure_at: x.departure_at,
+      transfers: x.transfers, origin_airport: x.origin_airport, destination_airport: x.destination_airport, collected_at: x.collected_at, url: x.url });
+    const per: Record<string, unknown> | undefined = b.per_airline === true ? {} : undefined;
+    if (per) for (const s of slugs) { const iata = SLUG_IATA[s]; const m = iata ? listed.find((x) => x.airline_iata === iata) : undefined; if (m) per[s] = pick(m); }
+    if (!f) return json(200, { status: "none", fetched_at: e?.fetched_at ?? null, ...(per ? { per_airline: per } : {}) }, origin, cfg);
     return json(200, { status: "ok", source: SEEN_SOURCE, fetched_at: e!.fetched_at, fare: { airline_iata: f.airline_iata, airline_slug: f.airline_slug, price: f.price,
       currency: f.currency, departure_at: f.departure_at, transfers: f.transfers, origin_airport: f.origin_airport, destination_airport: f.destination_airport,
-      collected_at: f.collected_at, url: f.url } }, origin, cfg);
+      collected_at: f.collected_at, url: f.url }, ...(per ? { per_airline: per } : {}) }, origin, cfg);
   }
   // CRON (pg_cron, once a day): refresh the seen-price cache. Caller checked against the Vault secret (x-petdesk-cron).
   if (action === "fares-refresh") {

@@ -69,6 +69,17 @@ Deno.test("seen-fare (public): single cheapest among listed airlines; none / no_
   assertEquals((await call(st, cfg, "seen-fare", { from: "ICN", to: "ZZ" })).status, 400);
   const off = await call(st, { ...cfg, seenStore: undefined }, "seen-fare", { from: "ICN", to: "ES", airlines: ["turkish"] }); assertEquals(off.j.status, "off");
 });
+Deno.test("seen-fare: per_airline (opt-in) gives each listed airline its own seen fare; absent without the flag", async () => {
+  _resetSeenLimits(); const st = memoryStore(), cfg = cfgFor([]);
+  const p = await call(st, cfg, "seen-fare", { from: "ICN", to: "ES", airlines: ["korean-air", "turkish", "delta"], cls: "economy", per_airline: true });
+  assertEquals(p.j.status, "ok"); assertEquals(p.j.fare.airline_iata, "TK");
+  assertEquals(p.j.per_airline.turkish.airline_iata, "TK"); assertEquals(p.j.per_airline.turkish.price, 610);
+  assert(!("delta" in p.j.per_airline)); assert(!JSON.stringify(p.j).includes("test-token"));
+  const plain = await call(st, cfg, "seen-fare", { from: "ICN", to: "ES", airlines: ["korean-air", "turkish"], cls: "economy" });
+  assert(!("per_airline" in plain.j));
+  const none = await call(st, cfg, "seen-fare", { from: "ICN", to: "ES", airlines: ["delta"], per_airline: true });
+  assertEquals(none.j.status, "none"); assertEquals(Object.keys(none.j.per_airline).length, 0);
+});
 Deno.test("seen-fare: rate-limited per IP (200 status busy, no browser console error)", async () => {
   _resetSeenLimits(); const st = memoryStore(), cfg = cfgFor([]); let last: any = null;
   for (let i = 0; i < 41; i++) last = await call(st, cfg, "seen-fare", { from: "ICN", to: "ES", airlines: ["turkish"] }, { "x-forwarded-for": "9.9.9.9" });
