@@ -806,7 +806,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
        route among the listed airlines (block #pl2-seen below, filled by seenLoad); it is never added to one airline's total. */
     var ticket = null;
     lines.push({ k: 'seen', label: t('s.row', { cls: t('cls2.' + st.cls) }), v: null, txt: 'SEEN' });
-    var h = '<div class="pl2-bud2" id="pl2-bud2"><div class="pl2-full" id="pl2-full" aria-live="polite"></div><p class="pl2-rh">' + esc(t('k.budget_for', { airline: r.name, cls: t('cls2.' + st.cls) })) + '</p>';
+    var h = '<div class="pl2-bud2" id="pl2-bud2" data-airline="' + esc(slug) + '"><div class="pl2-full" id="pl2-full" aria-live="polite"></div><p class="pl2-rh">' + esc(t('k.budget_for', { airline: r.name, cls: t('cls2.' + st.cls) })) + '</p>';
     h += '<table class="pl2-tbl pl2-bud"><thead><tr><th>' + esc(t('b.item')) + '</th><th class="num">USD</th></tr></thead><tbody>';
     var TAG = { off: ['b.official', 'is-off'], est: ['b.est', 'is-est'], live: ['f.live', 'is-off'] };
     lines.forEach(function (l) {
@@ -822,7 +822,8 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     });
     h += '</tbody><tfoot>';
     /* 16/12/2026 Aviasales: no ticket estimate -> the total is the official fees only, never labelled "ticket estimate" */
-    h += '<tr class="pl2-tot"><th>' + esc(t('s.tot_label', { airline: r.name, cls: t('cls2.' + st.cls) })) + '</th><td class="num">';
+    /* 16/12/2026: label without « ticket not included »; that mention only shows (paintTotRow) when the ticket is really not in the Budget complet */
+    h += '<tr class="pl2-tot"><th data-base="' + esc(t('k.budget_for', { airline: r.name, cls: t('cls2.' + st.cls) })) + '">' + esc(t('k.budget_for', { airline: r.name, cls: t('cls2.' + st.cls) })) + '</th><td class="num">';
     if (ticket && offKnown) h += esc(rng(r10(ticket[0] + offTot[0]), r10(ticket[1] + offTot[1]))) + (offCalc ? ' <small class="pl2-tip">' + esc(t('f.tk_calc')) + '</small>' : '');
     else if (ticket) h += esc(rng(r10(ticket[0] + offTot[0]), r10(ticket[1] + offTot[1]))) + '<small class="pl2-tip">' + esc(t('k.partial')) + '</small>';
     else h += '<span class="pl2-v is-chk pl2-nofare">' + esc(t('s.tot_noticket')) + '</span>';
@@ -917,12 +918,25 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     h += '<p class="pl2-disc">' + esc(t('s.full_note')) + '</p></div>';
     return h;
   }
+  /* 16/12/2026: the per-airline total says « ticket not included » only when the Budget complet does not include a seen ticket of THIS airline
+     (another airline is selected, or no seen price). */
+  function paintTotRow() {
+    var row = document.querySelector('#pl2-bud2 tr.pl2-tot'); if (!row) return;
+    var th = row.querySelector('th'), td = row.querySelector('td'), base = th && th.getAttribute('data-base'); if (!th || !td || base == null) return;
+    var b = $('pl2-bud2'), sel = b && b.getAttribute('data-airline'), full = document.querySelector('#pl2-full .pl2-full-card');
+    var A = full && full.getAttribute('data-airline'), withTicket = !!(full && full.querySelector('.pl2-full-tkt'));
+    var included = withTicket && sel && sel === A;
+    th.textContent = included ? base : base + ' ' + t('s.tot_fees_only');
+    if (included) { var off = document.querySelector('#pl2-bud2 tr.pl2-off td'); if (off) td.innerHTML = off.innerHTML; }
+    else td.innerHTML = '<span class="pl2-v is-chk pl2-nofare">' + esc(t('s.tot_noticket')) + '</span>';
+  }
   function paintFull(res) {
     var box = $('pl2-full'); if (!box) return;
     box.innerHTML = fullHtml(res); box.setAttribute('data-ready', res ? '1' : '0');
     /* summary card (pcc-layout.js): the headline is the trip total */
     var l = document.querySelector('#pcc-summary .pcc-sum-total-l'), v = document.querySelector('#pcc-summary .pcc-sum-total-v'), fl = box.querySelector('.pl2-full-l'), fv = box.querySelector('.pl2-full-v');
     if (l && v && fl && fv) { l.innerHTML = fl.innerHTML; v.innerHTML = fv.innerHTML; }
+    paintTotRow();
   }
   document.addEventListener('click', function (e) {
     var b = e.target && e.target.closest && e.target.closest('[data-pl2-switch]'); if (!b) return;
