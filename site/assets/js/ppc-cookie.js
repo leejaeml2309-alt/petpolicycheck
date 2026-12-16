@@ -101,3 +101,32 @@
   function start(){ init(false); settings(); }
   if(document.body) start(); else document.addEventListener('DOMContentLoaded',start);
 })();
+/* Pro mode loader (lot Pro 16/12/2026). Visitors: reads two localStorage keys and stops, nothing else changes.
+   A device with a Pet Desk session whose last known plan is 'pro' (cached by petdesk.js / pcc-generator.js,
+   max 14 days) gets: promo/Amazon hiding CSS right now, an empty waiting state for the banner/bar (no text
+   flicker), then /assets/js/ppc-pro.js fills them in the page language. */
+(function(){
+  var d=document,h=d.documentElement;
+  try{
+    var s=JSON.parse(localStorage.getItem('petdesk')||'null'),p=JSON.parse(localStorage.getItem('pd_plan')||'null');
+    if(!s||!s.token||!p||p.plan!=='pro'||!(Date.now()-(+p.at||0)<14*864e5))return;
+  }catch(e){return;}
+  h.classList.add('ppc-pro','ppc-pro-wait');
+  var st=d.createElement('style');st.id='ppc-pro-hide';
+  st.textContent='html.ppc-pro .ppc-trip-pass,html.ppc-pro .pl2-passes,html.ppc-pro .pl2-pass,html.ppc-pro .tp-cta,html.ppc-pro .cc-b2b,'+
+    'html.ppc-pro .cc-prods,html.ppc-pro .c-prod,html.ppc-pro .ppc-amazon-sizes,html.ppc-pro .ppc-amz-specs,html.ppc-pro .ppc-xmas-products,'+
+    'html.ppc-pro a[href*="gumroad.com/l/"],html.ppc-pro a[href*="amazon.com"],html.ppc-pro a[href*="amzn.to"],html.ppc-pro [data-pro-hide]{display:none!important}'+
+    'html.ppc-pro body{padding-bottom:40px}'+
+    '#ppc-pro-bar.is-wait{position:fixed;left:0;right:0;bottom:0;height:40px;background:#050d26;border-top:1px solid #d9b765;z-index:900}'+
+    '#ppc-pro-banner.is-wait{min-height:132px;background:linear-gradient(180deg,#0b1a44,#050d26);border-bottom:2px solid #d9b765}'+
+    '@media print{#ppc-pro-bar,#ppc-pro-banner{display:none!important}html.ppc-pro body{padding-bottom:0}}';
+  (d.head||h).appendChild(st);
+  function hold(){
+    if(!d.getElementById('ppc-pro-bar')){var b=d.createElement('div');b.id='ppc-pro-bar';b.className='is-wait';b.setAttribute('aria-busy','true');d.body.appendChild(b);}
+    if(d.body.classList.contains('intro-home')&&!d.getElementById('ppc-pro-banner')){var n=d.createElement('div');n.id='ppc-pro-banner';n.className='is-wait';n.setAttribute('aria-busy','true');d.body.insertBefore(n,d.body.firstChild);}
+  }
+  if(d.body)hold();else d.addEventListener('DOMContentLoaded',hold);
+  var sc=d.createElement('script');sc.src='/assets/js/ppc-pro.js?v=20261216pro1';sc.async=true;
+  sc.onerror=function(){h.classList.remove('ppc-pro-wait');var x=d.querySelectorAll('#ppc-pro-bar.is-wait,#ppc-pro-banner.is-wait');for(var i=0;i<x.length;i++)x[i].remove();};
+  (d.head||h).appendChild(sc);
+})();

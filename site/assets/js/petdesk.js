@@ -18,7 +18,9 @@ function t(k,v){var s=T[k]||(window.PETDESK_I18N.en[k])||k;if(v)Object.keys(v).f
 function fmtDate(iso){try{return new Date(iso).toLocaleDateString(L==='en'?'en-US':L,{year:'numeric',month:'long',day:'numeric'});}catch(e){return iso.slice(0,10);}}
 function save(){try{localStorage.setItem('petdesk',JSON.stringify({token:S.token,key:S.key,seat:S.seat}));}catch(e){}}
 function load(){try{var j=JSON.parse(localStorage.getItem('petdesk')||'null');if(j){S.token=j.token;S.key=j.key;S.seat=!!j.seat;}}catch(e){}}
-function clear(){S.token=S.key=S.acc=null;S.seat=false;try{localStorage.removeItem('petdesk');}catch(e){}}
+function clear(){S.token=S.key=S.acc=null;S.seat=false;try{localStorage.removeItem('petdesk');localStorage.removeItem('pd_plan');}catch(e){}}
+/* lot Pro 16/12/2026: last known plan for the sitewide Pro mode (ppc-cookie.js loader); cosmetic only, the server still checks access */
+function cachePlan(a){try{if(a)localStorage.setItem('pd_plan',JSON.stringify({plan:a.plan||'',at:Date.now(),u:a.usage_tracking===true?1:0}));}catch(e){}}
 function call(action,body){
   body=body||{};if(action!=='login'&&action!=='seat-login'){body.token=S.token;if(S.key)body.license_key=S.key;}
   var h={'content-type':'application/json'};if(!LOCAL){h.apikey=PUBKEY;h.authorization='Bearer '+PUBKEY;}
@@ -27,7 +29,7 @@ function call(action,body){
   }).catch(function(){return {_status:0,error:'network'};});
 }
 function errMsg(e){return t('err_'+(e||'generic'));}
-window.PetDesk={call:call,onAuthError:function(j){handleErr(j,$('#pd-issue-msg'));}}; /* read-only bridge for petdesk-crate.js; session stays in this file */
+window.PetDesk={acc:function(){return S.acc;},call:call,onAuthError:function(j){handleErr(j,$('#pd-issue-msg'));}}; /* read-only bridge for petdesk-crate.js; session stays in this file */
 
 /* ---------- login ---------- */
 function showLogin(msg){
@@ -58,7 +60,7 @@ function statusLine(a){
   return '<span class="pd-badge ok">'+esc(t('b_active'))+'</span> '+esc(t(a.recurrence==='yearly'?'st_active_yr':'st_active_mo'));
 }
 function render(){
-  var a=S.acc;$('#pd-login').hidden=true;$('#pd-app').hidden=false;
+  var a=S.acc;cachePlan(a);$('#pd-login').hidden=true;$('#pd-app').hidden=false;
   $('#pd-status').innerHTML=statusLine(a);
   var pro=PRO();
   [].slice.call(document.querySelectorAll('.pd-pro-only')).forEach(function(el){el.hidden=!pro;});
