@@ -439,6 +439,11 @@
    }
   },
   "iberia": {
+   "ES": {
+    "DO": [
+     "https://www.iberia.com/es/vuelos-baratos/Madrid-Santo-Domingo/ (read 2026-12-16): Iberia Madrid MAD - Santo Domingo SDQ"
+    ]
+   },
    "US": {
     "ES": [
      "pcc-direct-routes BOS>ES (https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/madrid)",
