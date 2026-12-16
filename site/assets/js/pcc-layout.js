@@ -178,6 +178,9 @@
     else if (totVal) totH = totVal.innerHTML;
     else if (offTd) totH = offTd.innerHTML;
     else totH = '<span class="pcc-sum-unv">' + (unvMsg ? unvMsg.innerHTML : esc(T.noAir)) + '</span>';
+    /* 16/12/2026 (Marc): the planner's « Budget complet » headline (fees + seen ticket of the same airline + estimates) is the trip total */
+    var fullL = bud.querySelector('#pl2-full .pl2-full-l'), fullV = bud.querySelector('#pl2-full .pl2-full-v');
+    if (fullL && fullV) { totL = fullL.innerHTML; totH = fullV.innerHTML; }
     h += '<div class="pcc-sum-total"><span class="pcc-sum-total-l">' + totL + '</span><b class="pcc-sum-total-v">' + totH + '</b></div>';
     /* missing ?airline= */
     var qa = qAirline();
