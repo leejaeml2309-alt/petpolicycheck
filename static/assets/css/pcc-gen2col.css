@@ -62,3 +62,10 @@
   .pcc2-form .pcc2-calc .pcc2-note{margin:6px 0 0;font-size:.78rem}
   .pcc2-form,.pcc2-res{max-height:calc(100vh - var(--pcc2-vis,var(--pcc2-top,12px)) - 12px - var(--pcc2-bot,0px))}
 }
+/* 16/12/2026 (Manager check C): planner departure and destination each take the full form width (no narrow search fields) on PC and on phones */
+@media (min-width:1024px){
+  .pcc2-form .pl2-grid > .pl2-f:has(> #pl2-from), .pcc2-form .pl2-grid > .pl2-f:has(> #pl2-to){grid-column:1 / -1}
+}
+@media (max-width:600px){
+  #pl2-app .pl2-grid > .pl2-f:has(> #pl2-from), #pl2-app .pl2-grid > .pl2-f:has(> #pl2-to){grid-column:1 / -1}
+}
