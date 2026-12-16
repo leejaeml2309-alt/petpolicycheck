@@ -233,6 +233,10 @@
       ans.parentNode.insertBefore(m, ans);
     }
     /* order: summary, airline (itinerary), budget (fees), checklist, rules */
+    /* 17/12/2026: the official-fees fold is replaced by the comparison columns (#gen-compare) */
+    var cmp = out.querySelector('#gen-compare');
+    if (cmp) cmp.classList.add('pcc-sec', 'pcc-sec-budget');
+    if (folds && !fees && check) { check.classList.add('pcc-sec', 'pcc-sec-check'); check.open = true; if (itin && itin.nextSibling !== folds) itin.parentNode.insertBefore(folds, itin.nextSibling); }
     if (folds && fees && check) {
       fees.classList.add('pcc-sec', 'pcc-sec-budget'); check.classList.add('pcc-sec', 'pcc-sec-check');
       fees.open = true; check.open = true;
@@ -334,5 +338,5 @@
     });
   }
 
-  w.PCCLayout = { planner: planner, desk: desk };
+  w.PCCLayout = { planner: planner, desk: desk, translate: function (root) { translateTree(root, lang()); } };
 })(window, document);

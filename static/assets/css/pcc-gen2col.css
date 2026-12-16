@@ -86,3 +86,12 @@ html body main.gen .ppc-ticket .ppc-ticket__body .gen-msg a{color:#f3dc98!import
   .pcc2-form > .gen-wiz,.pcc2-form > .pl2-work{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
   .pcc2-form > .pcc2-calc{position:static;flex:0 0 auto}
 }
+
+/* 17/12/2026 (Marc via Manager): Pet Desk, after validation the comparison (6 columns) is full width and the form is folded; « Edit » reopens it */
+@media (min-width:1024px){
+  .pcc2-desk.is-cmp{grid-template-columns:minmax(0,1fr)}
+  .pcc2-desk.is-cmp > .pcc2-form{display:none}
+  .pcc2-desk.is-cmp > .pcc2-res{position:static;max-height:none;overflow:visible;padding-right:0}
+  .pcc2-desk.is-cmp .pcc2-restop{justify-content:space-between;margin:0 0 10px}
+  .pcc2-desk.is-cmp .pcc2-edit{display:inline-block!important}
+}

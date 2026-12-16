@@ -226,6 +226,16 @@
       var gn = d.getElementById('gen-new'); if (gn) gn.addEventListener('click', function () { setTimeout(syncNew, 0); });
       if (w.MutationObserver) new MutationObserver(syncNew).observe(res, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
     }
+    /* 17/12/2026 (Marc via Manager): after validation the 6 comparison columns take the full width and the form folds away (PC);
+       « Edit » opens it again, the next calculation folds it again */
+    var formOpen = false;
+    function cmpMode() { grid.classList.toggle('is-cmp', hasResult() && !formOpen); }
+    if (w.MutationObserver) new MutationObserver(cmpMode).observe(res, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+    var ed = top.bar.querySelector('.pcc2-edit');
+    if (ed) ed.addEventListener('click', function () { formOpen = true; cmpMode(); scrollToEl(formCol); });
+    box.querySelector('button').addEventListener('click', function () { formOpen = false; });
+    if (snb) snb.addEventListener('click', function () { formOpen = false; });
+    top.again.addEventListener('click', function () { formOpen = false; });
     box.querySelector('button').addEventListener('click', run);
     top.again.addEventListener('click', run);
     return true;
