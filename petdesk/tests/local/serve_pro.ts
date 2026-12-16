@@ -9,7 +9,7 @@ import { proFixtures, PRO_PID, STARTER_PID } from "../pro_fixtures.ts";
 import { pgStore } from "./pg_store.ts";
 import { travelpayoutsProvider, travelpayoutsSearchUrl } from "../../supabase/functions/petdesk/flights.ts";
 import { flightsFixture } from "../flights_fixture.ts";
-import { memorySeenStore } from "../../supabase/functions/petdesk/seen_fares.ts";
+import { memorySeenStore, _resetSeenLimits } from "../../supabase/functions/petdesk/seen_fares.ts";
 import { seenMockFetch } from "../seen_mock.ts";
 
 const port = Number(Deno.args[0] || 8766);
@@ -37,7 +37,7 @@ if (SM) { (cfg as any).seenStore = memorySeenStore();
 const types: Record<string, string> = { html: "text/html; charset=utf-8", js: "text/javascript", css: "text/css", json: "application/json", svg: "image/svg+xml", png: "image/png", jpg: "image/jpeg", webp: "image/webp", woff2: "font/woff2", ico: "image/x-icon", xml: "application/xml", txt: "text/plain" };
 Deno.serve({ port, hostname: "127.0.0.1" }, async (req) => {
   const u = new URL(req.url);
-  if (u.pathname.startsWith("/fn/petdesk/")) return handle(req, store, cfg);
+  if (u.pathname.startsWith("/fn/petdesk/")) { if (SM === "mock" && Deno.env.get("PETDESK_SEEN_NOLIMIT") === "1") _resetSeenLimits(); return handle(req, store, cfg); }   // NOLIMIT: local enumeration only
   let p = decodeURIComponent(u.pathname); if (p.endsWith("/")) p += "index.html";
   if (p.includes("..")) return new Response("no", { status: 400 });
   try { const b = await Deno.readFile(root + p.slice(1)); return new Response(b, { headers: { "content-type": types[p.split(".").pop()!] || "application/octet-stream" } }); }

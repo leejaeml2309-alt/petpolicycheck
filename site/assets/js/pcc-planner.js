@@ -804,7 +804,8 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       h += '</td></tr>';
     });
     h += '</tbody><tfoot>';
-    h += '<tr class="pl2-tot"><th>' + esc(t('k.total_one', { airline: r.name, cls: t('cls2.' + st.cls) })) + ' <span class="pl2-tag is-est">' + esc(t('b.est')) + '</span></th><td class="num">';
+    /* 16/12/2026 Aviasales: no ticket estimate -> the total is the official fees only, never labelled "ticket estimate" */
+    h += '<tr class="pl2-tot"><th>' + esc(t('s.tot_label', { airline: r.name, cls: t('cls2.' + st.cls) })) + '</th><td class="num">';
     if (ticket && offKnown) h += esc(rng(r10(ticket[0] + offTot[0]), r10(ticket[1] + offTot[1]))) + (offCalc ? ' <small class="pl2-tip">' + esc(t('f.tk_calc')) + '</small>' : '');
     else if (ticket) h += esc(rng(r10(ticket[0] + offTot[0]), r10(ticket[1] + offTot[1]))) + '<small class="pl2-tip">' + esc(t('k.partial')) + '</small>';
     else h += '<span class="pl2-v is-chk pl2-nofare">' + esc(t('s.tot_noticket')) + '</span>';
