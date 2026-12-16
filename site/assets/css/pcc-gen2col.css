@@ -69,3 +69,6 @@
 @media (max-width:600px){
   #pl2-app .pl2-grid > .pl2-f:has(> #pl2-from), #pl2-app .pl2-grid > .pl2-f:has(> #pl2-to){grid-column:1 / -1}
 }
+/* 16/12/2026 (Manager check 7): Desk validation messages keep their light text on the burgundy box (ticket ink rule forced navy) */
+html body main.gen .ppc-ticket .ppc-ticket__body .gen-msg,html body main.gen .ppc-ticket .ppc-ticket__body p.gen-msg{color:#ffd6d6!important;-webkit-text-fill-color:#ffd6d6!important}
+html body main.gen .ppc-ticket .ppc-ticket__body .gen-msg a{color:#f3dc98!important;-webkit-text-fill-color:#f3dc98!important}
