@@ -405,7 +405,7 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
     if (!cfg.seenStore) return json(200, { status: "off" }, origin, cfg);
     if (cls !== "economy") return json(200, { status: "no_class", cls }, origin, cfg);   // the Data API carries economy prices only
     const ip = (req.headers.get("x-forwarded-for") || req.headers.get("cf-connecting-ip") || "anon").split(",")[0].trim().slice(0, 64);
-    if (!seenAllowed("ip:" + ip, now)) return json(429, { status: "busy" }, origin, cfg);
+    if (!seenAllowed("ip:" + ip, now)) return json(200, { status: "busy" }, origin, cfg);   // 200 + busy: no console error in the browser
     const e = await getSeen(cfg.seenCfg ?? null, cfg.seenStore, from, to, "", now);
     const f = listedFares(e, slugs)[0];
     if (!f) return json(200, { status: "none", fetched_at: e?.fetched_at ?? null }, origin, cfg);

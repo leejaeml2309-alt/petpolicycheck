@@ -69,10 +69,10 @@ Deno.test("seen-fare (public): single cheapest among listed airlines; none / no_
   assertEquals((await call(st, cfg, "seen-fare", { from: "ICN", to: "ZZ" })).status, 400);
   const off = await call(st, { ...cfg, seenStore: undefined }, "seen-fare", { from: "ICN", to: "ES", airlines: ["turkish"] }); assertEquals(off.j.status, "off");
 });
-Deno.test("seen-fare: rate-limited per IP (429 busy)", async () => {
-  _resetSeenLimits(); const st = memoryStore(), cfg = cfgFor([]); let last = 0;
-  for (let i = 0; i < 41; i++) last = (await call(st, cfg, "seen-fare", { from: "ICN", to: "ES", airlines: ["turkish"] }, { "x-forwarded-for": "9.9.9.9" })).status;
-  assertEquals(last, 429);
+Deno.test("seen-fare: rate-limited per IP (200 status busy, no browser console error)", async () => {
+  _resetSeenLimits(); const st = memoryStore(), cfg = cfgFor([]); let last: any = null;
+  for (let i = 0; i < 41; i++) last = await call(st, cfg, "seen-fare", { from: "ICN", to: "ES", airlines: ["turkish"] }, { "x-forwarded-for": "9.9.9.9" });
+  assertEquals(last.status, 200); assertEquals(last.j.status, "busy");
 });
 Deno.test("fares (Desk, seen mode): Enterprise only; one row per LISTED airline with dates, stops, Aviasales source", async () => {
   _resetSeenLimits(); const store = memoryStore(), calls: string[] = [], cfg = cfgFor(calls);
