@@ -54,7 +54,15 @@
   function fitSoon() { if (!fitQ) fitQ = w.requestAnimationFrame(function () { fitQ = 0; fitCols(); }); }
   function scrollToEl(t) {
     if (!t) return;
-    var y = t.getBoundingClientRect().top + w.pageYOffset - (parseInt(getComputedStyle(d.documentElement).getPropertyValue('--pcc2-top'), 10) || 12);
+    /* 16/12/2026 (Manager check D/E): offset = real height of the sticky/fixed header at the top of the screen */
+    var off = parseInt(getComputedStyle(d.documentElement).getPropertyValue('--pcc2-top'), 10) || 12;
+    var hb = 0; [].forEach.call(d.body.querySelectorAll('*'), function (n) {
+      var cs = getComputedStyle(n); if (cs.position !== 'fixed' && cs.position !== 'sticky') return;
+      if (cs.display === 'none' || cs.visibility === 'hidden') return;
+      var q = n.getBoundingClientRect(); if (q.top <= 1 && q.bottom > hb && q.bottom < 300 && q.width > w.innerWidth / 2) hb = q.bottom;
+    });
+    off = Math.max(off, Math.round(hb) + 12);
+    var y = t.getBoundingClientRect().top + w.pageYOffset - off;
     w.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
   }
   function calcBox(isDesk) {
@@ -144,7 +152,7 @@
       G.allow = false;
       resCol.classList.remove('is-empty'); setStale(false);
       d.querySelectorAll('.pl2-asel.pcc2-pending').forEach(function (x) { x.classList.remove('pcc2-pending'); });
-      if (!wide()) scrollToEl(d.getElementById('pcc-summary'));
+      if (!wide()) scrollToEl(resCol.querySelector('.pcc2-restop') || d.getElementById('pcc-summary'));
       else resCol.scrollTop = 0;
     }
     box.querySelector('button').addEventListener('click', run);
@@ -194,7 +202,7 @@
     function run() {
       var api = w.PCCDesk; if (!api) return;
       for (var s = 1; s <= 3; s++) { if (!api.validate(s)) { var m = d.querySelector('.gen-panel[data-step="' + s + '"]'); if (m) scrollToEl(m); return; } }
-      busy = true; w.PCCDeskAfter = function () { busy = false; setStale(false); if (!wide()) scrollToEl(d.getElementById('gen-answer') || res); else resCol.scrollTop = 0; };
+      busy = true; w.PCCDeskAfter = function () { busy = false; setStale(false); if (!wide()) scrollToEl(resCol.querySelector('.pcc2-restop') || d.getElementById('gen-answer') || res); else resCol.scrollTop = 0; };
       api.create();
     }
     box.querySelector('button').addEventListener('click', run);
