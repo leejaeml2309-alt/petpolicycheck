@@ -13,12 +13,12 @@
 (function (w) {
   'use strict';
   var T = {
-    en: { dest: 'Search a country, city or airport', dep: 'Search an airport (code or city)', none: 'No result for “{q}”. Selection unchanged: {cur}.', many: '{n} results for “{q}”: choose in the list.', one: '“{q}” → {c}', sug: 'Did you mean:', other: 'Other airports:', pick: 'Choose:' },
-    fr: { dest: 'Chercher un pays, une ville ou un aéroport', dep: 'Chercher un aéroport (code ou ville)', none: 'Aucun résultat pour « {q} ». Sélection inchangée : {cur}.', many: '{n} résultats pour « {q} » : choisissez dans la liste.', one: '« {q} » → {c}', sug: 'Vouliez-vous dire :', other: 'Autres aéroports :', pick: 'Choisissez :' },
-    es: { dest: 'Buscar un país, una ciudad o un aeropuerto', dep: 'Buscar un aeropuerto (código o ciudad)', none: 'Ningún resultado para «{q}». Selección sin cambios: {cur}.', many: '{n} resultados para «{q}»: elija en la lista.', one: '«{q}» → {c}', sug: '¿Quiso decir:', other: 'Otros aeropuertos:', pick: 'Elija:' },
-    de: { dest: 'Land, Stadt oder Flughafen suchen', dep: 'Flughafen suchen (Code oder Stadt)', none: 'Kein Ergebnis für „{q}“. Auswahl unverändert: {cur}.', many: '{n} Ergebnisse für „{q}“: bitte in der Liste wählen.', one: '„{q}“ → {c}', sug: 'Meinten Sie:', other: 'Weitere Flughäfen:', pick: 'Bitte wählen:' },
-    it: { dest: 'Cerca un paese, una città o un aeroporto', dep: 'Cerca un aeroporto (codice o città)', none: 'Nessun risultato per «{q}». Selezione invariata: {cur}.', many: '{n} risultati per «{q}»: scegli dall’elenco.', one: '«{q}» → {c}', sug: 'Forse cercavi:', other: 'Altri aeroporti:', pick: 'Scegli:' },
-    ja: { dest: '国・都市・空港で検索', dep: '空港を検索（コードまたは都市）', none: '「{q}」の検索結果はありません。選択は変更されていません：{cur}。', many: '「{q}」の結果が{n}件あります。一覧から選んでください。', one: '「{q}」 → {c}', sug: 'もしかして：', other: 'ほかの空港：', pick: '選択：' }
+    en: { dest: 'Country, city, airport', dep: 'Airport, city or code', none: 'No result for “{q}”. Selection unchanged: {cur}.', many: '{n} results for “{q}”: choose in the list.', one: '“{q}” → {c}', sug: 'Did you mean:', other: 'Other airports:', pick: 'Choose:' },
+    fr: { dest: 'Pays, ville, aéroport', dep: 'Aéroport, ville, code', none: 'Aucun résultat pour « {q} ». Sélection inchangée : {cur}.', many: '{n} résultats pour « {q} » : choisissez dans la liste.', one: '« {q} » → {c}', sug: 'Vouliez-vous dire :', other: 'Autres aéroports :', pick: 'Choisissez :' },
+    es: { dest: 'País, ciudad, aeropuerto', dep: 'Aeropuerto o código', none: 'Ningún resultado para «{q}». Selección sin cambios: {cur}.', many: '{n} resultados para «{q}»: elija en la lista.', one: '«{q}» → {c}', sug: '¿Quiso decir:', other: 'Otros aeropuertos:', pick: 'Elija:' },
+    de: { dest: 'Land, Stadt, Flughafen', dep: 'Flughafen, Stadt, Code', none: 'Kein Ergebnis für „{q}“. Auswahl unverändert: {cur}.', many: '{n} Ergebnisse für „{q}“: bitte in der Liste wählen.', one: '„{q}“ → {c}', sug: 'Meinten Sie:', other: 'Weitere Flughäfen:', pick: 'Bitte wählen:' },
+    it: { dest: 'Paese, città, aeroporto', dep: 'Aeroporto, città, codice', none: 'Nessun risultato per «{q}». Selezione invariata: {cur}.', many: '{n} risultati per «{q}»: scegli dall’elenco.', one: '«{q}» → {c}', sug: 'Forse cercavi:', other: 'Altri aeroporti:', pick: 'Scegli:' },
+    ja: { dest: '国・都市・空港', dep: '空港・都市・コード', none: '「{q}」の検索結果はありません。選択は変更されていません：{cur}。', many: '「{q}」の結果が{n}件あります。一覧から選んでください。', one: '「{q}」 → {c}', sug: 'もしかして：', other: 'ほかの空港：', pick: '選択：' }
   };
   var CSS = '.pcc-ds-note{display:block;margin:4px 0 0;font-size:.82rem;line-height:1.35;font-weight:500;color:inherit;opacity:.92}' +
     '.pcc-ds-note.is-none{font-weight:700;opacity:1;color:#ffd58a}.pcc-ds-note:empty{display:none}' +
@@ -26,7 +26,9 @@
     '.pcc-ds-sug{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 0;font-size:.8rem;font-weight:600}.pcc-ds-sug:empty{display:none}' +
     '.pcc-ds-sug button{font:inherit;font-weight:600;cursor:pointer;padding:4px 10px;min-height:32px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit}' +
     '.pcc-ds-sug button:hover,.pcc-ds-sug button:focus-visible{background:rgba(255,213,138,.18);outline:2px solid #ffd58a;outline-offset:1px}' +
-    'input.pcc-ds-q[aria-invalid="true"]{border-color:#ffd58a!important}';
+    'input.pcc-ds-q[aria-invalid="true"]{border-color:#ffd58a!important}' +
+    '@media(max-width:480px){input.pcc-ds-q::placeholder{font-size:12px}}' +
+    '@media(min-width:481px){input.pl2-search.pcc-ds-q{padding-left:5px;padding-right:5px}}'; /* 16/12/2026: placeholder fully readable at 390 */
   function norm(s) {
     s = String(s == null ? '' : s);
     try { s = s.normalize('NFKC'); } catch (e) {}
