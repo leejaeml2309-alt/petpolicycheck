@@ -569,7 +569,13 @@ function init(){
   $('#gen-air-list').addEventListener('change',function(e){if(e.target.name==='gen-airline'){S.airline=e.target.value;S.airTouched=true;}});
   $('#gen-air-list').addEventListener('toggle',function(e){if(e.target&&e.target.id==='gen-unconf')S.unconfOpen=e.target.open;if(e.target&&e.target.id==='gen-collapsed')S.collapsedOpen=e.target.open;},true);
   $('#gen-create').addEventListener('click',create);
-  window.PCCDesk={validate:validate,create:create,renderAirlines:function(){readInputs();renderAirlines();}}; /* 16/12/2026: one « Calculer mon plan » button (pcc-gen2col.js) */
+  window.PCCDesk={validate:validate,create:create,renderAirlines:function(){readInputs();renderAirlines();},
+    /* a dossier opened by ?ref= : show its choices in the form next to it */
+    fillForm:function(){var v=function(id,x){var e=$('#'+id);if(e&&x!=null&&x!=='')e.value=x;};
+      if($('#gen-dep')&&S.dep)v('gen-dep',S.dep);v('gen-to',S.to);v('gen-state',S.state);v('gen-date',S.date);v('gen-retdate',S.retdate);if(S.pet_name)v('gen-petname',S.pet_name);
+      $$('input[name="gen-pet"]').forEach(function(x){x.checked=x.value===S.pet;});$$('input[name="gen-trip"]').forEach(function(x){x.checked=x.value===S.ret;});
+      if($('#gen-ret-wrap'))$('#gen-ret-wrap').hidden=S.ret!=='1';syncState();var al=S.airline;renderAirlines();
+      var r=al&&$('#gen-air-list input[name="gen-airline"][value="'+al+'"]');if(r){r.checked=true;S.airline=al;}}}; /* 16/12/2026: one « Calculer mon plan » button (pcc-gen2col.js) */
   $('#gen-out').addEventListener('click',function(e){var c=e.target.closest('.gen-clamp');if(c&&!e.target.closest('a'))c.classList.toggle('open');});
   $('#gen-print').addEventListener('click',function(){$$('#gen-out details').forEach(function(d){d.setAttribute('data-was',d.open?'1':'0');d.open=true;});window.print();});
   window.addEventListener('afterprint',function(){$$('#gen-out details').forEach(function(d){d.open=d.getAttribute('data-was')==='1';});});

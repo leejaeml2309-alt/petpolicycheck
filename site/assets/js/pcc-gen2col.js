@@ -170,6 +170,7 @@
     ['gen-dep', 'gen-from'].forEach(function (id) { var e = d.getElementById(id); if (e) e.addEventListener('change', function () { if (w.PCCDesk) w.PCCDesk.renderAirlines(); }); });
     var hasResult = function () { return !res.hidden && !!d.querySelector('#gen-out .gen-answer, #gen-out #gen-answer'); };
     var busy = false;
+    if (new URLSearchParams(location.search).get('ref')) w.PCCDeskAfter = function () { if (w.PCCDesk && w.PCCDesk.fillForm) w.PCCDesk.fillForm(); };
     wiz.addEventListener('change', function () { if (hasResult() && !busy) setStale(true); });
     wiz.addEventListener('input', function (e) { if (e.target && e.target.matches('input[type=text], input[type=number], input[type=date], textarea') && hasResult() && !busy) setStale(true); });
     function run() {
