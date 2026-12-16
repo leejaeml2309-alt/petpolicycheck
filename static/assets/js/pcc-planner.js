@@ -901,6 +901,12 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     var sel = st.airlineSel, opt = optEst(), oLo = 0, oHi = 0;
     opt.forEach(function (o) { oLo += o[1][0]; oHi += o[1][1]; });
     var ok = res && res.status === 'ok' && res.fare && res.fare.airline_slug && fitPair(res.fare.airline_slug);
+    /* 16/12/2026 re-review PR #32 (Marc: the budget follows the airline the user chooses): explicit choice (click or ?airline=)
+       -> the Budget complet is for THAT airline; the cheapest seen fare is included only if it is for that same airline, otherwise
+       « billet non inclus » and the cheapest seen fare is shown on a separate line below with the switch button. */
+    var explicit = !!(st.airExplicit && st.airline && sel === st.airline);
+    var otherFare = !!(explicit && ok && sel && res.fare.airline_slug !== sel);
+    if (otherFare) ok = false;
     var A = ok ? res.fare.airline_slug : sel; if (!A) return '';
     var PF = pairFees(A), f = ok ? res.fare : null, tk = f ? f.price : 0;
     var nm = airlineName(A) + (f ? ' (' + f.airline_iata + ')' : '');
@@ -913,14 +919,18 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     var h = '<div class="pl2-full-card" data-airline="' + esc(A) + '"><p class="pl2-full-h">' + esc(t('s.full_h')) + (f ? ' <span class="pl2-tag is-est">' + esc(t('s.label')) + '</span>' : '') + '</p>';
     h += '<p class="pl2-full-tot"><span class="pl2-full-l">' + lab + '</span> <b class="pl2-full-v">' + val + '</b></p>';
     if (f) h += '<p class="pl2-full-f">' + esc(t('s.full_formula', { fees: feesStr(PF), ticket: rng(tk, tk), total: rng(PF.offTot[0] + tk, PF.offTot[1] + tk) + (PF.offText.length ? ' + ' + PF.offText.join(' + ') : '') })) + (opt.length ? ' ' + esc(t('s.full_plus_est', { est: rng(oLo, oHi) })) : '') + '</p>';
-    else h += '<p class="pl2-full-f"><span class="pl2-v is-chk">' + esc(!res ? t('s.loading') : res.status === 'no_class' ? t('s.no_class', { cls: t('cls2.' + st.cls), eco: t('cls2.economy') }) : res.status === 'busy' || res.status === 'off' ? t('s.busy') : t('s.full_none')) + '</span></p>';
+    else h += '<p class="pl2-full-f"><span class="pl2-v is-chk">' + esc(!res ? t('s.loading') : res.status === 'no_class' ? t('s.no_class', { cls: t('cls2.' + st.cls), eco: t('cls2.economy') }) : res.status === 'busy' || res.status === 'off' ? t('s.busy') : otherFare ? t('s.not_incl') : t('s.full_none')) + '</span></p>';
     h += '<table class="pl2-tbl pl2-bud pl2-full-t"><tbody>';
     PF.lines.forEach(function (l) { h += '<tr><td><span class="pl2-tag is-off">' + esc(t('s.tag_off')) + '</span> ' + esc(l.label) + '</td><td class="num">' + lineVal(l) + '</td></tr>'; });
     if (f) h += '<tr class="pl2-full-tkt"><td><span class="pl2-tag is-est">' + esc(t('s.tag_tkt')) + '</span> ' + esc(t('s.tkt_line', { airline: nm, date: seenDate(f.departure_at), route: fareRoute(f), seen: seenDate(f.collected_at) || '—' })).replace(' · —', '') + '</td><td class="num">' + esc(rng(tk, tk)) + ' <a class="pl2-seen-a" href="' + esc(f.url) + '" target="_blank" rel="noopener sponsored">Aviasales ↗<span class="pl2-sr"> (' + esc(t('s.newtab')) + ')</span></a></td></tr>';
     opt.forEach(function (o) { h += '<tr><td><span class="pl2-tag is-est">' + esc(t('s.tag_est')) + '</span> ' + esc(o[0]) + '</td><td class="num">' + esc(rng(o[1][0], o[1][1])) + '</td></tr>'; });
     h += '</tbody></table>';
-    if (f && sel && sel !== A) h += '<p class="pl2-full-sel">' + esc(t('s.sel_other', { sel: airlineName(sel), fees: feesStr(pairFees(sel)) })) + ' <button type="button" class="pl2-full-sw" data-pl2-switch="' + esc(A) + '">' + esc(t('s.switch', { airline: nm })) + '</button></p>';
+    if (f && sel && sel !== A && !explicit) h += '<p class="pl2-full-sel">' + esc(t('s.sel_other', { sel: airlineName(sel), fees: feesStr(pairFees(sel)) })) + ' <button type="button" class="pl2-full-sw" data-pl2-switch="' + esc(A) + '">' + esc(t('s.switch', { airline: nm })) + '</button></p>';
     h += '<p class="pl2-disc">' + esc(t('s.full_note')) + '</p></div>';
+    if (otherFare) {
+      var of_ = res.fare, onm = airlineName(of_.airline_slug) + ' (' + of_.airline_iata + ')';
+      h += '<p class="pl2-full-low"><span class="pl2-tag is-est">' + esc(t('s.label')) + '</span> ' + esc(t('s.low_route', { airline: onm, price: usd(of_.price), date: seenDate(of_.departure_at), route: fareRoute(of_) })) + ' <button type="button" class="pl2-full-sw" data-pl2-switch="' + esc(of_.airline_slug) + '">' + esc(t('s.switch', { airline: onm })) + '</button></p>';
+    }
     return h;
   }
   /* 16/12/2026: the per-airline total says « ticket not included » only when the Budget complet does not include a seen ticket of THIS airline
@@ -942,7 +952,21 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     var l = document.querySelector('#pcc-summary .pcc-sum-total-l'), v = document.querySelector('#pcc-summary .pcc-sum-total-v'), fl = box.querySelector('.pl2-full-l'), fv = box.querySelector('.pl2-full-v');
     if (l && v && fl && fv) { l.innerHTML = fl.innerHTML; v.innerHTML = fv.innerHTML; }
     paintTotRow();
+    /* summary route header (pcc-layout.js): real airports of the seen fare included for the budget airline, else the chosen destination */
+    var card = box.querySelector('.pl2-full-card'), fr = res && res.status === 'ok' && res.fare;
+    if (card && fr && card.querySelector('.pl2-full-tkt') && fr.origin_airport && fr.destination_airport) box.setAttribute('data-fare-route', fr.origin_airport + ' → ' + fr.destination_airport);
+    else box.removeAttribute('data-fare-route');
+    sumRoute();
   }
+  function sumRoute() {
+    var box = $('pl2-full'), b = document.querySelector('#pcc-summary .pcc-sum-grid > div:first-child dd b');
+    if (!box || !b) return;
+    if (!b.hasAttribute('data-base')) b.setAttribute('data-base', b.textContent);
+    var base = b.getAttribute('data-base'), fr = box.getAttribute('data-fare-route');
+    if (fr && /→/.test(base)) { var parts = base.split('→'); b.textContent = fr.split('→')[0].trim() + ' → ' + fr.split('→')[1].trim(); }
+    else b.textContent = base;
+  }
+  window.PCC_PLANNER_SUMROUTE = sumRoute;
   document.addEventListener('click', function (e) {
     var b = e.target && e.target.closest && e.target.closest('[data-pl2-switch]'); if (!b) return;
     /* same as choosing the airline in the list, then the result is recalculated at once (« Calculer mon plan », pcc-gen2col.js) */

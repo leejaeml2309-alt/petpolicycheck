@@ -168,11 +168,8 @@
     h += '<div><dt>' + esc(T.pet) + '</dt><dd>' + esc(txt(petBtn)) + (wkg ? ' · ' + esc(wkg) + ' kg' : '') + '</dd></div>';
     h += '<div><dt>' + esc(T.mode) + '</dt><dd>' + esc(txt(modeBtn)) + '</dd></div>';
     if (clsBtn && modeBtn && d.getElementById('pl2-mode').querySelector('button[aria-pressed="true"][data-v="cabin"]')) h += '<div><dt>' + esc(T.cls) + '</dt><dd>' + esc(txt(clsBtn)) + '</dd></div>';
-    /* 16/12/2026 NO-GO PR #32: when the Budget complet is for another airline than the selected one, the summary names both */
-    var fullCard = bud.querySelector('#pl2-full .pl2-full-card'), fullAir = fullCard && fullCard.getAttribute('data-airline');
-    var selSlug = selRow ? selRow.getAttribute('data-airline') : '', fullName = '';
-    if (fullAir && fullCard.querySelector('.pl2-full-tkt') && selSlug && fullAir !== selSlug) { var fr = air.querySelector('[data-airline="' + fullAir + '"] .pl2-asel'); fullName = fr ? txt(fr) : fullAir; }
-    h += '<div><dt>' + esc(T.airline) + '</dt><dd>' + esc(selName || T.noAir) + (fullName ? ' <small class="pcc-sum-note">(' + esc((L[lang()] || L.en).budgetWith) + ' ' + esc(fullName) + ')</small>' : '') + '</dd></div>';
+    /* 16/12/2026 re-review PR #32: the summary names only the selected airline (the budget follows the user's choice) */
+    h += '<div><dt>' + esc(T.airline) + '</dt><dd>' + esc(selName || T.noAir) + '</dd></div>';
     h += '</dl>';
     /* 16/12/2026 missing-prices fix: never a bare "—". No airline -> the planner's translated reason; no ticket estimate for this departure but known official fees -> show those fees with the reason */
     var unvMsg = air.querySelector('.pl2-unv-msg') || bud.querySelector('.pl2-unv-short');
@@ -199,6 +196,7 @@
     budSec.classList.add('pcc-sec', 'pcc-sec-budget');
     tlSec.classList.add('pcc-sec', 'pcc-sec-check');
     if (sum.parentNode !== airSec.parentNode || sum.nextSibling !== airSec) airSec.parentNode.insertBefore(sum, airSec);
+    if (window.PCC_PLANNER_SUMROUTE) window.PCC_PLANNER_SUMROUTE();   /* summary is in the DOM now */
     var anchor = work.nextSibling;
     if (work2) {
       work2.classList.add('pcc-stack');

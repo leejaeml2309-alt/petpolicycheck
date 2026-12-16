@@ -173,3 +173,5 @@
 .pl2-full-tot .pl2-tip{display:block;font-size:.8rem;font-weight:400}.pl2-full-t{width:100%;table-layout:fixed}.pl2-full-t td:first-child{width:70%}.pl2-full-t td.num{white-space:normal;overflow-wrap:anywhere}
 @media (max-width:600px){.pl2-full-card{padding:10px 8px}.pl2-full-t td:first-child{width:64%}.pl2-full-t td{padding-left:4px;padding-right:4px}}
 .pl2-full-f .pl2-v{display:inline-block;max-width:100%;white-space:normal;line-height:1.35}
+/* 16/12/2026 re-review PR #32: cheapest seen fare of the route, shown below the Budget complet when the user chose another airline */
+.pl2-full-low{margin:-8px 0 16px;padding:8px 12px;border:1px dashed #d4af37;border-radius:12px;text-align:center;font-size:.85rem;line-height:1.5;overflow-wrap:anywhere}
