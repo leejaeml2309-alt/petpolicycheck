@@ -911,7 +911,8 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     h += '<p class="pl2-unv-links">' + links.join('') + '</p>';
     $('pl2-airlines').innerHTML = h;
     classNote(sel);
-    $('pl2-budget').innerHTML = sel ? pairBudget(sel) : '<p class="pl2-unv-short"><span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span> ' + esc(t('k.no_airlines', { country: destName(st.to) })) + '</p>';
+    /* 16/12/2026 missing-prices fix: same reason as the airline list (none accepts in this mode/class vs no documented airline) */
+    $('pl2-budget').innerHTML = sel ? pairBudget(sel) : '<p class="pl2-unv-short"><span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span> ' + esc(beforeFilter ? t('f.none_mode') : t('k.no_airlines', { country: destName(st.to) })) + '</p>';
     if (!CUR) {
       $('pl2-timeline').innerHTML = '<p class="pl2-unv-short"><span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span> ' + esc(t('u.nobudget')) + '</p>';
     }

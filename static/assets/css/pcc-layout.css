@@ -39,6 +39,10 @@
 .pcc-sum-total{display:flex;flex-direction:column;align-items:center;gap:4px;margin:8px auto 4px;padding:12px 14px;border-radius:12px;background:var(--pcc-ink);border:3px solid var(--pcc-acc-summary);text-align:center}
 .pcc-sum-total .pcc-sum-total-l, #pl2-app #pcc-summary .pcc-sum-total .pcc-sum-total-l, #pl2-app #pcc-summary .pcc-sum-total .pcc-sum-total-l *{color:#f5ecd6!important;font-size:.86rem;font-weight:600}
 .pcc-sum-total .pcc-sum-total-v, #pl2-app #pcc-summary .pcc-sum-total .pcc-sum-total-v{color:#f0d58c!important;font-size:2rem;font-weight:800;line-height:1.15}
+/* 16/12/2026 missing-prices fix: readable reason in the summary total (no airline / ticket estimate not available) */
+.pcc-sum-total .pcc-sum-note, .pcc-sum-total .pcc-sum-unv, #pl2-app #pcc-summary .pcc-sum-total .pcc-sum-note, #pl2-app #pcc-summary .pcc-sum-total .pcc-sum-unv{display:block;max-width:52ch;margin:4px auto 0;color:#f5ecd6!important;font-size:.9rem;font-weight:600;line-height:1.4}
+#pl2-app #pcc-summary .pcc-sum-total .pcc-sum-unv *{color:#f5ecd6!important}
+#pl2-app #pcc-summary .pcc-sum-total .pcc-sum-unv b{display:block;color:#f0d58c!important;margin-bottom:2px}
 .pcc-missing, #pl2-app #pcc-summary .pcc-missing, #gen-out > .pcc-missing{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--pcc-st-warn-bg);border:2px solid #b8953d;color:var(--pcc-ink)!important;text-align:center}
 .pcc-missing *{color:var(--pcc-ink)!important}
 
