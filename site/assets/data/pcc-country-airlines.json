@@ -3,6 +3,12 @@
  "countries": {
   "AU": [
    {
+    "airline": "korean-air",
+    "sources": [
+     "https://www.koreanair.com/flights/en/flights-from-seoul-to-sydney (Korean Air sells ICN to this country, nonstop or connection; read 2026-12-16)"
+    ]
+   },
+   {
     "airline": "turkish",
     "sources": [
      "https://www.turkishairlines.com/en-int/flight-destinations (read 2026-12-15)"
@@ -43,6 +49,12 @@
     ]
    },
    {
+    "airline": "korean-air",
+    "sources": [
+     "https://www.koreanair.com/flights/en/flights-from-seoul-to-vancouver + https://www.koreanair.com/flights/en/flights-from-seoul-to-toronto (Korean Air sells ICN to this country, nonstop or connection; read 2026-12-16)"
+    ]
+   },
+   {
     "airline": "turkish",
     "sources": [
      "https://www.turkishairlines.com/en-int/flight-destinations (read 2026-12-15)"
@@ -69,6 +81,12 @@
     "sources": [
      "pcc-fees-rules.json routes.DE",
      "/routes/usa-to-germany-delta.html"
+    ]
+   },
+   {
+    "airline": "korean-air",
+    "sources": [
+     "https://www.koreanair.com/flights/en/flights-from-seoul-to-frankfurt (Korean Air sells ICN to this country, nonstop or connection; read 2026-12-16)"
     ]
    },
    {
@@ -107,6 +125,12 @@
    }
   ],
   "ES": [
+   {
+    "airline": "korean-air",
+    "sources": [
+     "https://www.koreanair.com/flights/en/flights-from-seoul-to-madrid + https://www.koreanair.com/flights/en/flights-from-seoul-to-barcelona (Korean Air sells ICN to this country, nonstop or connection; read 2026-12-16)"
+    ]
+   },
    {
     "airline": "turkish",
     "sources": [
@@ -155,6 +179,12 @@
     ]
    },
    {
+    "airline": "korean-air",
+    "sources": [
+     "https://www.koreanair.com/flights/en/flights-from-seoul-to-paris (Korean Air sells ICN to this country, nonstop or connection; read 2026-12-16)"
+    ]
+   },
+   {
     "airline": "turkish",
     "sources": [
      "https://www.turkishairlines.com/en-int/flight-destinations (read 2026-12-15)"
@@ -200,6 +230,12 @@
     ]
    },
    {
+    "airline": "korean-air",
+    "sources": [
+     "https://www.koreanair.com/flights/en/flights-from-seoul-to-london (Korean Air sells ICN to this country, nonstop or connection; read 2026-12-16)"
+    ]
+   },
+   {
     "airline": "turkish",
     "sources": [
      "https://www.turkishairlines.com/en-int/flight-destinations (read 2026-12-15)"
@@ -229,6 +265,12 @@
   ],
   "IN": [
    {
+    "airline": "korean-air",
+    "sources": [
+     "https://www.koreanair.com/flights/en/flights-from-seoul-to-delhi (Korean Air sells ICN to this country, nonstop or connection; read 2026-12-16)"
+    ]
+   },
+   {
     "airline": "turkish",
     "sources": [
      "https://www.turkishairlines.com/en-int/flight-destinations (read 2026-12-15)"
@@ -236,6 +278,12 @@
    }
   ],
   "IT": [
+   {
+    "airline": "korean-air",
+    "sources": [
+     "https://www.koreanair.com/flights/en/flights-from-seoul-to-rome + https://www.koreanair.com/flights/en/flights-from-seoul-to-milan (Korean Air sells ICN to this country, nonstop or connection; read 2026-12-16)"
+    ]
+   },
    {
     "airline": "turkish",
     "sources": [
@@ -330,6 +378,12 @@
     ]
    },
    {
+    "airline": "turkish",
+    "sources": [
+     "https://www.turkishairlines.com/en-tr/flights/country/south-korea/ (Istanbul IST - Seoul ICN; read 2026-12-16)"
+    ]
+   },
+   {
     "airline": "united",
     "sources": [
      "/routes/south-korea-to-usa-united.html",
@@ -364,6 +418,12 @@
     ]
    },
    {
+    "airline": "korean-air",
+    "sources": [
+     "https://www.koreanair.com/flights/en/flights-from-seoul-to-mexico-city (Korean Air sells ICN to this country, nonstop or connection; read 2026-12-16)"
+    ]
+   },
+   {
     "airline": "turkish",
     "sources": [
      "https://www.turkishairlines.com/en-int/flight-destinations (read 2026-12-15)"
@@ -380,6 +440,12 @@
   ],
   "PH": [
    {
+    "airline": "korean-air",
+    "sources": [
+     "https://www.koreanair.com/flights/en/flights-from-seoul-to-manila (Korean Air sells ICN to this country, nonstop or connection; read 2026-12-16)"
+    ]
+   },
+   {
     "airline": "turkish",
     "sources": [
      "https://www.turkishairlines.com/en-int/flight-destinations (read 2026-12-15)"
@@ -387,6 +453,12 @@
    }
   ],
   "TH": [
+   {
+    "airline": "korean-air",
+    "sources": [
+     "https://www.koreanair.com/flights/en/flights-from-seoul-to-bangkok (Korean Air sells ICN to this country, nonstop or connection; read 2026-12-16)"
+    ]
+   },
    {
     "airline": "turkish",
     "sources": [

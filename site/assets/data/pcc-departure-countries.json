@@ -514,9 +514,45 @@
    }
   },
   "korean-air": {
+   "AU": {
+    "KR": [
+     "https://www.koreanair.com/flights/en/flights-from-seoul-to-sydney (read 2026-12-16): Korean Air Seoul ICN route, return flights to Seoul"
+    ]
+   },
    "CA": {
     "KR": [
+     "https://www.koreanair.com/flights/en/flights-from-seoul-to-vancouver + https://www.koreanair.com/flights/en/flights-from-seoul-to-toronto (read 2026-12-16): Korean Air Seoul ICN route, return flights to Seoul",
      "pcc-direct-routes YVR>KR (https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf)"
+    ]
+   },
+   "DE": {
+    "KR": [
+     "https://www.koreanair.com/flights/en/flights-from-seoul-to-frankfurt (read 2026-12-16): Korean Air Seoul ICN route, return flights to Seoul"
+    ]
+   },
+   "ES": {
+    "KR": [
+     "https://www.koreanair.com/flights/en/flights-from-seoul-to-madrid + https://www.koreanair.com/flights/en/flights-from-seoul-to-barcelona (read 2026-12-16): Korean Air Seoul ICN route, return flights to Seoul"
+    ]
+   },
+   "FR": {
+    "KR": [
+     "https://www.koreanair.com/flights/en/flights-from-seoul-to-paris (read 2026-12-16): Korean Air Seoul ICN route, return flights to Seoul"
+    ]
+   },
+   "GB": {
+    "KR": [
+     "https://www.koreanair.com/flights/en/flights-from-seoul-to-london (read 2026-12-16): Korean Air Seoul ICN route, return flights to Seoul"
+    ]
+   },
+   "IN": {
+    "KR": [
+     "https://www.koreanair.com/flights/en/flights-from-seoul-to-delhi (read 2026-12-16): Korean Air Seoul ICN route, return flights to Seoul"
+    ]
+   },
+   "IT": {
+    "KR": [
+     "https://www.koreanair.com/flights/en/flights-from-seoul-to-rome + https://www.koreanair.com/flights/en/flights-from-seoul-to-milan (read 2026-12-16): Korean Air Seoul ICN route, return flights to Seoul"
     ]
    },
    "JP": {
@@ -531,6 +567,21 @@
     "US": [
      "/routes/south-korea-to-usa-korean-air.html",
      "/routes/usa-to-south-korea-korean-air.html"
+    ]
+   },
+   "MX": {
+    "KR": [
+     "https://www.koreanair.com/flights/en/flights-from-seoul-to-mexico-city (read 2026-12-16): Korean Air Seoul ICN route, return flights to Seoul"
+    ]
+   },
+   "PH": {
+    "KR": [
+     "https://www.koreanair.com/flights/en/flights-from-seoul-to-manila (read 2026-12-16): Korean Air Seoul ICN route, return flights to Seoul"
+    ]
+   },
+   "TH": {
+    "KR": [
+     "https://www.koreanair.com/flights/en/flights-from-seoul-to-bangkok (read 2026-12-16): Korean Air Seoul ICN route, return flights to Seoul"
     ]
    },
    "US": {
@@ -668,6 +719,11 @@
    "JP": {
     "*": [
      "https://www.turkishairlines.com/en-int/flight-destinations (read 2026-12-15): Turkish hub Istanbul, destination in this country (connection via IST)"
+    ]
+   },
+   "KR": {
+    "*": [
+     "https://www.turkishairlines.com/en-tr/flights/country/south-korea/ (read 2026-12-16): Istanbul IST - Seoul ICN, destination in this country (connection via IST)"
     ]
    },
    "MX": {

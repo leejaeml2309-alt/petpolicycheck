@@ -213,3 +213,10 @@ Object.assign(window.PETDESK_I18N.de,{"gen_fees_sum1":"1 Gebühr · {total} beka
 Object.assign(window.PETDESK_I18N.es,{"gen_fees_sum1":"1 tarifa · {total} conocida"}); /* cible 4: singular */
 Object.assign(window.PETDESK_I18N.it,{"gen_fees_sum1":"1 tariffa · {total} nota"}); /* cible 4: singular */
 Object.assign(window.PETDESK_I18N.ja,{"gen_fees_sum1":"1件の料金 · 判明分 {total}"}); /* cible 4: singular */
+/* 16/12/2026 missing-prices fix: route with no documented airline (never an empty list without explanation) */
+Object.assign(window.PETDESK_I18N.en,{"gen_no_airlines":"No airline documented as serving {country} in our data yet.","gen_unv_title":"Not verified, confirm with the airline or the country."});
+Object.assign(window.PETDESK_I18N.fr,{"gen_no_airlines":"Aucune compagnie desservant {country} n’est encore documentée dans nos données.","gen_unv_title":"Non vérifié, à confirmer auprès de la compagnie ou du pays."});
+Object.assign(window.PETDESK_I18N.de,{"gen_no_airlines":"In unseren Daten ist noch keine Airline dokumentiert, die {country} bedient.","gen_unv_title":"Nicht verifiziert, bei der Airline oder dem Land bestätigen."});
+Object.assign(window.PETDESK_I18N.es,{"gen_no_airlines":"Todavía no hay ninguna aerolínea documentada que vuele a {country} en nuestros datos.","gen_unv_title":"No verificado, confírmelo con la aerolínea o el país."});
+Object.assign(window.PETDESK_I18N.it,{"gen_no_airlines":"Nei nostri dati non è ancora documentata alcuna compagnia che serve {country}.","gen_unv_title":"Non verificato, da confermare con la compagnia o il paese."});
+Object.assign(window.PETDESK_I18N.ja,{"gen_no_airlines":"{country}に就航していると記録された航空会社はまだデータにありません。","gen_unv_title":"未確認です。航空会社または国にご確認ください。"});

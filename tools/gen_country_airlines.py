@@ -83,6 +83,14 @@ def main():
     TK = 'https://www.turkishairlines.com/en-int/flight-destinations (read 2026-12-15)'
     for cc in ['FR', 'DE', 'IT', 'ES', 'GB', 'US', 'CA', 'MX', 'JP', 'TH', 'PH', 'IN', 'AU']:
         MANUAL.setdefault(cc, []).append(('turkish', TK))
+    # 16/12/2026 missing-prices fix: Korean Air (home KR) official booking pages show it sells Seoul ICN to each country
+    # (nonstop or connection, not a direct-flight confirmation); Turkish serves Seoul ICN via Istanbul.
+    KE = 'https://www.koreanair.com/flights/en/flights-from-seoul-to-'
+    KE_CITIES = {'AU': ['sydney'], 'CA': ['vancouver', 'toronto'], 'DE': ['frankfurt'], 'ES': ['madrid', 'barcelona'], 'FR': ['paris'],
+                 'GB': ['london'], 'IN': ['delhi'], 'IT': ['rome', 'milan'], 'MX': ['mexico-city'], 'PH': ['manila'], 'TH': ['bangkok']}
+    for cc, cities in KE_CITIES.items():
+        MANUAL.setdefault(cc, []).append(('korean-air', ' + '.join(KE + c for c in cities) + ' (Korean Air sells ICN to this country, nonstop or connection; read 2026-12-16)'))
+    MANUAL.setdefault('KR', []).append(('turkish', 'https://www.turkishairlines.com/en-tr/flights/country/south-korea/ (Istanbul IST - Seoul ICN; read 2026-12-16)'))
     for cc, lst in MANUAL.items():
         for slug, src in lst:
             add(cc, slug, src)

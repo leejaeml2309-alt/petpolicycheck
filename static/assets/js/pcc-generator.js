@@ -114,7 +114,7 @@ function deskGroups(){
   all.forEach(function(x){CLS[x]=F.classify(x,deskCtx(x));});
   var unavail=all.filter(function(x){return CLS[x].bucket==='unavailable';});
   var collapsed=all.filter(function(x){return CLS[x].bucket==='collapsed';});
-  return {direct:P.direct.filter(function(x){return CLS[x].bucket==='main';}),unconfirmed:P.unconfirmed.filter(function(x){return CLS[x].bucket==='main';}),
+  return {raw:all.length,direct:P.direct.filter(function(x){return CLS[x].bucket==='main';}),unconfirmed:P.unconfirmed.filter(function(x){return CLS[x].bucket==='main';}),
     collapsed:collapsed,unavail:unavail,CLS:CLS,info:P.info,allDirect:P.direct};
 }
 function deskSelectable(){var G=deskGroups();return G.direct.concat(G.unconfirmed).concat(G.collapsed);}
@@ -230,7 +230,8 @@ function renderAirlines(){
   var want=(function(){try{return (new URLSearchParams(location.search).get('airline')||'').toLowerCase();}catch(e){return '';}})();
   G.unavail.forEach(function(x){if(want!==x)return;var note=(DL==='en'&&F.unavailableNote&&F.unavailableNote(x,ZNX))||t('gen_va_unavailable');
     h+='<p class="gen-unavail" data-airline-unavailable="'+esc(x)+'"><b>'+akHtml(airlineLabelRaw(x))+'</b>: '+esc(note)+'</p>';});
-  box.innerHTML=h||'<p class="gen-empty">'+esc(t('gen_none_mode'))+'</p>';
+  /* 16/12/2026 missing-prices fix: say why the list is empty (no documented airline for the country vs none accepts in this mode/class) */
+  box.innerHTML=h||(G.raw?'<p class="gen-empty">'+esc(t('gen_none_mode'))+'</p>':'<p class="gen-empty"><b>'+esc(t('gen_unv_title'))+'</b> '+esc(t('gen_no_airlines',{country:cname(S.to)}))+'</p>');
   $('#gen-air-lead').textContent=t('gen_air_lead',{pet:t(S.pet==='cat'?'gen_pet_cat_l':'gen_pet_dog_l'),route:routeTxt})+' · '+t('gen_total_w',{kg:Math.round((S.weight+S.crate)*10)/10});
   var all=$('#gen-all-air');if(all&&all.parentNode)all.parentNode.hidden=true;
 }

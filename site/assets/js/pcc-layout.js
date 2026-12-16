@@ -6,22 +6,22 @@
   var L = {
     en: { summary: 'Summary', route: 'Route', pet: 'Pet', mode: 'Mode', cls: 'Class', airline: 'Airline', total: 'Total', rules: 'Detailed rules',
       docs: 'Documents and certificates', vacc: 'Vaccines, titer and parasites', transport: 'Transport (cabin, hold, crate)', arrival: 'Arrival and return',
-      missing: 'This airline does not serve this route', defaultNote: 'Default choice shown instead:', fees: 'Official fees', check: 'Dated checklist' },
+      missing: 'This airline does not serve this route', defaultNote: 'Default choice shown instead:', fees: 'Official fees', check: 'Dated checklist', noAir: 'No airline available' },
     fr: { summary: 'Résumé', route: 'Trajet', pet: 'Animal', mode: 'Mode', cls: 'Classe', airline: 'Compagnie', total: 'Total', rules: 'Règles détaillées',
       docs: 'Documents et certificats', vacc: 'Vaccins, titrage et parasites', transport: 'Transport (cabine, soute, caisse)', arrival: 'Arrivée et retour',
-      missing: 'Cette compagnie ne dessert pas ce trajet', defaultNote: 'Choix par défaut affiché à la place :', fees: 'Frais officiels', check: 'Checklist datée' },
+      missing: 'Cette compagnie ne dessert pas ce trajet', defaultNote: 'Choix par défaut affiché à la place :', fees: 'Frais officiels', check: 'Checklist datée', noAir: 'Aucune compagnie disponible' },
     de: { summary: 'Zusammenfassung', route: 'Strecke', pet: 'Tier', mode: 'Modus', cls: 'Klasse', airline: 'Airline', total: 'Gesamt', rules: 'Detaillierte Regeln',
       docs: 'Dokumente und Zertifikate', vacc: 'Impfungen, Titer und Parasiten', transport: 'Transport (Kabine, Frachtraum, Box)', arrival: 'Ankunft und Rückreise',
-      missing: 'Diese Airline bedient diese Strecke nicht', defaultNote: 'Stattdessen angezeigte Standardauswahl:', fees: 'Offizielle Gebühren', check: 'Datierte Checkliste' },
+      missing: 'Diese Airline bedient diese Strecke nicht', defaultNote: 'Stattdessen angezeigte Standardauswahl:', fees: 'Offizielle Gebühren', check: 'Datierte Checkliste', noAir: 'Keine Airline verfügbar' },
     es: { summary: 'Resumen', route: 'Trayecto', pet: 'Animal', mode: 'Modo', cls: 'Clase', airline: 'Aerolínea', total: 'Total', rules: 'Normas detalladas',
       docs: 'Documentos y certificados', vacc: 'Vacunas, titulación y parásitos', transport: 'Transporte (cabina, bodega, transportín)', arrival: 'Llegada y regreso',
-      missing: 'Esta aerolínea no opera esta ruta', defaultNote: 'Opción predeterminada mostrada en su lugar:', fees: 'Tasas oficiales', check: 'Lista de control con fechas' },
+      missing: 'Esta aerolínea no opera esta ruta', defaultNote: 'Opción predeterminada mostrada en su lugar:', fees: 'Tasas oficiales', check: 'Lista de control con fechas', noAir: 'Ninguna aerolínea disponible' },
     it: { summary: 'Riepilogo', route: 'Tratta', pet: 'Animale', mode: 'Modalità', cls: 'Classe', airline: 'Compagnia', total: 'Totale', rules: 'Regole dettagliate',
       docs: 'Documenti e certificati', vacc: 'Vaccini, titolazione e parassiti', transport: 'Trasporto (cabina, stiva, trasportino)', arrival: 'Arrivo e ritorno',
-      missing: 'Questa compagnia non serve questa tratta', defaultNote: 'Scelta predefinita mostrata al suo posto:', fees: 'Costi ufficiali', check: 'Checklist con date' },
+      missing: 'Questa compagnia non serve questa tratta', defaultNote: 'Scelta predefinita mostrata al suo posto:', fees: 'Costi ufficiali', check: 'Checklist con date', noAir: 'Nessuna compagnia disponibile' },
     ja: { summary: '概要', route: '旅程', pet: 'ペット', mode: '方法', cls: 'クラス', airline: '航空会社', total: '合計', rules: '詳細な規定',
       docs: '書類と証明書', vacc: 'ワクチン、抗体価検査、寄生虫', transport: '輸送（機内、貨物室、キャリー）', arrival: '到着と帰国',
-      missing: 'この航空会社はこの路線を運航していません', defaultNote: '代わりに表示している既定の選択：', fees: '公式料金', check: '日付入りチェックリスト' }
+      missing: 'この航空会社はこの路線を運航していません', defaultNote: '代わりに表示している既定の選択：', fees: '公式料金', check: '日付入りチェックリスト', noAir: '利用できる航空会社はありません' }
   };
   var CALC = { en: 'calculated according to the official rule', fr: 'calculé selon la règle officielle', de: 'nach der offiziellen Regel berechnet', es: 'calculado según la regla oficial', it: 'calcolato secondo la regola ufficiale', ja: '公式ルールに基づく計算値' };
   var PERLEG = { en: 'per leg', fr: 'par trajet', de: 'pro Strecke', es: 'por trayecto', it: 'per tratta', ja: '片道' };
@@ -168,9 +168,17 @@
     h += '<div><dt>' + esc(T.pet) + '</dt><dd>' + esc(txt(petBtn)) + (wkg ? ' · ' + esc(wkg) + ' kg' : '') + '</dd></div>';
     h += '<div><dt>' + esc(T.mode) + '</dt><dd>' + esc(txt(modeBtn)) + '</dd></div>';
     if (clsBtn && modeBtn && d.getElementById('pl2-mode').querySelector('button[aria-pressed="true"][data-v="cabin"]')) h += '<div><dt>' + esc(T.cls) + '</dt><dd>' + esc(txt(clsBtn)) + '</dd></div>';
-    h += '<div><dt>' + esc(T.airline) + '</dt><dd>' + esc(selName || '—') + '</dd></div>';
+    h += '<div><dt>' + esc(T.airline) + '</dt><dd>' + esc(selName || T.noAir) + '</dd></div>';
     h += '</dl>';
-    h += '<div class="pcc-sum-total"><span class="pcc-sum-total-l">' + (totRow ? totRow.querySelector('th').innerHTML : esc(T.total)) + '</span><b class="pcc-sum-total-v">' + (totVal ? totVal.innerHTML : (offRow ? offRow.querySelector('td').innerHTML : '—')) + '</b></div>';
+    /* 16/12/2026 missing-prices fix: never a bare "—". No airline -> the planner's translated reason; no ticket estimate for this departure but known official fees -> show those fees with the reason */
+    var unvMsg = air.querySelector('.pl2-unv-msg') || bud.querySelector('.pl2-unv-short');
+    var offTd = offRow ? offRow.querySelector('td') : null, hasNum = function (el) { return !!(el && /\d/.test(el.textContent || '')); };
+    var totL = totRow ? totRow.querySelector('th').innerHTML : esc(T.total), totH;
+    if (totVal && !hasNum(totVal) && hasNum(offTd)) { totL = esc(T.fees); totH = offTd.innerHTML + ' <small class="pcc-sum-note">' + esc(totVal.textContent.trim()) + '</small>'; }
+    else if (totVal) totH = totVal.innerHTML;
+    else if (offTd) totH = offTd.innerHTML;
+    else totH = '<span class="pcc-sum-unv">' + (unvMsg ? unvMsg.innerHTML : esc(T.noAir)) + '</span>';
+    h += '<div class="pcc-sum-total"><span class="pcc-sum-total-l">' + totL + '</span><b class="pcc-sum-total-v">' + totH + '</b></div>';
     /* missing ?airline= */
     var qa = qAirline();
     if (qa && !air.querySelector('[data-airline="' + qa.replace(/"/g, '') + '"]') && !air.querySelector('[data-airline-unavailable="' + qa.replace(/"/g, '') + '"]')) {
