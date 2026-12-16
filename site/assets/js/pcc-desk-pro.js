@@ -137,12 +137,15 @@ function example(){
   }
   if(window.PCCDeskReady)run();else d.addEventListener('pccdesk-ready',run,{once:true});
 }
+/* first Desk sign-in on this device: the ppc-cookie.js loader ran before the plan was known, so load the Pro bar now */
+function proBar(){try{var p=JSON.parse(ls('pd_plan')||'null');if(!p||p.plan!=='pro'||d.getElementById('ppc-pro-bar')||d.querySelector('script[src*="ppc-pro.js"]'))return;
+  d.documentElement.classList.add('ppc-pro');var s=d.createElement('script');s.src='/assets/js/ppc-pro.js?v=20261216pro1';s.async=true;(d.head||d.documentElement).appendChild(s);}catch(e){}}
 function start(){
   css();
   var desk=!!d.querySelector('.pd-tools');
   if(desk){
     var app=d.getElementById('pd-app');
-    var go=function(){if(app&&!app.hidden){linksBlock();guide(false);usageDaily();usage('desk');return true;}return false;};
+    var go=function(){if(app&&!app.hidden){proBar();linksBlock();guide(false);usageDaily();usage('desk');return true;}return false;};
     if(!go()&&app&&window.MutationObserver){var mo=new MutationObserver(function(){if(go())mo.disconnect();});mo.observe(app,{attributes:true,attributeFilter:['hidden']});}
   }else{
     example();
