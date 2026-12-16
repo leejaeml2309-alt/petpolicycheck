@@ -78,3 +78,11 @@ html body main.gen .ppc-ticket .ppc-ticket__body .gen-msg a{color:#f3dc98!import
 .pcc2-savenew:hover{background:rgba(217,183,101,.16)}
 .pcc2-savenew:focus-visible{outline:3px solid #f0d58c;outline-offset:3px}
 .pcc2-savenew[hidden]{display:none!important}
+
+/* 16/12/2026 bug fix: PC/tablet (>=1024px), the sticky "Calculate my plan" bar covered form fields at the bottom of the scrollable form column.
+   The form column becomes a flex column: only the fields area scrolls, the button bar stays below it in normal flow and reserves its own space, so no field is hidden. Mobile (<1024px) unchanged. */
+@media (min-width:1024px){
+  .pcc2-form{display:flex;flex-direction:column;overflow:hidden}
+  .pcc2-form > .gen-wiz,.pcc2-form > .pl2-work{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .pcc2-form > .pcc2-calc{position:static;flex:0 0 auto}
+}
