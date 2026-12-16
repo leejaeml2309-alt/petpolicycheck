@@ -18,7 +18,7 @@ function t(k,v){var s=T[k]||(window.PETDESK_I18N.en[k])||k;if(v)Object.keys(v).f
 function fmtDate(iso){try{return new Date(iso).toLocaleDateString(L==='en'?'en-US':L,{year:'numeric',month:'long',day:'numeric'});}catch(e){return iso.slice(0,10);}}
 function save(){try{localStorage.setItem('petdesk',JSON.stringify({token:S.token,key:S.key,seat:S.seat}));}catch(e){}}
 function load(){try{var j=JSON.parse(localStorage.getItem('petdesk')||'null');if(j){S.token=j.token;S.key=j.key;S.seat=!!j.seat;}}catch(e){}}
-function clear(){S.token=S.key=S.acc=null;S.seat=false;try{localStorage.removeItem('petdesk');localStorage.removeItem('pd_plan');}catch(e){}}proOff();
+function clear(){S.token=S.key=S.acc=null;S.seat=false;try{localStorage.removeItem('petdesk');localStorage.removeItem('pd_plan');}catch(e){}proOff();}
 /* logout / session lost: leave Pro mode right away (class ppc-pro, bar, banner) */
 function proOff(){try{var h=document.documentElement;h.classList.remove('ppc-pro','ppc-pro-wait');['ppc-pro-bar','ppc-pro-banner'].forEach(function(id){var e=document.getElementById(id);if(e)e.remove();});h.style.removeProperty('--pp-ban');}catch(e){}}
 /* lot Pro 16/12/2026: last known plan for the sitewide Pro mode (ppc-cookie.js loader); cosmetic only, the server still checks access */
