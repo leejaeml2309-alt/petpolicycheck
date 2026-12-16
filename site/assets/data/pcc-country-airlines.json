@@ -448,12 +448,6 @@
     ]
    },
    {
-    "airline": "korean-air",
-    "sources": [
-     "https://www.koreanair.com/flights/en/flights-from-seoul-to-mexico-city (Korean Air sells ICN to this country, nonstop or connection; read 2026-12-16)"
-    ]
-   },
-   {
     "airline": "turkish",
     "sources": [
      "https://www.turkishairlines.com/en-int/flight-destinations (read 2026-12-15)"
