@@ -118,6 +118,7 @@
   st.textContent='html.ppc-pro .ppc-trip-pass,html.ppc-pro .pl2-passes,html.ppc-pro .pl2-pass,html.ppc-pro .tp-cta,html.ppc-pro .cc-b2b,'+
     'html.ppc-pro .cc-prods,html.ppc-pro .c-prod,html.ppc-pro .ppc-amazon-sizes,html.ppc-pro .ppc-amz-specs,html.ppc-pro .ppc-xmas-products,'+
     'html.ppc-pro a[href*="gumroad.com/l/"],html.ppc-pro a[href*="amazon.com"],html.ppc-pro a[href*="amzn.to"],html.ppc-pro [data-pro-hide]{display:none!important}'+
+    'html.ppc-pro li:has(>a[href$="/trip-passes/"]),html.ppc-pro svg a[href$="/trip-passes/"],html.ppc-pro a.pl2-red[href$="/trip-passes/"]{display:none!important}'+
     'html.ppc-pro body{padding-bottom:40px}'+
     '#ppc-pro-bar.is-wait{position:fixed;left:0;right:0;bottom:0;height:40px;background:#050d26;border-top:1px solid #d9b765;z-index:900}'+
     '#ppc-pro-banner.is-wait{position:relative;z-index:6;min-height:132px;background:linear-gradient(180deg,#0b1a44,#050d26);border-bottom:2px solid #d9b765}'+
