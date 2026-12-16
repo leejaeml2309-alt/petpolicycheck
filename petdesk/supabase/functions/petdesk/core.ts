@@ -102,6 +102,7 @@ export type Cfg = {
   crateStore?: CrateStore;           // Enterprise: IATA crate sizes attached to client files (crate.ts)
   fares?: FaresProvider;
   // Optional add-on actions (rule-change alerts, rule_alerts.ts). Called only after the session check; null = not mine.
+  usageTracking?: boolean; // lot Pro 16/12/2026: announce usage_tracking in "me" only once the usage table exists
   extraActions?: (action: string, ctx: { account: Account; owner: boolean; pro: boolean; body: any; now: Date; markSeen: (iso: string) => Promise<void> }) => Promise<{ status: number; body: unknown } | null>;
   faresSearchUrl?: (route: Route) => string | null; // "Check live price" link for the route (affiliate), also used when the cache is empty             // Enterprise flight fares (Travelpayouts helper plugs in here); none = no fares block
 };
@@ -466,7 +467,7 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
     let rows: FareRow[] = []; try { rows = cleanFares(await cfg.fares(p.route)); } catch { return json(200, { fares: [], provider: "error" }, origin, cfg); }
     return json(200, { fares: rows, provider: "on", search_url: cfg.faresSearchUrl ? cfg.faresSearchUrl(p.route) : null }, origin, cfg);
   }
-  if (action === "me") return json(200, { account: await summary(store, a, now, seat) }, origin, cfg);
+  if (action === "me") { const acc = await summary(store, a, now, seat); if (cfg.usageTracking) acc.usage_tracking = true; return json(200, { account: acc }, origin, cfg); }
   if (cfg.extraActions) {
     const acc = a; const r = await cfg.extraActions(action, { account: acc, owner, pro, body, now, markSeen: (iso) => store.update(acc.id, { alerts_seen_at: iso }) });
     if (r) return json(r.status, r.body, origin, cfg);

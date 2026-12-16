@@ -19,6 +19,7 @@ import { travelpayoutsProvider, travelpayoutsSearchUrl } from "./flights.ts";
 import pricing from "./pricing.json" with { type: "json" };
 import { alertMailer, ruleAlertActions } from "./rule_alerts.ts";
 import { sbRulesStore } from "./rule_alerts_sb.ts";
+import { usageActions, sbUsageStore } from "./usage.ts";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 // Passport columns + the Pro verify record (one-to-one, embedded by PostgREST; null for Starter passports).
@@ -146,7 +147,9 @@ const cfg = {
   crateStore,
   // Enterprise rule-change alerts (migration 20261206120100_petdesk_rule_alerts.sql; daily scan = function petdesk-rules).
   // Email stays off unless PETDESK_ALERT_EMAIL=on + RESEND_API_KEY + PETDESK_ALERT_FROM are set.
-  extraActions: ruleAlertActions(sbRulesStore(sb), { emailAvailable: !!alertMailer((k) => Deno.env.get(k) || undefined) }),
+  // Usage tracking (migration 20261216120000_petdesk_usage.sql): off until PETDESK_USAGE=on is set AFTER the migration is applied.
+  usageTracking: Deno.env.get("PETDESK_USAGE") === "on",
+  extraActions: usageActions(sbUsageStore(sb), ruleAlertActions(sbRulesStore(sb), { emailAvailable: !!alertMailer((k) => Deno.env.get(k) || undefined) })),
 };
 
 const TP_TOKEN = Deno.env.get("TRAVELPAYOUTS_TOKEN");
