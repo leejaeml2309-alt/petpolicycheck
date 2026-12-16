@@ -901,7 +901,9 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     var partial = !PF.offKnown || PF.offText.length;
     var lo = PF.offTot[0] + tk + oLo, hi = PF.offTot[1] + tk + oHi;
     var lab = esc(t(f ? 's.full_with' : 's.full_nofare', { airline: nm }));
-    var val = esc(rng(lo, hi)) + (PF.offText.length ? ' + ' + esc(PF.offText.join(' + ')) : '') + (partial ? ' <small class="pl2-tip">' + esc(t('k.partial')) + '</small>' : '');
+    /* never « 0 $ »: unknown fees are named, never counted as 0 */
+    var vp = []; if (lo > 0 || hi > 0) vp.push(rng(lo, hi)); vp = vp.concat(PF.offText); if (!PF.offKnown) vp.push(t('x.unverified')); if (!vp.length) vp.push(t('b.free'));
+    var val = esc(vp.join(' + ')) + (partial ? ' <small class="pl2-tip">' + esc(t('k.partial')) + '</small>' : '');
     var h = '<div class="pl2-full-card" data-airline="' + esc(A) + '"><p class="pl2-full-h">' + esc(t('s.full_h')) + (f ? ' <span class="pl2-tag is-est">' + esc(t('s.label')) + '</span>' : '') + '</p>';
     h += '<p class="pl2-full-tot"><span class="pl2-full-l">' + lab + '</span> <b class="pl2-full-v">' + val + '</b></p>';
     if (f) h += '<p class="pl2-full-f">' + esc(t('s.full_formula', { fees: feesStr(PF), ticket: rng(tk, tk), total: rng(PF.offTot[0] + tk, PF.offTot[1] + tk) + (PF.offText.length ? ' + ' + PF.offText.join(' + ') : '') })) + (opt.length ? ' ' + esc(t('s.full_plus_est', { est: rng(oLo, oHi) })) : '') + '</p>';
