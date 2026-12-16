@@ -557,8 +557,8 @@ function init(){
     gj('assets/data/cabin-class.json'),gj('assets/data/airline-zones.json'),gj('assets/data/pcc-countries.json'),gj('assets/data/desk-texts.json'),gj('assets/data/desk-i18n.json')]).then(function(v){
     FEES=v[0]||{};CMP=v[1]||{airlines:[]};APX=v[3];CAX=v[4];DRX=v[5];DPX=v[6];OPX=v[7];CLX=v[8];ZNX=v[9];CTXP=v[10];TXT=v[11];DX=v[12];dxApplyLabels(); /* 15/12/2026: indices shifted back after pcc-airport-operators.json was added (5c72eedbf) - desk-i18n.json labels were never applied */
     if(F&&F.setZones)F.setZones(ZNX);
-    var me=v[2];if(me._status!==200){if(me._status===401){try{localStorage.removeItem('pd_plan');}catch(e){}}$('#gen-login').hidden=false;$('#gen-wizard').hidden=true;$('.gen-steps').hidden=true;return;}
-    ACC=me.account;try{if(ACC)localStorage.setItem('pd_plan',JSON.stringify({plan:ACC.plan||'',at:Date.now(),u:ACC.usage_tracking===true?1:0}));}catch(e){}if(ACC&&ACC.agency_name)$('#gen-agency').textContent=ACC.agency_name;
+    var me=v[2];if(me._status!==200){if(me._status===401){try{localStorage.removeItem('pd_plan');document.documentElement.classList.remove('ppc-pro','ppc-pro-wait');['ppc-pro-bar','ppc-pro-banner'].forEach(function(id){var e=document.getElementById(id);if(e)e.remove();});}catch(e){}}$('#gen-login').hidden=false;$('#gen-wizard').hidden=true;$('.gen-steps').hidden=true;return;}
+    ACC=me.account;try{if(ACC)localStorage.setItem('pd_plan',JSON.stringify({plan:ACC.plan||'',at:Date.now(),u:ACC.usage_tracking===true?1:0}));}catch(e){}try{if(ACC){if(ACC.plan==='pro'){document.documentElement.classList.add('ppc-pro');}else{document.documentElement.classList.remove('ppc-pro');}}}catch(e){}if(ACC&&ACC.agency_name)$('#gen-agency').textContent=ACC.agency_name;
     prefill();
     var ref=new URLSearchParams(location.search).get('ref');if(ref)openRef(ref);else goto(1);window.PCCDeskReady=true;try{document.dispatchEvent(new CustomEvent('pccdesk-ready'));}catch(e){}
   });

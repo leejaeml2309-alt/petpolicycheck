@@ -111,8 +111,10 @@
     var s=JSON.parse(localStorage.getItem('petdesk')||'null'),p=JSON.parse(localStorage.getItem('pd_plan')||'null');
     if(!s||!s.token||!p||p.plan!=='pro'||!(Date.now()-(+p.at||0)<14*864e5))return;
   }catch(e){return;}
-  h.classList.add('ppc-pro','ppc-pro-wait');
-  var st=d.createElement('style');st.id='ppc-pro-hide';
+  h.classList.add('ppc-pro','ppc-pro-wait'); /* same class as the synchronous head snippet (ppc-pro-head), which already hid promos/Amazon before first paint */
+  var st=d.createElement('style');st.id='ppc-pro-hide'; /* fallback for a page without the head snippet */
+  try{if([].some.call(d.scripts,function(x){return !x.src&&x.textContent.indexOf('ppc-pro-head')>=0;}))st=null;}catch(e){}
+  if(st){
   st.textContent='html.ppc-pro .ppc-trip-pass,html.ppc-pro .pl2-passes,html.ppc-pro .pl2-pass,html.ppc-pro .tp-cta,html.ppc-pro .cc-b2b,'+
     'html.ppc-pro .cc-prods,html.ppc-pro .c-prod,html.ppc-pro .ppc-amazon-sizes,html.ppc-pro .ppc-amz-specs,html.ppc-pro .ppc-xmas-products,'+
     'html.ppc-pro a[href*="gumroad.com/l/"],html.ppc-pro a[href*="amazon.com"],html.ppc-pro a[href*="amzn.to"],html.ppc-pro [data-pro-hide]{display:none!important}'+
@@ -121,13 +123,13 @@
     '#ppc-pro-banner.is-wait{position:relative;z-index:6;min-height:132px;background:linear-gradient(180deg,#0b1a44,#050d26);border-bottom:2px solid #d9b765}'+
     'html.ppc-pro body.intro-home .intro{top:var(--pp-ban,132px)!important;bottom:0!important;height:auto!important}'+
     '@media print{#ppc-pro-bar,#ppc-pro-banner{display:none!important}html.ppc-pro body{padding-bottom:0}}';
-  (d.head||h).appendChild(st);
+  (d.head||h).appendChild(st);}
   function hold(){
     if(!d.getElementById('ppc-pro-bar')){var b=d.createElement('div');b.id='ppc-pro-bar';b.className='is-wait';b.setAttribute('aria-busy','true');d.body.appendChild(b);}
     if(d.body.classList.contains('intro-home')&&!d.getElementById('ppc-pro-banner')){var n=d.createElement('div');n.id='ppc-pro-banner';n.className='is-wait';n.setAttribute('aria-busy','true');d.body.insertBefore(n,d.body.firstChild);}
   }
   if(d.body)hold();else d.addEventListener('DOMContentLoaded',hold);
-  var sc=d.createElement('script');sc.src='/assets/js/ppc-pro.js?v=20261216pro1';sc.async=true;
+  var sc=d.createElement('script');sc.src='/assets/js/ppc-pro.js?v=20261216pro2';sc.async=true;
   sc.onerror=function(){h.classList.remove('ppc-pro-wait');var x=d.querySelectorAll('#ppc-pro-bar.is-wait,#ppc-pro-banner.is-wait');for(var i=0;i<x.length;i++)x[i].remove();};
   (d.head||h).appendChild(sc);
 })();

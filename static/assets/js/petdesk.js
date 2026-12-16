@@ -18,9 +18,13 @@ function t(k,v){var s=T[k]||(window.PETDESK_I18N.en[k])||k;if(v)Object.keys(v).f
 function fmtDate(iso){try{return new Date(iso).toLocaleDateString(L==='en'?'en-US':L,{year:'numeric',month:'long',day:'numeric'});}catch(e){return iso.slice(0,10);}}
 function save(){try{localStorage.setItem('petdesk',JSON.stringify({token:S.token,key:S.key,seat:S.seat}));}catch(e){}}
 function load(){try{var j=JSON.parse(localStorage.getItem('petdesk')||'null');if(j){S.token=j.token;S.key=j.key;S.seat=!!j.seat;}}catch(e){}}
-function clear(){S.token=S.key=S.acc=null;S.seat=false;try{localStorage.removeItem('petdesk');localStorage.removeItem('pd_plan');}catch(e){}}
+function clear(){S.token=S.key=S.acc=null;S.seat=false;try{localStorage.removeItem('petdesk');localStorage.removeItem('pd_plan');}catch(e){}}proOff();
+/* logout / session lost: leave Pro mode right away (class ppc-pro, bar, banner) */
+function proOff(){try{var h=document.documentElement;h.classList.remove('ppc-pro','ppc-pro-wait');['ppc-pro-bar','ppc-pro-banner'].forEach(function(id){var e=document.getElementById(id);if(e)e.remove();});h.style.removeProperty('--pp-ban');}catch(e){}}
 /* lot Pro 16/12/2026: last known plan for the sitewide Pro mode (ppc-cookie.js loader); cosmetic only, the server still checks access */
 function cachePlan(a){try{if(a)localStorage.setItem('pd_plan',JSON.stringify({plan:a.plan||'',at:Date.now(),u:a.usage_tracking===true?1:0}));}catch(e){}}
+/* first Desk login: Pro mode applied immediately (banner/bar loaded if the loader did not run in Pro mode) */
+function proSync(a){try{var h=document.documentElement;if(a&&a.plan==='pro'){h.classList.add('ppc-pro');if(!document.getElementById('ppc-pro-bar')&&!document.querySelector('script[src*="ppc-pro.js"]')){var sc=document.createElement('script');sc.src='/assets/js/ppc-pro.js?v=20261216pro2';sc.async=true;(document.head||h).appendChild(sc);}}else if(a){proOff();}}catch(e){}}
 function call(action,body){
   body=body||{};if(action!=='login'&&action!=='seat-login'){body.token=S.token;if(S.key)body.license_key=S.key;}
   var h={'content-type':'application/json'};if(!LOCAL){h.apikey=PUBKEY;h.authorization='Bearer '+PUBKEY;}
@@ -60,7 +64,7 @@ function statusLine(a){
   return '<span class="pd-badge ok">'+esc(t('b_active'))+'</span> '+esc(t(a.recurrence==='yearly'?'st_active_yr':'st_active_mo'));
 }
 function render(){
-  var a=S.acc;cachePlan(a);$('#pd-login').hidden=true;$('#pd-app').hidden=false;
+  var a=S.acc;cachePlan(a);proSync(a);$('#pd-login').hidden=true;$('#pd-app').hidden=false;
   $('#pd-status').innerHTML=statusLine(a);
   var pro=PRO();
   [].slice.call(document.querySelectorAll('.pd-pro-only')).forEach(function(el){el.hidden=!pro;});

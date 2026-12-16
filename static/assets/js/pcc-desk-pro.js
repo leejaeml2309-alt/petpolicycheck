@@ -139,7 +139,7 @@ function example(){
 }
 /* first Desk sign-in on this device: the ppc-cookie.js loader ran before the plan was known, so load the Pro bar now */
 function proBar(){try{var p=JSON.parse(ls('pd_plan')||'null');if(!p||p.plan!=='pro'||d.getElementById('ppc-pro-bar')||d.querySelector('script[src*="ppc-pro.js"]'))return;
-  d.documentElement.classList.add('ppc-pro');var s=d.createElement('script');s.src='/assets/js/ppc-pro.js?v=20261216pro1';s.async=true;(d.head||d.documentElement).appendChild(s);}catch(e){}}
+  d.documentElement.classList.add('ppc-pro');var s=d.createElement('script');s.src='/assets/js/ppc-pro.js?v=20261216pro2';s.async=true;(d.head||d.documentElement).appendChild(s);}catch(e){}}
 function start(){
   css();
   var desk=!!d.querySelector('.pd-tools');
