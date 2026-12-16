@@ -1,4 +1,4 @@
-/* pcc-compare 20261217c1 · airline comparison columns (planner 3, Pet Desk 6). PCC palette only:
+/* pcc-compare 20261217c3 · airline comparison columns (planner 3, Pet Desk 6). PCC palette only:
    green = verified, amber = to check, blue-grey = not published, red = refusal only. Text/background pairs >= 4.5:1 (AA). */
 .pcmp{--cm-ink:#050d26;--cm-mute:#33405f;--cm-line:#c5d2de;--cm-sec:#0b1a44;--cm-lab:#eef3f7;--cm-head:#f7f9fb;color:var(--cm-ink);font:500 .9rem/1.45 Inter,system-ui,sans-serif;margin:0}
 .pcmp *{box-sizing:border-box}
@@ -185,4 +185,18 @@ html body #gen-out .pcmp.pcmp.pcmp .pcmp-legend,html body #gen-out .pcmp.pcmp.pc
   html body .pcmp.pcmp.pcmp .pcmp-t td *,html body .pcmp.pcmp.pcmp .pcmp-t th *{font-size:7pt!important;line-height:1.25!important}
   html body .pcmp.pcmp.pcmp .pcmp-t .pcmp-big{font-size:9pt!important}
   html body .pcmp.pcmp.pcmp .pcmp-wrap,html body .pcmp.pcmp.pcmp .pcmp-t,html body .pcmp.pcmp.pcmp .pcmp-t tbody{break-inside:auto!important}
+}
+
+/* 17/12/2026 c2 (review of draft PR #33): amounts wrap inside their cell and box; the non-USD part goes on its own line, smaller */
+.pcmp .pcmp-t th,.pcmp .pcmp-t td{min-width:0;overflow-wrap:anywhere}
+.pcmp .pcmp-t td > *{max-width:100%}
+.pcmp .pcmp-tot{min-width:0;overflow-wrap:anywhere;padding:10px 12px}
+.pcmp .pcmp-tot .pcmp-big{white-space:normal;overflow-wrap:anywhere}
+.pcmp .pcmp-x{display:block;margin-top:2px;font-weight:700;font-size:.8rem;line-height:1.3;overflow-wrap:anywhere}
+.pcmp .pcmp-tot .pcmp-x{font-size:.82rem;color:var(--cm-ink)}
+.pcmp .pcmp-tot .pcmp-unk,.pcmp .pcmp-tot .pcmp-sub{overflow-wrap:anywhere}
+.pcmp .pcmp-sel{max-width:100%}
+@media print{
+  html body .pcmp.pcmp.pcmp .pcmp-x{font-size:6.5pt!important}
+  html body .pcmp.pcmp.pcmp .pcmp-tot{padding:4px 5px!important}
 }
