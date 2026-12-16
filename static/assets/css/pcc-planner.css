@@ -32,6 +32,8 @@
 .pl2-air tr.is-best td{background:rgba(212,175,55,.13)}
 .pl2-best{display:inline-block;margin-left:4px;padding:.05rem .4rem;border-radius:999px;background:#dc2f3c;color:#fff;font:700 .62rem/1.4 Inter,system-ui,sans-serif;font-style:normal;letter-spacing:.03em;vertical-align:1px}
 .pl2-v{display:inline-block;padding:.18rem .55rem;border-radius:999px;font:800 .72rem/1.25 Inter,system-ui,sans-serif;white-space:nowrap}
+/* 16/12/2026 NO-GO PR #32: badges that hold a whole sentence (seen-price messages, ticket not included…) must wrap, otherwise the page overflows on mobile */
+.pl2-v.pl2-nofare,.pl2-seen-msg .pl2-v,.pl2-full-f .pl2-v,.pl2-unv-short .pl2-v,.pcc-sum-note .pl2-v,.pl2-sum-note .pl2-v{white-space:normal;max-width:100%;overflow-wrap:anywhere;border-radius:12px;text-align:center}
 .pl2-v.is-ok{background:#2f9e6b;color:#fff}
 .pl2-v.is-warn{background:linear-gradient(180deg,#f0d58c,#d4af37);color:#071330}
 .pl2-v.is-chk{background:#243562;color:#dfe3fa;border:1px solid rgba(212,175,55,.45)}

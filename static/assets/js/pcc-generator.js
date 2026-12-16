@@ -191,6 +191,8 @@ function akHtml(n){n=String(n==null?'':n);n=twText(n);var m=n.match(AK_RE);if(!m
   if(DL==='ja'&&AK_AND.ja)return '<span translate="no">'+esc(m[1])+'</span>（<span translate="no">'+esc(m[2])+'</span>'+w+'）';
   return '<span translate="no">'+esc(m[1])+'</span> ('+esc(w)+' <span translate="no">'+esc(m[2])+'</span>)';}
 function airlineLabelRaw(slug){var a=airlineById(slug);if(a)return a.name;var c=cmpAirline(slug);return c?(c.short||c.name):slug;}
+/* 16/12/2026 NO-GO PR #32: fare rows come from the server as Name (IATA); localise the name (Alaska / Hawaiian, Trinity) */
+function fareName(s){s=String(s==null?'':s);var m=/^(.*) \(([A-Z0-9]{2})\)$/.exec(s);return m?akText(m[1])+' ('+m[2]+')':akText(s);}
 function airlineLabel(slug){var a=airlineById(slug);if(a)return akText(a.name);var c=cmpAirline(slug);return c?(c.short||c.name):slug;}
 function airlineRow(slug,G,kind){
   var c=G.CLS[slug], direct=G.allDirect.indexOf(slug)>-1, info=G.info[slug];
@@ -356,7 +358,7 @@ function seenFaresHtml(j){var rows=j.fares||[],chosen=(airlineById(S.airline)||{
   var h='<p class="gen-line"><em class="gen-chip gold">'+esc(t('gen_seen_label'))+'</em></p>';
   if(!rows.length)return h+'<p class="gen-nofare"><b>'+esc(seenMsg())+'</b></p>'+(j.search_url?'<p class="gen-line">'+seenLink(j.search_url,'gen_seen_search')+'</p>':'');
   h+='<h3 class="gen-h3">'+esc(t('gen_seen_h'))+'</h3><ul class="gen-fares">'+rows.map(function(f){
-    return '<li class="gen-fare'+(chosen&&f.flight===chosen?' is-sel':'')+'"><div class="gen-fare-top"><span class="gen-fare-what"><b>'+esc(f.airline||'')+'</b> · '+esc(t('gen_seen_flight',{date:fdate(f.date),route:S.dep+' → '+cname(S.to)}))+'</span>'+
+    return '<li class="gen-fare'+(chosen&&f.flight===chosen?' is-sel':'')+'"><div class="gen-fare-top"><span class="gen-fare-what"><b>'+esc(fareName(f.airline||''))+'</b> · '+esc(t('gen_seen_flight',{date:fdate(f.date),route:S.dep+' → '+cname(S.to)}))+'</span>'+
       '<span class="gen-fare-price">'+esc(money(f.price))+' <small>'+esc(f.currency)+'</small></span></div>'+
       '<p class="gen-fare-age"><b>'+esc(f.collected_at?t('gen_seen_on',{date:fdate(String(f.collected_at).slice(0,10))}):faresAge(f))+'</b>'+(f.transfers!=null?' · '+esc(stopsTxt(f.transfers)):'')+'</p>'+
       '<p class="gen-line">'+seenLink(f.source_url)+'</p></li>';}).join('')+'</ul>';
@@ -445,7 +447,7 @@ function renderResult(P,J,FJ){
       fare?t('gen_sum_fare_air',{airline:akText(a.name),date:fdate(fare.date),age:faresAge(fare)}):t(E.mode==='other'?'gen_sum_notincl':noClsFare?'gen_fare_noclass':'gen_sum_nofare',{cls:classLabel()}))+'</span><b>'+(fare?esc(money(fare.price)):esc(t('gen_fare_notincl')))+'</b></li></ul>';
   var stub='<div class="gen-stub"><span class="gen-lbl">'+esc(t(E.mode==='included'?'gen_total':'gen_total_fees'))+'</span><b class="gen-total">'+esc(totalText(total,total+(officialHi-officialSum)))+'</b><em class="gen-chip gold">'+esc(t('gen_estimate'))+'</em></div>';
   var plus='';
-  if(SEEN&&E.mode==='other'){var sf=E.fare;plus='<p class="gen-plus"><b>'+esc(t('gen_seen_other',{airline:E.otherName||sf.airline,price:money(sf.price),date:fdate(sf.date),chosen:E.chosenName||''}))+'</b> <em class="gen-chip gold">'+esc(t('gen_seen_label'))+'</em> '+seenLink(sf.source_url)+'</p>';}
+  if(SEEN&&E.mode==='other'){var sf=E.fare;plus='<p class="gen-plus"><b>'+esc(t('gen_seen_other',{airline:fareName(E.otherName||sf.airline),price:money(sf.price),date:fdate(sf.date),chosen:E.chosenName||''}))+'</b> <em class="gen-chip gold">'+esc(t('gen_seen_label'))+'</em> '+seenLink(sf.source_url)+'</p>';}
   else if(SEEN&&E.mode==='none')plus='<p class="gen-plus"><b>'+esc(seenMsg())+'</b>'+(FJ.search_url?' '+seenLink(FJ.search_url,'gen_seen_search'):'')+'</p>';
   else if(E.mode==='other'){var pf=E.fare,pk=E.otherName?(E.chosenName?'gen_plus_other':'gen_plus_other_nochosen'):'gen_plus_noname';
     plus='<p class="gen-plus"><b>'+esc(t(pk,{price:money(pf.price),airline:E.otherName,chosen:E.chosenName}))+'</b> <span class="gen-plus-age">'+esc(fdate(pf.date))+' · '+esc(faresAge(pf))+(pf.collected_at?' · '+esc(t('pr_fares_recorded',{date:faresUtc(pf.collected_at)})):'')+'</span> '+live(pf.source_url)+'</p>';}
