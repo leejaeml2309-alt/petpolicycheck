@@ -1,0 +1,195 @@
+/* Planner + Pet Desk generator: result next to the generator (16/12/2026, Marc: « le résultat validé doit apparaître directement
+   à côté du générateur, c'est ce qui importe au client »).
+   PC (>= 1024 px): two columns, form + « Calculer mon plan » on the left (sticky), result panel on the right (own scroll).
+   Mobile: one column, form then button; after validation the page scrolls to the summary, « Modifier mes choix » goes back up.
+   The result only changes when the user validates; a changed choice shows « Résultat à mettre à jour ».
+   Presentation only: no data, amount or rule is computed here. */
+(function (w, d) {
+  'use strict';
+  var TX = {
+    calc: { en: 'Calculate my plan', fr: 'Calculer mon plan', de: 'Meinen Plan berechnen', es: 'Calcular mi plan', it: 'Calcola il mio piano', ja: 'プランを計算' },
+    stale: { en: 'Result needs updating', fr: 'Résultat à mettre à jour', de: 'Ergebnis muss aktualisiert werden', es: 'Resultado por actualizar', it: 'Risultato da aggiornare', ja: '結果の更新が必要です' },
+    edit: { en: 'Edit my choices', fr: 'Modifier mes choix', de: 'Meine Auswahl ändern', es: 'Modificar mis opciones', it: 'Modifica le mie scelte', ja: '選択を変更' },
+    emptyH: { en: 'Your plan will appear here', fr: 'Votre plan s’affichera ici', de: 'Ihr Plan erscheint hier', es: 'Su plan aparecerá aquí', it: 'Il suo piano apparirà qui', ja: 'ここにプランが表示されます' },
+    emptyP: { en: 'Choose the departure, destination and pet, then click “Calculate my plan”.', fr: 'Choisissez le départ, la destination et l’animal, puis cliquez sur « Calculer mon plan ».', de: 'Wählen Sie Abflugort, Ziel und Tier und klicken Sie dann auf „Meinen Plan berechnen“.', es: 'Elija la salida, el destino y el animal y luego haga clic en «Calcular mi plan».', it: 'Scelga partenza, destinazione e animale, poi clicchi su «Calcola il mio piano».', ja: '出発地・目的地・ペットを選び、「プランを計算」をクリックしてください。' },
+    deskNote: { en: 'Creates the client file (reference and QR code).', fr: 'Crée le dossier client (référence et QR code).', de: 'Erstellt die Kundenakte (Referenz und QR-Code).', es: 'Crea el expediente del cliente (referencia y código QR).', it: 'Crea il fascicolo cliente (riferimento e codice QR).', ja: 'お客様ファイル（参照番号とQRコード）を作成します。' }
+  };
+  function lang() {
+    var h = d.documentElement, l = (h.getAttribute('data-desk-lang') || h.getAttribute('data-lang') || h.lang || 'en').slice(0, 2);
+    var app = d.getElementById('pl2-app'); if (app && app.getAttribute('data-lang')) l = app.getAttribute('data-lang').slice(0, 2);
+    return TX.calc[l] ? l : 'en';
+  }
+  var LG = 'en';
+  function tx(k) { return TX[k][LG] || TX[k].en; }
+  function el(tag, cls, text) { var e = d.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function wide() { return w.matchMedia('(min-width: 1024px)').matches; }
+  /* sticky offset under the site header / metro bar */
+  function stickyTop() {
+    var top = 12, xs = [10, Math.round(w.innerWidth / 2), w.innerWidth - 10];
+    xs.forEach(function (x) {
+      var e = d.elementFromPoint(x, 3);
+      while (e && e !== d.body && e !== d.documentElement) {
+        var cs = getComputedStyle(e);
+        if (cs.position === 'fixed' || cs.position === 'sticky') {
+          var b = e.getBoundingClientRect();
+          if (b.top <= 4 && b.bottom > 0 && b.bottom < 200 && b.width > w.innerWidth / 2) top = Math.max(top, Math.round(b.bottom) + 12);
+          break;
+        }
+        e = e.parentElement;
+      }
+    });
+    d.documentElement.style.setProperty('--pcc2-top', top + 'px');
+  }
+  function scrollToEl(t) {
+    if (!t) return;
+    var y = t.getBoundingClientRect().top + w.pageYOffset - (parseInt(getComputedStyle(d.documentElement).getPropertyValue('--pcc2-top'), 10) || 12);
+    w.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+  }
+  function calcBox(isDesk) {
+    var box = el('div', 'pcc2-calc');
+    var b = el('button', 'pcc2-calc-btn', tx('calc')); b.type = 'button'; b.id = 'pcc2-calc';
+    var st = el('p', 'pcc2-stale', tx('stale')); st.id = 'pcc2-stale-f'; st.hidden = true; st.setAttribute('role', 'status');
+    box.appendChild(b);
+    if (isDesk) box.appendChild(el('p', 'pcc2-note', tx('deskNote')));
+    box.appendChild(st);
+    return box;
+  }
+  function resTop(formCol) {
+    var bar = el('div', 'pcc2-restop');
+    var edit = el('a', 'pcc2-edit', tx('edit')); edit.href = '#pcc2-form';
+    edit.addEventListener('click', function (e) { e.preventDefault(); scrollToEl(formCol); var f = formCol.querySelector('select, input, button'); if (f) try { f.focus({ preventScroll: true }); } catch (x) {} });
+    var st = el('p', 'pcc2-stale pcc2-stale-r', tx('stale')); st.hidden = true; st.setAttribute('role', 'status');
+    var again = el('button', 'pcc2-again', tx('calc')); again.type = 'button';
+    st.appendChild(d.createTextNode(' ')); st.appendChild(again);
+    bar.appendChild(edit); bar.appendChild(st);
+    return { bar: bar, again: again };
+  }
+  function empty() {
+    var e = el('div', 'pcc2-empty'); e.id = 'pcc2-empty';
+    e.appendChild(el('p', 'pcc2-empty-h', tx('emptyH')));
+    e.appendChild(el('p', 'pcc2-empty-p', tx('emptyP')));
+    return e;
+  }
+  function setStale(on) {
+    d.querySelectorAll('.pcc2-stale').forEach(function (s) { s.hidden = !on; });
+    var r = d.getElementById('pcc2-res'); if (r) r.classList.toggle('is-stale', !!on);
+  }
+
+  /* ================= PLANNER ================= */
+  function planner() {
+    var app = d.getElementById('pl2-app'); if (!app) return false;
+    var work = app.querySelector('.pl2-work'), work2 = app.querySelector('.pl2-work2'), inSec = app.querySelector('section.pl2-in');
+    var airSec = d.getElementById('pl2-airlines') && d.getElementById('pl2-airlines').closest('section');
+    if (!work || !work2 || !inSec || !airSec) return false;
+    var grid = el('div', 'pcc2'); grid.id = 'pcc2';
+    var formCol = el('div', 'pcc2-form'); formCol.id = 'pcc2-form';
+    var resCol = el('div', 'pcc2-res'); resCol.id = 'pcc2-res'; resCol.setAttribute('aria-live', 'polite');
+    app.insertBefore(grid, work);
+    grid.appendChild(formCol); grid.appendChild(resCol);
+    formCol.appendChild(work);                       /* keeps .pl2-in (and anything else the planner adds to .pl2-work) */
+    var box = calcBox(false); formCol.appendChild(box);
+    var top = resTop(formCol); resCol.appendChild(top.bar);
+    resCol.appendChild(empty());
+    var sum = d.getElementById('pcc-summary');
+    if (sum) resCol.appendChild(sum);
+    resCol.appendChild(airSec);                     /* pcc-layout.js re-inserts the summary before this section on each render */
+    resCol.appendChild(work2);                      /* budget + dated checklist; pcc-layout.js inserts the rules right after */
+    var rules = d.getElementById('pcc-rules'); if (rules) resCol.appendChild(rules);
+    d.documentElement.classList.add('pcc2-on');
+
+    var q = new URLSearchParams(location.search);
+    var deep = q.has('to') || q.has('from') || q.has('airline');
+    var G = { armed: false, allow: false, done: deep };
+    if (!deep) resCol.classList.add('is-empty');
+    w.PCCGate = {
+      hold: function () {
+        if (!G.armed) return false;
+        if (G.allow) { G.allow = false; return false; }
+        setStale(G.done); return true;
+      }
+    };
+    /* the planner renders once at load (deep link or defaults) before the gate is armed */
+    var tries = 0;
+    (function arm() { if (app.classList.contains('is-ready') && d.getElementById('pcc-summary')) { G.armed = true; return; } if (++tries < 200) setTimeout(arm, 50); })();
+    /* segmented buttons (animal, mode, class): show the pending choice while the result waits for validation */
+    ['pl2-sp', 'pl2-mode', 'pl2-bud'].forEach(function (id) {
+      var g = d.getElementById(id); if (!g) return;
+      g.addEventListener('click', function (e) {
+        var b = e.target.closest('button[data-v]'); if (!b || !G.armed) return;
+        [].forEach.call(g.querySelectorAll('button[data-v]'), function (x) { var on = x === b; x.classList.toggle('is-on', on); x.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+      }, true);
+    });
+    /* airline chosen in the list: mark it as the pending choice */
+    d.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.pl2-asel[data-airline]'); if (!b || !G.armed) return;
+      d.querySelectorAll('.pl2-asel.pcc2-pending').forEach(function (x) { x.classList.remove('pcc2-pending'); });
+      b.classList.add('pcc2-pending');
+    }, true);
+    function run() {
+      if (!w.PCCPlannerRender) return;
+      G.allow = true; G.done = true;
+      w.PCCPlannerRender();
+      G.allow = false;
+      resCol.classList.remove('is-empty'); setStale(false);
+      d.querySelectorAll('.pl2-asel.pcc2-pending').forEach(function (x) { x.classList.remove('pcc2-pending'); });
+      if (!wide()) scrollToEl(d.getElementById('pcc-summary'));
+      else resCol.scrollTop = 0;
+    }
+    box.querySelector('button').addEventListener('click', run);
+    top.again.addEventListener('click', run);
+    return true;
+  }
+
+  /* ================= DESK ================= */
+  function desk() {
+    var wiz = d.getElementById('gen-wizard'), res = d.getElementById('gen-result'), login = d.getElementById('gen-login');
+    if (!wiz || !res) return false;
+    var nav = d.querySelector('.gen-steps'); nav = nav && nav.closest('nav');
+    var grid = el('div', 'pcc2 pcc2-desk'); grid.id = 'pcc2';
+    var formCol = el('div', 'pcc2-form'); formCol.id = 'pcc2-form';
+    var resCol = el('div', 'pcc2-res'); resCol.id = 'pcc2-res'; resCol.setAttribute('aria-live', 'polite');
+    wiz.parentNode.insertBefore(grid, wiz);
+    grid.appendChild(formCol); grid.appendChild(resCol);
+    if (nav) formCol.appendChild(nav);
+    formCol.appendChild(wiz);
+    var box = calcBox(true); formCol.appendChild(box);
+    var top = resTop(formCol); resCol.appendChild(top.bar);
+    resCol.appendChild(res);
+    resCol.appendChild(empty());
+    d.documentElement.classList.add('pcc2-on', 'pcc2-desk-on');
+    function sync() { grid.classList.toggle('is-off', !!(login && !login.hidden)); box.hidden = !!(login && !login.hidden); }
+    sync();
+    if (login && w.MutationObserver) new MutationObserver(sync).observe(login, { attributes: true, attributeFilter: ['hidden'] });
+    /* all steps are visible: the airline list (step 3) follows departure, destination, mode and class at once */
+    var airTries = 0;
+    (function firstAir() {
+      var dep = d.getElementById('gen-dep') || d.getElementById('gen-from');
+      if (w.PCCDesk && dep && dep.options.length && !wiz.hidden) { w.PCCDesk.renderAirlines(); return; }
+      if (++airTries < 300) setTimeout(firstAir, 50);
+    })();
+    ['gen-dep', 'gen-from'].forEach(function (id) { var e = d.getElementById(id); if (e) e.addEventListener('change', function () { if (w.PCCDesk) w.PCCDesk.renderAirlines(); }); });
+    var hasResult = function () { return !res.hidden && !!d.querySelector('#gen-out .gen-answer, #gen-out #gen-answer'); };
+    var busy = false;
+    wiz.addEventListener('change', function () { if (hasResult() && !busy) setStale(true); });
+    wiz.addEventListener('input', function (e) { if (e.target && e.target.matches('input[type=text], input[type=number], input[type=date], textarea') && hasResult() && !busy) setStale(true); });
+    function run() {
+      var api = w.PCCDesk; if (!api) return;
+      for (var s = 1; s <= 3; s++) { if (!api.validate(s)) { var m = d.querySelector('.gen-panel[data-step="' + s + '"]'); if (m) scrollToEl(m); return; } }
+      busy = true; w.PCCDeskAfter = function () { busy = false; setStale(false); if (!wide()) scrollToEl(d.getElementById('gen-answer') || res); else resCol.scrollTop = 0; };
+      api.create();
+    }
+    box.querySelector('button').addEventListener('click', run);
+    top.again.addEventListener('click', run);
+    return true;
+  }
+
+  function init() {
+    LG = lang();
+    var ok = d.getElementById('pl2-app') ? planner() : desk();
+    if (!ok) return;
+    stickyTop();
+    w.addEventListener('resize', stickyTop);
+    w.addEventListener('scroll', function () { if (!stickyTop.t) stickyTop.t = setTimeout(function () { stickyTop.t = 0; stickyTop(); }, 200); }, { passive: true });
+  }
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();
+})(window, document);

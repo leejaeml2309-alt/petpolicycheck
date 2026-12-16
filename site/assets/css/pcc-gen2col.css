@@ -1,0 +1,57 @@
+/* Planner + Pet Desk generator: result next to the generator (16/12/2026). Existing PCC palette and section accents only. */
+.pcc2-calc{margin:12px 0 0;padding:14px;border-radius:14px;background:#0b1a44;border:1px solid rgba(217,183,101,.55);text-align:center}
+.pcc2-calc-btn,.pcc2-again{display:inline-block;min-height:44px;padding:10px 22px;border-radius:999px;border:2px solid #d9b765;background:#d9b765;color:#050d26;font:800 1rem/1.2 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.pcc2-calc-btn{width:100%;max-width:360px}
+.pcc2-calc-btn:hover,.pcc2-again:hover{background:#f0d58c;border-color:#f0d58c}
+.pcc2-calc-btn:focus-visible,.pcc2-again:focus-visible,.pcc2-edit:focus-visible{outline:3px solid #f0d58c;outline-offset:3px}
+.pcc2-note{margin:8px 0 0;color:#c9d2f5;font:500 .8rem/1.4 Inter,system-ui,sans-serif}
+.pcc2-stale{margin:8px 0 0;color:#f0d58c;font:700 .85rem/1.4 Inter,system-ui,sans-serif}
+.pcc2-stale[hidden],.pcc2-calc[hidden]{display:none!important}
+.pcc2-restop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
+.pcc2-edit{color:#f0d58c!important;font:700 .9rem/1.3 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
+.pcc2-stale-r{margin:0;padding:6px 6px 6px 12px;border-radius:999px;background:#f5ecd6;color:#050d26;border:1px solid #b8953d;display:flex;align-items:center;gap:8px}
+.pcc2-stale-r .pcc2-again{min-height:34px;padding:5px 14px;font-size:.85rem;box-shadow:none}
+.pcc2-res.is-stale #pcc-summary,.pcc2-res.is-stale #gen-answer{outline:3px dashed #b8953d;outline-offset:3px}
+.pcc2-empty{display:none;margin:0 0 14px;padding:28px 18px;border-radius:16px;background:#f5ecd6;border:2px dashed #d9b765;text-align:center;color:#050d26}
+.pcc2-empty-h{margin:0 0 6px;font:400 1.35rem/1.25 Marcellus,Georgia,serif;color:#050d26}
+.pcc2-empty-p{margin:0;font:500 .95rem/1.5 Inter,system-ui,sans-serif;color:#1d2a4d}
+/* planner: before the first calculation only the empty state shows */
+.pcc2-res.is-empty .pcc2-empty{display:block}
+.pcc2-res.is-empty > :not(.pcc2-empty):not(.pcc2-restop),.pcc2-res.is-empty .pcc2-restop .pcc2-edit{display:none!important}
+/* desk: the wizard becomes one form (all steps visible), one button; the result shows on the right */
+.pcc2-desk-on .pcc2:not(.is-off) #gen-wizard[hidden]{display:block!important}
+.pcc2-desk-on .pcc2:not(.is-off) #gen-wizard .gen-panel[hidden]{display:block!important}
+.pcc2-desk-on .pcc2 #gen-wizard .gen-panel + .gen-panel{margin-top:14px;padding-top:14px;border-top:1px dashed rgba(5,13,38,.25)}
+.pcc2-desk-on .pcc2 #gen-wizard .gen-next-btn,.pcc2-desk-on .pcc2 #gen-wizard .gen-back,.pcc2-desk-on .pcc2 #gen-wizard #gen-create{display:none!important}
+.pcc2-desk-on .pcc2 nav .gen-steps{display:none}
+.pcc2-desk-on .pcc2.is-off{display:block}
+.pcc2-desk-on .pcc2.is-off .pcc2-res,.pcc2-desk-on .pcc2.is-off .pcc2-restop{display:none}
+.pcc2-desk-on #gen-result[hidden] ~ .pcc2-empty{display:block}
+.pcc2-desk-on #gen-result[hidden] ~ .pcc2-empty,.pcc2-desk-on .pcc2-res:has(#gen-result[hidden]) .pcc2-edit{}
+.pcc2-desk-on .pcc2-res:has(#gen-result[hidden]) .pcc2-edit{display:none}
+.pcc2-desk-on .pcc2-res #gen-result{margin-top:0}
+/* mobile: one column, form then button */
+.pcc2{display:block}
+.pcc2-res{margin-top:16px;scroll-margin-top:var(--pcc2-top,12px)}
+#pcc-summary,#gen-answer{scroll-margin-top:var(--pcc2-top,12px)}
+@media (min-width:1024px){
+  html.pcc2-on main.wrap{max-width:min(1400px,calc(100vw - 40px))!important}
+  html.pcc2-on #pl2-app{max-width:none!important;width:100%}
+  .pcc2{display:grid;grid-template-columns:minmax(340px,410px) minmax(0,1fr);gap:22px;align-items:start}
+  .pcc2-form,.pcc2-res{position:sticky;top:var(--pcc2-top,12px);max-height:calc(100vh - var(--pcc2-top,12px) - 12px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+  .pcc2-res{margin-top:0;padding-right:4px}
+  .pcc2-edit{display:none!important}
+  .pcc2-restop{justify-content:flex-end;min-height:0;margin:0}
+  .pcc2-restop:has(.pcc2-stale-r:not([hidden])){margin:0 0 10px}
+  /* planner form in the narrow column */
+  .pcc2-form .pl2-work{display:block!important}
+  .pcc2-form .pl2-in{margin:0!important;width:auto!important}
+  .pcc2-form .pl2-grid{grid-template-columns:1fr 1fr!important}
+  .pcc2-form .pl2-grid > *{min-width:0}
+  .pcc2-res .pcc-sec,.pcc2-res .pl2-work2,.pcc2-res #pcc-rules{margin-left:0!important;margin-right:0!important;width:auto!important;max-width:none!important}
+  .pcc2-res .pl2-work2.pcc-stack{display:grid;grid-template-columns:1fr!important;gap:14px}
+  /* desk: wizard in the narrow column */
+  .pcc2-desk .gen-wiz{width:auto!important;max-width:none!important;margin:0!important}
+  .pcc2-desk .gen-panel{padding-left:4px;padding-right:4px}
+  .pcc2-desk #gen-result{width:auto!important;max-width:none!important;margin:0!important}
+}

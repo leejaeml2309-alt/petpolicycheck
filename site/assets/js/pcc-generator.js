@@ -461,6 +461,7 @@ function renderResult(P,J,FJ){
     '<section class="gen-copies-wrap" id="gen-copies-wrap" hidden><h2 class="gen-copies-h">'+esc(t('gen_copies_h'))+'</h2><div id="gen-copies"></div></section>'+
     '<p class="gen-legal">'+esc(t('note'))+'</p>';
   if(window.PCCLayout&&window.PCCLayout.desk)window.PCCLayout.desk();
+  if(window.PCCDeskAfter){var pda=window.PCCDeskAfter;window.PCCDeskAfter=null;pda();} /* 16/12/2026 pcc-gen2col.js */
   $('#gen-print').disabled=false;
   copies(P);
 }
@@ -568,6 +569,7 @@ function init(){
   $('#gen-air-list').addEventListener('change',function(e){if(e.target.name==='gen-airline'){S.airline=e.target.value;S.airTouched=true;}});
   $('#gen-air-list').addEventListener('toggle',function(e){if(e.target&&e.target.id==='gen-unconf')S.unconfOpen=e.target.open;if(e.target&&e.target.id==='gen-collapsed')S.collapsedOpen=e.target.open;},true);
   $('#gen-create').addEventListener('click',create);
+  window.PCCDesk={validate:validate,create:create,renderAirlines:function(){readInputs();renderAirlines();}}; /* 16/12/2026: one « Calculer mon plan » button (pcc-gen2col.js) */
   $('#gen-out').addEventListener('click',function(e){var c=e.target.closest('.gen-clamp');if(c&&!e.target.closest('a'))c.classList.toggle('open');});
   $('#gen-print').addEventListener('click',function(){$$('#gen-out details').forEach(function(d){d.setAttribute('data-was',d.open?'1':'0');d.open=true;});window.print();});
   window.addEventListener('afterprint',function(){$$('#gen-out details').forEach(function(d){d.open=d.getAttribute('data-was')==='1';});});

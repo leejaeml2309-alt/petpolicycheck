@@ -228,6 +228,7 @@
   }
   function render() {
     if (!R) return;
+    if (window.PCCGate && window.PCCGate.hold()) return; /* 16/12/2026: result only changes on « Calculer mon plan » (pcc-gen2col.js) */
     st.weight = Math.max(0.1, parseFloat($('pl2-w').value) || st.weight);
     var cw = parseFloat($('pl2-cw').value); st.carrier = isFinite(cw) && cw >= 0 ? cw : 1.5;
     st.from = $('pl2-from').value; st.to = $('pl2-to').value;
@@ -958,6 +959,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       $(id).addEventListener('input', render); $(id).addEventListener('change', render);
     });
     root.classList.add('is-ready');
+    window.PCCPlannerRender = render;
     render();
   }
   /* lot5: every direct-routes*.json listed in direct-routes-index.json (a browser cannot list a folder); fallback pcc-direct-routes.json */
