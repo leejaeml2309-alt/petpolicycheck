@@ -1,0 +1,1076 @@
+{
+ "_about": "Destination search aliases for the planner and the Pet Desk (pcc-dest-search.js), 16/12/2026 (v2: metros + typo suggestions). Country synonyms, major city names (en, fr, es, de, it, ja) and airport IATA codes, only for the destination countries we have (planner list). A city or code outside these countries is not listed on purpose: the search then shows the 'no destination found' notice and never selects a country. City and IATA terms of the departure airport index (pcc-airports.json) are added at run time; a term listed here is owned by the country listed here. 'metros': departure search, a city (any of its names) proposes all of its map airports, major first; only codes present on our country maps are used.",
+ "countries": {
+  "FR": {
+   "names": [
+    "République française",
+    "French Republic",
+    "Francia"
+   ],
+   "cities": [
+    "Paris",
+    "Parigi",
+    "パリ",
+    "Lyon",
+    "リヨン",
+    "Marseille",
+    "Marsella",
+    "Marsiglia",
+    "マルセイユ",
+    "Nice",
+    "Niza",
+    "Nizza",
+    "ニース",
+    "Toulouse",
+    "Tolosa",
+    "トゥールーズ",
+    "Bordeaux",
+    "Burdeos",
+    "ボルドー",
+    "Nantes",
+    "Strasbourg",
+    "Straßburg",
+    "Estrasburgo",
+    "Strasburgo",
+    "Lille",
+    "Montpellier",
+    "Beauvais",
+    "Orly",
+    "Roissy"
+   ],
+   "iata": [
+    "CDG",
+    "ORY",
+    "BVA",
+    "NCE",
+    "LYS",
+    "MRS",
+    "TLS",
+    "BOD",
+    "NTE",
+    "SXB",
+    "LIL",
+    "MPL"
+   ]
+  },
+  "GB": {
+   "names": [
+    "UK",
+    "U.K.",
+    "Great Britain",
+    "England",
+    "Scotland",
+    "Wales",
+    "Northern Ireland",
+    "Royaume Uni",
+    "Grande-Bretagne",
+    "Angleterre",
+    "Ecosse",
+    "Écosse",
+    "Gran Bretaña",
+    "Inglaterra",
+    "Escocia",
+    "Gales",
+    "Großbritannien",
+    "Grossbritannien",
+    "Vereinigtes Königreich",
+    "Schottland",
+    "Gran Bretagna",
+    "Inghilterra",
+    "Scozia",
+    "イギリス",
+    "英国",
+    "連合王国",
+    "グレートブリテン"
+   ],
+   "cities": [
+    "London",
+    "Londres",
+    "Londra",
+    "ロンドン",
+    "Edinburgh",
+    "Edimbourg",
+    "Édimbourg",
+    "Edimburgo",
+    "エディンバラ",
+    "Glasgow",
+    "グラスゴー",
+    "Heathrow",
+    "Gatwick",
+    "Stansted"
+   ],
+   "iata": [
+    "LHR",
+    "LGW",
+    "STN",
+    "LTN",
+    "LCY",
+    "MAN",
+    "EDI",
+    "GLA",
+    "BHX",
+    "BRS",
+    "LPL",
+    "NCL",
+    "CWL",
+    "BFS"
+   ]
+  },
+  "JP": {
+   "names": [
+    "Nippon",
+    "Japão",
+    "日本国"
+   ],
+   "cities": [
+    "Tokyo",
+    "Tokio",
+    "東京",
+    "Osaka",
+    "大阪",
+    "Kyoto",
+    "Kioto",
+    "京都",
+    "Nagoya",
+    "名古屋",
+    "Sapporo",
+    "札幌",
+    "Fukuoka",
+    "福岡",
+    "Okinawa",
+    "沖縄",
+    "Naha",
+    "那覇",
+    "Narita",
+    "成田",
+    "Haneda",
+    "羽田",
+    "Yokohama",
+    "横浜",
+    "Kobe",
+    "神戸",
+    "Hiroshima",
+    "広島",
+    "Sendai",
+    "仙台"
+   ],
+   "iata": [
+    "HND",
+    "NRT",
+    "KIX",
+    "ITM",
+    "NGO",
+    "CTS",
+    "FUK",
+    "OKA",
+    "HIJ",
+    "SDJ",
+    "UKB"
+   ]
+  },
+  "KR": {
+   "names": [
+    "Korea",
+    "Corea",
+    "Corée",
+    "Republic of Korea",
+    "République de Corée",
+    "Corea del Sur",
+    "Südkorea",
+    "Suedkorea",
+    "Corea del Sud",
+    "大韓民国",
+    "韓国",
+    "한국",
+    "대한민국"
+   ],
+   "cities": [
+    "Seoul",
+    "Séoul",
+    "Seúl",
+    "Seul",
+    "ソウル",
+    "서울",
+    "Busan",
+    "Pusan",
+    "釜山",
+    "プサン",
+    "Incheon",
+    "Inchon",
+    "仁川",
+    "インチョン",
+    "Jeju",
+    "Jeju-do",
+    "済州",
+    "Daegu",
+    "大邱"
+   ],
+   "iata": [
+    "ICN",
+    "GMP",
+    "PUS",
+    "CJU",
+    "TAE"
+   ]
+  },
+  "IT": {
+   "names": [
+    "Italia",
+    "Italie",
+    "Italien",
+    "Repubblica Italiana"
+   ],
+   "cities": [
+    "Rome",
+    "Roma",
+    "Rom",
+    "ローマ",
+    "Milan",
+    "Milano",
+    "Mailand",
+    "Milán",
+    "ミラノ",
+    "Venice",
+    "Venezia",
+    "Venise",
+    "Venecia",
+    "Venedig",
+    "ヴェネツィア",
+    "ベネチア",
+    "Florence",
+    "Firenze",
+    "Florencia",
+    "Florenz",
+    "フィレンツェ",
+    "Naples",
+    "Napoli",
+    "Nápoles",
+    "Neapel",
+    "ナポリ",
+    "Turin",
+    "Torino",
+    "Turín",
+    "トリノ",
+    "Bologna",
+    "Bologne",
+    "Bolonia",
+    "ボローニャ",
+    "Genoa",
+    "Genova",
+    "Gênes",
+    "Génova",
+    "Genua",
+    "Palermo",
+    "Catania",
+    "Bergamo",
+    "Pisa",
+    "Verona"
+   ],
+   "iata": [
+    "FCO",
+    "CIA",
+    "MXP",
+    "LIN",
+    "BGY",
+    "VCE",
+    "TSF",
+    "NAP",
+    "BLQ",
+    "FLR",
+    "PSA",
+    "TRN",
+    "CTA",
+    "PMO",
+    "BRI",
+    "VRN",
+    "GOA",
+    "CAG"
+   ]
+  },
+  "ES": {
+   "names": [
+    "Espagne",
+    "Spanien",
+    "Spagna",
+    "España",
+    "Reino de España",
+    "スペイン"
+   ],
+   "cities": [
+    "Madrid",
+    "マドリード",
+    "Barcelona",
+    "Barcelone",
+    "Barcellona",
+    "バルセロナ",
+    "Seville",
+    "Sevilla",
+    "Séville",
+    "Siviglia",
+    "セビリア",
+    "Valencia",
+    "Valence",
+    "Valenza",
+    "バレンシア",
+    "Malaga",
+    "Málaga",
+    "Bilbao",
+    "Palma de Mallorca",
+    "Mallorca",
+    "Majorque",
+    "Maiorca",
+    "Ibiza",
+    "Tenerife",
+    "Ténérife",
+    "Teneriffa",
+    "Las Palmas",
+    "Alicante",
+    "Zaragoza",
+    "Saragosse",
+    "Saragozza"
+   ],
+   "iata": [
+    "MAD",
+    "BCN",
+    "AGP",
+    "SVQ",
+    "VLC",
+    "PMI",
+    "BIO",
+    "IBZ",
+    "TFS",
+    "TFN",
+    "LPA",
+    "ALC",
+    "ZAZ"
+   ]
+  },
+  "DE": {
+   "names": [
+    "Alemania",
+    "Allemagne",
+    "Germania",
+    "Deutschland",
+    "Bundesrepublik Deutschland",
+    "ドイツ"
+   ],
+   "cities": [
+    "Berlin",
+    "Berlino",
+    "ベルリン",
+    "Frankfurt",
+    "Francfort",
+    "Francoforte",
+    "Fráncfort",
+    "フランクフルト",
+    "Munich",
+    "München",
+    "Munchen",
+    "Múnich",
+    "Monaco di Baviera",
+    "ミュンヘン",
+    "Hamburg",
+    "Hambourg",
+    "Hamburgo",
+    "Amburgo",
+    "ハンブルク",
+    "Cologne",
+    "Köln",
+    "Koln",
+    "Colonia",
+    "ケルン",
+    "Dusseldorf",
+    "Düsseldorf",
+    "デュッセルドルフ",
+    "Stuttgart",
+    "Stoccarda",
+    "Hanover",
+    "Hannover",
+    "Hanovre",
+    "Nuremberg",
+    "Nürnberg",
+    "Nurnberg",
+    "Núremberg",
+    "Norimberga",
+    "Dresden",
+    "Dresde",
+    "Dresda",
+    "Leipzig",
+    "Lipsia"
+   ],
+   "iata": [
+    "FRA",
+    "MUC",
+    "BER",
+    "DUS",
+    "HAM",
+    "CGN",
+    "STR",
+    "HAJ",
+    "NUE",
+    "DRS",
+    "LEJ",
+    "BRE",
+    "DTM"
+   ]
+  },
+  "AU": {
+   "names": [
+    "Australie",
+    "Australien",
+    "オーストラリア"
+   ],
+   "cities": [
+    "Sydney",
+    "Sídney",
+    "シドニー",
+    "Melbourne",
+    "メルボルン",
+    "Brisbane",
+    "ブリスベン",
+    "Perth",
+    "パース",
+    "Adelaide",
+    "Adélaïde",
+    "アデレード",
+    "Canberra",
+    "キャンベラ",
+    "Gold Coast",
+    "Cairns",
+    "Darwin",
+    "Hobart"
+   ],
+   "iata": [
+    "SYD",
+    "MEL",
+    "BNE",
+    "PER",
+    "ADL",
+    "CBR",
+    "OOL",
+    "CNS",
+    "DRW",
+    "HBA"
+   ]
+  },
+  "CA": {
+   "names": [
+    "Kanada",
+    "カナダ"
+   ],
+   "cities": [
+    "Toronto",
+    "トロント",
+    "Vancouver",
+    "バンクーバー",
+    "Montreal",
+    "Montréal",
+    "モントリオール",
+    "Calgary",
+    "Ottawa",
+    "オタワ",
+    "Edmonton",
+    "Winnipeg",
+    "Quebec",
+    "Québec",
+    "Halifax"
+   ],
+   "iata": [
+    "YYZ",
+    "YUL",
+    "YVR",
+    "YYC",
+    "YOW",
+    "YEG",
+    "YWG",
+    "YQB",
+    "YHZ",
+    "YTZ"
+   ]
+  },
+  "MX": {
+   "names": [
+    "México",
+    "Mexique",
+    "Mexiko",
+    "Messico",
+    "メキシコ",
+    "Estados Unidos Mexicanos"
+   ],
+   "cities": [
+    "Mexico City",
+    "Ciudad de Mexico",
+    "Ciudad de México",
+    "CDMX",
+    "Mexiko-Stadt",
+    "Mexiko Stadt",
+    "Città del Messico",
+    "Citta del Messico",
+    "メキシコシティ",
+    "Cancun",
+    "Cancún",
+    "カンクン",
+    "Guadalajara",
+    "Monterrey",
+    "Tijuana",
+    "Puerto Vallarta",
+    "Los Cabos",
+    "Cabo San Lucas",
+    "Merida",
+    "Mérida",
+    "Oaxaca"
+   ],
+   "iata": [
+    "MEX",
+    "CUN",
+    "GDL",
+    "MTY",
+    "TIJ",
+    "PVR",
+    "SJD",
+    "MID",
+    "OAX"
+   ]
+  },
+  "TH": {
+   "names": [
+    "Tailandia",
+    "Thaïlande",
+    "Thailand",
+    "タイ",
+    "タイ王国",
+    "Kingdom of Thailand"
+   ],
+   "cities": [
+    "Bangkok",
+    "バンコク",
+    "Phuket",
+    "プーケット",
+    "Chiang Mai",
+    "チェンマイ",
+    "Pattaya",
+    "Krabi",
+    "Koh Samui",
+    "Samui"
+   ],
+   "iata": [
+    "BKK",
+    "DMK",
+    "HKT",
+    "CNX",
+    "KBV",
+    "USM"
+   ]
+  },
+  "PH": {
+   "names": [
+    "Filipinas",
+    "Philippinen",
+    "Filippine",
+    "フィリピン",
+    "Pilipinas",
+    "Republic of the Philippines"
+   ],
+   "cities": [
+    "Manila",
+    "Manille",
+    "マニラ",
+    "Cebu",
+    "Cebú",
+    "セブ",
+    "Davao",
+    "Clark"
+   ],
+   "iata": [
+    "MNL",
+    "CEB",
+    "DVO",
+    "CRK"
+   ]
+  },
+  "IN": {
+   "names": [
+    "Inde",
+    "Indien",
+    "インド",
+    "Bharat",
+    "Republic of India"
+   ],
+   "cities": [
+    "Delhi",
+    "New Delhi",
+    "Nueva Delhi",
+    "Nouvelle-Delhi",
+    "Nuova Delhi",
+    "Neu-Delhi",
+    "デリー",
+    "Mumbai",
+    "Bombay",
+    "ムンバイ",
+    "Bangalore",
+    "Bengaluru",
+    "ベンガルール",
+    "Chennai",
+    "Madras",
+    "Hyderabad",
+    "Kolkata",
+    "Calcutta",
+    "Calcuta",
+    "Goa"
+   ],
+   "iata": [
+    "DEL",
+    "BOM",
+    "BLR",
+    "MAA",
+    "HYD",
+    "CCU",
+    "GOI"
+   ]
+  },
+  "DO": {
+   "names": [
+    "Dominican Republic",
+    "République dominicaine",
+    "Republique dominicaine",
+    "República Dominicana",
+    "Dominikanische Republik",
+    "Repubblica Dominicana",
+    "ドミニカ共和国",
+    "Dominicana"
+   ],
+   "cities": [
+    "Punta Cana",
+    "プンタカナ",
+    "Santo Domingo",
+    "サントドミンゴ",
+    "Puerto Plata",
+    "La Romana",
+    "Samana",
+    "Samaná"
+   ],
+   "iata": [
+    "PUJ",
+    "SDQ",
+    "POP",
+    "STI",
+    "LRM",
+    "AZS"
+   ]
+  },
+  "HI": {
+   "names": [
+    "Hawaii",
+    "Hawaï",
+    "Hawái",
+    "ハワイ",
+    "Hawaiian Islands",
+    "Hawaii (US state)"
+   ],
+   "cities": [
+    "Honolulu",
+    "ホノルル",
+    "Maui",
+    "Kahului",
+    "Kona",
+    "Kailua-Kona",
+    "Lihue",
+    "Hilo",
+    "Waikiki",
+    "Oahu",
+    "Kauai",
+    "Big Island"
+   ],
+   "iata": [
+    "HNL",
+    "OGG",
+    "KOA",
+    "LIH",
+    "ITO"
+   ]
+  },
+  "US": {
+   "names": [
+    "USA",
+    "US",
+    "U.S.",
+    "U.S.A.",
+    "United States of America",
+    "Etats-Unis",
+    "États-Unis",
+    "Etats Unis",
+    "EEUU",
+    "EE. UU.",
+    "Estados Unidos",
+    "Vereinigte Staaten",
+    "Vereinigte Staaten von Amerika",
+    "Stati Uniti",
+    "アメリカ",
+    "米国",
+    "アメリカ合衆国"
+   ],
+   "cities": [
+    "New York",
+    "New York City",
+    "NYC",
+    "Nueva York",
+    "ニューヨーク",
+    "Los Angeles",
+    "ロサンゼルス",
+    "Chicago",
+    "シカゴ",
+    "San Francisco",
+    "サンフランシスコ",
+    "Miami",
+    "マイアミ",
+    "Washington",
+    "Washington DC",
+    "Boston",
+    "ボストン",
+    "Las Vegas",
+    "ラスベガス",
+    "Seattle",
+    "シアトル",
+    "Atlanta",
+    "Dallas",
+    "Houston",
+    "Orlando"
+   ],
+   "iata": [
+    "JFK",
+    "EWR",
+    "LGA",
+    "LAX",
+    "SFO",
+    "ORD",
+    "MIA",
+    "IAD",
+    "DCA",
+    "BOS",
+    "LAS",
+    "SEA",
+    "ATL",
+    "DFW",
+    "IAH",
+    "MCO"
+   ]
+  }
+ },
+ "metros": [
+  {
+   "names": [
+    "Seoul",
+    "Séoul",
+    "Seúl",
+    "Seul",
+    "ソウル",
+    "서울"
+   ],
+   "airports": [
+    "ICN",
+    "GMP"
+   ]
+  },
+  {
+   "names": [
+    "Tokyo",
+    "Tokio",
+    "東京"
+   ],
+   "airports": [
+    "HND",
+    "NRT"
+   ]
+  },
+  {
+   "names": [
+    "London",
+    "Londres",
+    "Londra",
+    "ロンドン"
+   ],
+   "airports": [
+    "LHR",
+    "LGW",
+    "STN",
+    "LTN",
+    "LCY"
+   ]
+  },
+  {
+   "names": [
+    "Paris",
+    "Parigi",
+    "パリ"
+   ],
+   "airports": [
+    "CDG",
+    "ORY",
+    "BVA"
+   ]
+  },
+  {
+   "names": [
+    "Rome",
+    "Roma",
+    "Rom",
+    "ローマ"
+   ],
+   "airports": [
+    "FCO",
+    "CIA"
+   ]
+  },
+  {
+   "names": [
+    "Milan",
+    "Milano",
+    "Mailand",
+    "Milán",
+    "ミラノ"
+   ],
+   "airports": [
+    "MXP",
+    "LIN",
+    "BGY"
+   ]
+  },
+  {
+   "names": [
+    "Venice",
+    "Venezia",
+    "Venise",
+    "Venecia",
+    "Venedig",
+    "ヴェネツィア",
+    "ベネチア"
+   ],
+   "airports": [
+    "VCE",
+    "TSF"
+   ]
+  },
+  {
+   "names": [
+    "Frankfurt",
+    "Francfort",
+    "Francoforte",
+    "Fráncfort",
+    "フランクフルト"
+   ],
+   "airports": [
+    "FRA",
+    "HHN"
+   ]
+  },
+  {
+   "names": [
+    "Osaka",
+    "大阪"
+   ],
+   "airports": [
+    "KIX"
+   ]
+  },
+  {
+   "names": [
+    "Nagoya",
+    "名古屋"
+   ],
+   "airports": [
+    "NGO"
+   ]
+  },
+  {
+   "names": [
+    "Manila",
+    "Manille",
+    "マニラ"
+   ],
+   "airports": [
+    "MNL",
+    "CRK"
+   ]
+  },
+  {
+   "names": [
+    "Cebu",
+    "Cebú",
+    "セブ"
+   ],
+   "airports": [
+    "CEB"
+   ]
+  },
+  {
+   "names": [
+    "Tenerife",
+    "Ténérife",
+    "Teneriffa"
+   ],
+   "airports": [
+    "TFS",
+    "TFN"
+   ]
+  },
+  {
+   "names": [
+    "Basel",
+    "Bâle",
+    "Basilea",
+    "バーゼル"
+   ],
+   "airports": [
+    "BSL"
+   ]
+  },
+  {
+   "names": [
+    "New York",
+    "New York City",
+    "NYC",
+    "Nueva York",
+    "ニューヨーク"
+   ],
+   "airports": [
+    "JFK",
+    "EWR",
+    "LGA"
+   ]
+  },
+  {
+   "names": [
+    "Chicago",
+    "シカゴ"
+   ],
+   "airports": [
+    "ORD",
+    "MDW"
+   ]
+  },
+  {
+   "names": [
+    "Houston",
+    "ヒューストン"
+   ],
+   "airports": [
+    "IAH",
+    "HOU"
+   ]
+  },
+  {
+   "names": [
+    "Washington",
+    "Washington DC",
+    "Washington D.C.",
+    "ワシントン"
+   ],
+   "airports": [
+    "IAD",
+    "DCA"
+   ]
+  },
+  {
+   "names": [
+    "Los Angeles",
+    "ロサンゼルス"
+   ],
+   "airports": [
+    "LAX"
+   ]
+  },
+  {
+   "names": [
+    "Montreal",
+    "Montréal",
+    "モントリオール"
+   ],
+   "airports": [
+    "YUL"
+   ]
+  },
+  {
+   "names": [
+    "Mexico City",
+    "Ciudad de México",
+    "CDMX",
+    "Mexiko-Stadt",
+    "Città del Messico",
+    "メキシコシティ"
+   ],
+   "airports": [
+    "MEX"
+   ]
+  },
+  {
+   "names": [
+    "Munich",
+    "München",
+    "Múnich",
+    "Monaco di Baviera",
+    "ミュンヘン"
+   ],
+   "airports": [
+    "MUC"
+   ]
+  },
+  {
+   "names": [
+    "Cologne",
+    "Köln",
+    "Colonia",
+    "ケルン"
+   ],
+   "airports": [
+    "CGN"
+   ]
+  },
+  {
+   "names": [
+    "Florence",
+    "Firenze",
+    "Florencia",
+    "Florenz",
+    "フィレンツェ"
+   ],
+   "airports": [
+    "FLR"
+   ]
+  },
+  {
+   "names": [
+    "Naples",
+    "Napoli",
+    "Nápoles",
+    "Neapel",
+    "ナポリ"
+   ],
+   "airports": [
+    "NAP"
+   ]
+  },
+  {
+   "names": [
+    "Seville",
+    "Sevilla",
+    "Séville",
+    "Siviglia",
+    "セビリア"
+   ],
+   "airports": [
+    "SVQ"
+   ]
+  },
+  {
+   "names": [
+    "Barcelona",
+    "Barcelone",
+    "Barcellona",
+    "バルセロナ"
+   ],
+   "airports": [
+    "BCN"
+   ]
+  }
+ ]
+}

@@ -617,18 +617,21 @@
         '<p class="cc-det-foot">' + esc(S.dEn) + ' \u00b7 ' + esc(tpl(S.dVer, { d: a.ver })) + ' \u00b7 <a href="' + esc(a.src) + '" target="_blank" rel="noopener">' + esc(S.dSrc) + '</a> \u00b7 <a href="' + P.air + st.air + '.html">' + esc(tpl(S.dPage, { air: a.name })) + '</a></p>';
     }
 
-    /* link to the comparator (existing params: a,u,L,W,H,wt,wu) */
+    /* link to the comparator. 16/12/2026 (Marc 09:05 KST): the comparator used to receive the IATA hold crate as if it were a cabin carrier
+       (Shih Tzu -> 51.2 x 33 x 33 cm, bigger than "Large"). It now receives the calculation itself: src=crate, pet, preset (breed preset),
+       L/W/H = the pet measures the cabin check uses (A, C, D: same rule as this page), wt = pet weight (wk=pet: the carrier is not included),
+       hL/hW/hH = the IATA hold crate, mode, snub, units. a = only the airline chosen here (the comparator then lists its own matches first). */
     var cmp = $('#cc-cmp');
     if (cmp) {
-      var slugs = []; if (st.air !== 'any') slugs.push(st.air);
-      ['delta', 'air-france', 'united'].forEach(function (s2) { if (slugs.length < 3 && slugs.indexOf(s2) < 0) slugs.push(s2); });
-      var q = ['a=' + slugs.join(','), 'u=' + (st.imp ? 'in' : 'cm')];
+      var q = ['src=crate', 'u=' + (st.imp ? 'in' : 'cm'), 'pet=' + st.sp];
+      var pon = $$('[data-preset].is-on')[0]; if (pon) q.push('preset=' + pon.getAttribute('data-preset'));
+      if (st.air !== 'any') q.push('a=' + st.air);
       if (complete) {
-        var dims = cabinOK ? [v.A, v.C, v.D] : [Lm, Wm, Hm];
-        ['L', 'W', 'H'].forEach(function (key, i) { q.push(key + '=' + r1(st.imp ? dims[i] / IN : dims[i])); });
+        [['L', v.A], ['W', v.C], ['H', v.D], ['hL', Lm], ['hW', Wm], ['hH', Hm]].forEach(function (x) { q.push(x[0] + '=' + r1(st.imp ? x[1] / IN : x[1])); });
+        q.push('mode=' + (cabinOK ? 'cabin' : 'hold'));
       }
-      if (v.kg !== null) { q.push('wt=' + r1(st.imp ? v.kg / LB : v.kg)); q.push('wu=' + wU()); }
-      q.push('pet=' + st.sp); q.push('mode=' + (cabinOK ? 'cabin' : 'hold'));
+      if (v.kg !== null) { q.push('wt=' + r1(st.imp ? v.kg / LB : v.kg)); q.push('wu=' + wU()); q.push('wk=pet'); }
+      if (st.brachy) q.push('snub=1');
       cmp.href = P.cmp + '?' + q.join('&');
     }
     root.setAttribute('data-verdict', !complete ? 'wait' : cabinOK ? 'cabin' : 'hold');
