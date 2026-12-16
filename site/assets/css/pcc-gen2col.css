@@ -95,3 +95,10 @@ html body main.gen .ppc-ticket .ppc-ticket__body .gen-msg a{color:#f3dc98!import
   .pcc2-desk.is-cmp .pcc2-restop{justify-content:space-between;margin:0 0 10px}
   .pcc2-desk.is-cmp .pcc2-edit{display:inline-block!important}
 }
+
+/* 17/12/2026: the printed client file (PDF) carries the result only, never the form */
+@media print{
+  .pcc2-desk-on .pcc2-form,.pcc2-desk-on .pcc2-restop,.pcc2-desk-on .pcc2-empty{display:none!important}
+  .pcc2-desk-on .pcc2{display:block!important}
+  .pcc2-desk-on .pcc2-res{position:static!important;max-height:none!important;overflow:visible!important}
+}

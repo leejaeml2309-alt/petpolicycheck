@@ -78,7 +78,6 @@
   .pcmp-sel{display:none}
   .pcmp-sel-l::after{content:attr(data-name);font-weight:800}
   .pcmp-aff{border:0;padding:0;background:none}
-  .pcmp-tr,.pcmp-r{break-inside:avoid}
 }
 
 /* host pages (Pet Desk tickets, pj8 tables, dark theme) force their own table ink: the comparison keeps its own palette */
@@ -173,4 +172,17 @@ html body #gen-out .pcmp.pcmp.pcmp .pcmp-legend,html body #gen-out .pcmp.pcmp.pc
   html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-ok,html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-no,html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-warn,html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-np,html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-est{background:#fff!important;color:#111!important;-webkit-text-fill-color:#111!important;border:1px solid #333!important}
   html body #gen-out .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-tot-r > th{background:#fff!important;color:#111!important;-webkit-text-fill-color:#111!important}
   html body #gen-out .pcmp.pcmp.pcmp .pcmp-t thead th,html body #gen-out .pcmp.pcmp.pcmp .pcmp-t tbody th{background:#f2f2f2!important}
+}
+
+/* print: flat badges (no ovals in narrow columns), compact 6-column table */
+@media print{
+  html body .pcmp.pcmp.pcmp .pcmp-b{display:inline!important;border-radius:3px!important;padding:0 2px!important;font-size:7pt!important;line-height:1.3!important;border:1px solid #555!important;background:#fff!important;color:#111!important;-webkit-text-fill-color:#111!important}
+  html body .pcmp.pcmp.pcmp .pcmp-t{font-size:7.5pt!important}
+  html body .pcmp.pcmp.pcmp .pcmp-t th,html body .pcmp.pcmp.pcmp .pcmp-t td{padding:3px 4px!important;font-size:7.5pt!important}
+  html body .pcmp.pcmp.pcmp .pcmp-c0{width:20mm}
+  html body .pcmp.pcmp.pcmp .pcmp-big{font-size:9pt!important}
+  html body .pcmp.pcmp.pcmp .pcmp-sel-l::after{font-size:8pt}
+  html body .pcmp.pcmp.pcmp .pcmp-t td *,html body .pcmp.pcmp.pcmp .pcmp-t th *{font-size:7pt!important;line-height:1.25!important}
+  html body .pcmp.pcmp.pcmp .pcmp-t .pcmp-big{font-size:9pt!important}
+  html body .pcmp.pcmp.pcmp .pcmp-wrap,html body .pcmp.pcmp.pcmp .pcmp-t,html body .pcmp.pcmp.pcmp .pcmp-t tbody{break-inside:auto!important}
 }
