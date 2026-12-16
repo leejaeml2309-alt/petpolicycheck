@@ -118,7 +118,8 @@
     'html.ppc-pro a[href*="gumroad.com/l/"],html.ppc-pro a[href*="amazon.com"],html.ppc-pro a[href*="amzn.to"],html.ppc-pro [data-pro-hide]{display:none!important}'+
     'html.ppc-pro body{padding-bottom:40px}'+
     '#ppc-pro-bar.is-wait{position:fixed;left:0;right:0;bottom:0;height:40px;background:#050d26;border-top:1px solid #d9b765;z-index:900}'+
-    '#ppc-pro-banner.is-wait{min-height:132px;background:linear-gradient(180deg,#0b1a44,#050d26);border-bottom:2px solid #d9b765}'+
+    '#ppc-pro-banner.is-wait{position:relative;z-index:6;min-height:132px;background:linear-gradient(180deg,#0b1a44,#050d26);border-bottom:2px solid #d9b765}'+
+    'html.ppc-pro body.intro-home .intro{top:var(--pp-ban,132px)!important;bottom:0!important;height:auto!important}'+
     '@media print{#ppc-pro-bar,#ppc-pro-banner{display:none!important}html.ppc-pro body{padding-bottom:0}}';
   (d.head||h).appendChild(st);
   function hold(){

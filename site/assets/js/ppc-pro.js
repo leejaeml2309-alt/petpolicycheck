@@ -43,6 +43,10 @@ function css(){
   '#ppc-pro-bar .pb-a.is-here{color:#f0d58c;font-weight:700}'+
   'html.ppc-pro body{padding-bottom:40px}'+
   '@media(min-width:1024px){#ppc-pro-bar{justify-content:center}}'+
+  /* home page = full-screen fixed intro: the banner sits above it and the intro starts below the banner */
+  'body.intro-home #ppc-pro-banner{z-index:6}'+
+  'html.ppc-pro body.intro-home .intro{top:var(--pp-ban,132px)!important;bottom:0!important;height:auto!important}'+
+  '@media(max-width:700px){#ppc-pro-banner{padding:10px 0 12px}#ppc-pro-banner .pp-p{font-size:.84rem;padding:0 12px;margin-bottom:8px}#ppc-pro-banner .pp-t{flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;padding:0 12px 4px;scrollbar-width:none}#ppc-pro-banner .pp-t::-webkit-scrollbar{display:none}#ppc-pro-banner .pp-a{flex:0 0 auto}}'+
   '@media print{#ppc-pro-bar,#ppc-pro-banner{display:none!important}html.ppc-pro body{padding-bottom:0}}';
   (d.head||h).appendChild(s);
 }
@@ -53,6 +57,7 @@ function banner(){
   if(!el){el=d.createElement('section');el.id='ppc-pro-banner';d.body.insertBefore(el,d.body.firstChild);}
   el.className='';el.removeAttribute('aria-busy');el.setAttribute('aria-labelledby','ppc-pro-h');
   el.innerHTML='<p class="pp-h" id="ppc-pro-h">'+esc(T.ban)+'</p><p class="pp-p">'+esc(T.banP)+'</p><nav class="pp-t" aria-label="'+esc(T.ban)+'">'+links('pp-a')+'</nav>';
+  var fit=function(){try{h.style.setProperty('--pp-ban',el.offsetHeight+'px');}catch(e){}};fit();window.addEventListener('resize',fit);
 }
 function bar(){
   var el=d.getElementById('ppc-pro-bar');
