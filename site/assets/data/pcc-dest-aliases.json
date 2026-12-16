@@ -1,5 +1,5 @@
 {
- "_about": "Destination search aliases for the planner and the Pet Desk (pcc-dest-search.js), 16/12/2026. Country synonyms, major city names (en, fr, es, de, it, ja) and airport IATA codes, only for the destination countries we have (planner list). A city or code outside these countries is not listed on purpose: the search then shows the 'no destination found' notice and never selects a country. City and IATA terms of the departure airport index (pcc-airports.json) are added at run time; a term listed here is owned by the country listed here.",
+ "_about": "Destination search aliases for the planner and the Pet Desk (pcc-dest-search.js), 16/12/2026 (v2: metros + typo suggestions). Country synonyms, major city names (en, fr, es, de, it, ja) and airport IATA codes, only for the destination countries we have (planner list). A city or code outside these countries is not listed on purpose: the search then shows the 'no destination found' notice and never selects a country. City and IATA terms of the departure airport index (pcc-airports.json) are added at run time; a term listed here is owned by the country listed here. 'metros': departure search, a city (any of its names) proposes all of its map airports, major first; only codes present on our country maps are used.",
  "countries": {
   "FR": {
    "names": [
@@ -755,5 +755,322 @@
     "MCO"
    ]
   }
- }
+ },
+ "metros": [
+  {
+   "names": [
+    "Seoul",
+    "Séoul",
+    "Seúl",
+    "Seul",
+    "ソウル",
+    "서울"
+   ],
+   "airports": [
+    "ICN",
+    "GMP"
+   ]
+  },
+  {
+   "names": [
+    "Tokyo",
+    "Tokio",
+    "東京"
+   ],
+   "airports": [
+    "HND",
+    "NRT"
+   ]
+  },
+  {
+   "names": [
+    "London",
+    "Londres",
+    "Londra",
+    "ロンドン"
+   ],
+   "airports": [
+    "LHR",
+    "LGW",
+    "STN",
+    "LTN",
+    "LCY"
+   ]
+  },
+  {
+   "names": [
+    "Paris",
+    "Parigi",
+    "パリ"
+   ],
+   "airports": [
+    "CDG",
+    "ORY",
+    "BVA"
+   ]
+  },
+  {
+   "names": [
+    "Rome",
+    "Roma",
+    "Rom",
+    "ローマ"
+   ],
+   "airports": [
+    "FCO",
+    "CIA"
+   ]
+  },
+  {
+   "names": [
+    "Milan",
+    "Milano",
+    "Mailand",
+    "Milán",
+    "ミラノ"
+   ],
+   "airports": [
+    "MXP",
+    "LIN",
+    "BGY"
+   ]
+  },
+  {
+   "names": [
+    "Venice",
+    "Venezia",
+    "Venise",
+    "Venecia",
+    "Venedig",
+    "ヴェネツィア",
+    "ベネチア"
+   ],
+   "airports": [
+    "VCE",
+    "TSF"
+   ]
+  },
+  {
+   "names": [
+    "Frankfurt",
+    "Francfort",
+    "Francoforte",
+    "Fráncfort",
+    "フランクフルト"
+   ],
+   "airports": [
+    "FRA",
+    "HHN"
+   ]
+  },
+  {
+   "names": [
+    "Osaka",
+    "大阪"
+   ],
+   "airports": [
+    "KIX"
+   ]
+  },
+  {
+   "names": [
+    "Nagoya",
+    "名古屋"
+   ],
+   "airports": [
+    "NGO"
+   ]
+  },
+  {
+   "names": [
+    "Manila",
+    "Manille",
+    "マニラ"
+   ],
+   "airports": [
+    "MNL",
+    "CRK"
+   ]
+  },
+  {
+   "names": [
+    "Cebu",
+    "Cebú",
+    "セブ"
+   ],
+   "airports": [
+    "CEB"
+   ]
+  },
+  {
+   "names": [
+    "Tenerife",
+    "Ténérife",
+    "Teneriffa"
+   ],
+   "airports": [
+    "TFS",
+    "TFN"
+   ]
+  },
+  {
+   "names": [
+    "Basel",
+    "Bâle",
+    "Basilea",
+    "バーゼル"
+   ],
+   "airports": [
+    "BSL"
+   ]
+  },
+  {
+   "names": [
+    "New York",
+    "New York City",
+    "NYC",
+    "Nueva York",
+    "ニューヨーク"
+   ],
+   "airports": [
+    "JFK",
+    "EWR",
+    "LGA"
+   ]
+  },
+  {
+   "names": [
+    "Chicago",
+    "シカゴ"
+   ],
+   "airports": [
+    "ORD",
+    "MDW"
+   ]
+  },
+  {
+   "names": [
+    "Houston",
+    "ヒューストン"
+   ],
+   "airports": [
+    "IAH",
+    "HOU"
+   ]
+  },
+  {
+   "names": [
+    "Washington",
+    "Washington DC",
+    "Washington D.C.",
+    "ワシントン"
+   ],
+   "airports": [
+    "IAD",
+    "DCA"
+   ]
+  },
+  {
+   "names": [
+    "Los Angeles",
+    "ロサンゼルス"
+   ],
+   "airports": [
+    "LAX"
+   ]
+  },
+  {
+   "names": [
+    "Montreal",
+    "Montréal",
+    "モントリオール"
+   ],
+   "airports": [
+    "YUL"
+   ]
+  },
+  {
+   "names": [
+    "Mexico City",
+    "Ciudad de México",
+    "CDMX",
+    "Mexiko-Stadt",
+    "Città del Messico",
+    "メキシコシティ"
+   ],
+   "airports": [
+    "MEX"
+   ]
+  },
+  {
+   "names": [
+    "Munich",
+    "München",
+    "Múnich",
+    "Monaco di Baviera",
+    "ミュンヘン"
+   ],
+   "airports": [
+    "MUC"
+   ]
+  },
+  {
+   "names": [
+    "Cologne",
+    "Köln",
+    "Colonia",
+    "ケルン"
+   ],
+   "airports": [
+    "CGN"
+   ]
+  },
+  {
+   "names": [
+    "Florence",
+    "Firenze",
+    "Florencia",
+    "Florenz",
+    "フィレンツェ"
+   ],
+   "airports": [
+    "FLR"
+   ]
+  },
+  {
+   "names": [
+    "Naples",
+    "Napoli",
+    "Nápoles",
+    "Neapel",
+    "ナポリ"
+   ],
+   "airports": [
+    "NAP"
+   ]
+  },
+  {
+   "names": [
+    "Seville",
+    "Sevilla",
+    "Séville",
+    "Siviglia",
+    "セビリア"
+   ],
+   "airports": [
+    "SVQ"
+   ]
+  },
+  {
+   "names": [
+    "Barcelona",
+    "Barcelone",
+    "Barcellona",
+    "バルセロナ"
+   ],
+   "airports": [
+    "BCN"
+   ]
+  }
+ ]
 }
