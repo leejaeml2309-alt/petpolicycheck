@@ -103,12 +103,20 @@
     var s = Number(n).toFixed(d);
     return s.replace(/\.0$/, "").replace(/(\.\d)0$/, "$1");
   }
+  /* 16/12/2026 (Manager check, obs. 5): an exceedance never shows "+0": one decimal when it would round to 0 or when below 1, locale decimal separator */
+  function fmtOver(n) {
+    var s;
+    if (n > 0 && (n < 1 || Math.abs(n - Math.round(n)) < 0.15)) { s = (Math.round(n * 10) / 10).toFixed(1); if (+s === 0) s = "0.1"; }
+    else s = fmt(n);
+    var lg = locale();
+    return (lg === "fr" || lg === "es" || lg === "de" || lg === "it") ? s.replace(".", ",") : s;
+  }
   function fmtDelta(over, unit) {
-    var primary = "+" + fmt(over) + " " + unit;
-    if (unit === "in") return primary + " (+" + fmt(over * INCH) + " cm)";
-    if (unit === "cm") return primary + " (+" + fmt(over / INCH) + " in)";
-    if (unit === "lb") return primary + " (+" + fmt(over * LB) + " kg)";
-    if (unit === "kg") return primary + " (+" + fmt(over / LB) + " lb)";
+    var primary = "+" + fmtOver(over) + " " + unit;
+    if (unit === "in") return primary + " (+" + fmtOver(over * INCH) + " cm)";
+    if (unit === "cm") return primary + " (+" + fmtOver(over / INCH) + " in)";
+    if (unit === "lb") return primary + " (+" + fmtOver(over * LB) + " kg)";
+    if (unit === "kg") return primary + " (+" + fmtOver(over / LB) + " lb)";
     return primary;
   }
   function unitLabel(kind) { return kind === "len" ? state.unit : state.wunit; }
@@ -375,22 +383,22 @@
 
   /* ---------- 16/12/2026: matches for the pet's size (existing fit rules and data only) ---------- */
   var MX = {
-    en: { need: "Enter your pet’s size to see the airlines where it can fly in the cabin.", calc: "Calculate it with the crate calculator", title: "Airlines for this size", pet: { dog: "Dog", cat: "Cat" },
+    en: { modeHold: "Mode from the crate calculator: hold / cargo required. The groups below show the cabin check for this size, for information.", modeCabin: "Mode from the crate calculator: cabin.", need: "Enter your pet’s size to see the airlines where it can fly in the cabin.", calc: "Calculate it with the crate calculator", title: "Airlines for this size", pet: { dog: "Dog", cat: "Cat" },
       size: "Size used (pet, for the cabin check): {d} · {w}", petOnly: "Pet weight only: the carrier’s weight adds to each airline’s limit.", snub: "Snub-nosed breed: hold rules are often stricter, see each airline.",
       hold: "IATA hold crate calculated: {d}", ok: "Cabin possible ({n})", chk: "To check with the airline ({n})", bad: "Cabin not possible for this size ({n})", no: "No pets in the cabin ({n})", none: "none", add: "Add to the comparison" },
-    fr: { need: "Indiquez la taille de votre animal pour voir les compagnies où il peut voyager en cabine.", calc: "La calculer avec le calculateur de caisse", title: "Compagnies pour cette taille", pet: { dog: "Chien", cat: "Chat" },
+    fr: { modeHold: "Mode transmis par le calculateur de caisse : soute / fret requis. Les groupes ci-dessous donnent le contrôle cabine pour cette taille, pour information.", modeCabin: "Mode transmis par le calculateur de caisse : cabine.", need: "Indiquez la taille de votre animal pour voir les compagnies où il peut voyager en cabine.", calc: "La calculer avec le calculateur de caisse", title: "Compagnies pour cette taille", pet: { dog: "Chien", cat: "Chat" },
       size: "Taille utilisée (animal, pour le contrôle cabine) : {d} · {w}", petOnly: "Poids de l’animal seul : le poids du sac s’ajoute à la limite de chaque compagnie.", snub: "Race à museau court : les règles de soute sont souvent plus strictes, voir chaque compagnie.",
       hold: "Caisse soute IATA calculée : {d}", ok: "Cabine possible ({n})", chk: "À vérifier auprès de la compagnie ({n})", bad: "Cabine impossible pour cette taille ({n})", no: "Pas d’animaux en cabine ({n})", none: "aucune", add: "Ajouter à la comparaison" },
-    es: { need: "Indique el tamaño de su mascota para ver las aerolíneas en las que puede viajar en cabina.", calc: "Calcularlo con la calculadora de transportín", title: "Aerolíneas para este tamaño", pet: { dog: "Perro", cat: "Gato" },
+    es: { modeHold: "Modo transmitido por la calculadora de transportín: bodega / carga obligatorio. Los grupos siguientes muestran la comprobación de cabina para este tamaño, a título informativo.", modeCabin: "Modo transmitido por la calculadora de transportín: cabina.", need: "Indique el tamaño de su mascota para ver las aerolíneas en las que puede viajar en cabina.", calc: "Calcularlo con la calculadora de transportín", title: "Aerolíneas para este tamaño", pet: { dog: "Perro", cat: "Gato" },
       size: "Tamaño usado (mascota, para la cabina): {d} · {w}", petOnly: "Solo el peso de la mascota: el peso del transportín se suma al límite de cada aerolínea.", snub: "Raza braquicéfala: las reglas de bodega suelen ser más estrictas, vea cada aerolínea.",
       hold: "Transportín IATA de bodega calculado: {d}", ok: "Cabina posible ({n})", chk: "A comprobar con la aerolínea ({n})", bad: "Cabina no posible para este tamaño ({n})", no: "Sin mascotas en cabina ({n})", none: "ninguna", add: "Añadir a la comparación" },
-    de: { need: "Geben Sie die Größe Ihres Tieres an, um die Airlines zu sehen, bei denen es in der Kabine reisen kann.", calc: "Mit dem Boxenrechner berechnen", title: "Airlines für diese Größe", pet: { dog: "Hund", cat: "Katze" },
+    de: { modeHold: "Vom Boxenrechner übermittelter Modus: Frachtraum / Cargo erforderlich. Die Gruppen unten zeigen zur Information die Kabinenprüfung für diese Größe.", modeCabin: "Vom Boxenrechner übermittelter Modus: Kabine.", need: "Geben Sie die Größe Ihres Tieres an, um die Airlines zu sehen, bei denen es in der Kabine reisen kann.", calc: "Mit dem Boxenrechner berechnen", title: "Airlines für diese Größe", pet: { dog: "Hund", cat: "Katze" },
       size: "Verwendete Größe (Tier, für die Kabinenprüfung): {d} · {w}", petOnly: "Nur das Gewicht des Tieres: das Gewicht der Tasche kommt zum Limit jeder Airline hinzu.", snub: "Kurzköpfige Rasse: die Frachtraumregeln sind oft strenger, siehe jede Airline.",
       hold: "Berechnete IATA-Box für den Frachtraum: {d}", ok: "Kabine möglich ({n})", chk: "Bei der Airline zu prüfen ({n})", bad: "Kabine für diese Größe nicht möglich ({n})", no: "Keine Tiere in der Kabine ({n})", none: "keine", add: "Zum Vergleich hinzufügen" },
-    it: { need: "Indicate la taglia del vostro animale per vedere le compagnie con cui può viaggiare in cabina.", calc: "Calcolarla con il calcolatore del trasportino", title: "Compagnie per questa taglia", pet: { dog: "Cane", cat: "Gatto" },
+    it: { modeHold: "Modalità trasmessa dal calcolatore del trasportino: stiva / cargo obbligatorio. I gruppi sotto riportano, per informazione, la verifica in cabina per questa taglia.", modeCabin: "Modalità trasmessa dal calcolatore del trasportino: cabina.", need: "Indicate la taglia del vostro animale per vedere le compagnie con cui può viaggiare in cabina.", calc: "Calcolarla con il calcolatore del trasportino", title: "Compagnie per questa taglia", pet: { dog: "Cane", cat: "Gatto" },
       size: "Taglia usata (animale, per la verifica in cabina): {d} · {w}", petOnly: "Solo il peso dell’animale: il peso del trasportino si aggiunge al limite di ogni compagnia.", snub: "Razza brachicefala: le regole per la stiva sono spesso più severe, vedere ogni compagnia.",
       hold: "Trasportino IATA per la stiva calcolato: {d}", ok: "Cabina possibile ({n})", chk: "Da verificare con la compagnia ({n})", bad: "Cabina non possibile per questa taglia ({n})", no: "Niente animali in cabina ({n})", none: "nessuna", add: "Aggiungi al confronto" },
-    ja: { need: "ペットのサイズを入力すると、機内に同伴できる航空会社が表示されます。", calc: "クレート計算ツールで計算する", title: "このサイズに合う航空会社", pet: { dog: "犬", cat: "猫" },
+    ja: { modeHold: "クレート計算ツールから送信された方法：貨物室での預け入れが必要です。以下のグループは、参考としてこのサイズの機内チェックを示します。", modeCabin: "クレート計算ツールから送信された方法：機内持ち込み。", need: "ペットのサイズを入力すると、機内に同伴できる航空会社が表示されます。", calc: "クレート計算ツールで計算する", title: "このサイズに合う航空会社", pet: { dog: "犬", cat: "猫" },
       size: "使用したサイズ（ペット、機内チェック用）：{d} · {w}", petOnly: "ペットのみの体重です。キャリーの重さが各社の上限に加算されます。", snub: "短頭種：貨物室のルールが厳しいことが多いため、各社をご確認ください。",
       hold: "計算されたIATA貨物室用クレート：{d}", ok: "機内可（{n}）", chk: "航空会社に要確認（{n}）", bad: "このサイズでは機内不可（{n}）", no: "機内ペット不可（{n}）", none: "なし", add: "比較に追加" }
   };
@@ -413,7 +421,7 @@
   var MCSS = ".cmp-match{margin:12px 0;padding:14px 16px;border-radius:14px;border:1.5px solid rgba(152,198,204,.55);background:rgba(11,22,54,.55);color:inherit;text-align:left}" +
     ".cmp-match h2{margin:0 0 6px;font-size:1.05rem}.cmp-match p{margin:4px 0;font-size:.86rem;line-height:1.4}.cmp-match .cmp-m-need{font-weight:600}" +
     ".cmp-match .cmp-m-need a{color:inherit;text-decoration:underline}.cmp-m-grp{margin:8px 0 0}.cmp-m-grp>b{display:block;font-size:.86rem;margin:0 0 4px}" +
-    ".cmp-m-grp.is-ok>b{color:#8fe0a6}.cmp-m-grp.is-chk>b{color:#ffd58a}.cmp-m-grp.is-bad>b,.cmp-m-grp.is-no>b{color:#ff9b8f}" +
+    ".cmp-match .cmp-m-mode{margin:8px 0 2px;padding:6px 10px;border-radius:8px;border:1px solid rgba(217,183,101,.6);background:rgba(5,13,38,.45)}"+".cmp-m-grp.is-ok>b{color:#8fe0a6}.cmp-m-grp.is-chk>b{color:#ffd58a}.cmp-m-grp.is-bad>b,.cmp-m-grp.is-no>b{color:#ff9b8f}" +
     ".cmp-m-list{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}.cmp-m-list li{font-size:.8rem}" +
     ".cmp-m-list button{font:inherit;cursor:pointer;padding:4px 10px;min-height:30px;border-radius:999px;border:1.5px solid currentColor;background:transparent;color:inherit;text-align:left}" +
     ".cmp-m-list button.is-on{background:rgba(152,198,204,.25)}.cmp-m-list small{opacity:.85;margin-left:4px}";
@@ -440,6 +448,7 @@
     if (c && c.petOnly && state.weight != null) h += "<p>" + esc(M.petOnly) + "</p>";
     if (c && c.hold) h += "<p>" + esc(tpl(M.hold, { d: c.hold.map(function (x) { return fmt(fromCm(toCm(x, c.holdU), state.unit)); }).join(" × ") + " " + state.unit })) + "</p>";
     if (c && c.snub) h += "<p>" + esc(M.snub) + "</p>";
+    if (c && c.mode) h += '<p class="cmp-m-mode" data-mode="' + c.mode + '"><b>' + esc(c.mode === "hold" ? M.modeHold : M.modeCabin) + "</b></p>";
     ["ok", "chk", "bad", "no"].forEach(function (g) {
       h += '<div class="cmp-m-grp is-' + g + '" data-group="' + g + '" data-count="' + G[g].length + '"><b>' + esc(tpl(M[g], { n: G[g].length })) + "</b>";
       if (!G[g].length) h += "<p>" + esc(M.none) + "</p>";
