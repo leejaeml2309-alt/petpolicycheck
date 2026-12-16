@@ -130,3 +130,16 @@ html[data-section="b2b"] main.wrap .pro-contact{text-align:left}
   html[data-section="b2b"] main.wrap .plan ul.ent-feats{grid-template-columns:1fr}
   html[data-section="b2b"] main.wrap .pro-sign h1{max-width:none}
 }
+
+/* Trip Pass US→Mexico (16 Dec 2026): 5th card centred under the 4 existing cards on wide screens (card width unchanged: 8 tracks = 4 cards of 2 tracks). */
+@media (min-width:1024px){
+ .tp-grid{grid-template-columns:repeat(8,minmax(0,1fr))}
+ .tp-grid>.tp-card{grid-column:span 2}
+ .tp-grid>.tp-card:nth-child(5):last-child{grid-column:4/span 2}
+}
+/* 2-column layout (641–1023px): a lone 5th card is centred too. */
+@media (min-width:641px) and (max-width:1023px){
+ .tp-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .tp-grid>.tp-card{grid-column:span 2}
+ .tp-grid>.tp-card:nth-child(odd):last-child{grid-column:2/span 2}
+}
