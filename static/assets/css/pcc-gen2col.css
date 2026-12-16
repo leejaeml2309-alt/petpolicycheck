@@ -55,3 +55,10 @@
   .pcc2-desk .gen-panel{padding-left:4px;padding-right:4px}
   .pcc2-desk #gen-result{width:auto!important;max-width:none!important;margin:0!important}
 }
+/* 16/12/2026 (Manager check, point 6): PC, the "Calculate my plan" button stays visible at the bottom of the sticky form column */
+@media (min-width:1024px){
+  .pcc2-form{padding-bottom:0}
+  .pcc2-form .pcc2-calc{position:sticky;bottom:0;z-index:4;margin-top:10px;padding:10px 12px;background:#0b1a44;border-color:rgba(217,183,101,.7);box-shadow:0 -14px 22px -6px rgba(5,13,38,.95),0 -1px 0 rgba(217,183,101,.45)}
+  .pcc2-form .pcc2-calc .pcc2-note{margin:6px 0 0;font-size:.78rem}
+  .pcc2-form,.pcc2-res{max-height:calc(100vh - var(--pcc2-vis,var(--pcc2-top,12px)) - 12px - var(--pcc2-bot,0px))}
+}

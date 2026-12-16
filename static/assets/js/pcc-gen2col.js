@@ -40,6 +40,18 @@
     });
     d.documentElement.style.setProperty('--pcc2-top', top + 'px');
   }
+  /* 16/12/2026 (point 6): PC columns never extend below the visible screen (or the Pro bar), so the sticky button stays visible */
+  function fitCols() {
+    if (w.innerWidth < 1024) { d.documentElement.style.removeProperty('--pcc2-vis'); d.documentElement.style.removeProperty('--pcc2-bot'); return; }
+    var f = d.querySelector('.pcc2-form'); if (!f) return;
+    var vis = Math.max(0, Math.round(f.getBoundingClientRect().top));
+    var bot = 0, bar = d.getElementById('ppc-pro-bar');
+    if (bar) { var br = bar.getBoundingClientRect(); if (br.height > 0 && br.top < w.innerHeight) bot = Math.round(w.innerHeight - br.top); }
+    d.documentElement.style.setProperty('--pcc2-vis', vis + 'px');
+    d.documentElement.style.setProperty('--pcc2-bot', bot + 'px');
+  }
+  var fitQ = 0;
+  function fitSoon() { if (!fitQ) fitQ = w.requestAnimationFrame(function () { fitQ = 0; fitCols(); }); }
   function scrollToEl(t) {
     if (!t) return;
     var y = t.getBoundingClientRect().top + w.pageYOffset - (parseInt(getComputedStyle(d.documentElement).getPropertyValue('--pcc2-top'), 10) || 12);
@@ -168,6 +180,12 @@
       if (++airTries < 300) setTimeout(firstAir, 50);
     })();
     ['gen-dep', 'gen-from'].forEach(function (id) { var e = d.getElementById(id); if (e) e.addEventListener('change', function () { if (w.PCCDesk) w.PCCDesk.renderAirlines(); }); });
+    /* 16/12/2026 (Manager check A): destination, origin country, pet and state change must refresh the airline list too
+       (on the old wizard this happened when opening step 3; here all steps are visible) */
+    wiz.addEventListener('change', function (e) {
+      var t = e.target; if (!t || !w.PCCDesk) return;
+      if (t.id === 'gen-to' || t.id === 'gen-from' || t.id === 'gen-state' || t.name === 'gen-pet') w.PCCDesk.renderAirlines();
+    });
     var hasResult = function () { return !res.hidden && !!d.querySelector('#gen-out .gen-answer, #gen-out #gen-answer'); };
     var busy = false;
     if (new URLSearchParams(location.search).get('ref')) w.PCCDeskAfter = function () { if (w.PCCDesk && w.PCCDesk.fillForm) w.PCCDesk.fillForm(); };
@@ -189,7 +207,12 @@
     var ok = d.getElementById('pl2-app') ? planner() : desk();
     if (!ok) return;
     stickyTop();
-    w.addEventListener('resize', stickyTop);
+    fitCols();
+    w.addEventListener('load', fitSoon);
+    if (w.ResizeObserver) { try { var ro = new ResizeObserver(fitSoon); ro.observe(d.body); } catch (e) {} }
+    if (w.MutationObserver) { try { new MutationObserver(fitSoon).observe(d.documentElement, { attributes: true, attributeFilter: ['class'] }); } catch (e) {} }
+    w.addEventListener('resize', function () { stickyTop(); fitSoon(); });
+    w.addEventListener('scroll', fitSoon, { passive: true });
     w.addEventListener('scroll', function () { if (!stickyTop.t) stickyTop.t = setTimeout(function () { stickyTop.t = 0; stickyTop(); }, 200); }, { passive: true });
   }
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', init); else init();
