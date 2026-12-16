@@ -513,6 +513,9 @@ function prefill(){
   var best=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a];})[0];try{home=best||localStorage.getItem('pd_home')||'US';}catch(e){home=best||'US';}
   if(D.frame.countries[home])S.from=home;if(S.to===S.from)S.to=S.from==='FR'?'US':'FR';
   fillDep();setDep(S.dep);fill($('#gen-from'),countries(),S.from);fill($('#gen-to'),countries(),S.to);
+  /* 16/12/2026: same destination search as the planner (country in 6 languages, city, IATA); no match = notice, never a random country */
+  if(window.PCCDestSearch)window.PCCDestSearch.attach($('#gen-to'),{lang:DL,countries:CTXP&&(CTXP.countries||CTXP),airports:APX&&APX.airports,dataUrl:BASE+'assets/data/pcc-dest-aliases.json?v=20261216ds2'});
+  if(window.PCCDestSearch&&$('#gen-dep'))window.PCCDestSearch.attach($('#gen-dep'),{kind:'dep',lang:DL,countries:CTXP&&(CTXP.countries||CTXP),airports:APX&&APX.airports,dataUrl:BASE+'assets/data/pcc-dest-aliases.json?v=20261216ds2'});
   var fw=$('#gen-from');if(fw&&fw.closest('label'))fw.closest('label').hidden=true;
   fill($('#gen-state'),[['',t('gen_state_none')]].concat((D.frame.us_states||[]).map(function(s){return [s.code,s.name];})),S.state);syncState();
   var last=ps[0];

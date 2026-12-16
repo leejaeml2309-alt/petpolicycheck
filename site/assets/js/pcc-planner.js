@@ -949,8 +949,10 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     $('pl2-from').value = st.from; $('pl2-to').value = st.to;
     ['pl2-from', 'pl2-to'].forEach(function (id) { $(id).addEventListener('change', function () { st.airline = ''; }); });
     $('pl2-to').addEventListener('change', function () { BADTO = ''; });
-    if (APX || Object.keys(DEP).length > 13) addSearch('pl2-from', 's.from');
-    if (CTX || Object.keys(DST).length > 4) addSearch('pl2-to', 's.to');
+    /* 16/12/2026 v2: departure search with the same rules (no match = selection and budget unchanged; a city proposes all its airports, main first) */
+    if (APX || Object.keys(DEP).length > 13) { if (window.PCCDestSearch) window.PCCDestSearch.attach($('pl2-from'), { kind: 'dep', lang: LANG, inputClass: 'pl2-search', placeholder: t('s.from'), countries: CTX && CTX.countries, airports: APX && APX.airports, dataUrl: '/assets/data/pcc-dest-aliases.json?v=20261216ds2' }); else addSearch('pl2-from', 's.from'); }
+    /* 16/12/2026: destination search = exact / prefix match only, never a stale or first pick (pcc-dest-search.js) */
+    if ((CTX || Object.keys(DST).length > 4) && window.PCCDestSearch) window.PCCDestSearch.attach($('pl2-to'), { lang: LANG, inputClass: 'pl2-search', countries: CTX && CTX.countries, airports: APX && APX.airports, dataUrl: '/assets/data/pcc-dest-aliases.json?v=20261216ds2' });
     $('pl2-w').value = st.weight; $('pl2-cw').value = st.carrier; $('pl2-n').value = st.nights;
     $('pl2-date').value = st.date; $('pl2-titer').value = st.titer;
     var td = iso(today()); $('pl2-date').min = td; $('pl2-titer').max = td;
