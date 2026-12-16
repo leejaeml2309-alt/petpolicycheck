@@ -546,12 +546,17 @@
   var LSW_NATIVE = { en: "English", es: "Español", it: "Italiano", fr: "Français", ko: "한국어", ja: "日本語", de: "Deutsch" };
   var LSW_ARIA = { "": "Language", es: "Idioma", fr: "Langue", de: "Sprache", it: "Lingua", ja: "言語", ko: "언어" };
   injectCss("ppc-lsw-css", [
-    ".ppc-lsw{position:fixed;z-index:58;top:calc(var(--ppc-sticky-top,50px) + 6px);right:max(10px,calc((100% - 1200px) / 2));display:inline-flex;align-items:center;gap:0;margin:0;border:1px solid rgba(217,183,101,.45);border-radius:999px;overflow:hidden;background:rgba(11,23,25,.92);box-shadow:0 3px 10px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}",
+    /* 16/12/2026 (Marc via Manager, point 8): language switcher in normal flow just under the metro header, every page, PC and mobile.
+       No fixed pill over the content, no fixed bar at the bottom. */
+    ".ppc-lsw{position:static;z-index:auto;display:flex;width:max-content;max-width:calc(100% - 20px);align-items:center;gap:0;margin:8px max(10px,calc((100% - 1200px) / 2)) 2px auto;border:1px solid rgba(217,183,101,.45);border-radius:999px;overflow:hidden;background:rgba(11,23,25,.92);box-shadow:0 3px 10px rgba(0,0,0,.35)}",
     ".ppc-lsw a{display:block;color:#c9c2b4;padding:.38rem .55rem;font:700 .68rem/1 Inter,system-ui,sans-serif;letter-spacing:.04em;text-decoration:none;min-width:2rem;text-align:center;box-sizing:border-box}",
     ".ppc-lsw a:hover{color:#fff;background:rgba(217,183,101,.18)}",
     ".ppc-lsw a[aria-current=\"true\"]{background:#d9b765;color:#0b1719;cursor:default}",
     ".ppc-lsw a:focus-visible{outline:2px solid #d9b765;outline-offset:-2px}",
-    "@media (max-width:820px){.ppc-lsw{top:auto;bottom:max(12px,env(safe-area-inset-bottom,0px));right:10px}.ppc-lsw a{padding:.4rem .42rem;font-size:.62rem;min-width:1.7rem}}",
+    "@media (max-width:820px){.ppc-lsw{margin:8px auto 2px}.ppc-lsw a{padding:.45rem .5rem;font-size:.66rem;min-width:2rem}}",
+    "html body #ppc-lsw.ppc-lsw{position:static!important;inset:auto!important;top:auto!important;bottom:auto!important;left:auto!important;right:auto!important;width:max-content!important;border-radius:999px!important;border:1px solid rgba(217,183,101,.45)!important}",
+    "@media (max-width:820px){html body #ppc-lsw.ppc-lsw{margin-left:auto!important;margin-right:auto!important}}",
+    "@media (min-width:821px){html body #ppc-lsw.ppc-lsw{margin-left:auto!important;margin-right:max(10px,calc((100% - 1200px) / 2))!important}}",
     "@media print{.ppc-lsw{display:none}}"
   ].join("\n"));
   function langSwitch() {
@@ -573,44 +578,18 @@
     nav.id = "ppc-lsw"; nav.className = "ppc-lsw"; nav.setAttribute("role", "group"); nav.setAttribute("aria-label", LSW_ARIA[LANG] || LSW_ARIA[""]);
     nav.innerHTML = codes.map(function (c) {
       var on = c === cur;
-      return '<a href="' + esc(alt[c]) + '" hreflang="' + c + '" lang="' + c + '" title="' + esc(LSW_NATIVE[c]) + '" aria-label="' + esc(LSW_NATIVE[c]) + '"' + (on ? ' aria-current="true"' : "") + ">" + LSW_LBL[c] + "</a>";
+      return '<a translate="no" href="' + esc(alt[c]) + '" hreflang="' + c + '" lang="' + c + '" title="' + esc(LSW_NATIVE[c]) + '" aria-label="' + esc(LSW_NATIVE[c]) + '"' + (on ? ' aria-current="true"' : "") + ">" + LSW_LBL[c] + "</a>";
     }).join("");
     nav.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("a[hreflang]"); if (!a) return;
       try { localStorage.setItem("ppc_lang", a.getAttribute("hreflang")); localStorage.setItem("ppc_lang_explicit", "1"); } catch (x) {}
     });
-    document.body.appendChild(nav);
+    var metro = document.getElementById("ppc-metro"), hdr = document.querySelector("header.top");
+    if (metro && metro.parentNode) metro.parentNode.insertBefore(nav, metro.nextSibling);
+    else if (hdr && hdr.parentNode) hdr.parentNode.insertBefore(nav, hdr.nextSibling);
+    else document.body.insertBefore(nav, document.body.firstChild);
     root.classList.add("ppc-lsw-on");
-    /* placement: fixed pill; prefer the corner under the metro bar (desktop) / bottom-right (phones), above the first-visit cookie notice;
-       if the text or media of the first screen would sit under it, try the next free corner. Re-run on load/resize only (never while scrolling). */
-    function textHits(r) {
-      var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT), n, rg = document.createRange(), hit = function (b) { return b.width > 1 && b.height > 1 && b.left < r.right && b.right > r.left && b.top < r.bottom && b.bottom > r.top; };
-      while ((n = w.nextNode())) {
-        if (!n.nodeValue.trim()) continue;
-        var e = n.parentElement; if (!e || nav.contains(e) || e.closest("#ppc-metro,#ppc-cookie,script,style,noscript,[hidden]")) continue;
-        var cs = getComputedStyle(e); if (cs.visibility === "hidden" || cs.display === "none") continue;
-        rg.selectNodeContents(n); var rs = rg.getClientRects(); for (var k = 0; k < rs.length; k++) if (hit(rs[k])) return true;
-      }
-      var ms = document.querySelectorAll("img,canvas,video,input,select,button,svg#map");
-      for (var q = 0; q < ms.length; q++) { var m = ms[q]; if (nav.contains(m) || m.closest("#ppc-metro,#ppc-cookie")) continue; var c2 = getComputedStyle(m); if (c2.visibility === "hidden" || c2.display === "none" || +c2.opacity === 0) continue; if (hit(m.getBoundingClientRect())) return true; }
-      return false;
-    }
-    function place() {
-      var vw = window.innerWidth, vh = window.innerHeight, mob = vw <= 820, w = nav.offsetWidth, h = nav.offsetHeight, m = document.getElementById("ppc-metro") || document.querySelector("header.top");
-      var bt = m ? Math.round(m.getBoundingClientRect().bottom) : 0; bt = bt > 0 && bt < 140 ? bt + 6 : 50;
-      var ck = document.getElementById("ppc-cookie"), bb = ck && ck.offsetHeight && mob ? ck.offsetHeight + 22 : 12, rt = mob ? 10 : Math.max(10, Math.round((vw - 1200) / 2));
-      var cands = mob ? [{ b: bb, r: rt }, { b: bb, l: 10 }, { t: bt, r: rt }] : [{ t: bt, r: rt }, { b: 12, r: rt }, { b: 12, l: rt }, { t: bt, l: rt }];
-      var pick = cands[0];
-      if (window.scrollY < 40) for (var i = 0; i < cands.length; i++) {
-        var c = cands[i], L = c.l !== undefined ? c.l : vw - c.r - w, T = c.t !== undefined ? c.t : vh - c.b - h;
-        if (!textHits({ left: L, right: L + w, top: T, bottom: T + h })) { pick = c; break; }
-      }
-      nav.style.top = pick.t !== undefined ? pick.t + "px" : "auto"; nav.style.bottom = pick.b !== undefined ? pick.b + "px" : "auto";
-      nav.style.left = pick.l !== undefined ? pick.l + "px" : "auto"; nav.style.right = pick.r !== undefined ? pick.r + "px" : "auto";
-    }
-    place(); setTimeout(place, 500); setTimeout(place, 1800); window.addEventListener("load", place);
-    var rzT; window.addEventListener("resize", function () { clearTimeout(rzT); rzT = setTimeout(place, 150); });
-    if (window.MutationObserver) new MutationObserver(function () { clearTimeout(rzT); rzT = setTimeout(place, 60); }).observe(document.body, { childList: true });
+    /* 16/12/2026 point 8: no floating placement any more; the switcher stays in flow under the header. */
   }
 
   function build() {

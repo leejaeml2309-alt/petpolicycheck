@@ -56,6 +56,14 @@ export function memoryStore(): Store & { _dump(): any } {
       verify.set(v.verify_id, { verify_id: v.verify_id, passport_id: pid, pet_name: v.pet_name, species: v.species, corridor: v.corridor, issued_on: new Date().toISOString().slice(0, 10), agency_name: v.agency, status: "valid" });
       return { ref, verify_id: v.verify_id, used: used + 1 };
     },
+    async updatePassport(aid: string, ref: string, route: Route, langs: string[], clientRef: string, v: { pet_name: string; species: string; corridor: string }) {
+      const p = pass.find((x) => x.account_id === aid && x.ref === ref); if (!p) return null;
+      const updated_at = new Date().toISOString();
+      p.route = { ...route, _updated_at: updated_at }; p.langs = langs; p.client_ref = clientRef || null;
+      const vr = [...verify.values()].find((x) => x.passport_id === p.id);
+      if (vr) { vr.pet_name = v.pet_name; vr.species = v.species; vr.corridor = v.corridor; }
+      return { ref, verify_id: vr?.verify_id ?? null, updated_at };
+    },
     async verifyPublic(vid) { const v = verify.get(vid); return v ? { pet_name: v.pet_name, species: v.species, corridor: v.corridor, date: v.issued_on, agency: v.agency_name, status: v.status } : null; },
     async setVerifyStatus(aid, ref, status) {
       const p = pass.find((x) => x.account_id === aid && x.ref === ref); if (!p) return false;

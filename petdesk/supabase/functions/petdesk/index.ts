@@ -19,6 +19,7 @@ import { travelpayoutsProvider, travelpayoutsSearchUrl } from "./flights.ts";
 import pricing from "./pricing.json" with { type: "json" };
 import { alertMailer, ruleAlertActions } from "./rule_alerts.ts";
 import { sbRulesStore } from "./rule_alerts_sb.ts";
+import { usageActions, sbUsageStore } from "./usage.ts";
 
 const sb = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!, { auth: { persistSession: false } });
 // Passport columns + the Pro verify record (one-to-one, embedded by PostgREST; null for Starter passports).
@@ -73,6 +74,13 @@ const store: Store = {
     const { data, error } = await sb.rpc("petdesk_issue_passport_pro", { p_account: id, p_route: route, p_langs: langs, p_client_ref: clientRef,
       p_pet_name: v.pet_name, p_species: v.species, p_corridor: v.corridor, p_agency: v.agency, p_verify_id: v.verify_id, p_seat: seatId });
     if (error) throw new Error(error.message); return data[0];
+  },
+  async updatePassport(aid, ref, route, langs, clientRef, v) {
+    const p = await one(sb.from("petdesk_passports").select("id").eq("account_id", aid).eq("ref", ref).maybeSingle()); if (!p) return null;
+    const updated_at = new Date().toISOString();
+    await one(sb.from("petdesk_passports").update({ route: { ...route, _updated_at: updated_at }, langs, client_ref: clientRef || null }).eq("id", p.id).select("id"));
+    const vr = await one(sb.from("petdesk_passport_verify").update({ pet_name: v.pet_name, species: v.species, corridor: v.corridor }).eq("passport_id", p.id).select("verify_id"));
+    return { ref, verify_id: vr[0]?.verify_id ?? null, updated_at };
   },
   async verifyPublic(vid) { const { data, error } = await sb.rpc("petdesk_verify_public", { p_verify_id: vid }); if (error) throw error; return data?.[0] ?? null; },
   async setVerifyStatus(aid, ref, status) {
@@ -146,7 +154,9 @@ const cfg = {
   crateStore,
   // Enterprise rule-change alerts (migration 20261206120100_petdesk_rule_alerts.sql; daily scan = function petdesk-rules).
   // Email stays off unless PETDESK_ALERT_EMAIL=on + RESEND_API_KEY + PETDESK_ALERT_FROM are set.
-  extraActions: ruleAlertActions(sbRulesStore(sb), { emailAvailable: !!alertMailer((k) => Deno.env.get(k) || undefined) }),
+  // Usage tracking (migration 20261216120000_petdesk_usage.sql): off until PETDESK_USAGE=on is set AFTER the migration is applied.
+  usageTracking: Deno.env.get("PETDESK_USAGE") === "on",
+  extraActions: usageActions(sbUsageStore(sb), ruleAlertActions(sbRulesStore(sb), { emailAvailable: !!alertMailer((k) => Deno.env.get(k) || undefined) })),
 };
 
 const TP_TOKEN = Deno.env.get("TRAVELPAYOUTS_TOKEN");

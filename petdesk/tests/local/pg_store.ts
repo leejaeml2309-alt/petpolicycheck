@@ -80,6 +80,14 @@ export function pgStore(url = Deno.env.get("PETDESK_LOCAL_PG") || "postgres://po
         return { ref: r.ref, verify_id: r.verify_id, used: r.used };
       } catch (e) { throw new Error((e as Error).message); }
     },
+    async updatePassport(aid: string, ref: string, route: any, langs: string[], clientRef: string, v: { pet_name: string; species: string; corridor: string }) {
+      const s = await q();
+      const p = (await s`select id from petdesk_passports where account_id=${aid} and ref=${ref}`)[0]; if (!p) return null;
+      const updated_at = new Date().toISOString();
+      await s`update petdesk_passports set route=${s.json({ ...route, _updated_at: updated_at })}, langs=${langs}, client_ref=${clientRef || null} where id=${p.id}`;
+      const vr = (await s`update petdesk_passport_verify set pet_name=${v.pet_name}, species=${v.species}, corridor=${v.corridor} where passport_id=${p.id} returning verify_id`)[0];
+      return { ref, verify_id: vr?.verify_id ?? null, updated_at };
+    },
     async verifyPublic(vid) {
       const s = await q(); const r = (await s`select * from petdesk_verify_public(${vid})`)[0];
       if (!r) return null; return { ...r, date: r.date instanceof Date ? r.date.toISOString().slice(0, 10) : String(r.date) } as any;
