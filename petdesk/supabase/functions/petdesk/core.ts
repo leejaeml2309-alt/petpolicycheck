@@ -27,7 +27,7 @@ export type Seat = {
   id: string; account_id: string; label: string; key_hash: string; key_last4: string;
   session_nonce?: string | null; created_at: string; last_login_at?: string | null; revoked_at?: string | null;
 };
-export type Route = { from: string; to: string; state?: string; airline?: string; pet?: string; date?: string; ret?: string; retdate?: string };
+export type Route = { from: string; dep?: string; to: string; state?: string; airline?: string; pet?: string; date?: string; ret?: string; retdate?: string };
 export type PassportRow = { ref: string; route: Route; langs: string[]; client_ref: string | null; created_at: string; verify_id?: string | null; verify_status?: string | null; pet_name?: string | null };
 // The ONLY fields the public QR verify endpoint may return.
 export const VERIFY_FIELDS = ["pet_name", "species", "corridor", "date", "agency", "status"] as const;
@@ -502,7 +502,7 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
     // 16/12/2026: recently seen prices for EACH airline listed on the Desk (departure airport from the form, destination country
     // from the stored passport). Month of the travel date when given. Economy only (trip_class 0).
     if (cfg.seenStore) {
-      const dep = String(body.dep || "").toUpperCase().slice(0, 8), country = String(p.route.to || "").toUpperCase();
+      const dep = String(body.dep || p.route.dep || "").toUpperCase().slice(0, 8), country = String(p.route.to || "").toUpperCase();
       const slugs: string[] = Array.isArray(body.airlines) ? body.airlines.slice(0, 40).map((x: unknown) => String(x).toLowerCase().slice(0, 30)) : [];
       if (!validRoute(dep, country)) return json(200, { fares: [], provider: "on", seen: true, error: "bad_route" }, origin, cfg);
       const month = monthOf(p.route.date);
@@ -541,7 +541,7 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
     const ref = clean(body.ref, 40); if (!ref) return json(400, { error: "route" }, origin, cfg);
     const r = body.route || {};
     const route: Route = { from: clean(r.from, 40), to: clean(r.to, 40), state: clean(r.state, 40), airline: clean(r.airline, 40),
-      pet: clean(r.pet, 10), date: clean(r.date, 10), ret: clean(r.ret, 10), retdate: clean(r.retdate, 10) };
+      pet: clean(r.pet, 10), date: clean(r.date, 10), ret: clean(r.ret, 10), retdate: clean(r.retdate, 10), ...(/^[A-Z]{3}$/.test(String(r.dep || "")) ? { dep: String(r.dep) } : {}) };
     if (!route.from || !route.to) return json(400, { error: "route" }, origin, cfg);
     const langs = Array.isArray(body.langs) ? body.langs.map((x: unknown) => clean(x, 2)) : [];
     if (langs.length !== 2 || langs[0] === langs[1] || !langs.every((l: string) => LANGS.includes(l))) return json(400, { error: "langs" }, origin, cfg);
@@ -575,7 +575,7 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
   if (action === "issue") {
     const r = body.route || {};
     const route: Route = { from: clean(r.from, 40), to: clean(r.to, 40), state: clean(r.state, 40), airline: clean(r.airline, 40),
-      pet: clean(r.pet, 10), date: clean(r.date, 10), ret: clean(r.ret, 10), retdate: clean(r.retdate, 10) };
+      pet: clean(r.pet, 10), date: clean(r.date, 10), ret: clean(r.ret, 10), retdate: clean(r.retdate, 10), ...(/^[A-Z]{3}$/.test(String(r.dep || "")) ? { dep: String(r.dep) } : {}) };
     if (!route.from || !route.to) return json(400, { error: "route" }, origin, cfg);
     const langs = Array.isArray(body.langs) ? body.langs.map((x: unknown) => clean(x, 2)) : [];
     if (langs.length !== 2 || langs[0] === langs[1] || !langs.every((l: string) => LANGS.includes(l))) return json(400, { error: "langs" }, origin, cfg);

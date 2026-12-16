@@ -164,3 +164,5 @@
 .pl2-unconf-n{font-weight:700;color:#f2f4ff;white-space:nowrap}
 .pl2-conn-warn{margin:.5rem .6rem;text-align:center}
 .pl2-unconf-grp>summary:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+/* 16/12/2026 Aviasales: lowest recently seen price block (planner) */
+.pl2-seen{margin:14px 0 0}.pl2-seen-msg,.pl2-seen-among{margin:6px 0;text-align:center;font-size:.85rem;line-height:1.45;color:#dfe6ff}.pl2-seen-t td.num{text-align:right}.pl2-seen-a{color:#ffd166;font-weight:700;text-decoration:underline}.pl2-seen-a:hover,.pl2-seen-a:focus{color:#fff}

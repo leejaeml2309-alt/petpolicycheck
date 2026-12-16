@@ -174,7 +174,7 @@
     if (route.needs_titer && !st.titer) lines.push({ k: 'fld', label: t('b.favn'), v: function () { return F.clinic_favn_titer_usd; } });
     if (route.rules === 'gb') lines.push({ k: 'fld', label: t('b.reloc'), v: function () { return F.relocator_us_europe_uk_usd; } });
     // estimates
-    lines.push({ k: 'est', label: function (tr) { return t('b.flight', { cls: t('cls.' + tr) }); }, v: function (tr) { var f = E.flight_rt[CUR.key][tr]; return [r10(f[0] * zf), r10(f[1] * zf)]; } });
+    /* 16/12/2026 Aviasales: the in-house flight_rt range is never shown as a price anymore (recently seen prices: renderPair / seenLoad) */
     lines.push({ k: 'est', label: t('b.hotel', { n: st.nights }), v: function (tr) { var h = E.hotel_night[CUR.key][tr]; return [h[0] * st.nights, h[1] * st.nights]; } });
     lines.push({ k: 'est', label: t('b.taxi', { center: t('ctr.' + CUR.key), km: km }), v: function (tr) { var x = E.taxi_rate[tr], one = x.base + x.per_km * km; return [r10(one * 0.85 * 2), r10(one * 1.2 * 2)]; } });
     var tot = {}, off = {};
@@ -785,28 +785,19 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       lines.push({ k: 'off', label: t(rt.needs_titer ? 'b.aphis_t' : 'b.aphis'), v: [aph, aph] }); offTot[0] += aph; offTot[1] += aph;
       if (st.species === 'dog' && st.to !== 'US') lines.push({ k: 'off', label: t('b.cdc'), v: [0, 0], free: 1 });
     }
-    /* ticket estimate for the class */
-    var tier = { economy: 'eco', business: 'premium' }[st.cls], ticket = null, liveFare = null;
-    var org = R.origins[st.from];
-    var LF = window.PCC_PLANNER_FARES && window.PCC_PLANNER_FARES[st.from + '>' + st.to + '|' + st.cls + '|' + slug];
-    if (LF && typeof LF.price === 'number' && LF.trip_class === TRIP_CLASS[st.cls]) liveFare = LF;
-    var FR = E.flight_rt && E.flight_rt[st.to];
-    if (!liveFare && tier && FR && FR[tier] && org && org.zone && ['east', 'central', 'west'].indexOf(org.zone) > -1 && originCountry(st.from) === 'US') {
-      var zf = ((E.zone_factor || {})[st.to] || {})[org.zone] || 1, f = FR[tier];
-      ticket = [r10(f[0] * zf), r10(f[1] * zf)];
-    }
-    if (liveFare) ticket = [liveFare.price, liveFare.price];
-    /* 15/12/2026 independent check E9: no ticket estimate at all for this departure/destination -> say so; "not for this class" only when the pair has estimates for another class */
-    var depHasEst = !!(FR && org && org.zone && ['east', 'central', 'west'].indexOf(org.zone) > -1 && originCountry(st.from) === 'US' && (FR.eco || FR.premium));
-    lines.push({ k: liveFare ? 'live' : 'est', label: t('k.ticket', { cls: t('cls2.' + st.cls) }), v: ticket, txt: ticket ? null : (depHasEst ? 'NA' : 'NADEP') });
+    /* 16/12/2026 Aviasales (Marc): no in-house ticket range. The free planner shows only the single cheapest RECENTLY SEEN price of the
+       route among the listed airlines (block #pl2-seen below, filled by seenLoad); it is never added to one airline's total. */
+    var ticket = null;
+    lines.push({ k: 'seen', label: t('s.row', { cls: t('cls2.' + st.cls) }), v: null, txt: 'SEEN' });
     var h = '<div class="pl2-bud2" id="pl2-bud2"><p class="pl2-rh">' + esc(t('k.budget_for', { airline: r.name, cls: t('cls2.' + st.cls) })) + '</p>';
     h += '<table class="pl2-tbl pl2-bud"><thead><tr><th>' + esc(t('b.item')) + '</th><th class="num">USD</th></tr></thead><tbody>';
     var TAG = { off: ['b.official', 'is-off'], est: ['b.est', 'is-est'], live: ['f.live', 'is-off'] };
     lines.forEach(function (l) {
-      h += '<tr' + (l.tk ? ' data-tk-rule="' + esc(l.tk.rule) + '" data-tk-calc="' + esc(String(l.tk.calc)) + '" data-tk-base="' + esc(l.tk.base) + '"' : '') + '><td><span class="pl2-tag ' + TAG[l.k][1] + '">' + esc(t(TAG[l.k][0])) + '</span> ' + esc(l.label) + '</td><td class="num">';
+      h += '<tr' + (l.tk ? ' data-tk-rule="' + esc(l.tk.rule) + '" data-tk-calc="' + esc(String(l.tk.calc)) + '" data-tk-base="' + esc(l.tk.base) + '"' : '') + (l.k === 'seen' ? ' class="pl2-tkt"' : '') + '><td>' + (TAG[l.k] ? '<span class="pl2-tag ' + TAG[l.k][1] + '">' + esc(t(TAG[l.k][0])) + '</span> ' : '') + esc(l.label) + '</td><td class="num">';
       if (l.v) h += l.free ? esc(t('b.free')) : esc(rng(l.v[0], l.v[1]));
       else if (l.text) h += esc(l.text);
       else if (l.txt === 'NP') h += (window.PCCStatus ? window.PCCStatus.badge('airline', LANG) : esc(t('x.unverified')));
+      else if (l.txt === 'SEEN') h += '<span class="pl2-v is-chk pl2-nofare">' + esc(t('s.not_incl')) + '</span>';
       else if (l.txt === 'NA') h += '<span class="pl2-v is-chk pl2-nofare">' + esc(t('f.nofare')) + '</span>';
       else if (l.txt === 'NADEP') h += '<span class="pl2-v is-chk pl2-nofare">' + esc(t('f.nodep')) + '</span>';
       else h += '<span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span>';
@@ -816,7 +807,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     h += '<tr class="pl2-tot"><th>' + esc(t('k.total_one', { airline: r.name, cls: t('cls2.' + st.cls) })) + ' <span class="pl2-tag is-est">' + esc(t('b.est')) + '</span></th><td class="num">';
     if (ticket && offKnown) h += esc(rng(r10(ticket[0] + offTot[0]), r10(ticket[1] + offTot[1]))) + (offCalc ? ' <small class="pl2-tip">' + esc(t('f.tk_calc')) + '</small>' : '');
     else if (ticket) h += esc(rng(r10(ticket[0] + offTot[0]), r10(ticket[1] + offTot[1]))) + '<small class="pl2-tip">' + esc(t('k.partial')) + '</small>';
-    else h += '<span class="pl2-v is-chk pl2-nofare">' + esc(t(depHasEst ? 'f.nofare' : 'f.nodep')) + '</span>';
+    else h += '<span class="pl2-v is-chk pl2-nofare">' + esc(t('s.tot_noticket')) + '</span>';
     h += '</td></tr>';
     var offStr = offText.length ? ((offTot[0] > 0 || offTot[1] > 0) ? rng(offTot[0], offTot[1]) + ' + ' : '') + offText.join(' + ') : rng(offTot[0], offTot[1]);
     /* 15/12/2026 independent check E6: an unknown pet fee is never counted as 0 */
@@ -843,8 +834,55 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       opt.forEach(function (o) { h += '<tr><td><span class="pl2-tag is-est">' + esc(t('b.est')) + '</span> ' + esc(o[0]) + ' <small>' + esc(t('k.optional_note')) + '</small></td><td class="num">' + esc(rng(o[1][0], o[1][1])) + '</td></tr>'; });
       h += '</tbody></table>';
     }
+    h += '<div class="pl2-seen" id="pl2-seen" aria-live="polite"></div>';
     h += '<p class="pl2-disc">' + esc(t('b.disc')) + '</p></div>';
     return h;
+  }
+
+  /* 16/12/2026 Aviasales: recently SEEN prices, server side (Supabase function petdesk, action seen-fare: token never in the browser,
+     cache + daily refresh, rate-limited). One request per route/class/airline list; answers kept in window.PCC_PLANNER_FARES. */
+  var SEEN_LOCAL = /^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+  var SEEN_API = SEEN_LOCAL ? '/fn/petdesk/seen-fare' : 'https://uouccgyeujtmbeeneuwq.supabase.co/functions/v1/petdesk/seen-fare';
+  var SEEN_PUB = 'sb_publishable_J3NaUoRdx7d5FBDfsFqGFQ__GY9uwYo';
+  window.PCC_PLANNER_FARES = window.PCC_PLANNER_FARES || {};
+  function seenDate(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? fmtD(new Date(Date.UTC(+m[1], +m[2] - 1, +m[3]))) : ''; }
+  function seenHtml(res, n) {
+    var h = '<p class="pl2-rh">' + esc(t('s.title')) + ' <span class="pl2-tag is-est">' + esc(t('s.label')) + '</span></p>';
+    if (!res) return h + '<p class="pl2-seen-msg">' + esc(t('s.loading')) + '</p>';
+    if (res.status === 'no_class') return h + '<p class="pl2-seen-msg"><span class="pl2-v is-chk">' + esc(t('s.no_class', { cls: t('cls2.' + st.cls), eco: t('cls2.economy') })) + '</span></p>';
+    if (res.status !== 'ok' || !res.fare) return h + '<p class="pl2-seen-msg"><span class="pl2-v is-chk">' + esc(t(res.status === 'none' ? 's.none' : 's.busy')) + '</span></p>';
+    var f = res.fare, slug = f.airline_slug, nm = slug ? airlineName(slug) : f.airline_iata;
+    var stops = f.transfers === 0 ? t('s.direct') : f.transfers === 1 ? t('s.stop1') : t('s.stopn', { n: f.transfers });
+    h += '<p class="pl2-seen-among">' + esc(n > 1 ? t('s.among', { n: n }) : t('s.among1')) + '</p>';
+    h += '<table class="pl2-tbl pl2-bud pl2-seen-t"><tbody>';
+    h += '<tr><td>' + esc(t('s.airline')) + '</td><td class="num">' + esc(nm) + ' (' + esc(f.airline_iata) + ')</td></tr>';
+    h += '<tr><td>' + esc(t('s.price')) + '</td><td class="num"><b>' + esc(Math.round(f.price)) + ' USD</b></td></tr>';
+    h += '<tr><td>' + esc(t('s.date')) + '</td><td class="num">' + esc(seenDate(f.departure_at)) + ' · ' + esc(f.origin_airport) + ' → ' + esc(f.destination_airport) + '</td></tr>';
+    if (f.collected_at) h += '<tr><td>' + esc(t('s.seen')) + '</td><td class="num">' + esc(seenDate(f.collected_at)) + '</td></tr>';
+    h += '<tr><td>' + esc(t('s.stops')) + '</td><td class="num">' + esc(stops) + '</td></tr>';
+    h += '<tr><td>' + esc(t('s.source')) + '</td><td class="num"><a class="pl2-seen-a" href="' + esc(f.url) + '" target="_blank" rel="noopener sponsored">' + esc(t('s.cta')) + ' ↗<span class="pl2-sr"> (' + esc(t('s.newtab')) + ')</span></a></td></tr>';
+    h += '</tbody></table><p class="pl2-disc pl2-seen-note">' + esc(t('s.note')) + '</p>';
+    return h;
+  }
+  function seenLoad(list) {
+    var box = $('pl2-seen'); if (!box) return;
+    list = (list || []).filter(function (x) { return x && x !== 'virgin-atlantic'; }).slice(0, 40);
+    var key = st.from + '>' + st.to + '|' + st.cls + '|' + list.slice().sort().join(',');
+    var paint = function () { var b = $('pl2-seen'); if (b && b.getAttribute('data-k') === key) { b.innerHTML = seenHtml(window.PCC_PLANNER_FARES[key], list.length); if (window.PCCLayout && window.PCCLayout.seen) window.PCCLayout.seen(); } };
+    box.setAttribute('data-k', key);
+    if (!list.length) { box.innerHTML = seenHtml({ status: 'none' }, 0); return; }
+    if (window.PCC_PLANNER_FARES[key]) { paint(); return; }
+    box.innerHTML = seenHtml(null, list.length);
+    if (st.cls !== 'economy') { window.PCC_PLANNER_FARES[key] = { status: 'no_class' }; paint(); return; }
+    var hd = { 'content-type': 'application/json' }; if (!SEEN_LOCAL) { hd.apikey = SEEN_PUB; hd.authorization = 'Bearer ' + SEEN_PUB; }
+    fetch(SEEN_API, { method: 'POST', headers: hd, body: JSON.stringify({ from: st.from, to: st.to, airlines: list, cls: st.cls }) })
+      .then(function (r) { return r.json().catch(function () { return { status: 'busy' }; }); })
+      .then(function (j) {
+        j = j && j.status ? j : { status: 'busy' };
+        if (j.status === 'ok' || j.status === 'none' || j.status === 'no_class') { window.PCC_PLANNER_FARES[key] = j; paint(); return; }
+        var b = $('pl2-seen'); if (b && b.getAttribute('data-k') === key) b.innerHTML = seenHtml(j, list.length);   /* busy/off: not cached, retried next time */
+      })
+      .catch(function () { var b = $('pl2-seen'); if (b && b.getAttribute('data-k') === key) b.innerHTML = seenHtml({ status: 'busy' }, list.length); });
   }
 
   function classNote(sel) {
@@ -912,7 +950,9 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     $('pl2-airlines').innerHTML = h;
     classNote(sel);
     /* 16/12/2026 missing-prices fix: same reason as the airline list (none accepts in this mode/class vs no documented airline) */
+    st.listed = selectable;
     $('pl2-budget').innerHTML = sel ? pairBudget(sel) : '<p class="pl2-unv-short"><span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span> ' + esc(beforeFilter ? t('f.none_mode') : t('k.no_airlines', { country: destName(st.to) })) + '</p>';
+    if (sel) seenLoad(selectable);
     if (!CUR) {
       $('pl2-timeline').innerHTML = '<p class="pl2-unv-short"><span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span> ' + esc(t('u.nobudget')) + '</p>';
     }

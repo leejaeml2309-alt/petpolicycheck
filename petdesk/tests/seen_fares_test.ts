@@ -80,12 +80,18 @@ Deno.test("fares (Desk, seen mode): Enterprise only; one row per LISTED airline 
   const iss = await call(store, cfg, "issue", { token: l.j.token, route: { from: "KR", to: "ES", airline: "korean-air", pet: "dog", date: "2027-01-20" }, langs: ["en", "es"], pet_name: "Sample", species: "dog" });
   const r = await call(store, cfg, "fares", { token: l.j.token, ref: iss.j.ref, dep: "ICN", airlines: ["korean-air", "turkish"] });
   assertEquals(r.status, 200); assertEquals(r.j.provider, "on"); assertEquals(r.j.seen, true);
-  assertEquals(r.j.fares.map((f: any) => f.airline), ["Turkish Airlines (TK)", "Korean Air (KE)"].filter(() => true).length ? r.j.fares.map((f: any) => f.airline) : []);
+  assert(r.j.fares.every((f: any) => / \([A-Z0-9]{2}\)$/.test(f.airline)));
   assertEquals(r.j.fares.map((f: any) => f.flight + ":" + f.price), ["TK:610", "KE:850"]);
   assertEquals(r.j.fares[1].transfers, 0); assertEquals(r.j.fares[1].source, "Aviasales"); assertEquals(r.j.fares[1].trip_class, 0); assertEquals(r.j.fares[1].date, "2027-01-25");
   assert(calls.every((c) => c.endsWith("|2027-01")));   // month of the travel date
   const s = await call(store, cfg, "login", { license_key: "ACTIVE00-AAAA1111-BBBB2222-CCCC4444" });
   assertEquals((await call(store, cfg, "fares", { token: s.j.token, ref: iss.j.ref, dep: "ICN" })).status, 403);
+  // departure airport stored in the client file (route.dep) is used when the request has none (reopened file, print)
+  const iss2 = await call(store, cfg, "issue", { token: l.j.token, route: { from: "KR", dep: "ICN", to: "ES", airline: "korean-air", pet: "dog", date: "2027-01-20" }, langs: ["en", "es"], pet_name: "Sample", species: "dog" });
+  const r2 = await call(store, cfg, "fares", { token: l.j.token, ref: iss2.j.ref, airlines: ["korean-air"] });
+  assertEquals(r2.j.fares.map((f: any) => f.flight), ["KE"]);
+  const bad = await call(store, cfg, "issue", { token: l.j.token, route: { from: "KR", dep: "<x>", to: "ES", pet: "dog" }, langs: ["en", "es"], pet_name: "S", species: "dog" });
+  assertEquals((await call(store, cfg, "passport", { token: l.j.token, ref: bad.j.ref })).j.passport.route.dep, undefined);
 });
 Deno.test("fares-refresh (cron): forbidden without the secret; refreshes stale entries", async () => {
   _resetSeenLimits(); const seen = memorySeenStore(), calls: string[] = [], cfg = cfgFor(calls, seen), store = memoryStore();

@@ -47,6 +47,11 @@ function faresAge(f){
 }
 function faresUtc(iso){var t=Date.parse(iso);if(isNaN(t))return '';return new Date(t).toISOString().slice(0,16).replace('T',' ')+' UTC';}
 function liveLink(u){return '<a class="pd-live" href="'+esc(u)+'" target="_blank" rel="sponsored noopener">'+esc(tr('pr_fares_live'))+'</a><span class="pd-live-url">'+esc(u)+'</span>';}
+/* 16/12/2026 Aviasales: seen mode (j.seen) = one recently seen price per listed airline; label « prix constaté récemment, à confirmer », never « live » */
+function seenLi(f){var st=f.transfers===0?tr('gen_stops0'):f.transfers===1?tr('gen_stops1'):f.transfers>1?tr('gen_stopsn',{n:f.transfers}):'';
+  return '<li class="pd-fare"><div class="pd-fare-top"><span><b>'+esc(f.airline)+'</b> · '+esc(tr('gen_seen_flight',{date:f.date,route:''}).replace(/ · $/,''))+'</span><span class="pd-fare-price">'+esc(f.currency+' '+f.price)+'</span></div>'+
+    '<p class="pd-fare-age"><b>'+esc(tr('gen_seen_on',{date:String(f.collected_at||'').slice(0,10)}))+'</b>'+(st?' · '+esc(st):'')+' · '+esc(tr('pr_fares_source'))+': Aviasales</p>'+
+    (f.source_url?'<p><a class="pd-live" href="'+esc(f.source_url)+'" target="_blank" rel="noopener sponsored">'+esc(tr('gen_seen_cta'))+'</a></p>':'')+'</li>';}
 function faresBlock(P,host){
   var b={token:sess.token,ref:P.ref};if(sess.key)b.license_key=sess.key;
   fetch(API+'fares',{method:'POST',headers:h,body:JSON.stringify(b)}).then(function(r){return r.ok?r.json():null;}).then(function(j){
@@ -54,6 +59,8 @@ function faresBlock(P,host){
     var s=document.createElement('section');s.className='pd-fares';s.id='pd-fares';var body='';
     var test=j.fares.some(function(f){return /^TEST DATA/.test(f.source);});
     if(test)body+='<p class="pd-test"><b>TEST DATA</b> · sample in the documented Aviasales API format, not real fares</p>';
+    if(j.seen){body+='<p class="pd-test"><b>'+esc(tr('gen_seen_label'))+'</b></p>'+(j.fares.length?'<ul class="pd-fare-list">'+j.fares.map(seenLi).join('')+'</ul>':'<p class="pd-nofare"><b>'+esc(tr('gen_seen_none'))+'</b></p>');
+      s.innerHTML='<h2>'+esc(tr('gen_seen_h'))+'</h2>'+body+'<p class="pd-fare-note">'+esc(tr('gen_seen_note'))+'</p>';var sx=document.getElementById('pd-sources');if(sx)host.insertBefore(s,sx);else host.appendChild(s);return;}
     if(!j.fares.length)body+='<p class="pd-nofare"><b>'+esc(tr('pr_fares_none'))+'</b></p>'+(j.search_url?'<p>'+liveLink(j.search_url)+'</p>':'');
     else body+='<ul class="pd-fare-list">'+j.fares.map(function(f){
       var pet=[];if(f.pet&&f.pet.cabin)pet.push(tr('pr_fares_cabin'));if(f.pet&&f.pet.hold)pet.push(tr('pr_fares_hold'));
