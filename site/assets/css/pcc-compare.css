@@ -112,3 +112,65 @@ html body main .pcmp.pcmp.pcmp .pcmp-legend,html body main .pcmp.pcmp.pcmp .pcmp
   html body main .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-tot-r > th{background:#fff!important;color:#111!important;-webkit-text-fill-color:#111!important}
   html body main .pcmp.pcmp.pcmp .pcmp-t thead th,html body main .pcmp.pcmp.pcmp .pcmp-t tbody th{background:#f2f2f2!important}
 }
+
+html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t thead th,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t tbody th,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t td{font-family:Inter,system-ui,sans-serif!important;letter-spacing:normal!important;text-transform:none!important;color:#050d26!important;-webkit-text-fill-color:#050d26!important;border-color:#c5d2de!important}
+html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t thead th{background:#f7f9fb!important;font-size:.88rem!important;font-weight:500!important;line-height:1.4!important;border-bottom:2px solid #0b1a44!important}
+html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t thead th.pcmp-corner{font-size:.74rem!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.04em!important;color:#33405f!important;-webkit-text-fill-color:#33405f!important}
+html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t tbody th{background:#eef3f7!important}
+html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t tbody tr{background:transparent!important}
+html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t td{background:#fff!important}
+html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-sub-r td{background:#f7f9fb!important}
+html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-sec > th,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-sec > td{border-top:2px solid #0b1a44!important}
+html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-tot-r > th{background:#0b1a44!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-tot-r > td{border-top:2px solid #0b1a44!important}
+html body #pl2-app .pcmp.pcmp.pcmp .pcmp-sel{background:#fff!important;color:#050d26!important;-webkit-text-fill-color:#050d26!important;border:2px solid #0b1a44!important;text-transform:none!important;letter-spacing:normal!important;font:800 .9rem/1.2 Inter,system-ui,sans-serif!important}
+html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-ok,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-no{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-ok{background:#1f6f4a!important}
+html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-no{background:#b3261e!important}
+html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-warn{background:#f6e3a6!important;color:#3d2c00!important;-webkit-text-fill-color:#3d2c00!important}
+html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-np{background:#dfe4ee!important;color:#243562!important;-webkit-text-fill-color:#243562!important}
+html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-est{background:#fff!important;color:#5c4400!important;-webkit-text-fill-color:#5c4400!important}
+html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b{text-transform:none!important;letter-spacing:normal!important}
+html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-est{text-transform:uppercase!important;letter-spacing:.03em!important}
+html body #pl2-app .pcmp.pcmp.pcmp a{color:#0b3d91!important;-webkit-text-fill-color:#0b3d91!important}
+html body #pl2-app .pcmp.pcmp.pcmp a.pcmp-aff{color:#050d26!important;-webkit-text-fill-color:#050d26!important}
+html body #pl2-app .pcmp.pcmp.pcmp .pcmp-sub,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-na,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-legend,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-note{color:#33405f!important;-webkit-text-fill-color:#33405f!important}
+html body #pl2-app .pcmp.pcmp.pcmp .pcmp-unk{color:#243562!important;-webkit-text-fill-color:#243562!important}
+html body #pl2-app .pcmp.pcmp.pcmp .pcmp-tot{background:#fff7e0!important;border:2px solid #b8953d!important}
+html body #pl2-app .pcmp.pcmp.pcmp .pcmp-legend,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-note{background:transparent!important}
+@media print{
+  html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-ok,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-no,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-warn,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-np,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-est{background:#fff!important;color:#111!important;-webkit-text-fill-color:#111!important;border:1px solid #333!important}
+  html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-tot-r > th{background:#fff!important;color:#111!important;-webkit-text-fill-color:#111!important}
+  html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t thead th,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t tbody th{background:#f2f2f2!important}
+}
+
+html body #gen-out .pcmp.pcmp.pcmp .pcmp-t thead th,html body #gen-out .pcmp.pcmp.pcmp .pcmp-t tbody th,html body #gen-out .pcmp.pcmp.pcmp .pcmp-t td{font-family:Inter,system-ui,sans-serif!important;letter-spacing:normal!important;text-transform:none!important;color:#050d26!important;-webkit-text-fill-color:#050d26!important;border-color:#c5d2de!important}
+html body #gen-out .pcmp.pcmp.pcmp .pcmp-t thead th{background:#f7f9fb!important;font-size:.88rem!important;font-weight:500!important;line-height:1.4!important;border-bottom:2px solid #0b1a44!important}
+html body #gen-out .pcmp.pcmp.pcmp .pcmp-t thead th.pcmp-corner{font-size:.74rem!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.04em!important;color:#33405f!important;-webkit-text-fill-color:#33405f!important}
+html body #gen-out .pcmp.pcmp.pcmp .pcmp-t tbody th{background:#eef3f7!important}
+html body #gen-out .pcmp.pcmp.pcmp .pcmp-t tbody tr{background:transparent!important}
+html body #gen-out .pcmp.pcmp.pcmp .pcmp-t td{background:#fff!important}
+html body #gen-out .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-sub-r td{background:#f7f9fb!important}
+html body #gen-out .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-sec > th,html body #gen-out .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-sec > td{border-top:2px solid #0b1a44!important}
+html body #gen-out .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-tot-r > th{background:#0b1a44!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #gen-out .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-tot-r > td{border-top:2px solid #0b1a44!important}
+html body #gen-out .pcmp.pcmp.pcmp .pcmp-sel{background:#fff!important;color:#050d26!important;-webkit-text-fill-color:#050d26!important;border:2px solid #0b1a44!important;text-transform:none!important;letter-spacing:normal!important;font:800 .9rem/1.2 Inter,system-ui,sans-serif!important}
+html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-ok,html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-no{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-ok{background:#1f6f4a!important}
+html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-no{background:#b3261e!important}
+html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-warn{background:#f6e3a6!important;color:#3d2c00!important;-webkit-text-fill-color:#3d2c00!important}
+html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-np{background:#dfe4ee!important;color:#243562!important;-webkit-text-fill-color:#243562!important}
+html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-est{background:#fff!important;color:#5c4400!important;-webkit-text-fill-color:#5c4400!important}
+html body #gen-out .pcmp.pcmp.pcmp .pcmp-b{text-transform:none!important;letter-spacing:normal!important}
+html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-est{text-transform:uppercase!important;letter-spacing:.03em!important}
+html body #gen-out .pcmp.pcmp.pcmp a{color:#0b3d91!important;-webkit-text-fill-color:#0b3d91!important}
+html body #gen-out .pcmp.pcmp.pcmp a.pcmp-aff{color:#050d26!important;-webkit-text-fill-color:#050d26!important}
+html body #gen-out .pcmp.pcmp.pcmp .pcmp-sub,html body #gen-out .pcmp.pcmp.pcmp .pcmp-na,html body #gen-out .pcmp.pcmp.pcmp .pcmp-legend,html body #gen-out .pcmp.pcmp.pcmp .pcmp-note{color:#33405f!important;-webkit-text-fill-color:#33405f!important}
+html body #gen-out .pcmp.pcmp.pcmp .pcmp-unk{color:#243562!important;-webkit-text-fill-color:#243562!important}
+html body #gen-out .pcmp.pcmp.pcmp .pcmp-tot{background:#fff7e0!important;border:2px solid #b8953d!important}
+html body #gen-out .pcmp.pcmp.pcmp .pcmp-legend,html body #gen-out .pcmp.pcmp.pcmp .pcmp-note{background:transparent!important}
+@media print{
+  html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-ok,html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-no,html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-warn,html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-np,html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-est{background:#fff!important;color:#111!important;-webkit-text-fill-color:#111!important;border:1px solid #333!important}
+  html body #gen-out .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-tot-r > th{background:#fff!important;color:#111!important;-webkit-text-fill-color:#111!important}
+  html body #gen-out .pcmp.pcmp.pcmp .pcmp-t thead th,html body #gen-out .pcmp.pcmp.pcmp .pcmp-t tbody th{background:#f2f2f2!important}
+}

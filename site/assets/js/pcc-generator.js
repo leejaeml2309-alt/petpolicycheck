@@ -434,9 +434,10 @@ function cmpCols(M){
   var RK={};pool.forEach(function(x){RK[x]=rank(x);});
   var ord=pool.slice().sort(function(a,b){var A=RK[a],B=RK[b];for(var i=0;i<3;i++)if(A[i]!==B[i])return A[i]-B[i];return String(A[3]).localeCompare(String(B[3]));});
   var n=Math.min(CMPX.N,pool.length),pick=CMPX.pick.slice(0,n),out=[];
-  if(S.airline&&pool.indexOf(S.airline)>-1&&pick.indexOf(S.airline)<0&&!CMPX.pick.length)pick[0]=S.airline;
   for(var i=0;i<n;i++){var p=pick[i];out[i]=p&&pool.indexOf(p)>-1&&out.indexOf(p)<0?p:null;}
   for(var j=0;j<n;j++)if(!out[j]){for(var k=0;k<ord.length;k++)if(out.indexOf(ord[k])<0){out[j]=ord[k];break;}}
+  /* the client file's airline is always shown (in its ranked place, or in the last column) unless the agent picked the columns */
+  if(!CMPX.pick.length&&S.airline&&pool.indexOf(S.airline)>-1&&out.indexOf(S.airline)<0&&n)out[n-1]=S.airline;
   return {cols:out.filter(Boolean),pool:pool,G:G};}
 function cmpModel(slug,M,G){
   var T=window.PCCCompare.labels(DL),c=G.CLS[slug]||{},ca=cmpAirline(slug),legs=M.R.legs.length,FE=(FEES&&FEES.field)||{},EV=(FEES&&FEES.estimates)||{};
