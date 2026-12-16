@@ -37,6 +37,8 @@ var STEP=1, STEPS=5, GOTO_SCROLL=false;
 
 /* ---------- data ---------- */
 function cname(c){var x=CTXP&&(CTXP.countries||CTXP);if(Array.isArray(x)){var m=x.filter(function(y){return y.code===c;})[0];if(m&&m.names)return m.names[DL]||m.names.en;}
+  /* 16/12/2026: DO / HI are not in pcc-countries.json -> localised desk-i18n.json name, never the English frame name ("Hawaii (US state)") */
+  if(typeof DX!=='undefined'&&DX&&DX.countries&&DX.countries[c]&&DX.countries[c][DL])return DX.countries[c][DL];
   return D.frame.countries[c]?D.frame.countries[c].name:c;}
 function countries(){var L=(CTXP&&(CTXP.countries||CTXP))||[];var codes=Array.isArray(L)?L.map(function(y){return y.code;}):Object.keys(D.frame.countries);
   if(codes.indexOf('HI')<0&&D.frame.countries.HI)codes.push('HI');

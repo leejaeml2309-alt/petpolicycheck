@@ -212,7 +212,7 @@ function ppcPassES(){try{var d=document.documentElement;if((d.getAttribute('data
     if (legs.some(l => l.to === 'GB')) add('gb_no_cabin');
     if (inRoute('MX') && inp.pet === 'dog' && toUS) add('mx_return_nws');
     if (inRoute('CA') && toUS && inp.pet === 'dog') add('ca_return_cdc');
-    if (inRoute('DO') && inp.pet === 'dog') add('do_high_risk');
+    if (inRoute('DO') && inp.pet === 'dog' && inp.from === 'US') add('do_high_risk'); /* 16/12/2026: US-issued certificate before LEAVING the US -> departure from the US only */
     if (['turkish', 'qatar'].includes(inp.airline) && inRoute('US') && inp.pet === 'dog') add('hr_transit');
     if (toUS && inp.pet === 'dog') add('us_age');
     if (inp.state === 'HI') add('hi_quarantine');
