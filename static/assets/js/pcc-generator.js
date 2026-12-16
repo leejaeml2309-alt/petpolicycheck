@@ -216,7 +216,9 @@ function renderAirlines(){
   var wantQ=(function(){try{return (new URLSearchParams(location.search).get('airline')||'').toLowerCase();}catch(e){return '';}})();
   if(!S.airline&&wantQ&&selectable.indexOf(wantQ)>-1&&!S.airTouched)S.airline=wantQ;
   S.wantMissing=!!(wantQ&&selectable.indexOf(wantQ)<0&&G.unavail.indexOf(wantQ)<0);
-  if(!S.airline||selectable.indexOf(S.airline)<0)S.airline=G.direct[0]||G.unconfirmed[0]||G.collapsed[0]||'';
+  /* 16/12/2026 missing-prices fix: default choice = first airline with a verified official fee in each group (as the planner), never one without a price when a priced one is listed */
+  var fv=function(l){for(var i=0;i<l.length;i++){try{if(zoneFeeFor(l[i]).state==='verified')return l[i];}catch(e){}}return '';};
+  if(!S.airline||selectable.indexOf(S.airline)<0)S.airline=G.direct.length?(fv(G.direct)||G.direct[0]):G.unconfirmed.length?(fv(G.unconfirmed)||G.unconfirmed[0]):(fv(G.collapsed)||G.collapsed[0]||'');
   var h='';
   var routeTxt=S.dep+' → '+cname(S.to);
   if(G.direct.length)h+='<p class="gen-grp is-direct">'+esc(t('gen_grp_direct',{from:S.dep,country:cname(S.to)}))+'</p>'+G.direct.map(function(x){return airlineRow(x,G);}).join('');
