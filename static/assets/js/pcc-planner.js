@@ -1003,6 +1003,24 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     return res.fare && res.fare.airline_slug === slug ? res.fare : null;   /* live function without per_airline: only the cheapest airline */
   }
   function offLo(slug) { var PF = pairFees(slug); return PF.offTot[0] + (PF.offKnown ? 0 : 5000); }
+  /* p15 (Marc, 19/12/2026): 100% reliability - an unconfirmed airline with NO observed fare on the requested route is kept only if our verified
+     departure data documents it from the departure country toward the destination country (specific destination, or home carrier "*" of the departure country).
+     A connection-hub catch-all (Turkish "*" = via IST) without confirmed route and without observed fare is never shown. */
+  function p15RouteDoc(slug) {
+    var DC = DPX && DPX.airlines; if (!DC) return true;
+    var e = DC[slug]; if (!e) return false;
+    var depC = originCountry(st.from); if (depC === 'HI') depC = 'US';
+    var dst = st.to === 'HI' ? 'US' : st.to;
+    var c = e[depC]; if (!c) return false;
+    if (c[dst] || (dst === 'US' && c.HI)) return true;
+    if (Array.isArray(c['*']) && c['*'].some(function (x) { return typeof x === 'string' && x.indexOf('airline of this country') >= 0; })) return true;
+    return false;
+  }
+  function p15Keep(slug, direct, res) {
+    if (direct.indexOf(slug) > -1) return true;
+    var f = fareOf(res, slug); if (f && f.price > 0) return true;
+    return p15RouteDoc(slug);
+  }
   function pickCols(P, collapsed, res) {
     var CL = {}, dset = pairAirlines().direct;
     // Strict exclusion (P1): exclude Virgin Atlantic and airlines that accept NEITHER cabin NOR hold.
@@ -1027,6 +1045,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     /* auto-hide columns without a real fare as soon as one compatible airline has a real fare */
     var faresReady = !!res && res.status !== 'busy' && res.status !== 'off';
     var priced = pool.filter(function (x) { var f = fareOf(res, x); return !!(f && f.price > 0); });
+    pool = pool.filter(function (x) { return p15Keep(x, dset, res); });
     var fullPool = pool.slice();
     if (priced.length) pool = pool.filter(function (x) { return priced.indexOf(x) > -1; });
     function rank(x) {
@@ -1046,7 +1065,8 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     if (st.airExplicit && st.airline && pool.indexOf(st.airline) > -1 && pick.indexOf(st.airline) < 0) pick[0] = st.airline;
     for (var i = 0; i < n; i++) { var p = pick[i]; out[i] = p && pool.indexOf(p) > -1 && out.indexOf(p) < 0 ? p : null; }
     for (var j = 0; j < n; j++) if (!out[j]) { for (var k = 0; k < ord.length; k++) if (out.indexOf(ord[k]) < 0) { out[j] = ord[k]; break; } }
-    return { cols: out.filter(Boolean), pool: pool, CL: CL, fullPool: fullPool, priced: priced, faresReady: faresReady, dropped: dropped, cargoDest: cargoDest, raw: rawPool.length };
+    var p15OffRoute = !pool.length && rawPool.length > 0 && !cargoDest && rawPool.some(function (x) { return !p15Keep(x, dset, res); });
+    return { cols: out.filter(Boolean), pool: pool, CL: CL, fullPool: fullPool, priced: priced, faresReady: faresReady, dropped: dropped, cargoDest: cargoDest, raw: rawPool.length, p15OffRoute: p15OffRoute };
   }
   /* 19/12/2026 (Marc approved): compatible-airline pool for another departure airport (same filters as pickCols), without changing the form */
   function zeroEvalDep(iata) {
@@ -1210,6 +1230,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   }
   function safeBlockHtml(PK, res) {
     var o = safeBase(PK);
+    if (!PK.fullPool.length && PK.p15OffRoute) { return window.PCCCompare.addingHtml(o); }
     if (!PK.fullPool.length) {
       if (PK.cargoDest) { o.reason = 'country'; return window.PCCCompare.cargoHtml(o); }
       var zb = zeroBlockHtml();
@@ -1277,6 +1298,17 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     }
     unavail.forEach(function (x) { if (st.airline !== x) return; /* explanatory line only when the user looks for this airline (?airline=) */ h += '<p class="pl2-unavail" data-airline-unavailable="' + esc(x) + '"><b><span translate="no">' + esc(airlineName(x)) + '</span>:</b> ' + esc((LANG === 'en' && window.PCCAirlineFilter.unavailableNote && window.PCCAirlineFilter.unavailableNote(x, ZNX)) || t('f.va_unavailable')) + ' <small><a href="https://www.virginatlantic.com/en-US/help/articles/can-i-book-a-flight-to-travel-with-my-pet----291a6729-8e4d-4ada-92b3-c8553503694a" target="_blank" rel="noopener">' + esc(t('x.source')) + '</a></small></p>'; });
     if (sel) h += detailPlan(sel, pairAirlines().direct.indexOf(sel) > -1);
+    /* p15 (Marc, 19/12/2026): no airline to detail (0 verified airline covers the route) -> still show the official destination entry rules
+       and origin exit rules, never the stale plan of the previous route */
+    else {
+      [].forEach.call(document.querySelectorAll('#pl2-plan'), function (n) { n.remove(); });
+      var D15 = R.destinations && R.destinations[st.to], E15 = D15 && D15.entry && D15.entry[st.species];
+      var oc15 = originCountry(st.from), X15 = oc15 && R.origin_export && R.origin_export[oc15];
+      var hp = '<div class="pl2-plan p15-plan-country" id="pl2-plan">';
+      if (E15) hp += '<p class="pl2-rh" data-part="entry">' + esc(t('x.entry', { country: destName(st.to), pet: t(st.species) })) + (D15.authority ? ' <small>' + esc(D15.authority) + '</small>' : '') + '</p>' + rulesTable(E15, 'f.', D15.sources);
+      if (X15 && X15.rules) hp += '<p class="pl2-rh" data-part="exit">' + esc(t('x.exit', { from: st.from })) + (X15.authority ? ' <small>' + esc(X15.authority) + '</small>' : '') + '</p>' + rulesTable(X15.rules, 'f.', X15.sources);
+      h += hp + '</div>';
+    }
     var dst = DST[st.to], cp = pageOf(dst), links = [];
     if (cp) links.push('<a class="cc-ghost" href="' + esc(cp) + '">' + esc(t('u.country', { country: destName(st.to) })) + '</a>');
     links.push('<a class="cc-ghost" href="' + esc(loc('/airlines/')) + '">' + esc(t('u.airlines')) + '</a>');

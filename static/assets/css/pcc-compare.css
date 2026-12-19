@@ -631,3 +631,10 @@ html body a.pcmp-nf-cta,html body a.pcmp-nf-cta:link,html body a.pcmp-nf-cta:vis
 .pcmp-nf-tk .pcmp-nf-cta-tk{white-space:normal;text-align:center}
 .pcmp-nf-tot .pcmp-big{display:block}
 .pcmp-nf-tot .pcmp-nf-totn{display:block;font-weight:700}
+
+/* ===== 19/12/2026 p15 (Marc): 0 verified airline covers the route -> honest "policies being added" message ===== */
+.pcmp-adding-box{margin:8px 0 12px;padding:12px 16px;border-radius:12px;border:1.5px solid #0b1a44;border-left:6px solid #d9b765;background:#eef2fb;color:#0b1a44}
+.pcmp-adding-box .pcmp-adding-t,.pcmp-adding-box .pcmp-adding-x{color:#0b1a44!important;-webkit-text-fill-color:#0b1a44!important;margin:0 0 6px;line-height:1.4}
+.pcmp-adding-box .pcmp-adding-t{font-size:1rem}
+.pcmp-adding-cta{margin:8px 0 0}
+html body a.pcmp-adding-btn,html body a.pcmp-adding-btn:link,html body a.pcmp-adding-btn:visited,html body main #pl2-app a.pcmp-adding-btn,html body main.gen .ppc-ticket .ppc-ticket__body a.pcmp-adding-btn,html body main.gen .ppc-ticket .ppc-ticket__body a.pcmp-adding-btn:link{display:inline-block;padding:8px 16px;border-radius:8px;background:#0b1a44!important;background-color:#0b1a44!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;border:1px solid #d9b765!important;font-weight:700;text-decoration:none!important}

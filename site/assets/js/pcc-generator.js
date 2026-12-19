@@ -458,6 +458,23 @@ function cmpFee(slug,legs){
   return {state:z.state==='not_published'?'not_published':'unverified',rt:legs>1};
 }
 var CMP_FEE_RX=/\b(USD|AUD|EUR|JPY|KRW|PHP|INR|THB|CAD|MXN|NZD|GBP|fee|fees)\b|[$€£¥₩]/i;
+/* p15 (Marc, 19/12/2026): 100% reliability - an unconfirmed airline with NO observed fare on the requested route is kept only if our verified
+   departure data documents it from the departure country toward the destination country (specific destination, or home carrier "*" of the departure country).
+   A connection-hub catch-all (Turkish "*" = via IST) without confirmed route and without observed fare is never shown. */
+function p15RouteDoc(slug){
+  var DC=DPX&&DPX.airlines;if(!DC)return true;
+  var e=DC[slug];if(!e)return false;
+  var depC=p13DepCountry(),dst=p13ArrCountry();
+  var c=e[depC];if(!c)return false;
+  if(c[dst]||(dst==='US'&&c.HI))return true;
+  if(Array.isArray(c['*'])&&c['*'].some(function(x){return typeof x==='string'&&x.indexOf('airline of this country')>=0;}))return true;
+  return false;
+}
+function p15Keep(slug,G){
+  if(G.allDirect.indexOf(slug)>-1)return true;
+  var f=cmpFare(slug);if(f&&f.price>0)return true;
+  return p15RouteDoc(slug);
+}
 function cmpCols(M){
   var G=deskGroups();
   // Strict exclusion (P1): exclude Virgin Atlantic & airlines accepting neither cabin nor hold; keep weight-exceeded visible with reason
@@ -471,6 +488,7 @@ function cmpCols(M){
     if(c.over&&!c.over.tip){dropped.profile++;return false;}
     if(cargoDest){dropped.cargo++;return false;}
     return true;});
+  pool=pool.filter(function(x){return p15Keep(x,G);});
   var fullPool=pool.slice();
   var priced=pool.filter(function(x){var f=cmpFare(x);return !!(f&&f.price>0);});
   if(priced.length)pool=pool.filter(function(x){return priced.indexOf(x)>-1;});
@@ -486,7 +504,8 @@ function cmpCols(M){
   for(var i=0;i<maxShow;i++){var p=pick[i];out[i]=p&&pool.indexOf(p)>-1&&out.indexOf(p)<0?p:null;}
   for(var j=0;j<maxShow;j++)if(!out[j]){for(var k=0;k<ord.length;k++)if(out.indexOf(ord[k])<0){out[j]=ord[k];break;}}
   if(!CMPX.pick.length&&S.airline&&pool.indexOf(S.airline)>-1&&out.indexOf(S.airline)<0&&maxShow)out[maxShow-1]=S.airline;
-  return {cols:out.filter(Boolean),pool:pool,G:G,moreCount:Math.max(0,pool.length-CMPX.N),fullPool:fullPool,priced:priced,dropped:dropped,cargoDest:cargoDest,raw:rawPool.length};
+  var p15OffRoute=!pool.length&&rawPool.length>0&&!cargoDest&&rawPool.some(function(x){return !p15Keep(x,G);});
+  return {cols:out.filter(Boolean),pool:pool,G:G,moreCount:Math.max(0,pool.length-CMPX.N),fullPool:fullPool,priced:priced,dropped:dropped,cargoDest:cargoDest,raw:rawPool.length,p15OffRoute:p15OffRoute};
 }
 function cmpModel(slug,M,G){
   var T=window.PCCCompare.labels(DL),c=G.CLS[slug]||{},ca=cmpAirline(slug),legs=Math.max(1,M.R.legs.length),FE=(FEES&&FEES.field)||{};
@@ -548,6 +567,7 @@ function deskSafeHtml(M,K){
   var slug=K.fullPool[0]||S.airline||null,fees={admin:[],vet:[]};
   try{var m=cmpModel(slug||'',M,K.G);fees={admin:m.admin,vet:m.vet};}catch(e){}
   var o={lang:DL,pro:true,rng:rng,money:money,dep:S.dep,arr:S.arr||S.to,date:S.date,retdate:S.ret==='1'?S.retdate:'',cls:S.cls,country:cname(S.to),countryUrl:deskCountryUrl(),fees:fees,srcLabel:window.PCCCompare.labels(DL).src};
+  if(!K.fullPool.length&&K.p15OffRoute){return window.PCCCompare.addingHtml(o);}
   if(!K.fullPool.length){
     if(K.cargoDest){o.reason='country';return window.PCCCompare.cargoHtml(o);}
     var zb='';try{zb=deskZeroHtml(true);}catch(e){zb='';}
@@ -607,6 +627,9 @@ function cmpPick(i,slug){var cur=(CMPX.cols||[]).slice(),j=cur.indexOf(slug);if(
 function cmpMore(){CMPX.expanded=!CMPX.expanded;var aa=$('#gen-all-air');if(aa)aa.checked=CMPX.expanded;cmpPaint();}
 function renderResult(P,J,FJ){
   var noClsFare=S.cls!=='economy'&&!classFares(FJ).length,SEEN=!!(FJ&&FJ.provider==='on'&&FJ.seen);
+  /* p15 (Marc, 19/12/2026): the automatic airline must not be an off-route catch-all excluded from the comparison (e.g. Turkish on HND -> ICN) */
+  CMPX.FJ=FJ;
+  try{var K15=cmpCols({R:{legs:[1,2]}});if(S.airline&&K15.pool.indexOf(S.airline)<0&&!p15Keep(S.airline,K15.G)){S.airline=K15.cols[0]||'';}}catch(e){}
   var M=model(),C=D.frame.countries,a=M.a,officialSum=0,unknown=0;
   var ck0=S.dep+'>'+S.to+'|'+S.mode+'|'+S.cls+'|'+S.pet;if(CMPX.key!==ck0){CMPX.key=ck0;CMPX.pick=[];}CMPX.M=M;CMPX.FJ=FJ;
   var officialHi=0;
