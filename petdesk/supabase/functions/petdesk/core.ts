@@ -24,6 +24,8 @@ export type Account = {
   last_verified_at?: string | null;
   // Pro columns (migration 20261126000000_petdesk_pro.sql)
   license_enc?: string | null; logo_path?: string | null; public_id?: string | null; alerts_seen_at?: string | null;
+  // 19/12/2026 internal owner account (migration 20261219120000): never re-verified against Gumroad.
+  is_internal?: boolean | null;
 };
 export type Seat = {
   id: string; account_id: string; label: string; key_hash: string; key_last4: string;
@@ -103,6 +105,8 @@ export type Cfg = {
   // 16/12/2026 recently seen prices (seen_fares.ts): Travelpayouts config (server-side token), cache store, cron caller check
   seenCfg?: FlightsCfg | null; seenStore?: SeenStore; publicRtStore?: PublicRtStore; serpApiKey?: string | null; serpStore?: SerpStore; cronOk?: (header: string) => Promise<boolean>;
   productIds: string[]; verifyUrl: string; secret: string; origins: string[];
+  authEmail?: (jwt: string) => Promise<string | null>;
+  internalByEmail?: (email: string) => Promise<Account | null>;
   pingSecret?: string; now?: () => Date; fetch?: typeof fetch; reverifyHours?: number;
   // Pro (all optional: with no Pro product id the Pro tier stays closed)
   proProductIds?: string[];         // Enterprise · Agency product ids (GUMROAD_ENTERPRISE_PRODUCT_IDS + legacy GUMROAD_PRO_PRODUCT_IDS)
@@ -327,6 +331,7 @@ export async function handlePing(store: Store, cfg: Cfg, f: Record<string, strin
   let a: Account | null = null;
   if (lk) a = await store.getByHash(await sha256hex(lk));
   if (!a && f.subscription_id) a = await store.bySubscription(f.subscription_id);
+  if (a && a.is_internal === true) return "ignored:internal"; // 19/12/2026 internal owner account is never changed by Gumroad events
   const pidPlan = planOf(cfg, f.product_id, f.permalink, f.product_permalink);
   if (!a && !pidPlan) return "ignored:product";
   // 1) Re-read from Gumroad when we have (or can decrypt) the license key.
@@ -468,6 +473,22 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
   if (req.method !== "POST") return json(405, { error: "method" }, origin, cfg);
   let body: any = {}; try { body = await req.json(); } catch { /* empty */ }
   const exp = Math.floor(now.getTime() / 1000) + 12 * 3600;
+
+  // 19/12/2026 (Marc approved): internal owner login by Supabase Auth (email OTP code or magic link).
+  // The JWT is verified server-side with Supabase Auth; only an active internal account with the same email gets a session.
+  if (action === "auth-login") {
+    const jwt = String(body.access_token || "");
+    if (!jwt || jwt.length > 4096 || !cfg.authEmail || !cfg.internalByEmail) return json(401, { error: "auth_invalid" }, origin, cfg);
+    let email: string | null = null;
+    try { email = await cfg.authEmail(jwt); } catch { email = null; }
+    if (!email) return json(401, { error: "auth_invalid" }, origin, cfg);
+    const ia = await cfg.internalByEmail(email);
+    if (!ia || ia.is_internal !== true || ia.status !== "active") return json(403, { error: "not_internal" }, origin, cfg);
+    const nonce = crypto.randomUUID();
+    await store.update(ia.id, { session_nonce: nonce });
+    const itok = await signToken(cfg.secret, { a: ia.id, n: nonce, exp });
+    return json(200, { token: itok, account: await summary(store, { ...ia, session_nonce: nonce }, now) }, origin, cfg);
+  }
 
   if (action === "login") {
     const key = clean(body.license_key, 64).toUpperCase();
@@ -742,6 +763,7 @@ function withCors(r: Response, origin: string | null, cfg: Cfg) {
 // Starter: the browser re-sends the key it keeps for this session (unchanged).
 // Pro: the function opens its sealed copy, so team seats (who never see the key) keep working.
 async function recheck(a: Account, store: Store, cfg: Cfg, now: Date, bodyKey: string, seatLogin: boolean): Promise<Account | Response> {
+  if (a.is_internal === true) return a; // 19/12/2026 internal owner: permanent access, no Gumroad recheck
   const stale = !a.last_verified_at || now.getTime() - new Date(a.last_verified_at).getTime() > (cfg.reverifyHours ?? 6) * 3600e3;
   const passedEnd = a.access_until && new Date(a.access_until).getTime() <= now.getTime();
   const trialOver = a.plan === "starter" && a.status === "trial" && a.sale_timestamp && decide({ sale_timestamp: a.sale_timestamp }, now).status !== "trial";

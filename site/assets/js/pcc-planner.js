@@ -995,17 +995,28 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     var CL = {}, dset = pairAirlines().direct;
     // Strict exclusion (P1): exclude Virgin Atlantic and airlines that accept NEITHER cabin NOR hold.
     // Exception: airlines that accept pets but whose weight limit is exceeded stay visible with the reason!
+    /* 19/12/2026 p6 (Marc via Manager, ask-defcil): cabin OR hold only. Hold = accompanied checked baggage (hold === 'yes');
+       'cargo' (manifested cargo only, e.g. British Airways, American for the public) is NOT hold. Virgin Atlantic excluded.
+       Weight above the limit with no alternative mode = not accepted for this pet. Destination imposing manifested cargo (GB, AU...) = no compatible airline. */
     var rawPool = P.direct.concat(P.unconfirmed, collapsed).filter(function (x) { return x && x !== 'virgin-atlantic'; });
-    var pool = [];
+    var pool = [], dropped = { profile: 0, cargo: 0 };
+    var cargoDest = window.PCCCompare.cargoCountry(st.to, R.routes && R.routes[st.to]);
     rawPool.forEach(function (x) {
       var c = classifyPair(x);
       var ca = classAccept(x);
-      var noCabin = ca && ca.state === 'no';
-      var noHold = c.hold === 'no';
-      if (noCabin && noHold) return; // strict exclusion: neither cabin nor hold
+      var cabinOk = c.cabin !== 'no' && !(ca && ca.state === 'no');
+      var holdOk = c.hold === 'yes';
       CL[x] = c;
+      if (!cabinOk && !holdOk) { dropped.cargo++; return; }
+      if (c.over && !c.over.tip) { dropped.profile++; return; }
+      if (cargoDest) { dropped.cargo++; return; }
       pool.push(x);
     });
+    /* auto-hide columns without a real fare as soon as one compatible airline has a real fare */
+    var faresReady = !!res && res.status !== 'busy' && res.status !== 'off';
+    var priced = pool.filter(function (x) { var f = fareOf(res, x); return !!(f && f.price > 0); });
+    var fullPool = pool.slice();
+    if (priced.length) pool = pool.filter(function (x) { return priced.indexOf(x) > -1; });
     function rank(x) {
       var tier = CL[x].bucket === 'collapsed' ? 2 : (dset.indexOf(x) > -1 ? 0 : 1);
       if (CL[x].over) tier += 3;
@@ -1023,7 +1034,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     if (st.airExplicit && st.airline && pool.indexOf(st.airline) > -1 && pick.indexOf(st.airline) < 0) pick[0] = st.airline;
     for (var i = 0; i < n; i++) { var p = pick[i]; out[i] = p && pool.indexOf(p) > -1 && out.indexOf(p) < 0 ? p : null; }
     for (var j = 0; j < n; j++) if (!out[j]) { for (var k = 0; k < ord.length; k++) if (out.indexOf(ord[k]) < 0) { out[j] = ord[k]; break; } }
-    return { cols: out.filter(Boolean), pool: pool, CL: CL };
+    return { cols: out.filter(Boolean), pool: pool, CL: CL, fullPool: fullPool, priced: priced, faresReady: faresReady, dropped: dropped, cargoDest: cargoDest, raw: rawPool.length };
   }
   /* 19/12/2026 (Marc approved): compatible-airline pool for another departure airport (same filters as pickCols), without changing the form */
   function zeroEvalDep(iata) {
@@ -1163,6 +1174,39 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     cmpRerender();
     setTimeout(function () { var s = document.querySelector('select.pcmp-sel[data-col="' + i + '"]'); if (s) s.focus(); }, 60);
   }
+  /* 19/12/2026 p6 (Marc via Manager, ask-defcil): safety nets. Case A = 0 compatible cabin/hold airline (country cargo rule or pet profile);
+     Case B = compatible airlines but no cached fare. Both keep official admin fees + vet estimates, never a flight+pet TOTAL. */
+  function safeFees(PK) {
+    var slug = (PK.fullPool && PK.fullPool[0]) || (st.listed && st.listed[0]) || null;
+    if (slug) { var m = colModel(slug, null, PK.CL || {}); return { admin: m.admin, vet: m.vet }; }
+    var vet = [], oc = originCountry(st.from), FD = R.field || {}, rt = R.routes && R.routes[st.to], EV = R.estimates || {};
+    if (oc === 'US' && FD.clinic_health_certificate_usd) { vet.push({ label: t('b.clinic'), usd: FD.clinic_health_certificate_usd }); if (rt && rt.needs_titer && !st.titer && FD.clinic_favn_titer_usd) vet.push({ label: t('b.favn'), usd: FD.clinic_favn_titer_usd }); }
+    if (EV.vet && EV.vet[oc]) vet = EV.vet[oc];
+    var admin = [], T = window.PCCCompare.labels(LANG), X = oc && R.origin_export && R.origin_export[oc], xf = X && X.rules && X.rules.fee;
+    if (xf && xf.verified && xf.value) { var XC = window.PCCCompare.parseText(xf.value); if (XC) admin.push({ label: T.exp_fee.split('{auth}').join(X.authority || oc), usd: XC.usd, orig: XC.orig, src: xf.source }); else admin.push({ label: T.exp_fee.split('{auth}').join(X.authority || oc), text: String(xf.value).replace(/.$/, ''), addText: String(xf.value).replace(/ per case[.]?$/i, '').replace(/.$/, ''), src: xf.source }); }
+    return { admin: admin, vet: vet };
+  }
+  function safeBase(PK) {
+    var dst = DST[st.to], cp = pageOf(dst);
+    return { lang: LANG, pro: false, rng: rng, money: moneyFmt, dep: st.from, arr: st.arr || st.to, date: st.date, retdate: st.retdate, cls: st.cls,
+      country: destName(st.to), countryUrl: cp || '', fees: safeFees(PK), srcLabel: window.PCCCompare.labels(LANG).src };
+  }
+  function safeBlockHtml(PK, res) {
+    var o = safeBase(PK);
+    if (!PK.fullPool.length) {
+      if (PK.cargoDest) { o.reason = 'country'; return window.PCCCompare.cargoHtml(o); }
+      var zb = zeroBlockHtml();
+      if (PK.dropped && PK.dropped.profile) { o.reason = 'profile'; o.zeroHtml = zb; return window.PCCCompare.cargoHtml(o); }
+      if (PK.raw > 0) { o.reason = 'profile'; o.zeroHtml = zb; return window.PCCCompare.cargoHtml(o); }
+      o.zeroHtml = zb; return window.PCCCompare.zeroFeesHtml(o);
+    }
+    if (PK.faresReady && !PK.priced.length) {
+      o.names = PK.fullPool.map(airlineName);
+      o.url = (res && res.search_url) || '';
+      return window.PCCCompare.noPriceHtml(o);
+    }
+    return '';
+  }
   function renderPair() {
     var P = pairAirlines();
     var all = P.direct.concat(P.unconfirmed);
@@ -1232,7 +1276,8 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       bud.innerHTML = '<p class="pcmp-loading" role="status">' + esc(window.PCCCompare.labels(LANG).tk_loading) + '</p>';
       seenLoad(fl);
     } else if (sel) bud.innerHTML = compareHtml(PK.cols, PK.pool, PK.CL, P, fres);
-    else bud.innerHTML = zeroBlockHtml() || ('<p class="pl2-unv-short"><span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span> ' + esc(beforeFilter ? t('f.none_mode') : t('k.no_airlines', { country: destName(st.to) })) + '</p>');
+    else bud.innerHTML = safeBlockHtml(PK, fres) || zeroBlockHtml() || ('<p class="pl2-unv-short"><span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span> ' + esc(beforeFilter ? t('f.none_mode') : t('k.no_airlines', { country: destName(st.to) })) + '</p>');
+    if (sel && PK.pool.length && PK.faresReady && !PK.priced.length) bud.innerHTML = safeBlockHtml(PK, fres);
     if (!CUR) {
       $('pl2-timeline').innerHTML = '<p class="pl2-unv-short"><span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span> ' + esc(t('u.nobudget')) + '</p>';
     }

@@ -415,3 +415,17 @@ html body .pcmp-t thead th.pcmp-c .pcmp-sel { border-color: rgba(255,255,255,.7)
 .pcmp-zero-list{display:flex;flex-wrap:wrap;gap:8px}
 .pcmp-zero-alt{cursor:pointer;border:1.5px solid #0f766e;border-radius:999px;background:#fff;color:#0f766e;padding:8px 14px;font:inherit;font-weight:600;min-height:40px}
 .pcmp-zero-alt:hover,.pcmp-zero-alt:focus-visible{background:#0f766e;color:#fff}
+
+/* 19/12/2026 p6 (Marc via Manager, ask-defcil): safety nets (cargo freight / no fare) */
+.pcmp-safe { margin: .4rem 0; }
+.pcmp-cargo-box, .pcmp-noprice-box { border: 2px solid #c0392b; border-radius: 12px; padding: .8rem 1rem; background: #fff6f4; margin: .5rem 0 .8rem; }
+.pcmp-noprice-box { border-color: #2f6fb5; background: #f3f8fd; }
+.pcmp-cargo-t, .pcmp-noprice-t { margin: 0 0 .35rem; font-size: 1.08rem; }
+.pcmp-cargo-why, .pcmp-cargo-sol, .pcmp-noprice-x { margin: .3rem 0; }
+.pcmp-cta-live { display: inline-block; font-weight: 700; padding: .6rem 1rem; border-radius: 10px; background: #2f6fb5; color: #fff !important; text-decoration: none; min-height: 40px; }
+.pcmp-safe-fees { border: 1px solid rgba(128,140,180,.45); border-radius: 12px; padding: .7rem .9rem; margin-top: .6rem; }
+.pcmp-safe-cols { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem 1.2rem; }
+@media (max-width: 640px) { .pcmp-safe-cols { grid-template-columns: 1fr; } }
+.pcmp-safe-lbl { font-weight: 700; margin: .2rem 0; }
+.pcmp-safe-sub { margin-top: .6rem; }
+.pcmp-cargo-add { display: block; font-size: 1rem; }

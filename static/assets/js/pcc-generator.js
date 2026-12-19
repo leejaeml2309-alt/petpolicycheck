@@ -442,7 +442,18 @@ function cmpCols(M){
   var G=deskGroups();
   // Strict exclusion (P1): exclude Virgin Atlantic & airlines accepting neither cabin nor hold; keep weight-exceeded visible with reason
   var rawPool=G.direct.concat(G.unconfirmed).concat(G.collapsed).filter(function(x){return x&&x!=='virgin-atlantic';});
-  var pool=rawPool.filter(function(x){var c=G.CLS[x]||{};return !(c.cabin==='no'&&c.hold==='no');});
+  /* 19/12/2026 p6 (Marc via Manager, ask-defcil): cabin OR hold only (hold = accompanied checked baggage, hold === 'yes'; 'cargo' is not hold);
+     weight above the limit with no alternative = not accepted; destination imposing manifested cargo (GB, AU...) = no compatible airline. */
+  var dropped={profile:0,cargo:0};
+  var cargoDest=window.PCCCompare.cargoCountry(S.to,FEES&&FEES.routes&&FEES.routes[S.to]);
+  var pool=rawPool.filter(function(x){var c=G.CLS[x]||{};
+    if(c.cabin==='no'&&c.hold!=='yes'){dropped.cargo++;return false;}
+    if(c.over&&!c.over.tip){dropped.profile++;return false;}
+    if(cargoDest){dropped.cargo++;return false;}
+    return true;});
+  var fullPool=pool.slice();
+  var priced=pool.filter(function(x){var f=cmpFare(x);return !!(f&&f.price>0);});
+  if(priced.length)pool=pool.filter(function(x){return priced.indexOf(x)>-1;});
   var legs=Math.max(2,M.R.legs.length);
   function rank(x){var c=G.CLS[x]||{},tier=c.bucket==='collapsed'?2:(G.allDirect.indexOf(x)>-1?0:1);if(c.over)tier+=3;var f=cmpFare(x),fe=cmpFee(x,legs);
     return [tier,f?0:1,(f?f.price:0)+(fe.usd?fe.usd[0]:5000),airlineLabel(x)];}
@@ -453,7 +464,7 @@ function cmpCols(M){
   for(var i=0;i<maxShow;i++){var p=pick[i];out[i]=p&&pool.indexOf(p)>-1&&out.indexOf(p)<0?p:null;}
   for(var j=0;j<maxShow;j++)if(!out[j]){for(var k=0;k<ord.length;k++)if(out.indexOf(ord[k])<0){out[j]=ord[k];break;}}
   if(!CMPX.pick.length&&S.airline&&pool.indexOf(S.airline)>-1&&out.indexOf(S.airline)<0&&maxShow)out[maxShow-1]=S.airline;
-  return {cols:out.filter(Boolean),pool:pool,G:G,moreCount:Math.max(0,pool.length-CMPX.N)};
+  return {cols:out.filter(Boolean),pool:pool,G:G,moreCount:Math.max(0,pool.length-CMPX.N),fullPool:fullPool,priced:priced,dropped:dropped,cargoDest:cargoDest,raw:rawPool.length};
 }
 function cmpModel(slug,M,G){
   var T=window.PCCCompare.labels(DL),c=G.CLS[slug]||{},ca=cmpAirline(slug),legs=Math.max(2,M.R.legs.length),FE=(FEES&&FEES.field)||{};
@@ -507,8 +518,27 @@ function cmpModel(slug,M,G){
     if(pq&&CMP_FEE_RX.test(pq))admin.push({label:T.perm_q,html:'<span class="pcmp-unk">'+esc(T.perm_nv)+'</span>'});}
   return {slug:slug,name:airlineLabel(slug),head:head,ticket:tk,fee:fee,cabin:cabin,vet:vet,admin:admin};
 }
+/* 19/12/2026 p6 (Marc via Manager, ask-defcil) */
+function deskCountryUrl(){try{var c=CTXP&&(CTXP.countries||CTXP);if(Array.isArray(c)){var m=c.filter(function(y){return y.code===S.to;})[0];var pg=m&&m.pages&&(m.pages[DL]||m.pages.en);if(pg)return pg;}}catch(e){}
+  var Dd=FEES&&FEES.destinations&&FEES.destinations[S.to];var u=Dd&&Dd.country_page;return u?(DL==='en'?u:'/'+DL+u):'';}
+function deskSafeHtml(M,K){
+  var rng=function(a,b){return a===b?money(a):money(a)+'–'+money(b);};
+  var slug=K.fullPool[0]||S.airline||null,fees={admin:[],vet:[]};
+  try{var m=cmpModel(slug||'',M,K.G);fees={admin:m.admin,vet:m.vet};}catch(e){}
+  var o={lang:DL,pro:true,rng:rng,money:money,dep:S.dep,arr:S.arr||S.to,date:S.date,retdate:S.ret==='1'?S.retdate:'',cls:S.cls,country:cname(S.to),countryUrl:deskCountryUrl(),fees:fees,srcLabel:window.PCCCompare.labels(DL).src};
+  if(!K.fullPool.length){
+    if(K.cargoDest){o.reason='country';return window.PCCCompare.cargoHtml(o);}
+    var zb='';try{zb=deskZeroHtml(true);}catch(e){zb='';}
+    if(K.raw>0||(K.dropped&&K.dropped.profile)){o.reason='profile';o.zeroHtml=zb;return window.PCCCompare.cargoHtml(o);}
+    o.zeroHtml=zb;return window.PCCCompare.zeroFeesHtml(o);
+  }
+  o.names=K.fullPool.map(airlineLabel);o.url=(CMPX.FJ&&CMPX.FJ.search_url)||'';
+  return window.PCCCompare.noPriceHtml(o);
+}
 function cmpHtml(){
   var M=CMPX.M;if(!M)return '';var T=window.PCCCompare.labels(DL),K=cmpCols(M);CMPX.cols=K.cols;
+  /* 19/12/2026 p6 (Marc via Manager, ask-defcil): safety nets instead of an empty / no-price table */
+  if(!K.fullPool.length||!K.priced.length){CMPX.cols=[];return deskSafeHtml(M,K);}
   var opts=K.pool.map(function(x){var c=K.G.CLS[x]||{},g=c.bucket==='collapsed'?'check':(K.G.allDirect.indexOf(x)>-1?'direct':'unconf');return {slug:x,name:airlineLabel(x),label:airlineLabel(x)+(c.over?' ('+T.over_s+')':''),group:g,suffix:c.over?T.over_s:''};});
   return window.PCCCompare.html({lang:DL,pro:true,title:false,species:S.pet,cls:S.cls,expanded:CMPX.expanded,moreCount:K.moreCount,
     rng:function(a,b){return a===b?money(a):money(a)+'–'+money(b);},money:money,
@@ -519,13 +549,13 @@ function cmpHtml(){
 /* 19/12/2026 (Marc approved): "0 results + nearby departure airports" on the Desk (same compatible pool as the comparison columns) */
 function deskPoolFor(iata){
   var sd=S.dep,sf=S.from;setDep(iata);
-  try{var K=cmpCols({R:{legs:[1,2]}});return {n:K.pool.length,direct:K.pool.filter(function(x){return K.G.direct.indexOf(x)>-1;}).length,pool:K.pool};}
+  try{var K=cmpCols({R:{legs:[1,2]}});return {n:K.fullPool.length,direct:K.fullPool.filter(function(x){return K.G.direct.indexOf(x)>-1;}).length,pool:K.fullPool};}
   finally{S.dep=sd;S.from=sf;var sel=$('#gen-dep');if(sel)sel.value=sd;}
 }
-function deskZeroHtml(){
+function deskZeroHtml(force){
   readInputs();
   if(!S.arr||!$('#gen-arr'))return '';
-  var r0=deskPoolFor(S.dep);if(r0.n>0)return '';
+  var r0=deskPoolFor(S.dep);if(r0.n>0&&!force)return '';
   var raw=airports(),list=(window.PCCCompare&&window.PCCCompare.majorAirports?window.PCCCompare.majorAirports(raw):raw);
   var a0=airportById(S.dep),ctry=(a0&&a0.country)||originCountryOf(S.dep);
   var alts=window.PCCCompare.zeroAlternatives(list,S.dep,ctry,deskPoolFor);
@@ -533,10 +563,18 @@ function deskZeroHtml(){
   return window.PCCCompare.zeroHtml(DL,S.dep,S.arr,alts);
 }
 function deskShowZero(){
-  var h='';try{h=deskZeroHtml();}catch(e){h='';}
-  if(!h)return false;
-  var res=$('#gen-result'),out=$('#gen-out');if(!res||!out)return false;
-  out.innerHTML=h;res.hidden=false;return true;
+  /* 19/12/2026 p6 (Marc via Manager, ask-defcil): 0 compatible airlines no longer stops the result: the client file is still produced so that
+     entry formalities, dated checklist, official fees and vet estimates stay visible; the comparison area shows the cargo / 0-result safety net.
+     Only when no airline at all can be attached (validation step 3 would fail) the result is rendered locally, without creating a file. */
+  readInputs();
+  var n=1;try{n=deskPoolFor(S.dep).n;}catch(e){n=1;}
+  if(n>0)return false;
+  renderAirlines();
+  if(S.airline)return false;
+  if(!validate(1)||!validate(2)||!validate(4))return false;
+  var res=$('#gen-result');if(!res)return false;
+  try{renderResult({pet_name:S.pet_name,route:{}},null,null);}catch(e){return false;}
+  res.hidden=false;return true;
 }
 function cmpPaint(){var el=$('#gen-cmp-body');if(el)el.innerHTML=cmpHtml();}
 function cmpPick(i,slug){var cur=(CMPX.cols||[]).slice(),j=cur.indexOf(slug);if(j>-1&&j!==i)cur[j]=cur[i];cur[i]=slug;CMPX.pick=cur;cmpPaint();}

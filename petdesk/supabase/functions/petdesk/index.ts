@@ -168,6 +168,11 @@ const cfg = {
 (cfg as any).serpStore = sbSerpStore(sb);
 (cfg as any).serpApiKey = Deno.env.get("SERPAPI_API_KEY") || null;
 (cfg as any).cronOk = async (p: string) => { if (!p) return false; try { const { data, error } = await sb.rpc("petdesk_cron_secret_ok", { p }); return !error && data === true; } catch { return false; } };
+// 19/12/2026 internal owner login (action auth-login): verify the Supabase Auth JWT server-side, then look up the internal account by email.
+(cfg as any).authEmail = async (jwt: string) => { try { const { data, error } = await sb.auth.getUser(jwt); if (error || !data?.user?.email) return null; return String(data.user.email); } catch { return null; } };
+(cfg as any).internalByEmail = async (email: string) => { const e = String(email || "").trim().toLowerCase(); if (!e) return null;
+  const { data, error } = await sb.from("petdesk_accounts").select("*").eq("is_internal", true).ilike("email", e.replace(/[%_]/g, "")).limit(2);
+  if (error || !data) return null; return data.find((r: any) => String(r.email || "").toLowerCase() === e) ?? null; };
 const TP_TOKEN = Deno.env.get("TRAVELPAYOUTS_TOKEN");
 (cfg as any).seenCfg = TP_TOKEN ? { token: TP_TOKEN, marker: Deno.env.get("TRAVELPAYOUTS_MARKER") || "793434", trs: Deno.env.get("TRAVELPAYOUTS_TRS") || "588802" } : null;
 if (TP_TOKEN) { const tp = { token: TP_TOKEN, marker: Deno.env.get("TRAVELPAYOUTS_MARKER") || "793434",
