@@ -338,3 +338,70 @@ a.pcmp-name:hover { color: #1d4ed8; text-decoration: underline; }
 .pcmp-scope { margin: 0 0 8px; font-size: 0.8rem; font-weight: 700; color: #475569; }
 @media (max-width: 480px) { .p1-scope { font-size: 0.8rem; padding: 5px 10px; } }
 @media print { .p1-scope { display: none !important; } }
+
+/* 19/12/2026 p3 (Marc via Manager, ask-wn7nww): one harmonized colour per airline column (header banner, column borders, boxed TOTAL frame),
+   very light column tint so text stays crisp; wide RED marker for critical alerts, wide AMBER marker for important points. */
+.pcmp-t { --c1: #1f6fd1; --c1h: #1b5fb5; --c1t: #f4f8fe; --c2: #0f8a5f; --c2h: #0c7550; --c2t: #f3faf7; --c3: #6d4fd1; --c3h: #5d41b8; --c3t: #f7f5fd;
+  --c4: #0e7f8c; --c4h: #0b6c77; --c4t: #f2fafa; --c5: #a35f2d; --c5h: #8c5026; --c5t: #fdf8f4; --c6: #c2506a; --c6h: #a8435b; --c6t: #fdf5f7; }
+.pcmp-t .pcmp-c1 { --cc: var(--c1); --cch: var(--c1h); --cct: var(--c1t); }
+.pcmp-t .pcmp-c2 { --cc: var(--c2); --cch: var(--c2h); --cct: var(--c2t); }
+.pcmp-t .pcmp-c3 { --cc: var(--c3); --cch: var(--c3h); --cct: var(--c3t); }
+.pcmp-t .pcmp-c4 { --cc: var(--c4); --cch: var(--c4h); --cct: var(--c4t); }
+.pcmp-t .pcmp-c5 { --cc: var(--c5); --cch: var(--c5h); --cct: var(--c5t); }
+.pcmp-t .pcmp-c6 { --cc: var(--c6); --cch: var(--c6h); --cct: var(--c6t); }
+/* column body: very light tint + column side borders */
+#pl2-app .pcmp-t tbody td.pcmp-c, #gen-out .pcmp-t tbody td.pcmp-c, .pcmp-t tbody td.pcmp-c {
+  background: var(--cct);
+  border-left: 2px solid var(--cc);
+  border-right: 2px solid var(--cc);
+}
+#pl2-app .pcmp-t tbody tr.pcmp-tot-r td.pcmp-c, .pcmp-t tbody tr.pcmp-tot-r td.pcmp-c { border-bottom: 3px solid var(--cc); }
+/* header banner in the column colour (metro line rule paints every thead th, hence the higher specificity) */
+html body .pcmp-t thead th.pcmp-c[data-x], html body .pcmp-t thead th.pcmp-c, html[data-ppc-line][data-ppc-line] body main .pcmp-t thead th.pcmp-c {
+  background: var(--cch) !important;
+  color: #ffffff !important;
+  border-top: 0 !important;
+  border-left: 2px solid var(--cch) !important;
+  border-right: 2px solid var(--cch) !important;
+  border-bottom: 4px solid color-mix(in srgb, var(--cch) 70%, #000) !important;
+}
+html body .pcmp-t thead th.pcmp-c .pcmp-name, html body .pcmp-t thead th.pcmp-c a.pcmp-name { color: #ffffff !important; }
+html body .pcmp-t thead th.pcmp-c a.pcmp-name:hover { color: #ffffff !important; text-decoration: underline; }
+html body .pcmp-t thead th.pcmp-c .pcmp-sel { border-color: rgba(255,255,255,.7); }
+/* boxed TOTAL framed in the column colour */
+.pcmp-t td.pcmp-c .pcmp-tot { border: 3px solid var(--cc); background: #ffffff; box-shadow: inset 0 4px 0 color-mix(in srgb, var(--cc) 18%, #fff); }
+.pcmp-t td.pcmp-c .pcmp-x-tot { color: var(--cch); }
+
+/* Wide RED marker highlighter: critical alerts & restrictions */
+.pcmp-crit-hl {
+  display: block;
+  margin: 6px 0;
+  padding: 3px 8px;
+  background: linear-gradient(transparent 8%, #ffd1cf 8%, #ffd1cf 94%, transparent 94%);
+  border-left: 5px solid #d4201a;
+  border-radius: 3px;
+  color: #8a0f0c;
+  font-weight: 800;
+  box-decoration-break: clone;
+}
+.pcmp-crit-banner {
+  background: linear-gradient(transparent 10%, #ffd1cf 10%, #ffd1cf 92%, transparent 92%), #fff;
+  border: 2px solid #d4201a;
+  border-left: 7px solid #b3160f;
+  color: #8a0f0c;
+}
+/* Wide AMBER marker highlighter: important points */
+.pcmp-imp-hl {
+  display: inline;
+  padding: 1px 6px;
+  background: linear-gradient(transparent 12%, #ffe27a 12%, #ffe27a 92%, transparent 92%);
+  border-radius: 2px;
+  color: #4a3200;
+  font-weight: 800;
+  line-height: 1.6;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.pcmp-tags .pcmp-imp-hl { font-size: 0.74rem; }
+.pcmp-allow li.is-imp { color: #4a3200; }
+@media print { .pcmp-imp-hl, .pcmp-t thead th.pcmp-c, .pcmp-t td.pcmp-c { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

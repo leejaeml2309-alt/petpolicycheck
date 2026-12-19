@@ -31,7 +31,7 @@
 
   var L = {
     en: {
-      scope: 'Calculation for 1 person + 1 dog or 1 cat (round-trip)', fx_note: 'Non-USD fees converted to USD at the rate of {d} (indicative).',
+      scope: '1 person + 1 dog or cat · round-trip', fx_note: 'Non-USD fees converted to USD at the rate of {d} (indicative).',
       minimum: 'from', from_v: 'from {v}', conv: 'Converted from {o}', sources: 'Official sources',
       clinic: 'Vet visit and health certificate', favn_clinic: 'FAVN titer via clinic (blood draw, lab, shipping)',
       edit: 'Edit choices', over_s: 'Over weight limit',
@@ -79,7 +79,7 @@
       note: 'Round-trip budget for 1 adult + 1 pet. Vet fees are estimates and never enter the official subtotal. Confirm live prices and pet space before booking.'
     },
     fr: {
-      scope: 'Calcul pour 1 personne + 1 chien ou 1 chat (aller-retour)', fx_note: 'Frais hors USD convertis en $ au taux du {d} (indicatif).',
+      scope: '1 personne + 1 chien ou chat · aller-retour', fx_note: 'Frais hors USD convertis en $ au taux du {d} (indicatif).',
       minimum: 'dès', from_v: 'dès {v}', conv: 'Converti depuis {o}', sources: 'Sources officielles',
       clinic: 'Consultation et certificat sanitaire', favn_clinic: 'Titrage FAVN en clinique (prise de sang, labo, envoi)',
       edit: 'Modifier mes choix', over_s: 'Poids dépassé',
@@ -127,7 +127,7 @@
       note: 'Budget aller-retour pour 1 adulte + 1 animal. Les estimations vétérinaires n’entrent jamais dans le sous-total officiel. Confirmez les tarifs et la place animal avant d’acheter.'
     },
     es: {
-      scope: 'Cálculo para 1 persona + 1 perro o 1 gato (ida y vuelta)', fx_note: 'Tarifas en otra divisa convertidas a USD al cambio del {d} (indicativo).',
+      scope: '1 persona + 1 perro o gato · ida y vuelta', fx_note: 'Tarifas en otra divisa convertidas a USD al cambio del {d} (indicativo).',
       minimum: 'desde', from_v: 'desde {v}', conv: 'Convertido de {o}', sources: 'Fuentes oficiales',
       clinic: 'Consulta y certificado sanitario', favn_clinic: 'Test FAVN en clínica (extracción, lab, envío)',
       edit: 'Cambiar opciones', over_s: 'Supera el peso máx.',
@@ -175,7 +175,7 @@
       note: 'Presupuesto ida y vuelta para 1 adulto + 1 mascota. Las estimaciones veterinarias nunca entran en el subtotal oficial.'
     },
     de: {
-      scope: 'Berechnung für 1 Person + 1 Hund oder 1 Katze (Hin- und Rückflug)', fx_note: 'Gebühren in Fremdwährung zum Kurs vom {d} in USD umgerechnet (Richtwert).',
+      scope: '1 Person + 1 Hund oder Katze · Hin- und Rückflug', fx_note: 'Gebühren in Fremdwährung zum Kurs vom {d} in USD umgerechnet (Richtwert).',
       minimum: 'ab', from_v: 'ab {v}', conv: 'Umgerechnet aus {o}', sources: 'Offizielle Quellen',
       clinic: 'Tierarztbesuch und Gesundheitszeugnis', favn_clinic: 'FAVN-Titer über Praxis (Blutabnahme, Labor, Versand)',
       edit: 'Auswahl ändern', over_s: 'Über Gewichtslimit',
@@ -223,7 +223,7 @@
       note: 'Hin- und Rückreisebudget für 1 Erwachsenen + 1 Tier. Tierarzt-Schätzungen fließen nie in die offizielle Zwischensumme ein.'
     },
     it: {
-      scope: 'Calcolo per 1 persona + 1 cane o 1 gatto (andata e ritorno)', fx_note: 'Tariffe non USD convertite in USD al cambio del {d} (indicativo).',
+      scope: '1 persona + 1 cane o gatto · andata e ritorno', fx_note: 'Tariffe non USD convertite in USD al cambio del {d} (indicativo).',
       minimum: 'da', from_v: 'da {v}', conv: 'Convertito da {o}', sources: 'Fonti ufficiali',
       clinic: 'Visita veterinaria e certificato sanitario', favn_clinic: 'Titolazione FAVN in clinica (prelievo, lab, spedizione)',
       edit: 'Modifica scelte', over_s: 'Oltre il limite di peso',
@@ -271,7 +271,7 @@
       note: 'Budget A/R per 1 adulto + 1 animale. Le stime veterinarie non entrano mai nel subtotale ufficiale.'
     },
     ja: {
-      scope: '大人1名・犬または猫1匹の往復料金を計算', fx_note: 'USD以外の料金は{d}時点のレートでUSD換算（目安）。',
+      scope: '大人1名 + 犬または猫1匹 · 往復', fx_note: 'USD以外の料金は{d}時点のレートでUSD換算（目安）。',
       minimum: '最低', from_v: '{v}〜', conv: '{o}から換算', sources: '公式情報源',
       clinic: '診察・健康証明書', favn_clinic: '動物病院でのFAVN抗体検査（採血・検査・発送）',
       edit: '条件を変更', over_s: '重量制限超過',
@@ -324,6 +324,10 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fill(s, v) { s = String(s); if (v) Object.keys(v).forEach(function (k) { s = s.split('{' + k + '}').join(v[k]); }); return s; }
   function b(cls, text) { return '<span class="pcmp-b is-' + cls + '">' + esc(text) + '</span>'; }
+  // 19/12/2026 p3: important points (to verify, approximate dates, cargo / partner only) get a wide AMBER highlighter.
+  function imp(text) { return '<mark class="pcmp-imp-hl">' + esc(text) + '</mark>'; }
+  var IMP_WORDS = null;
+  function impWords() { if (!IMP_WORDS) { IMP_WORDS = []; Object.keys(L).forEach(function (lg) { ['acc_check', 'cargo'].forEach(function (k) { if (L[lg][k]) IMP_WORDS.push(L[lg][k]); }); }); } return IMP_WORDS; }
   function add(a, u) { if (u) { a[0] += u[0]; a[1] += u[1]; } }
 
   /* ---- Curated major international airports (19/12/2026: US included, 20 busiest hubs) ---- */
@@ -611,7 +615,7 @@
     var T = lab(M.lang), h = c.head || {};
     var nameHtml = '<span translate="no">' + esc(c.name) + (h.iata ? ' (' + esc(h.iata) + ')' : '') + '</span>';
     var title = h.url ? '<a class="pcmp-name" href="' + esc(h.url) + '">' + nameHtml + '</a>' : '<span class="pcmp-name">' + nameHtml + '</span>';
-    var route = h.direct ? b('ok', T.direct) : b('warn', T.unconf);
+    var route = h.direct ? b('ok', T.direct) : imp(T.unconf);
     var over = h.overWeight ? '<div class="pcmp-crit-hl pcmp-crit-sm">' + esc(h.overReason || T.over_s) + '</div>' : '';
     var sel = (M.options && M.options.length > 1) ? selectHtml(M, i, c.slug) : '';
     return '<div class="pcmp-head">' + sel + '<div class="pcmp-title">' + title + '</div><div class="pcmp-tags">' + route + '</div>' + over + '</div>';
@@ -630,7 +634,7 @@
     if (k.kind === 'busy') return '<div class="pcmp-tk">' + clsPill + '<p class="pcmp-na">' + esc(T.tk_busy) + '</p>' + ctaHtml + '</div>';
     if (k.kind !== 'ok' || !k.price) return '<div class="pcmp-tk">' + clsPill + '<p class="pcmp-na">' + esc(T.tk_none) + '</p>' + ctaHtml + '</div>';
 
-    var dateBadge = k.exactDates ? b('ok', T.exact_b) : b('warn', T.approx_b);
+    var dateBadge = k.exactDates ? b('ok', T.exact_b) : imp(T.approx_b);
     var datesLine = k.flightDate ? '<span class="pcmp-tk-d">' + esc(fill(T.flight, { d: k.flightDate })) + '</span>' : '';
     var seenLine = k.seenDate ? '<span class="pcmp-tk-d">' + esc(fill(T.seen, { d: k.seenDate })) + '</span>' : '';
     var srcLine = '<span class="pcmp-tk-s">' + esc(T.taxes) + ' · <span translate="no">' + esc(k.source || (M.pro ? 'Google Flights' : 'Aviasales')) + '</span> · ' + esc(M.pro ? T.live_b : T.seen_b) + '</span>';
@@ -661,7 +665,11 @@
     var parts = [];
     // Show ONLY what is allowed for this airline (concise, scannable)
     if (cb.allowed && cb.allowed.length) {
-      parts.push('<ul class="pcmp-allow">' + cb.allowed.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>');
+      var IW = impWords();
+      parts.push('<ul class="pcmp-allow">' + cb.allowed.map(function (a) {
+        var isImp = IW.some(function (w) { return String(a).indexOf(w) === 0; });
+        return '<li' + (isImp ? ' class="is-imp"' : '') + '>' + (isImp ? imp(a) : esc(a)) + '</li>';
+      }).join('') + '</ul>');
     } else if (h.accText) {
       parts.push('<p class="pcmp-allow-one">' + b(h.accCls || 'ok', h.accText) + (h.weight ? ' <small class="pcmp-wt">' + esc(h.weight) + '</small>' : '') + '</p>');
     }
@@ -678,7 +686,7 @@
   }
 
   function row(cls, labelHtml, cells) {
-    return '<tr class="' + cls + '"><th scope="row">' + labelHtml + '</th>' + cells.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>';
+    return '<tr class="' + cls + '"><th scope="row">' + labelHtml + '</th>' + cells.map(function (x, i) { return '<td class="pcmp-c pcmp-c' + (i % 6 + 1) + '">' + x + '</td>'; }).join('') + '</tr>';
   }
 
   function html(M) {
@@ -692,7 +700,7 @@
     h += '<p class="pcmp-scope">' + esc(T.scope) + '</p>';
     h += '<div class="pcmp-crit-banner" role="note">' + esc(T.crit_book) + '</div>';
     h += '<div class="pcmp-wrap' + (M.pro ? ' is-pro' : ' is-pub') + '"><table class="pcmp-t" data-cols="' + C.length + '">';
-    h += '<thead><tr><th scope="col">' + esc(T.r_head) + '</th>' + C.map(function (c, i) { return '<th scope="col">' + headCell(M, c, i) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    h += '<thead><tr><th scope="col">' + esc(T.r_head) + '</th>' + C.map(function (c, i) { return '<th scope="col" class="pcmp-c pcmp-c' + (i % 6 + 1) + '">' + headCell(M, c, i) + '</th>'; }).join('') + '</tr></thead><tbody>';
     // (1) Round-trip flight ticket (1 adult)
     h += row('pcmp-r-tk', esc(T.r_ticket), C.map(function (c) { return ticketCell(M, c); }));
     // (2) Round-trip pet fee (1 dog or 1 cat)
