@@ -319,3 +319,22 @@ a.pcmp-name:hover { color: #1d4ed8; text-decoration: underline; }
   .pcmp-t th, .pcmp-t td { padding: 6px 7px !important; }
   .pcmp-crit-banner, .pcmp-crit-hl { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* 19/12/2026 (Marc via Manager): scope badge "1 person + 1 dog or 1 cat (round-trip)" at the top of the form + discreet reminder above results */
+.p1-scope {
+  display: inline-block;
+  margin: 2px 0 12px;
+  padding: 6px 12px;
+  background: #fff7e0;
+  border: 1.5px solid #e0b64a;
+  border-radius: 999px;
+  color: #6b4400;
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.35;
+  max-width: 100%;
+}
+.gen-wiz .p1-scope { margin: 0 0 12px; }
+.pcmp-scope { margin: 0 0 8px; font-size: 0.8rem; font-weight: 700; color: #475569; }
+@media (max-width: 480px) { .p1-scope { font-size: 0.8rem; padding: 5px 10px; } }
+@media print { .p1-scope { display: none !important; } }

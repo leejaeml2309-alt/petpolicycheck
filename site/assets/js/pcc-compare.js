@@ -14,6 +14,8 @@
   'use strict';
 
   var MAJOR_INTL = {
+    /* 19/12/2026 (Marc via Manager): US trimmed to the 20 busiest international hubs (all present in pcc-airports.json) */
+    US: ['JFK', 'EWR', 'LAX', 'SFO', 'ORD', 'ATL', 'MIA', 'DFW', 'IAD', 'BOS', 'SEA', 'IAH', 'PHL', 'DEN', 'DTW', 'MSP', 'LAS', 'MCO', 'CLT', 'HNL'],
     CA: ['YYZ', 'YVR', 'YUL', 'YYC', 'YOW', 'YHZ'],
     FR: ['CDG', 'ORY', 'NCE', 'LYS', 'MRS', 'TLS'],
     DE: ['FRA', 'MUC', 'BER', 'DUS', 'HAM', 'STR'],
@@ -29,7 +31,7 @@
 
   var L = {
     en: {
-      fx_note: 'Non-USD fees converted to USD at the rate of {d} (indicative).',
+      scope: 'Calculation for 1 person + 1 dog or 1 cat (round-trip)', fx_note: 'Non-USD fees converted to USD at the rate of {d} (indicative).',
       minimum: 'from', from_v: 'from {v}', conv: 'Converted from {o}', sources: 'Official sources',
       clinic: 'Vet visit and health certificate', favn_clinic: 'FAVN titer via clinic (blood draw, lab, shipping)',
       edit: 'Edit choices', over_s: 'Over weight limit',
@@ -77,7 +79,7 @@
       note: 'Round-trip budget for 1 adult + 1 pet. Vet fees are estimates and never enter the official subtotal. Confirm live prices and pet space before booking.'
     },
     fr: {
-      fx_note: 'Frais hors USD convertis en $ au taux du {d} (indicatif).',
+      scope: 'Calcul pour 1 personne + 1 chien ou 1 chat (aller-retour)', fx_note: 'Frais hors USD convertis en $ au taux du {d} (indicatif).',
       minimum: 'dès', from_v: 'dès {v}', conv: 'Converti depuis {o}', sources: 'Sources officielles',
       clinic: 'Consultation et certificat sanitaire', favn_clinic: 'Titrage FAVN en clinique (prise de sang, labo, envoi)',
       edit: 'Modifier mes choix', over_s: 'Poids dépassé',
@@ -125,7 +127,7 @@
       note: 'Budget aller-retour pour 1 adulte + 1 animal. Les estimations vétérinaires n’entrent jamais dans le sous-total officiel. Confirmez les tarifs et la place animal avant d’acheter.'
     },
     es: {
-      fx_note: 'Tarifas en otra divisa convertidas a USD al cambio del {d} (indicativo).',
+      scope: 'Cálculo para 1 persona + 1 perro o 1 gato (ida y vuelta)', fx_note: 'Tarifas en otra divisa convertidas a USD al cambio del {d} (indicativo).',
       minimum: 'desde', from_v: 'desde {v}', conv: 'Convertido de {o}', sources: 'Fuentes oficiales',
       clinic: 'Consulta y certificado sanitario', favn_clinic: 'Test FAVN en clínica (extracción, lab, envío)',
       edit: 'Cambiar opciones', over_s: 'Supera el peso máx.',
@@ -173,7 +175,7 @@
       note: 'Presupuesto ida y vuelta para 1 adulto + 1 mascota. Las estimaciones veterinarias nunca entran en el subtotal oficial.'
     },
     de: {
-      fx_note: 'Gebühren in Fremdwährung zum Kurs vom {d} in USD umgerechnet (Richtwert).',
+      scope: 'Berechnung für 1 Person + 1 Hund oder 1 Katze (Hin- und Rückflug)', fx_note: 'Gebühren in Fremdwährung zum Kurs vom {d} in USD umgerechnet (Richtwert).',
       minimum: 'ab', from_v: 'ab {v}', conv: 'Umgerechnet aus {o}', sources: 'Offizielle Quellen',
       clinic: 'Tierarztbesuch und Gesundheitszeugnis', favn_clinic: 'FAVN-Titer über Praxis (Blutabnahme, Labor, Versand)',
       edit: 'Auswahl ändern', over_s: 'Über Gewichtslimit',
@@ -221,7 +223,7 @@
       note: 'Hin- und Rückreisebudget für 1 Erwachsenen + 1 Tier. Tierarzt-Schätzungen fließen nie in die offizielle Zwischensumme ein.'
     },
     it: {
-      fx_note: 'Tariffe non USD convertite in USD al cambio del {d} (indicativo).',
+      scope: 'Calcolo per 1 persona + 1 cane o 1 gatto (andata e ritorno)', fx_note: 'Tariffe non USD convertite in USD al cambio del {d} (indicativo).',
       minimum: 'da', from_v: 'da {v}', conv: 'Convertito da {o}', sources: 'Fonti ufficiali',
       clinic: 'Visita veterinaria e certificato sanitario', favn_clinic: 'Titolazione FAVN in clinica (prelievo, lab, spedizione)',
       edit: 'Modifica scelte', over_s: 'Oltre il limite di peso',
@@ -269,7 +271,7 @@
       note: 'Budget A/R per 1 adulto + 1 animale. Le stime veterinarie non entrano mai nel subtotale ufficiale.'
     },
     ja: {
-      fx_note: 'USD以外の料金は{d}時点のレートでUSD換算（目安）。',
+      scope: '大人1名・犬または猫1匹の往復料金を計算', fx_note: 'USD以外の料金は{d}時点のレートでUSD換算（目安）。',
       minimum: '最低', from_v: '{v}〜', conv: '{o}から換算', sources: '公式情報源',
       clinic: '診察・健康証明書', favn_clinic: '動物病院でのFAVN抗体検査（採血・検査・発送）',
       edit: '条件を変更', over_s: '重量制限超過',
@@ -324,13 +326,12 @@
   function b(cls, text) { return '<span class="pcmp-b is-' + cls + '">' + esc(text) + '</span>'; }
   function add(a, u) { if (u) { a[0] += u[0]; a[1] += u[1]; } }
 
-  /* ---- Curated major international airports (EXCEPT US: full 61-airport list kept) ---- */
+  /* ---- Curated major international airports (19/12/2026: US included, 20 busiest hubs) ---- */
   function majorAirports(list) {
     if (!Array.isArray(list)) return [];
     return list.filter(function (a) {
       if (!a || !a.iata) return false;
       var cc = String(a.country || '').toUpperCase();
-      if (cc === 'US') return true;
       var keep = MAJOR_INTL[cc];
       if (!keep) return true;
       return keep.indexOf(String(a.iata).toUpperCase()) >= 0;
@@ -688,6 +689,7 @@
     var h = '';
     if (M.title !== false) h += '<h3 class="pcmp-h">' + esc(M.title || T.h) + '</h3>';
     // Systematic RED warning banner
+    h += '<p class="pcmp-scope">' + esc(T.scope) + '</p>';
     h += '<div class="pcmp-crit-banner" role="note">' + esc(T.crit_book) + '</div>';
     h += '<div class="pcmp-wrap' + (M.pro ? ' is-pro' : ' is-pub') + '"><table class="pcmp-t" data-cols="' + C.length + '">';
     h += '<thead><tr><th scope="col">' + esc(T.r_head) + '</th>' + C.map(function (c, i) { return '<th scope="col">' + headCell(M, c, i) + '</th>'; }).join('') + '</tr></thead><tbody>';
