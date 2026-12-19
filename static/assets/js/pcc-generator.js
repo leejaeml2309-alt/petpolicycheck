@@ -173,7 +173,7 @@ function readInputs(){
 }
 function msg(step,text){var m=$('.gen-panel[data-step="'+step+'"] .gen-msg');m.textContent=text||'';m.hidden=!text;}
 function validate(step){readInputs();
-  if(step===1&&!S.pet_name){msg(1,t('gen_err_petname'));$('#gen-petname').focus();return false;}
+  /* p12 (Marc, ask-75k33l): pet name is optional (moved below the generator in p10) -> never blocks Calculate */
   if(step===2&&S.from===S.to){msg(2,t('gen_err_route'));return false;}
   if(step===3&&!S.airline){msg(3,t('gen_err_airline'));return false;}
   if(step===4){if(!S.date){msg(4,t('gen_err_date'));$('#gen-date').focus();return false;}
@@ -241,7 +241,7 @@ function renderAirlines(){
   /* 16/12/2026 missing-prices fix: say why the list is empty (no documented airline for the country vs none accepts in this mode/class) */
   box.innerHTML=h||(G.raw?'<p class="gen-empty">'+esc(t('gen_none_mode'))+'</p>':'<p class="gen-empty"><b>'+esc(t('gen_unv_title'))+'</b> '+esc(t('gen_no_airlines',{country:cname(S.to)}))+'</p>');
   $('#gen-air-lead').textContent=t('gen_air_lead',{pet:t(S.pet==='cat'?'gen_pet_cat_l':'gen_pet_dog_l'),route:routeTxt})+' · '+t('gen_total_w',{kg:Math.round((S.weight+S.crate)*10)/10});
-  var all=$('#gen-all-air');if(all&&all.parentNode)all.parentNode.hidden=true;
+  var all=$('#gen-all-air');if(all&&all.parentNode)all.parentNode.hidden=false; /* p12: shown again, wired to the comparison (all airlines vs top 6) */
 }
 /* lot7 conditional Passport texts (desk-texts.json, Traducteur-reviewed) */
 function legOf(R,n){return R.legs.filter(function(l){return l.n===n;})[0]||R.legs[0];}
@@ -454,7 +454,7 @@ function cmpCols(M){
   var fullPool=pool.slice();
   var priced=pool.filter(function(x){var f=cmpFare(x);return !!(f&&f.price>0);});
   if(priced.length)pool=pool.filter(function(x){return priced.indexOf(x)>-1;});
-  var legs=Math.max(2,M.R.legs.length);
+  var legs=Math.max(1,M.R.legs.length);
   function rank(x){var c=G.CLS[x]||{},tier=c.bucket==='collapsed'?2:(G.allDirect.indexOf(x)>-1?0:1);if(c.over)tier+=3;var f=cmpFare(x),fe=cmpFee(x,legs);
     return [tier,f?0:1,(f?f.price:0)+(fe.usd?fe.usd[0]:5000),airlineLabel(x)];}
   var RK={};pool.forEach(function(x){RK[x]=rank(x);});
@@ -467,7 +467,7 @@ function cmpCols(M){
   return {cols:out.filter(Boolean),pool:pool,G:G,moreCount:Math.max(0,pool.length-CMPX.N),fullPool:fullPool,priced:priced,dropped:dropped,cargoDest:cargoDest,raw:rawPool.length};
 }
 function cmpModel(slug,M,G){
-  var T=window.PCCCompare.labels(DL),c=G.CLS[slug]||{},ca=cmpAirline(slug),legs=Math.max(2,M.R.legs.length),FE=(FEES&&FEES.field)||{};
+  var T=window.PCCCompare.labels(DL),c=G.CLS[slug]||{},ca=cmpAirline(slug),legs=Math.max(1,M.R.legs.length),FE=(FEES&&FEES.field)||{};
   var head={
     iata:cmpIata(slug),
     direct:G.allDirect.indexOf(slug)>-1,
@@ -578,11 +578,12 @@ function deskShowZero(){
 }
 function cmpPaint(){var el=$('#gen-cmp-body');if(el)el.innerHTML=cmpHtml();}
 function cmpPick(i,slug){var cur=(CMPX.cols||[]).slice(),j=cur.indexOf(slug);if(j>-1&&j!==i)cur[j]=cur[i];cur[i]=slug;CMPX.pick=cur;cmpPaint();}
-function cmpMore(){CMPX.expanded=!CMPX.expanded;cmpPaint();}
+function cmpMore(){CMPX.expanded=!CMPX.expanded;var aa=$('#gen-all-air');if(aa)aa.checked=CMPX.expanded;cmpPaint();}
 function renderResult(P,J,FJ){
   var noClsFare=S.cls!=='economy'&&!classFares(FJ).length,SEEN=!!(FJ&&FJ.provider==='on'&&FJ.seen);
   var M=model(),C=D.frame.countries,a=M.a,officialSum=0,unknown=0;
   var ck0=S.dep+'>'+S.to+'|'+S.mode+'|'+S.cls+'|'+S.pet;if(CMPX.key!==ck0){CMPX.key=ck0;CMPX.pick=[];}CMPX.M=M;CMPX.FJ=FJ;
+  if($('#gen-all-air'))CMPX.expanded=!!$('#gen-all-air').checked;
   var officialHi=0;
   M.fees.forEach(function(f){if(f.calcAmount!=null){officialSum+=f.calcAmount;officialHi+=f.calcAmount;}else if(f.amount==null)unknown++;else{officialSum+=f.amount;officialHi+=(f.amountHi!=null?f.amountHi:f.amount);}});
   /* verified fees in a currency other than USD (MXN, TRY, CAD...) are never converted: show their own amount instead of a misleading $0 */
@@ -699,25 +700,46 @@ function openRef(ref){
    modification date updated) instead of creating a new one. A new file is created only on the first calculation,
    after « New client file », or with « Save as new client file » (forceNew). */
 var UPD_LBL={en:'updated',fr:'modifié le',es:'modificado el',de:'geändert am',it:'modificato il',ja:'更新日'};
+/* p12: server requires a pet name -> send the species label (Dog / Chien / …) when the optional field is empty */
+function p12PetName(){return S.pet_name||t(S.pet==='cat'?'gen_pet_cat':'gen_pet_dog');}
+var P12_NOTE={
+ noagency:{en:'Client file not saved yet: add your agency name in My Desk to get the reference and QR code. Your results are shown below.',fr:'Dossier client pas encore enregistré : ajoutez le nom de votre agence dans Mon Desk pour obtenir la référence et le code QR. Vos résultats sont affichés ci-dessous.',es:'Expediente aún no guardado: añada el nombre de su agencia en Mi Desk para obtener la referencia y el código QR. Sus resultados se muestran abajo.',de:'Kundenakte noch nicht gespeichert: Tragen Sie Ihren Agenturnamen in Mein Desk ein, um Referenz und QR-Code zu erhalten. Ihre Ergebnisse sehen Sie unten.',it:'Fascicolo cliente non ancora salvato: aggiunga il nome della sua agenzia in Il mio Desk per ottenere il riferimento e il codice QR. I risultati sono mostrati qui sotto.',ja:'顧客ファイルはまだ保存されていません。参照番号とQRコードを取得するには、「マイデスク」で代理店名を登録してください。結果は下に表示されています。'},
+ other:{en:'Client file not saved on the server this time. Your results are shown below; click “Calculate my plan” again to retry.',fr:'Dossier client non enregistré sur le serveur cette fois-ci. Vos résultats sont affichés ci-dessous ; cliquez de nouveau sur « Calculer mon plan » pour réessayer.',es:'El expediente no se guardó en el servidor esta vez. Sus resultados se muestran abajo; pulse de nuevo «Calcular mi plan» para reintentar.',de:'Die Kundenakte wurde diesmal nicht auf dem Server gespeichert. Ihre Ergebnisse sehen Sie unten; klicken Sie erneut auf „Meinen Plan berechnen“.',it:'Il fascicolo cliente non è stato salvato sul server questa volta. I risultati sono mostrati qui sotto; prema di nuovo «Calcola il mio piano» per riprovare.',ja:'今回は顧客ファイルをサーバーに保存できませんでした。結果は下に表示されています。もう一度「プランを計算」を押してください。'}};
+/* p12: a backend refusal (e.g. 400 agency_name_required) or a network error never hides the results: render them locally with a visible notice */
+function p12Local(err){
+  var b=$('#gen-create');if(b){b.disabled=false;b.textContent=t('gen_create');}
+  var route={from:S.from,dep:S.dep,to:S.to,state:S.state,airline:S.airline,pet:S.pet,date:S.date,ret:S.ret,retdate:S.ret==='1'?S.retdate:''};
+  var P={pet_name:S.pet_name||'',client_ref:S.client_ref,route:route,langs:[S.l1,S.l2],created_at:new Date().toISOString()};
+  var NN=P12_NOTE[err==='agency_name_required'?'noagency':'other'];var note=NN[DL]||NN.en;
+  var go=function(FJ){goto(5);try{renderResult(P,null,FJ);}catch(e){if(window.console)console.error(e);}
+    var out=$('#gen-out');if(out){var n=document.createElement('p');n.className='gen-msg p12-local-note';n.id='p12-local-note';n.setAttribute('role','status');n.textContent=note;out.insertBefore(n,out.firstChild);}
+    $('#gen-result').hidden=false;};
+  if(ACC&&ACC.plan==='pro'){var rDate=S.retdate||'';if(!rDate&&S.date){var d=new Date(S.date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+7);rDate=d.toISOString().slice(0,10);}
+    call('pro-fares',{from:S.dep,dest_airport:S.arr||'CDG',depart_date:S.date,return_date:rDate,cls:S.cls,airlines:deskSelectable()}).then(function(f){go(f._status===200?f:null);});}else go(null);
+}
 function create(forceNew){
   if(!validate(4))return;
+  /* p12: Pro account without agency name -> the server would refuse (400 agency_name_required): render locally straight away, no failed request */
+  if(ACC&&ACC.plan==='pro'&&!String(ACC.agency_name||'').trim()){readInputs();p12Local('agency_name_required');return;}
   if(S._ref&&forceNew!==true)return updateOpen();
 var b=$('#gen-create');b.disabled=true;b.textContent=t('gen_creating');
   var route={from:S.from,dep:S.dep,to:S.to,state:S.state,airline:S.airline,pet:S.pet,date:S.date,ret:S.ret,retdate:S.ret==='1'?S.retdate:''};
-  call('issue',{route:route,langs:[S.l1,S.l2],client_ref:S.client_ref,pet_name:S.pet_name,species:S.pet}).then(function(j){
+  call('issue',{route:route,langs:[S.l1,S.l2],client_ref:S.client_ref,pet_name:p12PetName(),species:S.pet}).then(function(j){
     b.disabled=false;b.textContent=t('gen_create');
     if(j._status===200&&j.ref){try{localStorage.setItem('pd_home',S.from);}catch(e){}openRef(j.ref);}
-    else msg(4,t('err_'+(j.error==='quota_reached'?'quota':(j.error||'generic'))));
+    else if(ACC&&ACC.plan==='pro'&&j.error!=='quota_reached'){p12Local(j.error);}
+    else {msg(4,t('err_'+(j.error==='quota_reached'?'quota':(j.error||'generic'))));if(window.PCCDeskAfter){var pf=window.PCCDeskAfter;window.PCCDeskAfter=null;pf();}}
   });
 }
 function updateOpen(){
   var ref=S._ref,b=$('#gen-create');b.disabled=true;b.textContent=t('gen_creating');
   var route={from:S.from,dep:S.dep,to:S.to,state:S.state,airline:S.airline,pet:S.pet,date:S.date,ret:S.ret,retdate:S.ret==='1'?S.retdate:''};
-  call('passport-update',{ref:ref,route:route,langs:[S.l1,S.l2],client_ref:S.client_ref,pet_name:S.pet_name,species:S.pet}).then(function(j){
+  call('passport-update',{ref:ref,route:route,langs:[S.l1,S.l2],client_ref:S.client_ref,pet_name:p12PetName(),species:S.pet}).then(function(j){
     b.disabled=false;b.textContent=t('gen_create');
     if(j._status===200&&j.ref){openRef(j.ref);return;}
     if(j._status===404&&j.error==='action'){ /* server not yet updated: previous behaviour (a new file) */ S._ref=null;create(true);return;}
     if(j._status===404){S._ref=null;create(true);return;}
+    if(ACC&&ACC.plan==='pro'){p12Local(j.error);return;}
     msg(4,t('err_'+(j.error||'generic')));
   });
 }
@@ -781,7 +803,7 @@ function init(){
   if($('#gen-dep'))$('#gen-dep').addEventListener('change',function(){setDep(this.value);syncState();});if($('#gen-arr'))$('#gen-arr').addEventListener('change',function(){setArr(this.value);syncState();});
   ['gen-weight','gen-crate','gen-mode','gen-class'].forEach(function(id){var e=$('#'+id);if(e)e.addEventListener('change',function(){readInputs();renderAirlines();});});$('#gen-to').addEventListener('change',function(){S.to=this.value;syncState();});
   $$('input[name="gen-trip"]').forEach(function(x){x.addEventListener('change',function(){$('#gen-ret-wrap').hidden=this.value!=='1';});});
-  $('#gen-all-air').addEventListener('change',function(){readInputs();renderAirlines();});
+  $('#gen-all-air').addEventListener('change',function(){readInputs();renderAirlines();CMPX.expanded=!!$('#gen-all-air').checked;if($('#gen-cmp-body'))cmpPaint();});
   $('#gen-air-list').addEventListener('change',function(e){if(e.target.name==='gen-airline'){S.airline=e.target.value;S.airTouched=true;}});
   $('#gen-air-list').addEventListener('toggle',function(e){if(e.target&&e.target.id==='gen-unconf')S.unconfOpen=e.target.open;if(e.target&&e.target.id==='gen-collapsed')S.collapsedOpen=e.target.open;},true);
   $('#gen-create').addEventListener('click',create);
