@@ -410,38 +410,6 @@
     if ($('pl2-to')) { var dk = Object.keys(DST).sort(function (a, b) { return col.compare(destName(a), destName(b)); }); $('pl2-to').innerHTML = dk.map(function (d) { return '<option value="' + d + '">' + esc(destLabel(d)) + '</option>'; }).join(''); }
   }
   function norm(s) { s = String(s || '').toLowerCase(); try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {} return s; }
-  function addSearch(selId, labelKey) {
-    var sel = $(selId); if (!sel || $(selId + '-q')) return;
-    var inp = document.createElement('input');
-    inp.type = 'search'; inp.id = selId + '-q'; inp.className = 'pl2-search'; inp.autocomplete = 'off';
-    inp.setAttribute('aria-label', t(labelKey)); inp.setAttribute('aria-controls', selId);
-    inp.placeholder = t(labelKey);
-    var live = document.createElement('span'); live.className = 'pl2-sr'; live.id = selId + '-live'; live.setAttribute('aria-live', 'polite');
-    sel.parentNode.insertBefore(inp, sel); sel.parentNode.appendChild(live);
-    function apply() {
-      var q = norm(inp.value.trim()), n = 0;
-      [].forEach.call(sel.querySelectorAll('option'), function (o) {
-        var hit = !q || norm(o.value + ' ' + o.textContent).indexOf(q) > -1;
-        o.hidden = !hit; o.disabled = !hit; if (hit) n++;
-      });
-      [].forEach.call(sel.querySelectorAll('optgroup'), function (g) {
-        var any = [].some.call(g.querySelectorAll('option'), function (o) { return !o.hidden; });
-        g.hidden = !any;
-      });
-      live.textContent = t('s.count', { n: n });
-      var cur = sel.options[sel.selectedIndex];
-      if (q && cur && cur.hidden) {
-        var first = [].filter.call(sel.options, function (o) { return !o.hidden; })[0];
-        if (first) { sel.value = first.value; render(); }
-      }
-    }
-    inp.addEventListener('input', apply);
-    inp.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') { inp.value = ''; apply(); }
-      if (e.key === 'Enter') { e.preventDefault(); sel.focus(); }
-      if (e.key === 'ArrowDown') { e.preventDefault(); sel.focus(); }
-    });
-  }
 
   /* ---------- not verified ---------- */
 
@@ -1281,8 +1249,6 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     $('pl2-from').value = st.from; if ($('pl2-arr')) $('pl2-arr').value = st.arr; if ($('pl2-to')) $('pl2-to').value = st.to; if ($('pl2-date') && !$('pl2-date').value) $('pl2-date').value = st.date; if ($('pl2-retdate') && !$('pl2-retdate').value) $('pl2-retdate').value = st.retdate;
     ['pl2-from', 'pl2-arr', 'pl2-to'].forEach(function (id) { var el = $(id); if (el) el.addEventListener('change', function () { st.airline = ''; st.airExplicit = false; st.colPick = []; }); });
     if ($('pl2-to')) $('pl2-to').addEventListener('change', function () { BADTO = ''; }); if ($('pl2-arr')) $('pl2-arr').addEventListener('change', function () { BADTO = ''; });
-    /* 16/12/2026 v2: departure search with the same rules (no match = selection and budget unchanged; a city proposes all its airports, main first) */
-    if (APX || Object.keys(DEP).length > 13) { if (window.PCCDestSearch) window.PCCDestSearch.attach($('pl2-from'), { kind: 'dep', lang: LANG, inputClass: 'pl2-search', placeholder: t('s.from'), countries: CTX && CTX.countries, airports: APX && APX.airports, dataUrl: '/assets/data/pcc-dest-aliases.json?v=20261216ds2' }); else addSearch('pl2-from', 's.from'); }
     /* 16/12/2026: destination search = exact / prefix match only, never a stale or first pick (pcc-dest-search.js) */
     if ($('pl2-to') && (CTX || Object.keys(DST).length > 4) && window.PCCDestSearch) window.PCCDestSearch.attach($('pl2-to'), { lang: LANG, inputClass: 'pl2-search', countries: CTX && CTX.countries, airports: APX && APX.airports, dataUrl: '/assets/data/pcc-dest-aliases.json?v=20261216ds2' });
     $('pl2-w').value = st.weight; $('pl2-cw').value = st.carrier; if ($('pl2-n')) $('pl2-n').value = st.nights;
