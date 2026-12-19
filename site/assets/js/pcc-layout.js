@@ -168,21 +168,8 @@
     h += '<div><dt>' + esc(T.pet) + '</dt><dd>' + esc(txt(petBtn)) + (wkg ? ' · ' + esc(wkg) + ' kg' : '') + '</dd></div>';
     h += '<div><dt>' + esc(T.mode) + '</dt><dd>' + esc(txt(modeBtn)) + '</dd></div>';
     if (clsBtn && modeBtn && d.getElementById('pl2-mode').querySelector('button[aria-pressed="true"][data-v="cabin"]')) h += '<div><dt>' + esc(T.cls) + '</dt><dd>' + esc(txt(clsBtn)) + '</dd></div>';
-    /* 16/12/2026 re-review PR #32: the summary names only the selected airline (the budget follows the user's choice) */
-    h += '<div><dt>' + esc(T.airline) + '</dt><dd>' + esc(selName || T.noAir) + '</dd></div>';
+    /* 17/12/2026 (Marc via Manager): the summary keeps the route only (no airline, no amount); the airline comparison right below carries every price */
     h += '</dl>';
-    /* 16/12/2026 missing-prices fix: never a bare "—". No airline -> the planner's translated reason; no ticket estimate for this departure but known official fees -> show those fees with the reason */
-    var unvMsg = air.querySelector('.pl2-unv-msg') || bud.querySelector('.pl2-unv-short');
-    var offTd = offRow ? offRow.querySelector('td') : null, hasNum = function (el) { return !!(el && /\d/.test(el.textContent || '')); };
-    var totL = totRow ? totRow.querySelector('th').innerHTML : esc(T.total), totH;
-    if (totVal && !hasNum(totVal) && hasNum(offTd)) { totL = esc(T.fees); totH = offTd.innerHTML + ' <small class="pcc-sum-note">' + esc(totVal.textContent.trim()) + '</small>'; }
-    else if (totVal) totH = totVal.innerHTML;
-    else if (offTd) totH = offTd.innerHTML;
-    else totH = '<span class="pcc-sum-unv">' + (unvMsg ? unvMsg.innerHTML : esc(T.noAir)) + '</span>';
-    /* 16/12/2026 (Marc): the planner's « Budget complet » headline (fees + seen ticket of the same airline + estimates) is the trip total */
-    var fullL = bud.querySelector('#pl2-full .pl2-full-l'), fullV = bud.querySelector('#pl2-full .pl2-full-v');
-    if (fullL && fullV) { totL = fullL.innerHTML; totH = fullV.innerHTML; }
-    h += '<div class="pcc-sum-total"><span class="pcc-sum-total-l">' + totL + '</span><b class="pcc-sum-total-v">' + totH + '</b></div>';
     /* missing ?airline= */
     var qa = qAirline();
     if (qa && !air.querySelector('[data-airline="' + qa.replace(/"/g, '') + '"]') && !air.querySelector('[data-airline-unavailable="' + qa.replace(/"/g, '') + '"]')) {
@@ -196,12 +183,14 @@
     budSec.classList.add('pcc-sec', 'pcc-sec-budget');
     tlSec.classList.add('pcc-sec', 'pcc-sec-check');
     if (sum.parentNode !== airSec.parentNode || sum.nextSibling !== airSec) airSec.parentNode.insertBefore(sum, airSec);
+    /* 17/12/2026: the comparison columns come right after the summary, before the airline catalogue */
+    if (sum.nextSibling !== budSec) airSec.parentNode.insertBefore(budSec, airSec);
     if (window.PCC_PLANNER_SUMROUTE) window.PCC_PLANNER_SUMROUTE();   /* summary is in the DOM now */
     var anchor = work.nextSibling;
     if (work2) {
       work2.classList.add('pcc-stack');
       /* budget before checklist */
-      if (budSec.parentNode === work2 && tlSec.parentNode === work2 && budSec.nextSibling !== tlSec) work2.insertBefore(budSec, tlSec);
+      /* 17/12/2026: the budget (comparison) now sits after the summary */
     }
     if (rulesSec) { (work2 || work).parentNode.insertBefore(rulesSec, (work2 || work).nextSibling); }
 
@@ -244,6 +233,10 @@
       ans.parentNode.insertBefore(m, ans);
     }
     /* order: summary, airline (itinerary), budget (fees), checklist, rules */
+    /* 17/12/2026: the official-fees fold is replaced by the comparison columns (#gen-compare) */
+    var cmp = out.querySelector('#gen-compare');
+    if (cmp) cmp.classList.add('pcc-sec', 'pcc-sec-budget');
+    if (folds && !fees && check) { check.classList.add('pcc-sec', 'pcc-sec-check'); check.open = true; if (itin && itin.nextSibling !== folds) itin.parentNode.insertBefore(folds, itin.nextSibling); }
     if (folds && fees && check) {
       fees.classList.add('pcc-sec', 'pcc-sec-budget'); check.classList.add('pcc-sec', 'pcc-sec-check');
       fees.open = true; check.open = true;
@@ -345,5 +338,5 @@
     });
   }
 
-  w.PCCLayout = { planner: planner, desk: desk };
+  w.PCCLayout = { planner: planner, desk: desk, translate: function (root) { translateTree(root, lang()); } };
 })(window, document);

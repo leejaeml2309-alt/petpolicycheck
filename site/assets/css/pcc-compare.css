@@ -1,0 +1,640 @@
+/* pcc-compare 20261219p1 · P1 airline comparison columns (public 3 cols / Pro 6+ cols).
+   End monochrome dark navy: crisp bright surfaces, distinct zone colors, RED wide highlighter for critical clauses,
+   separate PC (>= 1024px, zero horizontal scroll) and Mobile (<= 768px / 390px, sticky row labels + horizontal column scroll). */
+
+.pcmp-h { margin: 0 0 10px; font-size: 1.05rem; font-weight: 800; color: #0f2942; }
+
+/* Systematic RED warning banner */
+.pcmp-crit-banner {
+  margin: 0 0 14px;
+  padding: 12px 15px;
+  background: #fef2f2;
+  border: 2px solid #dc2626;
+  border-left: 6px solid #b91c1c;
+  border-radius: 10px;
+  color: #8f1111;
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+/* Critical clause RED wide highlighter (never white on dark navy) */
+.pcmp-crit-hl {
+  display: block;
+  margin: 6px 0;
+  padding: 6px 10px;
+  background: #fde2e1;
+  border-left: 4px solid #d92d20;
+  border-radius: 6px;
+  color: #8f1111;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.pcmp-crit-hl.pcmp-crit-sm { margin-top: 6px; padding: 4px 8px; font-size: 0.78rem; }
+
+/* Airport typo-tolerant combobox */
+.pcmp-combo { position: relative; width: 100%; }
+.pcmp-combo-in {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f2942;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.pcmp-combo-in:focus { outline: 2px solid #2563eb; outline-offset: 1px; border-color: #2563eb; }
+.pcmp-combo-native { position: absolute !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; overflow: hidden !important; }
+.pcmp-combo-list {
+  position: absolute;
+  left: 0; right: 0; top: calc(100% + 4px);
+  z-index: 60;
+  margin: 0; padding: 4px 0;
+  list-style: none;
+  background: #ffffff;
+  border: 1.5px solid #94a3b8;
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(15, 41, 66, 0.18);
+  max-height: 260px;
+  overflow-y: auto;
+}
+.pcmp-combo-list li {
+  padding: 8px 12px;
+  font-size: 0.88rem;
+  color: #0f2942;
+  cursor: pointer;
+}
+.pcmp-combo-list li.is-act, .pcmp-combo-list li:hover { background: #eff6ff; color: #1d4ed8; font-weight: 700; }
+.pcmp-combo-list li.pcmp-combo-empty { color: #64748b; cursor: default; font-style: italic; }
+
+/* Paired airport + date form boxes */
+.p1-pair-group {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1.5px solid #dbe4f0;
+  border-radius: 10px;
+}
+.p1-pair-group.is-dep { border-left: 4px solid #0f766e; }
+.p1-pair-group.is-arr { border-left: 4px solid #2563eb; }
+
+/* Comparison table wrapper */
+.pcmp-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #ffffff;
+  border: 1.5px solid #d5dde8;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(15, 41, 66, 0.06);
+}
+#pl2-app .pcmp-t, #gen-out .pcmp-t, .pcmp-t {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  background: #ffffff;
+  color: #162436;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  margin: 0;
+}
+#pl2-app .pcmp-t th, #pl2-app .pcmp-t td,
+#gen-out .pcmp-t th, #gen-out .pcmp-t td,
+.pcmp-t th, .pcmp-t td {
+  padding: 11px 12px;
+  vertical-align: top;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  border-right: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #162436;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+.pcmp-t tr > *:last-child { border-right: 0; }
+.pcmp-t thead th {
+  background: #f1f5f9;
+  color: #0f2942;
+  font-weight: 800;
+  border-bottom: 2px solid #cbd5e1;
+}
+.pcmp-t thead th:first-child,
+.pcmp-t tbody th[scope="row"] {
+  width: 175px;
+  min-width: 155px;
+  background: #f8fafc;
+  color: #0f2942;
+  font-weight: 700;
+  font-size: 0.83rem;
+}
+
+/* Harmonized distinct row tints (end monochrome dark navy) */
+.pcmp-t tbody tr.pcmp-r-tk td { background: #f4f8ff; }
+.pcmp-t tbody tr.pcmp-r-tk th { background: #eaf2ff; color: #1e3a8a; }
+.pcmp-t tbody tr.pcmp-r-fee td { background: #f3fbf8; }
+.pcmp-t tbody tr.pcmp-r-fee th { background: #e6f7f1; color: #0f5132; }
+.pcmp-t tbody tr.pcmp-r-cab td { background: #ffffff; }
+.pcmp-t tbody tr.pcmp-r-cab th { background: #f8fafc; color: #0f2942; }
+.pcmp-t tbody tr.pcmp-r-vet td { background: #fffdf5; }
+.pcmp-t tbody tr.pcmp-r-vet th { background: #fef7e0; color: #854d0e; }
+.pcmp-t tbody tr.pcmp-r-adm td { background: #f7f9fc; }
+.pcmp-t tbody tr.pcmp-r-adm th { background: #eef2f8; color: #1e3a5f; }
+.pcmp-t tbody tr.pcmp-tot-r td,
+.pcmp-t tbody tr.pcmp-tot-r th {
+  background: #f8fafc;
+  border-top: 2px solid #94a3b8;
+  border-bottom: 0;
+  padding: 12px 10px;
+}
+
+/* Header cell */
+.pcmp-head { display: flex; flex-direction: column; gap: 6px; }
+.pcmp-sel {
+  width: 100%;
+  max-width: 100%;
+  padding: 6px 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #0f2942;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+}
+.pcmp-name { font-size: 0.98rem; font-weight: 800; color: #0f2942; text-decoration: none; }
+a.pcmp-name:hover { color: #1d4ed8; text-decoration: underline; }
+.pcmp-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+
+/* Distinct status pills (never same color for two statuses) */
+.pcmp-b {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: normal;
+}
+.pcmp-b.is-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.pcmp-b.is-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.pcmp-b.is-np { background: #e2e8f0; color: #334155; border: 1px solid #cbd5e1; }
+.pcmp-b.is-bad { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.pcmp-b.is-est { background: #fef3c7; color: #854d0e; border: 1px solid #fde68a; }
+.pcmp-b.is-off { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+
+/* Ticket cell */
+.pcmp-tk { display: flex; flex-direction: column; gap: 5px; }
+.pcmp-cls-pill {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #e0e7ff;
+  color: #3730a3;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.pcmp-price { font-size: 1.25rem; font-weight: 900; color: #0f2942; line-height: 1.2; }
+.pcmp-price-sm { font-size: 1.05rem; font-weight: 800; color: #0f2942; }
+.pcmp-tk-m { font-size: 0.75rem; color: #475569; line-height: 1.35; }
+.pcmp-cta {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 7px 10px;
+  background: #1d4ed8;
+  color: #ffffff !important;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+}
+.pcmp-cta:hover { background: #1e40af; }
+
+/* Cabin conditions */
+.pcmp-allow { margin: 0 0 6px; padding-left: 16px; }
+.pcmp-allow li { margin: 2px 0; color: #14532d; font-weight: 600; font-size: 0.82rem; }
+.pcmp-allow-one { margin: 0 0 6px; }
+.pcmp-wt { display: inline-block; margin-left: 4px; color: #334155; font-weight: 600; }
+.pcmp-more-link { display: inline-block; margin-top: 4px; font-size: 0.78rem; font-weight: 700; color: #1d4ed8; text-decoration: none; }
+.pcmp-more-link:hover { text-decoration: underline; }
+
+/* Lines & notes */
+.pcmp-l { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.pcmp-l li { font-size: 0.81rem; line-height: 1.35; }
+.pcmp-ll { color: #334155; }
+.pcmp-lv { font-weight: 800; color: #0f2942; }
+.pcmp-sub { display: block; font-size: 0.74rem; color: #475569; margin-top: 2px; }
+.pcmp-orig { color: #64748b; }
+.pcmp-unk { color: #92400e; font-weight: 700; }
+.pcmp-na { margin: 0; font-size: 0.8rem; color: #475569; }
+.pcmp-na.is-warn { color: #92400e; font-weight: 700; }
+.pcmp-src { font-size: 0.73rem; color: #1d4ed8; text-decoration: underline; }
+
+/* Single boxed TOTAL at bottom of column */
+.pcmp-tot {
+  padding: 11px 10px;
+  background: #edf5ff;
+  border: 2px solid #1d4ed8;
+  border-radius: 10px;
+  color: #0f2942;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.pcmp-big { font-size: 1.28rem; font-weight: 900; color: #0b2239; line-height: 1.15; }
+.pcmp-x-tot { font-size: 0.82rem; font-weight: 700; color: #1e3a8a; }
+.pcmp-sub-bd { color: #1e3a5f; font-weight: 700; }
+
+/* Pro discreet "Voir plus d'options" button */
+.pcmp-more-wrap { margin: 12px 0 6px; text-align: center; }
+.pcmp-more-btn {
+  padding: 8px 16px;
+  background: #f8fafc;
+  color: #1e3a8a;
+  border: 1.5px solid #93c5fd;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pcmp-more-btn:hover { background: #eff6ff; border-color: #2563eb; }
+
+.pcmp-note { margin: 8px 0 0; font-size: 0.78rem; color: #475569; line-height: 1.45; }
+.pcmp-fx { color: #64748b; }
+
+/* ---- PC layout (>= 1024px): zero horizontal scroll for 3 public columns, 6 full-width in Pro ---- */
+@media (min-width: 1024px) {
+  .pcmp-wrap.is-pub { overflow-x: visible; }
+  .pcmp-wrap.is-pub .pcmp-t { table-layout: fixed; width: 100%; }
+  .pcmp-wrap.is-pub .pcmp-t thead th:first-child,
+  .pcmp-wrap.is-pub .pcmp-t tbody th[scope="row"] { width: 160px; min-width: 145px; }
+  .pcmp-wrap.is-pro .pcmp-t[data-cols="6"] { table-layout: fixed; width: 100%; }
+  .pcmp-wrap.is-pro .pcmp-t[data-cols="6"] thead th:first-child,
+  .pcmp-wrap.is-pro .pcmp-t[data-cols="6"] tbody th[scope="row"] { width: 150px; min-width: 140px; }
+}
+
+/* ---- Mobile layout (<= 768px / 390px): sticky row labels left, horizontal column scroll, concise cells ---- */
+@media (max-width: 768px) {
+  .pcmp-crit-banner { font-size: 0.84rem; padding: 10px 12px; }
+  .pcmp-wrap { overflow-x: auto; }
+  .pcmp-t { table-layout: auto; min-width: max-content; font-size: 0.8rem; }
+  .pcmp-t thead th:first-child,
+  .pcmp-t tbody th[scope="row"] {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    width: 118px;
+    min-width: 118px;
+    max-width: 122px;
+    box-shadow: 2px 0 6px rgba(15, 41, 66, 0.08);
+    font-size: 0.76rem;
+    padding: 9px 8px;
+  }
+  .pcmp-t thead th:first-child { z-index: 4; }
+  .pcmp-t thead th:not(:first-child),
+  .pcmp-t tbody td {
+    width: 215px;
+    min-width: 205px;
+    max-width: 230px;
+    padding: 9px 10px;
+  }
+  .pcmp-price { font-size: 1.08rem; }
+  .pcmp-big { font-size: 1.12rem; }
+  .pcmp-cta { padding: 6px 8px; font-size: 0.74rem; }
+}
+
+/* ---- Print / PDF (Pet Desk Pro): clean compact table, no form ---- */
+@media print {
+  .pcmp-sel, .pcmp-more-wrap, .pcmp-cta { display: none !important; }
+  .pcmp-wrap { overflow: visible !important; border: 1px solid #94a3b8; box-shadow: none; }
+  .pcmp-t { table-layout: fixed !important; width: 100% !important; font-size: 9pt !important; }
+  .pcmp-t th, .pcmp-t td { padding: 6px 7px !important; }
+  .pcmp-crit-banner, .pcmp-crit-hl { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* 19/12/2026 (Marc via Manager): scope badge "1 person + 1 dog or 1 cat (round-trip)" at the top of the form + discreet reminder above results */
+.p1-scope {
+  display: inline-block;
+  margin: 2px 0 12px;
+  padding: 6px 12px;
+  background: #fff7e0;
+  border: 1.5px solid #e0b64a;
+  border-radius: 999px;
+  color: #6b4400;
+  font-size: 0.86rem;
+  font-weight: 800;
+  line-height: 1.35;
+  max-width: 100%;
+}
+.gen-wiz .p1-scope { margin: 0 0 12px; }
+.pcmp-scope { margin: 0 0 8px; font-size: 0.8rem; font-weight: 700; color: #475569; }
+@media (max-width: 480px) { .p1-scope { font-size: 0.8rem; padding: 5px 10px; } }
+@media print { .p1-scope { display: none !important; } }
+
+/* 19/12/2026 p3 (Marc via Manager, ask-wn7nww): one harmonized colour per airline column (header banner, column borders, boxed TOTAL frame),
+   very light column tint so text stays crisp; wide RED marker for critical alerts, wide AMBER marker for important points. */
+.pcmp-t { --c1: #1f6fd1; --c1h: #1b5fb5; --c1t: #f4f8fe; --c2: #0f8a5f; --c2h: #0c7550; --c2t: #f3faf7; --c3: #6d4fd1; --c3h: #5d41b8; --c3t: #f7f5fd;
+  --c4: #0e7f8c; --c4h: #0b6c77; --c4t: #f2fafa; --c5: #a35f2d; --c5h: #8c5026; --c5t: #fdf8f4; --c6: #c2506a; --c6h: #a8435b; --c6t: #fdf5f7; }
+.pcmp-t .pcmp-c1 { --cc: var(--c1); --cch: var(--c1h); --cct: var(--c1t); }
+.pcmp-t .pcmp-c2 { --cc: var(--c2); --cch: var(--c2h); --cct: var(--c2t); }
+.pcmp-t .pcmp-c3 { --cc: var(--c3); --cch: var(--c3h); --cct: var(--c3t); }
+.pcmp-t .pcmp-c4 { --cc: var(--c4); --cch: var(--c4h); --cct: var(--c4t); }
+.pcmp-t .pcmp-c5 { --cc: var(--c5); --cch: var(--c5h); --cct: var(--c5t); }
+.pcmp-t .pcmp-c6 { --cc: var(--c6); --cch: var(--c6h); --cct: var(--c6t); }
+/* column body: very light tint + column side borders */
+#pl2-app .pcmp-t tbody td.pcmp-c, #gen-out .pcmp-t tbody td.pcmp-c, .pcmp-t tbody td.pcmp-c {
+  background: var(--cct);
+  border-left: 2px solid var(--cc);
+  border-right: 2px solid var(--cc);
+}
+#pl2-app .pcmp-t tbody tr.pcmp-tot-r td.pcmp-c, .pcmp-t tbody tr.pcmp-tot-r td.pcmp-c { border-bottom: 3px solid var(--cc); }
+/* header banner in the column colour (metro line rule paints every thead th, hence the higher specificity) */
+html body .pcmp-t thead th.pcmp-c[data-x], html body .pcmp-t thead th.pcmp-c, html[data-ppc-line][data-ppc-line] body main .pcmp-t thead th.pcmp-c {
+  background: var(--cch) !important;
+  color: #ffffff !important;
+  border-top: 0 !important;
+  border-left: 2px solid var(--cch) !important;
+  border-right: 2px solid var(--cch) !important;
+  border-bottom: 4px solid color-mix(in srgb, var(--cch) 70%, #000) !important;
+}
+html body .pcmp-t thead th.pcmp-c .pcmp-name, html body .pcmp-t thead th.pcmp-c a.pcmp-name { color: #ffffff !important; }
+html body .pcmp-t thead th.pcmp-c a.pcmp-name:hover { color: #ffffff !important; text-decoration: underline; }
+html body .pcmp-t thead th.pcmp-c .pcmp-sel { border-color: rgba(255,255,255,.7); }
+/* boxed TOTAL framed in the column colour */
+.pcmp-t td.pcmp-c .pcmp-tot { border: 3px solid var(--cc); background: #ffffff; box-shadow: inset 0 4px 0 color-mix(in srgb, var(--cc) 18%, #fff); }
+.pcmp-t td.pcmp-c .pcmp-x-tot { color: var(--cch); }
+
+/* Wide RED marker highlighter: critical alerts & restrictions */
+.pcmp-crit-hl {
+  display: block;
+  margin: 6px 0;
+  padding: 3px 8px;
+  background: linear-gradient(transparent 8%, #ffd1cf 8%, #ffd1cf 94%, transparent 94%);
+  border-left: 5px solid #d4201a;
+  border-radius: 3px;
+  color: #8a0f0c;
+  font-weight: 800;
+  box-decoration-break: clone;
+}
+.pcmp-crit-banner {
+  background: linear-gradient(transparent 10%, #ffd1cf 10%, #ffd1cf 92%, transparent 92%), #fff;
+  border: 2px solid #d4201a;
+  border-left: 7px solid #b3160f;
+  color: #8a0f0c;
+}
+/* Wide AMBER marker highlighter: important points */
+.pcmp-imp-hl {
+  display: inline;
+  padding: 1px 6px;
+  background: linear-gradient(transparent 12%, #ffe27a 12%, #ffe27a 92%, transparent 92%);
+  border-radius: 2px;
+  color: #4a3200;
+  font-weight: 800;
+  line-height: 1.6;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.pcmp-tags .pcmp-imp-hl { font-size: 0.74rem; }
+.pcmp-allow li.is-imp { color: #4a3200; }
+@media print { .pcmp-imp-hl, .pcmp-t thead th.pcmp-c, .pcmp-t td.pcmp-c { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+/* 19/12/2026 p5: "0 results + nearby departure airports" block (planner + Pet Desk Pro) */
+.pcmp-zero{border:2px solid #d97706;border-left-width:6px;border-radius:10px;background:#fffbeb;color:#1f2937;padding:12px 14px;margin:8px 0 12px}
+.pcmp-zero-t{margin:0 0 6px;font-size:1.02em}
+.pcmp-zero-t b{background:linear-gradient(transparent 35%,#fde68a 35%);padding:0 3px}
+.pcmp-zero-route{font-weight:600;margin-left:4px}
+.pcmp-zero-near,.pcmp-zero-none{margin:0 0 8px}
+.pcmp-zero-list{display:flex;flex-wrap:wrap;gap:8px}
+.pcmp-zero-alt{cursor:pointer;border:1.5px solid #0f766e;border-radius:999px;background:#fff;color:#0f766e;padding:8px 14px;font:inherit;font-weight:600;min-height:40px}
+.pcmp-zero-alt:hover,.pcmp-zero-alt:focus-visible{background:#0f766e;color:#fff}
+
+/* 19/12/2026 p6 (Marc via Manager, ask-defcil): safety nets (cargo freight / no fare) */
+.pcmp-safe { margin: .4rem 0; }
+.pcmp-cargo-box, .pcmp-noprice-box { border: 2px solid #c0392b; border-radius: 12px; padding: .8rem 1rem; background: #fff6f4; margin: .5rem 0 .8rem; }
+.pcmp-noprice-box { border-color: #2f6fb5; background: #f3f8fd; }
+.pcmp-cargo-t, .pcmp-noprice-t { margin: 0 0 .35rem; font-size: 1.08rem; }
+.pcmp-cargo-why, .pcmp-cargo-sol, .pcmp-noprice-x { margin: .3rem 0; }
+.pcmp-cta-live { display: inline-block; font-weight: 700; padding: .6rem 1rem; border-radius: 10px; background: #2f6fb5; color: #fff !important; text-decoration: none; min-height: 40px; }
+.pcmp-safe-fees { border: 1px solid rgba(128,140,180,.45); border-radius: 12px; padding: .7rem .9rem; margin-top: .6rem; }
+.pcmp-safe-cols { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem 1.2rem; }
+@media (max-width: 640px) { .pcmp-safe-cols { grid-template-columns: 1fr; } }
+.pcmp-safe-lbl { font-weight: 700; margin: .2rem 0; }
+.pcmp-safe-sub { margin-top: .6rem; }
+.pcmp-cargo-add { display: block; font-size: 1rem; }
+
+/* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): horizontal rows (1 row = 1 airline) on PC, stacked compact cards on mobile */
+.pcmp-rows, .pcmp-cards { --c1: #1f6fd1; --c1h: #1b5fb5; --c1t: #f4f8fe; --c2: #0f8a5f; --c2h: #0c7550; --c2t: #f3faf7; --c3: #6d4fd1; --c3h: #5d41b8; --c3t: #f7f5fd;
+  --c4: #0e7f8c; --c4h: #0b6c77; --c4t: #f2fafa; --c5: #a35f2d; --c5h: #8c5026; --c5t: #fdf8f4; --c6: #c2506a; --c6h: #a8435b; --c6t: #fdf5f7; }
+.pcmp-c1 { --cc: var(--c1); --cch: var(--c1h); --cct: var(--c1t); } .pcmp-c2 { --cc: var(--c2); --cch: var(--c2h); --cct: var(--c2t); } .pcmp-c3 { --cc: var(--c3); --cch: var(--c3h); --cct: var(--c3t); }
+.pcmp-c4 { --cc: var(--c4); --cch: var(--c4h); --cct: var(--c4t); } .pcmp-c5 { --cc: var(--c5); --cch: var(--c5h); --cct: var(--c5t); } .pcmp-c6 { --cc: var(--c6); --cch: var(--c6t); }
+.pcmp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pcmp-cards { display: none; }
+.pcmp-rows { overflow-x: auto; }
+html body .pcmp-rt, html body main .pcmp-rt { width: 100%; border-collapse: separate; border-spacing: 0 4px; table-layout: auto; margin: 0; }
+html body .pcmp-rt thead th, html[data-ppc-line] body main .pcmp-rt thead th { background: #0b1a44 !important; color: #f0d58c !important; font: 700 .72rem/1.2 Inter, system-ui, sans-serif; text-align: left; padding: 5px 7px !important; border: 0 !important; vertical-align: bottom; white-space: normal; }
+html body .pcmp-rt tbody tr.pcmp-arow > * { background: var(--cct) !important; border-top: 1px solid color-mix(in srgb, var(--cc) 45%, #fff) !important; border-bottom: 1px solid color-mix(in srgb, var(--cc) 45%, #fff) !important; padding: 5px 7px !important; vertical-align: middle; text-align: left; color: #0b1533; font-size: .8rem; line-height: 1.25; }
+html body .pcmp-rt tbody tr.pcmp-arow > :first-child { border-left: 5px solid var(--cc) !important; border-radius: 8px 0 0 8px; }
+html body .pcmp-rt tbody tr.pcmp-arow > :last-child { border-right: 1px solid color-mix(in srgb, var(--cc) 45%, #fff) !important; border-radius: 0 8px 8px 0; }
+.pcmp-rt .pcmp-air .pcmp-title { font-weight: 800; font-size: .86rem; line-height: 1.2; }
+.pcmp-rt .pcmp-air .pcmp-name, .pcmp-card .pcmp-name { color: var(--cch) !important; text-decoration: none; }
+.pcmp-rt .pcmp-tags, .pcmp-card .pcmp-tags { margin-top: 2px; }
+.pcmp-rt .pcmp-tags .pcmp-imp-hl, .pcmp-card .pcmp-tags .pcmp-imp-hl { font-size: .66rem; padding: 0 4px; }
+.pcmp-rt .pcmp-sel, .pcmp-card .pcmp-sel { display: block; margin-top: 3px; max-width: 170px; width: 100%; min-height: 26px; font-size: .72rem; padding: 1px 4px; }
+.pcmp-mode { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+.pcmp-mb { display: inline-block; padding: 1px 6px; border-radius: 999px; background: #e6f4ec; border: 1px solid #0f8a5f; color: #0b5d40; font-weight: 700; font-size: .7rem; white-space: nowrap; }
+.pcmp-mcrit { display: block; flex-basis: 100%; font-size: .7rem; font-weight: 800; color: #8a0f0c; background: linear-gradient(transparent 20%, #ffd1cf 20%); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.pcmp-tk2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 5px; }
+.pcmp-tk2 .pcmp-price { font-size: .98rem; font-weight: 800; }
+.pcmp-tk2 .pcmp-cls-pill { font-size: .64rem; }
+.pcmp-td-fee .pcmp-price-sm { font-size: .92rem; font-weight: 800; }
+.pcmp-td-fee .pcmp-sub, .pcmp-card .pcmp-sub { display: block; font-size: .66rem; }
+.pcmp-td-fee .pcmp-src, .pcmp-card .pcmp-src { display: none; }
+.pcmp-fees2 { display: flex; flex-direction: column; gap: 1px; font-size: .76rem; }
+.pcmp-f2 small { color: #3b4768; font-size: .66rem; margin-right: 2px; }
+.pcmp-tot2 { display: inline-block; border: 2.5px solid var(--cc) !important; border-radius: 8px; background: #fff; padding: 3px 7px; min-width: 0; }
+.pcmp-tot2 .pcmp-big { display: block; font-size: .98rem; line-height: 1.15; color: #050d26; white-space: nowrap; }
+.pcmp-tot2 .pcmp-sub { display: block; font-size: .62rem; line-height: 1.15; color: #3b4768; max-width: 150px; }
+.pcmp-cta2 { display: inline-block; padding: 5px 8px; border-radius: 8px; background: #0b1a44; color: #f0d58c !important; font-weight: 700; font-size: .72rem; text-decoration: none; white-space: nowrap; border: 1px solid #d9b765; }
+.pcmp-cta2:hover { background: #14275e; }
+@media (max-width: 1023px) {
+  .pcmp-rows { display: none; }
+  .pcmp-cards { display: grid; gap: 8px; }
+  .pcmp-card { border: 1px solid color-mix(in srgb, var(--cc) 45%, #fff); border-left: 5px solid var(--cc); border-radius: 10px; background: var(--cct); padding: 7px 9px; min-width: 0; }
+  .pcmp-card-h .pcmp-title { font-weight: 800; font-size: .95rem; }
+  .pcmp-card .pcmp-sel { max-width: 100%; min-height: 36px; font-size: 16px; }
+  .pcmp-card-mode { margin: 4px 0; }
+  .pcmp-card-g { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; margin: 0; }
+  .pcmp-card-g > div { min-width: 0; }
+  .pcmp-card-g dt { font-size: .66rem; color: #3b4768; font-weight: 700; }
+  .pcmp-card-g dd { margin: 0; font-size: .82rem; }
+  .pcmp-card-fees { grid-column: 1 / -1; }
+  .pcmp-card-fees .pcmp-fees2 { flex-direction: row; flex-wrap: wrap; gap: 2px 12px; }
+  .pcmp-card-b { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+  .pcmp-card-tot { display: flex; align-items: center; gap: 6px; }
+  .pcmp-card-tl { font-weight: 800; font-size: .74rem; }
+  .pcmp-card .pcmp-cta2 { min-height: 40px; display: inline-flex; align-items: center; font-size: .8rem; }
+}
+@media print { .pcmp-cards { display: none !important; } .pcmp-rows { display: block !important; overflow: visible; } }
+
+
+/* p7 compact rows */
+@media (min-width:1024px){
+  html body .pcmp-rt { border-spacing: 0 3px; table-layout: fixed; }
+  html body .pcmp-rt tbody tr.pcmp-arow > * { padding: 3px 6px !important; }
+  .pcmp-rt thead th:nth-child(1) { width: 23%; } .pcmp-rt thead th:nth-child(2) { width: 15%; } .pcmp-rt thead th:nth-child(3) { width: 13%; }
+  .pcmp-rt thead th:nth-child(4) { width: 11%; } .pcmp-rt thead th:nth-child(5) { width: 14%; } .pcmp-rt thead th:nth-child(6) { width: 14%; } .pcmp-rt thead th:nth-child(7) { width: 10%; }
+  .pcmp-rt .pcmp-air { display: grid; grid-template-columns: minmax(0,1fr); gap: 1px; }
+  .pcmp-rt .pcmp-tags { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pcmp-rt .pcmp-tags .pcmp-imp-hl, .pcmp-rt .pcmp-tags .pcmp-b { white-space: nowrap; }
+  .pcmp-rt .pcmp-sel { margin-top: 1px; max-width: 100%; min-height: 22px; height: 22px; }
+  .pcmp-tk2 .pcmp-b, .pcmp-tk2 .pcmp-imp-hl { font-size: .64rem; padding: 0 4px; line-height: 1.4; }
+  .pcmp-tot2 .pcmp-sub { max-width: none; }
+  /* Desk: comparison first in the result column, file header + short answer right below it */
+  .pcc2-desk #gen-out { display: flex; flex-direction: column; }
+  .pcc2-desk #gen-out > #gen-compare { order: -1; }
+  .pcc2-desk .gen-bar { order: -2; }
+  .pcc2-desk #gen-result { display: flex; flex-direction: column; }
+  .pcc2-desk #gen-out > header.gen-wl { padding: 2px 10px !important; }
+  .pcc2-desk #gen-out > header.gen-wl .gen-qr span { display: none; }
+  .pcc2-desk #gen-last { display: none !important; }
+}
+
+
+/* p7: desk 6 rows above the fold at 1366x768 */
+@media (min-width:1024px){
+  html body .pcmp-rt tbody tr.pcmp-arow > * { padding: 2px 6px !important; }
+  .pcmp-rt .pcmp-title, .pcmp-rt .pcmp-title .pcmp-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+  .pcmp-tot2 .pcmp-sub { display: none; }
+  .pcmp-tot2 { padding: 2px 6px; }
+  .pcmp-rt .pcmp-sel { min-height: 20px; height: 20px; }
+  .pcc2-desk .gen-bar button { min-height: 26px !important; padding: 2px 10px !important; }
+  .pcc2-desk #gen-compare .ppc-ticket__head { display: none !important; }
+  .pcc2-desk #gen-out > header.gen-wl, .pcc2-desk #gen-answer { }
+}
+
+
+/* p7: rows with long "not verified" texts (ES/DE/IT) stay compact; CTA stays inside its cell */
+@media (min-width:1024px){
+  html body .pcmp-rt { table-layout: fixed; }
+  .pcmp-rt thead th:nth-child(1) { width: 22%; } .pcmp-rt thead th:nth-child(2) { width: 14%; } .pcmp-rt thead th:nth-child(3) { width: 12%; }
+  .pcmp-rt thead th:nth-child(4) { width: 11%; } .pcmp-rt thead th:nth-child(5) { width: 15%; } .pcmp-rt thead th:nth-child(6) { width: 13%; } .pcmp-rt thead th:nth-child(7) { width: 13%; }
+  .pcmp-td-fee .pcmp-b, .pcmp-fees2 .pcmp-unk, .pcmp-tot2 .pcmp-unk { font-size: .66rem; line-height: 1.2; padding: 0 3px; }
+  .pcmp-fees2, .pcmp-f2, .pcmp-f2 b { line-height: 1.2; }
+  .pcmp-cta2 { white-space: normal; text-align: center; max-width: 100%; box-sizing: border-box; font-size: .68rem; padding: 3px 5px; line-height: 1.2; }
+  html body .pcmp-rt { border-spacing: 0 2px; }
+}
+
+
+/* p7: PC rows, the date badge (exact / closest cached dates) stays on one line; full detail remains in the cell tooltip */
+@media (min-width:1024px){
+  .pcmp-rt .pcmp-tk2 .pcmp-b, .pcmp-rt .pcmp-tk2 .pcmp-imp-hl { white-space: nowrap; font-size: .6rem; padding: 0 3px; }
+  .pcmp-rt thead th:nth-child(1) { width: 21%; } .pcmp-rt thead th:nth-child(2) { width: 14%; } .pcmp-rt thead th:nth-child(3) { width: 16%; }
+  .pcmp-rt thead th:nth-child(4) { width: 10%; } .pcmp-rt thead th:nth-child(5) { width: 15%; } .pcmp-rt thead th:nth-child(6) { width: 12%; } .pcmp-rt thead th:nth-child(7) { width: 12%; }
+  .pcmp-rt .pcmp-tags .pcmp-b, .pcmp-rt .pcmp-tags .pcmp-imp-hl { font-size: .62rem; }
+}
+
+/* 19/12/2026 p9 (Marc, ask-bkdtux + ask-y7ses2): PC horizontal table - nothing overflows its cell (TOTAL box vs action button, mode pills vs ticket price) */
+@media (min-width:1024px){
+  html body .pcmp-rt { table-layout: fixed; }
+  html body .pcmp-rt thead th:nth-child(1) { width: 20%; }
+  html body .pcmp-rt thead th:nth-child(2) { width: 16%; }
+  html body .pcmp-rt thead th:nth-child(3) { width: 13%; }
+  html body .pcmp-rt thead th:nth-child(4) { width: 10%; }
+  html body .pcmp-rt thead th:nth-child(5) { width: 13%; }
+  html body .pcmp-rt thead th:nth-child(6) { width: 17%; }
+  html body .pcmp-rt thead th:nth-child(7) { width: 11%; }
+  html body .pcmp-rt tbody tr.pcmp-arow > * { box-sizing: border-box; overflow-wrap: break-word; }
+  html body .pcmp-rt td *, html body .pcmp-rt th * { max-width: 100%; box-sizing: border-box; }
+  html body .pcmp-rt .pcmp-mb, html body .pcmp-rt .pcmp-mc, html body .pcmp-rt .pcmp-mcrit, html body .pcmp-rt .pcmp-b,
+  html body .pcmp-rt .pcmp-imp-hl, html body .pcmp-rt .pcmp-cls-pill { white-space: normal !important; overflow-wrap: break-word; max-width: 100%; }
+  html body .pcmp-rt .pcmp-mcrit { overflow: visible; text-overflow: clip; }
+  html body .pcmp-rt .pcmp-tags { white-space: normal; overflow: visible; text-overflow: clip; }
+  html body .pcmp-rt .pcmp-tags .pcmp-b, html body .pcmp-rt .pcmp-tags .pcmp-imp-hl { white-space: normal !important; }
+  html body .pcmp-rt .pcmp-tot2 { display: inline-block; max-width: 100%; box-sizing: border-box; padding: 2px 5px; }
+  html body .pcmp-rt .pcmp-tot2 .pcmp-big { white-space: normal; overflow-wrap: break-word; font-size: .9rem; }
+  html body .pcmp-rt .pcmp-cta2 { white-space: normal; max-width: 100%; box-sizing: border-box; text-align: center; padding: 4px 6px; }
+}
+/* p9: functional pill colours (green = allowed only, amber = cargo / partner only or to verify, red = refused) */
+html body .pcmp-mb.is-cargo, html body .pcmp-mb.is-check { background: #fef3c7 !important; border-color: #d97706 !important; color: #92400e !important; -webkit-text-fill-color: #92400e !important; }
+html body .pcmp-mb.is-no, html body .pcmp-mc.is-no { display: inline-block; padding: 1px 6px; border-radius: 999px; background: #fee2e2 !important; border: 1px solid #dc2626 !important; color: #991b1b !important; -webkit-text-fill-color: #991b1b !important; font-weight: 700; font-size: .7rem; }
+/* p9: long airline names (e.g. "Alaska Airlines (and Hawaiian Airlines)") wrap inside the airline cell instead of running over the next column */
+@media (min-width:1024px){
+  html body .pcmp-rt .pcmp-title, html body .pcmp-rt .pcmp-title .pcmp-name { min-width: 0; max-width: 100%; }
+  html body .pcmp-rt .pcmp-air, html body .pcmp-rt .pcmp-air > * { min-width: 0; max-width: 100%; }
+  html body .pcmp-rt .pcmp-title .pcmp-name > span { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+}
+
+/* ===== p13 (Marc, 19/12/2026) ===== */
+/* Airport dropdown grouped by country */
+.pcmp-combo-list li.pcmp-combo-grp { padding: 7px 12px 4px; font: 800 .72rem/1.2 Inter, system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #0b1a44; background: #eef2f8; border-top: 1px solid #d6deea; cursor: default; position: sticky; top: 0; z-index: 1; }
+.pcmp-combo-list li.pcmp-combo-grp:first-child { border-top: 0; }
+/* Comparison table headers: crisp white on navy */
+html body .pcmp-rt thead th, html[data-ppc-line] body main .pcmp-rt thead th,
+html body .pcmp-rt thead th *, html body .pcmp-t thead th.pcmp-c, html body .pcmp-t thead th.pcmp-c * {
+  color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;
+}
+/* Headers never break mid-word */
+html body .pcmp-rt thead th, html body .pcmp-t thead th, html body .pcmp-rt thead th *, html body .pcmp-t thead th * {
+  word-break: normal !important; overflow-wrap: normal !important; word-wrap: normal !important; hyphens: none !important;
+}
+/* Google Flights / action buttons: white text on navy */
+html body a.pcmp-cta, html body a.pcmp-cta2, html body .pcmp-cta, html body .pcmp-cta * , html body a.pcmp-cta-live {
+  color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;
+}
+/* Wider pet-fee column so SUPPLÉMENT fits on one line */
+@media (min-width: 769px) {
+  html body .pcmp-rt thead th:nth-child(1) { width: 21% !important; }
+  html body .pcmp-rt thead th:nth-child(2) { width: 14% !important; }
+  html body .pcmp-rt thead th:nth-child(3) { width: 13% !important; }
+  html body .pcmp-rt thead th:nth-child(4) { width: 14% !important; }
+  html body .pcmp-rt thead th:nth-child(5) { width: 14% !important; }
+  html body .pcmp-rt thead th:nth-child(6) { width: 13% !important; }
+  html body .pcmp-rt thead th:nth-child(7) { width: 11% !important; }
+}
+/* p13 (Marc, 19/12/2026): no airline selector in the left form, no « all airlines » checkbox, no per-row airline select */
+#gen-air-list, #gen-air-lead, .gen-panel[data-step="3"] > h2[data-gen-t="gen_air_h"], label.gen-check-all, #gen-all-air, select.pcmp-sel, .pcmp-more-wrap { display: none !important; }
+/* p13: beat the ticket-ink link rule and the metro-line header rule (higher specificity, both !important) */
+html[data-ppc-line][data-ppc-line] body main .pcmp-rt thead th, html body main .pcmp-rt thead th, html body main .pcmp-rt thead th *,
+html[data-ppc-line][data-ppc-line] body main #pl2-app .pcmp-rt thead th, html body main #pl2-app .pcmp-rt thead th * {
+  color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;
+}
+html body main.gen .ppc-ticket .ppc-ticket__body a.pcmp-cta, html body main.gen .ppc-ticket .ppc-ticket__body a.pcmp-cta2,
+html body main.gen .ppc-ticket .ppc-ticket__body a.pcmp-cta:link, html body main.gen .ppc-ticket .ppc-ticket__body a.pcmp-cta2:link,
+html body main .pcmp-rt a.pcmp-cta2, html body main #pl2-app .pcmp-rt a.pcmp-cta2, html body main .pcmp-cards a.pcmp-cta2, html body .pcmp-card a.pcmp-cta2,
+html body main.gen .ppc-ticket .ppc-ticket__body a.pcmp-cta *, html body main .pcmp-rt a.pcmp-cta2 * {
+  color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;
+}
+ul.pcmp-combo-list li.pcmp-combo-grp, ul.pcmp-combo-list li.pcmp-combo-grp:hover { color: #0b1a44 !important; -webkit-text-fill-color: #0b1a44 !important; background: #e8edf6 !important; }
+/* p13: planner comparison header keeps its navy background (layout section rule made it light) + white text in every language (EN metro rule) */
+html body #pl2-app .pcc-sec .pcmp-rt thead th, html body #pl2-app .pcmp-rt thead th, html body #gen-out .pcmp-rt thead th,
+html[data-ppc-line][data-ppc-line] body main #pl2-app .pcmp-rt thead th {
+  background: #0b1a44 !important; background-color: #0b1a44 !important;
+}
+html[data-ppc-line][data-ppc-line] body main #pl2-app .pcc-sec .pcmp-rt thead th, html body main #pl2-app .pcc-sec .pcmp-rt thead th,
+html[data-ppc-line][data-ppc-line] body main #pl2-app .pcc-sec .pcmp-rt thead th *, html body main #pl2-app .pcc-sec .pcmp-rt thead th * {
+  color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;
+}
+
+/* ===== 19/12/2026 p14 (Marc): public planner, 0 cached Aviasales fares -> comparison table kept ===== */
+.pcmp-nf-banner{margin:8px 0 10px;padding:10px 14px;border-radius:10px;border:1.5px solid #0b1a44;border-left:6px solid #d9b765;background:#eef2fb;color:#0b1a44!important;-webkit-text-fill-color:#0b1a44!important;font-weight:700;font-size:.92rem;line-height:1.4}
+.pcmp-mode-exact{display:block;width:fit-content;margin:0 0 4px;padding:2px 8px;border-radius:999px;background:#0b1a44;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;font-weight:800;font-size:.78rem;white-space:nowrap}
+html body a.pcmp-nf-cta,html body a.pcmp-nf-cta:link,html body a.pcmp-nf-cta:visited,html body main #pl2-app a.pcmp-nf-cta{background:#0b1a44!important;background-color:#0b1a44!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;border:1px solid #d9b765!important;text-decoration:none!important}
+.pcmp-nf-tk{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.pcmp-nf-tk .pcmp-nf-cta-tk{white-space:normal;text-align:center}
+.pcmp-nf-tot .pcmp-big{display:block}
+.pcmp-nf-tot .pcmp-nf-totn{display:block;font-weight:700}
+
+/* ===== 19/12/2026 p15 (Marc): 0 verified airline covers the route -> honest "policies being added" message ===== */
+.pcmp-adding-box{margin:8px 0 12px;padding:12px 16px;border-radius:12px;border:1.5px solid #0b1a44;border-left:6px solid #d9b765;background:#eef2fb;color:#0b1a44}
+.pcmp-adding-box .pcmp-adding-t,.pcmp-adding-box .pcmp-adding-x{color:#0b1a44!important;-webkit-text-fill-color:#0b1a44!important;margin:0 0 6px;line-height:1.4}
+.pcmp-adding-box .pcmp-adding-t{font-size:1rem}
+.pcmp-adding-cta{margin:8px 0 0}
+html body a.pcmp-adding-btn,html body a.pcmp-adding-btn:link,html body a.pcmp-adding-btn:visited,html body main #pl2-app a.pcmp-adding-btn,html body main.gen .ppc-ticket .ppc-ticket__body a.pcmp-adding-btn,html body main.gen .ppc-ticket .ppc-ticket__body a.pcmp-adding-btn:link{display:inline-block;padding:8px 16px;border-radius:8px;background:#0b1a44!important;background-color:#0b1a44!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;border:1px solid #d9b765!important;font-weight:700;text-decoration:none!important}

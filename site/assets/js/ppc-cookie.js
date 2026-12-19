@@ -130,7 +130,7 @@
     if(d.body.classList.contains('intro-home')&&!d.getElementById('ppc-pro-banner')){var n=d.createElement('div');n.id='ppc-pro-banner';n.className='is-wait';n.setAttribute('aria-busy','true');d.body.insertBefore(n,d.body.firstChild);}
   }
   if(d.body)hold();else d.addEventListener('DOMContentLoaded',hold);
-  var sc=d.createElement('script');sc.src='/assets/js/ppc-pro.js?v=20261216pro2';sc.async=true;
+  var sc=d.createElement('script');sc.src='/assets/js/ppc-pro.js?v=20261219p11';sc.async=true;
   sc.onerror=function(){h.classList.remove('ppc-pro-wait');var x=d.querySelectorAll('#ppc-pro-bar.is-wait,#ppc-pro-banner.is-wait');for(var i=0;i<x.length;i++)x[i].remove();};
   (d.head||h).appendChild(sc);
 })();

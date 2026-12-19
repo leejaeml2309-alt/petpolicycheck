@@ -420,6 +420,19 @@
       return true;
     }
     serves = serves.filter(carriesPets);
+    /* p15 (Marc, 19/12/2026): verified home carriers of the DEPARTURE country (pcc-departure-countries.json: "<CC>": {"*": "... (airline of this country)"},
+       e.g. ANA / JAL for JP) are candidates for routes departing that country, even when the destination-country list does not mention them
+       (HND -> ICN: KR list = US carriers + Turkish). Connection-hub "*" entries (Turkish via IST) are NOT home carriers. */
+    if (DC && depC) {
+      Object.keys(DC).forEach(function (slug) {
+        var c = DC[slug] && DC[slug][depC];
+        if (!c || !Array.isArray(c['*'])) return;
+        if (!c['*'].some(function (x) { return typeof x === 'string' && x.indexOf('airline of this country') >= 0; })) return;
+        var canon = slug;
+        Object.keys(ALIAS).forEach(function (k) { if (ALIAS[k] === slug) canon = k; });
+        if (serves.indexOf(slug) < 0 && serves.indexOf(canon) < 0 && carriesPets(canon)) serves.push(canon);
+      });
+    }
     var direct = directFor(D.direct, from, to).filter(function (x) { return carriesPets(x.airline); });
     var dset = {};
     direct.forEach(function (x) { dset[x.airline] = x; });

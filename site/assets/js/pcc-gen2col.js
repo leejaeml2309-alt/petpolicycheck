@@ -43,14 +43,27 @@
     d.documentElement.style.setProperty('--pcc2-top', top + 'px');
   }
   /* 16/12/2026 (point 6): PC columns never extend below the visible screen (or the Pro bar), so the sticky button stays visible */
+  /* p14 (Marc, 19/12/2026): Pet Desk Pro only - the left form panel keeps ONE fixed height on PC.
+     Before: max-height = 100vh - form top in the viewport (- Pro bar), recomputed on every scroll, so the panel grew while scrolling.
+     Now: max-height = 100vh - form top at scrollY 0 - Pro bar, measured once per layout (load, resize, width change); never recomputed on scroll. */
+  var deskFix = { key: '', h: 0 };
+  function deskFixedHeight(f, bot) {
+    var key = w.innerWidth + 'x' + w.innerHeight;
+    if (deskFix.key !== key || !deskFix.h || w.pageYOffset <= 0) {
+      var absTop = Math.max(0, Math.round(f.getBoundingClientRect().top + w.pageYOffset));
+      deskFix.key = key; deskFix.h = Math.max(240, w.innerHeight - absTop - 12 - bot);
+    }
+    d.documentElement.style.setProperty('--pcc2-desk-h', deskFix.h + 'px');
+  }
   function fitCols() {
-    if (w.innerWidth < 1024) { d.documentElement.style.removeProperty('--pcc2-vis'); d.documentElement.style.removeProperty('--pcc2-bot'); return; }
+    if (w.innerWidth < 1024) { d.documentElement.style.removeProperty('--pcc2-vis'); d.documentElement.style.removeProperty('--pcc2-bot'); d.documentElement.style.removeProperty('--pcc2-desk-h'); deskFix.key = ''; return; }
     var f = d.querySelector('.pcc2-form'); if (!f) return;
     var vis = Math.max(0, Math.round(f.getBoundingClientRect().top));
     var bot = 0, bar = d.getElementById('ppc-pro-bar');
     if (bar) { var br = bar.getBoundingClientRect(); if (br.height > 0 && br.top < w.innerHeight) bot = Math.round(w.innerHeight - br.top); }
     d.documentElement.style.setProperty('--pcc2-vis', vis + 'px');
     d.documentElement.style.setProperty('--pcc2-bot', bot + 'px');
+    if (d.documentElement.classList.contains('pcc2-desk-on')) deskFixedHeight(f, bot);
   }
   var fitQ = 0;
   function fitSoon() { if (!fitQ) fitQ = w.requestAnimationFrame(function () { fitQ = 0; fitCols(); }); }
@@ -107,6 +120,19 @@
     var work = app.querySelector('.pl2-work'), work2 = app.querySelector('.pl2-work2'), inSec = app.querySelector('section.pl2-in');
     var airSec = d.getElementById('pl2-airlines') && d.getElementById('pl2-airlines').closest('section');
     if (!work || !work2 || !inSec || !airSec) return false;
+    /* p10 (Marc): same searchable airport combobox as the Desk (IATA, city, country, aliases, typos), full list */
+    (function attachPlannerCombos() {
+      var tries = 0;
+      (function go() {
+        var f = d.getElementById('pl2-from'), a = d.getElementById('pl2-arr');
+        if (w.PCCCompare && w.PCCCompare.attachAirportCombo && f && f.options.length) {
+          var lg = lang();
+          w.PCCCompare.attachAirportCombo(f, lg); if (a && a.options.length) w.PCCCompare.attachAirportCombo(a, lg);
+          return;
+        }
+        if (++tries < 300) setTimeout(go, 50);
+      })();
+    })();
     var grid = el('div', 'pcc2'); grid.id = 'pcc2';
     var formCol = el('div', 'pcc2-form'); formCol.id = 'pcc2-form';
     var resCol = el('div', 'pcc2-res'); resCol.id = 'pcc2-res'; resCol.setAttribute('aria-live', 'polite');
@@ -163,8 +189,55 @@
     }
     box.querySelector('button').addEventListener('click', run);
     top.again.addEventListener('click', run);
+    /* 19/12/2026 (Marc approved): nearby departure airport button = switch departure + recalculate in 1 click */
+    resCol.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest && e.target.closest('.pcmp-zero-alt[data-dep]'); if (!b) return;
+      var sel = d.getElementById('pl2-from'); if (!sel) return;
+      sel.value = b.getAttribute('data-dep'); sel.dispatchEvent(new Event('change', { bubbles: true }));
+      run();
+    });
     return true;
   }
+
+  /* ================= p14: Pet Desk Pro calculation overlay (Desk only) ================= */
+  var OV = {
+    t: { en: 'Calculating your plan…', fr: 'Calcul de votre plan en cours…', de: 'Ihr Plan wird berechnet…', es: 'Calculando su plan…', it: 'Calcolo del piano in corso…', ja: 'プランを計算中…' },
+    s: { en: 'Checking live fares and pet fees. Please wait.', fr: 'Vérification des tarifs en direct et des frais animal. Veuillez patienter.', de: 'Live-Preise und Tiergebühren werden geprüft. Bitte warten.', es: 'Comprobando tarifas en directo y tasas de la mascota. Espere, por favor.', it: 'Verifica delle tariffe in tempo reale e dei costi animale. Attendere.', ja: '最新料金とペット料金を確認しています。しばらくお待ちください。' }
+  };
+  var ovEl = null, ovOn = false, ovT0 = 0, ovTimer = 0, ovSafe = 0, OV_MIN = 350;
+  function ovShow() {
+    if (!ovEl) {
+      ovEl = el('div', 'pcc2-ov'); ovEl.id = 'pcc2-ov'; ovEl.hidden = true;
+      ovEl.setAttribute('role', 'alertdialog'); ovEl.setAttribute('aria-modal', 'true'); ovEl.setAttribute('aria-live', 'assertive');
+      var box = el('div', 'pcc2-ov-box');
+      box.appendChild(el('div', 'pcc2-ov-spin'));
+      var tt = el('p', 'pcc2-ov-t'); tt.id = 'pcc2-ov-t'; box.appendChild(tt);
+      box.appendChild(el('p', 'pcc2-ov-s'));
+      ovEl.appendChild(box); ovEl.setAttribute('aria-labelledby', 'pcc2-ov-t');
+      d.body.appendChild(ovEl);
+    }
+    var lg = lang();
+    ovEl.querySelector('.pcc2-ov-t').textContent = OV.t[lg] || OV.t.en;
+    ovEl.querySelector('.pcc2-ov-s').textContent = OV.s[lg] || OV.s.en;
+    clearTimeout(ovTimer); clearTimeout(ovSafe);
+    ovOn = true; ovT0 = Date.now(); ovEl.hidden = false;
+    d.documentElement.classList.add('pcc2-calc-busy');
+    var b = d.getElementById('pcc2-calc'); if (b) { b.disabled = true; b.setAttribute('aria-busy', 'true'); }
+    ovSafe = setTimeout(ovHideNow, 30000);   /* safety net: never leave the overlay stuck */
+  }
+  function ovHideNow() {
+    clearTimeout(ovTimer); clearTimeout(ovSafe); ovTimer = 0;
+    ovOn = false;
+    if (ovEl) ovEl.hidden = true;
+    d.documentElement.classList.remove('pcc2-calc-busy');
+    var b = d.getElementById('pcc2-calc'); if (b) { b.disabled = false; b.removeAttribute('aria-busy'); }
+  }
+  function ovHide() {
+    if (!ovOn) return;
+    var left = OV_MIN - (Date.now() - ovT0);
+    if (left > 0) { clearTimeout(ovTimer); ovTimer = setTimeout(ovHideNow, left); } else ovHideNow();
+  }
+  w.PCCCalcOverlay = { show: ovShow, hide: ovHide, active: function () { return ovOn; } };
 
   /* ================= DESK ================= */
   function desk() {
@@ -183,6 +256,29 @@
     resCol.appendChild(res);
     resCol.appendChild(empty());
     d.documentElement.classList.add('pcc2-on', 'pcc2-desk-on');
+    /* p10 (Marc, ask-ibwvor): prominent "Pet Desk Pro" badge in the header */
+    (function badge() {
+      var hero = d.querySelector('main .gen-hero'), h1 = d.getElementById('gen-h1');
+      if (!hero || !h1 || d.querySelector('.p10-pro-badge')) return;
+      var b = el('span', 'p10-pro-badge', '\u2708 Pet Desk Pro'); b.setAttribute('data-p10-badge', '1');
+      hero.insertBefore(b, h1);
+    })();
+    /* p10 (Marc, ask-ibwvor): Pro client fields (pet name, client reference) move below the generator, same ids and labels */
+    (function proFields() {
+      var pn = d.getElementById('gen-petname'), cl = d.getElementById('gen-client');
+      if (!pn || !d.getElementById('pcc2-pro-fields')) {
+        if (!pn) return;
+        var sec = el('section', 'pcc2-pro-fields'); sec.id = 'pcc2-pro-fields';
+        var H = { en: 'Pet Desk Pro \u00b7 client file details', fr: 'Pet Desk Pro \u00b7 informations du dossier client', es: 'Pet Desk Pro \u00b7 datos del expediente del cliente', de: 'Pet Desk Pro \u00b7 Angaben zur Kundenakte', it: 'Pet Desk Pro \u00b7 dati del fascicolo cliente', ja: 'Pet Desk Pro \u00b7 \u9867\u5ba2\u30d5\u30a1\u30a4\u30eb\u60c5\u5831' };
+        sec.appendChild(el('h2', 'pcc2-pro-h', H[LG] || H.en));
+        [pn, cl].forEach(function (i) { var lb = i && i.closest('label'); if (lb) sec.appendChild(lb); });
+        grid.parentNode.insertBefore(sec, grid.nextSibling);
+        function syncP() { sec.hidden = !!(login && !login.hidden); }
+        syncP();
+        if (login && w.MutationObserver) new MutationObserver(syncP).observe(login, { attributes: true, attributeFilter: ['hidden'] });
+        ['input', 'change'].forEach(function (ev) { sec.addEventListener(ev, function () { if (!res.hidden && d.querySelector('#gen-out .gen-answer, #gen-out #gen-answer')) setStale(true); }); });
+      }
+    })();
     function sync() { grid.classList.toggle('is-off', !!(login && !login.hidden)); box.hidden = !!(login && !login.hidden); }
     sync();
     if (login && w.MutationObserver) new MutationObserver(sync).observe(login, { attributes: true, attributeFilter: ['hidden'] });
@@ -198,7 +294,7 @@
        (on the old wizard this happened when opening step 3; here all steps are visible) */
     wiz.addEventListener('change', function (e) {
       var t = e.target; if (!t || !w.PCCDesk) return;
-      if (t.id === 'gen-to' || t.id === 'gen-from' || t.id === 'gen-state' || t.name === 'gen-pet') w.PCCDesk.renderAirlines();
+      if (t.id === 'gen-to' || t.id === 'gen-arr' || t.id === 'gen-dep' || t.id === 'gen-from' || t.id === 'gen-state' || t.name === 'gen-pet') w.PCCDesk.renderAirlines();
     });
     var hasResult = function () { return !res.hidden && !!d.querySelector('#gen-out .gen-answer, #gen-out #gen-answer'); };
     var busy = false;
@@ -207,7 +303,11 @@
     wiz.addEventListener('input', function (e) { if (e.target && e.target.matches('input[type=text], input[type=number], input[type=date], textarea') && hasResult() && !busy) setStale(true); });
     function run() {
       var api = w.PCCDesk; if (!api) return;
+      if (ovOn) return;   /* p14: calculation in progress -> ignore double click */
+      /* 19/12/2026 (Marc approved): 0 compatible airlines -> empty-state block (+ nearby departures), no client file created */
+      if (api.showZero && api.showZero()) { resCol.classList.remove('is-empty'); return; }
       for (var s = 1; s <= 3; s++) { if (!api.validate(s)) { var m = d.querySelector('.gen-panel[data-step="' + s + '"]'); if (m) scrollToEl(m); return; } }
+      ovShow();   /* p14: shown immediately; hidden by pcc-generator.js in a finally block */
       busy = true; w.PCCDeskAfter = function () { busy = false; setStale(false); syncNew(); if (!wide()) scrollToEl(resCol.querySelector('.pcc2-restop') || d.getElementById('gen-answer') || res); else resCol.scrollTop = 0; };
       api.create();
     }
@@ -217,7 +317,9 @@
     function syncNew() { if (snb) snb.hidden = !openFile(); }
     function runNew() {
       var api = w.PCCDesk; if (!api) return;
+      if (ovOn) return;
       for (var s = 1; s <= 3; s++) { if (!api.validate(s)) { var m = d.querySelector('.gen-panel[data-step="' + s + '"]'); if (m) scrollToEl(m); return; } }
+      ovShow();
       busy = true; w.PCCDeskAfter = function () { busy = false; setStale(false); syncNew(); if (!wide()) scrollToEl(resCol.querySelector('.pcc2-restop') || d.getElementById('gen-answer') || res); else resCol.scrollTop = 0; };
       api.create(true);
     }
@@ -226,8 +328,25 @@
       var gn = d.getElementById('gen-new'); if (gn) gn.addEventListener('click', function () { setTimeout(syncNew, 0); });
       if (w.MutationObserver) new MutationObserver(syncNew).observe(res, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
     }
+    /* 17/12/2026 (Marc via Manager): after validation the 6 comparison columns take the full width and the form folds away (PC);
+       « Edit » opens it again, the next calculation folds it again */
+    var formOpen = false;
+    function cmpMode() { grid.classList.toggle('is-cmp', hasResult() && !formOpen); }
+    if (w.MutationObserver) new MutationObserver(cmpMode).observe(res, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+    var ed = top.bar.querySelector('.pcc2-edit');
+    if (ed) ed.addEventListener('click', function () { formOpen = true; cmpMode(); scrollToEl(formCol); });
+    box.querySelector('button').addEventListener('click', function () { formOpen = false; });
+    if (snb) snb.addEventListener('click', function () { formOpen = false; });
+    top.again.addEventListener('click', function () { formOpen = false; });
     box.querySelector('button').addEventListener('click', run);
     top.again.addEventListener('click', run);
+    /* 19/12/2026 (Marc approved): nearby departure airport button = switch departure + recalculate in 1 click */
+    resCol.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest && e.target.closest('.pcmp-zero-alt[data-dep]'); if (!b) return;
+      var sel = d.getElementById('gen-dep'); if (!sel) return;
+      sel.value = b.getAttribute('data-dep'); sel.dispatchEvent(new Event('change', { bubbles: true }));
+      run();
+    });
     return true;
   }
 

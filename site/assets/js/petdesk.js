@@ -24,9 +24,9 @@ function proOff(){try{var h=document.documentElement;h.classList.remove('ppc-pro
 /* lot Pro 16/12/2026: last known plan for the sitewide Pro mode (ppc-cookie.js loader); cosmetic only, the server still checks access */
 function cachePlan(a){try{if(a)localStorage.setItem('pd_plan',JSON.stringify({plan:a.plan||'',at:Date.now(),u:a.usage_tracking===true?1:0}));}catch(e){}}
 /* first Desk login: Pro mode applied immediately (banner/bar loaded if the loader did not run in Pro mode) */
-function proSync(a){try{var h=document.documentElement;if(a&&a.plan==='pro'){h.classList.add('ppc-pro');if(!document.getElementById('ppc-pro-bar')&&!document.querySelector('script[src*="ppc-pro.js"]')){var sc=document.createElement('script');sc.src='/assets/js/ppc-pro.js?v=20261216pro2';sc.async=true;(document.head||h).appendChild(sc);}}else if(a){proOff();}}catch(e){}}
+function proSync(a){try{var h=document.documentElement;if(a&&a.plan==='pro'){h.classList.add('ppc-pro');if(!document.getElementById('ppc-pro-bar')&&!document.querySelector('script[src*="ppc-pro.js"]')){var sc=document.createElement('script');sc.src='/assets/js/ppc-pro.js?v=20261219p11';sc.async=true;(document.head||h).appendChild(sc);}}else if(a){proOff();}}catch(e){}}
 function call(action,body){
-  body=body||{};if(action!=='login'&&action!=='seat-login'){body.token=S.token;if(S.key)body.license_key=S.key;}
+  body=body||{};if(action!=='login'&&action!=='seat-login'&&action!=='auth-login'){body.token=S.token;if(S.key)body.license_key=S.key;}
   var h={'content-type':'application/json'};if(!LOCAL){h.apikey=PUBKEY;h.authorization='Bearer '+PUBKEY;}
   return fetch(API+action,{method:'POST',headers:h,body:JSON.stringify(body)}).then(function(r){
     return r.json().catch(function(){return {};}).then(function(j){j._status=r.status;return j;});
@@ -34,6 +34,75 @@ function call(action,body){
 }
 function errMsg(e){return t('err_'+(e||'generic'));}
 window.PetDesk={acc:function(){return S.acc;},call:call,onAuthError:function(j){handleErr(j,$('#pd-issue-msg'));}}; /* read-only bridge for petdesk-crate.js; session stays in this file */
+
+
+/* ---------- 19/12/2026 (Marc approved, ask-p5fium): discreet email login for the internal owner account ----------
+   Email -> 6-digit code sent by Supabase Auth (or the magic link in the same email). The code is verified by Supabase Auth
+   (/auth/v1/verify) and the resulting access token is exchanged server-side by the petdesk function (action auth-login),
+   which only opens an active internal account. No email list, key or secret here: only the public publishable key. */
+var AUTH=LOCAL?'/auth/v1/':'https://uouccgyeujtmbeeneuwq.supabase.co/auth/v1/';
+var ET={
+  en:{toggle:'Internal access: sign in by email',email:'Email address',send:'Send me a code',code:'6-digit code received by email',verify:'Sign in with the code',sent:'If this address has access, an email with a 6-digit code (and a sign-in link) has just been sent. Enter the code below.',bad:'Code invalid or expired. Request a new code.',denied:'This address does not have internal access.',wait:'Please wait…',magic_bad:'The sign-in link is invalid or expired. Request a new code.'},
+  fr:{toggle:'Accès interne : connexion par email',email:'Adresse email',send:'Recevoir un code',code:'Code à 6 chiffres reçu par email',verify:'Se connecter avec le code',sent:'Si cette adresse a un accès, un email avec un code à 6 chiffres (et un lien de connexion) vient d’être envoyé. Saisissez le code ci-dessous.',bad:'Code invalide ou expiré. Demandez un nouveau code.',denied:'Cette adresse n’a pas d’accès interne.',wait:'Veuillez patienter…',magic_bad:'Le lien de connexion est invalide ou expiré. Demandez un nouveau code.'},
+  es:{toggle:'Acceso interno: iniciar sesión por correo',email:'Correo electrónico',send:'Enviarme un código',code:'Código de 6 dígitos recibido por correo',verify:'Entrar con el código',sent:'Si esta dirección tiene acceso, se acaba de enviar un correo con un código de 6 dígitos (y un enlace de acceso). Introduzca el código abajo.',bad:'Código no válido o caducado. Solicite un código nuevo.',denied:'Esta dirección no tiene acceso interno.',wait:'Espere, por favor…',magic_bad:'El enlace de acceso no es válido o ha caducado. Solicite un código nuevo.'},
+  de:{toggle:'Interner Zugang: Anmeldung per E-Mail',email:'E-Mail-Adresse',send:'Code zusenden',code:'6-stelliger Code aus der E-Mail',verify:'Mit dem Code anmelden',sent:'Wenn diese Adresse Zugang hat, wurde soeben eine E-Mail mit einem 6-stelligen Code (und einem Anmeldelink) gesendet. Geben Sie den Code unten ein.',bad:'Code ungültig oder abgelaufen. Fordern Sie einen neuen Code an.',denied:'Diese Adresse hat keinen internen Zugang.',wait:'Bitte warten…',magic_bad:'Der Anmeldelink ist ungültig oder abgelaufen. Fordern Sie einen neuen Code an.'},
+  it:{toggle:'Accesso interno: accesso tramite email',email:'Indirizzo email',send:'Invia un codice',code:'Codice a 6 cifre ricevuto via email',verify:'Accedi con il codice',sent:'Se questo indirizzo ha accesso, è appena stata inviata un’email con un codice a 6 cifre (e un link di accesso). Inserisca il codice qui sotto.',bad:'Codice non valido o scaduto. Richieda un nuovo codice.',denied:'Questo indirizzo non ha accesso interno.',wait:'Attendere…',magic_bad:'Il link di accesso non è valido o è scaduto. Richieda un nuovo codice.'},
+  ja:{toggle:'内部アクセス：メールでログイン',email:'メールアドレス',send:'コードを受け取る',code:'メールで届いた6桁のコード',verify:'コードでログイン',sent:'このアドレスにアクセス権がある場合、6桁のコード（およびログインリンク）を記載したメールを送信しました。下にコードを入力してください。',bad:'コードが無効か期限切れです。新しいコードをリクエストしてください。',denied:'このアドレスには内部アクセス権がありません。',wait:'お待ちください…',magic_bad:'ログインリンクが無効か期限切れです。新しいコードをリクエストしてください。'}
+};
+function et(k){return (ET[L]||ET.en)[k]||ET.en[k];}
+function authPost(path,body){
+  return fetch(AUTH+path,{method:'POST',headers:{'content-type':'application/json','apikey':PUBKEY},body:JSON.stringify(body)})
+    .then(function(r){return r.json().catch(function(){return {};}).then(function(j){j._status=r.status;return j;});})
+    .catch(function(){return {_status:0};});
+}
+function emailMsg(txt,err){var m=$('#pd-email-msg');if(!m)return;m.textContent=txt||'';m.hidden=!txt;m.classList.toggle('err',!!err);}
+function exchangeJwt(jwt,badKey){
+  return call('auth-login',{access_token:jwt}).then(function(j){
+    if(j._status===200&&j.token){S.token=j.token;S.key=null;S.seat=false;S.acc=j.account;save();render();return true;}
+    showLogin('');emailMsg(et(j._status===403?'denied':(badKey||'bad')),true);return false;
+  });
+}
+function buildEmailLogin(){
+  var box=$('#pd-login');if(!box||$('#pd-email-login'))return;
+  var d=document.createElement('details');d.id='pd-email-login';d.className='pd-email-login';
+  d.innerHTML='<summary style="cursor:pointer;font-size:.92rem;opacity:.85">'+esc(et('toggle'))+'</summary>'+
+    '<form id="pd-email-form" class="pd-email-form" autocomplete="on"><label for="pd-email">'+esc(et('email'))+'</label>'+
+    '<input id="pd-email" type="email" autocomplete="email" required maxlength="120">'+
+    '<button class="btn-pro pri" id="pd-email-send" type="submit">'+esc(et('send'))+'</button></form>'+
+    '<form id="pd-code-form" class="pd-code-form" autocomplete="one-time-code" hidden><label for="pd-code">'+esc(et('code'))+'</label>'+
+    '<input id="pd-code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="one-time-code" required>'+
+    '<button class="btn-pro pri" id="pd-code-verify" type="submit">'+esc(et('verify'))+'</button></form>'+
+    '<p class="pd-msg" id="pd-email-msg" role="status" hidden></p>';
+  box.appendChild(d);
+  $('#pd-email-form').addEventListener('submit',function(ev){
+    ev.preventDefault();var em=$('#pd-email').value.trim();if(!em)return;
+    var b=$('#pd-email-send');b.disabled=true;emailMsg(et('wait'));
+    authPost('otp',{email:em,create_user:false}).then(function(j){
+      b.disabled=false;
+      if(j._status===429){emailMsg(et('bad'),true);return;}
+      /* same message whether or not the address exists (no account enumeration) */
+      $('#pd-code-form').hidden=false;emailMsg(et('sent'));try{$('#pd-code').focus();}catch(e){}
+    });
+  });
+  $('#pd-code-form').addEventListener('submit',function(ev){
+    ev.preventDefault();var em=$('#pd-email').value.trim(),code=$('#pd-code').value.replace(/[^0-9]/g,'');
+    if(!em||code.length<6){emailMsg(et('bad'),true);return;}
+    var b=$('#pd-code-verify');b.disabled=true;emailMsg(et('wait'));
+    authPost('verify',{type:'email',email:em,token:code}).then(function(j){
+      b.disabled=false;
+      if(j._status===200&&j.access_token)exchangeJwt(j.access_token);
+      else emailMsg(et('bad'),true);
+    });
+  });
+}
+function magicFromHash(){
+  var h=location.hash||'';
+  if(!/access_token=/.test(h))return false;
+  var p=new URLSearchParams(h.replace(/^#/,''));var jwt=p.get('access_token');
+  try{history.replaceState(null,'',location.pathname+location.search);}catch(e){}
+  if(!jwt)return false;
+  exchangeJwt(jwt,'magic_bad');return true;
+}
 
 /* ---------- login ---------- */
 function showLogin(msg){
@@ -289,6 +358,8 @@ function init(){
   on('#pd-logout','click',function(){call('logout').then(function(){clear();showLogin(t('bye'));});});
   fillSelects();
   load();
+  buildEmailLogin();
+  if(magicFromHash())return;
   if(S.token){call('me').then(function(j){if(j._status===200){S.acc=j.account;render();}else{clear();showLogin(j._status===401&&j.error==='session_replaced'?errMsg('session_replaced'):'');}});}
   else showLogin('');
 }

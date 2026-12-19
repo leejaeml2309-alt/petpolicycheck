@@ -129,3 +129,141 @@ export function listedFares(e: SeenEntry | null, slugs: string[]): SeenFare[] {
   return e.fares.filter((f) => want.has(f.airline_iata) && f.airline_iata !== "VS" && f.price > 0);
 }
 export function monthOf(date?: string) { const m = String(date || "").slice(0, 7); return MONTH.test(m) ? m : ""; }
+
+
+// 19/12/2026 p9 (Marc, ask-7fy6qg): internal airport -> IATA city code map for multi-airport hubs.
+// Used only as a server-side fallback for cached Aviasales fares; the visible airport lists are unchanged.
+export const AIRPORT_CITY: Record<string, string> = {
+  JFK: "NYC", EWR: "NYC", LGA: "NYC", ICN: "SEL", GMP: "SEL", CDG: "PAR", ORY: "PAR", HND: "TYO", NRT: "TYO",
+  LHR: "LON", LGW: "LON", STN: "LON", LTN: "LON", ORD: "CHI", MDW: "CHI", IAD: "WAS", DCA: "WAS", BWI: "WAS",
+  PEK: "BJS", PKX: "BJS", PVG: "SHA", SHA: "SHA", MXP: "MIL", LIN: "MIL", BGY: "MIL", FCO: "ROM", CIA: "ROM",
+  GRU: "SAO", CGH: "SAO", VCP: "SAO", EZE: "BUE", AEP: "BUE", YYZ: "YTO", YTZ: "YTO", YUL: "YMQ", ARN: "STO", BMA: "STO",
+  SVO: "MOW", DME: "MOW", VKO: "MOW", BKK: "BKK", DMK: "BKK", IAH: "HOU", HOU: "HOU", KIX: "OSA", ITM: "OSA", TPE: "TPE", TSA: "TPE",
+};
+export function cityOf(iata: string): string { return AIRPORT_CITY[iata] || iata; }
+
+// ---- P1 (19/12/2026): Public Aviasales round-trip airport-pair fares ----
+// Queries exact departure+return dates first; if missing for an airline, falls back to the closest real cached
+// round-trip fare (same month, then any upcoming) with its real dates displayed + Aviasales affiliate link pre-filled
+// on the user's EXACT dates.
+export function searchPathRoundTrip(o: string, d: string, depDate: string, retDate: string): string {
+  const okDep = /^\d{4}-\d{2}-\d{2}$/.test(depDate || "");
+  const okRet = /^\d{4}-\d{2}-\d{2}$/.test(retDate || "");
+  if (okDep && okRet) return `/search/${o}${depDate.slice(8, 10)}${depDate.slice(5, 7)}${d}${retDate.slice(8, 10)}${retDate.slice(5, 7)}1`;
+  if (okDep) return `/search/${o}${depDate.slice(8, 10)}${depDate.slice(5, 7)}${d}1`;
+  return `/search/${o}${d}1`;
+}
+
+export function publicAffiliateSearchUrl(c: FlightsCfg | null, origin: string, dest: string, depDate: string, retDate: string): string {
+  const raw = "https://www.aviasales.com" + searchPathRoundTrip(origin, dest, depDate, retDate);
+  return c ? affiliateUrl(c, raw) : raw;
+}
+
+export type PublicRtFare = SeenFare & { return_at: string; exact_dates: boolean };
+
+async function apiRtRows(c: FlightsCfg, origin: string, dest: string, dep: string, ret: string): Promise<any[]> {
+  const u = new URL((c.apiBase || "https://api.travelpayouts.com") + "/aviasales/v3/prices_for_dates");
+  const q: Record<string, string> = {
+    origin, destination: dest, currency: "usd", one_way: "false", sorting: "price", limit: "300", unique: "false",
+  };
+  if (dep) q.departure_at = dep;
+  if (ret) q.return_at = ret;
+  for (const [k, v] of Object.entries(q)) u.searchParams.set(k, v);
+  const r = await (c.fetch || fetch)(u.toString(), { headers: { "X-Access-Token": c.token || "", "Accept-Encoding": "gzip, deflate" } });
+  if (r.status === 429) throw new Error("rate_limited");
+  if (!r.ok) throw new Error("upstream_" + r.status);
+  const j = await r.json();
+  return Array.isArray(j?.data) ? j.data : [];
+}
+
+function daysBetween(a: string, b: string): number {
+  const ta = Date.parse(a + "T12:00:00Z"), tb = Date.parse(b + "T12:00:00Z");
+  if (!isFinite(ta) || !isFinite(tb)) return 9999;
+  return Math.abs(Math.round((ta - tb) / 86400_000));
+}
+
+export async function getPublicRoundTripFares(
+  c: FlightsCfg | null,
+  store: { get(key: string): Promise<any>; put(e: any): Promise<void> } | null,
+  origin: string,
+  dest: string,
+  depDate: string,
+  retDate: string,
+  now: Date
+): Promise<{ fetched_at: string; fares: PublicRtFare[]; search_url: string; cached: boolean }> {
+  const search_url = publicAffiliateSearchUrl(c, origin, dest, depDate, retDate);
+  const dKey = depDate || "any", rKey = retDate || "any";
+  const key = `${origin}|${dest}|${dKey}|${rKey}`;
+  let e: any = null;
+  if (store) { try { e = await store.get(key); } catch { e = null; } }
+  const fresh = e && e.status !== "error" && (now.getTime() - Date.parse(e.fetched_at) < 12 * 3600_000);
+  if (fresh) return { fetched_at: e.fetched_at, fares: e.fares || [], search_url, cached: true };
+  if (!c || !c.token || !upstreamAllowed(now)) {
+    return { fetched_at: e?.fetched_at || now.toISOString(), fares: e?.fares || [], search_url, cached: !!e };
+  }
+
+  const best = new Map<string, PublicRtFare & { _dist: number }>();
+  const ingest = (rows: any[], exactPreferred: boolean) => {
+    for (const r of rows) {
+      const price = Number(r?.price), iata = String(r?.airline || "").toUpperCase();
+      if (!isFinite(price) || price <= 0 || !/^[A-Z0-9]{2}$/.test(iata) || iata === "VS" || !r.departure_at) continue;
+      const dStr = String(r.departure_at).slice(0, 10);
+      const rStr = String(r.return_at || "").slice(0, 10);
+      const isExact = exactPreferred && !!depDate && dStr === depDate && (!retDate || rStr === retDate);
+      const dist = depDate ? daysBetween(dStr, depDate) + (retDate && rStr ? daysBetween(rStr, retDate) : 0) : 0;
+      const link = String(r.link || ""), sd = searchDateOf(link);
+      const fare: PublicRtFare & { _dist: number } = {
+        airline_iata: iata,
+        airline_slug: IATA_SLUG[iata] || "",
+        price: Math.round(price),
+        currency: "USD",
+        departure_at: dStr,
+        return_at: rStr,
+        exact_dates: isExact,
+        transfers: Number.isInteger(r.transfers) ? r.transfers : null,
+        origin_airport: String(r.origin_airport || origin),
+        destination_airport: String(r.destination_airport || dest),
+        collected_at: sd || now.toISOString().slice(0, 10),
+        collected_basis: sd ? "search_date" : "fetched",
+        url: search_url,
+        _dist: dist,
+      };
+      const prev = best.get(iata);
+      // Exact dates always win over closest cached; otherwise closest date wins, then lowest price
+      if (!prev) { best.set(iata, fare); continue; }
+      if (fare.exact_dates && !prev.exact_dates) { best.set(iata, fare); continue; }
+      if (!fare.exact_dates && prev.exact_dates) continue;
+      if (fare.exact_dates && prev.exact_dates) {
+        if (fare.price < prev.price) best.set(iata, fare);
+      } else {
+        if (fare._dist < prev._dist || (fare._dist === prev._dist && fare.price < prev.price)) best.set(iata, fare);
+      }
+    }
+  };
+
+  try {
+    // 1. Exact dates first
+    if (depDate) {
+      try { ingest(await apiRtRows(c, origin, dest, depDate, retDate), true); } catch {}
+    }
+    // 2. Closest cached in the same month (to fill airlines without exact-date hits)
+    if (depDate && best.size < 6) {
+      try { ingest(await apiRtRows(c, origin, dest, depDate.slice(0, 7), retDate ? retDate.slice(0, 7) : ""), false); } catch {}
+    }
+    // 3. Fallback: any upcoming round-trip cached fare on this exact airport pair
+    if (best.size < 3) {
+      try { ingest(await apiRtRows(c, origin, dest, "", ""), false); } catch {}
+    }
+    const fares: PublicRtFare[] = [...best.values()]
+      .sort((a, b) => (a.exact_dates === b.exact_dates ? a.price - b.price : a.exact_dates ? -1 : 1))
+      .map(({ _dist, ...rest }) => rest);
+    const entry = {
+      key, origin, destination: dest, depart_date: dKey, return_date: rKey,
+      fetched_at: now.toISOString(), status: fares.length ? "ok" : "empty", fares,
+    };
+    if (store) { try { await store.put(entry); } catch {} }
+    return { fetched_at: entry.fetched_at, fares, search_url, cached: false };
+  } catch {
+    return { fetched_at: e?.fetched_at || now.toISOString(), fares: e?.fares || [], search_url, cached: !!e };
+  }
+}

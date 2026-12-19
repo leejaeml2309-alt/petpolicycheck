@@ -86,3 +86,314 @@ html body main.gen .ppc-ticket .ppc-ticket__body .gen-msg a{color:#f3dc98!import
   .pcc2-form > .gen-wiz,.pcc2-form > .pl2-work{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
   .pcc2-form > .pcc2-calc{position:static;flex:0 0 auto}
 }
+
+/* 17/12/2026 (Marc via Manager): Pet Desk, after validation the comparison (6 columns) is full width and the form is folded; « Edit » reopens it */
+@media (min-width:1024px){
+  .pcc2-desk.is-cmp{grid-template-columns:minmax(0,1fr)}
+  .pcc2-desk.is-cmp > .pcc2-form{display:none}
+  .pcc2-desk.is-cmp > .pcc2-res{position:static;max-height:none;overflow:visible;padding-right:0}
+  .pcc2-desk.is-cmp .pcc2-restop{justify-content:space-between;margin:0 0 10px}
+  .pcc2-desk.is-cmp .pcc2-edit{display:inline-block!important}
+}
+
+/* 17/12/2026: the printed client file (PDF) carries the result only, never the form */
+@media print{
+  .pcc2-desk-on .pcc2-form,.pcc2-desk-on .pcc2-restop,.pcc2-desk-on .pcc2-empty{display:none!important}
+  .pcc2-desk-on .pcc2{display:block!important}
+  .pcc2-desk-on .pcc2-res{position:static!important;max-height:none!important;overflow:visible!important}
+}
+
+/* ===== 19/12/2026 p3 (Marc via Manager, ask-4yxzqj): functional colour blocks in the generator form (public planner + Pet Desk Pro) =====
+   Route: Departure emerald, Arrival azure · Animal & weights: warm amber · Travel mode & cabin class: indigo/violet · CTA: bright action colour.
+   Red stays reserved for critical alerts in the results. */
+/* Route cards */
+.pcc2-form .p1-pair-group.is-dep{background:#ecf8f2!important;border:1.5px solid #7cc4a6!important;border-left:5px solid #0f8a5f!important}
+.pcc2-form .p1-pair-group.is-arr{background:#edf4fd!important;border:1.5px solid #8fb6ea!important;border-left:5px solid #1f6fd1!important}
+html body .pcc2-form .p1-pair-group.is-dep .pl2-f>span,html body .pcc2-form .p1-pair-group.is-dep .gen-field,html body .pcc2-form .p1-pair-group.is-dep .gen-field>span{color:#0b5d40!important;-webkit-text-fill-color:#0b5d40!important}
+html body .pcc2-form .p1-pair-group.is-arr .pl2-f>span,html body .pcc2-form .p1-pair-group.is-arr .gen-field,html body .pcc2-form .p1-pair-group.is-arr .gen-field>span{color:#144f9e!important;-webkit-text-fill-color:#144f9e!important}
+html[data-ppc-line][data-ppc-line] .pcc2-form .p1-pair-group.is-dep :is(input,select){border-color:#3f9d78!important}
+html[data-ppc-line][data-ppc-line] .pcc2-form .p1-pair-group.is-arr :is(input,select){border-color:#4b86d6!important}
+.pcc2-form .p1-pair-group.is-dep :is(input,select){border-color:#3f9d78!important}
+.pcc2-form .p1-pair-group.is-arr :is(input,select){border-color:#4b86d6!important}
+/* Planner: light fields instead of dark navy on dark navy */
+html body .pcc2-form .pl2-in .pl2-f :is(input,select){background:#ffffff!important;color:#0f2942!important;color-scheme:light}
+html body .pcc2-form .pl2-in .pl2-f :is(input,select):focus-visible{outline:2px solid #1f6fd1;outline-offset:1px}
+html body .pcc2-form .pl2-num b{color:#7a5200!important}
+html body .pcc2-form .pl2-num small{color:#475569!important}
+html body .pcc2-form .pl2-note{color:#c9d2f5}
+/* Animal & weights: warm amber */
+.pl2-grid > .pl2-f:has(> #pl2-sp), .pl2-grid > label.pl2-f:has(#pl2-w), .pl2-grid > label.pl2-f:has(#pl2-cw),
+.pcc2-desk .gen-panel[data-step="1"]{--blk:#b7791f}
+html body .pl2-grid > .pl2-f:has(> #pl2-sp) > span, html body .pl2-grid > label.pl2-f:has(#pl2-w) > span, html body .pl2-grid > label.pl2-f:has(#pl2-cw) > span{color:#f6d58a!important}
+.pl2-grid > .pl2-f:has(> #pl2-sp), .pl2-grid > label.pl2-f:has(#pl2-w), .pl2-grid > label.pl2-f:has(#pl2-cw){padding:6px 8px 7px;border-radius:10px;background:rgba(224,170,60,.12);border:1.5px solid rgba(230,184,84,.55)}
+html[data-ppc-line][data-ppc-line] .pl2-grid > label.pl2-f:has(#pl2-w) input, html[data-ppc-line][data-ppc-line] .pl2-grid > label.pl2-f:has(#pl2-cw) input, .pl2-grid > label.pl2-f:has(#pl2-w) input, .pl2-grid > label.pl2-f:has(#pl2-cw) input{border-color:#c9962f!important}
+html body .pcc2-form #pl2-sp{background:#fffaf0!important;border-color:#c9962f!important}
+html[data-ppc-line][data-ppc-line] body .pcc2-form #pl2-sp, html[data-ppc-line][data-ppc-line] body .pcc2-form #pl2-sp button{border-color:#c9962f!important}
+html body .pcc2-form #pl2-sp button{color:#6b4400!important;background:#fffaf0!important}
+html[data-ppc-line][data-ppc-line] body .pcc2-form #pl2-sp button.is-on, html body .pcc2-form #pl2-sp button.is-on, html body .pcc2-form #pl2-sp button[aria-pressed="true"]{background:#e0a526!important;background-image:none!important;color:#1f1400!important;border-color:#b7791f!important}
+/* Travel mode & cabin class: indigo / violet */
+html body .pl2-grid > .pl2-f:has(> #pl2-mode) > span, html body .pl2-grid .pl2-f:has(> #pl2-bud) > span{color:#cfc6ff!important}
+.pl2-grid > .pl2-f:has(> #pl2-mode), .pl2-grid > .pl2-span:has(#pl2-bud){padding:6px 8px 7px;border-radius:10px;background:rgba(124,104,222,.14);border:1.5px solid rgba(150,134,235,.6)}
+html body .pcc2-form #pl2-mode, html body .pcc2-form #pl2-bud{background:#f7f5ff!important;border-color:#7c68de!important}
+html[data-ppc-line][data-ppc-line] body .pcc2-form :is(#pl2-mode,#pl2-bud), html[data-ppc-line][data-ppc-line] body .pcc2-form :is(#pl2-mode,#pl2-bud) button{border-color:#7c68de!important}
+html body .pcc2-form :is(#pl2-mode,#pl2-bud) button{color:#3b2f8f!important;background:#f7f5ff!important}
+html[data-ppc-line][data-ppc-line] body .pcc2-form :is(#pl2-mode,#pl2-bud) button.is-on, html body .pcc2-form :is(#pl2-mode,#pl2-bud) button.is-on, html body .pcc2-form :is(#pl2-mode,#pl2-bud) button[aria-pressed="true"]{background:#5b46c8!important;background-image:none!important;color:#ffffff!important;border-color:#4a37ad!important}
+/* Desk Pro fields: light inputs, amber for animal & weights, indigo for trip / mode / class */
+html body main.gen .pcc2-form .gen-field :is(input,select){background:#ffffff!important;color:#0f2942!important;border-color:#8a97b8!important;color-scheme:light}
+html body main.gen .pcc2-form .gen-panel[data-step="1"] .gen-field :is(input,select){border-color:#c9962f!important}
+html body main.gen .pcc2-form .gen-panel[data-step="1"] .gen-field{color:#7a5200!important}
+html body main.gen .pcc2-form .gen-panel[data-step="1"] h2{color:#7a5200!important}
+html body main.gen .pcc2-form .gen-choice{background:#fffaf0!important;border-color:#d2a64a!important;color:#3d2a00!important}
+html body main.gen .pcc2-form .gen-choice .gen-choice-main b, html body main.gen .pcc2-form .gen-choice .gen-choice-sub{color:#3d2a00!important;-webkit-text-fill-color:#3d2a00!important}
+html body main.gen .pcc2-form .gen-panel[data-step="1"] .gen-choice:has(input:checked){background:#e0a526!important;border-color:#a86f12!important;box-shadow:inset 0 0 0 1px #a86f12!important}
+html body main.gen .pcc2-form .gen-panel[data-step="1"] .gen-choice:has(input:checked) .gen-choice-main b{color:#1f1400!important;-webkit-text-fill-color:#1f1400!important}
+html body main.gen .pcc2-form .gen-choice input{accent-color:#7a5200}
+html body main.gen .pcc2-form .gen-panel[data-step="2"] .gen-choice{background:#f7f5ff!important;border-color:#9a8ae6!important}
+html body main.gen .pcc2-form .gen-panel[data-step="2"] .gen-choice .gen-choice-main b{color:#3b2f8f!important;-webkit-text-fill-color:#3b2f8f!important}
+html body main.gen .pcc2-form .gen-panel[data-step="2"] .gen-choice:has(input:checked){background:#5b46c8!important;border-color:#4a37ad!important;box-shadow:inset 0 0 0 1px #4a37ad!important}
+html body main.gen .pcc2-form .gen-panel[data-step="2"] .gen-choice:has(input:checked) .gen-choice-main b{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+html body main.gen .pcc2-form .gen-panel[data-step="2"] h2{color:#144f9e!important}
+html body main.gen .pcc2-form .gen-panel[data-step="3"] h2{color:#3b2f8f!important}
+html body main.gen .pcc2-form .gen-panel[data-step="3"] .gen-field{color:#3b2f8f!important}
+html body main.gen .pcc2-form .gen-panel[data-step="3"] .gen-field :is(input,select){border-color:#7c68de!important;background:#f7f5ff!important}
+html body main.gen .pcc2-form .gen-panel[data-step="3"] .gen-choice{background:#f7f5ff!important;border-color:#9a8ae6!important}
+html body main.gen .pcc2-form .gen-panel[data-step="3"] .gen-choice:has(input:checked){background:#5b46c8!important;border-color:#4a37ad!important}
+html body main.gen .pcc2-form .gen-panel[data-step="3"] .gen-choice:has(input:checked) *{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+html body main.gen .pcc2-form #gen-state-wrap{color:#144f9e!important}
+/* Calculate CTA: bright action colour, dark text, clearly detached from the navy bar */
+html body .pcc2-form .pcc2-calc-btn{background:#ffb703!important;border-color:#ffd166!important;color:#1a1200!important;box-shadow:0 0 0 3px rgba(255,183,3,.28),0 6px 16px rgba(0,0,0,.3)!important}
+html body .pcc2-form .pcc2-calc-btn:hover{background:#ffc933!important}
+
+/* ===== 19/12/2026 p3 (Marc via Manager, ask-nhnpbv): compact generator form on PC so the whole form fits above the fold ===== */
+@media (min-width:1024px){
+  /* planner */
+  .pcc2-form .pl2-in{padding:8px 10px 8px!important}
+  .pcc2-form .pl2-in h2{margin:0 0 4px!important;font-size:1.02rem!important}
+  .pcc2-form .p1-scope{margin:0 0 6px!important;padding:3px 10px!important;font-size:12.5px!important;line-height:1.3!important}
+  .pcc2-form .pl2-grid{gap:6px 8px!important}
+  .pcc2-form .p1-pair-group{padding:6px 7px!important;gap:4px!important}
+  .pcc2-form .pl2-f{gap:2px!important}
+  .pcc2-form .pl2-f>span{font-size:12px!important;line-height:1.25!important}
+  .pcc2-form .pl2-f input,.pcc2-form .pl2-f select{font-size:13px!important;padding:4px 6px!important;min-height:30px}
+  .pcc2-form .pl2 .cc-seg button,.pcc2-form .cc-seg button{padding:5px 4px!important;font-size:13px!important}
+  .pcc2-form .pl2-grid > .pl2-f:has(> #pl2-sp), .pcc2-form .pl2-grid > label.pl2-f:has(#pl2-w), .pcc2-form .pl2-grid > label.pl2-f:has(#pl2-cw),
+  .pcc2-form .pl2-grid > .pl2-f:has(> #pl2-mode), .pcc2-form .pl2-grid > .pl2-span:has(#pl2-bud){padding:4px 6px 5px}
+  .pcc2-form .pl2-total{margin:2px 0 0!important}
+  .pcc2-form .pl2-note{margin:4px 0 0!important;font-size:.68rem!important}
+  .pcc2-form .pcc2-calc{margin-top:6px!important;padding:6px 10px!important}
+  .pcc2-form .pcc2-calc-btn{min-height:38px!important;padding:7px 18px!important;font-size:.92rem!important}
+  /* desk */
+  .pcc2-desk .gen-wiz .ppc-ticket__body{padding:8px 12px 8px!important}
+  .pcc2-desk .p1-scope{margin:0 0 6px!important}
+  .pcc2-desk .gen-panel h2{margin:0 0 3px!important;font-size:1rem!important;line-height:1.2!important}
+  .pcc2-desk-on .pcc2 #gen-wizard .gen-panel + .gen-panel{margin-top:6px!important;padding-top:6px!important}
+  .pcc2-desk .gen-choices{gap:6px!important;margin:3px 0 0!important}
+  .pcc2-desk .gen-choice{min-height:32px!important;padding:4px 10px!important;border-radius:9px!important}
+  .pcc2-desk .gen-field{gap:2px!important;margin:4px 0 0!important;font-size:12px!important;line-height:1.25!important}
+  .pcc2-desk .gen-field input,.pcc2-desk .gen-field select{min-height:30px!important;padding:3px 8px!important;font-size:13px!important;border-radius:8px!important}
+  .pcc2-desk .gen-grid{grid-template-columns:1fr 1fr!important;gap:0 8px!important}
+  .pcc2-desk .gen-grid > .p1-pair-group{padding:5px 6px!important;gap:3px!important}
+  .pcc2-desk .gen-grid > label.gen-field[hidden], .pcc2-desk .gen-grid > select[hidden]{display:none!important}
+  .pcc2-desk .gen-grid > #gen-state-wrap{grid-column:1 / -1}
+  .pcc2-desk .gen-check-all{margin:4px 0 0!important;font-size:.76rem!important}
+  .pcc2-desk-on .pcc2.pcc2-desk #gen-wizard .gen-panel[data-step="4"]{display:none!important}
+  .pcc2-desk .pcc2-calc .pcc2-note{margin:3px 0 0!important;font-size:.7rem!important}
+}
+
+/* p3: PC only, reclaim vertical space above the form (compact page hero) and make the Desk form dense enough to fit above the fold */
+@media (min-width:1024px){
+  .pcc2-form .pl2-grid > .pl2-f:has(> #pl2-sp), .pcc2-form .pl2-grid > label.pl2-f:has(#pl2-w), .pcc2-form .pl2-grid > label.pl2-f:has(#pl2-cw),
+  .pcc2-form .pl2-grid > .pl2-f:has(> #pl2-mode), .pcc2-form .pl2-grid > .pl2-span:has(#pl2-bud){padding:3px 6px 4px}
+  .pcc2-form .pl2-grid{gap:5px 8px!important}
+  main .cc-hero{padding-top:6px!important;padding-bottom:6px!important}
+  main .cc-hero h1{margin-top:2px!important;margin-bottom:2px!important}
+  main .cc-hero .cc-sub{margin-top:2px!important;margin-bottom:0!important}
+  /* desk hero: one compact band */
+  html body main.pj8-desk .pd-hero{padding:4px 16px 4px!important}
+  html body main.pj8-desk .pd-hero>.sec-eyebrow{margin:2px auto 0!important;padding-top:2px!important;padding-bottom:2px!important}
+  html body main.pj8-desk .pd-hero h1{margin:2px auto 0!important;font-size:1.45rem!important}
+  html body main.pj8-desk .pd-hero .gen-lede{display:none!important}
+  html body main.pj8-desk .pd-hero .pro-eye{margin:0!important}
+  /* desk fields: label beside the control */
+  .pcc2-desk .gen-field{display:grid!important;grid-template-columns:minmax(0,42%) minmax(0,1fr);align-items:center;column-gap:6px}
+  .pcc2-desk .gen-field > :is(input,select){grid-column:2}
+  .pcc2-desk .gen-field > span{grid-column:1}
+  .pcc2-desk label.gen-field:has(> #gen-petname), .pcc2-desk label.gen-field:has(> #gen-client){grid-template-columns:minmax(0,1fr)}
+  .pcc2-desk label.gen-field:has(> #gen-petname) > input, .pcc2-desk label.gen-field:has(> #gen-client) > input{grid-column:1}
+  .pcc2-desk .gen-panel[data-step="1"]{display:grid!important;grid-template-columns:1fr 1fr;column-gap:8px}
+  .pcc2-desk .gen-panel[data-step="1"] > *{grid-column:1 / -1}
+  .pcc2-desk .gen-panel[data-step="1"] > label.gen-field:has(> #gen-petname){grid-column:1}
+  .pcc2-desk .gen-panel[data-step="1"] > label.gen-field:has(> #gen-client){grid-column:2}
+  .pcc2-desk .p1-pair-group .gen-field{grid-template-columns:minmax(0,1fr)}
+  .pcc2-desk .p1-pair-group .gen-field > :is(input,select){grid-column:1}
+}
+@media (min-width:1024px){
+  /* planner: tighten the gap under the hero and the inner card padding */
+  #pl2-app.pl2{margin-top:2px!important}
+  .pcc2-form .pl2-in{padding:6px 10px 6px!important}
+  .pcc2-form .p1-pair-group{padding:5px 7px!important}
+  /* desk: before the comparison, the form uses a wide column and its panels sit side by side */
+  html.pcc2-on .pcc2.pcc2-desk:not(.is-cmp){grid-template-columns:minmax(0,1.7fr) minmax(0,1fr)}
+  .pcc2-desk .gen-wiz .ppc-ticket__body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:12px;align-items:start}
+  .pcc2-desk .gen-wiz .ppc-ticket__body > .p1-scope{grid-column:1 / -1;justify-self:start}
+  .pcc2-desk-on .pcc2 .gen-wiz .ppc-ticket__body > .gen-panel + .gen-panel{margin-top:0!important;padding-top:0!important;border-top:0!important;border-left:1px dashed rgba(5,13,38,.25);padding-left:10px!important}
+  .pcc2-desk .gen-panel[data-step="1"] > label.gen-field:has(> #gen-petname), .pcc2-desk .gen-panel[data-step="1"] > label.gen-field:has(> #gen-client){align-self:start}
+}
+@media (min-width:1024px){
+  /* planner DE: long scope badge on two lines -> recover a few px */
+  .pcc2-form .pl2-note{margin:2px 0 0!important}
+  .pcc2-form .p1-scope{margin:0 0 4px!important}
+}
+@media (min-width:1024px){
+  /* desk PC: panel titles sit on one line; airline panel controls stack so selects stay readable */
+  .pcc2-desk .gen-panel h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pcc2-desk .gen-panel[data-step="3"] .gen-grid{grid-template-columns:1fr!important}
+  .pcc2-desk .gen-panel[data-step="3"] .gen-field{grid-template-columns:minmax(0,40%) minmax(0,1fr)}
+  .pcc2-desk .gen-choice{padding:4px 8px!important;gap:6px!important}
+}
+@media (min-width:1024px){
+  .pcc2-form .pl2-in{padding:5px 10px 4px!important}
+  .pcc2-desk .gen-wiz .ppc-ticket__body{padding-top:4px!important;padding-bottom:4px!important}
+  .pcc2-desk .gen-panel[data-step="1"] .gen-grid{margin-top:0}
+}
+/* p3: mobile planner touch targets at least 40px, inputs 16px (no iOS zoom on focus) */
+@media (max-width:1023px){
+  #pl2-app .pl2-in .pl2-f input, #pl2-app .pl2-in .pl2-f select, #pl2-app .pl2-in .pcmp-combo-in{min-height:42px;font-size:16px!important}
+  #pl2-app .pl2-in .cc-seg button{min-height:40px}
+}
+
+/* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): PC = compact intro + form on the left + horizontal comparison rows on the right, all above the fold */
+@media (min-width:1024px){
+  html.pcc2-on main.wrap{padding-top:0!important}
+  html.pcc2-on main.wrap > section.cc-hero{margin:2px 0 4px!important;padding:2px 0 0!important}
+  html.pcc2-on main.wrap > section.cc-hero .cc-eyebrow, html.pcc2-on main.wrap > section.cc-hero .cc-sub{display:none!important}
+  html.pcc2-on main.wrap > section.cc-hero h1{font-size:1.25rem!important;line-height:1.2!important;margin:0!important}
+  html.pcc2-on main.wrap > section.gen-hero{margin:2px 0 4px!important;padding:2px 0!important;min-height:0!important}
+  html.pcc2-on main.wrap > section.gen-hero .pro-eye, html.pcc2-on main.wrap > section.gen-hero .sec-eyebrow{display:none!important}
+  html.pcc2-on main.wrap > section.gen-hero h1{font-size:1.2rem!important;line-height:1.2!important;margin:0!important}
+  /* Desk: the form stays visible on the left after the calculation (horizontal rows need no full width) */
+  .pcc2-desk.is-cmp{grid-template-columns:minmax(330px,380px) minmax(0,1fr)!important}
+  .pcc2-desk.is-cmp > .pcc2-form{display:flex!important}
+  .pcc2-desk.is-cmp > .pcc2-res{position:sticky;max-height:none;overflow:visible;padding-right:0}
+  .pcc2-desk.is-cmp .pcc2-edit{display:none!important}
+  .pcc2-desk.is-cmp .pcc2-restop{display:none}
+  .pcc2{grid-template-columns:minmax(320px,360px) minmax(0,1fr)!important;gap:16px!important}
+  /* Desk result: compact file header + short answer, comparison right after */
+  .pcc2-desk .gen-bar{margin:0 0 4px!important;padding:0!important}
+  .pcc2-desk .gen-bar button{min-height:30px!important;padding:3px 12px!important;font-size:.8rem!important}
+  .pcc2-desk #gen-out > header.gen-wl{display:flex;align-items:center;gap:10px;margin:0 0 6px!important;padding:4px 10px!important;min-height:0!important}
+  .pcc2-desk #gen-out > header.gen-wl .gen-wl-txt{padding:0!important;margin:0!important}
+  .pcc2-desk #gen-out > header.gen-wl .gen-wl-txt b{font-size:.9rem!important}
+  .pcc2-desk #gen-out > header.gen-wl .gen-wl-txt span{font-size:.76rem!important}
+  .pcc2-desk #gen-out > header.gen-wl .gen-qr{display:flex;align-items:center;gap:6px;margin:0 0 0 auto!important;padding:0!important}
+  .pcc2-desk #gen-out > header.gen-wl .gen-qr svg{width:40px!important;height:40px!important}
+  .pcc2-desk #gen-out > header.gen-wl .gen-qr span{font-size:.62rem!important;max-width:80px}
+  .pcc2-desk #gen-answer{margin:0 0 6px!important}
+  .pcc2-desk #gen-answer .ppc-ticket__head{padding:3px 10px!important;min-height:0!important}
+  .pcc2-desk #gen-answer .ppc-ticket__body{padding:4px 10px!important}
+  .pcc2-desk #gen-answer .gen-why{display:none!important}
+  .pcc2-desk #gen-answer .gen-clamp, .pcc2-desk #gen-answer .gen-line{display:none!important}
+  .pcc2-desk #gen-answer .gen-status{margin:0!important;padding:2px 0!important}
+  .pcc2-desk #gen-answer .gen-next{margin:2px 0 0!important}
+  .pcc2-desk #gen-compare{margin:0 0 8px!important}
+  .pcc2-desk #gen-compare .ppc-ticket__head{padding:3px 10px!important;min-height:0!important}
+  .pcc2-desk #gen-compare .ppc-ticket__body{padding:4px 8px!important}
+  /* planner result: compact summary + budget title */
+  .pcc2-res #pcc-summary{padding:4px 10px!important;margin:0 0 6px!important}
+  .pcc2-res #pcc-summary .pcc-sec-h{display:none!important}
+  .pcc2-res #pcc-summary .pcc-sum-grid{margin:0!important}
+  .pcc2-res .pcc-sec-budget{padding:4px 8px!important;margin:0 0 8px!important}
+  .pcc2-res .pcc-sec-budget > h2{font-size:1rem!important;margin:0 0 2px!important}
+  .pcmp-scope{margin:0 0 3px!important}
+  .pcmp-crit-banner{margin:0 0 3px!important;padding:2px 8px!important;font-size:.76rem!important}
+  .pcmp-note{font-size:.68rem!important;margin:2px 0!important}
+}
+
+
+/* p9 (Marc via Manager, ask-2xn54h): /pro/desk/client-file/ PC - form panels stacked in ONE vertical column (p7 put them side by side in 3 sub-columns,
+   crushing every field to ~20-50px); hero keeps room under the title for the "PET DESK · PETPOLICYCHECK" ticket stub (p3 padding 2px let the stub cover the h1) */
+@media (min-width:1024px){
+  .pcc2-desk .gen-wiz .ppc-ticket__body{display:block!important;grid-template-columns:none!important}
+  .pcc2-desk-on .pcc2 .gen-wiz .ppc-ticket__body > .gen-panel + .gen-panel{margin-top:6px!important;padding-top:6px!important;padding-left:0!important;border-left:0!important;border-top:1px dashed rgba(5,13,38,.25)!important}
+  .pcc2-desk .gen-panel h2{white-space:normal;overflow:visible;text-overflow:clip}
+  html.pcc2-on main.wrap > section.gen-hero.pd-hero{padding:3px 16px calc(var(--t-stub,38px) + 3px)!important;position:relative}
+}
+@media (min-width:1024px){
+  /* p9: weight / crate weight side by side with the label above, so each number field stays >= 120px */
+  .pcc2-desk .gen-field:has(> #gen-weight), .pcc2-desk .gen-field:has(> #gen-crate){grid-template-columns:minmax(0,1fr)!important;row-gap:2px}
+  .pcc2-desk .gen-field:has(> #gen-weight) > :is(input,span), .pcc2-desk .gen-field:has(> #gen-crate) > :is(input,span){grid-column:1!important}
+}
+
+
+/* ===== 19/12/2026 p10 (Marc via Manager, ask-7hxga3 / ask-wbjll2 / ask-ibwvor) =====
+   Desk Pro client-file generator uses the planner generator look: no Desk ticket stub ("PET DESK" ::before) and no dashed
+   perforation (::after) on the form ticket #gen-wizard (they were anchored to the visible scroll box and crossed the airport cards),
+   planner-style card instead of the sand ticket, dark readable input text (-webkit-text-fill-color cream #f6efd8 came from
+   pcc-generator.css field rule designed for navy fields), clear "Pet Desk Pro" header, Pro client fields moved below the generator.
+   Both pages: Departure / Arrival cards stacked full width so the airport field shows "JFK · New York City" without truncation. */
+/* 1. dark high-contrast text in every form field (both pages, all languages) */
+html body main .pcc2-form.pcc2-form :is(input,select,textarea):not([type=radio]):not([type=checkbox]):not(.pcmp-combo-native),
+html body main .pcc2-form.pcc2-form .pcmp-combo .pcmp-combo-in,
+html body main .pcc2-pro-fields.pcc2-pro-fields :is(input,select,textarea),
+html body .pcmp-combo-list li{
+  color:#0f172a!important;-webkit-text-fill-color:#0f172a!important;opacity:1;caret-color:#0f172a;color-scheme:light;
+}
+html body main .pcc2-form.pcc2-form :is(input,textarea)::placeholder,html body main .pcc2-pro-fields.pcc2-pro-fields :is(input,textarea)::placeholder{color:#475569!important;-webkit-text-fill-color:#475569!important;opacity:1!important}
+html body main .pcc2-form.pcc2-form input::-webkit-datetime-edit,html body main .pcc2-form.pcc2-form input::-webkit-datetime-edit-fields-wrapper{color:#0f172a!important;-webkit-text-fill-color:#0f172a!important}
+html body main .pcc2-form.pcc2-form select option,html body main .pcc2-pro-fields.pcc2-pro-fields select option{color:#0f172a;background:#fff;-webkit-text-fill-color:#0f172a}
+html body .pcc2-form select.pcmp-combo-native{opacity:0!important}
+/* 2. airport cards stacked full width (planner + Desk), PC and mobile */
+.pcc2-form .pl2-grid > .p1-pair-group,
+.pcc2-desk .gen-grid > .p1-pair-group{grid-column:1 / -1!important}
+.pcc2-form .p1-pair-group{box-sizing:border-box;min-width:0;max-width:100%}
+.pcc2-form .p1-pair-group :is(input,select,.pcmp-combo){width:100%;max-width:100%;box-sizing:border-box;min-width:0}
+}
+/* 3. Desk form ticket -> planner card look, no ticket stub / perforation / notches */
+html body main.gen #gen-wizard.ppc-ticket{
+  background:rgba(0,0,0,0)!important;border:1px solid rgba(62,142,138,.62)!important;border-radius:14px!important;
+  -webkit-mask:none!important;mask:none!important;box-shadow:none!important;padding:0!important;color:#e3e8f7!important;
+}
+html body main.gen #gen-wizard.ppc-ticket::before,html body main.gen #gen-wizard.ppc-ticket::after{content:none!important;display:none!important}
+html body main.gen #gen-wizard .ppc-ticket__body{padding:8px 12px!important}
+html body main.gen .pcc2-form #gen-wizard .gen-panel h2{color:#f6efd8!important;-webkit-text-fill-color:#f6efd8!important;text-align:left}
+html body main.gen .pcc2-form #gen-wizard .gen-panel[data-step="1"] h2{color:#f6d58a!important;-webkit-text-fill-color:#f6d58a!important}
+html body main.gen .pcc2-form #gen-wizard .gen-field:not(.p1-pair-group *){color:#e3e8f7}
+html body main.gen .pcc2-form #gen-wizard label.gen-field:has(> #gen-petname),html body main.gen .pcc2-form #gen-wizard label.gen-field:has(> #gen-client){color:#7a5200}
+.pcc2-desk-on .pcc2 .gen-wiz .ppc-ticket__body > .gen-panel + .gen-panel{border-top-color:rgba(217,183,101,.35)!important}
+html body main.gen .pcc2-form #gen-wizard .gen-check-all{color:#e3e8f7!important;-webkit-text-fill-color:#e3e8f7!important}
+/* Desk header: planner-style plain header + prominent Pet Desk Pro badge, stub/perforation removed */
+html body main.gen .gen-hero.pd-hero{
+  background:none!important;border:0!important;border-radius:0!important;-webkit-mask:none!important;mask:none!important;box-shadow:none!important;
+  max-width:none!important;display:flex!important;flex-direction:row!important;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px 12px;
+  padding:4px 0!important;margin:2px 0 6px!important;
+}
+html body main.gen .gen-hero.pd-hero::before,html body main.gen .gen-hero.pd-hero::after{content:none!important;display:none!important}
+html body main.gen .gen-hero.pd-hero h1{color:#f6efd8!important;-webkit-text-fill-color:#f6efd8!important;text-align:left!important;margin:0!important}
+.p10-pro-badge{display:inline-flex;align-items:center;gap:6px;padding:3px 12px;border-radius:999px;background:#d9b765;color:#050d26!important;-webkit-text-fill-color:#050d26!important;font:800 .82rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.04em;white-space:nowrap;border:2px solid #f0d58c}
+/* Pro client fields below the generator */
+.pcc2-pro-fields{margin:18px 0 8px;padding:12px 16px 14px;border-radius:14px;background:#fffaf0;border:1.5px solid #d2a64a;color:#3d2a00;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px 16px;align-items:end}
+.pcc2-pro-fields .pcc2-pro-h{grid-column:1 / -1;margin:0;font:400 1.05rem/1.3 Marcellus,Georgia,serif;color:#3d2a00!important;-webkit-text-fill-color:#3d2a00!important;text-align:left}
+html body main.gen .pcc2-pro-fields label.gen-field{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:3px!important;margin:0!important;color:#3d2a00!important;-webkit-text-fill-color:#3d2a00!important;font-size:.86rem}
+html body main.gen .pcc2-pro-fields label.gen-field > input{grid-column:1!important;width:100%;box-sizing:border-box;min-height:38px;background:#fff!important;border:1.5px solid #c9962f!important;border-radius:8px;padding:6px 10px;font-size:.95rem}
+.pcc2-pro-fields[hidden]{display:none!important}
+/* airport dropdown: wide, comfortable height, readable, above everything */
+ul.pcmp-combo-list{background:#fff!important;max-height:min(420px,60vh);z-index:9999}
+ul.pcmp-combo-list li{color:#0f172a!important;-webkit-text-fill-color:#0f172a!important;white-space:normal;padding:7px 12px;font-size:.9rem}
+ul.pcmp-combo-list li.is-act,ul.pcmp-combo-list li:hover{background:#eff6ff!important;color:#1d4ed8!important;-webkit-text-fill-color:#1d4ed8!important}
+html body main .pcc2-form.pcc2-form .pcmp-combo .pcmp-combo-in::placeholder{color:#475569!important;-webkit-text-fill-color:#475569!important;opacity:1!important}
+
+/* ===== 19/12/2026 p14 (Marc): Pet Desk Pro only ===== */
+/* Point 3: left form panel keeps a fixed height on PC (value computed once per layout by pcc-gen2col.js, never on scroll) */
+@media (min-width:1024px){
+  html.pcc2-desk-on .pcc2-desk > .pcc2-form{max-height:var(--pcc2-desk-h, calc(100vh - var(--pcc2-top,12px) - 12px - var(--pcc2-bot,0px)))!important}
+}
+/* Point 2: calculation overlay while the client file is calculated */
+.pcc2-ov{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;background:rgba(5,13,38,.62);padding:16px}
+.pcc2-ov[hidden]{display:none!important}
+.pcc2-ov-box{background:#0b1a44;color:#ffffff;border:2px solid #d9b765;border-radius:16px;padding:22px 28px;max-width:min(420px,92vw);text-align:center;box-shadow:0 18px 48px rgba(0,0,0,.45)}
+.pcc2-ov-spin{width:42px;height:42px;margin:0 auto 12px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:#d9b765;animation:pcc2spin .8s linear infinite}
+@keyframes pcc2spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.pcc2-ov-spin{animation-duration:2.4s}}
+.pcc2-ov .pcc2-ov-t{margin:0 0 6px;font-weight:800;font-size:1.1rem;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+.pcc2-ov .pcc2-ov-s{margin:0;font-size:.9rem;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+html.pcc2-calc-busy .pcc2-calc-btn,html.pcc2-calc-busy .pcc2-again{opacity:.7;cursor:progress}

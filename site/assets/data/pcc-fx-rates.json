@@ -1,0 +1,151 @@
+{
+ "_about": "Fixed exchange rates for the comparison columns (planner, Pet Desk, PDF): units of currency per 1 USD. Frozen snapshot, indicative.",
+ "date": "2026-12-16",
+ "sources": {
+  "ECB": {
+   "name": "European Central Bank, euro foreign exchange reference rates",
+   "url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml",
+   "date": "2026-12-16"
+  },
+  "BCCH": {
+   "name": "Banco Central de Chile, dólar observado",
+   "url": "https://si3.bcentral.cl/Indicadoressiete/secure/Indicadoresdiarios.aspx",
+   "date": "2026-12-16"
+  },
+  "CO": {
+   "name": "Superintendencia Financiera de Colombia, TRM (datos.gov.co)",
+   "url": "https://www.datos.gov.co/resource/32sa-8pi3.json",
+   "date": "2026-12-16"
+  }
+ },
+ "per_usd": {
+  "AUD": {
+   "rate": 1.562313,
+   "source": "ECB"
+  },
+  "BRL": {
+   "rate": 5.753457,
+   "source": "ECB"
+  },
+  "CAD": {
+   "rate": 1.444413,
+   "source": "ECB"
+  },
+  "CHF": {
+   "rate": 0.871263,
+   "source": "ECB"
+  },
+  "CNY": {
+   "rate": 6.71179,
+   "source": "ECB"
+  },
+  "CZK": {
+   "rate": 22.90639,
+   "source": "ECB"
+  },
+  "DKK": {
+   "rate": 6.984118,
+   "source": "ECB"
+  },
+  "EUR": {
+   "rate": 0.93423,
+   "source": "ECB"
+  },
+  "GBP": {
+   "rate": 0.783679,
+   "source": "ECB"
+  },
+  "HKD": {
+   "rate": 7.834268,
+   "source": "ECB"
+  },
+  "HUF": {
+   "rate": 343.310912,
+   "source": "ECB"
+  },
+  "IDR": {
+   "rate": 18412.05157,
+   "source": "ECB"
+  },
+  "ILS": {
+   "rate": 3.378737,
+   "source": "ECB"
+  },
+  "INR": {
+   "rate": 92.095011,
+   "source": "ECB"
+  },
+  "ISK": {
+   "rate": 127.615845,
+   "source": "ECB"
+  },
+  "JPY": {
+   "rate": 162.0142,
+   "source": "ECB"
+  },
+  "KRW": {
+   "rate": 1351.504111,
+   "source": "ECB"
+  },
+  "MXN": {
+   "rate": 19.864537,
+   "source": "ECB"
+  },
+  "MYR": {
+   "rate": 4.18096,
+   "source": "ECB"
+  },
+  "NOK": {
+   "rate": 10.123786,
+   "source": "ECB"
+  },
+  "NZD": {
+   "rate": 1.873879,
+   "source": "ECB"
+  },
+  "PHP": {
+   "rate": 64.035874,
+   "source": "ECB"
+  },
+  "PLN": {
+   "rate": 4.174421,
+   "source": "ECB"
+  },
+  "RON": {
+   "rate": 4.995422,
+   "source": "ECB"
+  },
+  "SEK": {
+   "rate": 10.620796,
+   "source": "ECB"
+  },
+  "SGD": {
+   "rate": 1.302691,
+   "source": "ECB"
+  },
+  "THB": {
+   "rate": 33.990097,
+   "source": "ECB"
+  },
+  "TRY": {
+   "rate": 51.282605,
+   "source": "ECB"
+  },
+  "USD": {
+   "rate": 1,
+   "source": "ECB"
+  },
+  "ZAR": {
+   "rate": 17.673393,
+   "source": "ECB"
+  },
+  "CLP": {
+   "rate": 1023.86,
+   "source": "BCCH"
+  },
+  "COP": {
+   "rate": 3505.18,
+   "source": "CO"
+  }
+ }
+}

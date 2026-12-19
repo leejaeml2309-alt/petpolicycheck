@@ -8,7 +8,9 @@
 // passports with a public QR verify record (6 fields), unlimited airline rule-change alert subscriptions flagged
 // from the dated Updates log, and hooks for logo / export / partner badge. No free trial on Pro.
 
-import { getSeen, listedFares, monthOf, refreshSeen, seenAllowed, validRoute, DEST_AIRPORTS, SEEN_SOURCE, type SeenStore } from "./seen_fares.ts";
+import { getSeen, getPublicRoundTripFares, publicAffiliateSearchUrl, listedFares, monthOf, refreshSeen, cityOf, seenAllowed, validRoute, DEST_AIRPORTS, SEEN_SOURCE, SLUG_IATA, type SeenStore } from "./seen_fares.ts";
+import { getSerpApiFares, serpPerAirline, SERP_SOURCE, type SerpStore } from "./serpapi_fares.ts";
+import type { PublicRtStore } from "./serpapi_fares_sb.ts";
 import { affiliateUrl, searchPath, type FlightsCfg } from "./flights.ts";
 import { PET_AIRLINES } from "./pet_airlines.ts";
 import { crateAction, type CrateStore } from "./crate.ts";
@@ -22,6 +24,8 @@ export type Account = {
   last_verified_at?: string | null;
   // Pro columns (migration 20261126000000_petdesk_pro.sql)
   license_enc?: string | null; logo_path?: string | null; public_id?: string | null; alerts_seen_at?: string | null;
+  // 19/12/2026 internal owner account (migration 20261219120000): never re-verified against Gumroad.
+  is_internal?: boolean | null;
 };
 export type Seat = {
   id: string; account_id: string; label: string; key_hash: string; key_last4: string;
@@ -99,8 +103,10 @@ export function cleanFares(rows: unknown): FareRow[] {
 export type UpdateItem = { slug: string; name: string; date: string; iso: string | null; text: string; src: string };
 export type Cfg = {
   // 16/12/2026 recently seen prices (seen_fares.ts): Travelpayouts config (server-side token), cache store, cron caller check
-  seenCfg?: FlightsCfg | null; seenStore?: SeenStore; cronOk?: (header: string) => Promise<boolean>;
+  seenCfg?: FlightsCfg | null; seenStore?: SeenStore; publicRtStore?: PublicRtStore; serpApiKey?: string | null; serpStore?: SerpStore; cronOk?: (header: string) => Promise<boolean>;
   productIds: string[]; verifyUrl: string; secret: string; origins: string[];
+  authEmail?: (jwt: string) => Promise<string | null>;
+  internalByEmail?: (email: string) => Promise<Account | null>;
   pingSecret?: string; now?: () => Date; fetch?: typeof fetch; reverifyHours?: number;
   // Pro (all optional: with no Pro product id the Pro tier stays closed)
   proProductIds?: string[];         // Enterprise · Agency product ids (GUMROAD_ENTERPRISE_PRODUCT_IDS + legacy GUMROAD_PRO_PRODUCT_IDS)
@@ -273,7 +279,7 @@ const verifyUrl = (cfg: Cfg, id: string) => (cfg.siteBase ?? "https://petpolicyc
 
 function json(status: number, body: unknown, origin: string | null, cfg: Cfg, extra: Record<string, string> = {}) {
   const h: Record<string, string> = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extra };
-  if (origin && cfg.origins.includes(origin)) {
+  if (origin && (cfg.origins.includes(origin) || /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(origin) || /^http:\/\/127\.0\.0\.1:\d+$/.test(origin))) {
     h["access-control-allow-origin"] = origin; h["vary"] = "Origin";
     h["access-control-allow-headers"] = "content-type, authorization, apikey, x-client-info";
     h["access-control-allow-methods"] = "GET, POST, OPTIONS";
@@ -325,6 +331,7 @@ export async function handlePing(store: Store, cfg: Cfg, f: Record<string, strin
   let a: Account | null = null;
   if (lk) a = await store.getByHash(await sha256hex(lk));
   if (!a && f.subscription_id) a = await store.bySubscription(f.subscription_id);
+  if (a && a.is_internal === true) return "ignored:internal"; // 19/12/2026 internal owner account is never changed by Gumroad events
   const pidPlan = planOf(cfg, f.product_id, f.permalink, f.product_permalink);
   if (!a && !pidPlan) return "ignored:product";
   // 1) Re-read from Gumroad when we have (or can decrypt) the license key.
@@ -369,7 +376,7 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
 
   // Health check: no data, no secret values; only whether the function is configured.
   if (action === "health") {
-    return json(200, { ok: true, service: "petdesk", configured: { session_key: secretOk(cfg), product_ids: cfg.productIds.length, pro_product_ids: (cfg.proProductIds ?? []).length, ping: !!cfg.pingSecret, fares: !!cfg.fares } }, origin, cfg);
+    return json(200, { ok: true, service: "petdesk", configured: { session_key: secretOk(cfg), product_ids: cfg.productIds.length, pro_product_ids: (cfg.proProductIds ?? []).length, ping: !!cfg.pingSecret, fares: !!cfg.fares, serpapi: !!cfg.serpApiKey } }, origin, cfg);
   }
 
   // PUBLIC (no session): QR verification of a Pro passport. Returns EXACTLY the 6 allowed fields.
@@ -399,19 +406,63 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
   if (action === "seen-fare") {
     let b: any = {}; try { b = await req.clone().json(); } catch { b = {}; }
     const from = String(b.from || "").toUpperCase().slice(0, 8), to = String(b.to || "").toUpperCase().slice(0, 8);
+    const destAp = String(b.dest_airport || "").toUpperCase().slice(0, 8);
+    const depDate = /^\d{4}-\d{2}-\d{2}$/.test(String(b.depart_date || "")) ? String(b.depart_date) : "";
+    const retDate = /^\d{4}-\d{2}-\d{2}$/.test(String(b.return_date || "")) ? String(b.return_date) : "";
     const slugs: string[] = Array.isArray(b.airlines) ? b.airlines.slice(0, 40).map((x: unknown) => String(x).toLowerCase().slice(0, 30)) : [];
     const cls = ["economy", "business", "first"].includes(b.cls) ? b.cls : "economy";
+    // P1 (19/12/2026): airport-pair round-trip mode (exact dates first, then closest cached, pre-filled affiliate link)
+    if (/^[A-Z]{3}$/.test(from) && /^[A-Z]{3}$/.test(destAp) && from !== destAp) {
+      const search_url = publicAffiliateSearchUrl(cfg.seenCfg ?? null, from, destAp, depDate, retDate);
+      if (cls !== "economy") return json(200, { status: "no_class", cls, source: SEEN_SOURCE, search_url }, origin, cfg);
+      const ip = (req.headers.get("x-forwarded-for") || req.headers.get("cf-connecting-ip") || "anon").split(",")[0].trim().slice(0, 64);
+      if (!seenAllowed("ip:" + ip, now)) return json(200, { status: "busy", search_url }, origin, cfg);
+      let res = await getPublicRoundTripFares(cfg.seenCfg ?? null, cfg.publicRtStore ?? null, from, destAp, depDate, retDate, now);
+      const collect = (fares: typeof res.fares, into: Record<string, unknown>) => {
+        if (slugs.length) {
+          for (const s of slugs) {
+            const iata = SLUG_IATA[s];
+            if (!iata || iata === "VS" || into[s]) continue;
+            const m = fares.find((x) => x.airline_iata === iata);
+            if (m) into[s] = m;
+          }
+        } else {
+          for (const m of fares) { if (m.airline_slug && m.airline_iata !== "VS" && !into[m.airline_slug]) into[m.airline_slug] = m; }
+        }
+      };
+      const per: Record<string, unknown> = {};
+      collect(res.fares, per);
+      // 19/12/2026 p9 (Marc, ask-7fy6qg): no cached fare for the requested airlines on the exact airport pair ->
+      // retry with the IATA city codes (JFK->ICN becomes NYC->SEL) and merge the fares found (exact-pair fares kept first).
+      let city_fallback: string | null = null;
+      if (!Object.keys(per).length) {
+        const cFrom = cityOf(from), cDest = cityOf(destAp);
+        if ((cFrom !== from || cDest !== destAp) && cFrom !== cDest) {
+          const res2 = await getPublicRoundTripFares(cfg.seenCfg ?? null, cfg.publicRtStore ?? null, cFrom, cDest, depDate, retDate, now);
+          collect(res2.fares, per);
+          if (Object.keys(per).length) city_fallback = cFrom + "-" + cDest;
+        }
+      }
+      const first = Object.values(per)[0] || null;
+      return json(200, { status: first ? "ok" : "none", source: SEEN_SOURCE, fetched_at: res.fetched_at, cached: res.cached, search_url: res.search_url, fare: first, per_airline: per, ...(city_fallback ? { city_fallback } : {}) }, origin, cfg);
+    }
     if (!validRoute(from, to)) return json(400, { error: "bad_route" }, origin, cfg);
     if (!cfg.seenStore) return json(200, { status: "off" }, origin, cfg);
     if (cls !== "economy") return json(200, { status: "no_class", cls }, origin, cfg);   // the Data API carries economy prices only
     const ip = (req.headers.get("x-forwarded-for") || req.headers.get("cf-connecting-ip") || "anon").split(",")[0].trim().slice(0, 64);
     if (!seenAllowed("ip:" + ip, now)) return json(200, { status: "busy" }, origin, cfg);   // 200 + busy: no console error in the browser
     const e = await getSeen(cfg.seenCfg ?? null, cfg.seenStore, from, to, "", now);
-    const f = listedFares(e, slugs)[0];
-    if (!f) return json(200, { status: "none", fetched_at: e?.fetched_at ?? null }, origin, cfg);
+    const listed = listedFares(e, slugs), f = listed[0];
+    // 17/12/2026 comparison columns: optional per-airline seen fares (body.per_airline === true), keyed by the listed slug.
+    // Additive and opt-in: callers that do not ask get exactly the previous answer.
+    const pick = (x: any) => ({ airline_iata: x.airline_iata, airline_slug: x.airline_slug, price: x.price, currency: x.currency, departure_at: x.departure_at,
+      transfers: x.transfers, origin_airport: x.origin_airport, destination_airport: x.destination_airport, collected_at: x.collected_at, url: x.url });
+    const per: Record<string, unknown> | undefined = b.per_airline === true ? {} : undefined;
+    if (per) for (const s of slugs) { const iata = SLUG_IATA[s]; const m = iata ? listed.find((x) => x.airline_iata === iata) : undefined; if (m) per[s] = pick(m); }
+    if (!f) return json(200, { status: "none", fetched_at: e?.fetched_at ?? null, ...(per ? { per_airline: per } : {}) }, origin, cfg);
     return json(200, { status: "ok", source: SEEN_SOURCE, fetched_at: e!.fetched_at, fare: { airline_iata: f.airline_iata, airline_slug: f.airline_slug, price: f.price,
       currency: f.currency, departure_at: f.departure_at, transfers: f.transfers, origin_airport: f.origin_airport, destination_airport: f.destination_airport,
-      collected_at: f.collected_at, url: f.url } }, origin, cfg);
+      collected_at: f.collected_at, url: f.url }, ...(per ? { per_airline: per } : {}) }, origin, cfg);
   }
   // CRON (pg_cron, once a day): refresh the seen-price cache. Caller checked against the Vault secret (x-petdesk-cron).
   if (action === "fares-refresh") {
@@ -437,6 +488,23 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
   let body: any = {}; try { body = await req.json(); } catch { /* empty */ }
   const exp = Math.floor(now.getTime() / 1000) + 12 * 3600;
 
+  // 19/12/2026 (Marc approved): internal owner login by Supabase Auth (email OTP code or magic link).
+  // The JWT is verified server-side with Supabase Auth; only an active internal account with the same email gets a session.
+  if (action === "auth-login") {
+    const jwt = String(body.access_token || "");
+    if (!jwt || jwt.length > 4096 || !cfg.authEmail || !cfg.internalByEmail) return json(401, { error: "auth_invalid" }, origin, cfg);
+    let email: string | null = null;
+    try { email = await cfg.authEmail(jwt); } catch { email = null; }
+    if (!email) return json(401, { error: "auth_invalid" }, origin, cfg);
+    const ia = await cfg.internalByEmail(email);
+    // permanent internal access: Gumroad status (e.g. "cancelling") is ignored; only an ended/refunded internal row is refused.
+    if (!ia || ia.is_internal !== true || ia.status === "ended" || ia.status === "refunded") return json(403, { error: "not_internal" }, origin, cfg);
+    const nonce = crypto.randomUUID();
+    await store.update(ia.id, { session_nonce: nonce });
+    const itok = await signToken(cfg.secret, { a: ia.id, n: nonce, exp });
+    return json(200, { token: itok, account: await summary(store, { ...ia, session_nonce: nonce }, now) }, origin, cfg);
+  }
+
   if (action === "login") {
     const key = clean(body.license_key, 64).toUpperCase();
     if (!/^[A-Z0-9]{8}-[A-Z0-9]{8}-[A-Z0-9]{8}-[A-Z0-9]{8}$/.test(key)) return json(400, { error: "bad_key_format" }, origin, cfg);
@@ -445,6 +513,14 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
     const d = plan ? decide(p, now, plan) : decide(null, now);
     if (!d.ok) return json(403, { error: d.status, access_until: (d as any).access_until ?? null }, origin, cfg);
     const nonce = crypto.randomUUID();
+    // 19/12/2026: the internal owner account keeps its permanent Pro access; a Gumroad login with its old key
+    // must not rewrite plan/status/access_until (it had turned status back to "cancelling").
+    const prev = await store.getByHash(await sha256hex(key));
+    if (prev && prev.is_internal === true) {
+      await store.update(prev.id, { session_nonce: nonce });
+      const itok2 = await signToken(cfg.secret, { a: prev.id, n: nonce, exp });
+      return json(200, { token: itok2, account: await summary(store, { ...prev, session_nonce: nonce }, now) }, origin, cfg);
+    }
     const a = await store.upsert({
       license_hash: await sha256hex(key), license_last4: key.slice(-4), plan: plan!,
       gumroad_product_id: p.product_id, gumroad_sale_id: p.sale_id ?? null, subscription_id: p.subscription_id ?? null,
@@ -494,6 +570,26 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
   const pro = a.plan === "pro", owner = !seat;
   const proOnly = () => json(403, { error: "pro_only" }, origin, cfg);
   const ownerOnly = () => json(403, { error: "owner_only" }, origin, cfg);
+
+  // P1 (19/12/2026) Enterprise/Pro: real-time round-trip flight fares via SerpApi Google Flights (18h cache, Economy/Business/First).
+  if (action === "pro-fares") {
+    if (!pro) return json(403, { error: "enterprise_only" }, origin, cfg);
+    const from = String(body.from || "").toUpperCase().slice(0, 8);
+    const destAp = String(body.dest_airport || "").toUpperCase().slice(0, 8);
+    const depDate = /^\d{4}-\d{2}-\d{2}$/.test(String(body.depart_date || "")) ? String(body.depart_date) : "";
+    const retDate = /^\d{4}-\d{2}-\d{2}$/.test(String(body.return_date || "")) ? String(body.return_date) : "";
+    const cls = ["economy", "business", "first"].includes(body.cls) ? body.cls : "economy";
+    const slugs: string[] = Array.isArray(body.airlines) ? body.airlines.slice(0, 50).map((x: unknown) => String(x).toLowerCase().slice(0, 30)) : [];
+    if (!/^[A-Z]{3}$/.test(from) || !/^[A-Z]{3}$/.test(destAp) || from === destAp || !depDate || !retDate) {
+      return json(400, { error: "bad_route_or_dates" }, origin, cfg);
+    }
+    if (!cfg.serpStore) return json(200, { status: "off", source: SERP_SOURCE, per_airline: {} }, origin, cfg);
+    const { entry, cached, unconfigured } = await getSerpApiFares(cfg.serpApiKey ?? null, cfg.serpStore, from, destAp, depDate, retDate, cls, now);
+    if (unconfigured) return json(200, { status: "unconfigured", source: SERP_SOURCE, cls, per_airline: {}, search_url: entry?.search_url || null }, origin, cfg);
+    const per = serpPerAirline(entry, slugs);
+    const status = !entry ? "none" : entry.status === "error" ? "error" : Object.keys(per).length ? "ok" : "none";
+    return json(200, { status, source: SERP_SOURCE, cached, fetched_at: entry?.fetched_at ?? null, cls, search_url: entry?.search_url || null, per_airline: per }, origin, cfg);
+  }
 
   // Enterprise: dated flight fares for one of the agency's passports (route read server-side, never from the browser).
   if (action === "fares") {
@@ -690,6 +786,7 @@ function withCors(r: Response, origin: string | null, cfg: Cfg) {
 // Starter: the browser re-sends the key it keeps for this session (unchanged).
 // Pro: the function opens its sealed copy, so team seats (who never see the key) keep working.
 async function recheck(a: Account, store: Store, cfg: Cfg, now: Date, bodyKey: string, seatLogin: boolean): Promise<Account | Response> {
+  if (a.is_internal === true) return a; // 19/12/2026 internal owner: permanent access, no Gumroad recheck
   const stale = !a.last_verified_at || now.getTime() - new Date(a.last_verified_at).getTime() > (cfg.reverifyHours ?? 6) * 3600e3;
   const passedEnd = a.access_until && new Date(a.access_until).getTime() <= now.getTime();
   const trialOver = a.plan === "starter" && a.status === "trial" && a.sale_timestamp && decide({ sale_timestamp: a.sale_timestamp }, now).status !== "trial";
