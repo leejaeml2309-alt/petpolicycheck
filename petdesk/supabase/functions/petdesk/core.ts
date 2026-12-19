@@ -483,7 +483,8 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
     try { email = await cfg.authEmail(jwt); } catch { email = null; }
     if (!email) return json(401, { error: "auth_invalid" }, origin, cfg);
     const ia = await cfg.internalByEmail(email);
-    if (!ia || ia.is_internal !== true || ia.status !== "active") return json(403, { error: "not_internal" }, origin, cfg);
+    // permanent internal access: Gumroad status (e.g. "cancelling") is ignored; only an ended/refunded internal row is refused.
+    if (!ia || ia.is_internal !== true || ia.status === "ended" || ia.status === "refunded") return json(403, { error: "not_internal" }, origin, cfg);
     const nonce = crypto.randomUUID();
     await store.update(ia.id, { session_nonce: nonce });
     const itok = await signToken(cfg.secret, { a: ia.id, n: nonce, exp });
@@ -498,6 +499,14 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
     const d = plan ? decide(p, now, plan) : decide(null, now);
     if (!d.ok) return json(403, { error: d.status, access_until: (d as any).access_until ?? null }, origin, cfg);
     const nonce = crypto.randomUUID();
+    // 19/12/2026: the internal owner account keeps its permanent Pro access; a Gumroad login with its old key
+    // must not rewrite plan/status/access_until (it had turned status back to "cancelling").
+    const prev = await store.getByHash(await sha256hex(key));
+    if (prev && prev.is_internal === true) {
+      await store.update(prev.id, { session_nonce: nonce });
+      const itok2 = await signToken(cfg.secret, { a: prev.id, n: nonce, exp });
+      return json(200, { token: itok2, account: await summary(store, { ...prev, session_nonce: nonce }, now) }, origin, cfg);
+    }
     const a = await store.upsert({
       license_hash: await sha256hex(key), license_last4: key.slice(-4), plan: plan!,
       gumroad_product_id: p.product_id, gumroad_sale_id: p.sale_id ?? null, subscription_id: p.subscription_id ?? null,
