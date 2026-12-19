@@ -107,6 +107,19 @@
     var work = app.querySelector('.pl2-work'), work2 = app.querySelector('.pl2-work2'), inSec = app.querySelector('section.pl2-in');
     var airSec = d.getElementById('pl2-airlines') && d.getElementById('pl2-airlines').closest('section');
     if (!work || !work2 || !inSec || !airSec) return false;
+    /* p10 (Marc): same searchable airport combobox as the Desk (IATA, city, country, aliases, typos), full list */
+    (function attachPlannerCombos() {
+      var tries = 0;
+      (function go() {
+        var f = d.getElementById('pl2-from'), a = d.getElementById('pl2-arr');
+        if (w.PCCCompare && w.PCCCompare.attachAirportCombo && f && f.options.length) {
+          var lg = lang();
+          w.PCCCompare.attachAirportCombo(f, lg); if (a && a.options.length) w.PCCCompare.attachAirportCombo(a, lg);
+          return;
+        }
+        if (++tries < 300) setTimeout(go, 50);
+      })();
+    })();
     var grid = el('div', 'pcc2'); grid.id = 'pcc2';
     var formCol = el('div', 'pcc2-form'); formCol.id = 'pcc2-form';
     var resCol = el('div', 'pcc2-res'); resCol.id = 'pcc2-res'; resCol.setAttribute('aria-live', 'polite');
@@ -190,6 +203,29 @@
     resCol.appendChild(res);
     resCol.appendChild(empty());
     d.documentElement.classList.add('pcc2-on', 'pcc2-desk-on');
+    /* p10 (Marc, ask-ibwvor): prominent "Pet Desk Pro" badge in the header */
+    (function badge() {
+      var hero = d.querySelector('main .gen-hero'), h1 = d.getElementById('gen-h1');
+      if (!hero || !h1 || d.querySelector('.p10-pro-badge')) return;
+      var b = el('span', 'p10-pro-badge', '\u2708 Pet Desk Pro'); b.setAttribute('data-p10-badge', '1');
+      hero.insertBefore(b, h1);
+    })();
+    /* p10 (Marc, ask-ibwvor): Pro client fields (pet name, client reference) move below the generator, same ids and labels */
+    (function proFields() {
+      var pn = d.getElementById('gen-petname'), cl = d.getElementById('gen-client');
+      if (!pn || !d.getElementById('pcc2-pro-fields')) {
+        if (!pn) return;
+        var sec = el('section', 'pcc2-pro-fields'); sec.id = 'pcc2-pro-fields';
+        var H = { en: 'Pet Desk Pro \u00b7 client file details', fr: 'Pet Desk Pro \u00b7 informations du dossier client', es: 'Pet Desk Pro \u00b7 datos del expediente del cliente', de: 'Pet Desk Pro \u00b7 Angaben zur Kundenakte', it: 'Pet Desk Pro \u00b7 dati del fascicolo cliente', ja: 'Pet Desk Pro \u00b7 \u9867\u5ba2\u30d5\u30a1\u30a4\u30eb\u60c5\u5831' };
+        sec.appendChild(el('h2', 'pcc2-pro-h', H[LG] || H.en));
+        [pn, cl].forEach(function (i) { var lb = i && i.closest('label'); if (lb) sec.appendChild(lb); });
+        grid.parentNode.insertBefore(sec, grid.nextSibling);
+        function syncP() { sec.hidden = !!(login && !login.hidden); }
+        syncP();
+        if (login && w.MutationObserver) new MutationObserver(syncP).observe(login, { attributes: true, attributeFilter: ['hidden'] });
+        ['input', 'change'].forEach(function (ev) { sec.addEventListener(ev, function () { if (!res.hidden && d.querySelector('#gen-out .gen-answer, #gen-out #gen-answer')) setStale(true); }); });
+      }
+    })();
     function sync() { grid.classList.toggle('is-off', !!(login && !login.hidden)); box.hidden = !!(login && !login.hidden); }
     sync();
     if (login && w.MutationObserver) new MutationObserver(sync).observe(login, { attributes: true, attributeFilter: ['hidden'] });

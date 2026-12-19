@@ -489,7 +489,7 @@
         if (sc > 0) scored.push({ value: opts[i].value, text: opts[i].text, sc: sc });
       }
       if (q) scored.sort(function (a, b) { return b.sc - a.sc || a.text.localeCompare(b.text); });
-      items = scored.slice(0, 14);
+      items = scored; /* p10 (Marc): no 14-result cap, the full airport list is browsable with search */
       activeIdx = items.length ? 0 : -1;
       if (!items.length) {
         ul.innerHTML = '<li class="pcmp-combo-empty">' + esc(T.ap_none) + '</li>';
@@ -500,7 +500,27 @@
       }
       ul.hidden = false;
       inp.setAttribute('aria-expanded', 'true');
+      placeList();
     }
+    /* p10 (Marc): the list lives on <body> with position:fixed so the scrollable form column / ticket never clips it */
+    function placeList() {
+      if (ul.hidden) return;
+      if (ul.parentNode !== document.body) document.body.appendChild(ul);
+      var r = inp.getBoundingClientRect();
+      var vw = document.documentElement.clientWidth, vh = window.innerHeight;
+      var wdt = Math.min(Math.max(r.width, 300), vw - 16);
+      var left = Math.max(8, Math.min(r.left, vw - wdt - 8));
+      ul.style.position = 'fixed'; ul.style.right = 'auto'; ul.style.left = Math.round(left) + 'px'; ul.style.width = Math.round(wdt) + 'px';
+      ul.style.zIndex = '9999';
+      var below = vh - r.bottom - 12, above = r.top - 12;
+      if (below < 220 && above > below) {
+        ul.style.maxHeight = Math.round(Math.min(420, above)) + 'px'; ul.style.top = 'auto'; ul.style.bottom = Math.round(vh - r.top + 4) + 'px';
+      } else {
+        ul.style.maxHeight = Math.round(Math.max(160, Math.min(420, below))) + 'px'; ul.style.bottom = 'auto'; ul.style.top = Math.round(r.bottom + 4) + 'px';
+      }
+    }
+    window.addEventListener('resize', placeList);
+    window.addEventListener('scroll', placeList, true);
     function closeList() {
       ul.hidden = true;
       inp.setAttribute('aria-expanded', 'false');
