@@ -236,6 +236,7 @@
     if (window.PCCGate && window.PCCGate.hold()) return; /* 16/12/2026: result only changes on « Calculer mon plan » (pcc-gen2col.js) */
     st.weight = Math.max(0.1, parseFloat($('pl2-w').value) || st.weight);
     var cw = parseFloat($('pl2-cw').value); st.carrier = isFinite(cw) && cw >= 0 ? cw : 1.5;
+    if (window.PCCCompare && window.PCCCompare.commitAirportCombos) window.PCCCompare.commitAirportCombos(); /* p13: typed airports committed before reading */
     st.from = $('pl2-from').value;
     if ($('pl2-arr')) { st.arr = $('pl2-arr').value; st.to = (DEP[st.arr] && DEP[st.arr].country) || st.to; } else if ($('pl2-to')) { st.to = $('pl2-to').value; }
     if (BADTO) { showBadTo(); return; }
@@ -402,7 +403,7 @@
     gk.forEach(function (g) {
       var ks = groups[g].sort(function (a, b) { return col.compare(depName(a), depName(b)) || (a < b ? -1 : 1); });
       if (multi) fo += '<optgroup label="' + esc(groupName(g)) + '">';
-      ks.forEach(function (k) { fo += '<option value="' + k + '">' + esc(depName(k)) + '</option>'; });
+      ks.forEach(function (k) { fo += '<option value="' + k + '" data-country="' + esc(g) + '" data-country-name="' + esc(groupName(g)) + '">' + esc(depName(k)) + '</option>'; }); /* p13: country for the grouped dropdown */
       if (multi) fo += '</optgroup>';
     });
     $('pl2-from').innerHTML = fo;
@@ -574,7 +575,18 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   };
 
   /* shared with Pet Desk: PCCAirlineFilter.pairGroups (pcc-airline-filter.js) */
-  function pairAirlines() { return window.PCCAirlineFilter.pairGroups(st.from, st.to, { fees: R, countryAirlines: CAX, direct: DRX, depCountry: originCountry(st.from), departureCountries: DPX, operators: OPX, compare: { airlines: Object.keys(AIR).map(function (k) { return AIR[k]; }) } }); }
+  /* p13 (Marc, 19/12/2026): domestic route (same country, two different airports): only carriers of that country (US domestic: US carriers only) */
+  var P13_DOMESTIC = { US: ['alaska', 'american', 'avelo', 'breeze', 'delta', 'frontier', 'hawaiian', 'jetblue', 'southwest', 'sun-country', 'united', 'allegiant', 'spirit'] };
+  function p13C(c) { return c === 'HI' ? 'US' : c; }
+  function p13Domestic() { var dc = p13C(originCountry(st.from)), ac = p13C((DEP[st.arr] && DEP[st.arr].country) || st.to); return !!(dc && ac && dc === ac && st.from && st.arr && st.from !== st.arr); }
+  function p13DomesticOk(slug, cc) {
+    var L = P13_DOMESTIC[cc]; if (L) return L.indexOf(slug) > -1;
+    var DC = DPX && DPX.airlines, e = DC && DC[slug]; if (!e || slug === 'turkish') return false;
+    return !!(e[cc] && e[cc]['*']);
+  }
+  function pairAirlines() { var P = window.PCCAirlineFilter.pairGroups(st.from, st.to, { fees: R, countryAirlines: CAX, direct: DRX, depCountry: originCountry(st.from), departureCountries: DPX, operators: OPX, compare: { airlines: Object.keys(AIR).map(function (k) { return AIR[k]; }) } });
+    if (p13Domestic()) { var cc = p13C(originCountry(st.from)), ok = function (x) { return p13DomesticOk(x, cc); }; P = { direct: P.direct.filter(ok), unconfirmed: P.unconfirmed.filter(ok), info: P.info, serves: P.serves, covered: P.covered }; }
+    return P; }
   function directFor(from, to) { return window.PCCAirlineFilter.directFor(DRX, from, to); }
   /* 15/12/2026 cible 2 point 3: Trinity Airways localised like the airline pages */
   var TW_LOC = {"fr": "Trinity Airways (anciennement T’way Air)", "de": "Trinity Airways (früher T’way Air)", "es": "Trinity Airways (antes T’way Air)", "it": "Trinity Airways (già T’way Air)", "ja": "Trinity Airways（旧T’way Air）"};

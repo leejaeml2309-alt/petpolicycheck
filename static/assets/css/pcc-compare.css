@@ -571,3 +571,54 @@ html body .pcmp-mb.is-no, html body .pcmp-mc.is-no { display: inline-block; padd
   html body .pcmp-rt .pcmp-air, html body .pcmp-rt .pcmp-air > * { min-width: 0; max-width: 100%; }
   html body .pcmp-rt .pcmp-title .pcmp-name > span { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
 }
+
+/* ===== p13 (Marc, 19/12/2026) ===== */
+/* Airport dropdown grouped by country */
+.pcmp-combo-list li.pcmp-combo-grp { padding: 7px 12px 4px; font: 800 .72rem/1.2 Inter, system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; color: #0b1a44; background: #eef2f8; border-top: 1px solid #d6deea; cursor: default; position: sticky; top: 0; z-index: 1; }
+.pcmp-combo-list li.pcmp-combo-grp:first-child { border-top: 0; }
+/* Comparison table headers: crisp white on navy */
+html body .pcmp-rt thead th, html[data-ppc-line] body main .pcmp-rt thead th,
+html body .pcmp-rt thead th *, html body .pcmp-t thead th.pcmp-c, html body .pcmp-t thead th.pcmp-c * {
+  color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;
+}
+/* Headers never break mid-word */
+html body .pcmp-rt thead th, html body .pcmp-t thead th, html body .pcmp-rt thead th *, html body .pcmp-t thead th * {
+  word-break: normal !important; overflow-wrap: normal !important; word-wrap: normal !important; hyphens: none !important;
+}
+/* Google Flights / action buttons: white text on navy */
+html body a.pcmp-cta, html body a.pcmp-cta2, html body .pcmp-cta, html body .pcmp-cta * , html body a.pcmp-cta-live {
+  color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;
+}
+/* Wider pet-fee column so SUPPLÉMENT fits on one line */
+@media (min-width: 769px) {
+  html body .pcmp-rt thead th:nth-child(1) { width: 21% !important; }
+  html body .pcmp-rt thead th:nth-child(2) { width: 14% !important; }
+  html body .pcmp-rt thead th:nth-child(3) { width: 13% !important; }
+  html body .pcmp-rt thead th:nth-child(4) { width: 14% !important; }
+  html body .pcmp-rt thead th:nth-child(5) { width: 14% !important; }
+  html body .pcmp-rt thead th:nth-child(6) { width: 13% !important; }
+  html body .pcmp-rt thead th:nth-child(7) { width: 11% !important; }
+}
+/* p13 (Marc, 19/12/2026): no airline selector in the left form, no « all airlines » checkbox, no per-row airline select */
+#gen-air-list, #gen-air-lead, .gen-panel[data-step="3"] > h2[data-gen-t="gen_air_h"], label.gen-check-all, #gen-all-air, select.pcmp-sel, .pcmp-more-wrap { display: none !important; }
+/* p13: beat the ticket-ink link rule and the metro-line header rule (higher specificity, both !important) */
+html[data-ppc-line][data-ppc-line] body main .pcmp-rt thead th, html body main .pcmp-rt thead th, html body main .pcmp-rt thead th *,
+html[data-ppc-line][data-ppc-line] body main #pl2-app .pcmp-rt thead th, html body main #pl2-app .pcmp-rt thead th * {
+  color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;
+}
+html body main.gen .ppc-ticket .ppc-ticket__body a.pcmp-cta, html body main.gen .ppc-ticket .ppc-ticket__body a.pcmp-cta2,
+html body main.gen .ppc-ticket .ppc-ticket__body a.pcmp-cta:link, html body main.gen .ppc-ticket .ppc-ticket__body a.pcmp-cta2:link,
+html body main .pcmp-rt a.pcmp-cta2, html body main #pl2-app .pcmp-rt a.pcmp-cta2, html body main .pcmp-cards a.pcmp-cta2, html body .pcmp-card a.pcmp-cta2,
+html body main.gen .ppc-ticket .ppc-ticket__body a.pcmp-cta *, html body main .pcmp-rt a.pcmp-cta2 * {
+  color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;
+}
+ul.pcmp-combo-list li.pcmp-combo-grp, ul.pcmp-combo-list li.pcmp-combo-grp:hover { color: #0b1a44 !important; -webkit-text-fill-color: #0b1a44 !important; background: #e8edf6 !important; }
+/* p13: planner comparison header keeps its navy background (layout section rule made it light) + white text in every language (EN metro rule) */
+html body #pl2-app .pcc-sec .pcmp-rt thead th, html body #pl2-app .pcmp-rt thead th, html body #gen-out .pcmp-rt thead th,
+html[data-ppc-line][data-ppc-line] body main #pl2-app .pcmp-rt thead th {
+  background: #0b1a44 !important; background-color: #0b1a44 !important;
+}
+html[data-ppc-line][data-ppc-line] body main #pl2-app .pcc-sec .pcmp-rt thead th, html body main #pl2-app .pcc-sec .pcmp-rt thead th,
+html[data-ppc-line][data-ppc-line] body main #pl2-app .pcc-sec .pcmp-rt thead th *, html body main #pl2-app .pcc-sec .pcmp-rt thead th * {
+  color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;
+}

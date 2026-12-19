@@ -477,7 +477,10 @@
       var out = [];
       for (var i = 0; i < sel.options.length; i++) {
         var o = sel.options[i];
-        if (o.value) out.push({ value: o.value, text: o.textContent });
+        if (o.value) {
+          var g = o.parentNode && o.parentNode.tagName === 'OPTGROUP' ? o.parentNode : null;
+          out.push({ value: o.value, text: o.textContent, grp: o.getAttribute('data-country-name') || (g ? g.label : ''), cc: o.getAttribute('data-country') || '' });
+        }
       }
       return out;
     }
@@ -486,16 +489,27 @@
       var scored = [];
       for (var i = 0; i < opts.length; i++) {
         var sc = airportSearchScore(opts[i].value, opts[i].text, q);
-        if (sc > 0) scored.push({ value: opts[i].value, text: opts[i].text, sc: sc });
+        if (sc <= 0 && opts[i].grp) { var sg = airportSearchScore('', opts[i].grp, q); if (sg > 0) sc = Math.min(sg, 50); } /* p13: searchable by country name */
+        if (sc > 0) scored.push({ value: opts[i].value, text: opts[i].text, sc: sc, grp: opts[i].grp, cc: opts[i].cc });
       }
-      if (q) scored.sort(function (a, b) { return b.sc - a.sc || a.text.localeCompare(b.text); });
+      /* p13 (Marc, 19/12/2026): airports clearly grouped by country (country headers in the page language) */
+      var gk = [], groups = {};
+      scored.forEach(function (x) { var key = x.grp || ''; if (!groups[key]) { groups[key] = []; gk.push(key); } groups[key].push(x); });
+      var loc = lang || 'en';
+      gk.sort(function (a, b) { return a.localeCompare(b, loc); });
+      scored = [];
+      gk.forEach(function (k) { groups[k].sort(function (a, b) { return q ? (b.sc - a.sc || a.text.localeCompare(b.text, loc)) : a.text.localeCompare(b.text, loc); }); groups[k].forEach(function (x) { x.gk = k; scored.push(x); }); });
       items = scored; /* p10 (Marc): no 14-result cap, the full airport list is browsable with search */
       activeIdx = items.length ? 0 : -1;
       if (!items.length) {
         ul.innerHTML = '<li class="pcmp-combo-empty">' + esc(T.ap_none) + '</li>';
       } else {
+        var prevG = null;
         ul.innerHTML = items.map(function (it, idx) {
-          return '<li role="option" data-v="' + esc(it.value) + '" class="' + (idx === 0 ? 'is-act' : '') + '">' + esc(it.text) + '</li>';
+          var hd = '';
+          if (it.gk && it.gk !== prevG) hd = '<li class="pcmp-combo-grp" role="presentation" data-grp="' + esc(it.cc || '') + '">' + esc(it.gk) + '</li>';
+          prevG = it.gk;
+          return hd + '<li role="option" data-v="' + esc(it.value) + '" class="' + (idx === 0 ? 'is-act' : '') + '">' + esc(it.text) + '</li>';
         }).join('');
       }
       ul.hidden = false;
@@ -570,6 +584,22 @@
       }, 140);
     });
     sel.addEventListener('change', syncFromSelect);
+    /* p13: commit a typed airport right away (the blur handler waits 140 ms, so clicking « Calculate » straight
+       after typing used the previous airport, e.g. the default arrival CDG -> transatlantic results on a US domestic trip) */
+    inp._pccCommit = function () {
+      var cur = sel.options[sel.selectedIndex];
+      var typed = inp.value.trim();
+      if (!typed) { syncFromSelect(); return; }
+      if (cur && normStr(cur.textContent) === normStr(typed)) return;
+      var opts = allOptions(), best = null, bs = 0;
+      for (var i = 0; i < opts.length; i++) {
+        if (normStr(opts[i].text) === normStr(typed)) { best = opts[i]; break; }
+        var sc = airportSearchScore(opts[i].value, opts[i].text, typed);
+        if (sc > bs) { bs = sc; best = opts[i]; }
+      }
+      if (best && sel.value !== best.value) { sel.value = best.value; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+      syncFromSelect(); closeList();
+    };
     syncFromSelect();
     return wrap;
   }
@@ -661,7 +691,7 @@
     var title = h.url ? '<a class="pcmp-name" href="' + esc(h.url) + '">' + nameHtml + '</a>' : '<span class="pcmp-name">' + nameHtml + '</span>';
     var route = h.direct ? b('ok', T.direct) : imp(T.unconf);
     var over = h.overWeight ? '<div class="pcmp-crit-hl pcmp-crit-sm">' + esc(h.overReason || T.over_s) + '</div>' : '';
-    var sel = (M.options && M.options.length > 1) ? selectHtml(M, i, c.slug) : '';
+    var sel = ''; /* p13 */
     return '<div class="pcmp-head">' + sel + '<div class="pcmp-title">' + title + '</div><div class="pcmp-tags">' + route + '</div>' + over + '</div>';
   }
 
@@ -766,7 +796,7 @@
     var nameHtml = '<span translate="no">' + esc(c.name) + (h.iata ? ' (' + esc(h.iata) + ')' : '') + '</span>';
     var title = h.url ? '<a class="pcmp-name" href="' + esc(h.url) + '">' + nameHtml + '</a>' : '<span class="pcmp-name">' + nameHtml + '</span>';
     var route = h.direct ? b('ok', T.direct) : imp(T.unconf);
-    var sel = (M.options && M.options.length > 1) ? selectHtml(M, i, c.slug) : '';
+    var sel = ''; /* p13 (Marc, 19/12/2026): no airline selector, plain airline name / link */
     return '<div class="pcmp-air">' + '<div class="pcmp-title">' + title + '</div><div class="pcmp-tags">' + route + '</div>' + sel + '</div>';
   }
   function tkCell(M, c) {
@@ -843,10 +873,7 @@
         '<div class="pcmp-card-b"><div class="pcmp-card-tot pcmp-tot-r"><small class="pcmp-card-tl">' + esc(T.total) + '</small>' + totCell(M, tt[i]) + '</div>' + ctaCell(M, c) + '</div></article>';
     });
     h += '</div>';
-    if (M.pro && M.moreCount > 0) {
-      h += '<div class="pcmp-more-wrap"><button type="button" class="pcmp-more-btn" data-pcmp-more="1">' +
-        esc(M.expanded ? T.less_btn : fill(T.more_btn, { n: M.moreCount })) + '</button></div>';
-    }
+    /* p13 (Marc, 19/12/2026): Pet Desk Pro shows every eligible airline at once: no « See more » button */
     h += '<p class="pcmp-note">' + esc(T.note) + '</p>' +
       (M.fxDate ? '<p class="pcmp-note pcmp-fx">' + esc(fill(T.fx_note, { d: M.fxDate })) + (M.fxSrc ? ' (' + esc(M.fxSrc) + ')' : '') + '</p>' : '');
     return h;
@@ -889,10 +916,7 @@
     }));
     h += '</tbody></table></div>';
     // Pro discreet "Voir plus d'options" button (ONLY if > 6 eligible airlines)
-    if (M.pro && M.moreCount > 0) {
-      h += '<div class="pcmp-more-wrap"><button type="button" class="pcmp-more-btn" data-pcmp-more="1">' +
-        esc(M.expanded ? T.less_btn : fill(T.more_btn, { n: M.moreCount })) + '</button></div>';
-    }
+    /* p13 (Marc, 19/12/2026): Pet Desk Pro shows every eligible airline at once: no « See more » button */
     h += '<p class="pcmp-note">' + esc(T.note) + '</p>' +
       (M.fxDate ? '<p class="pcmp-note pcmp-fx">' + esc(fill(T.fx_note, { d: M.fxDate })) + (M.fxSrc ? ' (' + esc(M.fxSrc) + ')' : '') + '</p>' : '');
     return h;
@@ -1006,6 +1030,7 @@
   w.PCCCompare = {
     html: htmlRows, htmlCols: htmlCols, bind: bind, totals: totals, labels: lab,
     setFx: setFx, fxDate: fxDate, fxSrc: fxSrc, parseFee: parseFee, parseText: parseText,
+    commitAirportCombos: function () { [].forEach.call(document.querySelectorAll('.pcmp-combo .pcmp-combo-in'), function (i) { if (i._pccCommit) { try { i._pccCommit(); } catch (e) {} } }); },
     majorAirports: majorAirports, attachAirportCombo: attachAirportCombo, MAJOR_INTL: MAJOR_INTL,
     zeroAlternatives: zeroAlternatives, zeroHtml: zeroHtml,
     cargoCountry: cargoCountry, cargoHtml: cargoHtml, noPriceHtml: noPriceHtml, zeroFeesHtml: zeroFeesHtml, aviasalesUrl: aviasalesUrl, googleFlightsUrl: googleFlightsUrl
