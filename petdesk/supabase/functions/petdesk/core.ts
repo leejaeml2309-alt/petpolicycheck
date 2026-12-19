@@ -8,7 +8,9 @@
 // passports with a public QR verify record (6 fields), unlimited airline rule-change alert subscriptions flagged
 // from the dated Updates log, and hooks for logo / export / partner badge. No free trial on Pro.
 
-import { getSeen, listedFares, monthOf, refreshSeen, seenAllowed, validRoute, DEST_AIRPORTS, SEEN_SOURCE, SLUG_IATA, type SeenStore } from "./seen_fares.ts";
+import { getSeen, getPublicRoundTripFares, publicAffiliateSearchUrl, listedFares, monthOf, refreshSeen, seenAllowed, validRoute, DEST_AIRPORTS, SEEN_SOURCE, SLUG_IATA, type SeenStore } from "./seen_fares.ts";
+import { getSerpApiFares, serpPerAirline, SERP_SOURCE, type SerpStore } from "./serpapi_fares.ts";
+import type { PublicRtStore } from "./serpapi_fares_sb.ts";
 import { affiliateUrl, searchPath, type FlightsCfg } from "./flights.ts";
 import { PET_AIRLINES } from "./pet_airlines.ts";
 import { crateAction, type CrateStore } from "./crate.ts";
@@ -99,7 +101,7 @@ export function cleanFares(rows: unknown): FareRow[] {
 export type UpdateItem = { slug: string; name: string; date: string; iso: string | null; text: string; src: string };
 export type Cfg = {
   // 16/12/2026 recently seen prices (seen_fares.ts): Travelpayouts config (server-side token), cache store, cron caller check
-  seenCfg?: FlightsCfg | null; seenStore?: SeenStore; cronOk?: (header: string) => Promise<boolean>;
+  seenCfg?: FlightsCfg | null; seenStore?: SeenStore; publicRtStore?: PublicRtStore; serpApiKey?: string | null; serpStore?: SerpStore; cronOk?: (header: string) => Promise<boolean>;
   productIds: string[]; verifyUrl: string; secret: string; origins: string[];
   pingSecret?: string; now?: () => Date; fetch?: typeof fetch; reverifyHours?: number;
   // Pro (all optional: with no Pro product id the Pro tier stays closed)
@@ -273,7 +275,7 @@ const verifyUrl = (cfg: Cfg, id: string) => (cfg.siteBase ?? "https://petpolicyc
 
 function json(status: number, body: unknown, origin: string | null, cfg: Cfg, extra: Record<string, string> = {}) {
   const h: Record<string, string> = { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extra };
-  if (origin && cfg.origins.includes(origin)) {
+  if (origin && (cfg.origins.includes(origin) || /^https:\/\/[a-z0-9-]+\.trycloudflare\.com$/.test(origin) || /^http:\/\/127\.0\.0\.1:\d+$/.test(origin))) {
     h["access-control-allow-origin"] = origin; h["vary"] = "Origin";
     h["access-control-allow-headers"] = "content-type, authorization, apikey, x-client-info";
     h["access-control-allow-methods"] = "GET, POST, OPTIONS";
@@ -369,7 +371,7 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
 
   // Health check: no data, no secret values; only whether the function is configured.
   if (action === "health") {
-    return json(200, { ok: true, service: "petdesk", configured: { session_key: secretOk(cfg), product_ids: cfg.productIds.length, pro_product_ids: (cfg.proProductIds ?? []).length, ping: !!cfg.pingSecret, fares: !!cfg.fares } }, origin, cfg);
+    return json(200, { ok: true, service: "petdesk", configured: { session_key: secretOk(cfg), product_ids: cfg.productIds.length, pro_product_ids: (cfg.proProductIds ?? []).length, ping: !!cfg.pingSecret, fares: !!cfg.fares, serpapi: !!cfg.serpApiKey } }, origin, cfg);
   }
 
   // PUBLIC (no session): QR verification of a Pro passport. Returns EXACTLY the 6 allowed fields.
@@ -399,8 +401,32 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
   if (action === "seen-fare") {
     let b: any = {}; try { b = await req.clone().json(); } catch { b = {}; }
     const from = String(b.from || "").toUpperCase().slice(0, 8), to = String(b.to || "").toUpperCase().slice(0, 8);
+    const destAp = String(b.dest_airport || "").toUpperCase().slice(0, 8);
+    const depDate = /^\d{4}-\d{2}-\d{2}$/.test(String(b.depart_date || "")) ? String(b.depart_date) : "";
+    const retDate = /^\d{4}-\d{2}-\d{2}$/.test(String(b.return_date || "")) ? String(b.return_date) : "";
     const slugs: string[] = Array.isArray(b.airlines) ? b.airlines.slice(0, 40).map((x: unknown) => String(x).toLowerCase().slice(0, 30)) : [];
     const cls = ["economy", "business", "first"].includes(b.cls) ? b.cls : "economy";
+    // P1 (19/12/2026): airport-pair round-trip mode (exact dates first, then closest cached, pre-filled affiliate link)
+    if (/^[A-Z]{3}$/.test(from) && /^[A-Z]{3}$/.test(destAp) && from !== destAp) {
+      const search_url = publicAffiliateSearchUrl(cfg.seenCfg ?? null, from, destAp, depDate, retDate);
+      if (cls !== "economy") return json(200, { status: "no_class", cls, source: SEEN_SOURCE, search_url }, origin, cfg);
+      const ip = (req.headers.get("x-forwarded-for") || req.headers.get("cf-connecting-ip") || "anon").split(",")[0].trim().slice(0, 64);
+      if (!seenAllowed("ip:" + ip, now)) return json(200, { status: "busy", search_url }, origin, cfg);
+      const res = await getPublicRoundTripFares(cfg.seenCfg ?? null, cfg.publicRtStore ?? null, from, destAp, depDate, retDate, now);
+      const per: Record<string, unknown> = {};
+      if (slugs.length) {
+        for (const s of slugs) {
+          const iata = SLUG_IATA[s];
+          if (!iata || iata === "VS") continue;
+          const m = res.fares.find((x) => x.airline_iata === iata);
+          if (m) per[s] = m;
+        }
+      } else {
+        for (const m of res.fares) { if (m.airline_slug && m.airline_iata !== "VS") per[m.airline_slug] = m; }
+      }
+      const first = Object.values(per)[0] || null;
+      return json(200, { status: first ? "ok" : "none", source: SEEN_SOURCE, fetched_at: res.fetched_at, cached: res.cached, search_url: res.search_url, fare: first, per_airline: per }, origin, cfg);
+    }
     if (!validRoute(from, to)) return json(400, { error: "bad_route" }, origin, cfg);
     if (!cfg.seenStore) return json(200, { status: "off" }, origin, cfg);
     if (cls !== "economy") return json(200, { status: "no_class", cls }, origin, cfg);   // the Data API carries economy prices only
@@ -500,6 +526,26 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
   const pro = a.plan === "pro", owner = !seat;
   const proOnly = () => json(403, { error: "pro_only" }, origin, cfg);
   const ownerOnly = () => json(403, { error: "owner_only" }, origin, cfg);
+
+  // P1 (19/12/2026) Enterprise/Pro: real-time round-trip flight fares via SerpApi Google Flights (18h cache, Economy/Business/First).
+  if (action === "pro-fares") {
+    if (!pro) return json(403, { error: "enterprise_only" }, origin, cfg);
+    const from = String(body.from || "").toUpperCase().slice(0, 8);
+    const destAp = String(body.dest_airport || "").toUpperCase().slice(0, 8);
+    const depDate = /^\d{4}-\d{2}-\d{2}$/.test(String(body.depart_date || "")) ? String(body.depart_date) : "";
+    const retDate = /^\d{4}-\d{2}-\d{2}$/.test(String(body.return_date || "")) ? String(body.return_date) : "";
+    const cls = ["economy", "business", "first"].includes(body.cls) ? body.cls : "economy";
+    const slugs: string[] = Array.isArray(body.airlines) ? body.airlines.slice(0, 50).map((x: unknown) => String(x).toLowerCase().slice(0, 30)) : [];
+    if (!/^[A-Z]{3}$/.test(from) || !/^[A-Z]{3}$/.test(destAp) || from === destAp || !depDate || !retDate) {
+      return json(400, { error: "bad_route_or_dates" }, origin, cfg);
+    }
+    if (!cfg.serpStore) return json(200, { status: "off", source: SERP_SOURCE, per_airline: {} }, origin, cfg);
+    const { entry, cached, unconfigured } = await getSerpApiFares(cfg.serpApiKey ?? null, cfg.serpStore, from, destAp, depDate, retDate, cls, now);
+    if (unconfigured) return json(200, { status: "unconfigured", source: SERP_SOURCE, cls, per_airline: {}, search_url: entry?.search_url || null }, origin, cfg);
+    const per = serpPerAirline(entry, slugs);
+    const status = !entry ? "none" : entry.status === "error" ? "error" : Object.keys(per).length ? "ok" : "none";
+    return json(200, { status, source: SERP_SOURCE, cached, fetched_at: entry?.fetched_at ?? null, cls, search_url: entry?.search_url || null, per_airline: per }, origin, cfg);
+  }
 
   // Enterprise: dated flight fares for one of the agency's passports (route read server-side, never from the browser).
   if (action === "fares") {
