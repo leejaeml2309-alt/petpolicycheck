@@ -52,11 +52,15 @@
   function r10(n) { return Math.round(n / 10) * 10; }
 
   /* ---------- state ---------- */
-  var st = { from: 'JFK', to: 'FR', species: 'dog', weight: 6, carrier: 1.5, mode: 'cabin', date: '', titer: '', nights: 7, budget: 'all', cls: 'economy', airline: '' };
+  var _defDep = iso(addD(today(), 30)), _defRet = iso(addD(today(), 37));
+  var st = { from: 'JFK', arr: 'CDG', to: 'FR', species: 'dog', weight: 6, carrier: 1.5, mode: 'cabin', date: _defDep, retdate: _defRet, titer: '', nights: 7, budget: 'all', cls: 'economy', airline: '' };
   function readQuery() {
     var q = new URLSearchParams(location.search);
     var f = (q.get('from') || '').toUpperCase(); if (f && (R.origins[f] || DEP[f])) st.from = f;
+    var arr = (q.get('arr') || '').toUpperCase(); if (arr && DEP[arr]) { st.arr = arr; st.to = DEP[arr].country || st.to; }
     var to = (q.get('to') || '').toUpperCase(); if (to === 'UK') to = 'GB';
+    if (to && !arr) { var mAp = Object.keys(DEP).find(function (k) { return DEP[k].country === to; }); if (mAp) { st.arr = mAp; st.to = to; } }
+    var rd = q.get('retdate') || ''; if (/^\d{4}-\d{2}-\d{2}$/.test(rd)) st.retdate = rd;
     if (DESTS.indexOf(to) > -1 || DST[to]) { st.to = to; BADTO = ''; }
     else if (to) BADTO = to; /* unknown destination: never switch silently to another country */
     var sp = (q.get('species') || q.get('pet') || '').toLowerCase(); if (sp === 'dog' || sp === 'cat') st.species = sp;
@@ -176,8 +180,8 @@
     if (route.rules === 'gb') lines.push({ k: 'fld', label: t('b.reloc'), v: function () { return F.relocator_us_europe_uk_usd; } });
     // estimates
     /* 16/12/2026 Aviasales: the in-house flight_rt range is never shown as a price anymore (recently seen prices: renderPair / seenLoad) */
-    lines.push({ k: 'est', label: t('b.hotel', { n: st.nights }), v: function (tr) { var h = E.hotel_night[CUR.key][tr]; return [h[0] * st.nights, h[1] * st.nights]; } });
-    lines.push({ k: 'est', label: t('b.taxi', { center: t('ctr.' + CUR.key), km: km }), v: function (tr) { var x = E.taxi_rate[tr], one = x.base + x.per_km * km; return [r10(one * 0.85 * 2), r10(one * 1.2 * 2)]; } });
+    /* P1: hotel removed */
+    /* P1: taxi removed */
     var tot = {}, off = {};
     tiers.forEach(function (tr) {
       tot[tr] = [0, 0]; off[tr] = [0, 0];
@@ -222,7 +226,7 @@
   function hideBadTo() { var n = $('pl2-badto'); if (n) n.hidden = true; ['pl2-plan', 'pl2-budget', 'pl2-airlines'].forEach(function (id) { var e = $(id); if (e && e.getAttribute('data-badto')) { e.hidden = false; e.removeAttribute('data-badto'); } }); }
   function showBadTo() {
     var n = $('pl2-badto');
-    if (!n) { n = document.createElement('p'); n.id = 'pl2-badto'; n.className = 'pl2-badto'; n.setAttribute('role', 'alert'); var f = $('pl2-to'); f.parentNode.parentNode.insertBefore(n, f.parentNode.nextSibling); }
+    if (!n) { n = document.createElement('p'); n.id = 'pl2-badto'; n.className = 'pl2-badto'; n.setAttribute('role', 'alert'); var f = $('pl2-arr') || $('pl2-to'); if (f && f.parentNode && f.parentNode.parentNode) f.parentNode.parentNode.insertBefore(n, f.parentNode.nextSibling); }
     n.textContent = t('k.badto', { code: BADTO }); n.hidden = false;
     ['pl2-plan', 'pl2-budget', 'pl2-airlines'].forEach(function (id) { var e = $(id); if (e) { e.hidden = true; e.setAttribute('data-badto', '1'); } });
     var sel = $('pl2-to'); if (sel) sel.value = '';
@@ -232,11 +236,14 @@
     if (window.PCCGate && window.PCCGate.hold()) return; /* 16/12/2026: result only changes on « Calculer mon plan » (pcc-gen2col.js) */
     st.weight = Math.max(0.1, parseFloat($('pl2-w').value) || st.weight);
     var cw = parseFloat($('pl2-cw').value); st.carrier = isFinite(cw) && cw >= 0 ? cw : 1.5;
-    st.from = $('pl2-from').value; st.to = $('pl2-to').value;
+    st.from = $('pl2-from').value;
+    if ($('pl2-arr')) { st.arr = $('pl2-arr').value; st.to = (DEP[st.arr] && DEP[st.arr].country) || st.to; } else if ($('pl2-to')) { st.to = $('pl2-to').value; }
     if (BADTO) { showBadTo(); return; }
     hideBadTo();
-    st.date = $('pl2-date').value || ''; st.titer = $('pl2-titer').value || '';
-    st.nights = Math.min(60, Math.max(1, parseInt($('pl2-n').value, 10) || 7));
+    st.date = ($('pl2-date') && $('pl2-date').value) || '';
+    st.retdate = ($('pl2-retdate') && $('pl2-retdate').value) || '';
+    st.titer = ($('pl2-titer') && $('pl2-titer').value) || '';
+    st.nights = $('pl2-n') ? Math.min(60, Math.max(1, parseInt($('pl2-n').value, 10) || 7)) : 7;
     CUR = resolve();
     if (!CUR) { renderRules(); }
     else { renderLegacyCore(); }
@@ -362,7 +369,8 @@
   function buildLists() {
     DEP = {}; DST = {};
     /* departures = every airport of our country maps (pcc-airports.json, generated from usa-airports.js + *-map-geo.js) */
-    if (APX && APX.airports) APX.airports.forEach(function (a) { DEP[a.iata] = a; });
+    var _aps = (APX && APX.airports) ? (window.PCCCompare && window.PCCCompare.majorAirports ? window.PCCCompare.majorAirports(APX.airports) : APX.airports) : [];
+    _aps.forEach(function (a) { DEP[a.iata] = a; });
     if (!Object.keys(DEP).length) LEGACY_FROM.forEach(function (k) { DEP[k] = { iata: k, country: 'US', city: R.origins[k] ? R.origins[k].city : k, name: '' }; });
     if (CTX && CTX.countries) CTX.countries.forEach(function (c) { DST[c.code] = c; });
     /* destinations of the rules file (R.destinations, 15/12/2026: 14 countries + Hawaii) */
@@ -398,8 +406,8 @@
       if (multi) fo += '</optgroup>';
     });
     $('pl2-from').innerHTML = fo;
-    var dk = Object.keys(DST).sort(function (a, b) { return col.compare(destName(a), destName(b)); });
-    $('pl2-to').innerHTML = dk.map(function (d) { return '<option value="' + d + '">' + esc(destLabel(d)) + '</option>'; }).join('');
+    if ($('pl2-arr')) $('pl2-arr').innerHTML = fo;
+    if ($('pl2-to')) { var dk = Object.keys(DST).sort(function (a, b) { return col.compare(destName(a), destName(b)); }); $('pl2-to').innerHTML = dk.map(function (d) { return '<option value="' + d + '">' + esc(destLabel(d)) + '</option>'; }).join(''); }
   }
   function norm(s) { s = String(s || '').toLowerCase(); try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {} return s; }
   function addSearch(selId, labelKey) {
@@ -792,11 +800,11 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   /* optional estimates (hotel nights, taxi), never official */
   function optEst() {
     var E = R.estimates || {}, rt = R.routes && R.routes[st.to], opt = [];
-    if (E.hotel_night && E.hotel_night[st.to] && E.hotel_night[st.to].eco) { var hn = E.hotel_night[st.to].eco; opt.push([t('b.hotel', { n: st.nights }), [hn[0] * st.nights, hn[1] * st.nights]]); }
+    /* P1: hotel removed */
     var arr = rt && rt.arrival;
     if (arr && E.taxi_rate && E.taxi_rate.eco && typeof arr.clat === 'number') {
       var km = Math.round(hav(arr.lat, arr.lon, arr.clat, arr.clon) * (E.road_factor || 1.3)), x = E.taxi_rate.eco, one = x.base + x.per_km * km;
-      opt.push([t('b.taxi', { center: t('ctr.' + st.to), km: km }), [r10(one * 0.85 * 2), r10(one * 1.2 * 2)]]);
+      /* P1: taxi removed */
     }
     return opt;
   }
@@ -979,7 +987,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     list = fareList(list);
     var key = fareKey(list);
     if (!list.length || window.PCC_PLANNER_FARES[key] || SEEN_TRIED[key] || SEEN_FLY[key]) return;
-    if (st.cls !== 'economy') { window.PCC_PLANNER_FARES[key] = { status: 'no_class' }; SEEN_TRIED[key] = 1; return; }
+    /* P1: still call seen-fare on Business/First so server returns status:"no_class" + exact-date affiliate search_url */
     SEEN_FLY[key] = 1;
     var hd = { 'content-type': 'application/json' }; if (!SEEN_LOCAL) { hd.apikey = SEEN_PUB; hd.authorization = 'Bearer ' + SEEN_PUB; }
     var done = function (j) {
@@ -988,7 +996,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       SEEN_TRIED[key] = 1; delete SEEN_FLY[key];
       if (st.fareKey === key) cmpRerender();   /* same path as « Calculer mon plan » (gate pcc-gen2col.js) */
     };
-    fetch(SEEN_API, { method: 'POST', headers: hd, body: JSON.stringify({ from: st.from, to: st.to, airlines: list, cls: st.cls, per_airline: true }) })
+    fetch(SEEN_API, { method: 'POST', headers: hd, body: JSON.stringify({ from: st.from, dest_airport: st.arr || '', to: st.to, depart_date: st.date || '', return_date: st.retdate || '', airlines: list, cls: st.cls, per_airline: true }) })
       .then(function (r) { return r.json().catch(function () { return { status: 'busy' }; }); })
       .then(done).catch(function () { done({ status: 'busy' }); });
   }
@@ -1008,7 +1016,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
      each column has its own airline menu. ?cols=a,b,c keeps the choice, ?airline= still sets column 1. */
   var CMP_N = 3;
   function fareList(list) { return (list || []).filter(function (x) { return x && x !== 'virgin-atlantic'; }).slice(0, 40); }
-  function fareKey(list) { return st.from + '>' + st.to + '|' + st.cls + '|' + list.slice().sort().join(','); }
+  function fareKey(list) { return st.from + '>' + (st.arr || st.to) + '|' + (st.date || '') + '|' + (st.retdate || '') + '|' + st.cls + '|' + list.slice().sort().join(','); }
   function fareOf(res, slug) {
     if (!res || res.status !== 'ok') return null;
     if (res.per_airline) return res.per_airline[slug] || null;
@@ -1017,16 +1025,31 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   function offLo(slug) { var PF = pairFees(slug); return PF.offTot[0] + (PF.offKnown ? 0 : 5000); }
   function pickCols(P, collapsed, res) {
     var CL = {}, dset = pairAirlines().direct;
-    var pool = P.direct.concat(P.unconfirmed, collapsed);
-    pool.forEach(function (x) { CL[x] = classifyPair(x); });
+    // Strict exclusion (P1): exclude Virgin Atlantic and airlines that accept NEITHER cabin NOR hold.
+    // Exception: airlines that accept pets but whose weight limit is exceeded stay visible with the reason!
+    var rawPool = P.direct.concat(P.unconfirmed, collapsed).filter(function (x) { return x && x !== 'virgin-atlantic'; });
+    var pool = [];
+    rawPool.forEach(function (x) {
+      var c = classifyPair(x);
+      var ca = classAccept(x);
+      var noCabin = ca && ca.state === 'no';
+      var noHold = c.hold === 'no';
+      if (noCabin && noHold) return; // strict exclusion: neither cabin nor hold
+      CL[x] = c;
+      pool.push(x);
+    });
     function rank(x) {
       var tier = CL[x].bucket === 'collapsed' ? 2 : (dset.indexOf(x) > -1 ? 0 : 1);
-      if (CL[x].over) tier += 3;   /* over the weight limit: still selectable, never a default */
+      if (CL[x].over) tier += 3;
       var f = fareOf(res, x);
       return [tier, f ? 0 : 1, (f ? f.price : 0) + offLo(x), airlineName(x)];
     }
     var R2 = {}; pool.forEach(function (x) { R2[x] = rank(x); });
-    var ord = pool.slice().sort(function (a, b) { var A = R2[a], B = R2[b]; for (var i = 0; i < 3; i++) if (A[i] !== B[i]) return A[i] - B[i]; return String(A[3]).localeCompare(String(B[3])); });
+    var ord = pool.slice().sort(function (a, b) {
+      var A = R2[a], B = R2[b];
+      for (var i = 0; i < 3; i++) if (A[i] !== B[i]) return A[i] - B[i];
+      return String(A[3]).localeCompare(String(B[3]));
+    });
     var n = Math.min(CMP_N, pool.length), out = [];
     var pick = (st.colPick || []).slice(0, CMP_N);
     if (st.airExplicit && st.airline && pool.indexOf(st.airline) > -1 && pick.indexOf(st.airline) < 0) pick[0] = st.airline;
@@ -1038,81 +1061,106 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     var dset = pairAirlines().direct, T = window.PCCCompare.labels(LANG);
     return pool.map(function (x) {
       var g = CL[x].bucket === 'collapsed' ? 'check' : (dset.indexOf(x) > -1 ? 'direct' : 'unconf');
-      return { slug: x, name: airlineName(x), group: g, suffix: CL[x].over ? T.over_s : '' };
+      var nm = airlineName(x) + (CL[x].over ? ' (' + T.over_s + ')' : '');
+      return { slug: x, name: airlineName(x), label: nm, group: g, suffix: CL[x].over ? T.over_s : '' };
     });
   }
   function moneyFmt(v) { return usd(v); }
-  function prepCell(entry, D) {
-    var T = window.PCCCompare.labels(LANG), kd = entry && entry.key_deadlines, h = '';
-    if (st.to === 'JP') {
-      var tt = entry && entry.titer_test && entry.titer_test.value, wd = tt && tt.wait_after_blood_draw_days;
-      if (wd) { var T0 = parseD(st.titer), e = T0 ? addD(T0, wd) : addD(today(), wd + 30); h += '<p><b>' + esc(window.PCCCompare.labels(LANG).prep_earliest.split('{d}').join(fmtD(e)).split('{n}').join(String(wd))) + '</b></p>'; }
-    }
-    if (kd && kd.verified && Array.isArray(kd.value) && kd.value.length) {
-      h += '<ul class="pcmp-l" lang="en">' + kd.value.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
-      if (kd.source && /^https?:\/\//.test(kd.source)) h += '<a class="pcmp-src" href="' + esc(kd.source) + '" target="_blank" rel="noopener">' + esc(T.src) + '</a>';
-    }
-    return h ? { html: h } : null;
-  }
   var FEE_RX = /\b(USD|AUD|EUR|JPY|KRW|PHP|INR|THB|CAD|MXN|NZD|GBP|fee|fees)\b|[$€£¥₩]/i;
   function colModel(slug, res, CL) {
     var T = window.PCCCompare.labels(LANG), c = CL[slug] || classifyPair(slug), a = AIR[slug], PF = pairFees(slug), ZF = zfee(slug);
-    var dset = pairAirlines().direct, head = { link: dset.indexOf(slug) > -1 ? 'direct' : 'unconf', weight: a && a.weight_text ? a.weight_text : '' };
-    if (st.mode === 'cabin') {
-      var ca = classAccept(slug);
-      head.accept = c.bucket === 'collapsed' && ca.state !== 'no' ? { cls: ca.state === 'not_published' ? 'np' : 'warn', text: ca.state === 'not_published' ? T.np : T.acc_check }
-        : ca.state === 'yes' ? { cls: 'ok', text: T.cabin_ok } : ca.state === 'no' ? { cls: 'no', text: T.refused } : ca.state === 'not_published' ? { cls: 'np', text: T.np } : { cls: 'warn', text: T.acc_check };
-    } else {
-      head.accept = c.hold === 'yes' ? { cls: 'ok', text: T.hold_ok } : c.hold === 'cargo' ? { cls: 'warn', text: T.cargo } : c.hold === 'no' ? { cls: 'no', text: T.refused } : { cls: 'warn', text: T.acc_check };
-    }
-    if (c.over) head.over = t(st.mode === 'hold' ? 'f.hold_over' : 'f.cabin_over', { max: kg(c.over.limit), total: kg(c.over.total), pet: kg(st.weight) }) + (c.over.tip ? ' · ' + t(c.over.tip === 'hold' ? 'f.tip_hold' : 'f.tip_cabin') : '');
-    var pg = airlinePage(slug); if (pg) { head.page = pg; head.pageLabel = t('k.fiche'); }
-    /* ticket */
+    var dset = pairAirlines().direct;
+    var ca = classAccept(slug);
+    var pg = airlinePage(slug);
+    var overReason = c.over ? (t(st.mode === 'hold' ? 'f.hold_over' : 'f.cabin_over', { max: kg(c.over.limit), total: kg(c.over.total), pet: kg(st.weight) }) + (c.over.tip ? ' · ' + t(c.over.tip === 'hold' ? 'f.tip_hold' : 'f.tip_cabin') : '')) : '';
+    var head = {
+      iata: a && a.iata ? a.iata : '',
+      direct: dset.indexOf(slug) > -1,
+      url: pg || '',
+      overWeight: !!c.over,
+      overReason: overReason,
+      weight: a && a.weight_text ? a.weight_text : ''
+    };
+    /* (1) Round-trip flight ticket (1 adult, chosen class) */
     var f = fareOf(res, slug), ticket;
-    if (st.cls !== 'economy') ticket = { kind: 'noclass', cls: t('cls2.' + st.cls) };
-    else if (!res) ticket = { kind: 'loading' };
-    else if (res.status === 'busy' || res.status === 'off') ticket = { kind: 'busy' };
-    else if (f && f.price > 0) ticket = { kind: 'ok', price: f.price, date: seenDate(f.departure_at), seen: seenDate(f.collected_at), url: f.url, route: fareRoute(f) };
-    else ticket = { kind: 'none' };
-    /* airline pet fee */
+    var fallbackUrl = (res && res.search_url) || '';
+    if (st.cls !== 'economy') {
+      ticket = { kind: 'no_class', cls: st.cls, url: fallbackUrl };
+    } else if (!res) {
+      ticket = { kind: 'loading', cls: st.cls };
+    } else if (res.status === 'busy' || res.status === 'off') {
+      ticket = { kind: 'busy', cls: st.cls, url: fallbackUrl };
+    } else if (f && f.price > 0) {
+      var fd = f.departure_at ? (seenDate(f.departure_at) + (f.return_at ? ' → ' + seenDate(f.return_at) : '')) : '';
+      ticket = { kind: 'ok', cls: st.cls, price: f.price, flightDate: fd, seenDate: seenDate(f.collected_at), exactDates: !!f.exact_dates, source: 'Aviasales', url: f.url || fallbackUrl };
+    } else {
+      ticket = { kind: 'none', cls: st.cls, url: fallbackUrl };
+    }
+    /* (2) Round-trip pet fee (1 dog or 1 cat, always x2) */
     var L0 = PF.lines[0] || {}, fee;
     var FXF = L0.tk ? null : window.PCCCompare.parseFee(ZF, 2);
-    if (L0.tk) fee = { state: 'verified', usd: [ZF.calc_amount * 2, ZF.calc_amount * 2], unit: zfeeText(ZF), note: t('f.tk_bus_rule') };
-    else if (FXF) fee = { state: 'verified', usd: FXF.usd, min: FXF.min, orig: FXF.orig, unit: zfeeText(ZF), note: ZF.classMultiplier ? t('f.class_mult', { cls: t('cls2.' + st.cls), pct: Math.round((ZF.classMultiplier - 1) * 100) }) : '' };
-    else if (L0.v) fee = { state: 'verified', usd: L0.v, unit: zfeeText(ZF), note: ZF.classMultiplier ? t('f.class_mult', { cls: t('cls2.' + st.cls), pct: Math.round((ZF.classMultiplier - 1) * 100) }) : '' };
-    else if (L0.text) fee = { state: 'verified', text: L0.text, unit: zfeeText(ZF) };
-    else fee = { state: L0.txt === 'NP' ? 'not_published' : 'unverified' };
-    /* official administrative fees */
-    var admin = PF.lines.slice(1).map(function (l) { return { label: l.label, usd: l.v && (l.v[0] > 0 || l.v[1] > 0) ? l.v : null, free: !!l.free }; });
-    var oc = originCountry(st.from), X = oc && R.origin_export && R.origin_export[oc];
-    var xf = X && X.rules && X.rules.fee;
-    if (xf && xf.verified && xf.value) var XC = window.PCCCompare.parseText(xf.value);
-      if (XC) admin.push({ label: T.exp_fee.split('{auth}').join(X.authority || oc), usd: XC.usd, orig: XC.orig, src: xf.source });
-      else admin.push({ label: T.exp_fee.split('{auth}').join(X.authority || oc), text: String(xf.value).replace(/\.$/, ''), addText: String(xf.value).replace(/ per case\.?$/i, '').replace(/\.$/, ''), src: xf.source });
-    var D = R.destinations && R.destinations[st.to], entry = D && D.entry && D.entry[st.species];
-    if (entry) {
-      var pq = ['import_permit', 'quarantine'].map(function (k) { return entry[k] && entry[k].value; }).filter(Boolean).join(' ');
-      if (pq && FEE_RX.test(pq)) { var cp = pageOf(DST[st.to]); admin.push({ label: T.perm_q, html: '<span class="pcmp-unk">' + esc(T.perm_nv) + '</span>' + (cp ? ' · <a href="' + esc(cp) + '">' + esc(T.perm_see) + '</a>' : '') }); }
+    if (L0.tk) fee = { state: 'verified', usd: [ZF.calc_amount * 2, ZF.calc_amount * 2], rt: true, note: t('f.tk_bus_rule') };
+    else if (FXF) fee = { state: 'verified', usd: FXF.usd, min: FXF.min, orig: FXF.orig, rt: true, note: ZF.classMultiplier ? t('f.class_mult', { cls: t('cls2.' + st.cls), pct: Math.round((ZF.classMultiplier - 1) * 100) }) : '' };
+    else if (L0.v) fee = { state: 'verified', usd: L0.v, rt: true, note: ZF.classMultiplier ? t('f.class_mult', { cls: t('cls2.' + st.cls), pct: Math.round((ZF.classMultiplier - 1) * 100) }) : '' };
+    else if (L0.text) fee = { state: 'verified', text: L0.text, rt: true };
+    else fee = { state: L0.txt === 'NP' ? 'not_published' : 'unverified', text: L0.txt === 'NP' ? T.np : T.nv };
+    /* (3) Cabin conditions: ONLY what is allowed + RED highlighter critical clauses */
+    var allowed = [], critical = [];
+    if (ca && ca.state === 'yes') {
+      allowed.push(T.cabin_ok + (a && a.weight_text ? ' (' + a.weight_text + ')' : ''));
     }
-    /* vet fees: U.S. clinic field ranges (R.field, verified 2026-12-02) only for U.S. departures; never official */
-    var vet = [], FD = R.field || {}, rt = R.routes && R.routes[st.to];
+    if (c.hold === 'yes') {
+      allowed.push(T.hold_ok);
+    } else if (c.hold === 'cargo') {
+      allowed.push(T.cargo);
+    }
+    if (!allowed.length) {
+      allowed.push(T.acc_check);
+    }
+    if (c.hold === 'no') critical.push(T.crit_no_hold);
+    if (ca && ca.state === 'no' && (c.hold === 'yes' || c.hold === 'cargo')) critical.push(T.crit_hold_only);
+    if (ca && ca.note) critical.push({ label: airlineName(slug) + ' · ' + (T['cls_' + st.cls] || st.cls) + ':', text: ca.note, noTranslate: true });
+    var cabin = { allowed: allowed, critical: critical };
+    /* (4) Estimated vet fees (excluded from official subtotal) */
+    var vet = [], oc = originCountry(st.from), FD = R.field || {}, rt = R.routes && R.routes[st.to];
     if (oc === 'US' && FD.clinic_health_certificate_usd) {
       vet.push({ label: t('b.clinic'), usd: FD.clinic_health_certificate_usd });
-      vet.push({ label: T.micro, na: T.crate_na });
-      vet.push({ label: T.rabies, na: T.crate_na });
       if (rt && rt.needs_titer && !st.titer && FD.clinic_favn_titer_usd) vet.push({ label: t('b.favn'), usd: FD.clinic_favn_titer_usd });
     }
     var EV = R.estimates || {};
     if (EV.vet && EV.vet[oc]) vet = EV.vet[oc];
-    var crate = EV.crate && EV.crate[st.mode] ? EV.crate[st.mode] : [];
-    var stay = optEst().map(function (o) { return { label: o[0], usd: o[1] }; });
-    return { slug: slug, name: airlineName(slug), head: head, ticket: ticket, fee: fee, admin: admin, vet: vet, crate: crate, stay: stay, prep: prepCell(entry, D) };
+    /* (5) Official administrative fees */
+    var admin = PF.lines.slice(1).map(function (l) { return { label: l.label, usd: l.v && (l.v[0] > 0 || l.v[1] > 0) ? l.v : null, free: !!l.free }; });
+    var X = oc && R.origin_export && R.origin_export[oc];
+    var xf = X && X.rules && X.rules.fee;
+    if (xf && xf.verified && xf.value) {
+      var XC = window.PCCCompare.parseText(xf.value);
+      if (XC) admin.push({ label: T.exp_fee.split('{auth}').join(X.authority || oc), usd: XC.usd, orig: XC.orig, src: xf.source });
+      else admin.push({ label: T.exp_fee.split('{auth}').join(X.authority || oc), text: String(xf.value).replace(/\.$/, ''), addText: String(xf.value).replace(/ per case\.?$/i, '').replace(/\.$/, ''), src: xf.source });
+    }
+    var D = R.destinations && R.destinations[st.to], entry = D && D.entry && D.entry[st.species];
+    if (entry) {
+      var pq = ['import_permit', 'quarantine'].map(function (k) { return entry[k] && entry[k].value; }).filter(Boolean).join(' ');
+      if (pq && FEE_RX.test(pq)) {
+        var cp = pageOf(DST[st.to]);
+        admin.push({ label: T.perm_q, html: '<span class="pcmp-unk">' + esc(T.perm_nv) + '</span>' + (cp ? ' · <a href="' + esc(cp) + '">' + esc(T.perm_see) + '</a>' : '') });
+      }
+    }
+    return { slug: slug, name: airlineName(slug), head: head, ticket: ticket, fee: fee, cabin: cabin, vet: vet, admin: admin };
   }
   function compareHtml(cols, pool, CL, P, res) {
     var T = window.PCCCompare.labels(LANG);
-    return window.PCCCompare.html({ lang: LANG, title: false, rng: rng, money: moneyFmt, cols: cols.map(function (s) { return colModel(s, res, CL); }),
-      options: cmpOptions(pool, CL, P), groupOrder: ['direct', 'unconf', 'check'], groupLabels: { direct: T.g_direct, unconf: T.g_unconf, check: T.g_check },
-      crateLink: loc('/crate-calculator/'), srcLabel: T.src, fxDate: window.PCCCompare.fxDate(LANG), fxSrc: window.PCCCompare.fxSrc() });
+    return window.PCCCompare.html({
+      lang: LANG, pro: false, title: false, species: st.species, cls: st.cls,
+      rng: rng, money: moneyFmt,
+      cols: cols.map(function (s) { return colModel(s, res, CL); }),
+      options: cmpOptions(pool, CL, P),
+      groupOrder: ['direct', 'unconf', 'check'],
+      groupLabels: { direct: T.g_direct, unconf: T.g_unconf, check: T.g_check },
+      srcLabel: T.src,
+      fxDate: window.PCCCompare.fxDate(LANG),
+      fxSrc: window.PCCCompare.fxSrc()
+    });
   }
   function cmpRerender() { var calc = document.getElementById('pcc2-calc'); if (calc) calc.click(); else render(); }
   function cmpPick(i, slug) {
@@ -1230,18 +1278,18 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     buildLists();
     readQuery();
     fillSelects();
-    $('pl2-from').value = st.from; $('pl2-to').value = st.to;
-    ['pl2-from', 'pl2-to'].forEach(function (id) { $(id).addEventListener('change', function () { st.airline = ''; st.airExplicit = false; st.colPick = []; }); });
-    $('pl2-to').addEventListener('change', function () { BADTO = ''; });
+    $('pl2-from').value = st.from; if ($('pl2-arr')) $('pl2-arr').value = st.arr; if ($('pl2-to')) $('pl2-to').value = st.to; if ($('pl2-date') && !$('pl2-date').value) $('pl2-date').value = st.date; if ($('pl2-retdate') && !$('pl2-retdate').value) $('pl2-retdate').value = st.retdate;
+    ['pl2-from', 'pl2-arr', 'pl2-to'].forEach(function (id) { var el = $(id); if (el) el.addEventListener('change', function () { st.airline = ''; st.airExplicit = false; st.colPick = []; }); });
+    if ($('pl2-to')) $('pl2-to').addEventListener('change', function () { BADTO = ''; }); if ($('pl2-arr')) $('pl2-arr').addEventListener('change', function () { BADTO = ''; });
     /* 16/12/2026 v2: departure search with the same rules (no match = selection and budget unchanged; a city proposes all its airports, main first) */
     if (APX || Object.keys(DEP).length > 13) { if (window.PCCDestSearch) window.PCCDestSearch.attach($('pl2-from'), { kind: 'dep', lang: LANG, inputClass: 'pl2-search', placeholder: t('s.from'), countries: CTX && CTX.countries, airports: APX && APX.airports, dataUrl: '/assets/data/pcc-dest-aliases.json?v=20261216ds2' }); else addSearch('pl2-from', 's.from'); }
     /* 16/12/2026: destination search = exact / prefix match only, never a stale or first pick (pcc-dest-search.js) */
-    if ((CTX || Object.keys(DST).length > 4) && window.PCCDestSearch) window.PCCDestSearch.attach($('pl2-to'), { lang: LANG, inputClass: 'pl2-search', countries: CTX && CTX.countries, airports: APX && APX.airports, dataUrl: '/assets/data/pcc-dest-aliases.json?v=20261216ds2' });
-    $('pl2-w').value = st.weight; $('pl2-cw').value = st.carrier; $('pl2-n').value = st.nights;
+    if ($('pl2-to') && (CTX || Object.keys(DST).length > 4) && window.PCCDestSearch) window.PCCDestSearch.attach($('pl2-to'), { lang: LANG, inputClass: 'pl2-search', countries: CTX && CTX.countries, airports: APX && APX.airports, dataUrl: '/assets/data/pcc-dest-aliases.json?v=20261216ds2' });
+    $('pl2-w').value = st.weight; $('pl2-cw').value = st.carrier; if ($('pl2-n')) $('pl2-n').value = st.nights;
     $('pl2-date').value = st.date; $('pl2-titer').value = st.titer;
     var td = iso(today()); $('pl2-date').min = td; $('pl2-titer').max = td;
     seg('pl2-sp', 'species'); seg('pl2-mode', 'mode'); seg('pl2-bud', 'cls');
-    ['pl2-from', 'pl2-to', 'pl2-w', 'pl2-cw', 'pl2-date', 'pl2-titer', 'pl2-n'].forEach(function (id) {
+    ['pl2-from', 'pl2-arr', 'pl2-to', 'pl2-w', 'pl2-cw', 'pl2-date', 'pl2-retdate', 'pl2-titer'].forEach(function (id) {
       $(id).addEventListener('input', render); $(id).addEventListener('change', render);
     });
     root.classList.add('is-ready');

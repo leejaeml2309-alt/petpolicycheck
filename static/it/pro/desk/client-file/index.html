@@ -94,8 +94,8 @@
 </script>
 <!-- End Meta Pixel Code -->
 <link rel="stylesheet" href="/assets/css/pcc-layout.css?v=20261216mp1">
-<link rel="stylesheet" href="/assets/css/pcc-gen2col.css?v=20261217c3">
-<link rel="stylesheet" href="/assets/css/pcc-compare.css?v=20261217c3"></head>
+<link rel="stylesheet" href="/assets/css/pcc-gen2col.css?v=20261219p1">
+<link rel="stylesheet" href="/assets/css/pcc-compare.css?v=20261219p1"></head>
 <body class="v-c pd-body gen-body"><a class="skip" href="#main">Vai al contenuto</a>
 <header class="top"><div class="wrap">
 <a aria-label="PetPolicyCheck — Pagina iniziale" class="brand" href="/it/"><span class="lbadge"><img alt="PetPolicyCheck" height="48" src="/assets/img/logo-mark-header.png" width="62"/></span></a>
@@ -126,9 +126,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div class="gen-grid"><label class="gen-field"><span data-gen-t="gen_weight">Pet weight (kg)</span><input type="number" id="gen-weight" inputmode="decimal" min="0.1" max="99" step="0.1" value="6"></label><label class="gen-field"><span data-gen-t="gen_crate">Carrier / crate weight (kg)</span><input type="number" id="gen-crate" inputmode="decimal" min="0" max="29" step="0.1" value="1.5"></label></div>
 <p class="gen-msg" role="alert" hidden></p><div class="gen-nav"><span></span><button type="button" class="btn-pro pri gen-next-btn" data-to="2" data-gen-t="gen_next1">Avanti: percorso</button></div></div>
 <div class="gen-panel" data-step="2" hidden><h2 tabindex="-1" data-gen-t="gen_route_h">Da dove, verso dove?</h2>
-<div class="gen-grid"><label class="gen-field"><span data-gen-t="gen_dep">Departure airport</span><select id="gen-dep"></select></label><label class="gen-field" data-gen-t="gen_from">Da<select id="gen-from"></select></label><label class="gen-field" data-gen-t="gen_to">A<select id="gen-to"></select></label>
+<div class="gen-grid"><div class="p1-pair-group is-dep"><label class="gen-field"><span>Aeroporto di partenza</span><select id="gen-dep"></select></label><label class="gen-field"><span>Data di partenza</span><input type="date" id="gen-date"></label></div><div class="p1-pair-group is-arr"><label class="gen-field"><span>Aeroporto di arrivo</span><select id="gen-arr"></select></label><label class="gen-field" id="gen-ret-wrap"><span>Data di ritorno</span><input type="date" id="gen-retdate"></label></div><label class="gen-field" data-gen-t="gen_from" hidden><select id="gen-from"></select></label><select id="gen-to" hidden aria-hidden="true"></select>
 <label class="gen-field" id="gen-state-wrap" data-gen-t="gen_state">Stato USA<select id="gen-state"></select></label></div>
-<div class="gen-choices two" role="radiogroup" aria-label="Trip"><label class="gen-choice"><input type="radio" name="gen-trip" value="0" checked><span class="gen-choice-main"><b data-gen-t="gen_oneway">Solo andata</b></span></label><label class="gen-choice"><input type="radio" name="gen-trip" value="1"><span class="gen-choice-main"><b data-gen-t="gen_round">Andata e ritorno</b></span></label></div>
+<div class="gen-choices two" role="radiogroup" aria-label="Trip"><label class="gen-choice"><input type="radio" name="gen-trip" value="0"><span class="gen-choice-main"><b data-gen-t="gen_oneway">Solo andata</b></span></label><label class="gen-choice"><input type="radio" name="gen-trip" value="1" checked><span class="gen-choice-main"><b data-gen-t="gen_round">Andata e ritorno</b></span></label></div>
 <p class="gen-msg" role="alert" hidden></p><div class="gen-nav"><button type="button" class="gen-back" data-to="1" data-gen-t="gen_back" data-gen-pre="← ">← Indietro</button><button type="button" class="btn-pro pri gen-next-btn" data-to="3" data-gen-t="gen_next2">Avanti: compagnia</button></div></div>
 <div class="gen-panel" data-step="3" hidden><h2 tabindex="-1" data-gen-t="gen_air_h">Quale compagnia?</h2><p class="gen-lead" id="gen-air-lead"></p>
 <div class="gen-choices" id="gen-air-list" role="radiogroup" aria-label="Airline"></div>
@@ -136,9 +136,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <label class="gen-check-all"><input type="checkbox" id="gen-all-air"> <span data-gen-t="gen_air_all">Mostri tutte le compagnie</span></label>
 <p class="gen-msg" role="alert" hidden></p><div class="gen-nav"><button type="button" class="gen-back" data-to="2" data-gen-t="gen_back" data-gen-pre="← ">← Indietro</button><button type="button" class="btn-pro pri gen-next-btn" data-to="4" data-gen-t="gen_next3">Avanti: date</button></div></div>
 <div class="gen-panel" data-step="4" hidden><h2 tabindex="-1" data-gen-t="gen_dates_h">Quando vola l’animale?</h2>
-<div class="gen-grid"><label class="gen-field" data-gen-t="gen_date">Data di partenza<input type="date" id="gen-date"></label><label class="gen-field" id="gen-ret-wrap" hidden data-gen-t="gen_retdate">Data di ritorno<input type="date" id="gen-retdate"></label>
-<label class="gen-field" data-gen-t="gen_l1">Copia per il cliente, lingua 1<select id="gen-l1"><option value="en" selected>English</option><option value="es">Español</option><option value="it">Italiano</option></select></label>
-<label class="gen-field" data-gen-t="gen_l2">Copia per il cliente, lingua 2<select id="gen-l2"><option value="en">English</option><option value="es" selected>Español</option><option value="it">Italiano</option></select></label></div>
+
 <p class="gen-msg" role="alert" hidden></p><div class="gen-nav"><button type="button" class="gen-back" data-to="3" data-gen-t="gen_back" data-gen-pre="← ">← Indietro</button><button type="button" class="btn-pro pri" id="gen-create" data-gen-t="gen_create">Crei il fascicolo cliente</button></div></div>
 </div></div></section>
 <section id="gen-result" hidden tabindex="-1" aria-label="Result">
@@ -160,8 +158,8 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="/assets/js/passport-engine.js?v=20261216mp2"></script>
 <script src="/assets/js/pcc-estimate.js?v=20261205est1"></script>
 <script src="/assets/js/pcc-status.js?v=20261215d2" defer></script><script src="/assets/js/pcc-airline-filter.js?v=20261215p23" defer></script>
-<script src="/assets/js/pcc-dest-search.js?v=20261216ds4" defer></script><script src="/assets/js/pcc-compare.js?v=20261217c3" defer></script><script src="/assets/js/pcc-generator.js?v=20261217c3" defer></script><script src="/assets/js/pcc-text-i18n.js?v=20261215l2" defer></script><script src="/assets/js/pcc-layout.js?v=20261217c3" defer></script>
-<script src="/assets/js/pcc-gen2col.js?v=20261217c3" defer></script>
+<script src="/assets/js/pcc-dest-search.js?v=20261216ds4" defer></script><script src="/assets/js/pcc-compare.js?v=20261219p1" defer></script><script src="/assets/js/pcc-generator.js?v=20261219p1" defer></script><script src="/assets/js/pcc-text-i18n.js?v=20261215l2" defer></script><script src="/assets/js/pcc-layout.js?v=20261217c3" defer></script>
+<script src="/assets/js/pcc-gen2col.js?v=20261219p1" defer></script>
 <script src="/assets/js/pcc-desk-pro.js?v=20261216x4" defer></script>
 <script src="/assets/site-search.js?v=20261207name1" defer></script>
 <script src="/assets/ppc-header.js?v=20261110footerk9" defer></script>

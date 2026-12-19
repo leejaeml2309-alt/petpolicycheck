@@ -1,29 +1,531 @@
-/* pcc-compare 20261217c3 · Airline comparison in vertical columns, shared by the free planner (3 columns) and the Pet Desk client file
-   (6 columns, screen and PDF). Same rows in every column, in this order: header, seen ticket, airline pet fee, official administrative
-   fees, vet fees (estimate), crate or bag (estimate), hotel + taxi (estimate), minimum preparation time, official subtotal, estimated
-   subtotal, boxed TOTAL. Estimates never enter the official subtotal; an unpublished fee is never counted as 0 (it is named instead).
-   Callers pass ready column models (their own data, their own translations for data-driven text); this file only lays them out. */
+/* pcc-compare 20261219p1 · P1 airline comparison in vertical columns, shared by the public Budget Generator
+   (3 columns max, Aviasales) and Pet Desk Pro (6 columns default + "Voir plus d'options", SerpApi Google Flights).
+   All amounts in USD (dated FX rates from assets/data/pcc-fx-rates.json). Hotel & taxi removed.
+   Exact 6 rows per column:
+     (1) Round-trip flight ticket (1 adult, chosen class)
+     (2) Round-trip pet fee (1 dog or 1 cat)
+     (3) Cabin conditions (only what is allowed + RED highlighter critical clauses)
+     (4) Estimated vet fees (excluded from official subtotal)
+     (5) Official administrative fees
+     (6) Single boxed TOTAL at bottom of column
+   Plus: systematic RED warning banner ("Limited pet spots: book your pet right after purchasing your ticket"),
+   curated major international airports filter (full US list kept), and typo-tolerant airport combo search. */
 (function (w) {
   'use strict';
-  var L = {
-    en: { fx_note: 'Amounts converted to USD at the rate of {d}, indicative', minimum: 'minimum', from_v: 'from {v}', conv: 'Converted from {o}', sources: 'Official sources', clinic: 'Vet visit and health certificate', favn_clinic: 'FAVN titer via a clinic (blood draw, lab, shipping)', hotel_pn: 'Pet-friendly hotel', per_night: 'per night (number of nights not entered)', taxi: 'Airport taxi ↔ city centre, 2 rides (~{km} km)', edit: 'Edit the client file', over_s: 'over the weight limit', exp_fee: 'Export certificate fee ({auth})', perm_q: 'Import permit, quarantine, customs', perm_see: 'see the country page', perm_nv: 'amount not verified', prep_earliest: 'Earliest arrival: {d} (blood sample + {n} days)', src: 'official source', micro: 'Microchip', rabies: 'Rabies vaccine', g_direct: 'Confirmed direct flight', g_unconf: 'Route not confirmed', g_check: 'Pet acceptance to check', h: 'Airline comparison', col: 'Column {n}: change airline', r_head: 'Airline', r_ticket: 'Seen ticket (one way, 1 adult)', r_fee: 'Airline pet fee', r_admin: 'Official administrative fees', r_vet: 'Vet fees', r_crate: 'Compliant crate or bag', r_stay: 'Pet-friendly hotel and taxi', r_prep: 'Minimum preparation time', sub_off: 'Official subtotal', sub_est: 'Estimated subtotal', total: 'TOTAL', tot_all: 'ticket + official fees + estimates', tot_notk: 'ticket not included', direct: 'Confirmed direct flight', unconf: 'Route not confirmed: direct or connecting flight, please check', cabin_ok: 'Accepted in the cabin', hold_ok: 'Accepted in the hold', cargo: 'Cargo or partner only', acc_check: 'Pet acceptance to check', refused: 'Refused', np: 'Not published by the airline', weight: 'Weight limit:', weight_nv: 'Weight limit not verified', taxes: 'air taxes included', seen_b: 'recently seen price, to be confirmed', flight: 'flight {d}', seen: 'seen on {d}', cta: 'See on Aviasales', newtab: 'opens in a new tab', tk_none: 'No recent price for this airline on this route', tk_noclass: 'No seen price in this class ({cls}); seen prices are for Economy only', tk_loading: 'Looking for recently seen prices…', tk_busy: 'Seen prices temporarily unavailable, try again in a few minutes', per_trip: 'per trip', rt: '× 2 (return trip)', nv: 'Not verified', est: 'Estimate', off: 'Official', est_na: 'No sourced estimate yet: ask your vet for a quote', crate_na: 'No sourced estimate yet', crate_link: 'Crate calculator', stay_na: 'No estimate for this destination', prep_na: 'Not verified', free: 'Free', unv: '+ amounts not verified', none: 'None in our official data', legend: 'Green = verified · Amber = to check · Blue-grey = not published · Red = refusal', note: 'Ticket: one way, 1 adult, without the pet fee. Estimates are never counted in the official subtotal. Prices may have changed: confirm before booking.', swap: 'Already shown in column {n}: the two columns are swapped.' },
-    fr: { fx_note: 'Montants convertis en USD au taux du {d}, indicatif', minimum: 'minimum', from_v: 'dès {v}', conv: 'Converti depuis {o}', sources: 'Sources officielles', clinic: 'Consultation vétérinaire et certificat sanitaire', favn_clinic: 'Titrage FAVN via une clinique (prise de sang, labo, envoi)', hotel_pn: 'Hôtel acceptant les animaux', per_night: 'par nuit (nombre de nuits non saisi)', taxi: 'Taxi aéroport ↔ centre-ville, 2 trajets (~{km} km)', edit: 'Modifier le dossier', over_s: 'dépasse la limite de poids', exp_fee: 'Frais de certificat d’export ({auth})', perm_q: 'Permis d’importation, quarantaine, douane', perm_see: 'voir la fiche pays', perm_nv: 'montant non vérifié', prep_earliest: 'Arrivée au plus tôt : {d} (prise de sang + {n} jours)', src: 'source officielle', micro: 'Puce électronique', rabies: 'Vaccin antirabique', g_direct: 'Vol direct confirmé', g_unconf: 'Liaison non confirmée', g_check: 'Acceptation à vérifier', h: 'Comparatif des compagnies', col: 'Colonne {n} : changer de compagnie', r_head: 'Compagnie', r_ticket: 'Billet constaté (aller simple, 1 adulte)', r_fee: 'Frais animal de la compagnie', r_admin: 'Frais administratifs officiels', r_vet: 'Frais vétérinaires', r_crate: 'Caisse ou sac conforme', r_stay: 'Hôtel acceptant les animaux et taxi', r_prep: 'Délai minimum de préparation', sub_off: 'Sous-total officiel', sub_est: 'Sous-total estimations', total: 'TOTAL', tot_all: 'billet + frais officiels + estimations', tot_notk: 'billet non inclus', direct: 'Vol direct confirmé', unconf: 'Liaison non confirmée : vol direct ou correspondance, à vérifier', cabin_ok: 'Accepté en cabine', hold_ok: 'Accepté en soute', cargo: 'Fret ou partenaire uniquement', acc_check: 'Acceptation de l’animal à vérifier', refused: 'Refusé', np: 'Non publié par la compagnie', weight: 'Limite de poids :', weight_nv: 'Limite de poids non vérifiée', taxes: 'taxes aériennes incluses', seen_b: 'prix constaté récemment, à confirmer', flight: 'vol du {d}', seen: 'constaté le {d}', cta: 'Voir sur Aviasales', newtab: 's’ouvre dans un nouvel onglet', tk_none: 'Pas de prix récent pour cette compagnie sur cette route', tk_noclass: 'Pas de prix constaté dans cette classe ({cls}) ; les prix constatés concernent la classe Économie', tk_loading: 'Recherche des prix constatés…', tk_busy: 'Prix constatés momentanément indisponibles, réessayez dans quelques minutes', per_trip: 'par trajet', rt: '× 2 (aller-retour)', nv: 'Non vérifié', est: 'Estimation', off: 'Officiel', est_na: 'Pas encore d’estimation sourcée : demandez un devis à votre vétérinaire', crate_na: 'Pas encore d’estimation sourcée', crate_link: 'Calculateur de cage', stay_na: 'Pas d’estimation pour cette destination', prep_na: 'Non vérifié', free: 'Gratuit', unv: '+ montants non vérifiés', none: 'Aucun dans nos données officielles', legend: 'Vert = vérifié · Ambre = à vérifier · Bleu-gris = non publié · Rouge = refus', note: 'Billet : aller simple, 1 adulte, hors frais de l’animal. Les estimations ne sont jamais comptées dans le sous-total officiel. Les prix peuvent avoir changé : confirmez avant de réserver.', swap: 'Déjà affichée en colonne {n} : les deux colonnes sont échangées.' },
-    es: { fx_note: 'Importes convertidos a USD al tipo de cambio del {d}, indicativo', minimum: 'mínimo', from_v: 'desde {v}', conv: 'Convertido de {o}', sources: 'Fuentes oficiales', clinic: 'Consulta veterinaria y certificado sanitario', favn_clinic: 'Titulación FAVN en una clínica (extracción, laboratorio, envío)', hotel_pn: 'Hotel que admite mascotas', per_night: 'por noche (número de noches no indicado)', taxi: 'Taxi aeropuerto ↔ centro, 2 trayectos (~{km} km)', edit: 'Modificar el expediente', over_s: 'supera el límite de peso', exp_fee: 'Tasa del certificado de exportación ({auth})', perm_q: 'Permiso de importación, cuarentena, aduana', perm_see: 'ver la ficha del país', perm_nv: 'importe no verificado', prep_earliest: 'Llegada lo antes posible: {d} (extracción de sangre + {n} días)', src: 'fuente oficial', micro: 'Microchip', rabies: 'Vacuna antirrábica', g_direct: 'Vuelo directo confirmado', g_unconf: 'Ruta no confirmada', g_check: 'Aceptación por verificar', h: 'Comparativa de aerolíneas', col: 'Columna {n}: cambiar de aerolínea', r_head: 'Aerolínea', r_ticket: 'Billete visto (solo ida, 1 adulto)', r_fee: 'Tarifa de mascota de la aerolínea', r_admin: 'Tasas administrativas oficiales', r_vet: 'Gastos veterinarios', r_crate: 'Transportín o bolsa conforme', r_stay: 'Hotel que admite mascotas y taxi', r_prep: 'Plazo mínimo de preparación', sub_off: 'Subtotal oficial', sub_est: 'Subtotal estimaciones', total: 'TOTAL', tot_all: 'billete + tasas oficiales + estimaciones', tot_notk: 'billete no incluido', direct: 'Vuelo directo confirmado', unconf: 'Ruta no confirmada: vuelo directo o con escala, a verificar', cabin_ok: 'Admitida en cabina', hold_ok: 'Admitida en bodega', cargo: 'Solo carga o socio', acc_check: 'Aceptación de la mascota por verificar', refused: 'Rechazada', np: 'No publicado por la aerolínea', weight: 'Límite de peso:', weight_nv: 'Límite de peso no verificado', taxes: 'tasas aéreas incluidas', seen_b: 'precio visto recientemente, por confirmar', flight: 'vuelo del {d}', seen: 'visto el {d}', cta: 'Ver en Aviasales', newtab: 'se abre en una pestaña nueva', tk_none: 'No hay precio reciente para esta aerolínea en esta ruta', tk_noclass: 'No hay precio visto en esta clase ({cls}); los precios vistos son de clase Turista', tk_loading: 'Buscando precios vistos recientemente…', tk_busy: 'Precios vistos no disponibles por el momento, inténtelo en unos minutos', per_trip: 'por trayecto', rt: '× 2 (ida y vuelta)', nv: 'No verificado', est: 'Estimación', off: 'Oficial', est_na: 'Aún sin estimación con fuente: pida presupuesto a su veterinario', crate_na: 'Aún sin estimación con fuente', crate_link: 'Calculadora de transportín', stay_na: 'Sin estimación para este destino', prep_na: 'No verificado', free: 'Gratis', unv: '+ importes no verificados', none: 'Ninguna en nuestros datos oficiales', legend: 'Verde = verificado · Ámbar = por verificar · Gris azulado = no publicado · Rojo = rechazo', note: 'Billete: solo ida, 1 adulto, sin la tarifa de la mascota. Las estimaciones nunca se suman al subtotal oficial. Los precios pueden haber cambiado: confírmelos antes de reservar.', swap: 'Ya se muestra en la columna {n}: se intercambian las dos columnas.' },
-    de: { fx_note: 'Beträge zum Kurs vom {d} in USD umgerechnet, Richtwert', minimum: 'Minimum', from_v: 'ab {v}', conv: 'Umgerechnet aus {o}', sources: 'Offizielle Quellen', clinic: 'Tierarztbesuch und Gesundheitszeugnis', favn_clinic: 'FAVN-Titer über eine Klinik (Blutabnahme, Labor, Versand)', hotel_pn: 'Tierfreundliches Hotel', per_night: 'pro Nacht (Anzahl der Nächte nicht angegeben)', taxi: 'Flughafentaxi ↔ Stadtzentrum, 2 Fahrten (~{km} km)', edit: 'Kundenakte bearbeiten', over_s: 'über der Gewichtsgrenze', exp_fee: 'Gebühr für das Exportzertifikat ({auth})', perm_q: 'Einfuhrgenehmigung, Quarantäne, Zoll', perm_see: 'siehe Länderseite', perm_nv: 'Betrag nicht geprüft', prep_earliest: 'Früheste Ankunft: {d} (Blutprobe + {n} Tage)', src: 'offizielle Quelle', micro: 'Mikrochip', rabies: 'Tollwutimpfung', g_direct: 'Bestätigter Direktflug', g_unconf: 'Strecke nicht bestätigt', g_check: 'Tierannahme zu prüfen', h: 'Airline-Vergleich', col: 'Spalte {n}: Airline wechseln', r_head: 'Airline', r_ticket: 'Gesehenes Ticket (einfach, 1 Erwachsener)', r_fee: 'Tiergebühr der Airline', r_admin: 'Offizielle Verwaltungsgebühren', r_vet: 'Tierarztkosten', r_crate: 'Zulässige Box oder Tasche', r_stay: 'Tierfreundliches Hotel und Taxi', r_prep: 'Mindestvorbereitungszeit', sub_off: 'Zwischensumme offiziell', sub_est: 'Zwischensumme Schätzungen', total: 'GESAMT', tot_all: 'Ticket + offizielle Gebühren + Schätzungen', tot_notk: 'Ticket nicht enthalten', direct: 'Bestätigter Direktflug', unconf: 'Strecke nicht bestätigt: Direkt- oder Umsteigeflug, bitte prüfen', cabin_ok: 'In der Kabine erlaubt', hold_ok: 'Im Frachtraum erlaubt', cargo: 'Nur Fracht oder Partner', acc_check: 'Tierannahme zu prüfen', refused: 'Abgelehnt', np: 'Von der Airline nicht veröffentlicht', weight: 'Gewichtsgrenze:', weight_nv: 'Gewichtsgrenze nicht geprüft', taxes: 'Flugsteuern inbegriffen', seen_b: 'kürzlich gesehener Preis, zu bestätigen', flight: 'Flug am {d}', seen: 'gesehen am {d}', cta: 'Auf Aviasales ansehen', newtab: 'öffnet in einem neuen Tab', tk_none: 'Kein aktueller Preis für diese Airline auf dieser Strecke', tk_noclass: 'Kein gesehener Preis in dieser Klasse ({cls}); gesehene Preise gelten nur für Economy', tk_loading: 'Suche nach kürzlich gesehenen Preisen…', tk_busy: 'Gesehene Preise vorübergehend nicht verfügbar, bitte in einigen Minuten erneut versuchen', per_trip: 'pro Strecke', rt: '× 2 (Hin- und Rückflug)', nv: 'Nicht geprüft', est: 'Schätzung', off: 'Offiziell', est_na: 'Noch keine belegte Schätzung: Angebot beim Tierarzt einholen', crate_na: 'Noch keine belegte Schätzung', crate_link: 'Box-Rechner', stay_na: 'Keine Schätzung für dieses Ziel', prep_na: 'Nicht geprüft', free: 'Kostenlos', unv: '+ Beträge nicht geprüft', none: 'Keine in unseren offiziellen Daten', legend: 'Grün = geprüft · Bernstein = zu prüfen · Blaugrau = nicht veröffentlicht · Rot = Ablehnung', note: 'Ticket: einfache Strecke, 1 Erwachsener, ohne Tiergebühr. Schätzungen zählen nie zur offiziellen Zwischensumme. Preise können sich geändert haben: vor der Buchung bestätigen.', swap: 'Bereits in Spalte {n}: die beiden Spalten werden getauscht.' },
-    it: { fx_note: 'Importi convertiti in USD al tasso del {d}, indicativo', minimum: 'minimo', from_v: 'da {v}', conv: 'Convertito da {o}', sources: 'Fonti ufficiali', clinic: 'Visita veterinaria e certificato sanitario', favn_clinic: 'Titolazione FAVN tramite clinica (prelievo, laboratorio, spedizione)', hotel_pn: 'Hotel che accetta animali', per_night: 'a notte (numero di notti non indicato)', taxi: 'Taxi aeroporto ↔ centro, 2 tratte (~{km} km)', edit: 'Modifica la pratica', over_s: 'oltre il limite di peso', exp_fee: 'Costo del certificato di esportazione ({auth})', perm_q: 'Permesso di importazione, quarantena, dogana', perm_see: 'vedi la scheda paese', perm_nv: 'importo non verificato', prep_earliest: 'Arrivo al più presto: {d} (prelievo + {n} giorni)', src: 'fonte ufficiale', micro: 'Microchip', rabies: 'Vaccino antirabbico', g_direct: 'Volo diretto confermato', g_unconf: 'Tratta non confermata', g_check: 'Accettazione da verificare', h: 'Confronto compagnie', col: 'Colonna {n}: cambia compagnia', r_head: 'Compagnia', r_ticket: 'Biglietto visto (solo andata, 1 adulto)', r_fee: 'Costo animale della compagnia', r_admin: 'Costi amministrativi ufficiali', r_vet: 'Spese veterinarie', r_crate: 'Trasportino o borsa conforme', r_stay: 'Hotel che accetta animali e taxi', r_prep: 'Tempo minimo di preparazione', sub_off: 'Subtotale ufficiale', sub_est: 'Subtotale stime', total: 'TOTALE', tot_all: 'biglietto + costi ufficiali + stime', tot_notk: 'biglietto non incluso', direct: 'Volo diretto confermato', unconf: 'Tratta non confermata: volo diretto o con scalo, da verificare', cabin_ok: 'Ammesso in cabina', hold_ok: 'Ammesso in stiva', cargo: 'Solo cargo o partner', acc_check: 'Accettazione dell’animale da verificare', refused: 'Rifiutato', np: 'Non pubblicato dalla compagnia', weight: 'Limite di peso:', weight_nv: 'Limite di peso non verificato', taxes: 'tasse aeroportuali incluse', seen_b: 'prezzo visto di recente, da confermare', flight: 'volo del {d}', seen: 'visto il {d}', cta: 'Vedi su Aviasales', newtab: 'si apre in una nuova scheda', tk_none: 'Nessun prezzo recente per questa compagnia su questa tratta', tk_noclass: 'Nessun prezzo visto in questa classe ({cls}); i prezzi visti riguardano la classe Economy', tk_loading: 'Ricerca dei prezzi visti di recente…', tk_busy: 'Prezzi visti temporaneamente non disponibili, riprova tra qualche minuto', per_trip: 'a tratta', rt: '× 2 (andata e ritorno)', nv: 'Non verificato', est: 'Stima', off: 'Ufficiale', est_na: 'Ancora nessuna stima con fonte: chiedi un preventivo al veterinario', crate_na: 'Ancora nessuna stima con fonte', crate_link: 'Calcolatore trasportino', stay_na: 'Nessuna stima per questa destinazione', prep_na: 'Non verificato', free: 'Gratuito', unv: '+ importi non verificati', none: 'Nessuno nei nostri dati ufficiali', legend: 'Verde = verificato · Ambra = da verificare · Grigio-blu = non pubblicato · Rosso = rifiuto', note: 'Biglietto: solo andata, 1 adulto, senza il costo dell’animale. Le stime non entrano mai nel subtotale ufficiale. I prezzi possono essere cambiati: conferma prima di prenotare.', swap: 'Già mostrata nella colonna {n}: le due colonne vengono scambiate.' },
-    ja: { fx_note: '{d}のレートで米ドルに換算、参考値', minimum: '最低', from_v: '{v}から', conv: '{o}から換算', sources: '公式情報源', clinic: '獣医の診察と健康証明書', favn_clinic: 'クリニック経由のFAVN抗体検査（採血・検査・送付）', hotel_pn: 'ペット可ホテル', per_night: '1泊あたり（泊数は未入力）', taxi: '空港タクシー ↔ 市内中心部、2回（約{km} km）', edit: '顧客ファイルを編集', over_s: '重量制限を超過', exp_fee: '輸出証明書の手数料（{auth}）', perm_q: '輸入許可・検疫・通関', perm_see: '国別ページを参照', perm_nv: '金額は未確認', prep_earliest: '最短到着日：{d}（採血＋{n}日）', src: '公式情報', micro: 'マイクロチップ', rabies: '狂犬病ワクチン', g_direct: '直行便を確認済み', g_unconf: '路線未確認', g_check: '受け入れ要確認', h: '航空会社の比較', col: '列 {n}：航空会社を変更', r_head: '航空会社', r_ticket: '確認済み航空券（片道・大人1名）', r_fee: '航空会社のペット料金', r_admin: '公式の行政手数料', r_vet: '獣医費用', r_crate: '規定に合うクレートまたはバッグ', r_stay: 'ペット可ホテルとタクシー', r_prep: '最短の準備期間', sub_off: '公式小計', sub_est: '概算小計', total: '合計', tot_all: '航空券＋公式料金＋概算', tot_notk: '航空券は含まれません', direct: '直行便を確認済み', unconf: '路線未確認：直行便または乗り継ぎ便、要確認', cabin_ok: '機内持ち込み可', hold_ok: '貨物室で受け入れ可', cargo: '貨物便または提携会社のみ', acc_check: 'ペットの受け入れは要確認', refused: '不可', np: '航空会社が未公表', weight: '重量制限：', weight_nv: '重量制限は未確認', taxes: '航空諸税込み', seen_b: '最近確認された価格・要確認', flight: '搭乗日 {d}', seen: '確認日 {d}', cta: 'Aviasalesで見る', newtab: '新しいタブで開きます', tk_none: 'この路線でこの航空会社の最近の価格はありません', tk_noclass: 'このクラス（{cls}）の確認価格はありません。確認価格はエコノミーのみです', tk_loading: '最近確認された価格を検索中…', tk_busy: '確認価格は一時的に利用できません。数分後にお試しください', per_trip: '片道あたり', rt: '× 2（往復）', nv: '未確認', est: '概算', off: '公式', est_na: '出典付きの概算はまだありません。獣医に見積もりをご依頼ください', crate_na: '出典付きの概算はまだありません', crate_link: 'クレート計算ツール', stay_na: 'この目的地の概算はありません', prep_na: '未確認', free: '無料', unv: '＋未確認の金額', none: '公式データに該当なし', legend: '緑＝確認済み · 琥珀色＝要確認 · 青灰色＝未公表 · 赤＝不可', note: '航空券：片道・大人1名、ペット料金は含みません。概算は公式小計に含めません。価格は変動している可能性があります。予約前にご確認ください。', swap: '列 {n} に表示済みのため、2つの列を入れ替えました。' }
+
+  var MAJOR_INTL = {
+    CA: ['YYZ', 'YVR', 'YUL', 'YYC', 'YOW', 'YHZ'],
+    FR: ['CDG', 'ORY', 'NCE', 'LYS', 'MRS', 'TLS'],
+    DE: ['FRA', 'MUC', 'BER', 'DUS', 'HAM', 'STR'],
+    GB: ['LHR', 'LGW', 'MAN', 'EDI', 'STN', 'BHX'],
+    ES: ['MAD', 'BCN', 'AGP', 'PMI', 'ALC', 'VLC'],
+    IT: ['FCO', 'MXP', 'VCE', 'NAP', 'BLQ', 'LIN'],
+    JP: ['HND', 'NRT', 'KIX', 'FUK', 'CTS', 'NGO'],
+    KR: ['ICN', 'GMP', 'PUS'],
+    MX: ['MEX', 'CUN', 'GDL', 'MTY', 'SJD', 'PVR'],
+    AU: ['SYD', 'MEL', 'BNE', 'PER', 'ADL'],
+    PH: ['MNL', 'CEB', 'CRK']
   };
+
+  var L = {
+    en: {
+      fx_note: 'Non-USD fees converted to USD at the rate of {d} (indicative).',
+      minimum: 'from', from_v: 'from {v}', conv: 'Converted from {o}', sources: 'Official sources',
+      clinic: 'Vet visit and health certificate', favn_clinic: 'FAVN titer via clinic (blood draw, lab, shipping)',
+      edit: 'Edit choices', over_s: 'Over weight limit',
+      exp_fee: 'Export certificate fee ({auth})', perm_q: 'Import permit, quarantine, customs',
+      perm_see: 'see country guide', perm_nv: 'amount not verified', src: 'official source',
+      micro: 'Microchip', rabies: 'Rabies vaccine',
+      g_direct: 'Confirmed direct flight', g_unconf: 'Route not confirmed', g_check: 'Pet acceptance to check',
+      h: 'Airline comparison', col: 'Column {n}: change airline',
+      r_head: 'Airline',
+      r_ticket: 'Round-trip flight ticket (1 adult)',
+      r_fee_dog: 'Round-trip pet fee · 1 dog',
+      r_fee_cat: 'Round-trip pet fee · 1 cat',
+      r_cabin: 'Cabin conditions',
+      r_vet: 'Estimated vet fees',
+      r_admin: 'Official administrative fees',
+      total: 'TOTAL',
+      tot_sub: 'Official: {off} · Est.: {est}',
+      tot_all: '1 adult ticket + pet + official + vet est.',
+      tot_notk: 'excl. flight ticket (check live fare)',
+      direct: 'Confirmed direct', unconf: 'Unconfirmed route: direct or connection, check',
+      cabin_ok: 'Cabin allowed', hold_ok: 'Hold allowed', cargo: 'Cargo / partner only',
+      acc_check: 'To verify', refused: 'Not accepted',
+      np: 'Not published by airline', weight: 'Max:', weight_nv: 'Weight limit not verified',
+      taxes: 'air taxes incl.', seen_b: 'recently seen, to confirm', live_b: 'real-time price, to confirm',
+      exact_b: 'exact dates', approx_b: 'closest cached dates',
+      flight: 'Flight {d}', seen: 'Checked {d}',
+      cta_av: 'Check exact dates on Aviasales', cta_gf: 'View on Google Flights',
+      newtab: 'opens in new tab',
+      tk_none: 'No price found for this airline on these dates',
+      tk_noclass: 'No price available in {cls} on Aviasales (Economy only)',
+      tk_unconf: 'Real-time Pro pricing pending API key activation',
+      tk_loading: 'Loading round-trip fares…',
+      tk_busy: 'Fares temporarily unavailable, try again shortly',
+      rt: '× 2 (round trip)', nv: 'Not verified', est: 'Estimate', off: 'Official',
+      est_na: 'No sourced estimate yet: ask your vet', none: 'None in official data',
+      free: 'Free', unv: '+ unverified fees',
+      crit_book: 'Limited pet spots: book your pet directly with the airline right after purchasing your ticket.',
+      crit_no_hold: 'No hold / cargo',
+      crit_hold_only: 'Hold only (no cabin)',
+      details: 'Full airline policy →',
+      more_btn: 'See more options (+{n})', less_btn: 'Show top 6 only',
+      cls_economy: 'Economy', cls_business: 'Business', cls_first: 'First',
+      ap_ph: 'Type city or IATA code (e.g. JFK, Paris)…',
+      ap_none: 'No matching airport',
+      note: 'Round-trip budget for 1 adult + 1 pet. Vet fees are estimates and never enter the official subtotal. Confirm live prices and pet space before booking.'
+    },
+    fr: {
+      fx_note: 'Frais hors USD convertis en $ au taux du {d} (indicatif).',
+      minimum: 'dès', from_v: 'dès {v}', conv: 'Converti depuis {o}', sources: 'Sources officielles',
+      clinic: 'Consultation et certificat sanitaire', favn_clinic: 'Titrage FAVN en clinique (prise de sang, labo, envoi)',
+      edit: 'Modifier mes choix', over_s: 'Poids dépassé',
+      exp_fee: 'Visa certificat export ({auth})', perm_q: 'Permis d’import, quarantaine, douane',
+      perm_see: 'voir fiche pays', perm_nv: 'montant non vérifié', src: 'source officielle',
+      micro: 'Puce électronique', rabies: 'Vaccin rage',
+      g_direct: 'Vol direct confirmé', g_unconf: 'Liaison non confirmée', g_check: 'Acceptation à vérifier',
+      h: 'Comparatif des compagnies', col: 'Colonne {n} : changer de compagnie',
+      r_head: 'Compagnie',
+      r_ticket: 'Billet d’avion aller-retour (1 adulte)',
+      r_fee_dog: 'Supplément aller-retour · 1 chien',
+      r_fee_cat: 'Supplément aller-retour · 1 chat',
+      r_cabin: 'Conditions en cabine',
+      r_vet: 'Frais vétérinaires',
+      r_admin: 'Frais administratifs officiels',
+      total: 'TOTAL',
+      tot_sub: 'Officiel : {off} · Estim. : {est}',
+      tot_all: 'billet 1 adulte + animal + officiel + véto',
+      tot_notk: 'hors billet d’avion (vérifier le tarif)',
+      direct: 'Vol direct confirmé', unconf: 'Liaison non confirmée : direct ou escale, à vérifier',
+      cabin_ok: 'Cabine autorisée', hold_ok: 'Soute autorisée', cargo: 'Fret / partenaire uniquement',
+      acc_check: 'À vérifier', refused: 'Refusé',
+      np: 'Non publié par la compagnie', weight: 'Max :', weight_nv: 'Limite de poids non vérifiée',
+      taxes: 'taxes aériennes incluses', seen_b: 'constaté récemment, à confirmer', live_b: 'prix temps réel, à confirmer',
+      exact_b: 'dates exactes', approx_b: 'dates proches en cache',
+      flight: 'Vol {d}', seen: 'Relevé {d}',
+      cta_av: 'Voir sur Aviasales (dates exactes)', cta_gf: 'Voir sur Google Flights',
+      newtab: 'nouvel onglet',
+      tk_none: 'Aucun prix constaté pour cette compagnie sur ces dates',
+      tk_noclass: 'Pas de prix constaté en classe {cls} sur Aviasales (Économie uniquement)',
+      tk_unconf: 'Tarifs temps réel Pro en attente d’activation de la clé API',
+      tk_loading: 'Recherche des billets aller-retour…',
+      tk_busy: 'Tarifs momentanément indisponibles, réessayez',
+      rt: '× 2 (aller-retour)', nv: 'Non vérifié', est: 'Estimation', off: 'Officiel',
+      est_na: 'Pas d’estimation sourcée : demandez un devis vétérinaire', none: 'Aucun dans nos données officielles',
+      free: 'Gratuit', unv: '+ frais non vérifiés',
+      crit_book: 'Places animal limitées : réserver l’animal auprès de la compagnie juste après l’achat du billet.',
+      crit_no_hold: 'Pas de soute',
+      crit_hold_only: 'Uniquement en soute',
+      details: 'Fiche compagnie →',
+      more_btn: 'Voir plus d’options (+{n})', less_btn: 'Afficher les 6 premières',
+      cls_economy: 'Économie', cls_business: 'Business', cls_first: 'Première',
+      ap_ph: 'Tapez une ville ou un code IATA (ex. JFK, Paris)…',
+      ap_none: 'Aucun aéroport trouvé',
+      note: 'Budget aller-retour pour 1 adulte + 1 animal. Les estimations vétérinaires n’entrent jamais dans le sous-total officiel. Confirmez les tarifs et la place animal avant d’acheter.'
+    },
+    es: {
+      fx_note: 'Tarifas en otra divisa convertidas a USD al cambio del {d} (indicativo).',
+      minimum: 'desde', from_v: 'desde {v}', conv: 'Convertido de {o}', sources: 'Fuentes oficiales',
+      clinic: 'Consulta y certificado sanitario', favn_clinic: 'Test FAVN en clínica (extracción, lab, envío)',
+      edit: 'Cambiar opciones', over_s: 'Supera el peso máx.',
+      exp_fee: 'Tasa certificado exportación ({auth})', perm_q: 'Permiso de importación, cuarentena, aduana',
+      perm_see: 'ver guía del país', perm_nv: 'importe no verificado', src: 'fuente oficial',
+      micro: 'Microchip', rabies: 'Vacuna rabia',
+      g_direct: 'Vuelo directo confirmado', g_unconf: 'Ruta no confirmada', g_check: 'Aceptación por verificar',
+      h: 'Comparativa de aerolíneas', col: 'Columna {n}: cambiar aerolínea',
+      r_head: 'Aerolínea',
+      r_ticket: 'Billete de avión ida y vuelta (1 adulto)',
+      r_fee_dog: 'Suplemento ida y vuelta · 1 perro',
+      r_fee_cat: 'Suplemento ida y vuelta · 1 gato',
+      r_cabin: 'Condiciones en cabina',
+      r_vet: 'Gastos veterinarios',
+      r_admin: 'Tasas administrativas oficiales',
+      total: 'TOTAL',
+      tot_sub: 'Oficial: {off} · Estim.: {est}',
+      tot_all: 'billete 1 adulto + mascota + oficial + vet.',
+      tot_notk: 'sin billete de avión (ver precio actual)',
+      direct: 'Directo confirmado', unconf: 'Ruta no confirmada: directo o escala, verificar',
+      cabin_ok: 'Cabina permitida', hold_ok: 'Bodega permitida', cargo: 'Solo carga / socio',
+      acc_check: 'Por verificar', refused: 'No aceptado',
+      np: 'No publicado por la aerolínea', weight: 'Máx.:', weight_nv: 'Límite de peso no verificado',
+      taxes: 'tasas aéreas incl.', seen_b: 'visto recientemente, a confirmar', live_b: 'precio en tiempo real, a confirmar',
+      exact_b: 'fechas exactas', approx_b: 'fechas cercanas en caché',
+      flight: 'Vuelo {d}', seen: 'Visto {d}',
+      cta_av: 'Ver en Aviasales (fechas exactas)', cta_gf: 'Ver en Google Flights',
+      newtab: 'nueva pestaña',
+      tk_none: 'Sin precio reciente para esta aerolínea en estas fechas',
+      tk_noclass: 'Sin precio en clase {cls} en Aviasales (solo Turista)',
+      tk_unconf: 'Precios Pro en tiempo real pendientes de activar la clave API',
+      tk_loading: 'Buscando billetes ida y vuelta…',
+      tk_busy: 'Precios no disponibles temporalmente, reintente',
+      rt: '× 2 (ida y vuelta)', nv: 'No verificado', est: 'Estimación', off: 'Oficial',
+      est_na: 'Sin estimación verificada: pida presupuesto al veterinario', none: 'Ninguno en datos oficiales',
+      free: 'Gratis', unv: '+ importes no verificados',
+      crit_book: 'Plazas limitadas para mascotas: reserve a su mascota con la aerolínea justo después de comprar el billete.',
+      crit_no_hold: 'Sin bodega',
+      crit_hold_only: 'Solo en bodega',
+      details: 'Ficha aerolínea →',
+      more_btn: 'Ver más opciones (+{n})', less_btn: 'Mostrar solo 6',
+      cls_economy: 'Turista', cls_business: 'Business', cls_first: 'Primera',
+      ap_ph: 'Escriba ciudad o código IATA (ej. JFK, Madrid)…',
+      ap_none: 'Ningún aeropuerto encontrado',
+      note: 'Presupuesto ida y vuelta para 1 adulto + 1 mascota. Las estimaciones veterinarias nunca entran en el subtotal oficial.'
+    },
+    de: {
+      fx_note: 'Gebühren in Fremdwährung zum Kurs vom {d} in USD umgerechnet (Richtwert).',
+      minimum: 'ab', from_v: 'ab {v}', conv: 'Umgerechnet aus {o}', sources: 'Offizielle Quellen',
+      clinic: 'Tierarztbesuch und Gesundheitszeugnis', favn_clinic: 'FAVN-Titer über Praxis (Blutabnahme, Labor, Versand)',
+      edit: 'Auswahl ändern', over_s: 'Über Gewichtslimit',
+      exp_fee: 'Ausfuhrzertifikat ({auth})', perm_q: 'Einfuhrgenehmigung, Quarantäne, Zoll',
+      perm_see: 'Länderseite ansehen', perm_nv: 'Betrag nicht geprüft', src: 'offizielle Quelle',
+      micro: 'Mikrochip', rabies: 'Tollwutimpfung',
+      g_direct: 'Bestätigter Direktflug', g_unconf: 'Verbindung nicht bestätigt', g_check: 'Mitnahme prüfen',
+      h: 'Airline-Vergleich', col: 'Spalte {n}: Airline wechseln',
+      r_head: 'Airline',
+      r_ticket: 'Hin- und Rückflugticket (1 Erwachsener)',
+      r_fee_dog: 'Tierzuschlag Hin- & Rückflug · 1 Hund',
+      r_fee_cat: 'Tierzuschlag Hin- & Rückflug · 1 Katze',
+      r_cabin: 'Kabinenbedingungen',
+      r_vet: 'Tierarztkosten',
+      r_admin: 'Offizielle Behördengebühren',
+      total: 'GESAMT',
+      tot_sub: 'Offiziell: {off} · Schätz.: {est}',
+      tot_all: 'Ticket 1 Erw. + Tier + Behörden + Tierarzt',
+      tot_notk: 'ohne Flugticket (Live-Preis prüfen)',
+      direct: 'Direktflug bestätigt', unconf: 'Route unbestätigt: Direktflug oder Umstieg prüfen',
+      cabin_ok: 'Kabine erlaubt', hold_ok: 'Frachtraum erlaubt', cargo: 'Nur Cargo / Partner',
+      acc_check: 'Prüfen', refused: 'Abgelehnt',
+      np: 'Von der Airline nicht veröffentlicht', weight: 'Max.:', weight_nv: 'Gewichtslimit nicht geprüft',
+      taxes: 'inkl. Flugsteuern', seen_b: 'kürzlich gesehen, prüfen', live_b: 'Echtzeitpreis, prüfen',
+      exact_b: 'exakte Daten', approx_b: 'nächstliegende Cache-Daten',
+      flight: 'Flug {d}', seen: 'Stand {d}',
+      cta_av: 'Auf Aviasales prüfen (exakte Daten)', cta_gf: 'Auf Google Flights ansehen',
+      newtab: 'neuer Tab',
+      tk_none: 'Kein Preis für diese Airline an diesen Daten gefunden',
+      tk_noclass: 'Kein Preis in Klasse {cls} auf Aviasales (nur Economy)',
+      tk_unconf: 'Pro-Echtzeitpreise warten auf API-Schlüssel-Aktivierung',
+      tk_loading: 'Hin- und Rückflugpreise werden geladen…',
+      tk_busy: 'Preise vorübergehend nicht verfügbar',
+      rt: '× 2 (Hin- & Rückflug)', nv: 'Nicht geprüft', est: 'Schätzung', off: 'Offiziell',
+      est_na: 'Keine belegte Schätzung: Tierarzt fragen', none: 'Keine in offiziellen Daten',
+      free: 'Kostenlos', unv: '+ ungeprüfte Beträge',
+      crit_book: 'Begrenzte Tierplätze: Melden Sie Ihr Tier direkt nach dem Ticketkauf bei der Fluggesellschaft an.',
+      crit_no_hold: 'Kein Frachtraum',
+      crit_hold_only: 'Nur im Frachtraum',
+      details: 'Airline-Regeln →',
+      more_btn: 'Weitere Optionen (+{n})', less_btn: 'Nur Top 6 anzeigen',
+      cls_economy: 'Economy', cls_business: 'Business', cls_first: 'First',
+      ap_ph: 'Stadt oder IATA-Code eingeben (z. B. FRA, JFK)…',
+      ap_none: 'Kein Flughafen gefunden',
+      note: 'Hin- und Rückreisebudget für 1 Erwachsenen + 1 Tier. Tierarzt-Schätzungen fließen nie in die offizielle Zwischensumme ein.'
+    },
+    it: {
+      fx_note: 'Tariffe non USD convertite in USD al cambio del {d} (indicativo).',
+      minimum: 'da', from_v: 'da {v}', conv: 'Convertito da {o}', sources: 'Fonti ufficiali',
+      clinic: 'Visita veterinaria e certificato sanitario', favn_clinic: 'Titolazione FAVN in clinica (prelievo, lab, spedizione)',
+      edit: 'Modifica scelte', over_s: 'Oltre il limite di peso',
+      exp_fee: 'Visto certificato export ({auth})', perm_q: 'Permesso importazione, quarantena, dogana',
+      perm_see: 'vedi scheda paese', perm_nv: 'importo non verificato', src: 'fonte ufficiale',
+      micro: 'Microchip', rabies: 'Vaccino rabbia',
+      g_direct: 'Volo diretto confermato', g_unconf: 'Rotta non confermata', g_check: 'Accettazione da verificare',
+      h: 'Confronto compagnie', col: 'Colonna {n}: cambia compagnia',
+      r_head: 'Compagnia',
+      r_ticket: 'Biglietto aereo A/R (1 adulto)',
+      r_fee_dog: 'Supplemento A/R · 1 cane',
+      r_fee_cat: 'Supplemento A/R · 1 gatto',
+      r_cabin: 'Condizioni in cabina',
+      r_vet: 'Spese veterinarie',
+      r_admin: 'Diritti amministrativi ufficiali',
+      total: 'TOTALE',
+      tot_sub: 'Ufficiale: {off} · Stima: {est}',
+      tot_all: 'biglietto 1 adulto + animale + ufficiale + vet.',
+      tot_notk: 'biglietto aereo escluso (verificare)',
+      direct: 'Diretto confermato', unconf: 'Rotta non confermata: diretto o scalo, verificare',
+      cabin_ok: 'Cabina ammessa', hold_ok: 'Stiva ammessa', cargo: 'Solo cargo / partner',
+      acc_check: 'Da verificare', refused: 'Non ammesso',
+      np: 'Non pubblicato dalla compagnia', weight: 'Max:', weight_nv: 'Limite peso non verificato',
+      taxes: 'tasse aeree incl.', seen_b: 'visto di recente, da confermare', live_b: 'prezzo tempo reale, da confermare',
+      exact_b: 'date esatte', approx_b: 'date vicine in cache',
+      flight: 'Volo {d}', seen: 'Rilevato {d}',
+      cta_av: 'Vedi su Aviasales (date esatte)', cta_gf: 'Vedi su Google Flights',
+      newtab: 'nuova scheda',
+      tk_none: 'Nessun prezzo trovato per questa compagnia in queste date',
+      tk_noclass: 'Nessun prezzo in classe {cls} su Aviasales (solo Economy)',
+      tk_unconf: 'Tariffe Pro in tempo reale in attesa di attivazione chiave API',
+      tk_loading: 'Ricerca biglietti A/R…',
+      tk_busy: 'Prezzi temporaneamente non disponibili, riprova',
+      rt: '× 2 (andata e ritorno)', nv: 'Non verificato', est: 'Stima', off: 'Ufficiale',
+      est_na: 'Nessuna stima verificata: chiedi al veterinario', none: 'Nessuno nei dati ufficiali',
+      free: 'Gratuito', unv: '+ importi non verificati',
+      crit_book: 'Posti limitati per animali: prenotare l’animale presso la compagnia subito dopo l’acquisto del biglietto.',
+      crit_no_hold: 'Niente stiva',
+      crit_hold_only: 'Solo in stiva',
+      details: 'Scheda compagnia →',
+      more_btn: 'Vedi più opzioni (+{n})', less_btn: 'Mostra solo le prime 6',
+      cls_economy: 'Economy', cls_business: 'Business', cls_first: 'First',
+      ap_ph: 'Scrivi città o codice IATA (es. FCO, JFK)…',
+      ap_none: 'Nessun aeroporto trovato',
+      note: 'Budget A/R per 1 adulto + 1 animale. Le stime veterinarie non entrano mai nel subtotale ufficiale.'
+    },
+    ja: {
+      fx_note: 'USD以外の料金は{d}時点のレートでUSD換算（目安）。',
+      minimum: '最低', from_v: '{v}〜', conv: '{o}から換算', sources: '公式情報源',
+      clinic: '診察・健康証明書', favn_clinic: '動物病院でのFAVN抗体検査（採血・検査・発送）',
+      edit: '条件を変更', over_s: '重量制限超過',
+      exp_fee: '輸出検疫・証明手数料（{auth}）', perm_q: '輸入許可・検疫・通関',
+      perm_see: '国別ガイドを見る', perm_nv: '金額未確認', src: '公式情報',
+      micro: 'マイクロチップ', rabies: '狂犬病ワクチン',
+      g_direct: '確認済み直行便', g_unconf: '路線未確認', g_check: '受入要確認',
+      h: '航空会社比較', col: '列{n}：航空会社を変更',
+      r_head: '航空会社',
+      r_ticket: '往復航空券（大人1名）',
+      r_fee_dog: '往復ペット料金・犬1頭',
+      r_fee_cat: '往復ペット料金・猫1匹',
+      r_cabin: '機内持込条件',
+      r_vet: '動物病院費用',
+      r_admin: '公的手数料',
+      total: '合計',
+      tot_sub: '公的：{off}・目安：{est}',
+      tot_all: '大人1名航空券＋ペット＋公的＋動物病院目安',
+      tot_notk: '航空券別（最新料金を確認）',
+      direct: '直行便確認済', unconf: '路線未確認：直行または乗継を要確認',
+      cabin_ok: '機内持込可', hold_ok: '貨物室預入可', cargo: '貨物専用・提携のみ',
+      acc_check: '要確認', refused: '不可',
+      np: '航空会社非公開', weight: '上限：', weight_nv: '重量制限未確認',
+      taxes: '諸税込', seen_b: '最近の確認価格・要確認', live_b: 'リアルタイム価格・要確認',
+      exact_b: '指定日程', approx_b: '近い日程のキャッシュ価格',
+      flight: '便 {d}', seen: '確認日 {d}',
+      cta_av: 'Aviasalesで指定日程を確認', cta_gf: 'Google Flightsで見る',
+      newtab: '新しいタブ',
+      tk_none: 'この日程での該当航空会社価格なし',
+      tk_noclass: 'Aviasalesでは{cls}クラスの価格未取得（エコノミーのみ）',
+      tk_unconf: 'Proリアルタイム料金はAPIキー設定後に有効化',
+      tk_loading: '往復航空券を検索中…',
+      tk_busy: '一時的に価格取得不可、後ほど再試行してください',
+      rt: '× 2（往復）', nv: '未確認', est: '目安', off: '公的',
+      est_na: '根拠ある目安なし：動物病院へ見積確認', none: '公式データ上なし',
+      free: '無料', unv: '＋未確認費用あり',
+      crit_book: 'ペット同伴枠には限りがあります：航空券購入後すぐに航空会社へペット予約を行ってください。',
+      crit_no_hold: '貨物室預入不可',
+      crit_hold_only: '貨物室のみ（機内不可）',
+      details: '航空会社詳細 →',
+      more_btn: '他の候補を見る（+{n}）', less_btn: '上位6社のみ表示',
+      cls_economy: 'エコノミー', cls_business: 'ビジネス', cls_first: 'ファースト',
+      ap_ph: '都市名またはIATAコードを入力（例：HND, Paris）…',
+      ap_none: '該当空港なし',
+      note: '大人1名＋ペット1頭の往復予算。動物病院費用は目安であり公的小計には含まれません。'
+    }
+  };
+
   function lab(lang) { return L[lang] || L.en; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function fill(s, v) { s = String(s); if (v) Object.keys(v).forEach(function (k) { s = s.split('{' + k + '}').join(v[k]); }); return s; }
   function b(cls, text) { return '<span class="pcmp-b is-' + cls + '">' + esc(text) + '</span>'; }
   function add(a, u) { if (u) { a[0] += u[0]; a[1] += u[1]; } }
 
-  /* totals of one column: official (fee + admin), estimates (vet + crate + stay), seen ticket; unknowns are flagged, never 0 */
+  /* ---- Curated major international airports (EXCEPT US: full 61-airport list kept) ---- */
+  function majorAirports(list) {
+    if (!Array.isArray(list)) return [];
+    return list.filter(function (a) {
+      if (!a || !a.iata) return false;
+      var cc = String(a.country || '').toUpperCase();
+      if (cc === 'US') return true;
+      var keep = MAJOR_INTL[cc];
+      if (!keep) return true;
+      return keep.indexOf(String(a.iata).toUpperCase()) >= 0;
+    });
+  }
 
-  /* 17/12/2026 (Marc): every non-USD official amount is converted to USD with the fixed dated table assets/data/pcc-fx-rates.json.
-     parseFee reads a zone fee: multi-currency labels containing USD (« 200 EUR/USD/CAD ») are taken as USD; a single foreign currency is converted;
-     « from » amounts (Turkish « à partir de 250 USD ») are minimums. Returns null when no rate exists (the amount then stays as text, never 0). */
+  /* ---- Typo-tolerant airport combobox (free typing: cities, IATA, aliases, typos) ---- */
+  function normStr(s) {
+    s = String(s || '').toLowerCase();
+    try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {}
+    return s.replace(/[^a-z0-9 ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  }
+  function lev(a, b) {
+    if (a === b) return 0;
+    if (!a.length) return b.length;
+    if (!b.length) return a.length;
+    if (Math.abs(a.length - b.length) > 2) return 3;
+    var m = a.length, n = b.length, prev = [], cur = [], i, j;
+    for (j = 0; j <= n; j++) prev[j] = j;
+    for (i = 1; i <= m; i++) {
+      cur[0] = i;
+      for (j = 1; j <= n; j++) {
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      }
+      var tmp = prev; prev = cur; cur = tmp;
+    }
+    return prev[n];
+  }
+  var CITY_SYN = {
+    'paris': 'cdg ory france', 'new york': 'jfk ewr lga ny nyc', 'nyc': 'jfk ewr lga new york',
+    'london': 'lhr lgw stn londres', 'londres': 'lhr lgw stn london', 'tokyo': 'hnd nrt narita haneda',
+    'seoul': 'icn gmp incheon seul coree korea', 'seul': 'icn gmp seoul', 'los angeles': 'lax la',
+    'frankfurt': 'fra francfort', 'francfort': 'fra frankfurt', 'munich': 'muc munchen',
+    'rome': 'fco roma', 'roma': 'fco rome', 'milan': 'mxp lin milano', 'venice': 'vce venise venezia',
+    'montreal': 'yul', 'toronto': 'yyz', 'vancouver': 'yvr', 'barcelona': 'bcn barcelone',
+    'madrid': 'mad', 'osaka': 'kix', 'mexico': 'mex', 'cancun': 'cun', 'sydney': 'syd',
+    'manila': 'mnl manille', 'miami': 'mia', 'chicago': 'ord', 'san francisco': 'sfo sf',
+    'washington': 'iad dca', 'dallas': 'dfw', 'houston': 'iah', 'atlanta': 'atl', 'boston': 'bos',
+    'seattle': 'sea', 'denver': 'den', 'honolulu': 'hnl hawaii'
+  };
+  function airportSearchScore(optVal, optText, query) {
+    var q = normStr(query);
+    if (!q) return 1;
+    var code = normStr(optVal);
+    var txt = normStr(optText);
+    var extra = CITY_SYN[q] || '';
+    if (code === q) return 100;
+    if (code.indexOf(q) === 0) return 85;
+    if (txt.indexOf(q) >= 0) return 75;
+    if (extra && extra.indexOf(code) >= 0) return 70;
+    var qTokens = q.split(' ').filter(Boolean);
+    var tTokens = txt.split(' ').filter(Boolean);
+    var matched = 0;
+    for (var i = 0; i < qTokens.length; i++) {
+      var qt = qTokens[i], best = 0;
+      for (var j = 0; j < tTokens.length; j++) {
+        var tt = tTokens[j];
+        if (tt.indexOf(qt) === 0) { best = 60; break; }
+        if (tt.indexOf(qt) >= 0) { best = Math.max(best, 45); }
+        else if (qt.length >= 4 && Math.abs(qt.length - tt.length) <= 2) {
+          var d = lev(qt, tt.slice(0, qt.length + 1));
+          if (d <= 1) best = Math.max(best, 42);
+          else if (d === 2 && qt.length >= 5) best = Math.max(best, 30);
+        }
+      }
+      if (!best && extra && extra.indexOf(code) >= 0) best = 50;
+      if (best) matched += best; else return 0;
+    }
+    return matched / qTokens.length;
+  }
+
+  function attachAirportCombo(sel, lang) {
+    if (!sel || !sel.parentNode) return null;
+    var T = lab(lang);
+    var existing = sel.parentNode.querySelector('.pcmp-combo[data-for="' + sel.id + '"]');
+    if (existing) {
+      var exInp = existing.querySelector('input');
+      var curOpt = sel.options[sel.selectedIndex];
+      if (exInp && curOpt) exInp.value = curOpt.textContent;
+      return existing;
+    }
+    var wrap = document.createElement('div');
+    wrap.className = 'pcmp-combo';
+    wrap.setAttribute('data-for', sel.id);
+    var inp = document.createElement('input');
+    inp.type = 'text';
+    inp.className = 'pcmp-combo-in';
+    inp.autocomplete = 'off';
+    inp.spellcheck = false;
+    inp.placeholder = T.ap_ph;
+    inp.setAttribute('role', 'combobox');
+    inp.setAttribute('aria-autocomplete', 'list');
+    inp.setAttribute('aria-expanded', 'false');
+    var listId = sel.id + '-listbox';
+    inp.setAttribute('aria-controls', listId);
+    var ul = document.createElement('ul');
+    ul.id = listId;
+    ul.className = 'pcmp-combo-list';
+    ul.setAttribute('role', 'listbox');
+    ul.hidden = true;
+    wrap.appendChild(inp);
+    wrap.appendChild(ul);
+    sel.parentNode.insertBefore(wrap, sel);
+    sel.classList.add('pcmp-combo-native');
+    sel.tabIndex = -1;
+    sel.setAttribute('aria-hidden', 'true');
+
+    var activeIdx = -1;
+    var items = [];
+    function syncFromSelect() {
+      var opt = sel.options[sel.selectedIndex];
+      inp.value = opt ? opt.textContent : '';
+    }
+    function allOptions() {
+      var out = [];
+      for (var i = 0; i < sel.options.length; i++) {
+        var o = sel.options[i];
+        if (o.value) out.push({ value: o.value, text: o.textContent });
+      }
+      return out;
+    }
+    function renderList(q) {
+      var opts = allOptions();
+      var scored = [];
+      for (var i = 0; i < opts.length; i++) {
+        var sc = airportSearchScore(opts[i].value, opts[i].text, q);
+        if (sc > 0) scored.push({ value: opts[i].value, text: opts[i].text, sc: sc });
+      }
+      if (q) scored.sort(function (a, b) { return b.sc - a.sc || a.text.localeCompare(b.text); });
+      items = scored.slice(0, 14);
+      activeIdx = items.length ? 0 : -1;
+      if (!items.length) {
+        ul.innerHTML = '<li class="pcmp-combo-empty">' + esc(T.ap_none) + '</li>';
+      } else {
+        ul.innerHTML = items.map(function (it, idx) {
+          return '<li role="option" data-v="' + esc(it.value) + '" class="' + (idx === 0 ? 'is-act' : '') + '">' + esc(it.text) + '</li>';
+        }).join('');
+      }
+      ul.hidden = false;
+      inp.setAttribute('aria-expanded', 'true');
+    }
+    function closeList() {
+      ul.hidden = true;
+      inp.setAttribute('aria-expanded', 'false');
+    }
+    function pickValue(val) {
+      if (!val) return;
+      sel.value = val;
+      syncFromSelect();
+      closeList();
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+    inp.addEventListener('focus', function () { inp.select(); renderList(''); });
+    inp.addEventListener('input', function () { renderList(inp.value); });
+    inp.addEventListener('keydown', function (e) {
+      if (ul.hidden && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { renderList(inp.value); return; }
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (items.length) { activeIdx = (activeIdx + 1) % items.length; highlight(); }
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (items.length) { activeIdx = (activeIdx - 1 + items.length) % items.length; highlight(); }
+      } else if (e.key === 'Enter') {
+        if (!ul.hidden && activeIdx >= 0 && items[activeIdx]) { e.preventDefault(); pickValue(items[activeIdx].value); }
+      } else if (e.key === 'Escape') {
+        syncFromSelect(); closeList();
+      }
+    });
+    function highlight() {
+      var lis = ul.querySelectorAll('li[role="option"]');
+      for (var i = 0; i < lis.length; i++) lis[i].classList.toggle('is-act', i === activeIdx);
+      if (lis[activeIdx] && lis[activeIdx].scrollIntoView) lis[activeIdx].scrollIntoView({ block: 'nearest' });
+    }
+    ul.addEventListener('mousedown', function (e) {
+      var li = e.target.closest('li[role="option"]');
+      if (li) { e.preventDefault(); pickValue(li.getAttribute('data-v')); }
+    });
+    inp.addEventListener('blur', function () {
+      setTimeout(function () {
+        if (!ul.hidden && items.length && inp.value.trim()) {
+          var qn = normStr(inp.value);
+          var cur = sel.options[sel.selectedIndex];
+          if (!cur || normStr(cur.textContent) !== qn) pickValue(items[0].value);
+        } else {
+          syncFromSelect();
+        }
+        closeList();
+      }, 140);
+    });
+    sel.addEventListener('change', syncFromSelect);
+    syncFromSelect();
+    return wrap;
+  }
+
+  /* ---- FX conversion to USD (real dated rates from assets/data/pcc-fx-rates.json) ---- */
   var FX = null;
   function setFx(j) { FX = j && j.per_usd ? j : null; }
   function fxDate(lang) { if (!FX) return ''; var d = FX.date.split('-'); return lang === 'ja' ? d[0] + '/' + d[1] + '/' + d[2] : lang === 'en' ? d[1] + '/' + d[2] + '/' + d[0] : d[2] + '/' + d[1] + '/' + d[0]; }
@@ -38,118 +540,207 @@
     if (lo == null) return null;
     if (hi == null) hi = lo;
     var parts = cur.split('/').filter(Boolean), isUsd = /(^|\/)USD(\/|$)/.test(cur) || !cur;
-    if (z.businessRule) return null;   /* Turkish Business: calculated amount handled by the caller */
+    if (z.businessRule) return null;
     if (isUsd) return { usd: [lo * legs, hi * legs], min: !!z.from, orig: '' };
     if (parts.length !== 1) return null;
     var c = conv(lo, hi, parts[0]); if (!c) return null;
-    return { usd: [c[0] * legs, c[1] * legs], min: !!z.from, orig: origTxt(lo, hi, parts[0]) };
+    return { usd: [c[0] * legs, c[1] * legs], min: !!z.from, orig: origTxt(lo * legs, hi * legs, parts[0]) };
   }
-  function parseText(txt) {  /* « KRW 10,000 per case » -> converted USD */
+  function parseText(txt) {
     var m = /\b([A-Z]{3})\s?([\d][\d,.\s]*)/.exec(String(txt || '')) || /([\d][\d,.\s]*)\s?([A-Z]{3})\b/.exec(String(txt || '')); if (!m) return null;
     var cur = /^[A-Z]/.test(m[1]) ? m[1] : m[2], num = /^[A-Z]/.test(m[1]) ? m[2] : m[1];
     num = Number(String(num).replace(/[,\s]/g, '')); if (!num || cur === 'USD') return null;
     var c = conv(num, num, cur); return c ? { usd: c, orig: origTxt(num, num, cur) } : null;
   }
+
+  /* ---- Column totals (NO hotel, NO taxi, vet estimates excluded from official subtotal) ---- */
   function totals(c) {
     var offMin = false, offAnyText = '', off = [0, 0], est = [0, 0], offUnk = false, estUnk = false, offAny = false, estAny = false;
-    if (c.fee) { if (c.fee.usd) { add(off, c.fee.usd); offAny = true; if (c.fee.min) offMin = true; } else if (c.fee.state === 'verified' && c.fee.text) { offAnyText = c.fee.text; offAny = true; } else offUnk = true; }
+    if (c.fee) {
+      if (c.fee.usd) { add(off, c.fee.usd); offAny = true; if (c.fee.min) offMin = true; }
+      else if (c.fee.state === 'verified' && c.fee.text) { offAnyText = c.fee.text; offAny = true; }
+      else offUnk = true;
+    }
     var offX = offAnyText ? [offAnyText] : [];
-    (c.admin || []).forEach(function (x) { if (x.usd) { add(off, x.usd); offAny = true; } else if (x.free) offAny = true; else if (x.addText) { offX.push(x.addText); offAny = true; } else if (!x.info) offUnk = true; });
-    [c.vet || [], c.crate || [], c.stay || []].forEach(function (g) { g.forEach(function (x) { if (x.usd) { add(est, x.usd); estAny = true; } else estUnk = true; }); });
-    if (!(c.vet || []).length || !(c.crate || []).length) estUnk = true;
+    (c.admin || []).forEach(function (x) {
+      if (x.usd) { add(off, x.usd); offAny = true; }
+      else if (x.free) offAny = true;
+      else if (x.addText) { offX.push(x.addText); offAny = true; }
+      else if (!x.info) offUnk = true;
+    });
+    (c.vet || []).forEach(function (x) {
+      if (x.usd) { add(est, x.usd); estAny = true; }
+      else estUnk = true;
+    });
+    if (!(c.vet || []).length) estUnk = true;
     var tk = c.ticket && c.ticket.kind === 'ok' && c.ticket.price > 0 ? c.ticket.price : null;
     var tot = [off[0] + est[0] + (tk || 0), off[1] + est[1] + (tk || 0)];
     return { offMin: offMin, offX: offX, off: off, est: est, offUnk: offUnk, estUnk: estUnk, offAny: offAny, estAny: estAny, tk: tk, tot: tot };
   }
-  function amount(M, a, unk, any, xs) {
-    var T = lab(M.lang), v = (a[0] > 0 || a[1] > 0) ? M.rng(a[0], a[1]) : '';
-    if (xs && xs.length) return (v ? '<b>' + esc(v) + '</b>' : '') + '<span class="pcmp-x">' + (v ? '+ ' : '') + esc(xs.join(' + ')) + '</span>' + (unk ? ' <small class="pcmp-unk">' + esc(T.unv) + '</small>' : '');
-    if (!v && any && !unk) return '<b>' + esc(T.free) + '</b>';
-    if (!v) return '<span class="pcmp-unk">' + esc(T.nv) + '</span>';
-    return '<b>' + esc(v) + '</b>' + (unk ? ' <small class="pcmp-unk">' + esc(T.unv) + '</small>' : '');
-  }
-  function lines(M, list, tagCls, tagText, naText, naLink) {
+
+  function lines(M, list, tagCls, tagText, naText) {
     var T = lab(M.lang);
-    if (!list || !list.length) return '<p class="pcmp-na">' + (tagText ? b(tagCls, tagText) + ' ' : '') + esc(naText) + (naLink ? ' <a href="' + esc(naLink[0]) + '">' + esc(naLink[1]) + '</a>' : '') + '</p>';
+    if (!list || !list.length) return '<p class="pcmp-na">' + esc(naText) + '</p>';
     return '<ul class="pcmp-l">' + list.map(function (x) {
       var val = x.html ? x.html : x.free ? esc(T.free) : x.usd ? esc(M.rng(x.usd[0], x.usd[1])) : x.text ? esc(x.text) : '<span class="pcmp-unk">' + esc(x.na || T.nv) + '</span>';
-      return '<li>' + (tagText ? b(tagCls, tagText) + ' ' : '') + '<span class="pcmp-ll">' + esc(x.label) + '</span> <span class="pcmp-lv">' + val + '</span>' + (x.note ? '<small class="pcmp-sub">' + esc(x.note) + '</small>' : '') + (x.usd && x.orig ? '<small class="pcmp-sub pcmp-orig">(' + esc(x.orig) + ')</small>' : '') + (x.src ? ' <a class="pcmp-src" href="' + esc(x.src) + '" target="_blank" rel="noopener">' + esc(M.srcLabel || 'source') + '</a>' : '') + '</li>';
+      return '<li>' + '<span class="pcmp-ll">' + esc(x.label) + '</span> <span class="pcmp-lv">' + val + '</span>' +
+        (x.note ? '<small class="pcmp-sub">' + esc(x.note) + '</small>' : '') +
+        (x.usd && x.orig ? '<small class="pcmp-sub pcmp-orig">(' + esc(x.orig) + ')</small>' : '') +
+        (x.src ? ' <a class="pcmp-src" href="' + esc(x.src) + '" target="_blank" rel="noopener">' + esc(M.srcLabel || T.src) + ' ↗</a>' : '') + '</li>';
     }).join('') + '</ul>';
   }
-  function head(M, c, i) {
-    var T = lab(M.lang), h = '';
-    if (M.options && M.options.length > 1) {
-      h += '<label class="pcmp-sel-l" data-name="' + esc(c.name) + '"><span class="pcmp-sr">' + esc(fill(T.col, { n: i + 1 })) + '</span><select class="pcmp-sel" data-col="' + i + '">';
-      var groups = {};
-      M.options.forEach(function (o) { (groups[o.group] = groups[o.group] || []).push(o); });
-      (M.groupOrder || Object.keys(groups)).forEach(function (g) {
-        if (!groups[g]) return;
-        h += '<optgroup label="' + esc((M.groupLabels || {})[g] || g) + '">' + groups[g].map(function (o) { return '<option value="' + esc(o.slug) + '"' + (o.slug === c.slug ? ' selected' : '') + '>' + esc(o.name + (o.suffix ? ' — ' + o.suffix : '')) + '</option>'; }).join('') + '</optgroup>';
+
+  function selectHtml(M, colIdx, curSlug) {
+    var T = lab(M.lang), groups = {};
+    (M.options || []).forEach(function (o) { (groups[o.group] = groups[o.group] || []).push(o); });
+    var order = M.groupOrder || ['direct', 'unconf', 'check'];
+    var out = '<select class="pcmp-sel" data-col="' + colIdx + '" aria-label="' + esc(fill(T.col, { n: colIdx + 1 })) + '">';
+    order.forEach(function (g) {
+      var arr = groups[g]; if (!arr || !arr.length) return;
+      out += '<optgroup label="' + esc((M.groupLabels && M.groupLabels[g]) || g) + '">';
+      arr.forEach(function (o) {
+        out += '<option value="' + esc(o.slug) + '"' + (o.slug === curSlug ? ' selected' : '') + '>' + esc(o.label) + '</option>';
       });
-      h += '</select></label>';
-    } else h += '<p class="pcmp-name" translate="no">' + esc(c.name) + '</p>';
-    var H = c.head || {};
-    h += '<p class="pcmp-link">' + (H.link === 'direct' ? b('ok', T.direct) : b('warn', T.unconf)) + '</p>';
-    if (H.accept) h += '<p class="pcmp-acc">' + b(H.accept.cls, H.accept.text) + '</p>';
-    if (H.over) h += '<p class="pcmp-over">' + b('no', T.refused) + ' <small>' + esc(H.over) + '</small></p>';
-    h += '<p class="pcmp-w">' + (H.weight ? '<small>' + esc(T.weight) + ' ' + esc(H.weight) + '</small>' : b('warn', T.weight_nv)) + '</p>';
-    if (H.page) h += '<p class="pcmp-page"><a href="' + esc(H.page) + '">' + esc(H.pageLabel || '') + '</a></p>';
-    return h;
+      out += '</optgroup>';
+    });
+    return out + '</select>';
   }
-  function ticket(M, c) {
+
+  function headCell(M, c, i) {
+    var T = lab(M.lang), h = c.head || {};
+    var nameHtml = '<span translate="no">' + esc(c.name) + (h.iata ? ' (' + esc(h.iata) + ')' : '') + '</span>';
+    var title = h.url ? '<a class="pcmp-name" href="' + esc(h.url) + '">' + nameHtml + '</a>' : '<span class="pcmp-name">' + nameHtml + '</span>';
+    var route = h.direct ? b('ok', T.direct) : b('warn', T.unconf);
+    var over = h.overWeight ? '<div class="pcmp-crit-hl pcmp-crit-sm">' + esc(h.overReason || T.over_s) + '</div>' : '';
+    var sel = (M.options && M.options.length > 1) ? selectHtml(M, i, c.slug) : '';
+    return '<div class="pcmp-head">' + sel + '<div class="pcmp-title">' + title + '</div><div class="pcmp-tags">' + route + '</div>' + over + '</div>';
+  }
+
+  function ticketCell(M, c) {
     var T = lab(M.lang), k = c.ticket || { kind: 'none' };
-    if (k.kind === 'ok') return '<p class="pcmp-tk"><b class="pcmp-big">' + esc(M.money(k.price)) + '</b></p><p>' + b('est', T.seen_b) + '</p>' +
-      '<small class="pcmp-sub">' + esc(fill(T.flight, { d: k.date })) + (k.route ? ' · ' + esc(k.route) : '') + '</small>' +
-      (k.seen ? '<small class="pcmp-sub">' + esc(fill(T.seen, { d: k.seen })) + '</small>' : '') + '<small class="pcmp-sub">' + esc(T.taxes) + '</small>' +
-      (k.url ? '<a class="pcmp-aff" href="' + esc(k.url) + '" target="_blank" rel="noopener sponsored">' + esc(T.cta) + ' ↗<span class="pcmp-sr"> (' + esc(T.newtab) + ')</span></a>' : '');
-    var msg = k.kind === 'noclass' ? fill(T.tk_noclass, { cls: k.cls || '' }) : k.kind === 'loading' ? T.tk_loading : k.kind === 'busy' ? T.tk_busy : T.tk_none;
-    return '<p class="pcmp-na">' + b(k.kind === 'loading' ? 'np' : 'warn', msg) + '</p>';
+    var clsKey = 'cls_' + (k.cls || M.cls || 'economy');
+    var clsPill = '<span class="pcmp-cls-pill">' + esc(T[clsKey] || k.cls || 'Economy') + '</span>';
+    var ctaLabel = M.pro ? T.cta_gf : T.cta_av;
+    var ctaHtml = k.url ? '<a class="pcmp-cta" href="' + esc(k.url) + '" target="_blank" rel="noopener sponsored" title="' + esc(T.newtab) + '">' + esc(ctaLabel) + ' ↗</a>' : '';
+
+    if (k.kind === 'loading') return '<div class="pcmp-tk">' + clsPill + '<p class="pcmp-na">' + esc(T.tk_loading) + '</p></div>';
+    if (k.kind === 'no_class') return '<div class="pcmp-tk">' + clsPill + '<p class="pcmp-na is-warn">' + esc(fill(T.tk_noclass, { cls: T[clsKey] || k.cls || '' })) + '</p>' + ctaHtml + '</div>';
+    if (k.kind === 'unconfigured') return '<div class="pcmp-tk">' + clsPill + '<p class="pcmp-na">' + esc(T.tk_unconf) + '</p>' + ctaHtml + '</div>';
+    if (k.kind === 'busy') return '<div class="pcmp-tk">' + clsPill + '<p class="pcmp-na">' + esc(T.tk_busy) + '</p>' + ctaHtml + '</div>';
+    if (k.kind !== 'ok' || !k.price) return '<div class="pcmp-tk">' + clsPill + '<p class="pcmp-na">' + esc(T.tk_none) + '</p>' + ctaHtml + '</div>';
+
+    var dateBadge = k.exactDates ? b('ok', T.exact_b) : b('warn', T.approx_b);
+    var datesLine = k.flightDate ? '<span class="pcmp-tk-d">' + esc(fill(T.flight, { d: k.flightDate })) + '</span>' : '';
+    var seenLine = k.seenDate ? '<span class="pcmp-tk-d">' + esc(fill(T.seen, { d: k.seenDate })) + '</span>' : '';
+    var srcLine = '<span class="pcmp-tk-s">' + esc(T.taxes) + ' · <span translate="no">' + esc(k.source || (M.pro ? 'Google Flights' : 'Aviasales')) + '</span> · ' + esc(M.pro ? T.live_b : T.seen_b) + '</span>';
+    return '<div class="pcmp-tk">' + clsPill + '<b class="pcmp-price">' + esc(M.money(k.price)) + '</b> ' + dateBadge +
+      (datesLine ? '<div class="pcmp-tk-m">' + datesLine + (seenLine ? ' · ' + seenLine : '') + '</div>' : '') +
+      '<div class="pcmp-tk-m">' + srcLine + '</div>' + ctaHtml + '</div>';
   }
-  function fee(M, c) {
-    var T = lab(M.lang), f = c.fee || { state: 'unverified' };
-    if (f.state === 'verified') {
-      var h = (f.unit ? '<p><span class="pcmp-lv">' + esc(f.unit) + '</span> <small>' + esc(T.per_trip) + '</small></p>' : '');
-      h += '<p>' + b('ok', T.off) + ' ' + (f.usd ? (f.min ? '<small>' + esc(T.minimum) + ' </small>' : '') + '<b>' + esc(M.rng(f.usd[0], f.usd[1])) + '</b>' + (f.legs === 1 ? '' : ' <small>' + esc(T.rt) + '</small>') : '<span>' + esc(f.text || '') + '</span>') + '</p>';
-      if (f.usd && f.orig) h += '<small class="pcmp-sub pcmp-orig">≈ ' + esc(M.rng(f.usd[0], f.usd[1])) + ' (' + esc(f.orig) + ')</small>';
-      if (f.note) h += '<small class="pcmp-sub">' + esc(f.note) + '</small>';
-      return h;
+
+  function feeCell(M, c) {
+    var T = lab(M.lang), f = c.fee || {};
+    var body = '';
+    if (f.usd) {
+      var v = M.rng(f.usd[0], f.usd[1]);
+      body = '<b class="pcmp-price-sm">' + esc(f.min ? fill(T.from_v, { v: v }) : v) + '</b>' +
+        (f.orig ? '<small class="pcmp-sub pcmp-orig">(' + esc(f.orig) + ')</small>' : '') +
+        (f.rt ? '<small class="pcmp-sub">' + esc(T.rt) + '</small>' : '');
+    } else if (f.state === 'verified' && f.text) {
+      body = '<b class="pcmp-price-sm">' + esc(f.text) + '</b>' + (f.rt ? '<small class="pcmp-sub">' + esc(T.rt) + '</small>' : '');
+    } else {
+      body = b('np', f.text || T.np);
     }
-    return '<p>' + b(f.state === 'not_published' ? 'np' : 'warn', f.state === 'not_published' ? T.np + ' · ' + T.nv : T.nv) + '</p>' + (f.note ? '<small class="pcmp-sub">' + esc(f.note) + '</small>' : '');
+    var src = f.src ? ' <a class="pcmp-src" href="' + esc(f.src) + '" target="_blank" rel="noopener">' + esc(M.srcLabel || T.src) + ' ↗</a>' : '';
+    return '<div class="pcmp-fee">' + body + (f.note ? '<small class="pcmp-sub">' + esc(f.note) + '</small>' : '') + src + '</div>';
   }
-  function row(cls, label, cells, extra) {
-    return '<tr class="pcmp-r ' + cls + '"' + (extra || '') + '><th scope="row">' + label + '</th>' + cells.map(function (x) { return '<td class="cell">' + x + '</td>'; }).join('') + '</tr>';
+
+  function cabinCell(M, c) {
+    var T = lab(M.lang), cb = c.cabin || {}, h = c.head || {};
+    var parts = [];
+    // Show ONLY what is allowed for this airline (concise, scannable)
+    if (cb.allowed && cb.allowed.length) {
+      parts.push('<ul class="pcmp-allow">' + cb.allowed.map(function (a) { return '<li>' + esc(a) + '</li>'; }).join('') + '</ul>');
+    } else if (h.accText) {
+      parts.push('<p class="pcmp-allow-one">' + b(h.accCls || 'ok', h.accText) + (h.weight ? ' <small class="pcmp-wt">' + esc(h.weight) + '</small>' : '') + '</p>');
+    }
+    // Critical clauses in RED wide highlighter (e.g. "Pas de soute", "Uniquement en soute", United First seat restrictions)
+    (cb.critical || []).forEach(function (cr) {
+      if (!cr) return;
+      if (typeof cr === 'string') parts.push('<div class="pcmp-crit-hl">' + esc(cr) + '</div>');
+      else parts.push('<div class="pcmp-crit-hl">' + (cr.label ? '<b>' + esc(cr.label) + '</b> ' : '') + (cr.noTranslate ? '<span translate="no">' + esc(cr.text) + '</span>' : esc(cr.text)) + '</div>');
+    });
+    if (h.url) {
+      parts.push('<a class="pcmp-more-link" href="' + esc(h.url) + '">' + esc(T.details) + '</a>');
+    }
+    return '<div class="pcmp-cabin">' + parts.join('') + '</div>';
   }
+
+  function row(cls, labelHtml, cells) {
+    return '<tr class="' + cls + '"><th scope="row">' + labelHtml + '</th>' + cells.map(function (x) { return '<td>' + x + '</td>'; }).join('') + '</tr>';
+  }
+
   function html(M) {
-    var T = lab(M.lang), C = M.cols || [], tt = C.map(totals);
-    var h = '<div class="pcmp' + (M.pro ? ' pcmp--pro' : '') + '" data-n="' + C.length + '">';
-    if (M.title !== false) h += '<h3 class="pcmp-h">' + esc(T.h) + '</h3>';
-    h += '<div class="pcmp-wrap" tabindex="0" role="region" aria-label="' + esc(T.h) + '"><table class="pcmp-t"><colgroup><col class="pcmp-c0">' + C.map(function () { return '<col>'; }).join('') + '</colgroup>';
-    h += '<thead><tr><th scope="col" class="pcmp-corner">' + esc(T.r_head) + '</th>' + C.map(function (c, i) { return '<th scope="col" class="pcmp-ch" data-airline="' + esc(c.slug) + '">' + head(M, c, i) + '</th>'; }).join('') + '</tr></thead><tbody>';
-    h += row('pcmp-sec pcmp-tkr', esc(T.r_ticket), C.map(function (c) { return ticket(M, c); }));
-    h += row('pcmp-sec', esc(T.r_fee), C.map(function (c) { return fee(M, c); }));
-    h += row('', esc(T.r_admin), C.map(function (c) { return c.admin && c.admin.length ? lines(M, c.admin, 'ok', T.off, T.none) : '<p class="pcmp-na">' + esc(T.none) + '</p>'; }));
-    h += row('pcmp-sec', esc(T.r_vet) + ' ' + b('est', T.est), C.map(function (c) { return lines(M, c.vet, '', '', c.vetNa || T.est_na); }));
-    h += row('', esc(T.r_crate) + ' ' + b('est', T.est), C.map(function (c) { return lines(M, c.crate, '', '', T.crate_na, M.crateLink ? [M.crateLink, T.crate_link] : null); }));
-    h += row('', esc(T.r_stay) + ' ' + b('est', T.est), C.map(function (c) { return lines(M, c.stay, '', '', T.stay_na); }));
-    h += row('pcmp-sec', esc(T.r_prep), C.map(function (c) { return c.prep && (c.prep.html || c.prep.text) ? (c.prep.html || '<p>' + esc(c.prep.text) + '</p>') : '<p class="pcmp-na">' + b('warn', T.prep_na) + '</p>'; }));
-    h += row('pcmp-sec pcmp-sub-r', esc(T.sub_off), tt.map(function (x) { return (x.offMin && (x.off[0] > 0 || x.offX.length) && !x.offX.length ? '<small class="pcmp-min">' + esc(T.minimum) + ' </small>' : '') + amount(M, x.off, x.offUnk, x.offAny, x.offX); }));
-    h += row('pcmp-sub-r', esc(T.sub_est), tt.map(function (x) { return amount(M, x.est, x.estUnk, x.estAny); }));
+    var T = lab(M.lang), C = M.cols || [];
+    if (!C.length) return '';
+    var tt = C.map(totals);
+    var feeRowLabel = M.species === 'cat' ? T.r_fee_cat : T.r_fee_dog;
+    var h = '';
+    if (M.title !== false) h += '<h3 class="pcmp-h">' + esc(M.title || T.h) + '</h3>';
+    // Systematic RED warning banner
+    h += '<div class="pcmp-crit-banner" role="note">' + esc(T.crit_book) + '</div>';
+    h += '<div class="pcmp-wrap' + (M.pro ? ' is-pro' : ' is-pub') + '"><table class="pcmp-t" data-cols="' + C.length + '">';
+    h += '<thead><tr><th scope="col">' + esc(T.r_head) + '</th>' + C.map(function (c, i) { return '<th scope="col">' + headCell(M, c, i) + '</th>'; }).join('') + '</tr></thead><tbody>';
+    // (1) Round-trip flight ticket (1 adult)
+    h += row('pcmp-r-tk', esc(T.r_ticket), C.map(function (c) { return ticketCell(M, c); }));
+    // (2) Round-trip pet fee (1 dog or 1 cat)
+    h += row('pcmp-r-fee', esc(feeRowLabel) + ' ' + b('off', T.off), C.map(function (c) { return feeCell(M, c); }));
+    // (3) Cabin conditions (only what is allowed + RED critical clauses)
+    h += row('pcmp-r-cab', esc(T.r_cabin), C.map(function (c) { return cabinCell(M, c); }));
+    // (4) Estimated vet fees
+    h += row('pcmp-r-vet', esc(T.r_vet) + ' ' + b('est', T.est), C.map(function (c) { return lines(M, c.vet, '', '', c.vetNa || T.est_na); }));
+    // (5) Official administrative fees
+    h += row('pcmp-r-adm', esc(T.r_admin) + ' ' + b('off', T.off), C.map(function (c) { return lines(M, c.admin, '', '', T.none); }));
+    // (6) Single boxed TOTAL at bottom of column
     h += row('pcmp-tot-r', esc(T.total), tt.map(function (x) {
       var v = x.tot[0] > 0 || x.tot[1] > 0 ? M.rng(x.tot[0], x.tot[1]) : '';
       var xs = x.offX.length ? (v ? '+ ' : '') + x.offX.join(' + ') : '';
-      return '<div class="pcmp-tot total">' + (v ? '<b class="pcmp-big">' + esc(x.offMin ? fill(T.from_v, { v: v }) : v) + '</b>' : xs ? '' : '<b class="pcmp-big">' + esc(T.nv) + '</b>') + (xs ? '<span class="pcmp-x pcmp-x-tot">' + esc(xs) + '</span>' : '') + ((x.offUnk || x.estUnk) && v ? '<small class="pcmp-unk">' + esc(T.unv) + '</small>' : '') +
+      var offStr = (x.off[0] > 0 || x.off[1] > 0) ? M.rng(x.off[0], x.off[1]) : (x.offAny && !x.offUnk ? T.free : T.nv);
+      var estStr = (x.est[0] > 0 || x.est[1] > 0) ? M.rng(x.est[0], x.est[1]) : T.nv;
+      return '<div class="pcmp-tot total">' +
+        (v ? '<b class="pcmp-big">' + esc(x.offMin ? fill(T.from_v, { v: v }) : v) + '</b>' : xs ? '' : '<b class="pcmp-big">' + esc(T.nv) + '</b>') +
+        (xs ? '<span class="pcmp-x pcmp-x-tot">' + esc(xs) + '</span>' : '') +
+        ((x.offUnk || x.estUnk) && v ? '<small class="pcmp-unk">' + esc(T.unv) + '</small>' : '') +
+        '<small class="pcmp-sub pcmp-sub-bd">' + esc(fill(T.tot_sub, { off: offStr, est: estStr })) + '</small>' +
         '<small class="pcmp-sub">' + esc(x.tk ? T.tot_all : T.tot_notk) + '</small></div>';
     }));
-    h += '</tbody></table></div><p class="pcmp-legend">' + esc(T.legend) + '</p><p class="pcmp-note">' + esc(T.note) + '</p>' + (M.fxDate ? '<p class="pcmp-note pcmp-fx">' + esc(fill(T.fx_note, { d: M.fxDate })) + (M.fxSrc ? ' · ' + M.fxSrc : '') + '</p>' : '') + '</div>';
+    h += '</tbody></table></div>';
+    // Pro discreet "Voir plus d'options" button (ONLY if > 6 eligible airlines)
+    if (M.pro && M.moreCount > 0) {
+      h += '<div class="pcmp-more-wrap"><button type="button" class="pcmp-more-btn" data-pcmp-more="1">' +
+        esc(M.expanded ? T.less_btn : fill(T.more_btn, { n: M.moreCount })) + '</button></div>';
+    }
+    h += '<p class="pcmp-note">' + esc(T.note) + '</p>' +
+      (M.fxDate ? '<p class="pcmp-note pcmp-fx">' + esc(fill(T.fx_note, { d: M.fxDate })) + (M.fxSrc ? ' (' + esc(M.fxSrc) + ')' : '') + '</p>' : '');
     return h;
   }
-  /* delegated: a column menu changed -> onPick(columnIndex, slug) */
-  function bind(root, onPick) {
-    if (!root || root.__pcmp) return; root.__pcmp = true;
+
+  function bind(root, onPick, onMore) {
+    if (!root || root._pcmpBound) return;
+    root._pcmpBound = true;
     root.addEventListener('change', function (e) {
-      var s = e.target && e.target.closest && e.target.closest('select.pcmp-sel'); if (!s) return;
-      onPick(+s.getAttribute('data-col'), s.value);
+      var s = e.target && e.target.closest && e.target.closest('select.pcmp-sel');
+      if (s && onPick) onPick(parseInt(s.getAttribute('data-col'), 10), s.value);
+    });
+    root.addEventListener('click', function (e) {
+      var mb = e.target && e.target.closest && e.target.closest('[data-pcmp-more]');
+      if (mb && onMore) onMore();
     });
   }
-  w.PCCCompare = { html: html, bind: bind, totals: totals, labels: lab, setFx: setFx, fxDate: fxDate, fxSrc: fxSrc, parseFee: parseFee, parseText: parseText };
+
+  w.PCCCompare = {
+    html: html, bind: bind, totals: totals, labels: lab,
+    setFx: setFx, fxDate: fxDate, fxSrc: fxSrc, parseFee: parseFee, parseText: parseText,
+    majorAirports: majorAirports, attachAirportCombo: attachAirportCombo, MAJOR_INTL: MAJOR_INTL
+  };
 })(window);

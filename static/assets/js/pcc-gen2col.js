@@ -198,7 +198,7 @@
        (on the old wizard this happened when opening step 3; here all steps are visible) */
     wiz.addEventListener('change', function (e) {
       var t = e.target; if (!t || !w.PCCDesk) return;
-      if (t.id === 'gen-to' || t.id === 'gen-from' || t.id === 'gen-state' || t.name === 'gen-pet') w.PCCDesk.renderAirlines();
+      if (t.id === 'gen-to' || t.id === 'gen-arr' || t.id === 'gen-dep' || t.id === 'gen-from' || t.id === 'gen-state' || t.name === 'gen-pet') w.PCCDesk.renderAirlines();
     });
     var hasResult = function () { return !res.hidden && !!d.querySelector('#gen-out .gen-answer, #gen-out #gen-answer'); };
     var busy = false;

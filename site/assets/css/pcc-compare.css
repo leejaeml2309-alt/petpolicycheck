@@ -1,202 +1,321 @@
-/* pcc-compare 20261217c3 · airline comparison columns (planner 3, Pet Desk 6). PCC palette only:
-   green = verified, amber = to check, blue-grey = not published, red = refusal only. Text/background pairs >= 4.5:1 (AA). */
-.pcmp{--cm-ink:#050d26;--cm-mute:#33405f;--cm-line:#c5d2de;--cm-sec:#0b1a44;--cm-lab:#eef3f7;--cm-head:#f7f9fb;color:var(--cm-ink);font:500 .9rem/1.45 Inter,system-ui,sans-serif;margin:0}
-.pcmp *{box-sizing:border-box}
-.pcmp-h{margin:0 0 10px;font:400 1.2rem/1.25 Marcellus,Georgia,serif;color:var(--cm-ink)}
-.pcmp-wrap{position:relative;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--cm-line);border-radius:12px;background:#fff;scroll-snap-type:x proximity}
-.pcmp-wrap:focus-visible{outline:3px solid #b8953d;outline-offset:2px}
-.pcmp-t{border-collapse:separate;border-spacing:0;width:100%;background:#fff;color:var(--cm-ink)}
-.pcmp-t th,.pcmp-t td{padding:10px 12px;border-bottom:1px solid var(--cm-line);border-left:1px solid var(--cm-line);vertical-align:top;text-align:left;overflow-wrap:anywhere}
-.pcmp-t th:first-child,.pcmp-t td:first-child{border-left:0}
-.pcmp-t tbody th{background:var(--cm-lab);font:700 .82rem/1.35 Inter,system-ui,sans-serif;color:var(--cm-ink)}
-.pcmp-t thead th{background:var(--cm-head);border-bottom:2px solid var(--cm-sec)}
-.pcmp-corner{font:700 .78rem/1.3 Inter,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--cm-mute)}
-.pcmp-r.pcmp-sec > th,.pcmp-r.pcmp-sec > td{border-top:2px solid var(--cm-sec)}
-.pcmp-t tbody tr:first-child > th,.pcmp-t tbody tr:first-child > td{border-top:0}
-.pcmp-t p{margin:0 0 4px}
-.pcmp-t p:last-child{margin-bottom:0}
-.pcmp-sub{display:block;margin-top:3px;color:var(--cm-mute);font-size:.76rem;line-height:1.35}
-.pcmp-big{font:800 1.12rem/1.2 Inter,system-ui,sans-serif;color:var(--cm-ink)}
-.pcmp-name{font:800 .98rem/1.25 Inter,system-ui,sans-serif}
-.pcmp-sel{width:100%;min-height:40px;padding:6px 28px 6px 10px;border:2px solid var(--cm-sec);border-radius:10px;background:#fff;color:var(--cm-ink);font:800 .9rem/1.2 Inter,system-ui,sans-serif;cursor:pointer}
-.pcmp-sel:focus-visible{outline:3px solid #b8953d;outline-offset:2px}
-.pcmp-sel-l{display:block;margin:0 0 8px}
-.pcmp-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.pcmp-b{display:inline-block;padding:.08rem .45rem;border-radius:999px;font:700 .72rem/1.45 Inter,system-ui,sans-serif;vertical-align:baseline}
-.pcmp-b.is-ok{background:#1f6f4a;color:#fff}
-.pcmp-b.is-warn{background:#f6e3a6;color:#3d2c00;border:1px solid #b8953d}
-.pcmp-b.is-np{background:#dfe4ee;color:#243562;border:1px solid #9aa7c2}
-.pcmp-b.is-no{background:#b3261e;color:#fff}
-.pcmp-b.is-est{background:#fff;color:#5c4400;border:1px dashed #b8953d;text-transform:uppercase;letter-spacing:.03em;font-size:.66rem}
-.pcmp-b.is-{display:none}
-.pcmp-l{list-style:none;margin:0;padding:0}
-.pcmp-l li{padding:4px 0;border-top:1px dashed #dbe3ea}
-.pcmp-l li:first-child{border-top:0;padding-top:0}
-.pcmp-ll{color:var(--cm-ink)}
-.pcmp-lv{font-weight:800}
-.pcmp-lv b,.pcmp-big{white-space:nowrap}
-.pcmp-na{color:var(--cm-mute);font-size:.82rem}
-.pcmp-unk{color:#243562;font-weight:700}
-.pcmp a{color:#0b3d91!important;text-decoration:underline;text-underline-offset:2px;font-weight:700}
-.pcmp a:focus-visible{outline:3px solid #b8953d;outline-offset:2px}
-.pcmp-aff{display:inline-block;margin-top:6px;padding:6px 12px;border-radius:999px;border:2px solid #b8953d;background:#fff7e0;text-decoration:none!important;color:#050d26!important;font-size:.82rem}
-.pcmp-aff:hover{background:#f6e3a6}
-.pcmp-r.pcmp-sub-r td{background:#f7f9fb}
-.pcmp-r.pcmp-tot-r > th{background:#0b1a44;color:#fff;font-size:.95rem;letter-spacing:.04em}
-.pcmp-r.pcmp-tot-r > td{background:#fff;border-top:2px solid var(--cm-sec);border-bottom:0}
-.pcmp-r.pcmp-tot-r > th{border-bottom:0}
-.pcmp-tot{border:2px solid #b8953d;border-radius:10px;background:#fff7e0;padding:8px 10px;text-align:center}
-.pcmp-tot .pcmp-big{font-size:1.25rem;display:block}
-.pcmp-tot .pcmp-unk{display:block;font-size:.74rem}
-.pcmp-legend,.pcmp-note{margin:8px 0 0;color:var(--cm-mute);font-size:.78rem;line-height:1.4}
-.pcmp-loading{padding:16px;border:1px dashed var(--cm-line);border-radius:12px;background:#fff;color:var(--cm-mute);font-weight:700}
-/* mobile first: sticky row labels, columns slide horizontally */
-.pcmp-t{table-layout:fixed;min-width:calc(118px + var(--cm-n,3) * 214px)}
-.pcmp-c0{width:118px}
-.pcmp-t tbody th,.pcmp-t thead th.pcmp-corner{position:sticky;left:0;z-index:2;box-shadow:2px 0 0 var(--cm-line)}
-.pcmp-t thead th.pcmp-corner{z-index:3}
-.pcmp-r.pcmp-tot-r > th{position:sticky;left:0}
-.pcmp-t td,.pcmp-t thead th.pcmp-ch{scroll-snap-align:start}
-.pcmp[data-n="1"]{--cm-n:1}.pcmp[data-n="2"]{--cm-n:2}.pcmp[data-n="3"]{--cm-n:3}.pcmp[data-n="4"]{--cm-n:4}.pcmp[data-n="5"]{--cm-n:5}.pcmp[data-n="6"]{--cm-n:6}
-@media (max-width:480px){.pcmp-t th,.pcmp-t td{padding:9px 9px}.pcmp-t tbody th{font-size:.76rem}}
-/* PC: no horizontal scroll, columns share the width */
-@media (min-width:1024px){
-  .pcmp-t{min-width:0}
-  .pcmp-c0{width:168px}
-  .pcmp-t tbody th,.pcmp-t thead th.pcmp-corner{position:static;box-shadow:none}
-  .pcmp-wrap{overflow-x:visible}
-  .pcmp--pro .pcmp-c0{width:150px}
-  .pcmp--pro .pcmp-t th,.pcmp--pro .pcmp-t td{padding:9px 9px;font-size:.84rem}
-  .pcmp--pro .pcmp-big{font-size:1.02rem}
-}
-@media print{
-  .pcmp-wrap{overflow:visible;border-radius:0}
-  .pcmp-t{min-width:0!important;font-size:8.5pt}
-  .pcmp-t th,.pcmp-t td{padding:4px 5px}
-  .pcmp-t tbody th,.pcmp-t thead th.pcmp-corner{position:static;box-shadow:none}
-  .pcmp-c0{width:22mm}
-  .pcmp-sel{display:none}
-  .pcmp-sel-l::after{content:attr(data-name);font-weight:800}
-  .pcmp-aff{border:0;padding:0;background:none}
+/* pcc-compare 20261219p1 · P1 airline comparison columns (public 3 cols / Pro 6+ cols).
+   End monochrome dark navy: crisp bright surfaces, distinct zone colors, RED wide highlighter for critical clauses,
+   separate PC (>= 1024px, zero horizontal scroll) and Mobile (<= 768px / 390px, sticky row labels + horizontal column scroll). */
+
+.pcmp-h { margin: 0 0 10px; font-size: 1.05rem; font-weight: 800; color: #0f2942; }
+
+/* Systematic RED warning banner */
+.pcmp-crit-banner {
+  margin: 0 0 14px;
+  padding: 12px 15px;
+  background: #fef2f2;
+  border: 2px solid #dc2626;
+  border-left: 6px solid #b91c1c;
+  border-radius: 10px;
+  color: #8f1111;
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.4;
 }
 
-/* host pages (Pet Desk tickets, pj8 tables, dark theme) force their own table ink: the comparison keeps its own palette */
-html body main .pcmp.pcmp.pcmp .pcmp-t thead th,html body main .pcmp.pcmp.pcmp .pcmp-t tbody th,html body main .pcmp.pcmp.pcmp .pcmp-t td{font-family:Inter,system-ui,sans-serif!important;letter-spacing:normal!important;text-transform:none!important;color:#050d26!important;-webkit-text-fill-color:#050d26!important;border-color:#c5d2de!important}
-html body main .pcmp.pcmp.pcmp .pcmp-t thead th{background:#f7f9fb!important;font-size:.88rem!important;font-weight:500!important;line-height:1.4!important;border-bottom:2px solid #0b1a44!important}
-html body main .pcmp.pcmp.pcmp .pcmp-t thead th.pcmp-corner{font-size:.74rem!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.04em!important;color:#33405f!important;-webkit-text-fill-color:#33405f!important}
-html body main .pcmp.pcmp.pcmp .pcmp-t tbody th{background:#eef3f7!important}
-html body main .pcmp.pcmp.pcmp .pcmp-t tbody tr{background:transparent!important}
-html body main .pcmp.pcmp.pcmp .pcmp-t td{background:#fff!important}
-html body main .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-sub-r td{background:#f7f9fb!important}
-html body main .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-sec > th,html body main .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-sec > td{border-top:2px solid #0b1a44!important}
-html body main .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-tot-r > th{background:#0b1a44!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-html body main .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-tot-r > td{border-top:2px solid #0b1a44!important}
-html body main .pcmp.pcmp.pcmp .pcmp-sel{background:#fff!important;color:#050d26!important;-webkit-text-fill-color:#050d26!important;border:2px solid #0b1a44!important;text-transform:none!important;letter-spacing:normal!important;font:800 .9rem/1.2 Inter,system-ui,sans-serif!important}
-html body main .pcmp.pcmp.pcmp .pcmp-b.is-ok,html body main .pcmp.pcmp.pcmp .pcmp-b.is-no{color:#fff!important;-webkit-text-fill-color:#fff!important}
-html body main .pcmp.pcmp.pcmp .pcmp-b.is-ok{background:#1f6f4a!important}
-html body main .pcmp.pcmp.pcmp .pcmp-b.is-no{background:#b3261e!important}
-html body main .pcmp.pcmp.pcmp .pcmp-b.is-warn{background:#f6e3a6!important;color:#3d2c00!important;-webkit-text-fill-color:#3d2c00!important}
-html body main .pcmp.pcmp.pcmp .pcmp-b.is-np{background:#dfe4ee!important;color:#243562!important;-webkit-text-fill-color:#243562!important}
-html body main .pcmp.pcmp.pcmp .pcmp-b.is-est{background:#fff!important;color:#5c4400!important;-webkit-text-fill-color:#5c4400!important}
-html body main .pcmp.pcmp.pcmp .pcmp-b{text-transform:none!important;letter-spacing:normal!important}
-html body main .pcmp.pcmp.pcmp .pcmp-b.is-est{text-transform:uppercase!important;letter-spacing:.03em!important}
-html body main .pcmp.pcmp.pcmp a{color:#0b3d91!important;-webkit-text-fill-color:#0b3d91!important}
-html body main .pcmp.pcmp.pcmp a.pcmp-aff{color:#050d26!important;-webkit-text-fill-color:#050d26!important}
-html body main .pcmp.pcmp.pcmp .pcmp-sub,html body main .pcmp.pcmp.pcmp .pcmp-na,html body main .pcmp.pcmp.pcmp .pcmp-legend,html body main .pcmp.pcmp.pcmp .pcmp-note{color:#33405f!important;-webkit-text-fill-color:#33405f!important}
-html body main .pcmp.pcmp.pcmp .pcmp-unk{color:#243562!important;-webkit-text-fill-color:#243562!important}
-html body main .pcmp.pcmp.pcmp .pcmp-tot{background:#fff7e0!important;border:2px solid #b8953d!important}
-html body main .pcmp.pcmp.pcmp .pcmp-legend,html body main .pcmp.pcmp.pcmp .pcmp-note{background:transparent!important}
-@media print{
-  html body main .pcmp.pcmp.pcmp .pcmp-b.is-ok,html body main .pcmp.pcmp.pcmp .pcmp-b.is-no,html body main .pcmp.pcmp.pcmp .pcmp-b.is-warn,html body main .pcmp.pcmp.pcmp .pcmp-b.is-np,html body main .pcmp.pcmp.pcmp .pcmp-b.is-est{background:#fff!important;color:#111!important;-webkit-text-fill-color:#111!important;border:1px solid #333!important}
-  html body main .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-tot-r > th{background:#fff!important;color:#111!important;-webkit-text-fill-color:#111!important}
-  html body main .pcmp.pcmp.pcmp .pcmp-t thead th,html body main .pcmp.pcmp.pcmp .pcmp-t tbody th{background:#f2f2f2!important}
+/* Critical clause RED wide highlighter (never white on dark navy) */
+.pcmp-crit-hl {
+  display: block;
+  margin: 6px 0;
+  padding: 6px 10px;
+  background: #fde2e1;
+  border-left: 4px solid #d92d20;
+  border-radius: 6px;
+  color: #8f1111;
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.35;
+}
+.pcmp-crit-hl.pcmp-crit-sm { margin-top: 6px; padding: 4px 8px; font-size: 0.78rem; }
+
+/* Airport typo-tolerant combobox */
+.pcmp-combo { position: relative; width: 100%; }
+.pcmp-combo-in {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #0f2942;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+.pcmp-combo-in:focus { outline: 2px solid #2563eb; outline-offset: 1px; border-color: #2563eb; }
+.pcmp-combo-native { position: absolute !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; overflow: hidden !important; }
+.pcmp-combo-list {
+  position: absolute;
+  left: 0; right: 0; top: calc(100% + 4px);
+  z-index: 60;
+  margin: 0; padding: 4px 0;
+  list-style: none;
+  background: #ffffff;
+  border: 1.5px solid #94a3b8;
+  border-radius: 10px;
+  box-shadow: 0 12px 28px rgba(15, 41, 66, 0.18);
+  max-height: 260px;
+  overflow-y: auto;
+}
+.pcmp-combo-list li {
+  padding: 8px 12px;
+  font-size: 0.88rem;
+  color: #0f2942;
+  cursor: pointer;
+}
+.pcmp-combo-list li.is-act, .pcmp-combo-list li:hover { background: #eff6ff; color: #1d4ed8; font-weight: 700; }
+.pcmp-combo-list li.pcmp-combo-empty { color: #64748b; cursor: default; font-style: italic; }
+
+/* Paired airport + date form boxes */
+.p1-pair-group {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  padding: 12px;
+  background: #f8fafc;
+  border: 1.5px solid #dbe4f0;
+  border-radius: 10px;
+}
+.p1-pair-group.is-dep { border-left: 4px solid #0f766e; }
+.p1-pair-group.is-arr { border-left: 4px solid #2563eb; }
+
+/* Comparison table wrapper */
+.pcmp-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #ffffff;
+  border: 1.5px solid #d5dde8;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(15, 41, 66, 0.06);
+}
+#pl2-app .pcmp-t, #gen-out .pcmp-t, .pcmp-t {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  background: #ffffff;
+  color: #162436;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  margin: 0;
+}
+#pl2-app .pcmp-t th, #pl2-app .pcmp-t td,
+#gen-out .pcmp-t th, #gen-out .pcmp-t td,
+.pcmp-t th, .pcmp-t td {
+  padding: 11px 12px;
+  vertical-align: top;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  border-right: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #162436;
+  word-wrap: break-word;
+  overflow-wrap: anywhere;
+}
+.pcmp-t tr > *:last-child { border-right: 0; }
+.pcmp-t thead th {
+  background: #f1f5f9;
+  color: #0f2942;
+  font-weight: 800;
+  border-bottom: 2px solid #cbd5e1;
+}
+.pcmp-t thead th:first-child,
+.pcmp-t tbody th[scope="row"] {
+  width: 175px;
+  min-width: 155px;
+  background: #f8fafc;
+  color: #0f2942;
+  font-weight: 700;
+  font-size: 0.83rem;
 }
 
-html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t thead th,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t tbody th,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t td{font-family:Inter,system-ui,sans-serif!important;letter-spacing:normal!important;text-transform:none!important;color:#050d26!important;-webkit-text-fill-color:#050d26!important;border-color:#c5d2de!important}
-html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t thead th{background:#f7f9fb!important;font-size:.88rem!important;font-weight:500!important;line-height:1.4!important;border-bottom:2px solid #0b1a44!important}
-html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t thead th.pcmp-corner{font-size:.74rem!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.04em!important;color:#33405f!important;-webkit-text-fill-color:#33405f!important}
-html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t tbody th{background:#eef3f7!important}
-html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t tbody tr{background:transparent!important}
-html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t td{background:#fff!important}
-html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-sub-r td{background:#f7f9fb!important}
-html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-sec > th,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-sec > td{border-top:2px solid #0b1a44!important}
-html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-tot-r > th{background:#0b1a44!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-tot-r > td{border-top:2px solid #0b1a44!important}
-html body #pl2-app .pcmp.pcmp.pcmp .pcmp-sel{background:#fff!important;color:#050d26!important;-webkit-text-fill-color:#050d26!important;border:2px solid #0b1a44!important;text-transform:none!important;letter-spacing:normal!important;font:800 .9rem/1.2 Inter,system-ui,sans-serif!important}
-html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-ok,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-no{color:#fff!important;-webkit-text-fill-color:#fff!important}
-html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-ok{background:#1f6f4a!important}
-html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-no{background:#b3261e!important}
-html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-warn{background:#f6e3a6!important;color:#3d2c00!important;-webkit-text-fill-color:#3d2c00!important}
-html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-np{background:#dfe4ee!important;color:#243562!important;-webkit-text-fill-color:#243562!important}
-html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-est{background:#fff!important;color:#5c4400!important;-webkit-text-fill-color:#5c4400!important}
-html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b{text-transform:none!important;letter-spacing:normal!important}
-html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-est{text-transform:uppercase!important;letter-spacing:.03em!important}
-html body #pl2-app .pcmp.pcmp.pcmp a{color:#0b3d91!important;-webkit-text-fill-color:#0b3d91!important}
-html body #pl2-app .pcmp.pcmp.pcmp a.pcmp-aff{color:#050d26!important;-webkit-text-fill-color:#050d26!important}
-html body #pl2-app .pcmp.pcmp.pcmp .pcmp-sub,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-na,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-legend,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-note{color:#33405f!important;-webkit-text-fill-color:#33405f!important}
-html body #pl2-app .pcmp.pcmp.pcmp .pcmp-unk{color:#243562!important;-webkit-text-fill-color:#243562!important}
-html body #pl2-app .pcmp.pcmp.pcmp .pcmp-tot{background:#fff7e0!important;border:2px solid #b8953d!important}
-html body #pl2-app .pcmp.pcmp.pcmp .pcmp-legend,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-note{background:transparent!important}
-@media print{
-  html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-ok,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-no,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-warn,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-np,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-b.is-est{background:#fff!important;color:#111!important;-webkit-text-fill-color:#111!important;border:1px solid #333!important}
-  html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-tot-r > th{background:#fff!important;color:#111!important;-webkit-text-fill-color:#111!important}
-  html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t thead th,html body #pl2-app .pcmp.pcmp.pcmp .pcmp-t tbody th{background:#f2f2f2!important}
+/* Harmonized distinct row tints (end monochrome dark navy) */
+.pcmp-t tbody tr.pcmp-r-tk td { background: #f4f8ff; }
+.pcmp-t tbody tr.pcmp-r-tk th { background: #eaf2ff; color: #1e3a8a; }
+.pcmp-t tbody tr.pcmp-r-fee td { background: #f3fbf8; }
+.pcmp-t tbody tr.pcmp-r-fee th { background: #e6f7f1; color: #0f5132; }
+.pcmp-t tbody tr.pcmp-r-cab td { background: #ffffff; }
+.pcmp-t tbody tr.pcmp-r-cab th { background: #f8fafc; color: #0f2942; }
+.pcmp-t tbody tr.pcmp-r-vet td { background: #fffdf5; }
+.pcmp-t tbody tr.pcmp-r-vet th { background: #fef7e0; color: #854d0e; }
+.pcmp-t tbody tr.pcmp-r-adm td { background: #f7f9fc; }
+.pcmp-t tbody tr.pcmp-r-adm th { background: #eef2f8; color: #1e3a5f; }
+.pcmp-t tbody tr.pcmp-tot-r td,
+.pcmp-t tbody tr.pcmp-tot-r th {
+  background: #f8fafc;
+  border-top: 2px solid #94a3b8;
+  border-bottom: 0;
+  padding: 12px 10px;
 }
 
-html body #gen-out .pcmp.pcmp.pcmp .pcmp-t thead th,html body #gen-out .pcmp.pcmp.pcmp .pcmp-t tbody th,html body #gen-out .pcmp.pcmp.pcmp .pcmp-t td{font-family:Inter,system-ui,sans-serif!important;letter-spacing:normal!important;text-transform:none!important;color:#050d26!important;-webkit-text-fill-color:#050d26!important;border-color:#c5d2de!important}
-html body #gen-out .pcmp.pcmp.pcmp .pcmp-t thead th{background:#f7f9fb!important;font-size:.88rem!important;font-weight:500!important;line-height:1.4!important;border-bottom:2px solid #0b1a44!important}
-html body #gen-out .pcmp.pcmp.pcmp .pcmp-t thead th.pcmp-corner{font-size:.74rem!important;font-weight:700!important;text-transform:uppercase!important;letter-spacing:.04em!important;color:#33405f!important;-webkit-text-fill-color:#33405f!important}
-html body #gen-out .pcmp.pcmp.pcmp .pcmp-t tbody th{background:#eef3f7!important}
-html body #gen-out .pcmp.pcmp.pcmp .pcmp-t tbody tr{background:transparent!important}
-html body #gen-out .pcmp.pcmp.pcmp .pcmp-t td{background:#fff!important}
-html body #gen-out .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-sub-r td{background:#f7f9fb!important}
-html body #gen-out .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-sec > th,html body #gen-out .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-sec > td{border-top:2px solid #0b1a44!important}
-html body #gen-out .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-tot-r > th{background:#0b1a44!important;color:#fff!important;-webkit-text-fill-color:#fff!important}
-html body #gen-out .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-tot-r > td{border-top:2px solid #0b1a44!important}
-html body #gen-out .pcmp.pcmp.pcmp .pcmp-sel{background:#fff!important;color:#050d26!important;-webkit-text-fill-color:#050d26!important;border:2px solid #0b1a44!important;text-transform:none!important;letter-spacing:normal!important;font:800 .9rem/1.2 Inter,system-ui,sans-serif!important}
-html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-ok,html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-no{color:#fff!important;-webkit-text-fill-color:#fff!important}
-html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-ok{background:#1f6f4a!important}
-html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-no{background:#b3261e!important}
-html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-warn{background:#f6e3a6!important;color:#3d2c00!important;-webkit-text-fill-color:#3d2c00!important}
-html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-np{background:#dfe4ee!important;color:#243562!important;-webkit-text-fill-color:#243562!important}
-html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-est{background:#fff!important;color:#5c4400!important;-webkit-text-fill-color:#5c4400!important}
-html body #gen-out .pcmp.pcmp.pcmp .pcmp-b{text-transform:none!important;letter-spacing:normal!important}
-html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-est{text-transform:uppercase!important;letter-spacing:.03em!important}
-html body #gen-out .pcmp.pcmp.pcmp a{color:#0b3d91!important;-webkit-text-fill-color:#0b3d91!important}
-html body #gen-out .pcmp.pcmp.pcmp a.pcmp-aff{color:#050d26!important;-webkit-text-fill-color:#050d26!important}
-html body #gen-out .pcmp.pcmp.pcmp .pcmp-sub,html body #gen-out .pcmp.pcmp.pcmp .pcmp-na,html body #gen-out .pcmp.pcmp.pcmp .pcmp-legend,html body #gen-out .pcmp.pcmp.pcmp .pcmp-note{color:#33405f!important;-webkit-text-fill-color:#33405f!important}
-html body #gen-out .pcmp.pcmp.pcmp .pcmp-unk{color:#243562!important;-webkit-text-fill-color:#243562!important}
-html body #gen-out .pcmp.pcmp.pcmp .pcmp-tot{background:#fff7e0!important;border:2px solid #b8953d!important}
-html body #gen-out .pcmp.pcmp.pcmp .pcmp-legend,html body #gen-out .pcmp.pcmp.pcmp .pcmp-note{background:transparent!important}
-@media print{
-  html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-ok,html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-no,html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-warn,html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-np,html body #gen-out .pcmp.pcmp.pcmp .pcmp-b.is-est{background:#fff!important;color:#111!important;-webkit-text-fill-color:#111!important;border:1px solid #333!important}
-  html body #gen-out .pcmp.pcmp.pcmp .pcmp-t tr.pcmp-tot-r > th{background:#fff!important;color:#111!important;-webkit-text-fill-color:#111!important}
-  html body #gen-out .pcmp.pcmp.pcmp .pcmp-t thead th,html body #gen-out .pcmp.pcmp.pcmp .pcmp-t tbody th{background:#f2f2f2!important}
+/* Header cell */
+.pcmp-head { display: flex; flex-direction: column; gap: 6px; }
+.pcmp-sel {
+  width: 100%;
+  max-width: 100%;
+  padding: 6px 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #0f2942;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+}
+.pcmp-name { font-size: 0.98rem; font-weight: 800; color: #0f2942; text-decoration: none; }
+a.pcmp-name:hover { color: #1d4ed8; text-decoration: underline; }
+.pcmp-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+
+/* Distinct status pills (never same color for two statuses) */
+.pcmp-b {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: normal;
+}
+.pcmp-b.is-ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.pcmp-b.is-warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.pcmp-b.is-np { background: #e2e8f0; color: #334155; border: 1px solid #cbd5e1; }
+.pcmp-b.is-bad { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.pcmp-b.is-est { background: #fef3c7; color: #854d0e; border: 1px solid #fde68a; }
+.pcmp-b.is-off { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+
+/* Ticket cell */
+.pcmp-tk { display: flex; flex-direction: column; gap: 5px; }
+.pcmp-cls-pill {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #e0e7ff;
+  color: #3730a3;
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.pcmp-price { font-size: 1.25rem; font-weight: 900; color: #0f2942; line-height: 1.2; }
+.pcmp-price-sm { font-size: 1.05rem; font-weight: 800; color: #0f2942; }
+.pcmp-tk-m { font-size: 0.75rem; color: #475569; line-height: 1.35; }
+.pcmp-cta {
+  display: inline-block;
+  margin-top: 4px;
+  padding: 7px 10px;
+  background: #1d4ed8;
+  color: #ffffff !important;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+}
+.pcmp-cta:hover { background: #1e40af; }
+
+/* Cabin conditions */
+.pcmp-allow { margin: 0 0 6px; padding-left: 16px; }
+.pcmp-allow li { margin: 2px 0; color: #14532d; font-weight: 600; font-size: 0.82rem; }
+.pcmp-allow-one { margin: 0 0 6px; }
+.pcmp-wt { display: inline-block; margin-left: 4px; color: #334155; font-weight: 600; }
+.pcmp-more-link { display: inline-block; margin-top: 4px; font-size: 0.78rem; font-weight: 700; color: #1d4ed8; text-decoration: none; }
+.pcmp-more-link:hover { text-decoration: underline; }
+
+/* Lines & notes */
+.pcmp-l { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.pcmp-l li { font-size: 0.81rem; line-height: 1.35; }
+.pcmp-ll { color: #334155; }
+.pcmp-lv { font-weight: 800; color: #0f2942; }
+.pcmp-sub { display: block; font-size: 0.74rem; color: #475569; margin-top: 2px; }
+.pcmp-orig { color: #64748b; }
+.pcmp-unk { color: #92400e; font-weight: 700; }
+.pcmp-na { margin: 0; font-size: 0.8rem; color: #475569; }
+.pcmp-na.is-warn { color: #92400e; font-weight: 700; }
+.pcmp-src { font-size: 0.73rem; color: #1d4ed8; text-decoration: underline; }
+
+/* Single boxed TOTAL at bottom of column */
+.pcmp-tot {
+  padding: 11px 10px;
+  background: #edf5ff;
+  border: 2px solid #1d4ed8;
+  border-radius: 10px;
+  color: #0f2942;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.pcmp-big { font-size: 1.28rem; font-weight: 900; color: #0b2239; line-height: 1.15; }
+.pcmp-x-tot { font-size: 0.82rem; font-weight: 700; color: #1e3a8a; }
+.pcmp-sub-bd { color: #1e3a5f; font-weight: 700; }
+
+/* Pro discreet "Voir plus d'options" button */
+.pcmp-more-wrap { margin: 12px 0 6px; text-align: center; }
+.pcmp-more-btn {
+  padding: 8px 16px;
+  background: #f8fafc;
+  color: #1e3a8a;
+  border: 1.5px solid #93c5fd;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pcmp-more-btn:hover { background: #eff6ff; border-color: #2563eb; }
+
+.pcmp-note { margin: 8px 0 0; font-size: 0.78rem; color: #475569; line-height: 1.45; }
+.pcmp-fx { color: #64748b; }
+
+/* ---- PC layout (>= 1024px): zero horizontal scroll for 3 public columns, 6 full-width in Pro ---- */
+@media (min-width: 1024px) {
+  .pcmp-wrap.is-pub { overflow-x: visible; }
+  .pcmp-wrap.is-pub .pcmp-t { table-layout: fixed; width: 100%; }
+  .pcmp-wrap.is-pub .pcmp-t thead th:first-child,
+  .pcmp-wrap.is-pub .pcmp-t tbody th[scope="row"] { width: 160px; min-width: 145px; }
+  .pcmp-wrap.is-pro .pcmp-t[data-cols="6"] { table-layout: fixed; width: 100%; }
+  .pcmp-wrap.is-pro .pcmp-t[data-cols="6"] thead th:first-child,
+  .pcmp-wrap.is-pro .pcmp-t[data-cols="6"] tbody th[scope="row"] { width: 150px; min-width: 140px; }
 }
 
-/* print: flat badges (no ovals in narrow columns), compact 6-column table */
-@media print{
-  html body .pcmp.pcmp.pcmp .pcmp-b{display:inline!important;border-radius:3px!important;padding:0 2px!important;font-size:7pt!important;line-height:1.3!important;border:1px solid #555!important;background:#fff!important;color:#111!important;-webkit-text-fill-color:#111!important}
-  html body .pcmp.pcmp.pcmp .pcmp-t{font-size:7.5pt!important}
-  html body .pcmp.pcmp.pcmp .pcmp-t th,html body .pcmp.pcmp.pcmp .pcmp-t td{padding:3px 4px!important;font-size:7.5pt!important}
-  html body .pcmp.pcmp.pcmp .pcmp-c0{width:20mm}
-  html body .pcmp.pcmp.pcmp .pcmp-big{font-size:9pt!important}
-  html body .pcmp.pcmp.pcmp .pcmp-sel-l::after{font-size:8pt}
-  html body .pcmp.pcmp.pcmp .pcmp-t td *,html body .pcmp.pcmp.pcmp .pcmp-t th *{font-size:7pt!important;line-height:1.25!important}
-  html body .pcmp.pcmp.pcmp .pcmp-t .pcmp-big{font-size:9pt!important}
-  html body .pcmp.pcmp.pcmp .pcmp-wrap,html body .pcmp.pcmp.pcmp .pcmp-t,html body .pcmp.pcmp.pcmp .pcmp-t tbody{break-inside:auto!important}
+/* ---- Mobile layout (<= 768px / 390px): sticky row labels left, horizontal column scroll, concise cells ---- */
+@media (max-width: 768px) {
+  .pcmp-crit-banner { font-size: 0.84rem; padding: 10px 12px; }
+  .pcmp-wrap { overflow-x: auto; }
+  .pcmp-t { table-layout: auto; min-width: max-content; font-size: 0.8rem; }
+  .pcmp-t thead th:first-child,
+  .pcmp-t tbody th[scope="row"] {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    width: 118px;
+    min-width: 118px;
+    max-width: 122px;
+    box-shadow: 2px 0 6px rgba(15, 41, 66, 0.08);
+    font-size: 0.76rem;
+    padding: 9px 8px;
+  }
+  .pcmp-t thead th:first-child { z-index: 4; }
+  .pcmp-t thead th:not(:first-child),
+  .pcmp-t tbody td {
+    width: 215px;
+    min-width: 205px;
+    max-width: 230px;
+    padding: 9px 10px;
+  }
+  .pcmp-price { font-size: 1.08rem; }
+  .pcmp-big { font-size: 1.12rem; }
+  .pcmp-cta { padding: 6px 8px; font-size: 0.74rem; }
 }
 
-/* 17/12/2026 c2 (review of draft PR #33): amounts wrap inside their cell and box; the non-USD part goes on its own line, smaller */
-.pcmp .pcmp-t th,.pcmp .pcmp-t td{min-width:0;overflow-wrap:anywhere}
-.pcmp .pcmp-t td > *{max-width:100%}
-.pcmp .pcmp-tot{min-width:0;overflow-wrap:anywhere;padding:10px 12px}
-.pcmp .pcmp-tot .pcmp-big{white-space:normal;overflow-wrap:anywhere}
-.pcmp .pcmp-x{display:block;margin-top:2px;font-weight:700;font-size:.8rem;line-height:1.3;overflow-wrap:anywhere}
-.pcmp .pcmp-tot .pcmp-x{font-size:.82rem;color:var(--cm-ink)}
-.pcmp .pcmp-tot .pcmp-unk,.pcmp .pcmp-tot .pcmp-sub{overflow-wrap:anywhere}
-.pcmp .pcmp-sel{max-width:100%}
-@media print{
-  html body .pcmp.pcmp.pcmp .pcmp-x{font-size:6.5pt!important}
-  html body .pcmp.pcmp.pcmp .pcmp-tot{padding:4px 5px!important}
+/* ---- Print / PDF (Pet Desk Pro): clean compact table, no form ---- */
+@media print {
+  .pcmp-sel, .pcmp-more-wrap, .pcmp-cta { display: none !important; }
+  .pcmp-wrap { overflow: visible !important; border: 1px solid #94a3b8; box-shadow: none; }
+  .pcmp-t { table-layout: fixed !important; width: 100% !important; font-size: 9pt !important; }
+  .pcmp-t th, .pcmp-t td { padding: 6px 7px !important; }
+  .pcmp-crit-banner, .pcmp-crit-hl { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
