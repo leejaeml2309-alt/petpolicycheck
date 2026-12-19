@@ -31,6 +31,7 @@
 
   var L = {
     en: {
+      zero_title: '0 results for this route', zero_near: 'Other departure airports in the same country with compatible airlines for this arrival:', zero_fallback: 'Try a major international airport close to your location.',
       scope: '1 person + 1 dog or cat · round-trip', fx_note: 'Non-USD fees converted to USD at the rate of {d} (indicative).',
       minimum: 'from', from_v: 'from {v}', conv: 'Converted from {o}', sources: 'Official sources',
       clinic: 'Vet visit and health certificate', favn_clinic: 'FAVN titer via clinic (blood draw, lab, shipping)',
@@ -79,6 +80,7 @@
       note: 'Round-trip budget for 1 adult + 1 pet. Vet fees are estimates and never enter the official subtotal. Confirm live prices and pet space before booking.'
     },
     fr: {
+      zero_title: '0 résultat pour ce trajet', zero_near: 'Autres aéroports de départ du même pays avec des compagnies compatibles pour cette arrivée :', zero_fallback: 'Essayez un grand aéroport international proche de votre localisation.',
       scope: '1 personne + 1 chien ou chat · aller-retour', fx_note: 'Frais hors USD convertis en $ au taux du {d} (indicatif).',
       minimum: 'dès', from_v: 'dès {v}', conv: 'Converti depuis {o}', sources: 'Sources officielles',
       clinic: 'Consultation et certificat sanitaire', favn_clinic: 'Titrage FAVN en clinique (prise de sang, labo, envoi)',
@@ -127,6 +129,7 @@
       note: 'Budget aller-retour pour 1 adulte + 1 animal. Les estimations vétérinaires n’entrent jamais dans le sous-total officiel. Confirmez les tarifs et la place animal avant d’acheter.'
     },
     es: {
+      zero_title: '0 resultados para esta ruta', zero_near: 'Otros aeropuertos de salida del mismo país con aerolíneas compatibles para esta llegada:', zero_fallback: 'Pruebe con un gran aeropuerto internacional cercano a su ubicación.',
       scope: '1 persona + 1 perro o gato · ida y vuelta', fx_note: 'Tarifas en otra divisa convertidas a USD al cambio del {d} (indicativo).',
       minimum: 'desde', from_v: 'desde {v}', conv: 'Convertido de {o}', sources: 'Fuentes oficiales',
       clinic: 'Consulta y certificado sanitario', favn_clinic: 'Test FAVN en clínica (extracción, lab, envío)',
@@ -175,6 +178,7 @@
       note: 'Presupuesto ida y vuelta para 1 adulto + 1 mascota. Las estimaciones veterinarias nunca entran en el subtotal oficial.'
     },
     de: {
+      zero_title: '0 Ergebnisse für diese Strecke', zero_near: 'Andere Abflughäfen im selben Land mit passenden Airlines für diese Ankunft:', zero_fallback: 'Versuchen Sie einen großen internationalen Flughafen in der Nähe Ihres Standorts.',
       scope: '1 Person + 1 Hund oder Katze · Hin- und Rückflug', fx_note: 'Gebühren in Fremdwährung zum Kurs vom {d} in USD umgerechnet (Richtwert).',
       minimum: 'ab', from_v: 'ab {v}', conv: 'Umgerechnet aus {o}', sources: 'Offizielle Quellen',
       clinic: 'Tierarztbesuch und Gesundheitszeugnis', favn_clinic: 'FAVN-Titer über Praxis (Blutabnahme, Labor, Versand)',
@@ -223,6 +227,7 @@
       note: 'Hin- und Rückreisebudget für 1 Erwachsenen + 1 Tier. Tierarzt-Schätzungen fließen nie in die offizielle Zwischensumme ein.'
     },
     it: {
+      zero_title: '0 risultati per questa tratta', zero_near: 'Altri aeroporti di partenza dello stesso paese con compagnie compatibili per questo arrivo:', zero_fallback: 'Prova un grande aeroporto internazionale vicino alla tua posizione.',
       scope: '1 persona + 1 cane o gatto · andata e ritorno', fx_note: 'Tariffe non USD convertite in USD al cambio del {d} (indicativo).',
       minimum: 'da', from_v: 'da {v}', conv: 'Convertito da {o}', sources: 'Fonti ufficiali',
       clinic: 'Visita veterinaria e certificato sanitario', favn_clinic: 'Titolazione FAVN in clinica (prelievo, lab, spedizione)',
@@ -271,6 +276,7 @@
       note: 'Budget A/R per 1 adulto + 1 animale. Le stime veterinarie non entrano mai nel subtotale ufficiale.'
     },
     ja: {
+      zero_title: 'このルートの検索結果は0件です', zero_near: '同じ国内で、この到着空港に対応する航空会社がある他の出発空港：', zero_fallback: 'お近くの主要な国際空港をお試しください。',
       scope: '大人1名 + 犬または猫1匹 · 往復', fx_note: 'USD以外の料金は{d}時点のレートでUSD換算（目安）。',
       minimum: '最低', from_v: '{v}〜', conv: '{o}から換算', sources: '公式情報源',
       clinic: '診察・健康証明書', favn_clinic: '動物病院でのFAVN抗体検査（採血・検査・発送）',
@@ -748,9 +754,35 @@
     });
   }
 
+
+  /* 19/12/2026 (Marc approved): "0 results + nearby departure airports" block, public planner + Pet Desk Pro, 6 languages.
+     cands: [{iata, city, country}] (the 78 major airports), evalFn(iata) -> {n: compatible airlines, direct: confirmed direct compatible airlines} */
+  function zeroAlternatives(cands, dep, country, evalFn) {
+    var out = [];
+    (cands || []).forEach(function (a) {
+      if (!a || !a.iata || a.iata === dep) return;
+      if (String(a.country || '').toUpperCase() !== String(country || '').toUpperCase()) return;
+      var r; try { r = evalFn(a.iata) || {}; } catch (e) { r = {}; }
+      if (r.n > 0) out.push({ iata: a.iata, city: a.city || a.name || '', n: r.n, direct: r.direct || 0 });
+    });
+    out.sort(function (x, y) { return (y.direct > 0) - (x.direct > 0) || y.n - x.n || x.iata.localeCompare(y.iata); });
+    return out.slice(0, 3);
+  }
+  function zeroHtml(lang, dep, arr, alts) {
+    var T = lab(lang);
+    var h = '<div class="pcmp-zero" role="status" data-dep="' + esc(dep) + '" data-arr="' + esc(arr) + '"><p class="pcmp-zero-t"><b>' + esc(T.zero_title) + '</b> <span class="pcmp-zero-route" translate="no">' + esc(dep) + ' → ' + esc(arr) + '</span></p>';
+    if (alts && alts.length) {
+      h += '<p class="pcmp-zero-near">' + esc(T.zero_near) + '</p><div class="pcmp-zero-list">' + alts.map(function (a) {
+        return '<button type="button" class="pcmp-zero-alt" data-dep="' + esc(a.iata) + '" data-n="' + a.n + '" data-direct="' + a.direct + '"><b translate="no">' + esc(a.iata) + '</b> — <span translate="no">' + esc(a.city) + '</span></button>';
+      }).join('') + '</div>';
+    } else h += '<p class="pcmp-zero-none">' + esc(T.zero_fallback) + '</p>';
+    return h + '</div>';
+  }
+
   w.PCCCompare = {
     html: html, bind: bind, totals: totals, labels: lab,
     setFx: setFx, fxDate: fxDate, fxSrc: fxSrc, parseFee: parseFee, parseText: parseText,
-    majorAirports: majorAirports, attachAirportCombo: attachAirportCombo, MAJOR_INTL: MAJOR_INTL
+    majorAirports: majorAirports, attachAirportCombo: attachAirportCombo, MAJOR_INTL: MAJOR_INTL,
+    zeroAlternatives: zeroAlternatives, zeroHtml: zeroHtml
   };
 })(window);

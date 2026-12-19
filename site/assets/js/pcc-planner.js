@@ -1025,6 +1025,29 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     for (var j = 0; j < n; j++) if (!out[j]) { for (var k = 0; k < ord.length; k++) if (out.indexOf(ord[k]) < 0) { out[j] = ord[k]; break; } }
     return { cols: out.filter(Boolean), pool: pool, CL: CL };
   }
+  /* 19/12/2026 (Marc approved): compatible-airline pool for another departure airport (same filters as pickCols), without changing the form */
+  function zeroEvalDep(iata) {
+    var save = st.from; st.from = iata;
+    try {
+      var P = pairAirlines(), all = P.direct.concat(P.unconfirmed), CLS = {};
+      all.forEach(function (x) { CLS[x] = classifyPair(x); });
+      var collapsed = all.filter(function (x) { return CLS[x].bucket === 'collapsed'; });
+      P.direct = P.direct.filter(function (x) { return CLS[x].bucket === 'main'; });
+      P.unconfirmed = P.unconfirmed.filter(function (x) { return CLS[x].bucket === 'main'; });
+      var PK = pickCols(P, collapsed, null);
+      var direct = PK.pool.filter(function (x) { return P.direct.indexOf(x) > -1; }).length;
+      return { n: PK.pool.length, direct: direct, pool: PK.pool };
+    } finally { st.from = save; }
+  }
+  function zeroBlockHtml() {
+    var r0 = zeroEvalDep(st.from);
+    if (r0.n > 0) return '';
+    var cands = Object.keys(DEP).map(function (k) { return DEP[k]; });
+    var ctry = (DEP[st.from] && DEP[st.from].country) || originCountry(st.from);
+    var alts = window.PCCCompare.zeroAlternatives(cands, st.from, ctry, zeroEvalDep);
+    window.PCC_ZERO_LAST = { dep: st.from, arr: st.arr, pool: r0.pool, alts: alts };
+    return window.PCCCompare.zeroHtml(LANG, st.from, st.arr || st.to, alts);
+  }
   function cmpOptions(pool, CL, P) {
     var dset = pairAirlines().direct, T = window.PCCCompare.labels(LANG);
     return pool.map(function (x) {
@@ -1209,7 +1232,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       bud.innerHTML = '<p class="pcmp-loading" role="status">' + esc(window.PCCCompare.labels(LANG).tk_loading) + '</p>';
       seenLoad(fl);
     } else if (sel) bud.innerHTML = compareHtml(PK.cols, PK.pool, PK.CL, P, fres);
-    else bud.innerHTML = '<p class="pl2-unv-short"><span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span> ' + esc(beforeFilter ? t('f.none_mode') : t('k.no_airlines', { country: destName(st.to) })) + '</p>';
+    else bud.innerHTML = zeroBlockHtml() || ('<p class="pl2-unv-short"><span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span> ' + esc(beforeFilter ? t('f.none_mode') : t('k.no_airlines', { country: destName(st.to) })) + '</p>');
     if (!CUR) {
       $('pl2-timeline').innerHTML = '<p class="pl2-unv-short"><span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span> ' + esc(t('u.nobudget')) + '</p>';
     }
@@ -1256,7 +1279,8 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     var td = iso(today()); $('pl2-date').min = td; $('pl2-titer').max = td;
     seg('pl2-sp', 'species'); seg('pl2-mode', 'mode'); seg('pl2-bud', 'cls');
     ['pl2-from', 'pl2-arr', 'pl2-to', 'pl2-w', 'pl2-cw', 'pl2-date', 'pl2-retdate', 'pl2-titer'].forEach(function (id) {
-      $(id).addEventListener('input', render); $(id).addEventListener('change', render);
+      var el = $(id); if (!el) return; /* 19/12/2026 p5: pl2-to removed by the P1 form -> planner init crashed ("reading 'addEventListener'") and showed "Could not load the data" */
+      el.addEventListener('input', render); el.addEventListener('change', render);
     });
     root.classList.add('is-ready');
     window.PCCPlannerRender = render;

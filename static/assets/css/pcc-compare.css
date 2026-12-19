@@ -405,3 +405,13 @@ html body .pcmp-t thead th.pcmp-c .pcmp-sel { border-color: rgba(255,255,255,.7)
 .pcmp-tags .pcmp-imp-hl { font-size: 0.74rem; }
 .pcmp-allow li.is-imp { color: #4a3200; }
 @media print { .pcmp-imp-hl, .pcmp-t thead th.pcmp-c, .pcmp-t td.pcmp-c { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }
+
+/* 19/12/2026 p5: "0 results + nearby departure airports" block (planner + Pet Desk Pro) */
+.pcmp-zero{border:2px solid #d97706;border-left-width:6px;border-radius:10px;background:#fffbeb;color:#1f2937;padding:12px 14px;margin:8px 0 12px}
+.pcmp-zero-t{margin:0 0 6px;font-size:1.02em}
+.pcmp-zero-t b{background:linear-gradient(transparent 35%,#fde68a 35%);padding:0 3px}
+.pcmp-zero-route{font-weight:600;margin-left:4px}
+.pcmp-zero-near,.pcmp-zero-none{margin:0 0 8px}
+.pcmp-zero-list{display:flex;flex-wrap:wrap;gap:8px}
+.pcmp-zero-alt{cursor:pointer;border:1.5px solid #0f766e;border-radius:999px;background:#fff;color:#0f766e;padding:8px 14px;font:inherit;font-weight:600;min-height:40px}
+.pcmp-zero-alt:hover,.pcmp-zero-alt:focus-visible{background:#0f766e;color:#fff}

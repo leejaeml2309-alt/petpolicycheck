@@ -163,6 +163,13 @@
     }
     box.querySelector('button').addEventListener('click', run);
     top.again.addEventListener('click', run);
+    /* 19/12/2026 (Marc approved): nearby departure airport button = switch departure + recalculate in 1 click */
+    resCol.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest && e.target.closest('.pcmp-zero-alt[data-dep]'); if (!b) return;
+      var sel = d.getElementById('pl2-from'); if (!sel) return;
+      sel.value = b.getAttribute('data-dep'); sel.dispatchEvent(new Event('change', { bubbles: true }));
+      run();
+    });
     return true;
   }
 
@@ -207,6 +214,8 @@
     wiz.addEventListener('input', function (e) { if (e.target && e.target.matches('input[type=text], input[type=number], input[type=date], textarea') && hasResult() && !busy) setStale(true); });
     function run() {
       var api = w.PCCDesk; if (!api) return;
+      /* 19/12/2026 (Marc approved): 0 compatible airlines -> empty-state block (+ nearby departures), no client file created */
+      if (api.showZero && api.showZero()) { resCol.classList.remove('is-empty'); return; }
       for (var s = 1; s <= 3; s++) { if (!api.validate(s)) { var m = d.querySelector('.gen-panel[data-step="' + s + '"]'); if (m) scrollToEl(m); return; } }
       busy = true; w.PCCDeskAfter = function () { busy = false; setStale(false); syncNew(); if (!wide()) scrollToEl(resCol.querySelector('.pcc2-restop') || d.getElementById('gen-answer') || res); else resCol.scrollTop = 0; };
       api.create();
@@ -238,6 +247,13 @@
     top.again.addEventListener('click', function () { formOpen = false; });
     box.querySelector('button').addEventListener('click', run);
     top.again.addEventListener('click', run);
+    /* 19/12/2026 (Marc approved): nearby departure airport button = switch departure + recalculate in 1 click */
+    resCol.addEventListener('click', function (e) {
+      var b = e.target && e.target.closest && e.target.closest('.pcmp-zero-alt[data-dep]'); if (!b) return;
+      var sel = d.getElementById('gen-dep'); if (!sel) return;
+      sel.value = b.getAttribute('data-dep'); sel.dispatchEvent(new Event('change', { bubbles: true }));
+      run();
+    });
     return true;
   }
 

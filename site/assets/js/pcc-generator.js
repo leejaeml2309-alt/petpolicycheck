@@ -50,7 +50,8 @@ function airportById(i){return airports().filter(function(a){return a.iata===i;}
 function originCountryOf(i){var a=airportById(i);if(!a)return null;var o=FEES&&FEES.origins&&FEES.origins[i];if(o&&o.country)return o.country;return a.country&&a.country!=='ZZ'?a.country:null;}
 function depLabel(a){return a.iata+' · '+(a.city||a.name||'')+' ('+cname(a.country)+')';}
 function fillDep(){var sel=$('#gen-dep'),arr=$('#gen-arr');if(!sel)return;var raw=airports();var list=(window.PCCCompare&&window.PCCCompare.majorAirports?window.PCCCompare.majorAirports(raw):raw).slice().sort(function(a,b){return depLabel(a).localeCompare(depLabel(b),LOC);});
-  sel.innerHTML=list.map(function(a){return '<option value="'+esc(a.iata)+'"'+(a.iata===S.dep?' selected':'')+'>'+esc(depLabel(a))+'</option>';}).join('');}
+  sel.innerHTML=list.map(function(a){return '<option value="'+esc(a.iata)+'"'+(a.iata===S.dep?' selected':'')+'>'+esc(depLabel(a))+'</option>';}).join('');
+  if(arr)arr.innerHTML='<option value="">—</option>'+list.map(function(a){return '<option value="'+esc(a.iata)+'"'+(a.iata===S.arr?' selected':'')+'>'+esc(depLabel(a))+'</option>';}).join('');} /* 19/12/2026 p4: the Desk arrival select was never filled (0 options) since the P1 pair form */
 function setDep(i){if(!airportById(i))return;S.dep=i;var c=originCountryOf(i);S.from=c==='HI'?'US':(c||S.from);var sel=$('#gen-dep');if(sel)sel.value=i;}
 function setArr(i){var a=airportById(i);if(!a)return;S.arr=i;var c=a.country&&a.country!=='ZZ'?a.country:S.to;S.to=c;var sel=$('#gen-arr');if(sel)sel.value=i;if($('#gen-to'))$('#gen-to').value=S.to;}
 /* desk-i18n.json (15/12/2026): Passport engine rules/traps, entry summaries, airline detail lines and labels in FR/DE/JA/ES/IT.
@@ -167,7 +168,7 @@ function readInputs(){
   S.pet=($('input[name="gen-pet"]:checked')||{}).value||'dog';S.pet_name=$('#gen-petname').value.trim();S.client_ref=$('#gen-client').value.trim();
   if($('#gen-dep'))setDep($('#gen-dep').value);if($('#gen-arr'))setArr($('#gen-arr').value);else if($('#gen-to'))S.to=$('#gen-to').value;
   if($('#gen-weight')){S.weight=parseFloat($('#gen-weight').value)||0;S.crate=parseFloat($('#gen-crate').value)||0;S.mode=$('#gen-mode').value||'cabin';S.cls=$('#gen-class').value||'economy';}S.state=$('#gen-state').value;S.ret=($('input[name="gen-trip"]:checked')||{}).value||'0';
-  S.date=$('#gen-date').value;S.retdate=$('#gen-retdate').value;S.l1=$('#gen-l1').value;S.l2=$('#gen-l2').value;
+  S.date=$('#gen-date').value;S.retdate=$('#gen-retdate').value;if($('#gen-l1'))S.l1=$('#gen-l1').value;if($('#gen-l2'))S.l2=$('#gen-l2').value; /* 19/12/2026 p4: passport language selects removed by the P1 form simplification -> keep defaults (en/es) instead of throwing "reading 'value'" */
   var al=$('input[name="gen-airline"]:checked');S.airline=al?al.value:'';
 }
 function msg(step,text){var m=$('.gen-panel[data-step="'+step+'"] .gen-msg');m.textContent=text||'';m.hidden=!text;}
@@ -515,6 +516,28 @@ function cmpHtml(){
     groupLabels:{direct:T.g_direct,unconf:T.g_unconf,check:T.g_check},
     srcLabel:T.src,fxDate:window.PCCCompare.fxDate(DL),fxSrc:window.PCCCompare.fxSrc()});
 }
+/* 19/12/2026 (Marc approved): "0 results + nearby departure airports" on the Desk (same compatible pool as the comparison columns) */
+function deskPoolFor(iata){
+  var sd=S.dep,sf=S.from;setDep(iata);
+  try{var K=cmpCols({R:{legs:[1,2]}});return {n:K.pool.length,direct:K.pool.filter(function(x){return K.G.direct.indexOf(x)>-1;}).length,pool:K.pool};}
+  finally{S.dep=sd;S.from=sf;var sel=$('#gen-dep');if(sel)sel.value=sd;}
+}
+function deskZeroHtml(){
+  readInputs();
+  if(!S.arr||!$('#gen-arr'))return '';
+  var r0=deskPoolFor(S.dep);if(r0.n>0)return '';
+  var raw=airports(),list=(window.PCCCompare&&window.PCCCompare.majorAirports?window.PCCCompare.majorAirports(raw):raw);
+  var a0=airportById(S.dep),ctry=(a0&&a0.country)||originCountryOf(S.dep);
+  var alts=window.PCCCompare.zeroAlternatives(list,S.dep,ctry,deskPoolFor);
+  window.PCC_ZERO_LAST={dep:S.dep,arr:S.arr,pool:r0.pool,alts:alts};
+  return window.PCCCompare.zeroHtml(DL,S.dep,S.arr,alts);
+}
+function deskShowZero(){
+  var h='';try{h=deskZeroHtml();}catch(e){h='';}
+  if(!h)return false;
+  var res=$('#gen-result'),out=$('#gen-out');if(!res||!out)return false;
+  out.innerHTML=h;res.hidden=false;return true;
+}
 function cmpPaint(){var el=$('#gen-cmp-body');if(el)el.innerHTML=cmpHtml();}
 function cmpPick(i,slug){var cur=(CMPX.cols||[]).slice(),j=cur.indexOf(slug);if(j>-1&&j!==i)cur[j]=cur[i];cur[i]=slug;CMPX.pick=cur;cmpPaint();}
 function cmpMore(){CMPX.expanded=!CMPX.expanded;cmpPaint();}
@@ -724,7 +747,7 @@ function init(){
   $('#gen-air-list').addEventListener('change',function(e){if(e.target.name==='gen-airline'){S.airline=e.target.value;S.airTouched=true;}});
   $('#gen-air-list').addEventListener('toggle',function(e){if(e.target&&e.target.id==='gen-unconf')S.unconfOpen=e.target.open;if(e.target&&e.target.id==='gen-collapsed')S.collapsedOpen=e.target.open;},true);
   $('#gen-create').addEventListener('click',create);
-  window.PCCDesk={call:call,validate:validate,create:create,renderAirlines:function(){readInputs();renderAirlines();},
+  window.PCCDesk={call:call,validate:validate,create:create,renderAirlines:function(){readInputs();renderAirlines();},showZero:deskShowZero,
     /* a dossier opened by ?ref= : show its choices in the form next to it */
     openRef:function(){return S._ref||null;},
     fillForm:function(){var v=function(id,x){var e=$('#'+id);if(e&&x!=null&&x!=='')e.value=x;};
