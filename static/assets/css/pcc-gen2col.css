@@ -309,3 +309,17 @@ html body .pcc2-form .pcc2-calc-btn:hover{background:#ffc933!important}
   .pcmp-note{font-size:.68rem!important;margin:2px 0!important}
 }
 
+
+/* p9 (Marc via Manager, ask-2xn54h): /pro/desk/client-file/ PC - form panels stacked in ONE vertical column (p7 put them side by side in 3 sub-columns,
+   crushing every field to ~20-50px); hero keeps room under the title for the "PET DESK · PETPOLICYCHECK" ticket stub (p3 padding 2px let the stub cover the h1) */
+@media (min-width:1024px){
+  .pcc2-desk .gen-wiz .ppc-ticket__body{display:block!important;grid-template-columns:none!important}
+  .pcc2-desk-on .pcc2 .gen-wiz .ppc-ticket__body > .gen-panel + .gen-panel{margin-top:6px!important;padding-top:6px!important;padding-left:0!important;border-left:0!important;border-top:1px dashed rgba(5,13,38,.25)!important}
+  .pcc2-desk .gen-panel h2{white-space:normal;overflow:visible;text-overflow:clip}
+  html.pcc2-on main.wrap > section.gen-hero.pd-hero{padding:3px 16px calc(var(--t-stub,38px) + 3px)!important;position:relative}
+}
+@media (min-width:1024px){
+  /* p9: weight / crate weight side by side with the label above, so each number field stays >= 120px */
+  .pcc2-desk .gen-field:has(> #gen-weight), .pcc2-desk .gen-field:has(> #gen-crate){grid-template-columns:minmax(0,1fr)!important;row-gap:2px}
+  .pcc2-desk .gen-field:has(> #gen-weight) > :is(input,span), .pcc2-desk .gen-field:has(> #gen-crate) > :is(input,span){grid-column:1!important}
+}

@@ -541,3 +541,33 @@ html body .pcmp-rt tbody tr.pcmp-arow > :last-child { border-right: 1px solid co
   .pcmp-rt .pcmp-tags .pcmp-b, .pcmp-rt .pcmp-tags .pcmp-imp-hl { font-size: .62rem; }
 }
 
+/* 19/12/2026 p9 (Marc, ask-bkdtux + ask-y7ses2): PC horizontal table - nothing overflows its cell (TOTAL box vs action button, mode pills vs ticket price) */
+@media (min-width:1024px){
+  html body .pcmp-rt { table-layout: fixed; }
+  html body .pcmp-rt thead th:nth-child(1) { width: 20%; }
+  html body .pcmp-rt thead th:nth-child(2) { width: 16%; }
+  html body .pcmp-rt thead th:nth-child(3) { width: 13%; }
+  html body .pcmp-rt thead th:nth-child(4) { width: 10%; }
+  html body .pcmp-rt thead th:nth-child(5) { width: 13%; }
+  html body .pcmp-rt thead th:nth-child(6) { width: 17%; }
+  html body .pcmp-rt thead th:nth-child(7) { width: 11%; }
+  html body .pcmp-rt tbody tr.pcmp-arow > * { box-sizing: border-box; overflow-wrap: break-word; }
+  html body .pcmp-rt td *, html body .pcmp-rt th * { max-width: 100%; box-sizing: border-box; }
+  html body .pcmp-rt .pcmp-mb, html body .pcmp-rt .pcmp-mc, html body .pcmp-rt .pcmp-mcrit, html body .pcmp-rt .pcmp-b,
+  html body .pcmp-rt .pcmp-imp-hl, html body .pcmp-rt .pcmp-cls-pill { white-space: normal !important; overflow-wrap: break-word; max-width: 100%; }
+  html body .pcmp-rt .pcmp-mcrit { overflow: visible; text-overflow: clip; }
+  html body .pcmp-rt .pcmp-tags { white-space: normal; overflow: visible; text-overflow: clip; }
+  html body .pcmp-rt .pcmp-tags .pcmp-b, html body .pcmp-rt .pcmp-tags .pcmp-imp-hl { white-space: normal !important; }
+  html body .pcmp-rt .pcmp-tot2 { display: inline-block; max-width: 100%; box-sizing: border-box; padding: 2px 5px; }
+  html body .pcmp-rt .pcmp-tot2 .pcmp-big { white-space: normal; overflow-wrap: break-word; font-size: .9rem; }
+  html body .pcmp-rt .pcmp-cta2 { white-space: normal; max-width: 100%; box-sizing: border-box; text-align: center; padding: 4px 6px; }
+}
+/* p9: functional pill colours (green = allowed only, amber = cargo / partner only or to verify, red = refused) */
+html body .pcmp-mb.is-cargo, html body .pcmp-mb.is-check { background: #fef3c7 !important; border-color: #d97706 !important; color: #92400e !important; -webkit-text-fill-color: #92400e !important; }
+html body .pcmp-mb.is-no, html body .pcmp-mc.is-no { display: inline-block; padding: 1px 6px; border-radius: 999px; background: #fee2e2 !important; border: 1px solid #dc2626 !important; color: #991b1b !important; -webkit-text-fill-color: #991b1b !important; font-weight: 700; font-size: .7rem; }
+/* p9: long airline names (e.g. "Alaska Airlines (and Hawaiian Airlines)") wrap inside the airline cell instead of running over the next column */
+@media (min-width:1024px){
+  html body .pcmp-rt .pcmp-title, html body .pcmp-rt .pcmp-title .pcmp-name { min-width: 0; max-width: 100%; }
+  html body .pcmp-rt .pcmp-air, html body .pcmp-rt .pcmp-air > * { min-width: 0; max-width: 100%; }
+  html body .pcmp-rt .pcmp-title .pcmp-name > span { display: inline-block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; vertical-align: bottom; }
+}

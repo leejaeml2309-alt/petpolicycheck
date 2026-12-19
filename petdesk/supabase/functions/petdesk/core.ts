@@ -8,7 +8,7 @@
 // passports with a public QR verify record (6 fields), unlimited airline rule-change alert subscriptions flagged
 // from the dated Updates log, and hooks for logo / export / partner badge. No free trial on Pro.
 
-import { getSeen, getPublicRoundTripFares, publicAffiliateSearchUrl, listedFares, monthOf, refreshSeen, seenAllowed, validRoute, DEST_AIRPORTS, SEEN_SOURCE, SLUG_IATA, type SeenStore } from "./seen_fares.ts";
+import { getSeen, getPublicRoundTripFares, publicAffiliateSearchUrl, listedFares, monthOf, refreshSeen, cityOf, seenAllowed, validRoute, DEST_AIRPORTS, SEEN_SOURCE, SLUG_IATA, type SeenStore } from "./seen_fares.ts";
 import { getSerpApiFares, serpPerAirline, SERP_SOURCE, type SerpStore } from "./serpapi_fares.ts";
 import type { PublicRtStore } from "./serpapi_fares_sb.ts";
 import { affiliateUrl, searchPath, type FlightsCfg } from "./flights.ts";
@@ -417,20 +417,34 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
       if (cls !== "economy") return json(200, { status: "no_class", cls, source: SEEN_SOURCE, search_url }, origin, cfg);
       const ip = (req.headers.get("x-forwarded-for") || req.headers.get("cf-connecting-ip") || "anon").split(",")[0].trim().slice(0, 64);
       if (!seenAllowed("ip:" + ip, now)) return json(200, { status: "busy", search_url }, origin, cfg);
-      const res = await getPublicRoundTripFares(cfg.seenCfg ?? null, cfg.publicRtStore ?? null, from, destAp, depDate, retDate, now);
-      const per: Record<string, unknown> = {};
-      if (slugs.length) {
-        for (const s of slugs) {
-          const iata = SLUG_IATA[s];
-          if (!iata || iata === "VS") continue;
-          const m = res.fares.find((x) => x.airline_iata === iata);
-          if (m) per[s] = m;
+      let res = await getPublicRoundTripFares(cfg.seenCfg ?? null, cfg.publicRtStore ?? null, from, destAp, depDate, retDate, now);
+      const collect = (fares: typeof res.fares, into: Record<string, unknown>) => {
+        if (slugs.length) {
+          for (const s of slugs) {
+            const iata = SLUG_IATA[s];
+            if (!iata || iata === "VS" || into[s]) continue;
+            const m = fares.find((x) => x.airline_iata === iata);
+            if (m) into[s] = m;
+          }
+        } else {
+          for (const m of fares) { if (m.airline_slug && m.airline_iata !== "VS" && !into[m.airline_slug]) into[m.airline_slug] = m; }
         }
-      } else {
-        for (const m of res.fares) { if (m.airline_slug && m.airline_iata !== "VS") per[m.airline_slug] = m; }
+      };
+      const per: Record<string, unknown> = {};
+      collect(res.fares, per);
+      // 19/12/2026 p9 (Marc, ask-7fy6qg): no cached fare for the requested airlines on the exact airport pair ->
+      // retry with the IATA city codes (JFK->ICN becomes NYC->SEL) and merge the fares found (exact-pair fares kept first).
+      let city_fallback: string | null = null;
+      if (!Object.keys(per).length) {
+        const cFrom = cityOf(from), cDest = cityOf(destAp);
+        if ((cFrom !== from || cDest !== destAp) && cFrom !== cDest) {
+          const res2 = await getPublicRoundTripFares(cfg.seenCfg ?? null, cfg.publicRtStore ?? null, cFrom, cDest, depDate, retDate, now);
+          collect(res2.fares, per);
+          if (Object.keys(per).length) city_fallback = cFrom + "-" + cDest;
+        }
       }
       const first = Object.values(per)[0] || null;
-      return json(200, { status: first ? "ok" : "none", source: SEEN_SOURCE, fetched_at: res.fetched_at, cached: res.cached, search_url: res.search_url, fare: first, per_airline: per }, origin, cfg);
+      return json(200, { status: first ? "ok" : "none", source: SEEN_SOURCE, fetched_at: res.fetched_at, cached: res.cached, search_url: res.search_url, fare: first, per_airline: per, ...(city_fallback ? { city_fallback } : {}) }, origin, cfg);
     }
     if (!validRoute(from, to)) return json(400, { error: "bad_route" }, origin, cfg);
     if (!cfg.seenStore) return json(200, { status: "off" }, origin, cfg);

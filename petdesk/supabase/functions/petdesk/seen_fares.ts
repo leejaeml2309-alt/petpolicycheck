@@ -131,6 +131,17 @@ export function listedFares(e: SeenEntry | null, slugs: string[]): SeenFare[] {
 export function monthOf(date?: string) { const m = String(date || "").slice(0, 7); return MONTH.test(m) ? m : ""; }
 
 
+// 19/12/2026 p9 (Marc, ask-7fy6qg): internal airport -> IATA city code map for multi-airport hubs.
+// Used only as a server-side fallback for cached Aviasales fares; the visible airport lists are unchanged.
+export const AIRPORT_CITY: Record<string, string> = {
+  JFK: "NYC", EWR: "NYC", LGA: "NYC", ICN: "SEL", GMP: "SEL", CDG: "PAR", ORY: "PAR", HND: "TYO", NRT: "TYO",
+  LHR: "LON", LGW: "LON", STN: "LON", LTN: "LON", ORD: "CHI", MDW: "CHI", IAD: "WAS", DCA: "WAS", BWI: "WAS",
+  PEK: "BJS", PKX: "BJS", PVG: "SHA", SHA: "SHA", MXP: "MIL", LIN: "MIL", BGY: "MIL", FCO: "ROM", CIA: "ROM",
+  GRU: "SAO", CGH: "SAO", VCP: "SAO", EZE: "BUE", AEP: "BUE", YYZ: "YTO", YTZ: "YTO", YUL: "YMQ", ARN: "STO", BMA: "STO",
+  SVO: "MOW", DME: "MOW", VKO: "MOW", BKK: "BKK", DMK: "BKK", IAH: "HOU", HOU: "HOU", KIX: "OSA", ITM: "OSA", TPE: "TPE", TSA: "TPE",
+};
+export function cityOf(iata: string): string { return AIRPORT_CITY[iata] || iata; }
+
 // ---- P1 (19/12/2026): Public Aviasales round-trip airport-pair fares ----
 // Queries exact departure+return dates first; if missing for an airline, falls back to the closest real cached
 // round-trip fare (same month, then any upcoming) with its real dates displayed + Aviasales affiliate link pre-filled
