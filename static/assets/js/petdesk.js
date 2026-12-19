@@ -24,7 +24,7 @@ function proOff(){try{var h=document.documentElement;h.classList.remove('ppc-pro
 /* lot Pro 16/12/2026: last known plan for the sitewide Pro mode (ppc-cookie.js loader); cosmetic only, the server still checks access */
 function cachePlan(a){try{if(a)localStorage.setItem('pd_plan',JSON.stringify({plan:a.plan||'',at:Date.now(),u:a.usage_tracking===true?1:0}));}catch(e){}}
 /* first Desk login: Pro mode applied immediately (banner/bar loaded if the loader did not run in Pro mode) */
-function proSync(a){try{var h=document.documentElement;if(a&&a.plan==='pro'){h.classList.add('ppc-pro');if(!document.getElementById('ppc-pro-bar')&&!document.querySelector('script[src*="ppc-pro.js"]')){var sc=document.createElement('script');sc.src='/assets/js/ppc-pro.js?v=20261216pro2';sc.async=true;(document.head||h).appendChild(sc);}}else if(a){proOff();}}catch(e){}}
+function proSync(a){try{var h=document.documentElement;if(a&&a.plan==='pro'){h.classList.add('ppc-pro');if(!document.getElementById('ppc-pro-bar')&&!document.querySelector('script[src*="ppc-pro.js"]')){var sc=document.createElement('script');sc.src='/assets/js/ppc-pro.js?v=20261219p11';sc.async=true;(document.head||h).appendChild(sc);}}else if(a){proOff();}}catch(e){}}
 function call(action,body){
   body=body||{};if(action!=='login'&&action!=='seat-login'&&action!=='auth-login'){body.token=S.token;if(S.key)body.license_key=S.key;}
   var h={'content-type':'application/json'};if(!LOCAL){h.apikey=PUBKEY;h.authorization='Bearer '+PUBKEY;}
