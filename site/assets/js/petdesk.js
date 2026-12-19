@@ -64,12 +64,12 @@ function exchangeJwt(jwt,badKey){
 }
 function buildEmailLogin(){
   var box=$('#pd-login');if(!box||$('#pd-email-login'))return;
-  var d=document.createElement('details');d.id='pd-email-login';d.className='pd-email-login';d.style.marginTop='1rem';
+  var d=document.createElement('details');d.id='pd-email-login';d.className='pd-email-login';
   d.innerHTML='<summary style="cursor:pointer;font-size:.92rem;opacity:.85">'+esc(et('toggle'))+'</summary>'+
-    '<form id="pd-email-form" autocomplete="on" style="margin-top:.6rem"><label for="pd-email">'+esc(et('email'))+'</label>'+
+    '<form id="pd-email-form" class="pd-email-form" autocomplete="on"><label for="pd-email">'+esc(et('email'))+'</label>'+
     '<input id="pd-email" type="email" autocomplete="email" required maxlength="120">'+
-    '<button class="btn-pro" id="pd-email-send" type="submit">'+esc(et('send'))+'</button></form>'+
-    '<form id="pd-code-form" autocomplete="one-time-code" style="margin-top:.6rem" hidden><label for="pd-code">'+esc(et('code'))+'</label>'+
+    '<button class="btn-pro pri" id="pd-email-send" type="submit">'+esc(et('send'))+'</button></form>'+
+    '<form id="pd-code-form" class="pd-code-form" autocomplete="one-time-code" hidden><label for="pd-code">'+esc(et('code'))+'</label>'+
     '<input id="pd-code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="8" autocomplete="one-time-code" required>'+
     '<button class="btn-pro pri" id="pd-code-verify" type="submit">'+esc(et('verify'))+'</button></form>'+
     '<p class="pd-msg" id="pd-email-msg" role="status" hidden></p>';
