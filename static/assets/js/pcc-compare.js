@@ -1,4 +1,4 @@
-/* pcc-compare 20261219p6 · P1 airline comparison in vertical columns, shared by the public Budget Generator
+/* pcc-compare 20261219p7 · P1 airline comparison in vertical columns, shared by the public Budget Generator
    (3 columns max, Aviasales) and Pet Desk Pro (6 columns default + "Voir plus d'options", SerpApi Google Flights).
    All amounts in USD (dated FX rates from assets/data/pcc-fx-rates.json). Hotel & taxi removed.
    Exact 6 rows per column:
@@ -44,6 +44,7 @@
       g_direct: 'Confirmed direct flight', g_unconf: 'Route not confirmed', g_check: 'Pet acceptance to check',
       h: 'Airline comparison', col: 'Column {n}: change airline',
       r_head: 'Airline',
+      /* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): horizontal rows table headers */ h_mode: 'Cabin / hold', h_ticket: 'Round-trip ticket', h_fees: 'Official + vet fees', h_off: 'Official', h_vet: 'Vet est.', h_link: 'Link', cta_av_s: 'Aviasales', cta_gf_s: 'Google Flights',
       r_ticket: 'Round-trip flight ticket (1 adult)',
       r_fee_dog: 'Round-trip pet fee · 1 dog',
       r_fee_cat: 'Round-trip pet fee · 1 cat',
@@ -94,6 +95,7 @@
       micro: 'Puce électronique', rabies: 'Vaccin rage',
       g_direct: 'Vol direct confirmé', g_unconf: 'Liaison non confirmée', g_check: 'Acceptation à vérifier',
       h: 'Comparatif des compagnies', col: 'Colonne {n} : changer de compagnie',
+      /* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): horizontal rows table headers */ h_mode: 'Mode cabine / soute', h_ticket: 'Billet A/R', h_fees: 'Frais officiels / véto', h_off: 'Officiel', h_vet: 'Véto estim.', h_link: 'Lien', cta_av_s: 'Aviasales', cta_gf_s: 'Google Flights',
       r_head: 'Compagnie',
       r_ticket: 'Billet d’avion aller-retour (1 adulte)',
       r_fee_dog: 'Supplément aller-retour · 1 chien',
@@ -144,6 +146,7 @@
       perm_see: 'ver guía del país', perm_nv: 'importe no verificado', src: 'fuente oficial',
       micro: 'Microchip', rabies: 'Vacuna rabia',
       g_direct: 'Vuelo directo confirmado', g_unconf: 'Ruta no confirmada', g_check: 'Aceptación por verificar',
+      /* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): horizontal rows table headers */ h_mode: 'Cabina / bodega', h_ticket: 'Billete ida y vuelta', h_fees: 'Tasas oficiales / veterinario', h_off: 'Oficial', h_vet: 'Vet. estim.', h_link: 'Enlace', cta_av_s: 'Aviasales', cta_gf_s: 'Google Flights',
       h: 'Comparativa de aerolíneas', col: 'Columna {n}: cambiar aerolínea',
       r_head: 'Aerolínea',
       r_ticket: 'Billete de avión ida y vuelta (1 adulto)',
@@ -194,6 +197,7 @@
       exp_fee: 'Ausfuhrzertifikat ({auth})', perm_q: 'Einfuhrgenehmigung, Quarantäne, Zoll',
       perm_see: 'Länderseite ansehen', perm_nv: 'Betrag nicht geprüft', src: 'offizielle Quelle',
       micro: 'Mikrochip', rabies: 'Tollwutimpfung',
+      /* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): horizontal rows table headers */ h_mode: 'Kabine / Frachtraum', h_ticket: 'Hin- und Rückflug', h_fees: 'Behörden- / Tierarztkosten', h_off: 'Offiziell', h_vet: 'Tierarzt gesch.', h_link: 'Link', cta_av_s: 'Aviasales', cta_gf_s: 'Google Flights',
       g_direct: 'Bestätigter Direktflug', g_unconf: 'Verbindung nicht bestätigt', g_check: 'Mitnahme prüfen',
       h: 'Airline-Vergleich', col: 'Spalte {n}: Airline wechseln',
       r_head: 'Airline',
@@ -244,6 +248,7 @@
       edit: 'Modifica scelte', over_s: 'Oltre il limite di peso',
       exp_fee: 'Visto certificato export ({auth})', perm_q: 'Permesso importazione, quarantena, dogana',
       perm_see: 'vedi scheda paese', perm_nv: 'importo non verificato', src: 'fonte ufficiale',
+      /* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): horizontal rows table headers */ h_mode: 'Cabina / stiva', h_ticket: 'Biglietto A/R', h_fees: 'Diritti ufficiali / veterinario', h_off: 'Ufficiali', h_vet: 'Vet. stim.', h_link: 'Link', cta_av_s: 'Aviasales', cta_gf_s: 'Google Flights',
       micro: 'Microchip', rabies: 'Vaccino rabbia',
       g_direct: 'Volo diretto confermato', g_unconf: 'Rotta non confermata', g_check: 'Accettazione da verificare',
       h: 'Confronto compagnie', col: 'Colonna {n}: cambia compagnia',
@@ -294,6 +299,7 @@
       clinic: '診察・健康証明書', favn_clinic: '動物病院でのFAVN抗体検査（採血・検査・発送）',
       edit: '条件を変更', over_s: '重量制限超過',
       exp_fee: '輸出検疫・証明手数料（{auth}）', perm_q: '輸入許可・検疫・通関',
+      /* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): horizontal rows table headers */ h_mode: '機内持込／貨物室', h_ticket: '往復航空券', h_fees: '公的手数料／動物病院', h_off: '公的', h_vet: '動物病院（推定）', h_link: 'リンク', cta_av_s: 'Aviasales', cta_gf_s: 'Google Flights',
       perm_see: '国別ガイドを見る', perm_nv: '金額未確認', src: '公式情報',
       micro: 'マイクロチップ', rabies: '狂犬病ワクチン',
       g_direct: '確認済み直行便', g_unconf: '路線未確認', g_check: '受入要確認',
@@ -707,7 +713,116 @@
     return '<tr class="' + cls + '"><th scope="row">' + labelHtml + '</th>' + cells.map(function (x, i) { return '<td class="pcmp-c pcmp-c' + (i % 6 + 1) + '">' + x + '</td>'; }).join('') + '</tr>';
   }
 
-  function html(M) {
+
+  /* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): PC = horizontal rows (1 row = 1 airline, Google Flights / Kayak style),
+     mobile = compact stacked cards (1 card = 1 airline). Same data, same totals as the former vertical columns. */
+  function modeCell(M, c) {
+    var T = lab(M.lang), cb = c.cabin || {}, h = c.head || {};
+    var badges = (cb.allowed || []).map(function (a) {
+      var txt = String(a), tip = txt, k = txt.indexOf(' (');
+      if (k > 0) txt = txt.slice(0, k);
+      return '<span class="pcmp-mb" title="' + esc(tip) + '">' + esc(txt) + '</span>';
+    });
+    if (!badges.length && h.accText) badges.push('<span class="pcmp-mb">' + esc(h.accText) + '</span>');
+    var crit = (cb.critical || []).filter(Boolean).map(function (cr) {
+      var txt = typeof cr === 'string' ? cr : ((cr.label ? cr.label + ' ' : '') + (cr.text || ''));
+      return '<span class="pcmp-mc" title="' + esc(txt) + '">' + esc(txt) + '</span>';
+    });
+    if (h.overWeight) crit.unshift('<span class="pcmp-mc">' + esc(h.overReason || T.over_s) + '</span>');
+    return '<div class="pcmp-mode">' + badges.join(' ') + (crit.length ? '<span class="pcmp-mcrit">' + crit.join(' · ') + '</span>' : '') + '</div>';
+  }
+  function airCell(M, c, i) {
+    var T = lab(M.lang), h = c.head || {};
+    var nameHtml = '<span translate="no">' + esc(c.name) + (h.iata ? ' (' + esc(h.iata) + ')' : '') + '</span>';
+    var title = h.url ? '<a class="pcmp-name" href="' + esc(h.url) + '">' + nameHtml + '</a>' : '<span class="pcmp-name">' + nameHtml + '</span>';
+    var route = h.direct ? b('ok', T.direct) : imp(T.unconf);
+    var sel = (M.options && M.options.length > 1) ? selectHtml(M, i, c.slug) : '';
+    return '<div class="pcmp-air">' + '<div class="pcmp-title">' + title + '</div><div class="pcmp-tags">' + route + '</div>' + sel + '</div>';
+  }
+  function tkCell(M, c) {
+    var T = lab(M.lang), k = c.ticket || { kind: 'none' };
+    var clsKey = 'cls_' + (k.cls || M.cls || 'economy');
+    var clsPill = '<span class="pcmp-cls-pill">' + esc(T[clsKey] || k.cls || 'Economy') + '</span>';
+    if (k.kind === 'loading') return '<div class="pcmp-tk2">' + clsPill + '<span class="pcmp-na">' + esc(T.tk_loading) + '</span></div>';
+    if (k.kind === 'no_class') return '<div class="pcmp-tk2">' + clsPill + '<span class="pcmp-na is-warn">' + esc(fill(T.tk_noclass, { cls: T[clsKey] || k.cls || '' })) + '</span></div>';
+    if (k.kind !== 'ok' || !k.price) return '<div class="pcmp-tk2">' + clsPill + '<span class="pcmp-na">' + esc(k.kind === 'unconfigured' ? T.tk_unconf : k.kind === 'busy' ? T.tk_busy : T.tk_none) + '</span></div>';
+    var tip = [k.flightDate ? fill(T.flight, { d: k.flightDate }) : '', k.seenDate ? fill(T.seen, { d: k.seenDate }) : '', T.taxes + ' · ' + (k.source || (M.pro ? 'Google Flights' : 'Aviasales')) + ' · ' + (M.pro ? T.live_b : T.seen_b)].filter(Boolean).join(' · ');
+    return '<div class="pcmp-tk2" title="' + esc(tip) + '">' + clsPill + '<b class="pcmp-price">' + esc(M.money(k.price)) + '</b> ' + (k.exactDates ? b('ok', T.exact_b) : imp(T.approx_b)) + '</div>';
+  }
+  function feeCell2(M, c) { return feeCell(M, c); }
+  function feesCell(M, c, x) {
+    var T = lab(M.lang);
+    var offStr = (x.off[0] > 0 || x.off[1] > 0) ? M.rng(x.off[0], x.off[1]) : (x.offAny && !x.offUnk ? T.free : T.nv);
+    if (x.offX.length) offStr = (x.off[0] > 0 || x.off[1] > 0 ? offStr + ' + ' : '') + x.offX.join(' + ');
+    var estStr = (x.est[0] > 0 || x.est[1] > 0) ? M.rng(x.est[0], x.est[1]) : T.nv;
+    var tipA = (c.admin || []).map(function (a) { return a.label; }).join(' · ');
+    var tipV = (c.vet || []).map(function (a) { return a.label; }).join(' · ');
+    return '<div class="pcmp-fees2"><span class="pcmp-f2"' + (tipA ? ' title="' + esc(tipA) + '"' : '') + '><small>' + esc(T.h_off) + '</small> <b>' + esc(offStr) + '</b>' + (x.offUnk ? ' <span class="pcmp-unk">' + esc(T.unv) + '</span>' : '') + '</span>' +
+      '<span class="pcmp-f2"' + (tipV ? ' title="' + esc(tipV) + '"' : '') + '><small>' + esc(T.h_vet) + '</small> <b>' + esc(estStr) + '</b></span></div>';
+  }
+  function totCell(M, x) {
+    var T = lab(M.lang);
+    var v = x.tot[0] > 0 || x.tot[1] > 0 ? M.rng(x.tot[0], x.tot[1]) : '';
+    var xs = x.offX.length ? (v ? '+ ' : '') + x.offX.join(' + ') : '';
+    return '<div class="pcmp-tot total pcmp-tot2">' +
+      (v ? '<b class="pcmp-big">' + esc(x.offMin ? fill(T.from_v, { v: v }) : v) + '</b>' : xs ? '' : '<b class="pcmp-big">' + esc(T.nv) + '</b>') +
+      (xs ? '<span class="pcmp-x pcmp-x-tot">' + esc(xs) + '</span>' : '') +
+      ((x.offUnk || x.estUnk) && v ? '<small class="pcmp-unk">' + esc(T.unv) + '</small>' : '') +
+      '<small class="pcmp-sub">' + esc(x.tk ? T.tot_all : T.tot_notk) + '</small></div>';
+  }
+  function ctaCell(M, c) {
+    var T = lab(M.lang), k = c.ticket || {};
+    var url = M.pro ? '' : (k.url || '');
+    if (!url) {
+      /* fallback: route search link built from the form (affiliate Aviasales on the public planner, Google Flights on the Desk) */
+      var g = function (id) { var e = document.getElementById(id); return e ? String(e.value || '') : ''; };
+      var from = M.pro ? g('gen-dep') : g('pl2-from'), arr = M.pro ? g('gen-arr') : g('pl2-arr');
+      var dep = M.pro ? g('gen-date') : g('pl2-date'), ret = M.pro ? g('gen-retdate') : g('pl2-retdate');
+      if (/^[A-Z]{3}$/.test(from) && /^[A-Z]{3}$/.test(arr)) url = M.pro ? googleFlightsUrl(from, arr, dep, ret, k.cls || M.cls) : aviasalesUrl(from, arr, dep, ret);
+    }
+    if (!url) return '';
+    var lbl = M.pro ? T.cta_gf_s : T.cta_av_s;
+    return '<a class="pcmp-cta pcmp-cta2" href="' + esc(url) + '" target="_blank" rel="noopener sponsored" title="' + esc((M.pro ? T.cta_gf : T.cta_av) + ' · ' + T.newtab) + '">' + esc(lbl) + ' ↗</a>';
+  }
+  function htmlRows(M) {
+    var T = lab(M.lang), C = M.cols || [];
+    if (!C.length) return '';
+    var tt = C.map(totals);
+    var feeRowLabel = M.species === 'cat' ? T.r_fee_cat : T.r_fee_dog;
+    var h = '';
+    if (M.title !== false) h += '<h3 class="pcmp-h">' + esc(M.title || T.h) + '</h3>';
+    h += '<p class="pcmp-scope">' + esc(T.scope) + '</p>';
+    h += '<div class="pcmp-crit-banner" role="note">' + esc(T.crit_book) + '</div>';
+    var kind = M.pro ? ' is-pro' : ' is-pub';
+    h += '<div class="pcmp-wrap pcmp-rows' + kind + '"><table class="pcmp-t pcmp-rt" data-rows="' + C.length + '"><thead><tr>' +
+      '<th scope="col">' + esc(T.r_head) + '</th><th scope="col">' + esc(T.h_mode) + '</th><th scope="col">' + esc(T.h_ticket) + '</th><th scope="col">' + esc(feeRowLabel) + '</th>' +
+      '<th scope="col">' + esc(T.h_fees) + '</th><th scope="col">' + esc(T.total) + '</th><th scope="col"><span class="pcmp-sr">' + esc(T.h_link) + '</span></th></tr></thead><tbody>';
+    C.forEach(function (c, i) {
+      h += '<tr class="pcmp-arow pcmp-c' + (i % 6 + 1) + '" data-slug="' + esc(c.slug) + '"><th scope="row" class="pcmp-td-air">' + airCell(M, c, i) + '</th>' +
+        '<td class="pcmp-td-mode">' + modeCell(M, c) + '</td><td class="pcmp-td-tk">' + tkCell(M, c) + '</td><td class="pcmp-td-fee">' + feeCell2(M, c) + '</td>' +
+        '<td class="pcmp-td-fees">' + feesCell(M, c, tt[i]) + '</td><td class="pcmp-td-tot pcmp-tot-r">' + totCell(M, tt[i]) + '</td><td class="pcmp-td-cta">' + ctaCell(M, c) + '</td></tr>';
+    });
+    h += '</tbody></table></div>';
+    // mobile cards
+    h += '<div class="pcmp-cards' + kind + '" data-rows="' + C.length + '">';
+    C.forEach(function (c, i) {
+      h += '<article class="pcmp-card pcmp-c' + (i % 6 + 1) + '" data-slug="' + esc(c.slug) + '"><header class="pcmp-card-h">' + airCell(M, c, i) + '</header>' +
+        '<div class="pcmp-card-mode">' + modeCell(M, c) + '</div>' +
+        '<dl class="pcmp-card-g"><div><dt>' + esc(T.h_ticket) + '</dt><dd>' + tkCell(M, c) + '</dd></div><div><dt>' + esc(feeRowLabel) + '</dt><dd>' + feeCell2(M, c) + '</dd></div>' +
+        '<div class="pcmp-card-fees"><dt>' + esc(T.h_fees) + '</dt><dd>' + feesCell(M, c, tt[i]) + '</dd></div></dl>' +
+        '<div class="pcmp-card-b"><div class="pcmp-card-tot pcmp-tot-r"><small class="pcmp-card-tl">' + esc(T.total) + '</small>' + totCell(M, tt[i]) + '</div>' + ctaCell(M, c) + '</div></article>';
+    });
+    h += '</div>';
+    if (M.pro && M.moreCount > 0) {
+      h += '<div class="pcmp-more-wrap"><button type="button" class="pcmp-more-btn" data-pcmp-more="1">' +
+        esc(M.expanded ? T.less_btn : fill(T.more_btn, { n: M.moreCount })) + '</button></div>';
+    }
+    h += '<p class="pcmp-note">' + esc(T.note) + '</p>' +
+      (M.fxDate ? '<p class="pcmp-note pcmp-fx">' + esc(fill(T.fx_note, { d: M.fxDate })) + (M.fxSrc ? ' (' + esc(M.fxSrc) + ')' : '') + '</p>' : '');
+    return h;
+  }
+
+  function htmlCols(M) {
     var T = lab(M.lang), C = M.cols || [];
     if (!C.length) return '';
     var tt = C.map(totals);
@@ -859,7 +974,7 @@
   }
 
   w.PCCCompare = {
-    html: html, bind: bind, totals: totals, labels: lab,
+    html: htmlRows, htmlCols: htmlCols, bind: bind, totals: totals, labels: lab,
     setFx: setFx, fxDate: fxDate, fxSrc: fxSrc, parseFee: parseFee, parseText: parseText,
     majorAirports: majorAirports, attachAirportCombo: attachAirportCombo, MAJOR_INTL: MAJOR_INTL,
     zeroAlternatives: zeroAlternatives, zeroHtml: zeroHtml,

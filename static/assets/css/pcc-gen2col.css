@@ -261,3 +261,51 @@ html body .pcc2-form .pcc2-calc-btn:hover{background:#ffc933!important}
   #pl2-app .pl2-in .pl2-f input, #pl2-app .pl2-in .pl2-f select, #pl2-app .pl2-in .pcmp-combo-in{min-height:42px;font-size:16px!important}
   #pl2-app .pl2-in .cc-seg button{min-height:40px}
 }
+
+/* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): PC = compact intro + form on the left + horizontal comparison rows on the right, all above the fold */
+@media (min-width:1024px){
+  html.pcc2-on main.wrap{padding-top:0!important}
+  html.pcc2-on main.wrap > section.cc-hero{margin:2px 0 4px!important;padding:2px 0 0!important}
+  html.pcc2-on main.wrap > section.cc-hero .cc-eyebrow, html.pcc2-on main.wrap > section.cc-hero .cc-sub{display:none!important}
+  html.pcc2-on main.wrap > section.cc-hero h1{font-size:1.25rem!important;line-height:1.2!important;margin:0!important}
+  html.pcc2-on main.wrap > section.gen-hero{margin:2px 0 4px!important;padding:2px 0!important;min-height:0!important}
+  html.pcc2-on main.wrap > section.gen-hero .pro-eye, html.pcc2-on main.wrap > section.gen-hero .sec-eyebrow{display:none!important}
+  html.pcc2-on main.wrap > section.gen-hero h1{font-size:1.2rem!important;line-height:1.2!important;margin:0!important}
+  /* Desk: the form stays visible on the left after the calculation (horizontal rows need no full width) */
+  .pcc2-desk.is-cmp{grid-template-columns:minmax(330px,380px) minmax(0,1fr)!important}
+  .pcc2-desk.is-cmp > .pcc2-form{display:flex!important}
+  .pcc2-desk.is-cmp > .pcc2-res{position:sticky;max-height:none;overflow:visible;padding-right:0}
+  .pcc2-desk.is-cmp .pcc2-edit{display:none!important}
+  .pcc2-desk.is-cmp .pcc2-restop{display:none}
+  .pcc2{grid-template-columns:minmax(320px,360px) minmax(0,1fr)!important;gap:16px!important}
+  /* Desk result: compact file header + short answer, comparison right after */
+  .pcc2-desk .gen-bar{margin:0 0 4px!important;padding:0!important}
+  .pcc2-desk .gen-bar button{min-height:30px!important;padding:3px 12px!important;font-size:.8rem!important}
+  .pcc2-desk #gen-out > header.gen-wl{display:flex;align-items:center;gap:10px;margin:0 0 6px!important;padding:4px 10px!important;min-height:0!important}
+  .pcc2-desk #gen-out > header.gen-wl .gen-wl-txt{padding:0!important;margin:0!important}
+  .pcc2-desk #gen-out > header.gen-wl .gen-wl-txt b{font-size:.9rem!important}
+  .pcc2-desk #gen-out > header.gen-wl .gen-wl-txt span{font-size:.76rem!important}
+  .pcc2-desk #gen-out > header.gen-wl .gen-qr{display:flex;align-items:center;gap:6px;margin:0 0 0 auto!important;padding:0!important}
+  .pcc2-desk #gen-out > header.gen-wl .gen-qr svg{width:40px!important;height:40px!important}
+  .pcc2-desk #gen-out > header.gen-wl .gen-qr span{font-size:.62rem!important;max-width:80px}
+  .pcc2-desk #gen-answer{margin:0 0 6px!important}
+  .pcc2-desk #gen-answer .ppc-ticket__head{padding:3px 10px!important;min-height:0!important}
+  .pcc2-desk #gen-answer .ppc-ticket__body{padding:4px 10px!important}
+  .pcc2-desk #gen-answer .gen-why{display:none!important}
+  .pcc2-desk #gen-answer .gen-clamp, .pcc2-desk #gen-answer .gen-line{display:none!important}
+  .pcc2-desk #gen-answer .gen-status{margin:0!important;padding:2px 0!important}
+  .pcc2-desk #gen-answer .gen-next{margin:2px 0 0!important}
+  .pcc2-desk #gen-compare{margin:0 0 8px!important}
+  .pcc2-desk #gen-compare .ppc-ticket__head{padding:3px 10px!important;min-height:0!important}
+  .pcc2-desk #gen-compare .ppc-ticket__body{padding:4px 8px!important}
+  /* planner result: compact summary + budget title */
+  .pcc2-res #pcc-summary{padding:4px 10px!important;margin:0 0 6px!important}
+  .pcc2-res #pcc-summary .pcc-sec-h{display:none!important}
+  .pcc2-res #pcc-summary .pcc-sum-grid{margin:0!important}
+  .pcc2-res .pcc-sec-budget{padding:4px 8px!important;margin:0 0 8px!important}
+  .pcc2-res .pcc-sec-budget > h2{font-size:1rem!important;margin:0 0 2px!important}
+  .pcmp-scope{margin:0 0 3px!important}
+  .pcmp-crit-banner{margin:0 0 3px!important;padding:2px 8px!important;font-size:.76rem!important}
+  .pcmp-note{font-size:.68rem!important;margin:2px 0!important}
+}
+

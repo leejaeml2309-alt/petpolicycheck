@@ -429,3 +429,115 @@ html body .pcmp-t thead th.pcmp-c .pcmp-sel { border-color: rgba(255,255,255,.7)
 .pcmp-safe-lbl { font-weight: 700; margin: .2rem 0; }
 .pcmp-safe-sub { margin-top: .6rem; }
 .pcmp-cargo-add { display: block; font-size: 1rem; }
+
+/* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): horizontal rows (1 row = 1 airline) on PC, stacked compact cards on mobile */
+.pcmp-rows, .pcmp-cards { --c1: #1f6fd1; --c1h: #1b5fb5; --c1t: #f4f8fe; --c2: #0f8a5f; --c2h: #0c7550; --c2t: #f3faf7; --c3: #6d4fd1; --c3h: #5d41b8; --c3t: #f7f5fd;
+  --c4: #0e7f8c; --c4h: #0b6c77; --c4t: #f2fafa; --c5: #a35f2d; --c5h: #8c5026; --c5t: #fdf8f4; --c6: #c2506a; --c6h: #a8435b; --c6t: #fdf5f7; }
+.pcmp-c1 { --cc: var(--c1); --cch: var(--c1h); --cct: var(--c1t); } .pcmp-c2 { --cc: var(--c2); --cch: var(--c2h); --cct: var(--c2t); } .pcmp-c3 { --cc: var(--c3); --cch: var(--c3h); --cct: var(--c3t); }
+.pcmp-c4 { --cc: var(--c4); --cch: var(--c4h); --cct: var(--c4t); } .pcmp-c5 { --cc: var(--c5); --cch: var(--c5h); --cct: var(--c5t); } .pcmp-c6 { --cc: var(--c6); --cch: var(--c6t); }
+.pcmp-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pcmp-cards { display: none; }
+.pcmp-rows { overflow-x: auto; }
+html body .pcmp-rt, html body main .pcmp-rt { width: 100%; border-collapse: separate; border-spacing: 0 4px; table-layout: auto; margin: 0; }
+html body .pcmp-rt thead th, html[data-ppc-line] body main .pcmp-rt thead th { background: #0b1a44 !important; color: #f0d58c !important; font: 700 .72rem/1.2 Inter, system-ui, sans-serif; text-align: left; padding: 5px 7px !important; border: 0 !important; vertical-align: bottom; white-space: normal; }
+html body .pcmp-rt tbody tr.pcmp-arow > * { background: var(--cct) !important; border-top: 1px solid color-mix(in srgb, var(--cc) 45%, #fff) !important; border-bottom: 1px solid color-mix(in srgb, var(--cc) 45%, #fff) !important; padding: 5px 7px !important; vertical-align: middle; text-align: left; color: #0b1533; font-size: .8rem; line-height: 1.25; }
+html body .pcmp-rt tbody tr.pcmp-arow > :first-child { border-left: 5px solid var(--cc) !important; border-radius: 8px 0 0 8px; }
+html body .pcmp-rt tbody tr.pcmp-arow > :last-child { border-right: 1px solid color-mix(in srgb, var(--cc) 45%, #fff) !important; border-radius: 0 8px 8px 0; }
+.pcmp-rt .pcmp-air .pcmp-title { font-weight: 800; font-size: .86rem; line-height: 1.2; }
+.pcmp-rt .pcmp-air .pcmp-name, .pcmp-card .pcmp-name { color: var(--cch) !important; text-decoration: none; }
+.pcmp-rt .pcmp-tags, .pcmp-card .pcmp-tags { margin-top: 2px; }
+.pcmp-rt .pcmp-tags .pcmp-imp-hl, .pcmp-card .pcmp-tags .pcmp-imp-hl { font-size: .66rem; padding: 0 4px; }
+.pcmp-rt .pcmp-sel, .pcmp-card .pcmp-sel { display: block; margin-top: 3px; max-width: 170px; width: 100%; min-height: 26px; font-size: .72rem; padding: 1px 4px; }
+.pcmp-mode { display: flex; flex-wrap: wrap; gap: 3px; align-items: center; }
+.pcmp-mb { display: inline-block; padding: 1px 6px; border-radius: 999px; background: #e6f4ec; border: 1px solid #0f8a5f; color: #0b5d40; font-weight: 700; font-size: .7rem; white-space: nowrap; }
+.pcmp-mcrit { display: block; flex-basis: 100%; font-size: .7rem; font-weight: 800; color: #8a0f0c; background: linear-gradient(transparent 20%, #ffd1cf 20%); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.pcmp-tk2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 5px; }
+.pcmp-tk2 .pcmp-price { font-size: .98rem; font-weight: 800; }
+.pcmp-tk2 .pcmp-cls-pill { font-size: .64rem; }
+.pcmp-td-fee .pcmp-price-sm { font-size: .92rem; font-weight: 800; }
+.pcmp-td-fee .pcmp-sub, .pcmp-card .pcmp-sub { display: block; font-size: .66rem; }
+.pcmp-td-fee .pcmp-src, .pcmp-card .pcmp-src { display: none; }
+.pcmp-fees2 { display: flex; flex-direction: column; gap: 1px; font-size: .76rem; }
+.pcmp-f2 small { color: #3b4768; font-size: .66rem; margin-right: 2px; }
+.pcmp-tot2 { display: inline-block; border: 2.5px solid var(--cc) !important; border-radius: 8px; background: #fff; padding: 3px 7px; min-width: 0; }
+.pcmp-tot2 .pcmp-big { display: block; font-size: .98rem; line-height: 1.15; color: #050d26; white-space: nowrap; }
+.pcmp-tot2 .pcmp-sub { display: block; font-size: .62rem; line-height: 1.15; color: #3b4768; max-width: 150px; }
+.pcmp-cta2 { display: inline-block; padding: 5px 8px; border-radius: 8px; background: #0b1a44; color: #f0d58c !important; font-weight: 700; font-size: .72rem; text-decoration: none; white-space: nowrap; border: 1px solid #d9b765; }
+.pcmp-cta2:hover { background: #14275e; }
+@media (max-width: 1023px) {
+  .pcmp-rows { display: none; }
+  .pcmp-cards { display: grid; gap: 8px; }
+  .pcmp-card { border: 1px solid color-mix(in srgb, var(--cc) 45%, #fff); border-left: 5px solid var(--cc); border-radius: 10px; background: var(--cct); padding: 7px 9px; min-width: 0; }
+  .pcmp-card-h .pcmp-title { font-weight: 800; font-size: .95rem; }
+  .pcmp-card .pcmp-sel { max-width: 100%; min-height: 36px; font-size: 16px; }
+  .pcmp-card-mode { margin: 4px 0; }
+  .pcmp-card-g { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; margin: 0; }
+  .pcmp-card-g > div { min-width: 0; }
+  .pcmp-card-g dt { font-size: .66rem; color: #3b4768; font-weight: 700; }
+  .pcmp-card-g dd { margin: 0; font-size: .82rem; }
+  .pcmp-card-fees { grid-column: 1 / -1; }
+  .pcmp-card-fees .pcmp-fees2 { flex-direction: row; flex-wrap: wrap; gap: 2px 12px; }
+  .pcmp-card-b { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+  .pcmp-card-tot { display: flex; align-items: center; gap: 6px; }
+  .pcmp-card-tl { font-weight: 800; font-size: .74rem; }
+  .pcmp-card .pcmp-cta2 { min-height: 40px; display: inline-flex; align-items: center; font-size: .8rem; }
+}
+@media print { .pcmp-cards { display: none !important; } .pcmp-rows { display: block !important; overflow: visible; } }
+
+
+/* p7 compact rows */
+@media (min-width:1024px){
+  html body .pcmp-rt { border-spacing: 0 3px; table-layout: fixed; }
+  html body .pcmp-rt tbody tr.pcmp-arow > * { padding: 3px 6px !important; }
+  .pcmp-rt thead th:nth-child(1) { width: 23%; } .pcmp-rt thead th:nth-child(2) { width: 15%; } .pcmp-rt thead th:nth-child(3) { width: 13%; }
+  .pcmp-rt thead th:nth-child(4) { width: 11%; } .pcmp-rt thead th:nth-child(5) { width: 14%; } .pcmp-rt thead th:nth-child(6) { width: 14%; } .pcmp-rt thead th:nth-child(7) { width: 10%; }
+  .pcmp-rt .pcmp-air { display: grid; grid-template-columns: minmax(0,1fr); gap: 1px; }
+  .pcmp-rt .pcmp-tags { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .pcmp-rt .pcmp-tags .pcmp-imp-hl, .pcmp-rt .pcmp-tags .pcmp-b { white-space: nowrap; }
+  .pcmp-rt .pcmp-sel { margin-top: 1px; max-width: 100%; min-height: 22px; height: 22px; }
+  .pcmp-tk2 .pcmp-b, .pcmp-tk2 .pcmp-imp-hl { font-size: .64rem; padding: 0 4px; line-height: 1.4; }
+  .pcmp-tot2 .pcmp-sub { max-width: none; }
+  /* Desk: comparison first in the result column, file header + short answer right below it */
+  .pcc2-desk #gen-out { display: flex; flex-direction: column; }
+  .pcc2-desk #gen-out > #gen-compare { order: -1; }
+  .pcc2-desk .gen-bar { order: -2; }
+  .pcc2-desk #gen-result { display: flex; flex-direction: column; }
+  .pcc2-desk #gen-out > header.gen-wl { padding: 2px 10px !important; }
+  .pcc2-desk #gen-out > header.gen-wl .gen-qr span { display: none; }
+  .pcc2-desk #gen-last { display: none !important; }
+}
+
+
+/* p7: desk 6 rows above the fold at 1366x768 */
+@media (min-width:1024px){
+  html body .pcmp-rt tbody tr.pcmp-arow > * { padding: 2px 6px !important; }
+  .pcmp-rt .pcmp-title, .pcmp-rt .pcmp-title .pcmp-name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+  .pcmp-tot2 .pcmp-sub { display: none; }
+  .pcmp-tot2 { padding: 2px 6px; }
+  .pcmp-rt .pcmp-sel { min-height: 20px; height: 20px; }
+  .pcc2-desk .gen-bar button { min-height: 26px !important; padding: 2px 10px !important; }
+  .pcc2-desk #gen-compare .ppc-ticket__head { display: none !important; }
+  .pcc2-desk #gen-out > header.gen-wl, .pcc2-desk #gen-answer { }
+}
+
+
+/* p7: rows with long "not verified" texts (ES/DE/IT) stay compact; CTA stays inside its cell */
+@media (min-width:1024px){
+  html body .pcmp-rt { table-layout: fixed; }
+  .pcmp-rt thead th:nth-child(1) { width: 22%; } .pcmp-rt thead th:nth-child(2) { width: 14%; } .pcmp-rt thead th:nth-child(3) { width: 12%; }
+  .pcmp-rt thead th:nth-child(4) { width: 11%; } .pcmp-rt thead th:nth-child(5) { width: 15%; } .pcmp-rt thead th:nth-child(6) { width: 13%; } .pcmp-rt thead th:nth-child(7) { width: 13%; }
+  .pcmp-td-fee .pcmp-b, .pcmp-fees2 .pcmp-unk, .pcmp-tot2 .pcmp-unk { font-size: .66rem; line-height: 1.2; padding: 0 3px; }
+  .pcmp-fees2, .pcmp-f2, .pcmp-f2 b { line-height: 1.2; }
+  .pcmp-cta2 { white-space: normal; text-align: center; max-width: 100%; box-sizing: border-box; font-size: .68rem; padding: 3px 5px; line-height: 1.2; }
+  html body .pcmp-rt { border-spacing: 0 2px; }
+}
+
+
+/* p7: PC rows, the date badge (exact / closest cached dates) stays on one line; full detail remains in the cell tooltip */
+@media (min-width:1024px){
+  .pcmp-rt .pcmp-tk2 .pcmp-b, .pcmp-rt .pcmp-tk2 .pcmp-imp-hl { white-space: nowrap; font-size: .6rem; padding: 0 3px; }
+  .pcmp-rt thead th:nth-child(1) { width: 21%; } .pcmp-rt thead th:nth-child(2) { width: 14%; } .pcmp-rt thead th:nth-child(3) { width: 16%; }
+  .pcmp-rt thead th:nth-child(4) { width: 10%; } .pcmp-rt thead th:nth-child(5) { width: 15%; } .pcmp-rt thead th:nth-child(6) { width: 12%; } .pcmp-rt thead th:nth-child(7) { width: 12%; }
+  .pcmp-rt .pcmp-tags .pcmp-b, .pcmp-rt .pcmp-tags .pcmp-imp-hl { font-size: .62rem; }
+}
+
