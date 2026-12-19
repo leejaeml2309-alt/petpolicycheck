@@ -708,18 +708,20 @@ function copies(P){
 }
 
 /* ---------- open / create ---------- */
+/* p14 (Marc, 19/12/2026): Pet Desk Pro calculation overlay (same pattern as the planner loading state), closed in a finally block */
+function p14Hide(){try{if(window.PCCCalcOverlay)window.PCCCalcOverlay.hide();}catch(e){}}
 function openRef(ref){
   $('#gen-out').innerHTML='<p class="gen-wait">'+esc(t('gen_loading'))+'</p>';S._ref=ref;goto(5);
   call('passport',{ref:ref}).then(function(j){
-    if(j._status!==200){$('#gen-out').innerHTML='<p class="gen-msg">'+esc(t('gen_err_open'))+' <a href="../">Pet Desk</a>'+(DL==='ja'?'。':'.')+'</p>';return;}
+    if(j._status!==200){$('#gen-out').innerHTML='<p class="gen-msg">'+esc(t('gen_err_open'))+' <a href="../">Pet Desk</a>'+(DL==='ja'?'。':'.')+'</p>';p14Hide();return;}
     var P=j.passport,r=P.route||{};
     if(r.dep&&airportById(r.dep))setDep(r.dep);
     S.from=r.from||S.from;S.to=r.to||S.to;S.state=r.state||'';S.airline=r.airline||'';S.pet=r.pet||'dog';S.date=r.date||'';S.ret=r.ret==='1'?'1':'0';S.retdate=r.retdate||'';S.pet_name=P.pet_name||'';
     if(S.airline&&!airlineById(S.airline)){var m=(D.airlines||[]).filter(function(a){return a.iata===String(S.airline).toUpperCase();})[0];S.airline=m?m.id:'';}
     var go=function(FJ){renderResult(P,j,FJ);};
-    if(j.plan==='pro'){var rDate=S.retdate||(function(){if(!S.date)return '';var d=new Date(S.date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+7);return d.toISOString().slice(0,10);})();call('pro-fares',{from:S.dep,dest_airport:S.arr,depart_date:S.date,return_date:rDate,cls:S.cls,airlines:deskSelectable()}).then(function(f){go(f._status===200?f:null);});}else go(null);
+    if(j.plan==='pro'){var rDate=S.retdate||(function(){if(!S.date)return '';var d=new Date(S.date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+7);return d.toISOString().slice(0,10);})();call('pro-fares',{from:S.dep,dest_airport:S.arr,depart_date:S.date,return_date:rDate,cls:S.cls,airlines:deskSelectable()}).then(function(f){go(f._status===200?f:null);}).catch(function(){go(null);}).finally(p14Hide);}else{try{go(null);}finally{p14Hide();}}
     try{history.replaceState(null,'','?ref='+encodeURIComponent(ref));}catch(e){}
-  });
+  }).catch(function(){p14Hide();});
 }
 /* 16/12/2026 (Marc via Manager, point H): a recalculation updates the open client file (same reference, same QR code,
    modification date updated) instead of creating a new one. A new file is created only on the first calculation,
@@ -736,14 +738,14 @@ function p12Local(err){
   var route={from:S.from,dep:S.dep,to:S.to,state:S.state,airline:S.airline,pet:S.pet,date:S.date,ret:S.ret,retdate:S.ret==='1'?S.retdate:''};
   var P={pet_name:S.pet_name||'',client_ref:S.client_ref,route:route,langs:[S.l1,S.l2],created_at:new Date().toISOString()};
   var NN=P12_NOTE[err==='agency_name_required'?'noagency':'other'];var note=NN[DL]||NN.en;
-  var go=function(FJ){goto(5);try{renderResult(P,null,FJ);}catch(e){if(window.console)console.error(e);}
+  var go=function(FJ){try{goto(5);try{renderResult(P,null,FJ);}catch(e){if(window.console)console.error(e);}
     var out=$('#gen-out');if(out){var n=document.createElement('p');n.className='gen-msg p12-local-note';n.id='p12-local-note';n.setAttribute('role','status');n.textContent=note;out.insertBefore(n,out.firstChild);}
-    $('#gen-result').hidden=false;};
+    $('#gen-result').hidden=false;}finally{p14Hide();}};
   if(ACC&&ACC.plan==='pro'){var rDate=S.retdate||'';if(!rDate&&S.date){var d=new Date(S.date+'T12:00:00Z');d.setUTCDate(d.getUTCDate()+7);rDate=d.toISOString().slice(0,10);}
-    call('pro-fares',{from:S.dep,dest_airport:S.arr,depart_date:S.date,return_date:rDate,cls:S.cls,airlines:deskSelectable()}).then(function(f){go(f._status===200?f:null);});}else go(null);
+    call('pro-fares',{from:S.dep,dest_airport:S.arr,depart_date:S.date,return_date:rDate,cls:S.cls,airlines:deskSelectable()}).then(function(f){go(f._status===200?f:null);}).catch(function(){go(null);});}else go(null);
 }
 function create(forceNew){
-  if(!validate(4))return;
+  if(!validate(4)){p14Hide();return;}
   /* p12: Pro account without agency name -> the server would refuse (400 agency_name_required): render locally straight away, no failed request */
   if(ACC&&ACC.plan==='pro'&&!String(ACC.agency_name||'').trim()){readInputs();p12Local('agency_name_required');return;}
   if(S._ref&&forceNew!==true)return updateOpen();
@@ -753,8 +755,8 @@ var b=$('#gen-create');b.disabled=true;b.textContent=t('gen_creating');
     b.disabled=false;b.textContent=t('gen_create');
     if(j._status===200&&j.ref){try{localStorage.setItem('pd_home',S.from);}catch(e){}openRef(j.ref);}
     else if(ACC&&ACC.plan==='pro'&&j.error!=='quota_reached'){p12Local(j.error);}
-    else {msg(4,t('err_'+(j.error==='quota_reached'?'quota':(j.error||'generic'))));if(window.PCCDeskAfter){var pf=window.PCCDeskAfter;window.PCCDeskAfter=null;pf();}}
-  });
+    else {msg(4,t('err_'+(j.error==='quota_reached'?'quota':(j.error||'generic'))));if(window.PCCDeskAfter){var pf=window.PCCDeskAfter;window.PCCDeskAfter=null;pf();}p14Hide();}
+  }).catch(function(){b.disabled=false;b.textContent=t('gen_create');p14Hide();});
 }
 function updateOpen(){
   var ref=S._ref,b=$('#gen-create');b.disabled=true;b.textContent=t('gen_creating');
@@ -765,8 +767,8 @@ function updateOpen(){
     if(j._status===404&&j.error==='action'){ /* server not yet updated: previous behaviour (a new file) */ S._ref=null;create(true);return;}
     if(j._status===404){S._ref=null;create(true);return;}
     if(ACC&&ACC.plan==='pro'){p12Local(j.error);return;}
-    msg(4,t('err_'+(j.error||'generic')));
-  });
+    msg(4,t('err_'+(j.error||'generic')));p14Hide();
+  }).catch(function(){b.disabled=false;b.textContent=t('gen_create');p14Hide();});
 }
 function prefill(){
   var ps=(ACC&&ACC.passports)||[],home='US',cnt={};

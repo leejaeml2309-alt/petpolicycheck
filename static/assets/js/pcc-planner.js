@@ -1135,6 +1135,9 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     if (ca && ca.state === 'no' && (c.hold === 'yes' || c.hold === 'cargo')) critical.push(T.crit_hold_only);
     if (ca && ca.note) critical.push({ label: airlineName(slug) + ' · ' + (T['cls_' + st.cls] || st.cls) + ':', text: ca.note, noTranslate: true });
     var cabin = { allowed: allowed, critical: critical };
+    /* p14: exact transport mode for this pet on this airline */
+    var p14Cabin = c.cabin !== 'no' && !(ca && ca.state === 'no'), p14Hold = c.hold === 'yes';
+    var modeExact = p14Cabin && p14Hold ? 'both' : p14Hold ? 'hold' : 'cabin';
     /* (4) Estimated vet fees (excluded from official subtotal) */
     var vet = [], oc = originCountry(st.from), FD = R.field || {}, rt = R.routes && R.routes[st.to];
     if (oc === 'US' && FD.clinic_health_certificate_usd) {
@@ -1160,7 +1163,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
         admin.push({ label: T.perm_q, html: '<span class="pcmp-unk">' + esc(T.perm_nv) + '</span>' + (cp ? ' · <a href="' + esc(cp) + '">' + esc(T.perm_see) + '</a>' : '') });
       }
     }
-    return { slug: slug, name: airlineName(slug), head: head, ticket: ticket, fee: fee, cabin: cabin, vet: vet, admin: admin };
+    return { slug: slug, name: airlineName(slug), head: head, ticket: ticket, fee: fee, cabin: cabin, vet: vet, admin: admin, modeExact: modeExact };
   }
   function compareHtml(cols, pool, CL, P, res) {
     var T = window.PCCCompare.labels(LANG);
@@ -1173,7 +1176,9 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       groupLabels: { direct: T.g_direct, unconf: T.g_unconf, check: T.g_check },
       srcLabel: T.src,
       fxDate: window.PCCCompare.fxDate(LANG),
-      fxSrc: window.PCCCompare.fxSrc()
+      fxSrc: window.PCCCompare.fxSrc(),
+      /* p14 (Marc, 19/12/2026): 0 cached Aviasales fare -> table still shown, ticket column links to live Aviasales */
+      nofare: !!st.p14NoFare
     });
   }
   function cmpRerender() { var calc = document.getElementById('pcc2-calc'); if (calc) calc.click(); else render(); }
@@ -1289,7 +1294,12 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       seenLoad(fl);
     } else if (sel) bud.innerHTML = compareHtml(PK.cols, PK.pool, PK.CL, P, fres);
     else bud.innerHTML = safeBlockHtml(PK, fres) || zeroBlockHtml() || ('<p class="pl2-unv-short"><span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span> ' + esc(beforeFilter ? t('f.none_mode') : t('k.no_airlines', { country: destName(st.to) })) + '</p>');
-    if (sel && PK.pool.length && PK.faresReady && !PK.priced.length) bud.innerHTML = safeBlockHtml(PK, fres);
+    /* p14 (Marc, 19/12/2026): Aviasales returned 0 cached fares but compatible airlines exist -> keep the comparison table
+       (up to 3 compatible airlines, existing eligibility / non-ticket-fee ranking) with a banner + Total note to add the Aviasales ticket price */
+    if (sel && PK.pool.length && PK.faresReady && !PK.priced.length) {
+      st.p14NoFare = true;
+      try { bud.innerHTML = compareHtml(PK.cols.slice(0, CMP_N), PK.pool, PK.CL, P, fres); } finally { st.p14NoFare = false; }
+    }
     if (!CUR) {
       $('pl2-timeline').innerHTML = '<p class="pl2-unv-short"><span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span> ' + esc(t('u.nobudget')) + '</p>';
     }

@@ -622,3 +622,12 @@ html[data-ppc-line][data-ppc-line] body main #pl2-app .pcc-sec .pcmp-rt thead th
 html[data-ppc-line][data-ppc-line] body main #pl2-app .pcc-sec .pcmp-rt thead th *, html body main #pl2-app .pcc-sec .pcmp-rt thead th * {
   color: #ffffff !important; -webkit-text-fill-color: #ffffff !important;
 }
+
+/* ===== 19/12/2026 p14 (Marc): public planner, 0 cached Aviasales fares -> comparison table kept ===== */
+.pcmp-nf-banner{margin:8px 0 10px;padding:10px 14px;border-radius:10px;border:1.5px solid #0b1a44;border-left:6px solid #d9b765;background:#eef2fb;color:#0b1a44!important;-webkit-text-fill-color:#0b1a44!important;font-weight:700;font-size:.92rem;line-height:1.4}
+.pcmp-mode-exact{display:block;width:fit-content;margin:0 0 4px;padding:2px 8px;border-radius:999px;background:#0b1a44;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;font-weight:800;font-size:.78rem;white-space:nowrap}
+html body a.pcmp-nf-cta,html body a.pcmp-nf-cta:link,html body a.pcmp-nf-cta:visited,html body main #pl2-app a.pcmp-nf-cta{background:#0b1a44!important;background-color:#0b1a44!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;border:1px solid #d9b765!important;text-decoration:none!important}
+.pcmp-nf-tk{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.pcmp-nf-tk .pcmp-nf-cta-tk{white-space:normal;text-align:center}
+.pcmp-nf-tot .pcmp-big{display:block}
+.pcmp-nf-tot .pcmp-nf-totn{display:block;font-weight:700}

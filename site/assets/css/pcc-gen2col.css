@@ -381,3 +381,19 @@ ul.pcmp-combo-list{background:#fff!important;max-height:min(420px,60vh);z-index:
 ul.pcmp-combo-list li{color:#0f172a!important;-webkit-text-fill-color:#0f172a!important;white-space:normal;padding:7px 12px;font-size:.9rem}
 ul.pcmp-combo-list li.is-act,ul.pcmp-combo-list li:hover{background:#eff6ff!important;color:#1d4ed8!important;-webkit-text-fill-color:#1d4ed8!important}
 html body main .pcc2-form.pcc2-form .pcmp-combo .pcmp-combo-in::placeholder{color:#475569!important;-webkit-text-fill-color:#475569!important;opacity:1!important}
+
+/* ===== 19/12/2026 p14 (Marc): Pet Desk Pro only ===== */
+/* Point 3: left form panel keeps a fixed height on PC (value computed once per layout by pcc-gen2col.js, never on scroll) */
+@media (min-width:1024px){
+  html.pcc2-desk-on .pcc2-desk > .pcc2-form{max-height:var(--pcc2-desk-h, calc(100vh - var(--pcc2-top,12px) - 12px - var(--pcc2-bot,0px)))!important}
+}
+/* Point 2: calculation overlay while the client file is calculated */
+.pcc2-ov{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;background:rgba(5,13,38,.62);padding:16px}
+.pcc2-ov[hidden]{display:none!important}
+.pcc2-ov-box{background:#0b1a44;color:#ffffff;border:2px solid #d9b765;border-radius:16px;padding:22px 28px;max-width:min(420px,92vw);text-align:center;box-shadow:0 18px 48px rgba(0,0,0,.45)}
+.pcc2-ov-spin{width:42px;height:42px;margin:0 auto 12px;border-radius:50%;border:4px solid rgba(255,255,255,.25);border-top-color:#d9b765;animation:pcc2spin .8s linear infinite}
+@keyframes pcc2spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.pcc2-ov-spin{animation-duration:2.4s}}
+.pcc2-ov .pcc2-ov-t{margin:0 0 6px;font-weight:800;font-size:1.1rem;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+.pcc2-ov .pcc2-ov-s{margin:0;font-size:.9rem;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+html.pcc2-calc-busy .pcc2-calc-btn,html.pcc2-calc-busy .pcc2-again{opacity:.7;cursor:progress}
