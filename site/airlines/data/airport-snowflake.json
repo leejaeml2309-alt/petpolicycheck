@@ -1171,34 +1171,47 @@
  {
   "slug": "korean-air",
   "name": "Korean Air",
-  "status": "unconfirmed",
-  "verified": "Not yet verified. Last check attempt: Oct 22, 2026",
-  "source": "https://www.koreanair.com/contents/plan-your-travel/special-help/traveling-with-pets",
-  "summary": "See policy",
+  "status": "verified",
+  "verified": "Last verified Dec 22, 2026",
+  "source": "https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets",
+  "summary": "Cabin: Yes · Hold: Yes",
   "cabin": {
-   "status": "Check with airline",
-   "pets_in_cabin": "Check with airline",
-   "species": "Check with airline",
-   "size": "Check with airline",
-   "weight": "Check with airline",
-   "size_cabin": [],
-   "weight_cabin": [],
-   "carrier_type": []
+   "status": "Yes",
+   "pets_in_cabin": "Yes, for dogs, cats and pet birds 8 weeks or older, if the request is approved in advance (at least 48 hours before international flights, 24 hours before domestic flights). One animal per passenger in the cabin.",
+   "species": "Dogs, cats and pet birds. Not accepted: ferocious dogs listed in the Enforcement Rule of Korea’s Animal Protection Act (and their mixes), pets with violent tendencies, pets given sedatives or sleeping pills, pregnant pets and pets with a strong odor.",
+   "size": "Up to 32 cm (12.5 in) wide × 45 cm (17.5 in) deep × 19 cm (7.5 in) high, wheels included. Soft carriers up to 25 cm (10 in) high are allowed only if they are no more than 19 cm high when pressed down. The carrier must fit under the seat in front.",
+   "weight": "7 kg (15 lb) for the pet and carrier together",
+   "size_cabin": [
+    "Up to 32 cm (12.5 in) wide × 45 cm (17.5 in) deep × 19 cm (7.5 in) high, wheels included",
+    "Soft carriers up to 25 cm (10 in) high only if no more than 19 cm high when pressed down"
+   ],
+   "weight_cabin": [
+    "7 kg (15 lb) for the pet and carrier together"
+   ],
+   "carrier_type": [
+    "Soft or hard"
+   ]
   },
   "hold": {
-   "status": "Check with airline",
-   "option": "Check with airline",
-   "crate": [],
-   "size_hold": [],
-   "weight_hold": [],
-   "breed": "Check with airline",
-   "seasonal": "",
+   "status": "Yes",
+   "option": "Yes, in the hold as checked baggage, for pets at least 16 weeks old, up to 45 kg with the crate, up to two animals per passenger (three per passenger in total).",
+   "crate": [
+    "Length + width + height 291 cm (114 in) or less, up to 84 cm (33 in) high"
+   ],
+   "size_hold": [
+    "Length + width + height 291 cm (114 in) or less, up to 84 cm (33 in) high"
+   ],
+   "weight_hold": [
+    "45 kg (99 lb) for the pet and crate together; transport may be restricted above 32 kg (70 lb) in some countries"
+   ],
+   "breed": "Snub-nosed (brachycephalic) breeds, including mixes, cannot travel in the hold; cabin only if the cabin conditions are met. Ferocious dogs and their mixes are restricted from traveling.",
+   "seasonal": "Checked pets restricted on domestic flights from June through September.",
    "season_notes": [],
-   "route": "Check with airline",
+   "route": "No pets in the cabin or as checked baggage to or from Australia, New Zealand, Hong Kong or the UK. Checked pets restricted on Boeing 737 and Airbus A321 aircraft on all international flights. Pets not allowed in First Class and Prestige Class on some aircraft.",
    "snub": {
     "hold_status": "Refused",
     "hold": "Hold/checked baggage refused: animals at risk of breathing difficulty or death during air travel that are snub-nosed breeds, including mixes with non-snub-nosed breeds, cannot travel as checked baggage in the cargo hold (화물칸으로 위탁 운송 불가).",
-    "conditions": "Source is the Korean passenger guide page, section '운송제한 반려동물'. Exact rule: snub-nosed animals (incl. mixes) cannot go as checked baggage in the hold; cabin only if cabin conditions are met. Old English URL https://www.koreanair.com/contents/plan-your-travel/special-help/traveling-with-pets returns page-not-found / blocked. Cargo pages still refuse brachy as cargo (effective 1 Oct 2020).",
+    "conditions": "Source is the Korean passenger guide page, section '운송제한 반려동물'. Exact rule: snub-nosed animals (incl. mixes) cannot go as checked baggage in the hold; cabin only if cabin conditions are met. Cargo pages still refuse brachy as cargo (effective 1 Oct 2020).",
     "checked": "Checked Nov 9, 2026",
     "season": []
    }

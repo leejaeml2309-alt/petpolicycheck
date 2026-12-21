@@ -216,17 +216,17 @@
     "korean-air": {
       "name": "Korean Air",
       "business": {
-        "value": null,
-        "status": "not_published"
+        "value": "accepted",
+        "status": "verified"
       },
       "first": {
-        "value": null,
-        "status": "not_published"
+        "value": "accepted",
+        "status": "verified"
       },
-      "source": "https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets/guide?hl=en",
-      "checked_at": "2026-12-15 12:09 KST",
-      "note": "L'ancienne URL .../special-help/traveling-with-pets renvoie « Page cannot be found ». Page actuelle lue : « Restrictions on traveling with a pet will vary depending on the aircraft, cabin class, and entry/exit regulations at the specific airport. » et siège désigné pour animaux ; aucune classe nommée ni exclue → not_published. Sièges de sortie de secours interdits.",
-      "public_note": "Restrictions on traveling with a pet vary depending on the aircraft, cabin class, and entry/exit regulations at the specific airport."
+      "source": "https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets",
+      "checked_at": "2026-12-22 08:33 KST",
+      "note": "Page officielle lue le 2026-12-22 08:33 KST : « Pets are not permitted in First Class and Prestige Class on some aircraft types, as the seat structure does not allow for storage underneath. » Prestige = classe affaires de Korean Air. Admis sauf sur certains types d'appareil → accepted + public_note (même traitement qu'American, premium refusé sur certains appareils).",
+      "public_note": "Pets are not permitted in First Class and Prestige Class on some aircraft types, as the seat structure does not allow for storage underneath."
     },
     "jal": {
       "name": "Japan Airlines (JAL)",

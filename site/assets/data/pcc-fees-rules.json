@@ -86,9 +86,15 @@
       "hold_usd": null
     },
     "korean-air": {
-      "cabin_usd": null,
-      "hold": "check",
-      "hold_usd": null
+      "cabin_usd": [
+        300,
+        300
+      ],
+      "hold": "yes",
+      "hold_usd": [
+        300,
+        600
+      ]
     },
     "lufthansa": {
       "cabin_usd": [
@@ -3829,11 +3835,11 @@
         600
       ],
       "cabin_usd_note": "Long-haul (incl. USA-Korea), cabin or hold, pet + carrier 32 kg or less, one way: USD 300 / KRW 300,000 per cage. Hold 33-45 kg long-haul: USD 600 / KRW 600,000.",
-      "new_fares_note": "Korean Air announces new pet fares from 17 Dec 2026 on some routes (e.g. Incheon-London/Istanbul/Sydney: USD 200 / KRW 200,000 for 32 kg or less); no USA-Korea route listed.",
+      "new_fares_note": "Since 17 Dec 2026, Korean Air applies new pet fares on some routes (e.g. Incheon-London/Istanbul/Sydney: USD 200 / KRW 200,000 for 32 kg or less); no USA-Korea route listed.",
       "source": "https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets",
       "source_fees": "https://www.koreanair.com/contents/footer/others/service-fees",
-      "checked": "2026-12-15",
-      "note": "Repris de la fiche Korean Air vérifiée le 15/12/2026, branche content/korean-air-20261215 (commit f196c056b), poussée sur origin. Pages officielles Korean Air inaccessibles depuis la box (403) : chiffres recoupés avec la copie officielle enregistrée /workspace/korean-air-20261215/sources/pets-en.md."
+      "checked": "2026-12-22",
+      "note": "From the Korean Air sheet verified on the official Korean Air pages on 22 Dec 2026."
     },
     "lufthansa": {
       "verified": true,

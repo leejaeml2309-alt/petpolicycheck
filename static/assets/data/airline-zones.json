@@ -1373,11 +1373,11 @@
    "cabin_banned_zones": [
     {
      "zone": "United Kingdom (to/from)",
-     "scope": "cabin",
-     "type": "cabin_banned",
+     "scope": "all",
+     "type": "pets_banned",
      "status": "verified",
      "source_url": "https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets",
-     "read_at": "2026-12-15 09:02 KST",
+     "read_at": "2026-12-22 08:33 KST",
      "official_quote": "Due to government regulations in the UK, pets are not accepted in the cabin or as checked baggage."
     },
     {
@@ -1386,8 +1386,26 @@
      "type": "pets_banned",
      "status": "verified",
      "source_url": "https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets",
-     "read_at": "2026-12-15 09:02 KST",
+     "read_at": "2026-12-22 08:33 KST",
      "official_quote": "Due to government regulations in Hong Kong, pets are not accepted on-board or as checked baggage."
+    },
+    {
+     "zone": "Australia (to/from)",
+     "scope": "all",
+     "type": "pets_banned",
+     "status": "verified",
+     "source_url": "https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets",
+     "read_at": "2026-12-22 08:33 KST",
+     "official_quote": "Due to government regulations in Australia, pets are not accepted in the cabin or as checked baggage."
+    },
+    {
+     "zone": "New Zealand (to/from)",
+     "scope": "all",
+     "type": "pets_banned",
+     "status": "verified",
+     "source_url": "https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets",
+     "read_at": "2026-12-22 08:33 KST",
+     "official_quote": "Due to government regulations in New Zealand, pets are not accepted in the cabin or as checked baggage."
     }
    ],
    "fees": [
@@ -1401,9 +1419,9 @@
      ],
      "status": "verified",
      "source_url": "https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets",
-     "read_at": "2026-12-15",
+     "read_at": "2026-12-22 08:33 KST",
      "official_quote": "Long-haul routes, including USA ↔ Korea, cabin or hold, 32 kg or less: USD 300 / KRW 300,000 per cage, one way.",
-     "note": "Fiche Korean Air vérifiée le 15/12/2026. Nouveaux tarifs annoncés à partir du 17/12/2026 sur certaines routes (Incheon-Londres/Istanbul/Sydney), aucune route USA-Corée."
+     "note": "Korean Air sheet verified Dec 22, 2026. Since Dec 17, 2026 new pet fares apply on some routes (Incheon-London/Istanbul/Sydney); no USA-Korea route listed."
     },
     {
      "service": "hold (33-45 kg)",
@@ -1415,7 +1433,7 @@
      ],
      "status": "verified",
      "source_url": "https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets",
-     "read_at": "2026-12-15",
+     "read_at": "2026-12-22 08:33 KST",
      "official_quote": "Hold, 33–45 kg: USD 600 / KRW 600,000 per cage on long-haul routes."
     },
     {
@@ -1428,7 +1446,7 @@
      ],
      "status": "verified",
      "source_url": "https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets",
-     "read_at": "2026-12-15",
+     "read_at": "2026-12-22 08:33 KST",
      "official_quote": "Short-haul (Japan, China, Taiwan, Hong Kong, Macao, Mongolia) USD 150 / KRW 150,000"
     },
     {
@@ -1441,7 +1459,7 @@
      ],
      "status": "verified",
      "source_url": "https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets",
-     "read_at": "2026-12-15",
+     "read_at": "2026-12-22 08:33 KST",
      "official_quote": "medium-haul (Southeast and Southwest Asia, Guam, Palau) USD 225 / KRW 225,000"
     }
    ]

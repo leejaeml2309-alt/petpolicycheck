@@ -48,15 +48,15 @@
   "recent_changes": [
     {
       "date": "2026-12-17",
-      "summary": "New pet fares on some routes from Dec 17, 2026 (e.g. Incheon - London/Istanbul/Sydney: KRW 200,000 / USD 200 for 32 kg or less); no USA-Korea route listed.",
+      "summary": "Since Dec 17, 2026, new pet fares apply on some routes (e.g. Incheon - London/Istanbul/Sydney: KRW 200,000 / USD 200 for 32 kg or less); no USA-Korea route listed.",
       "source_url": "https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets",
       "official": true,
       "expires": null
     }
   ],
   "notes": "Advance request and approval required: at least 48 hours before international flights, 24 hours before domestic flights.",
-  "last_verified": "2026-12-15",
+  "last_verified": "2026-12-22",
   "needs_review": false,
   "content_hashes": {},
-  "last_checked": "2026-12-15"
+  "last_checked": "2026-12-22"
 }

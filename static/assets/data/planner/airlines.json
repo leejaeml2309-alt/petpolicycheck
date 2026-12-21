@@ -1517,40 +1517,70 @@
     "iata": "KE",
     "iata_source": "data/airlines/korean-air.json",
     "page_url": "https://petpolicycheck.com/airlines/korean-air.html",
-    "cabin": null,
-    "hold": null,
+    "cabin": true,
+    "hold": true,
     "cargo": null,
-    "cabin_as_stated": "Check with airline",
-    "hold_or_cargo_as_stated": "Check with airline",
-    "species_allowed": null,
-    "species_as_stated": "Check with airline",
+    "cabin_as_stated": "Yes, for dogs, cats and pet birds 8 weeks or older, if the request is approved in advance (at least 48 hours before international flights, 24 hours before domestic flights). One animal per passenger in the cabin.",
+    "hold_or_cargo_as_stated": "Hold as checked baggage: yes, pets 16 weeks or older, up to 45 kg with crate. Cargo: Korean Air Cargo Specialized-LIVE carries live animals including pets; conditions and rates: check with airline.",
+    "species_allowed": [
+      "dogs",
+      "cats",
+      "birds"
+    ],
+    "species_as_stated": "Dogs, cats and pet birds",
     "cabin_max_weight": {
-      "kg": null,
-      "lb": null,
-      "as_stated": "Check with airline",
-      "scope": null,
+      "kg": 7,
+      "lb": 15,
+      "as_stated": "Total weight of the pet and pet carrier must be 7 kg (15 lb) or less",
+      "scope": "cabin",
       "notes": null,
       "conditions": [],
-      "weight_includes": null
+      "weight_includes": "carrier"
     },
-    "carrier_dimensions_as_stated": "Check with airline",
-    "hold_limits_as_stated": null,
-    "weight_as_stated": "Check with airline",
-    "fees": [],
-    "fees_as_stated": "Check with airline",
+    "carrier_dimensions_as_stated": "Up to 32 cm (12.5 in) wide x 45 cm (17.5 in) deep x 19 cm (7.5 in) high (up to 19 cm high including wheels). Soft carriers up to 25 cm (10 in) high are permitted, provided they are not more than 19 cm high when pressed down.",
+    "hold_limits_as_stated": "Total weight of the pet and pet carrier must be 45 kg (99 lb) or less; sum of length x width x height 291 cm (114 in) or less (up to 84 cm (33 in) high). Transport may be restricted when exceeding 32 kg (70 lb) in some countries.",
+    "weight_as_stated": "Cabin: 7 kg (15 lb) pet + carrier. Hold: 45 kg (99 lb) pet + crate.",
+    "fees": [
+      {
+        "route": "Long-haul (the Americas, Europe, Middle East, Africa, Oceania), cabin or hold, 32 kg or less, one way",
+        "amount": "USD 300 / KRW 300,000 per cage"
+      },
+      {
+        "route": "Long-haul, hold, 33-45 kg, one way",
+        "amount": "USD 600 / KRW 600,000 per cage"
+      },
+      {
+        "route": "Short-haul (Japan, China, Taiwan, Hong Kong, Macao, Mongolia), 32 kg or less",
+        "amount": "USD 150 / KRW 150,000"
+      },
+      {
+        "route": "Medium-haul (Southeast and Southwest Asia, Guam, Palau), 32 kg or less",
+        "amount": "USD 225 / KRW 225,000"
+      },
+      {
+        "route": "Korea domestic, 32 kg or less",
+        "amount": "KRW 30,000 (hold 33-45 kg: KRW 60,000)"
+      },
+      {
+        "route": "Service dog",
+        "amount": "Free of charge"
+      }
+    ],
+    "fees_as_stated": "Long-haul (incl. USA-Korea), cabin or hold, 32 kg or less, one way: USD 300 / KRW 300,000 per cage. Hold 33-45 kg long-haul: USD 600 / KRW 600,000.",
     "restrictions": {
-      "brachycephalic_as_stated": "Check with airline",
-      "breeds_as_stated": "Check with airline",
-      "routes_as_stated": "Check with airline",
+      "brachycephalic_as_stated": "Snub-nosed (brachycephalic) breeds, including mixes, cannot travel in the cargo hold (cabin only if cabin conditions are met).",
+      "breeds_as_stated": "Ferocious dogs as stated in the Enforcement Rule of the Animal Protection Act or pets with violent tendencies are not permitted (Tosa, Pit Bull Terrier, Rottweiler, Mastiff, Laika, Ovcharka, Kangal, Wolfdog and their mixes).",
+      "routes_as_stated": "No pets in the cabin or as checked baggage to or from Australia, New Zealand, Hong Kong or the UK. Checked pets restricted on Boeing 737 and Airbus A321 aircraft on all international flights and on domestic flights June-September. Pets not permitted in First Class and Prestige Class on some aircraft types.",
       "cargo_only_as_stated": null
     },
-    "service_animals_as_stated": "Check with airline",
+    "service_animals_as_stated": "Trained service dogs travel free of charge without a pet carrier.",
     "official_source_urls": [
-      "https://www.koreanair.com/contents/plan-your-travel/special-help/traveling-with-pets"
+      "https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets",
+      "https://www.koreanair.com/contents/footer/others/service-fees"
     ],
-    "verified_date": "2026-10-22",
-    "verification_status": "not_yet_verified",
-    "verification_as_stated": "Not yet verified. Last check attempt: Oct 22, 2026"
+    "verified_date": "2026-12-22",
+    "verification_status": "checked",
+    "verification_as_stated": "Last verified Dec 22, 2026"
   },
   {
     "id": "lufthansa",
