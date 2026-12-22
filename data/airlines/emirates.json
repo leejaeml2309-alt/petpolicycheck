@@ -1,0 +1,22 @@
+{
+  "slug": "emirates",
+  "name": "Emirates",
+  "iata": "EK",
+  "country": "United Arab Emirates",
+  "official_url": "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/",
+  "watch_urls": [
+    "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/",
+    "https://www.emirates.com/english/help/accessibility-hub/your-emirates-journey/before-the-flight/?section=Travelling+with+a+service+dog"
+  ],
+  "fetch_status": "ok",
+  "in_cabin_allowed": false,
+  "species": "Dogs and cats are NOT permitted in the cabin. Cabin exceptions only: falcons between Dubai and certain destinations in Pakistan, and accredited guide / psychiatric assistance dogs on specific regulated routes (>4 months old). Checked baggage (AVIH) on eligible routes: cats, dogs, pet birds and falcons.",
+  "max_carrier_dimensions": "Not applicable: Emirates carries no dogs or cats in the cabin (checked hold AVIH tiers: ≤150 cm / 59 in or 150–300 cm / 59–118 in; >300 cm must travel as manifested cargo)",
+  "max_combined_weight": "Hold (AVIH) fee tiers by animal + cage combined: ≤23 kg (≤150 cm), 24–32 kg (150–300 cm), >32 kg (150–300 cm). Max 2 adult animals up to 14 kg each in one container if accustomed to cohabitation.",
+  "fees": "Hold (AVIH) excess baggage, one way: ≤23 kg & ≤150 cm: USD 500 / CAD 700; 24–32 kg & 150–300 cm: USD 650 / CAD 900; >32 kg & 150–300 cm: USD 800 / CAD 1,150. Manifested cargo via Emirates SkyCargo: not published (quote-based).",
+  "checked_or_cargo": "Mandatory manifested cargo via Emirates SkyCargo for all itineraries ending in Dubai (UAE), total journey time >17 hours, Dubai transit >6 hours, cage >300 cm (118 in), CITES-listed animals, or countries barring checked-baggage entry. Checked hold (AVIH) allowed on eligible itineraries departing Dubai or transiting Dubai (≤6h transit, <17h total journey).",
+  "banned_breeds": "Further restrictions and import bans apply to certain species/breeds of cats and dogs (confirm with local Emirates office). CITES-listed animals must travel as cargo. Pregnant animals >1/3 gestation or having given birth within 48h are not accepted.",
+  "banned_routes": "All itineraries ending in Dubai (UAE) require cargo. Total journey >17h or Dubai connection >6h requires cargo. No birds (except some falcons) accepted for transit via Dubai between 1 May and 30 September. Emirates is not responsible for pet transport on other-airline segments.",
+  "service_animal_note": "Guide dogs and psychiatric assistance dogs (>4 months old) accepted free of charge in cabin on specific regulated routes (e.g. US, Canada, AU–NZ); other service animals travel in hold. Emotional support / therapy animals are treated as normal pets.",
+  "verified_iso": "2026-12-22"
+}

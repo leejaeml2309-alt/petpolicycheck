@@ -1943,5 +1943,77 @@
       "season_notes": [],
       "route": "No pets to/from USA, Canada, Australia, UK, or India→UAE."
     }
+  },
+  {
+    "slug": "qatar-airways",
+    "name": "Qatar Airways",
+    "status": "verified",
+    "verified": "Last verified Dec 22, 2026",
+    "source": "https://www.qatarairways.com/en/baggage/animals.html",
+    "summary": "Cabin (dogs/cats): No · Hold (AVIH): Yes (≤75 kg / 300 cm) / Cargo",
+    "cabin": {
+      "status": "No",
+      "pets_in_cabin": "No (dogs/cats)",
+      "species": "No dogs or cats in cabin (1 falcon in Economy or accredited service dogs on regulated routes only)",
+      "size": "Not applicable: Qatar Airways carries no dogs or cats in the cabin",
+      "weight": "Not applicable",
+      "size_cabin": [],
+      "weight_cabin": [],
+      "carrier_type": []
+    },
+    "hold": {
+      "status": "Yes",
+      "option": "Checked baggage (AVIH) up to 75 kg & 300 cm (USD 300 to/from Qatar; USD 450 all other routes). Over 75 kg, >300 cm, connecting from other airlines or to/from AU/NZ: Qatar Airways Cargo.",
+      "crate": [
+        "IATA rigid crate"
+      ],
+      "size_hold": [
+        "300 cm (118 in) L+W+H"
+      ],
+      "weight_hold": [
+        "75 kg"
+      ],
+      "breed": "Heat-sensitive / brachycephalic dog & cat breeds restricted (>21°C / 69.8°F risk); confirm with Qatar Airways.",
+      "seasonal": "",
+      "season_notes": [],
+      "route": "Mandatory cargo to/from Australia (MEL only) & New Zealand; no AVIH connections from other airlines."
+    }
+  },
+  {
+    "slug": "emirates",
+    "name": "Emirates",
+    "status": "verified",
+    "verified": "Last verified Dec 22, 2026",
+    "source": "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/",
+    "summary": "Cabin (dogs/cats): No · Hold (AVIH): Eligible routes (<17h) / Mandatory Cargo into DXB",
+    "cabin": {
+      "status": "No",
+      "pets_in_cabin": "No (dogs/cats)",
+      "species": "No dogs or cats in cabin (falcons DXB–Pakistan & accredited guide/psychiatric assistance dogs on regulated routes only)",
+      "size": "Not applicable: Emirates carries no dogs or cats in the cabin",
+      "weight": "Not applicable",
+      "size_cabin": [],
+      "weight_cabin": [],
+      "carrier_type": []
+    },
+    "hold": {
+      "status": "Yes",
+      "option": "Checked baggage (AVIH) on eligible routes <17h total journey & ≤6h DXB transit: USD 500 (≤23 kg & ≤150 cm), USD 650 (24–32 kg & 150–300 cm), USD 800 (>32 kg & 150–300 cm). Mandatory Emirates SkyCargo into Dubai (DXB), >17h, >6h transit, or >300 cm.",
+      "crate": [
+        "IATA rigid crate"
+      ],
+      "size_hold": [
+        "300 cm (118 in) L+W+H"
+      ],
+      "weight_hold": [
+        "≤23 kg / 24–32 kg / >32 kg tiers"
+      ],
+      "breed": "Restricted dog/cat species & import bans apply; CITES animals require cargo; no pregnant animals >1/3 gestation.",
+      "seasonal": "No birds (except some falcons) for DXB transit 1 May – 30 Sep.",
+      "season_notes": [
+        "1 May – 30 Sep bird transit embargo via Dubai"
+      ],
+      "route": "All itineraries ending in Dubai (DXB) require manifested cargo via Emirates SkyCargo."
+    }
   }
 ]

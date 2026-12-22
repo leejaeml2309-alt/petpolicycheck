@@ -663,18 +663,18 @@
       "has_page": false
     },
     {
-      "slug": "qatar",
+      "slug": "qatar-airways",
       "name": "Qatar Airways",
-      "page": null,
+      "page": "/airlines/qatar-airways.html",
       "pages": {
-        "en": null,
-        "es": null,
-        "fr": null,
-        "de": null,
-        "it": null,
-        "ja": null
+        "en": "/airlines/qatar-airways.html",
+        "es": "/es/airlines/qatar-airways.html",
+        "fr": "/fr/airlines/qatar-airways.html",
+        "de": "/de/airlines/qatar-airways.html",
+        "it": "/it/airlines/qatar-airways.html",
+        "ja": "/ja/airlines/qatar-airways.html"
       },
-      "has_page": false
+      "has_page": true
     },
     {
       "slug": "turkish",
@@ -757,6 +757,20 @@
         "de": "/de/airlines/air-india.html",
         "it": "/it/airlines/air-india.html",
         "ja": "/ja/airlines/air-india.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "emirates",
+      "name": "Emirates",
+      "page": "/airlines/emirates.html",
+      "pages": {
+        "en": "/airlines/emirates.html",
+        "es": "/es/airlines/emirates.html",
+        "fr": "/fr/airlines/emirates.html",
+        "de": "/de/airlines/emirates.html",
+        "it": "/it/airlines/emirates.html",
+        "ja": "/ja/airlines/emirates.html"
       },
       "has_page": true
     }

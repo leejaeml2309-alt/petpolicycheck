@@ -3862,6 +3862,127 @@
           "source_url": "https://www.airindia.com/in/en/frequently-asked-questions/pet-travel.html"
         }
       ]
+    },
+    "qatar-airways": {
+      "id": "qatar-airways",
+      "name": "Qatar Airways",
+      "cabin": "no",
+      "cabin_banned_zones": [
+        {
+          "zone": "All routes: dogs and cats do not travel in the cabin (falcons and service dogs only)",
+          "scope": "cabin",
+          "type": "cabin_banned",
+          "status": "verified",
+          "source_url": "https://www.qatarairways.com/en/baggage/animals.html",
+          "read_at": "2026-12-15 12:09 KST",
+          "official_quote": "Falcons and service dogs can travel on Qatar Airways flights with you in the cabin.",
+          "note": "Chiens et chats en bagage enregistré ou en fret."
+        },
+        {
+          "zone": "Australia or New Zealand (to/from): cargo only",
+          "scope": "all",
+          "type": "cargo_only",
+          "status": "verified",
+          "source_url": "https://www.qatarairways.com/en/baggage/animals.html",
+          "read_at": "2026-12-15 12:09 KST",
+          "official_quote": "Due to local regulations, animals must fly cargo if travelling to and from Australia or New Zealand."
+        }
+      ],
+      "fees": [
+        {
+          "service": "checked baggage (up to 75 kg)",
+          "amount": 300,
+          "currency": "USD",
+          "per": "per animal",
+          "zones": [
+            "To/From Qatar"
+          ],
+          "status": "verified",
+          "source_url": "https://www.qatarairways.com/en/baggage/animals.html",
+          "read_at": "2026-12-15 12:09 KST",
+          "official_quote": "Up to 75kg | To/From Qatar: USD 300/CAD 390"
+        },
+        {
+          "service": "checked baggage (up to 75 kg)",
+          "amount": 450,
+          "currency": "USD",
+          "per": "per animal",
+          "zones": [
+            "All other routes"
+          ],
+          "status": "verified",
+          "source_url": "https://www.qatarairways.com/en/baggage/animals.html",
+          "read_at": "2026-12-15 12:09 KST",
+          "official_quote": "All other routes: USD 450/CAD 590"
+        }
+      ],
+      "note": "Au-delà de 75 kg ou 300 cm : fret."
+    },
+    "emirates": {
+      "id": "emirates",
+      "name": "Emirates",
+      "cabin": "no",
+      "cabin_banned_zones": [
+        {
+          "zone": "All routes: dogs and cats do not travel in the cabin (falcons DXB–Pakistan and guide/assistance dogs only)",
+          "scope": "cabin",
+          "type": "cabin_banned",
+          "status": "verified",
+          "source_url": "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/",
+          "read_at": "2026-12-22 21:55 KST",
+          "official_quote": "Animals are not permitted in the cabin of Emirates flights, with the exception of falcons between Dubai and certain destinations in Pakistan, and Guide Dogs for the visually impaired."
+        },
+        {
+          "zone": "Itineraries ending in Dubai (UAE): mandatory cargo via Emirates SkyCargo",
+          "scope": "all",
+          "type": "cargo_only",
+          "status": "verified",
+          "source_url": "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/",
+          "read_at": "2026-12-22 21:55 KST",
+          "official_quote": "For all itineraries ending in Dubai, animals must be transported as cargo."
+        },
+        {
+          "zone": "Total journey >17 hours or Dubai transit >6 hours: mandatory cargo",
+          "scope": "all",
+          "type": "cargo_only",
+          "status": "verified",
+          "source_url": "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/",
+          "read_at": "2026-12-22 21:55 KST",
+          "official_quote": "live animals (including service dogs) that can be accepted as baggage per the rules above must be transported as cargo if the total journey time is more than 17 hours... Animals transiting through Dubai must also be transported as cargo if the flight connection time is more than 6 hours."
+        }
+      ],
+      "fees": [
+        {
+          "service": "hold_avih_tier1",
+          "scope": "animal + cage ≤23 kg & ≤150 cm (59 in)",
+          "amount": 500,
+          "currency": "USD",
+          "status": "verified",
+          "source_url": "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/",
+          "read_at": "2026-12-22 21:55 KST",
+          "official_quote": "When the animal and cage combined do not exceed 23kg and 59 inches (150 cm) | USD 500 / CAD 700"
+        },
+        {
+          "service": "hold_avih_tier2",
+          "scope": "animal + cage 24–32 kg & 150–300 cm (59–118 in)",
+          "amount": 650,
+          "currency": "USD",
+          "status": "verified",
+          "source_url": "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/",
+          "read_at": "2026-12-22 21:55 KST",
+          "official_quote": "When the animal and cage combined weight between 24 and 32kg and dimensions between 59 inches(150cm) and 118 inches(300cm) | USD 650 / CAD 900"
+        },
+        {
+          "service": "hold_avih_tier3",
+          "scope": "animal + cage >32 kg & 150–300 cm (59–118 in)",
+          "amount": 800,
+          "currency": "USD",
+          "status": "verified",
+          "source_url": "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/",
+          "read_at": "2026-12-22 21:55 KST",
+          "official_quote": "When the animal and cage combined weight is over 32kg and dimensions between 59 inches(150cm) and 118 inches(300cm) | USD 800 / CAD 1150"
+        }
+      ]
     }
   }
 }

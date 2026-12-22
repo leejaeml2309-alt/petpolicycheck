@@ -135,6 +135,23 @@
         350,
         350
       ]
+    },
+    "qatar-airways": {
+      "cabin_usd": null,
+      "hold": "yes",
+      "hold_usd": [
+        300,
+        450
+      ]
+    },
+    "emirates": {
+      "cabin_usd": null,
+      "hold": "yes",
+      "hold_usd": [
+        500,
+        650,
+        800
+      ]
     }
   },
   "origins": {
