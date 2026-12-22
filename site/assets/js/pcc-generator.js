@@ -149,6 +149,7 @@ function statusBadge(state){
   if(state==='verified'||state==='yes')return '<span class="gen-ok">'+esc(t('gen_st_verified'))+'</span>';
   if(state==='not_published')return window.PCCStatus?window.PCCStatus.badge('airline',DL):esc(t('gen_st_unverified'));
   if(state==='no')return '<span class="gen-no">✕ '+esc(t('gen_air_nocabin'))+'</span>';
+  if(state==='restricted')return '<span class="gen-cond">'+esc(t('gen_st_restricted'))+'</span>';
   return '<span class="gen-cond">'+esc(t('gen_st_unverified'))+'</span>';}
 function feeCell(z){return (z.state==='verified'?esc(t('fee_each',{fee:feeAmountText(z)}))+' · ':'')+statusBadge(z.state)+
   (z.classMultiplier?' <small>('+esc(t('gen_class_mult',{cls:t('gen_cls_'+{business:'bus',first:'first'}[S.cls]||'eco'),pct:Math.round((z.classMultiplier-1)*100)}))+')</small>':'');}

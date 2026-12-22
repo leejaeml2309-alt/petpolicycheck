@@ -52,6 +52,7 @@
     if (e.status === 'verified' && e.value === 'accepted') out.state = 'yes';
     else if (e.status === 'verified' && e.value === 'not_accepted') out.state = 'no';
     else if (e.status === 'verified' && e.value === 'no_such_cabin') out.state = 'nocabin';
+    else if (e.status === 'verified' && e.value === 'restricted') out.state = 'restricted';
     else if (e.status === 'not_published') out.state = 'not_published';
     else out.state = 'unverified';
     return out;
@@ -84,7 +85,7 @@
         var ce = classEntry(ctx.cls, slug, ctx.cabinClass);
         r.cls = ce;
         if (ce.state === 'no' || ce.state === 'nocabin') { r.bucket = 'hidden'; r.why = 'class_refused'; return r; }
-        if (ce.state !== 'yes' && r.bucket === 'main') { r.bucket = 'collapsed'; r.why = 'class_unspecified'; }
+        if (ce.state !== 'yes' && ce.state !== 'restricted' && r.bucket === 'main') { r.bucket = 'collapsed'; r.why = 'class_unspecified'; }
       }
     }
     return r;

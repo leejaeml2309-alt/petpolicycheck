@@ -83,13 +83,13 @@ window.PPC_COMPARE_ES = {
     "snub_text": "Las razas de perro de hocico chato o braquicéfalas no pueden viajar en el compartimento de equipaje; las razas «fuertes» necesitan jaulas reforzadas."
   },
   "korean-air": {
-    "cabin_text": "Consulte con la aerolínea",
-    "size_text": "Consulte con la aerolínea",
-    "weight_text": "Consulte con la aerolínea",
-    "fee_text": "Consulte con la aerolínea",
-    "hold_text": "Consulte con la aerolínea",
-    "snub_text": "Consulte con la aerolínea",
-    "verified_text": "Aún no verificado. Último intento de verificación: 22 oct 2026"
+    "cabin_text": "Sí",
+    "size_text": "Hasta 32 cm (12,5 in) de ancho × 45 cm (17,5 in) de fondo × 19 cm (7,5 in) de alto, ruedas incluidas; las transportadoras blandas de hasta 25 cm (10 in) de alto solo se admiten si no superan 19 cm al presionarlas. Primera clase y Prestige (Business): restringido, según el tipo de avión. Las mascotas no se admiten en Primera clase ni en clase Prestige en algunos tipos de avión, porque la estructura del asiento no permite guardar la transportadora debajo.",
+    "weight_text": "7 kg (15 lb) entre la mascota y la transportadora en cabina",
+    "fee_text": "Por jaula, solo ida, mascota + transportadora de 32 kg o menos, cabina o bodega: largo recorrido (Américas, Europa, Oriente Medio, África, Oceanía; incl. EE. UU.-Corea) 300 USD / 300 000 KRW; corto recorrido (Japón, China, Taiwán, Hong Kong, Macao, Mongolia) 150 USD / 150 000 KRW; medio recorrido (Sudeste y Sudoeste asiático, Guam, Palaos) 225 USD / 225 000 KRW; vuelos nacionales en Corea 30 000 KRW. Bodega 33–45 kg: el doble de la tarifa",
+    "hold_text": "Sí: en bodega como equipaje documentado, mascotas de al menos 16 semanas, hasta 45 kg con la jaula; jaula largo+ancho+alto de 291 cm o menos, hasta 84 cm de alto; no para razas de hocico chato; mascotas documentadas restringidas en Boeing 737 y Airbus A321 en vuelos internacionales",
+    "snub_text": "Las razas de hocico chato y sus cruces no pueden viajar en bodega; en cabina solo si se cumplen las condiciones de cabina",
+    "verified_text": "Última verificación: 22 dic 2026"
   },
   "finnair": {
     "size_text": "Cabina, en vuelos operados por Finnair y Norra: transportadoras blandas de 55 × 40 × 23 cm (21.7 × 15.7 × 9.1 in), con 23 cm como altura máxima comprimida; transportadoras rígidas de 35 × 30 × 20 cm (14.8 × 11.9 × 7.9 in). Medidas máximas de la jaula en bodega (largo × ancho × alto): 122 × 81 × 89 cm en Airbus A319, A320, A321, A330 y A350; 101 × 68 × 76 cm en Embraer E90 (Norra); 81 × 57 × 53 cm en ATR (Norra).",
