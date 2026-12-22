@@ -1,7 +1,7 @@
 {
   "meta": {
     "dataset": "PetPolicyCheck airline comparator — Snowflake 35, verbatim from airline pages",
-    "generated": "2026-12-01",
+    "generated": "2026-12-22",
     "count": 34,
     "note": "All prose fields are copied verbatim from the 35 verified /airlines/<slug>.html pages (or the page's Last verified line / airport-snowflake.json verified+source when the page has no verified paragraph). Numeric L×W×H and cabin weight are parsed from those verbatim strings only. Nothing is invented. If a field is not stated, the UI shows “Not listed — check airline”.",
     "branches": {
@@ -1580,6 +1580,70 @@
       "snub_text": "Allowed in cabin (at owner risk, vet advice recommended). Prohibited in cargo hold.",
       "verified_iso": "2026-12-22",
       "verified_text": "Last verified Dec 22, 2026"
+    },
+    {
+      "slug": "qatar-airways",
+      "name": "Qatar Airways",
+      "short": "Qatar Airways",
+      "branch": "D",
+      "region": "top-world",
+      "cabin": "no",
+      "cabin_text": "No for dogs & cats (Checked hold AVIH / Cargo; falcons & service dogs only in cabin)",
+      "size_text": "Not applicable: Qatar Airways carries no dogs or cats in the cabin (hold max 300 cm / 118 in)",
+      "size_mode": "na",
+      "dims": [],
+      "partial": {},
+      "weight_text": "Hold (AVIH): up to 75 kg (165 lb) with container",
+      "weight_mode": "check",
+      "weight_kg": null,
+      "weight_lb": null,
+      "weight_alts": [],
+      "fee_text": "Hold AVIH: USD 300 (to/from Qatar) · USD 450 (all other routes), ≤75 kg; >75 kg via Qatar Airways Cargo (not published)",
+      "hold_text": "Checked baggage (AVIH) up to 75 kg & 300 cm. Mandatory Qatar Airways Cargo if >75 kg, >300 cm, connecting from other airlines, or to/from Australia or New Zealand.",
+      "snub_text": "Heat-sensitive / brachycephalic dog and cat breeds are restricted (>21°C / 69.8°F heat-stroke risk); confirm breed eligibility with Qatar Airways before booking.",
+      "verified_iso": "2026-12-22",
+      "verified_text": "Last verified Dec 22, 2026",
+      "source_url": "https://www.qatarairways.com/en/baggage/animals.html",
+      "guide": "/airlines/qatar-airways.html",
+      "has_locale": {
+        "es": true,
+        "fr": true,
+        "de": true,
+        "it": true,
+        "ja": true
+      }
+    },
+    {
+      "slug": "emirates",
+      "name": "Emirates",
+      "short": "Emirates",
+      "branch": "D",
+      "region": "top-world",
+      "cabin": "no",
+      "cabin_text": "No for dogs & cats (Hold AVIH on eligible routes <17h / Mandatory Cargo into Dubai; falcons DXB–PK & guide dogs only)",
+      "size_text": "Not applicable: Emirates carries no dogs or cats in the cabin (hold max 300 cm / 118 in)",
+      "size_mode": "na",
+      "dims": [],
+      "partial": {},
+      "weight_text": "Hold (AVIH) tiers: ≤23 kg (≤150 cm) · 24–32 kg (150–300 cm) · >32 kg (150–300 cm)",
+      "weight_mode": "check",
+      "weight_kg": null,
+      "weight_lb": null,
+      "weight_alts": [],
+      "fee_text": "Hold AVIH: USD 500 (≤23 kg) · USD 650 (24–32 kg) · USD 800 (>32 kg); Cargo via Emirates SkyCargo not published",
+      "hold_text": "Mandatory Emirates SkyCargo for all itineraries ending in Dubai (DXB), total journey >17h, DXB transit >6h, or cage >300 cm. Checked hold (AVIH) on eligible routes departing/transiting DXB (<17h, ≤6h transit).",
+      "snub_text": "Restrictions and import bans apply to certain dog/cat species and breeds (confirm with local Emirates office). CITES animals require cargo; no pregnant animals >1/3 gestation.",
+      "verified_iso": "2026-12-22",
+      "verified_text": "Last verified Dec 22, 2026",
+      "source_url": "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/",
+      "guide": "/airlines/emirates.html",
+      "has_locale": {
+        "es": true,
+        "fr": true,
+        "de": true,
+        "it": true,
+        "ja": true
+      }
     }
   ]
 }

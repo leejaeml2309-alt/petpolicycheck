@@ -2502,5 +2502,65 @@
     "carrier_dimensions_as_stated": "17 × 10 × 9 in (43 × 25 × 23 cm) soft kennel, ventilated on 3 sides, no wheels",
     "hold_limits_as_stated": ">10 kg to 32 kg (22–70 lb) checked baggage (AVIH); >32 kg via Cargo. Brachycephalic breeds prohibited in hold.",
     "fees_as_stated": "Cabin: INR 7,500 domestic; USD 140 most intl; USD 160 Israel; USD 225 UAE dep./Singapore. Hold AVIH: INR 16,000 domestic; USD 350 intl."
+  },
+  {
+    "id": "qatar-airways",
+    "name": "Qatar Airways",
+    "iata": "QR",
+    "iata_source": "data/airlines/qatar-airways.json",
+    "page_url": "https://petpolicycheck.com/airlines/qatar-airways.html",
+    "cabin": false,
+    "hold": true,
+    "cargo": true,
+    "cabin_as_stated": "No for dogs & cats (only 1 falcon in Economy or accredited service dogs on regulated routes)",
+    "hold_or_cargo_as_stated": "Checked baggage (AVIH) up to 75 kg & 300 cm (USD 300 to/from Qatar; USD 450 all other routes). Over 75 kg, >300 cm, connecting from other airlines or to/from Australia/New Zealand: Qatar Airways Cargo.",
+    "species_allowed": [
+      "dogs",
+      "cats",
+      "birds"
+    ],
+    "species_as_stated": "Checked hold (AVIH): domesticated dogs, cats and birds",
+    "cabin_max_weight": {
+      "kg": null,
+      "lb": null,
+      "as_stated": "Not applicable (no dogs/cats in cabin)",
+      "scope": null,
+      "notes": null,
+      "conditions": [],
+      "weight_includes": null
+    },
+    "carrier_dimensions_as_stated": "Not applicable for dogs/cats in cabin (hold AVIH max 300 cm / 118 in total L+W+H)",
+    "hold_limits_as_stated": "Up to 75 kg (165 lb) combined pet + container and max 300 cm (118 in) L+W+H. Restricted heat-sensitive / brachycephalic breeds.",
+    "fees_as_stated": "Hold AVIH one way (≤75 kg): To/From Qatar USD 300 / CAD 390; All other routes USD 450 / CAD 590. Cargo (>75 kg / AU·NZ): not published (quote)."
+  },
+  {
+    "id": "emirates",
+    "name": "Emirates",
+    "iata": "EK",
+    "iata_source": "data/airlines/emirates.json",
+    "page_url": "https://petpolicycheck.com/airlines/emirates.html",
+    "cabin": false,
+    "hold": true,
+    "cargo": true,
+    "cabin_as_stated": "No for dogs & cats (only falcons DXB–Pakistan and accredited guide/psychiatric assistance dogs on regulated routes)",
+    "hold_or_cargo_as_stated": "Mandatory Emirates SkyCargo for all itineraries ending in Dubai (DXB), total journey >17h, DXB transit >6h or cage >300 cm. Checked hold (AVIH) on eligible routes departing/transiting DXB (<17h, ≤6h transit).",
+    "species_allowed": [
+      "dogs",
+      "cats",
+      "birds"
+    ],
+    "species_as_stated": "Eligible checked hold (AVIH): cats, dogs, pet birds and falcons",
+    "cabin_max_weight": {
+      "kg": null,
+      "lb": null,
+      "as_stated": "Not applicable (no dogs/cats in cabin)",
+      "scope": null,
+      "notes": null,
+      "conditions": [],
+      "weight_includes": null
+    },
+    "carrier_dimensions_as_stated": "Not applicable for dogs/cats in cabin (hold AVIH max 300 cm / 118 in total L+W+H)",
+    "hold_limits_as_stated": "Tiers: ≤23 kg (≤150 cm), 24–32 kg (150–300 cm), >32 kg (150–300 cm). Max 2 adults ≤14 kg each per container. Total journey <17h, DXB transit ≤6h.",
+    "fees_as_stated": "Hold AVIH one way: USD 500 (≤23 kg) / USD 650 (24–32 kg) / USD 800 (>32 kg). Emirates SkyCargo: not published (quote)."
   }
 ]

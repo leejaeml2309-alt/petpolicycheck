@@ -306,5 +306,23 @@ window.PPC_COMPARE_ES = {
     "fee_text": "Cabina: INR 7.500 doméstico; USD 140–225 internacional. Bodega AVIH: INR 16.000 doméstico; USD 350 intl",
     "hold_text": "Equipaje facturado (AVIH) >10–32 kg en jaula rígida IATA; >32 kg vía carga. No permitido hacia/desde EE. UU., Canadá, Australia, Reino Unido o India→EAU.",
     "snub_text": "Permitidas en cabina (con consejo veterinario). Prohibidas en bodega de carga."
+  },
+  "qatar-airways": {
+    "verified_text": "Última verificación: 22 dic 2026",
+    "cabin_text": "No para perros y gatos (bodega AVIH / carga; solo halcones en Economy y perros de asistencia)",
+    "size_text": "No aplica: Qatar Airways no transporta perros ni gatos en cabina (bodega máx. 300 cm)",
+    "weight_text": "Bodega (AVIH): hasta 75 kg (165 lb) con jaula",
+    "fee_text": "Bodega AVIH: USD 300 (hacia/desde Catar) · USD 450 (otras rutas) ≤75 kg; >75 kg vía Qatar Airways Cargo (no publicado)",
+    "hold_text": "Equipaje facturado (AVIH) hasta 75 kg y 300 cm. Carga obligatoria vía Qatar Airways Cargo si >75 kg, >300 cm, conexión desde otra aerolínea o hacia/desde Australia o Nueva Zelanda.",
+    "snub_text": "Razas sensibles al calor / braquicéfalas restringidas por riesgo de golpe de calor (>21 °C); confirmar directamente con Qatar Airways."
+  },
+  "emirates": {
+    "verified_text": "Última verificación: 22 dic 2026",
+    "cabin_text": "No para perros y gatos (bodega AVIH en rutas <17 h / carga obligatoria hacia Dubái; solo halcones DXB–PK y perros guía)",
+    "size_text": "No aplica: Emirates no transporta perros ni gatos en cabina (bodega máx. 300 cm)",
+    "weight_text": "Tramos bodega AVIH: ≤23 kg (≤150 cm) · 24–32 kg (150–300 cm) · >32 kg (150–300 cm)",
+    "fee_text": "Bodega AVIH: USD 500 (≤23 kg) · USD 650 (24–32 kg) · USD 800 (>32 kg); carga vía Emirates SkyCargo no publicada",
+    "hold_text": "Carga obligatoria vía Emirates SkyCargo en todo itinerario que termine en Dubái (DXB), viaje >17 h, escala >6 h o jaula >300 cm. Bodega AVIH en rutas elegibles (<17 h, escala ≤6 h).",
+    "snub_text": "Aplican restricciones y prohibiciones de importación para ciertas especies/razas (consultar oficina local de Emirates). Animales CITES solo como carga."
   }
 };

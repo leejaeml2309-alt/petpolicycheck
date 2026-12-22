@@ -1,0 +1,22 @@
+{
+  "slug": "qatar-airways",
+  "name": "Qatar Airways",
+  "iata": "QR",
+  "country": "Qatar",
+  "official_url": "https://www.qatarairways.com/en/baggage/animals.html",
+  "watch_urls": [
+    "https://www.qatarairways.com/en/baggage/animals.html",
+    "https://www.qatarairways.com/tradeportal/en/specialservices/Carriage-of-live-animals.html"
+  ],
+  "fetch_status": "ok",
+  "in_cabin_allowed": false,
+  "species": "Dogs and cats are NOT permitted in the cabin. Cabin exceptions only: 1 falcon per passenger in Economy Class (route fees apply) and accredited service dogs on specific regulated routes (Article 18). Checked baggage (AVIH): domesticated dogs, cats and birds.",
+  "max_carrier_dimensions": "Not applicable: Qatar Airways carries no dogs or cats in the cabin (checked hold AVIH max 300 cm / 118 in total L+W+H)",
+  "max_combined_weight": "Hold (AVIH): up to 75 kg (165 lb) combined pet + container. Over 75 kg or over 300 cm (118 in): Qatar Airways Cargo.",
+  "fees": "Hold (AVIH), one way: To/From Qatar (up to 75 kg): USD 300 / CAD 390. All other routes (up to 75 kg): USD 450 / CAD 590. Over 75 kg or >300 cm: Qatar Airways Cargo (not published, quote-based). Falcons in Economy cabin: USD 115–630 (or QAR 450–1,620 from Doha).",
+  "checked_or_cargo": "Checked baggage (AVIH) in dedicated hold up to 75 kg and 300 cm (118 in). Mandatory cargo via Qatar Airways Cargo if >75 kg, >300 cm, unaccompanied, non-domestic, connecting from another airline, or travelling to/from Australia or New Zealand (AU entry via Melbourne MEL only).",
+  "banned_breeds": "Restricted breeds of dogs and cats (including heat-sensitive / brachycephalic breeds at risk above 21°C / 69.8°F) face transport restrictions; confirm eligibility with Qatar Airways before booking.",
+  "banned_routes": "No animals accepted as checked baggage connecting from flights operated by other airlines. Mandatory cargo to/from Australia and New Zealand (Australia via Melbourne MEL only). Local airport size/weight limits may require Qatar Airways Cargo.",
+  "service_animal_note": "Accredited service dogs accepted in cabin on specific regulated routes (Article 18 of Conditions of Carriage). Emotional support dogs do not qualify and are not accepted in cabin.",
+  "verified_iso": "2026-12-22"
+}

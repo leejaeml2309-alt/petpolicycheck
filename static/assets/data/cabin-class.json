@@ -268,10 +268,10 @@
         "value": "not_accepted",
         "status": "verified"
       },
-      "source": "https://www.emirates.com/us/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/",
-      "checked_at": "2026-12-15 12:09 KST",
-      "note": "« Animals are not permitted in the cabin of Emirates flights, with the exception of falcons between Dubai and certain destinations in Pakistan, and Guide Dogs for the visually impaired. » → chiens et chats non admis en cabine, not_accepted pour les deux classes.",
-      "public_note": "Animals are not permitted in the cabin, except falcons on certain routes and guide dogs."
+      "source": "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/",
+      "checked_at": "2026-12-22 21:55 KST",
+      "note": "« Animals are not permitted in the cabin of Emirates flights, with the exception of falcons between Dubai and certain destinations in Pakistan, and Guide Dogs for the visually impaired. » Chiens et chats non admis en cabine.",
+      "public_note": "No dogs or cats in cabin (only falcons DXB–Pakistan and accredited guide/assistance dogs on regulated routes)."
     },
     "qatar": {
       "name": "Qatar Airways",
@@ -284,9 +284,9 @@
         "status": "verified"
       },
       "source": "https://www.qatarairways.com/en/baggage/animals.html",
-      "checked_at": "2026-12-15 12:09 KST",
-      "note": "« Falcons and service dogs can travel on Qatar Airways flights with you in the cabin. » ; chiens et chats transportés en soute/cargo → pas de chien ni chat de compagnie en cabine, not_accepted pour les deux classes.",
-      "public_note": "Only falcons and service dogs can travel in the cabin."
+      "checked_at": "2026-12-22 21:55 KST",
+      "note": "« Falcons and service dogs can travel on Qatar Airways flights with you in the cabin. » Chiens et chats domestiques non admis en cabine (soute AVIH ≤75 kg ou Qatar Airways Cargo uniquement).",
+      "public_note": "No dogs or cats in cabin (only 1 falcon in Economy or accredited service dogs on regulated routes)."
     },
     "turkish": {
       "name": "Turkish Airlines",
@@ -812,6 +812,21 @@
       "checked_at": "2026-12-22 21:00 KST",
       "note": "Official FAQ: \"Passengers with PETC are permitted only in the Economy class, and are seated in the aisle seats of the last row.\"",
       "public_note": "Air India permits pets in the cabin in Economy Class only (last row aisle seats)."
+    },
+    "qatar-airways": {
+      "name": "Qatar Airways",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "source": "https://www.qatarairways.com/en/baggage/animals.html",
+      "checked_at": "2026-12-22 21:55 KST",
+      "note": "« Falcons and service dogs can travel on Qatar Airways flights with you in the cabin. » Chiens et chats domestiques non admis en cabine (soute AVIH ≤75 kg ou Qatar Airways Cargo uniquement).",
+      "public_note": "No dogs or cats in cabin (only 1 falcon in Economy or accredited service dogs on regulated routes)."
     }
   }
 }
