@@ -839,7 +839,7 @@
     var clsKey = 'cls_' + (k.cls || M.cls || 'economy');
     if (M.nofare && !M.pro) {
       var clsPill0 = '<span class="pcmp-cls-pill">' + esc(T[clsKey] || k.cls || 'Economy') + '</span>';
-      return '<div class="pcmp-tk2 pcmp-nf-tk">' + clsPill0 + nfBtn(M, c, ' pcmp-nf-cta-tk') + '<span class="pcmp-na pcmp-nf-tkn">' + esc(T.nf_tk) + '</span></div>';
+      return '<div class="pcmp-tk2 pcmp-nf-tk">' + clsPill0 + /* p16: single Aviasales CTA per row (action column only) */ '<span class="pcmp-na pcmp-nf-tkn">' + esc(T.nf_tk) + '</span></div>';
     }
     var clsPill = '<span class="pcmp-cls-pill">' + esc(T[clsKey] || k.cls || 'Economy') + '</span>';
     if (k.kind === 'loading') return '<div class="pcmp-tk2">' + clsPill + '<span class="pcmp-na">' + esc(T.tk_loading) + '</span></div>';

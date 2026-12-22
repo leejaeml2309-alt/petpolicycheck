@@ -968,6 +968,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     list = fareList(list);
     var key = fareKey(list);
     if (!list.length || window.PCC_PLANNER_FARES[key] || SEEN_TRIED[key] || SEEN_FLY[key]) return;
+    if (st.cls !== 'economy') return; /* p16 (Marc, 22/12/2026): public planner = Economy only, no Aviasales call for Business / First */
     /* P1: still call seen-fare on Business/First so server returns status:"no_class" + exact-date affiliate search_url */
     SEEN_FLY[key] = 1;
     var hd = { 'content-type': 'application/json' }; if (!SEEN_LOCAL) { hd.apikey = SEEN_PUB; hd.authorization = 'Bearer ' + SEEN_PUB; }
