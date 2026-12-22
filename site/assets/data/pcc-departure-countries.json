@@ -118,6 +118,9 @@
           "pcc-direct-routes ORD>FR (https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf)",
           "pcc-direct-routes SFO>FR (https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east)"
         ]
+      },
+      "AE": {
+        "*": "United Arab Emirates (DXB/AUH–CDG flights)"
       }
     },
     "air-premia": {
@@ -595,6 +598,9 @@
           "pcc-direct-routes ORD>KR (https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf)",
           "pcc-direct-routes SFO>KR (https://www.flysfo.com/nonstop/where-we-fly-asia)"
         ]
+      },
+      "AE": {
+        "*": "United Arab Emirates (DXB–ICN flights)"
       }
     },
     "lufthansa": {
@@ -749,6 +755,9 @@
         "FR": [
           "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/pet-fee-calculator/ JFK-CDG, JFK-IST (PCC Manager captures 2026-12-15)"
         ]
+      },
+      "AE": {
+        "*": "United Arab Emirates (DXB/AUH flights via IST)"
       }
     },
     "tway": {
@@ -1023,6 +1032,9 @@
         "TH": [
           "https://www.thaiairways.com/en-bd/content/special-assistance/travel-with-pets/pets-as-checked-baggage-avih/ (read 2026-12-22)"
         ]
+      },
+      "AE": {
+        "*": "United Arab Emirates (DXB–BKK flights)"
       }
     },
     "philippine-airlines": {
@@ -1102,6 +1114,9 @@
         "IN": [
           "https://www.airindia.com/in/en/frequently-asked-questions/pet-travel.html (read 2026-12-22)"
         ]
+      },
+      "AE": {
+        "*": "United Arab Emirates (DXB/AUH–India flights)"
       }
     },
     "qatar-airways": {
@@ -1169,6 +1184,9 @@
         "*": [
           "https://www.qatarairways.com/en/baggage/animals.html (via hub, read 2026-12-22)"
         ]
+      },
+      "AE": {
+        "*": "United Arab Emirates (DXB/AUH flights via DOH)"
       }
     },
     "emirates": {
@@ -1241,6 +1259,9 @@
         "*": [
           "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/ (via hub, read 2026-12-22)"
         ]
+      },
+      "AE": {
+        "*": "United Arab Emirates (home hub DXB, airline of this country)"
       }
     }
   }

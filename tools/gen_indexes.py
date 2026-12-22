@@ -38,7 +38,7 @@ PASSPORT_SLUG_ALIAS = {'tap': 'tap-air-portugal'}
 COUNTRY_CODE = {
     'australia': 'AU', 'canada': 'CA', 'france': 'FR', 'germany': 'DE', 'india': 'IN', 'italy': 'IT',
     'japan': 'JP', 'mexico': 'MX', 'philippines': 'PH', 'south-korea': 'KR', 'spain': 'ES',
-    'thailand': 'TH', 'uk': 'GB', 'usa': 'US',
+    'thailand': 'TH', 'uae': 'AE', 'uk': 'GB', 'usa': 'US',
 }
 COUNTRY_NAMES = {
     'AU': {'en': 'Australia', 'es': 'Australia', 'fr': 'Australie', 'de': 'Australien', 'it': 'Australia', 'ja': 'オーストラリア'},
@@ -53,13 +53,14 @@ COUNTRY_NAMES = {
     'KR': {'en': 'South Korea', 'es': 'Corea del Sur', 'fr': 'Corée du Sud', 'de': 'Südkorea', 'it': 'Corea del Sud', 'ja': '韓国'},
     'ES': {'en': 'Spain', 'es': 'España', 'fr': 'Espagne', 'de': 'Spanien', 'it': 'Spagna', 'ja': 'スペイン'},
     'TH': {'en': 'Thailand', 'es': 'Tailandia', 'fr': 'Thaïlande', 'de': 'Thailand', 'it': 'Thailandia', 'ja': 'タイ'},
+    'AE': {'en': 'United Arab Emirates', 'es': 'Emiratos Árabes Unidos', 'fr': 'Émirats arabes unis', 'de': 'Vereinigte Arabische Emirate', 'it': 'Emirati Arabi Uniti', 'ja': 'アラブ首長国連邦'},
     'GB': {'en': 'United Kingdom', 'es': 'Reino Unido', 'fr': 'Royaume-Uni', 'de': 'Vereinigtes Königreich', 'it': 'Regno Unito', 'ja': '英国'},
     'US': {'en': 'United States', 'es': 'Estados Unidos', 'fr': 'États-Unis', 'de': 'USA', 'it': 'Stati Uniti', 'ja': 'アメリカ合衆国'},
 }
 # Country names as written on the English pages -> code (used to group airports by country).
 NAME_TO_CC = {'japan': 'JP', 'south korea': 'KR', 'korea': 'KR', 'canada': 'CA', 'mexico': 'MX',
               'united states': 'US', 'usa': 'US', 'france': 'FR', 'germany': 'DE', 'spain': 'ES',
-              'italy': 'IT', 'united kingdom': 'GB'}
+              'italy': 'IT', 'united kingdom': 'GB', 'united arab emirates': 'AE', 'uae': 'AE'}
 
 
 def ldir(lang):
@@ -258,9 +259,30 @@ def map_airports():
                 warn.append('duplicate IATA %s in %s and %s' % (code, seen[code], fname)); continue
             seen[code] = fname
             items.append({'iata': code, 'country': cc, 'city': city, 'name': name, 'source': 'site/assets/js/' + fname})
+    for code, cc, city, name, src in GUIDE_AIRPORTS:
+        if code not in seen and os.path.isfile(os.path.join(ROOT, src)):
+            seen[code] = src
+            items.append({'iata': code, 'country': cc, 'city': city, 'name': name, 'source': src})
     items.sort(key=lambda x: (x['country'], x['iata']))
     return items, warn, nocity
 
+
+
+GUIDE_AIRPORTS = [  # International entry airports documented on published country guides (no *-map.html required)
+    ('BKK', 'TH', 'Bangkok', 'Suvarnabhumi Airport', 'site/countries/thailand.html'),
+    ('DMK', 'TH', 'Bangkok', 'Don Mueang International Airport', 'site/countries/thailand.html'),
+    ('HKT', 'TH', 'Phuket', 'Phuket International Airport', 'site/countries/thailand.html'),
+    ('CNX', 'TH', 'Chiang Mai', 'Chiang Mai International Airport', 'site/countries/thailand.html'),
+    ('DEL', 'IN', 'New Delhi', 'Indira Gandhi International Airport', 'site/countries/india.html'),
+    ('BOM', 'IN', 'Mumbai', 'Chhatrapati Shivaji Maharaj International Airport', 'site/countries/india.html'),
+    ('BLR', 'IN', 'Bengaluru', 'Kempegowda International Airport', 'site/countries/india.html'),
+    ('MAA', 'IN', 'Chennai', 'Chennai International Airport', 'site/countries/india.html'),
+    ('HYD', 'IN', 'Hyderabad', 'Rajiv Gandhi International Airport', 'site/countries/india.html'),
+    ('CCU', 'IN', 'Kolkata', 'Netaji Subhas Chandra Bose International Airport', 'site/countries/india.html'),
+    ('COK', 'IN', 'Kochi', 'Cochin International Airport', 'site/countries/india.html'),
+    ('DXB', 'AE', 'Dubai', 'Dubai International Airport', 'site/countries/uae.html'),
+    ('AUH', 'AE', 'Abu Dhabi', 'Zayed International Airport', 'site/countries/uae.html'),
+]
 
 MAP_WARN = []
 

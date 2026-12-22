@@ -3566,6 +3566,239 @@
         }
       },
       "field_verified": []
+    },
+    "AE": {
+      "country_page": "/countries/uae.html",
+      "authority": "MOCCAE (UAE Ministry of Climate Change and Environment)",
+      "verified": true,
+      "checked": "2026-12-23",
+      "sources": [
+        "https://moccae.gov.ae/en/services/import-permit-pets",
+        "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/"
+      ],
+      "official_fees": {
+        "dog": [
+          {
+            "label": "MOCCAE import permit (per pet)",
+            "amount": 200,
+            "currency": "AED",
+            "usd": 54.46,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23"
+          },
+          {
+            "label": "MOCCAE arrival release permit (dog)",
+            "amount": 500,
+            "currency": "AED",
+            "usd": 136.15,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23"
+          }
+        ],
+        "cat": [
+          {
+            "label": "MOCCAE import permit (per pet)",
+            "amount": 200,
+            "currency": "AED",
+            "usd": 54.46,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23"
+          },
+          {
+            "label": "MOCCAE arrival release permit (cat)",
+            "amount": 250,
+            "currency": "AED",
+            "usd": 68.07,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23"
+          }
+        ]
+      },
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": "Permanent ISO-compatible microchip required; chip number must match the health certificate and vaccination passport.",
+            "verified": true,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Valid rabies vaccine required (initial dose at >= 12 weeks of age). Dogs: also CDV, parvovirus, hepatitis, leptospirosis. Cats: also panleukopenia, rhinotracheitis, calicivirus.",
+            "verified": true,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": "From high-risk countries: >= 21 days after initial or lapsed rabies shot before RNATT blood draw (no 21-day wait if valid continuous booster).",
+            "verified": true,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": "RNATT >= 0.5 IU/mL required from high-risk countries (including US, CA, FR, DE, IT), valid 365 days if vaccine continuous. Exempt from MOCCAE's 52 low-risk countries (UK, AU, JP, KR, ES excl. Ceuta/Melilla, etc.).",
+            "verified": true,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "Authorized veterinary health certificate issued by the competent veterinary authority of the exporting country + full vaccination passport.",
+            "verified": true,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": "Certified/endorsed by the exporting country's competent veterinary authority.",
+            "verified": true,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "MOCCAE electronic import permit mandatory before travel (AED 200/pet, valid 90 days, issued in 1 working day; max 2 pets/person/year).",
+            "verified": true,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": "Arrival inspection & release permit at UAE port of entry (DXB, AUH, SHJ, RKT). Non-compliant pets rejected at owner's expense or confiscated.",
+            "verified": true,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "parasite_treatment": {
+            "value": "Preventive internal and external parasite treatments within 14 days prior to shipment, recorded on certificate or passport.",
+            "verified": true,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "cabin_into": {
+            "value": "IATA Live Animals Regulations apply; all itineraries terminating in Dubai (DXB) on Emirates must travel as manifested cargo via Emirates SkyCargo.",
+            "verified": true,
+            "source": "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "key_deadlines": {
+            "value": [
+              "Min age: 12 weeks (low-risk origin) / 15 weeks (high-risk origin)",
+              "RNATT blood draw >= 21 days after primary/lapsed rabies shot (high-risk origins)",
+              "Internal & external parasite treatments <= 14 days before shipment",
+              "MOCCAE import permit issued in 1 working day (5 working days for service/medical dogs), valid 90 days"
+            ],
+            "verified": true,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": "16 dog breeds banned from import (Staffordshire Bull Terrier, American Pit Bull Terrier, American Staffordshire Terrier, American Bully, Brazilian/Argentinian/Tibetan/Neapolitan/French Mastiffs, Boerboel, Bullmastiff, Cane Corso, Bully Kutta, Perro de Presa Canario, Japanese Tosa, Presa Canario), except certified service/emotional support/medical dogs.",
+            "verified": true,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          }
+        },
+        "cat": {
+          "microchip": {
+            "value": "Permanent ISO-compatible microchip required; chip number must match the health certificate and vaccination passport.",
+            "verified": true,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": "Valid rabies vaccine required (initial dose at >= 12 weeks of age). Dogs: also CDV, parvovirus, hepatitis, leptospirosis. Cats: also panleukopenia, rhinotracheitis, calicivirus.",
+            "verified": true,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": "From high-risk countries: >= 21 days after initial or lapsed rabies shot before RNATT blood draw (no 21-day wait if valid continuous booster).",
+            "verified": true,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": "RNATT >= 0.5 IU/mL required from high-risk countries (including US, CA, FR, DE, IT), valid 365 days if vaccine continuous. Exempt from MOCCAE's 52 low-risk countries (UK, AU, JP, KR, ES excl. Ceuta/Melilla, etc.).",
+            "verified": true,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": "Authorized veterinary health certificate issued by the competent veterinary authority of the exporting country + full vaccination passport.",
+            "verified": true,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": "Certified/endorsed by the exporting country's competent veterinary authority.",
+            "verified": true,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": "MOCCAE electronic import permit mandatory before travel (AED 200/pet, valid 90 days, issued in 1 working day; max 2 pets/person/year).",
+            "verified": true,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": "Arrival inspection & release permit at UAE port of entry (DXB, AUH, SHJ, RKT). Non-compliant pets rejected at owner's expense or confiscated.",
+            "verified": true,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "parasite_treatment": {
+            "value": "Preventive internal and external parasite treatments within 14 days prior to shipment, recorded on certificate or passport.",
+            "verified": true,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "cabin_into": {
+            "value": "IATA Live Animals Regulations apply; all itineraries terminating in Dubai (DXB) on Emirates must travel as manifested cargo via Emirates SkyCargo.",
+            "verified": true,
+            "source": "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "key_deadlines": {
+            "value": [
+              "Min age: 12 weeks (low-risk origin) / 15 weeks (high-risk origin)",
+              "RNATT blood draw >= 21 days after primary/lapsed rabies shot (high-risk origins)",
+              "Internal & external parasite treatments <= 14 days before shipment",
+              "MOCCAE import permit issued in 1 working day (5 working days for service/medical dogs), valid 90 days"
+            ],
+            "verified": true,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": "Bengal and Serval cats require a 5th-generation (F5) pedigree certificate.",
+            "verified": true,
+            "source": "https://moccae.gov.ae/en/services/import-permit-pets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          }
+        }
+      },
+      "field_verified": []
     }
   },
   "origin_export": {
