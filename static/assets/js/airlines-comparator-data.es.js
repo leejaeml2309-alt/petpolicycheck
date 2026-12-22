@@ -11,7 +11,7 @@ window.PPC_COMPARE_ES = {
     "verified_text": "Última verificación: 22 oct 2026"
   },
   "american": {
-    "verified_text": "Última verificación: 22 oct 2026",
+    "verified_text": "Última verificación: 22 de diciembre de 2026",
     "size_text": "Blanda (recomendada): 18 x 11 x 11 in (46 x 28 x 28 cm); rígida en la flota principal: 19 x 13 x 9 in; rígida en American Eagle: 16 x 12 x 8 in",
     "weight_text": "20 lb (9.07 kg) mascota + transportadora en las cabinas premium del A321T; jaula documentada, máx. 100 lb (45 kg) en conjunto. No se indica un límite general para cabina.",
     "fee_text": "Equipaje de mano: EE. UU., Canadá, México, Centroamérica, Caribe: $150 por jaula por sentido · Equipaje documentado (solo militares en servicio activo / Depto. de Estado): $200 por jaula; $150 hacia o desde Brasil · Carga (PetEmbark): Variable",
@@ -19,7 +19,7 @@ window.PPC_COMPARE_ES = {
     "snub_text": "Equipaje documentado: gatos braquicéfalos (p. ej., burmés, persa, himalayo, exótico de pelo corto) y perros braquicéfalos (p. ej., bóxer, bulldog, pug, shih tzu, pit bull, mastín y otros)."
   },
   "delta": {
-    "verified_text": "Última verificación: 22 oct 2026",
+    "verified_text": "Última verificación: 22 de diciembre de 2026",
     "size_text": "Depende del espacio debajo del asiento del avión; Delta recomienda una jaula blanda de máx. 18 x 11 x 11 in, que cabe en la mayoría de los aviones",
     "weight_text": "Consulte con la aerolínea",
     "fee_text": "EE. UU./Canadá/Puerto Rico/Islas Vírgenes de EE. UU.: $150 USD/CAD por sentido (boletos emitidos el 8 abr 2025 o después; $95 antes) · Internacional: $200 USD/CAD/EUR por sentido · Brasil: $200 USD por sentido (boletos emitidos el 8 abr 2025 o después; $75 antes)",
@@ -43,7 +43,7 @@ window.PPC_COMPARE_ES = {
     "hold_text": "No. Southwest no transporta mascotas en el compartimento de carga."
   },
   "united": {
-    "verified_text": "Última verificación: 22 oct 2026",
+    "verified_text": "Última verificación: 22 de diciembre de 2026",
     "size_text": "Rígida: 9 x 17.5 x 12 in (22 x 44 x 30 cm); blanda: 11 x 18 x 11 in (27 x 45 x 27 cm); máx. 10 in de alto en el Boeing 737 MAX",
     "weight_text": "Sin límite de peso (United indica que no hay limitaciones de peso ni de raza; la mascota debe caber en la transportadora)",
     "fee_text": "Todas las rutas: $150 por sentido",
