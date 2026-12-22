@@ -638,3 +638,33 @@ html body a.pcmp-nf-cta,html body a.pcmp-nf-cta:link,html body a.pcmp-nf-cta:vis
 .pcmp-adding-box .pcmp-adding-t{font-size:1rem}
 .pcmp-adding-cta{margin:8px 0 0}
 html body a.pcmp-adding-btn,html body a.pcmp-adding-btn:link,html body a.pcmp-adding-btn:visited,html body main #pl2-app a.pcmp-adding-btn,html body main.gen .ppc-ticket .ppc-ticket__body a.pcmp-adding-btn,html body main.gen .ppc-ticket .ppc-ticket__body a.pcmp-adding-btn:link{display:inline-block;padding:8px 16px;border-radius:8px;background:#0b1a44!important;background-color:#0b1a44!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;border:1px solid #d9b765!important;font-weight:700;text-decoration:none!important}
+
+/* ===== p16 (Marc, 22/12/2026): public /planner/ Economy-only lock, single Aviasales CTA, right column never clipped ===== */
+#pl2-bud .p16-pro-badge{display:inline-block;margin-left:5px;padding:0 5px;border-radius:999px;background:#0b1a44;color:#f0d58c!important;-webkit-text-fill-color:#f0d58c!important;font:800 .6rem/1.5 Inter,system-ui,sans-serif;letter-spacing:.03em;vertical-align:middle}
+.p16-host{position:relative}
+#pl2-budget.p16-blur{filter:blur(6px);pointer-events:none;user-select:none;-webkit-user-select:none}
+.p16-pay{position:absolute;inset:0;z-index:20;display:flex;align-items:flex-start;justify-content:center;padding:28px 12px;background:rgba(255,255,255,.28);border-radius:12px}
+.p16-pay-card{position:sticky;top:90px;width:min(460px,100%);box-sizing:border-box;padding:22px 22px 18px;border-radius:16px;background:#ffffff;border:2px solid #0b1a44;box-shadow:0 14px 40px rgba(11,26,68,.28);text-align:center;filter:none}
+.p16-pay-logo{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 10px;color:#0b1a44;font:800 1.35rem/1.2 Inter,system-ui,sans-serif}
+.p16-pay-logo img{display:block}
+.p16-pay-logo b span{display:inline-block;padding:1px 8px;border-radius:6px;background:#0b1a44;color:#f0d58c}
+.p16-pay-msg{margin:0 0 14px;color:#0b1a44;font-size:.98rem;line-height:1.45;font-weight:600}
+html body a.p16-pay-cta,html body a.p16-pay-cta:link,html body a.p16-pay-cta:visited{display:inline-block;padding:11px 20px;border-radius:10px;background:#0b1a44;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;font-weight:800;text-decoration:none}
+.p16-pay-back{display:block;margin:12px auto 0;padding:4px 6px;border:0;background:none;color:#334155;font:600 .86rem/1.3 Inter,system-ui,sans-serif;text-decoration:underline;cursor:pointer}
+.p16-sample-t{width:100%}
+/* Right column (Aviasales CTA) fully visible: table never wider than its container, CTA wraps inside its cell */
+html body #pl2-app .pcmp-wrap,html body #pl2-app .pcmp-rows{max-width:100%;box-sizing:border-box}
+html body #pl2-app .pcmp-rt{max-width:100%;box-sizing:border-box}
+html body #pl2-app .pcmp-rt .pcmp-td-cta{overflow:visible}
+html body #pl2-app .pcmp-rt .pcmp-td-cta a.pcmp-cta{display:inline-block;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;background:#0b1a44}
+@media (min-width:1024px){
+  html body #pl2-app .pcmp-rt thead th:nth-child(1){width:20%!important}
+  html body #pl2-app .pcmp-rt thead th:nth-child(2){width:15%!important}
+  html body #pl2-app .pcmp-rt thead th:nth-child(3){width:13%!important}
+  html body #pl2-app .pcmp-rt thead th:nth-child(4){width:13%!important}
+  html body #pl2-app .pcmp-rt thead th:nth-child(5){width:13%!important}
+  html body #pl2-app .pcmp-rt thead th:nth-child(6){width:12%!important}
+  html body #pl2-app .pcmp-rt thead th:nth-child(7){width:14%!important}
+  html body #pl2-app .pcmp-rt .pcmp-mode-exact{white-space:normal}
+}
+html body #pl2-app .pcmp-cards .pcmp-card-b a.pcmp-cta{max-width:100%;box-sizing:border-box;white-space:normal}
