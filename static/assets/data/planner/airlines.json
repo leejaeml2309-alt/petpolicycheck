@@ -2389,5 +2389,118 @@
     "verified_date": "2026-11-07",
     "verification_status": "checked",
     "verification_as_stated": "Checked 7 Nov 2026"
+  },
+  {
+    "id": "qantas",
+    "name": "Qantas",
+    "iata": "QF",
+    "iata_source": "data/airlines/qantas.json",
+    "page_url": "https://petpolicycheck.com/airlines/qantas.html",
+    "cabin": false,
+    "hold": false,
+    "cargo": true,
+    "cabin_as_stated": "No (accredited service dogs only)",
+    "hold_or_cargo_as_stated": "Mandatory freight / cargo only via Qantas Freight (Q-GO Pets). International requires a Qantas Freight-approved pet travel specialist.",
+    "species_allowed": null,
+    "species_as_stated": "None in cabin; dogs, cats and approved pets via Qantas Freight",
+    "cabin_max_weight": {
+      "kg": null,
+      "lb": null,
+      "as_stated": "Not applicable (freight only)",
+      "scope": null,
+      "notes": null,
+      "conditions": [],
+      "weight_includes": null
+    },
+    "carrier_dimensions_as_stated": "Not applicable: Qantas carries no pets in the cabin",
+    "hold_limits_as_stated": "Freight only via Qantas Freight (IATA crate required; quote-based fees: not_published)",
+    "fees_as_stated": "not_published"
+  },
+  {
+    "id": "thai-airways",
+    "name": "Thai Airways",
+    "iata": "TG",
+    "iata_source": "data/airlines/thai-airways.json",
+    "page_url": "https://petpolicycheck.com/airlines/thai-airways.html",
+    "cabin": false,
+    "hold": true,
+    "cargo": true,
+    "cabin_as_stated": "No (service dogs on EU/US routes only)",
+    "hold_or_cargo_as_stated": "Checked baggage (AVIH) in temperature-controlled hold up to 70 kg combined (not on A320, nor AKL/DPS/DXB/HKG or AU cities). Over 70 kg via THAI Cargo.",
+    "species_allowed": [
+      "dogs",
+      "cats"
+    ],
+    "species_as_stated": "Checked hold (AVIH): domesticated dogs and cats",
+    "cabin_max_weight": {
+      "kg": null,
+      "lb": null,
+      "as_stated": "Not applicable (no pets in cabin)",
+      "scope": null,
+      "notes": null,
+      "conditions": [],
+      "weight_includes": null
+    },
+    "carrier_dimensions_as_stated": "Not applicable: Thai Airways carries no pets in the cabin",
+    "hold_limits_as_stated": "Up to 70 kg (154 lb) combined pet + IATA container; 34 snub-nosed/restricted dog breeds embargoed from AVIH.",
+    "fees_as_stated": "Domestic: THB 1,500 (≤70 kg). International: USD 320 / THB 11,120 (≤32 kg); USD 540 / THB 18,765 (>32–70 kg)."
+  },
+  {
+    "id": "philippine-airlines",
+    "name": "Philippine Airlines",
+    "iata": "PR",
+    "iata_source": "data/airlines/philippine-airlines.json",
+    "page_url": "https://petpolicycheck.com/airlines/philippine-airlines.html",
+    "cabin": true,
+    "hold": true,
+    "cargo": true,
+    "cabin_as_stated": "Yes on all PAL domestic Philippines routes (FurPAL, dogs & cats ≥12 weeks, ≤10 kg). International flights: AVIH / Cargo only.",
+    "hold_or_cargo_as_stated": "Checked baggage (AVIH) up to 32 kg per piece (contact PAL ≥48h prior; BAI documents required).",
+    "species_allowed": [
+      "dogs",
+      "cats"
+    ],
+    "species_as_stated": "Domesticated dogs and cats",
+    "cabin_max_weight": {
+      "kg": 10,
+      "lb": 22,
+      "as_stated": "10 kg (22 lb) combined (FurPAL domestic)",
+      "scope": "domestic",
+      "notes": "Domestic Philippines routes only",
+      "conditions": [],
+      "weight_includes": "pet_and_carrier"
+    },
+    "carrier_dimensions_as_stated": "45 × 25 × 28 cm (17.7 × 9.8 × 11.0 in) soft-sided carrier (FurPAL domestic)",
+    "hold_limits_as_stated": "Up to 32 kg (70 lb) per piece as checked baggage (AVIH)",
+    "fees_as_stated": "FurPAL domestic cabin: PHP 2,500/way. Checked-in pet (AVIH): USD 250 PH↔US mainland/HNL; USD 225 PH↔Guam/Koror/Saipan."
+  },
+  {
+    "id": "air-india",
+    "name": "Air India",
+    "iata": "AI",
+    "iata_source": "data/airlines/air-india.json",
+    "page_url": "https://petpolicycheck.com/airlines/air-india.html",
+    "cabin": true,
+    "hold": true,
+    "cargo": true,
+    "cabin_as_stated": "Yes (Paws on Board), Economy Class only, dogs & cats ≥8 weeks, ≤10 kg combined. Not allowed to/from USA, Canada, Australia, UK, or India→UAE.",
+    "hold_or_cargo_as_stated": "Checked baggage (AVIH) >10 kg to 32 kg (IATA hard kennel; no brachycephalic breeds in hold). Over 32 kg: Cargo.",
+    "species_allowed": [
+      "dogs",
+      "cats"
+    ],
+    "species_as_stated": "Domesticated dogs and cats",
+    "cabin_max_weight": {
+      "kg": 10,
+      "lb": 22,
+      "as_stated": "10 kg (22 lb) combined",
+      "scope": "all_eligible",
+      "notes": "Economy class only; excludes US/CA/AU/UK and India→UAE",
+      "conditions": [],
+      "weight_includes": "pet_and_carrier"
+    },
+    "carrier_dimensions_as_stated": "17 × 10 × 9 in (43 × 25 × 23 cm) soft kennel, ventilated on 3 sides, no wheels",
+    "hold_limits_as_stated": ">10 kg to 32 kg (22–70 lb) checked baggage (AVIH); >32 kg via Cargo. Brachycephalic breeds prohibited in hold.",
+    "fees_as_stated": "Cabin: INR 7,500 domestic; USD 140 most intl; USD 160 Israel; USD 225 UAE dep./Singapore. Hold AVIH: INR 16,000 domestic; USD 350 intl."
   }
 ]

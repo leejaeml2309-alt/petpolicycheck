@@ -48,7 +48,11 @@
           "lufthansa",
           "korean-air",
           "ana",
-          "jal"
+          "jal",
+          "qantas",
+          "thai-airways",
+          "philippine-airlines",
+          "air-india"
         ]
       },
       "E": {
@@ -90,8 +94,8 @@
       "size_mode": "exact",
       "dims": [
         {
-          "l": 17.0,
-          "w": 11.0,
+          "l": 17,
+          "w": 11,
           "h": 9.5,
           "unit": "in",
           "order": "L×W×H",
@@ -131,25 +135,25 @@
       "size_mode": "varies",
       "dims": [
         {
-          "l": 18.0,
-          "w": 11.0,
-          "h": 11.0,
+          "l": 18,
+          "w": 11,
+          "h": 11,
           "unit": "in",
           "order": "L×W×H",
           "raw": "18 x 11 x 11 in (46 x 28 x 28 cm)"
         },
         {
-          "l": 19.0,
-          "w": 13.0,
-          "h": 9.0,
+          "l": 19,
+          "w": 13,
+          "h": 9,
           "unit": "in",
           "order": "L×W×H",
           "raw": "19 x 13 x 9 in"
         },
         {
-          "l": 16.0,
-          "w": 12.0,
-          "h": 8.0,
+          "l": 16,
+          "w": 12,
+          "h": 8,
           "unit": "in",
           "order": "L×W×H",
           "raw": "16 x 12 x 8 in"
@@ -188,9 +192,9 @@
       "size_mode": "recommended",
       "dims": [
         {
-          "l": 18.0,
-          "w": 11.0,
-          "h": 11.0,
+          "l": 18,
+          "w": 11,
+          "h": 11,
           "unit": "in",
           "order": "L×W×H",
           "raw": "18 x 11 x 11 in"
@@ -229,7 +233,7 @@
       "size_mode": "exact",
       "dims": [
         {
-          "l": 17.0,
+          "l": 17,
           "w": 12.5,
           "h": 8.5,
           "unit": "in",
@@ -303,16 +307,16 @@
       "dims": [
         {
           "l": 17.5,
-          "w": 12.0,
-          "h": 9.0,
+          "w": 12,
+          "h": 9,
           "unit": "in",
           "order": "norm-Lmax-Hmin",
           "raw": "9 x 17.5 x 12 in (22 x 44 x 30 cm)"
         },
         {
-          "l": 18.0,
-          "w": 11.0,
-          "h": 11.0,
+          "l": 18,
+          "w": 11,
+          "h": 11,
           "unit": "in",
           "order": "norm-Lmax-Hmin",
           "raw": "11 x 18 x 11 in (27 x 45 x 27 cm)"
@@ -351,17 +355,17 @@
       "size_mode": "options",
       "dims": [
         {
-          "l": 55.0,
-          "w": 40.0,
-          "h": 23.0,
+          "l": 55,
+          "w": 40,
+          "h": 23,
           "unit": "cm",
           "order": "L×W×H",
           "raw": "55 x 40 x 23 cm (21.7 x 15.7 x 9.1 in)"
         },
         {
-          "l": 35.0,
-          "w": 30.0,
-          "h": 20.0,
+          "l": 35,
+          "w": 30,
+          "h": 20,
           "unit": "cm",
           "order": "L×W×H",
           "raw": "35 x 30 x 20 cm (14.8 x 11.9 x 7.9 in)"
@@ -370,7 +374,7 @@
       "partial": {},
       "weight_text": "Cabin: maximum total weight of the carrier and the pet is 8 kg (17.6 lb). Hold: 75 kg (165 lb) on Finnair-operated flights; 50 kg (110 lb) on Norra-operated flights. Above those hold limits, the pet must be shipped as cargo.",
       "weight_mode": "max",
-      "weight_kg": 8.0,
+      "weight_kg": 8,
       "weight_lb": 17.64,
       "weight_alts": [],
       "fee_text": "Fees are per pet carrier or container, per direction, for flights operated by Finnair (AY code on the ticket). When departing from India, local taxes are added. · Cabin, Finland/Scandinavia/Baltics: EUR 60 or 7,800 Avios (7 days or more before departure); EUR 65 or 8,500 Avios (6 days or less). · Cabin, within Europe: EUR 70 or 9,100 Avios (7 days or more); EUR 80 or 10,500 Avios (6 days or less). · Cabin, intercontinental (including the Middle East, excluding Australia): EUR 140 / USD 160 or 18,500 Avios (7 days or more); EUR 170 / USD 190 or 22,500 Avios (6 days or less). · Hold, Finland/Scandinavia/Baltics: EUR 140 or 18,500 Avios. · Hold, within Europe: EUR 160 or 21,100 Avios. · Hold, intercontinental: EUR 650 / USD 750 or 86,500 Avios. · Cargo pricing is on the Finnair Cargo website.",
@@ -400,9 +404,9 @@
       "size_mode": "exact",
       "dims": [
         {
-          "l": 45.0,
-          "w": 35.0,
-          "h": 25.0,
+          "l": 45,
+          "w": 35,
+          "h": 25,
           "unit": "cm",
           "order": "L×W×H",
           "raw": "45 cm (length) x 35 cm (width) x 25 cm (height)"
@@ -411,7 +415,7 @@
       "partial": {},
       "weight_text": "Cabin: 8 kg including the carrier. Hold: 45 kg (pet + carrier). Above 45 kg, or where legal or breed restrictions apply, transport is as cargo (Iberia directs customers to a cargo agent such as WOOF Airlines / IAG Cargo).",
       "weight_mode": "max",
-      "weight_kg": 8.0,
+      "weight_kg": 8,
       "weight_lb": 17.64,
       "weight_alts": [],
       "fee_text": "Cabin, per segment, per carrier (if the itinerary connects different zones, the highest-priced zone applies): Spain (except Canary Islands) online EUR 40 / USD 50 / GBP 35, airport EUR 44 / USD 55 / GBP 40; Canary Islands, Europe, North Africa and Israel online EUR 60 / USD 75 / GBP 55, airport EUR 66 / USD 80 / GBP 60; America, Asia and Qatar online EUR 180 / USD 215 / GBP 160, airport EUR 198 / USD 235 / GBP 175. · Hold, payable at the airport only, per segment (connecting-flight prices are higher, as published on the official page): Spain (except Canary Islands) EUR 90 / USD 110 / GBP 80 up to 10 kg, EUR 100 / USD 120 / GBP 90 for 11–25 kg, EUR 110 / USD 130 / GBP 100 for 26–45 kg; Canary Islands, Europe, North Africa and Israel EUR 135 / USD 160 / GBP 120 up to 10 kg, EUR 145 / USD 170 / GBP 130 for 11–25 kg, EUR 155 / USD 185 / GBP 135 for 26–45 kg; America, Asia and Qatar EUR 290 / USD 340 / GBP 255 up to 10 kg, EUR 310 / USD 365 / GBP 270 for 11–25 kg, EUR 330 / USD 390 / GBP 290 for 26–45 kg.",
@@ -441,9 +445,9 @@
       "size_mode": "exact",
       "dims": [
         {
-          "l": 55.0,
-          "w": 40.0,
-          "h": 23.0,
+          "l": 55,
+          "w": 40,
+          "h": 23,
           "unit": "cm",
           "order": "L×W×H",
           "raw": "55 x 40 x 23 cm"
@@ -452,16 +456,16 @@
       "partial": {},
       "weight_text": "Cabin, including carrier and food: 12 kg on domestic flights and 8 kg on all other flights. Hold, including carrier and food: up to 75 kg. On a selection of domestic routes identified as Large Dog flights, ITA also offers a Large Dog On Board service for dogs above the standard cabin limits and up to 30 kg; terms are on ITA's dedicated page for that service.",
       "weight_mode": "varies",
-      "weight_kg": 12.0,
+      "weight_kg": 12,
       "weight_lb": 26.46,
       "weight_alts": [
         {
-          "kg": 12.0,
+          "kg": 12,
           "lb": 26.46,
           "note": "cabin, including carrier and food: 12 kg on domestic flights and 8 kg on all other fligh"
         },
         {
-          "kg": 8.0,
+          "kg": 8,
           "lb": 17.64,
           "note": "carrier and food: 12 kg on domestic flights and 8 kg on all other flights"
         }
@@ -493,9 +497,9 @@
       "size_mode": "exact",
       "dims": [
         {
-          "l": 40.0,
-          "w": 25.0,
-          "h": 23.0,
+          "l": 40,
+          "w": 25,
+          "h": 23,
           "unit": "cm",
           "order": "L×W×H",
           "raw": "40 x 25 x 23 cm"
@@ -504,7 +508,7 @@
       "partial": {},
       "weight_text": "Cabin: maximum 8 kg including the pet. Hold: maximum 50 kg including the pet.",
       "weight_mode": "max",
-      "weight_kg": 8.0,
+      "weight_kg": 8,
       "weight_lb": 17.64,
       "weight_alts": [],
       "fee_text": "Charged per pet container, per one-way flight. Service dogs travel free in the cabin. · Cabin: domestic 420 DKK, 550 NOK, 550 SEK, 55 EUR, 60 USD; Scandinavia, Europe and Middle East 550 DKK, 750 NOK, 750 SEK, 75 EUR, 80 USD; Asia, Canada and US 740 DKK, 990 NOK, 990 SEK, 99 EUR, 105 USD; China 1,100 DKK, 1,540 NOK, 1,540 SEK, 149 EUR, 159 USD. · Hold: domestic 680 DKK, 950 NOK, 950 SEK, 90 EUR, 100 USD; Scandinavia, Europe and Middle East 1,250 DKK, 1,740 NOK, 1,740 SEK, 169 EUR, 195 USD; Asia, Canada and US 2,500 DKK, 3,500 NOK, 3,500 SEK, 340 EUR, 370 USD; China 5,400 DKK, 7,600 NOK, 7,600 SEK, 725 EUR, 775 USD.",
@@ -566,9 +570,9 @@
       "size_mode": "exact",
       "dims": [
         {
-          "l": 45.0,
-          "w": 32.0,
-          "h": 21.0,
+          "l": 45,
+          "w": 32,
+          "h": 21,
           "unit": "cm",
           "order": "L×W×H",
           "raw": "45 x 32 x 21 cm"
@@ -577,7 +581,7 @@
       "partial": {},
       "weight_text": "7 kg including carrier",
       "weight_mode": "max",
-      "weight_kg": 7.0,
+      "weight_kg": 7,
       "weight_lb": 15.43,
       "weight_alts": [],
       "fee_text": "To be confirmed with the airline",
@@ -671,14 +675,14 @@
       "size_mode": "partial",
       "dims": [],
       "partial": {
-        "w_cm": 37.0,
-        "h_cm": 23.0,
-        "h_soft_cm": 26.0,
-        "linear_cm": 115.0
+        "w_cm": 37,
+        "h_cm": 23,
+        "h_soft_cm": 26,
+        "linear_cm": 115
       },
       "weight_text": "9 kg including carrier",
       "weight_mode": "max",
-      "weight_kg": 9.0,
+      "weight_kg": 9,
       "weight_lb": 19.84,
       "weight_alts": [],
       "fee_text": "Domestic KRW 30,000 (airport). International one-way: Japan/China short-haul KRW 100,000 / JPY 10,000 / USD 100 / CAD 100; long China/Taiwan KRW 150,000; SE Asia/Guam/Saipan KRW 200,000",
@@ -740,9 +744,9 @@
       "size_mode": "exact",
       "dims": [
         {
-          "l": 46.0,
-          "w": 28.0,
-          "h": 24.0,
+          "l": 46,
+          "w": 28,
+          "h": 24,
           "unit": "cm",
           "order": "L×W×H",
           "raw": "46 x 28 x 24 cm"
@@ -751,7 +755,7 @@
       "partial": {},
       "weight_text": "8 kg (17.64 lb) pet + carrier in cabin; over 8 kg and up to 75 kg (165.35 lb) must travel in the hold",
       "weight_mode": "max",
-      "weight_kg": 8.0,
+      "weight_kg": 8,
       "weight_lb": 17.64,
       "weight_alts": [],
       "fee_text": "Check with airline",
@@ -879,9 +883,9 @@
       "size_mode": "exact",
       "dims": [
         {
-          "l": 45.0,
-          "w": 32.0,
-          "h": 19.0,
+          "l": 45,
+          "w": 32,
+          "h": 19,
           "unit": "cm",
           "order": "L×W×H",
           "raw": "32 cm wide x 45 cm deep x 19 cm high"
@@ -890,8 +894,8 @@
       "partial": {},
       "weight_text": "7 kg (15 lb) pet + carrier in cabin",
       "weight_mode": "max",
-      "weight_kg": 7.0,
-      "weight_lb": 15.0,
+      "weight_kg": 7,
+      "weight_lb": 15,
       "weight_alts": [],
       "fee_text": "Per cage, one way, pet + carrier 32 kg or less, cabin or hold: long-haul (the Americas, Europe, Middle East, Africa, Oceania; incl. USA-Korea) USD 300 / KRW 300,000; short-haul (Japan, China, Taiwan, Hong Kong, Macao, Mongolia) USD 150 / KRW 150,000; medium-haul (Southeast and Southwest Asia, Guam, Palau) USD 225 / KRW 225,000; Korea domestic KRW 30,000. Hold 33-45 kg: double the fare",
       "hold_text": "Yes: hold as checked baggage, pets 16 weeks or older, up to 45 kg with crate; crate L+W+H 291 cm or less, up to 84 cm high; not for snub-nosed breeds; checked pets restricted on Boeing 737 and Airbus A321 on international flights",
@@ -920,9 +924,9 @@
       "size_mode": "exact",
       "dims": [
         {
-          "l": 55.0,
-          "w": 40.0,
-          "h": 23.0,
+          "l": 55,
+          "w": 40,
+          "h": 23,
           "unit": "cm",
           "order": "L×W×H",
           "raw": "55 x 40 x 23 cm (22 x 16 x 9 in)"
@@ -931,7 +935,7 @@
       "partial": {},
       "weight_text": "8 kg pet + carrier in cabin",
       "weight_mode": "max",
-      "weight_kg": 8.0,
+      "weight_kg": 8,
       "weight_lb": 17.64,
       "weight_alts": [],
       "fee_text": "Cabin: domestic: EUR 65-85 / USD 80-100 · Cabin: Europe: EUR 80-100 / USD 95-115 · Cabin: Levant and Egypt: EUR 100-120 / USD 110-130 · Cabin: intercontinental short haul: EUR 105-125 / USD 120-140 · Cabin: intercontinental medium haul: EUR 115-135 / USD 135-155 · Cabin: intercontinental long haul: EUR 125-145 / USD 145-165",
@@ -963,7 +967,7 @@
       "partial": {},
       "weight_text": "9 kg including carrier",
       "weight_mode": "max",
-      "weight_kg": 9.0,
+      "weight_kg": 9,
       "weight_lb": 19.84,
       "weight_alts": [],
       "fee_text": "To be confirmed with the airline",
@@ -993,25 +997,25 @@
       "size_mode": "varies",
       "dims": [
         {
-          "l": 43.0,
-          "w": 40.0,
-          "h": 20.0,
+          "l": 43,
+          "w": 40,
+          "h": 20,
           "unit": "cm",
           "order": "L×W×H",
           "raw": "43 x 40 x 20 cm (17 x 16 x 8 in)"
         },
         {
-          "l": 55.0,
-          "w": 40.0,
-          "h": 27.0,
+          "l": 55,
+          "w": 40,
+          "h": 27,
           "unit": "cm",
           "order": "L×W×H",
           "raw": "55 x 40 x 27 cm"
         },
         {
-          "l": 41.0,
-          "w": 21.0,
-          "h": 28.0,
+          "l": 41,
+          "w": 21,
+          "h": 28,
           "unit": "cm",
           "order": "L×W×H",
           "raw": "41 x 21 x 28 cm"
@@ -1050,9 +1054,9 @@
       "size_mode": "exact",
       "dims": [
         {
-          "l": 43.0,
-          "w": 24.0,
-          "h": 25.0,
+          "l": 43,
+          "w": 24,
+          "h": 25,
           "unit": "cm",
           "order": "H×W×L",
           "raw": "25 cm (10 in) in height x 24 cm (9.5 in) in width x 43 cm (17 in) in length"
@@ -1061,7 +1065,7 @@
       "partial": {},
       "weight_text": "Cabin: must not exceed 8 kg. Hold: maximum 45 kg (99 lb) including the carrier.",
       "weight_mode": "max",
-      "weight_kg": 8.0,
+      "weight_kg": 8,
       "weight_lb": 17.64,
       "weight_alts": [],
       "fee_text": "Cabin, per pet, per flight segment (paid up to 24 hours before departure, as published on Air Transat's Canada site): $50 to the USA or within Canada; $100 to Europe and Africa, or South. · Hold, per pet, per flight segment (paid up to 24 hours before departure, as published on the same page): $100 within Canada; $150 to the USA; $275 to Europe and Africa, or South. · Upon entry into Canada, a CAD $30 fee (plus tax, per animal) is required for inspection by the Canadian Food Inspection Agency; arrivals from the USA are exempt.",
@@ -1091,9 +1095,9 @@
       "size_mode": "exact",
       "dims": [
         {
-          "l": 55.0,
-          "w": 40.0,
-          "h": 27.0,
+          "l": 55,
+          "w": 40,
+          "h": 27,
           "unit": "cm",
           "order": "L×W×H",
           "raw": "55 x 40 x 27 cm"
@@ -1132,9 +1136,9 @@
       "size_mode": "exact",
       "dims": [
         {
-          "l": 44.0,
-          "w": 35.0,
-          "h": 21.0,
+          "l": 44,
+          "w": 35,
+          "h": 21,
           "unit": "cm",
           "order": "L×W×H",
           "raw": "44 x 35 x 21 cm"
@@ -1143,16 +1147,16 @@
       "partial": {},
       "weight_text": "12 kg including carrier; 10 kg to/from Colombia",
       "weight_mode": "varies",
-      "weight_kg": 12.0,
+      "weight_kg": 12,
       "weight_lb": 26.46,
       "weight_alts": [
         {
-          "kg": 12.0,
+          "kg": 12,
           "lb": 26.46,
           "note": "12 kg including carrier; 10 kg to/from colombia"
         },
         {
-          "kg": 10.0,
+          "kg": 10,
           "lb": 22.05,
           "note": "12 kg including carrier; 10 kg to/from colombia"
         }
@@ -1184,9 +1188,9 @@
       "size_mode": "exact",
       "dims": [
         {
-          "l": 44.0,
-          "w": 30.0,
-          "h": 19.0,
+          "l": 44,
+          "w": 30,
+          "h": 19,
           "unit": "cm",
           "order": "L×W×H",
           "raw": "44 x 30 x 19 cm"
@@ -1225,7 +1229,7 @@
       "size_mode": "exact",
       "dims": [
         {
-          "l": 41.0,
+          "l": 41,
           "w": 25.4,
           "h": 21.5,
           "unit": "cm",
@@ -1266,9 +1270,9 @@
       "size_mode": "exact",
       "dims": [
         {
-          "l": 17.0,
-          "w": 9.0,
-          "h": 13.0,
+          "l": 17,
+          "w": 9,
+          "h": 13,
           "unit": "in",
           "order": "L×H×W",
           "raw": "17 in L x 13 in H x 9 in W"
@@ -1307,9 +1311,9 @@
       "size_mode": "exact",
       "dims": [
         {
-          "l": 17.0,
-          "w": 8.0,
-          "h": 13.0,
+          "l": 17,
+          "w": 8,
+          "h": 13,
           "unit": "in",
           "order": "L×W×H",
           "raw": "17 in x 8 in x 13 in (L x W x H)"
@@ -1319,7 +1323,7 @@
       "weight_text": "The pet must weigh 25 lb or less",
       "weight_mode": "max",
       "weight_kg": 11.34,
-      "weight_lb": 25.0,
+      "weight_lb": 25,
       "weight_alts": [],
       "fee_text": "An additional charge applies, as posted on the Breeze website. The official Contract of Carriage does not publish a dollar amount.",
       "hold_text": "No. Breeze does not accept cats, dogs or other animals as cargo or as checked baggage.",
@@ -1348,17 +1352,17 @@
       "size_mode": "options",
       "dims": [
         {
-          "l": 18.0,
-          "w": 14.0,
-          "h": 8.0,
+          "l": 18,
+          "w": 14,
+          "h": 8,
           "unit": "in",
           "order": "L×W×H",
           "raw": "18 x 14 x 8 in"
         },
         {
-          "l": 18.0,
-          "w": 14.0,
-          "h": 11.0,
+          "l": 18,
+          "w": 14,
+          "h": 11,
           "unit": "in",
           "order": "L×W×H",
           "raw": "18 x 14 x 11 in"
@@ -1397,8 +1401,8 @@
       "size_mode": "exact",
       "dims": [
         {
-          "l": 17.0,
-          "w": 11.0,
+          "l": 17,
+          "w": 11,
           "h": 9.5,
           "unit": "in",
           "order": "L×W×H",
@@ -1438,9 +1442,9 @@
       "size_mode": "exact",
       "dims": [
         {
-          "l": 17.0,
-          "w": 12.0,
-          "h": 9.0,
+          "l": 17,
+          "w": 12,
+          "h": 9,
           "unit": "in",
           "order": "L×W×H",
           "raw": "17 in L x 12 in W x 9 in H"
@@ -1450,7 +1454,7 @@
       "weight_text": "Small cats and dogs weighing 35 lb or less",
       "weight_mode": "max",
       "weight_kg": 15.88,
-      "weight_lb": 35.0,
+      "weight_lb": 35,
       "weight_alts": [],
       "fee_text": "A non-refundable fee is charged for each flight segment when a reservation is made in advance; pets without an advance reservation are subject to a higher per-segment fee. The official Contract of Carriage (updated 1 January 2026) does not publish the dollar amounts.",
       "hold_text": "Sun Country does not accept unaccompanied animals of any kind as cargo. The pet policy in the Contract of Carriage covers pets in the passenger cabin as carry-on.",
@@ -1466,6 +1470,116 @@
         "it": false,
         "ja": false
       }
+    },
+    {
+      "slug": "qantas",
+      "name": "Qantas",
+      "short": "Qantas",
+      "branch": "D",
+      "region": "top-world",
+      "cabin": "no",
+      "cabin_text": "No (Freight only — Qantas Freight)",
+      "size_text": "Not applicable: Qantas carries no pets in the cabin",
+      "size_mode": "na",
+      "dims": [],
+      "partial": {},
+      "weight_text": "Not published (quote via Qantas Freight)",
+      "weight_mode": "check",
+      "weight_kg": null,
+      "weight_lb": null,
+      "weight_alts": [],
+      "fee_text": "Not published (quote via Qantas Freight / pet travel specialist)",
+      "hold_text": "Freight / cargo only via Qantas Freight (Q-GO Pets). No passenger checked hold. International requires a Qantas Freight-approved pet travel specialist.",
+      "snub_text": "Brachycephalic breeds require fitness-to-fly checks and must be booked via a Qantas Freight-approved pet travel specialist.",
+      "verified_iso": "2026-12-22",
+      "verified_text": "Last verified Dec 22, 2026"
+    },
+    {
+      "slug": "thai-airways",
+      "name": "Thai Airways",
+      "short": "Thai Airways",
+      "branch": "D",
+      "region": "top-world",
+      "cabin": "no",
+      "cabin_text": "No (Checked hold AVIH / Cargo)",
+      "size_text": "Not applicable: Thai Airways carries no pets in the cabin",
+      "size_mode": "na",
+      "dims": [],
+      "partial": {},
+      "weight_text": "Hold (AVIH): up to 70 kg (154 lb) with container",
+      "weight_mode": "check",
+      "weight_kg": null,
+      "weight_lb": null,
+      "weight_alts": [],
+      "fee_text": "Hold AVIH: THB 1,500 domestic; USD 320 (≤32 kg) / USD 540 (>32–70 kg) international",
+      "hold_text": "Checked baggage (AVIH) up to 70 kg combined (not on A320, AKL/DPS/DXB/HKG or AU cities). Over 70 kg via THAI Cargo.",
+      "snub_text": "34 snub-nosed and restricted dog breeds embargoed from AVIH checked baggage (Bulldog, Pug, Boxer, Shih Tzu, Pekingese, Boston Terrier, Mastiff, etc.).",
+      "verified_iso": "2026-12-22",
+      "verified_text": "Last verified Dec 22, 2026"
+    },
+    {
+      "slug": "philippine-airlines",
+      "name": "Philippine Airlines",
+      "short": "Philippine Airlines",
+      "branch": "D",
+      "region": "top-world",
+      "cabin": "yes",
+      "cabin_text": "Yes (Domestic PH only — FurPAL)",
+      "size_text": "45 × 25 × 28 cm (17.7 × 9.8 × 11.0 in) soft-sided carrier (FurPAL domestic)",
+      "size_mode": "exact",
+      "dims": [
+        {
+          "l": 45,
+          "w": 25,
+          "h": 28,
+          "unit": "cm",
+          "order": "L×W×H",
+          "raw": "45 × 25 × 28 cm"
+        }
+      ],
+      "partial": {},
+      "weight_text": "10 kg (22 lb) pet + carrier (FurPAL domestic); 32 kg (70 lb) AVIH",
+      "weight_mode": "exact",
+      "weight_kg": 10,
+      "weight_lb": 22,
+      "weight_alts": [],
+      "fee_text": "Cabin (FurPAL domestic): PHP 2,500/way. Hold (AVIH): USD 250 PH↔US; USD 225 PH↔Guam/Koror/Saipan",
+      "hold_text": "Checked baggage (AVIH) up to 32 kg per piece (international & larger pets; book ≥48h prior).",
+      "snub_text": "Allowed in-cabin under FurPAL (domestic). For AVIH/cargo, confirm breed rules with PAL.",
+      "verified_iso": "2026-12-22",
+      "verified_text": "Last verified Dec 22, 2026"
+    },
+    {
+      "slug": "air-india",
+      "name": "Air India",
+      "short": "Air India",
+      "branch": "D",
+      "region": "top-world",
+      "cabin": "yes",
+      "cabin_text": "Yes (Economy only; excl. US/CA/AU/UK)",
+      "size_text": "17 × 10 × 9 in (43 × 25 × 23 cm) soft kennel, no wheels",
+      "size_mode": "exact",
+      "dims": [
+        {
+          "l": 17,
+          "w": 10,
+          "h": 9,
+          "unit": "in",
+          "order": "L×W×H",
+          "raw": "17 × 10 × 9 in"
+        }
+      ],
+      "partial": {},
+      "weight_text": "10 kg (22 lb) pet + carrier (cabin); >10–32 kg (AVIH)",
+      "weight_mode": "exact",
+      "weight_kg": 10,
+      "weight_lb": 22,
+      "weight_alts": [],
+      "fee_text": "Cabin: INR 7,500 domestic; USD 140–225 international. Hold AVIH: INR 16,000 domestic; USD 350 intl",
+      "hold_text": "Checked baggage (AVIH) >10–32 kg in IATA hard kennel; >32 kg via Cargo. Not allowed to/from US/CA/AU/UK or India→UAE.",
+      "snub_text": "Allowed in cabin (at owner risk, vet advice recommended). Prohibited in cargo hold.",
+      "verified_iso": "2026-12-22",
+      "verified_text": "Last verified Dec 22, 2026"
     }
   ]
 }

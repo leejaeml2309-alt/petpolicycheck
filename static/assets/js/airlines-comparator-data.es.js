@@ -270,5 +270,41 @@ window.PPC_COMPARE_ES = {
     "hold_text": "Sí: compartimento de equipaje con clima controlado en su vuelo, en una jaula rígida, con un certificado sanitario veterinario emitido en los 10 días anteriores al viaje; o Pet Connect a través de Alaska and Hawaiian Air Cargo para mascotas que viajan sin un pasajero. En el compartimento de equipaje, solo perros y gatos en rutas hacia o desde Hawái y en trayectos internacionales.",
     "snub_text": "No se aceptan en el compartimento de equipaje los perros y gatos braquicéfalos (de hocico chato) ni sus cruces (p. ej., Boston Terrier, bóxer, bulldog, bulldog francés, pug, shih tzu; gatos burmés, exótico de pelo corto, himalayo y persa). Aun así pueden volar en cabina si la transportadora cabe bajo el asiento.",
     "verified_text": "Última verificación: 23 oct 2026"
+  },
+  "qantas": {
+    "verified_text": "Última verificación: 22 dic 2026",
+    "cabin_text": "No (solo carga — Qantas Freight)",
+    "size_text": "No aplica: Qantas no transporta mascotas en cabina",
+    "weight_text": "No publicado (presupuesto vía Qantas Freight)",
+    "fee_text": "No publicado (presupuesto vía Qantas Freight / agente especializado)",
+    "hold_text": "Solo carga / flete vía Qantas Freight (Q-GO Pets). Sin bodega facturada. Internacional requiere agente autorizado por Qantas Freight.",
+    "snub_text": "Razas braquicéfalas requieren controles adicionales y reserva obligatoria con un agente autorizado por Qantas Freight."
+  },
+  "thai-airways": {
+    "verified_text": "Última verificación: 22 dic 2026",
+    "cabin_text": "No (bodega facturada AVIH / carga)",
+    "size_text": "No aplica: Thai Airways no transporta mascotas en cabina",
+    "weight_text": "Bodega (AVIH): hasta 70 kg (154 lb) con transportín",
+    "fee_text": "Bodega AVIH: THB 1.500 doméstico; USD 320 (≤32 kg) / USD 540 (>32–70 kg) internacional",
+    "hold_text": "Equipaje facturado (AVIH) hasta 70 kg (no en A320 ni AKL/DPS/DXB/HKG ni Australia). Más de 70 kg vía THAI Cargo.",
+    "snub_text": "34 razas braquicéfalas y restringidas prohibidas en bodega AVIH (Bulldog, Pug, Boxer, Shih Tzu, Pekinés, Boston Terrier, Mastiff, etc.)."
+  },
+  "philippine-airlines": {
+    "verified_text": "Última verificación: 22 dic 2026",
+    "cabin_text": "Sí (solo vuelos domésticos Filipinas — FurPAL)",
+    "size_text": "45 × 25 × 28 cm (17,7 × 9,8 × 11,0 in) transportín blando (FurPAL doméstico)",
+    "weight_text": "10 kg (22 lb) mascota + transportín (FurPAL doméstico); 32 kg (70 lb) AVIH",
+    "fee_text": "Cabina (FurPAL doméstico): PHP 2.500/trayecto. Bodega AVIH: USD 250 PH↔EE. UU.; USD 225 PH↔Guam/Koror/Saipan",
+    "hold_text": "Equipaje facturado (AVIH) hasta 32 kg por pieza (internacional y mascotas más grandes; reservar ≥48 h antes).",
+    "snub_text": "Permitidas en cabina bajo FurPAL (doméstico). En AVIH/carga, confirmar con PAL."
+  },
+  "air-india": {
+    "verified_text": "Última verificación: 22 dic 2026",
+    "cabin_text": "Sí (solo Economy; excl. EE. UU./CA/AU/UK)",
+    "size_text": "17 × 10 × 9 in (43 × 25 × 23 cm) transportín blando sin ruedas",
+    "weight_text": "10 kg (22 lb) mascota + transportín (cabina); >10–32 kg (AVIH)",
+    "fee_text": "Cabina: INR 7.500 doméstico; USD 140–225 internacional. Bodega AVIH: INR 16.000 doméstico; USD 350 intl",
+    "hold_text": "Equipaje facturado (AVIH) >10–32 kg en jaula rígida IATA; >32 kg vía carga. No permitido hacia/desde EE. UU., Canadá, Australia, Reino Unido o India→EAU.",
+    "snub_text": "Permitidas en cabina (con consejo veterinario). Prohibidas en bodega de carga."
   }
 };

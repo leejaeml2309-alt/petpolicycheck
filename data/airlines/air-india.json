@@ -1,0 +1,22 @@
+{
+  "slug": "air-india",
+  "name": "Air India",
+  "iata": "AI",
+  "country": "India",
+  "official_url": "https://www.airindia.com/in/en/travel-information/first-time-flyers/carriage-of-pets.html",
+  "watch_urls": [
+    "https://www.airindia.com/in/en/travel-information/first-time-flyers/carriage-of-pets.html",
+    "https://www.airindia.com/in/en/frequently-asked-questions/pet-travel.html"
+  ],
+  "fetch_status": "ok",
+  "in_cabin_allowed": true,
+  "species": "Domesticated dogs and cats at least 8 weeks old (1 pet per passenger). Pregnant or sedated pets not allowed.",
+  "max_carrier_dimensions": "Soft kennel max 17 × 10 × 9 in (43 × 25 × 23 cm), L × W × H, leak-proof, ventilated on 3 sides, without wheels.",
+  "max_combined_weight": "Cabin (PETC): up to 10 kg (22 lb) combined. Checked baggage (AVIH): >10 kg to 32 kg (22–70 lb). Over 32 kg: Cargo.",
+  "fees": "Cabin (PETC, per sector): Domestic India INR 7,500; International USD 140 (Middle East excl. UAE, SAARC, East/SE Asia, Europe excl. UK, Mauritius, Kenya); Israel USD 160; UAE (departing UAE only) & Singapore USD 225. Checked baggage (AVIH, >10–32 kg): Domestic INR 16,000; International USD 350.",
+  "checked_or_cargo": "Checked baggage (AVIH) for pets >10 kg to 32 kg in IATA hard kennel (aircraft-dependent, book ≥48h prior). Over 32 kg: Air India Cargo.",
+  "banned_breeds": "All domesticated dog and cat breeds allowed in cabin (vet advice recommended for brachycephalic breeds). Brachycephalic (snub-nosed / flat-faced) dogs and cats are NOT allowed in the cargo hold.",
+  "banned_routes": "Pets (cabin and/or checked baggage) are NOT permitted to/from USA, Canada, Australia, or the United Kingdom. Pets are not permitted on flights from India to UAE (departing UAE permitted subject to destination rules). Economy class only for cabin pets.",
+  "service_animal_note": "Trained guide dogs assisting passengers with impaired vision or hearing fly free of charge subject to Air India and destination regulations.",
+  "verified_iso": "2026-12-22"
+}

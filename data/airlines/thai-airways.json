@@ -1,0 +1,22 @@
+{
+  "slug": "thai-airways",
+  "name": "Thai Airways",
+  "iata": "TG",
+  "country": "Thailand",
+  "official_url": "https://www.thaiairways.com/en-bd/content/special-assistance/travel-with-pets/pets-as-checked-baggage-avih/",
+  "watch_urls": [
+    "https://www.thaiairways.com/en-bd/content/special-assistance/travel-with-pets/pets-as-checked-baggage-avih/",
+    "https://www.thaiairways.com/en-th/content/special-assistance/travel-with-pets/pets-in-cabin/"
+  ],
+  "fetch_status": "ok",
+  "in_cabin_allowed": false,
+  "species": "None in cabin (except accredited service dogs on EU/US routes). Checked baggage (AVIH): domesticated dogs and cats.",
+  "max_carrier_dimensions": "Not applicable: Thai Airways carries no pets in the cabin",
+  "max_combined_weight": "Hold (AVIH): up to 70 kg (154 lb) including container",
+  "fees": "Hold (AVIH), one way (effective 02-Mar-2026): Domestic Thailand up to 70 kg: THB 1,500. International up to 32 kg: USD 320 / THB 11,120. International over 32 kg to 70 kg: USD 540 / THB 18,765.",
+  "checked_or_cargo": "Checked baggage (AVIH) in temperature-controlled hold up to 70 kg (request at least 3 working days in advance). Over 70 kg, restricted routes or embargoed breeds: THAI Cargo.",
+  "banned_breeds": "34 snub-nosed and restricted dog breeds embargoed from AVIH checked baggage (Bulldog, French/English/American Bulldog, Pug, Boxer, Boston Terrier, Shih Tzu, Pekingese, Lhasa Apso, Chow Chow, Mastiff, Pit Bull, Staffordshire Terrier, Shar Pei, Cavalier King Charles Spaniel, etc.).",
+  "banned_routes": "AVIH not allowed on A320 aircraft, on flights to Auckland, Denpasar, Dubai, Hong Kong, or to/from Brisbane, Melbourne, Perth and Sydney. London flights over 32 kg must travel via cargo.",
+  "service_animal_note": "Accredited service dogs accepted in cabin on EU routes (EU law) and US routes (14 CFR Part 382).",
+  "verified_iso": "2026-12-22"
+}

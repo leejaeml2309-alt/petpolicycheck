@@ -103,6 +103,38 @@
       ],
       "hold": "yes",
       "hold_usd": null
+    },
+    "qantas": {
+      "cabin_usd": null,
+      "hold": "cargo",
+      "hold_usd": null
+    },
+    "thai-airways": {
+      "cabin_usd": null,
+      "hold": "yes",
+      "hold_usd": [
+        320,
+        540
+      ]
+    },
+    "philippine-airlines": {
+      "cabin_usd": null,
+      "hold": "yes",
+      "hold_usd": [
+        225,
+        250
+      ]
+    },
+    "air-india": {
+      "cabin_usd": [
+        140,
+        225
+      ],
+      "hold": "yes",
+      "hold_usd": [
+        350,
+        350
+      ]
     }
   },
   "origins": {
@@ -3960,6 +3992,94 @@
       "checked": "2026-11-18",
       "name": "Sun Country Airlines",
       "note": "A non-refundable fee is charged for each flight segment when a reservation is made in advance; pets without an advance reservation are subject to a higher per-segment fee. The official Contract of Carriage (updated 1 January 2026) does not publish the dollar amounts."
+    },
+    "qantas": {
+      "verified": true,
+      "status": "not_published",
+      "name": "Qantas",
+      "fees": [
+        {
+          "route": "All routes (Qantas Freight Q-GO Pets / approved pet travel specialist)",
+          "amount": "not_published"
+        }
+      ],
+      "source": "https://www.qantas.com/en-us/travel-information/pets",
+      "checked_at": "2026-12-22 21:00 KST"
+    },
+    "thai-airways": {
+      "verified": true,
+      "status": "verified",
+      "name": "Thai Airways",
+      "fees": [
+        {
+          "route": "Domestic Thailand, AVIH up to 70 kg, one way",
+          "amount": "THB 1,500"
+        },
+        {
+          "route": "International, AVIH up to 32 kg, one way (eff. 02-Mar-2026)",
+          "amount": "USD 320 / THB 11,120"
+        },
+        {
+          "route": "International, AVIH >32–70 kg, one way (eff. 02-Mar-2026)",
+          "amount": "USD 540 / THB 18,765"
+        }
+      ],
+      "source": "https://www.thaiairways.com/en-bd/content/special-assistance/travel-with-pets/pets-as-checked-baggage-avih/",
+      "checked_at": "2026-12-22 21:00 KST"
+    },
+    "philippine-airlines": {
+      "verified": true,
+      "status": "verified",
+      "name": "Philippine Airlines",
+      "fees": [
+        {
+          "route": "Domestic Philippines, in-cabin (FurPAL, up to 10 kg), per way",
+          "amount": "PHP 2,500"
+        },
+        {
+          "route": "Checked-in pet (AVIH), PH ↔ LAX/SFO/HNL/SEA/JFK/ORD, one way",
+          "amount": "USD 250"
+        },
+        {
+          "route": "Checked-in pet (AVIH), PH ↔ Guam/Koror/Saipan, one way",
+          "amount": "USD 225"
+        }
+      ],
+      "source": "https://www.philippineairlines.com/ph/en/inflight-experience/furpal.html",
+      "checked_at": "2026-12-22 21:00 KST"
+    },
+    "air-india": {
+      "verified": true,
+      "status": "verified",
+      "name": "Air India",
+      "fees": [
+        {
+          "route": "Domestic India, cabin (PETC up to 10 kg), per sector",
+          "amount": "INR 7,500"
+        },
+        {
+          "route": "International (most routes, excl. US/CA/AU/UK), cabin (PETC), per sector",
+          "amount": "USD 140"
+        },
+        {
+          "route": "Israel, cabin (PETC), per sector",
+          "amount": "USD 160"
+        },
+        {
+          "route": "UAE (departing UAE only) & Singapore, cabin (PETC), per sector",
+          "amount": "USD 225"
+        },
+        {
+          "route": "Domestic India, checked baggage (AVIH >10–32 kg), per sector",
+          "amount": "INR 16,000"
+        },
+        {
+          "route": "International, checked baggage (AVIH >10–32 kg), per sector",
+          "amount": "USD 350"
+        }
+      ],
+      "source": "https://www.airindia.com/in/en/frequently-asked-questions/pet-travel.html",
+      "checked_at": "2026-12-22 21:00 KST"
     }
   }
 }
