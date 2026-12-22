@@ -1,0 +1,23 @@
+{
+  "slug": "qantas",
+  "name": "Qantas",
+  "iata": "QF",
+  "country": "Australia",
+  "official_url": "https://www.qantas.com/en-us/travel-information/pets",
+  "watch_urls": [
+    "https://www.qantas.com/en-us/travel-information/pets",
+    "https://freight.qantas.com/en-au/pets/pet-travel-faqs",
+    "https://freight.qantas.com/en-au/pets/brachycephalic-breeds"
+  ],
+  "fetch_status": "ok",
+  "in_cabin_allowed": false,
+  "species": "None in cabin (accredited service dogs only: Guide, Hearing, Assistance dogs). Freight: domestic dogs, cats and approved pets via Qantas Freight (Q-GO Pets).",
+  "max_carrier_dimensions": "Not applicable: Qantas carries no pets in the cabin",
+  "max_combined_weight": null,
+  "fees": "not_published",
+  "checked_or_cargo": "Mandatory freight / cargo only via Qantas Freight (Q-GO Pets). No pets as passenger checked baggage. Domestic Australia can be booked online via Q-GO Pets; international travel requires a Qantas Freight-approved pet travel specialist (IPATA).",
+  "banned_breeds": "Brachycephalic (snub-nosed / flat-faced) breeds require additional fitness-to-fly checks and must be booked through a Qantas Freight-approved pet travel specialist.",
+  "banned_routes": "No pets in cabin or as passenger checked baggage on any route. International entry to Australia follows DAFF biosecurity and quarantine rules.",
+  "service_animal_note": "Accredited Guide, Hearing and Assistance dogs may travel in the passenger cabin with advance approval.",
+  "verified_iso": "2026-12-22"
+}

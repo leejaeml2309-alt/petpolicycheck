@@ -1,0 +1,23 @@
+{
+  "slug": "philippine-airlines",
+  "name": "Philippine Airlines",
+  "iata": "PR",
+  "country": "Philippines",
+  "official_url": "https://www.philippineairlines.com/ph/en/inflight-experience/furpal.html",
+  "watch_urls": [
+    "https://www.philippineairlines.com/ph/en/inflight-experience/furpal.html",
+    "https://www.philippineairlines.com/us/en/before-you-fly/baggage-information/special-baggage/pets/checked-in-pet-fees.html",
+    "https://www.philippineairlines.com/us/en/before-you-fly/baggage-information/special-baggage/pets/checked-in-pet-requirements.html"
+  ],
+  "fetch_status": "ok",
+  "in_cabin_allowed": true,
+  "species": "In-cabin (FurPAL, domestic Philippines routes only): small pet dogs and cats at least 12 weeks old (1 pet per passenger). International & larger pets: checked baggage / AVIH cargo.",
+  "max_carrier_dimensions": "In-cabin (FurPAL domestic only): soft-sided carrier max 45 × 25 × 28 cm (17.7 × 9.8 × 11.0 in), L × D × H, leak-proof with solid base, pee pads and at least 2 ventilation panels.",
+  "max_combined_weight": "In-cabin (FurPAL domestic): 10 kg (22 lb) combined. Checked baggage (AVIH): single piece max 32 kg (70 lb).",
+  "fees": "In-cabin (FurPAL domestic): PHP 2,500 per way (book at least 48h prior). Checked-in pet (AVIH, piece system): USD 250 PH↔US mainland/Honolulu (LAX/SFO/HNL/SEA/JFK/ORD); USD 225 PH↔Guam/Koror/Saipan; other routes: standard excess baggage rate.",
+  "checked_or_cargo": "Checked baggage (AVIH) up to 32 kg per piece (contact PAL at least 48h before flight; BAI documents required). Larger pets or international sectors not eligible for FurPAL travel via AVIH / PAL Cargo.",
+  "banned_breeds": "Brachycephalic breeds (e.g. Pugs, French Bulldogs) are allowed in-cabin under FurPAL on domestic flights. For AVIH/cargo, confirm breed restrictions with PAL.",
+  "banned_routes": "FurPAL in-cabin applies to PAL domestic Philippines routes only (international flights: AVIH / Cargo only).",
+  "service_animal_note": "Service dogs accepted subject to PAL Service Dog Terms and Conditions.",
+  "verified_iso": "2026-12-22"
+}

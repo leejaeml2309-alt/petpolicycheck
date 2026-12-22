@@ -752,6 +752,66 @@
       "checked_at": "2026-12-15 12:18 KST",
       "note": "« They are not permitted to be checked in as baggage or carried on board the aircraft. » (chiens d'assistance exceptés) → not_accepted pour les deux classes.",
       "public_note": "Animals are not permitted to be carried on board or checked in as baggage, except assistance dogs."
+    },
+    "qantas": {
+      "name": "Qantas",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "source": "https://www.qantas.com/en-us/travel-information/pets",
+      "checked_at": "2026-12-22 21:00 KST",
+      "note": "No pets in cabin on any Qantas flight (accredited service dogs only); all pets travel via Qantas Freight.",
+      "public_note": "Qantas does not carry pets in the cabin on any route (freight only via Qantas Freight)."
+    },
+    "thai-airways": {
+      "name": "Thai Airways",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "source": "https://www.thaiairways.com/en-th/content/special-assistance/travel-with-pets/pets-in-cabin/",
+      "checked_at": "2026-12-22 21:00 KST",
+      "note": "Pets in cabin are not permitted on Thai Airways flights (accredited service dogs on EU/US routes only).",
+      "public_note": "Thai Airways does not carry pets in the cabin (checked hold AVIH or cargo only)."
+    },
+    "philippine-airlines": {
+      "name": "Philippine Airlines",
+      "business": {
+        "value": "not_published",
+        "status": "not_published"
+      },
+      "first": {
+        "value": "no_such_cabin",
+        "status": "verified"
+      },
+      "source": "https://www.philippineairlines.com/ph/en/inflight-experience/furpal.html",
+      "checked_at": "2026-12-22 21:00 KST",
+      "note": "FurPAL domestic in-cabin terms do not publish Business Class eligibility; PAL operates no First Class cabin.",
+      "public_note": "FurPAL in-cabin is domestic Philippines only; Business Class eligibility is not published officially. No First Class cabin."
+    },
+    "air-india": {
+      "name": "Air India",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "source": "https://www.airindia.com/in/en/frequently-asked-questions/pet-travel.html",
+      "checked_at": "2026-12-22 21:00 KST",
+      "note": "Official FAQ: \"Passengers with PETC are permitted only in the Economy class, and are seated in the aisle seats of the last row.\"",
+      "public_note": "Air India permits pets in the cabin in Economy Class only (last row aisle seats)."
     }
   }
 }

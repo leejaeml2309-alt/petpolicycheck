@@ -1,0 +1,159 @@
+/* PetPolicyCheck · Unified Boarding-Pass / Ticket Airline Guide (2026-12-22) */
+.bp-wrap{max-width:960px;margin:0 auto;padding:1.25rem 1rem 2.5rem}
+.bp-crumbs{font-size:.86rem;margin:0 0 1rem;color:var(--mut,#a8b3bd)}
+.bp-crumbs a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+/* Boarding-pass hero ticket with semicircle notches + dashed perforation */
+.bp-ticket{
+  --bp-bg:#f7f3e8;
+  --bp-stub-bg:#efe8d6;
+  --bp-ink:#13202a;
+  --bp-muted:#4a5a66;
+  --bp-border:#cbb992;
+  --bp-notch:12px;
+  --bp-stub:29%;
+  --bp-cut-x:calc(100% - var(--bp-stub));
+  position:relative;
+  display:flex;
+  flex-direction:row;
+  align-items:stretch;
+  background:var(--bp-bg);
+  color:var(--bp-ink);
+  border:1.5px solid var(--bp-border);
+  border-radius:16px;
+  margin:0 0 1.5rem;
+  box-shadow:0 8px 24px rgba(7,19,48,.16);
+  -webkit-mask-image:
+    radial-gradient(circle var(--bp-notch) at var(--bp-cut-x) 0,#0000 var(--bp-notch),#000 calc(var(--bp-notch) + .5px)),
+    radial-gradient(circle var(--bp-notch) at var(--bp-cut-x) 100%,#0000 var(--bp-notch),#000 calc(var(--bp-notch) + .5px));
+  -webkit-mask-size:100% 51%,100% 51%;
+  -webkit-mask-position:0 0,0 100%;
+  -webkit-mask-repeat:no-repeat;
+  mask-image:
+    radial-gradient(circle var(--bp-notch) at var(--bp-cut-x) 0,#0000 var(--bp-notch),#000 calc(var(--bp-notch) + .5px)),
+    radial-gradient(circle var(--bp-notch) at var(--bp-cut-x) 100%,#0000 var(--bp-notch),#000 calc(var(--bp-notch) + .5px));
+  mask-size:100% 51%,100% 51%;
+  mask-position:0 0,0 100%;
+  mask-repeat:no-repeat;
+}
+.bp-ticket__main{flex:1 1 auto;min-width:0;padding:1.35rem 1.5rem}
+.bp-ticket__stub{
+  flex:0 0 var(--bp-stub);
+  min-width:0;
+  background:var(--bp-stub-bg);
+  border-left:2px dashed rgba(19,32,42,.35);
+  border-radius:0 15px 15px 0;
+  padding:1.25rem 1.15rem;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  gap:.75rem;
+}
+.bp-eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--bp-muted);margin:0 0 .35rem}
+.bp-ticket h1{font-family:Marcellus,Georgia,serif;font-size:clamp(1.5rem,3vw,2.05rem);line-height:1.18;margin:0 0 .5rem;color:var(--bp-ink);text-align:left}
+.bp-verified{font-size:.85rem;color:var(--bp-muted);margin:0 0 .85rem;line-height:1.45}
+.bp-verified a{color:#0d4666;text-decoration:underline;text-underline-offset:2px}
+.bp-iata{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1.75rem;font-weight:800;letter-spacing:.08em;color:#0b2447;line-height:1}
+.bp-stub-k{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--bp-muted);display:block;margin-bottom:.15rem}
+.bp-stub-v{font-size:.9rem;font-weight:600;color:var(--bp-ink);line-height:1.3}
+
+/* Wide highlighter-marker accents for critical facts */
+.bp-mark{
+  background:linear-gradient(180deg,transparent 38%,rgba(242,201,76,.48) 38%,rgba(242,201,76,.48) 92%,transparent 92%);
+  padding:0 .18em;
+  font-weight:600;
+  color:var(--bp-ink);
+  box-decoration-break:clone;
+  -webkit-box-decoration-break:clone;
+}
+.bp-mark--warn{
+  background:linear-gradient(180deg,transparent 38%,rgba(232,146,112,.45) 38%,rgba(232,146,112,.45) 92%,transparent 92%);
+}
+.bp-mark--freight{
+  background:linear-gradient(180deg,transparent 38%,rgba(196,154,88,.45) 38%,rgba(196,154,88,.45) 92%,transparent 92%);
+}
+
+/* Distinct functional badges: Freight/Cargo is NEVER green */
+.bp-badges{display:flex;flex-wrap:wrap;gap:.45rem;margin:.25rem 0 0}
+.bp-badge{display:inline-flex;align-items:center;padding:.24rem .68rem;border-radius:999px;font-size:.8rem;font-weight:700;line-height:1.25;white-space:normal}
+.bp-badge--yes{background:#d7efe2;color:#114b31;border:1px solid #96d1b2}
+.bp-badge--no{background:#f7dada;color:#7a1c24;border:1px solid #e3a3a8}
+.bp-badge--freight{background:#efe1c6;color:#5c3d0c;border:1px solid #cfa96e}
+.bp-badge--check{background:#e4e9f0;color:#23374d;border:1px solid #b5c3d4}
+
+/* Ticket-styled structured data sections */
+.bp-section{
+  background:#f7f3e8;
+  color:#13202a;
+  border:1.5px solid #cbb992;
+  border-radius:14px;
+  padding:1.2rem 1.35rem;
+  margin:0 0 1.25rem;
+}
+.bp-section h2{font-family:Marcellus,Georgia,serif;font-size:1.25rem;margin:0 0 .85rem;color:#0b2447;text-align:left;padding-bottom:.45rem;border-bottom:1.5px dashed rgba(19,32,42,.22)}
+.bp-tbl-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bp-tbl{width:100%;border-collapse:collapse;font-size:.92rem;line-height:1.48;color:#13202a}
+.bp-tbl th,.bp-tbl td{padding:.65rem .75rem;border-bottom:1px solid rgba(19,32,42,.13);vertical-align:top;text-align:left}
+.bp-tbl th{font-weight:700;color:#0b2447;width:30%;background:rgba(11,36,71,.04)}
+.bp-tbl thead th{width:auto;background:#e9e1cd;color:#0b2447;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em}
+.bp-tbl tr:last-child th,.bp-tbl tr:last-child td{border-bottom:0}
+.bp-np{display:inline-block;padding:.12rem .5rem;border-radius:6px;background:#e7e2d4;color:#4d4332;font-size:.82rem;font-weight:600;border:1px solid #c9be9f}
+
+/* Single logical CTA block placed AFTER the policy tables */
+.bp-cta-box{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  justify-content:space-between;
+  gap:1rem;
+  background:linear-gradient(135deg,#0c1f45,#132e61);
+  color:#f7f0de;
+  border:1.5px solid #d9b765;
+  border-radius:14px;
+  padding:1.2rem 1.4rem;
+  margin:1.5rem 0 1.25rem;
+}
+.bp-cta-box h2{font-family:Marcellus,Georgia,serif;font-size:1.18rem;margin:0 0 .25rem;color:#f7f0de;text-align:left}
+.bp-cta-box p{margin:0;font-size:.9rem;color:#dce3ee}
+.bp-cta-btn{
+  display:inline-flex;align-items:center;justify-content:center;
+  padding:.68rem 1.25rem;border-radius:10px;
+  background:#d9b765;color:#0b1719!important;
+  font-weight:700;font-size:.92rem;text-decoration:none;white-space:nowrap;
+}
+.bp-cta-btn:hover,.bp-cta-btn:focus-visible{background:#e7c97c}
+.bp-links{display:flex;flex-wrap:wrap;gap:.65rem 1.2rem;font-size:.88rem;margin:.25rem 0 1.25rem}
+.bp-links a{color:var(--gold,#d9b765);text-decoration:underline;text-underline-offset:2px}
+
+/* Bottom disclaimers / Before you book */
+.bp-disclaimer{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(217,183,101,.32);
+  border-radius:12px;
+  padding:1rem 1.2rem;
+  margin:1.25rem 0 0;
+  font-size:.86rem;
+  line-height:1.5;
+  color:var(--ink,#e9e2cf);
+}
+.bp-disclaimer h2{font-size:1rem;margin:0 0 .45rem;color:#d9b765;text-align:left}
+.bp-disclaimer ul{margin:0;padding-left:1.2rem}
+.bp-disclaimer li{margin:.25rem 0}
+
+@media (max-width:720px){
+  .bp-ticket{
+    flex-direction:column;
+    -webkit-mask-image:none;
+    mask-image:none;
+  }
+  .bp-ticket__stub{
+    flex:0 0 auto;
+    border-left:0;
+    border-top:2px dashed rgba(19,32,42,.35);
+    border-radius:0 0 15px 15px;
+    flex-direction:row;
+    flex-wrap:wrap;
+  }
+  .bp-ticket__stub > div{flex:1 1 42%;min-width:120px}
+  .bp-tbl th{width:38%}
+}
