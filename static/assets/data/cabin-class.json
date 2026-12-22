@@ -216,16 +216,16 @@
     "korean-air": {
       "name": "Korean Air",
       "business": {
-        "value": "accepted",
+        "value": "restricted",
         "status": "verified"
       },
       "first": {
-        "value": "accepted",
+        "value": "restricted",
         "status": "verified"
       },
       "source": "https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets",
       "checked_at": "2026-12-22 08:33 KST",
-      "note": "Page officielle lue le 2026-12-22 08:33 KST : « Pets are not permitted in First Class and Prestige Class on some aircraft types, as the seat structure does not allow for storage underneath. » Prestige = classe affaires de Korean Air. Admis sauf sur certains types d'appareil → accepted + public_note (même traitement qu'American, premium refusé sur certains appareils).",
+      "note": "Page officielle lue le 2026-12-22 08:33 KST : « Pets are not permitted in First Class and Prestige Class on some aircraft types, as the seat structure does not allow for storage underneath. » Prestige = classe affaires de Korean Air. 22/12/2026 (Marc, « et publie ») : statut restricted = Restreint, selon le type d'appareil ; public_note officielle conservée.",
       "public_note": "Pets are not permitted in First Class and Prestige Class on some aircraft types, as the seat structure does not allow for storage underneath."
     },
     "jal": {
