@@ -154,7 +154,7 @@
       d: r.d,
       fill: r.fill,
       stroke: "#f7f4ec",
-      "stroke-width": 2,
+      "stroke-width": 1.2,
       "stroke-linejoin": "round",
       class: "pcc2-reg-path",
       "data-region": r.id,
@@ -222,6 +222,15 @@
       grp = el("a", { href: "/airport/" + ap.code.toLowerCase() + "/", class: "pcc2-ap-pin is-active", "aria-label": ap.code + " — " + ap.name });
     } else {
       grp = el("g", { class: "pcc2-ap-pin is-paused", "aria-label": ap.code + " (" + cfg.i18n.airportPaused + ")" });
+    }
+    if (ap.dotX != null && ap.dotY != null) {
+      // leader from the real airport location to its badge, drawn under the badge
+      var ex = ap.x, ey = ap.y;
+      var ddx = ap.dotX - ap.x, ddy = ap.dotY - ap.y;
+      if (Math.abs(ddx) * 20 > Math.abs(ddy) * 24) ex = ap.x + (ddx > 0 ? 24 : -24);
+      else ey = ap.y + (ddy > 0 ? 10 : -10);
+      gAp.appendChild(el("line", { x1: ap.dotX, y1: ap.dotY, x2: ex, y2: ey, stroke: "#061c3d", "stroke-width": 1.2, "pointer-events": "none" }));
+      gAp.appendChild(el("circle", { cx: ap.dotX, cy: ap.dotY, r: 3, fill: "#e8c468", stroke: "#061c3d", "stroke-width": 1.3, "pointer-events": "none" }));
     }
     grp.appendChild(el("rect", {
       x: ap.x - 24, y: ap.y - 11, width: 48, height: 20, rx: 3,

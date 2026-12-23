@@ -565,6 +565,46 @@ def build_hreflang_block(slug: str) -> str:
     ])
 
 
+# GEO_PATHS: real Natural Earth 10m admin-1 outlines (topology-aware simplification, shared borders, no gaps)
+GEO = json.loads((Path(__file__).resolve().parent / 'pcc2_country_geo_paths.json').read_text(encoding='utf-8'))
+LABELS = {'portugal': {'norte': (470, 95), 'centro': (452, 300), 'lisboa': None, 'alentejo': (432, 452), 'algarve': (352, 566), 'madeira': None, 'azores': None}, 'switzerland': {'geneva': None, 'vaud': (160, 262), 'valais': (262, 372), 'bern': None, 'basel': None, 'lucerne': None, 'zurich': None, 'ticino': (470, 362), 'graubunden': (600, 282)}, 'netherlands': {'groningen': (486, 92), 'friesland': (368, 122), 'drenthe': (470, 168), 'overijssel': (446, 256), 'flevoland': (333, 232), 'north-holland': (262, 206), 'utrecht': None, 'south-holland': (232, 398), 'gelderland': (388, 336), 'zeeland': (104, 490), 'north-brabant': (262, 432), 'limburg': (392, 520)}}
+CITY = {'portugal': {'Porto': (-9, -4, 'end'), 'Coimbra': (9, 4, 'start'), 'Sintra': (9, -5, 'start'), 'Lisbon': (-10, 15, 'end'), 'Faro': (-9, 12, 'end')}, 'switzerland': {'Basel': (9, 12, 'start'), 'Zurich': (9, 5, 'start'), 'Bern': (9, 4, 'start'), 'Lucerne': (9, 5, 'start'), 'Interlaken': (9, 4, 'start'), 'Geneva': (2, 24, 'middle'), 'Zermatt': (9, 4, 'start')}, 'netherlands': {'Amsterdam': (9, -5, 'start'), 'Rotterdam': (2, 18, 'middle'), 'The Hague': (-9, 4, 'end'), 'Utrecht': (9, -4, 'start'), 'Eindhoven': (-9, 13, 'end'), 'Maastricht': (9, 4, 'start')}}
+AP = {'portugal': {'OPO': (292, 128), 'LIS': (252, 404), 'FAO': (418, 622), 'FNC': (172, 566)}, 'switzerland': {'ZRH': (470, 52), 'GVA': (52, 440), 'BSL': (232, 30)}, 'netherlands': {'AMS': (168, 286), 'RTM': (118, 356), 'EIN': (372, 492)}}
+
+def apply_geo(m):
+    slug = m["slug"]; g = GEO[slug]
+    for r in m["regions"]:
+        gr = g["regions"][r["id"]]
+        r["d"] = gr["d"]
+        lab = LABELS[slug].get(r["id"])
+        if lab is None:
+            r.pop("lx", None); r.pop("ly", None)
+        else:
+            r["lx"], r["ly"] = lab
+    if slug == "portugal":
+        m["insets"] = [
+            {"x": 12, "y": 22, "w": 220, "h": 178, "label": "Azores (Açores)"},
+            {"x": 12, "y": 404, "w": 220, "h": 192, "label": "Madeira"},
+        ]
+        m["viewBox"] = "0 0 640 640"
+    for c in m["cities"]:
+        if c["name"] in g["cities"]:
+            c["x"], c["y"] = g["cities"][c["name"]]
+        if c["name"] in CITY[slug]:
+            c["dx"], c["dy"], c["anchor"] = CITY[slug][c["name"]]
+    for a in m["airports"]:
+        code = a["code"]
+        if code in g["airports"]:
+            a["dotX"], a["dotY"] = g["airports"][code]
+        elif code == "FNC":
+            a["dotX"], a["dotY"] = g["islands_proj_madeira_fnc"]
+        if code in AP[slug]:
+            a["x"], a["y"] = AP[slug][code]
+    return m
+
+for _m in MAPS:
+    apply_geo(_m)
+
 def render_map_page(mcfg: dict, lang: str) -> str:
     slug = mcfg["slug"]
     code = mcfg["code"]
@@ -581,7 +621,7 @@ def render_map_page(mcfg: dict, lang: str) -> str:
     # Inject pcc-country-map.css + pcc2-region-map.css right before </head>
     extra_css = (
         '<link rel="stylesheet" href="/assets/css/pcc-country-map.css?v=20261203m2">\n'
-        '<link rel="stylesheet" href="/assets/css/pcc2-region-map.css?v=20261223pr58">\n'
+        '<link rel="stylesheet" href="/assets/css/pcc2-region-map.css?v=20261223pr58c">\n'
     )
     out = out.replace("</head>", extra_css + "</head>", 1)
 
@@ -679,7 +719,7 @@ def render_map_page(mcfg: dict, lang: str) -> str:
   </section>
 </div>
 <script>window.PCC2_MAP_DATA={json.dumps(js_payload, ensure_ascii=False)};</script>
-<script src="/assets/js/pcc2-region-map.js?v=20261223pr58" defer></script>
+<script src="/assets/js/pcc2-region-map.js?v=20261223pr58c" defer></script>
 </main>"""
 
     out, n = re.subn(r"<main\b[^>]*>.*?</main>", lambda _: main_html, out, count=1, flags=re.S)
