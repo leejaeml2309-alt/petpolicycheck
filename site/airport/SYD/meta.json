@@ -1,0 +1,15 @@
+{
+  "iata": "SYD",
+  "city": "Sydney",
+  "name": "Sydney Kingsford Smith Airport",
+  "country": "AU",
+  "verified_at": "2026-12-24",
+  "languages": [
+    "en",
+    "fr",
+    "de",
+    "es",
+    "it",
+    "ja"
+  ]
+}
