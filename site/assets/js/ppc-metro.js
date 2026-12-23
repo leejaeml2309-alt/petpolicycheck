@@ -279,17 +279,28 @@
     opts = opts || {};
     var Y = layoutYard(opts.width || 1160), sel = opts.sel, here = opts.here || "", h = "";
     h += '<svg class="ppc-yard__svg" width="' + Y.W + '" height="' + Y.H + '" viewBox="0 0 ' + Y.W + " " + Y.H + '" role="group" aria-label="Metro map, marshalling yard: Civil gate with 8 lines, Military gate with 1 line">';
-    /* gates */
+    /* gates — PCC 2.0 45-degree beveled octagonal double-bordered hubs (white + #e8c468 gold; #165b49 Civil / #962f24 Military) */
+    function octPts(x, y, w, h2, c) {
+      return [
+        (x + c) + "," + y, (x + w - c) + "," + y,
+        (x + w) + "," + (y + c), (x + w) + "," + (y + h2 - c),
+        (x + w - c) + "," + (y + h2), (x + c) + "," + (y + h2),
+        x + "," + (y + h2 - c), x + "," + (y + c)
+      ].join(" ");
+    }
     var c0 = Y.civRows[0].y - 26, c1 = Y.civRows[Y.civRows.length - 1].y + 26, m = Y.milRow;
+    var gx = 3, gw = Y.GW - 6, cyTop = Y.cy - 66, ch = 132, myTop = m.y - 32, mh = 64;
     h += '<g class="ppc-yard__gates" aria-hidden="true">' +
-      '<rect class="ppc-yard__gate" x="4" y="' + (Y.cy - 64) + '" width="' + (Y.GW - 8) + '" height="128" rx="12"/>' +
-      '<text class="ppc-yard__gtxt" x="' + (Y.GW / 2) + '" y="' + (Y.cy - 30) + '">CIVIL</text>' +
-      '<text class="ppc-yard__gtxt" x="' + (Y.GW / 2) + '" y="' + (Y.cy - 14) + '">GATE</text>' +
-      '<text class="ppc-yard__gsub" x="' + (Y.GW / 2) + '" y="' + (Y.cy + 10) + '">8 lines</text>' +
+      '<polygon class="ppc-yard__gate pcc2-gate-outer" points="' + octPts(gx, cyTop, gw, ch, 13) + '"/>' +
+      '<polygon class="ppc-yard__gate-in" points="' + octPts(gx + 4.5, cyTop + 4.5, gw - 9, ch - 9, 10.5) + '"/>' +
+      '<text class="ppc-yard__gtxt" x="' + (Y.GW / 2) + '" y="' + (Y.cy - 28) + '">CIVIL</text>' +
+      '<text class="ppc-yard__gtxt" x="' + (Y.GW / 2) + '" y="' + (Y.cy - 12) + '">GATE</text>' +
+      '<text class="ppc-yard__gsub" x="' + (Y.GW / 2) + '" y="' + (Y.cy + 11) + '">8 lines</text>' +
       '<path class="ppc-yard__gicon" d="M' + (Y.GW / 2 - 9) + " " + (Y.cy + 34) + "h18M" + (Y.GW / 2) + " " + (Y.cy + 22) + "v18m-6-12 6-6 6 6\"/>" +
-      '<rect class="ppc-yard__gate is-mil" x="4" y="' + (m.y - 30) + '" width="' + (Y.GW - 8) + '" height="60" rx="12"/>' +
-      '<text class="ppc-yard__gtxt is-mil" x="' + (Y.GW / 2) + '" y="' + (m.y - 6) + '">MILITARY</text>' +
-      '<text class="ppc-yard__gtxt is-mil" x="' + (Y.GW / 2) + '" y="' + (m.y + 10) + '">GATE</text>' +
+      '<polygon class="ppc-yard__gate is-mil pcc2-gate-outer" points="' + octPts(gx, myTop, gw, mh, 11) + '"/>' +
+      '<polygon class="ppc-yard__gate-in is-mil" points="' + octPts(gx + 4.5, myTop + 4.5, gw - 9, mh - 9, 8.5) + '"/>' +
+      '<text class="ppc-yard__gtxt is-mil" x="' + (Y.GW / 2) + '" y="' + (m.y - 5) + '">MILITARY</text>' +
+      '<text class="ppc-yard__gtxt is-mil" x="' + (Y.GW / 2) + '" y="' + (m.y + 11) + '">GATE</text>' +
       "</g>";
     /* decorative dotted ties (no link, no hover, not read) */
     h += '<g class="ppc-yard__deco" aria-hidden="true" pointer-events="none">';

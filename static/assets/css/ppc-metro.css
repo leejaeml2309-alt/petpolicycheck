@@ -811,3 +811,51 @@ html.ppc-v2 .ppc-metro--v9 .ppc-metro__you,
 #ppc-metro .ppc-metro__where.has-xfer .ppc-metro__you{display:none}
 #ppc-metro .ppc-metro__xrow{display:none}
 @media (max-width:820px){#ppc-metro .ppc-metro__xrow{display:flex;justify-content:center;margin:6px 0 0}}
+
+/* ===== PCC 2.0 Lot 1 (2026-12-23): 45-degree beveled double-bordered CIVIL GATE & MILITARY GATE + metro yard frame ===== */
+.ppc-yard__gate.pcc2-gate-outer{fill:#165b49;stroke:#ffffff;stroke-width:3;stroke-linejoin:miter}
+.ppc-yard__gate.is-mil.pcc2-gate-outer{fill:#962f24;stroke:#ffffff;stroke-width:3;stroke-linejoin:miter}
+.ppc-yard__gate-in{fill:none;stroke:#e8c468;stroke-width:2.5;stroke-linejoin:miter}
+.ppc-yard__gate-in.is-mil{fill:none;stroke:#e8c468;stroke-width:2.5;stroke-linejoin:miter}
+.ppc-yard__gtxt{fill:#ffffff!important;font-weight:800!important;letter-spacing:.1em}
+.ppc-yard__gtxt.is-mil{fill:#ffffff!important}
+.ppc-yard__gsub{fill:#e8c468!important;font-weight:700!important}
+.ppc-yard__gicon{stroke:#e8c468!important;stroke-width:2!important}
+
+/* Double 45-degree beveled frame around the 9-line metro yard container */
+.ppc-yard__frame{
+  position:relative;isolation:isolate;
+  background:#ffffff!important;
+  border:0!important;
+  border-radius:0!important;
+  padding:16px 14px 14px!important;
+  clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px);
+}
+.ppc-yard__frame::before{
+  content:"";position:absolute;inset:3.5px;background:#e8c468;pointer-events:none;z-index:-2;
+  clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 14px,100% calc(100% - 14px),calc(100% - 14px) 100%,14px 100%,0 calc(100% - 14px),0 14px);
+}
+.ppc-yard__frame::after{
+  content:"";position:absolute;inset:7px;background:linear-gradient(180deg,#082047,#051530);pointer-events:none;z-index:-1;
+  clip-path:polygon(12px 0,calc(100% - 12px) 0,100% 12px,100% calc(100% - 12px),calc(100% - 12px) 100%,12px 100%,0 calc(100% - 12px),0 12px);
+}
+.ppc-yard__frame > *{position:relative;z-index:1}
+
+/* Mobile list view: matching 45-degree beveled double-bordered CIVIL GATE & MILITARY GATE badges */
+.ppc-yl__gate{
+  position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:8px;
+  padding:8px 16px!important;margin:8px 0 8px!important;
+  background:#ffffff!important;color:#ffffff!important;
+  clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 10px,100% calc(100% - 10px),calc(100% - 10px) 100%,10px 100%,0 calc(100% - 10px),0 10px);
+}
+.ppc-yl__gate::before{
+  content:"";position:absolute;inset:2.5px;background:#e8c468;z-index:-2;pointer-events:none;
+  clip-path:polygon(8.5px 0,calc(100% - 8.5px) 0,100% 8.5px,100% calc(100% - 8.5px),calc(100% - 8.5px) 100%,8.5px 100%,0 calc(100% - 8.5px),0 8.5px);
+}
+.ppc-yl__gate::after{
+  content:"";position:absolute;inset:5px;background:#165b49;z-index:-1;pointer-events:none;
+  clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);
+}
+.ppc-yl__gate.is-mil::after{background:#962f24}
+.ppc-yl__gate > *,.ppc-yl__gate{z-index:1}
+.ppc-yl__gate span{position:relative;z-index:1;color:#e8c468!important;font-weight:700!important}
