@@ -927,8 +927,8 @@
 
   /* ── CAD-style zoom / pan ─────────────────────────────────────────── */
   var ZOOM_MIN = 1;
-  var ZOOM_MAX = 2.8;
-  var ZOOM_STEP = 0.28;
+  var ZOOM_MAX = 3.5; /* 23/12/2026 global airport zoom: 1x -> 3.5x */
+  var ZOOM_STEP = 0.5;
   var TERM_FRAMES = {
     T5: { x: 100, y: 16, w: 260, h: 230 },
     T7: { x: 630, y: 8, w: 300, h: 240 },
@@ -1068,22 +1068,20 @@
       else resetZoom(true);
     });
 
-    vp.addEventListener("wheel", function (e) {
-      if (zoom.s <= 1.001 && e.deltaY > 0) return;
-      e.preventDefault();
-      var rect = vp.getBoundingClientRect();
-      var factor = Math.exp(-e.deltaY * 0.0016);
-      if (e.deltaMode === 1) factor = e.deltaY < 0 ? 1.12 : 1 / 1.12;
-      zoomAround(zoom.s * factor, e.clientX - rect.left, e.clientY - rect.top, false);
-    }, { passive: false });
+    /* 23/12/2026: mouse wheel is never intercepted - the page keeps scrolling normally over the map (zoom via + / - and pinch). */
 
     var pointers = {};
     var drag = null;
     var pinch = null;
+    var jfkDragged = false;
+    vp.addEventListener("click", function (e) {
+      if (jfkDragged) { jfkDragged = false; e.preventDefault(); e.stopPropagation(); }
+    }, true);
 
     function pts() { return Object.keys(pointers).map(function (k) { return pointers[k]; }); }
 
     vp.addEventListener("pointerdown", function (e) {
+      jfkDragged = false;
       if (e.button != null && e.button !== 0) return;
       if (e.target.closest && e.target.closest(".jfk-bp-zoom")) return;
       pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
@@ -1103,10 +1101,8 @@
         return;
       }
       if (zoom.s > 1.001) {
-        drag = { x: e.clientX, y: e.clientY, ox: zoom.x, oy: zoom.y };
-        zoom.sheet.classList.add("is-panning");
-        try { vp.setPointerCapture(e.pointerId); } catch (err) {}
-        e.preventDefault();
+        /* 23/12/2026: no capture / preventDefault yet - a plain click on a terminal pin must still fire */
+        drag = { id: e.pointerId, x: e.clientX, y: e.clientY, ox: zoom.x, oy: zoom.y, moved: false };
       }
     });
 
@@ -1126,6 +1122,13 @@
         return;
       }
       if (drag && zoom.s > 1.001) {
+        if (!drag.moved) {
+          if (Math.hypot(e.clientX - drag.x, e.clientY - drag.y) < 6) return;
+          drag.moved = true;
+          jfkDragged = true;
+          zoom.sheet.classList.add("is-panning");
+          try { vp.setPointerCapture(drag.id); } catch (err) {}
+        }
         zoom.anim += 1;
         zoom.x = drag.ox + (e.clientX - drag.x);
         zoom.y = drag.oy + (e.clientY - drag.y);

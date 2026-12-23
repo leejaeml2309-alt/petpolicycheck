@@ -119,3 +119,213 @@
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
 })();
+
+/* ==== 23/12/2026 (Marc via Manager, ask-ryoma3): global interactive zoom on every airport SVG map ====
+   + / − / reset (1× → 3.5×, step 0.5×), drag/pan when zoomed (clamped), 2-finger pinch on touch.
+   Never intercepts the mouse wheel (page scroll keeps working). 6 px threshold so hotspots stay clickable. */
+(function () {
+  'use strict';
+  var MIN = 1, MAX = 3.5, STEP = 0.5, THRESH = 6;
+  var L = {
+    en: { g: 'Map zoom', i: 'Zoom in', o: 'Zoom out', r: 'Reset zoom' },
+    fr: { g: 'Zoom du plan', i: 'Zoom avant', o: 'Zoom arrière', r: 'Réinitialiser le zoom' },
+    es: { g: 'Zoom del plano', i: 'Acercar', o: 'Alejar', r: 'Restablecer el zoom' },
+    de: { g: 'Kartenzoom', i: 'Vergrößern', o: 'Verkleinern', r: 'Zoom zurücksetzen' },
+    it: { g: 'Zoom della mappa', i: 'Ingrandisci', o: 'Riduci', r: 'Ripristina lo zoom' },
+    ja: { g: '地図のズーム', i: '拡大', o: '縮小', r: 'ズームをリセット' },
+    ko: { g: '지도 확대/축소', i: '확대', o: '축소', r: '확대/축소 초기화' }
+  };
+  function lang() { var l = (document.documentElement.getAttribute('lang') || 'en').slice(0, 2).toLowerCase(); return L[l] ? l : 'en'; }
+  function clamp(n, a, b) { return n < a ? a : n > b ? b : n; }
+  function reduceMotion() { return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; }
+
+  function controlsHtml(t) {
+    return '<button type="button" class="pcc2-az-btn" data-pcc2-zoom="in" aria-label="' + t.i + '" title="' + t.i + '"><span aria-hidden="true">+</span></button>' +
+      '<button type="button" class="pcc2-az-btn" data-pcc2-zoom="out" aria-label="' + t.o + '" title="' + t.o + '"><span aria-hidden="true">\u2212</span></button>' +
+      '<button type="button" class="pcc2-az-btn pcc2-az-reset" data-pcc2-zoom="reset" aria-label="' + t.r + '" title="' + t.r + '"><span aria-hidden="true">\u21ba</span></button>';
+  }
+
+  /* Generic engine: vp = clipping viewport, layer = element that receives the transform */
+  function engine(vp, layer, host, ctrl) {
+    var st = { s: 1, x: 0, y: 0 };
+    var bIn = ctrl.querySelector('[data-pcc2-zoom="in"]'), bOut = ctrl.querySelector('[data-pcc2-zoom="out"]'), bRst = ctrl.querySelector('[data-pcc2-zoom="reset"]');
+    function clampPan() {
+      var w = vp.clientWidth, h = vp.clientHeight;
+      st.x = clamp(st.x, Math.min(0, w - w * st.s), 0);
+      st.y = clamp(st.y, Math.min(0, h - h * st.s), 0);
+    }
+    function apply(anim) {
+      clampPan();
+      layer.classList.toggle('pcc2-az-anim', !!anim && !reduceMotion());
+      layer.style.transform = 'translate(' + st.x.toFixed(2) + 'px,' + st.y.toFixed(2) + 'px) scale(' + st.s.toFixed(4) + ')';
+      var zoomed = st.s > 1.001;
+      vp.classList.toggle('pcc2-az-zoomed', zoomed);
+      host.classList.toggle('pcc2-az-zoomed', zoomed);
+      vp.setAttribute('data-pcc2-scale', st.s.toFixed(2));
+      vp.style.touchAction = zoomed ? 'none' : 'pan-y';
+      bIn.disabled = st.s >= MAX - 0.001;
+      bOut.disabled = st.s <= MIN + 0.001;
+      bRst.disabled = !zoomed && Math.abs(st.x) < 0.5 && Math.abs(st.y) < 0.5;
+    }
+    function zoomTo(s2, cx, cy, anim) {
+      s2 = clamp(s2, MIN, MAX);
+      if (s2 <= MIN + 0.0001) { st.s = 1; st.x = 0; st.y = 0; }
+      else {
+        st.x = cx - (cx - st.x) * (s2 / st.s);
+        st.y = cy - (cy - st.y) * (s2 / st.s);
+        st.s = s2;
+      }
+      apply(anim);
+    }
+    function center() { return [vp.clientWidth / 2, vp.clientHeight / 2]; }
+    function stepTo(dir) {
+      var c = center(), k = st.s / STEP, n;
+      n = dir > 0 ? (Math.floor(k + 0.001) + 1) * STEP : (Math.ceil(k - 0.001) - 1) * STEP;
+      zoomTo(n, c[0], c[1], true);
+    }
+    ctrl.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('[data-pcc2-zoom]');
+      if (!b || b.disabled) return;
+      e.preventDefault(); e.stopPropagation();
+      var a = b.getAttribute('data-pcc2-zoom');
+      if (a === 'in') stepTo(1); else if (a === 'out') stepTo(-1);
+      else { st.s = 1; st.x = 0; st.y = 0; apply(true); }
+    });
+    ctrl.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+
+    /* pointer drag / pinch */
+    var pts = {}, drag = null, pinch = null, suppressClick = false;
+    function list() { return Object.keys(pts).map(function (k) { return pts[k]; }); }
+    vp.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (e.target.closest && e.target.closest('.pcc2-az-ctrl')) return;
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      var l = list();
+      if (l.length === 1) suppressClick = false;
+      if (l.length >= 2) {
+        drag = null;
+        var a = l[0], b = l[1];
+        pinch = { d: Math.hypot(a.x - b.x, a.y - b.y) || 1, s: st.s };
+        suppressClick = true;
+        l.forEach(function () {});
+        try { vp.setPointerCapture(e.pointerId); } catch (err) {}
+        return;
+      }
+      if (st.s > 1.001) drag = { id: e.pointerId, x: e.clientX, y: e.clientY, ox: st.x, oy: st.y, moved: false, type: e.pointerType };
+    });
+    vp.addEventListener('pointermove', function (e) {
+      if (!(e.pointerId in pts)) return;
+      pts[e.pointerId] = { x: e.clientX, y: e.clientY };
+      if (pinch) {
+        var l = list(); if (l.length < 2) return;
+        var a = l[0], b = l[1], d = Math.hypot(a.x - b.x, a.y - b.y) || 1;
+        var r = vp.getBoundingClientRect();
+        zoomTo(pinch.s * d / pinch.d, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top, false);
+        if (e.cancelable) e.preventDefault();
+        return;
+      }
+      if (drag && drag.id === e.pointerId && st.s > 1.001) {
+        var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        if (!drag.moved) {
+          if (Math.hypot(dx, dy) < THRESH) return;
+          drag.moved = true; suppressClick = true;
+          vp.classList.add('pcc2-az-panning');
+          try { vp.setPointerCapture(e.pointerId); } catch (err) {}
+        }
+        st.x = drag.ox + dx; st.y = drag.oy + dy;
+        apply(false);
+        if (e.cancelable) e.preventDefault();
+      }
+    });
+    function end(e) {
+      delete pts[e.pointerId];
+      if (list().length < 2) pinch = null;
+      if (drag && drag.id === e.pointerId) { drag = null; vp.classList.remove('pcc2-az-panning'); }
+    }
+    vp.addEventListener('pointerup', end);
+    vp.addEventListener('pointercancel', end);
+    vp.addEventListener('lostpointercapture', function (e) { if (drag && drag.id === e.pointerId && !drag.moved) return; });
+    /* a drag must not trigger hotspot / full-screen clicks */
+    vp.addEventListener('click', function (e) {
+      if (suppressClick) { suppressClick = false; e.preventDefault(); e.stopPropagation(); }
+    }, true);
+    vp.addEventListener('dragstart', function (e) { if (st.s > 1.001) e.preventDefault(); });
+    window.addEventListener('resize', function () { apply(false); });
+    apply(false);
+    host.setAttribute('data-pcc2-zoom-ready', '1');
+  }
+
+  function makeCtrl(host, t, cls) {
+    var c = document.createElement('div');
+    c.className = 'pcc2-az-ctrl' + (cls ? ' ' + cls : '');
+    c.setAttribute('role', 'group');
+    c.setAttribute('aria-label', t.g);
+    c.innerHTML = controlsHtml(t);
+    return c;
+  }
+
+  function wrapChildren(container, skip) {
+    var layer = document.createElement('div');
+    layer.className = 'pcc2-az-layer';
+    var kids = Array.prototype.slice.call(container.childNodes);
+    kids.forEach(function (n) { if (skip && n.nodeType === 1 && n.matches(skip)) return; layer.appendChild(n); });
+    container.appendChild(layer);
+    return layer;
+  }
+
+  function setupContained(container, t) {
+    if (container.getAttribute('data-pcc2-zoom-ready')) return;
+    container.classList.add('pcc2-az-vp');
+    var layer = wrapChildren(container, '.pcc2-az-ctrl');
+    var ctrl = makeCtrl(container, t);
+    container.appendChild(ctrl);
+    engine(container, layer, container, ctrl);
+  }
+
+  function setupLegacy(frame, t) {
+    if (frame.getAttribute('data-pcc2-zoom-ready')) return;
+    var btn = frame.querySelector(':scope > button.pm-open');
+    if (!btn) return;
+    frame.classList.add('pcc2-az-host');
+    btn.classList.add('pcc2-az-vp');
+    var layer = wrapChildren(btn, null);
+    var ctrl = makeCtrl(frame, t);
+    frame.appendChild(ctrl);
+    engine(btn, layer, frame, ctrl);
+  }
+
+  /* JFK keeps its own CAD zoom engine (terminal tabs zoom to the terminal): align it with the shared PCC 2.0 controls */
+  function setupJfk(t) {
+    var sheet = document.querySelector('#jfk-blueprint .jfk-bp-sheet');
+    var old = sheet && sheet.querySelector('.jfk-bp-zoom');
+    var vp = sheet && sheet.querySelector('.jfk-bp-viewport');
+    if (!sheet || !old || !vp || sheet.getAttribute('data-pcc2-zoom-ready')) return;
+    old.classList.add('pcc2-az-ctrl', 'pcc2-az-jfk');
+    old.setAttribute('aria-label', t.g);
+    var order = ['in', 'out', 'reset'];
+    order.forEach(function (a) {
+      var b = old.querySelector('[data-zoom="' + a + '"]');
+      if (!b) return;
+      b.classList.add('pcc2-az-btn');
+      var lab = a === 'in' ? t.i : a === 'out' ? t.o : t.r;
+      b.setAttribute('aria-label', lab); b.setAttribute('title', lab);
+      b.innerHTML = '<span aria-hidden="true">' + (a === 'in' ? '+' : a === 'out' ? '\u2212' : '\u21ba') + '</span>';
+      if (a === 'reset') b.classList.add('pcc2-az-reset');
+      old.appendChild(b);
+    });
+    sheet.classList.add('pcc2-az-host');
+    sheet.appendChild(old);
+    sheet.setAttribute('data-pcc2-zoom-ready', '1');
+  }
+
+  function init() {
+    if (!/\/airport\/[A-Za-z]{3}\//.test(location.pathname)) return;
+    var t = L[lang()];
+    document.querySelectorAll('main .bp-stage, main .lhr-mapwrap, main .dxb-mapwrap').forEach(function (c) {
+      if (c.querySelector('svg')) setupContained(c, t);
+    });
+    document.querySelectorAll('main .pm-frame').forEach(function (f) { setupLegacy(f, t); });
+    if (document.getElementById('jfk-blueprint')) setupJfk(t);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();

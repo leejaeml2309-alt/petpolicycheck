@@ -1011,7 +1011,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   /* 17/12/2026 (Marc via Manager): airline comparison in vertical columns (pcc-compare.js) replaces the « Coûts » table, the sentence
      budget and the seen-fare block. 3 columns here; default = cheapest (seen ticket + known official fees), confirmed direct flights first;
      each column has its own airline menu. ?cols=a,b,c keeps the choice, ?airline= still sets column 1. */
-  var CMP_N = 3;
+  var CMP_N = 4; /* 23/12/2026 (Marc via Manager, ask-ryoma3): public Planner shows 4 results (was 3) */
   function fareList(list) { return (list || []).filter(function (x) { return x && x !== 'virgin-atlantic'; }).slice(0, 40); }
   function fareKey(list) { return st.from + '>' + (st.arr || st.to) + '|' + (st.date || '') + '|' + (st.retdate || '') + '|' + st.cls + '|' + list.slice().sort().join(','); }
   function fareOf(res, slug) {
@@ -1072,10 +1072,14 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
        Aviasales fare (CDG->DXB: Turkish $481 hid Emirates confirmed direct, Air France, Qatar). Unpriced rows stay,
        showing the existing « fares unavailable » ticket cell. Order: confirmed direct, then airlines with a cached fare,
        then the other eligible airlines. Public cap CMP_N = 3 unchanged. */
+    /* 23/12/2026 (Marc via Manager, ask-ryoma3): airlines with a confirmed direct route AND an Aviasales price
+       always come first; then every other airline with an Aviasales price found; airlines without a found price
+       (e.g. Breeze on JFK -> SEA) only fill the remaining slots, confirmed direct ones first. Over-limit rows last. */
     function rank(x) {
       var f0 = fareOf(res, x), hasFare = !!(f0 && f0.price > 0);
-      var tier = dset.indexOf(x) > -1 ? 0 : hasFare ? 1 : CL[x].bucket === 'collapsed' ? 3 : 2;
-      if (CL[x].over) tier += 3;
+      var isDirect = dset.indexOf(x) > -1;
+      var tier = hasFare ? (isDirect ? 0 : 1) : (isDirect ? 2 : CL[x].bucket === 'collapsed' ? 4 : 3);
+      if (CL[x].over) tier += 5;
       var f = fareOf(res, x);
       return [tier, f ? 0 : 1, (f ? f.price : 0) + offLo(x), airlineName(x)];
     }
