@@ -57,7 +57,7 @@ g.append('path').attr('class','sphere').attr('d',path({type:'Sphere'}));
 g.append('path').attr('class','grat').attr('d',path(d3.geoGraticule10()));
 var cg=g.append('g');
 /* Distinct fills: covered guides get signature country colors; uncovered get muted tonal variety so neighbors stay readable on Option B ocean. */
-var COV_KEY={'840':'us','124':'ca','484':'mx','410':'kr','392':'jp','826':'uk','250':'fr','276':'de','380':'it','724':'es','036':'au','608':'ph','356':'in','764':'th','784':'ae','620':'pt','756':'ch','528':'nl'};
+var COV_KEY={'840':'us','124':'ca','484':'mx','410':'kr','392':'jp','826':'uk','250':'fr','276':'de','380':'it','724':'es','036':'au','608':'ph','356':'in','764':'th','784':'ae','620':'pt','756':'ch','528':'nl','702':'sg','554':'nz'};
 function soonTone(id){var n=0,s=String(id||'');for(var i=0;i<s.length;i++)n=((n<<5)-n)+s.charCodeAt(i)|0;return Math.abs(n)%5}
 cg.selectAll('path').data(countries).join('path')
  .attr('class',function(d){
@@ -116,7 +116,7 @@ Object.keys(GUIDES).forEach(function(id){var f=countries.find(function(c){return
     ['410','392'],
     ['840','826'],['840','250'],['840','276'],['840','380'],['840','724'],['840','620'],['840','756'],['840','528'],
     ['840','036'],['840','124'],['840','484'],
-    ['036','410'],['036','392'],
+    ['036','410'],['036','392'],['036','554'],['036','702'],['702','392'],['702','410'],
     ['036','826'],['036','250'],['036','276'],['036','380'],['036','724']
   ];
   var BOW=0.15;
