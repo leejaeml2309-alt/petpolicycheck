@@ -859,3 +859,61 @@ html.ppc-v2 .ppc-metro--v9 .ppc-metro__you,
 .ppc-yl__gate.is-mil::after{background:#962f24}
 .ppc-yl__gate > *,.ppc-yl__gate{z-index:1}
 .ppc-yl__gate span{position:relative;z-index:1;color:#e8c468!important;font-weight:700!important}
+
+/* ===== PCC 2.0 pearl-white metro map (Marc approved pcc-metro-map-pearl-v2, 23/12/2026) =====
+   Layers: frame borders (background) < pearl card < tracks/stations/labels < tools/compass. */
+.ppc-yard__frame::after{background:#f7f4ec!important}
+.ppc-yard__frame{background:#ffffff!important}
+.ppc-yard__compass{flex:none;display:block;margin:0 4px 0 2px}
+.ppc-yard__tools{align-items:center}
+.ppc-yard__hint{color:#3b4a63!important;margin-right:auto!important}
+.ppc-yard__zb{background:#f7f4ec!important;color:#061c3d!important;border:1.5px solid #b8902f!important;border-radius:4px!important;box-shadow:0 0 0 1px #ffffff}
+.ppc-yard__zb:hover:not(:disabled){background:#061c3d!important;color:#f7f4ec!important}
+.ppc-yard__lbl{fill:#061c3d!important}
+.ppc-yard__line.is-core .ppc-yard__lbl{fill:#061c3d!important}
+.ppc-yard__lbl.is-mil{fill:#0a2e5c!important}
+.ppc-yard__dot{fill:#f7f4ec!important}
+.ppc-yard__line.is-mil .ppc-yard__dot{fill:#f7f4ec!important}
+.ppc-yard__st:hover .ppc-yard__dot,.ppc-yard__st:focus-visible .ppc-yard__dot{fill:#e8c468!important}
+.ppc-yard__st.is-here .ppc-yard__dot{fill:#e8c468!important}
+.ppc-yard__st.is-here .ppc-yard__lbl{fill:#8f4c1a!important}
+.ppc-yard__st.is-top .ppc-yard__lbl{fill:#b3231a!important;font-weight:800}
+.ppc-yard__bn{fill:#061c3d!important}
+.ppc-yard__bn.is-mil{fill:#ffffff!important}
+.ppc-yard__theme{font-weight:800}
+.ppc-yard__buf{stroke:#061c3d;stroke-opacity:.55}
+.ppc-yard__deco path{stroke:#b8a77e}
+.ppc-yard__deco circle{fill:#b8a77e}
+.ppc-yard__legend{color:#061c3d!important}
+.ppc-yard__legend li.is-core{color:#061c3d!important}
+/* mobile list on pearl card */
+.ppc-yl__line{background:#ffffff!important;border:1.5px solid #d8c28a!important;color:#061c3d!important}
+.ppc-yl__line.is-mil{background:#ffffff!important;border-color:#0a2e5c!important}
+.tp-yard .ppc-yl__line{background:#ffffff!important}
+.ppc-yl__line > summary{color:#061c3d!important}
+.ppc-yl__line > summary::after{border-color:#061c3d!important}
+.ppc-yl__count{color:#3b4a63!important}
+.ppc-yl__st a{color:#061c3d!important}
+.ppc-yl__st li.is-here a{color:#8f4c1a!important}
+.ppc-yl__st li::before{background:#f7f4ec!important}
+.ppc-yl__line.is-mil .ppc-yl__st li::before{background:#f7f4ec!important}
+.ppc-yl__st li.is-here::before{background:#e8c468!important}
+.ppc-yl__st li.is-top a{color:#b3231a!important;font-weight:800}
+.ppc-yard__lw summary,.ppc-yard__lw > summary{color:#061c3d!important}
+/* pearl card: pastel line titles darkened for crisp contrast (track colours unchanged) */
+.ppc-yard__line[data-line="1"] .ppc-yard__theme{fill:#4d5886!important}
+.ppc-yard__line[data-line="2"] .ppc-yard__theme{fill:#2c6b73!important}
+.ppc-yard__line[data-line="3"] .ppc-yard__theme{fill:#9a5420!important}
+.ppc-yard__line[data-line="5"] .ppc-yard__theme{fill:#8a4560!important}
+.ppc-yard__line[data-line="6"] .ppc-yard__theme{fill:#3b6b42!important}
+.ppc-yard__line[data-line="7"] .ppc-yard__theme{fill:#3d4c99!important}
+
+/* PR53: mobile 'All lines as a list' toggle had navy text on navy -> pearl card, navy text, gold frame */
+@media (max-width:820px){
+  .ppc-yard__lw > summary{background:#f7f4ec !important;color:#061c3d !important;border:1.5px solid #e8c468 !important;border-radius:0 !important;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);font-weight:800}
+}
+
+/* PR53 contrast fix: /hub/ line legend sits on the dark navy page background above the pearl card -> crisp light cream labels */
+body.pcc2-hub .ppc-yard__legend, body.pcc2-hub .ppc-yard__legend li, body.pcc2-hub .ppc-yard__legend li.is-core, body.pcc2-hub .ppc-yard__legend li span{color:#f7f4ec !important}
+body.pcc2-hub .ppc-yard__legend li{padding:2px 4px}
+body.pcc2-hub .ppc-yard__legend li:hover span:last-child{color:#f3d585 !important}

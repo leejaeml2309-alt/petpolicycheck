@@ -1258,3 +1258,162 @@ body.pcc2-planner #pl2-unconf > summary .pl2-unconf-n {
   font: 700 0.86rem/1.3 Inter, system-ui, sans-serif !important;
   color: #e8c468 !important;
 }
+
+/* ==========================================================================
+   Draft PR #53 (23/12/2026, Marc via Manager) — /pro/ + /planner/ fixes, 7 languages
+   ========================================================================== */
+/* /pro/ hero: centred block, white H1, readable "Open the Pet Desk" */
+html body.pcc2-pro main.pe .pe-hero {
+  max-width: 980px !important;
+  margin: 0 auto 22px !important;
+  text-align: center !important;
+}
+html body.pcc2-pro main.pe .pe-hero h1 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-align: center !important;
+}
+html body.pcc2-pro main.pe .pe-hero .pe-lede,
+html body.pcc2-pro main.pe .pe-hero .pe-qa,
+html body.pcc2-pro main.pe .pe-hero .pe-sub { text-align: center !important; }
+html body.pcc2-pro main.pe .pe-hero .pe-ctas { display: flex !important; flex-wrap: wrap; justify-content: center !important; }
+html body.pcc2-pro main.pe .pe-hero .pe-btn.ghost,
+html body.pcc2-pro main.pe .pe-hero a.pe-btn.ghost {
+  background: rgba(6, 28, 61, 0.92) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 2px solid #e8c468 !important;
+  box-shadow: inset 0 0 0 1.5px #ffffff !important;
+}
+html body.pcc2-pro main.pe .pe-hero .pe-btn.ghost:hover { background: #0e3066 !important; color: #f3d585 !important; -webkit-text-fill-color: #f3d585 !important; }
+/* hero badges on one centred row, PCC 2.0 45-degree bevels */
+html body.pcc2-pro main.pe .pe-hero > .pe-line8-badge,
+html body.pcc2-pro main.pe .pe-hero > .sec-eyebrow {
+  display: inline-flex !important;
+  align-items: center !important;
+  vertical-align: middle;
+  gap: 7px;
+  margin: 0 5px 12px !important;
+  padding: 5px 14px !important;
+  border-radius: 0 !important;
+  font: 800 0.75rem/1.1 Inter, system-ui, sans-serif !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: 0 0 0 1.5px #e8c468 !important;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px) !important;
+}
+html body.pcc2-pro main.pe .pe-hero > .pe-line8-badge { background: #8b9ce2 !important; color: #061c3d !important; }
+html body.pcc2-pro main.pe .pe-hero > .sec-eyebrow { background: #061c3d !important; color: #f3d585 !important; }
+html body.pcc2-pro main.pe .pe-hero > .sec-eyebrow * { color: #f3d585 !important; -webkit-text-fill-color: #f3d585 !important; }
+/* /pro/ Short answer: dark navy text on pearl */
+html body.pcc2-pro main.pe .tqa-card,
+html body.pcc2-pro main.pe .tqa-card .tqa-direct,
+html body.pcc2-pro main.pe .tqa-card .tqa-direct p,
+html body.pcc2-pro main.pe .tqa-card .tqa-direct span:not(.tqa-tag),
+html body.pcc2-pro main.pe .tqa-card .tqa-direct b,
+html body.pcc2-pro main.pe .tqa-card .tqa-sub {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-pro main.pe .tqa-card .tqa-direct a { color: #8f4c1a !important; -webkit-text-fill-color: #8f4c1a !important; }
+/* /pro/ uniform panel width: same as the Solo / Agency pricing block */
+html body.pcc2-pro main.pe > .tqa-card,
+html body.pcc2-pro main.pe > .pe-offers,
+html body.pcc2-pro main.pe > .ppc-ticket.pe-t,
+html body.pcc2-pro main.pe > .pph-op,
+html body.pcc2-pro main.pe > .pph-free,
+html body.pcc2-pro main.pe > .pe-legal {
+  max-width: 980px !important;
+  width: auto !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  box-sizing: border-box !important;
+}
+
+/* /planner/ desktop: compact left "Your trip" form so it fits 720-800px tall viewports without inner scrollbar */
+@media (min-width: 1024px) {
+  html body.pcc2-planner #main .pcc2-form .pl2-in { padding: 10px 16px 8px !important; }
+  html body.pcc2-planner #main .pcc2-form .pl2-in h2 { margin: 0 0 5px !important; padding-bottom: 4px !important; font-size: 1.22rem !important; }
+  html body.pcc2-planner #main .pcc2-form .p1-scope { margin: 0 0 6px !important; padding-top: 2px !important; padding-bottom: 2px !important; }
+  html body.pcc2-planner #main .pcc2-form .pl2-grid { gap: 4px 8px !important; }
+  html body.pcc2-planner #main .pcc2-form .p1-pair-group { padding: 3px 5px !important; gap: 2px !important; }
+  html body.pcc2-planner #main .pcc2-form .pl2-f select,
+  html body.pcc2-planner #main .pcc2-form .pl2-f input[type="date"],
+  html body.pcc2-planner #main .pcc2-form .pl2-f input[type="number"],
+  html body.pcc2-planner #main .pcc2-form .pl2-f input[type="text"] { min-height: 30px !important; height: 30px !important; padding-top: 2px !important; padding-bottom: 2px !important; }
+  html body.pcc2-planner #main .pcc2-form .pl2-num input { min-height: 28px !important; height: 28px !important; }
+  html body.pcc2-planner #main .pcc2-form .cc-seg button { min-height: 26px !important; padding-top: 2px !important; padding-bottom: 2px !important; }
+  html body.pcc2-planner #main .pcc2-form .pl2-f { padding-top: 1px !important; padding-bottom: 2px !important; }
+  html body.pcc2-planner #main .pcc2-form .pl2-total { margin-top: 0 !important; padding-top: 3px !important; padding-bottom: 3px !important; }
+  html body.pcc2-planner #main .pcc2-form .pl2-note { margin-top: 1px !important; }
+  html body.pcc2-planner #main .pcc2-form > .pcc2-calc { padding-top: 6px !important; padding-bottom: 6px !important; margin-top: 6px !important; }
+}
+
+/* /planner/ Next steps: A-to-Z Trip Pass buttons, PCC 2.0 45-degree bevels */
+html body.pcc2-planner #main .pl2-passes .pl2-pass,
+html body.pcc2-planner #main .pl2-passes a.pl2-pass {
+  border-radius: 0 !important;
+  background: #061c3d !important;
+  border: 2px solid #e8c468 !important;
+  box-shadow: inset 0 0 0 1.5px #ffffff !important;
+  padding: 10px 8px !important;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px) !important;
+  transition: background 0.14s ease, transform 0.14s ease;
+}
+html body.pcc2-planner #main .pl2-passes .pl2-pass b { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+html body.pcc2-planner #main .pl2-passes .pl2-pass small { color: #f3d585 !important; -webkit-text-fill-color: #f3d585 !important; font-weight: 600 !important; }
+html body.pcc2-planner #main .pl2-passes .pl2-pass:hover { background: #0e3066 !important; border-color: #f3d585 !important; transform: translateY(-1px); }
+html body.pcc2-planner #main .pl2-passes .pl2-pass.is-on {
+  background: #962f24 !important;
+  border-color: #e8c468 !important;
+  box-shadow: inset 0 0 0 1.5px #ffffff !important;
+}
+html body.pcc2-planner #main .pl2-passes .pl2-pass.is-on b { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+html body.pcc2-planner #main .pl2-passes .pl2-pass.is-on small { color: #f7e6b7 !important; -webkit-text-fill-color: #f7e6b7 !important; }
+html body.pcc2-planner #main .pl2-passes .pl2-pass.is-on b::after { color: #f7e6b7 !important; }
+@media (min-width: 1024px) and (max-height: 779px) {
+  html body.pcc2-planner #main .pcc2-form .pl2-in { padding: 6px 16px 4px !important; }
+  html body.pcc2-planner #main .pcc2-form .pl2-in h2 { margin: 0 0 3px !important; padding-bottom: 3px !important; }
+  html body.pcc2-planner #main .pcc2-form .p1-scope { margin: 0 0 4px !important; }
+  html body.pcc2-planner #main .pcc2-form .pl2-grid { gap: 3px 8px !important; }
+  html body.pcc2-planner #main .pcc2-form .p1-pair-group { padding: 2px 5px !important; gap: 1px !important; }
+  html body.pcc2-planner #main .pcc2-form .pl2-f select,
+  html body.pcc2-planner #main .pcc2-form .pl2-f input[type="date"],
+  html body.pcc2-planner #main .pcc2-form .pl2-f input[type="number"],
+  html body.pcc2-planner #main .pcc2-form .pl2-f input[type="text"] { min-height: 27px !important; height: 27px !important; }
+  html body.pcc2-planner #main .pcc2-form .pl2-num input { min-height: 26px !important; height: 26px !important; }
+  html body.pcc2-planner #main .pcc2-form .cc-seg button { min-height: 24px !important; }
+  html body.pcc2-planner #main .pcc2-form .pl2-f > span { line-height: 1.15 !important; }
+  html body.pcc2-planner #main .pcc2-form .pl2-note { display: none !important; }
+  html body.pcc2-planner #main .pcc2-form > .pcc2-calc { padding-top: 4px !important; padding-bottom: 4px !important; margin-top: 4px !important; }
+}
+
+/* PR53 full-page QA fixes (23/12/2026) */
+/* planner Next steps: ghost links were pale teal on white -> navy text, gold border, 45-degree bevel */
+html[data-ppc-line][data-ppc-line] body.pcc2-planner .cc-ctas a.cc-ghost,html body.pcc2-planner .cc-ctas a.cc-ghost{color:#061c3d !important;background:#ffffff !important;border:1.5px solid #b8923a !important;border-color:#b8923a !important;border-radius:0 !important;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);font-weight:700 !important;box-shadow:inset 0 0 0 1.5px #b8923a !important}
+html[data-ppc-line][data-ppc-line] body.pcc2-planner .cc-ctas a.cc-ghost:hover,html[data-ppc-line][data-ppc-line] body.pcc2-planner .cc-ctas a.cc-ghost:focus-visible,html body.pcc2-planner .cc-ctas a.cc-ghost:hover,html body.pcc2-planner .cc-ctas a.cc-ghost:focus-visible{background:#061c3d !important;color:#f3d585 !important}
+/* /pro/ bottom 'Explore the free guides' pills -> PCC 2.0 bevel */
+html body.pcc2-pro .pph-free a{border-radius:0 !important;border:1.5px solid #e8c468 !important;color:#ffffff !important;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);padding-left:16px !important;padding-right:16px !important}
+html body.pcc2-pro .pph-free a:hover{background:#165b49 !important;color:#ffffff !important}
+
+/* PR53 contrast fix: /planner/ secondary links at the bottom of the dark navy 'Airlines for this pet' panel */
+html body.pcc2-planner #pl2-app .pl2-out .pl2-unv-links a.cc-ghost{color:#f7f4ec !important;background:transparent !important;border:1.5px solid #e8c468 !important;border-color:#e8c468 !important;border-radius:0 !important;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);padding:7px 16px !important;font-weight:700 !important;text-decoration:none !important;box-shadow:inset 0 0 0 1.5px #e8c468 !important}
+html body.pcc2-planner #pl2-app .pl2-out .pl2-unv-links a.cc-ghost:hover,html body.pcc2-planner #pl2-app .pl2-out .pl2-unv-links a.cc-ghost:focus-visible{background:#e8c468 !important;color:#061c3d !important}
+
+/* PR53c (Marc ask-24zcby): /pro/ hero badges stacked vertically & centred (FOR BUSINESS on top, LINE 8 below); every hero line centred on the pricing-panel axis */
+html body.pcc2-pro main.pe .pe-hero { display: flex !important; flex-direction: column !important; align-items: center !important; text-align: center !important; }
+html body.pcc2-pro main.pe .pe-hero > .sec-eyebrow { order: 1 !important; margin: 0 auto 8px !important; }
+html body.pcc2-pro main.pe .pe-hero > .pe-line8-badge { order: 2 !important; margin: 0 auto 14px !important; }
+html body.pcc2-pro main.pe .pe-hero > h1,
+html body.pcc2-pro main.pe .pe-hero > .pe-lede,
+html body.pcc2-pro main.pe .pe-hero > .pe-qa,
+html body.pcc2-pro main.pe .pe-hero > .pe-sub,
+html body.pcc2-pro main.pe .pe-hero > .pe-ctas { order: 3 !important; }
+html body.pcc2-pro main.pe .pe-hero > h1,
+html body.pcc2-pro main.pe .pe-hero > .pe-lede,
+html body.pcc2-pro main.pe .pe-hero > .pe-qa,
+html body.pcc2-pro main.pe .pe-hero > .pe-sub { width: 100% !important; max-width: 100% !important; margin-left: auto !important; margin-right: auto !important; margin-inline: auto !important; text-align: center !important; }
+html body.pcc2-pro main.pe .pe-hero > .pe-qa { max-width: 700px !important; }
+html body.pcc2-pro main.pe .pe-hero > .pe-sub { max-width: 600px !important; }
+html body.pcc2-pro main.pe .pe-hero > .pe-ctas { width: 100% !important; justify-content: center !important; }
