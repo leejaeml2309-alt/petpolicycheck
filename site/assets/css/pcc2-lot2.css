@@ -1226,3 +1226,35 @@ html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air .pl2-a
 html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air .pl2-asel:hover * {
   color: #e8c468 !important;
 }
+
+
+/* ===== PR #52 final fixes (23/12/2026, Marc via Manager) ===== */
+/* 1. Left form labels (Pet, Travel mode, Pet weight, Carrier weight, Cabin class + translations): dark navy, high contrast on the cream card */
+html body.pcc2-planner #main #pl2-app .pl2-in .pl2-grid .pl2-f > span,
+html body.pcc2-planner #main #pl2-app .pl2-in .pl2-grid > .pl2-f:has(> #pl2-sp) > span,
+html body.pcc2-planner #main #pl2-app .pl2-in .pl2-grid > .pl2-f:has(> #pl2-mode) > span,
+html body.pcc2-planner #main #pl2-app .pl2-in .pl2-grid > label.pl2-f:has(#pl2-w) > span,
+html body.pcc2-planner #main #pl2-app .pl2-in .pl2-grid > label.pl2-f:has(#pl2-cw) > span,
+html body.pcc2-planner #main #pl2-app .pl2-in .pl2-grid .pl2-f:has(> #pl2-bud) > span {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  font-weight: 700 !important;
+}
+/* 2. Airlines table header: last column (Pet fee, one way) never clipped at the right edge */
+html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air thead th:first-child { width: 24% !important; }
+html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air thead th:nth-child(2) { width: 18% !important; }
+html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air thead th:nth-child(3) { width: 31% !important; }
+html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air thead th:nth-child(4) { width: 27% !important; }
+html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air thead th:last-child {
+  white-space: normal !important;
+  letter-spacing: 0.04em !important;
+  padding-left: 6px !important;
+  padding-right: 10px !important;
+  overflow-wrap: anywhere;
+}
+/* 3. Duplicate yellow banner removed: the unconfirmed group keeps only its neutral count */
+body.pcc2-planner #pl2-unconf > summary .pl2-unconf-n {
+  display: inline-block;
+  font: 700 0.86rem/1.3 Inter, system-ui, sans-serif !important;
+  color: #e8c468 !important;
+}

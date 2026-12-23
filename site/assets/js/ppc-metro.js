@@ -635,6 +635,8 @@
       var accL = AL, accP = norm(basePath());
       /* about / contact / privacy = core gold (the header line itself is unchanged). Insurance follows its L2 station. */
       if (/^\/(about|contact|privacy)\.html$/.test(accP)) accL = { id: "core", c: "#d9b765" };
+      /* 23/12/2026 (Marc): /hub/ is the Main Menu / Civil Terminal Hub for ALL lines: neutral gold, never Line 5 */
+      else if (accP === "/hub/") accL = { id: "hub", c: "#e8c468" };
       /* Path-prefix accents fill hubs, but must not recolour a station that belongs to another line
          (L4 Snub-nosed is under /airlines/, L4 Under-seat sizes under /products/). */
       else if (AL.id !== "faq") {
@@ -684,7 +686,11 @@
       }
       return x;
     }
+    var HUB_LBL = { en: "Civilian Terminal Hub", fr: "Hub Terminal Civil", de: "Ziviler Terminal-Hub", es: "Hub Terminal Civil", it: "Hub Terminal Civile", ja: "一般ターミナルハブ", ko: "일반 터미널 허브" };
+    var IS_HUB = norm(basePath()) === "/hub/";
     function whereHtml(AL, alSi) {
+      /* 23/12/2026 (Marc): /hub/ (all 7 langs) shows a neutral hub label, no Line 5 pill */
+      if (IS_HUB) return '<span class="ppc-metro__line ppc-metro__line--hub">' + esc(HUB_LBL[LANG || "en"] || HUB_LBL.en) + "</span>";
       var x = xferHtml(AL);
       return '<span class="ppc-metro__line">' + (isHome ? "" : '<span class="ppc-metro__bul' + (AL.mil ? " is-mil" : "") + ' ppc-al__bul" style="--c:' + AL.c + '" aria-hidden="true">' + AL.n + "</span>") + esc(T("@Line")) + " " + AL.n + " &middot; " + esc(headerName(AL)) + "</span>" +
         (alSi > -1 ? '<span class="ppc-metro__you">' + esc(T("@You are at")) + " <b" + brandNo(AL.st[alSi][0]) + ">" + esc(AL.st[alSi][0]) + "</b></span>" : "") + x;
