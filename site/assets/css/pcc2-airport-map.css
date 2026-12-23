@@ -273,6 +273,8 @@ main#main .pcc2-osm-legend .bp-sw.sw-bcp { background: #a33226; }
 main#main .pcc2-osm-legend .bp-sw.sw-relief-q, main#main .pcc2-osm-legend .bp-sw.sw-relief-p { width: 18px; height: 18px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font: 800 11px/1 Inter, sans-serif; font-style: normal; }
 html body main#main .pcc2-osm-legend span i.bp-sw.sw-relief-q { background: #061c3d !important; color: #e8c468 !important; -webkit-text-fill-color: #e8c468 !important; border: 1.5px dashed #e8c468; }
 html body main#main .pcc2-osm-legend span i.bp-sw.sw-relief-p { background: #165b49 !important; color: #f7f4ec !important; -webkit-text-fill-color: #f7f4ec !important; border: 1.5px solid #e8c468; }
+main#main .lhr-mapwrap { aspect-ratio: 16/10; overflow: hidden; }
+main#main .lhr-mapwrap svg.pcc2-osm-svg { width: 100%; height: 100%; }
 
 /* ==== PCC 2.0 GPS OSM SVG for petmap-v2 airports ==== */
 main#main .petmap-v2.pcc2-osm-v2 .v2-grid { display: flex; flex-direction: column; gap: 14px; }
