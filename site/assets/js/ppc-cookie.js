@@ -21,7 +21,7 @@
   var m=location.pathname.match(/^\/(fr|es|de|it|ja|ko)(\/|$)/);
   var de=document.documentElement, L=m?m[1]:(de.getAttribute('data-ppc-locale')||de.getAttribute('lang')||'en').slice(0,2).toLowerCase();
   if(!T[L]) L='en';
-  var t=T[L], priv=(L==='en'?'':'/'+L)+'/privacy.html';
+  var t=T[L], priv=(L==='en'||L==='ko'?'':'/'+L)+'/privacy.html'; /* ko: no /ko/privacy.html yet -> EN privacy */
   function init(force){
     if(document.getElementById('ppc-cookie')) return;
     if(!force && choice()) return;
