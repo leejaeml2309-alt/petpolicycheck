@@ -7237,3 +7237,24 @@ html body.pcc2-theme.pcc2-l8 main#main section#pd-login.pd-card.pd-login {
     padding-top: 56px !important;
   }
 }
+
+/* 2026-12-24 · Airport heroes (/airport/ index + ALL /airport/XXX/ pages, all languages) — Marc ask-hp5imb + ask-a46epp:
+   1) ONE sleek PCC 2.0 eyebrow: hide the JS-injected chunky section stamp (.sec-eyebrow "Airlines" + plane icon, pastilles.js).
+   2) Replace the pale blue-grey #98c6cc badge with a crisp navy #061c3d + champagne gold #e8c468 beveled eyebrow (45° cut kept).
+   3) Root fix of the clipped first letter ("A" of AIRLINES): the Line 3 rule put the 6px bevel clip-path on the inner
+      text <span> of .sec-eyebrow, which sliced the left edge of the first glyph. Clip only the badge container. */
+html body.pcc2-theme main#main.airport-main section.airport-hero > .sec-eyebrow {
+  display: none !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main section.airport-hero > .airport-code {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+  border: 0 !important;
+  box-shadow: inset 0 0 0 1.5px #e8c468 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .sec-eyebrow > span {
+  clip-path: none !important;
+}
