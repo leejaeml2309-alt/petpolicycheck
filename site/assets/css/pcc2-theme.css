@@ -6352,3 +6352,888 @@ html body.pcc2-theme.pcc2-l7 main#main .pj3-eyebrow {
   color: #061c3d !important;
   -webkit-text-fill-color: #061c3d !important;
 }
+
+/* ==========================================================================
+   FINAL PCC 2.0 LOT — LINE 8 (Pro & Partners), LINE M SUB-PAGES (Military),
+   REMAINING LEGAL/INFO PAGES (about, contact, privacy, refund-policy, terms),
+   & ko/fit/index.html (Line 3)
+   Scoped strictly to .pcc2-l8, .pcc2-lm:not(.pcc2-mil), .pcc2-info
+   -> ZERO regression on Lines 1-7, /hub/, /military/ (M1-M4), /planner/, /pro/
+   ========================================================================== */
+
+body.pcc2-info {
+  --pcc2-line: #e8c468;
+  --pcc2-line-fg: #061c3d;
+}
+
+/* --------------------------------------------------------------------------
+   A. SHARED HERO CENTERING & CHROME (Line 8, Line M sub-pages, ko/fit)
+   -------------------------------------------------------------------------- */
+html body.pcc2-theme.pcc2-l8 main#main .pe-hero,
+html body.pcc2-theme.pcc2-l8 main#main .growth-hero,
+html body.pcc2-theme.pcc2-l8 main#main section.pro-sign.pd-hero,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main .growth-hero {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  text-align: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 auto 24px !important;
+  padding: 20px 16px 12px !important;
+  max-width: 960px !important;
+  width: 100% !important;
+  border-radius: 0 !important;
+}
+
+html body.pcc2-theme.pcc2-l8 main#main .pe-hero h1,
+html body.pcc2-theme.pcc2-l8 main#main .growth-hero h1,
+html body.pcc2-theme.pcc2-l8 main#main section.pro-sign.pd-hero h1,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main .growth-hero h1 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-align: center !important;
+  margin: 10px auto 10px !important;
+  max-width: 820px !important;
+  text-shadow: 0 2px 10px rgba(3, 13, 30, 0.55) !important;
+}
+
+html body.pcc2-theme.pcc2-l8 main#main .pe-hero .pe-qa,
+html body.pcc2-theme.pcc2-l8 main#main .pe-hero .pe-sub,
+html body.pcc2-theme.pcc2-l8 main#main .growth-hero .sub,
+html body.pcc2-theme.pcc2-l8 main#main section.pro-sign.pd-hero .gen-lede,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main .growth-hero .sub {
+  color: #e8eef8 !important;
+  -webkit-text-fill-color: #e8eef8 !important;
+  text-align: center !important;
+  margin: 4px auto 0 !important;
+  max-width: 720px !important;
+}
+
+/* Line 8 hero eyebrows -> centered 45°-beveled #8b9ce2 badge with #061c3d text */
+html body.pcc2-theme.pcc2-l8 main#main .growth-hero .eyebrow,
+html body.pcc2-theme.pcc2-l8 main#main section.pro-sign.pd-hero .pro-eye {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 auto 10px !important;
+  padding: 6px 18px !important;
+  background: #8b9ce2 !important;
+  background-color: #8b9ce2 !important;
+  background-image: none !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  font-size: 0.82rem !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  text-align: center !important;
+}
+html body.pcc2-theme.pcc2-l8 main#main section.pro-sign.pd-hero .pro-eye * {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+
+/* Line M sub-pages hero eyebrows -> centered 45°-beveled brick red #962f24 with #ffffff text */
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main .growth-hero .eyebrow {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin: 0 auto 10px !important;
+  padding: 6px 18px !important;
+  background: #962f24 !important;
+  background-color: #962f24 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  font-size: 0.82rem !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  text-align: center !important;
+}
+
+/* --------------------------------------------------------------------------
+   B. LINE 8 (Pro & Partners: /pro/partner/, /widgets/, /pro/desk/, client-file, /verify/)
+   -------------------------------------------------------------------------- */
+/* Pearly-white static info panels with 45°-beveled gold/white frame */
+html body.pcc2-theme.pcc2-l8 main#main section.gcard,
+html body.pcc2-theme.pcc2-l8 main#main section.pd-card,
+html body.pcc2-theme.pcc2-l8 main#main section.pd-gen-card,
+html body.pcc2-theme.pcc2-l8 main#main section.vf-card,
+html body.pcc2-theme.pcc2-l8 main#main .gen-wiz,
+html body.pcc2-theme.pcc2-l8 main#main section.gen-panel,
+html body.pcc2-theme.pcc2-l8 main#main section.ppc-ticket.pe-t,
+html body.pcc2-theme.pcc2-l8 main#main section.ppc-ticket.gen-t {
+  background: #f7f4ec !important;
+  background-color: #f7f4ec !important;
+  background-image: none !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 2px solid #e8c468 !important;
+  outline: 2px solid rgba(255, 255, 255, 0.85) !important;
+  outline-offset: -5px !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-md) !important;
+  box-shadow: 0 10px 26px rgba(3, 12, 28, 0.35) !important;
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+html body.pcc2-theme.pcc2-l8 main#main section.gcard h2,
+html body.pcc2-theme.pcc2-l8 main#main section.gcard h3,
+html body.pcc2-theme.pcc2-l8 main#main section.pd-card h2,
+html body.pcc2-theme.pcc2-l8 main#main section.pd-card h3,
+html body.pcc2-theme.pcc2-l8 main#main .gen-wiz h2,
+html body.pcc2-theme.pcc2-l8 main#main .gen-wiz h3,
+html body.pcc2-theme.pcc2-l8 main#main .ppc-ticket__title {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+
+html body.pcc2-theme.pcc2-l8 main#main section.gcard p,
+html body.pcc2-theme.pcc2-l8 main#main section.gcard li,
+html body.pcc2-theme.pcc2-l8 main#main section.gcard label,
+html body.pcc2-theme.pcc2-l8 main#main section.pd-card p,
+html body.pcc2-theme.pcc2-l8 main#main section.pd-card li,
+html body.pcc2-theme.pcc2-l8 main#main section.pd-card label,
+html body.pcc2-theme.pcc2-l8 main#main section.pd-card dt,
+html body.pcc2-theme.pcc2-l8 main#main section.pd-card dd,
+html body.pcc2-theme.pcc2-l8 main#main .gen-wiz p,
+html body.pcc2-theme.pcc2-l8 main#main .gen-wiz li,
+html body.pcc2-theme.pcc2-l8 main#main .gen-wiz label,
+html body.pcc2-theme.pcc2-l8 main#main .ppc-ticket__body,
+html body.pcc2-theme.pcc2-l8 main#main .ppc-ticket__body p {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+
+html body.pcc2-theme.pcc2-l8 main#main section.gcard a:not([class*="btn"]):not(.pe-btn):not(.ppc-ticket__cta),
+html body.pcc2-theme.pcc2-l8 main#main section.pd-card a:not([class*="btn"]),
+html body.pcc2-theme.pcc2-l8 main#main .gen-wiz a:not([class*="btn"]) {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+  text-decoration: underline !important;
+}
+
+/* Ticket headers inside Line 8 tickets */
+html body.pcc2-theme.pcc2-l8 main#main .ppc-ticket.pe-t .ppc-ticket__head,
+html body.pcc2-theme.pcc2-l8 main#main .ppc-ticket.gen-t .ppc-ticket__head {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  background-image: none !important;
+  border-bottom: 2px solid #e8c468 !important;
+  padding: 14px 18px !important;
+}
+html body.pcc2-theme.pcc2-l8 main#main .ppc-ticket.pe-t .ppc-ticket__head .ppc-ticket__title,
+html body.pcc2-theme.pcc2-l8 main#main .ppc-ticket.gen-t .ppc-ticket__head .ppc-ticket__title {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Sub-cards, code blocks, inputs, status bars, verify rows -> crisp white/cream + navy text */
+html body.pcc2-theme.pcc2-l8 main#main pre,
+html body.pcc2-theme.pcc2-l8 main#main code,
+html body.pcc2-theme.pcc2-l8 main#main textarea,
+html body.pcc2-theme.pcc2-l8 main#main input[type="text"],
+html body.pcc2-theme.pcc2-l8 main#main input[type="email"],
+html body.pcc2-theme.pcc2-l8 main#main input[type="search"],
+html body.pcc2-theme.pcc2-l8 main#main input[type="number"],
+html body.pcc2-theme.pcc2-l8 main#main input[type="date"],
+html body.pcc2-theme.pcc2-l8 main#main select,
+html body.pcc2-theme.pcc2-l8 main#main .pd-statusbar,
+html body.pcc2-theme.pcc2-l8 main#main .pd-quota,
+html body.pcc2-theme.pcc2-l8 main#main .pd-keybox,
+html body.pcc2-theme.pcc2-l8 main#main .vf-list > div,
+html body.pcc2-theme.pcc2-l8 main#main .gen-choices > label,
+html body.pcc2-theme.pcc2-l8 main#main .gen-choices > button {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #d8be7c !important;
+  border-radius: 0 !important;
+}
+html body.pcc2-theme.pcc2-l8 main#main pre code {
+  border: 0 !important;
+  background: transparent !important;
+}
+
+/* Client-file wizard step pills -> 45°-beveled PCC 2.0 */
+html body.pcc2-theme.pcc2-l8 main#main ol.gen-steps li button {
+  background: #f0ebe0 !important;
+  background-color: #f0ebe0 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+}
+html body.pcc2-theme.pcc2-l8 main#main ol.gen-steps li button[aria-current="step"],
+html body.pcc2-theme.pcc2-l8 main#main ol.gen-steps li button.is-active {
+  background: #8b9ce2 !important;
+  background-color: #8b9ce2 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l8 main#main ol.gen-steps li button .gen-n,
+html body.pcc2-theme.pcc2-l8 main#main ol.gen-steps li button .gen-sl {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+
+/* Line 8 primary clickable buttons -> Line 8 #8b9ce2 + #061c3d text (contrast 7.4:1) or navy #061c3d */
+html body.pcc2-theme.pcc2-l8 main#main a.pe-btn.pri,
+html body.pcc2-theme.pcc2-l8 main#main a.btn-pro.pri,
+html body.pcc2-theme.pcc2-l8 main#main button.btn-pro.pri,
+html body.pcc2-theme.pcc2-l8 main#main a.btn:not(.ghost),
+html body.pcc2-theme.pcc2-l8 main#main button.btn:not(.ghost),
+html body.pcc2-theme.pcc2-l8 main#main button.gen-next-btn {
+  background: #8b9ce2 !important;
+  background-color: #8b9ce2 !important;
+  background-image: none !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #061c3d !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+}
+html body.pcc2-theme.pcc2-l8 main#main a.pe-btn.pri:hover,
+html body.pcc2-theme.pcc2-l8 main#main a.btn-pro.pri:hover,
+html body.pcc2-theme.pcc2-l8 main#main button.btn-pro.pri:hover,
+html body.pcc2-theme.pcc2-l8 main#main a.btn:not(.ghost):hover,
+html body.pcc2-theme.pcc2-l8 main#main button.btn:not(.ghost):hover {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-color: #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l8 main#main a.btn-pro.ghost,
+html body.pcc2-theme.pcc2-l8 main#main button.btn-pro.ghost,
+html body.pcc2-theme.pcc2-l8 main#main a.btn.ghost,
+html body.pcc2-theme.pcc2-l8 main#main button.btn.ghost,
+html body.pcc2-theme.pcc2-l8 main#main button.gen-linkbtn {
+  background: #f0ebe0 !important;
+  background-color: #f0ebe0 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #061c3d !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   C. LINE M SUB-PAGES (/military-pcs/, /veterans/, /k9/) — :not(.pcc2-mil)
+   -------------------------------------------------------------------------- */
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard {
+  background: #f7f4ec !important;
+  background-color: #f7f4ec !important;
+  background-image: none !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 2px solid #e8c468 !important;
+  outline: 2px solid rgba(255, 255, 255, 0.85) !important;
+  outline-offset: -5px !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-md) !important;
+  box-shadow: 0 10px 26px rgba(3, 12, 28, 0.35) !important;
+}
+
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard h2,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard h3,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard p,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard li,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard label,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard .privacy,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard .woh-intro,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard .woh-rules,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard .woh-note {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard a:not(.btn):not(.plink) {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+  text-decoration: underline !important;
+}
+
+/* Sub-cards, forms, inputs, tables, Wall of Heroes cards inside Line M panels -> crisp white/cream */
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard input[type="text"],
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard input[type="email"],
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard input[type="search"],
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard textarea,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard select,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main .woh-card,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main .woh-submit,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main .plink-callout {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #d8be7c !important;
+  border-radius: 0 !important;
+}
+
+/* Tables on /k9/ and /veterans/ */
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main table {
+  background: #ffffff !important;
+  color: #061c3d !important;
+  border-collapse: collapse !important;
+  width: 100% !important;
+}
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main table thead th {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1px solid #d8be7c !important;
+}
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main table tbody td,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main table tbody th {
+  background: #ffffff !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1px solid #d8be7c !important;
+}
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main table tbody tr:nth-child(even) td {
+  background: #f0ebe0 !important;
+}
+
+/* Line M clickable buttons, mode switchers, and plink cards -> Brick Red #962f24 + #ffffff text (7.6:1) */
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main a.btn:not(.ghost),
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main button.btn:not(.ghost),
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main a.plink {
+  background: #962f24 !important;
+  background-color: #962f24 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+}
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main a.plink * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main a.btn:not(.ghost):hover,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main button.btn:not(.ghost):hover,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main a.plink:hover {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main a.btn.ghost,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main button.btn.ghost {
+  background: #f0ebe0 !important;
+  background-color: #f0ebe0 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #061c3d !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+/* /veterans/ mode switcher buttons -> 45°-beveled, zero V1 pills */
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main .mode-sw button {
+  background: #f0ebe0 !important;
+  background-color: #f0ebe0 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #061c3d !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  font-weight: 700 !important;
+}
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main .mode-sw button[aria-pressed="true"],
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main .mode-sw button.is-on,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main .mode-sw button.active {
+  background: #962f24 !important;
+  background-color: #962f24 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-color: #e8c468 !important;
+}
+
+/* /veterans/ CR80 printable handler card: keep white card + navy stripe crisp */
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main .cr80 {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #061c3d !important;
+  border: 2px solid #061c3d !important;
+}
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main .cr80 .cr80-stripe {
+  background: #061c3d !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main .cr80 .cr80-stripe * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main .cr80 .cr80-body,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main .cr80 .cr80-body * {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+
+/* --------------------------------------------------------------------------
+   D. REMAINING INFO & LEGAL PAGES (about, contact, privacy, refund-policy, terms)
+   -------------------------------------------------------------------------- */
+html body.pcc2-theme.pcc2-info main#main {
+  background: #f7f4ec !important;
+  background-color: #f7f4ec !important;
+  background-image: none !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 2px solid #e8c468 !important;
+  outline: 2px solid rgba(255, 255, 255, 0.85) !important;
+  outline-offset: -5px !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-md) !important;
+  box-shadow: 0 12px 30px rgba(3, 12, 28, 0.4) !important;
+  max-width: 960px !important;
+  margin: 24px auto 40px !important;
+  padding: 32px 36px 36px !important;
+  box-sizing: border-box !important;
+}
+
+html body.pcc2-theme.pcc2-info main#main > h1 {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-align: center !important;
+  padding: 20px 24px !important;
+  margin: 0 auto 22px !important;
+  border: 2px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  text-shadow: none !important;
+}
+
+html body.pcc2-theme.pcc2-info main#main h2,
+html body.pcc2-theme.pcc2-info main#main h3 {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border-bottom: 1.5px solid #d8be7c !important;
+  padding-bottom: 6px !important;
+  margin-top: 24px !important;
+}
+
+html body.pcc2-theme.pcc2-info main#main p,
+html body.pcc2-theme.pcc2-info main#main li,
+html body.pcc2-theme.pcc2-info main#main strong,
+html body.pcc2-theme.pcc2-info main#main b,
+html body.pcc2-theme.pcc2-info main#main .small {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+
+html body.pcc2-theme.pcc2-info main#main a {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+  text-decoration: underline !important;
+}
+
+html body.pcc2-theme.pcc2-info main#main .pawpartout-about {
+  background: #f0ebe0 !important;
+  background-color: #f0ebe0 !important;
+  border: 1.5px solid #d8be7c !important;
+  border-left: 4px solid #061c3d !important;
+  border-radius: 0 !important;
+  padding: 16px 20px !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+
+html body.pcc2-theme.pcc2-info main#main table {
+  background: #ffffff !important;
+  color: #061c3d !important;
+  border-collapse: collapse !important;
+  width: 100% !important;
+}
+html body.pcc2-theme.pcc2-info main#main table thead th {
+  background: #061c3d !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1px solid #d8be7c !important;
+  padding: 10px 12px !important;
+}
+html body.pcc2-theme.pcc2-info main#main table tbody td,
+html body.pcc2-theme.pcc2-info main#main table tbody th {
+  background: #ffffff !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1px solid #d8be7c !important;
+  padding: 10px 12px !important;
+}
+html body.pcc2-theme.pcc2-info main#main table tbody tr:nth-child(even) td {
+  background: #f0ebe0 !important;
+}
+
+@media (max-width: 640px) {
+  html body.pcc2-theme.pcc2-info main#main {
+    padding: 20px 16px 24px !important;
+    margin: 14px 10px 28px !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   E. ko/fit/index.html (Line 3 — Under-seat Carrier Fit Check)
+   -------------------------------------------------------------------------- */
+html body.pcc2-theme.pcc2-l3 main#main .fit-hero {
+  text-align: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .fit-hero .cc-eyebrow {
+  display: inline-flex !important;
+  margin: 0 auto 10px !important;
+  padding: 6px 16px !important;
+  background: #98c6cc !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  font-weight: 800 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .fit-hero h1 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-align: center !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .fit-card {
+  background: #f7f4ec !important;
+  background-color: #f7f4ec !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 2px solid #e8c468 !important;
+  outline: 2px solid rgba(255, 255, 255, 0.85) !important;
+  outline-offset: -5px !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-md) !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .fit-card label,
+html body.pcc2-theme.pcc2-l3 main#main .fit-card p,
+html body.pcc2-theme.pcc2-l3 main#main .fit-card span,
+html body.pcc2-theme.pcc2-l3 main#main .fit-card .fit-disc {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .fit-card input,
+html body.pcc2-theme.pcc2-l3 main#main .fit-card select {
+  background: #ffffff !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #d8be7c !important;
+  border-radius: 0 !important;
+}
+
+/* --------------------------------------------------------------------------
+   F. FINAL POLISH — 100% WCAG >= 4.5:1 LOCK (widgets, veterans, about, contact, privacy, ko/fit)
+   -------------------------------------------------------------------------- */
+/* /widgets/ live embed preview box -> crisp white card with navy text */
+html body.pcc2-theme.pcc2-l8 main#main section.gcard .ppc-entry-rules,
+html body.pcc2-theme.pcc2-l8 main#main section.gcard [data-ppc-widget],
+html body.pcc2-theme.pcc2-l8 main#main section.gcard [class*="ppc-box"],
+html body.pcc2-theme.pcc2-l8 main#main section.gcard div[style*="background"] {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #d8be7c !important;
+  border-radius: 0 !important;
+}
+html body.pcc2-theme.pcc2-l8 main#main section.gcard div[style*="background"] p,
+html body.pcc2-theme.pcc2-l8 main#main section.gcard div[style*="background"] span {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l8 main#main section.gcard div[style*="background"] a {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+}
+
+/* /veterans/ CR80 navy stripe, Wall of Heroes placeholder, consent box, and brick-red plink cards */
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard .cr80 .cr80-stripe,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard .cr80 .cr80-stripe span,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard .cr80 .cr80-stripe .cr80-url {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard .woh-placeholder {
+  background: #f0ebe0 !important;
+  background-color: #f0ebe0 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px dashed #d8be7c !important;
+  border-radius: 0 !important;
+}
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard .woh-placeholder * {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard .woh-consent {
+  background: #f0ebe0 !important;
+  background-color: #f0ebe0 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #d8be7c !important;
+  border-radius: 0 !important;
+  padding: 12px 14px !important;
+}
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard .woh-consent * {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard a.plink,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard a.plink span,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard a.plink .plink__lbl,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard a.plink .plink__arrow,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard a.plink .plink__ico {
+  background: #962f24 !important;
+  background-color: #962f24 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard a.plink:hover,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main section.gcard a.plink:hover span {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* /about.html Pawpartout brand span + /contact.html & /privacy.html pj8-core transparent paragraphs */
+html body.pcc2-theme.pcc2-info main#main .pawpartout-about .pawpartout-name {
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+  font-weight: 800 !important;
+}
+html body.pcc2-theme.pcc2-info main#main > p,
+html body.pcc2-theme.pcc2-info main#main > p.small,
+html body.pcc2-theme.pcc2-info main#main > ul,
+html body.pcc2-theme.pcc2-info main#main > ol,
+html body.pcc2-theme.pcc2-info main#main > div:not(.pawpartout-about) {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+/* /ko/fit/ checkbox pill, ghost button, and raw spec list */
+html body.pcc2-theme.pcc2-l3 main#main .fit-card .chk {
+  background: #f0ebe0 !important;
+  background-color: #f0ebe0 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #d8be7c !important;
+  border-radius: 0 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .fit-card .chk span {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .fit-card a.btn.ghost,
+html body.pcc2-theme.pcc2-l3 main#main .fit-card button.btn.ghost {
+  background: #f0ebe0 !important;
+  background-color: #f0ebe0 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #061c3d !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .fit-card a.btn.ghost *,
+html body.pcc2-theme.pcc2-l3 main#main .fit-card button.btn.ghost * {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .fit-card .raw,
+html body.pcc2-theme.pcc2-l3 main#main .fit-card .raw li {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+
+/* --- Final 3 surgical WCAG locks: /widgets/ preview box, /refund-policy & /terms sec-eyebrow, /ko/fit/ .btn.ghost --- */
+html body.pcc2-theme.pcc2-l8 main#main section.gcard .ppc-w-preview,
+html body.pcc2-theme.pcc2-l8 main#main section.gcard #ppc-w-preview,
+html body.pcc2-theme.pcc2-l8 main#main section.gcard [class*="preview"],
+html body.pcc2-theme.pcc2-l8 main#main section.gcard [id*="preview"],
+html body.pcc2-theme.pcc2-l8 main#main section.gcard .wdg-box,
+html body.pcc2-theme.pcc2-l8 main#main section.gcard > div > div {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border-color: #d8be7c !important;
+}
+
+html body.pcc2-theme.pcc2-info main#main > div.sec-eyebrow,
+html body.pcc2-theme.pcc2-info main#main > .sec-eyebrow {
+  display: inline-flex !important;
+  width: fit-content !important;
+  margin: 0 auto 14px !important;
+  padding: 6px 16px !important;
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+}
+html body.pcc2-theme.pcc2-info main#main > div.sec-eyebrow *,
+html body.pcc2-theme.pcc2-info main#main > .sec-eyebrow * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+html body.pcc2-theme.pcc2-l3 main#main .fit-page a.btn.ghost,
+html body.pcc2-theme.pcc2-l3 main#main .fit-page button.btn.ghost,
+html body.pcc2-theme.pcc2-l3 main#main .fit-actions a.btn.ghost,
+html body.pcc2-theme.pcc2-l3 main#main .fit-actions button.btn.ghost {
+  background: #f0ebe0 !important;
+  background-color: #f0ebe0 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #061c3d !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .fit-page a.btn.ghost *,
+html body.pcc2-theme.pcc2-l3 main#main .fit-page button.btn.ghost *,
+html body.pcc2-theme.pcc2-l3 main#main .fit-actions a.btn.ghost *,
+html body.pcc2-theme.pcc2-l3 main#main .fit-actions button.btn.ghost * {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+
+/* --- Final 2 exact WCAG locks: /widgets/ #ppc-embed-demo aside & /ko/fit/ .fit-actions a.btn.ghost --- */
+html body.pcc2-theme.pcc2-l8 main#main section.gcard #ppc-embed-demo aside {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #d8be7c !important;
+  border-radius: 0 !important;
+}
+html body.pcc2-theme.pcc2-l8 main#main section.gcard #ppc-embed-demo aside p,
+html body.pcc2-theme.pcc2-l8 main#main section.gcard #ppc-embed-demo aside span {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l8 main#main section.gcard #ppc-embed-demo aside a {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main section.fit-card div.fit-actions a.btn.ghost,
+html body.pcc2-theme.pcc2-l3 main#main section.fit-card div.fit-actions a.btn.ghost span {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-color: #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l8 main#main section.gcard #ppc-embed-demo aside div {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+
+/* ==========================================================================
+   PR #63 visual-inspection fixes: /pro/desk/ hero dashed line + stray label,
+   login card H2 vs gold ribbon, internal-access <details>; /veterans/ inputs
+   ========================================================================== */
+/* 1a. /pro/desk/ hero: hide V1 bottom perforation (::after dashed gold) and stray "PET DESK" label (::before) */
+html body.pcc2-theme.pcc2-l8 main#main section.pro-sign.pd-hero::before,
+html body.pcc2-theme.pcc2-l8 main#main section.pro-sign.pd-hero::after {
+  content: none !important;
+  display: none !important;
+}
+/* 1b. Login card: put "Open my Desk" cleanly inside the white body, below the 38px gold ribbon */
+html body.pcc2-theme.pcc2-l8 main#main section.pd-card.pd-login {
+  padding-top: 62px !important;
+}
+html body.pcc2-theme.pcc2-l8 main#main section.pd-card.pd-login > h2#pd-login-h.pd-h2 {
+  position: relative !important;
+  z-index: 2 !important;
+  margin-top: 0 !important;
+  text-align: center !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+/* 1c. "Internal access: sign in by email" details -> PCC 2.0 cream box, square corners */
+html body.pcc2-theme.pcc2-l8 main#main section.pd-card.pd-login details#pd-email-login.pd-email-login,
+html body.pcc2-theme.pcc2-l8 main#main section.pd-card.pd-login details.pd-email-login {
+  background: #f0ebe0 !important;
+  background-color: #f0ebe0 !important;
+  border: 1.5px solid #d8be7c !important;
+  border-top: 1.5px solid #d8be7c !important;
+  border-radius: 0 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l8 main#main section.pd-card.pd-login details.pd-email-login > summary,
+html body.pcc2-theme.pcc2-l8 main#main section.pd-card.pd-login details.pd-email-login label {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+/* 2. Line M sub-pages: every input (incl. typeless text inputs) white + navy + gold border */
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main input:not([type]),
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main input[type="text"],
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main input[type="email"],
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main input[type="search"],
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main input[type="tel"],
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main input[type="url"],
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main select,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main textarea {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #d8be7c !important;
+  border-radius: 0 !important;
+}
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main input::placeholder,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main textarea::placeholder {
+  color: #1e3a5f !important;
+  -webkit-text-fill-color: #1e3a5f !important;
+  opacity: 1 !important;
+}
+/* 1b-bis. higher specificity than body.pcc2-theme main#main section[id] padding rule */
+html body.pcc2-theme.pcc2-l8 main#main section#pd-login.pd-card.pd-login {
+  padding-top: 62px !important;
+}
+@media (max-width: 640px) {
+  html body.pcc2-theme.pcc2-l8 main#main section#pd-login.pd-card.pd-login {
+    padding-top: 56px !important;
+  }
+}
