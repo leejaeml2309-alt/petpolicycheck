@@ -42,7 +42,7 @@
       stepsAria: "Passenger and pet path from the entrance to the boarding gate",
       step1: "Entrance",
       step2: "Check-in",
-      step3: "Security / Customs (red zone)",
+      step3: "TSA Security / Customs",
       step4: "Post-security Pet Relief",
       step5: "Boarding Gate",
       zoneShort: "Security / Customs",
@@ -151,7 +151,7 @@
       stepsAria: "Parcours passager et animal, de l’entrée à la porte d’embarquement",
       step1: "Entrée",
       step2: "Enregistrement",
-      step3: "Sûreté / Douane (zone rouge)",
+      step3: "Sûreté TSA / Douane",
       step4: "Espace sanitaire après sûreté",
       step5: "Porte d’embarquement",
       zoneShort: "Sûreté / Douane",
@@ -206,7 +206,7 @@
       stepsAria: "Recorrido del pasajero y la mascota, de la entrada a la puerta de embarque",
       step1: "Entrada",
       step2: "Facturación",
-      step3: "Seguridad / Aduanas (zona roja)",
+      step3: "Seguridad TSA / Aduanas",
       step4: "Zona de alivio después de seguridad",
       step5: "Puerta de embarque",
       zoneShort: "Seguridad / Aduanas",
@@ -261,7 +261,7 @@
       stepsAria: "Weg von Passagier und Tier, vom Eingang zum Abflugsteig",
       step1: "Eingang",
       step2: "Check-in",
-      step3: "Sicherheit / Zoll (rote Zone)",
+      step3: "TSA-Sicherheit / Zoll",
       step4: "Tiertoilette nach der Kontrolle",
       step5: "Abflugsteig",
       zoneShort: "Sicherheit / Zoll",
@@ -316,7 +316,7 @@
       stepsAria: "Percorso del passeggero e dell’animale, dall’ingresso al gate d’imbarco",
       step1: "Ingresso",
       step2: "Check-in",
-      step3: "Sicurezza / Dogana (zona rossa)",
+      step3: "Sicurezza TSA / Dogana",
       step4: "Area di sgambamento dopo i controlli",
       step5: "Gate d’imbarco",
       zoneShort: "Sicurezza / Dogana",
@@ -722,11 +722,15 @@
     var points = pts.map(function (p) { return p[0] + "," + p[1]; }).join(" ");
     var html = '<g class="jfk-route" data-term="' + term + '">';
     if (zone && zone.d) {
-      html += '<path d="' + zone.d + '" fill="#a33226" fill-opacity="0.88" stroke="#f7f4ec" stroke-width="1.6"/>';
+      html += '<path class="jfk-tsa-zone" d="' + zone.d + '" fill="#1e4d7b" fill-opacity="0.46" stroke="#93c5fd" stroke-width="1.4" stroke-dasharray="4 3"/>';
+    }
+    if (zone && zone.tx != null) {
+      var tsaFont = opt.short ? 12 : 8.5;
+      html += '<text class="jfk-tsa-lbl" x="' + zone.tx + '" y="' + zone.ty + '" text-anchor="middle" fill="#e2efff" stroke="#061c3d" stroke-width="2.6" paint-order="stroke" font-family="Inter,system-ui,sans-serif" font-size="' + tsaFont + '" font-weight="800" letter-spacing="0.5">TSA</text>';
     }
     if (zone && zone.lx != null && !opt.short) {
-      html += '<text class="t-red jfk-zone-lab" x="' + zone.lx + '" y="' + zone.ly + '" text-anchor="' + (zone.anchor || "middle") +
-        '" font-size="' + zfont + '" font-weight="700">' + esc(L.zoneShort) + "</text>";
+      html += '<text class="t-tsa jfk-zone-lab" x="' + zone.lx + '" y="' + zone.ly + '" text-anchor="' + (zone.anchor || "middle") +
+        '" fill="#cfe5ff" stroke="#061c3d" stroke-width="2.4" paint-order="stroke" font-size="' + zfont + '" font-weight="700">' + esc(L.zoneShort) + "</text>";
     }
     html +=
       '<polyline class="bp-route-under" points="' + points + '" fill="none" stroke="#061c3d" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 9.5" opacity="0.95"/>' +
@@ -787,26 +791,25 @@
       hull("T4", "M682,348 L788,362 L878,478 L856,528 L790,546 L718,546 L662,502 L676,418 Z") +
       hull("T1", "M298,352 L326,382 L310,508 L228,536 L128,512 L122,428 L122,396 L198,358 Z");
 
-    /* Terminal names, slightly offset into open navy so they do not sit on the architecture. */
+    /* Terminal names: safely inset inside 0..1024 x 0..576 with generous margins, zero clipping and zero zoom-button overlap. */
     html +=
-      '<text class="t-ice" x="' + (short ? 28 : 118) + '" y="200" text-anchor="' + (short ? "start" : "end") + '" font-size="' + fN + '" font-weight="800">' + esc(short ? L.tn5s : L.tn5) + "</text>" +
-      '<text class="t-road" x="512" y="26" text-anchor="middle" font-size="' + fS + '" font-weight="700">' + esc(short ? L.tn6s : L.tn6) + "</text>" +
-      '<text class="t-ice" x="900" y="200" text-anchor="start" font-size="' + fN + '" font-weight="800">' + esc(short ? L.tn7s : L.tn7) + "</text>" +
-      '<text class="t-ice" x="820" y="348" text-anchor="middle" font-size="' + fN + '" font-weight="800">' + esc(short ? L.tn8s : L.tn8) + "</text>" +
-      '<text class="t-ice" x="900" y="390" text-anchor="start" font-size="' + fN + '" font-weight="800">' + esc(short ? L.tn4s : L.tn4) + "</text>" +
-      '<text class="t-road" x="512" y="564" text-anchor="middle" font-size="' + fS + '" font-weight="700">' + esc(short ? L.tnNtos : L.tnNto) + "</text>" +
-      '<text class="t-ice" x="' + (short ? 130 : 200) + '" y="548" text-anchor="middle" font-size="' + fN + '" font-weight="800">' + esc(short ? L.tn1s : L.tn1) + "</text>" +
-      '<text class="t-gold" x="512" y="206" text-anchor="middle" font-size="' + fS + '" font-weight="800" letter-spacing="1.6">' + esc(L.airtrainJfk) + "</text>" +
-      '<text class="t-road" x="368" y="294" text-anchor="middle" font-size="' + fS + '" font-weight="700">' + esc(L.parking) + "</text>";
+      '<text class="t-ice" x="206" y="224" text-anchor="middle" stroke="#061c3d" stroke-width="3" paint-order="stroke" font-size="' + fN + '" font-weight="800">' + esc(short ? L.tn5s : L.tn5) + "</text>" +
+      '<text class="t-road" x="512" y="24" text-anchor="middle" stroke="#061c3d" stroke-width="2.6" paint-order="stroke" font-size="' + fS + '" font-weight="700">' + esc(short ? L.tn6s : L.tn6) + "</text>" +
+      '<text class="t-ice" x="782" y="220" text-anchor="middle" stroke="#061c3d" stroke-width="3" paint-order="stroke" font-size="' + fN + '" font-weight="800">' + esc(short ? L.tn7s : L.tn7) + "</text>" +
+      '<text class="t-ice" x="832" y="346" text-anchor="middle" stroke="#061c3d" stroke-width="3" paint-order="stroke" font-size="' + fN + '" font-weight="800">' + esc(short ? L.tn8s : L.tn8) + "</text>" +
+      '<text class="t-ice" x="936" y="424" text-anchor="middle" stroke="#061c3d" stroke-width="3" paint-order="stroke" font-size="' + fN + '" font-weight="800">' + esc(short ? L.tn4s : L.tn4) + "</text>" +
+      '<text class="t-road" x="512" y="562" text-anchor="middle" stroke="#061c3d" stroke-width="2.6" paint-order="stroke" font-size="' + fS + '" font-weight="700">' + esc(short ? L.tnNtos : L.tnNto) + "</text>" +
+      '<text class="t-ice" x="214" y="550" text-anchor="middle" stroke="#061c3d" stroke-width="3" paint-order="stroke" font-size="' + fN + '" font-weight="800">' + esc(short ? L.tn1s : L.tn1) + "</text>" +
+      '<text class="t-gold" x="512" y="264" text-anchor="middle" stroke="#061c3d" stroke-width="3" paint-order="stroke" font-size="' + fS + '" font-weight="800" letter-spacing="1.6">' + esc(L.airtrainJfk) + "</text>" +
+      '<text class="t-road" x="232" y="288" text-anchor="middle" stroke="#061c3d" stroke-width="3" paint-order="stroke" font-size="' + fS + '" font-weight="700">' + esc(L.parking) + "</text>";
 
-    /* Charter central Road loop (#5cc8ff) + AirTrain JFK loop (#e05a47 thick) */
+    /* Charter central Road loop (#5cc8ff thick solid) + AirTrain JFK loop (#e05a47 thin crisp solid, zero sleeper ties — ask-evxj5l) */
     html +=
       '<g class="jfk-charter-loops">' +
-        '<rect x="332" y="216" width="360" height="144" rx="72" ry="72" fill="none" stroke="#061c3d" stroke-width="8.5" opacity="0.9"/>' +
-        '<rect x="332" y="216" width="360" height="144" rx="72" ry="72" fill="none" stroke="#5cc8ff" stroke-width="4.8"/>' +
-        '<rect x="356" y="236" width="312" height="104" rx="52" ry="52" fill="none" stroke="#061c3d" stroke-width="10.5" opacity="0.92"/>' +
-        '<rect x="356" y="236" width="312" height="104" rx="52" ry="52" fill="none" stroke="#e05a47" stroke-width="6.5"/>' +
-        '<rect x="356" y="236" width="312" height="104" rx="52" ry="52" fill="none" stroke="#f7f4ec" stroke-width="2.2" stroke-dasharray="2 10" opacity="0.72"/>' +
+        '<rect x="332" y="216" width="360" height="144" rx="72" ry="72" fill="none" stroke="#061c3d" stroke-width="8.0" opacity="0.9"/>' +
+        '<rect x="332" y="216" width="360" height="144" rx="72" ry="72" fill="none" stroke="#5cc8ff" stroke-width="5.0"/>' +
+        '<rect x="356" y="236" width="312" height="104" rx="52" ry="52" fill="none" stroke="#061c3d" stroke-width="4.2" opacity="0.88"/>' +
+        '<rect x="356" y="236" width="312" height="104" rx="52" ry="52" fill="none" stroke="#e05a47" stroke-width="2.0"/>' +
       '</g>';
 
     /* ARK Cargo copper badge (#b86b2a) — top-left corner, clear of T5 */
@@ -862,7 +865,7 @@
           { n: 4, x: 830, y: 480 },
           { n: 5, x: 846, y: 524 }
         ],
-        { d: "M748,430 L792,442 L806,472 L758,460 Z", lx: 760, ly: 424, anchor: "end" },
+        { d: "M748,430 L792,442 L806,472 L758,460 Z", tx: 774, ty: 454, lx: 744, ly: 426, anchor: "end" },
         opt) +
       routeDraw("T5",
         [[312, 200], [280, 176], [252, 152], [246, 112], [255, 78], [262, 50]],
@@ -873,7 +876,7 @@
           { n: 4, x: 274, y: 80 },
           { n: 5, x: 280, y: 46 }
         ],
-        { d: "M214,108 L252,122 L240,144 L202,130 Z", lx: 200, ly: 100, anchor: "end" },
+        { d: "M214,108 L252,122 L240,144 L202,130 Z", tx: 222, ty: 136, lx: 196, ly: 102, anchor: "end" },
         opt) +
       routeDraw("T8",
         [[736, 280], [774, 280], [814, 280], [850, 280], [880, 256], [910, 250]],
@@ -884,7 +887,7 @@
           { n: 4, x: 878, y: 236 },
           { n: 5, x: 926, y: 250 }
         ],
-        { d: "M836,238 H858 V322 H836 Z", lx: 820, ly: 216, anchor: "end" },
+        { d: "M836,238 H858 V322 H836 Z", tx: 847, ty: 304, lx: 820, ly: 216, anchor: "end" },
         opt) +
       routeDraw("T1",
         [[312, 358], [282, 384], [250, 414], [234, 446], [228, 478], [226, 512]],
@@ -895,7 +898,7 @@
           { n: 4, x: 208, y: 478 },
           { n: 5, x: 246, y: 526 }
         ],
-        { d: "M216,432 L260,440 L250,466 L208,458 Z", lx: 188, ly: 452, anchor: "end" },
+        { d: "M216,432 L260,440 L250,466 L208,458 Z", tx: 228, ty: 452, lx: 194, ly: 444, anchor: "end" },
         opt) +
       routeDraw("T7",
         [[682, 206], [710, 176], [740, 148], [768, 118], [786, 82], [796, 48]],
@@ -906,7 +909,7 @@
           { n: 4, x: 770, y: 80 },
           { n: 5, x: 816, y: 44 }
         ],
-        { d: "M748,108 L792,96 L804,126 L760,138 Z", lx: 800, ly: 96, anchor: "start" },
+        { d: "M748,108 L792,96 L804,126 L760,138 Z", tx: 780, ty: 122, lx: 806, ly: 96, anchor: "start" },
         opt);
 
     return html;
@@ -931,19 +934,19 @@
         '<title id="jfk-loop-title-m">' + esc(L.loopTitle) + "</title>" +
         '<desc id="jfk-loop-desc-m">' + esc(L.loopDesc) + "</desc>" +
         defs("jfkm") +
-        scene({ prefix: "jfkm", short: true, nameFont: 22, secFont: 18, badgeR: 18, badgeFont: 22, zoneFont: 16, pinFont: 16 }) +
+        scene({ prefix: "jfkm", short: true, nameFont: 15, secFont: 13, badgeR: 15, badgeFont: 18, zoneFont: 12, pinFont: 13 }) +
       "</svg>"
     );
   }
 
 
   var JFK_LEG = {
-    en: { road: "Road access (car / taxi / bus)", air: "AirTrain JFK loop", route: "Pedestrian route 1 → 5", term: "Terminals (T1, T4, T5, T7, T8)", cargo: "Cargo (THE ARK at JFK)", bcp: "Security / Customs / BCP", relief: "Verified pet relief areas" },
-    fr: { road: "Accès route (voiture / taxi / bus)", air: "Boucle AirTrain JFK", route: "Chemin piéton 1 → 5", term: "Terminaux (T1, T4, T5, T7, T8)", cargo: "Fret (THE ARK at JFK)", bcp: "Sécurité / Douane / BCP", relief: "Aires canines vérifiées" },
-    es: { road: "Acceso por carretera (coche / taxi / bus)", air: "Bucle AirTrain JFK", route: "Ruta peatonal 1 → 5", term: "Terminales (T1, T4, T5, T7, T8)", cargo: "Carga (THE ARK at JFK)", bcp: "Seguridad / Aduana / BCP", relief: "Áreas de alivio verificadas" },
-    de: { road: "Straßenzugang (Auto / Taxi / Bus)", air: "AirTrain JFK Ring", route: "Fußweg 1 → 5", term: "Terminals (T1, T4, T5, T7, T8)", cargo: "Fracht (THE ARK at JFK)", bcp: "Sicherheit / Zoll / BCP", relief: "Bestätigte Tier-Ausläufe" },
-    it: { road: "Accesso stradale (auto / taxi / bus)", air: "Anello AirTrain JFK", route: "Percorso pedonale 1 → 5", term: "Terminal (T1, T4, T5, T7, T8)", cargo: "Cargo (THE ARK at JFK)", bcp: "Sicurezza / Dogana / BCP", relief: "Aree pet relief verificate" },
-    ja: { road: "道路アクセス（車・タクシー・バス）", air: "AirTrain JFKループ", route: "徒歩ルート 1 → 5", term: "ターミナル（T1・T4・T5・T7・T8）", cargo: "貨物（THE ARK at JFK）", bcp: "保安検査・税関・検疫", relief: "ペットトイレ（確認済み）" }
+    en: { road: "Road access (car / taxi / bus)", air: "AirTrain JFK loop", route: "Pedestrian route 1 → 5", term: "Terminals (T1, T4, T5, T7, T8)", cargo: "Cargo (THE ARK at JFK)", bcp: "TSA Security / Customs", relief: "Verified pet relief areas" },
+    fr: { road: "Accès route (voiture / taxi / bus)", air: "Boucle AirTrain JFK", route: "Chemin piéton 1 → 5", term: "Terminaux (T1, T4, T5, T7, T8)", cargo: "Fret (THE ARK at JFK)", bcp: "Sûreté TSA / Douane", relief: "Aires canines vérifiées" },
+    es: { road: "Acceso por carretera (coche / taxi / bus)", air: "Bucle AirTrain JFK", route: "Ruta peatonal 1 → 5", term: "Terminales (T1, T4, T5, T7, T8)", cargo: "Carga (THE ARK at JFK)", bcp: "Seguridad TSA / Aduana", relief: "Áreas de alivio verificadas" },
+    de: { road: "Straßenzugang (Auto / Taxi / Bus)", air: "AirTrain JFK Ring", route: "Fußweg 1 → 5", term: "Terminals (T1, T4, T5, T7, T8)", cargo: "Fracht (THE ARK at JFK)", bcp: "TSA-Sicherheit / Zoll", relief: "Bestätigte Tier-Ausläufe" },
+    it: { road: "Accesso stradale (auto / taxi / bus)", air: "Anello AirTrain JFK", route: "Percorso pedonale 1 → 5", term: "Terminal (T1, T4, T5, T7, T8)", cargo: "Cargo (THE ARK at JFK)", bcp: "Sicurezza TSA / Dogana", relief: "Aree pet relief verificate" },
+    ja: { road: "道路アクセス（車・タクシー・バス）", air: "AirTrain JFKループ", route: "徒歩ルート 1 → 5", term: "ターミナル（T1・T4・T5・T7・T8）", cargo: "貨物（THE ARK at JFK）", bcp: "TSA保安検査・税関", relief: "ペットトイレ（確認済み）" }
   };
 
   function renderSteps(root) {
@@ -959,7 +962,7 @@
         '<span><i class="bp-sw sw-route-dots"></i>' + esc(lg.route) + '</span>' +
         '<span><i class="bp-sw sw-term"></i>' + esc(lg.term) + '</span>' +
         '<span><i class="bp-sw sw-cargo"></i>' + esc(lg.cargo) + '</span>' +
-        '<span><i class="bp-sw sw-bcp"></i>' + esc(lg.bcp) + '</span>' +
+        '<span><i class="bp-sw sw-tsa"></i>' + esc(lg.bcp) + '</span>' +
         '<span><i class="bp-sw sw-relief-p">P</i>' + esc(lg.relief) + '</span>';
       legend.parentNode.replaceChild(box, legend);
     }
