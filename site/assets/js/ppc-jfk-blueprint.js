@@ -686,14 +686,31 @@
   }
 
   function routeBadge(n, x, y, r, font) {
-    r = r || 9;
-    font = font || 11;
+    r = r || 10;
+    font = font || 11.5;
     return (
       '<g class="jfk-badge" transform="translate(' + x + " " + y + ')">' +
-        '<circle r="' + r + '" fill="#38e8ff" stroke="#072448" stroke-width="' + (r > 14 ? 2.2 : 1.25) + '"/>' +
-        '<text class="t-badge" text-anchor="middle" y="' + (font * 0.36).toFixed(1) + '" font-size="' + font + '" font-weight="800">' + n + "</text>" +
+        '<circle r="' + r + '" fill="#FF2E88" stroke="#061c3d" stroke-width="' + (r > 14 ? 2.6 : 1.8) + '"/>' +
+        '<text class="t-badge" fill="#ffffff" text-anchor="middle" y="' + (font * 0.36).toFixed(1) + '" font-size="' + font + '" font-weight="800">' + n + "</text>" +
       "</g>"
     );
+  }
+
+  function jfkBevelBadge(x, y, text, borderCol, ax, ay) {
+    var bw = Math.max(76, text.length * 6.2 + 18), bh = 21, c = 5;
+    var x0 = x - bw / 2, y0 = y - bh / 2, x1 = x + bw / 2, y1 = y + bh / 2;
+    var poly = (x0+c).toFixed(1)+","+y0.toFixed(1)+" "+(x1-c).toFixed(1)+","+y0.toFixed(1)+" "+
+      x1.toFixed(1)+","+(y0+c).toFixed(1)+" "+x1.toFixed(1)+","+(y1-c).toFixed(1)+" "+
+      (x1-c).toFixed(1)+","+y1.toFixed(1)+" "+(x0+c).toFixed(1)+","+y1.toFixed(1)+" "+
+      x0.toFixed(1)+","+(y1-c).toFixed(1)+" "+x0.toFixed(1)+","+(y0+c).toFixed(1);
+    var out = '<g class="bp-exit-badge">';
+    if (ax != null && ay != null) {
+      out += '<line x1="'+x+'" y1="'+y+'" x2="'+ax+'" y2="'+ay+'" stroke="'+borderCol+'" stroke-width="1.6" stroke-dasharray="2.5 2.5"/>';
+      out += '<circle cx="'+ax+'" cy="'+ay+'" r="4.2" fill="'+borderCol+'" stroke="#061c3d" stroke-width="1.6"/>';
+    }
+    out += '<polygon points="'+poly+'" fill="#061c3d" fill-opacity="0.95" stroke="'+borderCol+'" stroke-width="1.8"/>';
+    out += '<text x="'+x+'" y="'+(y+3.8)+'" text-anchor="middle" fill="#f7f4ec" font-family="Inter,system-ui,sans-serif" font-size="9.5" font-weight="800">'+esc(text)+'</text></g>';
+    return out;
   }
 
   function routeDraw(term, pts, badges, zone, opt) {
@@ -705,15 +722,15 @@
     var points = pts.map(function (p) { return p[0] + "," + p[1]; }).join(" ");
     var html = '<g class="jfk-route" data-term="' + term + '">';
     if (zone && zone.d) {
-      html += '<path d="' + zone.d + '" fill="rgba(225,29,72,0.28)" stroke="#fb7185" stroke-width="1.5"/>';
+      html += '<path d="' + zone.d + '" fill="#a33226" fill-opacity="0.88" stroke="#f7f4ec" stroke-width="1.6"/>';
     }
     if (zone && zone.lx != null && !opt.short) {
       html += '<text class="t-red jfk-zone-lab" x="' + zone.lx + '" y="' + zone.ly + '" text-anchor="' + (zone.anchor || "middle") +
         '" font-size="' + zfont + '" font-weight="700">' + esc(L.zoneShort) + "</text>";
     }
     html +=
-      '<polyline points="' + points + '" fill="none" stroke="#072448" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.9"/>' +
-      '<polyline points="' + points + '" fill="none" stroke="#22d3ee" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-mid="url(#' + prefix + 'cychev)" marker-end="url(#' + prefix + 'cyarrow)"/>';
+      '<polyline class="bp-route-under" points="' + points + '" fill="none" stroke="#061c3d" stroke-width="8.0" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 9.5" opacity="0.95"/>' +
+      '<polyline class="bp-route-dots" points="' + points + '" fill="none" stroke="#FF2E88" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 9.5"/>';
     for (var i = 0; i < badges.length; i++) {
       html += routeBadge(badges[i].n, badges[i].x, badges[i].y, r, font);
     }
@@ -723,7 +740,7 @@
   function hull(id, d) {
     return (
       '<g class="jfk-term" data-term="' + id + '">' +
-        '<path class="jfk-foot" d="' + d + '" fill="none" stroke="none" stroke-linejoin="round"/>' +
+        '<path class="jfk-foot" d="' + d + '" fill="#1e6b52" fill-opacity="0.48" stroke="#f7f4ec" stroke-width="1.8" stroke-linejoin="round"/>' +
       "</g>"
     );
   }
@@ -782,12 +799,32 @@
       '<text class="t-gold" x="512" y="206" text-anchor="middle" font-size="' + fS + '" font-weight="800" letter-spacing="1.6">' + esc(L.airtrainJfk) + "</text>" +
       '<text class="t-road" x="368" y="294" text-anchor="middle" font-size="' + fS + '" font-weight="700">' + esc(L.parking) + "</text>";
 
-    /* ARK cargo note — top-left corner, clear of T5 */
+    /* Charter central Road loop (#5cc8ff) + AirTrain JFK loop (#e05a47 thick) */
+    html +=
+      '<g class="jfk-charter-loops">' +
+        '<rect x="332" y="216" width="360" height="144" rx="72" ry="72" fill="none" stroke="#061c3d" stroke-width="8.5" opacity="0.9"/>' +
+        '<rect x="332" y="216" width="360" height="144" rx="72" ry="72" fill="none" stroke="#5cc8ff" stroke-width="4.8"/>' +
+        '<rect x="356" y="236" width="312" height="104" rx="52" ry="52" fill="none" stroke="#061c3d" stroke-width="10.5" opacity="0.92"/>' +
+        '<rect x="356" y="236" width="312" height="104" rx="52" ry="52" fill="none" stroke="#e05a47" stroke-width="6.5"/>' +
+        '<rect x="356" y="236" width="312" height="104" rx="52" ry="52" fill="none" stroke="#f7f4ec" stroke-width="2.2" stroke-dasharray="2 10" opacity="0.72"/>' +
+      '</g>';
+
+    /* ARK Cargo copper badge (#b86b2a) — top-left corner, clear of T5 */
     html +=
       '<g class="jfk-ark">' +
-        '<text x="16" y="20" font-size="' + fS + '" font-weight="800">' + esc(L.ark1) + "</text>" +
-        wrapTspans(L.ark2, 16, 20 + fS + 5, short ? 20 : 36, fS, 'class="t-road" font-size="' + Math.max(7, fS - 1) + '"') +
+        '<polygon points="16,10 154,10 160,16 160,34 154,40 16,40 10,34 10,16" fill="#b86b2a" stroke="#f7f4ec" stroke-width="1.6"/>' +
+        '<text x="85" y="29" text-anchor="middle" fill="#ffffff" font-size="10" font-weight="800">' + esc(L.ark1) + "</text>" +
+        wrapTspans(L.ark2, 12, 54, short ? 20 : 32, fS, 'class="t-road" font-size="' + Math.max(7, fS - 1) + '"') +
       "</g>";
+
+    /* Direct PCC 2.0 45-degree beveled access badges for ALL 5 terminals + central road */
+    html +=
+      jfkBevelBadge(395, 198, "AirTrain · T5", "#e05a47", 342, 224) +
+      jfkBevelBadge(618, 198, "AirTrain · T7", "#e05a47", 662, 226) +
+      jfkBevelBadge(680, 288, "AirTrain · T8", "#e05a47", 698, 288) +
+      jfkBevelBadge(626, 374, "AirTrain · T4", "#e05a47", 668, 344) +
+      jfkBevelBadge(396, 374, "AirTrain · T1", "#e05a47", 344, 348) +
+      jfkBevelBadge(512, 288, "Road · Taxi / Bus", "#5cc8ff", 512, 358);
 
     /* Verified relief dots on all five active terminals (always visible). */
     html +=
@@ -900,17 +937,31 @@
   }
 
 
+  var JFK_LEG = {
+    en: { road: "Road access (car / taxi / bus)", air: "AirTrain JFK loop", route: "Pedestrian route 1 → 5", term: "Terminals (T1, T4, T5, T7, T8)", cargo: "Cargo (THE ARK at JFK)", bcp: "Security / Customs / BCP", relief: "Verified pet relief areas" },
+    fr: { road: "Accès route (voiture / taxi / bus)", air: "Boucle AirTrain JFK", route: "Chemin piéton 1 → 5", term: "Terminaux (T1, T4, T5, T7, T8)", cargo: "Fret (THE ARK at JFK)", bcp: "Sécurité / Douane / BCP", relief: "Aires canines vérifiées" },
+    es: { road: "Acceso por carretera (coche / taxi / bus)", air: "Bucle AirTrain JFK", route: "Ruta peatonal 1 → 5", term: "Terminales (T1, T4, T5, T7, T8)", cargo: "Carga (THE ARK at JFK)", bcp: "Seguridad / Aduana / BCP", relief: "Áreas de alivio verificadas" },
+    de: { road: "Straßenzugang (Auto / Taxi / Bus)", air: "AirTrain JFK Ring", route: "Fußweg 1 → 5", term: "Terminals (T1, T4, T5, T7, T8)", cargo: "Fracht (THE ARK at JFK)", bcp: "Sicherheit / Zoll / BCP", relief: "Bestätigte Tier-Ausläufe" },
+    it: { road: "Accesso stradale (auto / taxi / bus)", air: "Anello AirTrain JFK", route: "Percorso pedonale 1 → 5", term: "Terminal (T1, T4, T5, T7, T8)", cargo: "Cargo (THE ARK at JFK)", bcp: "Sicurezza / Dogana / BCP", relief: "Aree pet relief verificate" },
+    ja: { road: "道路アクセス（車・タクシー・バス）", air: "AirTrain JFKループ", route: "徒歩ルート 1 → 5", term: "ターミナル（T1・T4・T5・T7・T8）", cargo: "貨物（THE ARK at JFK）", bcp: "保安検査・税関・検疫", relief: "ペットトイレ（確認済み）" }
+  };
+
   function renderSteps(root) {
     var legend = root.querySelector(".jfk-bp-legend");
-    if (legend && !legend.querySelector(".jfk-bp-swatch.path")) {
-      var li = document.createElement("li");
-      li.innerHTML = '<span class="jfk-bp-swatch path" aria-hidden="true"></span>' + esc(L.path);
-      legend.appendChild(li);
-    }
-    if (legend && !legend.querySelector(".jfk-bp-swatch.future")) {
-      var li2 = document.createElement("li");
-      li2.innerHTML = '<span class="jfk-bp-swatch future" aria-hidden="true"></span>' + esc(L.future);
-      legend.appendChild(li2);
+    if (legend) {
+      var lg = JFK_LEG[(document.documentElement.lang || "en").slice(0, 2).toLowerCase()] || JFK_LEG.en;
+      var box = document.createElement("div");
+      box.className = "bp-legend pcc2-osm-legend";
+      box.setAttribute("aria-label", "Map legend");
+      box.innerHTML =
+        '<span><i class="bp-sw sw-road"></i>' + esc(lg.road) + '</span>' +
+        '<span><i class="bp-sw sw-metro"></i>' + esc(lg.air) + '</span>' +
+        '<span><i class="bp-sw sw-route-dots"></i>' + esc(lg.route) + '</span>' +
+        '<span><i class="bp-sw sw-term"></i>' + esc(lg.term) + '</span>' +
+        '<span><i class="bp-sw sw-cargo"></i>' + esc(lg.cargo) + '</span>' +
+        '<span><i class="bp-sw sw-bcp"></i>' + esc(lg.bcp) + '</span>' +
+        '<span><i class="bp-sw sw-relief-p">P</i>' + esc(lg.relief) + '</span>';
+      legend.parentNode.replaceChild(box, legend);
     }
     var ol = root.querySelector("#jfk-bp-steps");
     if (ol) {
