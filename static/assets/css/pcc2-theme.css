@@ -1766,3 +1766,486 @@ html body.pcc2-theme #pcm-panel {
   overflow-y: visible !important;
   padding-bottom: 30px !important;
 }
+
+/* ==========================================================================
+   PR54 pass 4 (23/12/2026) — functional + contrast + map polish
+   ========================================================================== */
+
+/* ---- 1. Hidden elements ALWAYS stay hidden (region filter / search on /countries/) ---- */
+html body.pcc2-theme [hidden],
+html body.pcc2-theme .hidden,
+html body.pcc2-theme .is-hidden,
+html body.pcc2-mil [hidden],
+html body.pcc2-mil .hidden,
+html body.pcc2-mil .is-hidden,
+html body.pcc2-theme details:not([open]) > :not(summary) {
+  display: none !important;
+}
+
+/* ---- 2. Text inside pearly-white panels: navy (legacy V1 pale text leaks) ---- */
+html body.pcc2-theme main#main .usa-quick,
+html body.pcc2-theme main#main .usa-quick :is(h2, h3, h4, p, li, b, strong, span, small, time, dt, dd, div):not(.badge-off):not(.tqa-tag),
+html body.pcc2-theme main#main p.warn,
+html body.pcc2-theme main#main p.warn :is(time, b, strong, span, small):not(.badge-off),
+html body.pcc2-theme main#main .note,
+html body.pcc2-theme main#main .note :is(p, li, b, strong, span, small, time),
+html body.pcc2-theme main#main .ck-cta,
+html body.pcc2-theme main#main .ck-cta :is(p, div, span, small, b, strong),
+html body.pcc2-theme main#main .reco,
+html body.pcc2-theme main#main .reco :is(h2, h3, p, li, b, strong, span, small) {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme main#main .usa-quick a:not([class*="btn"]),
+html body.pcc2-theme main#main p.warn a,
+html body.pcc2-theme main#main .ck-cta a:not(.btn),
+html body.pcc2-theme main#main .reco a:not([class*="btn"]) {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+}
+/* Express summary fact labels: copper instead of pale gold on cream */
+html body.pcc2-theme ul.tqa-facts li .k,
+html body.pcc2-theme ul.pcm-facts li .k {
+  color: #8f4c1a !important;
+  -webkit-text-fill-color: #8f4c1a !important;
+}
+/* warn strip: light rose background must not sit under the pearl ::after only — keep readable */
+html body.pcc2-theme main#main p.warn {
+  background-image: none !important;
+}
+
+/* ---- 3. Hotels / rides sub-blocks (.book-g): cream with navy text ---- */
+html body.pcc2-theme main#main .book .book-g,
+html body.pcc2-theme main#main .book-g {
+  background: #efe9da !important;
+  background-image: none !important;
+  color: #061c3d !important;
+  border: 1.5px solid rgba(6, 28, 61, 0.18) !important;
+  border-radius: 0 !important;
+}
+html body.pcc2-theme main#main .book-g :is(h3, h4, p, li, b, strong, span, small, time, dt, dd, div) {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme main#main .book-g a:not([class*="btn"]) {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+}
+html body.pcc2-theme main#main .book-cities a,
+html body.pcc2-theme main#main .book-cities li a {
+  background: #061c3d !important;
+  background-image: none !important;
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px) !important;
+}
+html body.pcc2-theme main#main .book-cities a:hover {
+  background: #0e3066 !important;
+  color: #f3d78a !important;
+  -webkit-text-fill-color: #f3d78a !important;
+}
+
+/* ---- 4. Residual V1 rounded CTA pills -> 45°-beveled PCC 2.0 ---- */
+html body.pcc2-theme main#main a.btn,
+html body.pcc2-theme main#main button.btn:not(.sample):not(.apbtn),
+html body.pcc2-theme main#main .ck-cta a.btn,
+html body.pcc2-theme main#main a.ppc-pro-banner__cta,
+html body.pcc2-theme main#main .ppc-pro-banner__actions a,
+html body.pcc2-theme main#main a.ppc-te-cta,
+html body.pcc2-theme main#main .chips a,
+html body.pcc2-theme main#main .chips button,
+html body.pcc2-theme main#main button.sample,
+html body.pcc2-theme main#main button.apbtn,
+html body.pcc2-theme main#main .citylist button,
+html body.pcc2-theme main#main .citylist a {
+  border-radius: 0 !important;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px) !important;
+}
+html body.pcc2-theme main#main .ck-cta a.btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: #e8c468 !important;
+  background-image: none !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 2px solid #061c3d !important;
+  font-weight: 800 !important;
+  padding: 9px 18px !important;
+}
+html body.pcc2-theme main#main .ck-cta a.btn::after { content: " →" !important; }
+html body.pcc2-theme main#main .ck-cta a.btn:hover { background: #f3d78a !important; transform: translateY(-1px); }
+
+/* ---- 5. Line 5 teal buttons: white on #3e8e8a is 3.86:1 -> darkened teal (#2f6f6c, 5.8:1) ---- */
+html body.pcc2-theme a[href*="/routes/"],
+html body.pcc2-theme a[href*="/planner/"],
+html body.pcc2-theme a[href*="/planning-tools/"],
+html body.pcc2-theme a[href*="/pet-travel-checklist/"],
+html body.pcc2-theme a[href*="/trip-passes/"],
+html body.pcc2-theme a[href*="/products/"],
+html body.pcc2-theme a[href*="/hub/"] {
+  --btn-bg: #2f6f6c;
+  --btn-fg: #ffffff;
+}
+
+/* ---- 6. Map label-colour legend badges: light glyphs on near-black badges ---- */
+html body.pcc2-theme .lbl-legend span > i,
+html body.pcc2-theme .lbl-legend span > b,
+html body.pcc2-theme .mapcard .lbl-legend i,
+html body.pcc2-theme .mapcard .lbl-legend b {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+html body.pcc2-theme .lbl-legend,
+html body.pcc2-theme .lbl-legend > span {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+/* map zoom buttons */
+html body.pcc2-theme .mapcard .zoom button,
+html body.pcc2-theme .mapcard button#zout,
+html body.pcc2-theme .mapcard button#zreset,
+html body.pcc2-theme .mapcard button#zin {
+  background: #061c3d !important;
+  background-image: none !important;
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+}
+
+/* ---- 7. Map quick-facts strip: centered, equal padding, no ellipsis ---- */
+html body.pcc2-theme .pcm-strip {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 14px 18px !important;
+  padding: 20px 26px !important;
+}
+html body.pcc2-theme .pcm-strip > ul.pcm-facts {
+  flex: 1 1 520px !important;
+  margin: 0 !important;
+  align-self: center !important;
+  align-items: stretch !important;
+}
+html body.pcc2-theme .pcm-strip > .pcm-cta {
+  margin: 0 !important;
+  align-self: center !important;
+  flex: 0 0 auto !important;
+}
+html body.pcc2-theme .pcm-strip ul.pcm-facts li {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 2px 8px !important;
+}
+html body.pcc2-theme .pcm-strip ul.pcm-facts li .v,
+html body.pcc2-theme .pcm-strip ul.pcm-facts li .k {
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  max-width: none !important;
+}
+
+/* ---- 8. Next step cards: vertical stacked, readable text ---- */
+html body.pcc2-theme .ppc-next .ppc-next__grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+html body.pcc2-theme .ppc-next a.ppc-next__card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: flex-start !important;
+  gap: 4px !important;
+  white-space: normal !important;
+  text-align: left !important;
+  padding: 14px 40px 14px 16px !important;
+  min-width: 0 !important;
+  position: relative !important;
+}
+html body.pcc2-theme .ppc-next a.ppc-next__card > span {
+  display: block !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  max-width: 100% !important;
+  height: auto !important;
+}
+html body.pcc2-theme .ppc-next a.ppc-next__card .ppc-next__go {
+  position: absolute !important;
+  right: 14px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+html body.pcc2-theme .ppc-next a.ppc-next__card::after { content: none !important; }
+/* light cards (Line 1 gold, Line 2/3/4/6/7/8 pastels): navy text */
+html body.pcc2-theme .ppc-next a.ppc-next__card,
+html body.pcc2-theme .ppc-next a.ppc-next__card > span {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme .ppc-next a.ppc-next__card .ppc-next__k { font-weight: 800 !important; text-transform: uppercase !important; letter-spacing: 0.06em !important; font-size: 0.74rem !important; }
+html body.pcc2-theme .ppc-next a.ppc-next__card .ppc-next__t { font-weight: 800 !important; }
+/* Line 5 card: darkened teal + white text */
+html body.pcc2-theme .ppc-next a.ppc-next__card[href*="/routes/"],
+html body.pcc2-theme .ppc-next a.ppc-next__card[href*="/planner/"],
+html body.pcc2-theme .ppc-next a.ppc-next__card[href*="/hub/"] {
+  background: #2f6f6c !important;
+}
+html body.pcc2-theme .ppc-next a.ppc-next__card[href*="/routes/"],
+html body.pcc2-theme .ppc-next a.ppc-next__card[href*="/routes/"] > span,
+html body.pcc2-theme .ppc-next a.ppc-next__card[href*="/planner/"],
+html body.pcc2-theme .ppc-next a.ppc-next__card[href*="/planner/"] > span,
+html body.pcc2-theme .ppc-next a.ppc-next__card[href*="/hub/"],
+html body.pcc2-theme .ppc-next a.ppc-next__card[href*="/hub/"] > span,
+html body.pcc2-theme .ppc-next a.ppc-next__card[href*="/military"],
+html body.pcc2-theme .ppc-next a.ppc-next__card[href*="/military"] > span,
+html body.pcc2-theme .ppc-next a.ppc-next__card[href*="/veterans/"],
+html body.pcc2-theme .ppc-next a.ppc-next__card[href*="/veterans/"] > span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme .ppc-next p.ppc-next__pro {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme .ppc-next p.ppc-next__pro a {
+  color: #8f4c1a !important;
+  -webkit-text-fill-color: #8f4c1a !important;
+  text-decoration: underline !important;
+  font-weight: 700 !important;
+}
+@media (max-width: 860px) {
+  html body.pcc2-theme .ppc-next .ppc-next__grid { grid-template-columns: minmax(0, 1fr) !important; }
+}
+
+/* ---- 9. Map cockpit: equal-height columns on desktop ---- */
+@media (min-width: 861px) {
+  html body.pcc2-theme .app.pcm-cockpit {
+    align-items: stretch !important;
+  }
+  html body.pcc2-theme .app.pcm-cockpit > section.card.mapcard {
+    display: flex !important;
+    flex-direction: column !important;
+    height: 100% !important;
+    align-self: stretch !important;
+  }
+  html body.pcc2-theme .app.pcm-cockpit > section.card.mapcard > .mapwrap {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-height: 0 !important;
+  }
+  html body.pcc2-theme .app.pcm-cockpit > section.card.mapcard > .mapwrap > svg {
+    max-height: 100% !important;
+  }
+  html body.pcc2-theme .app.pcm-cockpit > section.card.mapcard > .mapnote,
+  html body.pcc2-theme .app.pcm-cockpit > section.card.mapcard > .lbl-legend,
+  html body.pcc2-theme .app.pcm-cockpit > section.card.mapcard > .legend {
+    margin-top: auto !important;
+  }
+  html body.pcc2-theme .app.pcm-cockpit > section.card.mapcard > .mapnote ~ .lbl-legend,
+  html body.pcc2-theme .app.pcm-cockpit > section.card.mapcard > .mapnote ~ .legend {
+    margin-top: 8px !important;
+  }
+}
+
+/* ---- pass 4b: higher-specificity fixes ---- */
+html body.pcc2-theme .card.mapcard .lbl-legend span > i,
+html body.pcc2-theme .card.mapcard .lbl-legend span > b,
+html body.pcc2-theme .card.mapcard .lbl-legend .ll-r i,
+html body.pcc2-theme .card.mapcard .lbl-legend .ll-c i,
+html body.pcc2-theme .card.mapcard .lbl-legend .ll-k i,
+html body.pcc2-theme .card.mapcard .lbl-legend .ll-a b {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+html body.pcc2-theme .mapcard .zoom button:disabled,
+html body.pcc2-theme .mapcard .zoom button[disabled] {
+  opacity: 1 !important;
+  background: #3a4a63 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-color: #c9a84c !important;
+}
+html body.pcc2-theme main#main section .book-cities li a,
+html body.pcc2-theme main#main .book-cities li a {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+html body.pcc2-theme main#main .pcm-links a.pcm-btn,
+html body.pcc2-theme main#main .pcm-links a.pcm-btn.alt,
+html body.pcc2-theme main#main .pcm-cta a.pcm-btn,
+html body.pcc2-theme main#main a.pcm-btn {
+  color: var(--btn-fg) !important;
+  -webkit-text-fill-color: var(--btn-fg) !important;
+}
+
+/* ---- pass 4c ---- */
+html body.pcc2-theme main#main .book-g ul.book-cities li a,
+html body.pcc2-theme main#main section#book .book-g .book-cities a {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+html body.pcc2-theme main#main .book-g ul.book-cities li a:hover {
+  color: #f3d78a !important;
+  -webkit-text-fill-color: #f3d78a !important;
+}
+/* legend glyphs: dark badge behind every label glyph so light glyphs stay legible on every map */
+html body.pcc2-theme .card.mapcard .lbl-legend span > i,
+html body.pcc2-theme .card.mapcard .lbl-legend span > b {
+  background-color: #0b1719 !important;
+  border: 1px solid rgba(232, 196, 104, 0.7) !important;
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+
+/* ==========================================================================
+   PR54 pass 5 (23/12/2026) — remaining WCAG contrast fixes on country guides
+   ========================================================================== */
+/* Dark legacy V1 sub-blocks inside pearly panels: white / cream text */
+html body.pcc2-theme main#main ol.cc-steps > li,
+html body.pcc2-theme main#main ol.cc-steps > li :is(p, b, strong, span, small, em, a, code),
+html body.pcc2-theme main#main details.lt,
+html body.pcc2-theme main#main details.lt > summary,
+html body.pcc2-theme main#main details.lt > summary :is(span, b, strong, small),
+html body.pcc2-theme main#main details.lt > :not(summary),
+html body.pcc2-theme main#main details.lt > :not(summary) :is(p, li, b, strong, span, small),
+html body.pcc2-theme main#main aside.ppc-pro-banner :is(p, span, b, strong, small, div),
+html body.pcc2-theme main#main p.ppc-src__flag,
+html body.pcc2-theme main#main p.ppc-src__flag :is(strong, b, span),
+html body.pcc2-theme main#main ol.tqa-steps.tl > li,
+html body.pcc2-theme main#main ol.tqa-steps.tl > li :is(b, strong, span, p) {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+html body.pcc2-theme main#main ol.cc-steps > li a,
+html body.pcc2-theme main#main details.lt a,
+html body.pcc2-theme main#main aside.ppc-pro-banner p a {
+  color: #f3d78a !important;
+  -webkit-text-fill-color: #f3d78a !important;
+}
+/* Hawaii timeline step cards: opaque navy so light text is never washed out */
+html body.pcc2-theme main#main ol.tqa-steps.tl > li {
+  background-color: #061c3d !important;
+}
+html body.pcc2-theme main#main ol.tqa-steps.tl > li span.when {
+  color: #ffd9dc !important;
+  -webkit-text-fill-color: #ffd9dc !important;
+  background-color: rgba(150, 47, 36, 0.85) !important;
+}
+/* Canada warning boxes: legacy translucent dark bg -> soft cream + navy text */
+html body.pcc2-theme main#main div.warn {
+  background: #f1ecdf !important;
+  background-image: none !important;
+  border: 1.5px solid rgba(201, 168, 76, 0.7) !important;
+  color: #061c3d !important;
+}
+html body.pcc2-theme main#main div.warn :is(b, strong, p, li, span, small) {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme main#main div.warn a {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+}
+/* Hawaii short-answer text: pale V1 text on pearl -> navy */
+html body.pcc2-theme main#main .tqa-direct,
+html body.pcc2-theme main#main .tqa-direct :is(p, b, strong, span, li),
+html body.pcc2-theme main#main .tqa-split .ok p,
+html body.pcc2-theme main#main .tqa-split .no p {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme main#main .tqa-direct a {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+}
+/* Route callout links (Line 5 teal): white text */
+html body.pcc2-theme main#main a.plink.plink--route,
+html body.pcc2-theme main#main a.plink.plink--route :is(span, .plink__lbl, .plink__arrow) {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+/* Mexico "Next step": two cards lost their <a> wrapper (pre-existing) -> loose spans, navy text */
+html body.pcc2-theme main#main .ppc-next .ppc-next__grid > span {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+/* UAE boarding-pass badges: keep white glyphs (fill was forced navy) */
+html body.pcc2-theme main#main .bp-badge--warn,
+html body.pcc2-theme main#main .bp-badge--no,
+html body.pcc2-theme main#main .bp-badge--check,
+html body.pcc2-theme main#main .bp-badge--info {
+  -webkit-text-fill-color: #ffffff !important;
+  color: #ffffff !important;
+}
+
+/* ---- pass 5b: higher-specificity overrides (section[id] span/a navy rules) ---- */
+/* Pro banner interior is pearl (::after) -> navy text, navy CTA label on gold */
+html body.pcc2-theme main#main aside.ppc-pro-banner,
+html body.pcc2-theme main#main aside.ppc-pro-banner :is(p, span, b, strong, small, div):not(.badge-off) {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme main#main aside.ppc-pro-banner p.ppc-pro-banner__eyebrow,
+html body.pcc2-theme main#main aside.ppc-pro-banner span.ppc-pro-banner__note {
+  color: #8f4c1a !important;
+  -webkit-text-fill-color: #8f4c1a !important;
+}
+html body.pcc2-theme main#main aside.ppc-pro-banner a.ppc-pro-banner__cta,
+html body.pcc2-theme main#main aside.ppc-pro-banner .ppc-pro-banner__actions a {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+/* UK law tiles: dark navy tiles -> cream text */
+html body.pcc2-theme main#main details.lt > summary span.lt__src,
+html body.pcc2-theme main#main details.lt > summary span.lt__title,
+html body.pcc2-theme main#main details.lt > summary span.lt__key,
+html body.pcc2-theme main#main details.lt > summary span:not(.lt__tag) {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+/* Route callout links on Line 5 teal -> white */
+html body.pcc2-theme main#main .plink-row a.plink.plink--route,
+html body.pcc2-theme main#main .plink-row a.plink.plink--route span.plink__lbl,
+html body.pcc2-theme main#main .plink-row a.plink.plink--route span.plink__arrow,
+html body.pcc2-theme main#main .plink-row a.plink.plink--route span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme main#main .plink-row a.plink.plink--route::after {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+/* "Official update" badge inside cream warn box -> navy badge, gold text */
+html body.pcc2-theme main#main div.warn span.badge-off,
+html body.pcc2-theme main#main div.warn p span.badge-off {
+  background: #061c3d !important;
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+/* UK law tiles sit inside section[id]: beat the section[id] span navy rule */
+html body.pcc2-theme main#main section[id] details.lt > summary span.lt__src,
+html body.pcc2-theme main#main section[id] details.lt > summary span.lt__title,
+html body.pcc2-theme main#main section[id] details.lt > summary span.lt__key {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+html body.pcc2-theme main#main section[id] div.lt-grid details.lt > summary span.lt__src,
+html body.pcc2-theme main#main section[id] div.lt-grid details.lt > summary span.lt__title,
+html body.pcc2-theme main#main section[id] div.lt-grid details.lt > summary span.lt__key {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+/* Related-route chips (Mexico): 45°-beveled PCC 2.0 instead of V1 rounded pills */
+html body.pcc2-theme main#main a.ppc-rel__chip {
+  border-radius: 0 !important;
+  clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px) !important;
+}
