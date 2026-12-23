@@ -910,3 +910,126 @@ body.pcc2-mil .pcc2-cal-rosace svg.pcc2-cal-svg {
   aspect-ratio: 1 / 1 !important;
   overflow: visible !important;
 }
+
+/* ============================================================
+   PR #57 (20261223pure) — 3-Column PCC 2.0 pure photo frames
+   around /hub/ and /military/ rosaces (rf-col-l | rosace | rf-col-r)
+   Non-clickable <figure class="rf-photo-frame">: full-bleed photo,
+   45°-beveled champagne gold frame, no text bar, no hover effect.
+   ============================================================ */
+body.pcc2-hub .pcc2-hub-wrap {
+  max-width: 1360px;
+}
+body.pcc2-mil main#main.wrap {
+  max-width: 1360px;
+}
+
+.pcc2-rosace-stage {
+  display: grid;
+  grid-template-columns: minmax(190px, 260px) auto minmax(190px, 260px);
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 1.6vw, 24px);
+  margin: 4px auto 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+.pcc2-rosace-stage--mil {
+  grid-template-columns: minmax(210px, 285px) auto minmax(210px, 285px);
+  gap: clamp(14px, 2vw, 28px);
+}
+
+.rf-col-l,
+.rf-col-r {
+  display: grid;
+  gap: 8px;
+  align-content: stretch;
+  box-sizing: border-box;
+  width: 100%;
+}
+.pcc2-rosace-stage--hub .rf-col-l,
+.pcc2-rosace-stage--hub .rf-col-r {
+  grid-template-rows: repeat(4, minmax(0, 1fr));
+  height: min(680px, calc(100vw - 440px), calc(100vh - 181px));
+}
+.pcc2-rosace-stage--mil .rf-col-l,
+.pcc2-rosace-stage--mil .rf-col-r {
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  height: min(460px, calc(100vw - 500px), calc(100vh - 254px));
+}
+
+/* Desktop rosace width inside 3-column stage so all 3 columns fit 100% in 1280x720 */
+@media (min-width: 960px) {
+  body.pcc2-hub .pcc2-rosace-stage .pcc2-cal-rosace {
+    width: min(680px, calc(100vw - 460px), calc(100vh - 181px)) !important;
+    margin: 0 !important;
+  }
+  body.pcc2-mil .pcc2-rosace-stage .pcc2-cal-rosace {
+    width: min(620px, calc(100vw - 510px), calc(100vh - 246px)) !important;
+    margin: 0 !important;
+  }
+}
+
+/* Static PCC 2.0 45°-beveled photo frame */
+.rf-photo-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 3px;
+  box-sizing: border-box;
+  background: #e8c468;
+  cursor: default;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+}
+.rf-photo-frame__inner {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: #061c3d;
+  box-shadow: inset 0 0 0 1px #ffffff;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+}
+.rf-photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  pointer-events: none;
+}
+
+/* Tablet & Mobile: rosace on top, clean 2-column grid of photo frames underneath */
+@media (max-width: 959px) {
+  .pcc2-rosace-stage,
+  .pcc2-rosace-stage--mil {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .pcc2-rosace-stage .pcc2-cal-rosace {
+    order: 1;
+    margin: 2px auto 6px !important;
+  }
+  .pcc2-rosace-stage .rf-col-r {
+    order: 2;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    height: auto !important;
+    gap: 10px;
+  }
+  .pcc2-rosace-stage .rf-col-l {
+    order: 3;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto;
+    height: auto !important;
+    gap: 10px;
+  }
+  .rf-photo-frame__inner {
+    aspect-ratio: 16 / 9;
+  }
+}
