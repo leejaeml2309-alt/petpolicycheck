@@ -2913,3 +2913,764 @@ html body.pcc2-theme main#main header.tp-hero {
   grid-template-columns: minmax(0, 1fr) !important;
   column-gap: 0 !important;
 }
+
+/* ==========================================================================
+   17. LINE 3 — AIRLINES PCC 2.0 (--pcc2-l3: #98c6cc, #061c3d ink on light)
+   Covers: /airlines/ hub, 246 airline guides (.pj6-al + .bp-wrap),
+   /airlines/compare/, /crate-calculator/, /airport/ hub + 158 airport guides,
+   /updates.html, /flight-volunteer/ across all 7 languages.
+   ========================================================================== */
+
+/* 17a. Universal Line 3 centered heroes (0.0px offset, zero rounded pills) */
+html body.pcc2-theme.pcc2-l3 main#main .pj6-hero,
+html body.pcc2-theme.pcc2-l3 main#main .sf-head.pj6-hero,
+html body.pcc2-theme.pcc2-l3 main#main .cc-hero,
+html body.pcc2-theme.pcc2-l3 main#main .airport-hero,
+html body.pcc2-theme.pcc2-l3 main#main .pj5-hero,
+html body.pcc2-theme.pcc2-l3 main#main .growth-hero,
+html body.pcc2-theme.pcc2-l3 main#main section#ppc-compare {
+  text-align: center !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .sf-head.pj6-hero {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  padding: 28px 24px !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .sf-head__t {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  max-width: 760px !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .pj6-hero h1,
+html body.pcc2-theme.pcc2-l3 main#main .cc-hero h1,
+html body.pcc2-theme.pcc2-l3 main#main .airport-hero h1,
+html body.pcc2-theme.pcc2-l3 main#main .pj5-hero h1,
+html body.pcc2-theme.pcc2-l3 main#main .growth-hero h1,
+html body.pcc2-theme.pcc2-l3 main#main section#ppc-compare > h1 {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .pj6-eyebrow,
+html body.pcc2-theme.pcc2-l3 main#main .cc-eyebrow,
+html body.pcc2-theme.pcc2-l3 main#main .airport-code,
+html body.pcc2-theme.pcc2-l3 main#main .pj5-eyebrow,
+html body.pcc2-theme.pcc2-l3 main#main .growth-hero .eyebrow,
+html body.pcc2-theme.pcc2-l3 main#main section#ppc-compare > p.eyebrow {
+  display: inline-block !important;
+  margin: 0 auto 10px !important;
+  padding: 5px 16px !important;
+  background: var(--pcc2-l3) !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  font-weight: 800 !important;
+  font-size: 12px !important;
+  letter-spacing: .12em !important;
+  text-transform: uppercase !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .sf-sub,
+html body.pcc2-theme.pcc2-l3 main#main .cc-sub,
+html body.pcc2-theme.pcc2-l3 main#main .airport-sub,
+html body.pcc2-theme.pcc2-l3 main#main .pj5-sub,
+html body.pcc2-theme.pcc2-l3 main#main .growth-hero .sub,
+html body.pcc2-theme.pcc2-l3 main#main section#ppc-compare > p.cmp-lead,
+html body.pcc2-theme.pcc2-l3 main#main .pj6-hero .verified {
+  color: #e6ecf5 !important;
+  -webkit-text-fill-color: #e6ecf5 !important;
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  max-width: 720px !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .pj6-hero .verified a {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+  text-decoration: underline !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .crumbs,
+html body.pcc2-theme.pcc2-l3 main#main .bp-crumbs,
+html body.pcc2-theme.pcc2-l3 main#main .airport-back {
+  color: #e6ecf5 !important;
+  -webkit-text-fill-color: #e6ecf5 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .crumbs a,
+html body.pcc2-theme.pcc2-l3 main#main .bp-crumbs a,
+html body.pcc2-theme.pcc2-l3 main#main a.airport-back {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+  text-decoration: underline !important;
+}
+
+/* 17b. Centered hero CTA rows & 45-deg beveled Line 3 buttons */
+html body.pcc2-theme.pcc2-l3 main#main .pj6-cta,
+html body.pcc2-theme.pcc2-l3 main#main .sf-head__a,
+html body.pcc2-theme.pcc2-l3 main#main .pj5-cta,
+html body.pcc2-theme.pcc2-l3 main#main .airport-actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 12px !important;
+  margin: 16px auto !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .pj6-btn,
+html body.pcc2-theme.pcc2-l3 main#main .pj5-btn,
+html body.pcc2-theme.pcc2-l3 main#main .bp-cta-btn,
+html body.pcc2-theme.pcc2-l3 main#main .airport-actions a.btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  padding: 11px 22px !important;
+  background: var(--pcc2-l3) !important;
+  background-color: var(--pcc2-l3) !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+  transition: transform .15s ease, filter .15s ease !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .pj6-btn:hover,
+html body.pcc2-theme.pcc2-l3 main#main .pj5-btn:hover,
+html body.pcc2-theme.pcc2-l3 main#main .bp-cta-btn:hover,
+html body.pcc2-theme.pcc2-l3 main#main .airport-actions a.btn:hover {
+  filter: brightness(1.06) !important;
+  transform: translateY(-1px) !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .pj6-btn.alt,
+html body.pcc2-theme.pcc2-l3 main#main .pj5-btn.alt,
+html body.pcc2-theme.pcc2-l3 main#main .airport-actions a.btn.ghost {
+  background: #0a2e5c !important;
+  background-color: #0a2e5c !important;
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+  border: 1.5px solid #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .pj6-btn::after,
+html body.pcc2-theme.pcc2-l3 main#main .pj5-btn::after {
+  content: " \2192";
+}
+
+/* 17c. Static pearly-white (#f7f4ec) info panels across ALL Line 3 pages */
+html body.pcc2-theme.pcc2-l3 main#main aside.reco,
+html body.pcc2-theme.pcc2-l3 main#main section.pj6-notes,
+html body.pcc2-theme.pcc2-l3 main#main section.bp-section,
+html body.pcc2-theme.pcc2-l3 main#main section.bp-cta-box,
+html body.pcc2-theme.pcc2-l3 main#main aside.bp-disclaimer,
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card,
+html body.pcc2-theme.pcc2-l3 main#main section.cc-have,
+html body.pcc2-theme.pcc2-l3 main#main section.fit-card,
+html body.pcc2-theme.pcc2-l3 main#main section.gcard,
+html body.pcc2-theme.pcc2-l3 main#main article.jfk-info-card,
+html body.pcc2-theme.pcc2-l3 main#main nav.jfk-info-card,
+html body.pcc2-theme.pcc2-l3 main#main aside.jfk-bp-card,
+html body.pcc2-theme.pcc2-l3 main#main .tqa-card,
+html body.pcc2-theme.pcc2-l3 main#main section.ppc-src,
+html body.pcc2-theme.pcc2-l3 main#main section.ppc-next,
+html body.pcc2-theme.pcc2-l3 main#main .sf-tools,
+html body.pcc2-theme.pcc2-l3 main#main .sf-dir,
+html body.pcc2-theme.pcc2-l3 main#main .pj5-tools,
+html body.pcc2-theme.pcc2-l3 main#main ul.changes > li,
+html body.pcc2-theme.pcc2-l3 main#main p.warn,
+html body.pcc2-theme.pcc2-l3 main#main p.airport-disclaimer,
+html body.pcc2-theme.pcc2-l3 main#main p.airport-meta {
+  background: #f7f4ec !important;
+  background-color: #f7f4ec !important;
+  color: #061c3d !important;
+  border: 2px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-md) !important;
+  box-shadow: 0 8px 24px rgba(4, 19, 43, .26) !important;
+  padding: 20px 22px !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main aside.reco h2,
+html body.pcc2-theme.pcc2-l3 main#main aside.reco h3,
+html body.pcc2-theme.pcc2-l3 main#main section.pj6-notes h2,
+html body.pcc2-theme.pcc2-l3 main#main section.pj6-notes h3,
+html body.pcc2-theme.pcc2-l3 main#main section.bp-section h2,
+html body.pcc2-theme.pcc2-l3 main#main section.bp-section h3,
+html body.pcc2-theme.pcc2-l3 main#main section.bp-cta-box h2,
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card h2,
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card h3,
+html body.pcc2-theme.pcc2-l3 main#main section.fit-card h2,
+html body.pcc2-theme.pcc2-l3 main#main section.gcard h2,
+html body.pcc2-theme.pcc2-l3 main#main section.gcard h3,
+html body.pcc2-theme.pcc2-l3 main#main article.jfk-info-card h2,
+html body.pcc2-theme.pcc2-l3 main#main article.jfk-info-card h3,
+html body.pcc2-theme.pcc2-l3 main#main nav.jfk-info-card h2,
+html body.pcc2-theme.pcc2-l3 main#main .tqa-card h2,
+html body.pcc2-theme.pcc2-l3 main#main .tqa-card h3,
+html body.pcc2-theme.pcc2-l3 main#main section.ppc-next h2 {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main aside.reco p,
+html body.pcc2-theme.pcc2-l3 main#main aside.reco li,
+html body.pcc2-theme.pcc2-l3 main#main section.pj6-notes p,
+html body.pcc2-theme.pcc2-l3 main#main section.pj6-notes li,
+html body.pcc2-theme.pcc2-l3 main#main section.bp-section p,
+html body.pcc2-theme.pcc2-l3 main#main section.bp-section li,
+html body.pcc2-theme.pcc2-l3 main#main section.bp-cta-box p,
+html body.pcc2-theme.pcc2-l3 main#main aside.bp-disclaimer p,
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card p,
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card label,
+html body.pcc2-theme.pcc2-l3 main#main section.fit-card p,
+html body.pcc2-theme.pcc2-l3 main#main section.fit-card label,
+html body.pcc2-theme.pcc2-l3 main#main section.gcard p,
+html body.pcc2-theme.pcc2-l3 main#main section.gcard li,
+html body.pcc2-theme.pcc2-l3 main#main article.jfk-info-card p,
+html body.pcc2-theme.pcc2-l3 main#main article.jfk-info-card li,
+html body.pcc2-theme.pcc2-l3 main#main .tqa-card p,
+html body.pcc2-theme.pcc2-l3 main#main .tqa-card li,
+html body.pcc2-theme.pcc2-l3 main#main ul.changes > li p,
+html body.pcc2-theme.pcc2-l3 main#main ul.changes > li time,
+html body.pcc2-theme.pcc2-l3 main#main .sf-count,
+html body.pcc2-theme.pcc2-l3 main#main .pj5-count {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main aside.reco a:not([class*="btn"]),
+html body.pcc2-theme.pcc2-l3 main#main section.pj6-notes a:not([class*="btn"]),
+html body.pcc2-theme.pcc2-l3 main#main section.bp-section a:not([class*="btn"]),
+html body.pcc2-theme.pcc2-l3 main#main aside.bp-disclaimer a:not([class*="btn"]),
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card a:not([class*="btn"]):not(.cc-cta):not(.cc-ghost),
+html body.pcc2-theme.pcc2-l3 main#main section.gcard a:not([class*="btn"]),
+html body.pcc2-theme.pcc2-l3 main#main article.jfk-info-card a:not([class*="btn"]),
+html body.pcc2-theme.pcc2-l3 main#main nav.jfk-info-card a:not([class*="btn"]),
+html body.pcc2-theme.pcc2-l3 main#main .tqa-card a:not([class*="btn"]),
+html body.pcc2-theme.pcc2-l3 main#main ul.changes > li a {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+  text-decoration: underline !important;
+}
+
+/* 17d. Airline guide tables (table.facts + table.bp-tbl) */
+html body.pcc2-theme.pcc2-l3 main#main table.facts,
+html body.pcc2-theme.pcc2-l3 main#main table.bp-tbl {
+  background: #f7f4ec !important;
+  color: #061c3d !important;
+  border: 2px solid #e8c468 !important;
+  border-radius: 0 !important;
+  border-collapse: collapse !important;
+  width: 100% !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main table.facts th,
+html body.pcc2-theme.pcc2-l3 main#main table.bp-tbl thead th {
+  background: #061c3d !important;
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+  border-bottom: 2px solid #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main table.facts tbody th {
+  background: #efeadd !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border-bottom: 1px solid rgba(6, 28, 61, .14) !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main table.facts td,
+html body.pcc2-theme.pcc2-l3 main#main table.bp-tbl td {
+  background: #f7f4ec !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border-bottom: 1px solid rgba(6, 28, 61, .14) !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main table.facts td a,
+html body.pcc2-theme.pcc2-l3 main#main table.bp-tbl td a {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+  text-decoration: underline !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main table.facts .na {
+  color: #475569 !important;
+  -webkit-text-fill-color: #475569 !important;
+}
+
+/* 17e. Semantic airline badges — STRICT color coding (never make Cargo/No look green!) */
+html body.pcc2-theme.pcc2-l3 main#main .badge,
+html body.pcc2-theme.pcc2-l3 main#main .bp-badge {
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  font-weight: 800 !important;
+  padding: 4px 12px !important;
+  display: inline-block !important;
+}
+/* Allowed / Yes = velvet green #165b49 + white */
+html body.pcc2-theme.pcc2-l3 main#main .badge.b-yes,
+html body.pcc2-theme.pcc2-l3 main#main .bp-badge.bp-badge--yes {
+  background: #165b49 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+/* Not allowed / No = brick red #962f24 + white */
+html body.pcc2-theme.pcc2-l3 main#main .badge.b-no,
+html body.pcc2-theme.pcc2-l3 main#main .bp-badge.bp-badge--no {
+  background: #962f24 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+/* Check / Cargo / Conditional / Warning = copper #8f4c1a + white */
+html body.pcc2-theme.pcc2-l3 main#main .badge.b-check,
+html body.pcc2-theme.pcc2-l3 main#main .badge.b-tbc,
+html body.pcc2-theme.pcc2-l3 main#main .badge.b-cargo,
+html body.pcc2-theme.pcc2-l3 main#main .badge.b-warn,
+html body.pcc2-theme.pcc2-l3 main#main .bp-badge.bp-badge--check,
+html body.pcc2-theme.pcc2-l3 main#main .bp-badge.bp-badge--warn {
+  background: #8f4c1a !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+/* Boarding-pass ticket stub & bottom links */
+html body.pcc2-theme.pcc2-l3 main#main .bp-ticket .bp-ticket__stub {
+  background: #061c3d !important;
+  color: #f7f4ec !important;
+  border-left: 2px dashed #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .bp-ticket .bp-ticket__stub .bp-stub-k {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .bp-ticket .bp-ticket__stub .bp-iata,
+html body.pcc2-theme.pcc2-l3 main#main .bp-ticket .bp-ticket__stub .bp-stub-v {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .bp-links a {
+  background: var(--pcc2-l3) !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  padding: 8px 14px !important;
+}
+
+
+/* 17f. /airlines/ Hub — interactive chips, directory & clickable cards */
+html body.pcc2-theme.pcc2-l3 main#main .pj6-chips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 8px !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .pj6-chips button,
+html body.pcc2-theme.pcc2-l3 main#main .pj5-chips button,
+html body.pcc2-theme.pcc2-l3 main#main .cc-chip,
+html body.pcc2-theme.pcc2-l3 main#main .cmp-pills button,
+html body.pcc2-theme.pcc2-l3 main#main .cmp-presets button {
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  background: #f7f4ec !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid rgba(6, 28, 61, .35) !important;
+  font-weight: 700 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .pj6-chips button[aria-pressed="true"],
+html body.pcc2-theme.pcc2-l3 main#main .pj6-chips button.is-on,
+html body.pcc2-theme.pcc2-l3 main#main .pj5-chips button[aria-pressed="true"],
+html body.pcc2-theme.pcc2-l3 main#main .pj5-chips button.is-on,
+html body.pcc2-theme.pcc2-l3 main#main .cc-chip[aria-pressed="true"],
+html body.pcc2-theme.pcc2-l3 main#main .cc-chip.is-on,
+html body.pcc2-theme.pcc2-l3 main#main .cmp-pills button.is-on,
+html body.pcc2-theme.pcc2-l3 main#main .cmp-pills button[aria-pressed="true"],
+html body.pcc2-theme.pcc2-l3 main#main .cmp-presets button.is-on {
+  background: var(--pcc2-l3) !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border-color: #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .sf-tools input,
+html body.pcc2-theme.pcc2-l3 main#main .pj5-tools input,
+html body.pcc2-theme.pcc2-l3 main#main .cmp-search input,
+html body.pcc2-theme.pcc2-l3 main#main .cc-card input,
+html body.pcc2-theme.pcc2-l3 main#main .cc-card select,
+html body.pcc2-theme.pcc2-l3 main#main .fit-card input,
+html body.pcc2-theme.pcc2-l3 main#main .fit-card select {
+  background: #ffffff !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid rgba(6, 28, 61, .45) !important;
+  border-radius: 0 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .sf-dir__l a,
+html body.pcc2-theme.pcc2-l3 main#main .sf-dir__br a {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .sf-hint,
+html body.pcc2-theme.pcc2-l3 main#main .sf-legend li {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+
+/* 17g. /airport/ Hub clickable cards (Line 3 sky blue + arrow + hover) */
+html body.pcc2-theme.pcc2-l3 main#main .airport-grid a {
+  background: var(--pcc2-l3) !important;
+  background-color: var(--pcc2-l3) !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 2px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  text-decoration: none !important;
+  transition: transform .15s ease, filter .15s ease !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .airport-grid a strong,
+html body.pcc2-theme.pcc2-l3 main#main .airport-grid a span,
+html body.pcc2-theme.pcc2-l3 main#main .airport-grid a small {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .airport-grid a:hover {
+  transform: translateY(-2px) !important;
+  filter: brightness(1.06) !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .airport-grid a strong::after {
+  content: " \2192";
+}
+
+/* 17h. /airport/JFK/ & airport blueprint headers on navy background */
+html body.pcc2-theme.pcc2-l3 main#main .jfk-bp-head h2,
+html body.pcc2-theme.pcc2-l3 main#main .jfk-lower-head h2 {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .jfk-bp-kicker {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .jfk-bp-intro,
+html body.pcc2-theme.pcc2-l3 main#main .jfk-lower-lead,
+html body.pcc2-theme.pcc2-l3 main#main .jfk-lower-meta,
+html body.pcc2-theme.pcc2-l3 main#main .jfk-bp-legal {
+  color: #e6ecf5 !important;
+  -webkit-text-fill-color: #e6ecf5 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .jfk-bp-tab {
+  background: #f7f4ec !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  font-weight: 700 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .jfk-bp-tab[aria-selected="true"],
+html body.pcc2-theme.pcc2-l3 main#main .jfk-bp-tab.is-active {
+  background: var(--pcc2-l3) !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+
+/* 17i. /crate-calculator/ tabs, tiles, verdict & CTAs */
+html body.pcc2-theme.pcc2-l3 main#main .cc-tabs {
+  display: flex !important;
+  justify-content: center !important;
+  gap: 10px !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .cc-tabs button,
+html body.pcc2-theme.pcc2-l3 main#main .cmp-tabs button {
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  background: #0a2e5c !important;
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+  border: 1.5px solid #e8c468 !important;
+  font-weight: 800 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .cc-tabs button.is-on,
+html body.pcc2-theme.pcc2-l3 main#main .cc-tabs button[aria-selected="true"],
+html body.pcc2-theme.pcc2-l3 main#main .cmp-tabs button.is-on,
+html body.pcc2-theme.pcc2-l3 main#main .cmp-tabs button[aria-selected="true"] {
+  background: var(--pcc2-l3) !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .cc-cta,
+html body.pcc2-theme.pcc2-l3 main#main .pj3-btn,
+html body.pcc2-theme.pcc2-l3 main#main section.fit-card button.btn,
+html body.pcc2-theme.pcc2-l3 main#main section.gcard button.btn,
+html body.pcc2-theme.pcc2-l3 main#main aside.reco.gear a.btn {
+  background: var(--pcc2-l3) !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .cc-ghost,
+html body.pcc2-theme.pcc2-l3 main#main section.fit-card button.btn.ghost,
+html body.pcc2-theme.pcc2-l3 main#main section.fit-card a.btn.ghost {
+  background: #0a2e5c !important;
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .fit-hero {
+  text-align: center !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .fit-hero h2,
+html body.pcc2-theme.pcc2-l3 main#main .fit-hero p.sub {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .ppc-next__card {
+  background: var(--pcc2-l3) !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 2px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  text-decoration: none !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .ppc-next__card span {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+
+
+/* 17j. Line 3 WCAG 4.5:1 contrast & component polish (1280 + 390) */
+/* /airlines/ hint & /updates.html count sit on navy background */
+html body.pcc2-theme.pcc2-l3 main#main p.sf-hint,
+html body.pcc2-theme.pcc2-l3 main#main p.sf-hint span,
+html body.pcc2-theme.pcc2-l3 main#main > p.pj5-count {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+
+/* /airlines/compare/ wrapper transparent on navy; semantic pills & guide links high contrast */
+html body.pcc2-theme.pcc2-l3 main#main section#ppc-compare {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  clip-path: none !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main section#ppc-compare::before,
+html body.pcc2-theme.pcc2-l3 main#main section#ppc-compare::after {
+  content: none !important;
+  display: none !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .tqa-tag {
+  background: #8f4c1a !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .cmp-pill.yes,
+html body.pcc2-theme.pcc2-l3 main#main span.airport-tag {
+  background: #165b49 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .cmp-pill.no {
+  background: #962f24 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main article.cmp-col a.cmp-guide {
+  background: var(--pcc2-l3) !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  padding: 6px 12px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  display: inline-block !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main section.ppc-src p.ppc-src__flag,
+html body.pcc2-theme.pcc2-l3 main#main section.ppc-src p.ppc-src__flag strong {
+  background: #faeae8 !important;
+  color: #6b1d15 !important;
+  -webkit-text-fill-color: #6b1d15 !important;
+}
+
+/* /crate-calculator/ high-contrast labels, tiles, recommendation box */
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card small,
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card .cc-u,
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card .cc-reason,
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card .cc-reason span,
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card .cc-rec,
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card .cc-rec small,
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card .cc-recd,
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card .cc-recd span {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card .cc-tile {
+  background: #061c3d !important;
+  color: #f7f4ec !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card .cc-tile small {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card .cc-tile strong,
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card .cc-tile span {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+
+/* /airport/JFK/ transparent outer blueprint wrappers on navy + crisp links on dark chips */
+html body.pcc2-theme.pcc2-l3 main#main section#jfk-blueprint,
+html body.pcc2-theme.pcc2-l3 main#main section.jfk-lower,
+html body.pcc2-theme.pcc2-l3 main#main header.jfk-bp-head,
+html body.pcc2-theme.pcc2-l3 main#main header.jfk-lower-head {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main ul.airport-airlines li a,
+html body.pcc2-theme.pcc2-l3 main#main a.jfk-ext {
+  background: var(--pcc2-l3) !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  padding: 5px 12px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  display: inline-block !important;
+}
+
+/* Airline guides: gear list items, delta accordion tags (.lt__tag), boarding-pass sec-eyebrow */
+html body.pcc2-theme.pcc2-l3 main#main ul.gear-list li {
+  background: #ffffff !important;
+  color: #061c3d !important;
+  border: 1px solid rgba(6, 28, 61, .16) !important;
+  padding: 12px 14px !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main ul.gear-list li a:not(.btn) {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main summary span.lt__tag {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  font-weight: 800 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .sec-eyebrow,
+html body.pcc2-theme.pcc2-l3 main#main .sec-eyebrow span {
+  background: var(--pcc2-l3) !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+}
+
+
+/* 17k. Final specificity polish (beats late-loaded pcc2-lot1.css & ppc-jfk-blueprint.css) */
+html body.pcc2-theme.pcc2-l3 main#main .cmp-board .cmp-col .cmp-col__hd span.cmp-pill.yes,
+html body.pcc2-theme.pcc2-l3 main#main .airport-card h3 span.airport-tag,
+html body.pcc2-theme.pcc2-l3 main#main section h3 span.airport-tag {
+  background: #165b49 !important;
+  background-color: #165b49 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main ul.jfk-bp-legend li,
+html body.pcc2-theme.pcc2-l3 main#main ol.jfk-bp-steps li {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main p.jfk-bp-legal a {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+  text-decoration: underline !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main section:has(> header.jfk-lower-head) {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main section ul.airport-airlines li a,
+html body.pcc2-theme.pcc2-l3 main#main section ul.airport-airlines li.lhr-ba a {
+  background: var(--pcc2-l3) !important;
+  background-color: var(--pcc2-l3) !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #e8c468 !important;
+}
+
+
+/* 17l. JFK #jfk-lower & LHR .lhr20 specificity overrides */
+html body.pcc2-theme.pcc2-l3 main#main section#jfk-lower,
+html body.pcc2-theme.pcc2-l3 main#main section#jfk-blueprint {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main section#jfk-blueprint p.jfk-bp-legal a {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main.lhr20.pj9 section.airport-panel.lhr-pearl h3 span.airport-tag {
+  background: #165b49 !important;
+  background-color: #165b49 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main.lhr20.pj9 section.airport-panel.lhr-pearl .airport-airlines li a,
+html body.pcc2-theme.pcc2-l3 main#main.lhr20.pj9 section.airport-panel.lhr-pearl .airport-airlines li.lhr-ba a {
+  background: var(--pcc2-l3) !important;
+  background-color: var(--pcc2-l3) !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #e8c468 !important;
+}
+
+
+/* 17m. Visual QA polish from 5 desktop screenshots + final JFK link */
+html body.pcc2-theme.pcc2-l3 main#main section#jfk-lower p.jfk-lower-meta a {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+  text-decoration: underline !important;
+}
+/* Zero V1 rounded pills on /airlines/ hub hero buttons & Most Viewed chips */
+html body.pcc2-theme.pcc2-l3 main#main .sf-head__a a,
+html body.pcc2-theme.pcc2-l3 main#main .pj6-chips a {
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .sf-dir summary {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  font-weight: 800 !important;
+}
+/* Hide empty p.warn boxes on airline guides */
+html body.pcc2-theme.pcc2-l3 main#main p.warn:empty {
+  display: none !important;
+}
