@@ -1417,3 +1417,109 @@ html body.pcc2-pro main.pe .pe-hero > .pe-sub { width: 100% !important; max-widt
 html body.pcc2-pro main.pe .pe-hero > .pe-qa { max-width: 700px !important; }
 html body.pcc2-pro main.pe .pe-hero > .pe-sub { max-width: 600px !important; }
 html body.pcc2-pro main.pe .pe-hero > .pe-ctas { width: 100% !important; justify-content: center !important; }
+
+/* ==========================================================================
+   PR54 /planner/ Desktop Polish (Marc ask-jtzls7 + ask-vumkhr, all 7 languages)
+   1. Remove top-right duplicate rounded cream pill (.pcc2-stale-r)
+   2. Center H1 title cleanly in pure white #ffffff
+   3. Remove internal vertical scrollbar on left desktop column & keep <= 620px
+   ========================================================================== */
+html body.pcc2-planner .pcc2-stale-r {
+  display: none !important;
+}
+html body.pcc2-planner .cc-hero,
+html body.pcc2-planner .cc-hero h1,
+html body.pcc2-planner main#main h1 {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  color: #ffffff !important;
+}
+html body.pcc2-planner .cc-hero p {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+@media (min-width: 1024px) {
+  html.pcc2-desk-on body.pcc2-planner .pcc2-desk > .pcc2-form,
+  html body.pcc2-planner #main .pcc2-form,
+  html body.pcc2-planner #main .pcc2-form > .pl2-work {
+    max-height: none !important;
+    overflow-y: visible !important;
+    overflow: visible !important;
+  }
+  html body.pcc2-planner #main .pcc2-form {
+    position: sticky !important;
+    top: var(--pcc2-top, 12px) !important;
+    align-self: start !important;
+  }
+  html body.pcc2-planner #main .pcc2-form .pl2-in {
+    padding: 10px 16px 8px !important;
+  }
+  html body.pcc2-planner #main .pcc2-form .pl2-in h2 {
+    margin: 0 0 4px !important;
+    padding-bottom: 4px !important;
+    font-size: 1.15rem !important;
+    line-height: 1.15 !important;
+  }
+  html body.pcc2-planner #main .pcc2-form .p1-scope {
+    margin: 0 0 5px !important;
+    padding: 2px 4px !important;
+    font-size: 0.78rem !important;
+  }
+  html body.pcc2-planner #main .pcc2-form .pl2-grid {
+    gap: 3px 8px !important;
+  }
+  html body.pcc2-planner #main .pcc2-form .p1-pair-group {
+    padding: 2px 5px !important;
+    gap: 2px !important;
+  }
+  html body.pcc2-planner #main .pcc2-form .pl2-f {
+    padding-top: 1px !important;
+    padding-bottom: 1px !important;
+    gap: 2px !important;
+  }
+  html body.pcc2-planner #main .pcc2-form .pl2-f > span,
+  html body.pcc2-planner #main .pcc2-form .pl2-f label {
+    font-size: 0.75rem !important;
+    line-height: 1.15 !important;
+  }
+  html body.pcc2-planner #main .pcc2-form .pl2-f select,
+  html body.pcc2-planner #main .pcc2-form .pl2-f input[type="date"],
+  html body.pcc2-planner #main .pcc2-form .pl2-f input[type="number"],
+  html body.pcc2-planner #main .pcc2-form .pl2-f input[type="text"] {
+    min-height: 27px !important;
+    height: 27px !important;
+    padding-top: 1px !important;
+    padding-bottom: 1px !important;
+    font-size: 0.82rem !important;
+  }
+  html body.pcc2-planner #main .pcc2-form .pl2-num input {
+    min-height: 25px !important;
+    height: 25px !important;
+  }
+  html body.pcc2-planner #main .pcc2-form .cc-seg button {
+    min-height: 24px !important;
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+    font-size: 0.78rem !important;
+  }
+  html body.pcc2-planner #main .pcc2-form .pl2-total {
+    margin-top: 2px !important;
+    padding: 3px 6px !important;
+    font-size: 0.78rem !important;
+  }
+  html body.pcc2-planner #main .pcc2-form .pl2-note {
+    display: none !important;
+  }
+  html body.pcc2-planner #main .pcc2-form > .pcc2-calc {
+    position: static !important;
+    margin-top: 6px !important;
+    padding: 6px 10px !important;
+    box-shadow: none !important;
+  }
+  html body.pcc2-planner #main .pcc2-form > .pcc2-calc .pcc2-calc-btn {
+    padding: 8px 14px !important;
+    min-height: 36px !important;
+  }
+}
