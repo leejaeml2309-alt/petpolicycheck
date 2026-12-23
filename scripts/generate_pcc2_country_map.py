@@ -276,7 +276,7 @@ MAPS = [
             {"name": "Faro", "x": 402, "y": 568, "capital": False, "dx": 10, "dy": 4, "anchor": "start"},
         ],
         "airports": [
-            {"code": "LIS", "name": "Lisbon Humberto Delgado Airport", "role": "Main DGAV entry hub · TAP Air Portugal", "regionId": "lisboa", "x": 334, "y": 348, "hasSheet": False},
+            {"code": "LIS", "name": "Lisbon Humberto Delgado Airport", "role": "Main DGAV entry hub · TAP Air Portugal", "regionId": "lisboa", "x": 334, "y": 348, "hasSheet": True},
             {"code": "OPO", "name": "Porto Francisco Sá Carneiro Airport", "role": "Northern DGAV travellers' entry point", "regionId": "norte", "x": 362, "y": 124, "hasSheet": False},
             {"code": "FAO", "name": "Faro Airport (Algarve)", "role": "Southern DGAV travellers' entry point", "regionId": "algarve", "x": 438, "y": 554, "hasSheet": False},
             {"code": "FNC", "name": "Madeira Cristiano Ronaldo Airport", "role": "Madeira DGAV travellers' entry point", "regionId": "madeira", "x": 112, "y": 530, "hasSheet": False},
@@ -382,7 +382,7 @@ MAPS = [
             {"name": "Zermatt", "x": 318, "y": 392, "capital": False, "dx": 10, "dy": 4, "anchor": "start"},
         ],
         "airports": [
-            {"code": "ZRH", "name": "Zurich Airport", "role": "Main Swiss non-EU entry hub · SWISS", "regionId": "zurich", "x": 476, "y": 82, "hasSheet": False},
+            {"code": "ZRH", "name": "Zurich Airport", "role": "Main Swiss non-EU entry hub · SWISS", "regionId": "zurich", "x": 476, "y": 82, "hasSheet": True},
             {"code": "GVA", "name": "Geneva Airport", "role": "Western Swiss non-EU entry hub", "regionId": "geneva", "x": 74, "y": 318, "hasSheet": False},
             {"code": "BSL", "name": "EuroAirport Basel-Mulhouse", "role": "Authorized Swiss border entry airport", "regionId": "basel", "x": 298, "y": 54, "hasSheet": False},
         ],
@@ -507,7 +507,7 @@ MAPS = [
             {"name": "Maastricht", "x": 424, "y": 574, "capital": False, "dx": -10, "dy": 4, "anchor": "end"},
         ],
         "airports": [
-            {"code": "AMS", "name": "Amsterdam Airport Schiphol", "role": "Primary NVWA / Douane gateway · KLM hub", "regionId": "north-holland", "x": 202, "y": 282, "hasSheet": False},
+            {"code": "AMS", "name": "Amsterdam Airport Schiphol", "role": "Primary NVWA / Douane gateway · KLM hub", "regionId": "north-holland", "x": 202, "y": 282, "hasSheet": True},
             {"code": "RTM", "name": "Rotterdam The Hague Airport", "role": "Regional European international airport", "regionId": "south-holland", "x": 196, "y": 362, "hasSheet": False},
             {"code": "EIN", "name": "Eindhoven Airport", "role": "Southern international airport", "regionId": "north-brabant", "x": 344, "y": 454, "hasSheet": False},
         ],
@@ -605,6 +605,26 @@ def apply_geo(m):
 for _m in MAPS:
     apply_geo(_m)
 
+
+# ACTIVE_AIRPORTS (ask-wmxkai, 23/12/2026): LIS, ZRH, AMS now have /airport/{CODE}/ pages (PR #59).
+# Link to the localized page only when that exact file exists; /ko/ falls back to the EN page (no 404).
+ACTIVE_AIRPORTS = {"LIS", "ZRH", "AMS"}
+
+def airports_for_lang(mcfg, lang):
+    out = []
+    for a in mcfg["airports"]:
+        a = dict(a)
+        code = a["code"]
+        if code in ACTIVE_AIRPORTS and (WT / "site" / "airport" / code / "index.html").exists():
+            a["hasSheet"] = True
+            loc = WT / "site" / lang / "airport" / code / "index.html"
+            a["href"] = f"/{lang}/airport/{code}/" if lang != "en" and loc.exists() else f"/airport/{code}/"
+        else:
+            a["hasSheet"] = False
+            a.pop("href", None)
+        out.append(a)
+    return out
+
 def render_map_page(mcfg: dict, lang: str) -> str:
     slug = mcfg["slug"]
     code = mcfg["code"]
@@ -670,7 +690,7 @@ def render_map_page(mcfg: dict, lang: str) -> str:
         "insets": mcfg["insets"],
         "regions": mcfg["regions"],
         "cities": mcfg["cities"],
-        "airports": mcfg["airports"],
+        "airports": airports_for_lang(mcfg, lang),
         "i18n": ui,
     }
 
@@ -719,7 +739,7 @@ def render_map_page(mcfg: dict, lang: str) -> str:
   </section>
 </div>
 <script>window.PCC2_MAP_DATA={json.dumps(js_payload, ensure_ascii=False)};</script>
-<script src="/assets/js/pcc2-region-map.js?v=20261223pr58c" defer></script>
+<script src="/assets/js/pcc2-region-map.js?v=20261223pr58d" defer></script>
 </main>"""
 
     out, n = re.subn(r"<main\b[^>]*>.*?</main>", lambda _: main_html, out, count=1, flags=re.S)

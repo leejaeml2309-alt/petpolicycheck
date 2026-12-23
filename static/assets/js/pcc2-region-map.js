@@ -42,7 +42,7 @@
     airports.forEach(function (ap) {
       if (ap.hasSheet) {
         html +=
-          '<a class="pcc2-ap-item is-active" href="/airport/' + esc(ap.code.toLowerCase()) + '/">' +
+          '<a class="pcc2-ap-item is-active" href="' + esc(ap.href || ("/airport/" + ap.code + "/")) + '">' +
             '<span class="pcc2-ap-code">' + esc(ap.code) + '</span>' +
             '<span class="pcc2-ap-meta"><strong>' + esc(ap.name) + '</strong><small>' + esc(ap.role) + '</small></span>' +
             '<span class="pcc2-ap-arr" aria-hidden="true">→</span>' +
@@ -219,7 +219,7 @@
   (cfg.airports || []).forEach(function (ap) {
     var grp;
     if (ap.hasSheet) {
-      grp = el("a", { href: "/airport/" + ap.code.toLowerCase() + "/", class: "pcc2-ap-pin is-active", "aria-label": ap.code + " — " + ap.name });
+      grp = el("a", { href: ap.href || ("/airport/" + ap.code + "/"), class: "pcc2-ap-pin is-active", "aria-label": ap.code + " — " + ap.name });
     } else {
       grp = el("g", { class: "pcc2-ap-pin is-paused", "aria-label": ap.code + " (" + cfg.i18n.airportPaused + ")" });
     }
