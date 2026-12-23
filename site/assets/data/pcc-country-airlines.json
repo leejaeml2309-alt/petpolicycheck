@@ -955,6 +955,192 @@
           "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/ (read 2026-12-22)"
         ]
       }
+    ],
+    "PT": [
+      {
+        "airline": "tap-air-portugal",
+        "sources": [
+          "https://www.flytap.com/en-pt/travelling-with-animals (Lisbon LIS / Porto OPO / Faro FAO hub; read 2026-12-23)"
+        ]
+      },
+      {
+        "airline": "air-france",
+        "sources": [
+          "https://wwws.airfrance.us/information/passagers/voyager-avec-son-animal-chien-chat (CDG-LIS/OPO)"
+        ]
+      },
+      {
+        "airline": "lufthansa",
+        "sources": [
+          "https://www.lufthansa.com/us/en/animals-as-additional-carry-on-baggage (FRA/MUC-LIS/OPO)"
+        ]
+      },
+      {
+        "airline": "iberia",
+        "sources": [
+          "https://www.iberia.com/us/fly-with-iberia/pets/ (MAD-LIS/OPO)"
+        ]
+      },
+      {
+        "airline": "klm",
+        "sources": [
+          "https://www.klm.com/information/pets/reservation (AMS-LIS/OPO)"
+        ]
+      },
+      {
+        "airline": "swiss",
+        "sources": [
+          "https://www.swiss.com/us/en/prepare/special-care/travelling-with-animals (ZRH/GVA-LIS/OPO)"
+        ]
+      },
+      {
+        "airline": "united",
+        "sources": [
+          "https://www.united.com/en/us/fly/travel/traveling-with-pets.html (EWR/IAD-LIS)"
+        ]
+      },
+      {
+        "airline": "delta",
+        "sources": [
+          "https://www.delta.com/us/en/pet-travel/overview (JFK-LIS)"
+        ]
+      },
+      {
+        "airline": "american",
+        "sources": [
+          "https://www.aa.com/i18n/travel-info/special-assistance/pets.jsp (PHL-LIS)"
+        ]
+      },
+      {
+        "airline": "air-canada",
+        "sources": [
+          "https://www.aircanada.com/ca/en/aco/home/plan/special-assistance/pets.html (YYZ/YUL-LIS)"
+        ]
+      }
+    ],
+    "CH": [
+      {
+        "airline": "swiss",
+        "sources": [
+          "https://www.swiss.com/us/en/prepare/special-care/travelling-with-animals (Zurich ZRH / Geneva GVA hub; read 2026-12-23)"
+        ]
+      },
+      {
+        "airline": "lufthansa",
+        "sources": [
+          "https://www.lufthansa.com/us/en/animals-as-additional-carry-on-baggage (FRA/MUC-ZRH/GVA/BSL)"
+        ]
+      },
+      {
+        "airline": "air-france",
+        "sources": [
+          "https://wwws.airfrance.us/information/passagers/voyager-avec-son-animal-chien-chat (CDG-ZRH/GVA/BSL)"
+        ]
+      },
+      {
+        "airline": "klm",
+        "sources": [
+          "https://www.klm.com/information/pets/reservation (AMS-ZRH/GVA/BSL)"
+        ]
+      },
+      {
+        "airline": "iberia",
+        "sources": [
+          "https://www.iberia.com/us/fly-with-iberia/pets/ (MAD-ZRH/GVA)"
+        ]
+      },
+      {
+        "airline": "tap-air-portugal",
+        "sources": [
+          "https://www.flytap.com/en-pt/travelling-with-animals (LIS-ZRH/GVA)"
+        ]
+      },
+      {
+        "airline": "united",
+        "sources": [
+          "https://www.united.com/en/us/fly/travel/traveling-with-pets.html (EWR/IAD/ORD-ZRH/GVA)"
+        ]
+      },
+      {
+        "airline": "delta",
+        "sources": [
+          "https://www.delta.com/us/en/pet-travel/overview (JFK-ZRH/GVA)"
+        ]
+      },
+      {
+        "airline": "american",
+        "sources": [
+          "https://www.aa.com/i18n/travel-info/special-assistance/pets.jsp (PHL-ZRH)"
+        ]
+      },
+      {
+        "airline": "air-canada",
+        "sources": [
+          "https://www.aircanada.com/ca/en/aco/home/plan/special-assistance/pets.html (YYZ/YUL-ZRH/GVA)"
+        ]
+      }
+    ],
+    "NL": [
+      {
+        "airline": "klm",
+        "sources": [
+          "https://www.klm.com/information/pets/reservation (Amsterdam Schiphol AMS hub; read 2026-12-23)"
+        ]
+      },
+      {
+        "airline": "air-france",
+        "sources": [
+          "https://wwws.airfrance.us/information/passagers/voyager-avec-son-animal-chien-chat (CDG-AMS)"
+        ]
+      },
+      {
+        "airline": "lufthansa",
+        "sources": [
+          "https://www.lufthansa.com/us/en/animals-as-additional-carry-on-baggage (FRA/MUC-AMS)"
+        ]
+      },
+      {
+        "airline": "swiss",
+        "sources": [
+          "https://www.swiss.com/us/en/prepare/special-care/travelling-with-animals (ZRH/GVA-AMS)"
+        ]
+      },
+      {
+        "airline": "iberia",
+        "sources": [
+          "https://www.iberia.com/us/fly-with-iberia/pets/ (MAD-AMS)"
+        ]
+      },
+      {
+        "airline": "tap-air-portugal",
+        "sources": [
+          "https://www.flytap.com/en-pt/travelling-with-animals (LIS/OPO-AMS)"
+        ]
+      },
+      {
+        "airline": "delta",
+        "sources": [
+          "https://www.delta.com/us/en/pet-travel/overview (JFK/ATL/DTW/MSP/SEA/BOS-AMS)"
+        ]
+      },
+      {
+        "airline": "united",
+        "sources": [
+          "https://www.united.com/en/us/fly/travel/traveling-with-pets.html (EWR/IAD/ORD/IAH/SFO-AMS)"
+        ]
+      },
+      {
+        "airline": "american",
+        "sources": [
+          "https://www.aa.com/i18n/travel-info/special-assistance/pets.jsp (PHL/DFW-AMS)"
+        ]
+      },
+      {
+        "airline": "air-canada",
+        "sources": [
+          "https://www.aircanada.com/ca/en/aco/home/plan/special-assistance/pets.html (YYZ/YUL-AMS)"
+        ]
+      }
     ]
   }
 }

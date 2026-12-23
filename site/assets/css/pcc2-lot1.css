@@ -837,8 +837,8 @@ body.pcc2-mil .pcc2-cal-rosace--mil { max-width: 820px; margin: 6px auto 18px; }
 /* Direct "Pet Desk Pro" B2B Entry on Page 1 (Line 8: #8b9ce2 from ppc-metro.js) */
 .pcc2-pro-entry-wrap { margin: 14px auto 16px; max-width: 980px; }
 .pcc2-pro-entry {
-  position: relative; isolation: isolate; display: flex; align-items: center; justify-content: space-between;
-  gap: 14px; padding: 13px 22px; text-decoration: none !important; color: #061c3d !important; background: #8b9ce2;
+  position: relative; isolation: isolate; display: flex; align-items: center; justify-content: center; text-align: center; flex-wrap: wrap;
+  gap: 10px 14px; padding: 13px 22px; text-decoration: none !important; color: #061c3d !important; background: #8b9ce2;
   clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
   transition: transform 0.14s ease, filter 0.14s ease;
 }
@@ -852,7 +852,7 @@ body.pcc2-mil .pcc2-cal-rosace--mil { max-width: 820px; margin: 6px auto 18px; }
 }
 .pcc2-pro-entry:hover { transform: translateY(-1px); filter: brightness(1.06); }
 .pcc2-pro-entry__left, .pcc2-pro-entry__arr { position: relative; z-index: 2; }
-.pcc2-pro-entry__left { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.pcc2-pro-entry__left { display: flex; align-items: center; justify-content: center; text-align: center; flex-wrap: wrap; gap: 10px 14px; }
 .pcc2-pro-entry__badge {
   display: inline-flex; align-items: center; justify-content: center; padding: 3px 9px;
   background: #061c3d; color: #e8c468; font: 800 0.72rem/1.1 Inter, system-ui, sans-serif;

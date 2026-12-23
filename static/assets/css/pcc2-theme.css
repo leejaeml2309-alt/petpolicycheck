@@ -3838,3 +3838,43 @@ html body.pcc2-theme.pcc2-l3 main#main ul.changes time {
   border-radius: 0 !important;
   clip-path: var(--pcc2-cut-sm) !important;
 }
+
+/* PR #58 WCAG contrast & LHR/DXB blueprint fixes (23/12/2026) */
+body.pcc2-theme .bp-cta-box h2,
+body.pcc2-theme .bp-cta-box p,
+body.pcc2-theme .bp-disclaimer h2,
+body.pcc2-theme .bp-disclaimer li { color: #061c3d !important; }
+body.pcc2-theme .bp-disclaimer a { color: #0a356e !important; text-decoration: underline; }
+body.pcc2-theme .airport-tag { color: #ffffff !important; }
+body.pcc2-theme .airport-panel a:not([class*="btn"]):not(.airline-pill) { color: #0a356e !important; }
+body.pcc2-theme svg.lhr-bp,
+body.pcc2-theme svg.dxb-bp {
+  background: #061c3d;
+  border: 2px solid #e8c468;
+  border-radius: 6px;
+}
+body.pcc2-theme svg.lhr-bp text,
+body.pcc2-theme svg.dxb-bp text { fill: #f7f4ec; font-family: Inter, system-ui, sans-serif; }
+body.pcc2-theme svg.lhr-bp .bp-term,
+body.pcc2-theme svg.dxb-bp .bp-term { fill: #12315c; stroke: #e8c468; stroke-width: 1.4; }
+body.pcc2-theme svg.lhr-bp .bp-sky,
+body.pcc2-theme svg.dxb-bp .bp-sky,
+body.pcc2-theme svg.lhr-bp .bp-harc,
+body.pcc2-theme svg.dxb-bp .bp-harc { fill: #165b49; stroke: #e8c468; stroke-width: 1.4; }
+
+/* High-specificity WCAG >= 4.5:1 overrides (PR #58, 23/12/2026) */
+html body.pcc2-theme main#main .bp-cta-box h2,
+html body.pcc2-theme main#main .bp-cta-box p,
+html body.pcc2-theme main#main .bp-disclaimer h2,
+html body.pcc2-theme main#main .bp-disclaimer li { color: #061c3d !important; }
+html body.pcc2-theme.pcc2-l3 main#main span.airport-tag,
+html body.pcc2-theme.pcc2-l3 main#main .airport-card h3 span.airport-tag,
+html body.pcc2-theme.pcc2-l3 main#main section h3 span.airport-tag { color: #ffffff !important; }
+
+html body.pcc2-theme main#main .airport-panel span.airport-tag, html body.pcc2-theme main#main span.airport-tag { color: #ffffff !important; }
+
+/* Ensure .airport-tag white text on velvet-green #165b49 across all airport pages */
+html body.pcc2-theme.pcc2-l3 main#main section.airport-panel h3 span.airport-tag,
+html body.pcc2-theme.pcc2-l3 main#main .airport-card h3 span.airport-tag,
+html body.pcc2-theme.pcc2-l3 main#main section h3 span.airport-tag,
+html body.pcc2-theme.pcc2-l3 main#main span.airport-tag { color: #ffffff !important; }
