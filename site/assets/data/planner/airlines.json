@@ -786,7 +786,7 @@
     "cabin_max_weight": {
       "kg": null,
       "lb": null,
-      "as_stated": "Check with airline",
+      "as_stated": "No fixed weight limit (must fit under-seat carrier)",
       "scope": null,
       "notes": null,
       "conditions": [],
@@ -794,7 +794,7 @@
     },
     "carrier_dimensions_as_stated": "Depends on aircraft under-seat space; Delta recommends a soft-sided kennel of max 18 x 11 x 11 in, which fits most aircraft",
     "hold_limits_as_stated": null,
-    "weight_as_stated": "Check with airline",
+    "weight_as_stated": "No fixed weight limit (must fit under-seat carrier)",
     "fees": [
       {
         "amount": 150,

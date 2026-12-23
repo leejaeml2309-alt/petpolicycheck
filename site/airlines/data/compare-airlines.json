@@ -201,8 +201,8 @@
         }
       ],
       "partial": {},
-      "weight_text": "Check with airline",
-      "weight_mode": "check",
+      "weight_text": "No fixed weight limit (must fit under-seat carrier)",
+      "weight_mode": "nolimit",
       "weight_kg": null,
       "weight_lb": null,
       "weight_alts": [],

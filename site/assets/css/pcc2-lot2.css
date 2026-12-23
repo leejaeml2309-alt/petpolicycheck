@@ -1,0 +1,1228 @@
+/* ==========================================================================
+   PetPolicyCheck 2.0 — Lot 2 Visual Skin (/planner/, /pro/, Page 1 Pro Entry)
+   Faithful to /workspace/pcc-refonte-janvier/ blueprints:
+   - Official #061c3d compass-rose background (pcc2-compass-bg.svg?v=20261223bg2)
+   - Strict bottom-to-top layering (decorative lines/borders on z-index 0, content on z-index 2+)
+   - Pearly-white #f7f4ec reading cards + thick 45°-beveled white & #e8c468 gold double borders
+   - Metro-color rule: Line 5 (#3e8e8a) for /planner/, Line 8 (#8b9ce2) for /pro/ & Home B2B entry
+   ========================================================================== */
+
+:root {
+  --pcc2-navy: #061c3d;
+  --pcc2-navy-deep: #04132b;
+  --pcc2-navy-card: #08224a;
+  --pcc2-white: #f7f4ec;
+  --pcc2-gold: #e8c468;
+  --pcc2-gold-hi: #f3d78a;
+  --pcc2-green: #165b49;
+  --pcc2-green-hi: #2ec486;
+  --pcc2-red: #962f24;
+  --pcc2-copper: #8f4c1a;
+  --pcc2-l5: #3e8e8a; /* Line 5: Guides & routes (Planner) */
+  --pcc2-l8: #8b9ce2; /* Line 8: Pro & partners (Pet Desk Pro) */
+}
+
+/* ---------- SHARED OFFICIAL COMPASS-ROSE BACKGROUND ---------- */
+body.pcc2-planner,
+body.pcc2-pro {
+  background-color: var(--pcc2-navy) !important;
+  background-image: url("/assets/img/pcc2-compass-bg.svg?v=20261223bg2") !important;
+  background-repeat: no-repeat !important;
+  background-position: center top !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
+  color: #edf2fa !important;
+}
+
+/* Hide legacy dark/cream page backgrounds inside main */
+body.pcc2-planner main#main,
+body.pcc2-pro main#main {
+  background: transparent !important;
+  position: relative;
+  z-index: 2;
+}
+
+/* Header & Metro Strip polish on Lot 2 pages */
+body.pcc2-planner header.top,
+body.pcc2-pro header.top {
+  background: rgba(6, 28, 61, 0.94) !important;
+  border-bottom: 2px solid var(--pcc2-gold) !important;
+  box-shadow: 0 2px 0 rgba(255, 255, 255, 0.85), 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+}
+body.pcc2-planner #ppc-metro,
+body.pcc2-pro #ppc-metro {
+  border: 2px solid var(--pcc2-gold) !important;
+  box-shadow: 0 0 0 2px #ffffff !important;
+  border-radius: 0 !important;
+  background: var(--pcc2-navy) !important;
+}
+
+/* ==========================================================================
+   BEVELED DOUBLE-BORDER MIXIN PATTERN (bottom-to-top z-index layering)
+   Outer white bevel (::before, z-index 0) -> Gold bevel (::after, z-index 0) -> Content (z-index 2)
+   ========================================================================== */
+.pcc2-bevel-cream,
+body.pcc2-planner .cc-card:not(.pl2-out),
+body.pcc2-pro .tqa-card,
+body.pcc2-pro .pe-card,
+body.pcc2-pro .ppc-ticket.pe-t {
+  position: relative !important;
+  isolation: isolate !important;
+  background: var(--pcc2-white) !important;
+  color: var(--pcc2-navy) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 24px 26px !important;
+  clip-path: polygon(
+    14px 0, calc(100% - 14px) 0,
+    100% 14px, 100% calc(100% - 14px),
+    calc(100% - 14px) 100%, 14px 100%,
+    0 calc(100% - 14px), 0 14px
+  ) !important;
+}
+.pcc2-bevel-cream::before,
+body.pcc2-planner .cc-card:not(.pl2-out)::before,
+body.pcc2-pro .tqa-card::before,
+body.pcc2-pro .pe-card::before,
+body.pcc2-pro .ppc-ticket.pe-t::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: #ffffff;
+  clip-path: polygon(
+    14px 0, calc(100% - 14px) 0,
+    100% 14px, 100% calc(100% - 14px),
+    calc(100% - 14px) 100%, 14px 100%,
+    0 calc(100% - 14px), 0 14px
+  );
+}
+.pcc2-bevel-cream::after,
+body.pcc2-planner .cc-card:not(.pl2-out)::after,
+body.pcc2-pro .tqa-card::after,
+body.pcc2-pro .pe-card::after,
+body.pcc2-pro .ppc-ticket.pe-t::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--pcc2-white);
+  border: 3px solid var(--pcc2-gold);
+  box-sizing: border-box;
+  clip-path: polygon(
+    12px 0, calc(100% - 12px) 0,
+    100% 12px, 100% calc(100% - 12px),
+    calc(100% - 12px) 100%, 12px 100%,
+    0 calc(100% - 12px), 0 12px
+  );
+}
+.pcc2-bevel-cream > *,
+body.pcc2-planner .cc-card:not(.pl2-out) > *,
+body.pcc2-pro .tqa-card > *,
+body.pcc2-pro .pe-card > *,
+body.pcc2-pro .ppc-ticket.pe-t > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ==========================================================================
+   PART 1 — /planner/ (ALL 7 LANGUAGES) — LINE 5 (#3e8e8a) + BLUEPRINT TABLE
+   ========================================================================== */
+body.pcc2-planner main#main {
+  max-width: 1220px !important;
+  margin: 0 auto !important;
+  padding: 18px 16px 36px !important;
+}
+
+body.pcc2-planner .cc-hero {
+  text-align: center;
+  margin: 0 0 20px !important;
+  padding: 10px 8px 4px !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+body.pcc2-planner .cc-eyebrow {
+  display: inline-flex !important;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px !important;
+  background: var(--pcc2-l5) !important;
+  color: #ffffff !important;
+  font: 800 0.74rem/1.1 Inter, system-ui, sans-serif !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  border: 1.5px solid #ffffff !important;
+  box-shadow: 0 0 0 1.5px var(--pcc2-gold) !important;
+  clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px);
+  margin: 0 0 10px !important;
+}
+body.pcc2-planner .cc-hero h1 {
+  color: #ffffff !important;
+  font-family: var(--disp, Marcellus, Georgia, serif) !important;
+  font-size: clamp(1.6rem, 3vw, 2.3rem) !important;
+  line-height: 1.18 !important;
+  margin: 0 0 8px !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+body.pcc2-planner .cc-hero .cc-sub {
+  color: #dce6f5 !important;
+  max-width: 720px;
+  margin: 0 auto !important;
+  font-size: 0.98rem !important;
+  line-height: 1.5 !important;
+}
+
+/* Form card ("Your trip") */
+body.pcc2-planner .pl2-in h2,
+body.pcc2-planner .pl2-work2 h2,
+body.pcc2-planner .pl2-cta h2 {
+  color: var(--pcc2-navy) !important;
+  font-family: var(--disp, Marcellus, Georgia, serif) !important;
+  font-size: 1.32rem !important;
+  margin: 0 0 10px !important;
+  padding-bottom: 8px !important;
+  border-bottom: 2px dashed rgba(6, 28, 61, 0.22) !important;
+}
+body.pcc2-planner .p1-scope {
+  display: inline-block;
+  padding: 4px 10px;
+  background: rgba(62, 142, 138, 0.14) !important;
+  border-left: 3px solid var(--pcc2-l5) !important;
+  color: var(--pcc2-navy) !important;
+  font: 700 0.8rem/1.3 Inter, system-ui, sans-serif !important;
+  margin: 0 0 12px !important;
+}
+body.pcc2-planner .pl2-f > span {
+  color: var(--pcc2-navy) !important;
+  font-weight: 700 !important;
+}
+body.pcc2-planner .pl2-f select,
+body.pcc2-planner .pl2-f input[type="date"],
+body.pcc2-planner .pl2-f input[type="number"],
+body.pcc2-planner .pl2-f input[type="text"] {
+  background: #ffffff !important;
+  color: var(--pcc2-navy) !important;
+  border: 1.5px solid rgba(6, 28, 61, 0.35) !important;
+  border-radius: 4px !important;
+  font-weight: 600 !important;
+}
+body.pcc2-planner .pl2-f select:focus,
+body.pcc2-planner .pl2-f input:focus {
+  border-color: var(--pcc2-l5) !important;
+  outline: 2px solid var(--pcc2-gold) !important;
+  outline-offset: 1px !important;
+}
+body.pcc2-planner .cc-seg button {
+  background: #ffffff !important;
+  color: var(--pcc2-navy) !important;
+  border: 1.5px solid rgba(6, 28, 61, 0.3) !important;
+  font-weight: 700 !important;
+  border-radius: 0 !important;
+}
+body.pcc2-planner .cc-seg button.is-on,
+body.pcc2-planner .cc-seg button[aria-pressed="true"] {
+  background: var(--pcc2-navy) !important;
+  color: var(--pcc2-gold) !important;
+  border-color: var(--pcc2-navy) !important;
+  box-shadow: inset 0 0 0 1.5px var(--pcc2-gold) !important;
+}
+body.pcc2-planner .pl2-total {
+  background: rgba(6, 28, 61, 0.06) !important;
+  color: var(--pcc2-navy) !important;
+  border-left: 3px solid var(--pcc2-gold) !important;
+  padding: 6px 10px !important;
+  font-weight: 700 !important;
+}
+body.pcc2-planner .pl2-note {
+  color: #3b4b66 !important;
+}
+
+/* Primary Calculate button (octagonal champagne gold) */
+body.pcc2-planner .pcc2-calc-btn,
+body.pcc2-planner .pcc2-again {
+  background: var(--pcc2-gold) !important;
+  color: var(--pcc2-navy) !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28) !important;
+  font: 800 0.96rem/1.1 Inter, system-ui, sans-serif !important;
+  letter-spacing: 0.04em !important;
+  border-radius: 0 !important;
+  padding: 13px 22px !important;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px) !important;
+  cursor: pointer;
+}
+body.pcc2-planner .pcc2-calc-btn:hover,
+body.pcc2-planner .pcc2-again:hover {
+  background: var(--pcc2-gold-hi) !important;
+}
+
+/* ---------- "AIRLINES FOR THIS PET" PANEL — FAITHFUL TO pcc-table-airlines-blueprint.jpg ---------- */
+body.pcc2-planner .cc-card.pl2-out {
+  position: relative !important;
+  isolation: isolate !important;
+  background: var(--pcc2-navy) !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 26px 26px 24px !important;
+  clip-path: polygon(
+    18px 0, calc(100% - 18px) 0,
+    100% 18px, 100% calc(100% - 18px),
+    calc(100% - 18px) 100%, 18px 100%,
+    0 calc(100% - 18px), 0 18px
+  ) !important;
+}
+body.pcc2-planner .cc-card.pl2-out::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: #ffffff;
+  clip-path: polygon(
+    18px 0, calc(100% - 18px) 0,
+    100% 18px, 100% calc(100% - 18px),
+    calc(100% - 18px) 100%, 18px 100%,
+    0 calc(100% - 18px), 0 18px
+  );
+}
+body.pcc2-planner .cc-card.pl2-out::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  z-index: 0;
+  pointer-events: none;
+  background: var(--pcc2-navy);
+  border: 4px solid var(--pcc2-gold);
+  box-sizing: border-box;
+  clip-path: polygon(
+    15px 0, calc(100% - 15px) 0,
+    100% 15px, 100% calc(100% - 15px),
+    calc(100% - 15px) 100%, 15px 100%,
+    0 calc(100% - 15px), 0 15px
+  );
+}
+body.pcc2-planner .cc-card.pl2-out > * {
+  position: relative;
+  z-index: 2;
+}
+body.pcc2-planner .pl2-out h2 {
+  color: var(--pcc2-gold) !important;
+  font-family: var(--disp, Marcellus, Georgia, serif) !important;
+  font-size: 1.42rem !important;
+  letter-spacing: 0.03em !important;
+  margin: 0 0 6px !important;
+}
+body.pcc2-planner .pl2-out .pl2-route {
+  color: #dce6f5 !important;
+  font: 600 0.92rem/1.4 Inter, system-ui, sans-serif !important;
+  margin: 0 0 12px !important;
+}
+body.pcc2-planner .pl2-out .pl2-route b {
+  color: #ffffff !important;
+}
+body.pcc2-planner .pl2-out .pl2-rnote {
+  color: #c8d6eb !important;
+  font-size: 0.86rem !important;
+  margin: 6px 0 10px !important;
+}
+
+/* Single sober notice (merged warning banner, blueprint style) */
+body.pcc2-planner .pl2-sober-notice {
+  margin: 10px 0 14px !important;
+  padding: 9px 14px !important;
+  text-align: center !important;
+  background: rgba(232, 196, 104, 0.1) !important;
+  border-top: 1px solid rgba(232, 196, 104, 0.35) !important;
+  border-bottom: 1px solid rgba(232, 196, 104, 0.35) !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-radius: 0 !important;
+  color: #e6eefc !important;
+  font: 500 0.88rem/1.45 Inter, system-ui, sans-serif !important;
+}
+body.pcc2-planner .pl2-out .pl2-alert.is-bad {
+  background: rgba(150, 47, 36, 0.28) !important;
+  border: 1.5px solid #e86b5e !important;
+  color: #ffe8e6 !important;
+  border-radius: 0 !important;
+}
+body.pcc2-planner .pl2-out .pl2-alert.is-info,
+body.pcc2-planner .pl2-out .pl2-alert.is-warn {
+  background: rgba(232, 196, 104, 0.11) !important;
+  border: 1px solid rgba(232, 196, 104, 0.45) !important;
+  color: #eef3fc !important;
+  border-radius: 0 !important;
+}
+
+/* Group heading pills inside Airlines panel */
+body.pcc2-planner .pl2-out .pl2-grp {
+  display: inline-block;
+  margin: 10px 0 8px !important;
+  padding: 3px 10px !important;
+  font: 700 0.78rem/1.3 Inter, system-ui, sans-serif !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: #ffffff !important;
+  background: var(--pcc2-l5) !important;
+  border: 1px solid rgba(255, 255, 255, 0.65) !important;
+}
+body.pcc2-planner .pl2-out .pl2-grp.is-unconf {
+  background: rgba(143, 76, 26, 0.85) !important;
+  border-color: var(--pcc2-gold) !important;
+}
+
+/* STRICTLY ALIGNED 4-COLUMN BLUEPRINT AIRLINES TABLE */
+body.pcc2-planner table.pl2-tbl.pl2-air {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  table-layout: fixed !important;
+  margin: 8px 0 14px !important;
+  background: transparent !important;
+  color: #ffffff !important;
+}
+body.pcc2-planner table.pl2-tbl.pl2-air thead th {
+  padding: 12px 10px 14px !important;
+  font: 800 0.78rem/1.2 Inter, system-ui, sans-serif !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: var(--pcc2-gold) !important;
+  background: transparent !important;
+  border-top: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-bottom: 2.5px dashed var(--pcc2-gold) !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+}
+body.pcc2-planner table.pl2-tbl.pl2-air thead th:first-child {
+  width: 26% !important;
+  text-align: left !important;
+  padding-left: 6px !important;
+}
+body.pcc2-planner table.pl2-tbl.pl2-air thead th:nth-child(2) { width: 20% !important; }
+body.pcc2-planner table.pl2-tbl.pl2-air thead th:nth-child(3) { width: 34% !important; }
+body.pcc2-planner table.pl2-tbl.pl2-air thead th:nth-child(4) { width: 20% !important; }
+
+body.pcc2-planner table.pl2-tbl.pl2-air tbody tr {
+  background: transparent !important;
+  transition: background 0.14s ease;
+}
+body.pcc2-planner table.pl2-tbl.pl2-air tbody tr:hover {
+  background: rgba(232, 196, 104, 0.08) !important;
+}
+body.pcc2-planner table.pl2-tbl.pl2-air tbody tr.is-sel,
+body.pcc2-planner table.pl2-tbl.pl2-air tbody tr.is-best {
+  background: rgba(62, 142, 138, 0.18) !important;
+}
+body.pcc2-planner table.pl2-tbl.pl2-air tbody td {
+  padding: 14px 12px !important;
+  vertical-align: middle !important;
+  color: #f3f6fc !important;
+  border-top: 0 !important;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.65) !important;
+  border-left: 1.5px solid rgba(255, 255, 255, 0.55) !important;
+  border-right: 0 !important;
+  overflow-wrap: break-word;
+}
+body.pcc2-planner table.pl2-tbl.pl2-air tbody tr:last-child td {
+  border-bottom: 0 !important;
+}
+body.pcc2-planner table.pl2-tbl.pl2-air tbody td:first-child {
+  border-left: 0 !important;
+  padding-left: 6px !important;
+  text-align: left !important;
+}
+body.pcc2-planner table.pl2-tbl.pl2-air tbody td:nth-child(2) {
+  text-align: center !important;
+}
+body.pcc2-planner table.pl2-tbl.pl2-air tbody td:nth-child(3) {
+  text-align: left !important;
+  font-size: 0.86rem !important;
+  line-height: 1.4 !important;
+  color: #e9f0fb !important;
+}
+body.pcc2-planner table.pl2-tbl.pl2-air tbody td:nth-child(4) {
+  text-align: center !important;
+  font: 800 1.08rem/1.25 Inter, system-ui, sans-serif !important;
+  color: var(--pcc2-gold) !important;
+}
+
+/* Column 1: Clean stacked Airline name + Details link (zero chaotic wrapping) */
+body.pcc2-planner .pl2-air-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+}
+body.pcc2-planner table.pl2-air .pl2-asel {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  color: #ffffff !important;
+  font: 800 1.04rem/1.2 Inter, system-ui, sans-serif !important;
+  text-align: left !important;
+  cursor: pointer;
+}
+body.pcc2-planner table.pl2-air .pl2-asel:hover {
+  color: var(--pcc2-gold) !important;
+}
+body.pcc2-planner .pl2-air-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+body.pcc2-planner table.pl2-air .pl2-fiche,
+body.pcc2-planner table.pl2-air td:first-child > a {
+  color: #dbe8ff !important;
+  font: 600 0.8rem/1.2 Inter, system-ui, sans-serif !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+  white-space: nowrap;
+}
+body.pcc2-planner table.pl2-air .pl2-fiche:hover {
+  color: var(--pcc2-gold) !important;
+}
+body.pcc2-planner table.pl2-air .pl2-best {
+  display: inline-block;
+  font-style: normal !important;
+  font: 800 0.66rem/1.1 Inter, system-ui, sans-serif !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  padding: 2px 7px !important;
+  background: var(--pcc2-gold) !important;
+  color: var(--pcc2-navy) !important;
+  white-space: nowrap;
+}
+body.pcc2-planner table.pl2-air .pl2-dir-tag {
+  display: inline-block;
+  font: 700 0.68rem/1.1 Inter, system-ui, sans-serif !important;
+  padding: 2px 6px !important;
+  background: rgba(62, 142, 138, 0.32) !important;
+  border: 1px solid var(--pcc2-l5) !important;
+  color: #c9f5ef !important;
+  white-space: nowrap;
+}
+
+/* Column 2: Octagonal 45°-beveled ACCEPTED / TO VERIFY / NOT ACCEPTED badges */
+body.pcc2-planner table.pl2-air .pl2-v {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-width: 98px;
+  padding: 7px 12px !important;
+  font: 800 0.74rem/1.1 Inter, system-ui, sans-serif !important;
+  letter-spacing: 0.07em !important;
+  text-transform: uppercase !important;
+  border-radius: 0 !important;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px) !important;
+}
+body.pcc2-planner table.pl2-air .pl2-v.is-ok {
+  background: #0d3a35 !important;
+  color: #5ee6a8 !important;
+  box-shadow: inset 0 0 0 2px #2ec486 !important;
+}
+body.pcc2-planner table.pl2-air .pl2-v.is-warn,
+body.pcc2-planner table.pl2-air .pl2-v.is-chk {
+  background: rgba(143, 76, 26, 0.38) !important;
+  color: var(--pcc2-gold-hi) !important;
+  box-shadow: inset 0 0 0 2px var(--pcc2-gold) !important;
+}
+body.pcc2-planner table.pl2-air .pl2-v.is-no {
+  background: rgba(150, 47, 36, 0.42) !important;
+  color: #ffb8b0 !important;
+  box-shadow: inset 0 0 0 2px #e86b5e !important;
+}
+body.pcc2-planner table.pl2-air .pl2-tip {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.75rem !important;
+  color: #d6e2f5 !important;
+}
+
+/* Collapsible unconfirmed/collapsed details inside Airlines panel */
+body.pcc2-planner .pl2-out details.pl2-collapsed {
+  margin-top: 12px !important;
+  background: rgba(4, 19, 43, 0.55) !important;
+  border: 1.5px solid rgba(232, 196, 104, 0.45) !important;
+  padding: 10px 14px !important;
+}
+body.pcc2-planner .pl2-out details.pl2-collapsed > summary {
+  color: var(--pcc2-gold) !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+}
+
+/* Detail plan table inside Airlines panel */
+body.pcc2-planner .pl2-out .pl2-plan {
+  margin-top: 16px !important;
+  padding: 16px 18px !important;
+  background: var(--pcc2-white) !important;
+  color: var(--pcc2-navy) !important;
+  border: 2px solid var(--pcc2-gold) !important;
+}
+body.pcc2-planner .pl2-out .pl2-plan .pl2-rh,
+body.pcc2-planner .pl2-out .pl2-plan .pl2-rnote,
+body.pcc2-planner .pl2-out .pl2-plan th,
+body.pcc2-planner .pl2-out .pl2-plan td {
+  color: var(--pcc2-navy) !important;
+}
+body.pcc2-planner .pl2-out .pl2-unv-links {
+  margin-top: 14px !important;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+body.pcc2-planner .pl2-out .pl2-unv-links a.cc-ghost {
+  background: transparent !important;
+  color: var(--pcc2-gold) !important;
+  border: 1.5px solid var(--pcc2-gold) !important;
+  border-radius: 0 !important;
+  padding: 7px 14px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+body.pcc2-planner .pl2-out .pl2-unv-links a.cc-ghost:hover {
+  background: var(--pcc2-gold) !important;
+  color: var(--pcc2-navy) !important;
+}
+
+/* Next steps single CTA block after results */
+body.pcc2-planner .pl2-cta .cc-ctas a.pl2-red,
+body.pcc2-planner .pl2-cta .cc-ctas a.cc-cta {
+  background: var(--pcc2-gold) !important;
+  color: var(--pcc2-navy) !important;
+  border: 2px solid var(--pcc2-navy) !important;
+  border-radius: 0 !important;
+  font-weight: 800 !important;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+}
+body.pcc2-planner .pl2-cta .cc-ctas a.cc-ghost {
+  background: #ffffff !important;
+  color: var(--pcc2-navy) !important;
+  border: 1.5px solid var(--pcc2-navy) !important;
+  border-radius: 0 !important;
+  font-weight: 700 !important;
+}
+
+/* Responsive mobile table (< 680px): clean stacked cards, 0 horizontal overflow */
+@media (max-width: 680px) {
+  body.pcc2-planner .cc-card.pl2-out {
+    padding: 18px 14px !important;
+  }
+  body.pcc2-planner table.pl2-tbl.pl2-air,
+  body.pcc2-planner table.pl2-tbl.pl2-air tbody,
+  body.pcc2-planner table.pl2-tbl.pl2-air tr,
+  body.pcc2-planner table.pl2-tbl.pl2-air td {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+  }
+  body.pcc2-planner table.pl2-tbl.pl2-air thead {
+    display: none !important;
+  }
+  body.pcc2-planner table.pl2-tbl.pl2-air tbody tr {
+    margin-bottom: 12px !important;
+    padding: 12px !important;
+    border: 1.5px solid var(--pcc2-gold) !important;
+    background: rgba(8, 34, 74, 0.85) !important;
+  }
+  body.pcc2-planner table.pl2-tbl.pl2-air tbody td {
+    border: 0 !important;
+    padding: 6px 0 !important;
+    text-align: left !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  body.pcc2-planner table.pl2-tbl.pl2-air tbody td::before {
+    content: attr(data-l);
+    font: 700 0.72rem/1.2 Inter, system-ui, sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--pcc2-gold);
+    flex: 0 0 auto;
+  }
+  body.pcc2-planner table.pl2-tbl.pl2-air tbody td:first-child {
+    border-bottom: 1px dashed rgba(232, 196, 104, 0.45) !important;
+    padding-bottom: 8px !important;
+    margin-bottom: 4px !important;
+  }
+  body.pcc2-planner table.pl2-tbl.pl2-air tbody td:first-child::before {
+    display: none;
+  }
+  body.pcc2-planner table.pl2-tbl.pl2-air tbody td:nth-child(3) {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ==========================================================================
+   PART 2 — /pro/ PET DESK PRO (ALL 7 LANGUAGES) — LINE 8 (#8b9ce2) + PCC 2.0
+   ========================================================================== */
+body.pcc2-pro main.wrap.pe {
+  max-width: 1160px !important;
+  margin: 0 auto !important;
+  padding: 20px 16px 40px !important;
+}
+
+body.pcc2-pro .pe-hero {
+  text-align: center !important;
+  margin: 0 0 22px !important;
+  padding: 16px 12px 8px !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+body.pcc2-pro .pe-line8-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 14px;
+  margin: 0 0 12px;
+  background: var(--pcc2-l8);
+  color: var(--pcc2-navy);
+  font: 800 0.75rem/1.1 Inter, system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1.5px var(--pcc2-gold);
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+}
+body.pcc2-pro .pe-hero h1 {
+  color: #ffffff !important;
+  font-family: var(--disp, Marcellus, Georgia, serif) !important;
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem) !important;
+  line-height: 1.15 !important;
+  margin: 0 0 10px !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+body.pcc2-pro .pe-hero .pe-lede {
+  color: var(--pcc2-gold) !important;
+  font: 700 1.08rem/1.4 Inter, system-ui, sans-serif !important;
+  margin: 0 0 8px !important;
+}
+body.pcc2-pro .pe-hero .pe-qa {
+  color: #edf3fc !important;
+  font-size: 1rem !important;
+  max-width: 700px;
+  margin: 0 auto 6px !important;
+}
+body.pcc2-pro .pe-hero .pe-sub {
+  color: #b9cae6 !important;
+  font-size: 0.88rem !important;
+  margin: 0 0 18px !important;
+}
+
+/* Octagonal CTA buttons (faithful to pcc-buttons-octagonal-blueprint.jpg) */
+body.pcc2-pro .pe-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+body.pcc2-pro .pe-btn.pri {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 13px 24px !important;
+  background: var(--pcc2-gold) !important;
+  color: var(--pcc2-navy) !important;
+  font: 800 0.96rem/1.15 Inter, system-ui, sans-serif !important;
+  text-decoration: none !important;
+  border: 2.5px solid #ffffff !important;
+  border-radius: 0 !important;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px) !important;
+  transition: background 0.14s ease, transform 0.14s ease;
+}
+body.pcc2-pro .pe-btn.pri:hover {
+  background: var(--pcc2-gold-hi) !important;
+  transform: translateY(-1px);
+}
+body.pcc2-pro .pe-btn.ghost {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 22px !important;
+  background: rgba(6, 28, 61, 0.92) !important;
+  color: #ffffff !important;
+  font: 700 0.94rem/1.15 Inter, system-ui, sans-serif !important;
+  text-decoration: none !important;
+  border: 2px solid var(--pcc2-gold) !important;
+  box-shadow: inset 0 0 0 1.5px #ffffff !important;
+  border-radius: 0 !important;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px) !important;
+}
+body.pcc2-pro .pe-btn.ghost:hover {
+  background: #0e3066 !important;
+  color: var(--pcc2-gold) !important;
+}
+
+/* Billing period toggle */
+body.pcc2-pro .pe-offers {
+  margin: 22px 0 26px !important;
+}
+body.pcc2-pro .pe-bill {
+  display: inline-flex !important;
+  margin: 0 auto 20px !important;
+  padding: 4px !important;
+  background: var(--pcc2-navy-deep) !important;
+  border: 2px solid var(--pcc2-gold) !important;
+  box-shadow: 0 0 0 1.5px #ffffff !important;
+  border-radius: 0 !important;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+body.pcc2-pro .pe-bill button {
+  padding: 9px 20px !important;
+  background: transparent !important;
+  color: #dce6f5 !important;
+  border: 0 !important;
+  font: 700 0.9rem/1.1 Inter, system-ui, sans-serif !important;
+  cursor: pointer;
+}
+body.pcc2-pro .pe-bill button[aria-pressed="true"] {
+  background: var(--pcc2-gold) !important;
+  color: var(--pcc2-navy) !important;
+  font-weight: 800 !important;
+}
+
+/* Two-column pricing grid (Solo + Agency · Team) */
+body.pcc2-pro .pe-grid-two {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 22px !important;
+  align-items: stretch !important;
+  margin: 0 0 20px !important;
+}
+@media (max-width: 780px) {
+  body.pcc2-pro .pe-grid-two {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+body.pcc2-pro .pe-card {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+body.pcc2-pro .pe-card__ribbon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  margin: 0 0 10px;
+  font: 800 0.72rem/1.1 Inter, system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--pcc2-navy);
+  color: var(--pcc2-gold);
+}
+body.pcc2-pro .pe-card--agency .pe-card__ribbon {
+  background: var(--pcc2-l8);
+  color: var(--pcc2-navy);
+}
+body.pcc2-pro .pe-card h2 {
+  color: var(--pcc2-navy) !important;
+  font-family: var(--disp, Marcellus, Georgia, serif) !important;
+  font-size: 1.55rem !important;
+  margin: 0 0 6px !important;
+}
+body.pcc2-pro .pe-card .pe-card__sub {
+  color: #314563 !important;
+  font-size: 0.9rem !important;
+  margin: 0 0 14px !important;
+}
+body.pcc2-pro .pe-card .pe-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 14px !important;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed rgba(6, 28, 61, 0.22);
+}
+body.pcc2-pro .pe-card .pe-amt {
+  font: 900 2rem/1.1 Inter, system-ui, sans-serif !important;
+  color: var(--pcc2-navy) !important;
+}
+body.pcc2-pro .pe-card .pe-chip.gold {
+  display: inline-block;
+  padding: 3px 10px;
+  background: var(--pcc2-green) !important;
+  color: #ffffff !important;
+  font: 800 0.74rem/1.2 Inter, system-ui, sans-serif !important;
+  letter-spacing: 0.04em;
+}
+body.pcc2-pro .pe-card .pe-facts {
+  list-style: none !important;
+  padding: 0 !important;
+  margin: 0 0 18px !important;
+  display: grid;
+  gap: 8px;
+}
+body.pcc2-pro .pe-card .pe-facts li {
+  position: relative;
+  padding-left: 22px;
+  color: var(--pcc2-navy) !important;
+  font: 500 0.93rem/1.4 Inter, system-ui, sans-serif !important;
+}
+body.pcc2-pro .pe-card .pe-facts li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--pcc2-green);
+  font-weight: 900;
+}
+body.pcc2-pro .pe-card .pe-card__foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(6, 28, 61, 0.14);
+}
+body.pcc2-pro .pe-card .pe-btn.pri {
+  width: 100%;
+  box-sizing: border-box;
+  border-color: var(--pcc2-navy) !important;
+}
+body.pcc2-pro .pe-card .pe-access,
+body.pcc2-pro .pe-card .pe-more {
+  color: #2f4362 !important;
+  font-size: 0.84rem !important;
+  margin-top: 10px !important;
+}
+
+/* Short answer, Trip pass, Demo, FAQ cards on /pro/ */
+body.pcc2-pro .tqa-card {
+  margin: 0 0 22px !important;
+}
+body.pcc2-pro .tqa-tag {
+  display: inline-block;
+  padding: 2px 9px;
+  margin-right: 6px;
+  background: var(--pcc2-l8) !important;
+  color: var(--pcc2-navy) !important;
+  font: 800 0.74rem/1.3 Inter, system-ui, sans-serif !important;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+body.pcc2-pro .ppc-ticket.pe-t {
+  margin: 0 0 20px !important;
+}
+body.pcc2-pro .ppc-ticket.pe-t .ppc-ticket__stub,
+body.pcc2-pro .ppc-ticket.pe-t .ppc-ticket__perf {
+  display: none !important;
+}
+body.pcc2-pro .ppc-ticket.pe-t .ppc-ticket__title {
+  color: var(--pcc2-navy) !important;
+  font-family: var(--disp, Marcellus, Georgia, serif) !important;
+  font-size: 1.38rem !important;
+  margin: 0 0 12px !important;
+}
+body.pcc2-pro .pe-trip-line {
+  margin: 0 !important;
+  text-align: center;
+  font: 700 0.96rem/1.4 Inter, system-ui, sans-serif;
+}
+body.pcc2-pro .pe-trip-line a {
+  color: var(--pcc2-navy) !important;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+body.pcc2-pro .pe-q {
+  border-bottom: 1px solid rgba(6, 28, 61, 0.16);
+  padding: 10px 0;
+}
+body.pcc2-pro .pe-q:last-child {
+  border-bottom: 0;
+}
+body.pcc2-pro .pe-q > summary {
+  font: 700 0.98rem/1.35 Inter, system-ui, sans-serif;
+  color: var(--pcc2-navy);
+  cursor: pointer;
+}
+body.pcc2-pro .pe-q > p {
+  margin: 8px 0 0;
+  color: #213452;
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+body.pcc2-pro .pe-legal,
+body.pcc2-pro .pph-op {
+  color: #c8d6eb !important;
+  font-size: 0.82rem !important;
+  text-align: center;
+}
+body.pcc2-pro .pph-free {
+  margin-top: 18px;
+  padding: 14px 18px;
+  background: rgba(4, 19, 43, 0.72);
+  border: 1.5px solid var(--pcc2-gold);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 18px;
+}
+body.pcc2-pro .pph-free span {
+  color: var(--pcc2-gold);
+  font: 700 0.82rem/1.2 Inter, system-ui, sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+body.pcc2-pro .pph-free a {
+  color: #ffffff !important;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   PART 3 — PAGE 1 HOMEPAGE DIRECT "PET DESK PRO" B2B ENTRY (LINE 8: #8b9ce2)
+   ========================================================================== */
+.pcc2-pro-entry-wrap {
+  margin: 14px auto 16px;
+  max-width: 980px;
+}
+.pcc2-pro-entry {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 22px;
+  text-decoration: none !important;
+  color: #061c3d !important;
+  background: #8b9ce2;
+  clip-path: polygon(
+    12px 0, calc(100% - 12px) 0,
+    100% 12px, 100% calc(100% - 12px),
+    calc(100% - 12px) 100%, 12px 100%,
+    0 calc(100% - 12px), 0 12px
+  );
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+.pcc2-pro-entry::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: #ffffff;
+  clip-path: polygon(
+    12px 0, calc(100% - 12px) 0,
+    100% 12px, 100% calc(100% - 12px),
+    calc(100% - 12px) 100%, 12px 100%,
+    0 calc(100% - 12px), 0 12px
+  );
+}
+.pcc2-pro-entry::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  z-index: 0;
+  pointer-events: none;
+  background: #8b9ce2;
+  border: 2.5px solid #e8c468;
+  box-sizing: border-box;
+  clip-path: polygon(
+    10px 0, calc(100% - 10px) 0,
+    100% 10px, 100% calc(100% - 10px),
+    calc(100% - 10px) 100%, 10px 100%,
+    0 calc(100% - 10px), 0 10px
+  );
+}
+.pcc2-pro-entry:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+.pcc2-pro-entry__left,
+.pcc2-pro-entry__arr {
+  position: relative;
+  z-index: 2;
+}
+.pcc2-pro-entry__left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+.pcc2-pro-entry__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3px 9px;
+  background: #061c3d;
+  color: #e8c468;
+  font: 800 0.72rem/1.1 Inter, system-ui, sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid #e8c468;
+}
+.pcc2-pro-entry__text {
+  font: 800 0.96rem/1.35 Inter, system-ui, sans-serif;
+  color: #061c3d;
+}
+.pcc2-pro-entry__arr {
+  font: 900 1.15rem/1 Inter, system-ui, sans-serif;
+  color: #061c3d;
+  flex: 0 0 auto;
+}
+@media (max-width: 640px) {
+  .pcc2-pro-entry {
+    padding: 12px 16px;
+  }
+  .pcc2-pro-entry__text {
+    font-size: 0.88rem;
+  }
+}
+
+/* ==========================================================================
+   HIGH-SPECIFICITY CASCADE LOCKS (Planner Dark Navy Blueprint + Pro Cards)
+   ========================================================================== */
+html body.pcc2-planner #main #pl2-app .pl2-out h2#pl2-res-h,
+html body.pcc2-planner #main #pl2-app section.pl2-out > h2 {
+  color: #e8c468 !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45) !important;
+}
+html body.pcc2-planner #main #pl2-app #pl2-airlines details#pl2-unconf,
+html body.pcc2-planner #main #pl2-app #pl2-airlines details#pl2-collapsed,
+html body.pcc2-planner #main #pl2-app #pl2-airlines details.pl2-collapsed {
+  background: #061c3d !important;
+  border: 1.5px solid rgba(232, 196, 104, 0.55) !important;
+  color: #ffffff !important;
+  padding: 12px 14px !important;
+  border-radius: 0 !important;
+}
+html body.pcc2-planner #main #pl2-app #pl2-airlines details.pl2-collapsed > summary {
+  color: #e8c468 !important;
+  background: transparent !important;
+  padding: 6px 4px !important;
+}
+html body.pcc2-planner #main #pl2-app #pl2-airlines details.pl2-collapsed > summary .pl2-unconf-n {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air,
+html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air tbody,
+html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air tbody tr {
+  background: #061c3d !important;
+  color: #ffffff !important;
+}
+html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air tbody tr.is-sel {
+  background: #0c2b59 !important;
+}
+html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air thead th {
+  color: #e8c468 !important;
+  background: #061c3d !important;
+  border-bottom: 2.5px dashed #e8c468 !important;
+}
+html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air tbody td {
+  background: transparent !important;
+  color: #f3f6fc !important;
+  border-bottom: 1.5px solid rgba(255, 255, 255, 0.6) !important;
+  border-left: 1.5px solid rgba(255, 255, 255, 0.5) !important;
+}
+html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air tbody td:first-child {
+  border-left: 0 !important;
+}
+html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air .pl2-asel {
+  color: #ffffff !important;
+}
+html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air .pl2-fiche {
+  color: #b8d4ff !important;
+}
+html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air tbody td:nth-child(4) {
+  color: #e8c468 !important;
+}
+@media (max-width: 680px) {
+  html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air thead,
+  html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air thead tr {
+    display: none !important;
+  }
+  html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air tbody tr {
+    background: #08224a !important;
+    border: 1.5px solid #e8c468 !important;
+  }
+  html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air tbody td {
+    border: 0 !important;
+  }
+}
+
+/* Pro: center 2-col pricing grid, crisp Annual button contrast, remove legacy bullet dots & feather icon */
+html body.pcc2-pro #main #plans {
+  max-width: 980px !important;
+  margin: 22px auto 26px !important;
+}
+html body.pcc2-pro #main #plans .pe-bill {
+  display: flex !important;
+  width: fit-content !important;
+  margin: 0 auto 22px !important;
+  position: static !important;
+  left: auto !important;
+  transform: none !important;
+}
+html body.pcc2-pro #main #plans .pe-bill button[aria-pressed="false"] {
+  color: #ffffff !important;
+  background: transparent !important;
+  border: 1px solid rgba(232, 196, 104, 0.5) !important;
+}
+html body.pcc2-pro #main #plans .pe-grid.pe-grid-two {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  width: 100% !important;
+  max-width: 980px !important;
+  margin: 0 auto 22px !important;
+}
+@media (max-width: 780px) {
+  html body.pcc2-pro #main #plans .pe-grid.pe-grid-two {
+    grid-template-columns: 1fr !important;
+  }
+}
+html body.pcc2-pro #main #plans .pe-card h2::before {
+  content: none !important;
+  display: none !important;
+}
+html body.pcc2-pro #main #plans .pe-card .pe-facts,
+html body.pcc2-pro #main #plans .pe-card .pe-facts li {
+  background: none !important;
+  background-image: none !important;
+  list-style: none !important;
+  list-style-type: none !important;
+}
+html body.pcc2-pro #main #plans .pe-card .pe-facts li::marker,
+html body.pcc2-pro #main #plans .pe-card .pe-facts li::after {
+  content: none !important;
+  display: none !important;
+}
+html body.pcc2-pro #main #plans .pe-card .pe-facts li::before {
+  content: "✓" !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  background: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: #165b49 !important;
+  font-weight: 900 !important;
+}
+
+html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air .pl2-asel,
+html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air .pl2-asel *,
+html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air td:first-child button,
+html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air td:first-child button span {
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air .pl2-asel:hover,
+html body.pcc2-planner #main #pl2-app #pl2-airlines table.pl2-tbl.pl2-air .pl2-asel:hover * {
+  color: #e8c468 !important;
+}
