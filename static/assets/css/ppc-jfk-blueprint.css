@@ -731,3 +731,11 @@ body:has(#jfk-blueprint) .foot .disc{
   font-size:.88rem;
   justify-content:flex-start;
 }
+
+/* ==== PCC 2.0 Charter override (ask-ee5rlb): JFK AirTrain loop + #FF2E88 magenta ==== */
+#jfk-blueprint .jfk-term .jfk-foot { fill: #1e6b52 !important; fill-opacity: .48 !important; stroke: #f7f4ec !important; stroke-width: 1.8 !important; }
+#jfk-blueprint .jfk-term.is-on .jfk-foot { fill: #1e6b52 !important; fill-opacity: .72 !important; stroke: #e8c468 !important; stroke-width: 3 !important; }
+#jfk-blueprint .jfk-badge circle { fill: #FF2E88 !important; stroke: #061c3d !important; }
+#jfk-blueprint .jfk-badge text.t-badge { fill: #ffffff !important; font-weight: 800 !important; }
+#jfk-blueprint #jfk-bp-steps .n { background: #FF2E88 !important; color: #ffffff !important; border: 1.5px solid #061c3d !important; }
+#jfk-blueprint #jfk-bp-h, #jfk-blueprint .jfk-bp-intro, #jfk-blueprint #jfk-bp-steps li, #jfk-blueprint .jfk-bp-legal { color: #061c3d !important; }
