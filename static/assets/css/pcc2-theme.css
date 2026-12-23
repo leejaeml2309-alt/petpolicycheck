@@ -7167,3 +7167,73 @@ html body.pcc2-theme.pcc2-l8 main#main section.gcard #ppc-embed-demo aside div {
   color: #061c3d !important;
   -webkit-text-fill-color: #061c3d !important;
 }
+
+/* ==========================================================================
+   PR #63 visual-inspection fixes: /pro/desk/ hero dashed line + stray label,
+   login card H2 vs gold ribbon, internal-access <details>; /veterans/ inputs
+   ========================================================================== */
+/* 1a. /pro/desk/ hero: hide V1 bottom perforation (::after dashed gold) and stray "PET DESK" label (::before) */
+html body.pcc2-theme.pcc2-l8 main#main section.pro-sign.pd-hero::before,
+html body.pcc2-theme.pcc2-l8 main#main section.pro-sign.pd-hero::after {
+  content: none !important;
+  display: none !important;
+}
+/* 1b. Login card: put "Open my Desk" cleanly inside the white body, below the 38px gold ribbon */
+html body.pcc2-theme.pcc2-l8 main#main section.pd-card.pd-login {
+  padding-top: 62px !important;
+}
+html body.pcc2-theme.pcc2-l8 main#main section.pd-card.pd-login > h2#pd-login-h.pd-h2 {
+  position: relative !important;
+  z-index: 2 !important;
+  margin-top: 0 !important;
+  text-align: center !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+/* 1c. "Internal access: sign in by email" details -> PCC 2.0 cream box, square corners */
+html body.pcc2-theme.pcc2-l8 main#main section.pd-card.pd-login details#pd-email-login.pd-email-login,
+html body.pcc2-theme.pcc2-l8 main#main section.pd-card.pd-login details.pd-email-login {
+  background: #f0ebe0 !important;
+  background-color: #f0ebe0 !important;
+  border: 1.5px solid #d8be7c !important;
+  border-top: 1.5px solid #d8be7c !important;
+  border-radius: 0 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l8 main#main section.pd-card.pd-login details.pd-email-login > summary,
+html body.pcc2-theme.pcc2-l8 main#main section.pd-card.pd-login details.pd-email-login label {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+/* 2. Line M sub-pages: every input (incl. typeless text inputs) white + navy + gold border */
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main input:not([type]),
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main input[type="text"],
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main input[type="email"],
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main input[type="search"],
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main input[type="tel"],
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main input[type="url"],
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main select,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main textarea {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #d8be7c !important;
+  border-radius: 0 !important;
+}
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main input::placeholder,
+html body.pcc2-theme.pcc2-lm:not(.pcc2-mil) main#main textarea::placeholder {
+  color: #1e3a5f !important;
+  -webkit-text-fill-color: #1e3a5f !important;
+  opacity: 1 !important;
+}
+/* 1b-bis. higher specificity than body.pcc2-theme main#main section[id] padding rule */
+html body.pcc2-theme.pcc2-l8 main#main section#pd-login.pd-card.pd-login {
+  padding-top: 62px !important;
+}
+@media (max-width: 640px) {
+  html body.pcc2-theme.pcc2-l8 main#main section#pd-login.pd-card.pd-login {
+    padding-top: 56px !important;
+  }
+}
