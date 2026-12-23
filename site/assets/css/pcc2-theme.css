@@ -7258,3 +7258,45 @@ html body.pcc2-theme.pcc2-l3 main#main section.airport-hero > .airport-code {
 html body.pcc2-theme.pcc2-l3 main#main .sec-eyebrow > span {
   clip-path: none !important;
 }
+
+/* 2026-12-24 · Light #f7f4ec surfaces — secondary / pale text contrast (Marc ask-2dhreu + ask-ytwkdg + JFK blueprint card)
+   /airlines/ "All 44 airlines A–Z": pale grey-blue Cabin/Hold sub-lines (#8d9bb8, 2.5:1), Stars: block (#a9b8d3, 1.8:1)
+   and pale gold region labels (#d9b765, 1.75:1) on the pearly-white directory.
+   /airport/JFK/ (+ fr/es/it/ja/de): section 17h styled the blueprint header as "on navy", but #jfk-blueprint and
+   #jfk-lower paint a pearly #f7f4ec card via ::after, so the H2, intro, legend, steps, legal and lower lead/meta
+   rendered near-white (1.0–1.1:1) and the gold kicker/links at 1.5:1.
+   Secondary text -> deep slate #2c3e5a (9.8:1 on #f7f4ec); headings -> navy #061c3d (15.4:1);
+   gold labels/links -> dark bronze #7a5400 (6.2:1 on #f7f4ec, WCAG AA). */
+html body.pcc2-theme main#main details.sf-dir .sf-dir__l li > span,
+html body.pcc2-theme main#main details.sf-dir p.sf-dir__b,
+html body.pcc2-theme main#main details.sf-dir ul.sf-dir__br li {
+  color: #2c3e5a !important;
+  -webkit-text-fill-color: #2c3e5a !important;
+}
+html body.pcc2-theme main#main details.sf-dir ul.sf-dir__br li b {
+  color: #7a5400 !important;
+  -webkit-text-fill-color: #7a5400 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main section#jfk-blueprint header.jfk-bp-head h2,
+html body.pcc2-theme.pcc2-l3 main#main section#jfk-lower header.jfk-lower-head h2 {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main section#jfk-blueprint p.jfk-bp-intro,
+html body.pcc2-theme.pcc2-l3 main#main section#jfk-blueprint p.jfk-bp-legal,
+html body.pcc2-theme.pcc2-l3 main#main section#jfk-blueprint ul.jfk-bp-legend li,
+html body.pcc2-theme.pcc2-l3 main#main section#jfk-blueprint ol.jfk-bp-steps li,
+html body.pcc2-theme.pcc2-l3 main#main section#jfk-lower p.jfk-lower-lead,
+html body.pcc2-theme.pcc2-l3 main#main section#jfk-lower p.jfk-lower-meta,
+html body.pcc2-theme.pcc2-l3 main#main section#jfk-lower p.jfk-lower-meta time,
+html body.pcc2-theme.pcc2-l3 main#main section#jfk-lower details.jfk-src,
+html body.pcc2-theme.pcc2-l3 main#main section#jfk-lower details.jfk-src summary {
+  color: #2c3e5a !important;
+  -webkit-text-fill-color: #2c3e5a !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main section#jfk-blueprint p.jfk-bp-kicker,
+html body.pcc2-theme.pcc2-l3 main#main section#jfk-blueprint p.jfk-bp-legal a,
+html body.pcc2-theme.pcc2-l3 main#main section#jfk-lower p.jfk-lower-meta a {
+  color: #7a5400 !important;
+  -webkit-text-fill-color: #7a5400 !important;
+}
