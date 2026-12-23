@@ -284,3 +284,28 @@ main#main .petmap-v2.pcc2-osm-v2 button.pm-open { width: 100%; height: 100%; pad
 main#main .petmap-v2.pcc2-osm-v2 svg.pcc2-osm-svg { width: 100%; height: 100%; display: block; }
 main#main .petmap-v2.pcc2-osm-v2 .pm-fs { display: none !important; }
 main#main .petmap-v2.pcc2-osm-v2 .v2-side-col { width: 100%; max-width: 100%; }
+
+/* ==== 24/12/2026 08:19 KST (Marc via Manager, ask-evxj5l): Permanent Airport Map Charter line-thickness rule ====
+   Keep the 3 access colors (Road #5cc8ff, Train/Rail #a78bfa, Metro/APM #e05a47) as solid continuous lines:
+   - Road (#5cc8ff): thicker solid continuous line (~4.8-5.2px)
+   - Train/Rail (#a78bfa) & Metro/APM (#e05a47): thin, crisp solid continuous lines (~2.0px)
+   - ZERO chunky strokes, ZERO heavy dashes, ZERO thick sleeper/railroad ties. */
+svg.pcc2-osm-svg .bp-road-maj path { stroke: #5cc8ff !important; stroke-width: 5.0 !important; stroke-dasharray: none !important; stroke-linecap: round !important; stroke-linejoin: round !important; }
+svg.pcc2-osm-svg .bp-road-min path { stroke: #5cc8ff !important; stroke-width: 3.2 !important; stroke-dasharray: none !important; stroke-linecap: round !important; stroke-linejoin: round !important; }
+svg.pcc2-osm-svg .bp-rail-casing path { stroke: #061c3d !important; stroke-opacity: 0.85 !important; stroke-width: 4.0 !important; stroke-dasharray: none !important; }
+svg.pcc2-osm-svg .bp-rail path { stroke: #a78bfa !important; stroke-opacity: 1 !important; stroke-width: 2.0 !important; stroke-dasharray: none !important; stroke-linecap: round !important; stroke-linejoin: round !important; }
+svg.pcc2-osm-svg .bp-metro-casing path,
+svg.pcc2-osm-svg .bp-shuttle-casing path { stroke: #061c3d !important; stroke-opacity: 0.85 !important; stroke-width: 4.0 !important; stroke-dasharray: none !important; }
+svg.pcc2-osm-svg .bp-metro path,
+svg.pcc2-osm-svg .bp-shuttle path { stroke: #e05a47 !important; stroke-opacity: 1 !important; stroke-width: 2.0 !important; stroke-dasharray: none !important; stroke-linecap: round !important; stroke-linejoin: round !important; }
+svg.pcc2-osm-svg .bp-metro-ticks,
+svg.pcc2-osm-svg .bp-metro-ticks path { display: none !important; }
+.lhr-bp .bp-metro path, .dxb-bp .bp-metro path { stroke: #e05a47 !important; stroke-width: 2.0 !important; stroke-dasharray: none !important; }
+.lhr-bp .bp-rail-eliz path { stroke: #a78bfa !important; stroke-width: 2.0 !important; stroke-dasharray: none !important; }
+
+/* Legend swatches aligned to solid continuous lines (Road thicker, Rail & Metro thin solid) */
+main#main .pcc2-osm-legend .bp-sw.sw-road { width: 24px !important; height: 5px !important; background: #5cc8ff !important; border: none !important; border-radius: 2px !important; }
+main#main .pcc2-osm-legend .bp-sw.sw-rail { width: 24px !important; height: 2.5px !important; background: #a78bfa !important; background-image: none !important; border: none !important; border-radius: 1.5px !important; }
+main#main .pcc2-osm-legend .bp-sw.sw-metro,
+main#main .pcc2-osm-legend .bp-sw.sw-shuttle { width: 24px !important; height: 2.5px !important; background: #e05a47 !important; background-image: none !important; border: none !important; border-radius: 1.5px !important; }
+main#main .pcc2-osm-legend .bp-sw.sw-tsa { width: 16px !important; height: 11px !important; background: rgba(30, 77, 123, 0.55) !important; border: 1.5px dashed #93c5fd !important; }
