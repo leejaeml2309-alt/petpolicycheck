@@ -912,3 +912,8 @@ html.ppc-v2 .ppc-metro--v9 .ppc-metro__you,
 @media (max-width:820px){
   .ppc-yard__lw > summary{background:#f7f4ec !important;color:#061c3d !important;border:1.5px solid #e8c468 !important;border-radius:0 !important;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px);font-weight:800}
 }
+
+/* PR53 contrast fix: /hub/ line legend sits on the dark navy page background above the pearl card -> crisp light cream labels */
+body.pcc2-hub .ppc-yard__legend, body.pcc2-hub .ppc-yard__legend li, body.pcc2-hub .ppc-yard__legend li.is-core, body.pcc2-hub .ppc-yard__legend li span{color:#f7f4ec !important}
+body.pcc2-hub .ppc-yard__legend li{padding:2px 4px}
+body.pcc2-hub .ppc-yard__legend li:hover span:last-child{color:#f3d585 !important}

@@ -1396,3 +1396,7 @@ html[data-ppc-line][data-ppc-line] body.pcc2-planner .cc-ctas a.cc-ghost:hover,h
 /* /pro/ bottom 'Explore the free guides' pills -> PCC 2.0 bevel */
 html body.pcc2-pro .pph-free a{border-radius:0 !important;border:1.5px solid #e8c468 !important;color:#ffffff !important;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);padding-left:16px !important;padding-right:16px !important}
 html body.pcc2-pro .pph-free a:hover{background:#165b49 !important;color:#ffffff !important}
+
+/* PR53 contrast fix: /planner/ secondary links at the bottom of the dark navy 'Airlines for this pet' panel */
+html body.pcc2-planner #pl2-app .pl2-out .pl2-unv-links a.cc-ghost{color:#f7f4ec !important;background:transparent !important;border:1.5px solid #e8c468 !important;border-color:#e8c468 !important;border-radius:0 !important;clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);padding:7px 16px !important;font-weight:700 !important;text-decoration:none !important;box-shadow:inset 0 0 0 1.5px #e8c468 !important}
+html body.pcc2-planner #pl2-app .pl2-out .pl2-unv-links a.cc-ghost:hover,html body.pcc2-planner #pl2-app .pl2-out .pl2-unv-links a.cc-ghost:focus-visible{background:#e8c468 !important;color:#061c3d !important}
