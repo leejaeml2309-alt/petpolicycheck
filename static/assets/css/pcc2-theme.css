@@ -3674,3 +3674,167 @@ html body.pcc2-theme.pcc2-l3 main#main .sf-dir summary {
 html body.pcc2-theme.pcc2-l3 main#main p.warn:empty {
   display: none !important;
 }
+
+/* 17n. Visual QA round 2 (23/12/2026): hidden p.warn text, pearly .pj6-al fact cards, double arrows, V1 rounded pills
+   ========================================================================== */
+/* 1a. p.warn text is a direct text node: the pearl ::after (z-index 0) painted over it -> put frame layers behind the text */
+html body.pcc2-theme main#main p.warn::before,
+html body.pcc2-theme main#main p.warn::after {
+  z-index: -1 !important;
+}
+html body.pcc2-theme main#main p.warn {
+  isolation: isolate !important;
+  text-align: center !important;
+}
+
+/* 1b. .pj6-al policy fact cards: pearly white reading cards, copper uppercase labels, navy text, beveled gold frame */
+html body.pcc2-theme.pcc2-l3 main#main.pj6-al table.facts {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main.pj6-al table.facts > tbody {
+  gap: 12px !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main.pj6-al table.facts tr,
+html body.pcc2-theme.pcc2-l3 main#main.pj6-al table.facts tr.pj6-w2,
+html body.pcc2-theme.pcc2-l3 main#main.pj6-al table.facts tr.pj6-w3 {
+  position: relative !important;
+  isolation: isolate !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px) !important;
+  box-shadow: none !important;
+  padding: 14px 18px 15px !important;
+  gap: 6px !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main.pj6-al table.facts tr::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 2.5px !important;
+  z-index: -2 !important;
+  pointer-events: none !important;
+  background: #e8c468 !important;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px) !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main.pj6-al table.facts tr::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 5px !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background: #f7f4ec !important;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px) !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main.pj6-al table.facts tr > th,
+html body.pcc2-theme.pcc2-l3 main#main.pj6-al table.facts tbody th {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  color: #8f4c1a !important;
+  -webkit-text-fill-color: #8f4c1a !important;
+  font-weight: 800 !important;
+  letter-spacing: .11em !important;
+  text-transform: uppercase !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main.pj6-al table.facts tr > td {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main.pj6-al table.facts td :is(span, b, strong, small, li, p):not(.badge) {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main.pj6-al table.facts td .na {
+  color: #475569 !important;
+  -webkit-text-fill-color: #475569 !important;
+  font-style: italic;
+}
+html body.pcc2-theme.pcc2-l3 main#main.pj6-al table.facts td a {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+}
+/* gear list items: square PCC 2.0 corners */
+html body.pcc2-theme.pcc2-l3 main#main ul.gear-list li {
+  border-radius: 0 !important;
+}
+
+/* 2. .bp-wrap bottom links + CTA already contain "→" in their HTML: drop the appended CSS arrow */
+html body.pcc2-theme .bp-links a::after,
+html body.pcc2-theme.pcc2-l3 main#main .bp-links a::after,
+html body.pcc2-theme.pcc2-l3 main#main a.bp-cta-btn::after,
+html body.pcc2-theme .bp-cta-box a.bp-cta-btn::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* 3. Zero legacy V1 rounded pills on Line 3 (buttons, chips, badges, toggles, FAQ rows) */
+html body.pcc2-theme.pcc2-l3 main#main .cc-b2b a,
+html body.pcc2-theme.pcc2-l3 main#main .cc-b2b,
+html body.pcc2-theme.pcc2-l3 main#main button.cc-match-btn,
+html body.pcc2-theme.pcc2-l3 main#main span.cc-badge,
+html body.pcc2-theme.pcc2-l3 main#main div.cc-species,
+html body.pcc2-theme.pcc2-l3 main#main div.cc-seg,
+html body.pcc2-theme.pcc2-l3 main#main div.cc-seg button,
+html body.pcc2-theme.pcc2-l3 main#main div.cc-rec,
+html body.pcc2-theme.pcc2-l3 main#main section.cc-safe,
+html body.pcc2-theme.pcc2-l3 main#main section.cc-safe li,
+html body.pcc2-theme.pcc2-l3 main#main article.cc-pcard,
+html body.pcc2-theme.pcc2-l3 main#main table.cc-table,
+html body.pcc2-theme.pcc2-l3 main#main button.cmp-choose,
+html body.pcc2-theme.pcc2-l3 main#main span.cmp-chip,
+html body.pcc2-theme.pcc2-l3 main#main div.cmp-toggle,
+html body.pcc2-theme.pcc2-l3 main#main div.cmp-toggle button,
+html body.pcc2-theme.pcc2-l3 main#main span.cmp-pill,
+html body.pcc2-theme.pcc2-l3 main#main details.tqa-more,
+html body.pcc2-theme.pcc2-l3 main#main a.us-seo-btn,
+html body.pcc2-theme.pcc2-l3 main#main details.lt,
+html body.pcc2-theme.pcc2-l3 main#main span.lt__tag,
+html body.pcc2-theme.pcc2-l3 main#main nav.us-seo-cross,
+html body.pcc2-theme.pcc2-l3 main#main p.verified,
+html body.pcc2-theme.pcc2-l3 main#main .bp-verified,
+html body.pcc2-theme.pcc2-l3 main#main button.sf-zb,
+html body.pcc2-theme.pcc2-l3 main#main span.tqa-tag {
+  border-radius: 0 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .cc-b2b a,
+html body.pcc2-theme.pcc2-l3 main#main button.cc-match-btn,
+html body.pcc2-theme.pcc2-l3 main#main span.cc-badge,
+html body.pcc2-theme.pcc2-l3 main#main button.cmp-choose,
+html body.pcc2-theme.pcc2-l3 main#main span.cmp-chip,
+html body.pcc2-theme.pcc2-l3 main#main span.cmp-pill,
+html body.pcc2-theme.pcc2-l3 main#main a.us-seo-btn,
+html body.pcc2-theme.pcc2-l3 main#main span.lt__tag,
+html body.pcc2-theme.pcc2-l3 main#main p.verified {
+  clip-path: var(--pcc2-cut-sm) !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .cc-b2b a {
+  display: inline-block !important;
+  padding: 10px 20px !important;
+  background: var(--pcc2-l3) !important;
+  background-color: var(--pcc2-l3) !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #e8c468 !important;
+  font-weight: 800 !important;
+  text-decoration: none !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .cc-b2b a:hover {
+  filter: brightness(1.06) !important;
+}
+
+/* /updates.html date chips: bevel instead of V1 pill */
+html body.pcc2-theme.pcc2-l3 main#main ul.changes time {
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+}
