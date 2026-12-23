@@ -564,17 +564,17 @@
   }
   var fontsReady = false;
   /* ---------- v12: country-map metro line (11 maps + Country guides) ---------- */
-  var MAP_SLUGS = ["usa", "canada", "mexico", "uk", "france", "germany", "italy", "spain", "portugal", "switzerland", "netherlands", "japan", "south-korea", "australia", "philippines", "singapore", "new-zealand"];
-  var MAP_CODES = ["US", "CA", "MX", "UK", "FR", "DE", "IT", "ES", "PT", "CH", "NL", "JP", "KR", "AU", "PH", "SG", "NZ"];
-  var MAP_EN = ["USA", "Canada", "Mexico", "UK", "France", "Germany", "Italy", "Spain", "Portugal", "Switzerland", "Netherlands", "Japan", "South Korea", "Australia", "Philippines", "Singapore", "New Zealand"];
+  var MAP_SLUGS = ["usa", "canada", "mexico", "uk", "france", "germany", "italy", "spain", "portugal", "switzerland", "netherlands", "japan", "south-korea", "australia", "philippines"];
+  var MAP_CODES = ["US", "CA", "MX", "UK", "FR", "DE", "IT", "ES", "PT", "CH", "NL", "JP", "KR", "AU", "PH"];
+  var MAP_EN = ["USA", "Canada", "Mexico", "UK", "France", "Germany", "Italy", "Spain", "Portugal", "Switzerland", "Netherlands", "Japan", "South Korea", "Australia", "Philippines"];
   var MAP_NAMES = { /* compact labels (desktop); full localized names go in title / aria-label */
-    "": ["USA", "Canada", "Mexico", "UK", "France", "Germany", "Italy", "Spain", "Portugal", "Switzerland", "Netherlands", "Japan", "S. Korea", "Australia", "Philippines", "Singapore", "New Zealand"],
-    es: ["EE. UU.", "Canadá", "México", "R. Unido", "Francia", "Alemania", "Italia", "España", "Portugal", "Suiza", "Países Bajos", "Japón", "Corea", "Australia", "Filipinas", "Singapur", "N. Zelanda"],
-    fr: ["États-Unis", "Canada", "Mexique", "R.-Uni", "France", "Allemagne", "Italie", "Espagne", "Portugal", "Suisse", "Pays-Bas", "Japon", "Corée", "Australie", "Philippines", "Singapour", "N.-Zélande"],
-    de: ["USA", "Kanada", "Mexiko", "UK", "Frankreich", "Deutschland", "Italien", "Spanien", "Portugal", "Schweiz", "Niederlande", "Japan", "Südkorea", "Australien", "Philippinen", "Singapur", "Neuseeland"],
-    it: ["USA", "Canada", "Messico", "UK", "Francia", "Germania", "Italia", "Spagna", "Portogallo", "Svizzera", "Paesi Bassi", "Giappone", "Corea", "Australia", "Filippine", "Singapore", "N. Zelanda"],
-    ja: ["米国", "カナダ", "メキシコ", "英国", "フランス", "ドイツ", "イタリア", "スペイン", "ポルトガル", "スイス", "オランダ", "日本", "韓国", "豪州", "フィリピン", "シンガポール", "NZ"],
-    ko: ["미국", "캐나다", "멕시코", "영국", "프랑스", "독일", "이탈리아", "스페인", "포르투갈", "스위스", "네덜란드", "일본", "한국", "호주", "필리핀", "싱가포르", "뉴질랜드"]
+    "": ["USA", "Canada", "Mexico", "UK", "France", "Germany", "Italy", "Spain", "Portugal", "Switzerland", "Netherlands", "Japan", "S. Korea", "Australia", "Philippines"],
+    es: ["EE. UU.", "Canadá", "México", "R. Unido", "Francia", "Alemania", "Italia", "España", "Portugal", "Suiza", "Países Bajos", "Japón", "Corea", "Australia", "Filipinas"],
+    fr: ["États-Unis", "Canada", "Mexique", "R.-Uni", "France", "Allemagne", "Italie", "Espagne", "Portugal", "Suisse", "Pays-Bas", "Japon", "Corée", "Australie", "Philippines"],
+    de: ["USA", "Kanada", "Mexiko", "UK", "Frankreich", "Deutschland", "Italien", "Spanien", "Portugal", "Schweiz", "Niederlande", "Japan", "Südkorea", "Australien", "Philippinen"],
+    it: ["USA", "Canada", "Messico", "UK", "Francia", "Germania", "Italia", "Spagna", "Portogallo", "Svizzera", "Paesi Bassi", "Giappone", "Corea", "Australia", "Filippine"],
+    ja: ["米国", "カナダ", "メキシコ", "英国", "フランス", "ドイツ", "イタリア", "スペイン", "ポルトガル", "スイス", "オランダ", "日本", "韓国", "豪州", "フィリピン"],
+    ko: ["미국", "캐나다", "멕시코", "영국", "프랑스", "독일", "이탈리아", "스페인", "포르투갈", "스위스", "네덜란드", "일본", "한국", "호주", "필리핀"]
   };
   var MAP_ALL = { "": "All", es: "Todas", fr: "Tous", de: "Alle", it: "Tutte", ja: "一覧" };
   function mapsLine(slug, base) {
