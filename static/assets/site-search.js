@@ -45,7 +45,8 @@
       Transport: "交通", Airlines: "航空会社", Routes: "ルート",
       Hotels: "ホテル", Guides: "ガイド", Veterans: "退役軍人",
       Pro: "Pet Desk", Tools: "ツール", Legal: "法的情報"
-    }
+    },
+    ko: {"Countries": "국가", "Cities": "도시", "Airports": "공항", "Transport": "교통", "Airlines": "항공사", "Routes": "노선", "Hotels": "호텔", "Guides": "가이드", "Veterans": "참전용사·군인", "Pro": "Pet Desk", "Tools": "도구", "Legal": "법적 고지"}
   };
   var ICONS = {
     Routes: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3.5 12a8.5 8.5 0 1 1 15.4 4.9l1.6 1.6-1.4 1.4-1.6-1.6A8.5 8.5 0 0 1 3.5 12zm2 0a6.5 6.5 0 1 0 6.5-6.5A6.5 6.5 0 0 0 5.5 12zm5-4v4.2l3 1.8-.9 1.5-3.6-2.2V8z"/></svg>',
@@ -442,7 +443,8 @@
       statusOne: "候補1件",
       statusMany: "候補{n}件",
       unavailable: "検索インデックスを利用できません"
-    }
+    },
+    ko: {"clear": "검색어 지우기", "placeholder": "항공사, 노선, 호텔을 검색해 주십시오…", "none": "“{q}”에 대한 검색 결과가 없습니다", "statusOne": "추천 결과 1건", "statusMany": "추천 결과 {n}건", "unavailable": "검색 색인을 사용할 수 없습니다"}
   };
 
   function uiFor(lang) {

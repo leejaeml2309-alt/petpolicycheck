@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="ko" data-ppc-locale="ko" class="theme-vet" data-section="vet"><head>
+<meta charset="utf-8">
+<script>/*ppc-pro-head 20261216: Pro plan stored on this device by the Desk -> class ppc-pro on <html> before first paint (no flash of promos/Amazon). Visitors: no class, no change.*/(function(){var h=document.documentElement;function P(){try{var s=JSON.parse(localStorage.getItem('petdesk')||'null'),p=JSON.parse(localStorage.getItem('pd_plan')||'null');return !!(s&&s.token&&p&&p.plan==='pro'&&Date.now()-(+p.at||0)<14*864e5)}catch(e){return false}}window.PPCProHead={sync:function(){try{h.classList.toggle('ppc-pro',P())}catch(e){}}};window.PPCProHead.sync()})();</script><style>html.ppc-pro .ppc-trip-pass,html.ppc-pro .pl2-passes,html.ppc-pro .pl2-pass,html.ppc-pro .tp-cta,html.ppc-pro .cc-b2b,html.ppc-pro .cc-prods,html.ppc-pro .c-prod,html.ppc-pro .ppc-amazon-sizes,html.ppc-pro .ppc-amz-specs,html.ppc-pro .ppc-xmas-products,html.ppc-pro a[href*="gumroad.com/l/"],html.ppc-pro a[href*="amazon.com"],html.ppc-pro a[href*="amazon.co."],html.ppc-pro a[href*="amzn.to"],html.ppc-pro [data-pro-hide],html.ppc-pro li:has(>a[href*="amazon."]:only-child),html.ppc-pro li:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p:has(>a[href*="amazon."]:only-child),html.ppc-pro p:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p.disc.small,html.ppc-pro p.cc-pdisc,html.ppc-pro p.pj4-disc,html.ppc-pro p.g-disc,html.ppc-pro .g-disc-bottom,html.ppc-pro [data-i18n="site.foot.aff"]{display:none!important}html.ppc-pro li:has(>a[href$="/trip-passes/"]),html.ppc-pro svg a[href$="/trip-passes/"],html.ppc-pro a.pl2-red[href$="/trip-passes/"]{display:none!important}html.ppc-pro body{padding-bottom:40px}html.ppc-pro body.intro-home .intro{top:var(--pp-ban,132px)!important;bottom:0!important;height:auto!important}@media print{html.ppc-pro body{padding-bottom:0}}</style>
+<script>/* ppc-lang-guard (URL-only, ko enabled): URL-only locale guard for /ko/. */(function(){var d=document.documentElement;d.classList.add('ppc-boot');document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){d.classList.remove('ppc-boot');},0);});})();</script><style>/* ppc-boot 20261129b1: inner content stays hidden until the metro strip and boarding-pass frames are built (no layout jump); CSS fallback after 2.5s. */html.ppc-boot body>*:not(header):not(.skip){visibility:hidden;animation:ppcBootReveal 0s linear 2.5s forwards}@keyframes ppcBootReveal{to{visibility:visible}}</style>
+<link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function(){
+  var skip=false;
+  try{
+    var p=new URLSearchParams(location.search);
+    if(p.get('qa')==='0') localStorage.removeItem('ppc_qa');
+    else if(p.get('qa')==='1') localStorage.setItem('ppc_qa','1');
+    if(p.get('qa')==='1'||localStorage.getItem('ppc_qa')==='1') skip=true;
+  }catch(e){}
+  if(navigator.webdriver===true) skip=true;
+  if(/HeadlessChrome|Headless|PhantomJS|Lighthouse|Chrome-Lighthouse|PageSpeed|GTmetrix|bot|crawler|spider|Playwright|Puppeteer/i.test(navigator.userAgent||'')) skip=true;
+  if(skip) return;
+  /* Consent Mode v2 by region (2026-12-14): consent defaults are set BEFORE gtag.js loads.
+     EU/EEA + GB + CH: analytics_storage denied (banner choice applies). Elsewhere: analytics_storage granted.
+     ad_storage, ad_user_data and ad_personalization stay denied everywhere. GA4 loads on every page without a click;
+     an explicit Decline (localStorage ppc-cookie-consent = 'denied', set by ppc-cookie.js) forces analytics_storage denied. */
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag=gtag;
+  gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','wait_for_update':500,'region':['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+  gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'granted'});
+  try{
+    var ppcChoice=localStorage.getItem('ppc-cookie-consent');
+    if(ppcChoice==='denied') gtag('consent','update',{'analytics_storage':'denied'});
+    else if(ppcChoice==='granted') gtag('consent','update',{'analytics_storage':'granted'});
+  }catch(e){}
+  window.__pccLoadGA4=function(){
+    if(window.__pccGA4Init) return;
+    window.__pccGA4Init=1;
+  var s=document.createElement('script');
+  s.async=true;
+  s.src='https://www.googletagmanager.com/gtag/js?id=G-K45B2WNXMC';
+  document.head.appendChild(s);
+  gtag('js',new Date());
+  gtag('config','G-K45B2WNXMC');
+  };
+  window.__pccLoadGA4();
+})();
+</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-i18n="titer.meta.title" data-i18n-html>Rabies titer countdown | PetPolicyCheck</title>
+<meta name="description" content="Count the days from your pet’s rabies antibody test to your flight. Waiting times vary by destination; official rules prevail." data-i18n-content="titer.meta.description">
+<link rel="canonical" href="https://petpolicycheck.com/ko/titer-calculator/"/>
+<link rel="alternate" hreflang="ko" href="https://petpolicycheck.com/ko/titer-calculator/"/>
+<link rel="alternate" hreflang="en" href="https://petpolicycheck.com/titer-calculator/"/>
+<link rel="alternate" hreflang="es" href="https://petpolicycheck.com/es/titer-calculator/"/>
+<link rel="alternate" hreflang="it" href="https://petpolicycheck.com/it/titer-calculator/"/>
+<link rel="alternate" hreflang="fr" href="https://petpolicycheck.com/fr/titer-calculator/"/>
+<link rel="alternate" hreflang="de" href="https://petpolicycheck.com/de/titer-calculator/"/>
+<link rel="alternate" hreflang="ja" href="https://petpolicycheck.com/ja/titer-calculator/"/>
+<link rel="alternate" hreflang="x-default" href="https://petpolicycheck.com/titer-calculator/"/>
+
+<meta name="theme-color" content="#0b1719">
+<link rel="stylesheet" href="/assets/css/theme.css?v=20261126xmas2">
+<link rel="stylesheet" href="/style.css?v=20261201hc">
+<link rel="stylesheet" href="/assets/css/ppc-i18n.css?v=20261113nav1">
+<script src="/assets/i18n/ui.js?v=20261124ja1" defer></script>
+<script src="/assets/i18n/titer-calculator-ui.js?v=20261215t1" defer></script>
+<script src="/assets/js/pcc-status.js?v=20261215t2" defer></script>
+<script src="/assets/js/pcc-titer-dest.js?v=20261215t5" defer></script>
+<script src="/assets/js/ppc-i18n.js?v=20261202es1" defer></script>
+<script src="/assets/js/pastilles.js?v=20261206ko1" defer></script>
+
+<style>
+body.v-c{background:#0b1719;color:#e8e0d0}
+.growth-hero{padding:22px 0 8px;max-width:980px;margin:0 auto}
+.growth-hero h1{font-family:Marcellus,serif;font-weight:400;color:#f5efe0;margin:0 0 8px}
+.growth-hero .sub{color:#a9b3a4;max-width:62ch}
+.gcard{border:1px solid rgba(217,183,101,.28);border-radius:14px;padding:14px 16px;background:rgba(17,37,42,.75);margin:12px 0}
+.gcard h2,.gcard h3{margin:0 0 8px;color:#d9b765;font-size:1.05rem}
+.btn{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:9px 14px;background:#d9b765;color:#0b1719;font-weight:700;text-decoration:none;border:0;cursor:pointer}
+.btn.ghost{background:transparent;color:#d9b765;border:1px solid rgba(217,183,101,.45)}
+label{display:block;margin:8px 0 4px;color:#c9c2b4;font-size:.86rem}
+input,select,textarea{width:100%;max-width:420px;padding:8px 10px;border-radius:10px;border:1px solid rgba(217,183,101,.28);background:#0b1719;color:#f5efe0}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.row>div{flex:1 1 200px}
+.timeline li{margin:6px 0}
+.ok{color:#7dcea0}.warn{color:#e2b65c}.bad{color:#e07a7a}
+.privacy{font-size:.82rem;color:#a9b3a4;border-left:3px solid #d9b765;padding-left:10px;margin:10px 0}
+@media print{header,footer,.ppc-lang-sw,.no-print{display:none!important} body{background:#fff;color:#000} .print-only{display:block!important}}
+</style>
+<link rel="stylesheet" href="/assets/site-search.css?v=20261117sb2">
+<link rel="stylesheet" href="/assets/css/pcc-titer.css?v=20261215t5">
+<link rel="stylesheet" href="/assets/css/pcc-status.css?v=20261215t1">
+<link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261223bg2"><link rel="stylesheet" id="ppc-ticket-css" href="/assets/css/ppc-ticket.css?v=20261128tk8">
+<!-- Meta Pixel Code (Meta Pixel 1150421140952610): loads only after the visitor accepts optional cookies in the cookie banner (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). No noscript pixel, so no hit without consent. -->
+<script>
+(function(){
+  function granted(){ try{ return localStorage.getItem('ppc-cookie-consent')==='granted'; }catch(e){ return false; } }
+  window.__pccMetaPixelLoad=function(){
+    if(!granted()||window.__pccMetaPixelInit) return;
+    window.__pccMetaPixelInit=1;
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('consent', 'grant');
+    fbq('init', '1150421140952610');
+    fbq('track', 'PageView');
+  };
+  window.__pccMetaPixelLoad();
+})();
+</script>
+<!-- End Meta Pixel Code -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"광견병 항체가 검사 카운트다운","inLanguage":"ko","url":"https://petpolicycheck.com/ko/titer-calculator/","applicationCategory":"UtilitiesApplication","dateModified":"2026-12-23"}</script>
+<meta property="og:locale" content="ko_KR"/>
+</head>
+<body class="v-c"><a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="brand" href="/ko/" aria-label="PetPolicyCheck — 홈"><span class="lbadge"><img src="/assets/img/logo-mark-header.png" width="62" height="48" alt="PetPolicyCheck"></span></a>
+<nav class="nav menu" id="site-menu" aria-label="주요 메뉴"><a href="/ko/?view=map" data-i18n="site.nav.map">세계 지도</a><a href="/countries/usa.html#federal">법규</a><a href="/vet-info/">수의</a><a href="/ko/airlines/">항공</a><a href="/ko/hotels/">호텔</a><a href="/grooming/" data-i18n="site.nav.grooming">미용</a><a href="/ko/products/gifts/" data-i18n="site.nav.products" class="ppc-xmas-products" aria-label="용품 — 반려동물 크리스마스 선물"><span class="ppc-xmas-lbl">용품</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a href="/taxi/" data-i18n="site.nav.rides">이동 수단</a><span class="nav-group-sep" aria-hidden="true"></span><a href="/forum/" data-i18n="site.nav.forum">포럼</a><a href="/k9/"><span translate="no">K9</span></a><a href="/veterans/#service-dog-support">보조견</a><a class="nav-vet" href="/veterans/" data-i18n="site.nav.veterans">참전용사</a><a href="/adoptions/" data-i18n="site.nav.adoptions">입양</a><a href="/ko/news/" data-i18n="site.nav.news">뉴스</a><a class="nav-biz" href="/ko/pro/" data-i18n="site.nav.pro">기업용</a><a class="menu-only sub" href="/ko/airlines/compare/">비교</a><a class="menu-only sub" href="/ko/#gear">가이드</a><a class="menu-only sub" href="/updates.html">업데이트</a><a class="menu-only sub" href="/about.html">소개</a></nav><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><span data-i18n="site.nav.menu">메뉴</span></button>
+</div></header>
+
+<main class="wrap ptiter" id="main">
+<section class="growth-hero">
+<p class="eyebrow" style="color:#d9b765;letter-spacing:.08em;text-transform:uppercase" data-i18n="titer.hero.eyebrow" data-i18n-html>도구 · 카운트다운</p>
+<h1 data-ppc-editeur-slot="titer.hero.h1" data-i18n="titer.hero.h1" data-i18n-html>광견병 항체가 검사 카운트다운</h1>
+<p class="sub" data-i18n="titer.hero.sub" data-i18n-html>반려동물의 광견병 중화항체가(<span translate="no">FAVN / RNATT</span>) 채혈일부터 출국일까지 남은 일수를 계산해 드립니다. 대기 기간은 목적지에 따라 다르므로 반드시 공식 검역 규정을 따르십시오.</p>
+</section>
+<section class="gcard">
+<div class="row">
+<div><label for="dest" data-i18n="titer.form.label.dest" data-i18n-html>목적지</label>
+<select id="dest">
+<option value="JP" data-i18n="titer.dest.JP" data-i18n-html>일본 (MAFF / AQS)</option>
+<option value="KR" data-i18n="titer.dest.KR" data-i18n-html>대한민국 (APQA)</option>
+<option value="EU" data-i18n="titer.dest.EU" data-i18n-html>EU / 프랑스 / 독일</option>
+<option value="GB" data-i18n="titer.dest.GB" data-i18n-html>영국</option>
+<option value="US" data-i18n="titer.dest.US" data-i18n-html>미국 (CDC)</option>
+<option value="CA" data-i18n="titer.dest.CA" data-i18n-html>캐나다 (CFIA)</option>
+<option value="MX" data-i18n="titer.dest.MX" data-i18n-html>멕시코 (SENASICA)</option>
+</select>
+<p class="ptiter-help" data-i18n="titer.form.help.dest" data-i18n-html>반려동물이 입국할 국가 또는 지역을 선택해 주십시오.</p></div>
+<div><label for="pet" data-i18n="titer.form.label.pet" data-i18n-html>반려동물</label><select id="pet"><option value="Dog" data-i18n="titer.pet.dog" data-i18n-html>반려견</option><option value="Cat" data-i18n="titer.pet.cat" data-i18n-html>반려묘</option></select></div>
+<div><label for="test" data-i18n="titer.form.label.test" data-i18n-html>채혈일</label><input type="date" id="test">
+<p class="ptiter-help" data-i18n="titer.form.help.test" data-i18n-html>혈액 시료를 채취한 날짜를 입력해 주십시오.</p></div>
+<div><label for="fly" data-i18n="titer.form.label.fly" data-i18n-html>출국 예정일</label><input type="date" id="fly">
+<p class="ptiter-help" data-i18n="titer.form.help.fly" data-i18n-html>항공편 탑승 예정 날짜를 입력해 주십시오.</p></div>
+</div>
+<p class="ptiter-actions">
+<button class="btn" type="button" id="go" data-i18n="titer.btn.go" data-i18n-html>일정표 생성하기</button>
+</p>
+<details class="ptiter-tools">
+<summary data-i18n="titer.tools.summary" data-i18n-html>공유 및 관련 도구</summary>
+<div class="ptiter-tools-body">
+<p class="ptiter-actions">
+<button class="btn ghost" type="button" id="png" data-i18n="titer.btn.png" data-i18n-html><span translate="no">PNG</span> 카드 저장</button>
+<a class="btn ghost" href="/ko/passport/" data-i18n="titer.btn.passport" data-i18n-html><span translate="no">Paw Passport</span></a>
+<a class="btn ghost" href="/ko/crate-calculator/#have-carrier" data-i18n="titer.btn.fit" data-i18n-html>이동장 규격 확인</a>
+</p>
+<label for="share" data-i18n="titer.form.label.share" data-i18n-html>공유 링크</label><input id="share" readonly>
+</div>
+</details>
+</section>
+<div id="out"></div>
+<div id="titer-facts"></div>
+<canvas id="cv" width="1080" height="1350" style="display:none" aria-hidden="true"></canvas>
+<script>
+(function(){
+const T=(k,en)=>window.PPC_T?window.PPC_T(k,en):en;
+const DEST={
+  KR:{name:'South Korea (APQA)',wait:0,note:'ISO microchip BEFORE rabies vaccine. FAVN/RNATT when required by APQA pathway. Health/quarantine docs per APQA.'},
+  JP:{name:'Japan (MAFF / AQS)',wait:180,note:'ISO microchip before rabies. FAVN ≥0.5 IU/ml. Many origins need ~{days} days after the qualifying blood draw before entry.'},
+  EU:{name:'EU / France / Germany',wait:21,note:'Microchip + rabies vaccine; typically {days}-day wait after primary rabies for first entry. EU health certificate timing (often ≤10 days).'},
+  GB:{name:'United Kingdom',wait:21,note:'Microchip + rabies; AHC timing. Tapeworm treatment window for dogs 24–120h before entry when applicable.'},
+  US:{name:'USA (CDC)',wait:0,note:'CDC Dog Import Form receipt for dogs. Rules vary by dog-rabies country risk. Confirm CDC list before travel.'},
+  CA:{name:'Canada (CFIA)',wait:0,note:'Personal accompanied imports usually need a rabies certificate. Commercial/rescue/unaccompanied dogs follow different CFIA rules.'},
+  MX:{name:'Mexico (SENASICA)',wait:0,note:'OISA inspection. US-origin dogs may need ≤5-day screwworm attestation (2026 guidance).'}
+};
+function $(id){return document.getElementById(id)}
+function addDays(d,n){const x=new Date(d.getTime());x.setDate(x.getDate()+n);return x}
+function subDays(d,n){return addDays(d,-n)}
+function fmt(d){return d.toISOString().slice(0,10)}
+function dayUTC(d){return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())}
+function daysBetween(a,b){return Math.round((dayUTC(b)-dayUTC(a))/86400000)}
+function parseDay(id){const v=$(id).value; if(!v) return null; const d=new Date(v+'T12:00:00'); return isNaN(d)?null:d}
+function deltaVs(stepDate, ref){
+  if(!stepDate||!ref) return '';
+  const k=daysBetween(stepDate, ref);
+  if(k===0) return '';
+  const lab=k===1? T('titer.out.day_before','1 day before'): T('titer.out.days_before','{n} days before').replace('{n}',k);
+  return ' <span class="ptiter-delta">'+lab+'</span>';
+}
+function renderSteps(items, ref){
+  return items.map((it,i)=>'<li><span class="ptiter-n" aria-hidden="true">'+(i+1)+'</span><div><p class="ptiter-date"><time>'+it.dateStr+'</time>'+deltaVs(it.dateObj, ref)+'</p><p class="ptiter-step-title">'+it.title+'</p></div></li>').join('');
+}
+function entryAfterFly(blood){return window.PPCTiterDest.entryAfterSample(blood)}
+function run(){
+  const dest=$('dest').value, pet=$('pet').value;
+  const fly=parseDay('fly'), test=parseDay('test');
+  const XD0=window.PPCTiterDest;
+  const noDateUnverified=!!(XD0 && !XD0.isLegacy(dest) && XD0.has(dest) && XD0.calc(dest).unverified);
+  if(!fly && !test && !noDateUnverified){ $('out').innerHTML='<p class="bad">'+T('titer.out.err.nodate','Pick a flight date.')+'</p>'; return; }
+  const XD=window.PPCTiterDest;
+  const isNew=!!(XD && !XD.isLegacy(dest) && XD.has(dest));
+  const isCond=!!(XD && XD.isCond && XD.isCond(dest));
+  const C0=isCond?XD.calc(dest):null;
+  if(isNew){
+    const C=XD.calc(dest);
+    if(C.unverified){
+      $('out').innerHTML=XD.unverifiedHtml(dest,pet);
+      const u0=new URL(location.href); u0.searchParams.set('dest',dest); u0.searchParams.set('pet',pet);
+      if(fly) u0.searchParams.set('fly',$('fly').value); else u0.searchParams.delete('fly');
+      if(test) u0.searchParams.set('test',$('test').value); else u0.searchParams.delete('test');
+      if(window.PPC_LANG) u0.searchParams.set('lang', window.PPC_LANG.get());
+      u0.searchParams.delete('origin');
+      history.replaceState(null,'',u0); $('share').value=u0.toString();
+      XD.renderFacts(dest); return;
+    }
+  }
+  const D=isCond?{name:C0.name,wait:0,note:C0.note}:isNew?{name:XD.calc(dest).name,wait:XD.calc(dest).wait,note:XD.calc(dest).note}:DEST[dest]; const wait=D.wait;
+  const condReq=isCond && C0.titerRequired;
+  const destLine=(isNew?XD.label(dest):T('titer.dest.'+dest,D.name))+' · '+T('titer.pet.'+pet.toLowerCase(),pet);
+  const note=String((isNew||(isCond&&D.note))?D.note:T('titer.note.'+dest,D.note)).replace(/\{days\}/g,String(isCond?21:wait)).replace(/\{wait\}/g,String(isCond?21:wait));
+  const disc=T('titer.out.disclaimer','Planning aid only — official pages prevail. Waiting periods and entry rules vary by destination; confirm them on the destination’s official site before you book.');
+  const sChip=T('titer.step.chip','Microchip');
+  const sVax=T('titer.step.vax','Rabies vaccine');
+  const sBlood=T('titer.step.blood','Blood sample (titer test)');
+  const sWait=T('titer.step.waitcert','End of waiting period and health certificate');
+  let countNum, countLbl, entryHtml='', items, refDate;
+  if(test){
+    const blood=test;
+    const vax=subDays(blood, 30);
+    const chip=subDays(vax, 1);
+    const entry=condReq? XD.entryAfterSample(blood) : addDays(blood, wait);
+    const cert=subDays(entry, 10);
+    const n=daysBetween(new Date(), entry);
+    countLbl=T('titer.form.label.remaining','Days remaining');
+    countNum=n<0?'0':String(n);
+    const earliest=T('titer.out.earliest','Earliest entry');
+    entryHtml='<p class="ptiter-entry">'+earliest+': <time datetime="'+fmt(entry)+'">'+fmt(entry)+'</time></p>';
+    const step4=(wait||condReq)? fmt(entry): (fmt(cert)+' → '+fmt(entry));
+    items=[
+      {title:sChip, dateStr:fmt(chip), dateObj:chip},
+      {title:sVax, dateStr:fmt(vax), dateObj:vax},
+      {title:sBlood, dateStr:fmt(blood), dateObj:blood},
+      {title:(isCond&&condReq)?XD.tx('step_sample_wait'):sWait, dateStr:step4, dateObj:entry}
+    ];
+    if(isCond&&C0.twoSteps){ const v21=addDays(vax,21); items.splice(2,0,{title:XD.tx('step_vax21'), dateStr:fmt(v21), dateObj:v21}); }
+    refDate=entry;
+  } else {
+    const blood= condReq? XD.latestSampleFor(fly) : wait? subDays(fly, wait+14): subDays(fly, 45);
+    const vax= subDays(blood, 30);
+    const chip= subDays(vax, 1);
+    const cert= subDays(fly, 10);
+    const waitEnd=condReq? entryAfterFly(blood) : wait? addDays(blood, wait): null;
+    const n=daysBetween(new Date(), fly);
+    countNum=String(Math.abs(n));
+    if(n>1) countLbl=T('titer.out.days_label','Days until flight');
+    else if(n===1) countLbl=T('titer.out.day_label','Day until flight');
+    else if(n===0){ countLbl=T('titer.out.today','Flight day'); countNum='0'; }
+    else countLbl=T('titer.out.past_label','Flight date has passed');
+    const step4=(wait||condReq)? fmt(waitEnd): (fmt(cert)+' → '+fmt(fly));
+    items=[
+      {title:sChip, dateStr:fmt(chip), dateObj:chip},
+      {title:sVax, dateStr:fmt(vax), dateObj:vax},
+      {title:sBlood, dateStr:fmt(blood), dateObj:blood},
+      {title:(isCond&&condReq)?XD.tx('step_sample_wait'):sWait, dateStr:step4, dateObj:(wait||condReq)? waitEnd: cert}
+    ];
+    if(isCond&&C0.twoSteps){ const v21=addDays(vax,21); items.splice(2,0,{title:XD.tx('step_vax21'), dateStr:fmt(v21), dateObj:v21}); }
+    refDate=fly;
+  }
+  const countHtml='<div class="ptiter-count" aria-live="polite"><p class="ptiter-num">'+countNum+'</p><p class="ptiter-lbl">'+countLbl+'</p>'+entryHtml+'<p class="ptiter-dest">'+destLine+'</p></div>';
+  $('out').innerHTML='<div class="ptiter-result">'+countHtml+'<ol class="ptiter-steps">'+renderSteps(items, refDate)+'</ol><p class="ptiter-note">'+note+'</p><p class="privacy">'+disc+'</p></div>';
+  const u=new URL(location.href); u.searchParams.set('dest',dest); u.searchParams.set('pet',pet);
+  if(fly) u.searchParams.set('fly',$('fly').value); else u.searchParams.delete('fly');
+  if(test) u.searchParams.set('test',$('test').value); else u.searchParams.delete('test');
+  if(window.PPC_LANG) u.searchParams.set('lang', window.PPC_LANG.get());
+  if(isCond&&XD.getOrigin()) u.searchParams.set('origin', XD.getOrigin()); else u.searchParams.delete('origin');
+  history.replaceState(null,'',u); $('share').value=u.toString();
+  if(XD) XD.renderFacts(dest);
+  if(XD&&XD.renderNotes) XD.renderNotes(dest);
+}
+async function card(){
+  const jaCard=(document.documentElement.getAttribute('lang')||'').slice(0,2).toLowerCase()==='ja';
+  /* 20261215t5: JA - kana and kanji from the same Japanese font (Latin-only Inter/Marcellus webfonts made kana fall back to a smaller font on the canvas). */
+  try{ if(jaCard&&document.fonts&&document.fonts.load){ const jt='\u30de\u30a4\u30af\u30ed\u30c1\u30c3\u30d7\u304f\u3060\u3055\u3044\u72c2\u72ac\u75c5'; await Promise.all([document.fonts.load('600 24px "Noto Sans CJK JP"',jt),document.fonts.load('400 28px "Noto Serif CJK JP"',jt),document.fonts.ready]); } else if(document.fonts&&document.fonts.ready){ await document.fonts.ready; } }catch(e){}
+  const root=document.querySelector('#out .ptiter-result');
+  if(!root) return;
+  const navy='rgb(5,13,38)', acc='#a7b1d3', gold='#d9b765', ink='#f6efd8', txt='#c9d0e8', mut='#aab4d4';
+  const W=1080, pad=56, bar=10, max=W-pad*2;
+  const c=$('cv');
+  const measure=document.createElement('canvas').getContext('2d');
+  const fontNum='400 108px '+(jaCard?'Marcellus,Georgia,"Noto Serif JP","Yu Mincho","Noto Serif CJK JP",serif':'Marcellus,Georgia,serif');
+  const fontLbl='700 22px '+(jaCard?'Inter,system-ui,"Noto Sans JP","Hiragino Sans","Yu Gothic","Meiryo","Noto Sans CJK JP",sans-serif':'Inter,system-ui,sans-serif');
+  const fontDest='400 28px '+(jaCard?'Inter,system-ui,"Noto Sans JP","Hiragino Sans","Yu Gothic","Meiryo","Noto Sans CJK JP",sans-serif':'Inter,system-ui,sans-serif');
+  const fontDate='400 28px '+(jaCard?'Marcellus,Georgia,"Noto Serif JP","Yu Mincho","Noto Serif CJK JP",serif':'Marcellus,Georgia,serif');
+  const fontPill='700 18px '+(jaCard?'Inter,system-ui,"Noto Sans JP","Hiragino Sans","Yu Gothic","Meiryo","Noto Sans CJK JP",sans-serif':'Inter,system-ui,sans-serif');
+  const fontStep='600 24px '+(jaCard?'Inter,system-ui,"Noto Sans JP","Hiragino Sans","Yu Gothic","Meiryo","Noto Sans CJK JP",sans-serif':'Inter,system-ui,sans-serif');
+  const fontNote='400 22px '+(jaCard?'Inter,system-ui,"Noto Sans JP","Hiragino Sans","Yu Gothic","Meiryo","Noto Sans CJK JP",sans-serif':'Inter,system-ui,sans-serif');
+  const fontUrl='700 20px '+(jaCard?'Inter,system-ui,"Noto Sans JP","Hiragino Sans","Yu Gothic","Meiryo","Noto Sans CJK JP",sans-serif':'Inter,system-ui,sans-serif');
+  const fontN='700 16px '+(jaCard?'Inter,system-ui,"Noto Sans JP","Hiragino Sans","Yu Gothic","Meiryo","Noto Sans CJK JP",sans-serif':'Inter,system-ui,sans-serif');
+  function wrap(ctx,text,width,font){
+    ctx.font=font;
+    text=String(text||'').replace(/\s+/g,' ').trim();
+    if(!text) return [];
+    const words=text.split(' '), lines=[];
+    let cur='';
+    const flush=()=>{ if(cur){ lines.push(cur); cur=''; } };
+    for(let i=0;i<words.length;i++){
+      const w=words[i], trial=cur?cur+' '+w:w;
+      if(ctx.measureText(trial).width<=width){ cur=trial; continue; }
+      flush();
+      if(ctx.measureText(w).width<=width){ cur=w; continue; }
+      let chunk='';
+      for(const ch of w){
+        if(ctx.measureText(chunk+ch).width>width && chunk){ lines.push(chunk); chunk=ch; }
+        else chunk+=ch;
+      }
+      cur=chunk;
+    }
+    flush();
+    return lines;
+  }
+  function rr(ctx,x,y,w,h,r){
+    const rad=Math.min(r,w/2,h/2);
+    ctx.beginPath();
+    ctx.moveTo(x+rad,y);
+    ctx.arcTo(x+w,y,x+w,y+h,rad);
+    ctx.arcTo(x+w,y+h,x,y+h,rad);
+    ctx.arcTo(x,y+h,x,y,rad);
+    ctx.arcTo(x,y,x+w,y,rad);
+    ctx.closePath();
+  }
+  const num=(root.querySelector('.ptiter-num')&&root.querySelector('.ptiter-num').textContent||'').trim();
+  const lbl=(root.querySelector('.ptiter-lbl')&&root.querySelector('.ptiter-lbl').textContent||'').trim();
+  const entry=(root.querySelector('.ptiter-entry')&&root.querySelector('.ptiter-entry').textContent||'').trim();
+  const dest=(root.querySelector('.ptiter-dest')&&root.querySelector('.ptiter-dest').textContent||'').trim();
+  /* 20261215t4: the card includes every visible note (destination note + lab note AU/HI + origin note FR/DE/IT/ES/EU/GB). */
+  const notes=[].slice.call(root.querySelectorAll('.ptiter-note')).map(function(n){return (n.textContent||'').trim();}).filter(Boolean);
+  const note=notes.join(' ');
+  const disc=(root.querySelector('.privacy')&&root.querySelector('.privacy').textContent||'').trim();
+  const steps=[].slice.call(root.querySelectorAll('.ptiter-steps > li')).map(function(li){
+    const dateEl=li.querySelector('.ptiter-date');
+    let date='';
+    if(dateEl){
+      const t=dateEl.querySelector('time');
+      date=((t&&t.textContent)||(dateEl.childNodes[0]&&dateEl.childNodes[0].textContent)||'').trim();
+    }
+    return {
+      n:(li.querySelector('.ptiter-n')&&li.querySelector('.ptiter-n').textContent||'').trim(),
+      date:date,
+      pill:(li.querySelector('.ptiter-delta')&&li.querySelector('.ptiter-delta').textContent||'').trim(),
+      title:(li.querySelector('.ptiter-step-title')&&li.querySelector('.ptiter-step-title').textContent||'').trim()
+    };
+  });
+  const circle=40, left=pad+circle+16;
+  const stepLayouts=steps.map(function(s){
+    measure.font=fontDate;
+    const dw=measure.measureText(s.date).width;
+    let pillW=0;
+    if(s.pill){ measure.font=fontPill; pillW=measure.measureText(s.pill).width+28; }
+    const afterDate=left+dw+12+(s.pill?pillW+12:0);
+    const sameLineMax=max-(afterDate-pad);
+    measure.font=fontStep;
+    const fits=s.title && measure.measureText(s.title).width<=sameLineMax;
+    const titleLines=wrap(measure,s.title,fits?sameLineMax:max-(left-pad),fontStep);
+    const titleH=Math.max(28, titleLines.length*30);
+    const h=fits? Math.max(40, titleH+4) : 40+8+titleH;
+    return {s:s, dw:dw, pillW:pillW, titleLines:titleLines, fits:fits, h:h, afterDate:afterDate};
+  });
+  const destLines=wrap(measure,dest,max,fontDest);
+  const entryLines=entry?wrap(measure,entry,max,fontDest):[];
+  const noteBlocks=notes.map(function(n){return wrap(measure,n,max,fontNote);});
+  const noteLines=[].concat.apply([],noteBlocks);
+  const discLines=wrap(measure,disc,max,fontNote);
+  let H=bar+48+108+12+28;
+  if(entryLines.length) H+=entryLines.length*34+4;
+  H+=destLines.length*34+24;
+  stepLayouts.forEach(function(L){ H+=L.h+18; });
+  H+=16;
+  if(noteLines.length) H+=noteLines.length*28+16;
+  if(discLines.length) H+=discLines.length*28+16;
+  H+=28+56;
+  H=Math.ceil(H);
+  c.width=W; c.height=H;
+  const ctx=c.getContext('2d');
+  ctx.textBaseline='top';
+  ctx.fillStyle=navy; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle=acc; ctx.fillRect(0,0,W,bar);
+  let y=bar+48;
+  ctx.fillStyle=gold; ctx.font=fontNum; ctx.textAlign='center';
+  ctx.fillText(num, W/2, y); y+=108+12;
+  ctx.fillStyle=acc; ctx.font=fontLbl;
+  ctx.fillText((lbl||'').toUpperCase(), W/2, y); y+=28;
+  if(entryLines.length){
+    y+=8; ctx.fillStyle=ink; ctx.font=fontDest;
+    entryLines.forEach(function(line){ ctx.fillText(line, W/2, y); y+=34; });
+  }
+  ctx.fillStyle=ink; ctx.font=fontDest;
+  destLines.forEach(function(line){ ctx.fillText(line, W/2, y); y+=34; });
+  y+=8;
+  ctx.strokeStyle='rgba(167,177,211,0.45)'; ctx.lineWidth=2;
+  ctx.beginPath(); ctx.moveTo(pad,y); ctx.lineTo(W-pad,y); ctx.stroke();
+  y+=16;
+  ctx.textAlign='left';
+  stepLayouts.forEach(function(L){
+    const s=L.s, mid=y+20;
+    ctx.strokeStyle=acc; ctx.lineWidth=2;
+    ctx.beginPath(); ctx.arc(pad+16, mid, 16, 0, Math.PI*2); ctx.stroke();
+    ctx.fillStyle=acc; ctx.font=fontN; ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(s.n, pad+16, mid);
+    ctx.textBaseline='top'; ctx.textAlign='left';
+    ctx.fillStyle=gold; ctx.font=fontDate;
+    ctx.fillText(s.date, left, y+8);
+    let x=left+L.dw+12;
+    if(s.pill){
+      const py=y+6, ph=28, pw=L.pillW;
+      ctx.fillStyle='rgba(167,177,211,0.16)';
+      rr(ctx,x,py,pw,ph,14); ctx.fill();
+      ctx.strokeStyle=acc; ctx.lineWidth=1.5; rr(ctx,x,py,pw,ph,14); ctx.stroke();
+      ctx.fillStyle=acc; ctx.font=fontPill;
+      ctx.fillText(s.pill, x+14, py+5);
+      x+=pw+12;
+    }
+    ctx.fillStyle=txt; ctx.font=fontStep;
+    if(L.fits){
+      L.titleLines.forEach(function(line,i){ ctx.fillText(line, x, y+8+i*30); });
+    } else {
+      L.titleLines.forEach(function(line,i){ ctx.fillText(line, left, y+40+i*30); });
+    }
+    y+=L.h+18;
+  });
+  y+=8;
+  ctx.fillStyle=mut; ctx.font=fontNote;
+  const noteDrawn=[];
+  noteBlocks.forEach(function(block){ block.forEach(function(line){ ctx.fillText(line, pad, y); noteDrawn.push(line); y+=28; }); });
+  if(noteLines.length) y+=8;
+  discLines.forEach(function(line){ ctx.fillText(line, pad, y); y+=28; });
+  y+=16;
+  ctx.fillStyle=acc; ctx.font=fontUrl;
+  ctx.fillText('petpolicycheck.com/titer-calculator', pad, y);
+  y+=24;
+  window.__ppcTiterCardMeta={width:W,height:H,lastY:y,gap:H-y,steps:steps.length,discLines:discLines.length,noteLines:noteLines.length,notes:notes,noteDrawn:noteDrawn,fitted:y<=H-24};
+  const a=document.createElement('a'); a.download='ppc-titer-countdown.png'; a.href=c.toDataURL('image/png'); a.click();
+}
+function boot(){
+  const q=new URLSearchParams(location.search);
+  const XD=window.PPCTiterDest;
+  if(q.get('dest')&&(DEST[q.get('dest')]||(XD&&XD.has(q.get('dest'))))) $('dest').value=q.get('dest');
+  if(XD&&XD.buildOrigin) XD.buildOrigin();
+  if(q.get('fly')) $('fly').value=q.get('fly');
+  if(q.get('test')) $('test').value=q.get('test');
+  if(q.get('pet')) $('pet').value=q.get('pet');
+  $('go').onclick=run; $('png').onclick=card;
+  const onFields=()=>{ if($('fly').value||$('test').value) run(); else { $('out').innerHTML=''; if(XD) XD.renderFacts($('dest').value); } };
+  ['input','change'].forEach(ev=>{
+    ['fly','test','dest','pet'].forEach(function(id){ $(id).addEventListener(ev,onFields); });
+  if(ev==='change'){ const os=$('titer-origin'); if(os) os.addEventListener('change',()=>{ if(XD&&XD.setOrigin) XD.setOrigin(os.value); onFields(); }); }
+  });
+  if(q.get('fly')||q.get('test')||(q.get('dest')&&XD&&XD.has(q.get('dest'))&&!XD.isLegacy(q.get('dest'))&&XD.calc(q.get('dest')).unverified)) run();
+}
+window.addEventListener('DOMContentLoaded',()=>{ const XD=window.PPCTiterDest; if(XD&&XD.ready) XD.ready.then(boot,boot); else boot(); });
+window.addEventListener('ppc:lang',()=>{ const XD=window.PPCTiterDest; if(XD) XD.addOptions(); if(XD&&XD.buildOrigin) XD.buildOrigin(); if($('out').innerHTML) run(); });
+})();
+</script>
+
+</main>
+<footer class="foot foot-compact">
+<div class="wrap cols">
+<div class="fbrand"><p class="wm"><span translate="no">PetPolicyCheck</span></p><p data-i18n="site.foot.rules">항공사 반려동물 규정은 수시로 변경됩니다. 예약 전 반드시 해당 항공사와 목적지 공식 당국에 확인해 주십시오. 본 사이트의 정보는 법률 또는 수의학적 자문이 아닙니다.</p><p class="soc"><a href="https://www.facebook.com/profile.php?id=61596615981846" rel="noopener" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.83c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.78-.75 8.44-4.91 8.44-9.93z"/></svg></a><a href="https://x.com/PetPolicyCheck" rel="noopener" target="_blank" aria-label="X"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.725-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></p></div>
+<div><h4 data-i18n="site.foot.plan">여행 계획</h4><ul><li><a href="/ko/planner/" data-i18n="site.foot.planner">여행 플래너</a></li><li><a href="/ko/airlines/" data-i18n="site.foot.airlines">항공사 규정</a></li><li><a href="/ko/airlines/compare/" data-i18n="site.foot.compare">항공사 비교</a></li><li><a href="/ko/passport/" data-i18n="site.foot.passport"><span translate="no">Paw Passport</span></a></li><li><a href="/ko/trip-passes/" data-i18n="site.foot.passes"><span translate="no">Trip Pass</span></a></li><li><a href="/ko/countries/uae.html">아랍에미리트 입국 가이드</a></li><li><a href="/ko/airport/DXB/"><span translate="no">DXB</span> 두바이 공항 가이드</a></li></ul></div>
+<div><h4 data-i18n="site.foot.shop">쇼핑 및 커뮤니티</h4><ul><li><a href="/ko/products/" data-i18n="site.nav.products">용품</a></li><li><a href="/forum/" data-i18n="nav.forum">포럼</a></li><li><a href="/forum/pet-travel-stories/" data-i18n="site.foot.stories">여행 후기</a></li><li><a href="/ko/pro/" data-i18n="site.foot.pro">기업용 <span translate="no">Pet Desk</span></a></li></ul></div>
+<div><h4 data-i18n="site.foot.aboutcol">안내</h4><ul><li><a href="/about.html" data-i18n="site.foot.about">소개 및 면책조항</a></li><li><a href="/terms.html" data-i18n="site.foot.terms">이용약관</a></li><li><a href="/refund-policy.html" data-i18n="site.foot.refund">환불 정책</a></li><li><a href="/privacy.html" data-i18n="site.foot.privacy">개인정보처리방침</a></li><li><a href="/contact.html" data-i18n="site.foot.contact">문의하기</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">여행 블로그</a></li></ul></div>
+</div>
+<div class="wrap"><p class="disc"><span data-i18n="site.foot.copyright">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/terms.html">Terms</a>.</span></p></div>
+</footer>
+<script src="/assets/site-search.js?v=20261207name1" defer></script>
+<script src="/assets/ppc-header.js?v=20261110footerk9" defer></script>
+<script src="/assets/js/ppc-metro.js?v=20261216lang8" defer></script><script src="/assets/js/ppc-ticket-frames.js?v=20261202es1" defer></script>
+<script defer src="/assets/js/ppc-cookie.js?v=20261219p11"></script>
+</body></html>
