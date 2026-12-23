@@ -88,7 +88,7 @@
   }, true);
 
   /* v11 (Marc 03/12): most-visited stations in PCC 2.0 red; English paths (language prefix stripped) */
-  var TOP = { "/airlines/": 1, "/airlines/compare/": 1, "/crate-calculator/": 1, "/passport/": 1, "/countries/": 1, "/?view=map": 1, "/trip-passes/": 1, "/military/": 1, "/pro/": 1 };
+  var TOP = { "/airlines/": 1, "/airlines/compare/": 1, "/crate-calculator/": 1, "/passport/": 1, "/countries/": 1, "/?view=map": 1, "/trip-passes/": 1, "/military/": 1, "/pro/": 1, "/planner/": 1 }; /* 23/12/2026 (Marc): Planner = major red top station on Line 5 */
   function isTop(u) { return !!TOP[String(u).replace(/^\/(es|fr|de|it|ja|ko)(?=\/)/, "")]; }
   function esc(t) { return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;"); }
   function norm(p) { p = (p || "/").replace(/index\.html$/, ""); return p || "/"; }
