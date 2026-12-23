@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html class="intro-lock" data-ppc-locale="ja" lang="ja"><head>
+<html data-ppc-locale="ja" lang="ja"><head>
 <meta charset="utf-8"/>
 <script>/*ppc-pro-head 20261216: Pro plan stored on this device by the Desk -> class ppc-pro on <html> before first paint (no flash of promos/Amazon). Visitors: no class, no change.*/(function(){var h=document.documentElement;function P(){try{var s=JSON.parse(localStorage.getItem('petdesk')||'null'),p=JSON.parse(localStorage.getItem('pd_plan')||'null');return !!(s&&s.token&&p&&p.plan==='pro'&&Date.now()-(+p.at||0)<14*864e5)}catch(e){return false}}window.PPCProHead={sync:function(){try{h.classList.toggle('ppc-pro',P())}catch(e){}}};window.PPCProHead.sync()})();</script><style>html.ppc-pro .ppc-trip-pass,html.ppc-pro .pl2-passes,html.ppc-pro .pl2-pass,html.ppc-pro .tp-cta,html.ppc-pro .cc-b2b,html.ppc-pro .cc-prods,html.ppc-pro .c-prod,html.ppc-pro .ppc-amazon-sizes,html.ppc-pro .ppc-amz-specs,html.ppc-pro .ppc-xmas-products,html.ppc-pro a[href*="gumroad.com/l/"],html.ppc-pro a[href*="amazon.com"],html.ppc-pro a[href*="amazon.co."],html.ppc-pro a[href*="amzn.to"],html.ppc-pro [data-pro-hide],html.ppc-pro li:has(>a[href*="amazon."]:only-child),html.ppc-pro li:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p:has(>a[href*="amazon."]:only-child),html.ppc-pro p:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p.disc.small,html.ppc-pro p.cc-pdisc,html.ppc-pro p.pj4-disc,html.ppc-pro p.g-disc,html.ppc-pro .g-disc-bottom,html.ppc-pro [data-i18n="site.foot.aff"]{display:none!important}html.ppc-pro li:has(>a[href$="/trip-passes/"]),html.ppc-pro svg a[href$="/trip-passes/"],html.ppc-pro a.pl2-red[href$="/trip-passes/"]{display:none!important}html.ppc-pro body{padding-bottom:40px}html.ppc-pro body.intro-home .intro{top:var(--pp-ban,132px)!important;bottom:0!important;height:auto!important}@media print{html.ppc-pro body{padding-bottom:0}}</style>
 <script>/* ppc-lang-guard 20261129b1: the page language follows the URL (or ?lang=, or a language the visitor clicked), never the browser language. */(function(){var d=document.documentElement,m=location.pathname.match(/^\/(es|it|fr|de|ja)(?=\/|$)/);try{var s=localStorage,L=['en','es','it','fr','de','ja'],q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2).toLowerCase();if(m)s.setItem('ppc_lang',m[1]);else if(L.indexOf(q)>=0)s.setItem('ppc_lang',q);else if(s.getItem('ppc_lang_explicit')!=='1'||L.indexOf(s.getItem('ppc_lang')||'')<0)s.setItem('ppc_lang','en');}catch(e){}d.classList.add('ppc-boot');document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){d.classList.remove('ppc-boot');},0);});})();</script><style>/* ppc-boot 20261129b1: inner content stays hidden until the metro strip and boarding-pass frames are built (no layout jump); CSS fallback after 2.5s. */html.ppc-boot body>*:not(header):not(.skip){visibility:hidden;animation:ppcBootReveal 0s linear 2.5s forwards}@keyframes ppcBootReveal{to{visibility:visible}}</style>
@@ -96,9 +96,9 @@
     }
     if (!location.hash) {
       if (!wantsMap()) {
-        document.documentElement.classList.add('intro-lock');
+        /* intro-lock removed for SEO 2026-12-23 */
         document.documentElement.classList.remove('map-view');
-        if (document.body) document.body.classList.add('intro-home');
+        /* intro-home removed for SEO 2026-12-23 */
         pinTop();
       }
       return;
@@ -140,25 +140,6 @@
 })();
 </script>
 <!-- intro-fold:20261030i -->
-<style id="intro-fold-critical">
-/* Page 1 cannot scroll and cannot show the map, even if intro-a.css?v=20261129b4 is late. */
-html.intro-lock,html.intro-lock body.intro-home{height:100vh !important;height:100dvh !important;max-height:100dvh !important;overflow:hidden !important;overscroll-behavior:none !important}
-html.intro-lock body.intro-home > section.intro{position:fixed !important;inset:0 !important;z-index:5 !important;display:flex !important;flex-direction:column !important;box-sizing:border-box !important;height:100vh !important;height:100dvh !important;max-height:100dvh !important;overflow:hidden !important;padding-bottom:18px !important;background:#0b1719 !important}
-html.intro-lock body.intro-home > main,html.intro-lock .intro-spacer,html.intro-lock .intro-id{display:none !important}
-html.intro-lock body.intro-home > section.intro > div.wrap{flex:1 1 auto !important;min-height:0 !important;display:flex !important;flex-direction:column !important;width:100%}
-html.intro-lock .vas-grid{flex:1 1 auto !important;min-height:0 !important;overflow:hidden !important}
-/* After the intro unlocks, hide only the Paw Passport block and show the site header.
-   Homepage sections under the map stay in the page. */
-.map-nav{display:none !important}
-html:not(.intro-lock) .map-nav{display:block !important}
-html:not(.intro-lock) section.intro,html:not(.intro-lock) .intro-spacer,html:not(.intro-lock) .intro-id{display:none !important}
-/* Mobile intro scroll 2026-11-11: desktop >=1100 keeps overflow hidden. */
-@media (max-width:1099px){
-html.intro-lock body.intro-home > section.intro,html.ppc-preview.intro-lock body.intro-home > section.intro{top:var(--preview-h, 0px) !important;right:0 !important;bottom:0 !important;left:0 !important;height:auto !important;min-height:0 !important;max-height:none !important;overflow-x:hidden !important;overflow-y:auto !important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding-bottom:max(16px, env(safe-area-inset-bottom, 0px)) !important}
-html.intro-lock body.intro-home > section.intro > div.wrap{flex:0 0 auto !important;height:auto !important;max-height:none !important}
-html.intro-lock .vas-grid{overflow:visible !important;flex:0 0 auto !important}
-}
-</style>
 <script>
 /* Mobile intro scroll 2026-11-11. Measures sticky offsets. No-op at >=1100px. */
 (function () {
@@ -343,7 +324,7 @@ html.map-view #world-map{width:100%;height:100%}
 @media (max-width:900px){.book-home .bh-grid{grid-template-columns:1fr;gap:14px}}
 @media (max-width:480px){.book-home .book-g{padding:14px 14px 12px}}
 </style><link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
-<link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261223bg2">
+<link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261223pcc2"><link rel="stylesheet" href="/assets/css/pcc2-lot1.css?v=20261223pcc2">
 <!-- Meta Pixel Code (Meta Pixel 1150421140952610): loads only after the visitor accepts optional cookies in the cookie banner (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). No noscript pixel, so no hit without consent. -->
 <script>
 (function(){
@@ -368,26 +349,77 @@ html.map-view #world-map{width:100%;height:100%}
 </script>
 <!-- End Meta Pixel Code -->
 </head>
-<body class="v-c intro-home"><section aria-label="Paw Passport" class="intro">
-<svg aria-hidden="true" class="paw-defs" focusable="false" height="0" width="0"><defs><lineargradient id="pawGold" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#f3dc98"></stop><stop offset=".55" stop-color="#d9b765"></stop><stop offset="1" stop-color="#bf9440"></stop></lineargradient><symbol id="paw-cat" viewbox="0 0 200 170"><g><ellipse cx="33" cy="62" rx="17" ry="20" transform="rotate(-28 33 62)"></ellipse><ellipse cx="74" cy="31" rx="19" ry="22" transform="rotate(-9 74 31)"></ellipse><ellipse cx="126" cy="31" rx="19" ry="22" transform="rotate(9 126 31)"></ellipse><ellipse cx="167" cy="62" rx="17" ry="20" transform="rotate(28 167 62)"></ellipse><path d="M100 66c34 0 62 20 74 46 10 22 2 50-26 52-20 1-30-9-48-9s-28 10-48 9c-28-2-36-30-26-52 12-26 40-46 74-46z"></path></g></symbol><symbol id="paw-cat-real" viewbox="0 0 200 190"><g><ellipse cx="37" cy="83" rx="16.5" ry="22" transform="rotate(-32 37 83)"></ellipse><ellipse cx="76" cy="43" rx="17.5" ry="24.5" transform="rotate(-11 76 43)"></ellipse><ellipse cx="125" cy="41" rx="17.5" ry="25" transform="rotate(12 125 41)"></ellipse><ellipse cx="164" cy="80" rx="16.5" ry="21.5" transform="rotate(31 164 80)"></ellipse><path d="M101 91C114 89 127 95 137 102 147 109 153 118 156 128 161 141 163 154 157 165 151 176 139 179 130 175 124 172 120 168 114 171 108 175 94 176 87 171 81 167 77 170 71 174 62 179 50 176 44 166 37 155 39 139 46 125 52 113 61 103 73 97 82 92 92 90 101 91Z"></path></g></symbol></defs></svg>
-<header class="wrap brandbar"><img alt="Paw Passportのロゴ：2匹の猫とシーズー" height="128" src="/assets/img/logo-mark-header.png" width="167"/><div><h1><span>Paw</span> Passport</h1><p class="brand-sub" data-i18n="home.intro.sub">ペット旅行ガイドと規定</p></div></header>
-<div aria-hidden="true" class="intro-rule"><svg aria-hidden="true" viewbox="0 0 200 170"><use href="#paw-cat"></use></svg></div>
-<div class="wrap"><div class="vas-grid">
-<div class="vas-art"><div class="va-hero glow"><picture><source height="600" media="(max-width:700px)" srcset="/assets/img/hero-passport-red-mobile.webp" width="750"/><img alt="搭乗券が挟まれたPaw Passport、ペットの健康証明書、ホテルのルームキー" decoding="async" fetchpriority="high" height="900" src="/assets/img/hero-passport-red-desktop.webp" srcset="/assets/img/hero-passport-red-desktop.webp 1x, /assets/img/hero-passport-red-desktop@1.5x.webp 1.5x" width="1200"/></picture></div>
-<div class="vas-enter"><a class="paw paw-cat paw-gold paw-real" href="/ja/countries/usa-map.html"><svg aria-hidden="true" class="paw-bg" focusable="false" viewbox="0 0 200 190"><use href="#paw-cat-real"></use></svg><span class="paw-in"><span class="paw-t" data-i18n="home.intro.begin">旅を始める</span></span></a></div><p class="intro-biz"><a data-i18n="home.intro.biz" href="/ja/pro/">法人向け →</a></p></div>
-<aside aria-labelledby="intro-story-h" class="intro-story" id="intro-story"><h2 data-i18n="home.story.h2" id="intro-story-h">なぜ作ったのか</h2>
-<div class="body"><p data-i18n="home.story.p1">2016年、私たちは2匹の猫リリとリルとともにフランスを離れ、韓国へ向かいました。愛があれば足りると思っていました。そうではありませんでした。</p><p data-i18n="home.story.p2">アシアナ航空の機内で猫を2匹連れていくと、隣同士に座れませんでした。通路の向こうの妻を見ながら、座席下のわずかなスペースには小さすぎるキャリーの中でリルが震えているのを見ていました。エンジンが轟き、客室は揺れ続けました。猫にとってその騒音は地獄のようなものです。リルは外へ出ようともがき、バッグから逃げようとして足を傷つけました。今でもその音が聞こえます。</p><p data-i18n="home.story.p3">息を整え、身を隠し、落ち着くためにトイレへ連れて行かせてほしいと客室乗務員に懇願しました。ようやく許可が出ました。その狭いトイレで、怯える白黒の猫を胸に抱き、二度とどの家族にも——私たちの家族にも、誰の家族にも——準備なしでこんなフライトをさせまいと誓いました。</p><p data-i18n="home.story.p4">リリも自分のキャリーの中で静かにいて、新しい始まりであるはずの旅を、私たちは何時間も離れて座り続けました。それは生存のように感じられました。韓国に着いたとき、疲れ果て罪悪感に沈みながら、一つだけ確信していました。ペットの旅には明確なルール、実際のキャリーサイズ、そして厳しい側の物語を生きた人が必要だ、と。</p><p data-i18n="home.story.p5">今はシーズーのFutureも家族の一員です。航空会社ごと、ルールごとに、私たちのように苦労して学ばなくていいように、Paw Passportを作りました。公式ソースで確認した規則で、あなたの犬や猫が、今も覚えているあのパニックなしに世界を渡れるように。</p><p data-i18n="home.story.p6">だから私はPetPolicyCheckを作りました。誰も準備不足のまま同じ思いをしないように。このサイトは、搭乗前の準備に役立つ規則や実用的な情報をまとめたものです。航空会社や公的機関に代わるものではありませんので、出発前に必ず直接ご確認ください。</p></div>
-<div class="sig"><span data-i18n="home.story.sig">Marc LEVRAT、創設者</span> <svg aria-hidden="true" viewbox="0 0 200 170"><use href="#paw-cat"></use></svg><svg aria-hidden="true" viewbox="0 0 200 170"><use href="#paw-cat"></use></svg></div>
-</aside>
-</div></div>
-<div aria-hidden="true" class="intro-spacer"></div>
-<footer class="intro-id"><div class="wrap"><span class="as-fbrand">PetPolicyCheck</span><span class="dot">·</span><a href="https://petpolicycheck.com/ja/">petpolicycheck.com</a><span class="dot">·</span><span data-i18n="home.intro.tagline">犬・猫の渡航ルールを公式情報源で確認</span></div></footer>
-</section><svg aria-hidden="true" id="ppc-pst-sprite" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><symbol fill="none" id="pst-map" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8.6"></circle><path d="M3.4 12h17.2M12 3.4c2.4 2.5 3.6 5.4 3.6 8.6s-1.2 6.1-3.6 8.6M12 3.4C9.6 5.9 8.4 8.8 8.4 12s1.2 6.1 3.6 8.6"></path></symbol><symbol fill="none" id="pst-flight" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M12 2.9c.85 0 1.45.85 1.45 2.1v4.5l6.8 4v1.9l-6.8-2v4.1l2.1 1.6v1.6L12 19.8l-3.55.9v-1.6l2.1-1.6v-4.1l-6.8 2v-1.9l6.8-4V5c0-1.25.6-2.1 1.45-2.1Z"></path></symbol><symbol fill="none" id="pst-hotel" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M3.5 6.5v12M20.5 18.5V14a3 3 0 0 0-3-3H11v3.5M3.5 14.5h17M3.5 17.5h17"></path><circle cx="7.1" cy="11.6" r="1.7"></circle></symbol><symbol fill="none" id="pst-ground" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M5.2 17.2h13.6a1 1 0 0 0 1-1v-3l-2.1-4.9a1.6 1.6 0 0 0-1.5-1H7.8a1.6 1.6 0 0 0-1.5 1l-2.1 4.9v3a1 1 0 0 0 1 1ZM4.4 12.8h15.2M7 17.2v2.1M17 17.2v2.1"></path><path d="M7.4 15h1.2M15.4 15h1.2"></path></symbol><symbol fill="none" id="pst-shop" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M5.6 8.2h12.8l-.9 11.1a1 1 0 0 1-1 .9H7.5a1 1 0 0 1-1-.9L5.6 8.2Z"></path><path d="M9 10.6V7a3 3 0 0 1 6 0v3.6"></path></symbol><symbol fill="none" id="pst-law" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M12 4.2v15M8.2 19.4h7.6M5.4 7.4h13.2M12 4.2l-.01.01"></path><path d="M5.4 7.6 3 13a2.4 2.4 0 0 0 4.8 0L5.4 7.6ZM18.6 7.6 16.2 13a2.4 2.4 0 0 0 4.8 0l-2.4-5.4Z"></path></symbol><symbol fill="none" id="pst-grooming" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><circle cx="6.6" cy="17.4" r="2.6"></circle><circle cx="17.4" cy="17.4" r="2.6"></circle><path d="M8.5 15.6 16.4 4.2M15.5 15.6 7.6 4.2M12 11.3v.01"></path><path d="M19.6 4.4v2.4M18.4 5.6h2.4"></path></symbol><symbol fill="none" id="pst-forum" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M5 4.8h14a1.5 1.5 0 0 1 1.5 1.5v8.2A1.5 1.5 0 0 1 19 16h-7.6l-4.6 3.6V16H5a1.5 1.5 0 0 1-1.5-1.5V6.3A1.5 1.5 0 0 1 5 4.8Z"></path><path d="M7.8 9.2h8.4M7.8 12h5.4"></path></symbol><symbol fill="none" id="pst-b2b" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><rect height="12" rx="1.5" width="17" x="3.5" y="7"></rect><path d="M8 7V5.8A2.2 2.2 0 0 1 10.2 3.6h3.6A2.2 2.2 0 0 1 16 5.8V7M3.5 12h17"></path></symbol><symbol fill="none" id="pst-vet" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M10 4.2h4v5.8h5.8v4H14v5.8h-4V14H4.2v-4H10V4.2Z"></path></symbol><symbol fill="none" id="pst-k9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M6.2 5.2 4 10.2l2.6 1.1v3.4a5.4 5.4 0 0 0 10.8 0v-3.4l2.6-1.1-2.2-5-3.3 2.2H9.5L6.2 5.2Z"></path><path d="M10 12h.01M14 12h.01M11 15.4h2l-1 1.1-1-1.1Z"></path></symbol><symbol fill="none" id="pst-service" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M4.6 12.6h14.8v5.2a1.6 1.6 0 0 1-1.6 1.6H6.2a1.6 1.6 0 0 1-1.6-1.6v-5.2Z"></path><path d="M9 12.6V8.4a3 3 0 0 1 6 0v4.2M12 14.6v3M10.5 16.1h3"></path></symbol><symbol fill="none" id="pst-veterans" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M12 3.2 19 6v5.4c0 4.6-3 7.9-7 9.4-4-1.5-7-4.8-7-9.4V6l7-2.8Z"></path><path d="m12 8 1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 13.93l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38L12 8Z"></path></symbol><symbol fill="none" id="pst-adoptions" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M3.8 11.5 12 4.2l8.2 7.3"></path><path d="M5.6 10.6v9.2h12.8v-9.2"></path><path d="M10 19.8v-5.4h4v5.4"></path></symbol><symbol fill="none" id="pst-news" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M5 5.6h11.2A1.6 1.6 0 0 1 17.8 7.2v11.6H6.6A1.6 1.6 0 0 1 5 17.2V5.6Z"></path><path d="M17.8 9.2h1.8A1.4 1.4 0 0 1 21 10.6v7.4a2 2 0 0 1-2 2H6.8"></path><path d="M7.6 8.8h6.8M7.6 11.6h6.8M7.6 14.4h4.6"></path></symbol></svg>
+<body class="v-c pcc2-home"><svg aria-hidden="true" id="ppc-pst-sprite" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><symbol fill="none" id="pst-map" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8.6"></circle><path d="M3.4 12h17.2M12 3.4c2.4 2.5 3.6 5.4 3.6 8.6s-1.2 6.1-3.6 8.6M12 3.4C9.6 5.9 8.4 8.8 8.4 12s1.2 6.1 3.6 8.6"></path></symbol><symbol fill="none" id="pst-flight" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M12 2.9c.85 0 1.45.85 1.45 2.1v4.5l6.8 4v1.9l-6.8-2v4.1l2.1 1.6v1.6L12 19.8l-3.55.9v-1.6l2.1-1.6v-4.1l-6.8 2v-1.9l6.8-4V5c0-1.25.6-2.1 1.45-2.1Z"></path></symbol><symbol fill="none" id="pst-hotel" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M3.5 6.5v12M20.5 18.5V14a3 3 0 0 0-3-3H11v3.5M3.5 14.5h17M3.5 17.5h17"></path><circle cx="7.1" cy="11.6" r="1.7"></circle></symbol><symbol fill="none" id="pst-ground" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M5.2 17.2h13.6a1 1 0 0 0 1-1v-3l-2.1-4.9a1.6 1.6 0 0 0-1.5-1H7.8a1.6 1.6 0 0 0-1.5 1l-2.1 4.9v3a1 1 0 0 0 1 1ZM4.4 12.8h15.2M7 17.2v2.1M17 17.2v2.1"></path><path d="M7.4 15h1.2M15.4 15h1.2"></path></symbol><symbol fill="none" id="pst-shop" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M5.6 8.2h12.8l-.9 11.1a1 1 0 0 1-1 .9H7.5a1 1 0 0 1-1-.9L5.6 8.2Z"></path><path d="M9 10.6V7a3 3 0 0 1 6 0v3.6"></path></symbol><symbol fill="none" id="pst-law" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M12 4.2v15M8.2 19.4h7.6M5.4 7.4h13.2M12 4.2l-.01.01"></path><path d="M5.4 7.6 3 13a2.4 2.4 0 0 0 4.8 0L5.4 7.6ZM18.6 7.6 16.2 13a2.4 2.4 0 0 0 4.8 0l-2.4-5.4Z"></path></symbol><symbol fill="none" id="pst-grooming" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><circle cx="6.6" cy="17.4" r="2.6"></circle><circle cx="17.4" cy="17.4" r="2.6"></circle><path d="M8.5 15.6 16.4 4.2M15.5 15.6 7.6 4.2M12 11.3v.01"></path><path d="M19.6 4.4v2.4M18.4 5.6h2.4"></path></symbol><symbol fill="none" id="pst-forum" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M5 4.8h14a1.5 1.5 0 0 1 1.5 1.5v8.2A1.5 1.5 0 0 1 19 16h-7.6l-4.6 3.6V16H5a1.5 1.5 0 0 1-1.5-1.5V6.3A1.5 1.5 0 0 1 5 4.8Z"></path><path d="M7.8 9.2h8.4M7.8 12h5.4"></path></symbol><symbol fill="none" id="pst-b2b" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><rect height="12" rx="1.5" width="17" x="3.5" y="7"></rect><path d="M8 7V5.8A2.2 2.2 0 0 1 10.2 3.6h3.6A2.2 2.2 0 0 1 16 5.8V7M3.5 12h17"></path></symbol><symbol fill="none" id="pst-vet" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M10 4.2h4v5.8h5.8v4H14v5.8h-4V14H4.2v-4H10V4.2Z"></path></symbol><symbol fill="none" id="pst-k9" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M6.2 5.2 4 10.2l2.6 1.1v3.4a5.4 5.4 0 0 0 10.8 0v-3.4l2.6-1.1-2.2-5-3.3 2.2H9.5L6.2 5.2Z"></path><path d="M10 12h.01M14 12h.01M11 15.4h2l-1 1.1-1-1.1Z"></path></symbol><symbol fill="none" id="pst-service" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M4.6 12.6h14.8v5.2a1.6 1.6 0 0 1-1.6 1.6H6.2a1.6 1.6 0 0 1-1.6-1.6v-5.2Z"></path><path d="M9 12.6V8.4a3 3 0 0 1 6 0v4.2M12 14.6v3M10.5 16.1h3"></path></symbol><symbol fill="none" id="pst-veterans" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M12 3.2 19 6v5.4c0 4.6-3 7.9-7 9.4-4-1.5-7-4.8-7-9.4V6l7-2.8Z"></path><path d="m12 8 1.15 2.35 2.6.38-1.88 1.83.44 2.59L12 13.93l-2.31 1.22.44-2.59-1.88-1.83 2.6-.38L12 8Z"></path></symbol><symbol fill="none" id="pst-adoptions" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M3.8 11.5 12 4.2l8.2 7.3"></path><path d="M5.6 10.6v9.2h12.8v-9.2"></path><path d="M10 19.8v-5.4h4v5.4"></path></symbol><symbol fill="none" id="pst-news" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M5 5.6h11.2A1.6 1.6 0 0 1 17.8 7.2v11.6H6.6A1.6 1.6 0 0 1 5 17.2V5.6Z"></path><path d="M17.8 9.2h1.8A1.4 1.4 0 0 1 21 10.6v7.4a2 2 0 0 1-2 2H6.8"></path><path d="M7.6 8.8h6.8M7.6 11.6h6.8M7.6 14.4h4.6"></path></symbol></svg>
 <main id="main">
 <header class="top map-nav"><div class="wrap">
 <a aria-label="PetPolicyCheck — ホーム" class="brand" href="/ja/"><span class="lbadge"><img alt="PetPolicyCheck" height="48" src="/assets/img/logo-mark-header.png" width="62"/></span></a>
 <nav aria-label="メイン" class="nav menu" id="site-menu"><a data-i18n="site.nav.map" href="/ja/?view=map">世界地図</a><a href="/ja/countries/usa.html#federal">法規</a><a href="/ja/vet-info/">獣医</a><a href="/ja/airlines/">飛行機</a><a href="/ja/hotels/">ホテル</a><a data-i18n="site.nav.grooming" href="/ja/grooming/">グルーミング</a><a data-i18n="site.nav.products" href="/products/gifts/" class="ppc-xmas-products" aria-label="製品 — ペットへのクリスマスギフト"><span class="ppc-xmas-lbl">製品</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a data-i18n="site.nav.rides" href="/ja/taxi/">移動</a><span aria-hidden="true" class="nav-group-sep"></span><a data-i18n="site.nav.forum" href="/ja/forum/">フォーラム</a><a href="/ja/k9/">K9</a><a href="/ja/veterans/#service-dog-support">補助犬</a><a class="nav-vet" data-i18n="site.nav.veterans" href="/ja/veterans/">退役軍人</a><a data-i18n="site.nav.adoptions" href="/adoptions/">里親</a><a data-i18n="site.nav.news" href="/news/">ニュース</a><a class="nav-biz" data-i18n="site.nav.pro" href="/ja/pro/">法人向け</a><a class="menu-only sub" href="/ja/#compare">比較</a><a class="menu-only sub" href="/ja/#gear">ガイド</a><a class="menu-only sub" href="/ja/updates.html">更新情報</a><a class="menu-only sub" href="/ja/about.html">概要</a></nav><button aria-controls="site-menu" aria-expanded="false" class="menu-btn" type="button"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><span data-i18n="site.nav.menu">メニュー</span></button>
 </div></header>
+<!-- PCC 2.0 Lot 1 + Critical Homepage SEO Fix (2026-12-23) -->
+<section class="pcc2-hero-wrap" aria-label="PetPolicyCheck overview">
+  <div class="pcc2-frame pcc2-hero">
+    <div class="pcc2-hero__top">
+      <p class="pcc2-hero__kicker"><span translate="no">PetPolicyCheck</span> &middot; 公式情報に基づくペット旅行ガイド</p>
+      <span class="pcc2-hero__badge">航空会社・各国公式ルール確認済み</span>
+    </div>
+    <h1>犬・猫と飛行機で旅行：航空会社のペット規定・渡航ルール・費用ガイド</h1>
+    <p class="pcc2-hero__sub">主要航空会社の機内持込・貨物室ルールを比較し、各国の入国条件やペット同伴旅行の総額予算を公式情報から確認できます。</p>
+    <div class="pcc2-hero__actions">
+      <a class="pcc2-btn pcc2-btn--green" href="/ja/planner/">旅行予算プランナーを開く <span aria-hidden="true">&rarr;</span></a>
+      <a class="pcc2-btn pcc2-btn--navy" href="/ja/airlines/compare/">航空会社を比較する <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="pcc2-metro-sec" aria-labelledby="tp-metro-h">
+  <div class="pcc2-metro-sec__head">
+    <h2 id="tp-metro-h">ペット旅行メトロマップ — 一般ゲート＆ミリタリーゲート</h2>
+    <p>一般向け8路線＋ミリタリー（PCS/K9）1路線で目的のガイドやツールへすぐアクセス。</p>
+  </div>
+  <div class="tp-yard" data-ppc-yard-full=""></div>
+</section>
+
+<section class="pcc2-pillars" id="pillar-guides" aria-labelledby="pcc2-pillars-h">
+  <header class="pcc2-pillars__head">
+    <h2 id="pcc2-pillars-h">よく検索される主要ペット旅行ガイド</h2>
+    <p>主要航空会社のペット規定、ペット可ホテルガイド、米国入国ルールへ直接アクセスできます。</p>
+  </header>
+  <div class="pcc2-pillars__grid">
+    <article class="pcc2-card pcc2-pillar-card pcc2-pillar-card--green">
+      <span class="pcc2-pillar-card__bar">主要航空会社</span>
+      <h3>主要航空会社のペット同伴ルール</h3>
+      <p class="pcc2-pillar-card__desc">機内持込キャリーの規定サイズ、貨物室ルール、料金・重量制限を公式サイトで検証。</p>
+      <ul class="pcc2-pillar-list">
+        <li><a href="/ja/airlines/air-canada.html"><span translate="no">Air Canada</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/ja/airlines/lufthansa.html"><span translate="no">Lufthansa</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/ja/airlines/emirates.html"><span translate="no">Emirates</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/ja/airlines/delta.html"><span translate="no">Delta</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/ja/airlines/united.html"><span translate="no">United</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+      </ul>
+    </article>
+    <article class="pcc2-card pcc2-pillar-card pcc2-pillar-card--copper">
+      <span class="pcc2-pillar-card__bar">ペット可ホテル</span>
+      <h3>主要都市のペット可ホテルガイド</h3>
+      <p class="pcc2-pillar-card__desc">ペット料金や体重制限を確認済みの人気都市ペット同伴ホテル特集。</p>
+      <ul class="pcc2-pillar-list">
+        <li><a href="/ja/hotels/pet-friendly-hotels-new-york.html"><span>ニューヨーク（NYC）のペット可ホテル</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/ja/hotels/pet-friendly-hotels-miami.html"><span>マイアミのペット可ホテル</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/ja/hotels/"><span>すべてのペット可ホテルガイドを見る</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+      </ul>
+    </article>
+    <article class="pcc2-card pcc2-pillar-card pcc2-pillar-card--red">
+      <span class="pcc2-pillar-card__bar">渡航ルール・ツール</span>
+      <h3>主要国ルール＆計画ツール</h3>
+      <p class="pcc2-pillar-card__desc">米国入国の公式ルール確認や、航空会社・総額予算の比較はこちらから。</p>
+      <ul class="pcc2-pillar-list">
+        <li><a href="/ja/countries/usa.html"><span>アメリカ（USA）— 犬・猫の入国ルール</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/ja/airlines/compare/"><span>航空会社ペット料金・機内比較ツール</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/ja/planner/"><span>ペット同伴旅行・総額予算プランナー</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+      </ul>
+    </article>
+  </div>
+</section>
+
 <aside aria-label="法人向けPaw Passport" class="biz-banner">
 <div class="biz-card">
 <span aria-hidden="true" class="biz-orn"></span>
@@ -488,5 +520,5 @@ html.map-view #world-map{width:100%;height:100%}
 <script defer="" src="/assets/site-search.js?v=20261207name1"></script>
 <script defer="" src="/assets/ppc-header.js?v=20261110petdesk"></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261219p11"></script>
-<script src="/assets/js/ppc-metro.js?v=20261216lang8" defer></script>
+<script src="/assets/js/ppc-metro.js?v=20261223pcc2" defer></script>
 </body></html>

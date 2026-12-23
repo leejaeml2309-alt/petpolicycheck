@@ -1,0 +1,658 @@
+/* PCC 2.0 Lot 1 — 2026-12-23
+   Palette validated by Marc (Dec 23, 2026):
+   - Official navy compass background: #061c3d (pcc2-compass-bg.svg?v=20261223bg2)
+   - Pearly white reading cards: #f7f4ec with crisp #061c3d text
+   - Thick 45-degree beveled double borders: bright pure white (#ffffff) + champagne gold (#e8c468)
+   - Harmonious deep saturated accents:
+       Velvet green #165b49 | Brick red #962f24 | Copper #8f4c1a | Champagne gold #e8c468
+*/
+:root {
+  --pcc2-navy: #061c3d;
+  --pcc2-navy-deep: #04132b;
+  --pcc2-pearl: #f7f4ec;
+  --pcc2-pearl-2: #efeadd;
+  --pcc2-white: #ffffff;
+  --pcc2-gold: #e8c468;
+  --pcc2-gold-dark: #8a6412;
+  --pcc2-green: #165b49;
+  --pcc2-green-soft: #e6f2ee;
+  --pcc2-red: #962f24;
+  --pcc2-red-soft: #faeae8;
+  --pcc2-copper: #8f4c1a;
+  --pcc2-copper-soft: #f9efe6;
+  --pcc2-ink: #061c3d;
+  --pcc2-ink-mut: #344a66;
+}
+
+/* ===== Thick 45-degree beveled double frame (white + champagne gold #e8c468) ===== */
+.pcc2-frame,
+.pcc2-card {
+  position: relative;
+  isolation: isolate;
+  background: var(--pcc2-white);
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+  box-sizing: border-box;
+}
+.pcc2-frame::before,
+.pcc2-card::before {
+  content: "";
+  position: absolute;
+  inset: 3.5px;
+  background: var(--pcc2-gold);
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+  pointer-events: none;
+  z-index: -2;
+}
+.pcc2-frame::after,
+.pcc2-card::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  background: var(--pcc2-fill, var(--pcc2-pearl));
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+  pointer-events: none;
+  z-index: -1;
+}
+.pcc2-frame > *,
+.pcc2-card > * {
+  position: relative;
+  z-index: 1;
+}
+.pcc2-frame--navy {
+  --pcc2-fill: #071d3f;
+  color: #f7f4ec;
+}
+.pcc2-frame--pearl,
+.pcc2-card {
+  --pcc2-fill: var(--pcc2-pearl);
+  color: var(--pcc2-ink);
+}
+
+/* Smaller chamfer variant for compact bars & sub-panels */
+.pcc2-frame--sm {
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+}
+.pcc2-frame--sm::before {
+  inset: 3px;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+}
+.pcc2-frame--sm::after {
+  inset: 6px;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+}
+
+/* ============================================================
+   PART A — HOMEPAGE (/, /fr/, /de/, /es/, /it/, /ja/)
+   ============================================================ */
+body.pcc2-home {
+  background: #061c3d url("../img/pcc2-compass-bg.svg?v=20261223bg2") 0 0/320px 320px repeat !important;
+  color: #f7f4ec;
+  overflow-x: clip;
+}
+body.pcc2-home main#main {
+  display: block !important;
+  visibility: visible !important;
+  padding-top: 12px;
+  padding-bottom: 40px;
+}
+
+/* Hero banner */
+.pcc2-hero-wrap {
+  max-width: 1200px;
+  margin: 0 auto 12px;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+.pcc2-hero {
+  padding: 18px 24px 16px;
+  --pcc2-fill: var(--pcc2-pearl);
+  color: var(--pcc2-ink);
+}
+.pcc2-hero__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+  border-bottom: 2px dashed rgba(143, 76, 26, 0.35);
+}
+.pcc2-hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font: 700 0.74rem/1.2 Inter, system-ui, sans-serif;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--pcc2-copper);
+}
+.pcc2-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  background: var(--pcc2-green);
+  color: #ffffff;
+  font: 700 0.72rem/1.2 Inter, system-ui, sans-serif;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px);
+}
+.pcc2-hero h1 {
+  margin: 0 0 10px;
+  font-family: var(--disp, Marcellus, Georgia, serif);
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.7vw, 2.25rem);
+  line-height: 1.18;
+  color: var(--pcc2-navy);
+  letter-spacing: -0.01em;
+}
+.pcc2-hero__sub {
+  margin: 0 0 12px;
+  font: 500 0.94rem/1.45 Inter, system-ui, sans-serif;
+  color: var(--pcc2-ink-mut);
+  max-width: 74ch;
+}
+.pcc2-hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 12px;
+  align-items: center;
+}
+.pcc2-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 20px;
+  font: 700 0.88rem/1.15 Inter, system-ui, sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  border: 2px solid var(--pcc2-gold);
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+.pcc2-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+.pcc2-btn--green {
+  background: var(--pcc2-green);
+  color: #ffffff !important;
+}
+.pcc2-btn--copper {
+  background: var(--pcc2-copper);
+  color: #ffffff !important;
+}
+.pcc2-btn--navy {
+  background: var(--pcc2-navy);
+  color: var(--pcc2-gold) !important;
+}
+.pcc2-btn--red {
+  background: var(--pcc2-red);
+  color: #ffffff !important;
+}
+
+/* Homepage 9-line Metro section */
+.pcc2-metro-sec {
+  max-width: 1200px;
+  margin: 0 auto 18px;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+.pcc2-metro-sec__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0 0 10px;
+}
+.pcc2-metro-sec__head h2 {
+  margin: 0;
+  font-family: var(--disp, Marcellus, Georgia, serif);
+  font-weight: 400;
+  font-size: 1.28rem;
+  color: var(--pcc2-gold);
+  letter-spacing: 0.02em;
+}
+.pcc2-metro-sec__head p {
+  margin: 0;
+  font: 500 0.85rem/1.35 Inter, system-ui, sans-serif;
+  color: #d9e3f2;
+}
+.pcc2-metro-sec .tp-yard {
+  margin: 0;
+}
+
+/* Pillar Links Section (USA, NYC/Miami Hotels, Top 5 Airlines) */
+.pcc2-pillars {
+  max-width: 1200px;
+  margin: 0 auto 26px;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+.pcc2-pillars__head {
+  margin: 0 0 14px;
+}
+.pcc2-pillars__head h2 {
+  margin: 0 0 4px;
+  font-family: var(--disp, Marcellus, Georgia, serif);
+  font-weight: 400;
+  font-size: 1.4rem;
+  color: var(--pcc2-gold);
+}
+.pcc2-pillars__head p {
+  margin: 0;
+  font: 500 0.9rem/1.4 Inter, system-ui, sans-serif;
+  color: #dce5f2;
+}
+.pcc2-pillars__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.pcc2-pillar-card {
+  padding: 20px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pcc2-pillar-card__bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 4px 12px;
+  font: 700 0.72rem/1.2 Inter, system-ui, sans-serif;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+}
+.pcc2-pillar-card--green .pcc2-pillar-card__bar { background: var(--pcc2-green); }
+.pcc2-pillar-card--copper .pcc2-pillar-card__bar { background: var(--pcc2-copper); }
+.pcc2-pillar-card--red .pcc2-pillar-card__bar { background: var(--pcc2-red); }
+
+.pcc2-pillar-card h3 {
+  margin: 0;
+  font-family: var(--disp, Marcellus, Georgia, serif);
+  font-weight: 400;
+  font-size: 1.18rem;
+  color: var(--pcc2-navy);
+}
+.pcc2-pillar-card__desc {
+  margin: 0;
+  font: 500 0.86rem/1.45 Inter, system-ui, sans-serif;
+  color: var(--pcc2-ink-mut);
+}
+.pcc2-pillar-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.pcc2-pillar-list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #ffffff;
+  border: 1.5px solid rgba(6, 28, 61, 0.16);
+  border-left: 4px solid var(--pcc2-accent, var(--pcc2-green));
+  color: var(--pcc2-navy) !important;
+  text-decoration: none;
+  font: 700 0.88rem/1.25 Inter, system-ui, sans-serif;
+  transition: background 0.14s ease, border-color 0.14s ease, transform 0.14s ease;
+}
+.pcc2-pillar-card--green .pcc2-pillar-list a { --pcc2-accent: var(--pcc2-green); }
+.pcc2-pillar-card--copper .pcc2-pillar-list a { --pcc2-accent: var(--pcc2-copper); }
+.pcc2-pillar-card--red .pcc2-pillar-list a { --pcc2-accent: var(--pcc2-red); }
+
+.pcc2-pillar-list a:hover {
+  background: var(--pcc2-pearl-2);
+  border-color: var(--pcc2-accent);
+  transform: translateX(2px);
+}
+.pcc2-pillar-list a span.arr {
+  color: var(--pcc2-accent);
+  font-weight: 800;
+}
+
+/* Homepage existing sections upgraded to PCC 2.0 frames & pearly white cards */
+body.pcc2-home .biz-card,
+body.pcc2-home .mapcard,
+body.pcc2-home .ppc-com .ppc-card,
+body.pcc2-home .ppc-journey,
+body.pcc2-home .ppc-support,
+body.pcc2-home #free-checklist {
+  position: relative;
+  isolation: isolate;
+  background: var(--pcc2-white) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+}
+body.pcc2-home .biz-card::before,
+body.pcc2-home .mapcard::before,
+body.pcc2-home .ppc-com .ppc-card::before,
+body.pcc2-home .ppc-journey::before,
+body.pcc2-home .ppc-support::before,
+body.pcc2-home #free-checklist::before {
+  content: "";
+  position: absolute;
+  inset: 3.5px;
+  background: var(--pcc2-gold);
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+  pointer-events: none;
+  z-index: -2;
+}
+body.pcc2-home .biz-card::after,
+body.pcc2-home .mapcard::after,
+body.pcc2-home .ppc-com .ppc-card::after,
+body.pcc2-home .ppc-journey::after,
+body.pcc2-home .ppc-support::after,
+body.pcc2-home #free-checklist::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  background: var(--pcc2-pearl);
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+  pointer-events: none;
+  z-index: -1;
+}
+body.pcc2-home .biz-card > *,
+body.pcc2-home .mapcard > *,
+body.pcc2-home .ppc-com .ppc-card > *,
+body.pcc2-home .ppc-journey > *,
+body.pcc2-home .ppc-support > *,
+body.pcc2-home #free-checklist > * {
+  position: relative;
+  z-index: 1;
+}
+body.pcc2-home .biz-card {
+  color: var(--pcc2-navy) !important;
+  padding: 20px 24px !important;
+}
+body.pcc2-home .biz-card h2,
+body.pcc2-home .biz-card p,
+body.pcc2-home .biz-eye {
+  color: var(--pcc2-navy) !important;
+}
+body.pcc2-home .biz-cta {
+  background: var(--pcc2-green) !important;
+  color: #ffffff !important;
+  border: 2px solid var(--pcc2-gold) !important;
+}
+body.pcc2-home .mapcard {
+  padding: 18px 20px 16px !important;
+  color: var(--pcc2-navy) !important;
+}
+body.pcc2-home .mapcard::after {
+  background: var(--pcc2-pearl);
+}
+body.pcc2-home .maphead h2,
+body.pcc2-home .maphead .legend,
+body.pcc2-home .mapfoot,
+body.pcc2-home .mapfoot a {
+  color: var(--pcc2-navy) !important;
+}
+body.pcc2-home .mapfoot a {
+  color: var(--pcc2-green) !important;
+  font-weight: 700;
+}
+body.pcc2-home .mapbox {
+  background: #071d3f !important;
+  border: 2px solid var(--pcc2-gold) !important;
+  border-radius: 4px !important;
+}
+body.pcc2-home .ppc-hubs__head h2 {
+  color: var(--pcc2-gold) !important;
+}
+body.pcc2-home .ppc-hubs__head .sub {
+  color: #dce5f2 !important;
+}
+body.pcc2-home .ppc-journey,
+body.pcc2-home .ppc-support,
+body.pcc2-home .ppc-com .ppc-card,
+body.pcc2-home #free-checklist {
+  padding: 18px 20px !important;
+  color: var(--pcc2-navy) !important;
+}
+body.pcc2-home .ppc-journey *,
+body.pcc2-home .ppc-support *,
+body.pcc2-home .ppc-com .ppc-card *,
+body.pcc2-home #free-checklist * {
+  color: var(--pcc2-navy);
+}
+body.pcc2-home .ppc-journey a,
+body.pcc2-home .ppc-support a,
+body.pcc2-home .ppc-com .ppc-card a {
+  color: var(--pcc2-green);
+}
+
+/* ============================================================
+   PART B — AIRLINE COMPARATOR (/airlines/compare/, 6 langs)
+   ============================================================ */
+#ppc-compare {
+  padding: 14px 16px 40px !important;
+  max-width: 1200px !important;
+  margin: 0 auto !important;
+}
+#ppc-compare .eyebrow {
+  color: var(--pcc2-gold) !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.14em !important;
+}
+#ppc-compare h1 {
+  color: #ffffff !important;
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem) !important;
+  margin-bottom: 6px !important;
+}
+#ppc-compare .cmp-lead,
+#ppc-compare .sub.cmp-lead {
+  color: #dce5f2 !important;
+  margin-bottom: 14px !important;
+}
+
+/* Double 45-degree beveled pearly-white panels on Comparator */
+#ppc-compare .tqa-answer,
+#ppc-compare .cmp-bar,
+#ppc-compare .cmp-picker,
+#ppc-compare #cmpVerdictSum,
+#ppc-compare .cmp-col,
+#ppc-compare #faq {
+  position: relative;
+  isolation: isolate;
+  background: var(--pcc2-white) !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  color: var(--pcc2-navy) !important;
+  clip-path: polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+  box-shadow: none !important;
+}
+#ppc-compare .tqa-answer::before,
+#ppc-compare .cmp-bar::before,
+#ppc-compare .cmp-picker::before,
+#ppc-compare #cmpVerdictSum::before,
+#ppc-compare .cmp-col::before,
+#ppc-compare #faq::before {
+  content: "";
+  position: absolute;
+  inset: 3.5px;
+  background: var(--pcc2-gold);
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+  pointer-events: none;
+  z-index: -2;
+}
+#ppc-compare .tqa-answer::after,
+#ppc-compare .cmp-bar::after,
+#ppc-compare .cmp-picker::after,
+#ppc-compare #cmpVerdictSum::after,
+#ppc-compare .cmp-col::after,
+#ppc-compare #faq::after {
+  content: "";
+  position: absolute;
+  inset: 7px;
+  background: var(--pcc2-pearl);
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+  pointer-events: none;
+  z-index: -1;
+}
+#ppc-compare .tqa-answer > *,
+#ppc-compare .cmp-bar > *,
+#ppc-compare .cmp-picker > *,
+#ppc-compare #cmpVerdictSum > *,
+#ppc-compare .cmp-col > *,
+#ppc-compare #faq > * {
+  position: relative;
+  z-index: 1;
+}
+
+#ppc-compare .tqa-answer {
+  padding: 16px 22px !important;
+  margin: 0 0 14px !important;
+}
+#ppc-compare .tqa-answer p {
+  color: var(--pcc2-navy) !important;
+  margin: 0;
+}
+#ppc-compare .tqa-tag {
+  background: var(--pcc2-copper) !important;
+  color: #ffffff !important;
+  padding: 2px 9px !important;
+  border-radius: 3px !important;
+  font-weight: 700 !important;
+}
+
+/* Selected chips & Choose button */
+#ppc-compare .cmp-chip {
+  background: var(--pcc2-pearl) !important;
+  border: 2px solid var(--pcc2-gold) !important;
+  color: var(--pcc2-navy) !important;
+  font-weight: 700 !important;
+  padding: 4px 10px !important;
+}
+#ppc-compare .cmp-chip.is-no {
+  border-color: var(--pcc2-red) !important;
+}
+#ppc-compare .cmp-chip button {
+  color: var(--pcc2-red) !important;
+  font-weight: 800;
+}
+#ppc-compare .cmp-choose {
+  background: var(--pcc2-green) !important;
+  color: #ffffff !important;
+  border: 2px solid var(--pcc2-gold) !important;
+  padding: 5px 14px !important;
+}
+
+/* Carrier size bar */
+#ppc-compare .cmp-bar {
+  padding: 14px 18px !important;
+  margin: 0 0 12px !important;
+}
+#ppc-compare .cmp-bar__lbl {
+  color: var(--pcc2-copper) !important;
+  font-weight: 800 !important;
+}
+#ppc-compare .cmp-presets button {
+  background: #ffffff !important;
+  color: var(--pcc2-navy) !important;
+  border: 1.5px solid rgba(6, 28, 61, 0.28) !important;
+}
+#ppc-compare .cmp-presets button:hover,
+#ppc-compare .cmp-presets button.is-on {
+  background: var(--pcc2-green) !important;
+  border-color: var(--pcc2-green) !important;
+  color: #ffffff !important;
+}
+#ppc-compare .cmp-dims input[type=number],
+#ppc-compare .cmp-wt input[type=number],
+#ppc-compare .cmp-search input {
+  background: #ffffff !important;
+  color: var(--pcc2-navy) !important;
+  border: 1.5px solid rgba(6, 28, 61, 0.32) !important;
+}
+#ppc-compare .cmp-dims .x,
+#ppc-compare .cmp-wt__lbl {
+  color: var(--pcc2-ink-mut) !important;
+  font-weight: 600;
+}
+#ppc-compare .cmp-toggle {
+  border-color: var(--pcc2-navy) !important;
+  background: #ffffff !important;
+}
+#ppc-compare .cmp-toggle button {
+  color: var(--pcc2-navy) !important;
+}
+#ppc-compare .cmp-toggle button.is-on {
+  background: var(--pcc2-navy) !important;
+  color: var(--pcc2-gold) !important;
+}
+
+/* Mobile overflow guard & comparator verdict heading contrast fix */
+html:has(body.pcc2-home),
+body.pcc2-home,
+body.pcc2-home main#main {
+  overflow-x: clip !important;
+  max-width: 100% !important;
+}
+@media (max-width: 640px) {
+  body.pcc2-home .ppc-com,
+  body.pcc2-home .ppc-plan {
+    grid-template-columns: 1fr !important;
+  }
+  body.pcc2-home .ppc-com > *,
+  body.pcc2-home .ppc-plan > * {
+    min-width: 0 !important;
+    max-width: 100% !important;
+  }
+}
+#ppc-compare #cmpVerdictSum h2,
+section#cmpVerdictSum.cmp-cvsum > h2 {
+  color: #061c3d !important;
+  opacity: 1 !important;
+  font-weight: 700 !important;
+}
+
+/* High-specificity overrides against html.ppc-v2 ticket/theme rules on Comparator */
+html body #ppc-compare .cmp-col__hd h2,
+html.ppc-v2 body #ppc-compare .cmp-col__hd h2 {
+  color: #061c3d !important;
+  font-weight: 700 !important;
+}
+html body #ppc-compare .cmp-pill.yes,
+html.ppc-v2 body #ppc-compare .cmp-pill.yes {
+  background: #165b49 !important;
+  color: #ffffff !important;
+  border: 1px solid #165b49 !important;
+}
+html body #ppc-compare .cmp-pill.no,
+html.ppc-v2 body #ppc-compare .cmp-pill.no {
+  background: #962f24 !important;
+  color: #ffffff !important;
+  border: 1px solid #962f24 !important;
+}
+html body #ppc-compare .cmp-pill.check,
+html.ppc-v2 body #ppc-compare .cmp-pill.check {
+  background: #f9efe6 !important;
+  color: #8f4c1a !important;
+  border: 1.5px dashed #8f4c1a !important;
+}
+html body #ppc-compare .cmp-col__x,
+html.ppc-v2 body #ppc-compare .cmp-col__x {
+  color: #061c3d !important;
+}
+html body #ppc-compare #cmpVerdictSum > h2,
+html.ppc-v2 body #ppc-compare #cmpVerdictSum > h2 {
+  color: #061c3d !important;
+  opacity: 1 !important;
+}
