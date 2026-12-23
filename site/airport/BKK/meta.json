@@ -1,0 +1,15 @@
+{
+  "iata": "BKK",
+  "city": "Bangkok",
+  "name": "Bangkok Suvarnabhumi Airport",
+  "country": "TH",
+  "verified_at": "2026-12-24",
+  "languages": [
+    "en",
+    "fr",
+    "de",
+    "es",
+    "it",
+    "ja"
+  ]
+}
