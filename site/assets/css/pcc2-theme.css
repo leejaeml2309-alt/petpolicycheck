@@ -6288,3 +6288,67 @@ html body.pcc2-theme.pcc2-l7 #main.wrap p.privacy {
   color: #061c3d !important;
   -webkit-text-fill-color: #061c3d !important;
 }
+
+/* --- 9. PR #62 polish (visual inspection): centered hero section badges on /taxi/ & /grooming/, cream grooming card tags --- */
+html body.pcc2-theme.pcc2-l6 main#main > .sec-eyebrow,
+html body.pcc2-theme.pcc2-l6 main#main > div.sec-eyebrow.theme-ground,
+html body.pcc2-theme.pcc2-l6 main#main > div.sec-eyebrow.theme-grooming {
+  display: flex !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  justify-content: center !important;
+  text-align: center !important;
+  background: #d3a0b1 !important;
+  background-color: #d3a0b1 !important;
+  background-image: none !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+}
+html body.pcc2-theme.pcc2-l6 main#main > .sec-eyebrow > span:not(.pst) {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l6 #grooming-directory .gbs .gb,
+html body.pcc2-theme.pcc2-l6 #grooming-directory .gdir-grid .gb,
+html body.pcc2-theme.pcc2-l6 #grooming-directory .gb.gb-yes,
+html body.pcc2-theme.pcc2-l6 #grooming-directory .gb.gb-soft,
+html body.pcc2-theme.pcc2-l6 #grooming-directory .gb.gb-ask,
+html body.pcc2-theme.pcc2-l6 #grooming-directory .gb.gb-na,
+html body.pcc2-theme.pcc2-l6 #grooming-directory .glegend .gb {
+  background: #f0ebe0 !important;
+  background-color: #f0ebe0 !important;
+  background-image: none !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1px solid #d8be7c !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  opacity: 1 !important;
+}
+
+/* --- 10. PR #62 polish: light-pink Line 6 text on light panels + Line 7 forum eyebrow (found by stricter color(srgb) contrast scan) --- */
+html body.pcc2-theme.pcc2-l6 #grooming-directory .gpartner a.btn.ghost,
+html body.pcc2-theme.pcc2-l6 #grooming-directory p.gpartner a {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+}
+html body.pcc2-theme.pcc2-l6 main#main section.tqa-card ul.tqa-facts li span.k,
+html body.pcc2-theme.pcc2-l6 main#main section.tqa-card ul.tqa-facts .k {
+  color: #8f4c1a !important;
+  -webkit-text-fill-color: #8f4c1a !important;
+}
+html body.pcc2-theme.pcc2-l6 main#main section.tqa-card nav.pph-chips > span {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l7 main#main section.pj3-hero > p.pj3-eyebrow,
+html body.pcc2-theme.pcc2-l7 main#main .pj3-eyebrow {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
