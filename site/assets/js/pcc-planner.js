@@ -15,7 +15,7 @@
   var EN = ALL.en || {};
   var LOC = { en: 'en-US', fr: 'fr-FR', de: 'de-DE', es: 'es-ES', it: 'it-IT', ja: 'ja-JP' }[LANG] || 'en-US';
   var PFX = LANG === 'en' ? '' : '/' + LANG;
-  var DESTS = ['FR', 'GB', 'JP', 'DE', 'PT', 'CH', 'NL'];
+  var DESTS = ['FR', 'GB', 'JP', 'DE', 'PT', 'CH', 'NL', 'IE', 'GR', 'AT', 'BE'];
   var BADTO = '';
   var TIERS = ['eco', 'comfort', 'premium'];
   var R = null, AIR = {};

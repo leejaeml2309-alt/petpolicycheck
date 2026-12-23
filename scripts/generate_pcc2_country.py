@@ -9,9 +9,10 @@ Generates byte-identical country guides in both site/ and static/ across all 7 l
 import html
 import json
 import re
+import sys
 from pathlib import Path
 
-WT = Path("/workspace/wt-pcc2-pr58-20261223")
+WT = Path(__file__).resolve().parent.parent
 
 COUNTRIES = [
     {
@@ -87,6 +88,106 @@ COUNTRIES = [
             "it": "Mappa interattiva dei Paesi Bassi →",
             "ja": "オランダ地図 →",
             "ko": "네덜란드 인터랙티브 지도 →",
+        },
+    },
+    {
+        "slug": "ireland",
+        "code": "IE",
+        "json_path": Path("/workspace/equipe/referentiel/pays-irlande-20261224/irlande-page-6langs.json"),
+        "ko_name": "아일랜드",
+        "en_name": "Ireland",
+        "map_cta": {
+            "en": "Open interactive Ireland map →",
+            "fr": "Ouvrir la carte interactive de l'Irlande →",
+            "de": "Interaktive Irland-Karte öffnen →",
+            "es": "Abrir el mapa interactivo de Irlanda →",
+            "it": "Apri la mappa interattiva dell'Irlanda →",
+            "ja": "アイルランドのインタラクティブ地図を開く →",
+            "ko": "아일랜드 인터랙티브 지도 열기 →",
+        },
+        "map_link_label": {
+            "en": "Interactive Ireland map →",
+            "fr": "Carte interactive de l'Irlande →",
+            "de": "Interaktive Irland-Karte →",
+            "es": "Mapa interactivo de Irlanda →",
+            "it": "Mappa interattiva dell'Irlanda →",
+            "ja": "アイルランド地図 →",
+            "ko": "아일랜드 인터랙티브 지도 →",
+        },
+    },
+    {
+        "slug": "greece",
+        "code": "GR",
+        "json_path": Path("/workspace/equipe/referentiel/pays-grece-20261224/grece-page-6langs.json"),
+        "ko_name": "그리스",
+        "en_name": "Greece",
+        "map_cta": {
+            "en": "Open interactive Greece map →",
+            "fr": "Ouvrir la carte interactive de la Grèce →",
+            "de": "Interaktive Griechenland-Karte öffnen →",
+            "es": "Abrir el mapa interactivo de Grecia →",
+            "it": "Apri la mappa interattiva della Grecia →",
+            "ja": "ギリシャのインタラクティブ地図を開く →",
+            "ko": "그리스 인터랙티브 지도 열기 →",
+        },
+        "map_link_label": {
+            "en": "Interactive Greece map →",
+            "fr": "Carte interactive de la Grèce →",
+            "de": "Interaktive Griechenland-Karte →",
+            "es": "Mapa interactivo de Grecia →",
+            "it": "Mappa interattiva della Grecia →",
+            "ja": "ギリシャ地図 →",
+            "ko": "그리스 인터랙티브 지도 →",
+        },
+    },
+    {
+        "slug": "austria",
+        "code": "AT",
+        "json_path": Path("/workspace/equipe/referentiel/pays-autriche-20261224/autriche-page-6langs.json"),
+        "ko_name": "오스트리아",
+        "en_name": "Austria",
+        "map_cta": {
+            "en": "Open interactive Austria map →",
+            "fr": "Ouvrir la carte interactive de l'Autriche →",
+            "de": "Interaktive Österreich-Karte öffnen →",
+            "es": "Abrir el mapa interactivo de Austria →",
+            "it": "Apri la mappa interattiva dell'Austria →",
+            "ja": "オーストリアのインタラクティブ地図を開く →",
+            "ko": "오스트리아 인터랙티브 지도 열기 →",
+        },
+        "map_link_label": {
+            "en": "Interactive Austria map →",
+            "fr": "Carte interactive de l'Autriche →",
+            "de": "Interaktive Österreich-Karte →",
+            "es": "Mapa interactivo de Austria →",
+            "it": "Mappa interattiva dell'Austria →",
+            "ja": "オーストリア地図 →",
+            "ko": "오스트리아 인터랙티브 지도 →",
+        },
+    },
+    {
+        "slug": "belgium",
+        "code": "BE",
+        "json_path": Path("/workspace/equipe/referentiel/pays-belgique-20261224/belgique-page-6langs.json"),
+        "ko_name": "벨기에",
+        "en_name": "Belgium",
+        "map_cta": {
+            "en": "Open interactive Belgium map →",
+            "fr": "Ouvrir la carte interactive de la Belgique →",
+            "de": "Interaktive Belgien-Karte öffnen →",
+            "es": "Abrir el mapa interactivo de Bélgica →",
+            "it": "Apri la mappa interattiva del Belgio →",
+            "ja": "ベルギーのインタラクティブ地図を開く →",
+            "ko": "벨기에 인터랙티브 지도 열기 →",
+        },
+        "map_link_label": {
+            "en": "Interactive Belgium map →",
+            "fr": "Carte interactive de la Belgique →",
+            "de": "Interaktive Belgien-Karte →",
+            "es": "Mapa interactivo de Bélgica →",
+            "it": "Mappa interattiva del Belgio →",
+            "ja": "ベルギー地図 →",
+            "ko": "벨기에 인터랙티브 지도 →",
         },
     },
 ]
@@ -289,10 +390,10 @@ def generate_page(cfg: dict, lang: str, full_json: dict) -> str:
     shell_path = WT / "site" / (f"{lang}/countries/uae.html" if lang != "en" else "countries/uae.html")
     shell_html = shell_path.read_text(encoding="utf-8")
 
-    data = full_json["content"][lang] if lang in full_json["content"] else full_json["content"]["en"]
+    data = full_json["content"][lang] if lang in full_json["content"] else (full_json.get("coreen_pret", {}).get("ko") if lang == "ko" and isinstance(full_json.get("coreen_pret"), dict) and full_json["coreen_pret"].get("ko") else full_json["content"]["en"])
     meta = data["meta"]
     canonical = f"https://petpolicycheck.com{pref}/countries/{slug}.html"
-    title = f"{cfg['ko_name']} 반려동물 입국 규정 (2026) | PetPolicyCheck" if lang == "ko" else meta["title"]
+    title = meta["title"] if meta.get("title") else (f"{cfg['ko_name']} 반려동물 입국 규정 (2026) | PetPolicyCheck" if lang == "ko" else meta["title"])
     desc = meta["description"]
     og_title = title if lang == "ko" else meta.get("og_title", title)
     og_desc = meta.get("og_description", desc)
@@ -329,13 +430,19 @@ def generate_page(cfg: dict, lang: str, full_json: dict) -> str:
     out, n = re.subn(r"<main\b[^>]*>.*?</main>", lambda _: new_main, out, count=1, flags=re.S)
     assert n == 1, f"Failed to replace <main> in {lang}/{slug}"
 
-    out = re.sub(r'ppc-metro\.js\?v=[A-Za-z0-9._-]+', 'ppc-metro.js?v=20261223pr58', out)
+    out = re.sub(r'ppc-metro\.js\?v=[A-Za-z0-9._-]+', 'ppc-metro.js?v=20261224lota', out)
+    out = re.sub(r'pcc2-theme\.css\?v=[A-Za-z0-9._-]+', 'pcc2-theme.css?v=20261224hero3', out)
     return out
 
 
 def main():
     count = 0
+    only = None
+    if "--only" in sys.argv:
+        only = set(sys.argv[sys.argv.index("--only") + 1].split(","))
     for cfg in COUNTRIES:
+        if only and cfg["slug"] not in only:
+            continue
         full_json = json.loads(cfg["json_path"].read_text(encoding="utf-8"))
         for lang in LANGS:
             html_out = generate_page(cfg, lang, full_json)

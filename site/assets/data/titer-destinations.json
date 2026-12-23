@@ -882,6 +882,163 @@
         "it": "/it/countries/netherlands.html",
         "ja": "/ja/countries/netherlands.html"
       }
+    },
+    "IE": {
+      "name": "Ireland (EU rules)",
+      "wait": 0,
+      "note": "From the EU or a listed third country such as the United States, Canada, Great Britain or Japan: no titer; minimum age in practice 15 weeks. From an unlisted country such as South Korea: titer required, travel 3 months after the sample. Dogs: tapeworm treatment 24 to 120 hours before arrival unless coming directly from Finland, Malta, Norway or Northern Ireland.",
+      "titer_required": {
+        "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; South Korea is not listed",
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-12-24"
+      },
+      "threshold_iu_ml": {
+        "value": 0.5,
+        "verified": true,
+        "source": "https://www.pettravel.gov.ie/pets/dogscatsferrets/other/",
+        "checked": "2026-12-24"
+      },
+      "wait_after_sample_days": {
+        "value": 90,
+        "verified": true,
+        "source": "https://www.pettravel.gov.ie/pets/dogscatsferrets/other/",
+        "checked": "2026-12-24",
+        "note": "DAFM : « three months from the date of the blood draw » (3 mois ≈ 90 jours)."
+      },
+      "approved_lab": {
+        "value": "EU-approved laboratory",
+        "verified": true,
+        "source": "https://www.pettravel.gov.ie/pets/dogscatsferrets/other/",
+        "checked": "2026-12-24"
+      },
+      "slug": "ireland",
+      "page": "/countries/ireland.html",
+      "pages": {
+        "en": "/countries/ireland.html",
+        "fr": "/fr/countries/ireland.html",
+        "de": "/de/countries/ireland.html",
+        "es": "/es/countries/ireland.html",
+        "it": "/it/countries/ireland.html",
+        "ja": "/ja/countries/ireland.html"
+      }
+    },
+    "GR": {
+      "name": "Greece (EU rules)",
+      "wait": 0,
+      "note": "From the EU or a listed third country such as the United States, Canada, Great Britain or Japan: no titer; minimum age 15 weeks. From an unlisted country such as South Korea: titer required, sample not less than 90 days before the certificate is issued, minimum age 7 months.",
+      "titer_required": {
+        "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; South Korea is not listed",
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-12-24"
+      },
+      "threshold_iu_ml": {
+        "value": 0.5,
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+        "checked": "2026-12-24"
+      },
+      "wait_after_sample_days": {
+        "value": 90,
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+        "checked": "2026-12-24"
+      },
+      "approved_lab": {
+        "value": "Laboratory designated by the EU",
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+        "checked": "2026-12-24"
+      },
+      "slug": "greece",
+      "page": "/countries/greece.html",
+      "pages": {
+        "en": "/countries/greece.html",
+        "fr": "/fr/countries/greece.html",
+        "de": "/de/countries/greece.html",
+        "es": "/es/countries/greece.html",
+        "it": "/it/countries/greece.html",
+        "ja": "/ja/countries/greece.html"
+      }
+    },
+    "AT": {
+      "name": "Austria (EU rules)",
+      "wait": 0,
+      "note": "From the EU or a listed third country such as the United States, Canada, Great Britain or Japan: no titer; minimum age 16 weeks. From an unlisted country such as South Korea: titer required, blood sample at least 30 days after vaccination and at least 3 months (90 days) before departure, minimum age 7 months.",
+      "titer_required": {
+        "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; South Korea is not listed",
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-12-24"
+      },
+      "threshold_iu_ml": {
+        "value": 0.5,
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+        "checked": "2026-12-24"
+      },
+      "wait_after_sample_days": {
+        "value": 90,
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+        "checked": "2026-12-24"
+      },
+      "approved_lab": {
+        "value": "Laboratory designated by the EU",
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+        "checked": "2026-12-24"
+      },
+      "slug": "austria",
+      "page": "/countries/austria.html",
+      "pages": {
+        "en": "/countries/austria.html",
+        "fr": "/fr/countries/austria.html",
+        "de": "/de/countries/austria.html",
+        "es": "/es/countries/austria.html",
+        "it": "/it/countries/austria.html",
+        "ja": "/ja/countries/austria.html"
+      }
+    },
+    "BE": {
+      "name": "Belgium (EU rules)",
+      "wait": 0,
+      "note": "From the EU or a listed third country such as the United States, Canada, Great Britain or Japan: no titer; minimum age 15 weeks. From an unlisted country such as South Korea: titer required, travel at least 90 days after the sample, minimum age 7 months.",
+      "titer_required": {
+        "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; South Korea is not listed",
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-12-24"
+      },
+      "threshold_iu_ml": {
+        "value": 0.5,
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+        "checked": "2026-12-24"
+      },
+      "wait_after_sample_days": {
+        "value": 90,
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+        "checked": "2026-12-24"
+      },
+      "approved_lab": {
+        "value": "Laboratory designated by the EU",
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+        "checked": "2026-12-24"
+      },
+      "slug": "belgium",
+      "page": "/countries/belgium.html",
+      "pages": {
+        "en": "/countries/belgium.html",
+        "fr": "/fr/countries/belgium.html",
+        "de": "/de/countries/belgium.html",
+        "es": "/es/countries/belgium.html",
+        "it": "/it/countries/belgium.html",
+        "ja": "/ja/countries/belgium.html"
+      }
     }
   },
   "_pages_note": "page/pages added by WD 15/12/2026 from file existence in site/ (country page of each language, else null). At integration, the loader can read site/assets/data/pcc-countries.json (planner branch) instead."
