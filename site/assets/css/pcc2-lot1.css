@@ -912,23 +912,16 @@ body.pcc2-mil .pcc2-cal-rosace svg.pcc2-cal-svg {
 }
 
 /* ============================================================
-   PR #57 (20261223cols) — 3-Column PCC 2.0 Photo Vignettes
+   PR #57 (20261223pure) — 3-Column PCC 2.0 pure photo frames
    around /hub/ and /military/ rosaces (rf-col-l | rosace | rf-col-r)
+   Non-clickable <figure class="rf-photo-frame">: full-bleed photo,
+   45°-beveled champagne gold frame, no text bar, no hover effect.
    ============================================================ */
 body.pcc2-hub .pcc2-hub-wrap {
   max-width: 1360px;
 }
 body.pcc2-mil main#main.wrap {
   max-width: 1360px;
-}
-
-/* Synchronized hover glow on SVG rosace gates */
-.pcc2-cal-rosace .pcc-rosace-link.is-linked-hover .pcc-gate-halo {
-  opacity: 1 !important;
-}
-.pcc2-cal-rosace .pcc-rosace-link.is-linked-hover .pcc-gate-core {
-  stroke: #f5dc96 !important;
-  stroke-width: 4.5 !important;
 }
 
 .pcc2-rosace-stage {
@@ -966,7 +959,7 @@ body.pcc2-mil main#main.wrap {
   height: min(460px, calc(100vw - 500px), calc(100vh - 254px));
 }
 
-/* Override desktop rosace width inside 3-column stage so all 3 columns fit 100% in 1280x720 */
+/* Desktop rosace width inside 3-column stage so all 3 columns fit 100% in 1280x720 */
 @media (min-width: 960px) {
   body.pcc2-hub .pcc2-rosace-stage .pcc2-cal-rosace {
     width: min(680px, calc(100vw - 460px), calc(100vh - 181px)) !important;
@@ -978,114 +971,40 @@ body.pcc2-mil main#main.wrap {
   }
 }
 
-/* Individual PCC 2.0 45°-beveled photo vignette card */
-.pcc2-gate-card {
-  --gate-color: #e8c468;
-  --badge-bg: var(--gate-color);
-  --badge-fg: #061c3d;
+/* Static PCC 2.0 45°-beveled photo frame */
+.rf-photo-frame {
   position: relative;
-  display: flex;
-  flex-direction: column;
+  display: block;
   width: 100%;
   height: 100%;
   min-height: 0;
-  text-decoration: none !important;
-  color: #ffffff !important;
-  background: #e8c468;
-  padding: 2px;
+  margin: 0;
+  padding: 3px;
   box-sizing: border-box;
+  background: #e8c468;
+  cursor: default;
   clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
-  transition: transform 0.18s ease, filter 0.18s ease, background-color 0.18s ease;
-  cursor: pointer;
 }
-.pcc2-gate-card__inner {
-  display: flex;
-  flex-direction: column;
+.rf-photo-frame__inner {
+  display: block;
   width: 100%;
   height: 100%;
   min-height: 0;
-  background: #061c3d;
   overflow: hidden;
+  background: #061c3d;
+  box-shadow: inset 0 0 0 1px #ffffff;
   clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
 }
-.pcc2-gate-card__media {
-  position: relative;
-  flex: 1 1 auto;
-  min-height: 0;
-  overflow: hidden;
-  background: #0b264e;
-}
-.pcc2-gate-card__media img {
+.rf-photo-frame img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 28%;
-  transition: transform 0.28s ease;
-}
-.pcc2-gate-card__foot {
-  flex: 0 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 8px;
-  background: #061c3d;
-  border-top: 3px solid var(--gate-color);
-  min-height: 30px;
-  box-sizing: border-box;
-}
-.pcc2-gate-card__num {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 22px;
-  height: 20px;
-  padding: 0 5px;
-  background: var(--badge-bg);
-  color: var(--badge-fg);
-  font: 800 0.72rem/1 Inter, system-ui, sans-serif;
-  letter-spacing: 0.02em;
-  border-radius: 2px;
-}
-.pcc2-gate-card--mil .pcc2-gate-card__num {
-  border: 1px solid #e8c468;
-}
-.pcc2-gate-card__title {
-  flex: 1 1 auto;
-  min-width: 0;
-  font: 700 0.78rem/1.15 Inter, system-ui, sans-serif;
-  color: #ffffff;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-.pcc2-gate-card__arr {
-  flex: 0 0 auto;
-  font: 800 0.85rem/1 Inter, system-ui, sans-serif;
-  color: #e8c468;
-  transition: transform 0.16s ease;
+  object-position: center 35%;
+  pointer-events: none;
 }
 
-/* Hover + synchronized rosace hover state */
-.pcc2-gate-card:hover,
-.pcc2-gate-card:focus-visible,
-.pcc2-gate-card.is-linked-hover {
-  transform: translateY(-2px) scale(1.015);
-  background: #f5dc96;
-  filter: drop-shadow(0 6px 16px rgba(232, 196, 104, 0.38));
-  outline: none;
-}
-.pcc2-gate-card:hover .pcc2-gate-card__media img,
-.pcc2-gate-card.is-linked-hover .pcc2-gate-card__media img {
-  transform: scale(1.05);
-}
-.pcc2-gate-card:hover .pcc2-gate-card__arr,
-.pcc2-gate-card.is-linked-hover .pcc2-gate-card__arr {
-  transform: translateX(3px);
-}
-
-/* Tablet & Mobile: rosace on top, clean 2-column grid of photo vignettes underneath */
+/* Tablet & Mobile: rosace on top, clean 2-column grid of photo frames underneath */
 @media (max-width: 959px) {
   .pcc2-rosace-stage,
   .pcc2-rosace-stage--mil {
@@ -1110,16 +1029,7 @@ body.pcc2-mil main#main.wrap {
     height: auto !important;
     gap: 10px;
   }
-  .pcc2-gate-card__media {
+  .rf-photo-frame__inner {
     aspect-ratio: 16 / 9;
   }
-  .pcc2-gate-card__title {
-    font-size: 0.76rem;
-  }
 }
-
-/* Fine-tuned focal points so both pets and travel props are framed cleanly on /hub/ */
-.pcc2-gate-card[data-gate="1"] .pcc2-gate-card__media img { object-position: center 38%; }
-.pcc2-gate-card[data-gate="2"] .pcc2-gate-card__media img { object-position: center 44%; }
-.pcc2-gate-card[data-gate="4"] .pcc2-gate-card__media img { object-position: center 18%; }
-.pcc2-gate-card[data-gate="7"] .pcc2-gate-card__media img { object-position: center 75%; }
