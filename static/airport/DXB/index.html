@@ -93,7 +93,8 @@ main.dxb20 .airport-panel{position:relative;isolation:isolate;width:100%;max-wid
   clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(var(--nty) - var(--nh)),calc(100% - var(--nd)) var(--nty),100% calc(var(--nty) + var(--nh)),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 calc(var(--nty) + var(--nh)),var(--nd) var(--nty),0 calc(var(--nty) - var(--nh)),0 var(--c));
   margin-bottom:26px}
 main.dxb20 .airport-layout .airport-panel{margin-bottom:0}
-main.dxb20 .airport-panel>svg.dxb-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;overflow:visible}
+main.dxb20 .airport-panel>svg.dxb-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+main.dxb20 .airport-panel>:not(svg.dxb-frame){position:relative;z-index:2}
 main.dxb20 svg.dxb-frame .fo{fill:none;stroke:#ffffff;stroke-width:4;stroke-linejoin:miter}
 main.dxb20 svg.dxb-frame .fi{fill:none;stroke:#e8c468;stroke-width:3;stroke-linejoin:miter}
 main.dxb20 svg.dxb-frame .fd{fill:none;stroke:#e8c468;stroke-width:2.5;stroke-dasharray:12 9;opacity:.9}
@@ -236,7 +237,8 @@ html body main#main.dxb20.pj9 section.airport-panel.dxb-pearl .airport-zone stro
 main.dxb20 .airport-panel.dxb-pearl mark.dxb-hl{background:#f9e7b2;color:#061c3d!important;font-weight:700;padding:.02em .2em;border-radius:2px}
 main.dxb20 .airport-panel.dxb-pearl .airport-note{background:#fbf3df;color:#061c3d!important;border-left:4px solid #c97b36;padding:9px 14px}
 /* thematic header bands */
-main.dxb20 .airport-panel.dxb-pearl h2{display:block;width:fit-content;max-width:100%;margin:0 auto 16px;padding:9px 34px;color:#f7f4ec!important;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%);letter-spacing:.02em}
+main.dxb20 .airport-panel.dxb-pearl h2{position:relative;z-index:4;display:block;width:fit-content;max-width:100%;margin:0 auto 16px;padding:9px 34px;color:#f7f4ec!important;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%);letter-spacing:.02em}
+main.dxb20 .airport-panel:not(.dxb-pearl) h2{position:relative;z-index:4;margin-top:10px}
 main.dxb20 .airport-panel.dxb-th-green h2{background:#165b49!important;box-shadow:inset 0 -3px 0 #e8c468}
 main.dxb20 .airport-panel.dxb-th-brick h2{background:#962f24!important;box-shadow:inset 0 -3px 0 #e8c468}
 main.dxb20 .airport-panel.dxb-th-amber h2{background:#8f4c1a!important;box-shadow:inset 0 -3px 0 #f3d585}
