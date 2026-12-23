@@ -2876,3 +2876,40 @@ html body.pcc2-theme.tp-page .tp-kicker {
   -webkit-text-fill-color: #8f4c1a !important;
   opacity: 1 !important;
 }
+
+/* ==========================================================================
+   16. /vet-paperwork/ HALL (EN + ES) — centered hero + single station label (Marc 23/12/2026)
+   ========================================================================== */
+/* .tp-eye is display:flex in ppc-terminal.css, so text-align cannot center it */
+html body.pcc2-theme main#main header.tp-hero,
+html body.pcc2-theme main#main header.tp-hero > div {
+  text-align: center !important;
+  justify-items: center !important;
+}
+html body.pcc2-theme main#main header.tp-hero p.tp-eye {
+  display: flex !important;
+  justify-content: center !important;
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+html body.pcc2-theme main#main header.tp-hero .sec-eyebrow {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+html body.pcc2-theme main#main header.tp-hero h1,
+html body.pcc2-theme main#main header.tp-hero p.sub {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+/* Duplicate "Station N" text beside the [+ STATION N] badge: keep the badge only */
+html body.pcc2-theme main#main .hall-grid .tp-gate .tp-gate__k {
+  display: none !important;
+}
+/* .tp-hero is a 2-column grid (minmax(0,1fr) auto, 28px gap) in ppc-terminal.css: the empty 2nd
+   track + gap shifted the text 14px left at desktop. Use a single centered column. */
+html body.pcc2-theme main#main header.tp-hero {
+  grid-template-columns: minmax(0, 1fr) !important;
+  column-gap: 0 !important;
+}
