@@ -27,131 +27,91 @@
 <script src="/assets/js/ppc-i18n.js?v=20261202es1" defer></script>
 </head>
 <body class="v-c pcc2-hub">
-<header class="top map-nav" aria-hidden="true"></header>
+<header class="top map-nav" aria-hidden="true"><div class="wrap"></div></header>
 <main id="main">
-<div class="pcc2-topbar">
-  <a class="pcc2-topbar__brand" href="/" aria-label="PetPolicyCheck">
-    <span class="pcc2-topbar__logo"><img src="/assets/img/logo-mark-header.png" width="52" height="40" alt="PetPolicyCheck"></span>
-    <span translate="no">PetPolicyCheck</span>
-  </a>
-  <div class="pcc2-topbar__right">
-    <nav class="pcc2-langbar" aria-label="Language"><a href="/hub/" hreflang="en" class="is-on" aria-current="page">EN</a><a href="/fr/hub/" hreflang="fr">FR</a><a href="/de/hub/" hreflang="de">DE</a><a href="/es/hub/" hreflang="es">ES</a><a href="/it/hub/" hreflang="it">IT</a><a href="/ja/hub/" hreflang="ja">JA</a></nav>
-    <button type="button" class="pcc2-searchbtn" onclick="var b=document.querySelector('#ppc-metro .ppc-metro__search, .site-search-trigger, [data-search-open]'); if(b){b.click();}else{location.href='/airlines/';}" aria-label="Search">
-      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <span>Search</span>
-    </button>
-  </div>
-</div>
-
 <section class="pcc2-hub-wrap" aria-labelledby="pcc2-hub-h1">
   <header class="pcc2-hub-head">
     <h1 id="pcc2-hub-h1">Civilian Terminal Hub — 8 Boarding Gates</h1>
     <p>Select a gate around the World Map center or navigate directly using the 9-line pet travel metro map below.</p>
   </header>
 
-  <div class="pcc2-frame pcc2-frame--navy pcc2-rosace-stage">
-    <!-- Desktop 8-Gate Terminal Rosace (pcc-page2-hub-pc-8-gates.jpg) -->
-    <div class="pcc2-rosace-pc" role="navigation" aria-label="8 Boarding Gates">
-      <svg class="pcc2-rosace-svg" viewBox="0 0 800 688" aria-hidden="true">
-        <circle cx="400" cy="344" r="248" fill="none" stroke="rgba(232,196,104,0.28)" stroke-width="2" stroke-dasharray="8 6"/>
-        <circle cx="400" cy="344" r="142" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
-        <line x1="400" y1="344" x2="400.0" y2="75.7" stroke="#ffffff" stroke-width="5" opacity="0.88"/>
-      <line x1="400" y1="344" x2="400.0" y2="75.7" stroke="#e8c468" stroke-width="2" stroke-dasharray="6 5"/>
-      <line x1="400" y1="344" x2="640.0" y2="151.4" stroke="#ffffff" stroke-width="5" opacity="0.88"/>
-      <line x1="400" y1="344" x2="640.0" y2="151.4" stroke="#e8c468" stroke-width="2" stroke-dasharray="6 5"/>
-      <line x1="400" y1="344" x2="712.0" y2="344.0" stroke="#ffffff" stroke-width="5" opacity="0.88"/>
-      <line x1="400" y1="344" x2="712.0" y2="344.0" stroke="#e8c468" stroke-width="2" stroke-dasharray="6 5"/>
-      <line x1="400" y1="344" x2="640.0" y2="536.6" stroke="#ffffff" stroke-width="5" opacity="0.88"/>
-      <line x1="400" y1="344" x2="640.0" y2="536.6" stroke="#e8c468" stroke-width="2" stroke-dasharray="6 5"/>
-      <line x1="400" y1="344" x2="400.0" y2="612.3" stroke="#ffffff" stroke-width="5" opacity="0.88"/>
-      <line x1="400" y1="344" x2="400.0" y2="612.3" stroke="#e8c468" stroke-width="2" stroke-dasharray="6 5"/>
-      <line x1="400" y1="344" x2="160.0" y2="536.6" stroke="#ffffff" stroke-width="5" opacity="0.88"/>
-      <line x1="400" y1="344" x2="160.0" y2="536.6" stroke="#e8c468" stroke-width="2" stroke-dasharray="6 5"/>
-      <line x1="400" y1="344" x2="88.0" y2="344.0" stroke="#ffffff" stroke-width="5" opacity="0.88"/>
-      <line x1="400" y1="344" x2="88.0" y2="344.0" stroke="#e8c468" stroke-width="2" stroke-dasharray="6 5"/>
-      <line x1="400" y1="344" x2="160.0" y2="151.4" stroke="#ffffff" stroke-width="5" opacity="0.88"/>
-      <line x1="400" y1="344" x2="160.0" y2="151.4" stroke="#e8c468" stroke-width="2" stroke-dasharray="6 5"/>
-      </svg>
-      <a class="pcc2-rosace-center" href="/countries/">
-        <span class="pcc2-rosace-center__tag">Center Hub</span>
-        <span class="pcc2-rosace-center__title">World Map</span>
-        <span class="pcc2-rosace-center__go">Explore countries →</span>
-      </a>
-      <a class="pcc2-card pcc2-rgate" href="/countries/usa.html" style="--gx:50%;--gy:11%;--g-acc:#165b49">
-      <span class="pcc2-rgate__num">Gate 1</span>
-      <span class="pcc2-rgate__lbl">Countries & Rules</span>
+  <!-- Real Architectural Rosace WebP (z-index: 1, alpha-keyed transparent — zero seam!) + Clickable Gate Satellites (z-index: 2) -->
+  <div class="pcc2-rosace-pc" role="navigation" aria-label="8 Boarding Gates">
+    <img class="pcc2-rosace-img" src="/assets/img/pcc2-rosace-pc.webp?v=20261223pcc2v2" width="920" height="920" alt="PetPolicyCheck 8-gate airport terminal rosace blueprint" fetchpriority="high" decoding="async">
+    <a class="pcc2-rosace-center" href="/countries/">
+      <span class="pcc2-rosace-center__tag">Center</span>
+      <span class="pcc2-rosace-center__title">World Map</span>
+      <span class="pcc2-rosace-center__go">Explore →</span>
     </a>
-      <a class="pcc2-card pcc2-rgate" href="/vet-info/" style="--gx:80%;--gy:22%;--g-acc:#8f4c1a">
-      <span class="pcc2-rgate__num">Gate 2</span>
-      <span class="pcc2-rgate__lbl">Vet & Certificates</span>
+    <a class="pcc2-sat" href="/countries/usa.html" style="--sx:50%;--sy:12.2%;--lc:#d9b765">
+      <span class="pcc2-sat__dot">1</span>
+      <span class="pcc2-sat__lbl">Countries & Rules</span>
     </a>
-      <a class="pcc2-card pcc2-rgate" href="/airlines/" style="--gx:89%;--gy:50%;--g-acc:#165b49">
-      <span class="pcc2-rgate__num">Gate 3</span>
-      <span class="pcc2-rgate__lbl">Airlines</span>
+    <a class="pcc2-sat" href="/vet-info/" style="--sx:76%;--sy:23%;--lc:#a7b1d3">
+      <span class="pcc2-sat__dot">2</span>
+      <span class="pcc2-sat__lbl">Vet & Clinics</span>
     </a>
-      <a class="pcc2-card pcc2-rgate" href="/planner/" style="--gx:80%;--gy:78%;--g-acc:#962f24">
-      <span class="pcc2-rgate__num">Gate 4</span>
-      <span class="pcc2-rgate__lbl">Trip Planner</span>
+    <a class="pcc2-sat" href="/airlines/" style="--sx:86.8%;--sy:49%;--lc:#98c6cc">
+      <span class="pcc2-sat__dot">3</span>
+      <span class="pcc2-sat__lbl">Airlines</span>
     </a>
-      <a class="pcc2-card pcc2-rgate" href="/routes/" style="--gx:50%;--gy:89%;--g-acc:#8f4c1a">
-      <span class="pcc2-rgate__num">Gate 5</span>
-      <span class="pcc2-rgate__lbl">Routes & Guides</span>
+    <a class="pcc2-sat" href="/planner/" style="--sx:76%;--sy:75%;--lc:#dfa572">
+      <span class="pcc2-sat__dot">4</span>
+      <span class="pcc2-sat__lbl">Before Flying</span>
     </a>
-      <a class="pcc2-card pcc2-rgate" href="/hotels/" style="--gx:20%;--gy:78%;--g-acc:#165b49">
-      <span class="pcc2-rgate__num">Gate 6</span>
-      <span class="pcc2-rgate__lbl">Pet-Friendly Hotels</span>
+    <a class="pcc2-sat" href="/routes/" style="--sx:50%;--sy:85.8%;--lc:#3e8e8a">
+      <span class="pcc2-sat__dot">5</span>
+      <span class="pcc2-sat__lbl">Routes & Guides</span>
     </a>
-      <a class="pcc2-card pcc2-rgate" href="/forum/" style="--gx:11%;--gy:50%;--g-acc:#8f4c1a">
-      <span class="pcc2-rgate__num">Gate 7</span>
-      <span class="pcc2-rgate__lbl">Community & Forum</span>
+    <a class="pcc2-sat" href="/hotels/" style="--sx:24%;--sy:75%;--lc:#d3a0b1">
+      <span class="pcc2-sat__dot">6</span>
+      <span class="pcc2-sat__lbl">Rides & Stays</span>
     </a>
-      <a class="pcc2-card pcc2-rgate" href="/pro/" style="--gx:20%;--gy:22%;--g-acc:#962f24">
-      <span class="pcc2-rgate__num">Gate 8</span>
-      <span class="pcc2-rgate__lbl">Pro & Partners</span>
+    <a class="pcc2-sat" href="/forum/" style="--sx:13.2%;--sy:49%;--lc:#9dc2a0">
+      <span class="pcc2-sat__dot">7</span>
+      <span class="pcc2-sat__lbl">Community</span>
     </a>
-    </div>
+    <a class="pcc2-sat" href="/pro/" style="--sx:24%;--sy:23%;--lc:#8b9ce2">
+      <span class="pcc2-sat__dot">8</span>
+      <span class="pcc2-sat__lbl">Pro & Partners</span>
+    </a>
+  </div>
 
-    <!-- Mobile Central Runway 8-Gate Hub (pcc-page2-hub-mobile-8-gates.jpg) -->
-    <div class="pcc2-rosace-mob" role="navigation" aria-label="8 Boarding Gates">
-      <div class="pcc2-mob-top">
-        <a class="pcc2-mob-world" href="/countries/">World Map &rarr;</a>
-      </div>
-      <div class="pcc2-mob-runway">
-        <div class="pcc2-mob-spine" aria-hidden="true"></div>
-        <a class="pcc2-card pcc2-mob-gate is-l" href="/countries/usa.html" style="grid-row:1;--g-acc:#165b49">
-      <span class="pcc2-rgate__num">Gate 1</span>
-      <span class="pcc2-rgate__lbl">Countries & Rules</span>
+  <div class="pcc2-rosace-mob" role="navigation" aria-label="8 Boarding Gates">
+    <img class="pcc2-rosace-img" src="/assets/img/pcc2-rosace-mobile.webp?v=20261223pcc2v2" width="560" height="995" alt="PetPolicyCheck mobile 8-gate terminal runway blueprint" decoding="async">
+    <a class="pcc2-mob-world-hot" href="/countries/">World Map &rarr;</a>
+    <a class="pcc2-mob-sat" href="/countries/usa.html" style="--mx:29.5%;--my:27.2%;--lc:#d9b765">
+      <span class="pcc2-sat__dot">1</span>
+      <span class="pcc2-sat__lbl">Countries & Rules</span>
     </a>
-      <a class="pcc2-card pcc2-mob-gate is-r" href="/vet-info/" style="grid-row:1;--g-acc:#8f4c1a">
-      <span class="pcc2-rgate__num">Gate 2</span>
-      <span class="pcc2-rgate__lbl">Vet & Certificates</span>
+    <a class="pcc2-mob-sat" href="/vet-info/" style="--mx:70.5%;--my:27.2%;--lc:#a7b1d3">
+      <span class="pcc2-sat__dot">2</span>
+      <span class="pcc2-sat__lbl">Vet & Clinics</span>
     </a>
-      <a class="pcc2-card pcc2-mob-gate is-l" href="/airlines/" style="grid-row:2;--g-acc:#165b49">
-      <span class="pcc2-rgate__num">Gate 3</span>
-      <span class="pcc2-rgate__lbl">Airlines</span>
+    <a class="pcc2-mob-sat" href="/airlines/" style="--mx:29.5%;--my:44.6%;--lc:#98c6cc">
+      <span class="pcc2-sat__dot">3</span>
+      <span class="pcc2-sat__lbl">Airlines</span>
     </a>
-      <a class="pcc2-card pcc2-mob-gate is-r" href="/planner/" style="grid-row:2;--g-acc:#962f24">
-      <span class="pcc2-rgate__num">Gate 4</span>
-      <span class="pcc2-rgate__lbl">Trip Planner</span>
+    <a class="pcc2-mob-sat" href="/planner/" style="--mx:70.5%;--my:44.6%;--lc:#dfa572">
+      <span class="pcc2-sat__dot">4</span>
+      <span class="pcc2-sat__lbl">Before Flying</span>
     </a>
-      <a class="pcc2-card pcc2-mob-gate is-l" href="/routes/" style="grid-row:3;--g-acc:#8f4c1a">
-      <span class="pcc2-rgate__num">Gate 5</span>
-      <span class="pcc2-rgate__lbl">Routes & Guides</span>
+    <a class="pcc2-mob-sat" href="/routes/" style="--mx:29.5%;--my:62.5%;--lc:#3e8e8a">
+      <span class="pcc2-sat__dot">5</span>
+      <span class="pcc2-sat__lbl">Routes & Guides</span>
     </a>
-      <a class="pcc2-card pcc2-mob-gate is-r" href="/hotels/" style="grid-row:3;--g-acc:#165b49">
-      <span class="pcc2-rgate__num">Gate 6</span>
-      <span class="pcc2-rgate__lbl">Pet-Friendly Hotels</span>
+    <a class="pcc2-mob-sat" href="/hotels/" style="--mx:70.5%;--my:62.5%;--lc:#d3a0b1">
+      <span class="pcc2-sat__dot">6</span>
+      <span class="pcc2-sat__lbl">Rides & Stays</span>
     </a>
-      <a class="pcc2-card pcc2-mob-gate is-l" href="/forum/" style="grid-row:4;--g-acc:#8f4c1a">
-      <span class="pcc2-rgate__num">Gate 7</span>
-      <span class="pcc2-rgate__lbl">Community & Forum</span>
+    <a class="pcc2-mob-sat" href="/forum/" style="--mx:29.5%;--my:79.8%;--lc:#9dc2a0">
+      <span class="pcc2-sat__dot">7</span>
+      <span class="pcc2-sat__lbl">Community</span>
     </a>
-      <a class="pcc2-card pcc2-mob-gate is-r" href="/pro/" style="grid-row:4;--g-acc:#962f24">
-      <span class="pcc2-rgate__num">Gate 8</span>
-      <span class="pcc2-rgate__lbl">Pro & Partners</span>
+    <a class="pcc2-mob-sat" href="/pro/" style="--mx:70.5%;--my:79.8%;--lc:#8b9ce2">
+      <span class="pcc2-sat__dot">8</span>
+      <span class="pcc2-sat__lbl">Pro & Partners</span>
     </a>
-      </div>
-    </div>
   </div>
 </section>
 

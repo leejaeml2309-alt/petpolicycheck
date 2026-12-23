@@ -27,131 +27,91 @@
 <script src="/assets/js/ppc-i18n.js?v=20261202es1" defer></script>
 </head>
 <body class="v-c pcc2-hub">
-<header class="top map-nav" aria-hidden="true"></header>
+<header class="top map-nav" aria-hidden="true"><div class="wrap"></div></header>
 <main id="main">
-<div class="pcc2-topbar">
-  <a class="pcc2-topbar__brand" href="/ja/" aria-label="PetPolicyCheck">
-    <span class="pcc2-topbar__logo"><img src="/assets/img/logo-mark-header.png" width="52" height="40" alt="PetPolicyCheck"></span>
-    <span translate="no">PetPolicyCheck</span>
-  </a>
-  <div class="pcc2-topbar__right">
-    <nav class="pcc2-langbar" aria-label="Language"><a href="/hub/" hreflang="en">EN</a><a href="/fr/hub/" hreflang="fr">FR</a><a href="/de/hub/" hreflang="de">DE</a><a href="/es/hub/" hreflang="es">ES</a><a href="/it/hub/" hreflang="it">IT</a><a href="/ja/hub/" hreflang="ja" class="is-on" aria-current="page">JA</a></nav>
-    <button type="button" class="pcc2-searchbtn" onclick="var b=document.querySelector('#ppc-metro .ppc-metro__search, .site-search-trigger, [data-search-open]'); if(b){b.click();}else{location.href='/airlines/';}" aria-label="検索">
-      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-      <span>検索</span>
-    </button>
-  </div>
-</div>
-
 <section class="pcc2-hub-wrap" aria-labelledby="pcc2-hub-h1">
   <header class="pcc2-hub-head">
     <h1 id="pcc2-hub-h1">一般ターミナルハブ — 8つの搭乗ゲート</h1>
     <p>中央のワールドマップを囲む8つのゲート、または下の9路線メトロマップから目的のページへ移動できます。</p>
   </header>
 
-  <div class="pcc2-frame pcc2-frame--navy pcc2-rosace-stage">
-    <!-- Desktop 8-Gate Terminal Rosace (pcc-page2-hub-pc-8-gates.jpg) -->
-    <div class="pcc2-rosace-pc" role="navigation" aria-label="8 Boarding Gates">
-      <svg class="pcc2-rosace-svg" viewBox="0 0 800 688" aria-hidden="true">
-        <circle cx="400" cy="344" r="248" fill="none" stroke="rgba(232,196,104,0.28)" stroke-width="2" stroke-dasharray="8 6"/>
-        <circle cx="400" cy="344" r="142" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2"/>
-        <line x1="400" y1="344" x2="400.0" y2="75.7" stroke="#ffffff" stroke-width="5" opacity="0.88"/>
-      <line x1="400" y1="344" x2="400.0" y2="75.7" stroke="#e8c468" stroke-width="2" stroke-dasharray="6 5"/>
-      <line x1="400" y1="344" x2="640.0" y2="151.4" stroke="#ffffff" stroke-width="5" opacity="0.88"/>
-      <line x1="400" y1="344" x2="640.0" y2="151.4" stroke="#e8c468" stroke-width="2" stroke-dasharray="6 5"/>
-      <line x1="400" y1="344" x2="712.0" y2="344.0" stroke="#ffffff" stroke-width="5" opacity="0.88"/>
-      <line x1="400" y1="344" x2="712.0" y2="344.0" stroke="#e8c468" stroke-width="2" stroke-dasharray="6 5"/>
-      <line x1="400" y1="344" x2="640.0" y2="536.6" stroke="#ffffff" stroke-width="5" opacity="0.88"/>
-      <line x1="400" y1="344" x2="640.0" y2="536.6" stroke="#e8c468" stroke-width="2" stroke-dasharray="6 5"/>
-      <line x1="400" y1="344" x2="400.0" y2="612.3" stroke="#ffffff" stroke-width="5" opacity="0.88"/>
-      <line x1="400" y1="344" x2="400.0" y2="612.3" stroke="#e8c468" stroke-width="2" stroke-dasharray="6 5"/>
-      <line x1="400" y1="344" x2="160.0" y2="536.6" stroke="#ffffff" stroke-width="5" opacity="0.88"/>
-      <line x1="400" y1="344" x2="160.0" y2="536.6" stroke="#e8c468" stroke-width="2" stroke-dasharray="6 5"/>
-      <line x1="400" y1="344" x2="88.0" y2="344.0" stroke="#ffffff" stroke-width="5" opacity="0.88"/>
-      <line x1="400" y1="344" x2="88.0" y2="344.0" stroke="#e8c468" stroke-width="2" stroke-dasharray="6 5"/>
-      <line x1="400" y1="344" x2="160.0" y2="151.4" stroke="#ffffff" stroke-width="5" opacity="0.88"/>
-      <line x1="400" y1="344" x2="160.0" y2="151.4" stroke="#e8c468" stroke-width="2" stroke-dasharray="6 5"/>
-      </svg>
-      <a class="pcc2-rosace-center" href="/ja/countries/usa-map.html">
-        <span class="pcc2-rosace-center__tag">中央ハブ</span>
-        <span class="pcc2-rosace-center__title">ワールドマップ</span>
-        <span class="pcc2-rosace-center__go">国別ルールを見る →</span>
-      </a>
-      <a class="pcc2-card pcc2-rgate" href="/ja/countries/usa.html" style="--gx:50%;--gy:11%;--g-acc:#165b49">
-      <span class="pcc2-rgate__num">Gate 1</span>
-      <span class="pcc2-rgate__lbl">国別ルール</span>
+  <!-- Real Architectural Rosace WebP (z-index: 1, alpha-keyed transparent — zero seam!) + Clickable Gate Satellites (z-index: 2) -->
+  <div class="pcc2-rosace-pc" role="navigation" aria-label="8 Boarding Gates">
+    <img class="pcc2-rosace-img" src="/assets/img/pcc2-rosace-pc.webp?v=20261223pcc2v2" width="920" height="920" alt="PetPolicyCheck 8-gate airport terminal rosace blueprint" fetchpriority="high" decoding="async">
+    <a class="pcc2-rosace-center" href="/ja/countries/usa-map.html">
+      <span class="pcc2-rosace-center__tag">中央</span>
+      <span class="pcc2-rosace-center__title">世界マップ</span>
+      <span class="pcc2-rosace-center__go">国別 →</span>
     </a>
-      <a class="pcc2-card pcc2-rgate" href="/ja/vet-info/" style="--gx:80%;--gy:22%;--g-acc:#8f4c1a">
-      <span class="pcc2-rgate__num">Gate 2</span>
-      <span class="pcc2-rgate__lbl">動物病院・証明書</span>
+    <a class="pcc2-sat" href="/ja/countries/usa.html" style="--sx:50%;--sy:12.2%;--lc:#d9b765">
+      <span class="pcc2-sat__dot">1</span>
+      <span class="pcc2-sat__lbl">国別ルール</span>
     </a>
-      <a class="pcc2-card pcc2-rgate" href="/ja/airlines/" style="--gx:89%;--gy:50%;--g-acc:#165b49">
-      <span class="pcc2-rgate__num">Gate 3</span>
-      <span class="pcc2-rgate__lbl">航空会社規定</span>
+    <a class="pcc2-sat" href="/ja/vet-info/" style="--sx:76%;--sy:23%;--lc:#a7b1d3">
+      <span class="pcc2-sat__dot">2</span>
+      <span class="pcc2-sat__lbl">動物病院</span>
     </a>
-      <a class="pcc2-card pcc2-rgate" href="/ja/planner/" style="--gx:80%;--gy:78%;--g-acc:#962f24">
-      <span class="pcc2-rgate__num">Gate 4</span>
-      <span class="pcc2-rgate__lbl">旅行予算プランナー</span>
+    <a class="pcc2-sat" href="/ja/airlines/" style="--sx:86.8%;--sy:49%;--lc:#98c6cc">
+      <span class="pcc2-sat__dot">3</span>
+      <span class="pcc2-sat__lbl">航空会社</span>
     </a>
-      <a class="pcc2-card pcc2-rgate" href="/ja/routes/" style="--gx:50%;--gy:89%;--g-acc:#8f4c1a">
-      <span class="pcc2-rgate__num">Gate 5</span>
-      <span class="pcc2-rgate__lbl">ルート・ガイド</span>
+    <a class="pcc2-sat" href="/ja/planner/" style="--sx:76%;--sy:75%;--lc:#dfa572">
+      <span class="pcc2-sat__dot">4</span>
+      <span class="pcc2-sat__lbl">予算プランナー</span>
     </a>
-      <a class="pcc2-card pcc2-rgate" href="/ja/hotels/" style="--gx:20%;--gy:78%;--g-acc:#165b49">
-      <span class="pcc2-rgate__num">Gate 6</span>
-      <span class="pcc2-rgate__lbl">ペット可ホテル</span>
+    <a class="pcc2-sat" href="/ja/routes/" style="--sx:50%;--sy:85.8%;--lc:#3e8e8a">
+      <span class="pcc2-sat__dot">5</span>
+      <span class="pcc2-sat__lbl">ルート＆ガイド</span>
     </a>
-      <a class="pcc2-card pcc2-rgate" href="/ja/forum/" style="--gx:11%;--gy:50%;--g-acc:#8f4c1a">
-      <span class="pcc2-rgate__num">Gate 7</span>
-      <span class="pcc2-rgate__lbl">コミュニティ</span>
+    <a class="pcc2-sat" href="/ja/hotels/" style="--sx:24%;--sy:75%;--lc:#d3a0b1">
+      <span class="pcc2-sat__dot">6</span>
+      <span class="pcc2-sat__lbl">ホテル＆移動</span>
     </a>
-      <a class="pcc2-card pcc2-rgate" href="/ja/pro/" style="--gx:20%;--gy:22%;--g-acc:#962f24">
-      <span class="pcc2-rgate__num">Gate 8</span>
-      <span class="pcc2-rgate__lbl">Pro・パートナー</span>
+    <a class="pcc2-sat" href="/ja/forum/" style="--sx:13.2%;--sy:49%;--lc:#9dc2a0">
+      <span class="pcc2-sat__dot">7</span>
+      <span class="pcc2-sat__lbl">コミュニティ</span>
     </a>
-    </div>
+    <a class="pcc2-sat" href="/ja/pro/" style="--sx:24%;--sy:23%;--lc:#8b9ce2">
+      <span class="pcc2-sat__dot">8</span>
+      <span class="pcc2-sat__lbl">Pro＆パートナー</span>
+    </a>
+  </div>
 
-    <!-- Mobile Central Runway 8-Gate Hub (pcc-page2-hub-mobile-8-gates.jpg) -->
-    <div class="pcc2-rosace-mob" role="navigation" aria-label="8 Boarding Gates">
-      <div class="pcc2-mob-top">
-        <a class="pcc2-mob-world" href="/ja/countries/usa-map.html">ワールドマップ &rarr;</a>
-      </div>
-      <div class="pcc2-mob-runway">
-        <div class="pcc2-mob-spine" aria-hidden="true"></div>
-        <a class="pcc2-card pcc2-mob-gate is-l" href="/ja/countries/usa.html" style="grid-row:1;--g-acc:#165b49">
-      <span class="pcc2-rgate__num">Gate 1</span>
-      <span class="pcc2-rgate__lbl">国別ルール</span>
+  <div class="pcc2-rosace-mob" role="navigation" aria-label="8 Boarding Gates">
+    <img class="pcc2-rosace-img" src="/assets/img/pcc2-rosace-mobile.webp?v=20261223pcc2v2" width="560" height="995" alt="PetPolicyCheck mobile 8-gate terminal runway blueprint" decoding="async">
+    <a class="pcc2-mob-world-hot" href="/ja/countries/usa-map.html">世界マップ &rarr;</a>
+    <a class="pcc2-mob-sat" href="/ja/countries/usa.html" style="--mx:29.5%;--my:27.2%;--lc:#d9b765">
+      <span class="pcc2-sat__dot">1</span>
+      <span class="pcc2-sat__lbl">国別ルール</span>
     </a>
-      <a class="pcc2-card pcc2-mob-gate is-r" href="/ja/vet-info/" style="grid-row:1;--g-acc:#8f4c1a">
-      <span class="pcc2-rgate__num">Gate 2</span>
-      <span class="pcc2-rgate__lbl">動物病院・証明書</span>
+    <a class="pcc2-mob-sat" href="/ja/vet-info/" style="--mx:70.5%;--my:27.2%;--lc:#a7b1d3">
+      <span class="pcc2-sat__dot">2</span>
+      <span class="pcc2-sat__lbl">動物病院</span>
     </a>
-      <a class="pcc2-card pcc2-mob-gate is-l" href="/ja/airlines/" style="grid-row:2;--g-acc:#165b49">
-      <span class="pcc2-rgate__num">Gate 3</span>
-      <span class="pcc2-rgate__lbl">航空会社規定</span>
+    <a class="pcc2-mob-sat" href="/ja/airlines/" style="--mx:29.5%;--my:44.6%;--lc:#98c6cc">
+      <span class="pcc2-sat__dot">3</span>
+      <span class="pcc2-sat__lbl">航空会社</span>
     </a>
-      <a class="pcc2-card pcc2-mob-gate is-r" href="/ja/planner/" style="grid-row:2;--g-acc:#962f24">
-      <span class="pcc2-rgate__num">Gate 4</span>
-      <span class="pcc2-rgate__lbl">旅行予算プランナー</span>
+    <a class="pcc2-mob-sat" href="/ja/planner/" style="--mx:70.5%;--my:44.6%;--lc:#dfa572">
+      <span class="pcc2-sat__dot">4</span>
+      <span class="pcc2-sat__lbl">予算プランナー</span>
     </a>
-      <a class="pcc2-card pcc2-mob-gate is-l" href="/ja/routes/" style="grid-row:3;--g-acc:#8f4c1a">
-      <span class="pcc2-rgate__num">Gate 5</span>
-      <span class="pcc2-rgate__lbl">ルート・ガイド</span>
+    <a class="pcc2-mob-sat" href="/ja/routes/" style="--mx:29.5%;--my:62.5%;--lc:#3e8e8a">
+      <span class="pcc2-sat__dot">5</span>
+      <span class="pcc2-sat__lbl">ルート＆ガイド</span>
     </a>
-      <a class="pcc2-card pcc2-mob-gate is-r" href="/ja/hotels/" style="grid-row:3;--g-acc:#165b49">
-      <span class="pcc2-rgate__num">Gate 6</span>
-      <span class="pcc2-rgate__lbl">ペット可ホテル</span>
+    <a class="pcc2-mob-sat" href="/ja/hotels/" style="--mx:70.5%;--my:62.5%;--lc:#d3a0b1">
+      <span class="pcc2-sat__dot">6</span>
+      <span class="pcc2-sat__lbl">ホテル＆移動</span>
     </a>
-      <a class="pcc2-card pcc2-mob-gate is-l" href="/ja/forum/" style="grid-row:4;--g-acc:#8f4c1a">
-      <span class="pcc2-rgate__num">Gate 7</span>
-      <span class="pcc2-rgate__lbl">コミュニティ</span>
+    <a class="pcc2-mob-sat" href="/ja/forum/" style="--mx:29.5%;--my:79.8%;--lc:#9dc2a0">
+      <span class="pcc2-sat__dot">7</span>
+      <span class="pcc2-sat__lbl">コミュニティ</span>
     </a>
-      <a class="pcc2-card pcc2-mob-gate is-r" href="/ja/pro/" style="grid-row:4;--g-acc:#962f24">
-      <span class="pcc2-rgate__num">Gate 8</span>
-      <span class="pcc2-rgate__lbl">Pro・パートナー</span>
+    <a class="pcc2-mob-sat" href="/ja/pro/" style="--mx:70.5%;--my:79.8%;--lc:#8b9ce2">
+      <span class="pcc2-sat__dot">8</span>
+      <span class="pcc2-sat__lbl">Pro＆パートナー</span>
     </a>
-      </div>
-    </div>
   </div>
 </section>
 
