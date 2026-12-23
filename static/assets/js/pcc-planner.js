@@ -1053,9 +1053,13 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     var priced = pool.filter(function (x) { var f = fareOf(res, x); return !!(f && f.price > 0); });
     pool = pool.filter(function (x) { return p15Keep(x, dset, res); });
     var fullPool = pool.slice();
-    if (priced.length) pool = pool.filter(function (x) { return priced.indexOf(x) > -1; });
+    /* 23/12/2026 (Marc « ok », PR #45): never drop an eligible airline just because another airline has a cached
+       Aviasales fare (CDG->DXB: Turkish $481 hid Emirates confirmed direct, Air France, Qatar). Unpriced rows stay,
+       showing the existing « fares unavailable » ticket cell. Order: confirmed direct, then airlines with a cached fare,
+       then the other eligible airlines. Public cap CMP_N = 3 unchanged. */
     function rank(x) {
-      var tier = CL[x].bucket === 'collapsed' ? 2 : (dset.indexOf(x) > -1 ? 0 : 1);
+      var f0 = fareOf(res, x), hasFare = !!(f0 && f0.price > 0);
+      var tier = dset.indexOf(x) > -1 ? 0 : hasFare ? 1 : CL[x].bucket === 'collapsed' ? 3 : 2;
       if (CL[x].over) tier += 3;
       var f = fareOf(res, x);
       return [tier, f ? 0 : 1, (f ? f.price : 0) + offLo(x), airlineName(x)];
