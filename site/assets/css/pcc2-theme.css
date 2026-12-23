@@ -1678,3 +1678,91 @@ html body.pcc2-theme main#main dl.kv > dt {
   color: var(--pcc2-navy) !important;
   -webkit-text-fill-color: var(--pcc2-navy) !important;
 }
+
+/* ==========================================================================
+   PR54 map polish (23/12/2026): Region picker, quick-facts labels, airport chips,
+   live panel never clips its bottom content
+   ========================================================================== */
+/* 1. Top-left Region/State picker: pearly white, navy text, gold border */
+html body.pcc2-theme .mapcard .state-picker-btn,
+html body.pcc2-theme .mapcard select#pick,
+html body.pcc2-theme .mapcard .maptools select {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1px solid #c9a84c !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+html body.pcc2-theme .mapcard .state-picker-btn .sp-label {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme .mapcard .state-picker-btn:hover,
+html body.pcc2-theme .mapcard .state-picker-btn:focus-visible {
+  background: #f7f4ec !important;
+  border-color: #061c3d !important;
+}
+html body.pcc2-theme .mapcard .state-picker-menu {
+  background: #ffffff !important;
+  border: 1px solid #c9a84c !important;
+  color: #061c3d !important;
+}
+html body.pcc2-theme .mapcard .state-picker-menu li,
+html body.pcc2-theme .mapcard .state-picker-menu li .sp-name {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme .mapcard .state-picker-menu li.sp-head,
+html body.pcc2-theme .mapcard .state-picker-menu li .sp-code {
+  color: #8f4c1a !important;
+  -webkit-text-fill-color: #8f4c1a !important;
+}
+html body.pcc2-theme .mapcard .state-picker-menu li:hover,
+html body.pcc2-theme .mapcard .state-picker-menu li[aria-selected="true"] {
+  background: #efe9da !important;
+}
+html body.pcc2-theme .mapcard select#pick option {
+  background: #ffffff !important;
+  color: #061c3d !important;
+}
+
+/* 2. Quick-facts strip labels: copper on beige */
+html body.pcc2-theme .pcm-strip ul.pcm-facts li .k,
+html body.pcc2-theme .pcm-strip .k {
+  color: #8f4c1a !important;
+  -webkit-text-fill-color: #8f4c1a !important;
+}
+
+/* 3. MAIN INTERNATIONAL AIRPORTS chips: navy bg, pearly text */
+html body.pcc2-theme .pcm-panel .pcm-chip,
+html body.pcc2-theme .pcm-aps .pcm-chip {
+  background: #061c3d !important;
+  background-image: none !important;
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  opacity: 1 !important;
+}
+html body.pcc2-theme .pcm-panel .pcm-chip *,
+html body.pcc2-theme .pcm-aps .pcm-chip * {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+html body.pcc2-theme .pcm-panel .pcm-chip:hover,
+html body.pcc2-theme .pcm-panel .pcm-chip:focus-visible {
+  background: #0e3066 !important;
+  color: #f3d78a !important;
+  -webkit-text-fill-color: #f3d78a !important;
+}
+
+/* Live panel: no internal scroll, no max-height -> bottom chips never clipped */
+html body.pcc2-theme .pcm-side aside.pcm-panel,
+html body.pcc2-theme #pcm-panel {
+  max-height: none !important;
+  overflow: visible !important;
+  overflow-y: visible !important;
+  padding-bottom: 30px !important;
+}
