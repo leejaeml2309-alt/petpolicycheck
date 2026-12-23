@@ -1,4 +1,15 @@
 {
+ "CDG": {
+  "AE": [
+   {
+    "airline": "emirates",
+    "dest_airport": "DXB",
+    "source": "https://www.emirates.com/english/destinations/",
+    "checked_at": "2026-12-23 KST",
+    "seasonal": false
+   }
+  ]
+ },
  "AUS": {
   "DE": [
    {
