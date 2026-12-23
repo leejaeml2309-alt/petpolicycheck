@@ -16,9 +16,18 @@
    "name": "Superintendencia Financiera de Colombia, TRM (datos.gov.co)",
    "url": "https://www.datos.gov.co/resource/32sa-8pi3.json",
    "date": "2026-12-16"
+  },
+  "CBUAE": {
+   "name": "Central Bank of the UAE, official USD/AED fixed peg",
+   "url": "https://www.centralbank.ae/en/forex-eibor/exchange-rates/",
+   "date": "2026-12-23"
   }
  },
  "per_usd": {
+  "AED": {
+   "rate": 3.6725,
+   "source": "CBUAE"
+  },
   "AUD": {
    "rate": 1.562313,
    "source": "ECB"
@@ -35,9 +44,17 @@
    "rate": 0.871263,
    "source": "ECB"
   },
+  "CLP": {
+   "rate": 1023.86,
+   "source": "BCCH"
+  },
   "CNY": {
    "rate": 6.71179,
    "source": "ECB"
+  },
+  "COP": {
+   "rate": 3505.18,
+   "source": "CO"
   },
   "CZK": {
    "rate": 22.90639,
@@ -138,14 +155,6 @@
   "ZAR": {
    "rate": 17.673393,
    "source": "ECB"
-  },
-  "CLP": {
-   "rate": 1023.86,
-   "source": "BCCH"
-  },
-  "COP": {
-   "rate": 3505.18,
-   "source": "CO"
   }
  }
 }

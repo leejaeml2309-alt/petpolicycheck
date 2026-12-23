@@ -135,8 +135,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p class="eyebrow" data-i18n="compare.eyebrow">航空会社 · 比較</p>
 <h1 id="comparator-heading" data-i18n="compare.h1">航空会社料金・機内比較</h1>
 <p class="sub cmp-lead" data-i18n="compare.ui.sub">航空会社を2〜3社選び、キャリーのサイズを入力すると、座席下に収まるかを実寸で確認できます。</p>
-<div class="pj3-cta"><a class="pj3-btn" href="/ja/planner/" data-cta="compare_to_planner">旅行を計画する</a><a class="pj3-btn" href="/ja/crate-calculator/" data-ppc-ev="crate_calc_click" data-cta="compare_to_crate">IATAクレートのサイズを計算する</a><a class="pj3-btn alt" href="/ja/crate-calculator/#have-carrier" data-cta="compare_to_have_carrier">キャリーを持っている</a></div>
-
 <div class="cmp-selected" id="cmpSelected"></div>
 
 <div class="cmp-picker" id="cmpPicker" hidden>
@@ -180,13 +178,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 <div class="cmp-tabs" id="cmpTabs"></div>
 <div class="cmp-board" id="cmpBoard"></div>
+<div class="cmp-plansys"><a class="pj3-btn" href="/ja/planner/" data-cta="compare_to_planner">旅行を計画する</a></div>
 
 <p class="cmp-uk"><b data-i18n="compare.uk_label">英国の落とし穴:</b> <span data-i18n="compare.uk_rule">GOV.UK: 商業便でグレートブリテンに入国するペットは、承認ルートで貨物室の貨物として到着しなければならず、機内に乗れるのは認定補助犬のみである。英国行きのペット機内席を販売できる航空会社はない。</span></p>
 </section>
 <div class="cmp-toast" id="cmpToast" role="status" aria-live="polite"></div>
-<script src="/assets/js/airlines-comparator-data.js?v=20261222a5"></script>
+<script src="/assets/js/airlines-comparator-data.js?v=20261223c5"></script>
 <script src="/assets/js/airlines-compare.js?v=20261201cmp10"></script>
-<script src="/assets/js/airlines-comparator-app.js?v=20261216c4"></script>
+<script src="/assets/js/airlines-comparator-app.js?v=20261223c6"></script>
 <section class="blk wrap no-print" id="ppc-growth-discover" style="padding:18px 0 8px">
 <h2 data-i18n="compare.more.h2" style="font-family:var(--disp,Marcellus,serif);font-weight:400;margin:0 0 8px">その他の計画ツール</h2>
 <p class="sub" data-i18n="compare.more.sub" style="margin:0 0 10px;color:var(--mut,#a9b3a4)">ルート、座席下チェック、抗体価カウントダウン、軍のPCS、フライトボランティアキット、退役軍人ハブ。</p>

@@ -26,7 +26,10 @@
     KR: ['ICN', 'GMP', 'PUS'],
     MX: ['MEX', 'CUN', 'GDL', 'MTY', 'SJD', 'PVR'],
     AU: ['SYD', 'MEL', 'BNE', 'PER', 'ADL'],
-    PH: ['MNL', 'CEB', 'CRK']
+    PH: ['MNL', 'CEB', 'CRK'],
+    TH: ['BKK', 'HKT', 'CNX', 'DMK'],
+    IN: ['DEL', 'BOM', 'BLR', 'MAA', 'HYD', 'CCU', 'COK'],
+    AE: ['DXB', 'AUH']
   };
 
   var L = {

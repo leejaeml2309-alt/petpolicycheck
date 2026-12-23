@@ -463,6 +463,92 @@
   }
   function tpl(s, v) { Object.keys(v).forEach(function (k) { s = String(s).split("{" + k + "}").join(v[k]); }); return s; }
 
+
+  /* ---------- 2026-12-23: explicit cabin / hold-cargo verdict (6 languages) ---------- */
+  var VT = {
+    en: { cabin: "Cabin OK", hold: "Hold / Cargo only", none: "Not accepted", check: "Check with the airline", title: "Your carrier: cabin or hold?", cabinOnly: "cabin only", restricted: "hold/cargo not open to the general public" },
+    fr: { cabin: "Cabine OK", hold: "Soute / Fret uniquement", none: "Non accepté", check: "À vérifier auprès de la compagnie", title: "Votre sac : cabine ou soute ?", cabinOnly: "cabine uniquement", restricted: "soute/fret non ouvert au grand public" },
+    de: { cabin: "Kabine OK", hold: "Nur Frachtraum / Cargo", none: "Nicht akzeptiert", check: "Bei der Airline prüfen", title: "Ihre Tasche: Kabine oder Frachtraum?", cabinOnly: "nur Kabine", restricted: "Frachtraum/Cargo nicht für die Allgemeinheit" },
+    es: { cabin: "Cabina OK", hold: "Solo bodega / carga", none: "No aceptado", check: "Consultar con la aerolínea", title: "Su transportín: ¿cabina o bodega?", cabinOnly: "solo cabina", restricted: "bodega/carga no disponible para el público general" },
+    it: { cabin: "Cabina OK", hold: "Solo stiva / cargo", none: "Non accettato", check: "Da verificare con la compagnia", title: "Il vostro trasportino: cabina o stiva?", cabinOnly: "solo cabina", restricted: "stiva/cargo non aperto al pubblico" },
+    ja: { cabin: "機内OK", hold: "貨物室 / 貨物のみ", none: "不可", check: "航空会社に要確認", title: "キャリー：機内か貨物室か", cabinOnly: "機内のみ", restricted: "一般向けの預け入れ・貨物なし" }
+  };
+  function vt() { return VT[locale()] || VT.en; }
+  /* Hold / cargo open to ordinary passengers, read from the airline's own hold_text in the dataset.
+     "no" = no public hold/cargo (none offered, cabin only, or military/government personnel only). */
+  var HOLD_PUBLIC = {
+    alaska: "yes", american: "yes", delta: "no", jetblue: "no", southwest: "no", united: "no",
+    finnair: "yes", iberia: "yes", "ita-airways": "yes", sas: "yes", "air-premia": "yes", asiana: "yes",
+    "jeju-air": "unknown", peach: "no", tway: "no", zipair: "no", "air-france": "yes", ana: "yes",
+    "british-airways": "yes", jal: "yes", "korean-air": "yes", lufthansa: "yes", aeromexico: "yes",
+    "air-canada": "yes", "air-transat": "yes", porter: "no", "viva-aerobus": "unknown", volaris: "yes",
+    westjet: "yes", avelo: "no", breeze: "no", frontier: "no", hawaiian: "yes", "sun-country": "no",
+    qantas: "yes", "thai-airways": "yes", "philippine-airlines": "yes", "air-india": "yes",
+    "qatar-airways": "yes", emirates: "yes"
+  };
+  function holdPublic(a) {
+    if (HOLD_PUBLIC[a.slug]) return HOLD_PUBLIC[a.slug];
+    var s = String(a.hold_text || "").trim().toLowerCase();
+    if (!s || /^no\b/.test(s) || /cabin only/.test(s) || /to be confirmed/.test(s)) return /^no\b/.test(s) || /cabin only/.test(s) ? "no" : "unknown";
+    return "yes";
+  }
+  function holdNote(a) {
+    var s = String(a.hold_text || "").toLowerCase();
+    if (holdPublic(a) !== "no") return "";
+    if (/cabin only|carry-on/.test(s)) return vt().cabinOnly;
+    if (/military|state department/.test(s)) return vt().restricted;
+    return "";
+  }
+  /* kind: cabin | hold | none | check | idle */
+  function carrierVerdict(a, fit) {
+    fit = fit || fitAirline(a);
+    if (!hasSize()) return { kind: "idle", label: "" };
+    if (fit.status !== "nocabin") {
+      if (fit.status === "ok") return { kind: "cabin", label: vt().cabin };
+      if (fit.status === "amber" || fit.status === "unknown" || fit.status === "idle") return { kind: "check", label: vt().check };
+    }
+    var hp = holdPublic(a);
+    if (hp === "yes") return { kind: "hold", label: vt().hold };
+    if (hp === "no") return { kind: "none", label: vt().none, note: holdNote(a) };
+    return { kind: "check", label: vt().check };
+  }
+  function verdictBadge(a, fit) {
+    var v = carrierVerdict(a, fit);
+    if (v.kind === "idle") return "";
+    return '<p class="cmp-cv is-' + v.kind + '" data-cv="' + v.kind + '"><strong>' + esc(v.label) + "</strong>" +
+      (v.note ? ' <span class="cmp-cv__note">(' + esc(v.note) + "</span>)" : "") + "</p>";
+  }
+  var VCSS = ".cmp-cv{margin:8px 0 6px;padding:7px 12px;border-radius:10px;font-size:.98rem;line-height:1.3;text-align:center;border:1.5px solid currentColor}" +
+    ".cmp-cv strong{font-weight:800;letter-spacing:.01em}.cmp-cv__note{font-size:.78rem;font-weight:600;opacity:.9}" +
+    ".cmp-cv.is-cabin{background:#d7efe2;color:#114b31;border-color:#3f9b6e}" +
+    ".cmp-cv.is-hold{background:#efe1c6;color:#5c3d0c;border-color:#b98a3c}" +
+    ".cmp-cv.is-none{background:#f7dada;color:#7a1c24;border-color:#c0505a}" +
+    ".cmp-cv.is-check{background:#e4e9f0;color:#23374d;border-color:#7d90a8}" +
+    ".cmp-cvsum{margin:12px 0;padding:12px 14px;border-radius:14px;border:1.5px solid rgba(217,183,101,.6);background:rgba(11,22,54,.55);text-align:left}" +
+    ".cmp-cvsum h2{margin:0 0 8px;font-size:1.02rem}.cmp-cvsum ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}" +
+    ".cmp-cvsum li{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:.9rem}" +
+    ".cmp-cvsum li>b{font-weight:700}.cmp-cvsum .cmp-cv{margin:0;padding:4px 10px;font-size:.88rem}" +
+    ".cmp-plansys{display:flex;justify-content:center;margin:16px 0 18px}" +
+    ".cmp-plansys .pj3-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 26px;font-weight:700;text-decoration:none}";
+  function renderVerdictSummary() {
+    var bar = $("#cmpBar"); if (!bar) return;
+    var box = $("#cmpVerdictSum");
+    if (!box) {
+      box = document.createElement("section"); box.id = "cmpVerdictSum"; box.className = "cmp-cvsum"; box.setAttribute("aria-live", "polite");
+      bar.parentNode.insertBefore(box, bar.nextSibling);
+    }
+    if (bar.nextSibling !== box) bar.parentNode.insertBefore(box, bar.nextSibling); /* keep directly under the bar (renderMatch inserts its panel right after the bar) */
+    if (!document.getElementById("cmp-cv-css")) { var st = document.createElement("style"); st.id = "cmp-cv-css"; st.textContent = VCSS; document.head.appendChild(st); }
+    if (!hasSize()) { box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    box.innerHTML = "<h2>" + esc(vt().title) + "</h2><ul>" + state.selected.map(function (slug) {
+      var a = BY[slug]; if (!a) return "";
+      var v = carrierVerdict(a);
+      return '<li data-slug="' + esc(slug) + '"><b>' + esc(a.short) + '</b><span class="cmp-cv is-' + v.kind + '" data-cv="' + v.kind + '"><strong>' + esc(v.label) + "</strong>" +
+        (v.note ? ' <span class="cmp-cv__note">(' + esc(v.note) + "</span>)" : "") + "</span></li>";
+    }).join("") + "</ul>";
+  }
+
   /* ---------- render ---------- */
   function toast(msg) {
     var el = $("#cmpToast");
@@ -575,6 +661,7 @@
         '<button type="button" class="cmp-col__x" data-remove="' + esc(a.slug) + '" aria-label="' + esc(t("compare.ui.remove") + " " + a.short) + '">×</button></div>' +
         '<div class="cmp-svgwrap">' + svg + "</div>" +
         (fit.status === "nocabin" ? iataSelectorHtml() : "") +
+        verdictBadge(a, fit) +
         '<p class="cmp-verdict ' + v.cls + '">' + v.html + "</p>" +
         "<ul class=\"cmp-facts\">" +
         factRow(t("compare.ui.dims"), policyText(a, "size_text"), isCheck(a.size_text)) +
@@ -596,6 +683,7 @@
     renderPicker();
     renderBoard();
     renderMatch();
+    renderVerdictSummary();
     if (fromUser || dirty) { dirty = true; writeUrl(); }
   }
 

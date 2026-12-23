@@ -14,8 +14,22 @@
   "site/assets/js/australia-map-geo.js",
   "site/assets/js/philippines-map-geo.js"
  ],
- "count": 209,
+ "count": 222,
  "airports": [
+  {
+   "iata": "AUH",
+   "country": "AE",
+   "city": "Abu Dhabi",
+   "name": "Zayed International Airport",
+   "source": "site/countries/uae.html"
+  },
+  {
+   "iata": "DXB",
+   "country": "AE",
+   "city": "Dubai",
+   "name": "Dubai International Airport",
+   "source": "site/countries/uae.html"
+  },
   {
    "iata": "ADL",
    "country": "AU",
@@ -717,6 +731,55 @@
    "source": "site/assets/js/uk-map-geo.js"
   },
   {
+   "iata": "BLR",
+   "country": "IN",
+   "city": "Bengaluru",
+   "name": "Kempegowda International Airport",
+   "source": "site/countries/india.html"
+  },
+  {
+   "iata": "BOM",
+   "country": "IN",
+   "city": "Mumbai",
+   "name": "Chhatrapati Shivaji Maharaj International Airport",
+   "source": "site/countries/india.html"
+  },
+  {
+   "iata": "CCU",
+   "country": "IN",
+   "city": "Kolkata",
+   "name": "Netaji Subhas Chandra Bose International Airport",
+   "source": "site/countries/india.html"
+  },
+  {
+   "iata": "COK",
+   "country": "IN",
+   "city": "Kochi",
+   "name": "Cochin International Airport",
+   "source": "site/countries/india.html"
+  },
+  {
+   "iata": "DEL",
+   "country": "IN",
+   "city": "New Delhi",
+   "name": "Indira Gandhi International Airport",
+   "source": "site/countries/india.html"
+  },
+  {
+   "iata": "HYD",
+   "country": "IN",
+   "city": "Hyderabad",
+   "name": "Rajiv Gandhi International Airport",
+   "source": "site/countries/india.html"
+  },
+  {
+   "iata": "MAA",
+   "country": "IN",
+   "city": "Chennai",
+   "name": "Chennai International Airport",
+   "source": "site/countries/india.html"
+  },
+  {
    "iata": "AHO",
    "country": "IT",
    "city": "Alghero",
@@ -1051,6 +1114,34 @@
    "city": "Pasay",
    "name": "Ninoy Aquino International Airport",
    "source": "site/assets/js/philippines-map-geo.js"
+  },
+  {
+   "iata": "BKK",
+   "country": "TH",
+   "city": "Bangkok",
+   "name": "Suvarnabhumi Airport",
+   "source": "site/countries/thailand.html"
+  },
+  {
+   "iata": "CNX",
+   "country": "TH",
+   "city": "Chiang Mai",
+   "name": "Chiang Mai International Airport",
+   "source": "site/countries/thailand.html"
+  },
+  {
+   "iata": "DMK",
+   "country": "TH",
+   "city": "Bangkok",
+   "name": "Don Mueang International Airport",
+   "source": "site/countries/thailand.html"
+  },
+  {
+   "iata": "HKT",
+   "country": "TH",
+   "city": "Phuket",
+   "name": "Phuket International Airport",
+   "source": "site/countries/thailand.html"
   },
   {
    "iata": "ABQ",

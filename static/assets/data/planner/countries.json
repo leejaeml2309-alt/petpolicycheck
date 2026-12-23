@@ -1106,6 +1106,174 @@
     "verification_as_stated": "Checked 10 November 2026"
   },
   {
+    "id": "india",
+    "name": "India",
+    "page_url": "https://petpolicycheck.com/countries/india.html",
+    "scope_as_stated": "National rules from the Department of Animal Husbandry and Dairying (DAHD), Animal Quarantine and Certification Services (AQCS), and the Central Board of Indirect Taxes and Customs (CBIC). Only dogs and cats may enter as pets under the baggage rules (up to 2 per passenger transferring residence to India after 2 years of continuous stay abroad); otherwise a DGFT import license is required first. Checked 28 November 2026. Confirm with AQCS and your airline before you travel.",
+    "requirements": {
+      "microchip": {
+        "required": true,
+        "as_stated": "Vaccination and microchip certificate must be uploaded with the Advance NOC request on CBIC's ATITHI 2.0 portal.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [],
+        "entries": []
+      },
+      "rabies_vaccine": {
+        "required": true,
+        "as_stated": "The dog or cat must be vaccinated against rabies more than 1 month, but within 12 months, before embarkation. A dog must be more than 3 months old at the time of that vaccination.",
+        "standard": null,
+        "applies_to": "Dogs and cats",
+        "timings": [
+          {
+            "value": 1,
+            "unit": "months",
+            "as_stated": "more than 1 month before embarkation",
+            "context": "Minimum interval between rabies vaccination and embarkation."
+          },
+          {
+            "value": 12,
+            "unit": "months",
+            "as_stated": "within 12 months before embarkation",
+            "context": "Maximum interval between rabies vaccination and embarkation."
+          },
+          {
+            "value": 3,
+            "unit": "months",
+            "as_stated": "more than 3 months old",
+            "context": "Minimum age of a dog at rabies vaccination."
+          }
+        ],
+        "entries": []
+      },
+      "waiting_period": {
+        "required": null,
+        "as_stated": "More than 1 month after rabies vaccination before embarkation.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [
+          {
+            "value": 1,
+            "unit": "months",
+            "as_stated": "more than 1 month",
+            "context": "Wait after rabies vaccination before embarkation."
+          }
+        ],
+        "entries": []
+      },
+      "titer_test": {
+        "required": null,
+        "as_stated": null,
+        "standard": null,
+        "applies_to": null,
+        "timings": [],
+        "entries": []
+      },
+      "health_certificate": {
+        "required": true,
+        "as_stated": "Official health certificate from the country of origin required. For cats, the AQCS SOP requires a physical examination within 7 days of shipment.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [
+          {
+            "value": 7,
+            "unit": "days",
+            "as_stated": "within 7 days of shipment",
+            "context": "Physical examination required for cats under the AQCS SOP."
+          }
+        ],
+        "entries": []
+      },
+      "endorsement": {
+        "required": true,
+        "as_stated": "Official veterinary health certificate issued/endorsed by the competent authority of the exporting country.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [],
+        "entries": []
+      },
+      "import_permit": {
+        "required": true,
+        "as_stated": "Advance No Objection Certificate (NOC) required at least 7 days (SOP flowcharts: 7 working days) before departure via CBIC's ATITHI 2.0 portal. Processing charge: INR 1,000 paid through Bharatkosh. Airlines must not board the pet without a valid Advance NOC. Non-transfer-of-residence imports require a DGFT import license first.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [
+          {
+            "value": 7,
+            "unit": "days",
+            "as_stated": "at least 7 days (7 working days in SOP flowcharts)",
+            "context": "Advance NOC application deadline on ATITHI 2.0 before departure."
+          }
+        ],
+        "entries": []
+      },
+      "quarantine": {
+        "required": null,
+        "as_stated": "AQCS examines the pet at the notified port of entry (Delhi, Mumbai, Bengaluru, Chennai, Hyderabad, Kolkata, Kochi). If sound and healthy, the final NOC is issued at the port around the clock. If the examination fails, the pet is quarantined for 15 days and the owner pays for testing.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [
+          {
+            "value": 15,
+            "unit": "days",
+            "as_stated": "15 days",
+            "context": "Quarantine period if the arrival examination fails."
+          }
+        ],
+        "entries": []
+      },
+      "parasite_treatment": {
+        "required": null,
+        "as_stated": null,
+        "standard": null,
+        "applies_to": null,
+        "timings": [],
+        "entries": []
+      },
+      "banned_breeds": {
+        "required": null,
+        "as_stated": null,
+        "standard": null,
+        "applies_to": null,
+        "timings": [],
+        "entries": []
+      },
+      "fees": {
+        "required": null,
+        "as_stated": "Advance NOC processing charge: INR 1,000 paid through Bharatkosh.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [],
+        "entries": []
+      }
+    },
+    "cases": [
+      {
+        "id": "transfer_of_residence",
+        "label": "Transfer of residence (baggage rules, up to 2 pets after 2 years abroad)",
+        "summary": "Apply for Advance NOC on ATITHI 2.0 at least 7 days before departure (INR 1,000 via Bharatkosh)."
+      },
+      {
+        "id": "non_transfer_dgft",
+        "label": "Not transferring residence",
+        "summary": "Apply first for a DGFT import license, then for an AQCS NOC."
+      }
+    ],
+    "official_rules_as_stated": [
+      "Up to 2 dogs or cats per passenger under baggage rules when transferring residence after 2 years continuous stay abroad.",
+      "Advance NOC on CBIC ATITHI 2.0 at least 7 days (7 working days) before departure; INR 1,000 fee via Bharatkosh.",
+      "Rabies vaccination more than 1 month and within 12 months before embarkation; dogs must be >3 months old at vaccination.",
+      "Entry only through notified ports: DEL, BOM, BLR, MAA, HYD, CCU, COK (confirm Kochi with AQCS)."
+    ],
+    "official_source_urls": [
+      "https://aqcsindia.gov.in/Home/ImportOfPetsUnderBaggage",
+      "https://www.cbic.gov.in/"
+    ],
+    "verified_date": "2026-11-28",
+    "verification_status": "verified",
+    "verification_as_stated": "Checked 28 November 2026 against DAHD / AQCS / CBIC Circular No. 07/2025-Customs."
+  },
+  {
     "id": "italy",
     "name": "Italy",
     "page_url": "https://petpolicycheck.com/countries/italy.html",
@@ -2008,6 +2176,174 @@
     "verification_as_stated": "SENASICA/OISA pet entry rules, Aug 2026 NWS screwworm certificate for US-origin dogs, 6 hubs and US-return steps. Federal rules from SENASICA with OISA inspection at ports of entry. Verified 2026-11-06. Always confirm with SENASICA and your airline before you fly."
   },
   {
+    "id": "philippines",
+    "name": "Philippines",
+    "page_url": "https://petpolicycheck.com/countries/philippines.html",
+    "scope_as_stated": "National rules from the Bureau of Animal Industry (BAI), Department of Agriculture. Every dog or cat entering the Philippines needs an approved Sanitary and Phytosanitary Import Clearance (SPSIC) before travel via InterCommerce. New BAI rules with mandatory RNATT take effect from 1 January 2027. Checked 28 November 2026. Confirm with BAI and your airline before you travel.",
+    "requirements": {
+      "microchip": {
+        "required": true,
+        "as_stated": "Identify the dog or cat with a microchip (ISO-compatible microchip implanted before the RNATT blood draw from 1 January 2027).",
+        "standard": "ISO-compatible microchip",
+        "applies_to": null,
+        "timings": [],
+        "entries": []
+      },
+      "rabies_vaccine": {
+        "required": true,
+        "as_stated": "Current rules: required vaccinations including rabies at least 14 days before SPSIC application; animal at least 4 months old at application. Dogs also need canine distemper, hepatitis, leptospirosis, parainfluenza, and parvovirus; cats need feline panleukopenia. From 1 January 2027: rabies vaccination at >= 12 weeks of age; other vaccines no longer required besides rabies.",
+        "standard": null,
+        "applies_to": "Dogs and cats",
+        "timings": [
+          {
+            "value": 14,
+            "unit": "days",
+            "as_stated": "at least 14 days before SPSIC application",
+            "context": "Current rules: minimum wait after rabies and core vaccinations before applying."
+          },
+          {
+            "value": 4,
+            "unit": "months",
+            "as_stated": "at least 4 months old",
+            "context": "Minimum age at SPSIC application under current rules."
+          }
+        ],
+        "entries": []
+      },
+      "waiting_period": {
+        "required": null,
+        "as_stated": "Current rules: 14 days after vaccinations before applying for SPSIC. From 1 January 2027: wait at least 30 days after primary/late rabies vaccination before RNATT blood draw; apply when at least 18 weeks old.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [
+          {
+            "value": 14,
+            "unit": "days",
+            "as_stated": "14 days",
+            "context": "Current rules wait after vaccination before SPSIC application."
+          },
+          {
+            "value": 30,
+            "unit": "days",
+            "as_stated": "30 days (from 1 Jan 2027)",
+            "context": "Wait after first/late rabies vaccine before RNATT blood draw from 1 January 2027."
+          }
+        ],
+        "entries": []
+      },
+      "titer_test": {
+        "required": null,
+        "as_stated": "Not required before 1 January 2027. From 1 January 2027: RNATT (FAVN or RFFIT only) >= 0.5 IU/ml required, blood drawn at least 30 days after primary/late rabies vaccination; remains valid for life if later rabies boosters are kept on time.",
+        "standard": null,
+        "applies_to": "Dogs and cats",
+        "timings": [],
+        "entries": []
+      },
+      "health_certificate": {
+        "required": true,
+        "as_stated": "Official veterinary health certificate (IVHC) required at the port of entry (from 1 Jan 2027: obtained within 10 days before export). For US-origin shipments, issued by a USDA-accredited veterinarian and endorsed by APHIS.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [
+          {
+            "value": 10,
+            "unit": "days",
+            "as_stated": "within 10 days before export (from 1 Jan 2027)",
+            "context": "IVHC issuance window under 2027 BAI rules."
+          }
+        ],
+        "entries": []
+      },
+      "endorsement": {
+        "required": true,
+        "as_stated": "Endorsed by the exporting country's competent veterinary authority (USDA APHIS for US origin).",
+        "standard": null,
+        "applies_to": null,
+        "timings": [],
+        "entries": []
+      },
+      "import_permit": {
+        "required": true,
+        "as_stated": "Approved Sanitary and Phytosanitary Import Clearance (SPSIC) from BAI required before travel via DA Trade System (InterCommerce). Allow 11 working days for processing. Current limit: maximum 3 animals per year. Approved SPSIC (2027 rules) valid 60 days, one shipment only, non-transferable.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [
+          {
+            "value": 11,
+            "unit": "working_days",
+            "as_stated": "11 working days",
+            "context": "BAI SPSIC processing lead time."
+          },
+          {
+            "value": 60,
+            "unit": "days",
+            "as_stated": "60 days",
+            "context": "SPSIC validity period."
+          }
+        ],
+        "entries": []
+      },
+      "quarantine": {
+        "required": null,
+        "as_stated": null,
+        "standard": null,
+        "applies_to": null,
+        "timings": [],
+        "entries": []
+      },
+      "parasite_treatment": {
+        "required": null,
+        "as_stated": "Collect vaccination and parasite records for SPSIC application.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [],
+        "entries": []
+      },
+      "banned_breeds": {
+        "required": null,
+        "as_stated": "Pregnant dogs or cats are not allowed. Animals that have given birth must wait at least 12 weeks (18 weeks from 1 January 2027) before travel.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [],
+        "entries": []
+      },
+      "fees": {
+        "required": null,
+        "as_stated": "not_published",
+        "standard": null,
+        "applies_to": null,
+        "timings": [],
+        "entries": []
+      }
+    },
+    "cases": [
+      {
+        "id": "current_rules",
+        "label": "Arrival before 1 January 2027",
+        "summary": "Microchip, rabies + core vaccines >=14 days before SPSIC application, min age 4 months, no RNATT, SPSIC via InterCommerce (~11 working days)."
+      },
+      {
+        "id": "rules_2027",
+        "label": "Arrival from 1 January 2027",
+        "summary": "ISO microchip before RNATT blood draw, rabies at >=12 weeks, wait >=30 days then RNATT >=0.5 IU/ml (FAVN/RFFIT), min age 18 weeks at SPSIC application, IVHC within 10 days of export."
+      }
+    ],
+    "official_rules_as_stated": [
+      "Approved BAI SPSIC required before travel via InterCommerce (~11 working days processing).",
+      "Current rules: microchip, rabies + core vaccines >=14 days before application, min age 4 months, no RNATT, max 3 animals/year.",
+      "From 1 January 2027: ISO microchip, rabies >=12 weeks, RNATT >=0.5 IU/ml (FAVN/RFFIT) >=30 days after primary shot, IVHC within 10 days of export.",
+      "Entry airports: MNL (Ninoy Aquino), CEB (Mactan-Cebu), CRK (Clark)."
+    ],
+    "official_source_urls": [
+      "https://www.bai.gov.ph/Stakeholders/NewPetImport",
+      "https://www.intercommerce.com.ph/registrationbai.asp",
+      "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-philippines"
+    ],
+    "verified_date": "2026-11-28",
+    "verification_status": "verified",
+    "verification_as_stated": "Checked 28 November 2026 against BAI (Department of Agriculture) and USDA APHIS."
+  },
+  {
     "id": "south-korea",
     "name": "South Korea",
     "page_url": "https://petpolicycheck.com/countries/south-korea.html",
@@ -2683,6 +3019,352 @@
     "verified_date": "2026-11-11",
     "verification_status": "checked",
     "verification_as_stated": "Checked 11 November 2026"
+  },
+  {
+    "id": "thailand",
+    "name": "Thailand",
+    "page_url": "https://petpolicycheck.com/countries/thailand.html",
+    "scope_as_stated": "National rules from the Department of Livestock Development (DLD), enforced by the Animal Quarantine Stations (AQS) at each international airport (BKK, DMK, HKT, CNX, USM, KBV). Checked 29 November 2026. Confirm with the AQS at your arrival airport and with your airline before you travel.",
+    "requirements": {
+      "microchip": {
+        "required": true,
+        "as_stated": "Microchip your pet and put the number on the permit application and every certificate; the AQS checks it against the animal on arrival.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [],
+        "entries": []
+      },
+      "rabies_vaccine": {
+        "required": true,
+        "as_stated": "Dogs: rabies, distemper, hepatitis, parvovirus, leptospirosis. Cats: rabies and feline panleukopenia. First rabies shot: 12 weeks or older. After any primary vaccination, wait 21 days (embassy instructions: before applying for the permit; DLD sheet: before departure). Boosters need no wait if earlier records are provided. Leptospirosis: a dog without a valid vaccination or missing the 21-day wait needs a negative test within 30 days before departure. Records must be in English with veterinarian name, license number, and signature.",
+        "standard": null,
+        "applies_to": "Dogs and cats",
+        "timings": [
+          {
+            "value": 12,
+            "unit": "weeks",
+            "as_stated": "12 weeks or older",
+            "context": "Minimum age for first rabies shot."
+          },
+          {
+            "value": 21,
+            "unit": "days",
+            "as_stated": "21 days",
+            "context": "Wait after any primary vaccination before applying / departure."
+          }
+        ],
+        "entries": []
+      },
+      "waiting_period": {
+        "required": null,
+        "as_stated": "21 days after any primary vaccination (embassy instructions: before applying for the permit; DLD sheet: before departure).",
+        "standard": null,
+        "applies_to": null,
+        "timings": [
+          {
+            "value": 21,
+            "unit": "days",
+            "as_stated": "21 days",
+            "context": "Wait after primary vaccination."
+          }
+        ],
+        "entries": []
+      },
+      "titer_test": {
+        "required": false,
+        "as_stated": "DLD lists no rabies antibody (titer) test requirement.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [],
+        "entries": []
+      },
+      "health_certificate": {
+        "required": true,
+        "as_stated": "Official English veterinary health certificate from the exporting country's government veterinary authority: original, legible, complete, with government endorsement and stamp. US origin: valid 10 days from APHIS endorsement.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [
+          {
+            "value": 10,
+            "unit": "days",
+            "as_stated": "10 days (US origin from APHIS endorsement)",
+            "context": "Validity of US-endorsed health certificate."
+          }
+        ],
+        "entries": []
+      },
+      "endorsement": {
+        "required": true,
+        "as_stated": "Government veterinary authority endorsement and stamp required.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [],
+        "entries": []
+      },
+      "import_permit": {
+        "required": true,
+        "as_stated": "Email the arrival-airport AQS at least 7 working days before arrival (one PDF per animal: Form R1/1, passport copy, color photo of pet's face, flight itinerary, English vaccination record, microchip certificate). Processed in 5 to 7 Thai business days; emailed permit valid 60 days. Permit on arrival (Option C) exists if <7 working days, but check airline boarding rules first.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [
+          {
+            "value": 7,
+            "unit": "working_days",
+            "as_stated": "at least 7 working days before arrival",
+            "context": "Recommended AQS email permit application window."
+          },
+          {
+            "value": 60,
+            "unit": "days",
+            "as_stated": "60 days",
+            "context": "Validity of emailed DLD import permit."
+          }
+        ],
+        "entries": []
+      },
+      "quarantine": {
+        "required": null,
+        "as_stated": "Official texts differ between release on arrival and up to 30 days quarantine: confirm in writing with the arrival-airport AQS before departure.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [
+          {
+            "value": 30,
+            "unit": "days",
+            "as_stated": "release on arrival or up to 30 days",
+            "context": "Confirm in writing with arrival AQS."
+          }
+        ],
+        "entries": []
+      },
+      "parasite_treatment": {
+        "required": null,
+        "as_stated": null,
+        "standard": null,
+        "applies_to": null,
+        "timings": [],
+        "entries": []
+      },
+      "banned_breeds": {
+        "required": null,
+        "as_stated": "DLD lists no dog breed banned from import.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [],
+        "entries": []
+      },
+      "fees": {
+        "required": null,
+        "as_stated": "not_published",
+        "standard": null,
+        "applies_to": null,
+        "timings": [],
+        "entries": []
+      }
+    },
+    "cases": [
+      {
+        "id": "advance_permit",
+        "label": "Advance DLD import permit (>= 7 working days)",
+        "summary": "Email arrival-airport AQS (BKK, DMK, HKT, CNX, USM, KBV) with Form R1/1 + docs; processed in 5-7 business days, valid 60 days."
+      },
+      {
+        "id": "permit_on_arrival",
+        "label": "Permit on arrival (Option C, < 7 working days)",
+        "summary": "Bring original documents and apply on arrival at AQS; verify airline allows boarding without prior permit."
+      }
+    ],
+    "official_rules_as_stated": [
+      "Microchip required and listed on permit application and all certificates.",
+      "Dogs: rabies, distemper, hepatitis, parvovirus, leptospirosis. Cats: rabies, feline panleukopenia. First rabies shot >=12 weeks; 21-day wait after primary vaccination.",
+      "No rabies titer test required by DLD; no dog breed banned from import.",
+      "Email arrival-airport AQS >=7 working days before arrival (Form R1/1); valid 60 days. Official endorsed English health certificate (US origin valid 10 days)."
+    ],
+    "official_source_urls": [
+      "http://aqs-suvarn-dld.go.th/wp/en/import-en/importation-of-pet-dog-and-cat/",
+      "http://aqs-suvarn-dld.go.th/wp/wp-content/uploads/2016/09/1C.on-arrival.pdf",
+      "https://image.mfa.go.th/mfa/0/P5NCnBapvr/agrit/Requirement-Dog-Cat.pdf",
+      "https://direct.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-thailand"
+    ],
+    "verified_date": "2026-11-29",
+    "verification_status": "verified",
+    "verification_as_stated": "Checked 29 November 2026 against Thailand DLD / Suvarnabhumi AQS, Royal Thai Embassy, and USDA APHIS."
+  },
+  {
+    "id": "uae",
+    "name": "United Arab Emirates",
+    "page_url": "https://petpolicycheck.com/countries/uae.html",
+    "scope_as_stated": "Official federal rules from the UAE Ministry of Climate Change and Environment (MOCCAE) for importing pet dogs and cats into the United Arab Emirates (Dubai DXB, Abu Dhabi AUH, Sharjah SHJ, Ras Al Khaimah RKT). Individuals may import up to 2 companion animals per year. Checked 23 December 2026 directly against moccae.gov.ae. Confirm with MOCCAE and your airline before travel.",
+    "requirements": {
+      "microchip": {
+        "required": true,
+        "as_stated": "Permanent microchip mandatory; microchip number must match the veterinary health certificate and vaccination passport.",
+        "standard": "Permanent ISO-compatible microchip",
+        "applies_to": null,
+        "timings": [],
+        "entries": []
+      },
+      "rabies_vaccine": {
+        "required": true,
+        "as_stated": "Valid rabies vaccination mandatory (initial dose must not be administered before 12 weeks of age). Dogs also require Canine Distemper Virus (CDV), Canine Parvovirus, Infectious Canine Hepatitis, and Leptospirosis (or lab test if exporting country does not vaccinate). Cats also require Feline Panleukopenia, Feline Rhinotracheitis, and Feline Calicivirus.",
+        "standard": null,
+        "applies_to": "Dogs and cats",
+        "timings": [
+          {
+            "value": 12,
+            "unit": "weeks",
+            "as_stated": "not less than 12 weeks of age",
+            "context": "Minimum age for initial rabies vaccination and for import from low-risk countries."
+          },
+          {
+            "value": 15,
+            "unit": "weeks",
+            "as_stated": "not less than 15 weeks of age",
+            "context": "Minimum age for import from high-risk countries."
+          }
+        ],
+        "entries": []
+      },
+      "waiting_period": {
+        "required": null,
+        "as_stated": "From high-risk countries: at least 21 days after initial or lapsed rabies vaccination before RNATT blood sampling (no 21-day wait if valid continuous booster).",
+        "standard": null,
+        "applies_to": null,
+        "timings": [
+          {
+            "value": 21,
+            "unit": "days",
+            "as_stated": "not less than 21 days",
+            "context": "Interval between primary/lapsed rabies vaccination and RNATT blood sample for high-risk countries."
+          }
+        ],
+        "entries": []
+      },
+      "titer_test": {
+        "required": null,
+        "as_stated": "Exempt for the 52 MOCCAE low-risk countries (including Australia, UK, Japan, South Korea, Singapore, Spain excl. Ceuta/Melilla, Portugal, Netherlands, Belgium, Austria, Sweden, Switzerland, Ireland, New Zealand, etc.). Mandatory for high-risk countries (including USA, Canada, France, Germany, Italy): RNATT >= 0.5 IU/ml from an accredited laboratory approved by the exporting country's competent authority, sampled >= 21 days after primary/lapsed rabies shot (or immediately after valid booster), valid 365 days if vaccination remains continuous.",
+        "standard": null,
+        "applies_to": "Dogs and cats from high-risk countries",
+        "timings": [
+          {
+            "value": 21,
+            "unit": "days",
+            "as_stated": "at least 21 days after first/lapsed rabies shot",
+            "context": "Minimum wait before RNATT blood draw."
+          },
+          {
+            "value": 365,
+            "unit": "days",
+            "as_stated": "365 days validity",
+            "context": "Validity of RNATT certificate while rabies vaccination stays continuous."
+          }
+        ],
+        "entries": []
+      },
+      "health_certificate": {
+        "required": true,
+        "as_stated": "Authorized veterinary health certificate issued by the competent veterinary authority of the exporting country, plus vaccination record/passport showing microchip, species, color, sex, date of birth, vaccine name, manufacturer, batch number, and date.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [],
+        "entries": []
+      },
+      "endorsement": {
+        "required": true,
+        "as_stated": "Issued/certified by the competent veterinary authority of the exporting country.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [],
+        "entries": []
+      },
+      "import_permit": {
+        "required": true,
+        "as_stated": "MOCCAE electronic import permit required prior to travel via moccae.gov.ae. Valid 90 days from issuance; processing time 1 working day (5 working days for service/emotional support/medical dogs). Personal limit: max 2 companion animals per person per year (2 cats, 2 dogs, or 1 dog + 1 cat), except returning UAE-resident pets.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [
+          {
+            "value": 90,
+            "unit": "days",
+            "as_stated": "90 days validity",
+            "context": "MOCCAE import permit validity from issuance."
+          },
+          {
+            "value": 1,
+            "unit": "working_days",
+            "as_stated": "1 working day (5 working days for service/medical dogs)",
+            "context": "MOCCAE digital permit issuance duration."
+          }
+        ],
+        "entries": []
+      },
+      "quarantine": {
+        "required": null,
+        "as_stated": "Visual inspection and release permit at the port of entry (Dubai Airport Cargo Village / Free Zone, Zayed International Airport Abu Dhabi, Sharjah, Ras Al Khaimah). Non-compliant pets are rejected at owner's expense or confiscated.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [],
+        "entries": []
+      },
+      "parasite_treatment": {
+        "required": true,
+        "as_stated": "Preventive internal and external parasite treatments required within 14 days prior to shipment, recorded on the health certificate or animal passport.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [
+          {
+            "value": 14,
+            "unit": "days",
+            "as_stated": "within 14 days prior to shipment",
+            "context": "Internal and external parasite treatment window."
+          }
+        ],
+        "entries": []
+      },
+      "banned_breeds": {
+        "required": null,
+        "as_stated": "MOCCAE bans import of: Staffordshire Bull Terrier, American Pit Bull Terrier, American Staffordshire Terrier, American Bully, Brazilian Mastiff (Fila Brasileiro), Argentinian Mastiff (Dogo Argentino), Tibetan Mastiff, Neapolitan Mastiff, French Mastiff (Dogue de Bordeaux), Boerboel, Bullmastiff, Cane Corso (Italian Mastiff), Bully Kutta (Alangu/Indian Mastiff), Perro de Presa Canario (Canary Mastiff), Japanese Tosa, and Presa Canario (exception: certified service, emotional support, or medical dogs with required documentation). Bengal and Serval cats require a 5th-generation (F5) pedigree certificate.",
+        "standard": null,
+        "applies_to": null,
+        "timings": [],
+        "entries": []
+      },
+      "fees": {
+        "required": null,
+        "as_stated": "MOCCAE federal fees: AED 200 per animal for the import permit + arrival release permit of AED 500 per dog (total AED 700/dog) or AED 250 per cat (total AED 450/cat).",
+        "standard": null,
+        "applies_to": null,
+        "timings": [],
+        "entries": []
+      }
+    },
+    "cases": [
+      {
+        "id": "low_risk_origin",
+        "label": "Arrival from a MOCCAE low-risk country (52 listed countries)",
+        "summary": "Min age 12 weeks, microchip, rabies + core vaccines, parasite treatment <=14 days, MOCCAE import permit (AED 200), no RNATT required."
+      },
+      {
+        "id": "high_risk_origin",
+        "label": "Arrival from a high-risk country (e.g. USA, Canada, France, Germany, Italy)",
+        "summary": "Min age 15 weeks, microchip, rabies + core vaccines, RNATT >=0.5 IU/ml (>=21 days after first/lapsed shot, valid 365 days), parasite treatment <=14 days, MOCCAE import permit (AED 200) + arrival release (AED 500 dog / AED 250 cat)."
+      }
+    ],
+    "official_rules_as_stated": [
+      "MOCCAE electronic import permit mandatory before travel: AED 200/pet, valid 90 days, issued in 1 working day; max 2 pets/person/year.",
+      "Arrival release permit fee: AED 500 per dog, AED 250 per cat.",
+      "Permanent microchip + valid rabies & core vaccines + internal/external parasite treatment within 14 days prior to shipment.",
+      "RNATT >= 0.5 IU/ml mandatory from high-risk countries (exempt for MOCCAE's 52 low-risk countries).",
+      "16 dog breeds banned from import (except certified service/emotional support/medical dogs); Bengal & Serval cats need 5th-generation pedigree.",
+      "Transport per IATA Live Animals Regulations; all flights terminating in Dubai (DXB) on Emirates require manifested cargo via Emirates SkyCargo."
+    ],
+    "official_source_urls": [
+      "https://moccae.gov.ae/en/services/import-permit-pets",
+      "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/"
+    ],
+    "verified_date": "2026-12-23",
+    "verification_status": "verified",
+    "verification_as_stated": "Checked 23 December 2026 directly against MOCCAE (moccae.gov.ae/en/services/import-permit-pets) and Emirates official pet policy."
   },
   {
     "id": "uk",
