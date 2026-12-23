@@ -833,3 +833,34 @@ body.pcc2-mil .pcc2-cal-rosace--mil { max-width: 820px; margin: 6px auto 18px; }
   body.pcc2-hub .pcc2-cal-rosace,
   body.pcc2-mil .pcc2-cal-rosace { max-width: 100%; margin: 2px auto 8px; }
 }
+
+/* Direct "Pet Desk Pro" B2B Entry on Page 1 (Line 8: #8b9ce2 from ppc-metro.js) */
+.pcc2-pro-entry-wrap { margin: 14px auto 16px; max-width: 980px; }
+.pcc2-pro-entry {
+  position: relative; isolation: isolate; display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; padding: 13px 22px; text-decoration: none !important; color: #061c3d !important; background: #8b9ce2;
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+.pcc2-pro-entry::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: #ffffff;
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+}
+.pcc2-pro-entry::after {
+  content: ""; position: absolute; inset: 3px; z-index: 0; pointer-events: none; background: #8b9ce2; border: 2.5px solid #e8c468; box-sizing: border-box;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px);
+}
+.pcc2-pro-entry:hover { transform: translateY(-1px); filter: brightness(1.06); }
+.pcc2-pro-entry__left, .pcc2-pro-entry__arr { position: relative; z-index: 2; }
+.pcc2-pro-entry__left { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; }
+.pcc2-pro-entry__badge {
+  display: inline-flex; align-items: center; justify-content: center; padding: 3px 9px;
+  background: #061c3d; color: #e8c468; font: 800 0.72rem/1.1 Inter, system-ui, sans-serif;
+  letter-spacing: 0.08em; text-transform: uppercase; border: 1px solid #e8c468;
+}
+.pcc2-pro-entry__text { font: 800 0.96rem/1.35 Inter, system-ui, sans-serif; color: #061c3d; }
+.pcc2-pro-entry__arr { font: 900 1.15rem/1 Inter, system-ui, sans-serif; color: #061c3d; flex: 0 0 auto; }
+@media (max-width: 640px) {
+  .pcc2-pro-entry { padding: 12px 16px; }
+  .pcc2-pro-entry__text { font-size: 0.88rem; }
+}

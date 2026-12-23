@@ -287,7 +287,7 @@
     var warn = [];
     if (!rows.some(function (r) { return r.v === 'yes' || r.v === 'borderline'; })) warn.push({ c: 'bad', s: t('w.none') });
     if (st.mode === 'hold') warn.push({ c: 'info', s: t('w.snub') });
-    $('pl2-airlines').innerHTML = '<p class="pl2-alert is-info pl2-route-note">' + esc(t('route.note')) + '</p>' + h;
+    $('pl2-airlines').innerHTML = '<p class="pl2-sober-notice">' + esc(t('route.note')) + '</p>' + h;
 
     var B = budget(best, rows);
     var bh = '<p class="pl2-bsub">' + esc(t('b.sub', { n: st.nights })) + '</p><table class="pl2-tbl pl2-bud' + (B.tiers.length > 1 ? ' is-multi' : '') + '"><thead><tr><th>' + esc(t('b.item')) + '</th>';
@@ -648,28 +648,43 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       if (c.over.tip) h += '<small class="pl2-tip pl2-overtip">' + esc(t(c.over.tip === 'hold' ? 'f.tip_hold' : 'f.tip_cabin')) + '</small>';
       return h;
     }
-    return '<span class="pl2-v ' + BADGE[r.v] + '">' + esc(t('v.' + r.v)) + '</span>' + (r.why ? '<small class="pl2-tip">' + esc(r.why) + '</small>' : '');
+    return '<span class="pl2-v ' + BADGE[r.v] + '">' + esc(t('v.' + r.v)) + '</span>';
   }
   function airlineTable(slugs, sel, info, isDirect) {
     if (!slugs.length) return '';
-    var h = '<table class="pl2-tbl pl2-air pl2-pair"><thead><tr><th>' + esc(t('col.airline')) + '</th><th>' + esc(t('col.verdict')) + '</th><th>' + (st.mode === 'hold' ? esc(t('mode.hold')) : esc(t('k.class')) + ': ' + esc(t('cls2.' + st.cls))) + '</th><th>' + esc(t('col.fee')) + '</th></tr></thead><tbody>';
-    slugs.forEach(function (slug) {
+    /* PCC 2.0 Lot 2: sort verified/accepted airlines strictly ahead of unverified/To verify rows */
+    var sortedSlugs = slugs.slice().sort(function (a, b) {
+      var ra = fitPair(a), rb = fitPair(b);
+      var za = zfee(a), zb = zfee(b);
+      var va = (RANK[ra.v] != null ? RANK[ra.v] : 9), vb = (RANK[rb.v] != null ? RANK[rb.v] : 9);
+      if (va !== vb) return va - vb;
+      var fa = za.state === 'verified' ? 0 : 1, fb = zb.state === 'verified' ? 0 : 1;
+      if (fa !== fb) return fa - fb;
+      return airlineName(a).localeCompare(airlineName(b));
+    });
+    var col3Head = st.mode === 'hold' ? esc(t('mode.hold')) : esc(t('col.why'));
+    var h = '<table class="pl2-tbl pl2-air pl2-pair"><thead><tr><th>' + esc(t('col.airline')) + '</th><th>' + esc(t('col.verdict')) + '</th><th>' + col3Head + '</th><th>' + esc(t('col.fee')) + '</th></tr></thead><tbody>';
+    sortedSlugs.forEach(function (slug) {
       var r = fitPair(slug);
       var ca = classAccept(slug);
       /* 15/12/2026 independent check E8: in hold mode this column shows the hold status, never a cabin refusal */
       var hc = st.mode === 'hold' ? classifyPair(slug) : null;
-      var holdCell = hc ? (hc.hold === 'yes' ? esc(t('r.hold_yes')) : hc.hold === 'cargo' ? esc(t('r.hold_cargo')) : hc.hold === 'no' ? esc(t('r.hold_no')) : statusHtml('unverified')) : '';
+      var holdCell = hc ? (hc.hold === 'yes' ? esc(t('r.hold_yes')) : hc.hold === 'cargo' ? esc(t('r.hold_cargo')) : hc.hold === 'no' ? esc(t('r.hold_no')) : esc(t('x.unverified'))) : '';
+      var cabinRule = r.why ? esc(r.why) : (ca.state === 'no' ? esc(t('k.cabin_no')) : esc(t('x.unverified')));
+      if (!hc && ca.state === 'no') cabinRule = esc(t('k.cabin_no'));
+      if (!hc && ca.note && st.cls !== 'economy') cabinRule += '<small class="pl2-cnote"><b>' + esc(t('k.note_prefix')) + '</b> <span lang="en">' + esc(ca.note) + '</span></small>';
       var zf = zfee(slug);
       var fee = zf.state === 'verified' ? t('fee.each', { fee: zfeeText(zf) }) : zf.state === 'not_published' ? (window.PCCStatus ? window.PCCStatus.label('airline', LANG) : t('x.unverified')) : t('x.unverified');
       var on = sel === slug;
+      var metaBits = [];
+      if (r.page) metaBits.push('<a class="pl2-fiche" href="' + esc(r.page) + '">' + esc(t('k.fiche')) + '</a>');
+      if (on) metaBits.push('<em class="pl2-best">' + esc(t('k.selected')) + '</em>');
+      if (isDirect && info[slug]) metaBits.push('<span class="pl2-dir-tag">' + esc(t('k.direct')) + '</span>');
       h += '<tr class="pl2-arow' + (on ? ' is-sel' : '') + '" data-airline="' + esc(slug) + '">' +
-        '<td data-l="' + esc(t('col.airline')) + '"><button type="button" class="pl2-asel" data-airline="' + esc(slug) + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span translate="no">' + esc(r.name) + '</span></button>' +
-        (on ? ' <em class="pl2-best">' + esc(t('k.selected')) + '</em>' : '') +
-        (r.page ? ' <a class="pl2-fiche" href="' + esc(r.page) + '">' + esc(t('k.fiche')) + '</a>' : '') +
-        (isDirect && info[slug] ? '<small>' + esc(t('k.direct')) + ' · <a href="' + esc(info[slug].source) + '" rel="noopener" target="_blank">' + esc(t('x.source')) + '</a>' + (info[slug].dests && info[slug].dests.length ? ' → ' + esc(info[slug].dests.join(', ')) : '') + (info[slug].seasonal ? ' · ' + esc(t('k.seasonal')) : '') + (info[slug].checked ? ' · ' + fmtDate(info[slug].checked) : '') + '</small>' : '') +
-        '</td>' +
+        '<td data-l="' + esc(t('col.airline')) + '"><div class="pl2-air-cell"><button type="button" class="pl2-asel" data-airline="' + esc(slug) + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span translate="no">' + esc(r.name) + '</span></button>' +
+        (metaBits.length ? '<div class="pl2-air-meta">' + metaBits.join('') + '</div>' : '') + '</div></td>' +
         '<td data-l="' + esc(t('col.verdict')) + '">' + verdictHtml(slug, r) + '</td>' +
-        '<td data-l="' + (st.mode === 'hold' ? esc(t('mode.hold')) : esc(t('k.class'))) + '">' + (hc ? holdCell : (ca.state === 'yes' ? esc(t('k.cabin_yes')) + ' ' : ca.state === 'no' ? esc(t('k.cabin_no')) + ' ' : '') + statusHtml(ca.state, ca.src, ca.checked)) + (ca.note && st.cls !== 'economy' && !hc ? '<small class="pl2-cdep">' + esc(t('f.depends')) + '</small><small class="pl2-cnote"><b>' + esc(t('k.note_prefix')) + '</b> <span lang="en">' + esc(ca.note) + '</span></small>' : '') + '</td>' +
+        '<td data-l="' + col3Head + '">' + (hc ? holdCell : cabinRule) + '</td>' +
         '<td data-l="' + esc(t('col.fee')) + '">' + esc(fee) + '</td></tr>';
     });
     return h + '</tbody></table>';
@@ -1288,7 +1303,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     st.airlineSel = sel;
     var h = '';
     /* planner note from main (Spirit hotfix PR #25): shown when the unconfirmed group is present, never above confirmed direct flights */
-    if (P.unconfirmed.length || collapsed.some(function (x) { return pairAirlines().direct.indexOf(x) < 0; })) h += '<p class="pl2-alert is-info pl2-route-note">' + esc(t('route.note')) + '</p>';
+    if (P.unconfirmed.length || collapsed.some(function (x) { return pairAirlines().direct.indexOf(x) < 0; })) h += '<p class="pl2-sober-notice">' + esc(t('route.note')) + ' · ' + esc(t('k.conn_warn')) + '</p>';
     if (!all.length && !collapsed.length) {
       h = beforeFilter ? '<div class="pl2-unv"><p class="pl2-alert is-info pl2-unv-msg">' + esc(t('f.none_mode')) + '</p></div>' : '<div class="pl2-unv"><p class="pl2-alert is-info pl2-unv-msg"><b>' + esc(t('u.title')) + '</b> ' + esc(t('k.no_airlines', { country: destName(st.to) })) + '</p></div>';
     } else if (!all.length && collapsed.length) {
@@ -1299,8 +1314,8 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       if (P.unconfirmed.length) {
         /* 15/12/2026 (Marc via Manager): unconfirmed routes / connections in a group collapsed by default, with a warning */
         var openU = st.unconfOpen || (st.airline && P.unconfirmed.indexOf(st.airline) > -1);
-        h += '<details class="pl2-collapsed pl2-unconf-grp" id="pl2-unconf"' + (openU ? ' open' : '') + '><summary><span class="pl2-grp is-unconf">' + esc(t('k.grp_unconf')) + '</span> <span class="pl2-unconf-n">' + esc(t(P.unconfirmed.length === 1 ? 'k.unconf_n1' : 'k.unconf_n', { n: P.unconfirmed.length })) + '</span></summary>' +
-          '<p class="pl2-alert is-warn pl2-conn-warn">' + esc(t('k.conn_warn')) + '</p>' + airlineTable(P.unconfirmed, sel, P.info, false) + '</details>';
+        h += '<details class="pl2-collapsed pl2-unconf-grp" id="pl2-unconf"' + (openU ? ' open' : '') + '><summary><span class="pl2-unconf-n">' + esc(t(P.unconfirmed.length === 1 ? 'k.unconf_n1' : 'k.unconf_n', { n: P.unconfirmed.length })) + '</span></summary>' +
+          airlineTable(P.unconfirmed, sel, P.info, false) + '</details>';
       }
     }
     if (collapsed.length) {
@@ -1309,7 +1324,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       var cu = collapsed.filter(function (x) { return cd.indexOf(x) < 0; });
       h += '<details class="pl2-collapsed" id="pl2-collapsed"' + ((st.collapsedOpen || (st.airline && collapsed.indexOf(st.airline) > -1)) ? ' open' : '') + '><summary>' + esc(t((isCls ? 'f.collapsed_class' : 'f.collapsed_accept') + (collapsed.length === 1 ? '1' : ''), { n: collapsed.length })) + '</summary>';
       if (cd.length) h += '<p class="pl2-grp is-direct">' + esc(t('k.grp_direct', { from: st.from, country: destName(st.to) })) + '</p>' + airlineTable(cd, sel, P.info, true);
-      if (cu.length) h += '<p class="pl2-alert is-warn pl2-conn-warn">' + esc(t('k.conn_warn')) + '</p><p class="pl2-grp is-unconf">' + esc(t('k.grp_unconf')) + '</p>' + airlineTable(cu, sel, P.info, false);
+      if (cu.length) h += airlineTable(cu, sel, P.info, false);
       h += '</details>';
     }
     unavail.forEach(function (x) { if (st.airline !== x) return; /* explanatory line only when the user looks for this airline (?airline=) */ h += '<p class="pl2-unavail" data-airline-unavailable="' + esc(x) + '"><b><span translate="no">' + esc(airlineName(x)) + '</span>:</b> ' + esc((LANG === 'en' && window.PCCAirlineFilter.unavailableNote && window.PCCAirlineFilter.unavailableNote(x, ZNX)) || t('f.va_unavailable')) + ' <small><a href="https://www.virginatlantic.com/en-US/help/articles/can-i-book-a-flight-to-travel-with-my-pet----291a6729-8e4d-4ada-92b3-c8553503694a" target="_blank" rel="noopener">' + esc(t('x.source')) + '</a></small></p>'; });
@@ -1428,7 +1443,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   }
   function getJSON(u) { return fetch(u, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
   function getOpt(u) { return getJSON(u).catch(function () { return null; }); }
-  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261223c4'), getJSON('/airlines/data/compare-airlines.json?v=20261222a5'), getOpt('/assets/data/pcc-airports.json?v=20261215p11'), getOpt('/assets/data/pcc-countries.json?v=20261215p11'), getOpt('/assets/data/pcc-airlines.json?v=20261222a5'), getOpt('/assets/data/pcc-country-airlines.json?v=20261222a5'), loadDirect(), getOpt('/assets/data/pcc-departure-countries.json?v=20261223p170'), getOpt('/assets/data/pcc-airport-operators.json?v=20261215p20'), getOpt('/assets/data/cabin-class.json?v=20261222a5'), getOpt('/assets/data/airline-zones.json?v=20261222a5'), getOpt('/assets/data/pcc-fx-rates.json?v=20261217c3')]).then(function (x) {
+  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261223c4'), getJSON('/airlines/data/compare-airlines.json?v=20261223lot2'), getOpt('/assets/data/pcc-airports.json?v=20261215p11'), getOpt('/assets/data/pcc-countries.json?v=20261215p11'), getOpt('/assets/data/pcc-airlines.json?v=20261222a5'), getOpt('/assets/data/pcc-country-airlines.json?v=20261222a5'), loadDirect(), getOpt('/assets/data/pcc-departure-countries.json?v=20261223p170'), getOpt('/assets/data/pcc-airport-operators.json?v=20261215p20'), getOpt('/assets/data/cabin-class.json?v=20261222a5'), getOpt('/assets/data/airline-zones.json?v=20261222a5'), getOpt('/assets/data/pcc-fx-rates.json?v=20261217c3')]).then(function (x) {
     CAX = x[5]; DRX = x[6]; DPX = x[7]; CLX = x[9]; ZNX = x[10]; OPX = x[8]; if (window.PCCAirlineFilter.setZones) window.PCCAirlineFilter.setZones(ZNX);
     R = x[0]; APX = x[2]; CTX = x[3]; ALX = x[4];
     if (window.PCCCompare && window.PCCCompare.setFx) window.PCCCompare.setFx(x[x.length - 1]);
