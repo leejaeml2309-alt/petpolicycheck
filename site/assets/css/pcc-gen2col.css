@@ -397,3 +397,16 @@ html body main .pcc2-form.pcc2-form .pcmp-combo .pcmp-combo-in::placeholder{colo
 .pcc2-ov .pcc2-ov-t{margin:0 0 6px;font-weight:800;font-size:1.1rem;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
 .pcc2-ov .pcc2-ov-s{margin:0;font-size:.9rem;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
 html.pcc2-calc-busy .pcc2-calc-btn,html.pcc2-calc-busy .pcc2-again{opacity:.7;cursor:progress}
+
+/* 23/12/2026 WDDE-170 (Marc: /planner/ « Next steps » overlapped the results): PC planner only (not Pet Desk).
+   The results column was a sticky pane capped at the viewport height with its own scroll, so the grid row stayed
+   ~1 viewport tall and « Next steps » came right under that pane while the rest of the results (airlines, checklist, rules)
+   stayed hidden inside the pane. Now the results column is in normal flow at full height: « Next steps » sits below ALL results.
+   Also: min-width:0 + horizontal scroll inside the budget card so the table can never spill past the card / viewport. */
+@media (min-width:1024px){
+  html.pcc2-on:not(.pcc2-desk-on) #pcc2 > .pcc2-res{position:static;max-height:none;overflow:visible}
+  html.pcc2-on:not(.pcc2-desk-on) #pcc2 > .pcc2-form{align-self:start}
+}
+html.pcc2-on #pcc2,html.pcc2-on #pcc2 > .pcc2-res,html.pcc2-on #pcc2 .pcc-sec,html.pcc2-on #pcc2 .pl2-work2,html.pcc2-on #pcc2 .pcmp-wrap{min-width:0;max-width:100%}
+html.pcc2-on #pcc2 .pcmp-rows{overflow-x:auto;max-width:100%}
+html.pcc2-on #pl2-app > .pl2-cta{position:static;clear:both;margin-top:22px}
