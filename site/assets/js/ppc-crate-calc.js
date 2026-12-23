@@ -261,10 +261,52 @@
   "dVer": "{d} 確認",
   "dSrc": "公式情報",
   "dPage": "当サイトの{air}ページ"
- }
+ },
+ "ko": {
+  "anyName": "전체 항공사",
+  "vNeed": "반려동물 치수를 입력해 주십시오",
+  "vCabin": "기내 반입 가능",
+  "vHold": "화물칸 / 항공 화물 필요",
+  "rNoCabin": "{air}은(는) 기내 반려동물 반입을 허용하지 않습니다.",
+  "rWOver": "반려동물 체중 {w}은(는) 기내 제한 중량 {lim}(반려동물 + 이동장 합산)을 초과합니다.",
+  "rWOk": "반려동물 체중 {w}은(는) 기내 제한 중량 {lim} 이내입니다. 단, 이동장 무게도 합산됩니다.",
+  "rWNone": "{air}은(는) 기내 중량 제한이 없으며 반려동물이 이동장 안에 편안히 들어가면 탑승 가능합니다.",
+  "rNoWeight": "기내 중량 제한을 확인하려면 반려동물 체중을 입력해 주십시오.",
+  "rDimOk": "신체 치수(A {a} · C {c} · D {d})가 공식 이동장 규격({dims})에 적합합니다.",
+  "rDimBad": "신체 치수(A {a} · C {c} · D {d})가 최대 공식 이동장 규격({dims})을 초과합니다.",
+  "hNo": "{air}은(는) 일반 승객 대상 화물칸 위탁 운송을 제공하지 않습니다(아래 규정 참조).",
+  "hLimited": "{air}은(는) 화물칸 위탁 반려동물 운송에 제한을 둡니다(아래 규정 참조).",
+  "hOver": "반려동물 체중만으로도 화물칸 제한 중량({lim}, 반려동물 + 켄넬 합산)을 초과합니다.",
+  "cabinNote": "기내 반입은 좌석 하단 소프트 이동장 기준이며 최종 탑승 여부는 탑승구 직원이 결정합니다.",
+  "scopeAny": "기준: 반려동물 + 이동장 합산 8 kg 및 좌석 하단 소프트 이동장 46 × 28 × 24 cm (에어프랑스·루프트한자 기준).",
+  "scopeAir": "{air} 공식 규정 ({d} 확인 기준).",
+  "recCustom": "맞춤형 목재 IATA CR1 켄넬 필요 (Series 700 초과)",
+  "series": "Series {n}",
+  "intLbl": "내부",
+  "extLbl": "외부",
+  "exactNote": "IATA D 치수만 적용 시: Series {n}",
+  "bump": "단두종 품종: 화물칸 +1단계 상향 권장 → Series {n}",
+  "bumpCustom": "단두종 품종: 화물칸 +1단계 상향 권장 → 맞춤형 목재 켄넬",
+  "alertBrachy": "대부분의 항공사에서 화물칸 위탁이 금지됩니다. 중량 및 좌석 하단 규격을 충족하는 기내 반입만 가능하며, 불가 시 1단계 큰 켄넬을 사용하는 전문 항공 화물을 이용하셔야 합니다.",
+  "airBrachy": "{air}: “{txt}”",
+  "alertLink": "단두종 항공사별 규정 보기 →",
+  "dTitleAny": "기본 비교 기준",
+  "dAny": "특정 항공사를 선택하지 않으면 에어프랑스와 루프트한자의 공통 기준(합산 8 kg, 에어프랑스 소프트 이동장 46 × 28 × 24 cm)을 적용합니다. 항공사를 선택하시면 해당 항공사의 정확한 기내·화물칸 규정을 확인하실 수 있습니다.",
+  "dTitle": "{air}: 공식 규정 요약",
+  "dCabinW": "기내 제한 중량",
+  "dNoStated": "명시 없음",
+  "dNoCabin": "기내 반입 불가",
+  "dCarrier": "이동장 규격",
+  "dHold": "화물칸 / 항공 화물",
+  "dBrach": "단두종 규정",
+  "dEn": "항공사 원문 (영어)",
+  "dVer": "{d} 확인",
+  "dSrc": "공식 출처",
+  "dPage": "{air} 상세 규정 페이지"
+}
 };
   var S = STR[LANG] || STR.en;
-  var PATHS = {"en": {"snub": "/airlines/snub-nosed-breeds.html", "air": "/airlines/", "cmp": "/airlines/compare/"}, "es": {"snub": "/es/airlines/snub-nosed-breeds.html", "air": "/es/airlines/", "cmp": "/es/airlines/compare/"}, "fr": {"snub": "/fr/airlines/snub-nosed-breeds.html", "air": "/fr/airlines/", "cmp": "/fr/airlines/compare/"}, "de": {"snub": "/de/airlines/snub-nosed-breeds.html", "air": "/de/airlines/", "cmp": "/de/airlines/compare/"}, "it": {"snub": "/it/airlines/snub-nosed-breeds.html", "air": "/it/airlines/", "cmp": "/it/airlines/compare/"}, "ja": {"snub": "/ja/airlines/snub-nosed-breeds.html", "air": "/ja/airlines/", "cmp": "/ja/airlines/compare/"}};
+  var PATHS = {"en": {"snub": "/airlines/snub-nosed-breeds.html", "air": "/airlines/", "cmp": "/airlines/compare/"}, "es": {"snub": "/es/airlines/snub-nosed-breeds.html", "air": "/es/airlines/", "cmp": "/es/airlines/compare/"}, "fr": {"snub": "/fr/airlines/snub-nosed-breeds.html", "air": "/fr/airlines/", "cmp": "/fr/airlines/compare/"}, "de": {"snub": "/de/airlines/snub-nosed-breeds.html", "air": "/de/airlines/", "cmp": "/de/airlines/compare/"}, "it": {"snub": "/it/airlines/snub-nosed-breeds.html", "air": "/it/airlines/", "cmp": "/it/airlines/compare/"}, "ja": {"snub": "/ja/airlines/snub-nosed-breeds.html", "air": "/ja/airlines/", "cmp": "/ja/airlines/compare/"}, "ko": {"snub": "/ko/airlines/snub-nosed-breeds.html", "air": "/ko/airlines/", "cmp": "/ko/airlines/compare/"}};
   var P = PATHS[LANG] || PATHS.en;
   var IN = 2.54, LB = 0.45359237;
 

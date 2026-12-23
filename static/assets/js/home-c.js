@@ -4,6 +4,7 @@ var IT={"guideAvail":" • guida disponibile","guideParen":" (guida disponibile)
 var DE={guideAvail:" • Leitfaden verfügbar",guideParen:" (Leitfaden verfügbar)",guidesOG:"Leitfäden nach Land",allOG:"Alle Länder",guideStar:"  ★ Leitfaden",close:"Schließen",bookH:"Haustierfreundliche Hotels und Transfers",bookLede:"Hotelregeln für Haustiere nach Stadt, und Informationen zur Fahrt vom Flughafen zum Hotel.",bookCta:"Informationen zu haustierfreundlichen Hotels →",usaSoon:"Der vollständige USA-Leitfaden erscheint in Kürze.",reqPrefix:"Anfrage für einen Länderleitfaden: ",reqCta:"Dieses Land anfragen",topTitleLink:"Reiseregeln für Haustiere · Hunde und Katzen",mapNote:"Klicken Sie auf eine Region, um die Einreiseregeln zu sehen, dann auf eine Stadt für Taxis, Züge, Flüge und haustierfreundliche Hotels.",flyingThere:"Sie fliegen dorthin?",comparePolicies:"Airline-Regeln für Haustiere vergleichen ✈",underseat:"Maße der Transporttasche unter dem Sitz",topTitleUncovered:"Einreiseregeln für Haustiere",notVerified:"Wir haben {name} noch nicht geprüft.",uncoveredBody:"Jeder Länderleitfaden auf PetPolicyCheck wird anhand der offiziellen Regierungsquelle geprüft und datiert; wir veröffentlichen ein Land erst, wenn das geschehen ist. Leitfäden bisher: {list}.",forumCta:"Fragen Sie die Community im Forum",airlineLink:"Airline-Regeln für Haustiere ✈",topTitleLegacy:"Einreiseregeln für Haustiere · Hunde und Katzen",mainHealth:"Die wichtigsten Gesundheitsregeln und Pflichten",officialProc:"Offizielles Verfahren",summaryNote:"Zusammenfassung der offiziellen Seite, geprüft am {date}. Die Regeln ändern sich: folgen Sie stets der offiziellen Seite und kontaktieren Sie den Animal Quarantine Service an Ihrem Ankunftsflughafen.",vetClinicsTokyo:"Tierkliniken (Tokio, englischsprachig)",websiteSrc:"Website / Quelle ↗",clinicNote:"Klinikangaben von der jeweiligen Website übernommen (konsultiert am 23. Oktober 2026). Die Nennung ist keine Empfehlung; rufen Sie vorher an, um Öffnungszeiten und Leistungen zu bestätigen."};
 var DE_PIN={"USA":"USA","United States":"USA","Canada":"Kanada","Mexico":"Mexiko","UK":"UK","United Kingdom":"UK","France":"Frankreich","Germany":"Deutschland","Italy":"Italien","Spain":"Spanien","Japan":"Japan","South Korea":"Südkorea","Australia":"Australien"};
 var JA={guideAvail:" • ガイドあり",guideParen:"（ガイドあり）",guidesOG:"国別ガイド",allOG:"すべての国",guideStar:"  ★ ガイド",close:"閉じる",bookH:"ペット同伴可ホテルと空港送迎",bookCta:"ペット同伴可ホテルの情報 →",topTitleLink:"ペット旅行の規定 · 犬と猫",flyingThere:"飛行機で行きますか？",comparePolicies:"航空会社のペット規定を比較 ✈",underseat:"座席下キャリーのサイズ",topTitleLegacy:"ペットの入国規定 · 犬と猫",mainHealth:"主な健康規定と義務",officialProc:"公式の手続き",vetClinicsTokyo:"動物病院（東京・英語対応）",websiteSrc:"ウェブサイト / 情報源 ↗",topTitleUncovered:"ペットの入国規定",reqCta:"この国をリクエスト",forumCta:"フォーラムでコミュニティに質問",airlineLink:"航空会社のペット規定 ✈"};
+var KO={"guideAvail":" • 가이드 제공","guideParen":" (가이드 제공)","guidesOG":"국가별 가이드","allOG":"전체 국가","guideStar":"  ★ 가이드","close":"닫기","bookH":"반려동물 동반 호텔 및 공항 이동","bookLede":"도시별 반려동물 동반 호텔 규정 및 공항–호텔 이동 안내입니다.","bookCta":"반려동물 동반 호텔 정보 →","usaSoon":"미국 전체 가이드가 곧 제공될 예정입니다.","reqPrefix":"국가 가이드 요청: ","reqCta":"이 국가 요청하기","topTitleLink":"반려동물 여행 규정 · 반려견 및 반려묘","mapNote":"주를 클릭하여 입국 규정을 확인하시고, 도시를 클릭하여 택시·철도·항공 및 반려동물 동반 호텔 정보를 확인해 보십시오.","flyingThere":"해당 국가로 비행하십니까?","comparePolicies":"항공사별 반려동물 규정 비교 ✈","underseat":"좌석 하단 이동장 규격","topTitleUncovered":"반려동물 입국 규정","notVerified":"{name}은(는) 아직 검증이 완료되지 않았습니다.","uncoveredBody":"PetPolicyCheck의 모든 국가 가이드는 정부 공식 출처를 확인하고 확인 일자를 기재하므로, 검증이 완료된 국가만 게시합니다. 현재 제공 중인 가이드: {list}.","forumCta":"커뮤니티 포럼에서 질문하기","airlineLink":"항공사별 반려동물 규정 ✈","topTitleLegacy":"반려동물 입국 규정 · 반려견 및 반려묘","mainHealth":"주요 검역 요건 및 의무 사항","officialProc":"공식 절차","summaryNote":"공식 페이지 요약 ({date} 확인). 규정은 변경될 수 있으므로 항상 공식 페이지를 따르시고 도착 공항 동물검역소에 직접 문의해 주십시오.","vetClinicsTokyo":"동물병원 (도쿄 · 영어 대응)","websiteSrc":"공식 웹사이트 / 출처 ↗","clinicNote":"동물병원 정보는 각 병원 공식 웹사이트 기준입니다(2026년 10월 23일 확인). 등재가 보증을 의미하지 않으므로 방문 전 진료 시간 및 서비스를 직접 확인해 주십시오."};
 var JA_PIN={"USA":"米国","United States":"米国","Canada":"カナダ","Mexico":"メキシコ","UK":"英国","United Kingdom":"英国","France":"フランス","Germany":"ドイツ","Italy":"イタリア","Spain":"スペイン","Japan":"日本","South Korea":"韓国","Australia":"オーストラリア"};
 function ppcHomeLang(){
   try{
@@ -18,11 +19,11 @@ function ppcHomeLang(){
     if(pn.indexOf('/es/')===0 || pn==='/es') return 'es';
     if(pn.indexOf('/it/')===0 || pn==='/it') return 'it';
     if(pn.indexOf('/de/')===0 || pn==='/de') return 'de';
-    if(pn.indexOf('/ja/')===0 || pn==='/ja') return 'ja';
+    if(pn.indexOf('/ja/')===0 || pn==='/ja') return 'ja';if(pn.indexOf('/ko/')===0||pn==='/ko')return 'ko';
   }catch(e){}
   return 'en';
 }
-function ppcHS(k, en){var lang=ppcHomeLang();return (lang==='es' && ES[k]) ? ES[k] : (lang==='it' && IT[k]) ? IT[k] : (lang==='de' && DE[k]) ? DE[k] : (lang==='ja' && JA[k]) ? JA[k] : en;}
+function ppcHS(k, en){var lang=ppcHomeLang();return (lang==='es' && ES[k]) ? ES[k] : (lang==='it' && IT[k]) ? IT[k] : (lang==='de' && DE[k]) ? DE[k] : (lang==='ja' && JA[k]) ? JA[k] : (lang==='ko' && KO[k]) ? KO[k] : en;}
 function ppcGuidePinText(G){
   var raw=(G && (G.short||G.name))||'';
   if(ppcHomeLang()==='de'){
@@ -35,7 +36,7 @@ function ppcGuidePinText(G){
   }
   return raw+' guide';
 }
-window.PPC_HOME_I18N={lang:ppcHomeLang,es:ES,it:IT,de:DE,ja:JA,t:ppcHS,pin:ppcGuidePinText};
+window.PPC_HOME_I18N={lang:ppcHomeLang,es:ES,it:IT,de:DE,ja:JA,ko:KO,t:ppcHS,pin:ppcGuidePinText};
 window.ppcHS=ppcHS;window.ppcGuidePinText=ppcGuidePinText;
 })();
 var ppcHS=window.ppcHS;

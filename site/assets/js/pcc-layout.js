@@ -21,11 +21,12 @@
       missing: 'Questa compagnia non serve questa tratta', defaultNote: 'Scelta predefinita mostrata al suo posto:', fees: 'Costi ufficiali', check: 'Checklist con date', noAir: 'Nessuna compagnia disponibile', budgetWith: 'budget con' },
     ja: { summary: '概要', route: '旅程', pet: 'ペット', mode: '方法', cls: 'クラス', airline: '航空会社', total: '合計', rules: '詳細な規定',
       docs: '書類と証明書', vacc: 'ワクチン、抗体価検査、寄生虫', transport: '輸送（機内、貨物室、キャリー）', arrival: '到着と帰国',
-      missing: 'この航空会社はこの路線を運航していません', defaultNote: '代わりに表示している既定の選択：', fees: '公式料金', check: '日付入りチェックリスト', noAir: '利用できる航空会社はありません', budgetWith: '予算：' }
+      missing: 'この航空会社はこの路線を運航していません', defaultNote: '代わりに表示している既定の選択：', fees: '公式料金', check: '日付入りチェックリスト', noAir: '利用できる航空会社はありません', budgetWith: '予算：' },
+    ko: {"summary": "요약", "route": "노선", "pet": "반려동물", "mode": "운송 방식", "cls": "좌석 등급", "airline": "항공사", "total": "합계", "rules": "상세 규정", "docs": "서류 및 증명서", "vacc": "예방접종, 항체가 검사 및 구충", "transport": "운송 규정 (기내, 화물칸, 이동장)", "arrival": "도착 및 귀국", "missing": "이 항공사는 해당 노선을 운항하지 않습니다", "defaultNote": "대신 표시된 기본 선택 항목:", "fees": "공식 수수료", "check": "일정별 체크리스트", "noAir": "이용 가능한 항공사가 없습니다", "budgetWith": "예산 기준 항공사:"}
   };
-  var CALC = { en: 'calculated according to the official rule', fr: 'calculé selon la règle officielle', de: 'nach der offiziellen Regel berechnet', es: 'calculado según la regla oficial', it: 'calcolato secondo la regola ufficiale', ja: '公式ルールに基づく計算値' };
-  var PERLEG = { en: 'per leg', fr: 'par trajet', de: 'pro Strecke', es: 'por trayecto', it: 'per tratta', ja: '片道' };
-  var TKRULE = { en: '{b} + 50 % in Business (official rule)', fr: '{b} + 50 % en Business (règle officielle)', de: '{b} + 50 % in Business (offizielle Regel)', es: '{b} + 50 % en Business (regla oficial)', it: '{b} + 50 % in Business (regola ufficiale)', ja: '{b} + ビジネスクラスで50 %加算（公式ルール）' };
+  var CALC = { en: 'calculated according to the official rule', fr: 'calculé selon la règle officielle', de: 'nach der offiziellen Regel berechnet', es: 'calculado según la regla oficial', it: 'calcolato secondo la regola ufficiale', ja: '公式ルールに基づく計算値', ko: '공식 규정에 따른 산정값' };
+  var PERLEG = { en: 'per leg', fr: 'par trajet', de: 'pro Strecke', es: 'por trayecto', it: 'per tratta', ja: '片道', ko: '편도 기준' };
+  var TKRULE = { en: '{b} + 50 % in Business (official rule)', fr: '{b} + 50 % en Business (règle officielle)', de: '{b} + 50 % in Business (offizielle Regel)', es: '{b} + 50 % en Business (regla oficial)', it: '{b} + 50 % in Business (regola ufficiale)', ja: '{b} + ビジネスクラスで50 %加算（公式ルール）', ko: '{b} + 비즈니스석 50% 추가(공식 규정)' };
   function tkRuleText(base, rule, lg) {
     var m = /\d[\d\s.,]*\s*[A-Z]{3}/.exec(base || '');
     var b = m ? m[0].trim() : '';
@@ -35,7 +36,7 @@
   /* cible 4 minor: the route line repeated "Chien 6 kg · Cabine" (already shown in the Animal and Mode cells) */
   /* cible 5 (16/12/2026): the summary route line shows only departure -> destination. The planner appends " · <animal> <weight> kg" (and, on verified routes, " · <mode>"),
      sometimes after only one separator (YYZ -> France · Chien 6 kg). Drop every trailing pet segment (ends with "kg") and every trailing mode segment, whatever the number of parts. */
-  var MODES = ['Cabin', 'Hold / cargo', 'Cabine', 'Soute / fret', 'Kabine', 'Frachtraum / Cargo', 'Cabina', 'Bodega / carga', 'Stiva / cargo', '機内', '貨物室／貨物'];
+  var MODES = ['Cabin', 'Hold / cargo', 'Cabine', 'Soute / fret', 'Kabine', 'Frachtraum / Cargo', 'Cabina', 'Bodega / carga', 'Stiva / cargo', '機内', '貨物室／貨物', "기내", "화물칸 / 항공 화물"];
   function routeHtml(route) {
     var c = route.cloneNode(true), tn = [].slice.call(c.childNodes).filter(function (n) { return n.nodeType === 3 && n.nodeValue.indexOf(' · ') >= 0; }).pop();
     if (tn) {
@@ -297,7 +298,7 @@
     var norm = function (s) { return s.replace(/\s+/g, ' ').trim(); };
     var walker = d.createTreeWalker(root, NodeFilter.SHOW_TEXT, null), n, list = [];
     while ((n = walker.nextNode())) list.push(n);
-    var CHECKED = { fr: 'vérifié le ', de: 'geprüft am ', es: 'comprobado el ', it: 'verificato il ', ja: '確認 ' };
+    var CHECKED = { fr: 'vérifié le ', de: 'geprüft am ', es: 'comprobado el ', it: 'verificato il ', ja: '確認 ', ko: '확인일 ' };
     function trOne(p) {
       p = norm(p);
       var q = map[p]; if (q && q[lg]) return q[lg];

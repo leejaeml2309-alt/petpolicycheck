@@ -15,9 +15,10 @@
     es:['Usamos '+GA+' para medir las visitas y, si usted acepta, el '+MP+'. En Europa, ninguna cookie de analítica sin su consentimiento.','Privacidad','Aceptar','Rechazar','Consentimiento de cookies','Configuración de cookies'],
     de:['Wir nutzen '+GA+' zur Besuchsmessung und, wenn Sie zustimmen, das '+MP+'. In Europa keine Analyse-Cookies ohne Ihre Zustimmung.','Datenschutz','Akzeptieren','Ablehnen','Cookie-Einwilligung','Cookie-Einstellungen'],
     it:['Usiamo '+GA+' per misurare le visite e, se accetta, il '+MP+'. In Europa, nessun cookie di analisi senza il Suo consenso.','Privacy','Accetta','Rifiuta','Consenso ai cookie','Impostazioni cookie'],
-    ja:['訪問数の計測に'+GA+'を使用し、同意いただいた場合は'+MP+'も使用します。欧州では、同意なしに分析用Cookieを使用しません。','プライバシー','同意する','拒否する','Cookieへの同意','Cookieの設定']
+    ja:['訪問数の計測に'+GA+'を使用し、同意いただいた場合は'+MP+'も使用します。欧州では、同意なしに分析用Cookieを使用しません。','プライバシー','同意する','拒否する','Cookieへの同意','Cookieの設定'],
+    ko:["방문자 통계를 측정하기 위해 {GA}를 사용하며, 동의하시는 경우 {MP}도 함께 사용합니다. 유럽 지역에서는 귀하의 동의 없이 분석용 쿠키를 사용하지 않습니다.","개인정보처리방침","동의","거부","쿠키 동의","쿠키 설정"]
   };
-  var m=location.pathname.match(/^\/(fr|es|de|it|ja)(\/|$)/);
+  var m=location.pathname.match(/^\/(fr|es|de|it|ja|ko)(\/|$)/);
   var de=document.documentElement, L=m?m[1]:(de.getAttribute('data-ppc-locale')||de.getAttribute('lang')||'en').slice(0,2).toLowerCase();
   if(!T[L]) L='en';
   var t=T[L], priv=(L==='en'?'':'/'+L)+'/privacy.html';

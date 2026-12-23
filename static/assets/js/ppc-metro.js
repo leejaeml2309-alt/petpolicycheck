@@ -593,7 +593,7 @@
     }).join("");
     nav.addEventListener("click", function (e) {
       var a = e.target.closest && e.target.closest("a[hreflang]"); if (!a) return;
-      try { localStorage.setItem("ppc_lang", a.getAttribute("hreflang")); localStorage.setItem("ppc_lang_explicit", "1"); } catch (x) {}
+      /* URL-only locale: no localStorage write */
     });
     var metro = document.getElementById("ppc-metro"), hdr = document.querySelector("header.top");
     if (metro && metro.parentNode) metro.parentNode.insertBefore(nav, metro.nextSibling);

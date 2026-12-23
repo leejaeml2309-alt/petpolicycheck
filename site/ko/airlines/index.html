@@ -1,17 +1,353 @@
 <!DOCTYPE html>
-<html data-ppc-locale="ko" lang="ko">
-<head>
+
+<html data-ppc-locale="ko" lang="ko" class="theme-flight" data-section="flight"><head>
 <meta charset="utf-8"/>
 <script>/*ppc-pro-head 20261216: Pro plan stored on this device by the Desk -> class ppc-pro on <html> before first paint (no flash of promos/Amazon). Visitors: no class, no change.*/(function(){var h=document.documentElement;function P(){try{var s=JSON.parse(localStorage.getItem('petdesk')||'null'),p=JSON.parse(localStorage.getItem('pd_plan')||'null');return !!(s&&s.token&&p&&p.plan==='pro'&&Date.now()-(+p.at||0)<14*864e5)}catch(e){return false}}window.PPCProHead={sync:function(){try{h.classList.toggle('ppc-pro',P())}catch(e){}}};window.PPCProHead.sync()})();</script><style>html.ppc-pro .ppc-trip-pass,html.ppc-pro .pl2-passes,html.ppc-pro .pl2-pass,html.ppc-pro .tp-cta,html.ppc-pro .cc-b2b,html.ppc-pro .cc-prods,html.ppc-pro .c-prod,html.ppc-pro .ppc-amazon-sizes,html.ppc-pro .ppc-amz-specs,html.ppc-pro .ppc-xmas-products,html.ppc-pro a[href*="gumroad.com/l/"],html.ppc-pro a[href*="amazon.com"],html.ppc-pro a[href*="amazon.co."],html.ppc-pro a[href*="amzn.to"],html.ppc-pro [data-pro-hide],html.ppc-pro li:has(>a[href*="amazon."]:only-child),html.ppc-pro li:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p:has(>a[href*="amazon."]:only-child),html.ppc-pro p:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p.disc.small,html.ppc-pro p.cc-pdisc,html.ppc-pro p.pj4-disc,html.ppc-pro p.g-disc,html.ppc-pro .g-disc-bottom,html.ppc-pro [data-i18n="site.foot.aff"]{display:none!important}html.ppc-pro li:has(>a[href$="/trip-passes/"]),html.ppc-pro svg a[href$="/trip-passes/"],html.ppc-pro a.pl2-red[href$="/trip-passes/"]{display:none!important}html.ppc-pro body{padding-bottom:40px}html.ppc-pro body.intro-home .intro{top:var(--pp-ban,132px)!important;bottom:0!important;height:auto!important}@media print{html.ppc-pro body{padding-bottom:0}}</style>
-<meta name="robots" content="noindex, follow">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta content="0; url=/airlines/" http-equiv="refresh"/>
-<title>항공사 반려동물 규정으로 이동 | PetPolicyCheck</title>
-<link href="https://petpolicycheck.com/airlines/" rel="canonical"/>
-<script>location.replace("/airlines/" + location.search + location.hash);</script>
-</head>
-<body>
-<p><a href="/airlines/" id="cont">항공사 반려동물 규정으로 계속</a></p>
-<script>document.getElementById("cont").href = "/airlines/" + location.search + location.hash;</script>
-</body>
-</html>
+<script>/* ppc-lang-guard (URL-only, ko enabled): URL-only locale guard for /ko/. */(function(){var d=document.documentElement;d.classList.add('ppc-boot');document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){d.classList.remove('ppc-boot');},0);});})();</script><style>/* ppc-boot 20261129b1: inner content stays hidden until the metro strip and boarding-pass frames are built (no layout jump); CSS fallback after 2.5s. */html.ppc-boot body>*:not(header):not(.skip){visibility:hidden;animation:ppcBootReveal 0s linear 2.5s forwards}@keyframes ppcBootReveal{to{visibility:visible}}</style>
+<link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function(){
+  var skip=false;
+  try{
+    var p=new URLSearchParams(location.search);
+    if(p.get('qa')==='0') localStorage.removeItem('ppc_qa');
+    else if(p.get('qa')==='1') localStorage.setItem('ppc_qa','1');
+    if(p.get('qa')==='1'||localStorage.getItem('ppc_qa')==='1') skip=true;
+  }catch(e){}
+  if(navigator.webdriver===true) skip=true;
+  if(/HeadlessChrome|Headless|PhantomJS|Lighthouse|Chrome-Lighthouse|PageSpeed|GTmetrix|bot|crawler|spider|Playwright|Puppeteer/i.test(navigator.userAgent||'')) skip=true;
+  if(skip) return;
+  /* Consent Mode v2 by region (2026-12-14): consent defaults are set BEFORE gtag.js loads.
+     EU/EEA + GB + CH: analytics_storage denied (banner choice applies). Elsewhere: analytics_storage granted.
+     ad_storage, ad_user_data and ad_personalization stay denied everywhere. GA4 loads on every page without a click;
+     an explicit Decline (localStorage ppc-cookie-consent = 'denied', set by ppc-cookie.js) forces analytics_storage denied. */
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag=gtag;
+  gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','wait_for_update':500,'region':['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+  gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'granted'});
+  try{
+    var ppcChoice=localStorage.getItem('ppc-cookie-consent');
+    if(ppcChoice==='denied') gtag('consent','update',{'analytics_storage':'denied'});
+    else if(ppcChoice==='granted') gtag('consent','update',{'analytics_storage':'granted'});
+  }catch(e){}
+  window.__pccLoadGA4=function(){
+    if(window.__pccGA4Init) return;
+    window.__pccGA4Init=1;
+  var s=document.createElement('script');
+  s.async=true;
+  s.src='https://www.googletagmanager.com/gtag/js?id=G-K45B2WNXMC';
+  document.head.appendChild(s);
+  gtag('js',new Date());
+  gtag('config','G-K45B2WNXMC');
+  };
+  window.__pccLoadGA4();
+})();
+</script>
+<meta content="width=device-width,initial-scale=1" name="viewport"/><title>항공사별 반려동물 운송 규정 (50개 항공사 비교) | PetPolicyCheck</title><link rel="canonical" href="https://petpolicycheck.com/ko/airlines/">
+<link href="https://petpolicycheck.com/airlines/" hreflang="en" rel="alternate"/>
+<link href="https://petpolicycheck.com/es/airlines/" hreflang="es" rel="alternate"/>
+<link href="https://petpolicycheck.com/it/airlines/" hreflang="it" rel="alternate"/>
+<link href="https://petpolicycheck.com/fr/airlines/" hreflang="fr" rel="alternate"/>
+<link href="https://petpolicycheck.com/de/airlines/" hreflang="de" rel="alternate"/>
+<link href="https://petpolicycheck.com/ja/airlines/" hreflang="ja" rel="alternate"/>
+<link rel="alternate" hreflang="ko" href="https://petpolicycheck.com/ko/airlines/"/>
+<link href="https://petpolicycheck.com/airlines/" hreflang="x-default" rel="alternate"/><meta content="航空会社のペット規定、機内と貨物室の規則、キャリーの案内を閲覧できます。予約前に航空会社で絞り込むか、規定を比較してください。" name="description"/>
+
+
+
+
+
+<link href="/assets/css/theme.css?v=20261126xmas2" rel="stylesheet"/><link href="/style.css?v=20261201hc" rel="stylesheet"/><link href="/assets/css/airport-qr.css?v=20261129b2" rel="stylesheet"/><script defer="" src="/assets/js/pastilles.js?v=20261206ko1"></script><style>.airline-grid strong{font-size:1.35rem;color:var(--head);line-height:1.25}.airline-grid small{display:block;margin-top:12px;color:var(--pri)}.airline-grid span{font-size:.92rem;margin-top:10px}.airline-card[hidden]{display:none}.airline-soon{margin-top:36px;padding-top:16px;border-top:1px solid var(--line)}#airline-filter{display:block;width:100%;max-width:540px;min-height:48px;margin:8px 0;padding:12px 14px;border:1px solid var(--line2);border-radius:8px;background:var(--paper);color:var(--ink);font:inherit}#airline-count{color:var(--mut);font-size:.88rem}</style><script id="airlines-data" type="application/json">
+[
+  {
+    "slug": "aeromexico",
+    "name": "Aeromexico",
+    "summary": "Cabin: Yes · Hold: Yes",
+    "unconfirmed": false
+  },
+  {
+    "slug": "air-canada",
+    "name": "Air Canada",
+    "summary": "Cabin: Yes · Hold / cargo: See restrictions"
+  },
+  {
+    "slug": "air-france",
+    "name": "Air France",
+    "summary": "Cabin: Yes · Hold / cargo: See restrictions"
+  },
+  {
+    "slug": "air-india",
+    "name": "Air India",
+    "summary": "機内：可（エコノミー ≤10kg） · 受託：可（≤32kg）",
+    "unconfirmed": false
+  },
+  {
+    "slug": "air-premia",
+    "name": "Air Premia",
+    "summary": "Cabin: Yes · Hold: Yes",
+    "unconfirmed": false
+  },
+  {
+    "slug": "air-transat",
+    "name": "Air Transat",
+    "summary": "Cabin: Yes · Hold: Yes",
+    "unconfirmed": false
+  },
+  {
+    "slug": "alaska",
+    "name": "Alaska Airlines (and Hawaiian Airlines)",
+    "summary": "Cabin: Yes · Hold / cargo: See restrictions"
+  },
+  {
+    "slug": "american",
+    "name": "American Airlines",
+    "summary": "Cabin: Yes · Hold / cargo: See restrictions"
+  },
+  {
+    "slug": "ana",
+    "name": "ANA (All Nippon Airways)",
+    "summary": "No cabin pets · Hold: Yes",
+    "unconfirmed": false
+  },
+  {
+    "slug": "asiana",
+    "name": "Asiana Airlines",
+    "summary": "Cabin: Yes · Hold: Yes",
+    "unconfirmed": false
+  },
+  {
+    "slug": "avelo",
+    "name": "Avelo Airlines",
+    "summary": "Cabin: Yes · Hold: No",
+    "unconfirmed": false
+  },
+  {
+    "slug": "breeze",
+    "name": "Breeze Airways",
+    "summary": "Cabin: Yes · Hold: No",
+    "unconfirmed": false
+  },
+  {
+    "slug": "british-airways",
+    "name": "British Airways",
+    "summary": "Cabin: No · Hold / cargo: See restrictions"
+  },
+  {
+    "slug": "delta",
+    "name": "Delta Air Lines",
+    "summary": "Cabin: Yes · Hold / cargo: See restrictions"
+  },
+  {
+    "slug": "emirates",
+    "name": "Emirates",
+    "summary": "機内（犬・猫）：不可 · 受託手荷物（AVIH）：対象路線（<17h）/ DXB着は貨物",
+    "unconfirmed": false
+  },
+  {
+    "slug": "finnair",
+    "name": "Finnair",
+    "summary": "Cabin: Yes · Hold: Yes",
+    "unconfirmed": false
+  },
+  {
+    "slug": "frontier",
+    "name": "Frontier Airlines",
+    "summary": "Cabin: Yes · Hold: No",
+    "unconfirmed": false
+  },
+  {
+    "slug": "hawaiian",
+    "name": "Hawaiian Airlines",
+    "summary": "Cabin: Yes · Hold / cargo: See restrictions"
+  },
+  {
+    "slug": "iberia",
+    "name": "Iberia",
+    "summary": "Cabin: Yes · Hold: Yes",
+    "unconfirmed": false
+  },
+  {
+    "slug": "ita-airways",
+    "name": "ITA Airways",
+    "summary": "Cabin: Yes · Hold: Yes",
+    "unconfirmed": false
+  },
+  {
+    "slug": "jal",
+    "name": "Japan Airlines (JAL)",
+    "summary": "No cabin pets · Hold: Yes",
+    "unconfirmed": false
+  },
+  {
+    "slug": "jeju-air",
+    "name": "Jeju Air",
+    "summary": "See policy",
+    "unconfirmed": true
+  },
+  {
+    "slug": "jetblue",
+    "name": "JetBlue",
+    "summary": "Cabin: Yes · Hold / cargo: See restrictions"
+  },
+  {
+    "slug": "korean-air",
+    "name": "Korean Air",
+    "summary": "機内：可 · 貨物室：可"
+  },
+  {
+    "slug": "lufthansa",
+    "name": "Lufthansa",
+    "summary": "Cabin: Yes · Hold / cargo: See restrictions"
+  },
+  {
+    "slug": "peach",
+    "name": "Peach Aviation",
+    "summary": "No cabin pets · Hold: No",
+    "unconfirmed": false
+  },
+  {
+    "slug": "philippine-airlines",
+    "name": "Philippine Airlines",
+    "summary": "機内：可（PH国内線 FurPAL） · 受託：可",
+    "unconfirmed": false
+  },
+  {
+    "slug": "porter",
+    "name": "Porter Airlines",
+    "summary": "Cabin: Yes · Hold: No",
+    "unconfirmed": false
+  },
+  {
+    "slug": "qantas",
+    "name": "Qantas",
+    "summary": "機内：不可 · 貨物輸送のみ（Qantas Freight）",
+    "unconfirmed": false
+  },
+  {
+    "slug": "qatar-airways",
+    "name": "Qatar Airways",
+    "summary": "機内（犬・猫）：不可 · 受託手荷物（AVIH）：可（≤75 kg）/ 貨物",
+    "unconfirmed": false
+  },
+  {
+    "slug": "sas",
+    "name": "SAS",
+    "summary": "Cabin: Yes · Hold: Yes",
+    "unconfirmed": false
+  },
+  {
+    "slug": "southwest",
+    "name": "Southwest Airlines",
+    "summary": "Cabin: Yes · Hold / cargo: See restrictions"
+  },
+  {
+    "slug": "sun-country",
+    "name": "Sun Country Airlines",
+    "summary": "Cabin: Yes · Hold: No",
+    "unconfirmed": false
+  },
+  {
+    "slug": "thai-airways",
+    "name": "Thai Airways",
+    "summary": "機内：不可 · 受託手荷物 (AVIH)：可（≤70kg）",
+    "unconfirmed": false
+  },
+  {
+    "slug": "tway",
+    "name": "Trinity Airways（旧T’way Air）",
+    "summary": "Cabin: Yes · Hold: No",
+    "unconfirmed": false
+  },
+  {
+    "slug": "united",
+    "name": "United Airlines",
+    "summary": "Cabin: Yes · Hold / cargo: See restrictions"
+  },
+  {
+    "slug": "viva-aerobus",
+    "name": "Viva Aerobus",
+    "summary": "Cabin: Yes · Hold: See policy",
+    "unconfirmed": false
+  },
+  {
+    "slug": "volaris",
+    "name": "Volaris",
+    "summary": "Cabin: Yes · Hold: Yes",
+    "unconfirmed": false
+  },
+  {
+    "slug": "westjet",
+    "name": "WestJet",
+    "summary": "Cabin: Yes · Hold: Yes",
+    "unconfirmed": false
+  },
+  {
+    "slug": "zipair",
+    "name": "ZIPAIR",
+    "summary": "No cabin pets · Hold: No",
+    "unconfirmed": false
+  }
+]
+</script><link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
+<link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261223bg2">
+<link rel="stylesheet" href="/assets/css/pcc-jour6.css?v=20261204j6">
+<!-- Meta Pixel Code (Meta Pixel 1150421140952610): loads only after the visitor accepts optional cookies in the cookie banner (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). No noscript pixel, so no hit without consent. -->
+<script>
+(function(){
+  function granted(){ try{ return localStorage.getItem('ppc-cookie-consent')==='granted'; }catch(e){ return false; } }
+  window.__pccMetaPixelLoad=function(){
+    if(!granted()||window.__pccMetaPixelInit) return;
+    window.__pccMetaPixelInit=1;
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('consent', 'grant');
+    fbq('init', '1150421140952610');
+    fbq('track', 'PageView');
+  };
+  window.__pccMetaPixelLoad();
+})();
+</script>
+<!-- End Meta Pixel Code -->
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "CollectionPage", "name": "항공사별 반려동물 규정 비교 (50개 항공사) | PetPolicyCheck", "inLanguage": "ko", "url": "https://petpolicycheck.com/ko/airlines/", "dateModified": "2026-12-23"}</script>
+</head><body class="v-c"><a class="skip" href="#main">本文へスキップ</a><header class="top"><div class="wrap">
+<a class="brand" href="/ko/" aria-label="PetPolicyCheck — 홈"><span class="lbadge"><img src="/assets/img/logo-mark-header.png" width="62" height="48" alt="PetPolicyCheck"></span></a>
+<nav class="nav menu" id="site-menu" aria-label="주요 메뉴"><a href="/ko/?view=map" data-i18n="site.nav.map">세계 지도</a><a href="/countries/usa.html#federal">법규</a><a href="/vet-info/">수의</a><a href="/ko/airlines/">항공</a><a href="/ko/hotels/">호텔</a><a href="/grooming/" data-i18n="site.nav.grooming">미용</a><a href="/ko/products/gifts/" data-i18n="site.nav.products" class="ppc-xmas-products" aria-label="용품 — 반려동물 크리스마스 선물"><span class="ppc-xmas-lbl">용품</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a href="/taxi/" data-i18n="site.nav.rides">이동 수단</a><span class="nav-group-sep" aria-hidden="true"></span><a href="/forum/" data-i18n="site.nav.forum">포럼</a><a href="/k9/"><span translate="no">K9</span></a><a href="/veterans/#service-dog-support">보조견</a><a class="nav-vet" href="/veterans/" data-i18n="site.nav.veterans">참전용사</a><a href="/adoptions/" data-i18n="site.nav.adoptions">입양</a><a href="/ko/news/" data-i18n="site.nav.news">뉴스</a><a class="nav-biz" href="/ko/pro/" data-i18n="site.nav.pro">기업용</a><a class="menu-only sub" href="/ko/airlines/compare/">비교</a><a class="menu-only sub" href="/ko/#gear">가이드</a><a class="menu-only sub" href="/updates.html">업데이트</a><a class="menu-only sub" href="/about.html">소개</a></nav><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><span data-i18n="site.nav.menu">메뉴</span></button>
+</div></header><main class="wrap airport-main pj6 pj6-idx" id="main">
+<section class="airport-hero pj6-hero">
+<p class="pj6-eyebrow">노선 3 · 항공사</p>
+<h1>항공사별 반려동물 운송 규정</h1>
+<p class="airport-sub">이용하실 항공사의 기내 반입, 화물칸 위탁 및 이동장 규격을 확인해 주십시오. 예약 전 반드시 운항 항공사에 해당 노선의 최신 규정을 확인하시기 바랍니다.</p>
+<p class="pj6-cta"><a class="btn" href="/ko/airlines/compare/">항공사 규정 비교하기 →</a> <a class="btn ghost" href="/ko/airlines/snub-nosed-breeds.html">단두종 규정 →</a> <a class="pj6-btn" href="/crate-calculator/" data-ppc-ev="crate_calc_click" data-cta="pj6_crate"><span translate="no">IATA</span> 켄넬 크기 계산기</a></p>
+<p class="pj6-chips"><span>주요 항공사 바로가기</span><a href="/ko/airlines/korean-air.html">대한항공 (<span translate="no">KE</span>)</a><a href="/ko/airlines/asiana.html">아시아나 (<span translate="no">OZ</span>)</a><a href="/ko/airlines/jeju-air.html">제주항공 (<span translate="no">7C</span>)</a><a href="/ko/airlines/tway.html">티웨이 (<span translate="no">TW</span>)</a><a href="/ko/airlines/air-premia.html">에어프레미아 (<span translate="no">YP</span>)</a><a href="/ko/airlines/emirates.html">에미레이트 (<span translate="no">EK</span>)</a><a href="/ko/airlines/air-france.html">에어프랑스 (<span translate="no">AF</span>)</a><a href="/ko/airlines/lufthansa.html">루프트한자 (<span translate="no">LH</span>)</a><a href="/ko/airlines/delta.html">델타 (<span translate="no">DL</span>)</a><a href="/ko/airlines/united.html">유나이티드 (<span translate="no">UA</span>)</a><a href="/ko/airlines/jal.html"><span translate="no">JAL</span> (<span translate="no">JL</span>)</a><a href="/ko/airlines/ana.html"><span translate="no">ANA</span> (<span translate="no">NH</span>)</a></p>
+</section>
+<section aria-labelledby="browse-title">
+<h2 id="browse-title">항공사 찾기</h2>
+<label for="airline-filter">항공사 이름 또는 코드로 검색</label>
+<input aria-controls="airline-list" autocomplete="off" id="airline-filter" placeholder="예: 대한항공, KE, 에미레이트, Air France" type="search"/>
+<p aria-live="polite" id="airline-count" role="status"></p>
+<div class="airport-grid airline-grid" id="airline-list"><a class="airline-card" data-airline="대한항공 korean air ke" href="/ko/airlines/korean-air.html"><strong>대한항공 (<span translate="no">Korean Air · KE</span>)</strong><span>기내: 가능 · 화물칸: 가능</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="아시아나항공 asiana airlines oz" href="/ko/airlines/asiana.html"><strong>아시아나항공 (<span translate="no">Asiana Airlines · OZ</span>)</strong><span>기내: 가능 · 화물칸: 가능</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="제주항공 jeju air 7c" href="/ko/airlines/jeju-air.html"><strong>제주항공 (<span translate="no">Jeju Air · 7C</span>)</strong><span>규정 보기</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="티웨이항공 tway trinity airways tw" href="/ko/airlines/tway.html"><strong>티웨이항공 / <span translate="no">Trinity Airways</span> (<span translate="no">TW</span>)</strong><span>기내: 가능 · 화물칸: 불가</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="에어프레미아 air premia yp" href="/ko/airlines/air-premia.html"><strong>에어프레미아 (<span translate="no">Air Premia · YP</span>)</strong><span>기내: 가능 · 화물칸: 가능</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="에미레이트 항공 emirates ek" href="/ko/airlines/emirates.html"><strong>에미레이트 항공 (<span translate="no">Emirates · EK</span>)</strong><span>기내 불가 · 화물칸/카고: 제한 확인</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="에어프랑스 air france af" href="/ko/airlines/air-france.html"><strong>에어프랑스 (<span translate="no">Air France · AF</span>)</strong><span>기내: 가능 · 화물칸/카고: 제한 확인</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="루프트한자 lufthansa lh" href="/ko/airlines/lufthansa.html"><strong>루프트한자 (<span translate="no">Lufthansa · LH</span>)</strong><span>기내: 가능 · 화물칸/카고: 제한 확인</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="델타항공 delta air lines dl" href="/ko/airlines/delta.html"><strong>델타항공 (<span translate="no">Delta Air Lines · DL</span>)</strong><span>기내: 가능 · 화물칸/카고: 제한 확인</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="유나이티드항공 united airlines ua" href="/ko/airlines/united.html"><strong>유나이티드항공 (<span translate="no">United Airlines · UA</span>)</strong><span>기내: 가능 · 화물칸/카고: 제한 확인</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="일본항공 japan airlines jal jl" href="/ko/airlines/jal.html"><strong>일본항공 (<span translate="no">JAL · JL</span>)</strong><span>기내 불가 · 화물칸: 가능</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="전일본공수 ana all nippon airways nh" href="/ko/airlines/ana.html"><strong>전일본공수 (<span translate="no">ANA · NH</span>)</strong><span>기내 불가 · 화물칸: 가능</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="에게항공 aegean a3" href="/airlines/aegean.html"><strong>에게항공 (<span translate="no">Aegean · A3</span>)</strong><span>기내: 가능 · 화물칸: 가능</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="아에로멕시코 aeromexico am" href="/airlines/aeromexico.html"><strong>아에로멕시코 (<span translate="no">Aeromexico · AM</span>)</strong><span>기내: 가능 · 화물칸: 가능</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="에어캐나다 air canada ac" href="/airlines/air-canada.html"><strong>에어캐나다 (<span translate="no">Air Canada · AC</span>)</strong><span>기내: 가능 · 화물칸/카고: 제한 확인</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="에어유로파 air europa ux" href="/airlines/air-europa.html"><strong>에어유로파 (<span translate="no">Air Europa · UX</span>)</strong><span>기내: 가능 · 화물칸: 가능</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="에어인디아 air india ai" href="/airlines/air-india.html"><strong>에어인디아 (<span translate="no">Air India · AI</span>)</strong><span>기내: 가능 · 화물칸: 가능</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="에어트랜샛 air transat ts" href="/airlines/air-transat.html"><strong>에어트랜샛 (<span translate="no">Air Transat · TS</span>)</strong><span>기내: 가능 · 화물칸: 가능</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="알래스카항공 alaska airlines as" href="/airlines/alaska.html"><strong>알래스카항공 (<span translate="no">Alaska Airlines · AS</span>)</strong><span>기내: 가능 · 화물칸/카고: 제한 확인</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="아메리칸항공 american airlines aa" href="/airlines/american.html"><strong>아메리칸항공 (<span translate="no">American Airlines · AA</span>)</strong><span>기내: 가능 · 화물칸/카고: 제한 확인</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="오스트리아항공 austrian os" href="/airlines/austrian.html"><strong>오스트리아항공 (<span translate="no">Austrian · OS</span>)</strong><span>기내: 가능 · 화물칸: 가능</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="아벨로항공 avelo xp" href="/airlines/avelo.html"><strong>아벨로항공 (<span translate="no">Avelo Airlines · XP</span>)</strong><span>기내: 가능 · 화물칸: 불가</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="브리즈항공 breeze mx" href="/airlines/breeze.html"><strong>브리즈항공 (<span translate="no">Breeze Airways · MX</span>)</strong><span>기내: 가능 · 화물칸: 불가</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="영국항공 british airways ba" href="/airlines/british-airways.html"><strong>영국항공 (<span translate="no">British Airways · BA</span>)</strong><span>기내 불가 · 화물칸/카고: 제한 확인</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="브뤼셀항공 brussels airlines sn" href="/airlines/brussels-airlines.html"><strong>브뤼셀항공 (<span translate="no">Brussels Airlines · SN</span>)</strong><span>기내: 가능 · 화물칸: 가능</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="콘도르 condor de" href="/airlines/condor.html"><strong>콘도르 (<span translate="no">Condor · DE</span>)</strong><span>기내: 가능 · 화물칸: 가능</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="유로윙스 eurowings ew" href="/airlines/eurowings.html"><strong>유로윙스 (<span translate="no">Eurowings · EW</span>)</strong><span>기내: 가능 · 화물칸: 항공사 확인</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="핀에어 finnair ay" href="/airlines/finnair.html"><strong>핀에어 (<span translate="no">Finnair · AY</span>)</strong><span>기내: 가능 · 화물칸: 가능</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="프론티어항공 frontier f9" href="/airlines/frontier.html"><strong>프론티어항공 (<span translate="no">Frontier Airlines · F9</span>)</strong><span>기내: 가능 · 화물칸: 불가</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="하와이안항공 hawaiian airlines ha" href="/airlines/hawaiian.html"><strong>하와이안항공 (<span translate="no">Hawaiian Airlines · HA</span>)</strong><span>기내: 가능 · 화물칸/카고: 제한 확인</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="이베리아항공 iberia ib" href="/airlines/iberia.html"><strong>이베리아항공 (<span translate="no">Iberia · IB</span>)</strong><span>기내: 가능 · 화물칸: 가능</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="ita airways az" href="/airlines/ita-airways.html"><strong><span translate="no">ITA Airways</span> (<span translate="no">AZ</span>)</strong><span>기내: 가능 · 화물칸: 가능</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="제트블루 jetblue b6" href="/airlines/jetblue.html"><strong>제트블루 (<span translate="no">JetBlue · B6</span>)</strong><span>기내: 가능 · 화물칸/카고: 제한 확인</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="klm 네덜란드 항공 kl" href="/airlines/klm.html"><strong><span translate="no">KLM</span> 네덜란드 항공 (<span translate="no">KL</span>)</strong><span>기내: 가능 · 화물칸: 가능</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="lot 폴란드항공 lo" href="/airlines/lot.html"><strong><span translate="no">LOT</span> 폴란드항공 (<span translate="no">LO</span>)</strong><span>기내: 가능 · 화물칸: 가능</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="피치항공 peach aviation mm" href="/airlines/peach.html"><strong>피치항공 (<span translate="no">Peach Aviation · MM</span>)</strong><span>기내 불가 · 화물칸: 불가</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="필리핀항공 philippine airlines pr" href="/airlines/philippine-airlines.html"><strong>필리핀항공 (<span translate="no">Philippine Airlines · PR</span>)</strong><span>규정 보기</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="포터항공 porter airlines pd" href="/airlines/porter.html"><strong>포터항공 (<span translate="no">Porter Airlines · PD</span>)</strong><span>기내: 가능 · 화물칸: 불가</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="콴타스항공 qantas qf" href="/airlines/qantas.html"><strong>콴타스항공 (<span translate="no">Qantas · QF</span>)</strong><span>기내 불가 · 화물칸/카고: 제한 확인</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="카타르항공 qatar airways qr" href="/airlines/qatar-airways.html"><strong>카타르항공 (<span translate="no">Qatar Airways · QR</span>)</strong><span>기내 불가 · 화물칸/카고: 제한 확인</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="스칸디나비아항공 sas sk" href="/airlines/sas.html"><strong>스칸디나비아항공 (<span translate="no">SAS · SK</span>)</strong><span>기내: 가능 · 화물칸: 가능</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="사우스웨스트항공 southwest wn" href="/airlines/southwest.html"><strong>사우스웨스트항공 (<span translate="no">Southwest Airlines · WN</span>)</strong><span>기내: 가능 · 화물칸: 불가</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="선컨트리항공 sun country sy" href="/airlines/sun-country.html"><strong>선컨트리항공 (<span translate="no">Sun Country Airlines · SY</span>)</strong><span>기내: 가능 · 화물칸: 불가</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="스위스국제항공 swiss lx" href="/airlines/swiss.html"><strong>스위스국제항공 (<span translate="no">SWISS · LX</span>)</strong><span>기내: 가능 · 화물칸: 가능</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="tap air portugal tp" href="/airlines/tap-air-portugal.html"><strong><span translate="no">TAP Air Portugal</span> (<span translate="no">TP</span>)</strong><span>기내: 가능 · 화물칸: 가능</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="타이항공 thai airways tg" href="/airlines/thai-airways.html"><strong>타이항공 (<span translate="no">Thai Airways · TG</span>)</strong><span>규정 보기</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="비바아에로부스 viva aerobus vb" href="/airlines/viva-aerobus.html"><strong>비바아에로부스 (<span translate="no">Viva Aerobus · VB</span>)</strong><span>기내: 가능 · 화물칸: 규정 확인</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="볼라리스 volaris y4" href="/airlines/volaris.html"><strong>볼라리스 (<span translate="no">Volaris · Y4</span>)</strong><span>기내: 가능 · 화물칸: 가능</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="웨스트젯 westjet ws" href="/airlines/westjet.html"><strong>웨스트젯 (<span translate="no">WestJet · WS</span>)</strong><span>기내: 가능 · 화물칸: 가능</span><small>규정 보기 →</small></a><a class="airline-card" data-airline="집에어 zipair zg" href="/airlines/zipair.html"><strong>집에어 (<span translate="no">ZIPAIR · ZG</span>)</strong><span>기내 불가 · 화물칸: 불가</span><small>규정 보기 →</small></a></div>
+<p hidden="" id="airline-empty">일치하는 항공사를 찾지 못했습니다. 다른 항공사명이나 코드로 검색해 주십시오.</p>
+</section>
+<section class="airline-soon"><h2>지원 항공사는 계속 추가되고 있습니다</h2><p>공식 출처 검증이 완료되는 대로 새로운 항공사 규정을 추가합니다. 아직 확인되지 않은 항목은 항상 미확인으로 명시합니다.</p></section>
+<p class="airport-disclaimer">규정은 항공기 기종, 노선 및 계절에 따라 달라질 수 있습니다. 본 가이드 페이지는 반려동물 탑승을 보장하지 않습니다. <span translate="no">PetPolicyCheck</span>는 어떠한 항공사와도 제휴 관계가 없습니다.</p>
+<script>(function(){var input=document.getElementById('airline-filter');var cards=[].slice.call(document.querySelectorAll('#airline-list .airline-card'));var out=document.getElementById('airline-count');var empty=document.getElementById('airline-empty');if(!input||!cards.length)return;function filter(){var q=input.value.trim().toLowerCase();var n=0,t=cards.length;cards.forEach(function(card){var name=(card.getAttribute('data-airline')||card.textContent).toLowerCase();card.hidden=name.indexOf(q)===-1;if(!card.hidden)n++});if(out)out.textContent='전체 '+t+'개 항공사 중 '+n+'곳 표시';if(empty)empty.hidden=n!==0}input.addEventListener('input',filter);filter()})();</script>
+</main><footer class="foot foot-compact">
+<div class="wrap cols">
+<div class="fbrand"><p class="wm"><span translate="no">PetPolicyCheck</span></p><p data-i18n="site.foot.rules">항공사 반려동물 규정은 수시로 변경됩니다. 예약 전 반드시 해당 항공사와 목적지 공식 당국에 확인해 주십시오. 본 사이트의 정보는 법률 또는 수의학적 자문이 아닙니다.</p><p class="soc"><a href="https://www.facebook.com/profile.php?id=61596615981846" rel="noopener" target="_blank" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.83c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.78-.75 8.44-4.91 8.44-9.93z"/></svg></a><a href="https://x.com/PetPolicyCheck" rel="noopener" target="_blank" aria-label="X"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.725-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a></p></div>
+<div><h4 data-i18n="site.foot.plan">여행 계획</h4><ul><li><a href="/ko/planner/" data-i18n="site.foot.planner">여행 플래너</a></li><li><a href="/ko/airlines/" data-i18n="site.foot.airlines">항공사 규정</a></li><li><a href="/ko/airlines/compare/" data-i18n="site.foot.compare">항공사 비교</a></li><li><a href="/ko/passport/" data-i18n="site.foot.passport"><span translate="no">Paw Passport</span></a></li><li><a href="/ko/trip-passes/" data-i18n="site.foot.passes"><span translate="no">Trip Pass</span></a></li><li><a href="/ko/countries/uae.html">아랍에미리트 입국 가이드</a></li><li><a href="/ko/airport/DXB/"><span translate="no">DXB</span> 두바이 공항 가이드</a></li></ul></div>
+<div><h4 data-i18n="site.foot.shop">쇼핑 및 커뮤니티</h4><ul><li><a href="/ko/products/" data-i18n="site.nav.products">용품</a></li><li><a href="/forum/" data-i18n="nav.forum">포럼</a></li><li><a href="/forum/pet-travel-stories/" data-i18n="site.foot.stories">여행 후기</a></li><li><a href="/ko/pro/" data-i18n="site.foot.pro">기업용 <span translate="no">Pet Desk</span></a></li></ul></div>
+<div><h4 data-i18n="site.foot.aboutcol">안내</h4><ul><li><a href="/about.html" data-i18n="site.foot.about">소개 및 면책조항</a></li><li><a href="/terms.html" data-i18n="site.foot.terms">이용약관</a></li><li><a href="/refund-policy.html" data-i18n="site.foot.refund">환불 정책</a></li><li><a href="/privacy.html" data-i18n="site.foot.privacy">개인정보처리방침</a></li><li><a href="/contact.html" data-i18n="site.foot.contact">문의하기</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">여행 블로그</a></li></ul></div>
+</div>
+<div class="wrap"><p class="disc"><span data-i18n="site.foot.copyright">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/terms.html">Terms</a>.</span></p></div>
+</footer><script defer="" src="/assets/site-search.js?v=20261207name1"></script>
+<script defer="" src="/assets/ppc-header.js?v=20261110footerk9"></script>
+<script defer src="/assets/js/ppc-cookie.js?v=20261219p11"></script>
+<script src="/assets/js/ppc-metro.js?v=20261216lang8" defer></script>
+</body></html>
