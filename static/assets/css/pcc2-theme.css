@@ -4955,3 +4955,226 @@ html body.pcc2-theme.pcc2-l5 main#main.pj4-routes section.pj4-card[id] .pj4-ovs 
   color: #e8c468 !important;
   -webkit-text-fill-color: #e8c468 !important;
 }
+
+/* ==========================================================================
+   PR #60 v2 — Marc feedback "trop sombre" (23/12/2026): legacy V1 dark/gray
+   sub-cards & badges with navy text on Lines 4 & 5 -> light PCC 2.0 surfaces
+   ========================================================================== */
+
+/* 1. /pet-travel-cost/ KPI cards (.pfc-chip): white card, thin gold border, beveled, navy text */
+html body.pcc2-theme.pcc2-l4 main#main ul.pfc-chips > li.pfc-chip {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border: 1.5px solid #d8be7c !important;
+  border-radius: 0 !important;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px) !important;
+  color: #061c3d !important;
+  box-shadow: none !important;
+}
+html body.pcc2-theme.pcc2-l4 main#main ul.pfc-chips > li.pfc-chip > span.pfc-k {
+  color: #1e3a5f !important;
+  -webkit-text-fill-color: #1e3a5f !important;
+}
+html body.pcc2-theme.pcc2-l4 main#main ul.pfc-chips > li.pfc-chip > b {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+/* KPI badges: OFFICIAL = champagne gold, FIELD-VERIFIED = copper, both crisp contrast, beveled */
+html body.pcc2-theme.pcc2-l4 main#main ul.pfc-chips > li.pfc-chip > span.pfc-b {
+  border-radius: 0 !important;
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px) !important;
+  padding: 3px 10px !important;
+  border: 0 !important;
+}
+html body.pcc2-theme.pcc2-l4 main#main ul.pfc-chips > li.pfc-chip > span.pfc-b.pfc-b--off {
+  background: #e8c468 !important;
+  background-color: #e8c468 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l4 main#main ul.pfc-chips > li.pfc-chip > span.pfc-b.pfc-b--fld {
+  background: #8f4c1a !important;
+  background-color: #8f4c1a !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* 2. /how-to-fly-with-a-pet/ 5 step cards (ol.tqa-steps > li): white + gold border, navy text */
+html body.pcc2-theme.pcc2-l4 main#main ol.tqa-steps:not(.tl) > li {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border: 1.5px solid #d8be7c !important;
+  border-radius: 0 !important;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px) !important;
+  color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l4 main#main ol.tqa-steps:not(.tl) > li :is(b, strong, span, p) {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l4 main#main ol.tqa-steps:not(.tl) > li a {
+  color: #0a2e5c !important;
+  -webkit-text-fill-color: #0a2e5c !important;
+  text-decoration: underline !important;
+}
+html body.pcc2-theme.pcc2-l4 main#main ol.tqa-steps:not(.tl) > li::before {
+  border-radius: 0 !important;
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px) !important;
+  background: #e8c468 !important;
+  color: #061c3d !important;
+}
+
+/* 3. Route guides: "last checked" note (p.note.small) was translucent navy with navy text -> cream */
+html body.pcc2-theme.pcc2-l5 main#main p.note.small,
+html body.pcc2-theme.pcc2-l5 main#main p.note.small :is(time, span, b, strong) {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main p.note.small {
+  background: #f0ebe0 !important;
+  background-color: #f0ebe0 !important;
+  border: 1px solid #d8be7c !important;
+  border-left: 4px solid #8f4c1a !important;
+  border-radius: 0 !important;
+  padding: 10px 14px !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main p.note.small a {
+  color: #0a2e5c !important;
+  -webkit-text-fill-color: #0a2e5c !important;
+}
+
+/* 4. Route tables: "check" flag badge (span.flag) dark brown + navy text -> copper + white */
+html body.pcc2-theme.pcc2-l5 main#main td > span.flag,
+html body.pcc2-theme.pcc2-l4 main#main td > span.flag {
+  background: #8f4c1a !important;
+  background-color: #8f4c1a !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px) !important;
+}
+
+/* 5. Under-seat table: status badges -> velvet green / copper with white text; dark gaps -> pearl */
+html body.pcc2-theme main#main table.ppc-us,
+html body.pcc2-theme main#main table.ppc-us tbody tr {
+  background: #f7f4ec !important;
+  background-color: #f7f4ec !important;
+}
+html body.pcc2-theme main#main table.ppc-us td > span.st.st-ok {
+  background: #165b49 !important;
+  background-color: #165b49 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-radius: 0 !important;
+}
+html body.pcc2-theme main#main table.ppc-us td > span.st.st-chk {
+  background: #8f4c1a !important;
+  background-color: #8f4c1a !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-radius: 0 !important;
+}
+html body.pcc2-theme main#main section.ppc-src > p.ppc-src__flag {
+  background: #f0ebe0 !important;
+  background-color: #f0ebe0 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border-left: 4px solid #8f4c1a !important;
+}
+
+/* 6. "Next step" clickable card in Line 5 darkened teal (#2f6f6c) -> white text (products targets) */
+html body.pcc2-theme .ppc-next a.ppc-next__card[href*="/products"],
+html body.pcc2-theme .ppc-next a.ppc-next__card[href*="/products"] > span,
+html body.pcc2-theme .ppc-next a.ppc-next__card[href*="/products"] > span * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* 7. /airlines/snub-nosed-breeds.html hero CTA: red button -> white text (gold was 2.77:1) */
+html body.pcc2-theme.pcc2-l4 main#main p.pj6-cta > a.pj6-btn:not(.alt),
+html body.pcc2-theme.pcc2-l4 main#main p.pj6-cta > a.pj6-btn:not(.alt) * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* 8. /planning-tools/ gate tickets: "Station N" sign & "Go to the station" CTA */
+html body.pcc2-theme.pcc2-l5 main#main a.tp-gate .tp-sign,
+html body.pcc2-theme.pcc2-l5 main#main a.tp-gate .tp-sign * {
+  background-color: #e8c468 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border-radius: 0 !important;
+  font-weight: 700 !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main a.tp-gate .tp-sign svg {
+  background-color: transparent !important;
+  stroke: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main a.tp-gate .tp-gate__go,
+html body.pcc2-theme.pcc2-l5 main#main a.tp-gate .tp-gate__go * {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+  font-weight: 700 !important;
+}
+
+/* 9. Line 5 teal (#3e8e8a) CTA chips with white text were 3.86:1 -> darkened Line 5 teal #2f6f6c (5.8:1) */
+html body.pcc2-theme.pcc2-l5 main#main a.pj4-door.ppc-door .pj4-door-cta,
+html body.pcc2-theme.pcc2-l5 main#main .ppc-subcats a.ppc-ticket .ppc-ticket__cta,
+html body.pcc2-theme.pcc2-l5 main#main .ppc-doors a.ppc-ticket .ppc-ticket__cta,
+html body.pcc2-theme.pcc2-l5 main#main a.ppc-ticket .ppc-ticket__cta,
+html body.pcc2-theme.pcc2-l5 main#main .plink-row > a.plink.plink--route {
+  background: #2f6f6c !important;
+  background-color: #2f6f6c !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main a.pj4-door.ppc-door .pj4-door-cta,
+html body.pcc2-theme.pcc2-l5 main#main a.pj4-door.ppc-door .pj4-door-cta *,
+html body.pcc2-theme.pcc2-l5 main#main a.ppc-ticket .ppc-ticket__cta,
+html body.pcc2-theme.pcc2-l5 main#main a.ppc-ticket .ppc-ticket__cta *,
+html body.pcc2-theme.pcc2-l5 main#main .plink-row > a.plink.plink--route,
+html body.pcc2-theme.pcc2-l5 main#main .plink-row > a.plink.plink--route * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+
+/* 10. Sources flag: lead-in "Not verifiable today:" must stay readable on the cream flag */
+html body.pcc2-theme main#main section.ppc-src > p.ppc-src__flag,
+html body.pcc2-theme main#main section.ppc-src > p.ppc-src__flag :is(strong, b, span) {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme main#main section.ppc-src > p.ppc-src__flag :is(strong, b) {
+  color: #8f4c1a !important;
+  -webkit-text-fill-color: #8f4c1a !important;
+}
+
+/* 11. Line 5 ticket CTA inner spans kept legacy teal #3e8e8a (3.86:1) -> inherit darkened #2f6f6c stub */
+html body.pcc2-theme.pcc2-l5 main#main a.ppc-ticket .ppc-ticket__cta > span,
+html body.pcc2-theme.pcc2-l5 main#main a.ppc-ticket .ppc-ticket__cta > span.ppc-ticket__arrow {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* 12. Hero eyebrows: crisp navy text on Line 4 peach / Line 5 teal eyebrow chips */
+html body.pcc2-theme.pcc2-l4 main#main section.tqa-hero > p.tqa-eyebrow,
+html body.pcc2-theme.pcc2-l4 main#main .tqa-eyebrow,
+html body.pcc2-theme.pcc2-l5 main#main p.tp-eye,
+html body.pcc2-theme.pcc2-l5 main#main .tp-eyebrow {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main p.tp-eye,
+html body.pcc2-theme.pcc2-l5 main#main .tp-eyebrow {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+
+/* 12b. Line 5 teal eyebrow chips: darkened Line 5 teal #2f6f6c + white text (navy on #3e8e8a = 4.38:1) */
+html body.pcc2-theme.pcc2-l5 main#main section.pj4-hero > p.pj4-eyebrow,
+html body.pcc2-theme.pcc2-l5 main#main .pj4-eyebrow {
+  background: #2f6f6c !important;
+  background-color: #2f6f6c !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
