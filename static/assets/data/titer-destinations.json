@@ -1,771 +1,888 @@
 {
- "_about": "PetPolicyCheck /titer-calculator/ destination data, 15/12/2026. The current page keeps its data inline (const DEST={KR,JP,EU,GB,US,CA,MX} with keys name, wait, note). Each entry below keeps name, wait and note with the same meaning (wait = days after the blood sample before entry) and adds sourced fields. Keys are ISO country codes; EU is kept as an alias group.",
- "version": "2026-12-15",
- "legacy_keys": {
-  "EU": [
-   "FR",
-   "DE",
-   "IT",
-   "ES"
-  ]
- },
- "destinations": {
-  "KR": {
-   "name": "South Korea (APQA)",
-   "wait": 0,
-   "note": "ISO microchip required at all ages. Dogs and cats aged 90 days or older from countries not designated rabies-free need a rabies-neutralising antibody titre of at least 0.5 IU/ml; APQA states no waiting period after the blood draw. Result valid within 24 months of blood collection.",
-   "titer_required": {
-    "value": "conditional: dogs and cats aged 90 days or older from countries not designated rabies-free",
-    "verified": true,
-    "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp",
-    "checked": "2026-12-15"
-   },
-   "threshold_iu_ml": {
-    "value": 0.5,
-    "verified": true,
-    "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp",
-    "checked": "2026-12-15"
-   },
-   "wait_after_sample_days": {
-    "value": 0,
-    "verified": "No waiting period after sampling stated by APQA",
-    "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp",
-    "checked": "2026-12-15"
-   },
-   "validity": {
-    "value": "24 months from blood collection date",
-    "verified": true,
-    "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8_FAQ.jsp",
-    "checked": "2026-12-15"
-   },
-   "approved_lab": {
-    "value": "Internationally approved laboratory or the competent authority of the exporting country",
-    "verified": true,
-    "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp",
-    "checked": "2026-12-15"
-   },
-   "slug": "south-korea",
-   "page": "/countries/south-korea.html",
-   "pages": {
-    "en": "/countries/south-korea.html",
-    "fr": "/fr/countries/south-korea.html",
-    "es": "/es/countries/south-korea.html",
-    "de": "/de/countries/south-korea.html",
-    "it": "/it/countries/south-korea.html",
-    "ja": "/ja/countries/south-korea.html"
-   }
+  "_about": "PetPolicyCheck /titer-calculator/ destination data, 15/12/2026. The current page keeps its data inline (const DEST={KR,JP,EU,GB,US,CA,MX} with keys name, wait, note). Each entry below keeps name, wait and note with the same meaning (wait = days after the blood sample before entry) and adds sourced fields. Keys are ISO country codes; EU is kept as an alias group.",
+  "version": "2026-12-15",
+  "legacy_keys": {
+    "EU": [
+      "FR",
+      "DE",
+      "IT",
+      "ES"
+    ]
   },
-  "JP": {
-   "name": "Japan (MAFF / AQS)",
-   "wait": 180,
-   "note": "ISO microchip before rabies. From non-designated regions: FAVN/RNATT ≥0.5 IU/ml, then {days} days or more after the blood draw (sampling date = day 0).",
-   "titer_required": {
-    "value": "conditional: from non-designated regions (incl. US mainland)",
-    "verified": true,
-    "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
-    "checked": "2026-11-14"
-   },
-   "threshold_iu_ml": {
-    "value": 0.5,
-    "verified": true,
-    "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
-    "checked": "2026-11-14"
-   },
-   "wait_after_sample_days": {
-    "value": 180,
-    "verified": true,
-    "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
-    "checked": "2026-11-14"
-   },
-   "validity": {
-    "value": "2 years from blood sampling",
-    "verified": true,
-    "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
-    "checked": "2026-11-14"
-   },
-   "approved_lab": {
-    "value": "Laboratory designated by AQS",
-    "verified": true,
-    "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
-    "checked": "2026-11-14"
-   },
-   "slug": "japan",
-   "page": "/countries/japan.html",
-   "pages": {
-    "en": "/countries/japan.html",
-    "fr": "/fr/countries/japan.html",
-    "es": "/es/countries/japan.html",
-    "de": "/de/countries/japan.html",
-    "it": "/it/countries/japan.html",
-    "ja": "/ja/countries/japan.html"
-   }
+  "destinations": {
+    "KR": {
+      "name": "South Korea (APQA)",
+      "wait": 0,
+      "note": "ISO microchip required at all ages. Dogs and cats aged 90 days or older from countries not designated rabies-free need a rabies-neutralising antibody titre of at least 0.5 IU/ml; APQA states no waiting period after the blood draw. Result valid within 24 months of blood collection.",
+      "titer_required": {
+        "value": "conditional: dogs and cats aged 90 days or older from countries not designated rabies-free",
+        "verified": true,
+        "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp",
+        "checked": "2026-12-15"
+      },
+      "threshold_iu_ml": {
+        "value": 0.5,
+        "verified": true,
+        "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp",
+        "checked": "2026-12-15"
+      },
+      "wait_after_sample_days": {
+        "value": 0,
+        "verified": "No waiting period after sampling stated by APQA",
+        "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp",
+        "checked": "2026-12-15"
+      },
+      "validity": {
+        "value": "24 months from blood collection date",
+        "verified": true,
+        "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8_FAQ.jsp",
+        "checked": "2026-12-15"
+      },
+      "approved_lab": {
+        "value": "Internationally approved laboratory or the competent authority of the exporting country",
+        "verified": true,
+        "source": "https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp",
+        "checked": "2026-12-15"
+      },
+      "slug": "south-korea",
+      "page": "/countries/south-korea.html",
+      "pages": {
+        "en": "/countries/south-korea.html",
+        "fr": "/fr/countries/south-korea.html",
+        "es": "/es/countries/south-korea.html",
+        "de": "/de/countries/south-korea.html",
+        "it": "/it/countries/south-korea.html",
+        "ja": "/ja/countries/south-korea.html"
+      }
+    },
+    "JP": {
+      "name": "Japan (MAFF / AQS)",
+      "wait": 180,
+      "note": "ISO microchip before rabies. From non-designated regions: FAVN/RNATT ≥0.5 IU/ml, then {days} days or more after the blood draw (sampling date = day 0).",
+      "titer_required": {
+        "value": "conditional: from non-designated regions (incl. US mainland)",
+        "verified": true,
+        "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
+        "checked": "2026-11-14"
+      },
+      "threshold_iu_ml": {
+        "value": 0.5,
+        "verified": true,
+        "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
+        "checked": "2026-11-14"
+      },
+      "wait_after_sample_days": {
+        "value": 180,
+        "verified": true,
+        "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
+        "checked": "2026-11-14"
+      },
+      "validity": {
+        "value": "2 years from blood sampling",
+        "verified": true,
+        "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
+        "checked": "2026-11-14"
+      },
+      "approved_lab": {
+        "value": "Laboratory designated by AQS",
+        "verified": true,
+        "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
+        "checked": "2026-11-14"
+      },
+      "slug": "japan",
+      "page": "/countries/japan.html",
+      "pages": {
+        "en": "/countries/japan.html",
+        "fr": "/fr/countries/japan.html",
+        "es": "/es/countries/japan.html",
+        "de": "/de/countries/japan.html",
+        "it": "/it/countries/japan.html",
+        "ja": "/ja/countries/japan.html"
+      }
+    },
+    "FR": {
+      "name": "France (EU rules)",
+      "wait": 0,
+      "note": "From a listed third country such as the United States, Canada, Mexico or Great Britain: no titer; wait at least 21 days after the primary rabies vaccination. From an unlisted country (e.g. South Korea): sample at least 30 days after vaccination, ≥0.5 IU/ml, then wait 3 months.",
+      "titer_required": {
+        "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; not required from the US, Canada, Mexico, Great Britain",
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-11-10"
+      },
+      "threshold_iu_ml": {
+        "value": 0.5,
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-11-10"
+      },
+      "wait_after_sample_days": {
+        "value": 90,
+        "verified": "3 months from the sample date, only when a titer is required",
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-11-10"
+      },
+      "validity": {
+        "value": null,
+        "verified": false,
+        "status": "non vérifié",
+        "source": null,
+        "checked": "2026-12-15",
+        "note": "Validity of the titer result not recorded in this pass."
+      },
+      "approved_lab": {
+        "value": "EU-designated laboratory",
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-11-10"
+      },
+      "slug": "france",
+      "page": "/countries/france.html",
+      "pages": {
+        "en": "/countries/france.html",
+        "fr": "/fr/countries/france.html",
+        "es": "/es/countries/france.html",
+        "de": "/de/countries/france.html",
+        "it": "/it/countries/france.html",
+        "ja": "/ja/countries/france.html"
+      }
+    },
+    "DE": {
+      "name": "Germany (EU rules)",
+      "wait": 0,
+      "note": "From a listed third country such as the United States, Canada, Mexico or Great Britain: no titer; wait at least 21 days after the primary rabies vaccination. From an unlisted country (e.g. South Korea): sample at least 30 days after vaccination, ≥0.5 IU/ml, then wait 3 months.",
+      "titer_required": {
+        "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; not required from the US, Canada, Mexico, Great Britain",
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-11-10"
+      },
+      "threshold_iu_ml": {
+        "value": 0.5,
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-11-10"
+      },
+      "wait_after_sample_days": {
+        "value": 90,
+        "verified": "3 months from the sample date, only when a titer is required",
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-11-10"
+      },
+      "validity": {
+        "value": null,
+        "verified": false,
+        "status": "non vérifié",
+        "source": null,
+        "checked": "2026-12-15",
+        "note": "Validity of the titer result not recorded in this pass."
+      },
+      "approved_lab": {
+        "value": "EU-designated laboratory",
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-11-10"
+      },
+      "slug": "germany",
+      "page": "/countries/germany.html",
+      "pages": {
+        "en": "/countries/germany.html",
+        "fr": "/fr/countries/germany.html",
+        "es": "/es/countries/germany.html",
+        "de": "/de/countries/germany.html",
+        "it": "/it/countries/germany.html",
+        "ja": "/ja/countries/germany.html"
+      }
+    },
+    "IT": {
+      "name": "Italy (EU rules)",
+      "wait": 0,
+      "note": "From a listed third country such as the United States, Canada, Mexico or Great Britain: no titer; wait at least 21 days after the primary rabies vaccination. From an unlisted country (e.g. South Korea): sample at least 30 days after vaccination, ≥0.5 IU/ml, then wait 3 months.",
+      "titer_required": {
+        "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; not required from the US, Canada, Mexico, Great Britain",
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-11-11"
+      },
+      "threshold_iu_ml": {
+        "value": 0.5,
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-11-11"
+      },
+      "wait_after_sample_days": {
+        "value": 90,
+        "verified": "3 months from the sample date, only when a titer is required",
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-11-11"
+      },
+      "validity": {
+        "value": null,
+        "verified": false,
+        "status": "non vérifié",
+        "source": null,
+        "checked": "2026-12-15",
+        "note": "Validity of the titer result not recorded in this pass."
+      },
+      "approved_lab": {
+        "value": "EU-designated laboratory",
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-11-11"
+      },
+      "slug": "italy",
+      "page": "/countries/italy.html",
+      "pages": {
+        "en": "/countries/italy.html",
+        "fr": "/fr/countries/italy.html",
+        "es": "/es/countries/italy.html",
+        "de": "/de/countries/italy.html",
+        "it": "/it/countries/italy.html",
+        "ja": "/ja/countries/italy.html"
+      }
+    },
+    "ES": {
+      "name": "Spain (EU rules)",
+      "wait": 0,
+      "note": "From a listed third country such as the United States, Canada, Mexico or Great Britain: no titer; wait at least 21 days after the primary rabies vaccination. From an unlisted country (e.g. South Korea): sample at least 30 days after vaccination, ≥0.5 IU/ml, then wait 3 months.",
+      "titer_required": {
+        "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; not required from the US, Canada, Mexico, Great Britain",
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-11-11"
+      },
+      "threshold_iu_ml": {
+        "value": 0.5,
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-11-11"
+      },
+      "wait_after_sample_days": {
+        "value": 90,
+        "verified": "3 months from the sample date, only when a titer is required",
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-11-11"
+      },
+      "validity": {
+        "value": null,
+        "verified": false,
+        "status": "non vérifié",
+        "source": null,
+        "checked": "2026-12-15",
+        "note": "Validity of the titer result not recorded in this pass."
+      },
+      "approved_lab": {
+        "value": "EU-designated laboratory",
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-11-11"
+      },
+      "slug": "spain",
+      "page": "/countries/spain.html",
+      "pages": {
+        "en": "/countries/spain.html",
+        "fr": "/fr/countries/spain.html",
+        "es": "/es/countries/spain.html",
+        "de": "/de/countries/spain.html",
+        "it": "/it/countries/spain.html",
+        "ja": "/ja/countries/spain.html"
+      }
+    },
+    "EU": {
+      "name": "EU / France / Germany / Italy / Spain",
+      "wait": 21,
+      "note": "Legacy entry kept as on the current page (wait 21 = post-vaccination wait, not a post-sample wait). See FR, DE, IT, ES.",
+      "titer_required": {
+        "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; not required from the US, Canada, Mexico, Great Britain",
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-11-10"
+      },
+      "threshold_iu_ml": {
+        "value": 0.5,
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-11-10"
+      },
+      "wait_after_sample_days": {
+        "value": 90,
+        "verified": "3 months from the sample date, only when a titer is required",
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-11-10"
+      },
+      "validity": {
+        "value": null,
+        "verified": false,
+        "status": "non vérifié",
+        "source": null,
+        "checked": "2026-12-15",
+        "note": "Validity of the titer result not recorded in this pass."
+      },
+      "approved_lab": {
+        "value": "EU-designated laboratory",
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-11-10"
+      },
+      "page": null,
+      "pages": {
+        "en": null,
+        "fr": null,
+        "es": null,
+        "de": null,
+        "it": null,
+        "ja": null
+      }
+    },
+    "GB": {
+      "name": "United Kingdom",
+      "wait": 0,
+      "note": "From listed countries (USA, Canada, Mexico): no rabies blood test; at least 21 days after the first rabies vaccination. From unlisted countries (e.g. South Korea): sample at least 30 days after vaccination, ≥0.5 IU/ml at an EU-approved lab, then wait 3 months.",
+      "titer_required": {
+        "value": "conditional: only from non-EU countries not listed; USA, Canada, Mexico listed",
+        "verified": true,
+        "source": "https://www.gov.uk/bring-pet-to-great-britain/rabies-blood-tests",
+        "checked": "2026-11-10"
+      },
+      "threshold_iu_ml": {
+        "value": 0.5,
+        "verified": true,
+        "source": "https://www.gov.uk/bring-pet-to-great-britain/rabies-blood-tests",
+        "checked": "2026-11-10"
+      },
+      "wait_after_sample_days": {
+        "value": 90,
+        "verified": "3 months from sample date, only when required",
+        "source": "https://www.gov.uk/bring-pet-to-great-britain/rabies-blood-tests",
+        "checked": "2026-11-10"
+      },
+      "validity": {
+        "value": null,
+        "verified": false,
+        "status": "non vérifié",
+        "source": null,
+        "checked": "2026-12-15",
+        "note": "Not recorded."
+      },
+      "approved_lab": {
+        "value": "EU-approved laboratory",
+        "verified": true,
+        "source": "https://www.gov.uk/bring-pet-to-great-britain/rabies-blood-tests",
+        "checked": "2026-11-10"
+      },
+      "slug": "uk",
+      "page": "/countries/uk.html",
+      "pages": {
+        "en": "/countries/uk.html",
+        "fr": "/fr/countries/uk.html",
+        "es": "/es/countries/uk.html",
+        "de": "/de/countries/uk.html",
+        "it": "/it/countries/uk.html",
+        "ja": "/ja/countries/uk.html"
+      }
+    },
+    "US": {
+      "name": "USA (CDC)",
+      "wait": 0,
+      "note": "CDC Dog Import Form receipt for dogs. Foreign-vaccinated dogs from high-risk countries need a valid rabies titer from a CDC-approved lab.",
+      "titer_required": {
+        "value": "conditional: foreign-vaccinated dogs from high-risk countries only; cats: no federal requirement",
+        "verified": true,
+        "source": "https://www.cdc.gov/importation/dogs/foreign-vaccinated-high-risk-countries.html",
+        "checked": "2026-10-23"
+      },
+      "threshold_iu_ml": {
+        "value": null,
+        "verified": false,
+        "status": "not_published",
+        "source": "https://www.cdc.gov/importation/dogs/foreign-vaccinated-high-risk-countries.html",
+        "checked": "2026-12-15 09:50 KST",
+        "note": "CDC states \"passing results\" without a numeric threshold: display the not_published label (authority).",
+        "checked_at": "2026-12-15 09:50 KST",
+        "label_key": "authority",
+        "basis": "CDC foreign-vaccinated high-risk page read 15/12/2026: the dog must have \"passing results\"; no numeric threshold in IU/ml is published."
+      },
+      "wait_after_sample_days": {
+        "value": "Foreign-vaccinated dogs from high-risk countries: blood sample drawn at least 28 days before entry to the U.S. (and at least 30 days after the first valid rabies vaccine). Dogs from low-risk countries: no titer required.",
+        "verified": true,
+        "source": "https://www.cdc.gov/importation/dogs/foreign-vaccinated-high-risk-countries.html",
+        "checked": "2026-12-15 09:39 KST"
+      },
+      "validity": {
+        "value": "Passing titer results are valid for the life of the dog as long as rabies vaccination coverage does not lapse and the laboratory remains CDC-approved.",
+        "verified": true,
+        "source": "https://www.cdc.gov/importation/dogs/foreign-vaccinated-high-risk-countries.html",
+        "checked": "2026-12-15 09:39 KST"
+      },
+      "approved_lab": {
+        "value": "CDC-approved laboratory",
+        "verified": true,
+        "source": "https://www.cdc.gov/importation/dogs/foreign-vaccinated-high-risk-countries.html",
+        "checked": "2026-10-23"
+      },
+      "slug": "usa",
+      "page": "/countries/usa.html",
+      "pages": {
+        "en": "/countries/usa.html",
+        "fr": "/fr/countries/usa.html",
+        "es": "/es/countries/usa.html",
+        "de": "/de/countries/usa.html",
+        "it": "/it/countries/usa.html",
+        "ja": "/ja/countries/usa.html"
+      }
+    },
+    "CA": {
+      "name": "Canada (CFIA)",
+      "wait": 0,
+      "note": "Personal dogs: rabies certificate. Cats 3 months or older: rabies certificate, or RNATT, or 6-month residence in a rabies-free country.",
+      "titer_required": {
+        "value": "dogs: no; cats: optional alternative to a rabies certificate",
+        "verified": true,
+        "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets",
+        "checked": "2026-11-06"
+      },
+      "threshold_iu_ml": {
+        "value": "Dogs: no titer required. Cats 3 months or older: a titer is only an optional alternative; for the medical-exemption route CFIA requires an RNATT (FAVN) of at least 0.5 IU/ml, taken within the 6 months before entry and at least 30 days after any previous rabies vaccination.",
+        "verified": true,
+        "source": "https://inspection.canada.ca/en/node/7059",
+        "checked": "2026-12-15 09:39 KST"
+      },
+      "wait_after_sample_days": {
+        "value": 0,
+        "verified": true,
+        "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets",
+        "checked": "2026-11-06"
+      },
+      "validity": {
+        "value": "Medical-exemption RNATT: taken within the 6 months immediately before entering Canada.",
+        "verified": true,
+        "source": "https://inspection.canada.ca/en/node/7059",
+        "checked": "2026-12-15 09:39 KST"
+      },
+      "approved_lab": {
+        "value": "Currently the only RNATT approved for pet travel is the Fluorescent Antibody Virus Neutralization (FAVN) test.",
+        "verified": true,
+        "source": "https://inspection.canada.ca/en/node/7059",
+        "checked": "2026-12-15 09:39 KST"
+      },
+      "slug": "canada",
+      "page": "/countries/canada.html",
+      "pages": {
+        "en": "/countries/canada.html",
+        "fr": "/fr/countries/canada.html",
+        "es": "/es/countries/canada.html",
+        "de": "/de/countries/canada.html",
+        "it": "/it/countries/canada.html",
+        "ja": "/ja/countries/canada.html"
+      }
+    },
+    "MX": {
+      "name": "Mexico (SENASICA)",
+      "wait": 0,
+      "note": "No titer test required by Mexico for dogs or cats.",
+      "titer_required": {
+        "value": false,
+        "verified": true,
+        "source": "https://www.gob.mx/senasica",
+        "checked": "2026-11-06"
+      },
+      "threshold_iu_ml": {
+        "value": "Non exigé : no titer test required by Mexico for dogs or cats.",
+        "verified": true,
+        "source": "https://consulmex.sre.gob.mx/yuma/images/stories/pdfs/Requisitos_Importacion_mascotas_Mx.pdf",
+        "checked": "2026-12-15 09:39 KST"
+      },
+      "wait_after_sample_days": {
+        "value": 0,
+        "verified": true,
+        "source": "https://www.gob.mx/senasica",
+        "checked": "2026-11-06"
+      },
+      "validity": {
+        "value": "Non exigé : no titer test required by Mexico for dogs or cats.",
+        "verified": true,
+        "source": "https://consulmex.sre.gob.mx/yuma/images/stories/pdfs/Requisitos_Importacion_mascotas_Mx.pdf",
+        "checked": "2026-12-15 09:39 KST"
+      },
+      "approved_lab": {
+        "value": "Non exigé : no titer test required by Mexico for dogs or cats.",
+        "verified": true,
+        "source": "https://consulmex.sre.gob.mx/yuma/images/stories/pdfs/Requisitos_Importacion_mascotas_Mx.pdf",
+        "checked": "2026-12-15 09:39 KST"
+      },
+      "slug": "mexico",
+      "page": "/countries/mexico.html",
+      "pages": {
+        "en": "/countries/mexico.html",
+        "fr": "/fr/countries/mexico.html",
+        "es": "/es/countries/mexico.html",
+        "de": "/de/countries/mexico.html",
+        "it": "/it/countries/mexico.html",
+        "ja": "/ja/countries/mexico.html"
+      }
+    },
+    "AU": {
+      "name": "Australia (DAFF)",
+      "wait": 180,
+      "note": "Group 3 origins (incl. US except Hawaii and Guam): RNATT (FAVN or RFFIT) ≥0.5 IU/ml, sample between 12 months and 180 days before export, then 180 days from the date the sample arrives at the laboratory.",
+      "titer_required": {
+        "value": "conditional: Group 3 origins",
+        "verified": true,
+        "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-dogs",
+        "checked": "2026-11-14"
+      },
+      "threshold_iu_ml": {
+        "value": 0.5,
+        "verified": true,
+        "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-dogs",
+        "checked": "2026-11-14"
+      },
+      "wait_after_sample_days": {
+        "value": 180,
+        "verified": "Counted from the date the sample arrives at the laboratory",
+        "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-dogs",
+        "checked": "2026-11-14"
+      },
+      "validity": {
+        "value": "Sample must be taken between 12 months and 180 days before export",
+        "verified": true,
+        "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-dogs",
+        "checked": "2026-11-14"
+      },
+      "approved_lab": {
+        "value": "RNATT laboratory accepted by DAFF",
+        "verified": true,
+        "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-dogs",
+        "checked": "2026-11-14"
+      },
+      "slug": "australia",
+      "page": "/countries/australia.html",
+      "pages": {
+        "en": "/countries/australia.html",
+        "fr": "/fr/countries/australia.html",
+        "es": "/es/countries/australia.html",
+        "de": "/de/countries/australia.html",
+        "it": "/it/countries/australia.html",
+        "ja": "/ja/countries/australia.html"
+      }
+    },
+    "HI": {
+      "name": "Hawaii (Animal Quarantine Branch)",
+      "wait": 30,
+      "note": "OIE-FAVN (not RFFIT) ≥0.5 IU/ml, valid 36 months; wait 30 days after the lab receives the sample.",
+      "titer_required": {
+        "value": true,
+        "verified": true,
+        "source": "https://dab.hawaii.gov/ai/aqs/aqs-info/",
+        "checked": "2026-11-29"
+      },
+      "threshold_iu_ml": {
+        "value": 0.5,
+        "verified": true,
+        "source": "https://dab.hawaii.gov/ai/aqs/aqs-info/",
+        "checked": "2026-11-29"
+      },
+      "wait_after_sample_days": {
+        "value": 30,
+        "verified": "After the lab receives the sample",
+        "source": "https://dab.hawaii.gov/ai/aqs/aqs-info/",
+        "checked": "2026-11-29"
+      },
+      "validity": {
+        "value": "36 months",
+        "verified": true,
+        "source": "https://dab.hawaii.gov/ai/aqs/aqs-info/",
+        "checked": "2026-11-29"
+      },
+      "approved_lab": {
+        "value": "Approved labs: Kansas State, Auburn, Missouri, DOD lab",
+        "verified": true,
+        "source": "https://dab.hawaii.gov/ai/aqs/aqs-info/",
+        "checked": "2026-11-29"
+      },
+      "slug": "hawaii",
+      "page": "/hawaii/",
+      "pages": {
+        "en": "/hawaii/",
+        "fr": "/fr/hawaii/",
+        "es": "/es/hawaii/",
+        "de": "/de/hawaii/",
+        "it": "/it/hawaii/",
+        "ja": "/ja/hawaii/"
+      }
+    },
+    "IN": {
+      "name": "India (AQCS)",
+      "wait": 0,
+      "note": "No titer requirement recorded on the India sheet.",
+      "titer_required": {
+        "value": null,
+        "verified": false,
+        "status": "non vérifié",
+        "source": null,
+        "checked": "2026-12-15",
+        "note": "Not stated on the site India sheet."
+      },
+      "threshold_iu_ml": {
+        "value": null,
+        "verified": false,
+        "status": "non vérifié",
+        "source": null,
+        "checked": "2026-12-15",
+        "note": "Not stated."
+      },
+      "wait_after_sample_days": {
+        "value": null,
+        "verified": false,
+        "status": "non vérifié",
+        "source": null,
+        "checked": "2026-12-15",
+        "note": "Not stated."
+      },
+      "validity": {
+        "value": null,
+        "verified": false,
+        "status": "non vérifié",
+        "source": null,
+        "checked": "2026-12-15",
+        "note": "Not stated."
+      },
+      "approved_lab": {
+        "value": null,
+        "verified": false,
+        "status": "non vérifié",
+        "source": null,
+        "checked": "2026-12-15",
+        "note": "Not stated."
+      },
+      "slug": "india",
+      "page": "/countries/india.html",
+      "pages": {
+        "en": "/countries/india.html",
+        "fr": null,
+        "es": "/es/countries/india.html",
+        "de": null,
+        "it": null,
+        "ja": null
+      }
+    },
+    "PH": {
+      "name": "Philippines (BAI)",
+      "wait": 0,
+      "note": "RNATT not required now; required for SPSIC applications from 1 January 2027: ≥0.5 IU/ml (FAVN or RFFIT), blood draw at least 30 days after a first vaccination.",
+      "titer_required": {
+        "value": "conditional: from 1 January 2027",
+        "verified": true,
+        "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
+        "checked": "2026-11-28"
+      },
+      "threshold_iu_ml": {
+        "value": 0.5,
+        "verified": true,
+        "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
+        "checked": "2026-11-28"
+      },
+      "wait_after_sample_days": {
+        "value": null,
+        "verified": false,
+        "status": "non vérifié",
+        "source": null,
+        "checked": "2026-12-15",
+        "note": "No waiting period after the RNATT stated."
+      },
+      "validity": {
+        "value": "Satisfactory result valid for life if later rabies vaccinations are on time (2027 rules)",
+        "verified": true,
+        "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
+        "checked": "2026-11-28"
+      },
+      "approved_lab": {
+        "value": null,
+        "verified": false,
+        "status": "non vérifié",
+        "source": null,
+        "checked": "2026-12-15",
+        "note": "Approved lab list not recorded."
+      },
+      "slug": "philippines",
+      "page": "/countries/philippines.html",
+      "pages": {
+        "en": "/countries/philippines.html",
+        "fr": null,
+        "es": "/es/countries/philippines.html",
+        "de": null,
+        "it": null,
+        "ja": null
+      }
+    },
+    "TH": {
+      "name": "Thailand (DLD)",
+      "wait": 0,
+      "note": "DLD lists no rabies antibody test.",
+      "titer_required": {
+        "value": false,
+        "verified": true,
+        "source": "http://aqs-suvarn-dld.go.th/wp/en/import-en/importation-of-pet-dog-and-cat/",
+        "checked": "2026-11-29"
+      },
+      "threshold_iu_ml": {
+        "value": null,
+        "verified": false,
+        "status": "non vérifié",
+        "source": null,
+        "checked": "2026-12-15",
+        "note": "Not applicable."
+      },
+      "wait_after_sample_days": {
+        "value": 0,
+        "verified": true,
+        "source": "http://aqs-suvarn-dld.go.th/wp/en/import-en/importation-of-pet-dog-and-cat/",
+        "checked": "2026-11-29"
+      },
+      "validity": {
+        "value": null,
+        "verified": false,
+        "status": "non vérifié",
+        "source": null,
+        "checked": "2026-12-15",
+        "note": "Not applicable."
+      },
+      "approved_lab": {
+        "value": null,
+        "verified": false,
+        "status": "non vérifié",
+        "source": null,
+        "checked": "2026-12-15",
+        "note": "Not applicable."
+      },
+      "slug": "thailand",
+      "page": "/countries/thailand.html",
+      "pages": {
+        "en": "/countries/thailand.html",
+        "fr": null,
+        "es": "/es/countries/thailand.html",
+        "de": null,
+        "it": null,
+        "ja": null
+      }
+    },
+    "PT": {
+      "name": "Portugal (EU rules)",
+      "wait": 0,
+      "note": "From a listed third country such as the United States, Canada, Mexico or Great Britain: no titer; wait at least 21 days after the primary rabies vaccination. From an unlisted country (e.g. South Korea): sample at least 30 days after vaccination, ≥0.5 IU/ml, then travel only 90 days after the sample date (DGAV).",
+      "titer_required": {
+        "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; not required from the US, Canada, Mexico, Great Britain",
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-12-23"
+      },
+      "threshold_iu_ml": {
+        "value": 0.5,
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-12-23"
+      },
+      "wait_after_sample_days": {
+        "value": 90,
+        "verified": "90 days from the sample date (DGAV wording since 2026; EU text: not less than 90 days before the certificate is issued), only when a titer is required",
+        "source": "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/entrar-em-portugal-a-partir-de-um-pais-fora-da-ue-inclui-o-reino-unido-exceto-a-irlanda-do-norte/caes-e-gatos/",
+        "checked": "2026-12-23"
+      },
+      "approved_lab": {
+        "value": "EU-approved laboratory",
+        "verified": true,
+        "source": "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/entrar-em-portugal-a-partir-de-um-pais-fora-da-ue-inclui-o-reino-unido-exceto-a-irlanda-do-norte/caes-e-gatos/",
+        "checked": "2026-12-23"
+      },
+      "slug": "portugal",
+      "page": "/countries/portugal.html",
+      "pages": {
+        "en": "/countries/portugal.html",
+        "fr": "/fr/countries/portugal.html",
+        "es": "/es/countries/portugal.html",
+        "de": "/de/countries/portugal.html",
+        "it": "/it/countries/portugal.html",
+        "ja": "/ja/countries/portugal.html"
+      }
+    },
+    "CH": {
+      "name": "Switzerland (EU-equivalent rules)",
+      "wait": 0,
+      "note": "From the EU or a low-risk third country such as the United States, Canada, Great Britain or Japan: no titer. From a rabies-risk country such as South Korea: titer required, entry at least 3 months after the sample, and FSVO permit for direct flights.",
+      "titer_required": {
+        "value": "conditional: only from rabies-risk countries not listed by the FSVO (South Korea is not listed)",
+        "verified": true,
+        "source": "https://www.blv.admin.ch/dam/en/sd-web/rGF02-RRaF0f/liste-laender-tollwut-en.pdf",
+        "checked": "2026-12-23"
+      },
+      "threshold_iu_ml": {
+        "value": 0.5,
+        "verified": true,
+        "source": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2014/755/20261115/de/pdf-a/fedlex-data-admin-ch-eli-cc-2014-755-20261115-de-pdf-a.pdf",
+        "checked": "2026-12-23"
+      },
+      "wait_after_sample_days": {
+        "value": 90,
+        "verified": true,
+        "source": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2014/755/20261115/de/pdf-a/fedlex-data-admin-ch-eli-cc-2014-755-20261115-de-pdf-a.pdf",
+        "checked": "2026-12-23"
+      },
+      "approved_lab": {
+        "value": "Laboratory recognised by the European Commission",
+        "verified": true,
+        "source": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2014/755/20261115/de/pdf-a/fedlex-data-admin-ch-eli-cc-2014-755-20261115-de-pdf-a.pdf",
+        "checked": "2026-12-23"
+      },
+      "slug": "switzerland",
+      "page": "/countries/switzerland.html",
+      "pages": {
+        "en": "/countries/switzerland.html",
+        "fr": "/fr/countries/switzerland.html",
+        "es": "/es/countries/switzerland.html",
+        "de": "/de/countries/switzerland.html",
+        "it": "/it/countries/switzerland.html",
+        "ja": "/ja/countries/switzerland.html"
+      }
+    },
+    "NL": {
+      "name": "Netherlands (EU rules)",
+      "wait": 0,
+      "note": "From the EU or a listed third country such as the United States, Canada, Great Britain or Japan: no titer; minimum age 15 weeks. From an unlisted country such as South Korea: titer required, travel at least 90 days after the sample, minimum age 7 months.",
+      "titer_required": {
+        "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; South Korea is not listed",
+        "verified": true,
+        "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+        "checked": "2026-12-23"
+      },
+      "threshold_iu_ml": {
+        "value": 0.5,
+        "verified": true,
+        "source": "https://www.nvwa.nl/onderwerpen/dier/op-reis-met-mijn-huisdier/dier-mee-uit-land-buiten-eu/bloedtest",
+        "checked": "2026-12-23"
+      },
+      "wait_after_sample_days": {
+        "value": 90,
+        "verified": true,
+        "source": "https://www.nvwa.nl/onderwerpen/dier/op-reis-met-mijn-huisdier/dier-mee-uit-land-buiten-eu/bloedtest",
+        "checked": "2026-12-23"
+      },
+      "approved_lab": {
+        "value": "Laboratory approved by the EU",
+        "verified": true,
+        "source": "https://www.nvwa.nl/onderwerpen/dier/op-reis-met-mijn-huisdier/dier-mee-uit-land-buiten-eu/bloedtest",
+        "checked": "2026-12-23"
+      },
+      "slug": "netherlands",
+      "page": "/countries/netherlands.html",
+      "pages": {
+        "en": "/countries/netherlands.html",
+        "fr": "/fr/countries/netherlands.html",
+        "es": "/es/countries/netherlands.html",
+        "de": "/de/countries/netherlands.html",
+        "it": "/it/countries/netherlands.html",
+        "ja": "/ja/countries/netherlands.html"
+      }
+    }
   },
-  "FR": {
-   "name": "France (EU rules)",
-   "wait": 0,
-   "note": "From a listed third country such as the United States, Canada, Mexico or Great Britain: no titer; wait at least 21 days after the primary rabies vaccination. From an unlisted country (e.g. South Korea): sample at least 30 days after vaccination, ≥0.5 IU/ml, then wait 3 months.",
-   "titer_required": {
-    "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; not required from the US, Canada, Mexico, Great Britain",
-    "verified": true,
-    "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
-    "checked": "2026-11-10"
-   },
-   "threshold_iu_ml": {
-    "value": 0.5,
-    "verified": true,
-    "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
-    "checked": "2026-11-10"
-   },
-   "wait_after_sample_days": {
-    "value": 90,
-    "verified": "3 months from the sample date, only when a titer is required",
-    "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
-    "checked": "2026-11-10"
-   },
-   "validity": {
-    "value": null,
-    "verified": false,
-    "status": "non vérifié",
-    "source": null,
-    "checked": "2026-12-15",
-    "note": "Validity of the titer result not recorded in this pass."
-   },
-   "approved_lab": {
-    "value": "EU-designated laboratory",
-    "verified": true,
-    "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
-    "checked": "2026-11-10"
-   },
-   "slug": "france",
-   "page": "/countries/france.html",
-   "pages": {
-    "en": "/countries/france.html",
-    "fr": "/fr/countries/france.html",
-    "es": "/es/countries/france.html",
-    "de": "/de/countries/france.html",
-    "it": "/it/countries/france.html",
-    "ja": "/ja/countries/france.html"
-   }
-  },
-  "DE": {
-   "name": "Germany (EU rules)",
-   "wait": 0,
-   "note": "From a listed third country such as the United States, Canada, Mexico or Great Britain: no titer; wait at least 21 days after the primary rabies vaccination. From an unlisted country (e.g. South Korea): sample at least 30 days after vaccination, ≥0.5 IU/ml, then wait 3 months.",
-   "titer_required": {
-    "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; not required from the US, Canada, Mexico, Great Britain",
-    "verified": true,
-    "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
-    "checked": "2026-11-10"
-   },
-   "threshold_iu_ml": {
-    "value": 0.5,
-    "verified": true,
-    "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
-    "checked": "2026-11-10"
-   },
-   "wait_after_sample_days": {
-    "value": 90,
-    "verified": "3 months from the sample date, only when a titer is required",
-    "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
-    "checked": "2026-11-10"
-   },
-   "validity": {
-    "value": null,
-    "verified": false,
-    "status": "non vérifié",
-    "source": null,
-    "checked": "2026-12-15",
-    "note": "Validity of the titer result not recorded in this pass."
-   },
-   "approved_lab": {
-    "value": "EU-designated laboratory",
-    "verified": true,
-    "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
-    "checked": "2026-11-10"
-   },
-   "slug": "germany",
-   "page": "/countries/germany.html",
-   "pages": {
-    "en": "/countries/germany.html",
-    "fr": "/fr/countries/germany.html",
-    "es": "/es/countries/germany.html",
-    "de": "/de/countries/germany.html",
-    "it": "/it/countries/germany.html",
-    "ja": "/ja/countries/germany.html"
-   }
-  },
-  "IT": {
-   "name": "Italy (EU rules)",
-   "wait": 0,
-   "note": "From a listed third country such as the United States, Canada, Mexico or Great Britain: no titer; wait at least 21 days after the primary rabies vaccination. From an unlisted country (e.g. South Korea): sample at least 30 days after vaccination, ≥0.5 IU/ml, then wait 3 months.",
-   "titer_required": {
-    "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; not required from the US, Canada, Mexico, Great Britain",
-    "verified": true,
-    "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
-    "checked": "2026-11-11"
-   },
-   "threshold_iu_ml": {
-    "value": 0.5,
-    "verified": true,
-    "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
-    "checked": "2026-11-11"
-   },
-   "wait_after_sample_days": {
-    "value": 90,
-    "verified": "3 months from the sample date, only when a titer is required",
-    "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
-    "checked": "2026-11-11"
-   },
-   "validity": {
-    "value": null,
-    "verified": false,
-    "status": "non vérifié",
-    "source": null,
-    "checked": "2026-12-15",
-    "note": "Validity of the titer result not recorded in this pass."
-   },
-   "approved_lab": {
-    "value": "EU-designated laboratory",
-    "verified": true,
-    "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
-    "checked": "2026-11-11"
-   },
-   "slug": "italy",
-   "page": "/countries/italy.html",
-   "pages": {
-    "en": "/countries/italy.html",
-    "fr": "/fr/countries/italy.html",
-    "es": "/es/countries/italy.html",
-    "de": "/de/countries/italy.html",
-    "it": "/it/countries/italy.html",
-    "ja": "/ja/countries/italy.html"
-   }
-  },
-  "ES": {
-   "name": "Spain (EU rules)",
-   "wait": 0,
-   "note": "From a listed third country such as the United States, Canada, Mexico or Great Britain: no titer; wait at least 21 days after the primary rabies vaccination. From an unlisted country (e.g. South Korea): sample at least 30 days after vaccination, ≥0.5 IU/ml, then wait 3 months.",
-   "titer_required": {
-    "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; not required from the US, Canada, Mexico, Great Britain",
-    "verified": true,
-    "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
-    "checked": "2026-11-11"
-   },
-   "threshold_iu_ml": {
-    "value": 0.5,
-    "verified": true,
-    "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
-    "checked": "2026-11-11"
-   },
-   "wait_after_sample_days": {
-    "value": 90,
-    "verified": "3 months from the sample date, only when a titer is required",
-    "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
-    "checked": "2026-11-11"
-   },
-   "validity": {
-    "value": null,
-    "verified": false,
-    "status": "non vérifié",
-    "source": null,
-    "checked": "2026-12-15",
-    "note": "Validity of the titer result not recorded in this pass."
-   },
-   "approved_lab": {
-    "value": "EU-designated laboratory",
-    "verified": true,
-    "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
-    "checked": "2026-11-11"
-   },
-   "slug": "spain",
-   "page": "/countries/spain.html",
-   "pages": {
-    "en": "/countries/spain.html",
-    "fr": "/fr/countries/spain.html",
-    "es": "/es/countries/spain.html",
-    "de": "/de/countries/spain.html",
-    "it": "/it/countries/spain.html",
-    "ja": "/ja/countries/spain.html"
-   }
-  },
-  "EU": {
-   "name": "EU / France / Germany / Italy / Spain",
-   "wait": 21,
-   "note": "Legacy entry kept as on the current page (wait 21 = post-vaccination wait, not a post-sample wait). See FR, DE, IT, ES.",
-   "titer_required": {
-    "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; not required from the US, Canada, Mexico, Great Britain",
-    "verified": true,
-    "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
-    "checked": "2026-11-10"
-   },
-   "threshold_iu_ml": {
-    "value": 0.5,
-    "verified": true,
-    "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
-    "checked": "2026-11-10"
-   },
-   "wait_after_sample_days": {
-    "value": 90,
-    "verified": "3 months from the sample date, only when a titer is required",
-    "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
-    "checked": "2026-11-10"
-   },
-   "validity": {
-    "value": null,
-    "verified": false,
-    "status": "non vérifié",
-    "source": null,
-    "checked": "2026-12-15",
-    "note": "Validity of the titer result not recorded in this pass."
-   },
-   "approved_lab": {
-    "value": "EU-designated laboratory",
-    "verified": true,
-    "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
-    "checked": "2026-11-10"
-   },
-   "page": null,
-   "pages": {
-    "en": null,
-    "fr": null,
-    "es": null,
-    "de": null,
-    "it": null,
-    "ja": null
-   }
-  },
-  "GB": {
-   "name": "United Kingdom",
-   "wait": 0,
-   "note": "From listed countries (USA, Canada, Mexico): no rabies blood test; at least 21 days after the first rabies vaccination. From unlisted countries (e.g. South Korea): sample at least 30 days after vaccination, ≥0.5 IU/ml at an EU-approved lab, then wait 3 months.",
-   "titer_required": {
-    "value": "conditional: only from non-EU countries not listed; USA, Canada, Mexico listed",
-    "verified": true,
-    "source": "https://www.gov.uk/bring-pet-to-great-britain/rabies-blood-tests",
-    "checked": "2026-11-10"
-   },
-   "threshold_iu_ml": {
-    "value": 0.5,
-    "verified": true,
-    "source": "https://www.gov.uk/bring-pet-to-great-britain/rabies-blood-tests",
-    "checked": "2026-11-10"
-   },
-   "wait_after_sample_days": {
-    "value": 90,
-    "verified": "3 months from sample date, only when required",
-    "source": "https://www.gov.uk/bring-pet-to-great-britain/rabies-blood-tests",
-    "checked": "2026-11-10"
-   },
-   "validity": {
-    "value": null,
-    "verified": false,
-    "status": "non vérifié",
-    "source": null,
-    "checked": "2026-12-15",
-    "note": "Not recorded."
-   },
-   "approved_lab": {
-    "value": "EU-approved laboratory",
-    "verified": true,
-    "source": "https://www.gov.uk/bring-pet-to-great-britain/rabies-blood-tests",
-    "checked": "2026-11-10"
-   },
-   "slug": "uk",
-   "page": "/countries/uk.html",
-   "pages": {
-    "en": "/countries/uk.html",
-    "fr": "/fr/countries/uk.html",
-    "es": "/es/countries/uk.html",
-    "de": "/de/countries/uk.html",
-    "it": "/it/countries/uk.html",
-    "ja": "/ja/countries/uk.html"
-   }
-  },
-  "US": {
-   "name": "USA (CDC)",
-   "wait": 0,
-   "note": "CDC Dog Import Form receipt for dogs. Foreign-vaccinated dogs from high-risk countries need a valid rabies titer from a CDC-approved lab.",
-   "titer_required": {
-    "value": "conditional: foreign-vaccinated dogs from high-risk countries only; cats: no federal requirement",
-    "verified": true,
-    "source": "https://www.cdc.gov/importation/dogs/foreign-vaccinated-high-risk-countries.html",
-    "checked": "2026-10-23"
-   },
-   "threshold_iu_ml": {
-    "value": null,
-    "verified": false,
-    "status": "not_published",
-    "source": "https://www.cdc.gov/importation/dogs/foreign-vaccinated-high-risk-countries.html",
-    "checked": "2026-12-15 09:50 KST",
-    "note": "CDC states \"passing results\" without a numeric threshold: display the not_published label (authority).",
-    "checked_at": "2026-12-15 09:50 KST",
-    "label_key": "authority",
-    "basis": "CDC foreign-vaccinated high-risk page read 15/12/2026: the dog must have \"passing results\"; no numeric threshold in IU/ml is published."
-   },
-   "wait_after_sample_days": {
-    "value": "Foreign-vaccinated dogs from high-risk countries: blood sample drawn at least 28 days before entry to the U.S. (and at least 30 days after the first valid rabies vaccine). Dogs from low-risk countries: no titer required.",
-    "verified": true,
-    "source": "https://www.cdc.gov/importation/dogs/foreign-vaccinated-high-risk-countries.html",
-    "checked": "2026-12-15 09:39 KST"
-   },
-   "validity": {
-    "value": "Passing titer results are valid for the life of the dog as long as rabies vaccination coverage does not lapse and the laboratory remains CDC-approved.",
-    "verified": true,
-    "source": "https://www.cdc.gov/importation/dogs/foreign-vaccinated-high-risk-countries.html",
-    "checked": "2026-12-15 09:39 KST"
-   },
-   "approved_lab": {
-    "value": "CDC-approved laboratory",
-    "verified": true,
-    "source": "https://www.cdc.gov/importation/dogs/foreign-vaccinated-high-risk-countries.html",
-    "checked": "2026-10-23"
-   },
-   "slug": "usa",
-   "page": "/countries/usa.html",
-   "pages": {
-    "en": "/countries/usa.html",
-    "fr": "/fr/countries/usa.html",
-    "es": "/es/countries/usa.html",
-    "de": "/de/countries/usa.html",
-    "it": "/it/countries/usa.html",
-    "ja": "/ja/countries/usa.html"
-   }
-  },
-  "CA": {
-   "name": "Canada (CFIA)",
-   "wait": 0,
-   "note": "Personal dogs: rabies certificate. Cats 3 months or older: rabies certificate, or RNATT, or 6-month residence in a rabies-free country.",
-   "titer_required": {
-    "value": "dogs: no; cats: optional alternative to a rabies certificate",
-    "verified": true,
-    "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets",
-    "checked": "2026-11-06"
-   },
-   "threshold_iu_ml": {
-    "value": "Dogs: no titer required. Cats 3 months or older: a titer is only an optional alternative; for the medical-exemption route CFIA requires an RNATT (FAVN) of at least 0.5 IU/ml, taken within the 6 months before entry and at least 30 days after any previous rabies vaccination.",
-    "verified": true,
-    "source": "https://inspection.canada.ca/en/node/7059",
-    "checked": "2026-12-15 09:39 KST"
-   },
-   "wait_after_sample_days": {
-    "value": 0,
-    "verified": true,
-    "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets",
-    "checked": "2026-11-06"
-   },
-   "validity": {
-    "value": "Medical-exemption RNATT: taken within the 6 months immediately before entering Canada.",
-    "verified": true,
-    "source": "https://inspection.canada.ca/en/node/7059",
-    "checked": "2026-12-15 09:39 KST"
-   },
-   "approved_lab": {
-    "value": "Currently the only RNATT approved for pet travel is the Fluorescent Antibody Virus Neutralization (FAVN) test.",
-    "verified": true,
-    "source": "https://inspection.canada.ca/en/node/7059",
-    "checked": "2026-12-15 09:39 KST"
-   },
-   "slug": "canada",
-   "page": "/countries/canada.html",
-   "pages": {
-    "en": "/countries/canada.html",
-    "fr": "/fr/countries/canada.html",
-    "es": "/es/countries/canada.html",
-    "de": "/de/countries/canada.html",
-    "it": "/it/countries/canada.html",
-    "ja": "/ja/countries/canada.html"
-   }
-  },
-  "MX": {
-   "name": "Mexico (SENASICA)",
-   "wait": 0,
-   "note": "No titer test required by Mexico for dogs or cats.",
-   "titer_required": {
-    "value": false,
-    "verified": true,
-    "source": "https://www.gob.mx/senasica",
-    "checked": "2026-11-06"
-   },
-   "threshold_iu_ml": {
-    "value": "Non exigé : no titer test required by Mexico for dogs or cats.",
-    "verified": true,
-    "source": "https://consulmex.sre.gob.mx/yuma/images/stories/pdfs/Requisitos_Importacion_mascotas_Mx.pdf",
-    "checked": "2026-12-15 09:39 KST"
-   },
-   "wait_after_sample_days": {
-    "value": 0,
-    "verified": true,
-    "source": "https://www.gob.mx/senasica",
-    "checked": "2026-11-06"
-   },
-   "validity": {
-    "value": "Non exigé : no titer test required by Mexico for dogs or cats.",
-    "verified": true,
-    "source": "https://consulmex.sre.gob.mx/yuma/images/stories/pdfs/Requisitos_Importacion_mascotas_Mx.pdf",
-    "checked": "2026-12-15 09:39 KST"
-   },
-   "approved_lab": {
-    "value": "Non exigé : no titer test required by Mexico for dogs or cats.",
-    "verified": true,
-    "source": "https://consulmex.sre.gob.mx/yuma/images/stories/pdfs/Requisitos_Importacion_mascotas_Mx.pdf",
-    "checked": "2026-12-15 09:39 KST"
-   },
-   "slug": "mexico",
-   "page": "/countries/mexico.html",
-   "pages": {
-    "en": "/countries/mexico.html",
-    "fr": "/fr/countries/mexico.html",
-    "es": "/es/countries/mexico.html",
-    "de": "/de/countries/mexico.html",
-    "it": "/it/countries/mexico.html",
-    "ja": "/ja/countries/mexico.html"
-   }
-  },
-  "AU": {
-   "name": "Australia (DAFF)",
-   "wait": 180,
-   "note": "Group 3 origins (incl. US except Hawaii and Guam): RNATT (FAVN or RFFIT) ≥0.5 IU/ml, sample between 12 months and 180 days before export, then 180 days from the date the sample arrives at the laboratory.",
-   "titer_required": {
-    "value": "conditional: Group 3 origins",
-    "verified": true,
-    "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-dogs",
-    "checked": "2026-11-14"
-   },
-   "threshold_iu_ml": {
-    "value": 0.5,
-    "verified": true,
-    "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-dogs",
-    "checked": "2026-11-14"
-   },
-   "wait_after_sample_days": {
-    "value": 180,
-    "verified": "Counted from the date the sample arrives at the laboratory",
-    "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-dogs",
-    "checked": "2026-11-14"
-   },
-   "validity": {
-    "value": "Sample must be taken between 12 months and 180 days before export",
-    "verified": true,
-    "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-dogs",
-    "checked": "2026-11-14"
-   },
-   "approved_lab": {
-    "value": "RNATT laboratory accepted by DAFF",
-    "verified": true,
-    "source": "https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-dogs",
-    "checked": "2026-11-14"
-   },
-   "slug": "australia",
-   "page": "/countries/australia.html",
-   "pages": {
-    "en": "/countries/australia.html",
-    "fr": "/fr/countries/australia.html",
-    "es": "/es/countries/australia.html",
-    "de": "/de/countries/australia.html",
-    "it": "/it/countries/australia.html",
-    "ja": "/ja/countries/australia.html"
-   }
-  },
-  "HI": {
-   "name": "Hawaii (Animal Quarantine Branch)",
-   "wait": 30,
-   "note": "OIE-FAVN (not RFFIT) ≥0.5 IU/ml, valid 36 months; wait 30 days after the lab receives the sample.",
-   "titer_required": {
-    "value": true,
-    "verified": true,
-    "source": "https://dab.hawaii.gov/ai/aqs/aqs-info/",
-    "checked": "2026-11-29"
-   },
-   "threshold_iu_ml": {
-    "value": 0.5,
-    "verified": true,
-    "source": "https://dab.hawaii.gov/ai/aqs/aqs-info/",
-    "checked": "2026-11-29"
-   },
-   "wait_after_sample_days": {
-    "value": 30,
-    "verified": "After the lab receives the sample",
-    "source": "https://dab.hawaii.gov/ai/aqs/aqs-info/",
-    "checked": "2026-11-29"
-   },
-   "validity": {
-    "value": "36 months",
-    "verified": true,
-    "source": "https://dab.hawaii.gov/ai/aqs/aqs-info/",
-    "checked": "2026-11-29"
-   },
-   "approved_lab": {
-    "value": "Approved labs: Kansas State, Auburn, Missouri, DOD lab",
-    "verified": true,
-    "source": "https://dab.hawaii.gov/ai/aqs/aqs-info/",
-    "checked": "2026-11-29"
-   },
-   "slug": "hawaii",
-   "page": "/hawaii/",
-   "pages": {
-    "en": "/hawaii/",
-    "fr": "/fr/hawaii/",
-    "es": "/es/hawaii/",
-    "de": "/de/hawaii/",
-    "it": "/it/hawaii/",
-    "ja": "/ja/hawaii/"
-   }
-  },
-  "IN": {
-   "name": "India (AQCS)",
-   "wait": 0,
-   "note": "No titer requirement recorded on the India sheet.",
-   "titer_required": {
-    "value": null,
-    "verified": false,
-    "status": "non vérifié",
-    "source": null,
-    "checked": "2026-12-15",
-    "note": "Not stated on the site India sheet."
-   },
-   "threshold_iu_ml": {
-    "value": null,
-    "verified": false,
-    "status": "non vérifié",
-    "source": null,
-    "checked": "2026-12-15",
-    "note": "Not stated."
-   },
-   "wait_after_sample_days": {
-    "value": null,
-    "verified": false,
-    "status": "non vérifié",
-    "source": null,
-    "checked": "2026-12-15",
-    "note": "Not stated."
-   },
-   "validity": {
-    "value": null,
-    "verified": false,
-    "status": "non vérifié",
-    "source": null,
-    "checked": "2026-12-15",
-    "note": "Not stated."
-   },
-   "approved_lab": {
-    "value": null,
-    "verified": false,
-    "status": "non vérifié",
-    "source": null,
-    "checked": "2026-12-15",
-    "note": "Not stated."
-   },
-   "slug": "india",
-   "page": "/countries/india.html",
-   "pages": {
-    "en": "/countries/india.html",
-    "fr": null,
-    "es": "/es/countries/india.html",
-    "de": null,
-    "it": null,
-    "ja": null
-   }
-  },
-  "PH": {
-   "name": "Philippines (BAI)",
-   "wait": 0,
-   "note": "RNATT not required now; required for SPSIC applications from 1 January 2027: ≥0.5 IU/ml (FAVN or RFFIT), blood draw at least 30 days after a first vaccination.",
-   "titer_required": {
-    "value": "conditional: from 1 January 2027",
-    "verified": true,
-    "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
-    "checked": "2026-11-28"
-   },
-   "threshold_iu_ml": {
-    "value": 0.5,
-    "verified": true,
-    "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
-    "checked": "2026-11-28"
-   },
-   "wait_after_sample_days": {
-    "value": null,
-    "verified": false,
-    "status": "non vérifié",
-    "source": null,
-    "checked": "2026-12-15",
-    "note": "No waiting period after the RNATT stated."
-   },
-   "validity": {
-    "value": "Satisfactory result valid for life if later rabies vaccinations are on time (2027 rules)",
-    "verified": true,
-    "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
-    "checked": "2026-11-28"
-   },
-   "approved_lab": {
-    "value": null,
-    "verified": false,
-    "status": "non vérifié",
-    "source": null,
-    "checked": "2026-12-15",
-    "note": "Approved lab list not recorded."
-   },
-   "slug": "philippines",
-   "page": "/countries/philippines.html",
-   "pages": {
-    "en": "/countries/philippines.html",
-    "fr": null,
-    "es": "/es/countries/philippines.html",
-    "de": null,
-    "it": null,
-    "ja": null
-   }
-  },
-  "TH": {
-   "name": "Thailand (DLD)",
-   "wait": 0,
-   "note": "DLD lists no rabies antibody test.",
-   "titer_required": {
-    "value": false,
-    "verified": true,
-    "source": "http://aqs-suvarn-dld.go.th/wp/en/import-en/importation-of-pet-dog-and-cat/",
-    "checked": "2026-11-29"
-   },
-   "threshold_iu_ml": {
-    "value": null,
-    "verified": false,
-    "status": "non vérifié",
-    "source": null,
-    "checked": "2026-12-15",
-    "note": "Not applicable."
-   },
-   "wait_after_sample_days": {
-    "value": 0,
-    "verified": true,
-    "source": "http://aqs-suvarn-dld.go.th/wp/en/import-en/importation-of-pet-dog-and-cat/",
-    "checked": "2026-11-29"
-   },
-   "validity": {
-    "value": null,
-    "verified": false,
-    "status": "non vérifié",
-    "source": null,
-    "checked": "2026-12-15",
-    "note": "Not applicable."
-   },
-   "approved_lab": {
-    "value": null,
-    "verified": false,
-    "status": "non vérifié",
-    "source": null,
-    "checked": "2026-12-15",
-    "note": "Not applicable."
-   },
-   "slug": "thailand",
-   "page": "/countries/thailand.html",
-   "pages": {
-    "en": "/countries/thailand.html",
-    "fr": null,
-    "es": "/es/countries/thailand.html",
-    "de": null,
-    "it": null,
-    "ja": null
-   }
-  }
- },
- "_pages_note": "page/pages added by WD 15/12/2026 from file existence in site/ (country page of each language, else null). At integration, the loader can read site/assets/data/pcc-countries.json (planner branch) instead."
+  "_pages_note": "page/pages added by WD 15/12/2026 from file existence in site/ (country page of each language, else null). At integration, the loader can read site/assets/data/pcc-countries.json (planner branch) instead."
 }

@@ -3799,6 +3799,1387 @@
         }
       },
       "field_verified": []
+    },
+    "PT": {
+      "name": "Portugal",
+      "country_page": "/countries/portugal.html",
+      "authority": "DGAV (Direção-Geral de Alimentação e Veterinária) / EU Commission",
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": {
+              "en": "ISO 11784/11785 microchip implanted before or on the same day as the rabies vaccination; a clearly readable tattoo is accepted only if applied before 3 July 2011, with written proof.",
+              "fr": "Puce ISO 11784/11785 implantée avant ou le jour même de la vaccination antirabique ; un tatouage clairement lisible n’est accepté que s’il a été réalisé avant le 3 juillet 2011, avec une preuve écrite.",
+              "de": "ISO-Mikrochip nach ISO 11784/11785, implantiert vor oder am selben Tag wie die Tollwutimpfung; eine deutlich lesbare Tätowierung wird nur anerkannt, wenn sie vor dem 3. Juli 2011 vorgenommen wurde und schriftlich nachgewiesen ist.",
+              "es": "Microchip ISO 11784/11785 implantado antes o el mismo día de la vacuna antirrábica; un tatuaje claramente legible solo se acepta si se aplicó antes del 3 de julio de 2011, con prueba escrita.",
+              "it": "Microchip ISO 11784/11785 impiantato prima o lo stesso giorno della vaccinazione antirabbica; un tatuaggio chiaramente leggibile è accettato solo se applicato prima del 3 luglio 2011, con prova scritta.",
+              "ja": "狂犬病ワクチン接種前または同日に装着したISO 11784/11785適合マイクロチップ。はっきり読める入れ墨は、2011年7月3日より前に施され書面の証明がある場合にのみ認められます。"
+            },
+            "verified": true,
+            "source": "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/entrar-em-portugal-a-partir-de-um-pais-fora-da-ue-inclui-o-reino-unido-exceto-a-irlanda-do-norte/caes-e-gatos/",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": {
+              "en": "Rabies vaccination given at 12 weeks of age or older, on an identified animal.",
+              "fr": "Vaccination antirabique administrée à 12 semaines ou plus, sur un animal identifié.",
+              "de": "Tollwutimpfung im Alter von mindestens 12 Wochen bei einem gekennzeichneten Tier.",
+              "es": "Vacuna antirrábica administrada a partir de las 12 semanas de edad, a un animal identificado.",
+              "it": "Vaccinazione antirabbica somministrata a partire da 12 settimane di età, su un animale identificato.",
+              "ja": "生後12週以上で、識別済みの動物に接種された狂犬病ワクチン。"
+            },
+            "verified": true,
+            "source": "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/entrar-em-portugal-a-partir-de-um-pais-fora-da-ue-inclui-o-reino-unido-exceto-a-irlanda-do-norte/caes-e-gatos/",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": {
+              "en": "At least 21 days after a primary rabies vaccination before entry.",
+              "fr": "Au moins 21 jours après une primovaccination antirabique avant l’entrée.",
+              "de": "Mindestens 21 Tage nach einer Tollwut-Erstimpfung vor der Einreise.",
+              "es": "Al menos 21 días después de la primovacunación antirrábica antes de la entrada.",
+              "it": "Almeno 21 giorni dopo una prima vaccinazione antirabbica prima dell’ingresso.",
+              "ja": "入国前に、狂犬病の初回接種から少なくとも21日。"
+            },
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": {
+                "en": "Only from third countries not listed in Annex I or Annex II to Implementing Regulation (EU) 2026/636. The United States, Canada and Great Britain are listed (no titer). South Korea is not listed (titer required).",
+                "fr": "Uniquement depuis les pays tiers non inscrits à l’annexe I ou à l’annexe II du règlement d’exécution (UE) 2026/636. Les États-Unis, le Canada et la Grande-Bretagne sont listés (pas de titrage). La Corée du Sud n’est pas listée (titrage exigé).",
+                "de": "Nur aus Drittländern, die nicht in Anhang I oder Anhang II der Durchführungsverordnung (EU) 2026/636 gelistet sind. USA, Kanada und Großbritannien sind gelistet (kein Titer). Südkorea ist nicht gelistet (Titer erforderlich).",
+                "es": "Solo desde terceros países no incluidos en el anexo I ni en el anexo II del Reglamento de Ejecución (UE) 2026/636. Estados Unidos, Canadá y Gran Bretaña están listados (sin titulación). Corea del Sur no está listada (titulación exigida).",
+                "it": "Solo da paesi terzi non elencati nell’allegato I o nell’allegato II del regolamento di esecuzione (UE) 2026/636. Stati Uniti, Canada e Gran Bretagna sono elencati (nessuna titolazione). La Corea del Sud non è elencata (titolazione richiesta).",
+                "ja": "実施規則(EU) 2026/636の附属書Iまたは附属書IIに掲載されていない第三国からの場合のみ。米国、カナダ、グレートブリテンは掲載されています（抗体検査不要）。韓国は掲載されていません（抗体検査必要）。"
+              },
+              "sample_min_days_after_vaccination": 30,
+              "threshold_iu_ml": 0.5,
+              "lab": {
+                "en": "EU-approved laboratory",
+                "fr": "Laboratoire approuvé par l’UE",
+                "de": "Von der EU zugelassenes Labor",
+                "es": "Laboratorio aprobado por la UE",
+                "it": "Laboratorio approvato dall’UE",
+                "ja": "EU承認の検査機関"
+              },
+              "wait_after_blood_draw_days": 90,
+              "wait_note": {
+                "en": "DGAV: the animal may travel only 90 days after the sample date (the earlier rule was 3 months). The Commission and Implementing Regulation (EU) 2026/705: sample taken not less than 90 days before the date of issue of the animal health certificate.",
+                "fr": "DGAV : l’animal ne peut voyager que 90 jours après la date du prélèvement (l’ancienne règle était de 3 mois). Commission et règlement d’exécution (UE) 2026/705 : prélèvement effectué au moins 90 jours avant la date de délivrance du certificat sanitaire.",
+                "de": "DGAV: Das Tier darf erst 90 Tage nach dem Datum der Probenahme reisen (frühere Regel: 3 Monate). Kommission und Durchführungsverordnung (EU) 2026/705: Probe mindestens 90 Tage vor dem Ausstellungsdatum der Tiergesundheitsbescheinigung entnommen.",
+                "es": "DGAV: el animal solo puede viajar 90 días después de la fecha de la muestra (la regla anterior era de 3 meses). Comisión y Reglamento de Ejecución (UE) 2026/705: muestra tomada al menos 90 días antes de la fecha de expedición del certificado zoosanitario.",
+                "it": "DGAV: l’animale può viaggiare solo 90 giorni dopo la data del prelievo (la regola precedente era di 3 mesi). Commissione e regolamento di esecuzione (UE) 2026/705: prelievo effettuato almeno 90 giorni prima della data di rilascio del certificato sanitario.",
+                "ja": "DGAV：動物は採血日から90日後以降にのみ渡航可能（以前のルールは3か月）。欧州委員会および実施規則(EU) 2026/705：動物健康証明書の発行日の少なくとも90日前に採血。"
+              },
+              "listed_no_titer": [
+                "US",
+                "CA",
+                "GB",
+                "JP",
+                "MX"
+              ],
+              "not_listed_titer_required_examples": [
+                "KR"
+              ]
+            },
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": {
+              "en": "From a non-EU country: EU animal health certificate (Annex III to Implementing Regulation (EU) 2026/705) plus a written non-commercial declaration. Valid 10 days from issue until the checks at the travellers’ point of entry; for further movement in the EU, 6 months from those checks or until the rabies vaccination expires, whichever is earlier. From another EU country: EU pet passport.",
+              "fr": "Depuis un pays hors UE : certificat sanitaire de l’UE (annexe III du règlement d’exécution (UE) 2026/705) et déclaration écrite de mouvement non commercial. Valable 10 jours à compter de la délivrance jusqu’aux contrôles au point d’entrée des voyageurs ; pour la suite du voyage dans l’UE, 6 mois à compter de ces contrôles ou jusqu’à l’expiration de la vaccination antirabique si antérieure. Depuis un autre pays de l’UE : passeport européen.",
+              "de": "Aus einem Nicht-EU-Land: EU-Tiergesundheitsbescheinigung (Anhang III der Durchführungsverordnung (EU) 2026/705) plus schriftliche Erklärung zur nichtkommerziellen Verbringung. Gültig 10 Tage ab Ausstellung bis zu den Kontrollen an der Einreisestelle; für die Weiterreise in der EU 6 Monate ab diesen Kontrollen oder bis zum Ablauf der Tollwutimpfung, falls früher. Aus einem anderen EU-Land: EU-Heimtierausweis.",
+              "es": "Desde un país fuera de la UE: certificado zoosanitario de la UE (anexo III del Reglamento de Ejecución (UE) 2026/705) más una declaración escrita de desplazamiento no comercial. Válido 10 días desde la expedición hasta los controles en el punto de entrada de viajeros; para seguir viajando por la UE, 6 meses desde esos controles o hasta que caduque la vacuna antirrábica, si es antes. Desde otro país de la UE: pasaporte europeo.",
+              "it": "Da un paese fuori dall’UE: certificato sanitario UE (allegato III del regolamento di esecuzione (UE) 2026/705) più una dichiarazione scritta di movimento non commerciale. Valido 10 giorni dal rilascio fino ai controlli al punto di ingresso dei viaggiatori; per proseguire nell’UE, 6 mesi da tali controlli o fino alla scadenza della vaccinazione antirabbica se precedente. Da un altro paese dell’UE: passaporto europeo.",
+              "ja": "EU域外から：EU動物健康証明書（実施規則(EU) 2026/705附属書III）と非商業的移動の書面による申告書。発行日から旅行者入国地点での検査まで10日間有効。EU域内での移動については、その検査日から6か月間、または狂犬病ワクチンの有効期限まで（いずれか早い方）。他のEU加盟国から：EUペットパスポート。"
+            },
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": {
+              "en": "Issued by an official veterinarian, or by an authorised veterinarian and then endorsed by the competent authority of the country of origin.",
+              "fr": "Délivré par un vétérinaire officiel, ou par un vétérinaire habilité puis visé par l’autorité compétente du pays d’origine.",
+              "de": "Ausgestellt von einem amtlichen Tierarzt oder von einem ermächtigten Tierarzt und anschließend von der zuständigen Behörde des Herkunftslands bestätigt.",
+              "es": "Expedido por un veterinario oficial, o por un veterinario autorizado y luego refrendado por la autoridad competente del país de origen.",
+              "it": "Rilasciato da un veterinario ufficiale, oppure da un veterinario autorizzato e poi vidimato dall’autorità competente del paese di origine.",
+              "ja": "公式獣医師が発行するか、認定獣医師が発行した後に出発国の所管当局が裏書きします。"
+            },
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": {
+              "en": "No import permit for a non-commercial movement, but a written arrival notice to the DGAV travellers’ point of entry is mandatory, sent by the owner or authorised person as early as possible and at the latest 48 hours before arrival.",
+              "fr": "Pas de permis d’importation pour un mouvement non commercial, mais un avis d’arrivée écrit au point d’entrée des voyageurs de la DGAV est obligatoire, envoyé par le propriétaire ou la personne autorisée le plus tôt possible et au plus tard 48 heures avant l’arrivée.",
+              "de": "Keine Einfuhrgenehmigung für eine nichtkommerzielle Verbringung, aber eine schriftliche Ankunftsmeldung an die DGAV-Einreisestelle für Reisende ist Pflicht, gesendet vom Halter oder der bevollmächtigten Person so früh wie möglich und spätestens 48 Stunden vor der Ankunft.",
+              "es": "No se exige permiso de importación para un desplazamiento no comercial, pero es obligatorio un aviso de llegada por escrito al punto de entrada de viajeros de la DGAV, enviado por el propietario o la persona autorizada lo antes posible y como máximo 48 horas antes de la llegada.",
+              "it": "Nessun permesso di importazione per un movimento non commerciale, ma è obbligatorio un avviso di arrivo scritto al punto di ingresso dei viaggiatori della DGAV, inviato dal proprietario o dalla persona autorizzata il prima possibile e al più tardi 48 ore prima dell’arrivo.",
+              "ja": "非商業的移動に輸入許可は不要ですが、DGAVの旅行者入国地点への書面による到着通知が必須です。飼い主または委任された人が、できるだけ早く、遅くとも到着の48時間前までに送ります。"
+            },
+            "verified": true,
+            "source": "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/entrar-em-portugal-a-partir-de-um-pais-fora-da-ue-inclui-o-reino-unido-exceto-a-irlanda-do-norte/caes-e-gatos/aviso-de-chegada-como-fazer/",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": {
+              "en": "No routine quarantine. Pets from non-EU countries are checked at a DGAV travellers’ point of entry; non-compliant animals are sent back to origin (euthanasia as a last resort), at the keeper’s expense.",
+              "fr": "Pas de quarantaine systématique. Les animaux venant de pays hors UE sont contrôlés à un point d’entrée des voyageurs de la DGAV ; les animaux non conformes sont renvoyés à l’origine (euthanasie en dernier recours), aux frais du détenteur.",
+              "de": "Keine routinemäßige Quarantäne. Tiere aus Nicht-EU-Ländern werden an einer DGAV-Einreisestelle für Reisende kontrolliert; nicht konforme Tiere werden ins Herkunftsland zurückgeschickt (als letztes Mittel Euthanasie), auf Kosten des Halters.",
+              "es": "Sin cuarentena rutinaria. Las mascotas de países fuera de la UE se controlan en un punto de entrada de viajeros de la DGAV; los animales que no cumplen se devuelven al origen (eutanasia como último recurso), a cargo del responsable.",
+              "it": "Nessuna quarantena di routine. Gli animali provenienti da paesi fuori dall’UE sono controllati a un punto di ingresso dei viaggiatori della DGAV; gli animali non conformi sono rispediti all’origine (eutanasia come ultima risorsa), a spese del detentore.",
+              "ja": "通常の検疫はありません。EU域外からのペットはDGAVの旅行者入国地点で検査され、要件を満たさない動物は出発地へ送り返されます（最終手段として安楽死）。費用は飼い主の負担です。"
+            },
+            "verified": true,
+            "source": "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/entrar-em-portugal-a-partir-de-um-pais-fora-da-ue-inclui-o-reino-unido-exceto-a-irlanda-do-norte/caes-e-gatos/",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "parasite_treatment": {
+            "value": {
+              "en": "Not required for Portugal. Dogs need the Echinococcus multilocularis treatment only before entering Ireland, Northern Ireland, Malta, Finland or Norway.",
+              "fr": "Non exigé pour le Portugal. Les chiens n’ont besoin du traitement contre Echinococcus multilocularis qu’avant d’entrer en Irlande, en Irlande du Nord, à Malte, en Finlande ou en Norvège.",
+              "de": "Für Portugal nicht erforderlich. Hunde benötigen die Behandlung gegen Echinococcus multilocularis nur vor der Einreise nach Irland, Nordirland, Malta, Finnland oder Norwegen.",
+              "es": "No exigido para Portugal. Los perros solo necesitan el tratamiento contra Echinococcus multilocularis antes de entrar en Irlanda, Irlanda del Norte, Malta, Finlandia o Noruega.",
+              "it": "Non richiesto per il Portogallo. I cani necessitano del trattamento contro Echinococcus multilocularis solo prima di entrare in Irlanda, Irlanda del Nord, Malta, Finlandia o Norvegia.",
+              "ja": "ポルトガルでは不要です。犬のEchinococcus multilocularis駆除は、アイルランド、北アイルランド、マルタ、フィンランド、ノルウェーに入国する前にのみ必要です。"
+            },
+            "verified": true,
+            "source": "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/na-europa/",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": {
+              "en": "Not an import ban. Potentially dangerous breeds (Portaria no. 422/2004): Cão de Fila Brasileiro, Dogue Argentino, Pit Bull Terrier, Rottweiler, Staffordshire Terrier Americano, Staffordshire Bull Terrier, Tosa Inu and crosses. From non-EU countries: Statement of Responsibility (stay under 4 months) or Notice of Permanence (over 4 months) at the entry point; pedigree-registered dogs exempt with written proof. In public: functional muzzle and leash up to 1 m. Civil liability insurance minimum €50,000.",
+              "fr": "Pas d’interdiction d’importation. Races potentiellement dangereuses (Portaria n° 422/2004) : Cão de Fila Brasileiro, Dogue Argentino, Pit Bull Terrier, Rottweiler, Staffordshire Terrier Americano, Staffordshire Bull Terrier, Tosa Inu et croisements. Depuis un pays hors UE : Termo de Responsabilidade (séjour de moins de 4 mois) ou Notificação de Permanência (plus de 4 mois) au point d’entrée ; chiens inscrits à un livre d’origines exemptés sur preuve écrite. En public : muselière fonctionnelle et laisse de 1 m maximum. Assurance responsabilité civile de 50 000 € minimum.",
+              "de": "Kein Einfuhrverbot. Potenziell gefährliche Rassen (Portaria Nr. 422/2004): Cão de Fila Brasileiro, Dogue Argentino, Pit Bull Terrier, Rottweiler, Staffordshire Terrier Americano, Staffordshire Bull Terrier, Tosa Inu und Kreuzungen. Aus Nicht-EU-Ländern: Termo de Responsabilidade (Aufenthalt unter 4 Monaten) oder Notificação de Permanência (über 4 Monate) an der Einreisestelle; im Zuchtbuch eingetragene Hunde mit schriftlichem Nachweis ausgenommen. In der Öffentlichkeit: funktioneller Maulkorb und Leine bis 1 m. Haftpflichtversicherung mindestens 50 000 €.",
+              "es": "No es una prohibición de importación. Razas potencialmente peligrosas (Portaria n.º 422/2004): Cão de Fila Brasileiro, Dogue Argentino, Pit Bull Terrier, Rottweiler, Staffordshire Terrier Americano, Staffordshire Bull Terrier, Tosa Inu y cruces. Desde países fuera de la UE: Termo de Responsabilidade (estancia inferior a 4 meses) o Notificação de Permanência (más de 4 meses) en el punto de entrada; perros inscritos en libro de orígenes exentos con prueba escrita. En público: bozal funcional y correa de hasta 1 m. Seguro de responsabilidad civil mínimo 50 000 €.",
+              "it": "Non è un divieto di importazione. Razze potenzialmente pericolose (Portaria n. 422/2004): Cão de Fila Brasileiro, Dogue Argentino, Pit Bull Terrier, Rottweiler, Staffordshire Terrier Americano, Staffordshire Bull Terrier, Tosa Inu e incroci. Da paesi fuori dall’UE: Termo de Responsabilidade (soggiorno inferiore a 4 mesi) o Notificação de Permanência (oltre 4 mesi) al punto di ingresso; cani iscritti a un libro genealogico esenti con prova scritta. In pubblico: museruola funzionale e guinzaglio fino a 1 m. Assicurazione di responsabilità civile minimo 50 000 €.",
+              "ja": "輸入禁止ではありません。潜在的に危険とされる犬種（省令第422/2004号）：フィラ・ブラジレイロ、ドゴ・アルヘンティーノ、ピット・ブル・テリア、ロットワイラー、アメリカン・スタッフォードシャー・テリア、スタッフォードシャー・ブル・テリア、土佐犬および交雑犬。EU域外から：入国地点でTermo de Responsabilidade（4か月未満の滞在）またはNotificação de Permanência（4か月超）。血統登録犬は書面の証明があれば免除。公共の場所では機能的な口輪と1 m以内のリード。民事責任保険は最低50 000ユーロ。"
+            },
+            "verified": true,
+            "source": "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/entrar-em-portugal-a-partir-de-um-pais-fora-da-ue-inclui-o-reino-unido-exceto-a-irlanda-do-norte/caes-de-racas-consideradas-potencialmente-perigosas/",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "key_deadlines": {
+            "value": {
+              "en": [
+                "Rabies vaccine at 12 weeks or older",
+                "At least 21 days after primary vaccination",
+                "Arrival notice to DGAV at the latest 48 hours before arrival",
+                "Certificate valid 10 days until entry checks",
+                "Unlisted origin: sample 30+ days after vaccination, travel only 90 days after the sample"
+              ],
+              "fr": [
+                "Vaccin antirabique à 12 semaines ou plus",
+                "Au moins 21 jours après la primovaccination",
+                "Avis d’arrivée à la DGAV au plus tard 48 heures avant l’arrivée",
+                "Certificat valable 10 jours jusqu’aux contrôles d’entrée",
+                "Origine non listée : prélèvement 30 jours ou plus après la vaccination, voyage seulement 90 jours après le prélèvement"
+              ],
+              "de": [
+                "Tollwutimpfung ab 12 Wochen",
+                "Mindestens 21 Tage nach der Erstimpfung",
+                "Ankunftsmeldung an die DGAV spätestens 48 Stunden vor der Ankunft",
+                "Bescheinigung 10 Tage gültig bis zu den Einreisekontrollen",
+                "Nicht gelistete Herkunft: Probe frühestens 30 Tage nach der Impfung, Reise erst 90 Tage nach der Probe"
+              ],
+              "es": [
+                "Vacuna antirrábica a partir de las 12 semanas",
+                "Al menos 21 días después de la primovacunación",
+                "Aviso de llegada a la DGAV como máximo 48 horas antes de la llegada",
+                "Certificado válido 10 días hasta los controles de entrada",
+                "Origen no listado: muestra 30 días o más después de la vacunación, viaje solo 90 días después de la muestra"
+              ],
+              "it": [
+                "Vaccino antirabbico a partire da 12 settimane",
+                "Almeno 21 giorni dopo la prima vaccinazione",
+                "Avviso di arrivo alla DGAV al più tardi 48 ore prima dell’arrivo",
+                "Certificato valido 10 giorni fino ai controlli di ingresso",
+                "Origine non elencata: prelievo almeno 30 giorni dopo la vaccinazione, viaggio solo 90 giorni dopo il prelievo"
+              ],
+              "ja": [
+                "生後12週以降の狂犬病ワクチン",
+                "初回接種から少なくとも21日",
+                "到着の遅くとも48時間前までにDGAVへ到着通知",
+                "証明書は入国検査まで10日間有効",
+                "リスト外の出発地：接種から30日以降に採血、採血から90日後以降にのみ渡航"
+              ]
+            },
+            "verified": true,
+            "source": "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/entrar-em-portugal-a-partir-de-um-pais-fora-da-ue-inclui-o-reino-unido-exceto-a-irlanda-do-norte/caes-e-gatos/",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          }
+        },
+        "cat": {
+          "microchip": {
+            "value": {
+              "en": "ISO 11784/11785 microchip implanted before or on the same day as the rabies vaccination; a clearly readable tattoo is accepted only if applied before 3 July 2011, with written proof.",
+              "fr": "Puce ISO 11784/11785 implantée avant ou le jour même de la vaccination antirabique ; un tatouage clairement lisible n’est accepté que s’il a été réalisé avant le 3 juillet 2011, avec une preuve écrite.",
+              "de": "ISO-Mikrochip nach ISO 11784/11785, implantiert vor oder am selben Tag wie die Tollwutimpfung; eine deutlich lesbare Tätowierung wird nur anerkannt, wenn sie vor dem 3. Juli 2011 vorgenommen wurde und schriftlich nachgewiesen ist.",
+              "es": "Microchip ISO 11784/11785 implantado antes o el mismo día de la vacuna antirrábica; un tatuaje claramente legible solo se acepta si se aplicó antes del 3 de julio de 2011, con prueba escrita.",
+              "it": "Microchip ISO 11784/11785 impiantato prima o lo stesso giorno della vaccinazione antirabbica; un tatuaggio chiaramente leggibile è accettato solo se applicato prima del 3 luglio 2011, con prova scritta.",
+              "ja": "狂犬病ワクチン接種前または同日に装着したISO 11784/11785適合マイクロチップ。はっきり読める入れ墨は、2011年7月3日より前に施され書面の証明がある場合にのみ認められます。"
+            },
+            "verified": true,
+            "source": "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/entrar-em-portugal-a-partir-de-um-pais-fora-da-ue-inclui-o-reino-unido-exceto-a-irlanda-do-norte/caes-e-gatos/",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": {
+              "en": "Rabies vaccination given at 12 weeks of age or older, on an identified animal.",
+              "fr": "Vaccination antirabique administrée à 12 semaines ou plus, sur un animal identifié.",
+              "de": "Tollwutimpfung im Alter von mindestens 12 Wochen bei einem gekennzeichneten Tier.",
+              "es": "Vacuna antirrábica administrada a partir de las 12 semanas de edad, a un animal identificado.",
+              "it": "Vaccinazione antirabbica somministrata a partire da 12 settimane di età, su un animale identificato.",
+              "ja": "生後12週以上で、識別済みの動物に接種された狂犬病ワクチン。"
+            },
+            "verified": true,
+            "source": "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/entrar-em-portugal-a-partir-de-um-pais-fora-da-ue-inclui-o-reino-unido-exceto-a-irlanda-do-norte/caes-e-gatos/",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": {
+              "en": "At least 21 days after a primary rabies vaccination before entry.",
+              "fr": "Au moins 21 jours après une primovaccination antirabique avant l’entrée.",
+              "de": "Mindestens 21 Tage nach einer Tollwut-Erstimpfung vor der Einreise.",
+              "es": "Al menos 21 días después de la primovacunación antirrábica antes de la entrada.",
+              "it": "Almeno 21 giorni dopo una prima vaccinazione antirabbica prima dell’ingresso.",
+              "ja": "入国前に、狂犬病の初回接種から少なくとも21日。"
+            },
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": {
+                "en": "Only from third countries not listed in Annex I or Annex II to Implementing Regulation (EU) 2026/636. The United States, Canada and Great Britain are listed (no titer). South Korea is not listed (titer required).",
+                "fr": "Uniquement depuis les pays tiers non inscrits à l’annexe I ou à l’annexe II du règlement d’exécution (UE) 2026/636. Les États-Unis, le Canada et la Grande-Bretagne sont listés (pas de titrage). La Corée du Sud n’est pas listée (titrage exigé).",
+                "de": "Nur aus Drittländern, die nicht in Anhang I oder Anhang II der Durchführungsverordnung (EU) 2026/636 gelistet sind. USA, Kanada und Großbritannien sind gelistet (kein Titer). Südkorea ist nicht gelistet (Titer erforderlich).",
+                "es": "Solo desde terceros países no incluidos en el anexo I ni en el anexo II del Reglamento de Ejecución (UE) 2026/636. Estados Unidos, Canadá y Gran Bretaña están listados (sin titulación). Corea del Sur no está listada (titulación exigida).",
+                "it": "Solo da paesi terzi non elencati nell’allegato I o nell’allegato II del regolamento di esecuzione (UE) 2026/636. Stati Uniti, Canada e Gran Bretagna sono elencati (nessuna titolazione). La Corea del Sud non è elencata (titolazione richiesta).",
+                "ja": "実施規則(EU) 2026/636の附属書Iまたは附属書IIに掲載されていない第三国からの場合のみ。米国、カナダ、グレートブリテンは掲載されています（抗体検査不要）。韓国は掲載されていません（抗体検査必要）。"
+              },
+              "sample_min_days_after_vaccination": 30,
+              "threshold_iu_ml": 0.5,
+              "lab": {
+                "en": "EU-approved laboratory",
+                "fr": "Laboratoire approuvé par l’UE",
+                "de": "Von der EU zugelassenes Labor",
+                "es": "Laboratorio aprobado por la UE",
+                "it": "Laboratorio approvato dall’UE",
+                "ja": "EU承認の検査機関"
+              },
+              "wait_after_blood_draw_days": 90,
+              "wait_note": {
+                "en": "DGAV: the animal may travel only 90 days after the sample date (the earlier rule was 3 months). The Commission and Implementing Regulation (EU) 2026/705: sample taken not less than 90 days before the date of issue of the animal health certificate.",
+                "fr": "DGAV : l’animal ne peut voyager que 90 jours après la date du prélèvement (l’ancienne règle était de 3 mois). Commission et règlement d’exécution (UE) 2026/705 : prélèvement effectué au moins 90 jours avant la date de délivrance du certificat sanitaire.",
+                "de": "DGAV: Das Tier darf erst 90 Tage nach dem Datum der Probenahme reisen (frühere Regel: 3 Monate). Kommission und Durchführungsverordnung (EU) 2026/705: Probe mindestens 90 Tage vor dem Ausstellungsdatum der Tiergesundheitsbescheinigung entnommen.",
+                "es": "DGAV: el animal solo puede viajar 90 días después de la fecha de la muestra (la regla anterior era de 3 meses). Comisión y Reglamento de Ejecución (UE) 2026/705: muestra tomada al menos 90 días antes de la fecha de expedición del certificado zoosanitario.",
+                "it": "DGAV: l’animale può viaggiare solo 90 giorni dopo la data del prelievo (la regola precedente era di 3 mesi). Commissione e regolamento di esecuzione (UE) 2026/705: prelievo effettuato almeno 90 giorni prima della data di rilascio del certificato sanitario.",
+                "ja": "DGAV：動物は採血日から90日後以降にのみ渡航可能（以前のルールは3か月）。欧州委員会および実施規則(EU) 2026/705：動物健康証明書の発行日の少なくとも90日前に採血。"
+              },
+              "listed_no_titer": [
+                "US",
+                "CA",
+                "GB",
+                "JP",
+                "MX"
+              ],
+              "not_listed_titer_required_examples": [
+                "KR"
+              ]
+            },
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": {
+              "en": "From a non-EU country: EU animal health certificate (Annex III to Implementing Regulation (EU) 2026/705) plus a written non-commercial declaration. Valid 10 days from issue until the checks at the travellers’ point of entry; for further movement in the EU, 6 months from those checks or until the rabies vaccination expires, whichever is earlier. From another EU country: EU pet passport.",
+              "fr": "Depuis un pays hors UE : certificat sanitaire de l’UE (annexe III du règlement d’exécution (UE) 2026/705) et déclaration écrite de mouvement non commercial. Valable 10 jours à compter de la délivrance jusqu’aux contrôles au point d’entrée des voyageurs ; pour la suite du voyage dans l’UE, 6 mois à compter de ces contrôles ou jusqu’à l’expiration de la vaccination antirabique si antérieure. Depuis un autre pays de l’UE : passeport européen.",
+              "de": "Aus einem Nicht-EU-Land: EU-Tiergesundheitsbescheinigung (Anhang III der Durchführungsverordnung (EU) 2026/705) plus schriftliche Erklärung zur nichtkommerziellen Verbringung. Gültig 10 Tage ab Ausstellung bis zu den Kontrollen an der Einreisestelle; für die Weiterreise in der EU 6 Monate ab diesen Kontrollen oder bis zum Ablauf der Tollwutimpfung, falls früher. Aus einem anderen EU-Land: EU-Heimtierausweis.",
+              "es": "Desde un país fuera de la UE: certificado zoosanitario de la UE (anexo III del Reglamento de Ejecución (UE) 2026/705) más una declaración escrita de desplazamiento no comercial. Válido 10 días desde la expedición hasta los controles en el punto de entrada de viajeros; para seguir viajando por la UE, 6 meses desde esos controles o hasta que caduque la vacuna antirrábica, si es antes. Desde otro país de la UE: pasaporte europeo.",
+              "it": "Da un paese fuori dall’UE: certificato sanitario UE (allegato III del regolamento di esecuzione (UE) 2026/705) più una dichiarazione scritta di movimento non commerciale. Valido 10 giorni dal rilascio fino ai controlli al punto di ingresso dei viaggiatori; per proseguire nell’UE, 6 mesi da tali controlli o fino alla scadenza della vaccinazione antirabbica se precedente. Da un altro paese dell’UE: passaporto europeo.",
+              "ja": "EU域外から：EU動物健康証明書（実施規則(EU) 2026/705附属書III）と非商業的移動の書面による申告書。発行日から旅行者入国地点での検査まで10日間有効。EU域内での移動については、その検査日から6か月間、または狂犬病ワクチンの有効期限まで（いずれか早い方）。他のEU加盟国から：EUペットパスポート。"
+            },
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": {
+              "en": "Issued by an official veterinarian, or by an authorised veterinarian and then endorsed by the competent authority of the country of origin.",
+              "fr": "Délivré par un vétérinaire officiel, ou par un vétérinaire habilité puis visé par l’autorité compétente du pays d’origine.",
+              "de": "Ausgestellt von einem amtlichen Tierarzt oder von einem ermächtigten Tierarzt und anschließend von der zuständigen Behörde des Herkunftslands bestätigt.",
+              "es": "Expedido por un veterinario oficial, o por un veterinario autorizado y luego refrendado por la autoridad competente del país de origen.",
+              "it": "Rilasciato da un veterinario ufficiale, oppure da un veterinario autorizzato e poi vidimato dall’autorità competente del paese di origine.",
+              "ja": "公式獣医師が発行するか、認定獣医師が発行した後に出発国の所管当局が裏書きします。"
+            },
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": {
+              "en": "No import permit for a non-commercial movement, but a written arrival notice to the DGAV travellers’ point of entry is mandatory, sent by the owner or authorised person as early as possible and at the latest 48 hours before arrival.",
+              "fr": "Pas de permis d’importation pour un mouvement non commercial, mais un avis d’arrivée écrit au point d’entrée des voyageurs de la DGAV est obligatoire, envoyé par le propriétaire ou la personne autorisée le plus tôt possible et au plus tard 48 heures avant l’arrivée.",
+              "de": "Keine Einfuhrgenehmigung für eine nichtkommerzielle Verbringung, aber eine schriftliche Ankunftsmeldung an die DGAV-Einreisestelle für Reisende ist Pflicht, gesendet vom Halter oder der bevollmächtigten Person so früh wie möglich und spätestens 48 Stunden vor der Ankunft.",
+              "es": "No se exige permiso de importación para un desplazamiento no comercial, pero es obligatorio un aviso de llegada por escrito al punto de entrada de viajeros de la DGAV, enviado por el propietario o la persona autorizada lo antes posible y como máximo 48 horas antes de la llegada.",
+              "it": "Nessun permesso di importazione per un movimento non commerciale, ma è obbligatorio un avviso di arrivo scritto al punto di ingresso dei viaggiatori della DGAV, inviato dal proprietario o dalla persona autorizzata il prima possibile e al più tardi 48 ore prima dell’arrivo.",
+              "ja": "非商業的移動に輸入許可は不要ですが、DGAVの旅行者入国地点への書面による到着通知が必須です。飼い主または委任された人が、できるだけ早く、遅くとも到着の48時間前までに送ります。"
+            },
+            "verified": true,
+            "source": "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/entrar-em-portugal-a-partir-de-um-pais-fora-da-ue-inclui-o-reino-unido-exceto-a-irlanda-do-norte/caes-e-gatos/aviso-de-chegada-como-fazer/",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": {
+              "en": "No routine quarantine. Pets from non-EU countries are checked at a DGAV travellers’ point of entry; non-compliant animals are sent back to origin (euthanasia as a last resort), at the keeper’s expense.",
+              "fr": "Pas de quarantaine systématique. Les animaux venant de pays hors UE sont contrôlés à un point d’entrée des voyageurs de la DGAV ; les animaux non conformes sont renvoyés à l’origine (euthanasie en dernier recours), aux frais du détenteur.",
+              "de": "Keine routinemäßige Quarantäne. Tiere aus Nicht-EU-Ländern werden an einer DGAV-Einreisestelle für Reisende kontrolliert; nicht konforme Tiere werden ins Herkunftsland zurückgeschickt (als letztes Mittel Euthanasie), auf Kosten des Halters.",
+              "es": "Sin cuarentena rutinaria. Las mascotas de países fuera de la UE se controlan en un punto de entrada de viajeros de la DGAV; los animales que no cumplen se devuelven al origen (eutanasia como último recurso), a cargo del responsable.",
+              "it": "Nessuna quarantena di routine. Gli animali provenienti da paesi fuori dall’UE sono controllati a un punto di ingresso dei viaggiatori della DGAV; gli animali non conformi sono rispediti all’origine (eutanasia come ultima risorsa), a spese del detentore.",
+              "ja": "通常の検疫はありません。EU域外からのペットはDGAVの旅行者入国地点で検査され、要件を満たさない動物は出発地へ送り返されます（最終手段として安楽死）。費用は飼い主の負担です。"
+            },
+            "verified": true,
+            "source": "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/entrar-em-portugal-a-partir-de-um-pais-fora-da-ue-inclui-o-reino-unido-exceto-a-irlanda-do-norte/caes-e-gatos/",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "parasite_treatment": {
+            "value": {
+              "en": "Not required for Portugal. Dogs need the Echinococcus multilocularis treatment only before entering Ireland, Northern Ireland, Malta, Finland or Norway.",
+              "fr": "Non exigé pour le Portugal. Les chiens n’ont besoin du traitement contre Echinococcus multilocularis qu’avant d’entrer en Irlande, en Irlande du Nord, à Malte, en Finlande ou en Norvège.",
+              "de": "Für Portugal nicht erforderlich. Hunde benötigen die Behandlung gegen Echinococcus multilocularis nur vor der Einreise nach Irland, Nordirland, Malta, Finnland oder Norwegen.",
+              "es": "No exigido para Portugal. Los perros solo necesitan el tratamiento contra Echinococcus multilocularis antes de entrar en Irlanda, Irlanda del Norte, Malta, Finlandia o Noruega.",
+              "it": "Non richiesto per il Portogallo. I cani necessitano del trattamento contro Echinococcus multilocularis solo prima di entrare in Irlanda, Irlanda del Nord, Malta, Finlandia o Norvegia.",
+              "ja": "ポルトガルでは不要です。犬のEchinococcus multilocularis駆除は、アイルランド、北アイルランド、マルタ、フィンランド、ノルウェーに入国する前にのみ必要です。"
+            },
+            "verified": true,
+            "source": "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/na-europa/",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": {
+              "en": "Not applicable: the Portuguese rules on potentially dangerous animals concern dogs.",
+              "fr": "Sans objet : les règles portugaises sur les animaux potentiellement dangereux concernent les chiens.",
+              "de": "Nicht zutreffend: Die portugiesischen Regeln zu potenziell gefährlichen Tieren betreffen Hunde.",
+              "es": "No aplicable: las normas portuguesas sobre animales potencialmente peligrosos se refieren a perros.",
+              "it": "Non applicabile: le regole portoghesi sugli animali potenzialmente pericolosi riguardano i cani.",
+              "ja": "該当なし：潜在的に危険な動物に関するポルトガルの規則は犬を対象としています。"
+            },
+            "verified": true,
+            "source": "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/entrar-em-portugal-a-partir-de-um-pais-fora-da-ue-inclui-o-reino-unido-exceto-a-irlanda-do-norte/caes-de-racas-consideradas-potencialmente-perigosas/",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "key_deadlines": {
+            "value": {
+              "en": [
+                "Rabies vaccine at 12 weeks or older",
+                "At least 21 days after primary vaccination",
+                "Arrival notice to DGAV at the latest 48 hours before arrival",
+                "Certificate valid 10 days until entry checks",
+                "Unlisted origin: sample 30+ days after vaccination, travel only 90 days after the sample"
+              ],
+              "fr": [
+                "Vaccin antirabique à 12 semaines ou plus",
+                "Au moins 21 jours après la primovaccination",
+                "Avis d’arrivée à la DGAV au plus tard 48 heures avant l’arrivée",
+                "Certificat valable 10 jours jusqu’aux contrôles d’entrée",
+                "Origine non listée : prélèvement 30 jours ou plus après la vaccination, voyage seulement 90 jours après le prélèvement"
+              ],
+              "de": [
+                "Tollwutimpfung ab 12 Wochen",
+                "Mindestens 21 Tage nach der Erstimpfung",
+                "Ankunftsmeldung an die DGAV spätestens 48 Stunden vor der Ankunft",
+                "Bescheinigung 10 Tage gültig bis zu den Einreisekontrollen",
+                "Nicht gelistete Herkunft: Probe frühestens 30 Tage nach der Impfung, Reise erst 90 Tage nach der Probe"
+              ],
+              "es": [
+                "Vacuna antirrábica a partir de las 12 semanas",
+                "Al menos 21 días después de la primovacunación",
+                "Aviso de llegada a la DGAV como máximo 48 horas antes de la llegada",
+                "Certificado válido 10 días hasta los controles de entrada",
+                "Origen no listado: muestra 30 días o más después de la vacunación, viaje solo 90 días después de la muestra"
+              ],
+              "it": [
+                "Vaccino antirabbico a partire da 12 settimane",
+                "Almeno 21 giorni dopo la prima vaccinazione",
+                "Avviso di arrivo alla DGAV al più tardi 48 ore prima dell’arrivo",
+                "Certificato valido 10 giorni fino ai controlli di ingresso",
+                "Origine non elencata: prelievo almeno 30 giorni dopo la vaccinazione, viaggio solo 90 giorni dopo il prelievo"
+              ],
+              "ja": [
+                "生後12週以降の狂犬病ワクチン",
+                "初回接種から少なくとも21日",
+                "到着の遅くとも48時間前までにDGAVへ到着通知",
+                "証明書は入国検査まで10日間有効",
+                "リスト外の出発地：接種から30日以降に採血、採血から90日後以降にのみ渡航"
+              ]
+            },
+            "verified": true,
+            "source": "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/entrar-em-portugal-a-partir-de-um-pais-fora-da-ue-inclui-o-reino-unido-exceto-a-irlanda-do-norte/caes-e-gatos/",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          }
+        }
+      },
+      "field_verified": [],
+      "official_fees": {
+        "non_eu_arrival_check": {
+          "one_animal_eur": 43.17,
+          "two_or_more_animals_eur": 86.34,
+          "verified": true,
+          "source": "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/entrar-em-portugal-a-partir-de-um-pais-fora-da-ue-inclui-o-reino-unido-exceto-a-irlanda-do-norte/caes-e-gatos/",
+          "checked": "2026-12-23",
+          "label": "Official rule",
+          "note": {
+            "en": "DGAV veterinary check at the travellers’ point of entry; amount updated according to the rate in force (Despacho DGAV no. 3044/2024).",
+            "fr": "Contrôle vétérinaire DGAV au point d’entrée des voyageurs ; montant actualisé selon le taux en vigueur (Despacho DGAV n° 3044/2024).",
+            "de": "Tierärztliche DGAV-Kontrolle an der Einreisestelle für Reisende; Betrag wird entsprechend dem geltenden Satz angepasst (Despacho DGAV Nr. 3044/2024).",
+            "es": "Control veterinario de la DGAV en el punto de entrada de viajeros; importe actualizado según la tasa vigente (Despacho DGAV n.º 3044/2024).",
+            "it": "Controllo veterinario DGAV al punto di ingresso dei viaggiatori; importo aggiornato secondo il tasso in vigore (Despacho DGAV n. 3044/2024).",
+            "ja": "旅行者入国地点でのDGAV動物検疫検査。金額は適用される率に応じて改定されます（DGAV命令第3044/2024号）。"
+          }
+        },
+        "assistance_dogs": {
+          "eur": 0,
+          "verified": true,
+          "source": "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/entrar-em-portugal-a-partir-de-um-pais-fora-da-ue-inclui-o-reino-unido-exceto-a-irlanda-do-norte/caes-e-gatos/",
+          "checked": "2026-12-23"
+        },
+        "evening_weekend_holiday_surcharge": {
+          "value": null,
+          "verified": false,
+          "status": "not_published",
+          "source": "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/entrar-em-portugal-a-partir-de-um-pais-fora-da-ue-inclui-o-reino-unido-exceto-a-irlanda-do-norte/caes-e-gatos/",
+          "checked": "2026-12-23",
+          "note": "La page DGAV des frais (lue le 23/12/2026) ne mentionne aucune majoration soir/week-end/jour férié."
+        },
+        "intra_eu_arrival_fee": {
+          "value": null,
+          "verified": false,
+          "status": "not_published",
+          "source": "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/na-europa/",
+          "checked": "2026-12-23",
+          "note": "La page DGAV « Na Europa » (lue le 23/12/2026) n’indique aucun frais et précise qu’aucun avis d’arrivée n’est requis dans l’UE."
+        }
+      }
+    },
+    "CH": {
+      "name": "Switzerland",
+      "country_page": "/countries/switzerland.html",
+      "authority": "FSVO / BLV / OSAV (Federal Food Safety and Veterinary Office) ; FOCBS / BAZG / OFDF (customs)",
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": {
+              "en": "ISO 11784 microchip, readable with an ISO 11785 reader, implanted before the rabies vaccination; a readable tattoo is accepted only if applied before 3 July 2011. If the chip is not ISO-compliant, the owner provides a reader at each check.",
+              "fr": "Puce ISO 11784, lisible par un lecteur ISO 11785, implantée avant la vaccination antirabique ; un tatouage lisible n’est accepté que s’il a été réalisé avant le 3 juillet 2011. Si la puce n’est pas conforme ISO, le propriétaire fournit un lecteur à chaque contrôle.",
+              "de": "Mikrochip nach ISO 11784, ablesbar mit einem Lesegerät nach ISO 11785, eingesetzt vor der Tollwutimpfung; eine lesbare Tätowierung wird nur anerkannt, wenn sie vor dem 3. Juli 2011 vorgenommen wurde. Entspricht der Chip nicht ISO, stellt die Eigentümerin oder der Eigentümer bei jeder Kontrolle ein Lesegerät zur Verfügung.",
+              "es": "Microchip ISO 11784, legible con un lector ISO 11785, implantado antes de la vacuna antirrábica; un tatuaje legible solo se acepta si se realizó antes del 3 de julio de 2011. Si el chip no cumple ISO, el propietario proporciona un lector en cada control.",
+              "it": "Microchip ISO 11784, leggibile con un lettore ISO 11785, impiantato prima della vaccinazione antirabbica; un tatuaggio leggibile è accettato solo se applicato prima del 3 luglio 2011. Se il chip non è conforme ISO, il proprietario fornisce un lettore a ogni controllo.",
+              "ja": "ISO 11784適合で、ISO 11785適合リーダーで読み取れるマイクロチップ。狂犬病ワクチン接種より前に装着。判読可能な入れ墨は2011年7月3日より前に施された場合のみ認められます。チップがISOに適合しない場合、飼い主が検査のたびにリーダーを用意します。"
+            },
+            "verified": true,
+            "source": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2014/755/20261115/de/pdf-a/fedlex-data-admin-ch-eli-cc-2014-755-20261115-de-pdf-a.pdf",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": {
+              "en": "First rabies vaccination from 12 weeks of age, after identification; valid from the 21st day after completion of the vaccination protocol. A booster within the validity period is valid from the day it is given.",
+              "fr": "Première vaccination antirabique dès 12 semaines, après identification ; valide à partir du 21e jour après la fin du protocole vaccinal. Un rappel fait pendant la durée de validité est valide dès le jour de l’injection.",
+              "de": "Erste Tollwutimpfung ab 12 Wochen, nach der Kennzeichnung; gültig ab dem 21. Tag nach Abschluss des Impfprotokolls. Eine Auffrischungsimpfung innerhalb der Gültigkeitsdauer gilt ab dem Tag der Verabreichung.",
+              "es": "Primera vacuna antirrábica a partir de las 12 semanas, tras la identificación; válida desde el día 21 tras completar el protocolo de vacunación. Una revacunación dentro del periodo de validez es válida desde el día en que se administra.",
+              "it": "Prima vaccinazione antirabbica a partire da 12 settimane, dopo l’identificazione; valida dal 21° giorno dopo il completamento del protocollo vaccinale. Un richiamo entro il periodo di validità è valido dal giorno della somministrazione.",
+              "ja": "初回の狂犬病ワクチンは識別後、生後12週から接種可能。接種プログラム完了の21日目から有効。有効期間内の追加接種は接種当日から有効。"
+            },
+            "verified": true,
+            "source": "https://kwk.blv.admin.ch/reisedatenbank-en/",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": {
+              "en": "At least 21 days after the primary rabies vaccination before the vaccination is valid for entry.",
+              "fr": "Au moins 21 jours après la primovaccination antirabique avant que la vaccination soit valide pour l’entrée.",
+              "de": "Mindestens 21 Tage nach der Tollwut-Erstimpfung, bevor die Impfung für die Einreise gültig ist.",
+              "es": "Al menos 21 días después de la primovacunación antirrábica antes de que la vacuna sea válida para la entrada.",
+              "it": "Almeno 21 giorni dopo la prima vaccinazione antirabbica prima che la vaccinazione sia valida per l’ingresso.",
+              "ja": "入国に有効となるまで、狂犬病の初回接種から少なくとも21日。"
+            },
+            "verified": true,
+            "source": "https://www.blv.admin.ch/en/travelling-with-dogs-cats-and-ferrets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": {
+                "en": "Only from rabies-risk countries, i.e. countries not listed in sections 1 or 2 of the FSVO list (status 06.2026) and not in Annex 3 letters a or b EDAV-Ht. USA, Canada, Great Britain and Japan are low-risk (no titer). South Korea is not listed: titer required.",
+                "fr": "Uniquement depuis les pays à risque de rage, c’est-à-dire les pays absents des sections 1 ou 2 de la liste de l’OSAV (état 06.2026) et de l’annexe 3 lettres a ou b EDAV-Ht. États-Unis, Canada, Grande-Bretagne et Japon sont à faible risque (pas de titrage). La Corée du Sud n’est pas listée : titrage exigé.",
+                "de": "Nur aus Tollwut-Risikoländern, d. h. Ländern, die weder in Abschnitt 1 oder 2 der BLV-Liste (Stand 06.2026) noch in Anhang 3 Buchstabe a oder b EDAV-Ht aufgeführt sind. USA, Kanada, Grossbritannien und Japan haben ein geringes Risiko (kein Titer). Südkorea ist nicht gelistet: Titer erforderlich.",
+                "es": "Solo desde países con riesgo de rabia, es decir, países que no figuran en las secciones 1 o 2 de la lista de la OSAV (estado 06.2026) ni en el anexo 3 letras a o b EDAV-Ht. EE. UU., Canadá, Gran Bretaña y Japón son de bajo riesgo (sin titulación). Corea del Sur no está listada: titulación exigida.",
+                "it": "Solo dai paesi a rischio rabbia, cioè i paesi non presenti nelle sezioni 1 o 2 dell’elenco dell’USAV (stato 06.2026) né nell’allegato 3 lettere a o b EDAV-Ht. USA, Canada, Gran Bretagna e Giappone sono a basso rischio (nessuna titolazione). La Corea del Sud non è elencata: titolazione richiesta.",
+                "ja": "狂犬病リスク国、すなわちFSVOリスト（2026年6月時点）の第1・第2区分およびEDAV-Ht附属書3 a・bに掲載されていない国からの場合のみ。米国、カナダ、グレートブリテン、日本は低リスク（抗体検査不要）。韓国は掲載されていないため抗体検査が必要。"
+              },
+              "sample_min_days_after_vaccination": 30,
+              "threshold_iu_ml": 0.5,
+              "lab": {
+                "en": "Laboratory recognised by the European Commission (EU-approved)",
+                "fr": "Laboratoire reconnu par la Commission européenne (agréé par l’UE)",
+                "de": "Von der Europäischen Kommission anerkanntes Labor (EU-anerkannt)",
+                "es": "Laboratorio reconocido por la Comisión Europea (aprobado por la UE)",
+                "it": "Laboratorio riconosciuto dalla Commissione europea (approvato dall’UE)",
+                "ja": "欧州委員会が承認したラボ（EU承認）"
+              },
+              "wait_after_sample_days": 90,
+              "wait_note": {
+                "en": "At least 3 months (90 days) from the sample date before entry; does not apply if vaccination and titer were done before the animal left Switzerland or the EU.",
+                "fr": "Au moins 3 mois (90 jours) à compter de la date du prélèvement avant l’entrée ; ne s’applique pas si la vaccination et le titrage ont été faits avant que l’animal quitte la Suisse ou l’UE.",
+                "de": "Mindestens 3 Monate (90 Tage) ab dem Datum der Probe vor der Einreise; gilt nicht, wenn Impfung und Titerbestimmung erfolgten, bevor das Tier die Schweiz oder die EU verlassen hat.",
+                "es": "Al menos 3 meses (90 días) desde la fecha de la muestra antes de la entrada; no se aplica si la vacuna y la titulación se realizaron antes de que el animal saliera de Suiza o de la UE.",
+                "it": "Almeno 3 mesi (90 giorni) dalla data del prelievo prima dell’ingresso; non si applica se vaccinazione e titolazione sono state effettuate prima che l’animale lasciasse la Svizzera o l’UE.",
+                "ja": "入国前に採血日から少なくとも3か月（90日）。動物がスイスまたはEUを離れる前に接種と抗体検査を行っていた場合は適用されません。"
+              }
+            },
+            "verified": true,
+            "source": "https://kwk.blv.admin.ch/reisedatenbank-en/",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": {
+              "en": "From a third country: veterinary certificate with owner’s declaration, stamped and signed original, in German, French, Italian or English or with a certified translation; valid 10 days from issue (direct air: until the check at Zurich, Geneva or Basel, max. 10 days). Via the EU: certificate with the EU control stamp usable for 6 months from that stamp or until the rabies vaccination expires. From the EU: EU pet passport.",
+              "fr": "Depuis un pays tiers : certificat vétérinaire avec déclaration du propriétaire, original tamponné et signé, en allemand, français, italien ou anglais ou avec traduction certifiée ; valable 10 jours à compter de la délivrance (vol direct : jusqu’au contrôle à Zurich, Genève ou Bâle, max. 10 jours). Via l’UE : certificat portant le visa de contrôle de l’UE utilisable 6 mois à compter de ce visa ou jusqu’à l’expiration de la vaccination antirabique. Depuis l’UE : passeport européen.",
+              "de": "Aus einem Drittstaat: Veterinärbescheinigung mit Erklärung der Eigentümerin oder des Eigentümers, gestempeltes und unterzeichnetes Original, in Deutsch, Französisch, Italienisch oder Englisch oder mit beglaubigter Übersetzung; 10 Tage ab Ausstellung gültig (Direktflug: bis zur Kontrolle in Zürich, Genf oder Basel, max. 10 Tage). Über die EU: Bescheinigung mit EU-Kontrollvermerk, verwendbar 6 Monate ab diesem Vermerk oder bis zum Ablauf der Tollwutimpfung. Aus der EU: EU-Heimtierausweis.",
+              "es": "Desde un tercer país: certificado veterinario con declaración del propietario, original sellado y firmado, en alemán, francés, italiano o inglés o con traducción certificada; válido 10 días desde su expedición (vuelo directo: hasta el control en Zúrich, Ginebra o Basilea, máx. 10 días). A través de la UE: certificado con sello de control de la UE utilizable 6 meses desde ese sello o hasta que caduque la vacuna antirrábica. Desde la UE: pasaporte europeo.",
+              "it": "Da un paese terzo: certificato veterinario con dichiarazione del proprietario, originale timbrato e firmato, in tedesco, francese, italiano o inglese o con traduzione certificata; valido 10 giorni dal rilascio (volo diretto: fino al controllo a Zurigo, Ginevra o Basilea, max. 10 giorni). Attraverso l’UE: certificato con visto di controllo UE utilizzabile per 6 mesi da tale visto o fino alla scadenza della vaccinazione antirabbica. Dall’UE: passaporto europeo.",
+              "ja": "第三国から：獣医証明書と飼い主の申告書。押印・署名された原本で、ドイツ語、フランス語、イタリア語、英語、または認証翻訳付き。発行日から10日間有効（直行便：チューリッヒ、ジュネーブ、バーゼルでの検査まで、最長10日）。EU経由：EUの検査印がある証明書は、その検査印から6か月間または狂犬病ワクチンの有効期限まで使用可。EUから：EUペットパスポート。"
+            },
+            "verified": true,
+            "source": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2014/755/20261115/de/pdf-a/fedlex-data-admin-ch-eli-cc-2014-755-20261115-de-pdf-a.pdf",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": {
+              "en": "The veterinary certificate must be issued by an official veterinarian designated by the competent authority of the country of origin, or by an authorised veterinarian and then endorsed by that authority.",
+              "fr": "Le certificat vétérinaire doit être établi par un vétérinaire officiel désigné par l’autorité compétente du pays d’origine, ou par un vétérinaire habilité puis visé par cette autorité.",
+              "de": "Die Veterinärbescheinigung muss von einer von der zuständigen Behörde des Herkunftslandes bezeichneten amtlichen Tierärztin oder einem amtlichen Tierarzt ausgestellt sein, oder von einer berechtigten Tierärztin oder einem berechtigten Tierarzt und dann von dieser Behörde bestätigt.",
+              "es": "El certificado veterinario debe ser expedido por un veterinario oficial designado por la autoridad competente del país de origen, o por un veterinario autorizado y luego refrendado por esa autoridad.",
+              "it": "Il certificato veterinario deve essere rilasciato da un veterinario ufficiale designato dall’autorità competente del paese di origine, oppure da un veterinario autorizzato e poi vidimato da tale autorità.",
+              "ja": "獣医証明書は、出発国の所管当局が指定した公式獣医師が発行するか、認定獣医師が発行した後にその当局が裏書きしたものでなければなりません。"
+            },
+            "verified": true,
+            "source": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2014/755/20261115/de/pdf-a/fedlex-data-admin-ch-eli-cc-2014-755-20261115-de-pdf-a.pdf",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": {
+              "en": "No permit from the EU or from low-risk third countries. From a rabies-risk country (incl. South Korea) by direct flight: FSVO permit required, application and documents received at least 21 days (3 weeks) before arrival; fee CHF 60.",
+              "fr": "Pas de permis depuis l’UE ni depuis un pays tiers à faible risque. Depuis un pays à risque de rage (dont la Corée du Sud) par vol direct : permis de l’OSAV exigé, demande et documents reçus au moins 21 jours (3 semaines) avant l’arrivée ; émolument CHF 60.",
+              "de": "Keine Bewilligung aus der EU oder aus Drittstaaten mit geringem Risiko. Aus einem Tollwut-Risikoland (inkl. Südkorea) per Direktflug: BLV-Bewilligung erforderlich, Gesuch und Unterlagen mindestens 21 Tage (3 Wochen) vor der Ankunft eingereicht; Gebühr CHF 60.",
+              "es": "Sin permiso desde la UE ni desde terceros países de bajo riesgo. Desde un país con riesgo de rabia (incl. Corea del Sur) en vuelo directo: permiso de la OSAV exigido, solicitud y documentos recibidos al menos 21 días (3 semanas) antes de la llegada; tasa CHF 60.",
+              "it": "Nessun permesso dall’UE né da paesi terzi a basso rischio. Da un paese a rischio rabbia (incl. Corea del Sud) con volo diretto: permesso dell’USAV richiesto, domanda e documenti ricevuti almeno 21 giorni (3 settimane) prima dell’arrivo; emolumento CHF 60.",
+              "ja": "EUまたは低リスクの第三国からは許可不要。狂犬病リスク国（韓国を含む）から直行便の場合：FSVO許可が必要で、申請と書類は到着の少なくとも21日（3週間）前までに提出。手数料 CHF 60。"
+            },
+            "verified": true,
+            "source": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2014/755/20261115/de/pdf-a/fedlex-data-admin-ch-eli-cc-2014-755-20261115-de-pdf-a.pdf",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": {
+              "en": "No routine quarantine. An entry check is mandatory for pets from third countries (red customs exit); animals with missing documents can be refused entry, and a non-compliant pet on a direct flight must return to its country of origin at the keeper’s expense.",
+              "fr": "Pas de quarantaine systématique. Un contrôle à l’entrée est obligatoire pour les animaux venant de pays tiers (sortie rouge de la douane) ; les animaux dont les documents manquent peuvent être refoulés, et un animal non conforme arrivant par vol direct doit retourner dans son pays d’origine aux frais du détenteur.",
+              "de": "Keine routinemässige Quarantäne. Für Tiere aus Drittstaaten ist eine Einreisekontrolle obligatorisch (roter Zollausgang); Tiere mit fehlenden Unterlagen können zurückgewiesen werden, und ein nicht konformes Tier auf einem Direktflug muss auf Kosten der Halterin oder des Halters in sein Herkunftsland zurückkehren.",
+              "es": "Sin cuarentena rutinaria. El control de entrada es obligatorio para mascotas de terceros países (salida roja de la aduana); los animales con documentos incompletos pueden ser rechazados, y una mascota no conforme en vuelo directo debe regresar a su país de origen a costa del propietario.",
+              "it": "Nessuna quarantena sistematica. Il controllo all’ingresso è obbligatorio per gli animali da paesi terzi (uscita rossa della dogana); gli animali con documenti mancanti possono essere respinti, e un animale non conforme su un volo diretto deve tornare nel paese di origine a spese del detentore.",
+              "ja": "通常の検疫隔離はありません。第三国からのペットには入国検査が義務付けられています（赤い税関出口）。書類が不足している動物は入国を拒否されることがあり、直行便で到着した不適合のペットは飼い主の費用負担で出発国へ戻らなければなりません。"
+            },
+            "verified": true,
+            "source": "https://kwk.blv.admin.ch/reisedatenbank-en/",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "parasite_treatment": {
+            "value": {
+              "en": "No parasite or tapeworm treatment is required by the FSVO rules read for entry into Switzerland.",
+              "fr": "Aucun traitement antiparasitaire ou contre le ténia n’est exigé par les règles de l’OSAV lues pour l’entrée en Suisse.",
+              "de": "Die gelesenen BLV-Regeln verlangen für die Einreise in die Schweiz keine Parasiten- oder Bandwurmbehandlung.",
+              "es": "Las normas de la OSAV leídas no exigen ningún tratamiento antiparasitario ni contra la tenia para entrar en Suiza.",
+              "it": "Le regole dell’USAV lette non richiedono alcun trattamento antiparassitario o contro la tenia per l’ingresso in Svizzera.",
+              "ja": "確認したFSVOの規則では、スイス入国に寄生虫や条虫の駆除は求められていません。"
+            },
+            "verified": true,
+            "source": "https://www.blv.admin.ch/en/travelling-with-dogs-cats-and-ferrets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": {
+              "en": "Import of dogs with cropped ears and/or docked tails is prohibited, with exceptions for short stays by owners living abroad (deposit at customs) and moves (household effects). No national breed list: breed rules are cantonal (e.g. Geneva prohibits 15 listed breeds on its territory; Zurich bans keeping breed-type list II dogs, visitors must use muzzle and leash; Basel-Stadt and Vaud require a keeping permit).",
+              "fr": "L’importation de chiens aux oreilles et/ou à la queue coupées est interdite, avec des exceptions pour les courts séjours de propriétaires résidant à l’étranger (caution à la douane) et les déménagements (effets de ménage). Pas de liste nationale des races : les règles sont cantonales (p. ex. Genève interdit 15 races listées sur son territoire ; Zurich interdit la détention des chiens de la liste II, les visiteurs doivent utiliser muselière et laisse ; Bâle-Ville et Vaud exigent une autorisation de détention).",
+              "de": "Die Einfuhr von Hunden mit kupierten Ohren und/oder Ruten ist verboten, mit Ausnahmen für Kurzaufenthalte im Ausland wohnhafter Halter (Kaution beim Zoll) und Umzüge (Übersiedlungsgut). Keine nationale Rassenliste: Die Regeln sind kantonal (z. B. verbietet Genf 15 gelistete Rassen auf seinem Gebiet; Zürich verbietet die Haltung von Hunden der Rassetypenliste II, Besucher müssen Maulkorb und Leine verwenden; Basel-Stadt und Waadt verlangen eine Haltebewilligung).",
+              "es": "La importación de perros con orejas y/o cola cortadas está prohibida, con excepciones para estancias cortas de propietarios residentes en el extranjero (fianza en la aduana) y mudanzas (efectos de mudanza). Sin lista nacional de razas: las normas son cantonales (p. ej., Ginebra prohíbe 15 razas listadas en su territorio; Zúrich prohíbe la tenencia de perros de la lista II y los visitantes deben usar bozal y correa; Basilea-Ciudad y Vaud exigen un permiso de tenencia).",
+              "it": "L’importazione di cani con orecchie e/o coda tagliate è vietata, con eccezioni per soggiorni brevi di proprietari residenti all’estero (cauzione in dogana) e traslochi (effetti di trasloco). Nessun elenco nazionale delle razze: le regole sono cantonali (p. es. Ginevra vieta 15 razze elencate sul suo territorio; Zurigo vieta la detenzione dei cani dell’elenco II e i visitatori devono usare museruola e guinzaglio; Basilea Città e Vaud richiedono un’autorizzazione di detenzione).",
+              "ja": "耳および／または尾を切除した犬の輸入は禁止されています（海外在住の飼い主の短期滞在＝税関での保証金、引越し＝引越荷物としての例外あり）。国の犬種リストはなく、規制は州ごとです（例：ジュネーブは州内でリスト掲載の15犬種を禁止。チューリッヒはリストIIの犬の飼育を禁止し、訪問者は口輪とリードが必要。バーゼル＝シュタットとヴォーは飼育許可が必要）。"
+            },
+            "verified": true,
+            "source": "https://www.blv.admin.ch/dam/en/sd-web/f5q4AHXO7rCo/fragen-antworten-rund-um-coupierte-hunde-db.pdf",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "key_deadlines": {
+            "value": {
+              "en": [
+                "Rabies vaccination from 12 weeks, valid from day 21",
+                "Certificate valid 10 days from issue",
+                "Rabies-risk origin: sample ≥ 30 days after vaccination, entry ≥ 90 days (3 months) after the sample",
+                "FSVO permit for direct flights from rabies-risk countries: ≥ 21 days before arrival",
+                "Authorised person: owner travels within 5 days before or after the pet",
+                "Maximum 5 dogs, cats and ferrets"
+              ],
+              "fr": [
+                "Vaccination antirabique dès 12 semaines, valide à partir du 21e jour",
+                "Certificat valable 10 jours à compter de la délivrance",
+                "Origine à risque de rage : prélèvement ≥ 30 jours après la vaccination, entrée ≥ 90 jours (3 mois) après le prélèvement",
+                "Permis de l’OSAV pour un vol direct depuis un pays à risque : ≥ 21 jours avant l’arrivée",
+                "Personne autorisée : le propriétaire voyage dans les 5 jours avant ou après l’animal",
+                "Maximum 5 chiens, chats et furets"
+              ],
+              "de": [
+                "Tollwutimpfung ab 12 Wochen, gültig ab dem 21. Tag",
+                "Bescheinigung 10 Tage ab Ausstellung gültig",
+                "Herkunft aus Tollwut-Risikoland: Probe ≥ 30 Tage nach der Impfung, Einreise ≥ 90 Tage (3 Monate) nach der Probe",
+                "BLV-Bewilligung für Direktflüge aus Risikoländern: ≥ 21 Tage vor der Ankunft",
+                "Ermächtigte Person: Eigentümer reist innerhalb von 5 Tagen vor oder nach dem Tier",
+                "Höchstens 5 Hunde, Katzen und Frettchen"
+              ],
+              "es": [
+                "Vacuna antirrábica desde las 12 semanas, válida desde el día 21",
+                "Certificado válido 10 días desde su expedición",
+                "Origen con riesgo de rabia: muestra ≥ 30 días tras la vacuna, entrada ≥ 90 días (3 meses) tras la muestra",
+                "Permiso de la OSAV para vuelos directos desde países con riesgo: ≥ 21 días antes de la llegada",
+                "Persona autorizada: el propietario viaja en los 5 días anteriores o posteriores al animal",
+                "Máximo 5 perros, gatos y hurones"
+              ],
+              "it": [
+                "Vaccinazione antirabbica da 12 settimane, valida dal 21° giorno",
+                "Certificato valido 10 giorni dal rilascio",
+                "Origine a rischio rabbia: prelievo ≥ 30 giorni dopo la vaccinazione, ingresso ≥ 90 giorni (3 mesi) dopo il prelievo",
+                "Permesso dell’USAV per voli diretti da paesi a rischio: ≥ 21 giorni prima dell’arrivo",
+                "Persona autorizzata: il proprietario viaggia entro 5 giorni prima o dopo l’animale",
+                "Massimo 5 cani, gatti e furetti"
+              ],
+              "ja": [
+                "狂犬病ワクチンは生後12週から、21日目から有効",
+                "証明書は発行日から10日間有効",
+                "狂犬病リスク国から：接種から30日以降に採血、採血から90日（3か月）以降に入国",
+                "リスク国からの直行便のFSVO許可：到着の21日以上前",
+                "委任された人：飼い主はペットの5日前から5日後までの間に渡航",
+                "犬・猫・フェレットは最大5頭"
+              ]
+            },
+            "verified": true,
+            "source": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2014/755/20261115/de/pdf-a/fedlex-data-admin-ch-eli-cc-2014-755-20261115-de-pdf-a.pdf",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          }
+        },
+        "cat": {
+          "microchip": {
+            "value": {
+              "en": "ISO 11784 microchip, readable with an ISO 11785 reader, implanted before the rabies vaccination; a readable tattoo is accepted only if applied before 3 July 2011. If the chip is not ISO-compliant, the owner provides a reader at each check.",
+              "fr": "Puce ISO 11784, lisible par un lecteur ISO 11785, implantée avant la vaccination antirabique ; un tatouage lisible n’est accepté que s’il a été réalisé avant le 3 juillet 2011. Si la puce n’est pas conforme ISO, le propriétaire fournit un lecteur à chaque contrôle.",
+              "de": "Mikrochip nach ISO 11784, ablesbar mit einem Lesegerät nach ISO 11785, eingesetzt vor der Tollwutimpfung; eine lesbare Tätowierung wird nur anerkannt, wenn sie vor dem 3. Juli 2011 vorgenommen wurde. Entspricht der Chip nicht ISO, stellt die Eigentümerin oder der Eigentümer bei jeder Kontrolle ein Lesegerät zur Verfügung.",
+              "es": "Microchip ISO 11784, legible con un lector ISO 11785, implantado antes de la vacuna antirrábica; un tatuaje legible solo se acepta si se realizó antes del 3 de julio de 2011. Si el chip no cumple ISO, el propietario proporciona un lector en cada control.",
+              "it": "Microchip ISO 11784, leggibile con un lettore ISO 11785, impiantato prima della vaccinazione antirabbica; un tatuaggio leggibile è accettato solo se applicato prima del 3 luglio 2011. Se il chip non è conforme ISO, il proprietario fornisce un lettore a ogni controllo.",
+              "ja": "ISO 11784適合で、ISO 11785適合リーダーで読み取れるマイクロチップ。狂犬病ワクチン接種より前に装着。判読可能な入れ墨は2011年7月3日より前に施された場合のみ認められます。チップがISOに適合しない場合、飼い主が検査のたびにリーダーを用意します。"
+            },
+            "verified": true,
+            "source": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2014/755/20261115/de/pdf-a/fedlex-data-admin-ch-eli-cc-2014-755-20261115-de-pdf-a.pdf",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": {
+              "en": "First rabies vaccination from 12 weeks of age, after identification; valid from the 21st day after completion of the vaccination protocol. A booster within the validity period is valid from the day it is given.",
+              "fr": "Première vaccination antirabique dès 12 semaines, après identification ; valide à partir du 21e jour après la fin du protocole vaccinal. Un rappel fait pendant la durée de validité est valide dès le jour de l’injection.",
+              "de": "Erste Tollwutimpfung ab 12 Wochen, nach der Kennzeichnung; gültig ab dem 21. Tag nach Abschluss des Impfprotokolls. Eine Auffrischungsimpfung innerhalb der Gültigkeitsdauer gilt ab dem Tag der Verabreichung.",
+              "es": "Primera vacuna antirrábica a partir de las 12 semanas, tras la identificación; válida desde el día 21 tras completar el protocolo de vacunación. Una revacunación dentro del periodo de validez es válida desde el día en que se administra.",
+              "it": "Prima vaccinazione antirabbica a partire da 12 settimane, dopo l’identificazione; valida dal 21° giorno dopo il completamento del protocollo vaccinale. Un richiamo entro il periodo di validità è valido dal giorno della somministrazione.",
+              "ja": "初回の狂犬病ワクチンは識別後、生後12週から接種可能。接種プログラム完了の21日目から有効。有効期間内の追加接種は接種当日から有効。"
+            },
+            "verified": true,
+            "source": "https://kwk.blv.admin.ch/reisedatenbank-en/",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": {
+              "en": "At least 21 days after the primary rabies vaccination before the vaccination is valid for entry.",
+              "fr": "Au moins 21 jours après la primovaccination antirabique avant que la vaccination soit valide pour l’entrée.",
+              "de": "Mindestens 21 Tage nach der Tollwut-Erstimpfung, bevor die Impfung für die Einreise gültig ist.",
+              "es": "Al menos 21 días después de la primovacunación antirrábica antes de que la vacuna sea válida para la entrada.",
+              "it": "Almeno 21 giorni dopo la prima vaccinazione antirabbica prima che la vaccinazione sia valida per l’ingresso.",
+              "ja": "入国に有効となるまで、狂犬病の初回接種から少なくとも21日。"
+            },
+            "verified": true,
+            "source": "https://www.blv.admin.ch/en/travelling-with-dogs-cats-and-ferrets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": {
+                "en": "Only from rabies-risk countries, i.e. countries not listed in sections 1 or 2 of the FSVO list (status 06.2026) and not in Annex 3 letters a or b EDAV-Ht. USA, Canada, Great Britain and Japan are low-risk (no titer). South Korea is not listed: titer required.",
+                "fr": "Uniquement depuis les pays à risque de rage, c’est-à-dire les pays absents des sections 1 ou 2 de la liste de l’OSAV (état 06.2026) et de l’annexe 3 lettres a ou b EDAV-Ht. États-Unis, Canada, Grande-Bretagne et Japon sont à faible risque (pas de titrage). La Corée du Sud n’est pas listée : titrage exigé.",
+                "de": "Nur aus Tollwut-Risikoländern, d. h. Ländern, die weder in Abschnitt 1 oder 2 der BLV-Liste (Stand 06.2026) noch in Anhang 3 Buchstabe a oder b EDAV-Ht aufgeführt sind. USA, Kanada, Grossbritannien und Japan haben ein geringes Risiko (kein Titer). Südkorea ist nicht gelistet: Titer erforderlich.",
+                "es": "Solo desde países con riesgo de rabia, es decir, países que no figuran en las secciones 1 o 2 de la lista de la OSAV (estado 06.2026) ni en el anexo 3 letras a o b EDAV-Ht. EE. UU., Canadá, Gran Bretaña y Japón son de bajo riesgo (sin titulación). Corea del Sur no está listada: titulación exigida.",
+                "it": "Solo dai paesi a rischio rabbia, cioè i paesi non presenti nelle sezioni 1 o 2 dell’elenco dell’USAV (stato 06.2026) né nell’allegato 3 lettere a o b EDAV-Ht. USA, Canada, Gran Bretagna e Giappone sono a basso rischio (nessuna titolazione). La Corea del Sud non è elencata: titolazione richiesta.",
+                "ja": "狂犬病リスク国、すなわちFSVOリスト（2026年6月時点）の第1・第2区分およびEDAV-Ht附属書3 a・bに掲載されていない国からの場合のみ。米国、カナダ、グレートブリテン、日本は低リスク（抗体検査不要）。韓国は掲載されていないため抗体検査が必要。"
+              },
+              "sample_min_days_after_vaccination": 30,
+              "threshold_iu_ml": 0.5,
+              "lab": {
+                "en": "Laboratory recognised by the European Commission (EU-approved)",
+                "fr": "Laboratoire reconnu par la Commission européenne (agréé par l’UE)",
+                "de": "Von der Europäischen Kommission anerkanntes Labor (EU-anerkannt)",
+                "es": "Laboratorio reconocido por la Comisión Europea (aprobado por la UE)",
+                "it": "Laboratorio riconosciuto dalla Commissione europea (approvato dall’UE)",
+                "ja": "欧州委員会が承認したラボ（EU承認）"
+              },
+              "wait_after_sample_days": 90,
+              "wait_note": {
+                "en": "At least 3 months (90 days) from the sample date before entry; does not apply if vaccination and titer were done before the animal left Switzerland or the EU.",
+                "fr": "Au moins 3 mois (90 jours) à compter de la date du prélèvement avant l’entrée ; ne s’applique pas si la vaccination et le titrage ont été faits avant que l’animal quitte la Suisse ou l’UE.",
+                "de": "Mindestens 3 Monate (90 Tage) ab dem Datum der Probe vor der Einreise; gilt nicht, wenn Impfung und Titerbestimmung erfolgten, bevor das Tier die Schweiz oder die EU verlassen hat.",
+                "es": "Al menos 3 meses (90 días) desde la fecha de la muestra antes de la entrada; no se aplica si la vacuna y la titulación se realizaron antes de que el animal saliera de Suiza o de la UE.",
+                "it": "Almeno 3 mesi (90 giorni) dalla data del prelievo prima dell’ingresso; non si applica se vaccinazione e titolazione sono state effettuate prima che l’animale lasciasse la Svizzera o l’UE.",
+                "ja": "入国前に採血日から少なくとも3か月（90日）。動物がスイスまたはEUを離れる前に接種と抗体検査を行っていた場合は適用されません。"
+              }
+            },
+            "verified": true,
+            "source": "https://kwk.blv.admin.ch/reisedatenbank-en/",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": {
+              "en": "From a third country: veterinary certificate with owner’s declaration, stamped and signed original, in German, French, Italian or English or with a certified translation; valid 10 days from issue (direct air: until the check at Zurich, Geneva or Basel, max. 10 days). Via the EU: certificate with the EU control stamp usable for 6 months from that stamp or until the rabies vaccination expires. From the EU: EU pet passport.",
+              "fr": "Depuis un pays tiers : certificat vétérinaire avec déclaration du propriétaire, original tamponné et signé, en allemand, français, italien ou anglais ou avec traduction certifiée ; valable 10 jours à compter de la délivrance (vol direct : jusqu’au contrôle à Zurich, Genève ou Bâle, max. 10 jours). Via l’UE : certificat portant le visa de contrôle de l’UE utilisable 6 mois à compter de ce visa ou jusqu’à l’expiration de la vaccination antirabique. Depuis l’UE : passeport européen.",
+              "de": "Aus einem Drittstaat: Veterinärbescheinigung mit Erklärung der Eigentümerin oder des Eigentümers, gestempeltes und unterzeichnetes Original, in Deutsch, Französisch, Italienisch oder Englisch oder mit beglaubigter Übersetzung; 10 Tage ab Ausstellung gültig (Direktflug: bis zur Kontrolle in Zürich, Genf oder Basel, max. 10 Tage). Über die EU: Bescheinigung mit EU-Kontrollvermerk, verwendbar 6 Monate ab diesem Vermerk oder bis zum Ablauf der Tollwutimpfung. Aus der EU: EU-Heimtierausweis.",
+              "es": "Desde un tercer país: certificado veterinario con declaración del propietario, original sellado y firmado, en alemán, francés, italiano o inglés o con traducción certificada; válido 10 días desde su expedición (vuelo directo: hasta el control en Zúrich, Ginebra o Basilea, máx. 10 días). A través de la UE: certificado con sello de control de la UE utilizable 6 meses desde ese sello o hasta que caduque la vacuna antirrábica. Desde la UE: pasaporte europeo.",
+              "it": "Da un paese terzo: certificato veterinario con dichiarazione del proprietario, originale timbrato e firmato, in tedesco, francese, italiano o inglese o con traduzione certificata; valido 10 giorni dal rilascio (volo diretto: fino al controllo a Zurigo, Ginevra o Basilea, max. 10 giorni). Attraverso l’UE: certificato con visto di controllo UE utilizzabile per 6 mesi da tale visto o fino alla scadenza della vaccinazione antirabbica. Dall’UE: passaporto europeo.",
+              "ja": "第三国から：獣医証明書と飼い主の申告書。押印・署名された原本で、ドイツ語、フランス語、イタリア語、英語、または認証翻訳付き。発行日から10日間有効（直行便：チューリッヒ、ジュネーブ、バーゼルでの検査まで、最長10日）。EU経由：EUの検査印がある証明書は、その検査印から6か月間または狂犬病ワクチンの有効期限まで使用可。EUから：EUペットパスポート。"
+            },
+            "verified": true,
+            "source": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2014/755/20261115/de/pdf-a/fedlex-data-admin-ch-eli-cc-2014-755-20261115-de-pdf-a.pdf",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": {
+              "en": "The veterinary certificate must be issued by an official veterinarian designated by the competent authority of the country of origin, or by an authorised veterinarian and then endorsed by that authority.",
+              "fr": "Le certificat vétérinaire doit être établi par un vétérinaire officiel désigné par l’autorité compétente du pays d’origine, ou par un vétérinaire habilité puis visé par cette autorité.",
+              "de": "Die Veterinärbescheinigung muss von einer von der zuständigen Behörde des Herkunftslandes bezeichneten amtlichen Tierärztin oder einem amtlichen Tierarzt ausgestellt sein, oder von einer berechtigten Tierärztin oder einem berechtigten Tierarzt und dann von dieser Behörde bestätigt.",
+              "es": "El certificado veterinario debe ser expedido por un veterinario oficial designado por la autoridad competente del país de origen, o por un veterinario autorizado y luego refrendado por esa autoridad.",
+              "it": "Il certificato veterinario deve essere rilasciato da un veterinario ufficiale designato dall’autorità competente del paese di origine, oppure da un veterinario autorizzato e poi vidimato da tale autorità.",
+              "ja": "獣医証明書は、出発国の所管当局が指定した公式獣医師が発行するか、認定獣医師が発行した後にその当局が裏書きしたものでなければなりません。"
+            },
+            "verified": true,
+            "source": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2014/755/20261115/de/pdf-a/fedlex-data-admin-ch-eli-cc-2014-755-20261115-de-pdf-a.pdf",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": {
+              "en": "No permit from the EU or from low-risk third countries. From a rabies-risk country (incl. South Korea) by direct flight: FSVO permit required, application and documents received at least 21 days (3 weeks) before arrival; fee CHF 60.",
+              "fr": "Pas de permis depuis l’UE ni depuis un pays tiers à faible risque. Depuis un pays à risque de rage (dont la Corée du Sud) par vol direct : permis de l’OSAV exigé, demande et documents reçus au moins 21 jours (3 semaines) avant l’arrivée ; émolument CHF 60.",
+              "de": "Keine Bewilligung aus der EU oder aus Drittstaaten mit geringem Risiko. Aus einem Tollwut-Risikoland (inkl. Südkorea) per Direktflug: BLV-Bewilligung erforderlich, Gesuch und Unterlagen mindestens 21 Tage (3 Wochen) vor der Ankunft eingereicht; Gebühr CHF 60.",
+              "es": "Sin permiso desde la UE ni desde terceros países de bajo riesgo. Desde un país con riesgo de rabia (incl. Corea del Sur) en vuelo directo: permiso de la OSAV exigido, solicitud y documentos recibidos al menos 21 días (3 semanas) antes de la llegada; tasa CHF 60.",
+              "it": "Nessun permesso dall’UE né da paesi terzi a basso rischio. Da un paese a rischio rabbia (incl. Corea del Sud) con volo diretto: permesso dell’USAV richiesto, domanda e documenti ricevuti almeno 21 giorni (3 settimane) prima dell’arrivo; emolumento CHF 60.",
+              "ja": "EUまたは低リスクの第三国からは許可不要。狂犬病リスク国（韓国を含む）から直行便の場合：FSVO許可が必要で、申請と書類は到着の少なくとも21日（3週間）前までに提出。手数料 CHF 60。"
+            },
+            "verified": true,
+            "source": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2014/755/20261115/de/pdf-a/fedlex-data-admin-ch-eli-cc-2014-755-20261115-de-pdf-a.pdf",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": {
+              "en": "No routine quarantine. An entry check is mandatory for pets from third countries (red customs exit); animals with missing documents can be refused entry, and a non-compliant pet on a direct flight must return to its country of origin at the keeper’s expense.",
+              "fr": "Pas de quarantaine systématique. Un contrôle à l’entrée est obligatoire pour les animaux venant de pays tiers (sortie rouge de la douane) ; les animaux dont les documents manquent peuvent être refoulés, et un animal non conforme arrivant par vol direct doit retourner dans son pays d’origine aux frais du détenteur.",
+              "de": "Keine routinemässige Quarantäne. Für Tiere aus Drittstaaten ist eine Einreisekontrolle obligatorisch (roter Zollausgang); Tiere mit fehlenden Unterlagen können zurückgewiesen werden, und ein nicht konformes Tier auf einem Direktflug muss auf Kosten der Halterin oder des Halters in sein Herkunftsland zurückkehren.",
+              "es": "Sin cuarentena rutinaria. El control de entrada es obligatorio para mascotas de terceros países (salida roja de la aduana); los animales con documentos incompletos pueden ser rechazados, y una mascota no conforme en vuelo directo debe regresar a su país de origen a costa del propietario.",
+              "it": "Nessuna quarantena sistematica. Il controllo all’ingresso è obbligatorio per gli animali da paesi terzi (uscita rossa della dogana); gli animali con documenti mancanti possono essere respinti, e un animale non conforme su un volo diretto deve tornare nel paese di origine a spese del detentore.",
+              "ja": "通常の検疫隔離はありません。第三国からのペットには入国検査が義務付けられています（赤い税関出口）。書類が不足している動物は入国を拒否されることがあり、直行便で到着した不適合のペットは飼い主の費用負担で出発国へ戻らなければなりません。"
+            },
+            "verified": true,
+            "source": "https://kwk.blv.admin.ch/reisedatenbank-en/",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "parasite_treatment": {
+            "value": {
+              "en": "No parasite or tapeworm treatment is required by the FSVO rules read for entry into Switzerland.",
+              "fr": "Aucun traitement antiparasitaire ou contre le ténia n’est exigé par les règles de l’OSAV lues pour l’entrée en Suisse.",
+              "de": "Die gelesenen BLV-Regeln verlangen für die Einreise in die Schweiz keine Parasiten- oder Bandwurmbehandlung.",
+              "es": "Las normas de la OSAV leídas no exigen ningún tratamiento antiparasitario ni contra la tenia para entrar en Suiza.",
+              "it": "Le regole dell’USAV lette non richiedono alcun trattamento antiparassitario o contro la tenia per l’ingresso in Svizzera.",
+              "ja": "確認したFSVOの規則では、スイス入国に寄生虫や条虫の駆除は求められていません。"
+            },
+            "verified": true,
+            "source": "https://www.blv.admin.ch/en/travelling-with-dogs-cats-and-ferrets",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": {
+              "en": "Not applicable to cats. The ban on importing dogs with cropped ears and/or docked tails applies to dogs only.",
+              "fr": "Sans objet pour les chats. L’interdiction d’importer des chiens aux oreilles et/ou à la queue coupées ne concerne que les chiens.",
+              "de": "Für Katzen nicht zutreffend. Das Einfuhrverbot für Hunde mit kupierten Ohren und/oder Ruten betrifft nur Hunde.",
+              "es": "No aplicable a los gatos. La prohibición de importar perros con orejas y/o cola cortadas solo afecta a los perros.",
+              "it": "Non applicabile ai gatti. Il divieto di importare cani con orecchie e/o coda tagliate riguarda solo i cani.",
+              "ja": "猫には該当しません。断耳・断尾犬の輸入禁止は犬のみが対象です。"
+            },
+            "verified": true,
+            "source": "https://www.blv.admin.ch/dam/en/sd-web/f5q4AHXO7rCo/fragen-antworten-rund-um-coupierte-hunde-db.pdf",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "key_deadlines": {
+            "value": {
+              "en": [
+                "Rabies vaccination from 12 weeks, valid from day 21",
+                "Certificate valid 10 days from issue",
+                "Rabies-risk origin: sample ≥ 30 days after vaccination, entry ≥ 90 days (3 months) after the sample",
+                "FSVO permit for direct flights from rabies-risk countries: ≥ 21 days before arrival",
+                "Authorised person: owner travels within 5 days before or after the pet",
+                "Maximum 5 dogs, cats and ferrets"
+              ],
+              "fr": [
+                "Vaccination antirabique dès 12 semaines, valide à partir du 21e jour",
+                "Certificat valable 10 jours à compter de la délivrance",
+                "Origine à risque de rage : prélèvement ≥ 30 jours après la vaccination, entrée ≥ 90 jours (3 mois) après le prélèvement",
+                "Permis de l’OSAV pour un vol direct depuis un pays à risque : ≥ 21 jours avant l’arrivée",
+                "Personne autorisée : le propriétaire voyage dans les 5 jours avant ou après l’animal",
+                "Maximum 5 chiens, chats et furets"
+              ],
+              "de": [
+                "Tollwutimpfung ab 12 Wochen, gültig ab dem 21. Tag",
+                "Bescheinigung 10 Tage ab Ausstellung gültig",
+                "Herkunft aus Tollwut-Risikoland: Probe ≥ 30 Tage nach der Impfung, Einreise ≥ 90 Tage (3 Monate) nach der Probe",
+                "BLV-Bewilligung für Direktflüge aus Risikoländern: ≥ 21 Tage vor der Ankunft",
+                "Ermächtigte Person: Eigentümer reist innerhalb von 5 Tagen vor oder nach dem Tier",
+                "Höchstens 5 Hunde, Katzen und Frettchen"
+              ],
+              "es": [
+                "Vacuna antirrábica desde las 12 semanas, válida desde el día 21",
+                "Certificado válido 10 días desde su expedición",
+                "Origen con riesgo de rabia: muestra ≥ 30 días tras la vacuna, entrada ≥ 90 días (3 meses) tras la muestra",
+                "Permiso de la OSAV para vuelos directos desde países con riesgo: ≥ 21 días antes de la llegada",
+                "Persona autorizada: el propietario viaja en los 5 días anteriores o posteriores al animal",
+                "Máximo 5 perros, gatos y hurones"
+              ],
+              "it": [
+                "Vaccinazione antirabbica da 12 settimane, valida dal 21° giorno",
+                "Certificato valido 10 giorni dal rilascio",
+                "Origine a rischio rabbia: prelievo ≥ 30 giorni dopo la vaccinazione, ingresso ≥ 90 giorni (3 mesi) dopo il prelievo",
+                "Permesso dell’USAV per voli diretti da paesi a rischio: ≥ 21 giorni prima dell’arrivo",
+                "Persona autorizzata: il proprietario viaggia entro 5 giorni prima o dopo l’animale",
+                "Massimo 5 cani, gatti e furetti"
+              ],
+              "ja": [
+                "狂犬病ワクチンは生後12週から、21日目から有効",
+                "証明書は発行日から10日間有効",
+                "狂犬病リスク国から：接種から30日以降に採血、採血から90日（3か月）以降に入国",
+                "リスク国からの直行便のFSVO許可：到着の21日以上前",
+                "委任された人：飼い主はペットの5日前から5日後までの間に渡航",
+                "犬・猫・フェレットは最大5頭"
+              ]
+            },
+            "verified": true,
+            "source": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2014/755/20261115/de/pdf-a/fedlex-data-admin-ch-eli-cc-2014-755-20261115-de-pdf-a.pdf",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          }
+        }
+      },
+      "official_fees": {
+        "fsvo_permit_rabies_risk_direct_flight": {
+          "chf": 60,
+          "verified": true,
+          "source": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1985/1727_1727_1727/20251201/de/pdf-a/fedlex-data-admin-ch-eli-cc-1985-1727_1727_1727-20251201-de-pdf-a.pdf",
+          "checked": "2026-12-23",
+          "label": "Official rule",
+          "note": "Gebührenverordnung BLV art. 18 al. 1 : permis selon l’EDAV-Ht = 60 francs ; annulation 20 francs. Concerne le permis exigé pour un vol direct depuis un pays à risque de rage (EDAV-Ht art. 14 al. 4)."
+        },
+        "measures_non_compliant_animal": {
+          "chf": 120,
+          "verified": true,
+          "source": "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1985/1727_1727_1727/20251201/de/pdf-a/fedlex-data-admin-ch-eli-cc-1985-1727_1727_1727-20251201-de-pdf-a.pdf",
+          "checked": "2026-12-23",
+          "label": "Official rule",
+          "note": "Gebührenverordnung BLV art. 17b : mesures selon EDAV-Ht art. 30."
+        },
+        "entry_check_accompanied_pet": {
+          "value": null,
+          "verified": false,
+          "status": "not_published",
+          "source": "https://www.blv.admin.ch/en/travelling-with-dogs-cats-and-ferrets",
+          "checked": "2026-12-23",
+          "note": "Pages BLV et BAZG lues le 23/12/2026 : aucun montant pour le contrôle d’entrée d’un animal de compagnie accompagné. Ne pas reprendre le CHF 88 de la GTK, qui vise les envois commerciaux.",
+          "display_label": {
+            "en": "Not published by official authority, check before travel",
+            "fr": "Non publié par l'autorité officielle, à vérifier avant de voyager",
+            "de": "Von der zuständigen Behörde nicht veröffentlicht, vor der Reise prüfen",
+            "es": "No publicado por la autoridad oficial; consulte antes de viajar",
+            "it": "Non pubblicato dall'autorità ufficiale, verifichi prima di partire",
+            "ja": "公式当局による公表なし。渡航前にご確認ください"
+          }
+        },
+        "deposit_docked_dog_short_stay": {
+          "value": null,
+          "verified": false,
+          "status": "not_published",
+          "source": "https://www.blv.admin.ch/dam/en/sd-web/f5q4AHXO7rCo/fragen-antworten-rund-um-coupierte-hunde-db.pdf",
+          "checked": "2026-12-23",
+          "note": "La FAQ BLV indique une caution à la douane pour un court séjour, sans montant.",
+          "display_label": {
+            "en": "Not published by official authority, check before travel",
+            "fr": "Non publié par l'autorité officielle, à vérifier avant de voyager",
+            "de": "Von der zuständigen Behörde nicht veröffentlicht, vor der Reise prüfen",
+            "es": "No publicado por la autoridad oficial; consulte antes de viajar",
+            "it": "Non pubblicato dall'autorità ufficiale, verifichi prima di partire",
+            "ja": "公式当局による公表なし。渡航前にご確認ください"
+          }
+        },
+        "import_vat": {
+          "rate_percent": 8.1,
+          "threshold_chf": 150,
+          "verified": true,
+          "source": "https://www.bazg.admin.ch/de/mit-hund-und-katze-in-die-schweiz",
+          "checked": "2026-12-23",
+          "label": "Official rule",
+          "note": "Seulement si l’animal est importé définitivement (achat, déménagement hors conditions d’exonération) ; vacances, courts séjours et transit : sans formalités ni taxes."
+        }
+      }
+    },
+    "NL": {
+      "name": "Netherlands",
+      "country_page": "/countries/netherlands.html",
+      "authority": "NVWA (Netherlands Food and Consumer Product Safety Authority) ; Douane (Dutch Customs) ; RVO (dog registration)",
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": {
+              "en": "Microchip meeting the EU ISO standards, implanted before the rabies vaccination or on the same day before the vaccine is given; chip number and implantation or reading date on the certificate or EU pet passport. Readable tattoo accepted only if applied before 3 July 2011. Non-ISO chip: the owner provides a reader.",
+              "fr": "Puce conforme aux normes ISO de l'UE, implantée avant la vaccination antirabique ou le même jour avant l'injection ; numéro de puce et date d'implantation ou de lecture sur le certificat ou le passeport européen. Tatouage lisible accepté seulement s'il a été réalisé avant le 3 juillet 2011. Puce non ISO : le propriétaire fournit un lecteur.",
+              "de": "Mikrochip nach den ISO-Normen der EU, eingesetzt vor der Tollwutimpfung oder am selben Tag vor der Impfung; Chipnummer und Datum der Implantation oder des Ablesens in der Bescheinigung oder im EU-Heimtierausweis. Lesbare Tätowierung nur anerkannt, wenn vor dem 3. Juli 2011 vorgenommen. Nicht-ISO-Chip: die Halterin oder der Halter stellt ein Lesegerät.",
+              "es": "Microchip conforme a las normas ISO de la UE, implantado antes de la vacuna antirrábica o el mismo día antes de administrarla; número del chip y fecha de implantación o lectura en el certificado o el pasaporte europeo. Tatuaje legible aceptado solo si se realizó antes del 3 de julio de 2011. Chip no ISO: el propietario proporciona un lector.",
+              "it": "Microchip conforme alle norme ISO dell'UE, impiantato prima della vaccinazione antirabbica o lo stesso giorno prima della somministrazione; numero del chip e data di impianto o lettura sul certificato o sul passaporto europeo. Tatuaggio leggibile accettato solo se applicato prima del 3 luglio 2011. Chip non ISO: il proprietario fornisce un lettore.",
+              "ja": "EUのISO規格に適合したマイクロチップ。狂犬病ワクチン接種より前、または同じ日の接種前に装着。チップ番号と装着日または読み取り日を証明書またはEUペットパスポートに記載。判読可能な入れ墨は2011年7月3日より前に施された場合のみ認められます。ISO非適合チップの場合、飼い主がリーダーを用意します。"
+            },
+            "verified": true,
+            "source": "https://www.nvwa.nl/onderwerpen/dier/op-reis-met-mijn-huisdier/dier-mee-uit-land-buiten-eu/hond-of-kat",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": {
+              "en": "First rabies vaccination from 12 weeks of age, valid 21 days later; a booster given while the previous vaccination is still valid is valid immediately. Valid only if the animal was already chipped.",
+              "fr": "Première vaccination antirabique dès 12 semaines, valide 21 jours plus tard ; un rappel fait pendant la validité de la vaccination précédente est valide immédiatement. Valide seulement si l'animal était déjà pucé.",
+              "de": "Erste Tollwutimpfung ab 12 Wochen, 21 Tage später gültig; eine Auffrischungsimpfung während der Gültigkeit der vorherigen Impfung gilt sofort. Nur gültig, wenn das Tier bereits gechippt war.",
+              "es": "Primera vacuna antirrábica a partir de las 12 semanas, válida 21 días después; una revacunación durante la validez de la vacuna anterior es válida de inmediato. Válida solo si el animal ya tenía microchip.",
+              "it": "Prima vaccinazione antirabbica a partire da 12 settimane, valida 21 giorni dopo; un richiamo durante la validità della vaccinazione precedente è valido immediatamente. Valida solo se l'animale era già identificato con microchip.",
+              "ja": "最初の狂犬病ワクチンは生後12週から接種でき、21日後に有効。前回のワクチンが有効なうちの追加接種はすぐに有効。動物がすでにチップを装着している場合のみ有効。"
+            },
+            "verified": true,
+            "source": "https://www.nvwa.nl/onderwerpen/dier/op-reis-met-mijn-huisdier/dier-mee-uit-land-buiten-eu/hond-of-kat",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": {
+              "en": "From the EU or a listed third country: entry from 21 days after the primary rabies vaccination (not needed if the previous vaccination was still valid). From an unlisted country such as South Korea: at least 90 days after the blood sample.",
+              "fr": "Depuis l'UE ou un pays tiers listé : entrée à partir de 21 jours après la primo-vaccination antirabique (inutile si la vaccination précédente était encore valide). Depuis un pays non listé comme la Corée du Sud : au moins 90 jours après le prélèvement.",
+              "de": "Aus der EU oder einem gelisteten Drittland: Einreise ab 21 Tagen nach der ersten Tollwutimpfung (nicht nötig, wenn die vorherige Impfung noch gültig war). Aus einem nicht gelisteten Land wie Südkorea: mindestens 90 Tage nach der Blutentnahme.",
+              "es": "Desde la UE o un tercer país incluido en la lista: entrada a partir de 21 días después de la primovacunación antirrábica (no necesario si la vacuna anterior seguía siendo válida). Desde un país no incluido como Corea del Sur: al menos 90 días después de la muestra.",
+              "it": "Dall'UE o da un paese terzo elencato: ingresso a partire da 21 giorni dopo la prima vaccinazione antirabbica (non necessario se la vaccinazione precedente era ancora valida). Da un paese non elencato come la Corea del Sud: almeno 90 giorni dal prelievo.",
+              "ja": "EUまたはリスト掲載のEU域外国から：初回狂犬病ワクチン接種から21日後以降に入国（前回のワクチンが有効だった場合は不要）。韓国などリスト外の国から：採血から少なくとも90日後。"
+            },
+            "verified": true,
+            "source": "https://www.nvwa.nl/onderwerpen/dier/op-reis-met-mijn-huisdier/dier-mee-uit-land-buiten-eu/hond-of-kat",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": "Only from third countries not listed in Annex I or II of Implementing Regulation (EU) 2026/636; the United States, Canada, Great Britain and Japan are listed (no titer); South Korea is not listed",
+              "sample_min_days_after_vaccination": 30,
+              "threshold_iu_ml": 0.5,
+              "lab": "EU-approved laboratory",
+              "wait_after_blood_draw_days": 90
+            },
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": {
+              "en": "From the EU: EU pet passport. From a non-EU country: EU animal health certificate (Annex III to Implementing Regulation (EU) 2026/705) issued by an official veterinarian of the country of departure, plus the owner's declaration; an EU pet passport is accepted only if the animal was in the EU before and its rabies vaccinations were recorded by an EU veterinarian. Valid 10 days from issue until the check on arrival; for further movement in the EU, 6 months from the checks at the travellers' point of entry or until the rabies vaccination expires, whichever is earlier.",
+              "fr": "Depuis l'UE : passeport européen pour animal de compagnie. Depuis un pays hors UE : certificat sanitaire UE (annexe III du règlement d'exécution (UE) 2026/705) délivré par un vétérinaire officiel du pays de départ, plus la déclaration du propriétaire ; un passeport européen n'est accepté que si l'animal a déjà séjourné dans l'UE et si ses vaccinations antirabiques ont été inscrites par un vétérinaire de l'UE. Valable 10 jours à compter de la délivrance jusqu'au contrôle à l'arrivée ; pour la suite du voyage dans l'UE, 6 mois à compter des contrôles au point d'entrée des voyageurs ou jusqu'à l'expiration de la vaccination antirabique, si elle intervient plus tôt.",
+              "de": "Aus der EU: EU-Heimtierausweis. Aus einem Nicht-EU-Land: EU-Gesundheitsbescheinigung (Anhang III der Durchführungsverordnung (EU) 2026/705) eines amtlichen Tierarztes des Abreiselandes plus Erklärung der Halterin oder des Halters; ein EU-Heimtierausweis wird nur anerkannt, wenn das Tier schon in der EU war und seine Tollwutimpfungen von einem EU-Tierarzt eingetragen wurden. Gültig 10 Tage ab Ausstellung bis zur Kontrolle bei der Ankunft; für die Weiterreise in der EU 6 Monate ab den Kontrollen am Eingangsort für Reisende oder bis zum Ablauf der Tollwutimpfung, je nachdem, was früher eintritt.",
+              "es": "Desde la UE: pasaporte europeo para animales de compañía. Desde un país no perteneciente a la UE: certificado sanitario de la UE (anexo III del Reglamento de Ejecución (UE) 2026/705) expedido por un veterinario oficial del país de salida, más la declaración del propietario; un pasaporte europeo solo se acepta si el animal ya estuvo en la UE y sus vacunas antirrábicas fueron anotadas por un veterinario de la UE. Válido 10 días desde la expedición hasta el control a la llegada; para continuar el viaje en la UE, 6 meses desde los controles en el punto de entrada de viajeros o hasta que caduque la vacuna antirrábica, si ocurre antes.",
+              "it": "Dall'UE: passaporto europeo per animali da compagnia. Da un paese extra UE: certificato sanitario UE (allegato III del regolamento di esecuzione (UE) 2026/705) rilasciato da un veterinario ufficiale del paese di partenza, più la dichiarazione del proprietario; un passaporto europeo è accettato solo se l'animale è già stato nell'UE e le sue vaccinazioni antirabbiche sono state registrate da un veterinario dell'UE. Valido 10 giorni dal rilascio fino al controllo all'arrivo; per proseguire il viaggio nell'UE, 6 mesi dai controlli al punto d'ingresso dei viaggiatori o fino alla scadenza della vaccinazione antirabbica, se precedente.",
+              "ja": "EUから：EUペットパスポート。EU域外国から：出発国の公的獣医師が発行したEU動物衛生証明書（実施規則（EU）2026/705附属書III）と飼い主の申告書。EUペットパスポートは、動物が以前EU域内に滞在し、狂犬病ワクチンがEU域内の獣医師によって記録されている場合のみ認められます。発行日から到着時の検査まで10日間有効。EU域内での移動については、渡航者用入国地点での検査日から6か月、または狂犬病ワクチンの有効期限まで、いずれか早い日まで有効。"
+            },
+            "verified": true,
+            "source": "https://english.nvwa.nl/topics/animal-health/travelling-to-the-netherlands-with-your-dog-or-cat/travelling-from-third-countries-to-the-netherlands",
+            "checked": "2026-12-23",
+            "label": "Official rule",
+            "note": "La page anglaise NVWA (lue le 23/12/2026) indique encore « 4 months » pour la circulation dans l'UE ; le règlement (UE) 2026/131, le règlement (UE) 2026/705 et la page de la Commission européenne indiquent 6 mois : valeur retenue 6 mois."
+          },
+          "endorsement": {
+            "value": {
+              "en": "The EU animal health certificate must be numbered and signed and stamped on every page by an official veterinarian of the country of departure.",
+              "fr": "Le certificat sanitaire UE doit être numéroté, signé et tamponné sur chaque page par un vétérinaire officiel du pays de départ.",
+              "de": "Die EU-Gesundheitsbescheinigung muss von einem amtlichen Tierarzt des Abreiselandes nummeriert und auf jeder Seite unterschrieben und gestempelt sein.",
+              "es": "El certificado sanitario de la UE debe estar numerado y firmado y sellado en cada página por un veterinario oficial del país de salida.",
+              "it": "Il certificato sanitario UE deve essere numerato e firmato e timbrato su ogni pagina da un veterinario ufficiale del paese di partenza.",
+              "ja": "EU動物衛生証明書は、出発国の公的獣医師により番号が付けられ、各ページに署名と押印が必要です。"
+            },
+            "verified": true,
+            "source": "https://www.nvwa.nl/onderwerpen/dier/op-reis-met-mijn-huisdier/dier-mee-uit-land-buiten-eu/hond-of-kat",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": {
+              "en": "No import permit is required by the NVWA for an accompanied pet on a non-commercial journey; no advance notification to the NVWA is needed.",
+              "fr": "Aucun permis d'importation n'est exigé par la NVWA pour un animal accompagné lors d'un voyage non commercial ; aucune notification préalable à la NVWA n'est nécessaire.",
+              "de": "Für ein begleitetes Haustier auf einer nichtkommerziellen Reise verlangt die NVWA keine Einfuhrgenehmigung; eine Voranmeldung bei der NVWA ist nicht erforderlich.",
+              "es": "La NVWA no exige ningún permiso de importación para una mascota acompañada en un viaje no comercial; no es necesaria una notificación previa a la NVWA.",
+              "it": "La NVWA non richiede alcun permesso d'importazione per un animale accompagnato in un viaggio non commerciale; non è necessaria alcuna notifica preventiva alla NVWA.",
+              "ja": "NVWAは、非商業的な渡航で同伴するペットに輸入許可を求めていません。NVWAへの事前通知も不要です。"
+            },
+            "verified": true,
+            "source": "https://english.nvwa.nl/topics/animal-health/travelling-to-the-netherlands-with-your-dog-or-cat/travelling-from-third-countries-to-the-netherlands",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": {
+              "en": "No routine quarantine if the pet meets the EU import requirements. A non-compliant pet is handed by Customs to NVWA inspectors, who decide on quarantine or return to the country of origin, at the owner's expense.",
+              "fr": "Pas de quarantaine systématique si l'animal remplit les conditions d'importation de l'UE. Un animal non conforme est remis par la douane aux inspecteurs de la NVWA, qui décident de la quarantaine ou du renvoi vers le pays d'origine, aux frais du propriétaire.",
+              "de": "Keine routinemäßige Quarantäne, wenn das Tier die EU-Einfuhrbestimmungen erfüllt. Ein nicht konformes Tier wird vom Zoll an die NVWA-Inspektoren übergeben, die über Quarantäne oder Rücksendung in das Herkunftsland entscheiden, auf Kosten der Halterin oder des Halters.",
+              "es": "Sin cuarentena rutinaria si la mascota cumple los requisitos de importación de la UE. Una mascota no conforme es entregada por la aduana a los inspectores de la NVWA, que deciden la cuarentena o la devolución al país de origen, a costa del propietario.",
+              "it": "Nessuna quarantena sistematica se l'animale soddisfa i requisiti d'importazione dell'UE. Un animale non conforme viene consegnato dalla dogana agli ispettori della NVWA, che decidono la quarantena o il rinvio nel paese d'origine, a spese del proprietario.",
+              "ja": "EUの輸入要件を満たしていれば通常の隔離はありません。不適合のペットは税関からNVWAの検査官に引き渡され、隔離か出発国への送還かが決定されます。費用は飼い主の負担です。"
+            },
+            "verified": true,
+            "source": "https://english.nvwa.nl/topics/animal-health/travelling-to-the-netherlands-with-your-dog-or-cat/travelling-from-third-countries-to-the-netherlands",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "parasite_treatment": {
+            "value": {
+              "en": "No tapeworm treatment is required for entry into the Netherlands; it is required only for dogs travelling on to Finland, Ireland, Malta, Norway, Northern Ireland or Great Britain.",
+              "fr": "Aucun traitement contre le ténia n'est exigé pour entrer aux Pays-Bas ; il n'est exigé que pour les chiens qui poursuivent vers la Finlande, l'Irlande, Malte, la Norvège, l'Irlande du Nord ou la Grande-Bretagne.",
+              "de": "Für die Einreise in die Niederlande ist keine Bandwurmbehandlung erforderlich; sie ist nur für Hunde erforderlich, die nach Finnland, Irland, Malta, Norwegen, Nordirland oder Großbritannien weiterreisen.",
+              "es": "No se exige tratamiento contra la tenia para entrar en los Países Bajos; solo se exige a los perros que continúan hacia Finlandia, Irlanda, Malta, Noruega, Irlanda del Norte o Gran Bretaña.",
+              "it": "Nessun trattamento contro la tenia è richiesto per entrare nei Paesi Bassi; è richiesto solo per i cani che proseguono verso Finlandia, Irlanda, Malta, Norvegia, Irlanda del Nord o Gran Bretagna.",
+              "ja": "オランダへの入国に条虫駆除は不要です。フィンランド、アイルランド、マルタ、ノルウェー、北アイルランド、グレートブリテンへ乗り継ぐ犬にのみ必要です。"
+            },
+            "verified": true,
+            "source": "https://www.nvwa.nl/onderwerpen/dier/op-reis-met-mijn-huisdier/dier-mee-uit-land-buiten-eu/hond-of-kat",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": {
+              "en": "No national ban on dog breeds: the former national Regeling agressieve dieren ceased to apply on 1 January 2009. Municipal rules apply; in Amsterdam dogs must be on a leash, and a dog declared dangerous or a nuisance because of its behaviour must be on a short leash or short leash and muzzle.",
+              "fr": "Pas d'interdiction nationale de races de chiens : l'ancienne réglementation nationale Regeling agressieve dieren a cessé de s'appliquer le 1er janvier 2009. Des règles municipales s'appliquent ; à Amsterdam, les chiens doivent être en laisse, et un chien déclaré dangereux ou gênant en raison de son comportement doit être en laisse courte, ou en laisse courte et muselé.",
+              "de": "Kein nationales Verbot von Hunderassen: die frühere nationale Regeling agressieve dieren ist seit dem 1. Januar 2009 außer Kraft. Es gelten kommunale Regeln; in Amsterdam müssen Hunde an der Leine geführt werden, und ein wegen seines Verhaltens als gefährlich oder lästig eingestufter Hund muss kurz angeleint oder kurz angeleint und mit Maulkorb geführt werden.",
+              "es": "Sin prohibición nacional de razas de perros: la antigua norma nacional Regeling agressieve dieren dejó de aplicarse el 1 de enero de 2009. Se aplican normas municipales; en Ámsterdam los perros deben ir con correa, y un perro declarado peligroso o molesto por su comportamiento debe ir con correa corta, o con correa corta y bozal.",
+              "it": "Nessun divieto nazionale di razze canine: la precedente normativa nazionale Regeling agressieve dieren ha cessato di applicarsi il 1° gennaio 2009. Si applicano regole comunali; ad Amsterdam i cani devono essere al guinzaglio, e un cane dichiarato pericoloso o molesto per il suo comportamento deve essere tenuto con guinzaglio corto, o con guinzaglio corto e museruola.",
+              "ja": "国による犬種の禁止はありません。旧国家規則Regeling agressieve dierenは2009年1月1日に失効しました。自治体の規則が適用されます。アムステルダムでは犬をリードにつなぐ必要があり、行動のために危険または迷惑とされた犬は短いリード、または短いリードと口輪が必要です。"
+            },
+            "verified": true,
+            "source": "https://lokaleregelgeving.overheid.nl/CVDR72510",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "key_deadlines": {
+            "value": {
+              "en": "Rabies vaccination from 12 weeks, valid after 21 days; minimum age 15 weeks to enter the Netherlands; certificate valid 10 days for entry and 6 months for further movement in the EU; owner travels within 5 days of the pet; titer from unlisted countries: sample at least 30 days after vaccination, then 90 days before travel; dog staying 3 months or more: registration within 2 weeks of arrival.",
+              "fr": "Vaccination antirabique dès 12 semaines, valide après 21 jours ; âge minimum de 15 semaines pour entrer aux Pays-Bas ; certificat valable 10 jours pour l'entrée et 6 mois pour la suite du voyage dans l'UE ; le propriétaire voyage dans les 5 jours autour de l'animal ; titrage depuis les pays non listés : prélèvement au moins 30 jours après la vaccination, puis 90 jours avant le voyage ; chien restant 3 mois ou plus : enregistrement dans les 2 semaines suivant l'arrivée.",
+              "de": "Tollwutimpfung ab 12 Wochen, nach 21 Tagen gültig; Mindestalter 15 Wochen für die Einreise in die Niederlande; Bescheinigung 10 Tage für die Einreise und 6 Monate für die Weiterreise in der EU gültig; Halterin oder Halter reist innerhalb von 5 Tagen um das Tier; Titer aus nicht gelisteten Ländern: Blutentnahme mindestens 30 Tage nach der Impfung, dann 90 Tage vor der Reise; Hund mit Aufenthalt von 3 Monaten oder mehr: Registrierung innerhalb von 2 Wochen nach Ankunft.",
+              "es": "Vacuna antirrábica a partir de las 12 semanas, válida tras 21 días; edad mínima de 15 semanas para entrar en los Países Bajos; certificado válido 10 días para la entrada y 6 meses para continuar el viaje en la UE; el propietario viaja en los 5 días en torno a la mascota; titulación desde países no incluidos: muestra al menos 30 días después de la vacuna, luego 90 días antes del viaje; perro que permanece 3 meses o más: registro en las 2 semanas siguientes a la llegada.",
+              "it": "Vaccinazione antirabbica a partire da 12 settimane, valida dopo 21 giorni; età minima di 15 settimane per entrare nei Paesi Bassi; certificato valido 10 giorni per l'ingresso e 6 mesi per proseguire il viaggio nell'UE; il proprietario viaggia entro 5 giorni dall'animale; titolazione dai paesi non elencati: prelievo almeno 30 giorni dopo la vaccinazione, poi 90 giorni prima del viaggio; cane che resta 3 mesi o più: registrazione entro 2 settimane dall'arrivo.",
+              "ja": "狂犬病ワクチンは生後12週から接種でき、21日後に有効。オランダ入国の最低年齢は生後15週。証明書は入国には10日間、EU域内での移動には6か月間有効。飼い主はペットの前後5日以内に移動。リスト外の国からの抗体検査：接種から少なくとも30日後に採血し、その後90日待って渡航。3か月以上滞在する犬：到着後2週間以内に登録。"
+            },
+            "verified": true,
+            "source": "https://english.nvwa.nl/topics/animal-health/travelling-to-the-netherlands-with-your-dog-or-cat/travelling-from-third-countries-to-the-netherlands",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          }
+        },
+        "cat": {
+          "microchip": {
+            "value": {
+              "en": "Microchip meeting the EU ISO standards, implanted before the rabies vaccination or on the same day before the vaccine is given; chip number and implantation or reading date on the certificate or EU pet passport. Readable tattoo accepted only if applied before 3 July 2011. Non-ISO chip: the owner provides a reader.",
+              "fr": "Puce conforme aux normes ISO de l'UE, implantée avant la vaccination antirabique ou le même jour avant l'injection ; numéro de puce et date d'implantation ou de lecture sur le certificat ou le passeport européen. Tatouage lisible accepté seulement s'il a été réalisé avant le 3 juillet 2011. Puce non ISO : le propriétaire fournit un lecteur.",
+              "de": "Mikrochip nach den ISO-Normen der EU, eingesetzt vor der Tollwutimpfung oder am selben Tag vor der Impfung; Chipnummer und Datum der Implantation oder des Ablesens in der Bescheinigung oder im EU-Heimtierausweis. Lesbare Tätowierung nur anerkannt, wenn vor dem 3. Juli 2011 vorgenommen. Nicht-ISO-Chip: die Halterin oder der Halter stellt ein Lesegerät.",
+              "es": "Microchip conforme a las normas ISO de la UE, implantado antes de la vacuna antirrábica o el mismo día antes de administrarla; número del chip y fecha de implantación o lectura en el certificado o el pasaporte europeo. Tatuaje legible aceptado solo si se realizó antes del 3 de julio de 2011. Chip no ISO: el propietario proporciona un lector.",
+              "it": "Microchip conforme alle norme ISO dell'UE, impiantato prima della vaccinazione antirabbica o lo stesso giorno prima della somministrazione; numero del chip e data di impianto o lettura sul certificato o sul passaporto europeo. Tatuaggio leggibile accettato solo se applicato prima del 3 luglio 2011. Chip non ISO: il proprietario fornisce un lettore.",
+              "ja": "EUのISO規格に適合したマイクロチップ。狂犬病ワクチン接種より前、または同じ日の接種前に装着。チップ番号と装着日または読み取り日を証明書またはEUペットパスポートに記載。判読可能な入れ墨は2011年7月3日より前に施された場合のみ認められます。ISO非適合チップの場合、飼い主がリーダーを用意します。"
+            },
+            "verified": true,
+            "source": "https://www.nvwa.nl/onderwerpen/dier/op-reis-met-mijn-huisdier/dier-mee-uit-land-buiten-eu/hond-of-kat",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": {
+              "en": "First rabies vaccination from 12 weeks of age, valid 21 days later; a booster given while the previous vaccination is still valid is valid immediately. Valid only if the animal was already chipped.",
+              "fr": "Première vaccination antirabique dès 12 semaines, valide 21 jours plus tard ; un rappel fait pendant la validité de la vaccination précédente est valide immédiatement. Valide seulement si l'animal était déjà pucé.",
+              "de": "Erste Tollwutimpfung ab 12 Wochen, 21 Tage später gültig; eine Auffrischungsimpfung während der Gültigkeit der vorherigen Impfung gilt sofort. Nur gültig, wenn das Tier bereits gechippt war.",
+              "es": "Primera vacuna antirrábica a partir de las 12 semanas, válida 21 días después; una revacunación durante la validez de la vacuna anterior es válida de inmediato. Válida solo si el animal ya tenía microchip.",
+              "it": "Prima vaccinazione antirabbica a partire da 12 settimane, valida 21 giorni dopo; un richiamo durante la validità della vaccinazione precedente è valido immediatamente. Valida solo se l'animale era già identificato con microchip.",
+              "ja": "最初の狂犬病ワクチンは生後12週から接種でき、21日後に有効。前回のワクチンが有効なうちの追加接種はすぐに有効。動物がすでにチップを装着している場合のみ有効。"
+            },
+            "verified": true,
+            "source": "https://www.nvwa.nl/onderwerpen/dier/op-reis-met-mijn-huisdier/dier-mee-uit-land-buiten-eu/hond-of-kat",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": {
+              "en": "From the EU or a listed third country: entry from 21 days after the primary rabies vaccination (not needed if the previous vaccination was still valid). From an unlisted country such as South Korea: at least 90 days after the blood sample.",
+              "fr": "Depuis l'UE ou un pays tiers listé : entrée à partir de 21 jours après la primo-vaccination antirabique (inutile si la vaccination précédente était encore valide). Depuis un pays non listé comme la Corée du Sud : au moins 90 jours après le prélèvement.",
+              "de": "Aus der EU oder einem gelisteten Drittland: Einreise ab 21 Tagen nach der ersten Tollwutimpfung (nicht nötig, wenn die vorherige Impfung noch gültig war). Aus einem nicht gelisteten Land wie Südkorea: mindestens 90 Tage nach der Blutentnahme.",
+              "es": "Desde la UE o un tercer país incluido en la lista: entrada a partir de 21 días después de la primovacunación antirrábica (no necesario si la vacuna anterior seguía siendo válida). Desde un país no incluido como Corea del Sur: al menos 90 días después de la muestra.",
+              "it": "Dall'UE o da un paese terzo elencato: ingresso a partire da 21 giorni dopo la prima vaccinazione antirabbica (non necessario se la vaccinazione precedente era ancora valida). Da un paese non elencato come la Corea del Sud: almeno 90 giorni dal prelievo.",
+              "ja": "EUまたはリスト掲載のEU域外国から：初回狂犬病ワクチン接種から21日後以降に入国（前回のワクチンが有効だった場合は不要）。韓国などリスト外の国から：採血から少なくとも90日後。"
+            },
+            "verified": true,
+            "source": "https://www.nvwa.nl/onderwerpen/dier/op-reis-met-mijn-huisdier/dier-mee-uit-land-buiten-eu/hond-of-kat",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "required": "conditional",
+              "condition": "Only from third countries not listed in Annex I or II of Implementing Regulation (EU) 2026/636; the United States, Canada, Great Britain and Japan are listed (no titer); South Korea is not listed",
+              "sample_min_days_after_vaccination": 30,
+              "threshold_iu_ml": 0.5,
+              "lab": "EU-approved laboratory",
+              "wait_after_blood_draw_days": 90
+            },
+            "verified": true,
+            "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": {
+              "en": "From the EU: EU pet passport. From a non-EU country: EU animal health certificate (Annex III to Implementing Regulation (EU) 2026/705) issued by an official veterinarian of the country of departure, plus the owner's declaration; an EU pet passport is accepted only if the animal was in the EU before and its rabies vaccinations were recorded by an EU veterinarian. Valid 10 days from issue until the check on arrival; for further movement in the EU, 6 months from the checks at the travellers' point of entry or until the rabies vaccination expires, whichever is earlier.",
+              "fr": "Depuis l'UE : passeport européen pour animal de compagnie. Depuis un pays hors UE : certificat sanitaire UE (annexe III du règlement d'exécution (UE) 2026/705) délivré par un vétérinaire officiel du pays de départ, plus la déclaration du propriétaire ; un passeport européen n'est accepté que si l'animal a déjà séjourné dans l'UE et si ses vaccinations antirabiques ont été inscrites par un vétérinaire de l'UE. Valable 10 jours à compter de la délivrance jusqu'au contrôle à l'arrivée ; pour la suite du voyage dans l'UE, 6 mois à compter des contrôles au point d'entrée des voyageurs ou jusqu'à l'expiration de la vaccination antirabique, si elle intervient plus tôt.",
+              "de": "Aus der EU: EU-Heimtierausweis. Aus einem Nicht-EU-Land: EU-Gesundheitsbescheinigung (Anhang III der Durchführungsverordnung (EU) 2026/705) eines amtlichen Tierarztes des Abreiselandes plus Erklärung der Halterin oder des Halters; ein EU-Heimtierausweis wird nur anerkannt, wenn das Tier schon in der EU war und seine Tollwutimpfungen von einem EU-Tierarzt eingetragen wurden. Gültig 10 Tage ab Ausstellung bis zur Kontrolle bei der Ankunft; für die Weiterreise in der EU 6 Monate ab den Kontrollen am Eingangsort für Reisende oder bis zum Ablauf der Tollwutimpfung, je nachdem, was früher eintritt.",
+              "es": "Desde la UE: pasaporte europeo para animales de compañía. Desde un país no perteneciente a la UE: certificado sanitario de la UE (anexo III del Reglamento de Ejecución (UE) 2026/705) expedido por un veterinario oficial del país de salida, más la declaración del propietario; un pasaporte europeo solo se acepta si el animal ya estuvo en la UE y sus vacunas antirrábicas fueron anotadas por un veterinario de la UE. Válido 10 días desde la expedición hasta el control a la llegada; para continuar el viaje en la UE, 6 meses desde los controles en el punto de entrada de viajeros o hasta que caduque la vacuna antirrábica, si ocurre antes.",
+              "it": "Dall'UE: passaporto europeo per animali da compagnia. Da un paese extra UE: certificato sanitario UE (allegato III del regolamento di esecuzione (UE) 2026/705) rilasciato da un veterinario ufficiale del paese di partenza, più la dichiarazione del proprietario; un passaporto europeo è accettato solo se l'animale è già stato nell'UE e le sue vaccinazioni antirabbiche sono state registrate da un veterinario dell'UE. Valido 10 giorni dal rilascio fino al controllo all'arrivo; per proseguire il viaggio nell'UE, 6 mesi dai controlli al punto d'ingresso dei viaggiatori o fino alla scadenza della vaccinazione antirabbica, se precedente.",
+              "ja": "EUから：EUペットパスポート。EU域外国から：出発国の公的獣医師が発行したEU動物衛生証明書（実施規則（EU）2026/705附属書III）と飼い主の申告書。EUペットパスポートは、動物が以前EU域内に滞在し、狂犬病ワクチンがEU域内の獣医師によって記録されている場合のみ認められます。発行日から到着時の検査まで10日間有効。EU域内での移動については、渡航者用入国地点での検査日から6か月、または狂犬病ワクチンの有効期限まで、いずれか早い日まで有効。"
+            },
+            "verified": true,
+            "source": "https://english.nvwa.nl/topics/animal-health/travelling-to-the-netherlands-with-your-dog-or-cat/travelling-from-third-countries-to-the-netherlands",
+            "checked": "2026-12-23",
+            "label": "Official rule",
+            "note": "La page anglaise NVWA (lue le 23/12/2026) indique encore « 4 months » pour la circulation dans l'UE ; le règlement (UE) 2026/131, le règlement (UE) 2026/705 et la page de la Commission européenne indiquent 6 mois : valeur retenue 6 mois."
+          },
+          "endorsement": {
+            "value": {
+              "en": "The EU animal health certificate must be numbered and signed and stamped on every page by an official veterinarian of the country of departure.",
+              "fr": "Le certificat sanitaire UE doit être numéroté, signé et tamponné sur chaque page par un vétérinaire officiel du pays de départ.",
+              "de": "Die EU-Gesundheitsbescheinigung muss von einem amtlichen Tierarzt des Abreiselandes nummeriert und auf jeder Seite unterschrieben und gestempelt sein.",
+              "es": "El certificado sanitario de la UE debe estar numerado y firmado y sellado en cada página por un veterinario oficial del país de salida.",
+              "it": "Il certificato sanitario UE deve essere numerato e firmato e timbrato su ogni pagina da un veterinario ufficiale del paese di partenza.",
+              "ja": "EU動物衛生証明書は、出発国の公的獣医師により番号が付けられ、各ページに署名と押印が必要です。"
+            },
+            "verified": true,
+            "source": "https://www.nvwa.nl/onderwerpen/dier/op-reis-met-mijn-huisdier/dier-mee-uit-land-buiten-eu/hond-of-kat",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": {
+              "en": "No import permit is required by the NVWA for an accompanied pet on a non-commercial journey; no advance notification to the NVWA is needed.",
+              "fr": "Aucun permis d'importation n'est exigé par la NVWA pour un animal accompagné lors d'un voyage non commercial ; aucune notification préalable à la NVWA n'est nécessaire.",
+              "de": "Für ein begleitetes Haustier auf einer nichtkommerziellen Reise verlangt die NVWA keine Einfuhrgenehmigung; eine Voranmeldung bei der NVWA ist nicht erforderlich.",
+              "es": "La NVWA no exige ningún permiso de importación para una mascota acompañada en un viaje no comercial; no es necesaria una notificación previa a la NVWA.",
+              "it": "La NVWA non richiede alcun permesso d'importazione per un animale accompagnato in un viaggio non commerciale; non è necessaria alcuna notifica preventiva alla NVWA.",
+              "ja": "NVWAは、非商業的な渡航で同伴するペットに輸入許可を求めていません。NVWAへの事前通知も不要です。"
+            },
+            "verified": true,
+            "source": "https://english.nvwa.nl/topics/animal-health/travelling-to-the-netherlands-with-your-dog-or-cat/travelling-from-third-countries-to-the-netherlands",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": {
+              "en": "No routine quarantine if the pet meets the EU import requirements. A non-compliant pet is handed by Customs to NVWA inspectors, who decide on quarantine or return to the country of origin, at the owner's expense.",
+              "fr": "Pas de quarantaine systématique si l'animal remplit les conditions d'importation de l'UE. Un animal non conforme est remis par la douane aux inspecteurs de la NVWA, qui décident de la quarantaine ou du renvoi vers le pays d'origine, aux frais du propriétaire.",
+              "de": "Keine routinemäßige Quarantäne, wenn das Tier die EU-Einfuhrbestimmungen erfüllt. Ein nicht konformes Tier wird vom Zoll an die NVWA-Inspektoren übergeben, die über Quarantäne oder Rücksendung in das Herkunftsland entscheiden, auf Kosten der Halterin oder des Halters.",
+              "es": "Sin cuarentena rutinaria si la mascota cumple los requisitos de importación de la UE. Una mascota no conforme es entregada por la aduana a los inspectores de la NVWA, que deciden la cuarentena o la devolución al país de origen, a costa del propietario.",
+              "it": "Nessuna quarantena sistematica se l'animale soddisfa i requisiti d'importazione dell'UE. Un animale non conforme viene consegnato dalla dogana agli ispettori della NVWA, che decidono la quarantena o il rinvio nel paese d'origine, a spese del proprietario.",
+              "ja": "EUの輸入要件を満たしていれば通常の隔離はありません。不適合のペットは税関からNVWAの検査官に引き渡され、隔離か出発国への送還かが決定されます。費用は飼い主の負担です。"
+            },
+            "verified": true,
+            "source": "https://english.nvwa.nl/topics/animal-health/travelling-to-the-netherlands-with-your-dog-or-cat/travelling-from-third-countries-to-the-netherlands",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "parasite_treatment": {
+            "value": {
+              "en": "No parasite treatment is required for cats entering the Netherlands.",
+              "fr": "Aucun traitement antiparasitaire n'est exigé pour les chats entrant aux Pays-Bas.",
+              "de": "Für Katzen, die in die Niederlande einreisen, ist keine Parasitenbehandlung erforderlich.",
+              "es": "No se exige ningún tratamiento antiparasitario para los gatos que entran en los Países Bajos.",
+              "it": "Nessun trattamento antiparassitario è richiesto per i gatti che entrano nei Paesi Bassi.",
+              "ja": "オランダに入国する猫に寄生虫駆除は不要です。"
+            },
+            "verified": true,
+            "source": "https://www.nvwa.nl/onderwerpen/dier/op-reis-met-mijn-huisdier/dier-mee-uit-land-buiten-eu/hond-of-kat",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": {
+              "en": "Since 1 January 2026, hairless cats and cats with folded ears may not be kept in the Netherlands, including during a temporary stay, unless it can be proven that the cat was chipped before 1 January 2026.",
+              "fr": "Depuis le 1er janvier 2026, il est interdit de détenir aux Pays-Bas un chat nu ou un chat à oreilles pliées, y compris lors d'un séjour temporaire, sauf s'il peut être prouvé que le chat a été pucé avant le 1er janvier 2026.",
+              "de": "Seit dem 1. Januar 2026 dürfen Nacktkatzen und Katzen mit Faltohren in den Niederlanden nicht gehalten werden, auch nicht bei einem vorübergehenden Aufenthalt, außer es kann nachgewiesen werden, dass die Katze vor dem 1. Januar 2026 gechippt wurde.",
+              "es": "Desde el 1 de enero de 2026, no se permite tener en los Países Bajos gatos sin pelo ni gatos con orejas plegadas, tampoco durante una estancia temporal, salvo que pueda demostrarse que el gato fue identificado con microchip antes del 1 de enero de 2026.",
+              "it": "Dal 1° gennaio 2026 non è consentito tenere nei Paesi Bassi gatti senza pelo o gatti con orecchie piegate, anche durante un soggiorno temporaneo, salvo che si possa dimostrare che il gatto è stato identificato con microchip prima del 1° gennaio 2026.",
+              "ja": "2026年1月1日から、オランダでは無毛猫や折れ耳の猫を飼うことはできず、一時滞在中も同様です。ただし、その猫が2026年1月1日より前にチップを装着していたことを証明できる場合は例外です。"
+            },
+            "verified": true,
+            "source": "https://www.nvwa.nl/onderwerpen/dier/op-reis-met-mijn-huisdier/welk-dieren-mogen-niet-mee-op-reis",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          },
+          "key_deadlines": {
+            "value": {
+              "en": "Rabies vaccination from 12 weeks, valid after 21 days; minimum age 15 weeks to enter the Netherlands; certificate valid 10 days for entry and 6 months for further movement in the EU; owner travels within 5 days of the pet; titer from unlisted countries: sample at least 30 days after vaccination, then 90 days before travel; dog staying 3 months or more: registration within 2 weeks of arrival.",
+              "fr": "Vaccination antirabique dès 12 semaines, valide après 21 jours ; âge minimum de 15 semaines pour entrer aux Pays-Bas ; certificat valable 10 jours pour l'entrée et 6 mois pour la suite du voyage dans l'UE ; le propriétaire voyage dans les 5 jours autour de l'animal ; titrage depuis les pays non listés : prélèvement au moins 30 jours après la vaccination, puis 90 jours avant le voyage ; chien restant 3 mois ou plus : enregistrement dans les 2 semaines suivant l'arrivée.",
+              "de": "Tollwutimpfung ab 12 Wochen, nach 21 Tagen gültig; Mindestalter 15 Wochen für die Einreise in die Niederlande; Bescheinigung 10 Tage für die Einreise und 6 Monate für die Weiterreise in der EU gültig; Halterin oder Halter reist innerhalb von 5 Tagen um das Tier; Titer aus nicht gelisteten Ländern: Blutentnahme mindestens 30 Tage nach der Impfung, dann 90 Tage vor der Reise; Hund mit Aufenthalt von 3 Monaten oder mehr: Registrierung innerhalb von 2 Wochen nach Ankunft.",
+              "es": "Vacuna antirrábica a partir de las 12 semanas, válida tras 21 días; edad mínima de 15 semanas para entrar en los Países Bajos; certificado válido 10 días para la entrada y 6 meses para continuar el viaje en la UE; el propietario viaja en los 5 días en torno a la mascota; titulación desde países no incluidos: muestra al menos 30 días después de la vacuna, luego 90 días antes del viaje; perro que permanece 3 meses o más: registro en las 2 semanas siguientes a la llegada.",
+              "it": "Vaccinazione antirabbica a partire da 12 settimane, valida dopo 21 giorni; età minima di 15 settimane per entrare nei Paesi Bassi; certificato valido 10 giorni per l'ingresso e 6 mesi per proseguire il viaggio nell'UE; il proprietario viaggia entro 5 giorni dall'animale; titolazione dai paesi non elencati: prelievo almeno 30 giorni dopo la vaccinazione, poi 90 giorni prima del viaggio; cane che resta 3 mesi o più: registrazione entro 2 settimane dall'arrivo.",
+              "ja": "狂犬病ワクチンは生後12週から接種でき、21日後に有効。オランダ入国の最低年齢は生後15週。証明書は入国には10日間、EU域内での移動には6か月間有効。飼い主はペットの前後5日以内に移動。リスト外の国からの抗体検査：接種から少なくとも30日後に採血し、その後90日待って渡航。3か月以上滞在する犬：到着後2週間以内に登録。"
+            },
+            "verified": true,
+            "source": "https://english.nvwa.nl/topics/animal-health/travelling-to-the-netherlands-with-your-dog-or-cat/travelling-from-third-countries-to-the-netherlands",
+            "checked": "2026-12-23",
+            "label": "Official rule"
+          }
+        }
+      },
+      "official_fees": {
+        "entry_check_accompanied_pet": {
+          "value": null,
+          "verified": false,
+          "status": "not_published",
+          "source": "https://english.nvwa.nl/topics/animal-health/travelling-to-the-netherlands-with-your-dog-or-cat/travelling-from-third-countries-to-the-netherlands",
+          "checked": "2026-12-23",
+          "note": "Pages NVWA (EN et NL) et Douane lues le 23/12/2026 : aucun montant pour le contrôle d'entrée d'un animal de compagnie accompagné en voyage non commercial.",
+          "display_label": {
+            "en": "Not published by official authority, check before travel",
+            "fr": "Non publié par l'autorité officielle, à vérifier avant de voyager",
+            "de": "Von der zuständigen Behörde nicht veröffentlicht, vor der Reise prüfen",
+            "es": "No publicado por la autoridad oficial; consulte antes de viajar",
+            "it": "Non pubblicato dall'autorità ufficiale, verifichi prima di partire",
+            "ja": "公式当局による公表なし。渡航前にご確認ください"
+          }
+        },
+        "quarantine_or_return_non_compliant_pet": {
+          "value": null,
+          "verified": false,
+          "status": "not_published",
+          "source": "https://english.nvwa.nl/topics/animal-health/travelling-to-the-netherlands-with-your-dog-or-cat/travelling-from-third-countries-to-the-netherlands",
+          "checked": "2026-12-23",
+          "note": "La NVWA indique que le propriétaire paie les frais de quarantaine et de retour, sans montant.",
+          "display_label": {
+            "en": "Not published by official authority, check before travel",
+            "fr": "Non publié par l'autorité officielle, à vérifier avant de voyager",
+            "de": "Von der zuständigen Behörde nicht veröffentlicht, vor der Reise prüfen",
+            "es": "No publicado por la autoridad oficial; consulte antes de viajar",
+            "it": "Non pubblicato dall'autorità ufficiale, verifichi prima di partire",
+            "ja": "公式当局による公表なし。渡航前にご確認ください"
+          }
+        },
+        "import_duty_vat_pet_bought_outside_eu": {
+          "threshold_eur": 430,
+          "verified": true,
+          "source": "https://www.douane.nl/onderwerpen/reizen-en-vakantie/dit-mag-u-niet-zomaar-meenemen/huisdieren/",
+          "checked": "2026-12-23",
+          "label": "Official rule",
+          "note": "Douane : (huis)dieren achetés hors UE pour plus de 430 € et introduits pour la première fois dans l'UE → règles d'importation et taxes. Taux non repris ici (non lu sur une page tarifaire)."
+        },
+        "commercial_bcp_live_animals_minimum": {
+          "eur": 166.23,
+          "verified": true,
+          "source": "https://www.nvwa.nl/site/binaries/site-content/collections/documents/organisatie/tarieven/2025/nvwa-tarieven-was-wordt-1-januari-2026/nvwa-was-wordt-lijst-2025-2026.pdf",
+          "checked": "2026-12-23",
+          "label": "Official rule",
+          "note": "Tarif NVWA 2026, contrôles d'importation depuis les pays tiers, animaux vivants, montant minimum par partie en semaine 06:00–23:00. Concerne les envois commerciaux (GCP), pas l'animal accompagné."
+        },
+        "nvwa_legalisation_passport_certificate_export": {
+          "eur": 65.87,
+          "verified": true,
+          "source": "https://www.nvwa.nl/site/binaries/site-content/collections/documents/organisatie/tarieven/2025/nvwa-tarieven-was-wordt-1-januari-2026/nvwa-was-wordt-lijst-2025-2026.pdf",
+          "checked": "2026-12-23",
+          "label": "Official rule",
+          "note": "Légalisation d'un passeport/certificat pour chiens/chats/furets (2026) : concerne la sortie vers certains pays tiers, pas l'entrée aux Pays-Bas. Non affiché sur la page pays."
+        }
+      }
     }
   },
   "origin_export": {

@@ -4129,5 +4129,108 @@
     "verified_date": "2026-10-23",
     "verification_status": "checked",
     "verification_as_stated": "Last checked Oct 23, 2026"
+  },
+  {
+    "id": "portugal",
+    "name": "Portugal",
+    "page_url": "https://petpolicycheck.com/countries/portugal.html",
+    "scope_as_stated": "Portugal applies the EU pet-entry rules in force since 22 April 2026 (Delegated Regulation (EU) 2026/131 and Implementing Regulation (EU) 2026/705). Dogs and cats from non-EU countries must arrive through a DGAV travellers’ point of entry, with a written arrival notice at the latest 48 hours before arrival; the DGAV check costs €43.17 for one animal and €86.34 for two or more. Checked 23 December 2026. Always confirm with DGAV and your airline before you fly.",
+    "requirements_keys": [
+      "microchip",
+      "rabies_vaccine",
+      "waiting_period",
+      "titer_test",
+      "health_certificate",
+      "endorsement",
+      "import_permit",
+      "quarantine",
+      "tapeworm_treatment"
+    ],
+    "cases": [],
+    "official_source_urls": [
+      "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/entrar-em-portugal-a-partir-de-um-pais-fora-da-ue-inclui-o-reino-unido-exceto-a-irlanda-do-norte/caes-e-gatos/",
+      "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/na-europa/",
+      "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/entrar-em-portugal-a-partir-de-um-pais-fora-da-ue-inclui-o-reino-unido-exceto-a-irlanda-do-norte/caes-e-gatos/aviso-de-chegada-como-fazer/",
+      "https://www.dgav.pt/wp-content/uploads/2026/04/PONTOS-DE-ENTRADA-DOS-VIAJANTES-marco-2026.pdf",
+      "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/entrar-em-portugal-a-partir-de-um-pais-fora-da-ue-inclui-o-reino-unido-exceto-a-irlanda-do-norte/caes-de-racas-consideradas-potencialmente-perigosas/",
+      "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+      "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+      "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/young-animals_en",
+      "https://www.flytap.com/en-pt/information/traveling-with-animals/pets"
+    ],
+    "verified_date": "2026-12-23",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 23 December 2026"
+  },
+  {
+    "id": "switzerland",
+    "name": "Switzerland",
+    "page_url": "https://petpolicycheck.com/countries/switzerland.html",
+    "scope_as_stated": "Switzerland applies pet-entry rules equivalent to the EU rules (Ordinance on the Import, Transit and Export of Pet Animals, EDAV-Ht, as amended on 15 November 2026). Dogs and cats need a microchip, a valid rabies vaccination and an EU pet passport (from the EU) or a veterinary certificate (from third countries). From rabies-risk countries such as South Korea, a rabies antibody test is required and, for direct flights, an FSVO permit requested at least 21 days before arrival. Dogs with cropped ears or docked tails may in principle not be imported. Checked 23 December 2026. Always confirm with the FSVO, customs and your airline before you travel.",
+    "requirements_keys": [
+      "microchip",
+      "rabies_vaccine",
+      "waiting_period",
+      "titer_test",
+      "health_certificate",
+      "endorsement",
+      "import_permit",
+      "quarantine",
+      "tapeworm_treatment"
+    ],
+    "requirements_from_pcc_fees_rules": "destinations.CH.entry (mêmes valeurs ; waiting_period = rabies_wait, tapeworm_treatment = parasite_treatment)",
+    "cases": [],
+    "official_source_urls": [
+      "https://www.blv.admin.ch/en/travelling-with-dogs-cats-and-ferrets",
+      "https://kwk.blv.admin.ch/reisedatenbank-en/",
+      "https://www.blv.admin.ch/dam/en/sd-web/rGF02-RRaF0f/liste-laender-tollwut-en.pdf",
+      "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/2014/755/20261115/de/pdf-a/fedlex-data-admin-ch-eli-cc-2014-755-20261115-de-pdf-a.pdf",
+      "https://www.blv.admin.ch/dam/en/sd-web/f5q4AHXO7rCo/fragen-antworten-rund-um-coupierte-hunde-db.pdf",
+      "https://www.bazg.admin.ch/de/mit-hund-und-katze-in-die-schweiz",
+      "https://www.blv.admin.ch/dam/en/sd-web/6zvnXkdMc3Vc/liste-schweizerischen-grenzkontrollstellen-de-fr-en.pdf",
+      "https://fedlex.data.admin.ch/filestore/fedlex.data.admin.ch/eli/cc/1985/1727_1727_1727/20251201/de/pdf-a/fedlex-data-admin-ch-eli-cc-1985-1727_1727_1727-20251201-de-pdf-a.pdf"
+    ],
+    "verified_date": "2026-12-23",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 23 December 2026"
+  },
+  {
+    "id": "netherlands",
+    "name": "Netherlands",
+    "page_url": "https://petpolicycheck.com/countries/netherlands.html",
+    "scope_as_stated": "The Netherlands applies the EU pet travel rules in force since 22 April 2026 (Regulations (EU) 2026/131, 2026/705 and 2026/636). Dogs and cats need a microchip, a valid rabies vaccination and an EU pet passport (from the EU) or an EU animal health certificate (from non-EU countries). From unlisted countries such as South Korea, a rabies antibody test and a 90-day wait are required. Dogs and cats must be at least 15 weeks old to enter the Netherlands. Checked 23 December 2026. Always confirm with the NVWA, Dutch Customs and your airline before you travel.",
+    "requirements_keys": [
+      "microchip",
+      "rabies_vaccine",
+      "waiting_period",
+      "titer_test",
+      "health_certificate",
+      "endorsement",
+      "import_permit",
+      "quarantine",
+      "tapeworm_treatment"
+    ],
+    "requirements_from_pcc_fees_rules": "destinations.NL.entry (mêmes valeurs ; waiting_period = rabies_wait, tapeworm_treatment = parasite_treatment)",
+    "cases": [],
+    "official_source_urls": [
+      "https://english.nvwa.nl/topics/animal-health/travelling-to-the-netherlands-with-your-dog-or-cat/travelling-from-third-countries-to-the-netherlands",
+      "https://www.nvwa.nl/onderwerpen/dier/op-reis-met-mijn-huisdier/dier-mee-uit-land-buiten-eu/hond-of-kat",
+      "https://www.nvwa.nl/onderwerpen/dier/op-reis-met-mijn-huisdier/dier-mee-binnen-eu/hond-of-kat",
+      "https://www.nvwa.nl/onderwerpen/dier/op-reis-met-mijn-huisdier/dier-mee-uit-land-buiten-eu/bloedtest",
+      "https://www.nvwa.nl/onderwerpen/dier/op-reis-met-mijn-huisdier/dier-mee-uit-land-buiten-eu/overstap",
+      "https://ivo.nvwa.nl/docs/digd012024a.pdf",
+      "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
+      "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
+      "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/young-animals_en",
+      "http://publications.europa.eu/resource/celex/32026R0131",
+      "http://publications.europa.eu/resource/celex/32026R0705",
+      "http://publications.europa.eu/resource/celex/32026R0636",
+      "https://www.rvo.nl/onderwerpen/identificatie-en-registratie-honden/honden-buitenland",
+      "https://www.douane.nl/onderwerpen/reizen-en-vakantie/dit-mag-u-niet-zomaar-meenemen/huisdieren/",
+      "https://lokaleregelgeving.overheid.nl/CVDR72510"
+    ],
+    "verified_date": "2026-12-23",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 23 December 2026"
   }
 ]

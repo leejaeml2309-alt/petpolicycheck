@@ -1,0 +1,359 @@
+/* PetPolicyCheck 2.0 Interactive Country Region Map (PT / CH / NL & future countries)
+   Pearly-white #f7f4ec panels, #061c3d text, 45-degree beveled gold/white double borders, WCAG >= 4.5:1 */
+.pcc2-rmap-cockpit {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr);
+  gap: 18px;
+  align-items: start;
+  margin: 14px 0 20px;
+}
+@media (max-width: 860px) {
+  .pcc2-rmap-cockpit {
+    grid-template-columns: 1fr;
+  }
+}
+.pcc2-rmap-card,
+.pcc2-rmap-panel,
+.pcc2-rmap-portal {
+  position: relative;
+  isolation: isolate;
+  background: #f7f4ec;
+  color: #061c3d;
+  padding: 20px 22px;
+  box-sizing: border-box;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+}
+.pcc2-rmap-card::before,
+.pcc2-rmap-panel::before,
+.pcc2-rmap-portal::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: #ffffff;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
+}
+.pcc2-rmap-card::after,
+.pcc2-rmap-panel::after,
+.pcc2-rmap-portal::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  z-index: 0;
+  pointer-events: none;
+  background: #f7f4ec;
+  border: 2.5px solid #e8c468;
+  box-sizing: border-box;
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
+}
+.pcc2-rmap-card > *,
+.pcc2-rmap-panel > *,
+.pcc2-rmap-portal > * {
+  position: relative;
+  z-index: 2;
+}
+.pcc2-rmap-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin-bottom: 12px;
+}
+.pcc2-rmap-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.pcc2-rmap-picker label {
+  font-weight: 800;
+  font-size: 0.88rem;
+  color: #061c3d;
+}
+.pcc2-rmap-picker select {
+  background: #ffffff;
+  color: #061c3d;
+  border: 1.5px solid #061c3d;
+  border-radius: 4px;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.pcc2-rmap-reset {
+  background: #061c3d;
+  color: #ffffff;
+  border: 1.5px solid #e8c468;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pcc2-rmap-reset:hover {
+  background: #103263;
+}
+.pcc2-rmap-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #061c3d;
+}
+.pcc2-rmap-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.pcc2-lg-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.pcc2-lg-dot--cap { background: #962f24; border: 1.5px solid #061c3d; }
+.pcc2-lg-dot--city { background: #061c3d; }
+.pcc2-lg-ap {
+  display: inline-block;
+  padding: 1px 5px;
+  font-size: 0.72rem;
+  background: #e3dcc8;
+  color: #2e3a4d;
+  border: 1px solid #6c7585;
+  border-radius: 3px;
+}
+#pcc2-svg-map {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+  background: #efeae0;
+  border: 1px solid #d9cfb6;
+  border-radius: 6px;
+}
+.pcc2-reg-path {
+  cursor: pointer;
+  transition: filter 0.14s ease, stroke-width 0.14s ease;
+}
+.pcc2-reg-path:hover,
+.pcc2-reg-path:focus-visible {
+  filter: brightness(1.09);
+  stroke: #061c3d;
+  stroke-width: 2.6;
+  outline: none;
+}
+.pcc2-reg-path.is-selected {
+  fill: #d9b765 !important;
+  stroke: #061c3d !important;
+  stroke-width: 3 !important;
+}
+.pcc2-reg-lbl {
+  font: 700 12px/1.1 Inter, system-ui, sans-serif;
+  fill: #061c3d;
+  paint-order: stroke;
+  stroke: #f7f4ec;
+  stroke-width: 3.5px;
+  stroke-linejoin: round;
+}
+.pcc2-city-lbl {
+  font: 700 11.5px/1.1 Inter, system-ui, sans-serif;
+  fill: #061c3d;
+  paint-order: stroke;
+  stroke: #ffffff;
+  stroke-width: 3.2px;
+  stroke-linejoin: round;
+}
+.pcc2-city-lbl.is-cap {
+  font-weight: 800;
+  fill: #7a1c14;
+}
+.pcc2-ap-pin.is-paused {
+  cursor: default;
+  opacity: 0.92;
+}
+.pcc2-ap-pin.is-active {
+  cursor: pointer;
+}
+.pcc2-rmap-note {
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+  color: #1f3354;
+}
+.pcc2-mp-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b4e16;
+  margin-bottom: 4px;
+}
+.pcc2-rmap-panel h2 {
+  margin: 0 0 8px;
+  font-size: 1.38rem;
+  line-height: 1.2;
+  color: #061c3d;
+}
+.pcc2-mp-lead {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #061c3d;
+}
+.pcc2-mp-block {
+  margin: 0 0 14px;
+  padding-top: 12px;
+  border-top: 1px solid #d9cfb6;
+}
+.pcc2-mp-block h3 {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: #061c3d;
+}
+.pcc2-mp-block p {
+  margin: 0 0 8px;
+  font-size: 0.87rem;
+  line-height: 1.45;
+  color: #061c3d;
+}
+.pcc2-mp-note {
+  font-size: 0.82rem !important;
+  color: #2b3f61 !important;
+}
+.pcc2-city-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.pcc2-city-chip {
+  display: inline-block;
+  padding: 3px 9px;
+  background: #ffffff;
+  border: 1px solid #c9a24a;
+  color: #061c3d;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.pcc2-ap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pcc2-ap-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  box-sizing: border-box;
+  border: 1.5px solid #c9bfa7;
+  background: #ebe6d8;
+  color: #223047;
+  text-decoration: none;
+}
+.pcc2-ap-item.is-paused {
+  cursor: default;
+  pointer-events: none;
+}
+.pcc2-ap-item.is-active {
+  background: #d9b765;
+  border-color: #061c3d;
+  color: #061c3d;
+  cursor: pointer;
+}
+.pcc2-ap-item.is-active:hover {
+  filter: brightness(1.06);
+}
+.pcc2-ap-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 4px 6px;
+  background: #2b3a52;
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+.pcc2-ap-item.is-active .pcc2-ap-code {
+  background: #061c3d;
+  color: #e8c468;
+}
+.pcc2-ap-meta {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.pcc2-ap-meta strong {
+  font-size: 0.86rem;
+  color: #061c3d;
+}
+.pcc2-ap-meta small {
+  font-size: 0.76rem;
+  color: #2d3c54;
+}
+.pcc2-ap-badge {
+  flex: 0 0 auto;
+  padding: 3px 7px;
+  background: #d9d1be;
+  color: #1f2b3d;
+  border: 1px solid #8a8372;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pcc2-ap-arr {
+  font-weight: 900;
+  font-size: 1rem;
+  color: #061c3d;
+}
+.pcc2-mp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.pcc2-rmap-portal {
+  margin-bottom: 24px;
+}
+.pcc2-rmap-portal h2 {
+  margin: 0 0 12px;
+  font-size: 1.15rem;
+  color: #061c3d;
+}
+.pcc2-reg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  gap: 8px;
+}
+.pcc2-reg-card {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  background: #ffffff;
+  color: #061c3d;
+  border: 1.5px solid #c9a24a;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.pcc2-reg-card:hover,
+.pcc2-reg-card.is-selected {
+  background: #d9b765;
+  border-color: #061c3d;
+}
+.pcc2-reg-card__sw {
+  width: 14px;
+  height: 14px;
+  flex: 0 0 auto;
+  border: 1px solid #061c3d;
+}
+
+/* Ensure hero -> strip -> map-switch -> 2-col cockpit -> regions order */
+#country-map.pcm-root { display: block !important; }
+#country-map .pcc2-rmap-panel h2,
+#country-map .pcc2-rmap-portal h2 { color: #061c3d !important; }

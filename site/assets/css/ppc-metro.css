@@ -917,3 +917,7 @@ html.ppc-v2 .ppc-metro--v9 .ppc-metro__you,
 body.pcc2-hub .ppc-yard__legend, body.pcc2-hub .ppc-yard__legend li, body.pcc2-hub .ppc-yard__legend li.is-core, body.pcc2-hub .ppc-yard__legend li span{color:#f7f4ec !important}
 body.pcc2-hub .ppc-yard__legend li{padding:2px 4px}
 body.pcc2-hub .ppc-yard__legend li:hover span:last-child{color:#f3d585 !important}
+
+/* Clickable CIVIL GATE & MILITARY GATE on global metro map (ask-u22axv 23/12/2026) */
+.ppc-yard__gate-link{cursor:pointer;text-decoration:none}
+.ppc-yard__gate-link:hover .ppc-yard__gate-in,.ppc-yard__gate-link:focus-visible .ppc-yard__gate-in{filter:brightness(1.16);stroke:#ffffff}
