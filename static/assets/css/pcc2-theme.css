@@ -5178,3 +5178,1177 @@ html body.pcc2-theme.pcc2-l5 main#main .pj4-eyebrow {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+/* ==========================================================================
+   PR #62 — LINE 6 (Rides & stays · #d3a0b1) & LINE 7 (Community · #9dc2a0)
+   Strict PCC 2.0 skin-only homogeneity:
+   - Centered heroes (eyebrow, H1, subtitle, crumbs)
+   - 45°-beveled gold/white pearly info panels (#f7f4ec / #061c3d)
+   - Crisp white/cream sub-cards (#ffffff / #f0ebe0) — ZERO dark V1 sub-cards
+   - Metro-colored clickable cards/buttons with arrow & hover
+   - Verified WCAG >= 4.5:1 effective contrast on every block, badge, table & control
+   - Strictly scoped to body.pcc2-theme.pcc2-l6 and body.pcc2-theme.pcc2-l7
+   ========================================================================== */
+
+/* --- 1. Shared Line 6 & Line 7 Layout, Heroes & Crumbs --- */
+html body.pcc2-theme.pcc2-l6 main#main,
+html body.pcc2-theme.pcc2-l7 main#main,
+html body.pcc2-theme.pcc2-l7 main#v-submit {
+  max-width: 1080px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  padding-top: 18px !important;
+  padding-bottom: 40px !important;
+}
+
+html body.pcc2-theme.pcc2-l6 main nav.crumbs,
+html body.pcc2-theme.pcc2-l7 main nav.crumbs {
+  text-align: center !important;
+  justify-content: center !important;
+  color: #dbe4f5 !important;
+  font-size: 0.84rem !important;
+  margin: 4px auto 14px !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+html body.pcc2-theme.pcc2-l6 main nav.crumbs a,
+html body.pcc2-theme.pcc2-l7 main nav.crumbs a {
+  color: #e8c468 !important;
+  text-decoration: underline !important;
+}
+
+/* Heroes centered */
+html body.pcc2-theme.pcc2-l6 main .tqa-hero,
+html body.pcc2-theme.pcc2-l7 main .pj3-hero,
+html body.pcc2-theme.pcc2-l7 main .news-hero,
+html body.pcc2-theme.pcc2-l7 main .growth-hero {
+  text-align: center !important;
+  max-width: 960px !important;
+  margin: 0 auto 22px !important;
+  padding: 12px 12px 6px !important;
+}
+
+/* Eyebrow chips: Line 6 rose #d3a0b1 (#061c3d text) & Line 7 sage #9dc2a0 (#061c3d text) */
+html body.pcc2-theme.pcc2-l6 main > p.eyebrow,
+html body.pcc2-theme.pcc2-l6 main .tqa-eyebrow {
+  display: inline-block !important;
+  margin: 0 auto 12px !important;
+  padding: 5px 18px !important;
+  background: #d3a0b1 !important;
+  background-color: #d3a0b1 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  font: 700 0.72rem/1.25 Inter, system-ui, sans-serif !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+}
+html body.pcc2-theme.pcc2-l6 main.wrap.guide {
+  text-align: left !important;
+}
+html body.pcc2-theme.pcc2-l6 main.wrap.guide > p.eyebrow {
+  display: table !important;
+  margin: 4px auto 12px !important;
+}
+
+html body.pcc2-theme.pcc2-l7 main .pj3-eyebrow,
+html body.pcc2-theme.pcc2-l7 main .dept,
+html body.pcc2-theme.pcc2-l7 main .sec-eyebrow {
+  display: table !important;
+  margin: 4px auto 12px !important;
+  padding: 5px 18px !important;
+  background: #9dc2a0 !important;
+  background-color: #9dc2a0 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  font: 700 0.72rem/1.25 Inter, system-ui, sans-serif !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+}
+html body.pcc2-theme.pcc2-l7 main .sec-eyebrow * {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+
+/* Centered Marcellus H1 & subtitles on navy compass canvas */
+html body.pcc2-theme.pcc2-l6 main > h1,
+html body.pcc2-theme.pcc2-l6 main .tqa-hero h1,
+html body.pcc2-theme.pcc2-l7 main > h1,
+html body.pcc2-theme.pcc2-l7 main .pj3-hero h1,
+html body.pcc2-theme.pcc2-l7 main .news-hero h1,
+html body.pcc2-theme.pcc2-l7 main .growth-hero h1,
+html body.pcc2-theme.pcc2-l7 main h1.ttl {
+  font-family: "Marcellus", Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(1.75rem, 3.1vw, 2.5rem) !important;
+  line-height: 1.15 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-align: center !important;
+  margin: 0 auto 10px !important;
+  max-width: 880px !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35) !important;
+}
+html body.pcc2-theme.pcc2-l6 main h1::after,
+html body.pcc2-theme.pcc2-l7 main h1::after {
+  content: none !important;
+  display: none !important;
+}
+
+html body.pcc2-theme.pcc2-l6 main > p.lead,
+html body.pcc2-theme.pcc2-l6 main .tqa-sub,
+html body.pcc2-theme.pcc2-l7 main > p.lead,
+html body.pcc2-theme.pcc2-l7 main .pj3-sub,
+html body.pcc2-theme.pcc2-l7 main .news-lede,
+html body.pcc2-theme.pcc2-l7 main .growth-hero .sub,
+html body.pcc2-theme.pcc2-l7 main .growth-hero p {
+  color: #e8edf8 !important;
+  -webkit-text-fill-color: #e8edf8 !important;
+  font-size: 0.98rem !important;
+  line-height: 1.55 !important;
+  max-width: 760px !important;
+  margin: 0 auto 14px !important;
+  text-align: center !important;
+}
+
+/* Section H2s sitting directly on the navy canvas */
+html body.pcc2-theme.pcc2-l6 main > h2,
+html body.pcc2-theme.pcc2-l7 main > h2 {
+  font-family: "Marcellus", Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem) !important;
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+  margin: 26px 0 10px !important;
+  text-align: left !important;
+}
+html body.pcc2-theme.pcc2-l6 main > p.small,
+html body.pcc2-theme.pcc2-l6 main > p:not(.note):not(.warn):not(.lead):not(.eyebrow):not(.disc),
+html body.pcc2-theme.pcc2-l7 main > p.small,
+html body.pcc2-theme.pcc2-l7 main > p:not(.note):not(.warn):not(.lead):not(.privacy):not(.verified):not(.ferr) {
+  color: #dbe4f5 !important;
+  -webkit-text-fill-color: #dbe4f5 !important;
+}
+html body.pcc2-theme.pcc2-l6 main > p:not(.note):not(.warn):not(.disc) a:not(.btn):not(.tqa-btn):not(.fbtn):not(.ppc-btn):not(.plink),
+html body.pcc2-theme.pcc2-l7 main > p:not(.note):not(.warn):not(.privacy):not(.verified):not(.ferr) a:not(.btn):not(.fbtn):not(.ppc-btn):not(.plink) {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+
+/* --- 2. Static Pearly-White Info Panels (45°-Beveled Gold/White Frame, Strict Bottom-to-Top Layering) --- */
+html body.pcc2-theme.pcc2-l6 main section.pt-qa,
+html body.pcc2-theme.pcc2-l6 main section.pt-cities,
+html body.pcc2-theme.pcc2-l6 main section.pt-air,
+html body.pcc2-theme.pcc2-l6 main section.pt-full,
+html body.pcc2-theme.pcc2-l6 main section.tqa-card,
+html body.pcc2-theme.pcc2-l6 main div.usa-quick,
+html body.pcc2-theme.pcc2-l6 main div.tablewrap,
+html body.pcc2-theme.pcc2-l6 main.pj9-htl > section,
+html body.pcc2-theme.pcc2-l6 main #grooming-directory,
+html body.pcc2-theme.pcc2-l7 main section.pj3-card,
+html body.pcc2-theme.pcc2-l7 main details.pj3-more,
+html body.pcc2-theme.pcc2-l7 main form.ffilters,
+html body.pcc2-theme.pcc2-l7 main form.fform,
+html body.pcc2-theme.pcc2-l7 main div.fform,
+html body.pcc2-theme.pcc2-l7 main section#acc-out,
+html body.pcc2-theme.pcc2-l7 main section#acc-in,
+html body.pcc2-theme.pcc2-l7 main section#rules-en,
+html body.pcc2-theme.pcc2-l7 main section#ko,
+html body.pcc2-theme.pcc2-l7 main section#adm,
+html body.pcc2-theme.pcc2-l7 main div#fpost-static,
+html body.pcc2-theme.pcc2-l7 main .panel,
+html body.pcc2-theme.pcc2-l7 main article.news-article,
+html body.pcc2-theme.pcc2-l7 main section.gcard,
+html body.pcc2-theme.pcc2-l7 main details.gcard.adopt-det,
+html body.pcc2-theme.pcc2-l7 main div.adopt-guide {
+  position: relative !important;
+  isolation: isolate !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  clip-path: var(--pcc2-cut-lg) !important;
+  padding: 24px 26px !important;
+  margin: 0 0 22px !important;
+  color: #061c3d !important;
+  text-align: left !important;
+}
+
+html body.pcc2-theme.pcc2-l6 main section.pt-qa::before,
+html body.pcc2-theme.pcc2-l6 main section.pt-cities::before,
+html body.pcc2-theme.pcc2-l6 main section.pt-air::before,
+html body.pcc2-theme.pcc2-l6 main section.pt-full::before,
+html body.pcc2-theme.pcc2-l6 main section.tqa-card::before,
+html body.pcc2-theme.pcc2-l6 main div.usa-quick::before,
+html body.pcc2-theme.pcc2-l6 main div.tablewrap::before,
+html body.pcc2-theme.pcc2-l6 main.pj9-htl > section::before,
+html body.pcc2-theme.pcc2-l6 main #grooming-directory::before,
+html body.pcc2-theme.pcc2-l7 main section.pj3-card::before,
+html body.pcc2-theme.pcc2-l7 main details.pj3-more::before,
+html body.pcc2-theme.pcc2-l7 main form.ffilters::before,
+html body.pcc2-theme.pcc2-l7 main form.fform::before,
+html body.pcc2-theme.pcc2-l7 main div.fform::before,
+html body.pcc2-theme.pcc2-l7 main section#acc-out::before,
+html body.pcc2-theme.pcc2-l7 main section#acc-in::before,
+html body.pcc2-theme.pcc2-l7 main section#rules-en::before,
+html body.pcc2-theme.pcc2-l7 main section#ko::before,
+html body.pcc2-theme.pcc2-l7 main section#adm::before,
+html body.pcc2-theme.pcc2-l7 main div#fpost-static::before,
+html body.pcc2-theme.pcc2-l7 main .panel::before,
+html body.pcc2-theme.pcc2-l7 main article.news-article::before,
+html body.pcc2-theme.pcc2-l7 main section.gcard::before,
+html body.pcc2-theme.pcc2-l7 main details.gcard.adopt-det::before,
+html body.pcc2-theme.pcc2-l7 main div.adopt-guide::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 3px !important;
+  z-index: -2 !important;
+  pointer-events: none !important;
+  background: #e8c468 !important;
+  clip-path: var(--pcc2-cut-md) !important;
+}
+
+html body.pcc2-theme.pcc2-l6 main section.pt-qa::after,
+html body.pcc2-theme.pcc2-l6 main section.pt-cities::after,
+html body.pcc2-theme.pcc2-l6 main section.pt-air::after,
+html body.pcc2-theme.pcc2-l6 main section.pt-full::after,
+html body.pcc2-theme.pcc2-l6 main section.tqa-card::after,
+html body.pcc2-theme.pcc2-l6 main div.usa-quick::after,
+html body.pcc2-theme.pcc2-l6 main div.tablewrap::after,
+html body.pcc2-theme.pcc2-l6 main.pj9-htl > section::after,
+html body.pcc2-theme.pcc2-l6 main #grooming-directory::after,
+html body.pcc2-theme.pcc2-l7 main section.pj3-card::after,
+html body.pcc2-theme.pcc2-l7 main details.pj3-more::after,
+html body.pcc2-theme.pcc2-l7 main form.ffilters::after,
+html body.pcc2-theme.pcc2-l7 main form.fform::after,
+html body.pcc2-theme.pcc2-l7 main div.fform::after,
+html body.pcc2-theme.pcc2-l7 main section#acc-out::after,
+html body.pcc2-theme.pcc2-l7 main section#acc-in::after,
+html body.pcc2-theme.pcc2-l7 main section#rules-en::after,
+html body.pcc2-theme.pcc2-l7 main section#ko::after,
+html body.pcc2-theme.pcc2-l7 main section#adm::after,
+html body.pcc2-theme.pcc2-l7 main div#fpost-static::after,
+html body.pcc2-theme.pcc2-l7 main .panel::after,
+html body.pcc2-theme.pcc2-l7 main article.news-article::after,
+html body.pcc2-theme.pcc2-l7 main section.gcard::after,
+html body.pcc2-theme.pcc2-l7 main details.gcard.adopt-det::after,
+html body.pcc2-theme.pcc2-l7 main div.adopt-guide::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 6px !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background: #f7f4ec !important;
+  clip-path: var(--pcc2-cut-in) !important;
+}
+
+/* Info callouts (note / warn / privacy / verified / ferr / disc) */
+html body.pcc2-theme.pcc2-l6 main > p.note,
+html body.pcc2-theme.pcc2-l6 main > p.warn,
+html body.pcc2-theme.pcc2-l6 main > p.disc,
+html body.pcc2-theme.pcc2-l7 main > p.note,
+html body.pcc2-theme.pcc2-l7 main > p.warn,
+html body.pcc2-theme.pcc2-l7 main > p.privacy,
+html body.pcc2-theme.pcc2-l7 main > div.note,
+html body.pcc2-theme.pcc2-l7 main > div.verified,
+html body.pcc2-theme.pcc2-l7 main > p.verified,
+html body.pcc2-theme.pcc2-l7 main > p.ferr {
+  background: #f7f4ec !important;
+  background-color: #f7f4ec !important;
+  background-image: none !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 2px solid #e8c468 !important;
+  border-left: 5px solid #165b49 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  padding: 14px 18px !important;
+  margin: 0 auto 18px !important;
+  text-align: left !important;
+}
+html body.pcc2-theme.pcc2-l6 main > p.warn,
+html body.pcc2-theme.pcc2-l7 main > p.warn,
+html body.pcc2-theme.pcc2-l7 main > p.ferr {
+  border-left-color: #962f24 !important;
+}
+html body.pcc2-theme.pcc2-l6 main > :is(p.note, p.warn, p.disc) *,
+html body.pcc2-theme.pcc2-l7 main > :is(p.note, p.warn, p.privacy, div.note, div.verified, p.verified, p.ferr) * {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l6 main > :is(p.note, p.warn, p.disc) a:not(.btn):not(.fbtn),
+html body.pcc2-theme.pcc2-l7 main > :is(p.note, p.warn, p.privacy, div.note, div.verified, p.verified, p.ferr) a:not(.btn):not(.fbtn) {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+  text-decoration: underline !important;
+}
+
+/* Crisp #061c3d typography inside all L6/L7 pearly info panels */
+html body.pcc2-theme.pcc2-l6 main :is(section.pt-qa, section.pt-cities, section.pt-air, section.pt-full, section.tqa-card, div.usa-quick, div.tablewrap, section, #grooming-directory) :is(h2, h3, h4, p, li, dt, dd, span, strong, b, em, small, label, summary, blockquote, time, code),
+html body.pcc2-theme.pcc2-l7 main :is(section.pj3-card, details.pj3-more, form.ffilters, form.fform, div.fform, section#acc-out, section#acc-in, section#rules-en, section#ko, section#adm, div#fpost-static, .panel, article.news-article, section.gcard, details.gcard.adopt-det, div.adopt-guide) :is(h2, h3, h4, p, li, dt, dd, span, strong, b, em, small, label, summary, blockquote, time, code) {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  opacity: 1 !important;
+}
+html body.pcc2-theme.pcc2-l6 main :is(section.pt-qa, section.pt-cities, section.pt-air, section.pt-full, section.tqa-card, div.usa-quick, div.tablewrap, section, #grooming-directory) h3,
+html body.pcc2-theme.pcc2-l7 main :is(section.pj3-card, details.pj3-more, section#rules-en, section#ko, .panel, article.news-article, section.gcard, details.gcard.adopt-det, div.adopt-guide) h3 {
+  color: #8f4c1a !important;
+  -webkit-text-fill-color: #8f4c1a !important;
+}
+html body.pcc2-theme.pcc2-l6 main :is(section.pt-qa, section.pt-cities, section.pt-air, section.pt-full, section.tqa-card, div.usa-quick, div.tablewrap, section, #grooming-directory) a:not(.btn):not(.tqa-btn):not(.pt-ap):not(.ppc-btn):not(.fbtn),
+html body.pcc2-theme.pcc2-l7 main :is(section.pj3-card, details.pj3-more, form.ffilters, form.fform, div.fform, section#acc-out, section#acc-in, section#rules-en, section#ko, section#adm, div#fpost-static, .panel, article.news-article, section.gcard, details.gcard.adopt-det, div.adopt-guide) a:not(.btn):not(.fbtn):not(.ppc-btn):not(.plink):not(.news-back):not(.pri) {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+  text-decoration: underline !important;
+}
+
+/* --- 3. Sub-Cards (ZERO dark V1 sub-cards — crisp #ffffff / #f0ebe0 + fine gold border) --- */
+html body.pcc2-theme.pcc2-l6 main .pt-card,
+html body.pcc2-theme.pcc2-l6 main .pt-clist li,
+html body.pcc2-theme.pcc2-l6 main details.pt-sec,
+html body.pcc2-theme.pcc2-l6 main .tqa-facts > div,
+html body.pcc2-theme.pcc2-l6 main .tqa-warn,
+html body.pcc2-theme.pcc2-l6 main .ht-lux .ht-card,
+html body.pcc2-theme.pcc2-l6 main .gdir-grid .gcard,
+html body.pcc2-theme.pcc2-l6 main .ggrid .gcard,
+html body.pcc2-theme.pcc2-l7 main ul.flist > li,
+html body.pcc2-theme.pcc2-l7 main .scard,
+html body.pcc2-theme.pcc2-l7 main .news-source,
+html body.pcc2-theme.pcc2-l7 main .news-means,
+html body.pcc2-theme.pcc2-l7 main .adopt-empty,
+html body.pcc2-theme.pcc2-l7 main .story-card,
+html body.pcc2-theme.pcc2-l7 main .adopt-step,
+html body.pcc2-theme.pcc2-l7 main .adopt-card,
+html body.pcc2-theme.pcc2-l7 main .drop,
+html body.pcc2-theme.pcc2-l7 main .sec {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: 1.5px solid #d8be7c !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  box-shadow: none !important;
+  color: #061c3d !important;
+  padding: 16px 18px !important;
+}
+html body.pcc2-theme.pcc2-l6 main .tqa-warn,
+html body.pcc2-theme.pcc2-l7 main .news-means {
+  background: #f0ebe0 !important;
+  background-color: #f0ebe0 !important;
+  border-left: 4px solid #962f24 !important;
+}
+html body.pcc2-theme.pcc2-l6 main :is(.ht-lux .ht-card, .gdir-grid .gcard, .ggrid .gcard) :is(h2, h3, h4, p, li, span, div, strong, small, address),
+html body.pcc2-theme.pcc2-l7 main :is(ul.flist > li, .scard, .adopt-empty, .story-card, .adopt-step, .adopt-card) :is(h2, h3, h4, p, li, span, div, strong, small, blockquote, time) {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  opacity: 1 !important;
+}
+html body.pcc2-theme.pcc2-l6 main :is(.ht-lux .ht-card, .gdir-grid .gcard, .ggrid .gcard) a:not(.btn):not(.ppc-btn),
+html body.pcc2-theme.pcc2-l7 main :is(ul.flist > li, .scard, .adopt-empty, .story-card, .adopt-step, .adopt-card) a:not(.btn):not(.fbtn):not(.ppc-btn) {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+}
+html body.pcc2-theme.pcc2-l6 main .tqa-facts .k,
+html body.pcc2-theme.pcc2-l7 main .adopt-card__k,
+html body.pcc2-theme.pcc2-l7 main .adopt-empty__k,
+html body.pcc2-theme.pcc2-l7 main .story-card__k {
+  color: #8f4c1a !important;
+  -webkit-text-fill-color: #8f4c1a !important;
+  font-weight: 700 !important;
+}
+
+/* --- 4. Line 6 Specific: /taxi/, /hotels/, /hotel-pets/, /grooming/ --- */
+/* /taxi/ airport chips -> target Line 3 Airlines/Airports (#98c6cc + #061c3d) */
+html body.pcc2-theme.pcc2-l6 main a.pt-ap {
+  background: #98c6cc !important;
+  background-color: #98c6cc !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #061c3d !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-btn) !important;
+  text-decoration: none !important;
+  font-weight: 700 !important;
+  transition: transform 0.14s ease, filter 0.14s ease !important;
+}
+html body.pcc2-theme.pcc2-l6 main a.pt-ap * {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l6 main a.pt-ap:hover {
+  transform: translateY(-2px) !important;
+  filter: brightness(1.06) !important;
+}
+
+/* /taxi/ pills */
+html body.pcc2-theme.pcc2-l6 main .pt-pill {
+  background: #e8c468 !important;
+  background-color: #e8c468 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  font-weight: 700 !important;
+}
+
+/* /hotels/ clickable city grid -> Line 6 #d3a0b1 + #061c3d + arrow */
+html body.pcc2-theme.pcc2-l6 main .ht-cities a {
+  background: #d3a0b1 !important;
+  background-color: #d3a0b1 !important;
+  background-image: none !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-btn) !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  transition: transform 0.14s ease, background-color 0.14s ease !important;
+}
+html body.pcc2-theme.pcc2-l6 main .ht-cities a * {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l6 main .ht-cities a:hover {
+  background: #e2bac8 !important;
+  transform: translateY(-2px) !important;
+}
+
+/* /hotels/ quick anchor chips & CTA buttons */
+html body.pcc2-theme.pcc2-l6 main .pph-chips a,
+html body.pcc2-theme.pcc2-l6 main .tqa-btn {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-btn) !important;
+  text-decoration: none !important;
+  font-weight: 700 !important;
+}
+html body.pcc2-theme.pcc2-l6 main .tqa-btn.alt {
+  background: #d3a0b1 !important;
+  background-color: #d3a0b1 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l6 main .tqa-tag {
+  background: #e8c468 !important;
+  background-color: #e8c468 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  font-weight: 700 !important;
+}
+
+/* Tables on /hotels/ */
+html body.pcc2-theme.pcc2-l6 main table.cmp,
+html body.pcc2-theme.pcc2-l6 main table.ht-t,
+html body.pcc2-theme.pcc2-l6 main table.usa-t {
+  background: #ffffff !important;
+  color: #061c3d !important;
+  border-collapse: collapse !important;
+  width: 100% !important;
+}
+html body.pcc2-theme.pcc2-l6 main table :is(thead th, th) {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+  border-bottom: 2px solid #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l6 main table tbody tr:nth-child(odd) td {
+  background: #ffffff !important;
+  color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l6 main table tbody tr:nth-child(even) td {
+  background: #f7f4ec !important;
+  color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l6 main table td,
+html body.pcc2-theme.pcc2-l6 main table td * {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l6 main table td a {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+  font-weight: 700 !important;
+}
+html body.pcc2-theme.pcc2-l6 main .flag {
+  background: #e8c468 !important;
+  background-color: #e8c468 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  padding: 2px 8px !important;
+  font-weight: 700 !important;
+}
+
+/* Pro banner on /hotels/ & /hotel-pets/ -> Line 8 Pro (#061c3d + gold border + Line 8 badge) */
+html body.pcc2-theme.pcc2-l6 main aside.ppc-pro-banner {
+  background: #08224a !important;
+  background-color: #08224a !important;
+  background-image: none !important;
+  border: 2px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-md) !important;
+  color: #f7f4ec !important;
+  padding: 20px 24px !important;
+  margin: 18px 0 22px !important;
+}
+html body.pcc2-theme.pcc2-l6 main aside.ppc-pro-banner .ppc-pro-banner__eyebrow {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l6 main aside.ppc-pro-banner :is(.ppc-pro-banner__title, .ppc-pro-banner__body, .ppc-pro-banner__note, p, strong, span) {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+html body.pcc2-theme.pcc2-l6 main aside.ppc-pro-banner a.ppc-pro-banner__cta {
+  background: #8b9ce2 !important;
+  background-color: #8b9ce2 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-btn) !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+
+/* /grooming/ inputs & selects inside pearl #grooming-directory */
+html body.pcc2-theme.pcc2-l6 main .gdir-bar select,
+html body.pcc2-theme.pcc2-l6 main .gdir-bar input[type="search"],
+html body.pcc2-theme.pcc2-l7 main :is(input[type="text"], input[type="email"], input[type="password"], input[type="search"], input[type="url"], select, textarea) {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #061c3d !important;
+  border-radius: 0 !important;
+  padding: 8px 12px !important;
+}
+
+/* --- 5. Line 7 Specific: /forum/, /field-guides/, /news/, /adoptions/ --- */
+/* /forum/ quick-action tiles (.pj3-tiles > a) */
+html body.pcc2-theme.pcc2-l7 main .pj3-tiles > a {
+  background: #9dc2a0 !important;
+  background-color: #9dc2a0 !important;
+  background-image: none !important;
+  border: 1.5px solid #061c3d !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-md) !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  text-decoration: none !important;
+  transition: transform 0.14s ease, filter 0.14s ease !important;
+}
+html body.pcc2-theme.pcc2-l7 main .pj3-tiles > a * {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l7 main .pj3-tiles > a.pri {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  border: 2px solid #e8c468 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l7 main .pj3-tiles > a.pri * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l7 main .pj3-tiles > a.pri .k,
+html body.pcc2-theme.pcc2-l7 main .pj3-tiles > a.pri .go {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l7 main .pj3-tiles > a:hover {
+  transform: translateY(-2px) !important;
+  filter: brightness(1.05) !important;
+}
+
+/* /forum/ sub-nav (.fnav, .ftopics) */
+html body.pcc2-theme.pcc2-l7 main nav.fnav {
+  background: #f7f4ec !important;
+  border: 2px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  padding: 10px 14px !important;
+  margin: 0 0 18px !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  align-items: center !important;
+}
+html body.pcc2-theme.pcc2-l7 main nav.fnav a,
+html body.pcc2-theme.pcc2-l7 main nav.ftopics a.ftopic {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #d8be7c !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  padding: 6px 12px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+html body.pcc2-theme.pcc2-l7 main nav.fnav a[aria-current="page"],
+html body.pcc2-theme.pcc2-l7 main nav.fnav a.is-on,
+html body.pcc2-theme.pcc2-l7 main nav.ftopics a.ftopic[aria-current="page"],
+html body.pcc2-theme.pcc2-l7 main nav.ftopics a.ftopic.is-on {
+  background: #9dc2a0 !important;
+  background-color: #9dc2a0 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l7 main nav.fnav .flang,
+html body.pcc2-theme.pcc2-l7 main nav.fnav span {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+
+/* Forum & Adoptions & Field-Guides primary/secondary buttons */
+html body.pcc2-theme.pcc2-l7 main .fbtn,
+html body.pcc2-theme.pcc2-l7 main .ppc-btn--pri,
+html body.pcc2-theme.pcc2-l7 main .btn,
+html body.pcc2-theme.pcc2-l7 main a.plink.plink--route {
+  background: #165b49 !important;
+  background-color: #165b49 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-btn) !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  padding: 9px 16px !important;
+}
+html body.pcc2-theme.pcc2-l7 main .fbtn.alt,
+html body.pcc2-theme.pcc2-l7 main .ppc-btn--sec {
+  background: #f0ebe0 !important;
+  background-color: #f0ebe0 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #061c3d !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-btn) !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+}
+html body.pcc2-theme.pcc2-l7 main .ftag {
+  background: #e8c468 !important;
+  background-color: #e8c468 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  font-weight: 700 !important;
+}
+
+/* /field-guides/ interactive tabs, modes & chips */
+html body.pcc2-theme.pcc2-l7 main .hubmodes button,
+html body.pcc2-theme.pcc2-l7 main .modes button,
+html body.pcc2-theme.pcc2-l7 main .types .chip,
+html body.pcc2-theme.pcc2-l7 main .opts button,
+html body.pcc2-theme.pcc2-l7 main .pick {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #d8be7c !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  font-weight: 700 !important;
+}
+html body.pcc2-theme.pcc2-l7 main .hubmodes button.on,
+html body.pcc2-theme.pcc2-l7 main .modes button.on,
+html body.pcc2-theme.pcc2-l7 main .types .chip.on,
+html body.pcc2-theme.pcc2-l7 main .opts button.on,
+html body.pcc2-theme.pcc2-l7 main .hubmodes button[aria-selected="true"] {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-color: #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l7 main .hubmodes button.on *,
+html body.pcc2-theme.pcc2-l7 main .modes button.on * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l7 main .step {
+  background: #e8c468 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+}
+
+/* /news/ filter chips & clickable article cards */
+html body.pcc2-theme.pcc2-l7 main .news-filters {
+  justify-content: center !important;
+  gap: 8px !important;
+}
+html body.pcc2-theme.pcc2-l7 main .news-chip {
+  background: #f7f4ec !important;
+  background-color: #f7f4ec !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  font-weight: 700 !important;
+}
+html body.pcc2-theme.pcc2-l7 main .news-chip.is-on {
+  background: #9dc2a0 !important;
+  background-color: #9dc2a0 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border-color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l7 main .news-card,
+html body.pcc2-theme.pcc2-l7 main a.news-card {
+  background: #f7f4ec !important;
+  background-color: #f7f4ec !important;
+  background-image: none !important;
+  border: 2px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-md) !important;
+  color: #061c3d !important;
+  text-decoration: none !important;
+  transition: transform 0.14s ease, box-shadow 0.14s ease !important;
+}
+html body.pcc2-theme.pcc2-l7 main .news-card:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35) !important;
+}
+html body.pcc2-theme.pcc2-l7 main .news-card :is(h2, h3, p, span, .news-sum, .news-card-body) {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  opacity: 1 !important;
+}
+html body.pcc2-theme.pcc2-l7 main .news-date {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  color: #f7f4ec !important;
+}
+html body.pcc2-theme.pcc2-l7 main .news-date * {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+html body.pcc2-theme.pcc2-l7 main .news-date .d {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l7 main .news-badge {
+  background: #e8c468 !important;
+  background-color: #e8c468 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  font-weight: 700 !important;
+}
+html body.pcc2-theme.pcc2-l7 main .news-official {
+  background: #165b49 !important;
+  background-color: #165b49 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  font-weight: 700 !important;
+}
+html body.pcc2-theme.pcc2-l7 main a.news-back {
+  display: inline-block !important;
+  background: #061c3d !important;
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-btn) !important;
+  padding: 6px 14px !important;
+  font-weight: 700 !important;
+  text-decoration: none !important;
+  margin-bottom: 14px !important;
+}
+
+/* /adoptions/ progress bar & cards */
+html body.pcc2-theme.pcc2-l7 main .adopt-progress__track {
+  background: #e6dfd0 !important;
+  border-radius: 0 !important;
+}
+html body.pcc2-theme.pcc2-l7 main .adopt-progress__bar {
+  background: #165b49 !important;
+  border-radius: 0 !important;
+}
+html body.pcc2-theme.pcc2-l7 main details.adopt-det > summary {
+  cursor: pointer !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+
+/* --- 6. Line 6 & Line 7 High-Specificity Contrast & Override Polish --- */
+/* Eyebrows on /taxi/ & /hotel-pets/ */
+html body.pcc2-theme.pcc2-l6 main#main.wrap.guide > p.eyebrow,
+html body.pcc2-theme.pcc2-l6 main#main > p.eyebrow {
+  background: #d3a0b1 !important;
+  background-color: #d3a0b1 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+
+/* Fix /hotels/ hero subtitle (never let bare section rule turn hero text dark!) */
+html body.pcc2-theme.pcc2-l6 main#main section.tqa-hero p.tqa-sub,
+html body.pcc2-theme.pcc2-l6 main#main section.tqa-hero p:not(.tqa-eyebrow),
+html body.pcc2-theme.pcc2-l6 main#main section.tqa-hero span {
+  color: #e8edf8 !important;
+  -webkit-text-fill-color: #e8edf8 !important;
+}
+html body.pcc2-theme.pcc2-l6 main#main section.tqa-hero p.tqa-eyebrow {
+  background: #d3a0b1 !important;
+  background-color: #d3a0b1 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l6 main#main section.tqa-hero a {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+
+/* /hotels/ luxury hotel cards (.ht-lux .ht-card) -> crisp white beveled card beating inline <style> */
+html body.pcc2-theme.pcc2-l6 main#main.wrap .ht-lux .ht-card,
+html body.pcc2-theme.pcc2-l6 main#main .ht-lux article.ht-card {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: 2px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-md) !important;
+  color: #061c3d !important;
+  box-shadow: none !important;
+}
+html body.pcc2-theme.pcc2-l6 main#main .ht-lux article.ht-card :is(h2, h3, h4, p, span, strong, small, address, div) {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l6 main#main .ht-lux article.ht-card a {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+  font-weight: 700 !important;
+}
+
+/* /hotels/ city grid links (both ppc-ticket and plain <a>) */
+html body.pcc2-theme.pcc2-l6 main#main .ht-cities a,
+html body.pcc2-theme.pcc2-l6 main#main div.ht-cities > a {
+  background: #d3a0b1 !important;
+  background-color: #d3a0b1 !important;
+  background-image: none !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-btn) !important;
+}
+html body.pcc2-theme.pcc2-l6 main#main .ht-cities a *,
+html body.pcc2-theme.pcc2-l6 main#main .ht-cities a .ppc-ticket__body,
+html body.pcc2-theme.pcc2-l6 main#main .ht-cities a .ppc-ticket__cta {
+  background: transparent !important;
+  background-color: transparent !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+
+/* /grooming/ & /adoptions/ ppc-ticket dark navy stubs -> crisp white/gold text */
+html body.pcc2-theme.pcc2-l6 main#main .ppc-ticket .ppc-ticket__cta,
+html body.pcc2-theme.pcc2-l6 main#main .ppc-ticket .ppc-ticket__cta *,
+html body.pcc2-theme.pcc2-l6 main#main .ppc-ticket .ppc-ticket__arrow,
+html body.pcc2-theme.pcc2-l7 main#main .ppc-ticket .ppc-ticket__cta,
+html body.pcc2-theme.pcc2-l7 main#main .ppc-ticket .ppc-ticket__cta *,
+html body.pcc2-theme.pcc2-l7 main#main .ppc-ticket .ppc-ticket__arrow,
+html body.pcc2-theme.pcc2-l7 main#main .ppc-ticket .ppc-btn.ppc-btn--pri {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+html body.pcc2-theme.pcc2-l6 main#main .ppc-ticket .ppc-ticket__arrow,
+html body.pcc2-theme.pcc2-l7 main#main .ppc-ticket .ppc-ticket__arrow {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+
+/* /forum/ & /forum/pet-travel-stories/ quick-action tiles (.pj3-tiles a — descendant!) */
+html body.pcc2-theme.pcc2-l7 main#main.pj3 section.pj3-card .pj3-tiles a {
+  background: #9dc2a0 !important;
+  background-color: #9dc2a0 !important;
+  background-image: none !important;
+  border: 1.5px solid #061c3d !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-md) !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  text-decoration: none !important;
+}
+html body.pcc2-theme.pcc2-l7 main#main.pj3 section.pj3-card .pj3-tiles a * {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l7 main#main.pj3 section.pj3-card .pj3-tiles a.pri {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  background-image: none !important;
+  border: 2px solid #e8c468 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l7 main#main.pj3 section.pj3-card .pj3-tiles a.pri * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l7 main#main.pj3 section.pj3-card .pj3-tiles a.pri .k,
+html body.pcc2-theme.pcc2-l7 main#main.pj3 section.pj3-card .pj3-tiles a.pri .go {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+
+/* /forum/ story & post cards inside ul.flist (override any dark translucent V1 card bg) */
+html body.pcc2-theme.pcc2-l7 main#main ul.flist > li,
+html body.pcc2-theme.pcc2-l7 main#main ul.flist li.scard,
+html body.pcc2-theme.pcc2-l7 main#main ul.flist li.fcard {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: 1.5px solid #d8be7c !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+  color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l7 main#main ul.flist > li * {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l7 main#main ul.flist > li a {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+}
+html body.pcc2-theme.pcc2-l7 main#main ul.flist > li .ftag {
+  background: #e8c468 !important;
+  background-color: #e8c468 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+
+/* /forum/new.html button inside div.note */
+html body.pcc2-theme.pcc2-l7 main#main a.fbtn,
+html body.pcc2-theme.pcc2-l7 main#main button.fbtn,
+html body.pcc2-theme.pcc2-l7 main#main div.note a.fbtn {
+  background: #165b49 !important;
+  background-color: #165b49 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1.5px solid #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l7 main#main a.fbtn.alt,
+html body.pcc2-theme.pcc2-l7 main#main button.fbtn.alt {
+  background: #f0ebe0 !important;
+  background-color: #f0ebe0 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border-color: #061c3d !important;
+}
+
+/* /news/ & /news/<article>/ date stamp, official badge, and article H1 */
+html body.pcc2-theme.pcc2-l7 main#main .news-card .news-date,
+html body.pcc2-theme.pcc2-l7 main#main article.news-article .news-date {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+html body.pcc2-theme.pcc2-l7 main#main .news-card .news-date span,
+html body.pcc2-theme.pcc2-l7 main#main article.news-article .news-date span {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+html body.pcc2-theme.pcc2-l7 main#main .news-card .news-date span.d,
+html body.pcc2-theme.pcc2-l7 main#main article.news-article .news-date span.d {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l7 main#main .news-card span.news-official,
+html body.pcc2-theme.pcc2-l7 main#main article.news-article span.news-official {
+  background: #165b49 !important;
+  background-color: #165b49 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l7 main#main article.news-article h1 {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  text-shadow: none !important;
+  text-align: left !important;
+  margin-left: 0 !important;
+}
+
+/* --- 7. Final WCAG 100% Contrast Lock for Lines 6 & 7 --- */
+/* /hotels/ nav.pph-chips a inside section.tqa-card -> crisp white text on navy #061c3d */
+html body.pcc2-theme.pcc2-l6 main#main section.tqa-card nav.pph-chips a,
+html body.pcc2-theme.pcc2-l6 main#main .pph-chips a {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1.5px solid #e8c468 !important;
+  text-decoration: none !important;
+}
+/* /hotels/ .ht-cities arrow on Line 6 rose #d3a0b1 -> crisp navy #061c3d */
+html body.pcc2-theme.pcc2-l6 main#main .ht-cities a .ppc-ticket__arrow,
+html body.pcc2-theme.pcc2-l6 main#main .ht-cities a span.ppc-ticket__arrow {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+/* /grooming/ links inside p.note / p.warn on pearl background -> crisp #0b3c78 */
+html body.pcc2-theme.pcc2-l6 main#main p.note a,
+html body.pcc2-theme.pcc2-l6 main#main p.warn a,
+html body.pcc2-theme.pcc2-l6 main#main p.disc a {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+  text-decoration: underline !important;
+}
+/* /forum/ & /forum/pet-travel-stories/ blockquote.squote -> warm cream #f0ebe0 + navy #061c3d */
+html body.pcc2-theme.pcc2-l7 main#main ul.flist blockquote.squote,
+html body.pcc2-theme.pcc2-l7 main#main .scard blockquote.squote {
+  background: #f0ebe0 !important;
+  background-color: #f0ebe0 !important;
+  background-image: none !important;
+  border-left: 4px solid #165b49 !important;
+  border-radius: 0 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l7 main#main ul.flist blockquote.squote * {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+/* /adoptions/ .adopt-card dark navy ticket stub CTA & arrow -> crisp white/gold */
+html body.pcc2-theme.pcc2-l7 main#main .adopt-card span.ppc-btn.ppc-btn--pri,
+html body.pcc2-theme.pcc2-l7 main#main .adopt-card .ppc-btn.ppc-btn--pri {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l7 main#main .adopt-card span.ppc-ticket__arrow,
+html body.pcc2-theme.pcc2-l7 main#main .adopt-card .ppc-ticket__arrow {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+
+/* --- 8. Final Specificity Override for /hotels/ nav.pph-chips & /adoptions/ ticket arrow --- */
+html body.pcc2-theme.pcc2-l6 #main.wrap section.tqa-card.tqa-answer nav.pph-chips a[href] {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1.5px solid #e8c468 !important;
+  text-decoration: none !important;
+}
+html body.pcc2-theme.pcc2-l7 #main.wrap #country-guides .ppc-ticket .ppc-ticket__arrow,
+html body.pcc2-theme.pcc2-l7 #main.wrap section.gcard a.ppc-ticket span.ppc-ticket__arrow,
+html body.pcc2-theme.pcc2-l7 #main.wrap .adopt-grid a.ppc-ticket span.ppc-ticket__arrow {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+
+/* /hotels/ p.small.disc & /adoptions/usa/ p.privacy on pearl callout -> crisp #061c3d */
+html body.pcc2-theme.pcc2-l6 #main.wrap p.small.disc,
+html body.pcc2-theme.pcc2-l6 #main.wrap p.disc,
+html body.pcc2-theme.pcc2-l7 #main.wrap p.privacy {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+
+/* --- 9. PR #62 polish (visual inspection): centered hero section badges on /taxi/ & /grooming/, cream grooming card tags --- */
+html body.pcc2-theme.pcc2-l6 main#main > .sec-eyebrow,
+html body.pcc2-theme.pcc2-l6 main#main > div.sec-eyebrow.theme-ground,
+html body.pcc2-theme.pcc2-l6 main#main > div.sec-eyebrow.theme-grooming {
+  display: flex !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  justify-content: center !important;
+  text-align: center !important;
+  background: #d3a0b1 !important;
+  background-color: #d3a0b1 !important;
+  background-image: none !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+}
+html body.pcc2-theme.pcc2-l6 main#main > .sec-eyebrow > span:not(.pst) {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l6 #grooming-directory .gbs .gb,
+html body.pcc2-theme.pcc2-l6 #grooming-directory .gdir-grid .gb,
+html body.pcc2-theme.pcc2-l6 #grooming-directory .gb.gb-yes,
+html body.pcc2-theme.pcc2-l6 #grooming-directory .gb.gb-soft,
+html body.pcc2-theme.pcc2-l6 #grooming-directory .gb.gb-ask,
+html body.pcc2-theme.pcc2-l6 #grooming-directory .gb.gb-na,
+html body.pcc2-theme.pcc2-l6 #grooming-directory .glegend .gb {
+  background: #f0ebe0 !important;
+  background-color: #f0ebe0 !important;
+  background-image: none !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1px solid #d8be7c !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  opacity: 1 !important;
+}
+
+/* --- 10. PR #62 polish: light-pink Line 6 text on light panels + Line 7 forum eyebrow (found by stricter color(srgb) contrast scan) --- */
+html body.pcc2-theme.pcc2-l6 #grooming-directory .gpartner a.btn.ghost,
+html body.pcc2-theme.pcc2-l6 #grooming-directory p.gpartner a {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+}
+html body.pcc2-theme.pcc2-l6 main#main section.tqa-card ul.tqa-facts li span.k,
+html body.pcc2-theme.pcc2-l6 main#main section.tqa-card ul.tqa-facts .k {
+  color: #8f4c1a !important;
+  -webkit-text-fill-color: #8f4c1a !important;
+}
+html body.pcc2-theme.pcc2-l6 main#main section.tqa-card nav.pph-chips > span {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l7 main#main section.pj3-hero > p.pj3-eyebrow,
+html body.pcc2-theme.pcc2-l7 main#main .pj3-eyebrow {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
