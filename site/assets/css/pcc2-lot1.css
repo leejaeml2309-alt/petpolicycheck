@@ -864,3 +864,49 @@ body.pcc2-mil .pcc2-cal-rosace--mil { max-width: 820px; margin: 6px auto 18px; }
   .pcc2-pro-entry { padding: 12px 16px; }
   .pcc2-pro-entry__text { font-size: 0.88rem; }
 }
+
+/* ROSACE FIT (ask-o47bxt 23/12/2026): both rosaces fully visible in desktop viewports, 1:1 circular ===== */
+@media (min-width: 768px) {
+  /* /hub/ : rosace starts ~169px from top -> fit the remaining viewport height (cookie banner dismissed) */
+  body.pcc2-hub .pcc2-cal-rosace {
+    width: min(900px, calc(100vw - 32px), calc(100vh - 181px)) !important;
+    max-width: none !important;
+    aspect-ratio: 1 / 1 !important;
+    height: auto !important;
+  }
+  /* /military/ : compact the hero + gaps above the rosace so it starts ~234px instead of ~416px */
+  body.pcc2-mil main#main.wrap { padding-top: 0 !important; }
+  body.pcc2-mil main#main > .pcc2-mil-langwrap { margin: 4px auto 2px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+  body.pcc2-mil main#main > header.tp-hero {
+    padding: 10px 28px 10px !important;
+    margin-bottom: 6px !important;
+  }
+  body.pcc2-mil main#main > header.tp-hero .tp-eye { margin-bottom: 4px !important; padding: 4px 14px !important; }
+  body.pcc2-mil main#main > header.tp-hero h1 { font-size: clamp(1.5rem, 2.4vw, 1.95rem) !important; margin-bottom: 2px !important; line-height: 1.1 !important; }
+  body.pcc2-mil main#main > header.tp-hero .sub { line-height: 1.35 !important; font-size: 0.95rem !important; max-width: min(720px, calc(100% - 470px)) !important; }
+  /* keep the hero text 100% centered: the CTA floats at the right inside the hero instead of adding a row */
+  body.pcc2-mil main#main > header.tp-hero .tp-actions {
+    position: absolute !important;
+    right: 28px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: auto !important;
+    margin: 0 !important;
+    z-index: 3 !important;
+  }
+  body.pcc2-mil main#main > header.tp-hero a.tp-ghost { padding-top: 9px !important; padding-bottom: 9px !important; }
+  body.pcc2-mil .pcc2-cal-rosace {
+    width: min(820px, calc(100vw - 32px), calc(100vh - 246px)) !important;
+    max-width: none !important;
+    aspect-ratio: 1 / 1 !important;
+    height: auto !important;
+    margin-top: 2px !important;
+  }
+}
+body.pcc2-hub .pcc2-cal-rosace svg.pcc2-cal-svg,
+body.pcc2-mil .pcc2-cal-rosace svg.pcc2-cal-svg {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1 / 1 !important;
+  overflow: visible !important;
+}
