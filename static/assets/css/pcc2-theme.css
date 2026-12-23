@@ -2249,3 +2249,667 @@ html body.pcc2-theme main#main a.ppc-rel__chip {
   border-radius: 0 !important;
   clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px) !important;
 }
+
+/* ==========================================================================
+   14. LINE 2 (VET & CLINICS — #a7b1d3) & GLOBAL PCC 2.0 CONTRAST HARDENING
+   ========================================================================== */
+
+/* Main Menu gold button solid fallback so computed WCAG contrast is always AAA */
+html body.pcc2-theme .ppc-mm,
+html body.pcc2-theme a.ppc-mm,
+html body.pcc2-theme button.ppc-mm {
+  background-color: #e8c468 !important;
+  color: #061c3d !important;
+}
+html body.pcc2-theme .ppc-mm .ppc-mm__lbl {
+  color: #061c3d !important;
+}
+
+/* Active language button contrast guarantee on all pages (incl. body.theme-navy) */
+html body.pcc2-theme .ppc-lang a[aria-current="page"],
+html body.pcc2-theme .ppc-lang a.on,
+html body.pcc2-theme .ppc-lang a.active,
+html body.pcc2-theme .lang-bar a[aria-current="page"],
+html body.pcc2-theme .lang-bar a.on,
+html body.pcc2-theme #ppc-lsw a[aria-current="true"],
+html body.pcc2-theme .ppc-lsw a[aria-current="true"] {
+  background-color: #e8c468 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+
+/* Line 2 centered heroes across all Line 2 templates */
+html body.pcc2-l2 main#main > h1,
+html body.pcc2-l2 main#main > p.lead,
+html body.pcc2-l2 main#main .tp-hero,
+html body.pcc2-l2 main#main .tqa-hero,
+html body.pcc2-l2 main#main .growth-hero,
+html body.pcc2-l2 main#main #ppc-passport > p.eyebrow,
+html body.pcc2-l2 main#main #ppc-passport > h1,
+html body.pcc2-l2 main#main #ppc-passport > p.sub,
+html body.pcc2-l2 main#main #ppc-passport > .pj5-cta {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+html body.pcc2-l2 main#main > h1,
+html body.pcc2-l2 main#main .tp-hero h1,
+html body.pcc2-l2 main#main .tqa-hero h1,
+html body.pcc2-l2 main#main .growth-hero h1,
+html body.pcc2-l2 main#main #ppc-passport > h1 {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+  background: transparent !important;
+}
+html body.pcc2-l2 main#main > p.lead,
+html body.pcc2-l2 main#main .tp-hero .sub,
+html body.pcc2-l2 main#main .tqa-hero .tqa-sub,
+html body.pcc2-l2 main#main .growth-hero .sub,
+html body.pcc2-l2 main#main #ppc-passport > p.sub {
+  color: #dbe4f5 !important;
+  max-width: 68ch;
+}
+html body.pcc2-l2 main#main .crumbs {
+  text-align: center;
+  color: #cbd5e1 !important;
+}
+html body.pcc2-l2 main#main .crumbs a {
+  color: #e8c468 !important;
+}
+
+/* 14a. /vet-paperwork/ — Vet & Paperwork Hall (clickable Line 2 station gates) */
+html body.pcc2-l2 main.tp .hall-grid a.tp-gate {
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-md);
+  background: #08224a !important;
+  border: 2px solid #a7b1d3 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+  transition: transform .15s ease, border-color .15s ease, background-color .15s ease;
+}
+html body.pcc2-l2 main.tp .hall-grid a.tp-gate:hover {
+  transform: translateY(-2px);
+  border-color: #e8c468 !important;
+  background: #0b2b5e !important;
+}
+html body.pcc2-l2 main.tp .hall-grid a.tp-gate .tp-sign {
+  background-color: #a7b1d3 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm);
+  font-weight: 700;
+}
+html body.pcc2-l2 main.tp .hall-grid a.tp-gate .tp-gate__k {
+  color: #a7b1d3 !important;
+}
+html body.pcc2-l2 main.tp .hall-grid a.tp-gate h3 {
+  color: #f7f4ec !important;
+}
+html body.pcc2-l2 main.tp .hall-grid a.tp-gate p {
+  color: #dbe4f5 !important;
+}
+html body.pcc2-l2 main.tp .hall-grid a.tp-gate .tp-gate__go {
+  color: #e8c468 !important;
+  font-weight: 700;
+}
+
+/* 14b. /vet-prep/ & /cdc-dog-import-form/ — TQA Answer, Step Cards & Fold Panels */
+html body.pcc2-l2 .tqa-card,
+html body.pcc2-l2 .tqa-stepcard,
+html body.pcc2-l2 .gcard {
+  background-color: #f7f4ec !important;
+  background-image: none !important;
+  color: #061c3d !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-md);
+  border: 2px solid #e8c468 !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .28);
+}
+html body.pcc2-l2 .tqa-card *,
+html body.pcc2-l2 .tqa-stepcard *,
+html body.pcc2-l2 .gcard * {
+  color: #061c3d !important;
+}
+html body.pcc2-l2 .tqa-card a,
+html body.pcc2-l2 .tqa-stepcard a,
+html body.pcc2-l2 .gcard a {
+  color: #0b3c78 !important;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+html body.pcc2-l2 .tqa-steps li,
+html body.pcc2-l2 .tqa-facts li,
+html body.pcc2-l2 .tqa-direct,
+html body.pcc2-l2 .tqa-split > div {
+  background-color: #efe9da !important;
+  background-image: none !important;
+  color: #061c3d !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm);
+  border: 1px solid rgba(6, 28, 61, .16) !important;
+}
+html body.pcc2-l2 .tqa-tag {
+  background-color: #061c3d !important;
+  color: #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm);
+}
+html body.pcc2-l2 .tqa-cta a,
+html body.pcc2-l2 .tqa-btn,
+html body.pcc2-l2 a.tqa-btn {
+  background-color: #061c3d !important;
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-btn);
+  text-decoration: none !important;
+}
+html body.pcc2-l2 .tqa-cta a:hover,
+html body.pcc2-l2 .tqa-btn:hover {
+  background-color: #165b49 !important;
+  color: #f7f4ec !important;
+}
+/* Links directly on dark navy canvas outside cards (e.g. /vet-info/) */
+html body.pcc2-l2 main#main > p:not(.note):not(.warn) a,
+html body.pcc2-l2 main#main > ul a,
+html body.pcc2-l2 main#main > ol a {
+  color: #e8c468 !important;
+}
+html body.pcc2-l2 main#main > p,
+html body.pcc2-l2 main#main > ul,
+html body.pcc2-l2 main#main > ol,
+html body.pcc2-l2 main#main > h2,
+html body.pcc2-l2 main#main > h3 {
+  color: #f7f4ec !important;
+}
+
+/* 14c. /vet-prep/checklist.html — Printable A4 Checklist Sheet */
+html body.pcc2-l2 .tools {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin: 18px auto 14px;
+  text-align: center;
+}
+html body.pcc2-l2 .tools button {
+  background-color: #e8c468 !important;
+  color: #061c3d !important;
+  font-weight: 700;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-btn);
+  padding: 10px 20px;
+  cursor: pointer;
+}
+html body.pcc2-l2 .tools a {
+  color: #f7f4ec !important;
+  background-color: #08224a !important;
+  border: 1.5px solid #a7b1d3 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-btn);
+  padding: 9px 16px;
+  text-decoration: none;
+  font-weight: 600;
+}
+html body.pcc2-l2 article.sheet {
+  background-color: #f7f4ec !important;
+  color: #061c3d !important;
+  border: 2px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-md);
+}
+html body.pcc2-l2 article.sheet,
+html body.pcc2-l2 article.sheet h1,
+html body.pcc2-l2 article.sheet h2,
+html body.pcc2-l2 article.sheet h3,
+html body.pcc2-l2 article.sheet p,
+html body.pcc2-l2 article.sheet li,
+html body.pcc2-l2 article.sheet div,
+html body.pcc2-l2 article.sheet span,
+html body.pcc2-l2 article.sheet strong,
+html body.pcc2-l2 article.sheet b {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-l2 article.sheet .logo span {
+  color: #8f4c1a !important;
+  -webkit-text-fill-color: #8f4c1a !important;
+}
+html body.pcc2-l2 article.sheet a {
+  color: #0b3c78 !important;
+}
+html body.pcc2-l2 > footer,
+html body.pcc2-l2 > footer p,
+html body.pcc2-l2 > footer span,
+html body.pcc2-l2 > .disc,
+html body.pcc2-l2 p.disc,
+html body.pcc2-l2 p.disc span {
+  color: #dbe4f5 !important;
+}
+html body.pcc2-l2 > footer a,
+html body.pcc2-l2 p.disc a {
+  color: #e8c468 !important;
+}
+
+/* 14d. /titer-calculator/ — Titer Countdown Tool */
+html body.pcc2-l2 main.ptiter details > summary {
+  background-color: #08224a !important;
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-btn);
+  padding: 10px 16px;
+}
+html body.pcc2-l2 main.ptiter .ptiter-result,
+html body.pcc2-l2 main.ptiter .ptiter-tools-body {
+  background-color: #f7f4ec !important;
+  color: #061c3d !important;
+}
+html body.pcc2-l2 main.ptiter button,
+html body.pcc2-l2 main.ptiter .btn {
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-btn);
+}
+
+/* 14e. /passport/ — Pet Travel Passport Builder (override V1 theme-navy) */
+html body.pcc2-l2.theme-navy {
+  background-color: var(--pcc2-navy) !important;
+}
+html body.pcc2-l2 #ppc-passport .pj5-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+html body.pcc2-l2 #ppc-passport .pj5-btn {
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-btn);
+  background-color: #e8c468 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #e8c468 !important;
+  font-weight: 700;
+  text-decoration: none;
+}
+html body.pcc2-l2 #ppc-passport .pj5-btn.alt {
+  background-color: #08224a !important;
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+  border: 1.5px solid #a7b1d3 !important;
+}
+html body.pcc2-l2 #ppc-passport form#f,
+html body.pcc2-l2 #ppc-passport .screen,
+html body.pcc2-l2 #ppc-passport .card,
+html body.pcc2-l2 #ppc-passport .pp-more {
+  background-color: #f7f4ec !important;
+  background-image: none !important;
+  color: #061c3d !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-md);
+  border: 2px solid #e8c468 !important;
+}
+html body.pcc2-l2 #ppc-passport form#f label,
+html body.pcc2-l2 #ppc-passport form#f p,
+html body.pcc2-l2 #ppc-passport form#f span,
+html body.pcc2-l2 #ppc-passport .screen h2,
+html body.pcc2-l2 #ppc-passport .screen h3,
+html body.pcc2-l2 #ppc-passport .screen p,
+html body.pcc2-l2 #ppc-passport .screen b,
+html body.pcc2-l2 #ppc-passport .screen li,
+html body.pcc2-l2 #ppc-passport .screen div,
+html body.pcc2-l2 #ppc-passport .screen span,
+html body.pcc2-l2 #ppc-passport .card h2,
+html body.pcc2-l2 #ppc-passport .card p,
+html body.pcc2-l2 #ppc-passport .card li {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-l2 #ppc-passport .screen a,
+html body.pcc2-l2 #ppc-passport .card a,
+html body.pcc2-l2 #ppc-passport form#f a {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+  text-decoration: underline;
+}
+html body.pcc2-l2 #ppc-passport .screen .trap,
+html body.pcc2-l2 #ppc-passport .screen .trap.hi,
+html body.pcc2-l2 #ppc-passport .screen .trap.med,
+html body.pcc2-l2 #ppc-passport .screen .box,
+html body.pcc2-l2 #ppc-passport .screen .step {
+  background-color: #efe9da !important;
+  color: #061c3d !important;
+  border-radius: 0 !important;
+  border-left: 4px solid #962f24 !important;
+}
+html body.pcc2-l2 #ppc-passport .screen .when {
+  background-color: #061c3d !important;
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+  padding: 2px 8px;
+  font-weight: 700;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm);
+}
+html body.pcc2-l2 #ppc-passport button,
+html body.pcc2-l2 #ppc-passport .btn {
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-btn);
+  background-color: #165b49 !important;
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+  border: 1.5px solid #e8c468 !important;
+}
+
+/* 14f. /clinics/usa.html & /partner-vets/ */
+html body.pcc2-l2 .cdisc {
+  background-color: #f7f4ec !important;
+  color: #061c3d !important;
+  border: 2px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-md);
+}
+html body.pcc2-l2 .cdisc * {
+  color: #061c3d !important;
+}
+html body.pcc2-l2 .clin {
+  background-color: #08224a !important;
+  border: 1.5px solid #a7b1d3 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm);
+  color: #f7f4ec !important;
+}
+html body.pcc2-l2 .clin a,
+html body.pcc2-l2 .clin .clin-n {
+  color: #e8c468 !important;
+}
+html body.pcc2-l2 .clin span,
+html body.pcc2-l2 .clin .clin-note {
+  color: #dbe4f5 !important;
+  opacity: 1 !important;
+}
+html body.pcc2-l2 .stgrp h2,
+html body.pcc2-l2 .stgrp h2 small {
+  color: #f7f4ec !important;
+  opacity: 1 !important;
+}
+html body.pcc2-l2 select#stf {
+  background-color: #f7f4ec !important;
+  color: #061c3d !important;
+  border: 2px solid #e8c468 !important;
+  padding: 6px 12px;
+  font-weight: 600;
+}
+
+/* 14g. /insurance/pet-insurance-for-travelers.html */
+html body.pcc2-l2 .note.ins-disc,
+html body.pcc2-l2 .usa-quick,
+html body.pcc2-l2 .warn.usa-warn,
+html body.pcc2-l2 p.note.small {
+  background-color: #f7f4ec !important;
+  background-image: none !important;
+  color: #061c3d !important;
+  border: 2px solid #e8c468 !important;
+  border-left: 5px solid #165b49 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-md);
+  padding: 16px 20px !important;
+  margin: 16px 0 !important;
+}
+html body.pcc2-l2 .warn.usa-warn {
+  border-left-color: #962f24 !important;
+}
+html body.pcc2-l2 .note.ins-disc *,
+html body.pcc2-l2 .usa-quick *,
+html body.pcc2-l2 .warn.usa-warn *,
+html body.pcc2-l2 p.note.small * {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-l2 .note.ins-disc a,
+html body.pcc2-l2 .usa-quick a,
+html body.pcc2-l2 .warn.usa-warn a,
+html body.pcc2-l2 p.note.small a {
+  color: #0b3c78 !important;
+}
+html body.pcc2-l2 table.ins-t td a {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+  font-weight: 700;
+}
+html body.pcc2-l2 table.ins-t td a.btn {
+  background-color: #061c3d !important;
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-btn);
+  padding: 6px 12px;
+  text-decoration: none;
+}
+html body.pcc2-l2 table.ins-t td span.small,
+html body.pcc2-l2 table.ins-t td time,
+html body.pcc2-l2 table.cmp td span.small,
+html body.pcc2-l2 table.cmp td time {
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+}
+
+/* ==========================================================================
+   15. /trip-passes/ SHOWCASE — PCC 2.0 45°-BEVELED CARDS (8 ROUTES, 2x4 GRID)
+   ========================================================================== */
+html body.pcc2-theme.tp-page main#main.pj5-tp {
+  max-width: 1180px !important;
+}
+html body.pcc2-theme.tp-page .tp-hero {
+  text-align: center !important;
+  padding: 20px 0 12px !important;
+}
+html body.pcc2-theme.tp-page .tp-eyebrow {
+  color: #e8c468 !important;
+}
+html body.pcc2-theme.tp-page .tp-hero h1 {
+  color: #f7f4ec !important;
+}
+html body.pcc2-theme.tp-page .tp-sub {
+  color: #dbe4f5 !important;
+}
+html body.pcc2-theme.tp-page .tp-grid {
+  gap: 18px !important;
+  margin: 18px 0 24px !important;
+}
+html body.pcc2-theme.tp-page .tp-card {
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-md);
+  background: #f7f4ec !important;
+  border: 2px solid #e8c468 !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, .35) !important;
+  padding: 16px 16px 18px !important;
+  color: #061c3d !important;
+}
+html body.pcc2-theme.tp-page .tp-cover {
+  border-radius: 0 !important;
+  box-shadow: 0 8px 20px rgba(6, 28, 61, .28), 0 0 0 1.5px #e8c468 !important;
+}
+html body.pcc2-theme.tp-page .tp-kicker {
+  color: #8f4c1a !important;
+  font-weight: 700 !important;
+}
+html body.pcc2-theme.tp-page .tp-head h2 {
+  color: #061c3d !important;
+  margin: 2px 0 8px !important;
+}
+html body.pcc2-theme.tp-page .tp-pts {
+  color: #1e293b !important;
+}
+html body.pcc2-theme.tp-page .tp-pts li {
+  color: #061c3d !important;
+}
+html body.pcc2-theme.tp-page .tp-cta {
+  display: block;
+  margin-top: auto;
+  text-align: center;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-btn);
+  background: #165b49 !important;
+  background-color: #165b49 !important;
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+  border: 1.5px solid #e8c468 !important;
+  font-weight: 700 !important;
+  padding: 10px 14px !important;
+  text-decoration: none !important;
+  transition: background-color .15s ease, transform .15s ease;
+}
+html body.pcc2-theme.tp-page .tp-cta::after {
+  content: " →";
+}
+html body.pcc2-theme.tp-page .tp-cta:hover {
+  background: #1f7a62 !important;
+  background-color: #1f7a62 !important;
+  transform: translateY(-1px);
+}
+html body.pcc2-theme.tp-page .tp-pro {
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-md);
+  background: #08224a !important;
+  border: 2px solid #8b9ce2 !important;
+  text-align: center;
+  padding: 20px 24px !important;
+}
+html body.pcc2-theme.tp-page .tp-pro h2 {
+  color: #f7f4ec !important;
+}
+html body.pcc2-theme.tp-page .tp-pro p {
+  color: #dbe4f5 !important;
+}
+html body.pcc2-theme.tp-page .tp-pro a {
+  display: inline-block;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-btn);
+  background-color: #8b9ce2 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  font-weight: 700 !important;
+  padding: 10px 20px !important;
+  text-decoration: none !important;
+}
+html body.pcc2-theme.tp-page .tp-fine {
+  color: #cbd5e1 !important;
+  text-align: center;
+}
+
+/* 14h. High-specificity background & wrapper overrides for Line 2 panels */
+html body.pcc2-theme.pcc2-l2 main#main section.gcard,
+html body.pcc2-theme.pcc2-l2 main#main div.cdisc,
+html body.pcc2-theme.pcc2-l2 main#main div.note.ins-disc,
+html body.pcc2-theme.pcc2-l2 main#main section.usa-quick,
+html body.pcc2-theme.pcc2-l2 main#main div.usa-quick,
+html body.pcc2-theme.pcc2-l2 main#main p.warn.usa-warn,
+html body.pcc2-theme.pcc2-l2 main#main p.note.small {
+  background: #f7f4ec !important;
+  background-color: #f7f4ec !important;
+  color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l2 main#main section#ppc-passport {
+  background: transparent !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  clip-path: none !important;
+  box-shadow: none !important;
+}
+html body.pcc2-theme.pcc2-l2 main#main section#ppc-passport::before,
+html body.pcc2-theme.pcc2-l2 main#main section#ppc-passport::after {
+  content: none !important;
+  display: none !important;
+}
+
+html body.pcc2-theme.pcc2-l2 main#main p.ptiter-help,
+html body.pcc2-theme.pcc2-l2 main#main .ptiter-help {
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+}
+html body.pcc2-theme.pcc2-l2 main#main p.note a,
+html body.pcc2-theme.pcc2-l2 main#main p.note.small a,
+html body.pcc2-theme.pcc2-l2 main#main p.warn a {
+  color: #0b3c78 !important;
+  -webkit-text-fill-color: #0b3c78 !important;
+}
+
+/* 14i. Visual QA polish from full-page screenshot inspection */
+html body.pcc2-l2 main#main .tp-hero > div,
+html body.pcc2-l2 main#main .tp-hero .tp-eye {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+html body.pcc2-theme .sec-eyebrow,
+html body.pcc2-l2 .sec-eyebrow {
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-sm) !important;
+}
+html body.pcc2-theme.pcc2-l2 main.ptiter select,
+html body.pcc2-theme.pcc2-l2 main.ptiter input,
+html body.pcc2-theme.pcc2-l2 #ppc-passport form#f select,
+html body.pcc2-theme.pcc2-l2 #ppc-passport form#f input {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid rgba(6, 28, 61, .45) !important;
+  border-radius: 0 !important;
+}
+html body.pcc2-theme.pcc2-l2 #ppc-passport form#f button,
+html body.pcc2-theme.pcc2-l2 #ppc-passport form#f .btn {
+  background: #165b49 !important;
+  background-color: #165b49 !important;
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+  border: 1.5px solid #e8c468 !important;
+  font-weight: 700 !important;
+}
+html body.pcc2-theme.tp-page .tp-kicker {
+  color: #8f4c1a !important;
+  -webkit-text-fill-color: #8f4c1a !important;
+  opacity: 1 !important;
+}
+
+/* ==========================================================================
+   16. /vet-paperwork/ HALL (EN + ES) — centered hero + single station label (Marc 23/12/2026)
+   ========================================================================== */
+/* .tp-eye is display:flex in ppc-terminal.css, so text-align cannot center it */
+html body.pcc2-theme main#main header.tp-hero,
+html body.pcc2-theme main#main header.tp-hero > div {
+  text-align: center !important;
+  justify-items: center !important;
+}
+html body.pcc2-theme main#main header.tp-hero p.tp-eye {
+  display: flex !important;
+  justify-content: center !important;
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+html body.pcc2-theme main#main header.tp-hero .sec-eyebrow {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+html body.pcc2-theme main#main header.tp-hero h1,
+html body.pcc2-theme main#main header.tp-hero p.sub {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+/* Duplicate "Station N" text beside the [+ STATION N] badge: keep the badge only */
+html body.pcc2-theme main#main .hall-grid .tp-gate .tp-gate__k {
+  display: none !important;
+}
+/* .tp-hero is a 2-column grid (minmax(0,1fr) auto, 28px gap) in ppc-terminal.css: the empty 2nd
+   track + gap shifted the text 14px left at desktop. Use a single centered column. */
+html body.pcc2-theme main#main header.tp-hero {
+  grid-template-columns: minmax(0, 1fr) !important;
+  column-gap: 0 !important;
+}
