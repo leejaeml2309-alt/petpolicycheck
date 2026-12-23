@@ -3864,3 +3864,1317 @@ html body.pcc2-theme.pcc2-l3 main#main section.airport-panel h3 span.airport-tag
 html body.pcc2-theme.pcc2-l3 main#main .airport-card h3 span.airport-tag,
 html body.pcc2-theme.pcc2-l3 main#main section h3 span.airport-tag,
 html body.pcc2-theme.pcc2-l3 main#main span.airport-tag { color: #ffffff !important; }
+
+/* ==========================================================================
+   PR #60 — LINE 4 (Before You Fly · #dfa572) & LINE 5 (Guides & Routes · #3e8e8a)
+   Strict PCC 2.0 skin-only homogeneity: centered heroes, 45°-beveled pearly
+   white info panels (#f7f4ec / #061c3d), metro-colored clickable cards/buttons,
+   9 realistic 3:2 product photos on /products/, zero V1 rounded pills.
+   ========================================================================== */
+
+/* --- Shared Line 4 & Line 5 Hero Centering & Eyebrows --- */
+body.pcc2-theme.pcc2-l4 main .pj7-hero,
+body.pcc2-theme.pcc2-l5 main .pj4-hero,
+body.pcc2-theme.pcc2-l5 main .pj7-hero {
+  text-align: center !important;
+  max-width: 960px !important;
+  margin: 0 auto 22px !important;
+  padding: 14px 12px 6px !important;
+}
+body.pcc2-theme.pcc2-l4 main .pj7-eyebrow,
+body.pcc2-theme.pcc2-l5 main .pj4-eyebrow,
+body.pcc2-theme.pcc2-l5 main .pj7-eyebrow {
+  display: inline-block !important;
+  margin: 0 auto 12px !important;
+  padding: 5px 18px !important;
+  font: 700 0.72rem/1.2 Inter, system-ui, sans-serif !important;
+  letter-spacing: 0.14em !important;
+  text-transform: uppercase !important;
+  clip-path: var(--pcc2-bevel-xs) !important;
+  border-radius: 0 !important;
+  border: 0 !important;
+}
+body.pcc2-theme.pcc2-l4 main .pj7-eyebrow,
+body.pcc2-theme.pcc2-l4 main .tqa-eyebrow,
+body.pcc2-theme.pcc2-l4 main .growth-eyebrow {
+  background: #dfa572 !important;
+  color: #061c3d !important;
+}
+body.pcc2-theme.pcc2-l5 main .pj4-eyebrow,
+body.pcc2-theme.pcc2-l5 main .pj7-eyebrow,
+body.pcc2-theme.pcc2-l5 main .tqa-eyebrow,
+body.pcc2-theme.pcc2-l5 main .tp-eyebrow {
+  background: #3e8e8a !important;
+  color: #ffffff !important;
+}
+body.pcc2-theme.pcc2-l4 main .pj7-hero h1,
+body.pcc2-theme.pcc2-l5 main .pj4-hero h1,
+body.pcc2-theme.pcc2-l5 main .pj7-hero h1,
+body.pcc2-theme.pcc2-l5 main > h1 {
+  font-family: "Marcellus", Georgia, serif !important;
+  font-weight: 400 !important;
+  font-size: clamp(1.75rem, 3vw, 2.45rem) !important;
+  line-height: 1.15 !important;
+  color: #ffffff !important;
+  text-align: center !important;
+  margin: 0 auto 10px !important;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35) !important;
+}
+body.pcc2-theme.pcc2-l4 main .pj7-hero h1::after,
+body.pcc2-theme.pcc2-l5 main .pj4-hero h1::after,
+body.pcc2-theme.pcc2-l5 main .pj7-hero h1::after,
+body.pcc2-theme.pcc2-l5 main > h1::after {
+  content: none !important;
+  display: none !important;
+}
+body.pcc2-theme.pcc2-l5 main .pj4-sub,
+body.pcc2-theme.pcc2-l4 main .pj7-hero p:not(.pj7-eyebrow),
+body.pcc2-theme.pcc2-l5 main .pj7-hero p:not(.pj7-eyebrow) {
+  color: #e8edf8 !important;
+  font-size: 0.96rem !important;
+  line-height: 1.55 !important;
+  max-width: 760px !important;
+  margin: 0 auto !important;
+  text-align: center !important;
+}
+body.pcc2-theme.pcc2-l5 main .pj4-sub::before {
+  color: #e8c468 !important;
+}
+body.pcc2-theme.pcc2-l4 main nav.crumbs,
+body.pcc2-theme.pcc2-l5 main nav.crumbs {
+  text-align: center !important;
+  color: #d8e2f3 !important;
+  font-size: 0.82rem !important;
+  margin: 6px auto 12px !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+body.pcc2-theme.pcc2-l4 main nav.crumbs a,
+body.pcc2-theme.pcc2-l5 main nav.crumbs a {
+  color: #e8c468 !important;
+  text-decoration: underline !important;
+}
+
+/* --- Line 4 & Line 5 Static Pearly-White Info Panels (45°-Beveled Gold/White Frame, Strict Bottom-to-Top Layering) --- */
+body.pcc2-theme.pcc2-l4 main .gfold,
+body.pcc2-theme.pcc2-l4 main .ppc-us-wrap,
+body.pcc2-theme.pcc2-l4 main .reco,
+body.pcc2-theme.pcc2-l4 main .pfc-more,
+body.pcc2-theme.pcc2-l5 main .pj4-card,
+body.pcc2-theme.pcc2-l5 main .ck-hero,
+body.pcc2-theme.pcc2-l5 main .ppc-cat-header,
+body.pcc2-theme.pcc2-l5 main .ppc-glance,
+body.pcc2-theme.pcc2-l5 main .ppc-fit-summary,
+body.pcc2-theme.pcc2-l5 main .ppc-amazon-sizes,
+body.pcc2-theme.pcc2-l5 main .ppc-rel,
+body.pcc2-theme.pcc2-l5 main .ppc-us-wrap,
+body.pcc2-theme.pcc2-l5 main .reco,
+body.pcc2-theme.pcc2-l5 main details.tqa-more,
+body.pcc2-theme.pcc2-l5 main .pj7-prod > section,
+body.pcc2-theme.pcc2-l5 main .pj7-guide > section {
+  position: relative !important;
+  isolation: isolate !important;
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  clip-path: var(--pcc2-bevel-lg) !important;
+  padding: 24px 26px !important;
+  margin: 0 0 22px !important;
+  color: #061c3d !important;
+}
+body.pcc2-theme.pcc2-l4 main .gfold::before,
+body.pcc2-theme.pcc2-l4 main .ppc-us-wrap::before,
+body.pcc2-theme.pcc2-l4 main .reco::before,
+body.pcc2-theme.pcc2-l4 main .pfc-more::before,
+body.pcc2-theme.pcc2-l5 main .pj4-card::before,
+body.pcc2-theme.pcc2-l5 main .ck-hero::before,
+body.pcc2-theme.pcc2-l5 main .ppc-cat-header::before,
+body.pcc2-theme.pcc2-l5 main .ppc-glance::before,
+body.pcc2-theme.pcc2-l5 main .ppc-fit-summary::before,
+body.pcc2-theme.pcc2-l5 main .ppc-amazon-sizes::before,
+body.pcc2-theme.pcc2-l5 main .ppc-rel::before,
+body.pcc2-theme.pcc2-l5 main .ppc-us-wrap::before,
+body.pcc2-theme.pcc2-l5 main .reco::before,
+body.pcc2-theme.pcc2-l5 main details.tqa-more::before,
+body.pcc2-theme.pcc2-l5 main .pj7-prod > section::before,
+body.pcc2-theme.pcc2-l5 main .pj7-guide > section::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 3px !important;
+  z-index: -2 !important;
+  pointer-events: none !important;
+  background: #e8c468 !important;
+  clip-path: var(--pcc2-bevel-md) !important;
+}
+body.pcc2-theme.pcc2-l4 main .gfold::after,
+body.pcc2-theme.pcc2-l4 main .ppc-us-wrap::after,
+body.pcc2-theme.pcc2-l4 main .reco::after,
+body.pcc2-theme.pcc2-l4 main .pfc-more::after,
+body.pcc2-theme.pcc2-l5 main .pj4-card::after,
+body.pcc2-theme.pcc2-l5 main .ck-hero::after,
+body.pcc2-theme.pcc2-l5 main .ppc-cat-header::after,
+body.pcc2-theme.pcc2-l5 main .ppc-glance::after,
+body.pcc2-theme.pcc2-l5 main .ppc-fit-summary::after,
+body.pcc2-theme.pcc2-l5 main .ppc-amazon-sizes::after,
+body.pcc2-theme.pcc2-l5 main .ppc-rel::after,
+body.pcc2-theme.pcc2-l5 main .ppc-us-wrap::after,
+body.pcc2-theme.pcc2-l5 main .reco::after,
+body.pcc2-theme.pcc2-l5 main details.tqa-more::after,
+body.pcc2-theme.pcc2-l5 main .pj7-prod > section::after,
+body.pcc2-theme.pcc2-l5 main .pj7-guide > section::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 6px !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background: #f7f4ec !important;
+  clip-path: var(--pcc2-bevel-sm) !important;
+}
+
+/* Strict #061c3d high-contrast typography inside ALL Line 4 & Line 5 pearly panels */
+body.pcc2-theme.pcc2-l4 main .gcard,
+body.pcc2-theme.pcc2-l4 main .gcard *:not(a.btn):not(.tqa-btn):not(.pj7-btn):not(button),
+body.pcc2-theme.pcc2-l4 main .gfold,
+body.pcc2-theme.pcc2-l4 main .gfold *:not(a.btn):not(.tqa-btn):not(button),
+body.pcc2-theme.pcc2-l4 main .tqa-card,
+body.pcc2-theme.pcc2-l4 main .tqa-card *:not(a.btn):not(.tqa-btn):not(button),
+body.pcc2-theme.pcc2-l4 main .ppc-us-wrap,
+body.pcc2-theme.pcc2-l4 main .ppc-us-wrap *:not(a.btn):not(.st-ok):not(.st-chk),
+body.pcc2-theme.pcc2-l4 main .reco,
+body.pcc2-theme.pcc2-l4 main .reco *:not(a.btn):not(.buy),
+body.pcc2-theme.pcc2-l4 main .pfc-more,
+body.pcc2-theme.pcc2-l4 main .pfc-more *:not(a.btn):not(button),
+body.pcc2-theme.pcc2-l5 main .pj4-card > p,
+body.pcc2-theme.pcc2-l5 main .pj4-note,
+body.pcc2-theme.pcc2-l5 main .pj4-disc,
+body.pcc2-theme.pcc2-l5 main .pj4-ov-intro,
+body.pcc2-theme.pcc2-l5 main .ck-hero *:not(a.btn):not(.book-cta),
+body.pcc2-theme.pcc2-l5 main .ppc-cat-header *:not(a.btn),
+body.pcc2-theme.pcc2-l5 main .ppc-glance *:not(a.btn):not(.buy),
+body.pcc2-theme.pcc2-l5 main .ppc-fit-summary *:not(a.btn):not(.buy):not(.fit-ok):not(.fit-mid):not(.fit-no),
+body.pcc2-theme.pcc2-l5 main .ppc-amazon-sizes *:not(a.btn):not(.buy),
+body.pcc2-theme.pcc2-l5 main .ppc-rel *:not(a.ppc-rel__chip),
+body.pcc2-theme.pcc2-l5 main .ppc-us-wrap *:not(a.btn):not(.st-ok):not(.st-chk),
+body.pcc2-theme.pcc2-l5 main .reco *:not(a.btn):not(.buy),
+body.pcc2-theme.pcc2-l5 main details.tqa-more *:not(a.btn):not(.buy) {
+  color: #061c3d !important;
+}
+body.pcc2-theme.pcc2-l4 main .gcard a:not(.btn):not(.tqa-btn),
+body.pcc2-theme.pcc2-l4 main .gfold a:not(.btn):not(.tqa-btn),
+body.pcc2-theme.pcc2-l4 main .ppc-us-wrap a:not(.btn),
+body.pcc2-theme.pcc2-l5 main .ck-hero a:not(.btn):not(.book-cta),
+body.pcc2-theme.pcc2-l5 main .ppc-glance a:not(.btn):not(.buy),
+body.pcc2-theme.pcc2-l5 main .ppc-us-wrap a:not(.btn),
+body.pcc2-theme.pcc2-l5 main details.tqa-more a:not(.btn):not(.buy) {
+  color: #0a2e5c !important;
+  text-decoration: underline !important;
+  font-weight: 600 !important;
+}
+
+/* Line 4 FAQ accordions (.gfold summary, .qa__a, .vet-lead) */
+body.pcc2-theme.pcc2-l4 main .vet-lead {
+  background: #ede7d8 !important;
+  border-left: 4px solid #8f4c1a !important;
+  border-radius: 0 !important;
+  padding: 12px 16px !important;
+  color: #061c3d !important;
+}
+body.pcc2-theme.pcc2-l4 main details.gfold > summary {
+  cursor: pointer !important;
+  font-family: "Marcellus", Georgia, serif !important;
+  font-size: 1.15rem !important;
+  color: #061c3d !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 4px 0 !important;
+}
+body.pcc2-theme.pcc2-l4 main .gfold__body,
+body.pcc2-theme.pcc2-l4 main .qa__a {
+  background: transparent !important;
+  border: 0 !important;
+  color: #061c3d !important;
+  padding-top: 10px !important;
+}
+
+/* Tables inside Line 4 & Line 5 (including .ppc-us under-seat carrier table & .cmp) */
+body.pcc2-theme.pcc2-l4 main table,
+body.pcc2-theme.pcc2-l5 main table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  background: #f7f4ec !important;
+  color: #061c3d !important;
+}
+body.pcc2-theme.pcc2-l4 main table thead th,
+body.pcc2-theme.pcc2-l5 main table thead th {
+  background: #061c3d !important;
+  color: #e8c468 !important;
+  font-weight: 700 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.05em !important;
+  font-size: 0.76rem !important;
+  padding: 10px 12px !important;
+  border-bottom: 2px solid #e8c468 !important;
+}
+body.pcc2-theme.pcc2-l4 main table tbody td,
+body.pcc2-theme.pcc2-l5 main table tbody td,
+body.pcc2-theme.pcc2-l4 main table tbody th,
+body.pcc2-theme.pcc2-l5 main table tbody th {
+  background: #f7f4ec !important;
+  color: #061c3d !important;
+  padding: 10px 12px !important;
+  border-bottom: 1px solid rgba(6, 28, 61, 0.16) !important;
+}
+body.pcc2-theme.pcc2-l4 main table tbody tr:nth-child(even) td,
+body.pcc2-theme.pcc2-l5 main table tbody tr:nth-child(even) td,
+body.pcc2-theme.pcc2-l4 main table tbody tr:nth-child(even) th,
+body.pcc2-theme.pcc2-l5 main table tbody tr:nth-child(even) th {
+  background: #efeae0 !important;
+}
+body.pcc2-theme.pcc2-l4 main .st-ok,
+body.pcc2-theme.pcc2-l5 main .st-ok,
+body.pcc2-theme.pcc2-l5 main .fit-ok {
+  display: inline-block !important;
+  background: #165b49 !important;
+  color: #ffffff !important;
+  padding: 2px 8px !important;
+  font-weight: 700 !important;
+  font-size: 0.76rem !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-bevel-xs) !important;
+}
+body.pcc2-theme.pcc2-l4 main .st-chk,
+body.pcc2-theme.pcc2-l5 main .st-chk,
+body.pcc2-theme.pcc2-l5 main .fit-mid {
+  display: inline-block !important;
+  background: #8f4c1a !important;
+  color: #ffffff !important;
+  padding: 2px 8px !important;
+  font-weight: 700 !important;
+  font-size: 0.76rem !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-bevel-xs) !important;
+}
+body.pcc2-theme.pcc2-l5 main .fit-no {
+  display: inline-block !important;
+  background: #962f24 !important;
+  color: #ffffff !important;
+  padding: 2px 8px !important;
+  font-weight: 700 !important;
+  font-size: 0.76rem !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-bevel-xs) !important;
+}
+
+/* --- Line 5 .pj4 Quick-Access Search & Filter Bar (/products/ & /routes/) --- */
+body.pcc2-theme.pcc2-l5 main .pj4-tagrow {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin: 0 0 12px !important;
+}
+body.pcc2-theme.pcc2-l5 main .pj4-tag {
+  display: inline-block !important;
+  background: #061c3d !important;
+  color: #e8c468 !important;
+  padding: 4px 12px !important;
+  font: 700 0.72rem/1.2 Inter, system-ui, sans-serif !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-bevel-xs) !important;
+}
+body.pcc2-theme.pcc2-l5 main .pj4-tools {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px 14px !important;
+  margin: 0 0 20px !important;
+}
+body.pcc2-theme.pcc2-l5 main .pj4-search {
+  flex: 1 1 240px !important;
+}
+body.pcc2-theme.pcc2-l5 main .pj4-search input {
+  width: 100% !important;
+  background: #ffffff !important;
+  color: #061c3d !important;
+  border: 2px solid #061c3d !important;
+  border-radius: 0 !important;
+  padding: 9px 14px !important;
+  font: 500 0.92rem/1.3 Inter, system-ui, sans-serif !important;
+  box-shadow: none !important;
+}
+body.pcc2-theme.pcc2-l5 main .pj4-search input::placeholder {
+  color: #4a5b75 !important;
+}
+body.pcc2-theme.pcc2-l5 main .pj4-chips {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+body.pcc2-theme.pcc2-l5 main .pj4-chips button {
+  background: #ffffff !important;
+  color: #061c3d !important;
+  border: 1.5px solid #061c3d !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-bevel-xs) !important;
+  padding: 7px 14px !important;
+  font: 700 0.8rem/1.2 Inter, system-ui, sans-serif !important;
+  cursor: pointer !important;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease !important;
+}
+body.pcc2-theme.pcc2-l5 main .pj4-chips button:hover {
+  background: #e8c468 !important;
+  color: #061c3d !important;
+}
+body.pcc2-theme.pcc2-l5 main .pj4-chips button[aria-pressed="true"] {
+  background: #061c3d !important;
+  color: #e8c468 !important;
+  border-color: #061c3d !important;
+}
+
+/* --- /products/ 9 Realistic Photo Category Cards (3x3 Grid, 3:2 Full-Width Photos, Zero Cropped Ears) --- */
+body.pcc2-theme.pcc2-l5 main.pj4-products ul.pj4-shelves {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 20px !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+@media (max-width: 980px) {
+  body.pcc2-theme.pcc2-l5 main.pj4-products ul.pj4-shelves {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+@media (max-width: 620px) {
+  body.pcc2-theme.pcc2-l5 main.pj4-products ul.pj4-shelves {
+    grid-template-columns: 1fr !important;
+  }
+}
+body.pcc2-theme.pcc2-l5 main.pj4-products ul.pj4-shelves > li {
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+}
+body.pcc2-theme.pcc2-l5 main.pj4-products a.pj4-door.ppc-door {
+  position: relative !important;
+  isolation: isolate !important;
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  background: #ffffff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-bevel-md) !important;
+  padding: 6px !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transition: transform 0.16s ease, filter 0.16s ease !important;
+}
+body.pcc2-theme.pcc2-l5 main.pj4-products a.pj4-door.ppc-door::before {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 2.5px !important;
+  z-index: -2 !important;
+  pointer-events: none !important;
+  background: #e8c468 !important;
+  clip-path: var(--pcc2-bevel-sm) !important;
+}
+body.pcc2-theme.pcc2-l5 main.pj4-products a.pj4-door.ppc-door::after {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  inset: 5px !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+  background: #061c3d !important;
+  clip-path: var(--pcc2-bevel-xs) !important;
+}
+body.pcc2-theme.pcc2-l5 main.pj4-products a.pj4-door.ppc-door:hover {
+  transform: translateY(-3px) !important;
+  filter: brightness(1.06) !important;
+}
+body.pcc2-theme.pcc2-l5 main.pj4-products a.pj4-door.ppc-door .ppc-door-art {
+  display: block !important;
+  width: 100% !important;
+  flex: 0 0 auto !important;
+  aspect-ratio: 3 / 2 !important;
+  overflow: hidden !important;
+  background: #061c3d !important;
+  border-bottom: 2px solid #e8c468 !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+body.pcc2-theme.pcc2-l5 main.pj4-products a.pj4-door.ppc-door .ppc-door-art img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 20% !important;
+  border-radius: 0 !important;
+}
+body.pcc2-theme.pcc2-l5 main.pj4-products a.pj4-door.ppc-door .pj4-door-body {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+  padding: 14px 16px 16px !important;
+  gap: 6px !important;
+  background: transparent !important;
+}
+body.pcc2-theme.pcc2-l5 main.pj4-products a.pj4-door.ppc-door .ppc-ticket__title {
+  margin: 0 !important;
+  font-family: "Marcellus", Georgia, serif !important;
+  font-size: 1.15rem !important;
+  line-height: 1.25 !important;
+  color: #ffffff !important;
+}
+body.pcc2-theme.pcc2-l5 main.pj4-products a.pj4-door.ppc-door .ppc-door-desc {
+  margin: 0 !important;
+  font-size: 0.85rem !important;
+  line-height: 1.45 !important;
+  color: #e4eaf6 !important;
+}
+body.pcc2-theme.pcc2-l5 main.pj4-products a.pj4-door.ppc-door .ppc-door-count {
+  margin: 2px 0 6px !important;
+  font-size: 0.74rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: #e8c468 !important;
+}
+body.pcc2-theme.pcc2-l5 main.pj4-products a.pj4-door.ppc-door .pj4-door-cta {
+  margin-top: auto !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  background: #3e8e8a !important;
+  color: #ffffff !important;
+  padding: 8px 14px !important;
+  font: 700 0.82rem/1.2 Inter, system-ui, sans-serif !important;
+  clip-path: var(--pcc2-bevel-xs) !important;
+  border-radius: 0 !important;
+}
+body.pcc2-theme.pcc2-l5 main.pj4-products a.pj4-door.ppc-door:hover .pj4-door-cta {
+  background: #e8c468 !important;
+  color: #061c3d !important;
+}
+
+/* --- /routes/ Hub Corridor Grid & Clickable Route Buttons --- */
+body.pcc2-theme.pcc2-l5 main.pj4-routes ul.pj4-corrs {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 16px !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+@media (max-width: 780px) {
+  body.pcc2-theme.pcc2-l5 main.pj4-routes ul.pj4-corrs {
+    grid-template-columns: 1fr !important;
+  }
+}
+body.pcc2-theme.pcc2-l5 main.pj4-routes .pj4-corr {
+  background: #ffffff !important;
+  border: 2px solid #e8c468 !important;
+  border-radius: 0 !important;
+  padding: 14px 16px !important;
+  color: #061c3d !important;
+}
+body.pcc2-theme.pcc2-l5 main.pj4-routes .pj4-corr h2 {
+  margin: 0 0 10px !important;
+  font-family: "Marcellus", Georgia, serif !important;
+  font-size: 1.12rem !important;
+  color: #061c3d !important;
+  border-bottom: 1.5px solid #e8c468 !important;
+  padding-bottom: 6px !important;
+}
+body.pcc2-theme.pcc2-l5 main.pj4-routes .pj4-dn {
+  display: block !important;
+  font: 700 0.74rem/1.3 Inter, system-ui, sans-serif !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.08em !important;
+  color: #8f4c1a !important;
+  margin: 8px 0 6px !important;
+}
+body.pcc2-theme.pcc2-l5 main.pj4-routes .pj4-pills {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 7px !important;
+}
+body.pcc2-theme.pcc2-l5 main.pj4-routes .pj4-pills a,
+body.pcc2-theme.pcc2-l5 main.pj4-routes .pj4-ovs a.pj4-ov {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  background: #061c3d !important;
+  color: #ffffff !important;
+  border: 1px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-bevel-xs) !important;
+  padding: 6px 12px !important;
+  font: 700 0.78rem/1.2 Inter, system-ui, sans-serif !important;
+  text-decoration: none !important;
+  transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease !important;
+}
+body.pcc2-theme.pcc2-l5 main.pj4-routes .pj4-pills a::after,
+body.pcc2-theme.pcc2-l5 main.pj4-routes .pj4-ovs a.pj4-ov::after {
+  content: " →" !important;
+  color: #e8c468 !important;
+}
+body.pcc2-theme.pcc2-l5 main.pj4-routes .pj4-pills a:hover,
+body.pcc2-theme.pcc2-l5 main.pj4-routes .pj4-ovs a.pj4-ov:hover {
+  background: #3e8e8a !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+}
+body.pcc2-theme.pcc2-l5 main .pj4-cta {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 12px !important;
+  margin: 18px 0 6px !important;
+}
+body.pcc2-theme.pcc2-l5 main .pj4-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  background: #962f24 !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-bevel-xs) !important;
+  padding: 11px 22px !important;
+  font: 700 0.88rem/1.2 Inter, system-ui, sans-serif !important;
+  text-decoration: none !important;
+}
+body.pcc2-theme.pcc2-l5 main .pj4-btn.alt {
+  background: #061c3d !important;
+  color: #e8c468 !important;
+}
+body.pcc2-theme.pcc2-l5 main .pj4-btn:hover {
+  filter: brightness(1.1) !important;
+  transform: translateY(-2px) !important;
+}
+
+/* --- /products/<cat>/ & /products/<cat>/<sub>/ Shelves & Leaf Pages --- */
+body.pcc2-theme.pcc2-l5 main .ppc-cat-header {
+  text-align: center !important;
+}
+body.pcc2-theme.pcc2-l5 main .ppc-cat-header h1 {
+  font-family: "Marcellus", Georgia, serif !important;
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem) !important;
+  color: #061c3d !important;
+  margin: 0 0 14px !important;
+  text-align: center !important;
+}
+body.pcc2-theme.pcc2-l5 main .ppc-cat-hero {
+  max-width: 680px !important;
+  margin: 0 auto 14px !important;
+  aspect-ratio: 3 / 2 !important;
+  overflow: hidden !important;
+  border: 3px solid #e8c468 !important;
+  background: #061c3d !important;
+}
+body.pcc2-theme.pcc2-l5 main .ppc-cat-hero img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  object-position: center 20% !important;
+}
+body.pcc2-theme.pcc2-l5 main .ppc-subcats-heading {
+  font-family: "Marcellus", Georgia, serif !important;
+  color: #ffffff !important;
+  text-align: center !important;
+  margin: 20px 0 14px !important;
+}
+body.pcc2-theme.pcc2-l5 main .pj7-bridge {
+  text-align: center !important;
+  margin: 0 0 18px !important;
+}
+body.pcc2-theme.pcc2-l5 main .pj7-bridge a {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  background: #98c6cc !important;
+  color: #061c3d !important;
+  padding: 10px 22px !important;
+  font: 700 0.88rem/1.2 Inter, system-ui, sans-serif !important;
+  text-decoration: none !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-bevel-xs) !important;
+}
+body.pcc2-theme.pcc2-l5 main .pj7-bridge a * {
+  color: #061c3d !important;
+}
+body.pcc2-theme.pcc2-l5 main .ppc-subcats a.ppc-ticket,
+body.pcc2-theme.pcc2-l5 main .ppc-doors a.ppc-ticket {
+  background: #f7f4ec !important;
+  color: #061c3d !important;
+  border: 2px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-bevel-sm) !important;
+  box-shadow: none !important;
+}
+body.pcc2-theme.pcc2-l5 main .ppc-subcats a.ppc-ticket *,
+body.pcc2-theme.pcc2-l5 main .ppc-doors a.ppc-ticket * {
+  color: #061c3d !important;
+}
+body.pcc2-theme.pcc2-l5 main .ppc-subcats a.ppc-ticket .ppc-ticket__cta,
+body.pcc2-theme.pcc2-l5 main .ppc-doors a.ppc-ticket .ppc-ticket__cta {
+  background: #3e8e8a !important;
+  color: #ffffff !important;
+  padding: 5px 12px !important;
+  clip-path: var(--pcc2-bevel-xs) !important;
+  border-radius: 0 !important;
+}
+body.pcc2-theme.pcc2-l5 main a.buy,
+body.pcc2-theme.pcc2-l5 main .pj7-cta a.buy,
+body.pcc2-theme.pcc2-l5 main .ck-dl a.book-cta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  background: #962f24 !important;
+  color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-bevel-xs) !important;
+  padding: 11px 22px !important;
+  font: 700 0.9rem/1.2 Inter, system-ui, sans-serif !important;
+  text-decoration: none !important;
+}
+body.pcc2-theme.pcc2-l5 main a.buy:hover,
+body.pcc2-theme.pcc2-l5 main .ck-dl a.book-cta:hover {
+  background: #7a2319 !important;
+  color: #ffffff !important;
+  transform: translateY(-1px) !important;
+}
+body.pcc2-theme.pcc2-l5 main a.ppc-rel__chip {
+  display: inline-flex !important;
+  align-items: center !important;
+  background: #061c3d !important;
+  color: #ffffff !important;
+  padding: 6px 12px !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-bevel-xs) !important;
+  font: 700 0.78rem/1.2 Inter, system-ui, sans-serif !important;
+  text-decoration: none !important;
+}
+body.pcc2-theme.pcc2-l5 main a.ppc-rel__chip:hover {
+  background: #3e8e8a !important;
+  color: #ffffff !important;
+}
+
+/* --- Line 5 /products/* Subnav bar (crisp high contrast on navy) --- */
+body.pcc2-theme.pcc2-l5 main .ppc-prod-subnav {
+  background: rgba(6, 28, 61, 0.92) !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  padding: 8px 12px !important;
+}
+body.pcc2-theme.pcc2-l5 main .ppc-prod-subnav a {
+  color: #f7f4ec !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-bevel-xs) !important;
+}
+body.pcc2-theme.pcc2-l5 main .ppc-prod-subnav a[aria-current="page"] {
+  background: #3e8e8a !important;
+  color: #ffffff !important;
+}
+
+/* ==========================================================================
+   PR #60 VISUAL QA POLISH — fixes all 8 items spotted on 1280px screenshots
+   ========================================================================== */
+
+/* 1. /products/ filter [hidden] must override display:flex so category filtering works! */
+html body.pcc2-theme.pcc2-l5 main.pj4-products ul.pj4-shelves > li[hidden],
+html body.pcc2-theme.pcc2-l5 main.pj4-routes ul.pj4-corrs > li[hidden] {
+  display: none !important;
+}
+
+/* 2. /products/ & /routes/ filter chips & .pj4-tag crisp high contrast */
+html body.pcc2-theme.pcc2-l5 main.pj4 .pj4-tagrow .pj4-tag {
+  background: #061c3d !important;
+  color: #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l5 main.pj4 .pj4-chips button {
+  background: #ffffff !important;
+  color: #061c3d !important;
+  border: 1.5px solid #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l5 main.pj4 .pj4-chips button:hover {
+  background: #e8c468 !important;
+  color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l5 main.pj4 .pj4-chips button[aria-pressed="true"] {
+  background: #061c3d !important;
+  color: #e8c468 !important;
+  border-color: #061c3d !important;
+}
+
+/* 3. /routes/ clickable airline pills & USA <-> country overview cards: crisp white/gold on navy */
+html body.pcc2-theme.pcc2-l5 main.pj4-routes .pj4-pills a {
+  background: #061c3d !important;
+  color: #ffffff !important;
+  border: 1px solid #e8c468 !important;
+  text-decoration: none !important;
+}
+html body.pcc2-theme.pcc2-l5 main.pj4-routes .pj4-pills a:hover {
+  background: #3e8e8a !important;
+  color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l5 main.pj4-routes .pj4-ovs {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+}
+@media (max-width: 780px) {
+  html body.pcc2-theme.pcc2-l5 main.pj4-routes .pj4-ovs {
+    grid-template-columns: 1fr !important;
+  }
+}
+html body.pcc2-theme.pcc2-l5 main.pj4-routes a.pj4-ov {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 4px !important;
+  background: #061c3d !important;
+  color: #ffffff !important;
+  border: 2px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-bevel-sm) !important;
+  padding: 14px 16px !important;
+  text-decoration: none !important;
+}
+html body.pcc2-theme.pcc2-l5 main.pj4-routes a.pj4-ov strong,
+html body.pcc2-theme.pcc2-l5 main.pj4-routes a.pj4-ov b {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
+html body.pcc2-theme.pcc2-l5 main.pj4-routes a.pj4-ov span,
+html body.pcc2-theme.pcc2-l5 main.pj4-routes a.pj4-ov small {
+  color: #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l5 main.pj4-routes a.pj4-ov:hover {
+  background: #3e8e8a !important;
+  color: #ffffff !important;
+}
+
+/* 4. /products/<cat>/ sub-shelf ticket CTA: crisp white text on Line 5 teal */
+html body.pcc2-theme.pcc2-l5 main .ppc-subcats a.ppc-ticket .ppc-ticket__cta,
+html body.pcc2-theme.pcc2-l5 main .ppc-subcats a.ppc-ticket .ppc-ticket__cta *,
+html body.pcc2-theme.pcc2-l5 main .ppc-doors a.ppc-ticket .ppc-ticket__cta,
+html body.pcc2-theme.pcc2-l5 main .ppc-doors a.ppc-ticket .ppc-ticket__cta * {
+  background: #3e8e8a !important;
+  color: #ffffff !important;
+}
+
+/* 5. Line 4 /how-to-fly-with-a-pet/ 5 step cards (.acard): crisp white + gold border, zero muddy grey */
+html body.pcc2-theme.pcc2-l4 main .acards .acard {
+  background: #ffffff !important;
+  border: 2px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-bevel-xs) !important;
+  color: #061c3d !important;
+  box-shadow: none !important;
+}
+html body.pcc2-theme.pcc2-l4 main .acards .acard * {
+  color: #061c3d !important;
+}
+
+/* 6. Line 4 .growth-hero (/dog-over-8kg/, /pet-travel-cost/, /calm-pet-on-flight/, snub-nosed): 100% centered + crisp table headers */
+html body.pcc2-theme.pcc2-l4 main .growth-hero {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  max-width: 960px !important;
+  margin: 0 auto 22px !important;
+}
+html body.pcc2-theme.pcc2-l4 main .growth-hero .verified,
+html body.pcc2-theme.pcc2-l4 main .pj7-hero .verified,
+html body.pcc2-theme.pcc2-l5 main .pj7-hero .verified {
+  display: inline-block !important;
+  margin: 8px auto 0 !important;
+  background: rgba(6, 28, 61, 0.88) !important;
+  color: #e8c468 !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-bevel-xs) !important;
+  padding: 5px 14px !important;
+  text-align: center !important;
+}
+html body.pcc2-theme.pcc2-l4 main table thead th,
+html body.pcc2-theme.pcc2-l4 main .tablewrap table thead th,
+html body.pcc2-theme.pcc2-l5 main table thead th,
+html body.pcc2-theme.pcc2-l5 main .tablewrap table thead th {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  color: #e8c468 !important;
+}
+
+/* 7. Line 4 /products/under-seat-carrier-size-by-airline.html: fix dark sticky first column + prevent horizontal table clipping */
+html body.pcc2-theme.pcc2-l4 main .ppc-us-wrap,
+html body.pcc2-theme.pcc2-l5 main .ppc-us-wrap {
+  overflow-x: auto !important;
+  padding: 20px 22px !important;
+}
+html body.pcc2-theme.pcc2-l4 main table.ppc-us,
+html body.pcc2-theme.pcc2-l5 main table.ppc-us {
+  width: 100% !important;
+  table-layout: fixed !important;
+  font-size: 0.84rem !important;
+}
+html body.pcc2-theme.pcc2-l4 main table.ppc-us th,
+html body.pcc2-theme.pcc2-l4 main table.ppc-us td,
+html body.pcc2-theme.pcc2-l5 main table.ppc-us th,
+html body.pcc2-theme.pcc2-l5 main table.ppc-us td {
+  word-wrap: break-word !important;
+  overflow-wrap: anywhere !important;
+  position: static !important;
+}
+html body.pcc2-theme.pcc2-l4 main table.ppc-us tbody th,
+html body.pcc2-theme.pcc2-l4 main table.ppc-us tbody td:first-child,
+html body.pcc2-theme.pcc2-l5 main table.ppc-us tbody th,
+html body.pcc2-theme.pcc2-l5 main table.ppc-us tbody td:first-child {
+  background: #efeae0 !important;
+  background-color: #efeae0 !important;
+  color: #061c3d !important;
+  font-weight: 700 !important;
+}
+html body.pcc2-theme.pcc2-l4 main table.ppc-us tbody th a,
+html body.pcc2-theme.pcc2-l4 main table.ppc-us tbody td:first-child a,
+html body.pcc2-theme.pcc2-l5 main table.ppc-us tbody th a,
+html body.pcc2-theme.pcc2-l5 main table.ppc-us tbody td:first-child a {
+  color: #061c3d !important;
+  text-decoration: underline !important;
+  font-weight: 700 !important;
+}
+html body.pcc2-theme.pcc2-l4 main .pj7-bridge,
+html body.pcc2-theme.pcc2-l4 main .pj7-bridge a {
+  border-radius: 0 !important;
+}
+html body.pcc2-theme.pcc2-l4 main .pj7-bridge {
+  text-align: center !important;
+  margin: 10px 0 14px !important;
+}
+html body.pcc2-theme.pcc2-l4 main .pj7-bridge a {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  background: #98c6cc !important;
+  color: #061c3d !important;
+  padding: 9px 20px !important;
+  clip-path: var(--pcc2-bevel-xs) !important;
+  font: 700 0.86rem/1.2 Inter, system-ui, sans-serif !important;
+  text-decoration: none !important;
+}
+html body.pcc2-theme.pcc2-l4 main .pj7-bridge a * {
+  color: #061c3d !important;
+}
+
+/* ==========================================================================
+   PR #60 SPECIFICITY LOCK (#main) — wins over all legacy inline & jour4/jour7 rules
+   ========================================================================== */
+html body.pcc2-theme.pcc2-l5 main#main.pj4 .pj4-card .pj4-tagrow .pj4-tag,
+html body.pcc2-theme.pcc2-l5 main#main.pj4 .pj4-card p.pj4-tagrow span.pj4-tag {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  color: #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes .pj4-card .pj4-pills a,
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes .pj4-card .pj4-pills a * {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes .pj4-card .pj4-pills a:hover {
+  background: #3e8e8a !important;
+  background-color: #3e8e8a !important;
+  color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes .pj4-card .pj4-ovs a.pj4-ov {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes .pj4-card .pj4-ovs a.pj4-ov strong,
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes .pj4-card .pj4-ovs a.pj4-ov b,
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes .pj4-card .pj4-ovs a.pj4-ov::after {
+  color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes .pj4-card .pj4-ovs a.pj4-ov span,
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes .pj4-card .pj4-ovs a.pj4-ov small {
+  color: #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes .pj4-card .pj4-ovs a.pj4-ov:hover {
+  background: #3e8e8a !important;
+  background-color: #3e8e8a !important;
+}
+html body.pcc2-theme.pcc2-l4 main#main .acards .acard,
+html body.pcc2-theme.pcc2-l4 main#main .gcard .acards .acard {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: 2px solid #e8c468 !important;
+  color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l4 main#main table thead th,
+html body.pcc2-theme.pcc2-l4 main#main table thead th *,
+html body.pcc2-theme.pcc2-l5 main#main table thead th,
+html body.pcc2-theme.pcc2-l5 main#main table thead th * {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  color: #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l4 main#main table.ppc-us tbody tr td,
+html body.pcc2-theme.pcc2-l4 main#main table.ppc-us tbody tr th,
+html body.pcc2-theme.pcc2-l5 main#main table.ppc-us tbody tr td,
+html body.pcc2-theme.pcc2-l5 main#main table.ppc-us tbody tr th {
+  background: #f7f4ec !important;
+  background-color: #f7f4ec !important;
+  color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l4 main#main table.ppc-us tbody tr:nth-child(even) td,
+html body.pcc2-theme.pcc2-l4 main#main table.ppc-us tbody tr:nth-child(even) th,
+html body.pcc2-theme.pcc2-l5 main#main table.ppc-us tbody tr:nth-child(even) td,
+html body.pcc2-theme.pcc2-l5 main#main table.ppc-us tbody tr:nth-child(even) th {
+  background: #efeae0 !important;
+  background-color: #efeae0 !important;
+  color: #061c3d !important;
+}
+
+/* /routes/ bottom USA <-> country overview links (.pj4-ovs a) */
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes .pj4-ovs a {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 5px !important;
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  color: #ffffff !important;
+  border: 2px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-bevel-sm) !important;
+  padding: 14px 16px !important;
+  text-decoration: none !important;
+  transition: background 0.15s ease, transform 0.15s ease !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes .pj4-ovs a b {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  font-size: 0.96rem !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes .pj4-ovs a b::after {
+  content: " →" !important;
+  color: #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes .pj4-ovs a span {
+  color: #e8c468 !important;
+  font-size: 0.82rem !important;
+  line-height: 1.4 !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes .pj4-ovs a:hover {
+  background: #3e8e8a !important;
+  background-color: #3e8e8a !important;
+  transform: translateY(-2px) !important;
+}
+
+/* Beat lines 656 & 1494 section[id] rules on /routes/ clickable buttons & tags */
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes section.pj4-card[id] p.pj4-tagrow span.pj4-tag,
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes section.pj4-card p.pj4-tagrow span.pj4-tag {
+  background: #061c3d !important;
+  color: #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes section.pj4-card[id] li .pj4-pills a:not(.x),
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes section.pj4-card li .pj4-pills a:not(.x) {
+  background: #061c3d !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes section.pj4-card[id] li .pj4-pills a:not(.x):hover {
+  background: #3e8e8a !important;
+  color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes section.pj4-card[id] .pj4-ovs li a:not(.x),
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes section.pj4-card .pj4-ovs li a:not(.x) {
+  background: #061c3d !important;
+  color: #ffffff !important;
+  text-decoration: none !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes section.pj4-card[id] .pj4-ovs li a:not(.x) b,
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes section.pj4-card .pj4-ovs li a:not(.x) b {
+  color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes section.pj4-card[id] .pj4-ovs li a:not(.x) span,
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes section.pj4-card .pj4-ovs li a:not(.x) span {
+  color: #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes section.pj4-card[id] .pj4-ovs li a:not(.x):hover {
+  background: #3e8e8a !important;
+}
+
+/* Clear legacy -webkit-text-fill-color inherited from section[id] on Line 4 & Line 5 clickable buttons/tags */
+html body.pcc2-theme.pcc2-l5 main#main.pj4 .pj4-tag,
+html body.pcc2-theme.pcc2-l5 main#main.pj4 .pj4-chips button,
+html body.pcc2-theme.pcc2-l5 main#main.pj4 .pj4-pills a,
+html body.pcc2-theme.pcc2-l5 main#main.pj4 .pj4-pills a::after,
+html body.pcc2-theme.pcc2-l5 main#main.pj4 .pj4-ovs a,
+html body.pcc2-theme.pcc2-l5 main#main.pj4 .pj4-ovs a b,
+html body.pcc2-theme.pcc2-l5 main#main.pj4 .pj4-ovs a b::after,
+html body.pcc2-theme.pcc2-l5 main#main.pj4 .pj4-ovs a span,
+html body.pcc2-theme.pcc2-l5 main#main.pj4 .pj4-btn,
+html body.pcc2-theme.pcc2-l5 main#main a.buy,
+html body.pcc2-theme.pcc2-l5 main#main .ppc-ticket__cta,
+html body.pcc2-theme.pcc2-l4 main#main table thead th,
+html body.pcc2-theme.pcc2-l5 main#main table thead th {
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* Final -webkit-text-fill-color specificity lock over section[id] :not(...) rules */
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes section.pj4-card[id] p.pj4-tagrow span.pj4-tag:not(.x):not(.y):not(.z),
+html body.pcc2-theme.pcc2-l5 main#main.pj4 section.pj4-card p.pj4-tagrow span.pj4-tag:not(.x):not(.y):not(.z) {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes section.pj4-card[id] li .pj4-pills a:not(.x):not(.y):not(.z),
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes section.pj4-card[id] li .pj4-pills a:not(.x):not(.y):not(.z)::after {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main.pj4-routes section.pj4-card[id] .pj4-ovs li a:not(.x):not(.y):not(.z) span:not(.x):not(.y):not(.z) {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+
+/* ==========================================================================
+   PR #60 v2 — Marc feedback "trop sombre" (23/12/2026): legacy V1 dark/gray
+   sub-cards & badges with navy text on Lines 4 & 5 -> light PCC 2.0 surfaces
+   ========================================================================== */
+
+/* 1. /pet-travel-cost/ KPI cards (.pfc-chip): white card, thin gold border, beveled, navy text */
+html body.pcc2-theme.pcc2-l4 main#main ul.pfc-chips > li.pfc-chip {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border: 1.5px solid #d8be7c !important;
+  border-radius: 0 !important;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px) !important;
+  color: #061c3d !important;
+  box-shadow: none !important;
+}
+html body.pcc2-theme.pcc2-l4 main#main ul.pfc-chips > li.pfc-chip > span.pfc-k {
+  color: #1e3a5f !important;
+  -webkit-text-fill-color: #1e3a5f !important;
+}
+html body.pcc2-theme.pcc2-l4 main#main ul.pfc-chips > li.pfc-chip > b {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+/* KPI badges: OFFICIAL = champagne gold, FIELD-VERIFIED = copper, both crisp contrast, beveled */
+html body.pcc2-theme.pcc2-l4 main#main ul.pfc-chips > li.pfc-chip > span.pfc-b {
+  border-radius: 0 !important;
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px) !important;
+  padding: 3px 10px !important;
+  border: 0 !important;
+}
+html body.pcc2-theme.pcc2-l4 main#main ul.pfc-chips > li.pfc-chip > span.pfc-b.pfc-b--off {
+  background: #e8c468 !important;
+  background-color: #e8c468 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l4 main#main ul.pfc-chips > li.pfc-chip > span.pfc-b.pfc-b--fld {
+  background: #8f4c1a !important;
+  background-color: #8f4c1a !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* 2. /how-to-fly-with-a-pet/ 5 step cards (ol.tqa-steps > li): white + gold border, navy text */
+html body.pcc2-theme.pcc2-l4 main#main ol.tqa-steps:not(.tl) > li {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border: 1.5px solid #d8be7c !important;
+  border-radius: 0 !important;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px) !important;
+  color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l4 main#main ol.tqa-steps:not(.tl) > li :is(b, strong, span, p) {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l4 main#main ol.tqa-steps:not(.tl) > li a {
+  color: #0a2e5c !important;
+  -webkit-text-fill-color: #0a2e5c !important;
+  text-decoration: underline !important;
+}
+html body.pcc2-theme.pcc2-l4 main#main ol.tqa-steps:not(.tl) > li::before {
+  border-radius: 0 !important;
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px) !important;
+  background: #e8c468 !important;
+  color: #061c3d !important;
+}
+
+/* 3. Route guides: "last checked" note (p.note.small) was translucent navy with navy text -> cream */
+html body.pcc2-theme.pcc2-l5 main#main p.note.small,
+html body.pcc2-theme.pcc2-l5 main#main p.note.small :is(time, span, b, strong) {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main p.note.small {
+  background: #f0ebe0 !important;
+  background-color: #f0ebe0 !important;
+  border: 1px solid #d8be7c !important;
+  border-left: 4px solid #8f4c1a !important;
+  border-radius: 0 !important;
+  padding: 10px 14px !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main p.note.small a {
+  color: #0a2e5c !important;
+  -webkit-text-fill-color: #0a2e5c !important;
+}
+
+/* 4. Route tables: "check" flag badge (span.flag) dark brown + navy text -> copper + white */
+html body.pcc2-theme.pcc2-l5 main#main td > span.flag,
+html body.pcc2-theme.pcc2-l4 main#main td > span.flag {
+  background: #8f4c1a !important;
+  background-color: #8f4c1a !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px) !important;
+}
+
+/* 5. Under-seat table: status badges -> velvet green / copper with white text; dark gaps -> pearl */
+html body.pcc2-theme main#main table.ppc-us,
+html body.pcc2-theme main#main table.ppc-us tbody tr {
+  background: #f7f4ec !important;
+  background-color: #f7f4ec !important;
+}
+html body.pcc2-theme main#main table.ppc-us td > span.st.st-ok {
+  background: #165b49 !important;
+  background-color: #165b49 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-radius: 0 !important;
+}
+html body.pcc2-theme main#main table.ppc-us td > span.st.st-chk {
+  background: #8f4c1a !important;
+  background-color: #8f4c1a !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-radius: 0 !important;
+}
+html body.pcc2-theme main#main section.ppc-src > p.ppc-src__flag {
+  background: #f0ebe0 !important;
+  background-color: #f0ebe0 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border-left: 4px solid #8f4c1a !important;
+}
+
+/* 6. "Next step" clickable card in Line 5 darkened teal (#2f6f6c) -> white text (products targets) */
+html body.pcc2-theme .ppc-next a.ppc-next__card[href*="/products"],
+html body.pcc2-theme .ppc-next a.ppc-next__card[href*="/products"] > span,
+html body.pcc2-theme .ppc-next a.ppc-next__card[href*="/products"] > span * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* 7. /airlines/snub-nosed-breeds.html hero CTA: red button -> white text (gold was 2.77:1) */
+html body.pcc2-theme.pcc2-l4 main#main p.pj6-cta > a.pj6-btn:not(.alt),
+html body.pcc2-theme.pcc2-l4 main#main p.pj6-cta > a.pj6-btn:not(.alt) * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* 8. /planning-tools/ gate tickets: "Station N" sign & "Go to the station" CTA */
+html body.pcc2-theme.pcc2-l5 main#main a.tp-gate .tp-sign,
+html body.pcc2-theme.pcc2-l5 main#main a.tp-gate .tp-sign * {
+  background-color: #e8c468 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border-radius: 0 !important;
+  font-weight: 700 !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main a.tp-gate .tp-sign svg {
+  background-color: transparent !important;
+  stroke: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main a.tp-gate .tp-gate__go,
+html body.pcc2-theme.pcc2-l5 main#main a.tp-gate .tp-gate__go * {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+  font-weight: 700 !important;
+}
+
+/* 9. Line 5 teal (#3e8e8a) CTA chips with white text were 3.86:1 -> darkened Line 5 teal #2f6f6c (5.8:1) */
+html body.pcc2-theme.pcc2-l5 main#main a.pj4-door.ppc-door .pj4-door-cta,
+html body.pcc2-theme.pcc2-l5 main#main .ppc-subcats a.ppc-ticket .ppc-ticket__cta,
+html body.pcc2-theme.pcc2-l5 main#main .ppc-doors a.ppc-ticket .ppc-ticket__cta,
+html body.pcc2-theme.pcc2-l5 main#main a.ppc-ticket .ppc-ticket__cta,
+html body.pcc2-theme.pcc2-l5 main#main .plink-row > a.plink.plink--route {
+  background: #2f6f6c !important;
+  background-color: #2f6f6c !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main a.pj4-door.ppc-door .pj4-door-cta,
+html body.pcc2-theme.pcc2-l5 main#main a.pj4-door.ppc-door .pj4-door-cta *,
+html body.pcc2-theme.pcc2-l5 main#main a.ppc-ticket .ppc-ticket__cta,
+html body.pcc2-theme.pcc2-l5 main#main a.ppc-ticket .ppc-ticket__cta *,
+html body.pcc2-theme.pcc2-l5 main#main .plink-row > a.plink.plink--route,
+html body.pcc2-theme.pcc2-l5 main#main .plink-row > a.plink.plink--route * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+
+/* 10. Sources flag: lead-in "Not verifiable today:" must stay readable on the cream flag */
+html body.pcc2-theme main#main section.ppc-src > p.ppc-src__flag,
+html body.pcc2-theme main#main section.ppc-src > p.ppc-src__flag :is(strong, b, span) {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme main#main section.ppc-src > p.ppc-src__flag :is(strong, b) {
+  color: #8f4c1a !important;
+  -webkit-text-fill-color: #8f4c1a !important;
+}
+
+/* 11. Line 5 ticket CTA inner spans kept legacy teal #3e8e8a (3.86:1) -> inherit darkened #2f6f6c stub */
+html body.pcc2-theme.pcc2-l5 main#main a.ppc-ticket .ppc-ticket__cta > span,
+html body.pcc2-theme.pcc2-l5 main#main a.ppc-ticket .ppc-ticket__cta > span.ppc-ticket__arrow {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+/* 12. Hero eyebrows: crisp navy text on Line 4 peach / Line 5 teal eyebrow chips */
+html body.pcc2-theme.pcc2-l4 main#main section.tqa-hero > p.tqa-eyebrow,
+html body.pcc2-theme.pcc2-l4 main#main .tqa-eyebrow,
+html body.pcc2-theme.pcc2-l5 main#main p.tp-eye,
+html body.pcc2-theme.pcc2-l5 main#main .tp-eyebrow {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme.pcc2-l5 main#main p.tp-eye,
+html body.pcc2-theme.pcc2-l5 main#main .tp-eyebrow {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+
+/* 12b. Line 5 teal eyebrow chips: darkened Line 5 teal #2f6f6c + white text (navy on #3e8e8a = 4.38:1) */
+html body.pcc2-theme.pcc2-l5 main#main section.pj4-hero > p.pj4-eyebrow,
+html body.pcc2-theme.pcc2-l5 main#main .pj4-eyebrow {
+  background: #2f6f6c !important;
+  background-color: #2f6f6c !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
