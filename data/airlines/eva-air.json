@@ -1,0 +1,22 @@
+{
+  "slug": "eva-air",
+  "name": "EVA Air",
+  "iata": "BR",
+  "country": "Taiwan",
+  "official_url": "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/",
+  "watch_urls": [
+    "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/",
+    "https://www.brcargo.com/NEC_WEB/Product/Product/Index?type=AliveAnimal"
+  ],
+  "fetch_status": "ok",
+  "in_cabin_allowed": false,
+  "species": "No pets in cabin (trained service dogs only). Checked hold (AVIH): domestic dogs, cats and rabbits >=4 months (pregnant excluded).",
+  "max_carrier_dimensions": "Not applicable for cabin. Hold (AVIH) max linear dimensions (L+W+H): 292 cm (115 in), single-door rigid plastic IATA LAR crate, wheels removed.",
+  "max_combined_weight": "Hold (AVIH): 45 kg (100 lb) max combined (pet + crate). Over 45 kg or >292 cm must travel via EVA Air Cargo.",
+  "fees": "Hold (AVIH) eff. Sep 29, 2026: 2x (<=23 kg) / 3x (23–32 kg) / 4x (32–45 kg) excess baggage unit -> Taiwan-Zone 1 USD 320/480/640; US West USD 480/720/960; US East & Europe USD 540/810/1,080. EVA Air Cargo: not_published.",
+  "checked_or_cargo": "Checked hold (AVIH) on eligible EVA Air & UNI Air flights (max 5 cages/flight; 2 on short-haul B787; 0 on A321 & long-haul B787; no interline). Mandatory cargo into UK (LHR), Australia (BNE), Hong Kong (HKG), or >45 kg.",
+  "banned_breeds": "Dangerous dog breeds & crossbreeds banned all year. Brachycephalic dogs (19 groups) & cats (6 breeds) banned Apr 1–Nov 30 (N. Hemisphere), Oct 1–Mar 31 (S. Hemisphere), and ALL YEAR to/from/via SE Asia & India.",
+  "banned_routes": "Airbus A321 and long-haul Boeing 787 (no AVIH); inbound AVIH prohibited into UK (LHR), Australia (BNE), Hong Kong (HKG). No interline.",
+  "service_animal_note": "Trained service dogs free in cabin (prohibited into UK; AFCD approval required for Hong Kong).",
+  "verified_iso": "2026-12-24"
+}

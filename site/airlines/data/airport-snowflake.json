@@ -2015,5 +2015,193 @@
       ],
       "route": "All itineraries ending in Dubai (DXB) require manifested cargo via Emirates SkyCargo."
     }
+  },
+  {
+    "slug": "singapore-airlines",
+    "name": "Singapore Airlines",
+    "status": "verified",
+    "verified": "Last verified Dec 24, 2026",
+    "source": "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/",
+    "summary": "Cabin: No · Hold (AVIH): Yes (≤32 kg, USD 10–50/kg or USD 300–700 US/CA) · SIA Cargo",
+    "cabin": {
+      "status": "No",
+      "pets_in_cabin": "No",
+      "species": "Trained assistance dogs only (>=4 months)",
+      "size": "Not applicable: no pets in cabin",
+      "weight": "Not applicable",
+      "size_cabin": [],
+      "weight_cabin": [],
+      "carrier_type": []
+    },
+    "hold": {
+      "status": "Yes",
+      "option": "Checked hold (AVIH) <=32 kg combined on eligible SQ flights (USD 10–50/kg non-US/CA; USD 300–700 US/CA, SIN–USA USD 400). Mandatory SIA Cargo >32 kg or AU/NZ/UK/HKG/DXB/ZA/Brunei/Bali.",
+      "crate": [
+        "IATA LAR rigid crate"
+      ],
+      "size_hold": [
+        "Max height: A380 60 cm, A350 70 cm, B777 101 cm, B787 111 cm"
+      ],
+      "weight_hold": [
+        "32 kg (70.5 lb)"
+      ],
+      "breed": "19 dog breed groups + 6 brachycephalic cat breeds prohibited.",
+      "seasonal": "",
+      "season_notes": [],
+      "route": "Prohibited on all B737, SQ21 (EWR–SIN) and SQ23 (JFK–SIN); no interline."
+    }
+  },
+  {
+    "slug": "air-new-zealand",
+    "name": "Air New Zealand",
+    "status": "verified",
+    "verified": "Last verified Dec 24, 2026",
+    "source": "https://www.airnewzealand.com/travelling-with-pets",
+    "summary": "Cabin: No · International: Mandatory Cargo (MPI agent) · Domestic NZ Hold: ≤60 kg (NZD 120)",
+    "cabin": {
+      "status": "No",
+      "pets_in_cabin": "No",
+      "species": "Accredited service dogs only",
+      "size": "Not applicable: no pets in cabin",
+      "weight": "Not applicable",
+      "size_cabin": [],
+      "weight_cabin": [],
+      "carrier_type": []
+    },
+    "hold": {
+      "status": "Cargo",
+      "option": "International: mandatory Air New Zealand Cargo via MPI-approved pet transporter (fees not published). Domestic NZ checked hold only: <=60 kg, NZD 120.",
+      "crate": [
+        "IATA LAR / Air NZ carrier"
+      ],
+      "size_hold": [
+        "Domestic ATR/Q300: 85 x 66 x 115 cm"
+      ],
+      "weight_hold": [
+        "60 kg (domestic NZ only)"
+      ],
+      "breed": "Brachycephalic dogs & cats banned on flights >5 hours; sedation strictly prohibited (MPI).",
+      "seasonal": "",
+      "season_notes": [],
+      "route": "No checked-baggage AVIH on ANY international flight."
+    }
+  },
+  {
+    "slug": "latam",
+    "name": "LATAM Airlines",
+    "status": "verified",
+    "verified": "Last verified Dec 24, 2026",
+    "source": "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation",
+    "summary": "Cabin: Yes (40×28×25 cm soft, USD 200–250) · Hold (AVIH): Yes (≤45 kg, USD 170–225) · LATAM Cargo",
+    "cabin": {
+      "status": "Yes",
+      "pets_in_cabin": "Yes",
+      "species": "Dogs and cats >=16 weeks (>=6 months for US entry)",
+      "size": "Soft: 40 x 28 x 25 cm (15.7 x 11 x 9.8 in); Rigid: 36 x 33 x 19 cm (14.2 x 13 x 7.5 in)",
+      "weight": "Not published (must fit carrier comfortably)",
+      "size_cabin": [
+        "40 x 28 x 25 cm (soft)",
+        "36 x 33 x 19 cm (rigid)"
+      ],
+      "weight_cabin": [],
+      "carrier_type": [
+        "Soft-sided",
+        "Rigid"
+      ]
+    },
+    "hold": {
+      "status": "Yes",
+      "option": "Checked hold (AVIH) <=45 kg widebodies (32 kg EU/AR/VE & single-aisle <=4h; 23 kg 4–5h). USD 170 regional / USD 225 long-haul US & Europe. Mandatory LATAM Cargo for UK, AU, NZ, ZA, Galapagos or >45 kg.",
+      "crate": [
+        "Rigid well-ventilated kennel"
+      ],
+      "size_hold": [
+        "300 cm (118 in) L+W+H, max height 115 cm"
+      ],
+      "weight_hold": [
+        "45 kg (99 lb) widebody / 32 kg narrowbody"
+      ],
+      "breed": "Brachycephalic dogs & cats banned in hold and cargo (vet non-brachy cert required for hold).",
+      "seasonal": "JFK & BOS hold prohibited Dec 15 – Apr 15; domestic Brazil 10:01–15:59.",
+      "season_notes": [
+        "JFK/BOS Dec 15–Apr 15",
+        "Brazil domestic 10:01–15:59"
+      ],
+      "route": "Premium Business excluded for cabin; Wamos Air & interline excluded."
+    }
+  },
+  {
+    "slug": "aer-lingus",
+    "name": "Aer Lingus",
+    "status": "verified",
+    "verified": "Last verified Dec 24, 2026",
+    "source": "https://www.aerlingus.com/prepare/bags/travelling-with-pets/",
+    "summary": "Cabin: No · Hold (AVIH): No · Cargo Only via IAG Cargo (A321neo LR & Emerald Airlines excluded)",
+    "cabin": {
+      "status": "No",
+      "pets_in_cabin": "No",
+      "species": "Trained service dogs only",
+      "size": "Not applicable: no pets in cabin",
+      "weight": "Not applicable",
+      "size_cabin": [],
+      "weight_cabin": [],
+      "carrier_type": []
+    },
+    "hold": {
+      "status": "Cargo",
+      "option": "Cargo only via IAG Cargo booked through a specialist pet agent (fees not published). No passenger checked hold (AVIH).",
+      "crate": [
+        "IATA LAR 4-side ventilated"
+      ],
+      "size_hold": [
+        "Cats ex-US/CA: min Series 200 (68x50x48 cm)"
+      ],
+      "weight_hold": [
+        "Not published (IAG Cargo agent)"
+      ],
+      "breed": "Snub-nosed breeds where accepted require >=10% larger crate.",
+      "seasonal": "",
+      "season_notes": [],
+      "route": "A321neo LR (unventilated holds) and Aer Lingus Regional (Emerald Airlines) excluded; Ireland DAFM >=24h advance notice."
+    }
+  },
+  {
+    "slug": "eva-air",
+    "name": "EVA Air",
+    "status": "verified",
+    "verified": "Last verified Dec 24, 2026",
+    "source": "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/",
+    "summary": "Cabin: No · Hold (AVIH): Yes (≤45 kg, USD 320–1,080; dogs/cats/rabbits) · No A321 / long-haul B787",
+    "cabin": {
+      "status": "No",
+      "pets_in_cabin": "No",
+      "species": "Trained service dogs only",
+      "size": "Not applicable: no pets in cabin",
+      "weight": "Not applicable",
+      "size_cabin": [],
+      "weight_cabin": [],
+      "carrier_type": []
+    },
+    "hold": {
+      "status": "Yes",
+      "option": "Checked hold (AVIH) <=45 kg & <=292 cm linear for dogs, cats & rabbits >=4 months (2x/3x/4x excess baggage -> USD 320–1,080). Mandatory EVA Air Cargo into UK/AU/HKG, >45 kg, A321 or long-haul B787.",
+      "crate": [
+        "IATA LAR single-door rigid plastic"
+      ],
+      "size_hold": [
+        "292 cm (115 in) L+W+H"
+      ],
+      "weight_hold": [
+        "45 kg (100 lb)"
+      ],
+      "breed": "Dangerous dogs banned all year; brachycephalic dogs/cats banned Apr–Nov (N), Oct–Mar (S), all year SE Asia & India.",
+      "seasonal": "Brachycephalic seasonal & SE Asia/India year-round embargo.",
+      "season_notes": [
+        "Apr 1–Nov 30 N. Hem",
+        "Oct 1–Mar 31 S. Hem",
+        "All year SE Asia/India"
+      ],
+      "route": "A321 and long-haul B787 excluded for AVIH; inbound UK/AU/HKG cargo only; no interline."
+    }
   }
 ]

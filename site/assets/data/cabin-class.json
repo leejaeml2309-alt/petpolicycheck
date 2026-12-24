@@ -418,10 +418,10 @@
         "value": "not_accepted",
         "status": "verified"
       },
-      "source": "https://www.latamairlines.com/us/en/help-center/faq/pets/transport/airplaine-flight",
-      "checked_at": "2026-12-15 12:17 KST",
-      "note": "« your pet can travel with you in the cabin (Economy or Premium Economy) » et « You must have an Economy or Premium Economy Class ticket. » → cabine limitée à Economy et Premium Economy : Business et First not_accepted.",
-      "public_note": "Pets can travel in the cabin only with an Economy or Premium Economy Class ticket."
+      "source": "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation",
+      "checked_at": "2026-12-24 09:37 KST",
+      "note": "Pets in cabin accepted in Economy and Premium Economy; Premium Business excluded (no under-seat storage).",
+      "public_note": "Pets allowed in Economy & Premium Economy; Premium Business excluded (no under-seat storage)."
     },
     "asiana": {
       "name": "Asiana Airlines",
@@ -827,6 +827,66 @@
       "checked_at": "2026-12-22 21:55 KST",
       "note": "« Falcons and service dogs can travel on Qatar Airways flights with you in the cabin. » Chiens et chats domestiques non admis en cabine (soute AVIH ≤75 kg ou Qatar Airways Cargo uniquement).",
       "public_note": "No dogs or cats in cabin (only 1 falcon in Economy or accredited service dogs on regulated routes)."
+    },
+    "singapore-airlines": {
+      "name": "Singapore Airlines",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "source": "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/",
+      "checked_at": "2026-12-24 09:37 KST",
+      "note": "No pets in cabin on any Singapore Airlines aircraft (trained assistance dogs >=4 months only).",
+      "public_note": "No pets in cabin on any class (trained assistance dogs only)."
+    },
+    "air-new-zealand": {
+      "name": "Air New Zealand",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "source": "https://www.airnewzealand.com/travelling-with-pets",
+      "checked_at": "2026-12-24 09:37 KST",
+      "note": "No pets in cabin on any Air New Zealand route (accredited service dogs only; international cargo only).",
+      "public_note": "No pets in cabin on any class (accredited service dogs only)."
+    },
+    "aer-lingus": {
+      "name": "Aer Lingus",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "source": "https://www.aerlingus.com/prepare/bags/travelling-with-pets/",
+      "checked_at": "2026-12-24 09:37 KST",
+      "note": "No pets in cabin or checked hold on Aer Lingus (cargo only via IAG Cargo; trained service dogs excepted).",
+      "public_note": "No pets in cabin or checked hold (cargo only via IAG Cargo)."
+    },
+    "eva-air": {
+      "name": "EVA Air",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "source": "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/",
+      "checked_at": "2026-12-24 09:37 KST",
+      "note": "No pets in cabin on EVA Air (trained service dogs only; dogs/cats/rabbits in hold AVIH <=45 kg on eligible flights).",
+      "public_note": "No pets in cabin on any class (trained service dogs only)."
     }
   }
 }

@@ -1,8 +1,8 @@
 {
   "meta": {
     "dataset": "PetPolicyCheck airline comparator — Snowflake 35, verbatim from airline pages",
-    "generated": "2026-12-22",
-    "count": 34,
+    "generated": "2026-12-24",
+    "count": 45,
     "note": "All prose fields are copied verbatim from the 35 verified /airlines/<slug>.html pages (or the page's Last verified line / airport-snowflake.json verified+source when the page has no verified paragraph). Numeric L×W×H and cabin weight are parsed from those verbatim strings only. Nothing is invented. If a field is not stated, the UI shows “Not listed — check airline”.",
     "branches": {
       "A": {
@@ -24,7 +24,8 @@
           "iberia",
           "ita-airways",
           "finnair",
-          "sas"
+          "sas",
+          "aer-lingus"
         ]
       },
       "C": {
@@ -36,7 +37,8 @@
           "jeju-air",
           "tway",
           "peach",
-          "zipair"
+          "zipair",
+          "eva-air"
         ]
       },
       "D": {
@@ -52,7 +54,10 @@
           "qantas",
           "thai-airways",
           "philippine-airlines",
-          "air-india"
+          "air-india",
+          "singapore-airlines",
+          "air-new-zealand",
+          "latam"
         ]
       },
       "E": {
@@ -1644,6 +1649,191 @@
         "it": true,
         "ja": true
       }
+    },
+    {
+      "slug": "singapore-airlines",
+      "name": "Singapore Airlines",
+      "short": "Singapore Airlines",
+      "branch": "D",
+      "region": "top-world",
+      "cabin": "no",
+      "cabin_text": "No (trained assistance dogs only)",
+      "size_text": "Not applicable: Singapore Airlines carries no pets in the cabin (hold max height: A380 60 cm, A350 70 cm, B777 101 cm, B787 111 cm)",
+      "size_mode": "na",
+      "dims": [],
+      "partial": {},
+      "weight_text": "Hold (AVIH): max 32 kg (70.5 lb) combined; >32 kg via SIA Cargo",
+      "weight_mode": "check",
+      "weight_kg": null,
+      "weight_lb": null,
+      "weight_alts": [],
+      "fee_text": "Hold AVIH: USD 10–50/kg non-US/CA · USD 300–700 US/CA (SIN–USA USD 400); SIA Cargo not published",
+      "hold_text": "Checked hold (AVIH) <=32 kg on eligible SQ flights (no B737, SQ21, SQ23, no interline). Mandatory SIA Cargo >32 kg or AU/NZ/UK/HKG/DXB/ZA/Brunei/Bali.",
+      "snub_text": "19 dog breed groups (brachycephalic & dangerous) and 6 brachycephalic cat breeds + crossbreeds prohibited.",
+      "verified_iso": "2026-12-24",
+      "verified_text": "Last verified Dec 24, 2026",
+      "source_url": "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/",
+      "guide": "/airlines/singapore-airlines.html",
+      "has_locale": {
+        "es": true,
+        "fr": true,
+        "de": true,
+        "it": true,
+        "ja": true,
+        "ko": true
+      },
+      "hold_mode": "yes"
+    },
+    {
+      "slug": "air-new-zealand",
+      "name": "Air New Zealand",
+      "short": "Air New Zealand",
+      "branch": "D",
+      "region": "top-world",
+      "cabin": "no",
+      "cabin_text": "No (accredited service dogs only)",
+      "size_text": "Not applicable: Air New Zealand carries no pets in the cabin (domestic ATR/Q300 crate max 85×66×115 cm)",
+      "size_mode": "na",
+      "dims": [],
+      "partial": {},
+      "weight_text": "Domestic NZ hold: max 60 kg (132.3 lb); International cargo: not published (MPI pet agent)",
+      "weight_mode": "check",
+      "weight_kg": null,
+      "weight_lb": null,
+      "weight_alts": [],
+      "fee_text": "Domestic NZ hold: NZD 120; International Air New Zealand Cargo: not published (MPI agent quote)",
+      "hold_text": "Mandatory manifested cargo via Air New Zealand Cargo + MPI-registered pet transporter on ALL international flights. Checked hold on domestic NZ flights only.",
+      "snub_text": "Brachycephalic dogs & cats (incl. crossbreeds) banned on flights >5 hours. Sedation strictly prohibited (MPI).",
+      "verified_iso": "2026-12-24",
+      "verified_text": "Last verified Dec 24, 2026",
+      "source_url": "https://www.airnewzealand.com/travelling-with-pets",
+      "guide": "/airlines/air-new-zealand.html",
+      "has_locale": {
+        "es": true,
+        "fr": true,
+        "de": true,
+        "it": true,
+        "ja": true,
+        "ko": true
+      },
+      "hold_mode": "cargo"
+    },
+    {
+      "slug": "latam",
+      "name": "LATAM Airlines",
+      "short": "LATAM",
+      "branch": "D",
+      "region": "top-world",
+      "cabin": "yes",
+      "cabin_text": "Yes (dogs & cats in Economy / Premium Economy; Premium Business excluded)",
+      "size_text": "Soft-sided: 40 × 28 × 25 cm (15.7 × 11 × 9.8 in) · Rigid: 36 × 33 × 19 cm (14.2 × 13 × 7.5 in)",
+      "size_mode": "dims",
+      "dims": [
+        {
+          "l": 40,
+          "w": 28,
+          "h": 25,
+          "unit": "cm",
+          "type": "soft"
+        },
+        {
+          "l": 36,
+          "w": 33,
+          "h": 19,
+          "unit": "cm",
+          "type": "rigid"
+        }
+      ],
+      "partial": {},
+      "weight_text": "Cabin: not published (must fit comfortably in carrier) · Hold: up to 45 kg (32 kg EU/AR/VE & narrowbody <=4h)",
+      "weight_mode": "check",
+      "weight_kg": null,
+      "weight_lb": null,
+      "weight_alts": [],
+      "fee_text": "Cabin: USD 200 regional / USD 250 long-haul US & EU · Hold (0–45 kg): USD 170 regional / USD 225 long-haul · LATAM Cargo: not published",
+      "hold_text": "Checked hold (AVIH) <=45 kg on LATAM Airbus/Boeing (max 1 connection <=7h). Mandatory LATAM Cargo for UK, AU, NZ, ZA, Aruba, Curacao, Galapagos or >45 kg.",
+      "snub_text": "Brachycephalic dogs & cats banned in hold and LATAM Cargo (vet non-brachycephalic cert required for hold; cabin allowed if within carrier limits).",
+      "verified_iso": "2026-12-24",
+      "verified_text": "Last verified Dec 24, 2026",
+      "source_url": "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation",
+      "guide": "/airlines/latam.html",
+      "has_locale": {
+        "es": true,
+        "fr": true,
+        "de": true,
+        "it": true,
+        "ja": true,
+        "ko": true
+      },
+      "hold_mode": "yes"
+    },
+    {
+      "slug": "aer-lingus",
+      "name": "Aer Lingus",
+      "short": "Aer Lingus",
+      "branch": "B",
+      "region": "europe",
+      "cabin": "no",
+      "cabin_text": "No (Cargo only — IAG Cargo)",
+      "size_text": "Not applicable: Aer Lingus carries no pets in the cabin or as checked baggage",
+      "size_mode": "na",
+      "dims": [],
+      "partial": {},
+      "weight_text": "Not published (quote & limits via IAG Cargo specialist pet agent)",
+      "weight_mode": "check",
+      "weight_kg": null,
+      "weight_lb": null,
+      "weight_alts": [],
+      "fee_text": "Not published (manifested cargo quote via IAG Cargo specialist pet agent)",
+      "hold_text": "Cargo only via IAG Cargo booked through a specialist pet agent (no passenger checked hold). A321neo LR and Aer Lingus Regional (Emerald Airlines) excluded.",
+      "snub_text": "Snub-nosed breeds where accepted by IAG Cargo require a container >=10% larger than standard IATA sizing.",
+      "verified_iso": "2026-12-24",
+      "verified_text": "Last verified Dec 24, 2026",
+      "source_url": "https://www.aerlingus.com/prepare/bags/travelling-with-pets/",
+      "guide": "/airlines/aer-lingus.html",
+      "has_locale": {
+        "es": true,
+        "fr": true,
+        "de": true,
+        "it": true,
+        "ja": true,
+        "ko": true
+      },
+      "hold_mode": "cargo"
+    },
+    {
+      "slug": "eva-air",
+      "name": "EVA Air",
+      "short": "EVA Air",
+      "branch": "C",
+      "region": "asia",
+      "cabin": "no",
+      "cabin_text": "No (trained service dogs only)",
+      "size_text": "Not applicable: EVA Air carries no pets in the cabin (hold max 292 cm / 115 in linear L+W+H)",
+      "size_mode": "na",
+      "dims": [],
+      "partial": {},
+      "weight_text": "Hold (AVIH): max 45 kg (100 lb) combined (dogs, cats, rabbits >=4 months); >45 kg via EVA Air Cargo",
+      "weight_mode": "check",
+      "weight_kg": null,
+      "weight_lb": null,
+      "weight_alts": [],
+      "fee_text": "Hold AVIH: 2x/3x/4x excess baggage (USD 320–640 Asia · USD 480–960 US West · USD 540–1,080 US East/EU); EVA Air Cargo not published",
+      "hold_text": "Checked hold (AVIH) <=45 kg on eligible EVA Air & UNI Air flights (prohibited on A321 & long-haul B787; no interline). Mandatory EVA Air Cargo into UK/AU/HKG or >45 kg.",
+      "snub_text": "Dangerous dogs banned all year. Brachycephalic dogs (19 groups) & cats (6 breeds) banned Apr–Nov (N. Hem), Oct–Mar (S. Hem), and all year to/from/via SE Asia & India.",
+      "verified_iso": "2026-12-24",
+      "verified_text": "Last verified Dec 24, 2026",
+      "source_url": "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/",
+      "guide": "/airlines/eva-air.html",
+      "has_locale": {
+        "es": true,
+        "fr": true,
+        "de": true,
+        "it": true,
+        "ja": true,
+        "ko": true
+      },
+      "hold_mode": "yes"
     }
   ]
 }

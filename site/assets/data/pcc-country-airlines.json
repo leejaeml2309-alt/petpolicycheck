@@ -55,6 +55,12 @@
         "sources": [
           "https://www.airindia.com/in/en/travel-information/first-time-flyers/travelling-with-pets.html (no pets in cabin/hold on India–UAE flights; read 2026-12-22)"
         ]
+      },
+      {
+        "airline": "singapore-airlines",
+        "sources": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (verified 2026-12-24)"
+        ]
       }
     ],
     "AU": [
@@ -98,6 +104,30 @@
         "airline": "emirates",
         "sources": [
           "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/ (read 2026-12-22)"
+        ]
+      },
+      {
+        "airline": "singapore-airlines",
+        "sources": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "air-new-zealand",
+        "sources": [
+          "https://www.airnewzealand.com/travelling-with-pets (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "latam",
+        "sources": [
+          "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "eva-air",
+        "sources": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (verified 2026-12-24)"
         ]
       }
     ],
@@ -171,6 +201,24 @@
         "sources": [
           "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/ (read 2026-12-22)"
         ]
+      },
+      {
+        "airline": "air-new-zealand",
+        "sources": [
+          "https://www.airnewzealand.com/travelling-with-pets (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "aer-lingus",
+        "sources": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "eva-air",
+        "sources": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (verified 2026-12-24)"
+        ]
       }
     ],
     "DE": [
@@ -235,6 +283,30 @@
         "airline": "emirates",
         "sources": [
           "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/ (read 2026-12-22)"
+        ]
+      },
+      {
+        "airline": "singapore-airlines",
+        "sources": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "latam",
+        "sources": [
+          "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "aer-lingus",
+        "sources": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "eva-air",
+        "sources": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (verified 2026-12-24)"
         ]
       }
     ],
@@ -305,6 +377,24 @@
         "airline": "emirates",
         "sources": [
           "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/ (read 2026-12-22)"
+        ]
+      },
+      {
+        "airline": "singapore-airlines",
+        "sources": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "latam",
+        "sources": [
+          "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "aer-lingus",
+        "sources": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (verified 2026-12-24)"
         ]
       }
     ],
@@ -392,6 +482,30 @@
         "sources": [
           "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/ (read 2026-12-22)"
         ]
+      },
+      {
+        "airline": "singapore-airlines",
+        "sources": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "latam",
+        "sources": [
+          "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "aer-lingus",
+        "sources": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "eva-air",
+        "sources": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (verified 2026-12-24)"
+        ]
       }
     ],
     "GB": [
@@ -465,6 +579,30 @@
         "sources": [
           "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/ (read 2026-12-22)"
         ]
+      },
+      {
+        "airline": "singapore-airlines",
+        "sources": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "latam",
+        "sources": [
+          "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "aer-lingus",
+        "sources": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "eva-air",
+        "sources": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (verified 2026-12-24)"
+        ]
       }
     ],
     "HI": [
@@ -523,6 +661,12 @@
         "sources": [
           "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/ (read 2026-12-22)"
         ]
+      },
+      {
+        "airline": "singapore-airlines",
+        "sources": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (verified 2026-12-24)"
+        ]
       }
     ],
     "IT": [
@@ -560,6 +704,30 @@
         "airline": "emirates",
         "sources": [
           "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/ (read 2026-12-22)"
+        ]
+      },
+      {
+        "airline": "singapore-airlines",
+        "sources": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "latam",
+        "sources": [
+          "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "aer-lingus",
+        "sources": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "eva-air",
+        "sources": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (verified 2026-12-24)"
         ]
       }
     ],
@@ -660,6 +828,24 @@
         "sources": [
           "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/ (read 2026-12-22)"
         ]
+      },
+      {
+        "airline": "singapore-airlines",
+        "sources": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "air-new-zealand",
+        "sources": [
+          "https://www.airnewzealand.com/travelling-with-pets (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "eva-air",
+        "sources": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (verified 2026-12-24)"
+        ]
       }
     ],
     "KR": [
@@ -734,6 +920,18 @@
         "sources": [
           "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/ (read 2026-12-22)"
         ]
+      },
+      {
+        "airline": "singapore-airlines",
+        "sources": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "eva-air",
+        "sources": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (verified 2026-12-24)"
+        ]
       }
     ],
     "MX": [
@@ -779,6 +977,12 @@
         "airline": "emirates",
         "sources": [
           "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/ (read 2026-12-22)"
+        ]
+      },
+      {
+        "airline": "latam",
+        "sources": [
+          "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation (verified 2026-12-24)"
         ]
       }
     ],
@@ -830,6 +1034,18 @@
         "sources": [
           "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/ (read 2026-12-22)"
         ]
+      },
+      {
+        "airline": "singapore-airlines",
+        "sources": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "eva-air",
+        "sources": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (verified 2026-12-24)"
+        ]
       }
     ],
     "TH": [
@@ -879,6 +1095,18 @@
         "airline": "emirates",
         "sources": [
           "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/ (read 2026-12-22)"
+        ]
+      },
+      {
+        "airline": "singapore-airlines",
+        "sources": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "eva-air",
+        "sources": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (verified 2026-12-24)"
         ]
       }
     ],
@@ -954,6 +1182,36 @@
         "sources": [
           "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/ (read 2026-12-22)"
         ]
+      },
+      {
+        "airline": "singapore-airlines",
+        "sources": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "air-new-zealand",
+        "sources": [
+          "https://www.airnewzealand.com/travelling-with-pets (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "latam",
+        "sources": [
+          "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "aer-lingus",
+        "sources": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "eva-air",
+        "sources": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (verified 2026-12-24)"
+        ]
       }
     ],
     "PT": [
@@ -1015,6 +1273,18 @@
         "airline": "air-canada",
         "sources": [
           "https://www.aircanada.com/ca/en/aco/home/plan/special-assistance/pets.html (YYZ/YUL-LIS)"
+        ]
+      },
+      {
+        "airline": "latam",
+        "sources": [
+          "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "aer-lingus",
+        "sources": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (verified 2026-12-24)"
         ]
       }
     ],
@@ -1078,6 +1348,18 @@
         "sources": [
           "https://www.aircanada.com/ca/en/aco/home/plan/special-assistance/pets.html (YYZ/YUL-ZRH/GVA)"
         ]
+      },
+      {
+        "airline": "singapore-airlines",
+        "sources": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "aer-lingus",
+        "sources": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (verified 2026-12-24)"
+        ]
       }
     ],
     "NL": [
@@ -1140,6 +1422,24 @@
         "sources": [
           "https://www.aircanada.com/ca/en/aco/home/plan/special-assistance/pets.html (YYZ/YUL-AMS)"
         ]
+      },
+      {
+        "airline": "singapore-airlines",
+        "sources": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "aer-lingus",
+        "sources": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "eva-air",
+        "sources": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (verified 2026-12-24)"
+        ]
       }
     ],
     "IE": [
@@ -1176,6 +1476,12 @@
           "value": null,
           "status": "not_published"
         }
+      },
+      {
+        "airline": "aer-lingus",
+        "sources": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (verified 2026-12-24)"
+        ]
       }
     ],
     "GR": [
@@ -1297,6 +1603,12 @@
           }
         ],
         "note": "pcc-country-airlines.json ne contient aucune entrée GR ; les fichiers direct-routes ne mentionnent pas ATH/SKG."
+      },
+      {
+        "airline": "aer-lingus",
+        "sources": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (verified 2026-12-24)"
+        ]
       }
     ],
     "AT": [
@@ -1370,6 +1682,18 @@
           }
         ],
         "note": "pcc-country-airlines.json : pas d'entrée AT sur origin/main e7bb50be5."
+      },
+      {
+        "airline": "aer-lingus",
+        "sources": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "eva-air",
+        "sources": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (verified 2026-12-24)"
+        ]
       }
     ],
     "BE": [
@@ -1449,6 +1773,12 @@
           "https://www.brusselsairlines.com/xx/en/special-care/pets/snub-nosed-dogs-and-cats"
         ],
         "source_repo": "Dépôt (lecture seule, origin/main e7bb50be5) : fiche /airlines/brussels-airlines.html (EN) et /es/airlines/brussels-airlines.html (ES), HTTP 200 ; /fr/airlines/brussels-airlines.html HTTP 404 ; fiche PCC vérifiée le 07/12/2026, mêmes règles et tarifs."
+      },
+      {
+        "airline": "aer-lingus",
+        "sources": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (verified 2026-12-24)"
+        ]
       }
     ],
     "SG": [
@@ -1511,6 +1841,18 @@
         "sources": [
           "https://www.turkishairlines.com/ (IST-SIN service; verified 2026-12-24)"
         ]
+      },
+      {
+        "airline": "air-new-zealand",
+        "sources": [
+          "https://www.airnewzealand.com/travelling-with-pets (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "eva-air",
+        "sources": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (verified 2026-12-24)"
+        ]
       }
     ],
     "NZ": [
@@ -1548,6 +1890,24 @@
         "airline": "hawaiian",
         "sources": [
           "https://www.hawaiianairlines.com/ (HNL-AKL service; manifested cargo required for NZ; verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "singapore-airlines",
+        "sources": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "air-new-zealand",
+        "sources": [
+          "https://www.airnewzealand.com/travelling-with-pets (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "latam",
+        "sources": [
+          "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation (verified 2026-12-24)"
         ]
       }
     ],

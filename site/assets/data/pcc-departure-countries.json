@@ -1266,6 +1266,315 @@
       "AE": {
         "*": "United Arab Emirates (home hub DXB, airline of this country)"
       }
+    },
+    "singapore-airlines": {
+      "SG": {
+        "*": "Home hub (SG), airline of this country"
+      },
+      "US": {
+        "*": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "GB": {
+        "*": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "FR": {
+        "*": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "DE": {
+        "*": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "IT": {
+        "*": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "ES": {
+        "*": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "CH": {
+        "*": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "NL": {
+        "*": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "JP": {
+        "*": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "KR": {
+        "*": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "AU": {
+        "*": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "NZ": {
+        "*": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "TH": {
+        "*": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "PH": {
+        "*": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "IN": {
+        "*": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "AE": {
+        "*": [
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      }
+    },
+    "air-new-zealand": {
+      "NZ": {
+        "*": "Home hub (NZ), airline of this country"
+      },
+      "AU": {
+        "*": [
+          "https://www.airnewzealand.com/travelling-with-pets (via hub, verified 2026-12-24)"
+        ]
+      },
+      "US": {
+        "*": [
+          "https://www.airnewzealand.com/travelling-with-pets (via hub, verified 2026-12-24)"
+        ]
+      },
+      "CA": {
+        "*": [
+          "https://www.airnewzealand.com/travelling-with-pets (via hub, verified 2026-12-24)"
+        ]
+      },
+      "JP": {
+        "*": [
+          "https://www.airnewzealand.com/travelling-with-pets (via hub, verified 2026-12-24)"
+        ]
+      },
+      "SG": {
+        "*": [
+          "https://www.airnewzealand.com/travelling-with-pets (via hub, verified 2026-12-24)"
+        ]
+      }
+    },
+    "latam": {
+      "US": {
+        "*": [
+          "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation (via hub, verified 2026-12-24)"
+        ]
+      },
+      "MX": {
+        "*": [
+          "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation (via hub, verified 2026-12-24)"
+        ]
+      },
+      "ES": {
+        "*": [
+          "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation (via hub, verified 2026-12-24)"
+        ]
+      },
+      "FR": {
+        "*": [
+          "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation (via hub, verified 2026-12-24)"
+        ]
+      },
+      "DE": {
+        "*": [
+          "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation (via hub, verified 2026-12-24)"
+        ]
+      },
+      "IT": {
+        "*": [
+          "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation (via hub, verified 2026-12-24)"
+        ]
+      },
+      "PT": {
+        "*": [
+          "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation (via hub, verified 2026-12-24)"
+        ]
+      },
+      "GB": {
+        "*": [
+          "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation (via hub, verified 2026-12-24)"
+        ]
+      },
+      "AU": {
+        "*": [
+          "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation (via hub, verified 2026-12-24)"
+        ]
+      },
+      "NZ": {
+        "*": [
+          "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation (via hub, verified 2026-12-24)"
+        ]
+      }
+    },
+    "aer-lingus": {
+      "IE": {
+        "*": "Home hub (IE), airline of this country"
+      },
+      "GB": {
+        "*": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "US": {
+        "*": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "CA": {
+        "*": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "FR": {
+        "*": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "DE": {
+        "*": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "ES": {
+        "*": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "IT": {
+        "*": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "PT": {
+        "*": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "NL": {
+        "*": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "CH": {
+        "*": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "AT": {
+        "*": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "BE": {
+        "*": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "GR": {
+        "*": [
+          "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      }
+    },
+    "eva-air": {
+      "US": {
+        "*": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "CA": {
+        "*": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "FR": {
+        "*": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "GB": {
+        "*": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "AT": {
+        "*": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "IT": {
+        "*": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "DE": {
+        "*": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "NL": {
+        "*": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "JP": {
+        "*": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "KR": {
+        "*": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "SG": {
+        "*": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "TH": {
+        "*": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "PH": {
+        "*": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      },
+      "AU": {
+        "*": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (via hub, verified 2026-12-24)"
+        ]
+      }
     }
   }
 }

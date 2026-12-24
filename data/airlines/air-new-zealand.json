@@ -1,0 +1,22 @@
+{
+  "slug": "air-new-zealand",
+  "name": "Air New Zealand",
+  "iata": "NZ",
+  "country": "New Zealand",
+  "official_url": "https://www.airnewzealand.com/travelling-with-pets",
+  "watch_urls": [
+    "https://www.airnewzealand.com/travelling-with-pets",
+    "https://www.airnewzealandcargo.com/international-cargo-pet-services"
+  ],
+  "fetch_status": "ok",
+  "in_cabin_allowed": false,
+  "species": "No pets in cabin (accredited service dogs only). Domestic NZ hold: dogs, cats, small caged birds. International: approved pets via Air New Zealand Cargo + MPI-registered pet transporter.",
+  "max_carrier_dimensions": "Not applicable for cabin. Domestic NZ regional turboprop (ATR/Q300) max crate: 85 x 66 x 115 cm. Domestic jets & international cargo: not_published (verified per aircraft).",
+  "max_combined_weight": "Domestic NZ checked hold: 60 kg (132.3 lb) combined max. Over 60 kg or international flights: cargo via MPI-approved pet transporter (limits not_published).",
+  "fees": "Domestic NZ checked hold: NZD 120 one way per carrier (USD equivalent not_published). International Air New Zealand Cargo: not_published (quote via MPI pet transporter).",
+  "checked_or_cargo": "ALL international flights require manifested cargo via Air New Zealand Cargo booked through an MPI-registered pet transporter (no checked-baggage AVIH internationally). Domestic NZ allows checked hold.",
+  "banned_breeds": "Brachycephalic (snub-nosed) dogs and cats (incl. crossbreeds) banned on all flights >5 hours. Racing/breeding greyhounds excluded from cargo. Sedation strictly prohibited (MPI rule).",
+  "banned_routes": "No passenger checked-baggage (AVIH) pets on ANY international Air New Zealand flight; no interline.",
+  "service_animal_note": "Accredited service dogs only (ADI, IGDF, or NZ Dog Control Act approved), free of charge; Business Premier requires pre-travel assessment.",
+  "verified_iso": "2026-12-24"
+}
