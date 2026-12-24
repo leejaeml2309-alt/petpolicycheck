@@ -44,7 +44,7 @@
     var ns = Math.max(st.fit, Math.min(st.max, st.s * f)), k = ns / st.s;
     st.tx = cx - (cx - st.tx) * k; st.ty = cy - (cy - st.ty) * k; st.s = ns; apply();
   }
-  /* 2026-12-11 (Marc): three regional stars. Desktop = one row, mobile (<= 820 px) = stacked (since 2026-12-24 both layouts are stacked for 67 airlines); the builder
+  /* 2026-12-11 (Marc): three regional stars. since 2026-12-24 (triangle follow-up) both layouts are the same compact triangle: A top-left, E top-right, P bottom-centre; the builder
      writes both layouts (data-row / data-col on the svg, data-row-t / data-col-t on each star). */
   var stars = [].slice.call(svg.querySelectorAll(".sf-star"));
   function arrange(mob) {
@@ -58,13 +58,15 @@
     var vw = vp.clientWidth || 1000, mob = window.innerWidth <= 820, vh;
     arrange(mob);
     stage.style.width = W + "px"; stage.style.height = H + "px";
-    /* WDDE-210: stacked stars (tall map, H > W) -> the viewport takes the map's aspect ratio on desktop too,
-       so the whole airport is shown at full width on load (labels stay legible). */
-    if (mob || H > W) {
+    /* WDDE-210 follow-up (Marc 24/12/2026): triangle of 3 stars, landscape viewBox. The viewport stays
+       compact on desktop (at most 680 px, and within the window) so all 3 stars are fitted in one frame
+       on load; zoom / pan / 1:1 fit then let the visitor read the labels. Mobile keeps the map aspect. */
+    if (mob) {
       vh = Math.round(vw * H / W);
     } else {
-      var top = vp.getBoundingClientRect().top + (window.pageYOffset || 0);
-      vh = Math.max(380, Math.min(Math.round(window.innerHeight - top - 12), Math.round(vw * H / W)));
+      /* fixed compact height (560-680 px): the map starts below the hero, so sizing to the window's
+         remaining space would shrink it to the 420 px floor and make the labels tiny. */
+      vh = Math.max(560, Math.min(680, Math.round(vw * H / W)));
     }
     vp.style.height = vh + "px";
     st.vw = vw; st.vh = vh;
