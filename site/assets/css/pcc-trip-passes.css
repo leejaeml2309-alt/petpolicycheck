@@ -143,3 +143,36 @@ html[data-section="b2b"] main.wrap .pro-contact{text-align:left}
  .tp-grid>.tp-card{grid-column:span 2}
  .tp-grid>.tp-card:nth-child(odd):last-child{grid-column:2/span 2}
 }
+
+/* PCC 2.0 — /trip-passes/: 3 stacked regional horizontal carousels (Europe · Asia-Pacific & Middle East · Americas), 14 routes. 24 Dec 2026. */
+html body.pcc2-theme.tp-page .tp-carousel{--tp-gap:18px;--tp-card-w:268px;margin:22px 0 26px}
+html body.pcc2-theme.tp-page .tp-carousel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+html body.pcc2-theme.tp-page .tp-carousel-title{margin:0;padding:0 0 0 12px;border-left:4px solid #e8c468;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:clamp(1.2rem,2.2vw,1.55rem);line-height:1.25;color:#f7f4ec!important;-webkit-text-fill-color:#f7f4ec!important;text-align:left}
+html body.pcc2-theme.tp-page .tp-carousel-title::before,html body.pcc2-theme.tp-page .tp-carousel-title::after{content:none!important;display:none!important}
+html body.pcc2-theme.tp-page .tp-carousel-nav{display:flex;gap:8px;flex:0 0 auto}
+html body.pcc2-theme.tp-page .tp-carousel-btn{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;margin:0;padding:0 0 3px;border:0;border-radius:0;cursor:pointer;background:#e8c468;color:#061c3d;-webkit-text-fill-color:#061c3d;font:700 1.9rem/1 Georgia,serif;clip-path:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px);position:relative;transition:background-color .15s ease,transform .15s ease,opacity .15s ease}
+html body.pcc2-theme.tp-page .tp-carousel-btn::before{content:"";position:absolute;inset:2px;background:#061c3d;clip-path:polygon(7.5px 0,calc(100% - 7.5px) 0,100% 7.5px,100% calc(100% - 7.5px),calc(100% - 7.5px) 100%,7.5px 100%,0 calc(100% - 7.5px),0 7.5px);z-index:0}
+html body.pcc2-theme.tp-page .tp-carousel-btn>span{position:relative;z-index:1;color:#e8c468;-webkit-text-fill-color:#e8c468}
+html body.pcc2-theme.tp-page .tp-carousel-btn:hover:not(:disabled),html body.pcc2-theme.tp-page .tp-carousel-btn:focus-visible:not(:disabled){background:#f3d585;transform:translateY(-1px)}
+html body.pcc2-theme.tp-page .tp-carousel-btn:hover:not(:disabled)::before,html body.pcc2-theme.tp-page .tp-carousel-btn:focus-visible:not(:disabled)::before{background:#0d2c5c}
+html body.pcc2-theme.tp-page .tp-carousel-btn:focus-visible{outline:2px solid #f7f4ec;outline-offset:2px}
+html body.pcc2-theme.tp-page .tp-carousel-btn:disabled{opacity:.38;cursor:default}
+html body.pcc2-theme.tp-page .tp-carousel.is-fit .tp-carousel-nav{visibility:hidden;pointer-events:none}
+html body.pcc2-theme.tp-page .tp-carousel.no-js .tp-carousel-nav{display:none}
+html body.pcc2-theme.tp-page .tp-carousel-track{display:flex;flex-wrap:nowrap;align-items:stretch;gap:var(--tp-gap);margin:0;padding:4px 2px 14px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding-inline:2px;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#e8c468 rgba(232,196,104,.18)}
+html body.pcc2-theme.tp-page .tp-carousel-track::-webkit-scrollbar{height:8px}
+html body.pcc2-theme.tp-page .tp-carousel-track::-webkit-scrollbar-track{background:rgba(232,196,104,.18)}
+html body.pcc2-theme.tp-page .tp-carousel-track::-webkit-scrollbar-thumb{background:#e8c468}
+html body.pcc2-theme.tp-page .tp-carousel-track:focus-visible{outline:2px solid #e8c468;outline-offset:2px}
+html body.pcc2-theme.tp-page .tp-carousel-track>.tp-card{flex:0 0 var(--tp-card-w);width:var(--tp-card-w);max-width:var(--tp-card-w);scroll-snap-align:start;box-sizing:border-box}
+@media (max-width:640px){
+ html body.pcc2-theme.tp-page .tp-carousel{--tp-gap:12px;--tp-card-w:82%;margin:16px 0 20px}
+ html body.pcc2-theme.tp-page .tp-carousel-btn{width:42px;height:42px;font-size:1.7rem}
+ html body.pcc2-theme.tp-page .tp-carousel-track>.tp-card{display:flex;flex-direction:column;grid-template-columns:none;grid-template-areas:none;padding:12px}
+ html body.pcc2-theme.tp-page .tp-carousel-track>.tp-card .tp-cover{width:58%;margin:0 auto 10px}
+ html body.pcc2-theme.tp-page .tp-carousel-track>.tp-card .tp-head{text-align:center}
+ html body.pcc2-theme.tp-page .tp-carousel-track>.tp-card h2{margin:0 0 8px;font-size:1.28rem}
+ html body.pcc2-theme.tp-page .tp-carousel-track>.tp-card .tp-pts{margin:0 0 12px;font-size:.86rem}
+ html body.pcc2-theme.tp-page .tp-carousel-track>.tp-card .tp-cta{margin-top:auto}
+}
+@media (prefers-reduced-motion:reduce){html body.pcc2-theme.tp-page .tp-carousel-btn{transition:none}}
