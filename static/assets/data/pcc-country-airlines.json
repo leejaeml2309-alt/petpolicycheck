@@ -1141,6 +1141,315 @@
           "https://www.aircanada.com/ca/en/aco/home/plan/special-assistance/pets.html (YYZ/YUL-AMS)"
         ]
       }
+    ],
+    "IE": [
+      {
+        "id": "aer-lingus",
+        "name": "Aer Lingus",
+        "iata": "EI",
+        "official_policy_url": "https://www.aerlingus.com/prepare/bags/travelling-with-pets/",
+        "read_at": "2026-12-24 00:04 KST (rendu web Firecrawl, HTTP 200 ; curl direct HTTP 403 Cloudflare)",
+        "ppc_pages": {
+          "en": null,
+          "es": null,
+          "fr": null,
+          "de": null,
+          "it": null,
+          "ja": null
+        },
+        "ppc_pages_note": "Aucune fiche /airlines/aer-lingus.html dans origin/main e7bb50be5 (HTTP 404) : les liens de la page pays pointent vers /airlines/ (et versions localisées), toutes HTTP 200.",
+        "species": "domestic cats and dogs only",
+        "cabin": {
+          "accepted_for_pets": false,
+          "exception": "trained service dogs travelling with passengers with a disability or reduced mobility, subject to conditions and Irish entry rules"
+        },
+        "hold": {
+          "accepted": true,
+          "booking": "via a pet agent at IAG Cargo; pets brought to an Aer Lingus check-in desk are not accepted under any circumstances"
+        },
+        "min_age_weeks": 15,
+        "breeds": "Some dangerous dog breeds and snub-nosed breeds of cats and dogs may not be accepted",
+        "aircraft": "No live animals on A321neo LR (cargo holds not ventilated)",
+        "regional": "Aer Lingus Regional operated by Emerald Airlines: pets not permitted",
+        "documents": "Entering Ireland from a non-EU country (incl. UK excl. Northern Ireland): notify DAFM at least 24 hours before departure and schedule a compliance check; evidence required at check-in",
+        "fees": {
+          "value": null,
+          "status": "not_published"
+        }
+      }
+    ],
+    "GR": [
+      {
+        "id": "aegean",
+        "name": "Aegean Airlines",
+        "iata": "A3",
+        "official_policy_url": "https://en.aegeanair.com/travel-info/travelling-with-aegean/special-assistance/traveling-with-pet/",
+        "read_at": "2026-12-24 00:00 KST (rendu web Firecrawl ; curl direct HTTP 403)",
+        "ppc_pages": {
+          "en": "/airlines/aegean.html",
+          "es": "/es/airlines/aegean.html",
+          "fr": null,
+          "de": null,
+          "it": null,
+          "ja": null
+        },
+        "cabin": {
+          "accepted": true,
+          "species": "cats and dogs only (guide dogs included)",
+          "per_passenger": 1,
+          "max_weight_pet_plus_carrier_kg": 8,
+          "carrier_max_cm": "55 x 40 x 23 (40 x 25 x 25 on DH8-100 and ATR)",
+          "seat": "window seat, not first row or exit row",
+          "not_with_infant": true,
+          "min_age_weeks": 12
+        },
+        "hold": {
+          "accepted": true,
+          "aircraft": "Airbus A320, A321, ATR 42-600, ATR 72-600",
+          "medium": "8-25 kg incl. container, max 71 x 52 x 55 cm",
+          "large": "over 25 kg incl. container, max 105 x 75 x 79 cm",
+          "connection_over_3h": "may be refused",
+          "max_pets_per_owner_or_authorised_person": 5
+        },
+        "fees_eur_per_route": {
+          "cabin": {
+            "domestic": 39,
+            "international": 72
+          },
+          "hold_medium": {
+            "domestic_direct": 50,
+            "domestic_connecting": 55,
+            "international_direct": 110,
+            "international_connecting": 120
+          },
+          "hold_large": {
+            "domestic_direct": 90,
+            "domestic_connecting": 95,
+            "international_direct": 180,
+            "international_connecting": 190
+          },
+          "phone_booking_after_ticketing_per_passenger": 8,
+          "service_animals": "free"
+        },
+        "breeds": {
+          "not_in_hold_or_cargo_snub_nosed": [
+            "American Bully",
+            "Cavalier King Charles Spaniel",
+            "Pinscher",
+            "Boston Terrier",
+            "Affenpinscher",
+            "Boxer",
+            "Brussels Griffon",
+            "Bulldog",
+            "Cane Corso",
+            "Chow Chow",
+            "Dogue de Bordeaux",
+            "English Toy Spaniel",
+            "Japanese Chin",
+            "Lhasa Apso",
+            "Mastiff",
+            "Pekingese",
+            "Pit Bull",
+            "Presa Canario",
+            "Pug",
+            "Staffordshire Bull Terrier",
+            "Shar Pei",
+            "Shih Tzu",
+            "Tibetan Spaniel",
+            "American Staffordshire Terrier",
+            "mixes of these breeds"
+          ],
+          "cats_not_in_hold": [
+            "Scottish Straight",
+            "Selkirk Rex",
+            "American Shorthair",
+            "American Longhair",
+            "Burmese",
+            "Exotic",
+            "Himalayan",
+            "Persian",
+            "British Shorthair",
+            "Scottish Fold",
+            "British Longhair"
+          ],
+          "not_in_cabin_or_hold": [
+            "Bandog",
+            "Caucasian Ovcharka",
+            "Dogo Argentino",
+            "Fila Brasileiro",
+            "Japanese Tosa",
+            "Karabash",
+            "Mastino Napoletano"
+          ],
+          "source": "https://en.aegeanair.com/-/media/Files/Pets/Non-accepted-breeds2026/Not-accepted-breeds---EN.pdf"
+        },
+        "check_in": "Pet check-in counters at Athens and Thessaloniki airports; present the pet at a counter at least 1 hour before departure; boarding pass collected at the airport.",
+        "source_repo": "Dépôt (lecture seule, origin/main e7bb50be5) : fiche /airlines/aegean.html (EN) et /es/airlines/aegean.html (ES), HTTP 200 ; /fr/, /de/, /it/, /ja/airlines/aegean.html HTTP 404 ; id aegean présent dans passport-data-desk.js ; absent de planner/airlines.json (40 compagnies)."
+      },
+      {
+        "value": [
+          {
+            "airline": "aegean",
+            "sources": [
+              "https://en.aegeanair.com/travel-info/travelling-with-aegean/special-assistance/traveling-with-pet/",
+              "https://en.aegeanair.com/-/media/Files/Pets/Non-accepted-breeds2026/Not-accepted-breeds---EN.pdf"
+            ]
+          }
+        ],
+        "note": "pcc-country-airlines.json ne contient aucune entrée GR ; les fichiers direct-routes ne mentionnent pas ATH/SKG."
+      }
+    ],
+    "AT": [
+      {
+        "id": "austrian",
+        "name": "Austrian Airlines",
+        "iata": "OS",
+        "official_policy_url": "https://www.austrian.com/us/en/plan/special-requirements/travelling-with-animals",
+        "read_at": "2026-12-24 00:25 KST (rendu web ; curl direct HTTP 403)",
+        "ppc_pages": {
+          "en": "/airlines/austrian.html",
+          "es": "/es/airlines/austrian.html",
+          "fr": null,
+          "de": null,
+          "it": null,
+          "ja": null
+        },
+        "cabin": {
+          "accepted": true,
+          "species": "cats and dogs only",
+          "max_pets_per_carrier": 2,
+          "max_weight_pet_plus_carrier_kg": 8,
+          "carrier_max_cm": "55 x 40 x 23 (118 cm total), soft carrier",
+          "min_age_weeks": 12,
+          "pregnant_accepted": false
+        },
+        "hold": {
+          "accepted": true,
+          "container": "IATA-compliant",
+          "max_pets_per_container": 2,
+          "max_weight_each_shared_kg": 14,
+          "price_threshold_cm": "60 x 45 x 40",
+          "ventilation_rules_since": "2026-05-04"
+        },
+        "fees_eur_per_flight_segment": {
+          "cabin": {
+            "domestic_austria": 65,
+            "europe": 80,
+            "intercontinental_short": 105,
+            "intercontinental_medium": 115,
+            "intercontinental_long": 125
+          },
+          "hold_up_to_60x45x40": {
+            "domestic_austria": 80,
+            "europe": 100,
+            "intercontinental_short": 130,
+            "intercontinental_medium": 170,
+            "intercontinental_long": 190
+          },
+          "hold_larger": {
+            "domestic_austria": 160,
+            "europe": 200,
+            "intercontinental_short": 260,
+            "intercontinental_medium": 340,
+            "intercontinental_long": 380
+          },
+          "ticket_service_fee": "added, varies by departure place",
+          "hold_via_FRA_MUC_VIE_ZRH_GVA_BRU_surcharge": 150,
+          "assistance_dog": "free"
+        },
+        "breeds": "Snub-nosed (brachycephalic) cats and dogs not permitted in the hold; special conditions for fighting dogs; freight required to some countries (UK, South Africa).",
+        "source_repo": "Dépôt (lecture seule, origin/main e7bb50be5) : fiche /airlines/austrian.html (EN) et /es/airlines/austrian.html (ES), HTTP 200 ; /fr/, /de/, /it/, /ja/, /ko/ 404 → toutes les langues sauf ES pointent vers la fiche EN. Id austrian (OS) présent dans passport-data-desk.js (vérifié le 15/12/2026) ; la ligne « hold EUR 190 and EUR 380 on a row with no label » de la fiche correspond au long-courrier selon la page officielle relue."
+      },
+      {
+        "value": [
+          {
+            "airline": "austrian",
+            "sources": [
+              "https://www.austrian.com/us/en/plan/special-requirements/travelling-with-animals"
+            ]
+          }
+        ],
+        "note": "pcc-country-airlines.json : pas d'entrée AT sur origin/main e7bb50be5."
+      }
+    ],
+    "BE": [
+      {
+        "value": [],
+        "note": "pcc-country-airlines.json (origin/main e7bb50be5) ne contient aucune entrée BE ; ajouter brussels-airlines lors de l'intégration."
+      },
+      {
+        "id": "brussels-airlines",
+        "name": "Brussels Airlines",
+        "iata": "SN",
+        "official_policy_url": "https://www.brusselsairlines.com/us/en/special-care/pets/cats-and-small-dogs-in-the-cabin",
+        "read_at": "2026-12-24 00:22 KST (rendu web Firecrawl ; curl direct HTTP 403)",
+        "ppc_pages": {
+          "en": "/airlines/brussels-airlines.html",
+          "es": "/es/airlines/brussels-airlines.html",
+          "fr": null,
+          "de": null,
+          "it": null,
+          "ja": null
+        },
+        "cabin": {
+          "species": "cats and small dogs",
+          "min_age": "older than 15 weeks",
+          "max_weight_incl_bag_kg": 8,
+          "max_container_cm": "55 × 40 × 23",
+          "containers_per_passenger": 1,
+          "max_containers_per_aircraft": 4,
+          "booking": "My Booking or Service Centre, in advance",
+          "seat": "window seat; not exit rows, not first row with bulkhead, not near other pets"
+        },
+        "hold": {
+          "min_age": "older than 15 weeks (16 weeks for USA)",
+          "size_weight": "not restricted in size or weight",
+          "max_container_cm": "125 × 75 × 85",
+          "ventilation_since": "04 May 2026: openings max 25 × 25 mm (dogs), 19 × 19 mm (cats)",
+          "booking": "Service Centre, in advance",
+          "check_in": "at least two hours before the latest check-in time"
+        },
+        "fees_eur_per_one_way": {
+          "cabin": {
+            "within Europe incl. Algeria, Morocco, Tunisia": "80-100",
+            "Levant and Egypt": "100-120",
+            "West Africa": "105-125",
+            "Central Africa": "115-135",
+            "United States/Canada East Coast": "115-135",
+            "intra Africa": "65-85"
+          },
+          "hold_medium_max_60x45x40": {
+            "within Europe incl. Algeria, Morocco, Tunisia": 100,
+            "Egypt and Levant": 130,
+            "West Africa": 150,
+            "Central Africa": 170,
+            "United States/Canada East Coast": 170,
+            "intra Africa": 80,
+            "USA/Canada West Coast": 190
+          },
+          "hold_large_max_125x75x85": {
+            "within Europe incl. Algeria, Morocco, Tunisia": 200,
+            "Egypt and Levant": 260,
+            "West Africa": 300,
+            "Central Africa": 340,
+            "United States/Canada East Coast": 340,
+            "intra Africa": 160,
+            "USA/Canada West Coast": 380
+          },
+          "transit_surcharge_via_BRU_FRA_ZRH_VIE_GVA": 150
+        },
+        "breeds": {
+          "snub_nosed_not_in_hold": "Snub-nosed dogs and cats not accepted in the hold, only in the cabin (list on official snub-nosed page)",
+          "source": "https://www.brusselsairlines.com/xx/en/special-care/pets/snub-nosed-dogs-and-cats"
+        },
+        "route_restrictions": "Pets not accepted on Brussels Airlines flights to the United Kingdom (cargo only).",
+        "sources": [
+          "https://www.brusselsairlines.com/us/en/special-care/pets/cats-and-small-dogs-in-the-cabin",
+          "https://www.brusselsairlines.com/us/en/special-care/pets/cats-and-dogs-in-the-hold",
+          "https://www.brusselsairlines.com/xx/en/special-care/pets/snub-nosed-dogs-and-cats"
+        ],
+        "source_repo": "Dépôt (lecture seule, origin/main e7bb50be5) : fiche /airlines/brussels-airlines.html (EN) et /es/airlines/brussels-airlines.html (ES), HTTP 200 ; /fr/airlines/brussels-airlines.html HTTP 404 ; fiche PCC vérifiée le 07/12/2026, mêmes règles et tarifs."
+      }
     ]
   }
 }
