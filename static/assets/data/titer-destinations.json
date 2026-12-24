@@ -1075,6 +1075,25 @@
         "it": "/it/countries/new-zealand.html",
         "ja": "/ja/countries/new-zealand.html"
       }
+    },
+    "BR": {
+      "name": "Brazil (MAPA / VIGIAGRO)",
+      "titer_required": false,
+      "note": "No RNATT required to enter Brazil. However, Brazil is a CDC High-Risk Dog Rabies country and an unlisted third country for the EU/UK, so travelers returning to the U.S., EU, or UK must complete return paperwork (USDA-endorsed CDC form or pre-departure EU/UK titer) BEFORE departing for Brazil.",
+      "required_for_entry": false,
+      "required_for_us_return_foreign_vaccinated": true,
+      "required_for_eu_uk_return_without_prior_titer": true,
+      "slug": "brazil",
+      "page": "/countries/brazil.html",
+      "pages": {
+        "en": "/countries/brazil.html",
+        "fr": "/fr/countries/brazil.html",
+        "de": "/de/countries/brazil.html",
+        "es": "/es/countries/brazil.html",
+        "it": "/it/countries/brazil.html",
+        "ja": "/ja/countries/brazil.html",
+        "ko": "/ko/countries/brazil.html"
+      }
     }
   },
   "_pages_note": "page/pages added by WD 15/12/2026 from file existence in site/ (country page of each language, else null). At integration, the loader can read site/assets/data/pcc-countries.json (planner branch) instead."

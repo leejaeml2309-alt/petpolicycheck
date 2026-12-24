@@ -7052,6 +7052,327 @@
           }
         }
       }
+    },
+    "BR": {
+      "name": "Brazil",
+      "country_page": "/countries/brazil.html",
+      "authority": "MAPA / VIGIAGRO (Ministério da Agricultura e Pecuária)",
+      "legal_basis": "Portaria MAPA nº 741/2024 (MERCOSUL/GMC/RES. nº 20/24, DOU 12/12/2024, modèle CVI obligatoire depuis le 06/09/2025)",
+      "cvi_validity_days": 60,
+      "rabies_primary_wait_days": 21,
+      "rabies_titer_required_return_us": true,
+      "rabies_titer_return_us_note": "Brazil is on the CDC High-Risk Dog Rabies List. U.S.-vaccinated dogs need the USDA-endorsed CDC Certification of U.S.-issued Rabies Vaccination form BEFORE departing the U.S. Foreign-vaccinated dogs (or U.S. dogs without that form) need a CDC-approved rabies serology titer + reservation at one of 8 CDC-registered Animal Care Facilities (ATL, DFW, IAD, JFK, LAX, MIA, PHL, SEA).",
+      "official_fees": {
+        "vigiagro_passenger_inspection": "not_published_authority",
+        "usda_vehcs_endorsement_usd": 101,
+        "usda_cdc_return_form_endorsement_usd": 101
+      },
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": {
+              "en": "When electronic identification is used, the microchip must comply with ISO 11784 and/or ISO 11785 and its anatomical location must be stated on the CVI (Art. 17). An ISO microchip implanted before rabies vaccination is strictly mandatory if returning to the U.S. (CDC), EU, or UK.",
+              "fr": "Lorsqu'une identification électronique est utilisée, la puce doit respecter les normes ISO 11784 et/ou ISO 11785 et sa localisation anatomique doit figurer sur le CVI (Art. 17). Une puce ISO posée avant le vaccin rage est strictement obligatoire pour tout retour aux USA (CDC), dans l'UE ou au Royaume-Uni.",
+              "de": "Bei elektronischer Kennzeichnung muss der Mikrochip ISO 11784 und/oder ISO 11785 entsprechen und seine anatomische Lage im CVI vermerkt sein (Art. 17). Für die Rückkehr in die USA (CDC), die EU oder nach Großbritannien ist ein vor der Tollwutimpfung implantierter ISO-Chip zwingend.",
+              "es": "Cuando se utilice identificación electrónica, el microchip debe cumplir las normas ISO 11784 y/o ISO 11785 e indicar su ubicación anatómica en el CVI (Art. 17). Un microchip ISO implantado antes de la vacuna antirrábica es estrictamente obligatorio para regresar a EE. UU. (CDC), la UE o el Reino Unido.",
+              "it": "In caso di identificazione elettronica, il microchip deve rispettare le norme ISO 11784 e/o ISO 11785 e la posizione anatomica deve comparire sul CVI (Art. 17). Un microchip ISO impiantato prima del vaccino antirabbico è strettamente obbligatorio per il rientro negli USA (CDC), nell'UE o nel Regno Unito.",
+              "ja": "電子識別を使用する場合はISO 11784および/またはISO 11785準拠とし、装着部位をCVIに明記する必要があります（第17条）。米国（CDC）・EU・英国への帰国では狂犬病接種前のISOチップ装着が必須です。",
+              "ko": "전자식별장치를 사용하는 경우 ISO 11784 및/또는 ISO 11785 규격을 충족해야 하며, CVI에 이식 부위를 명시해야 합니다(제17조). 미국(CDC)·EU·영국 귀국 시에는 광견병 접종 전 ISO 마이크로칩 이식이 필수입니다."
+            },
+            "verified": true,
+            "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/entrar-no-brasil",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": {
+              "en": "Mandatory for all dogs and cats aged 90 days or older (Art. 9). Primary vaccinations require a 21-day wait before departure (Art. 10 — reduced from 30 days under the old 2013 rule). Lapsed boosters count as primary vaccinations.",
+              "fr": "Obligatoire pour tous les chiens et chats âgés de 90 jours et plus (Art. 9). En cas de primovaccination, un délai de 21 jours doit s'écouler avant le départ (Art. 10 — contre 30 jours sous l'ancienne norme de 2013). Tout rappel effectué après expiration compte comme primovaccination.",
+              "de": "Pflicht für alle Hunde und Katzen ab 90 Lebenstagen (Art. 9). Nach einer Erstimpfung gilt eine Wartefrist von 21 Tagen vor Abreise (Art. 10 — statt zuvor 30 Tagen). Verspätete Auffrischungen gelten als Erstimpfung.",
+              "es": "Obligatoria para todos los perros y gatos a partir de 90 días de edad (Art. 9). En primovacunaciones deben transcurrir 21 días antes del embarque (Art. 10, reducido desde 30 días bajo la norma de 2013). Los refuerzos aplicados tras el vencimiento cuentan como primovacunación.",
+              "it": "Obbligatoria per tutti i cani e gatti dai 90 giorni di età (Art. 9). Per le primovaccinazioni devono trascorrere 21 giorni prima della partenza (Art. 10 — ridotti rispetto ai 30 giorni della vecchia norma 2013). I richiami scaduti contano come primovaccinazione.",
+              "ja": "生後90日以上のすべての犬・猫に接種が義務付けられています（第9条）。初回接種（primovacinados）後は出発前に21日間の待機が必要です（第10条・旧規定の30日から短縮）。有効期限切れ後の再接種も初回扱いとなります。",
+              "ko": "생후 90일 이상 모든 개와 고양이에게 필수입니다(제9조). 최초 접종(primovacinados) 후에는 출발 전 21일을 대기해야 합니다(제10조, 기존 30일에서 단축). 유효기간 경과 후 재접종은 최초 접종으로 간주됩니다."
+            },
+            "verified": true,
+            "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/entrar-no-brasil",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": {
+              "en": "21 days after primary rabies vaccination before departure (Art. 10).",
+              "fr": "21 jours après la primovaccination antirabique avant le départ (art. 10).",
+              "de": "21 Tage nach der Tollwut-Erstimpfung vor der Abreise (Art. 10).",
+              "es": "21 días después de la primovacunación antirrábica antes de la salida (art. 10).",
+              "it": "21 giorni dopo la prima vaccinazione antirabbica prima della partenza (art. 10).",
+              "ja": "出発前に狂犬病初回接種から21日間の待機（第10条）。",
+              "ko": "출발 전 광견병 1차 접종 후 21일 대기(제10조)."
+            },
+            "verified": true,
+            "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/entrar-no-brasil",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "en": "No rabies titer test (RNATT) required to enter Brazil.",
+              "fr": "Aucun titrage antirabique (RNATT) exigé pour entrer au Brésil.",
+              "de": "Für die Einreise nach Brasilien ist kein Tollwut-Titer-Test (RNATT) erforderlich.",
+              "es": "No se exige titulación antirrábica (RNATT) para entrar en Brasil.",
+              "it": "Nessuna titolazione antirabbica (RNATT) richiesta per entrare in Brasile.",
+              "ja": "ブラジル入国に狂犬病抗体価検査（RNATT）は不要です。",
+              "ko": "브라질 입국 시 광견병 항체가 검사(RNATT)는 필요하지 않습니다."
+            },
+            "verified": true,
+            "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/entrar-no-brasil",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": {
+              "en": "Original CVI issued or endorsed by the exporting country's official veterinary authority (USDA APHIS via VEHCS for the U.S.; digital signature and digital endorsement are accepted — print and carry the endorsed copy). Valid for 60 calendar days from issuance while rabies vaccination remains valid (Art. 6). Border staff must not retain your original CVI (Art. 7). An official pet passport issued or endorsed by the exporting country's veterinary authority is accepted only if it contains every data field required by the Annex II CVI model (Art. 8).",
+              "fr": "CVI original délivré ou endossé par l'autorité vétérinaire officielle du pays exportateur (USDA APHIS via VEHCS pour les États-Unis ; signature et endossement numériques acceptés — imprimer l'exemplaire endossé). Valable 60 jours calendaires dès émission tant que le vaccin rage reste valide (Art. 6). Les agents frontaliers ne doivent pas retenir l'original (Art. 7). Un passeport officiel délivré ou visé par l'autorité vétérinaire du pays d'origine est accepté uniquement s'il comporte toutes les données exigées par le modèle CVI de l'Annexe II (Art. 8).",
+              "de": "Original-CVI, ausgestellt oder beglaubigt von der amtlichen Veterinärbehörde des Ausfuhrlandes (USA: USDA APHIS über VEHCS; elektronische Signatur und digitale Beglaubigung werden akzeptiert — ausgedruckte Kopie mitführen). Gültig 60 Kalendertage ab Ausstellung bei gültiger Tollwutimpfung (Art. 6). Das Original verbleibt beim Halter (Art. 7). Ein amtlicher Heimtierausweis des Herkunftslandes wird nur akzeptiert, wenn er sämtliche Pflichtangaben des CVI-Musters nach Anhang II enthält (Art. 8).",
+              "es": "CVI original emitido o avalado por la autoridad veterinaria oficial del país exportador (USDA APHIS vía VEHCS para EE. UU.; se aceptan firma y aval digitales — imprimir y llevar la copia avalada). Válido 60 días naturales desde su emisión mientras la vacuna antirrábica siga vigente (Art. 6). El personal fronterizo no debe retener el original (Art. 7). Un pasaporte oficial expedido o refrendado por la autoridad veterinaria de origen solo se acepta si incluye todos los datos exigidos por el modelo CVI del Anexo II (Art. 8).",
+              "it": "CVI originale emesso o vidimato dall'autorità veterinaria ufficiale del paese esportatore (USDA APHIS via VEHCS per gli USA; firma e vidimazione digitali accettate — stampare e portare la copia vidimata). Valido 60 giorni di calendario dall'emissione purché la vaccinazione antirabbica resti valida (Art. 6). Gli addetti di frontiera non devono trattenere l'originale (Art. 7). Un passaporto ufficiale emesso o vidimato dall'autorità veterinaria del paese di origine è accettato solo se contiene tutti i dati richiesti dal modello CVI dell'Allegato II (Art. 8).",
+              "ja": "輸出国の公式獣医当局が発行または裏書した原本が必要です（米国発はUSDA APHISのVEHCSによる電子署名・電子裏書が認められ、印刷原本を携行）。発行日から60暦日間有効（狂犬病予防接種の有効期間内・第6条）。国境職員は原本を回収しません（第7条）。 輸出国当局が発行・裏書した公式ペットパスポートは、別添IIのCVI様式で求められる全項目が記載されている場合に限り認められます（第8条）。",
+              "ko": "수출국 공식 수의당국이 발급 또는 인증한 CVI 원본이 필요합니다(미국 출발 시 USDA APHIS VEHCS 전자서명·전자인증 허용, 인쇄본 지참). 광견병 접종이 유효한 기간 내 발급일로부터 60일간 유효합니다(제6조). 국경 직원은 원본을 회수하지 않습니다(제7조). 수출국 수의당국이 발급·인증한 공식 반려동물 여권은 부속서 II CVI 양식의 모든 필수 항목을 포함한 경우에만 인정됩니다(제8조)."
+            },
+            "verified": true,
+            "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/entrar-no-brasil",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": {
+              "en": "USDA APHIS VEHCS endorsement (U.S. -> Brazil): $101 USD per certificate — Official USDA APHIS rate for 0 laboratory tests (dogs & cats to Brazil). Digital endorsement accepted via VEHCS; free for ADA service dogs.",
+              "fr": "Endossement USDA APHIS VEHCS (USA -> Brésil): $101 USD par certificat — Tarif officiel USDA APHIS pour 0 test de laboratoire (chiens et chats vers le Brésil). Endossement numérique accepté ; gratuit pour chiens d'assistance ADA.",
+              "de": "USDA APHIS VEHCS-Beglaubigung (USA -> Brasilien): $101 USD pro Zertifikat — Amtliche USDA-APHIS-Gebühr für 0 Labortests (Hunde & Katzen nach Brasilien). Digitale Beglaubigung akzeptiert; gebührenfrei für ADA-Assistenzhunde.",
+              "es": "Aval USDA APHIS VEHCS (EE. UU. -> Brasil): $101 USD por certificado — Tarifa oficial USDA APHIS para 0 pruebas de laboratorio (perros y gatos a Brasil). Aval digital aceptado; gratis para perros de servicio ADA.",
+              "it": "Vidimazione USDA APHIS VEHCS (USA -> Brasile): $101 USD per certificato — Tariffa ufficiale USDA APHIS per 0 test di laboratorio (cani e gatti verso il Brasile). Vidimazione digitale accettata; gratuita per cani da assistenza ADA.",
+              "ja": "USDA APHIS VEHCS 裏書手数料（米国→ブラジル）: $101 USD / 証明書 — 検査項目0件の公式USDA APHIS料金（ブラジル向け犬・猫）。VEHCS電子裏書対応、ADA介助犬は無料。",
+              "ko": "USDA APHIS VEHCS 인증 (미국 → 브라질): 증명서당 $101 USD — 실험실 검사 0건 기준 공식 USDA APHIS 요금(브라질행 개·고양이). 전자인증 허용, ADA 보조견 무료."
+            },
+            "verified": true,
+            "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/entrar-no-brasil",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": {
+              "en": "No prior MAPA import permit and no rabies titer test (RNATT) are required for personal dogs and cats. No quarantine applies upon compliant arrival (non-compliant animals face refusal or return at owner's expense under Art. 18–19). Other pets (rabbits, ferrets, hedgehogs, rodents) require prior MAPA Import Authorization.",
+              "fr": "Aucun permis MAPA préalable ni titrage antirabique (RNATT) n'est exigé pour les chiens et chats personnels. Aucune quarantaine si le dossier est conforme (refoulement ou retenue aux frais du propriétaire en cas de non-conformité, Art. 18–19). Les autres NAC (lapins, furets, hérissons, rongeurs) exigent une autorisation préalable du MAPA.",
+              "de": "Für private Hunde und Katzen sind weder eine vorherige MAPA-Genehmigung noch ein Tollwut-Titertest (RNATT) noch Quarantäne erforderlich (bei Mängeln droht Zurückweisung auf Kosten des Halters, Art. 18–19). Andere Heimtiere (Kaninchen, Frettchen, Igel, Nagetiere) benötigen eine vorherige MAPA-Einfuhrgenehmigung.",
+              "es": "No se requiere permiso previo del MAPA ni titulación de rabia (RNATT) para perros y gatos de compañía, ni hay cuarentena si se cumplen los requisitos (el incumplimiento conlleva rechazo o retorno a cargo del propietario, Art. 18–19). Otras mascotas (conejos, hurones, erizos, roedores) requieren autorización previa del MAPA.",
+              "it": "Nessun permesso MAPA preventivo né titolazione antirabbica (RNATT) per cani e gatti personali; nessuna quarantena se i documenti sono conformi (respingimento a spese del proprietario in caso di non conformità, Art. 18–19). Altri animali (conigli, furetti, ricci, roditori) richiedono autorizzazione preventiva MAPA.",
+              "ja": "個人所有の犬・猫には事前のMAPA輸入許可も抗体価検査（RNATT）も不要で、要件を満たせば検疫はありません（不備がある場合は飼い主負担で返送等、第18〜19条）。ウサギ・フェレット・ハリネズミ等の他種は事前のMAPA輸入許可が必要です。",
+              "ko": "개인 반려견·반려묘는 사전 MAPA 수입허가와 광견병 항체가 검사(RNATT)가 불필요하며 요건 충족 시 검역이 없습니다(미충족 시 보호자 부담 반송, 제18~19조). 토끼·페럿·고슴도치 등 기타 동물은 사전 MAPA 수입허가가 필수입니다."
+            },
+            "verified": true,
+            "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/entrar-no-brasil",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": {
+              "en": "No quarantine on compliant arrival (non-compliant animals: refusal or return at the owner's expense, Art. 18–19).",
+              "fr": "Aucune quarantaine à l'arrivée si le dossier est conforme (non-conformité : refoulement ou renvoi aux frais du propriétaire, art. 18-19).",
+              "de": "Keine Quarantäne bei regelkonformer Ankunft (bei Verstößen: Zurückweisung oder Rücksendung auf Kosten des Besitzers, Art. 18–19).",
+              "es": "Sin cuarentena a la llegada si se cumplen los requisitos (incumplimiento: rechazo o devolución a cargo del propietario, art. 18-19).",
+              "it": "Nessuna quarantena all'arrivo se conforme (non conformità: respingimento o rinvio a spese del proprietario, art. 18-19).",
+              "ja": "要件を満たしていれば到着時の検疫はありません（不適合の場合は飼い主負担で入国拒否または返送、第18～19条）。",
+              "ko": "요건을 충족하면 도착 시 검역이 없습니다(미충족 시 보호자 부담으로 입국 거부 또는 반송, 제18~19조)."
+            },
+            "verified": true,
+            "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/entrar-no-brasil",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "parasite_treatment": {
+            "value": {
+              "en": "Broad-spectrum internal and external antiparasitic treatment must be administered within 15 days before CVI issuance using products approved in the exporting country (Art. 13).",
+              "fr": "Un traitement à large spectre contre les parasites internes et externes doit être administré dans les 15 jours précédant la date d'émission du CVI, avec des produits agréés dans le pays exportateur (Art. 13).",
+              "de": "Breitbandbehandlung gegen innere und äußere Parasiten innerhalb von 15 Tagen vor Ausstellung des CVI mit im Ausfuhrland zugelassenen Präparaten (Art. 13).",
+              "es": "Tratamiento de amplio espectro contra parásitos internos y externos dentro de los 15 días previos a la emisión del CVI, con productos aprobados en el país exportador (Art. 13).",
+              "it": "Trattamento ad ampio spettro contro parassiti interni ed esterni entro 15 giorni prima dell'emissione del CVI con prodotti approvati nel paese esportatore (Art. 13).",
+              "ja": "CVI発行前15日以内に、輸出国で認可された広域スペクトルの内部・外部寄生虫駆除薬を投与する必要があります（第13条）。",
+              "ko": "CVI 발급 전 15일 이내에 수출국 승인 광범위 내·외부 기생충 구충제를 투여해야 합니다(제13조)."
+            },
+            "verified": true,
+            "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/entrar-no-brasil",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": {
+              "en": "Brazil has no federal ban on importing specific dog or cat breeds under Portaria MAPA nº 741/2024 (Art. 3 allows states/parties to notify specific restrictions, but none currently ban dog breeds federally). In public spaces across São Paulo State, Pit Bull, Rottweiler, Neapolitan Mastiff (Mastim Napolitano) and regulated breeds must be led on a short leash with a choke collar (enforcador) and muzzle (focinheira); non-compliance carries a 10 UFESPs fine (doubled on repeat offense).",
+              "fr": "Le Brésil n'interdit aucune race de chien ou de chat à l'importation au niveau fédéral sous la Portaria MAPA nº 741/2024. Dans les lieux publics de l'État de São Paulo, les Pit Bull, Rottweiler, Mastim Napolitano et races visées par décret doivent porter une laisse courte, un collier étrangleur (enforcador) et une muselière (focinheira) ; amende de 10 UFESPs (doublée en cas de récidive).",
+              "de": "Brasilien verhängt gemäß Portaria MAPA nº 741/2024 kein bundesweites Einfuhrverbot für bestimmte Hunde- oder Katzenrassen. In der Öffentlichkeit im Bundesstaat São Paulo müssen Pit Bull, Rottweiler, Mastim Napolitano und weitere per Verordnung benannte Rassen an kurzer Leine mit Würgehalsband (enforcador) und Maulkorb (focinheira) geführt werden; Bußgeld 10 UFESPs (bei Wiederholung doppelt).",
+              "es": "Brasil no prohíbe a nivel federal la importación de ninguna raza de perro o gato bajo la Portaria MAPA nº 741/2024. En la vía pública del Estado de São Paulo, Pit Bull, Rottweiler, Mastim Napolitano y razas reguladas deben llevar correa corta, collar de ahorque (enforcador) y bozal (focinheira); multa de 10 UFESPs (doble en reincidencia).",
+              "it": "Il Brasile non prevede divieti federali di importazione per razze canine o feline ai sensi della Portaria MAPA nº 741/2024. Nei luoghi pubblici dello Stato di São Paulo, Pit Bull, Rottweiler, Mastim Napolitano e razze regolate devono indossare guinzaglio corto, collare a strozzo (enforcador) e museruola (focinheira); multa di 10 UFESPs (raddoppiata in caso di recidiva).",
+              "ja": "ブラジルではPortaria MAPA nº 741/2024の下、特定の犬種・猫種に対する連邦レベルの輸入禁止措置はありません。 サンパウロ州の公共空間では、Pit Bull・Rottweiler・Mastim Napolitano等の対象犬種に短リード・チョークカラー（enforcador）・口輪（focinheira）の着用が義務付けられています（違反時10 UFESPs、再犯で倍額）。",
+              "ko": "브라질은 Portaria MAPA nº 741/2024상 특정 개·고양이 품종에 대한 연방 차원의 수입 금지 조치가 없습니다. 상파울루주 공공장소에서는 Pit Bull, Rottweiler, Mastim Napolitano 등 규정 대상 견종에 짧은 리드줄, 초크칼라(enforcador) 및 입마개(focinheira) 착용이 의무입니다(위반 시 10 UFESPs, 재범 2배)."
+            },
+            "verified": true,
+            "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/entrar-no-brasil",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          }
+        },
+        "cat": {
+          "microchip": {
+            "value": {
+              "en": "When electronic identification is used, the microchip must comply with ISO 11784 and/or ISO 11785 and its anatomical location must be stated on the CVI (Art. 17). An ISO microchip implanted before rabies vaccination is strictly mandatory if returning to the U.S. (CDC), EU, or UK.",
+              "fr": "Lorsqu'une identification électronique est utilisée, la puce doit respecter les normes ISO 11784 et/ou ISO 11785 et sa localisation anatomique doit figurer sur le CVI (Art. 17). Une puce ISO posée avant le vaccin rage est strictement obligatoire pour tout retour aux USA (CDC), dans l'UE ou au Royaume-Uni.",
+              "de": "Bei elektronischer Kennzeichnung muss der Mikrochip ISO 11784 und/oder ISO 11785 entsprechen und seine anatomische Lage im CVI vermerkt sein (Art. 17). Für die Rückkehr in die USA (CDC), die EU oder nach Großbritannien ist ein vor der Tollwutimpfung implantierter ISO-Chip zwingend.",
+              "es": "Cuando se utilice identificación electrónica, el microchip debe cumplir las normas ISO 11784 y/o ISO 11785 e indicar su ubicación anatómica en el CVI (Art. 17). Un microchip ISO implantado antes de la vacuna antirrábica es estrictamente obligatorio para regresar a EE. UU. (CDC), la UE o el Reino Unido.",
+              "it": "In caso di identificazione elettronica, il microchip deve rispettare le norme ISO 11784 e/o ISO 11785 e la posizione anatomica deve comparire sul CVI (Art. 17). Un microchip ISO impiantato prima del vaccino antirabbico è strettamente obbligatorio per il rientro negli USA (CDC), nell'UE o nel Regno Unito.",
+              "ja": "電子識別を使用する場合はISO 11784および/またはISO 11785準拠とし、装着部位をCVIに明記する必要があります（第17条）。米国（CDC）・EU・英国への帰国では狂犬病接種前のISOチップ装着が必須です。",
+              "ko": "전자식별장치를 사용하는 경우 ISO 11784 및/또는 ISO 11785 규격을 충족해야 하며, CVI에 이식 부위를 명시해야 합니다(제17조). 미국(CDC)·EU·영국 귀국 시에는 광견병 접종 전 ISO 마이크로칩 이식이 필수입니다."
+            },
+            "verified": true,
+            "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/entrar-no-brasil",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": {
+              "en": "Mandatory for all dogs and cats aged 90 days or older (Art. 9). Primary vaccinations require a 21-day wait before departure (Art. 10 — reduced from 30 days under the old 2013 rule). Lapsed boosters count as primary vaccinations.",
+              "fr": "Obligatoire pour tous les chiens et chats âgés de 90 jours et plus (Art. 9). En cas de primovaccination, un délai de 21 jours doit s'écouler avant le départ (Art. 10 — contre 30 jours sous l'ancienne norme de 2013). Tout rappel effectué après expiration compte comme primovaccination.",
+              "de": "Pflicht für alle Hunde und Katzen ab 90 Lebenstagen (Art. 9). Nach einer Erstimpfung gilt eine Wartefrist von 21 Tagen vor Abreise (Art. 10 — statt zuvor 30 Tagen). Verspätete Auffrischungen gelten als Erstimpfung.",
+              "es": "Obligatoria para todos los perros y gatos a partir de 90 días de edad (Art. 9). En primovacunaciones deben transcurrir 21 días antes del embarque (Art. 10, reducido desde 30 días bajo la norma de 2013). Los refuerzos aplicados tras el vencimiento cuentan como primovacunación.",
+              "it": "Obbligatoria per tutti i cani e gatti dai 90 giorni di età (Art. 9). Per le primovaccinazioni devono trascorrere 21 giorni prima della partenza (Art. 10 — ridotti rispetto ai 30 giorni della vecchia norma 2013). I richiami scaduti contano come primovaccinazione.",
+              "ja": "生後90日以上のすべての犬・猫に接種が義務付けられています（第9条）。初回接種（primovacinados）後は出発前に21日間の待機が必要です（第10条・旧規定の30日から短縮）。有効期限切れ後の再接種も初回扱いとなります。",
+              "ko": "생후 90일 이상 모든 개와 고양이에게 필수입니다(제9조). 최초 접종(primovacinados) 후에는 출발 전 21일을 대기해야 합니다(제10조, 기존 30일에서 단축). 유효기간 경과 후 재접종은 최초 접종으로 간주됩니다."
+            },
+            "verified": true,
+            "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/entrar-no-brasil",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "rabies_wait": {
+            "value": {
+              "en": "21 days after primary rabies vaccination before departure (Art. 10).",
+              "fr": "21 jours après la primovaccination antirabique avant le départ (art. 10).",
+              "de": "21 Tage nach der Tollwut-Erstimpfung vor der Abreise (Art. 10).",
+              "es": "21 días después de la primovacunación antirrábica antes de la salida (art. 10).",
+              "it": "21 giorni dopo la prima vaccinazione antirabbica prima della partenza (art. 10).",
+              "ja": "出発前に狂犬病初回接種から21日間の待機（第10条）。",
+              "ko": "출발 전 광견병 1차 접종 후 21일 대기(제10조)."
+            },
+            "verified": true,
+            "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/entrar-no-brasil",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "en": "No rabies titer test (RNATT) required to enter Brazil.",
+              "fr": "Aucun titrage antirabique (RNATT) exigé pour entrer au Brésil.",
+              "de": "Für die Einreise nach Brasilien ist kein Tollwut-Titer-Test (RNATT) erforderlich.",
+              "es": "No se exige titulación antirrábica (RNATT) para entrar en Brasil.",
+              "it": "Nessuna titolazione antirabbica (RNATT) richiesta per entrare in Brasile.",
+              "ja": "ブラジル入国に狂犬病抗体価検査（RNATT）は不要です。",
+              "ko": "브라질 입국 시 광견병 항체가 검사(RNATT)는 필요하지 않습니다."
+            },
+            "verified": true,
+            "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/entrar-no-brasil",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": {
+              "en": "Original CVI issued or endorsed by the exporting country's official veterinary authority (USDA APHIS via VEHCS for the U.S.; digital signature and digital endorsement are accepted — print and carry the endorsed copy). Valid for 60 calendar days from issuance while rabies vaccination remains valid (Art. 6). Border staff must not retain your original CVI (Art. 7). An official pet passport issued or endorsed by the exporting country's veterinary authority is accepted only if it contains every data field required by the Annex II CVI model (Art. 8).",
+              "fr": "CVI original délivré ou endossé par l'autorité vétérinaire officielle du pays exportateur (USDA APHIS via VEHCS pour les États-Unis ; signature et endossement numériques acceptés — imprimer l'exemplaire endossé). Valable 60 jours calendaires dès émission tant que le vaccin rage reste valide (Art. 6). Les agents frontaliers ne doivent pas retenir l'original (Art. 7). Un passeport officiel délivré ou visé par l'autorité vétérinaire du pays d'origine est accepté uniquement s'il comporte toutes les données exigées par le modèle CVI de l'Annexe II (Art. 8).",
+              "de": "Original-CVI, ausgestellt oder beglaubigt von der amtlichen Veterinärbehörde des Ausfuhrlandes (USA: USDA APHIS über VEHCS; elektronische Signatur und digitale Beglaubigung werden akzeptiert — ausgedruckte Kopie mitführen). Gültig 60 Kalendertage ab Ausstellung bei gültiger Tollwutimpfung (Art. 6). Das Original verbleibt beim Halter (Art. 7). Ein amtlicher Heimtierausweis des Herkunftslandes wird nur akzeptiert, wenn er sämtliche Pflichtangaben des CVI-Musters nach Anhang II enthält (Art. 8).",
+              "es": "CVI original emitido o avalado por la autoridad veterinaria oficial del país exportador (USDA APHIS vía VEHCS para EE. UU.; se aceptan firma y aval digitales — imprimir y llevar la copia avalada). Válido 60 días naturales desde su emisión mientras la vacuna antirrábica siga vigente (Art. 6). El personal fronterizo no debe retener el original (Art. 7). Un pasaporte oficial expedido o refrendado por la autoridad veterinaria de origen solo se acepta si incluye todos los datos exigidos por el modelo CVI del Anexo II (Art. 8).",
+              "it": "CVI originale emesso o vidimato dall'autorità veterinaria ufficiale del paese esportatore (USDA APHIS via VEHCS per gli USA; firma e vidimazione digitali accettate — stampare e portare la copia vidimata). Valido 60 giorni di calendario dall'emissione purché la vaccinazione antirabbica resti valida (Art. 6). Gli addetti di frontiera non devono trattenere l'originale (Art. 7). Un passaporto ufficiale emesso o vidimato dall'autorità veterinaria del paese di origine è accettato solo se contiene tutti i dati richiesti dal modello CVI dell'Allegato II (Art. 8).",
+              "ja": "輸出国の公式獣医当局が発行または裏書した原本が必要です（米国発はUSDA APHISのVEHCSによる電子署名・電子裏書が認められ、印刷原本を携行）。発行日から60暦日間有効（狂犬病予防接種の有効期間内・第6条）。国境職員は原本を回収しません（第7条）。 輸出国当局が発行・裏書した公式ペットパスポートは、別添IIのCVI様式で求められる全項目が記載されている場合に限り認められます（第8条）。",
+              "ko": "수출국 공식 수의당국이 발급 또는 인증한 CVI 원본이 필요합니다(미국 출발 시 USDA APHIS VEHCS 전자서명·전자인증 허용, 인쇄본 지참). 광견병 접종이 유효한 기간 내 발급일로부터 60일간 유효합니다(제6조). 국경 직원은 원본을 회수하지 않습니다(제7조). 수출국 수의당국이 발급·인증한 공식 반려동물 여권은 부속서 II CVI 양식의 모든 필수 항목을 포함한 경우에만 인정됩니다(제8조)."
+            },
+            "verified": true,
+            "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/entrar-no-brasil",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "endorsement": {
+            "value": {
+              "en": "USDA APHIS VEHCS endorsement (U.S. -> Brazil): $101 USD per certificate — Official USDA APHIS rate for 0 laboratory tests (dogs & cats to Brazil). Digital endorsement accepted via VEHCS; free for ADA service dogs.",
+              "fr": "Endossement USDA APHIS VEHCS (USA -> Brésil): $101 USD par certificat — Tarif officiel USDA APHIS pour 0 test de laboratoire (chiens et chats vers le Brésil). Endossement numérique accepté ; gratuit pour chiens d'assistance ADA.",
+              "de": "USDA APHIS VEHCS-Beglaubigung (USA -> Brasilien): $101 USD pro Zertifikat — Amtliche USDA-APHIS-Gebühr für 0 Labortests (Hunde & Katzen nach Brasilien). Digitale Beglaubigung akzeptiert; gebührenfrei für ADA-Assistenzhunde.",
+              "es": "Aval USDA APHIS VEHCS (EE. UU. -> Brasil): $101 USD por certificado — Tarifa oficial USDA APHIS para 0 pruebas de laboratorio (perros y gatos a Brasil). Aval digital aceptado; gratis para perros de servicio ADA.",
+              "it": "Vidimazione USDA APHIS VEHCS (USA -> Brasile): $101 USD per certificato — Tariffa ufficiale USDA APHIS per 0 test di laboratorio (cani e gatti verso il Brasile). Vidimazione digitale accettata; gratuita per cani da assistenza ADA.",
+              "ja": "USDA APHIS VEHCS 裏書手数料（米国→ブラジル）: $101 USD / 証明書 — 検査項目0件の公式USDA APHIS料金（ブラジル向け犬・猫）。VEHCS電子裏書対応、ADA介助犬は無料。",
+              "ko": "USDA APHIS VEHCS 인증 (미국 → 브라질): 증명서당 $101 USD — 실험실 검사 0건 기준 공식 USDA APHIS 요금(브라질행 개·고양이). 전자인증 허용, ADA 보조견 무료."
+            },
+            "verified": true,
+            "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/entrar-no-brasil",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": {
+              "en": "No prior MAPA import permit and no rabies titer test (RNATT) are required for personal dogs and cats. No quarantine applies upon compliant arrival (non-compliant animals face refusal or return at owner's expense under Art. 18–19). Other pets (rabbits, ferrets, hedgehogs, rodents) require prior MAPA Import Authorization.",
+              "fr": "Aucun permis MAPA préalable ni titrage antirabique (RNATT) n'est exigé pour les chiens et chats personnels. Aucune quarantaine si le dossier est conforme (refoulement ou retenue aux frais du propriétaire en cas de non-conformité, Art. 18–19). Les autres NAC (lapins, furets, hérissons, rongeurs) exigent une autorisation préalable du MAPA.",
+              "de": "Für private Hunde und Katzen sind weder eine vorherige MAPA-Genehmigung noch ein Tollwut-Titertest (RNATT) noch Quarantäne erforderlich (bei Mängeln droht Zurückweisung auf Kosten des Halters, Art. 18–19). Andere Heimtiere (Kaninchen, Frettchen, Igel, Nagetiere) benötigen eine vorherige MAPA-Einfuhrgenehmigung.",
+              "es": "No se requiere permiso previo del MAPA ni titulación de rabia (RNATT) para perros y gatos de compañía, ni hay cuarentena si se cumplen los requisitos (el incumplimiento conlleva rechazo o retorno a cargo del propietario, Art. 18–19). Otras mascotas (conejos, hurones, erizos, roedores) requieren autorización previa del MAPA.",
+              "it": "Nessun permesso MAPA preventivo né titolazione antirabbica (RNATT) per cani e gatti personali; nessuna quarantena se i documenti sono conformi (respingimento a spese del proprietario in caso di non conformità, Art. 18–19). Altri animali (conigli, furetti, ricci, roditori) richiedono autorizzazione preventiva MAPA.",
+              "ja": "個人所有の犬・猫には事前のMAPA輸入許可も抗体価検査（RNATT）も不要で、要件を満たせば検疫はありません（不備がある場合は飼い主負担で返送等、第18〜19条）。ウサギ・フェレット・ハリネズミ等の他種は事前のMAPA輸入許可が必要です。",
+              "ko": "개인 반려견·반려묘는 사전 MAPA 수입허가와 광견병 항체가 검사(RNATT)가 불필요하며 요건 충족 시 검역이 없습니다(미충족 시 보호자 부담 반송, 제18~19조). 토끼·페럿·고슴도치 등 기타 동물은 사전 MAPA 수입허가가 필수입니다."
+            },
+            "verified": true,
+            "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/entrar-no-brasil",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": {
+              "en": "No quarantine on compliant arrival (non-compliant animals: refusal or return at the owner's expense, Art. 18–19).",
+              "fr": "Aucune quarantaine à l'arrivée si le dossier est conforme (non-conformité : refoulement ou renvoi aux frais du propriétaire, art. 18-19).",
+              "de": "Keine Quarantäne bei regelkonformer Ankunft (bei Verstößen: Zurückweisung oder Rücksendung auf Kosten des Besitzers, Art. 18–19).",
+              "es": "Sin cuarentena a la llegada si se cumplen los requisitos (incumplimiento: rechazo o devolución a cargo del propietario, art. 18-19).",
+              "it": "Nessuna quarantena all'arrivo se conforme (non conformità: respingimento o rinvio a spese del proprietario, art. 18-19).",
+              "ja": "要件を満たしていれば到着時の検疫はありません（不適合の場合は飼い主負担で入国拒否または返送、第18～19条）。",
+              "ko": "요건을 충족하면 도착 시 검역이 없습니다(미충족 시 보호자 부담으로 입국 거부 또는 반송, 제18~19조)."
+            },
+            "verified": true,
+            "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/entrar-no-brasil",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "parasite_treatment": {
+            "value": {
+              "en": "Broad-spectrum internal and external antiparasitic treatment must be administered within 15 days before CVI issuance using products approved in the exporting country (Art. 13).",
+              "fr": "Un traitement à large spectre contre les parasites internes et externes doit être administré dans les 15 jours précédant la date d'émission du CVI, avec des produits agréés dans le pays exportateur (Art. 13).",
+              "de": "Breitbandbehandlung gegen innere und äußere Parasiten innerhalb von 15 Tagen vor Ausstellung des CVI mit im Ausfuhrland zugelassenen Präparaten (Art. 13).",
+              "es": "Tratamiento de amplio espectro contra parásitos internos y externos dentro de los 15 días previos a la emisión del CVI, con productos aprobados en el país exportador (Art. 13).",
+              "it": "Trattamento ad ampio spettro contro parassiti interni ed esterni entro 15 giorni prima dell'emissione del CVI con prodotti approvati nel paese esportatore (Art. 13).",
+              "ja": "CVI発行前15日以内に、輸出国で認可された広域スペクトルの内部・外部寄生虫駆除薬を投与する必要があります（第13条）。",
+              "ko": "CVI 발급 전 15일 이내에 수출국 승인 광범위 내·외부 기생충 구충제를 투여해야 합니다(제13조)."
+            },
+            "verified": true,
+            "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/entrar-no-brasil",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": {
+              "en": "Brazil has no federal ban on importing specific dog or cat breeds under Portaria MAPA nº 741/2024 (Art. 3 allows states/parties to notify specific restrictions, but none currently ban dog breeds federally). In public spaces across São Paulo State, Pit Bull, Rottweiler, Neapolitan Mastiff (Mastim Napolitano) and regulated breeds must be led on a short leash with a choke collar (enforcador) and muzzle (focinheira); non-compliance carries a 10 UFESPs fine (doubled on repeat offense).",
+              "fr": "Le Brésil n'interdit aucune race de chien ou de chat à l'importation au niveau fédéral sous la Portaria MAPA nº 741/2024. Dans les lieux publics de l'État de São Paulo, les Pit Bull, Rottweiler, Mastim Napolitano et races visées par décret doivent porter une laisse courte, un collier étrangleur (enforcador) et une muselière (focinheira) ; amende de 10 UFESPs (doublée en cas de récidive).",
+              "de": "Brasilien verhängt gemäß Portaria MAPA nº 741/2024 kein bundesweites Einfuhrverbot für bestimmte Hunde- oder Katzenrassen. In der Öffentlichkeit im Bundesstaat São Paulo müssen Pit Bull, Rottweiler, Mastim Napolitano und weitere per Verordnung benannte Rassen an kurzer Leine mit Würgehalsband (enforcador) und Maulkorb (focinheira) geführt werden; Bußgeld 10 UFESPs (bei Wiederholung doppelt).",
+              "es": "Brasil no prohíbe a nivel federal la importación de ninguna raza de perro o gato bajo la Portaria MAPA nº 741/2024. En la vía pública del Estado de São Paulo, Pit Bull, Rottweiler, Mastim Napolitano y razas reguladas deben llevar correa corta, collar de ahorque (enforcador) y bozal (focinheira); multa de 10 UFESPs (doble en reincidencia).",
+              "it": "Il Brasile non prevede divieti federali di importazione per razze canine o feline ai sensi della Portaria MAPA nº 741/2024. Nei luoghi pubblici dello Stato di São Paulo, Pit Bull, Rottweiler, Mastim Napolitano e razze regolate devono indossare guinzaglio corto, collare a strozzo (enforcador) e museruola (focinheira); multa di 10 UFESPs (raddoppiata in caso di recidiva).",
+              "ja": "ブラジルではPortaria MAPA nº 741/2024の下、特定の犬種・猫種に対する連邦レベルの輸入禁止措置はありません。 サンパウロ州の公共空間では、Pit Bull・Rottweiler・Mastim Napolitano等の対象犬種に短リード・チョークカラー（enforcador）・口輪（focinheira）の着用が義務付けられています（違反時10 UFESPs、再犯で倍額）。",
+              "ko": "브라질은 Portaria MAPA nº 741/2024상 특정 개·고양이 품종에 대한 연방 차원의 수입 금지 조치가 없습니다. 상파울루주 공공장소에서는 Pit Bull, Rottweiler, Mastim Napolitano 등 규정 대상 견종에 짧은 리드줄, 초크칼라(enforcador) 및 입마개(focinheira) 착용이 의무입니다(위반 시 10 UFESPs, 재범 2배)."
+            },
+            "verified": true,
+            "source": "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/entrar-no-brasil",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          }
+        }
+      }
     }
   },
   "origin_export": {
