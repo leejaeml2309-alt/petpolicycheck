@@ -1,0 +1,20 @@
+{
+  "slug": "gol",
+  "name": "GOL Linhas Aéreas",
+  "iata": "G3",
+  "country": "BR",
+  "hub": "GRU",
+  "official_url": "https://www.voegol.com.br/en-us/gol-services/travelling-with-pets",
+  "cabin_allowed": true,
+  "hold_allowed": false,
+  "cargo_allowed": true,
+  "max_combined_weight": "Cabin (Dog&Cat Cabine): 12 kg (26.4 lb) combined pet + carrier (6 kg max to/from Caracas). Hold (Dog&Cat + Espaço <=30 kg): currently suspended. Cargo (GOLLOG Animais): any weight.",
+  "carrier_dimensions": "Flexible/soft-sided: 43 x 32 x 24 cm (16.9 x 12.6 x 9.4 in); rigid kennel: 43 x 32 x 22 cm (16.9 x 12.6 x 8.7 in).",
+  "fees": "Dog&Cat Cabine per segment: Domestic Brazil BRL 250 / USD 50 (>48h), BRL 300 / USD 60 (<48h), BRL 350 / USD 70 (airport); South America BRL 1,000 / USD 200 (>48h) to BRL 1,100 / USD 220 (airport); Other Intl BRL 1,250 / USD 250 (>48h) to BRL 1,350 / USD 270 (airport). GOLLOG Animais: quote-based (not_published).",
+  "species_allowed": "Dogs and cats in cabin (Dog&Cat Cabine). All animal species via GOLLOG Animais. No Emotional Support Animals (ESAs).",
+  "min_age": "Per Brazilian MAPA/ANAC and destination veterinary rules.",
+  "banned_breeds": "No specific cabin breed ban published; destination country restrictions apply.",
+  "banned_routes": "Dog&Cat Cabine NOT available on flights to/from Fernando de Noronha (Brazil), the United States, or Europe. Caracas flights capped at 6 kg combined.",
+  "seat_restrictions": "Carrier stowed under seat in front; no first row or emergency exit seats. GOLLOG Animais requires reservation >=48h in advance (0300-1-465564).",
+  "verified_iso": "2026-12-24"
+}

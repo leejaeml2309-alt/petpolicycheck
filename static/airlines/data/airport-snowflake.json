@@ -2286,5 +2286,110 @@
       "route": "Flies Tokyo-US/Canada/Korea; no pets at all",
       "snub": null
     }
+  },
+  {
+    "slug": "etihad-airways",
+    "name": "Etihad Airways",
+    "status": "verified",
+    "verified": "Last verified Dec 24, 2026",
+    "source": "https://www.etihad.com/en/fly-etihad/baggage/travelling-with-pets",
+    "summary": "Cabin (PETC): Yes (≤8 kg, 40×40×22 cm, USD 399 Eco / Extra seat + USD 399 Biz) · Cargo: Etihad Cargo LiveAnimals",
+    "cabin": {
+      "status": "Yes",
+      "pets_in_cabin": "Yes (small dogs & cats ≥16 weeks; only UAE airline allowing cabin pets)",
+      "species": "Dogs and cats",
+      "weight": "8 kg (17.6 lb) combined pet + carrier",
+      "dims": "40 × 40 × 22 cm under seat (50 × 43 × 50 cm with extra seat)",
+      "fee": "USD 399 Economy; Extra seat + USD 399 Business"
+    },
+    "hold": {
+      "status": "Cargo only",
+      "text": "No checked baggage (AVIH). Pets >8 kg travel via Etihad Cargo LiveAnimals (quote-based).",
+      "snub": "UAE MOCCAE breed bans apply; cargo brachycephalic rules apply."
+    }
+  },
+  {
+    "slug": "vueling",
+    "name": "Vueling",
+    "status": "verified",
+    "verified": "Last verified Dec 24, 2026",
+    "source": "https://www.vueling.com/en/vueling-services/prepare-your-trip/pets-on-board",
+    "summary": "Cabin (PETC): Yes (≤10 kg, 45×39×21 cm soft carrier, flexible fee) · Hold (AVIH) & Cargo: Not permitted",
+    "cabin": {
+      "status": "Yes",
+      "pets_in_cabin": "Yes (dogs, cats, birds, turtles; up to 2 cats/dogs in 1 carrier)",
+      "species": "Dogs, cats, birds, turtles (cats/dogs only on GetJet/AirHub)",
+      "weight": "10 kg (22 lb) combined pet(s) + carrier",
+      "dims": "45 × 39 × 21 cm non-rigid (soft-sided) carrier",
+      "fee": "Not published as flat rate (flexible pricing by route/date)"
+    },
+    "hold": {
+      "status": "No",
+      "text": "Under no circumstances are animals transported in the cargo hold.",
+      "snub": null
+    }
+  },
+  {
+    "slug": "cathay-pacific",
+    "name": "Cathay Pacific",
+    "status": "verified",
+    "verified": "Last verified Dec 24, 2026",
+    "source": "https://www.cathaypacific.com/cx/en_HK/prepare-trip/help-for-passengers/travelling-with-animals/overview-cargo.html",
+    "summary": "Cabin: No (assistance dogs only) · Checked Hold (AVIH): Suspended · Cargo: Cathay Cargo (IPATA/IATA shipper required)",
+    "cabin": {
+      "status": "No",
+      "pets_in_cabin": "No (guide/assistance dogs only)",
+      "species": "Guide/assistance dogs only in cabin",
+      "weight": null,
+      "dims": null,
+      "fee": "Not applicable"
+    },
+    "hold": {
+      "status": "Cargo only",
+      "text": "Checked baggage suspended. All pet shipments via Cathay Cargo (since 01 Sep 2025, direct booking only from IPATA/ATA member or IATA freight forwarder; quote-based).",
+      "snub": "Seasonal Jan–May & Oct–Dec on HKG→LHR, HKG→MEL, HKG→SIN via IPATA BOAS shipper."
+    }
+  },
+  {
+    "slug": "virgin-australia",
+    "name": "Virgin Australia",
+    "status": "verified",
+    "verified": "Last verified Dec 24, 2026",
+    "source": "https://www.virginaustralia.com/au/en/travel-info/specific-travel/pets/pets-in-cabin/",
+    "summary": "Cabin: Yes (≤8 kg, 44×28×28 cm, AUD 149/sector across 5 AU ports) · Cargo: Virgin Australia Cargo",
+    "cabin": {
+      "status": "Yes",
+      "pets_in_cabin": "Yes (small dogs & cats on eligible domestic routes: MEL, OOL, MCY, ADL, CNS)",
+      "species": "Dogs and cats",
+      "weight": "8 kg (17.6 lb) combined pet + carrier",
+      "dims": "44 × 28 × 28 cm soft-sided with double zips",
+      "fee": "AUD 149 per pet, per sector (introductory published price)"
+    },
+    "hold": {
+      "status": "Cargo only",
+      "text": "No passenger checked baggage. Other domestic routes and pets >8 kg travel via Virgin Australia Cargo (quote-based).",
+      "snub": "IPATA Brachycephalic Fit-to-Fly Assessment (≤14 days) required for snub-nosed breeds."
+    }
+  },
+  {
+    "slug": "gol",
+    "name": "GOL Linhas Aéreas",
+    "status": "verified",
+    "verified": "Last verified Dec 24, 2026",
+    "source": "https://www.voegol.com.br/en-us/gol-services/travelling-with-pets",
+    "summary": "Cabin (Dog&Cat Cabine): Yes (≤12 kg, 43×32×24 cm, BRL 250/USD 50 dom, USD 200–250 intl) · Hold: Suspended · Cargo: GOLLOG Animais",
+    "cabin": {
+      "status": "Yes",
+      "pets_in_cabin": "Yes (dogs & cats; excludes US, Europe, Fernando de Noronha; 6 kg max Caracas)",
+      "species": "Dogs and cats",
+      "weight": "12 kg (26.4 lb) combined pet + carrier (6 kg Caracas)",
+      "dims": "43 × 32 × 24 cm soft-sided (43 × 32 × 22 cm rigid)",
+      "fee": "Domestic BRL 250/USD 50 (>48h); South America BRL 1,000/USD 200; Other Intl BRL 1,250/USD 250"
+    },
+    "hold": {
+      "status": "Cargo only",
+      "text": "Dog&Cat + Espaço (checked hold ≤30 kg) is currently suspended. Larger pets travel via GOLLOG Animais cargo (quote-based).",
+      "snub": null
+    }
   }
 ]
