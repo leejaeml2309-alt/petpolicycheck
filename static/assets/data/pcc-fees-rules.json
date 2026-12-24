@@ -6743,6 +6743,271 @@
           }
         }
       }
+    },
+    "SG": {
+      "name": "Singapore",
+      "country_page": "/countries/singapore.html",
+      "authority": "Animal & Veterinary Service (AVS), National Parks Board (NParks, avs.nparks.gov.sg) ; Singapore Customs (customs.gov.sg) ; Housing & Development Board (HDB, hdb.gov.sg)",
+      "schedules": {
+        "schedule_I": {
+          "countries": [
+            "AU",
+            "NZ",
+            "IE",
+            "GB"
+          ],
+          "residency_requirement": "Continuous residency ≥ 6 months (or since birth) in Schedule I",
+          "rabies_and_titer": false,
+          "quarantine_days": 0
+        },
+        "schedule_II": {
+          "countries": [
+            "AT",
+            "BE",
+            "BM",
+            "CA",
+            "KY",
+            "CY",
+            "CZ",
+            "DK",
+            "EE",
+            "FI",
+            "FR",
+            "DE",
+            "GR",
+            "HK",
+            "IS",
+            "IT",
+            "JP",
+            "JE",
+            "LV",
+            "LI",
+            "LU",
+            "MT",
+            "NC",
+            "NO",
+            "PT",
+            "SK",
+            "SI",
+            "ES",
+            "SE",
+            "CH",
+            "NL",
+            "US"
+          ],
+          "note_es": "Spain except Ceuta and Melilla",
+          "residency_requirement": "Continuous residency ≥ 6 months (or since birth) in Schedule I or II",
+          "rabies_and_titer": true,
+          "titer_min_iu_ml": 0.5,
+          "titer_wait_after_vax_days": 28,
+          "titer_wait_before_export_days": 90,
+          "titer_max_age_months": 12,
+          "quarantine_days_personal_exempt": 0,
+          "quarantine_exempt_conditions": "Pet arrives < 5 days from owner's entry AND continuously lived at same residential address as owner > 6 months before import",
+          "quarantine_days_personal_non_exempt": 10,
+          "quarantine_type_personal_non_exempt": "Home quarantine (AVS approval via FormSG + smart collar tag S$29/day)",
+          "quarantine_days_commercial": 10,
+          "quarantine_type_commercial": "AQC (Animal Quarantine Centre)"
+        },
+        "schedule_III": {
+          "countries": "All other countries/regions not listed in Schedule I or II (including South Korea KR, Malaysia MY, UAE AE)",
+          "rabies_and_titer": true,
+          "titer_min_iu_ml": 0.5,
+          "titer_wait_after_vax_days": 28,
+          "titer_wait_before_export_days": 90,
+          "titer_max_age_months": 12,
+          "quarantine_days": 30,
+          "quarantine_type": "Mandatory AQC (Animal Quarantine Centre, 2 Jalan Lekar Singapore 698919), booked via QMS"
+        }
+      },
+      "minimum_age_weeks": 12,
+      "microchip": "ISO 11784 or ISO 11785 Annex A",
+      "core_vaccines_min_days_before_export": 14,
+      "parasite_treatment_days_before_export": "2 to 7 days (internal and external)",
+      "health_certificate_max_days_before_export": 7,
+      "import_licence_validity_days": 90,
+      "inspection_booking_min_days_before_arrival": 5,
+      "capq_agent_mandatory_since": "2026-04-01",
+      "cdc_return_to_us_status": "dog-rabies-free / low-risk (not on CDC high-risk list; only online CDC Dog Import Form receipt required)"
+    },
+    "NZ": {
+      "name": "New Zealand",
+      "country_page": "/countries/new-zealand.html",
+      "authority": "Ministry for Primary Industries (MPI, mpi.govt.nz — Cats and Dogs 2026 Import Health Standard CATSDOGS.GEN & MPI-STD-SAA Schedule 9) ; Environmental Protection Authority (EPA, epa.govt.nz — new organisms / hybrids) ; Ministry for Cities, Environment, Regions and Transport (MCERT, mcert.govt.nz — Dog Control Act 1996)",
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": {
+              "en": "Permanent and unique microchip required. Under the 2026 IHS (mandatory from 1 April 2027; ID checks from 1 October 2026), dogs from Category 2 and 3 countries must undergo an official pre-export identification check by an official veterinarian at least 6 months before shipment (communicated directly to MPI by the exporting Competent Authority). Microchip must be scanned and recorded at rabies vaccination and RNATT sampling.",
+              "fr": "Puce électronique permanente et unique obligatoire. Selon l'IHS 2026 (obligatoire dès le 1er avril 2027 ; vérifications d'identité dès le 1er octobre 2026), les chiens de catégories 2 et 3 doivent subir une vérification officielle d'identification pré-export par un vétérinaire officiel au moins 6 mois avant l'expédition (transmise directement au MPI par l'autorité compétente exportatrice). La puce doit être lue et consignée lors de la vaccination antirabique et du prélèvement RNATT.",
+              "de": "Dauerhafter, eindeutiger Mikrochip erforderlich. Nach dem IHS 2026 (ab 1. April 2027 verpflichtend; Identitätsprüfungen ab 1. Oktober 2026) benötigen Hunde aus Kategorie-2- und Kategorie-3-Ländern eine amtliche Vor-Export-Identitätsprüfung durch einen Amtstierarzt mindestens 6 Monate vor dem Versand (direkte Meldung an MPI durch die zuständige Behörde). Der Chip muss bei der Tollwutimpfung und der RNATT-Blutentnahme abgelesen und dokumentiert werden.",
+              "es": "Microchip permanente y único obligatorio. Según el IHS 2026 (obligatorio desde el 1 de abril de 2027; controles de identidad desde el 1 de octubre de 2026), los perros de países de categoría 2 y 3 requieren una verificación oficial de identidad previa a la exportación por un veterinario oficial al menos 6 meses antes del envío (comunicada directamente al MPI por la autoridad competente exportadora). El microchip debe leerse y registrarse en la vacunación antirrábica y en la toma de muestra RNATT.",
+              "it": "Microchip permanente e univoco obbligatorio. Ai sensi dell'IHS 2026 (obbligatorio dal 1° aprile 2027; controlli di identità dal 1° ottobre 2026), i cani provenienti da paesi di categoria 2 e 3 devono effettuare una verifica ufficiale di identità pre-esportazione presso un veterinario ufficiale almeno 6 mesi prima della spedizione (comunicata direttamente al MPI dall'autorità competente esportatrice). Il microchip va letto e registrato al momento della vaccinazione antirabbica e del prelievo RNATT.",
+              "ja": "恒久的で固有のマイクロチップが必要です。2026年輸入衛生基準（2027年4月1日完全義務化、2026年10月1日から事前ID確認開始）では、カテゴリー2および3の国からの犬は輸出の6か月以上前に公的獣医師による事前個体識別確認を受け、輸出国の管轄当局からMPIへ直接通知される必要があります。狂犬病ワクチン接種時とRNATT採血時の双方でチップ番号を読み取り記録します。"
+            },
+            "verified": true,
+            "source": "https://www.mpi.govt.nz/dmsdocument/71909-Cats-and-Dogs-2026-Import-Health-Standard",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": {
+              "en": "Category 3 countries (USA, Canada, UK, EU, South Korea, etc.): rabies vaccination by a veterinarian at least 12 weeks of age with an MPI-approved vaccine, kept continuously valid until shipment. A primary vaccination must be given at least 6 months before shipment. Not required from Category 1 (Australia) or Category 2 rabies-free countries (e.g. Japan, Singapore, Hawaii) if residency rules are met.",
+              "fr": "Pays de catégorie 3 (États-Unis, Canada, Royaume-Uni, UE, Corée du Sud, etc.) : vaccination antirabique par un vétérinaire à partir de 12 semaines avec un vaccin agréé MPI, maintenue valide sans interruption jusqu'à l'expédition. La primovaccination doit dater d'au moins 6 mois avant l'expédition. Non requise depuis la catégorie 1 (Australie) ou la catégorie 2 indemne de rage (ex. Japon, Singapour, Hawaï) si les règles de résidence sont respectées.",
+              "de": "Kategorie-3-Länder (USA, Kanada, Vereinigtes Königreich, EU, Südkorea usw.): Tollwutimpfung durch einen Tierarzt ab 12 Wochen mit MPI-zugelassenem Impfstoff, durchgehend gültig bis zum Versand. Eine Erstimpfung muss mindestens 6 Monate vor dem Versand erfolgen. Nicht erforderlich aus Kategorie 1 (Australien) oder tollwutfreien Kategorie-2-Ländern (z. B. Japan, Singapur, Hawaii) bei Einhaltung der Aufenthaltsregeln.",
+              "es": "Países de categoría 3 (EE. UU., Canadá, Reino Unido, UE, Corea del Sur, etc.): vacunación antirrábica por un veterinario a partir de las 12 semanas con una vacuna aprobada por el MPI, vigente sin interrupción hasta el envío. La primovacunación debe realizarse al menos 6 meses antes del envío. No se exige desde categoría 1 (Australia) ni categoría 2 libre de rabia (p. ej. Japón, Singapur, Hawái) si se cumplen las reglas de residencia.",
+              "it": "Paesi di categoria 3 (USA, Canada, Regno Unito, UE, Corea del Sud, ecc.): vaccinazione antirabbica effettuata da un veterinario ad almeno 12 settimane con vaccino approvato dal MPI, valida senza interruzioni fino alla spedizione. La primovaccinazione deve avvenire almeno 6 mesi prima della spedizione. Non richiesta da categoria 1 (Australia) o categoria 2 indenne da rabbia (es. Giappone, Singapore, Hawaii) se sono rispettati i requisiti di residenza.",
+              "ja": "カテゴリー3の国（米国、カナダ、英国、EU、韓国など）：生後12週齢以上でMPI承認の狂犬病ワクチンを獣医師が接種し、輸出まで有効性を途切れなく維持する必要があります。初回接種は輸出の6か月以上前に完了していることが必須です。カテゴリー1（オーストラリア）およびカテゴリー2の狂犬病清浄国（日本、シンガポール、ハワイなど）で居住要件を満たす場合は不要です。"
+            },
+            "verified": true,
+            "source": "https://www.mpi.govt.nz/dmsdocument/71909-Cats-and-Dogs-2026-Import-Health-Standard",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "rabies_titer": {
+            "value": {
+              "en": "Required from Category 3 countries: RNATT (FAVN/RFFIT listed in MPI-STD-SAA) result ≥ 0.5 IU/mL on a blood sample taken by a veterinarian not less than 3 months and not more than 12 months before shipment under the 2026 IHS (note: the 2021 IHS allowed 3–24 months during the transition until 1 April 2027).",
+              "fr": "Obligatoire depuis les pays de catégorie 3 : titrage RNATT (FAVN/RFFIT listé dans MPI-STD-SAA) ≥ 0,5 UI/mL sur prélèvement sanguin réalisé par un vétérinaire au moins 3 mois et au plus 12 mois avant l'expédition selon l'IHS 2026 (note : l'IHS 2021 autorisait 3 à 24 mois pendant la transition jusqu'au 1er avril 2027).",
+              "de": "Aus Kategorie-3-Ländern erforderlich: RNATT-Titer (FAVN/RFFIT laut MPI-STD-SAA) ≥ 0,5 IE/ml aus einer tierärztlichen Blutprobe mindestens 3 Monate und höchstens 12 Monate vor dem Versand nach IHS 2026 (Hinweis: IHS 2021 erlaubte 3–24 Monate während der Übergangsfrist bis 1. April 2027).",
+              "es": "Obligatoria desde países de categoría 3: titulación RNATT (FAVN/RFFIT según MPI-STD-SAA) ≥ 0,5 UI/mL en muestra tomada por un veterinario entre 3 y 12 meses antes del envío bajo el IHS 2026 (nota: el IHS 2021 permitía 3–24 meses durante la transición hasta el 1 de abril de 2027).",
+              "it": "Obbligatoria dai paesi di categoria 3: titolazione RNATT (FAVN/RFFIT secondo MPI-STD-SAA) ≥ 0,5 UI/mL su campione prelevato da un veterinario non meno di 3 mesi e non più di 12 mesi prima della spedizione secondo l'IHS 2026 (nota: l'IHS 2021 consentiva 3–24 mesi durante la transizione fino al 1° aprile 2027).",
+              "ja": "カテゴリー3の国から必須：2026年IHSでは輸出の3か月以上前かつ12か月以内に獣医師が採血した検体で、MPI-STD-SAA記載のRNATT結果が0.5 IU/mL以上である必要があります（注：2027年4月1日までの移行期間中に適用可能な2021年IHSでは3〜24か月でした）。"
+            },
+            "verified": true,
+            "source": "https://www.mpi.govt.nz/dmsdocument/71909-Cats-and-Dogs-2026-Import-Health-Standard",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "disease_tests_and_treatments": {
+            "value": {
+              "en": "Dogs require MPI-specified tests & treatments under 2026 IHS: Babesia gibsoni (IFA/ELISA + PCR within 30 days, or 3 PCRs ≥7 days apart within 44 days; dogs <6 months need 3 PCRs), Babesia rossi (owner declaration never in mainland Africa, or test/treatment), Brucella canis (desexing certificate or negative test within 30 days unless MPI-free), Heartworm (test within 30 days if ≥7 months + prevention within 5 days), Leishmania infantum (negative test within 30 days unless MPI-free), Leptospira interrogans serovar Canicola (negative test within 30 days or approved treatment unless MPI-free), Canine influenza (21-day owner declaration + vaccine/test from listed risk countries), CTVT genital exam within 2 days for entire dogs, plus Angiostrongylus vasorum treatment within 5 days. Ehrlichia canis is NOT required under the 2026 IHS.",
+              "fr": "Tests et traitements obligatoires pour les chiens (IHS 2026) : Babesia gibsoni (IFA/ELISA + PCR dans les 30 jours, ou 3 PCR espacées d'au moins 7 jours dans les 44 jours ; chiens < 6 mois : 3 PCR), Babesia rossi (déclaration propriétaire jamais en Afrique continentale, ou test/traitement), Brucella canis (certificat de stérilisation ou test négatif dans les 30 jours sauf pays indemne reconnu), Dirofilariose/Heartworm (test dans les 30 jours dès 7 mois + prévention dans les 5 jours), Leishmania infantum (test négatif dans les 30 jours sauf pays indemne), Leptospira interrogans sérovar Canicola (test négatif dans les 30 jours ou traitement agréé), Grippe canine (déclaration 21 jours + vaccin/test si pays à risque), examen génital TVTC dans les 2 jours pour chiens entiers, et traitement Angiostrongylus vasorum dans les 5 jours. Ehrlichia canis n'est PAS exigé dans l'IHS 2026.",
+              "de": "Für Hunde vorgeschriebene Tests und Behandlungen (IHS 2026): Babesia gibsoni (IFA/ELISA + PCR binnen 30 Tagen oder 3 PCRs im Abstand ≥7 Tage binnen 44 Tagen; Hunde <6 Monate: 3 PCRs), Babesia rossi (Eigentümererklärung nie auf dem afrikanischen Festland oder Test/Behandlung), Brucella canis (Kastrationsnachweis oder negativer Test binnen 30 Tagen, sofern nicht MPI-frei), Herzwurm (Test binnen 30 Tagen ab 7 Monaten + Prophylaxe binnen 5 Tagen), Leishmania infantum (negativer Test binnen 30 Tagen, sofern nicht MPI-frei), Leptospira interrogans Serovar Canicola (negativer Test binnen 30 Tagen oder zugelassene Behandlung), Hundegrippe (21-Tage-Erklärung + Impfung/Test aus Risikoländern), TVT-Genitaluntersuchung binnen 2 Tagen bei unkastrierten Hunden sowie Angiostrongylus-vasorum-Behandlung binnen 5 Tagen. Ehrlichia canis ist im IHS 2026 NICHT vorgeschrieben.",
+              "es": "Pruebas y tratamientos obligatorios para perros (IHS 2026): Babesia gibsoni (IFA/ELISA + PCR en 30 días, o 3 PCR con ≥7 días de intervalo en 44 días; perros <6 meses: 3 PCR), Babesia rossi (declaración del propietario de no haber estado en África continental o prueba/tratamiento), Brucella canis (certificado de esterilización o prueba negativa en 30 días salvo país libre reconocido), Gusano del corazón/Heartworm (prueba en 30 días desde 7 meses + prevención en 5 días), Leishmania infantum (prueba negativa en 30 días salvo país libre), Leptospira interrogans serovar Canicola (prueba negativa en 30 días o tratamiento aprobado), Gripe canina (declaración de 21 días + vacuna/prueba si país de riesgo), examen genital TVT en 2 días para perros enteros y tratamiento de Angiostrongylus vasorum en 5 días. Ehrlichia canis NO se exige en el IHS 2026.",
+              "it": "Test e trattamenti obbligatori per i cani (IHS 2026): Babesia gibsoni (IFA/ELISA + PCR entro 30 giorni, o 3 PCR a ≥7 giorni di distanza entro 44 giorni; cani <6 mesi: 3 PCR), Babesia rossi (dichiarazione del proprietario di non essere mai stato in Africa continentale o test/trattamento), Brucella canis (certificato di sterilizzazione o test negativo entro 30 giorni salvo paese indenne), Filariosi/Heartworm (test entro 30 giorni dai 7 mesi + prevenzione entro 5 giorni), Leishmania infantum (test negativo entro 30 giorni salvo paese indenne), Leptospira interrogans sierovar Canicola (test negativo entro 30 giorni o trattamento approvato), Influenza canina (dichiarazione 21 giorni + vaccino/test da paesi a rischio), esame genitale TVT entro 2 giorni per cani interi e trattamento Angiostrongylus vasorum entro 5 giorni. Ehrlichia canis NON è richiesto nell'IHS 2026.",
+              "ja": "2026年IHSに基づく犬の必須検査・処置：Babesia gibsoni（30日以内のIFA/ELISA＋PCR、または44日以内の7日以上間隔のPCR3回、6か月未満はPCR3回）、Babesia rossi（アフリカ本土滞在歴なしの所有者宣言、または検査/治療）、Brucella canis（不妊手術証明または30日以内の陰性検査）、フィラリア（生後7か月以上は30日以内の検査＋5日以内の予防薬）、Leishmania infantum（清浄国以外は30日以内の陰性検査）、Leptospira Canicola（30日以内の陰性検査または承認治療）、犬インフルエンザ（21日間の所有者宣言＋リスク国はワクチン/検査）、未去勢・未避妊犬の2日以内の生殖器検査（CTVT）、5日以内のAngiostrongylus vasorum駆虫。なお2026年IHSではEhrlichia canisは要件に含まれていません。"
+            },
+            "verified": true,
+            "source": "https://www.mpi.govt.nz/dmsdocument/71909-Cats-and-Dogs-2026-Import-Health-Standard",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "parasite_treatments": {
+            "value": {
+              "en": "External parasites (ticks & fleas): 2 vet treatments with MPI-approved products — first at least 14 days before Babesia blood sampling, last within 16 days before shipment, with continuous protection throughout. Internal parasites (nematodes & cestodes incl. Echinococcus): 2 vet treatments — first within 30 days and ≥14 days before second, second within 5 days before shipment. Pre-export clinical vet inspection within 2 days before shipment.",
+              "fr": "Parasites externes (tiques et puces) : 2 traitements vétérinaires agréés MPI — le 1er au moins 14 jours avant le prélèvement Babesia, le dernier dans les 16 jours avant l'expédition, avec protection continue. Parasites internes (nématodes et cestodes dont Echinococcus) : 2 traitements vétérinaires — le 1er dans les 30 jours et au moins 14 jours avant le 2e, le 2e dans les 5 jours avant l'expédition. Examen clinique vétérinaire pré-export dans les 2 jours avant l'expédition.",
+              "de": "Ektoparasiten (Zecken & Flöhe): 2 tierärztliche Behandlungen mit MPI-zugelassenen Mitteln — erste mindestens 14 Tage vor der Babesia-Blutentnahme, letzte binnen 16 Tagen vor Versand, mit durchgehendem Schutz. Endoparasiten (Nematoden & Zestoden inkl. Echinococcus): 2 Behandlungen — erste binnen 30 Tagen und ≥14 Tage vor der zweiten, zweite binnen 5 Tagen vor Versand. Tierärztliche Vor-Export-Untersuchung binnen 2 Tagen vor Versand.",
+              "es": "Parásitos externos (garrapatas y pulgas): 2 tratamientos veterinarios aprobados por MPI — primero al menos 14 días antes de la muestra de Babesia, último en los 16 días previos al envío, con protección continua. Parásitos internos (nematodos y cestodos incl. Echinococcus): 2 tratamientos — primero en los 30 días y ≥14 días antes del segundo, segundo en los 5 días previos al envío. Inspección clínica veterinaria en los 2 días previos al envío.",
+              "it": "Parassiti esterni (zecche e pulci): 2 trattamenti veterinari approvati dal MPI — primo almeno 14 giorni prima del prelievo per Babesia, ultimo entro 16 giorni dalla spedizione, con protezione continua. Parassiti interni (nematodi e cestodi incl. Echinococcus): 2 trattamenti — primo entro 30 giorni e ≥14 giorni prima del secondo, secondo entro 5 giorni dalla spedizione. Visita clinica veterinaria entro 2 giorni dalla spedizione.",
+              "ja": "外部寄生虫（マダニ・ノミ）：MPI承認薬による獣医師処置を2回（1回目はBabesia採血の14日以上前、最終回は輸出16日以内、期間中継続保護）。内部寄生虫（線虫・条虫、エキノコックス含む）：2回処置（1回目は30日以内かつ2回目の14日以上前、2回目は輸出5日以内）。輸出2日以内の獣医師による臨床検査が必須。"
+            },
+            "verified": true,
+            "source": "https://www.mpi.govt.nz/dmsdocument/71909-Cats-and-Dogs-2026-Import-Health-Standard",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": {
+              "en": "Mandatory online MPI Import Permit for Category 2 & 3 countries (and all vessel arrivals), applied for at least 30 working days before needed, with confirmed MPI quarantine facility booking attached. Not required for Category 1 (Australia, Norfolk Island, Cocos/Keeling) arriving by air.",
+              "fr": "Permis d'importation MPI obligatoire en ligne pour les catégories 2 et 3 (et tout arrivage par mer), demandé au moins 30 jours ouvrés à l'avance avec confirmation de réservation en quarantaine agréée MPI. Non requis pour la catégorie 1 (Australie, Norfolk, Cocos) par avion.",
+              "de": "Verbindliche Online-Einfuhrgenehmigung des MPI für Kategorie 2 und 3 (sowie alle Schiffseinfuhren), mindestens 30 Werktage im Voraus mit bestätigter MPI-Quarantänebuchung zu beantragen. Nicht erforderlich für Kategorie 1 (Australien, Norfolkinsel, Kokosinseln) auf dem Luftweg.",
+              "es": "Permiso de importación en línea del MPI obligatorio para categorías 2 y 3 (y llegadas por mar), solicitado al menos 30 días hábiles antes con reserva confirmada en cuarentena aprobada por MPI. No requerido para categoría 1 (Australia, Norfolk, Cocos) por vía aérea.",
+              "it": "Permesso di importazione online del MPI obbligatorio per categorie 2 e 3 (e arrivi via mare), da richiedere almeno 30 giorni lavorativi prima con conferma di prenotazione in quarantena approvata dal MPI. Non richiesto per categoria 1 (Australia, Norfolk, Cocos) per via aerea.",
+              "ja": "カテゴリー2・3（および船舶到着）はMPIオンライン輸入許可証が必須。必要日の30営業日前までにMPI承認検疫施設の予約確認書を添えて申請します。カテゴリー1（オーストラリア、ノーフォーク島、ココス諸島）の航空便は不要です。"
+            },
+            "verified": true,
+            "source": "https://www.mpi.govt.nz/bring-send-to-nz/pets-travelling-to-nz/bringing-cats-and-dogs-to-nz/bringing-cats-and-dogs-to-nz-using-the-2026-import-health-standard/step-by-step-guide-to-bringing-cats-and-dogs-to-nz-2026",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": {
+              "en": "Mandatory minimum 10-day post-arrival quarantine at an MPI-approved transitional facility in Auckland or Christchurch for all Category 2 and 3 pets. Compliant pets from Australia (Category 1 by air) and compliant assistance dogs are cleared at the border without 10-day facility quarantine.",
+              "fr": "Quarantaine obligatoire de 10 jours minimum à l'arrivée dans une installation agréée MPI à Auckland ou Christchurch pour tous les animaux de catégories 2 et 3. Les animaux conformes venant d'Australie (catégorie 1 par avion) et les chiens d'assistance conformes sont dédouanés à la frontière sans quarantaine de 10 jours en établissement.",
+              "de": "Verpflichtende Quarantäne von mindestens 10 Tagen nach Ankunft in einer MPI-zugelassenen Einrichtung in Auckland oder Christchurch für alle Tiere aus Kategorie 2 und 3. Regelkonforme Tiere aus Australien (Kategorie 1 per Luftweg) und anerkannte Assistenzhunde werden ohne 10-tägige Einrichtungsquarantäne an der Grenze freigegeben.",
+              "es": "Cuarentena obligatoria de 10 días mínimo tras la llegada en una instalación aprobada por MPI en Auckland o Christchurch para mascotas de categorías 2 y 3. Las mascotas conformes desde Australia (categoría 1 por aire) y los perros de asistencia conformes se autorizan en frontera sin cuarentena de 10 días.",
+              "it": "Quarantena obbligatoria di almeno 10 giorni all'arrivo in una struttura approvata dal MPI ad Auckland o Christchurch per gli animali di categoria 2 e 3. Gli animali conformi dall'Australia (categoria 1 per via aerea) e i cani da assistenza conformi vengono sdoganati alla frontiera senza quarantena di 10 giorni.",
+              "ja": "カテゴリー2・3の犬猫は到着後、オークランドまたはクライストチャーチのMPI承認検疫施設で最低10日間の検疫が義務付けられています。要件を満たすオーストラリア（カテゴリー1航空便）からの犬猫および補助犬は施設検疫なしで入国審査されます。"
+            },
+            "verified": true,
+            "source": "https://www.mpi.govt.nz/bring-send-to-nz/pets-travelling-to-nz/bringing-cats-and-dogs-to-nz/bringing-cats-and-dogs-to-nz-using-the-2026-import-health-standard/quarantine-facilities-when-importing-cats-and-dogs-2026-process",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "transport_mode": {
+            "value": {
+              "en": "Manifested cargo ONLY for all international air arrivals (IHS clause 1.8(2)); no in-cabin pets internationally except airline-approved assistance dogs. Only Auckland (AKL) and Christchurch (CHC) airports are approved air entry ports.",
+              "fr": "Fret manifesté UNIQUEMENT pour toute arrivée internationale par avion (IHS clause 1.8(2)) ; aucun animal en cabine à l'international sauf chien d'assistance accepté par la compagnie. Seuls Auckland (AKL) et Christchurch (CHC) sont des aéroports d'entrée agréés.",
+              "de": "Nur als Fracht (Manifested Cargo) bei allen internationalen Ankünften auf dem Luftweg (IHS Klausel 1.8(2)); keine Mitnahme in der Kabine außer genehmigten Assistenzhunden. Nur Auckland (AKL) und Christchurch (CHC) sind zugelassene Einreiseflughäfen.",
+              "es": "SOLO carga manifestada en todos los vuelos internacionales hacia Nueva Zelanda (cláusula 1.8(2) IHS); sin mascotas en cabina salvo perros de asistencia aprobados por la aerolínea. Solo Auckland (AKL) y Christchurch (CHC) están autorizados para la entrada aérea.",
+              "it": "SOLO cargo manifestato per tutti gli arrivi aerei internazionali (clausola 1.8(2) IHS); nessun animale in cabina salvo cani da assistenza approvati dalla compagnia. Solo Auckland (AKL) e Christchurch (CHC) sono aeroporti di ingresso autorizzati.",
+              "ja": "国際航空便での入国はすべて貨物輸送（マニフェスト貨物）限定（IHS 1.8(2)）。航空会社承認の補助犬を除き客室同伴不可。犬猫の空路入国が認められるのはオークランド（AKL）とクライストチャーチ（CHC）のみです。"
+            },
+            "verified": true,
+            "source": "https://www.mpi.govt.nz/dmsdocument/71909-Cats-and-Dogs-2026-Import-Health-Standard",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          }
+        },
+        "cat": {
+          "microchip": {
+            "value": {
+              "en": "Same permanent unique microchip and 2026 IHS pre-export official ID check (≥6 months before shipment for Category 2 & 3) as dogs.",
+              "fr": "Même puce électronique permanente unique et vérification officielle d'identité pré-export IHS 2026 (≥ 6 mois avant l'expédition pour catégories 2 et 3) que pour les chiens.",
+              "de": "Derselbe dauerhafte Mikrochip und dieselbe amtliche Vor-Export-Identitätsprüfung nach IHS 2026 (≥6 Monate vor Versand für Kategorie 2 & 3) wie für Hunde.",
+              "es": "Mismo microchip permanente único y verificación oficial de identidad previa a la exportación IHS 2026 (≥6 meses antes del envío para categorías 2 y 3) que para perros.",
+              "it": "Stesso microchip permanente univoco e verifica ufficiale di identità pre-esportazione IHS 2026 (≥6 mesi prima della spedizione per categorie 2 e 3) previsti per i cani.",
+              "ja": "犬と同様の恒久的マイクロチップおよび2026年IHSの事前個体識別確認（カテゴリー2・3は輸出6か月以上前）が必要です。"
+            },
+            "verified": true,
+            "source": "https://www.mpi.govt.nz/dmsdocument/71909-Cats-and-Dogs-2026-Import-Health-Standard",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "rabies_and_titer": {
+            "value": {
+              "en": "Category 3 cats require rabies vaccination at ≥12 weeks (primary ≥6 months before shipment, continuously valid) and RNATT ≥0.5 IU/mL on blood sample taken 3 to 12 months before shipment under the 2026 IHS. Not required from Category 1 or Category 2.",
+              "fr": "Les chats de catégorie 3 requièrent la vaccination antirabique dès 12 semaines (primovaccination ≥ 6 mois avant l'expédition, valide sans interruption) et le titrage RNATT ≥ 0,5 UI/mL sur prélèvement de 3 à 12 mois avant l'expédition (IHS 2026). Non requis depuis les catégories 1 et 2.",
+              "de": "Katzen aus Kategorie 3 benötigen eine Tollwutimpfung ab 12 Wochen (Erstimpfung ≥6 Monate vor Versand, durchgehend gültig) und einen RNATT ≥0,5 IE/ml aus einer Blutprobe 3 bis 12 Monate vor Versand (IHS 2026). Nicht erforderlich aus Kategorie 1 und 2.",
+              "es": "Los gatos de categoría 3 requieren vacunación antirrábica desde las 12 semanas (primovacunación ≥6 meses antes del envío, vigente sin interrupción) y RNATT ≥0,5 UI/mL en muestra de 3 a 12 meses antes del envío (IHS 2026). No exigido desde categorías 1 y 2.",
+              "it": "I gatti di categoria 3 richiedono la vaccinazione antirabbica da 12 settimane (primovaccinazione ≥6 mesi prima della spedizione, valida senza interruzioni) e RNATT ≥0,5 UI/mL su campione prelevato da 3 a 12 mesi prima della spedizione (IHS 2026). Non richiesto da categorie 1 e 2.",
+              "ja": "カテゴリー3の猫は生後12週齢以降の狂犬病ワクチン（初回は輸出6か月以上前・有効性継続）と、輸出3〜12か月前採血のRNATT（0.5 IU/mL以上）が必要です（2026年IHS）。カテゴリー1・2は不要です。"
+            },
+            "verified": true,
+            "source": "https://www.mpi.govt.nz/dmsdocument/71909-Cats-and-Dogs-2026-Import-Health-Standard",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "parasite_treatments": {
+            "value": {
+              "en": "External parasites (ticks & fleas): 1 vet treatment within 16 days before shipment with continuous protection. Internal parasites (nematodes & cestodes incl. Echinococcus): 2 vet treatments (first within 30 days and ≥14 days before second; second within 5 days before shipment). Clinical inspection within 2 days before shipment; 21-day respiratory disease owner declaration; no dog-only disease tests (Babesia, Brucella, Heartworm, Leishmania, Leptospira, Angiostrongylus).",
+              "fr": "Parasites externes (tiques et puces) : 1 traitement vétérinaire dans les 16 jours avant l'expédition avec protection continue. Parasites internes (nématodes et cestodes dont Echinococcus) : 2 traitements vétérinaires (1er dans les 30 jours et ≥ 14 jours avant le 2e ; 2e dans les 5 jours avant l'expédition). Examen clinique dans les 2 jours avant l'expédition ; déclaration 21 jours sans maladie respiratoire ; aucun des tests canins (Babesia, Brucella, Heartworm, Leishmania, Leptospira, Angiostrongylus).",
+              "de": "Ektoparasiten (Zecken & Flöhe): 1 tierärztliche Behandlung binnen 16 Tagen vor Versand mit durchgehendem Schutz. Endoparasiten (Nematoden & Zestoden inkl. Echinococcus): 2 Behandlungen (erste binnen 30 Tagen und ≥14 Tage vor der zweiten; zweite binnen 5 Tagen vor Versand). Klinische Untersuchung binnen 2 Tagen vor Versand; 21-Tage-Erklärung ohne Atemwegserkrankung; keine hundespezifischen Tests.",
+              "es": "Parásitos externos (garrapatas y pulgas): 1 tratamiento veterinario en los 16 días previos al envío con protección continua. Parásitos internos (nematodos y cestodos incl. Echinococcus): 2 tratamientos (primero en 30 días y ≥14 días antes del segundo; segundo en 5 días antes del envío). Inspección clínica en los 2 días previos; declaración de 21 días sin enfermedad respiratoria; sin las pruebas exclusivas de perros.",
+              "it": "Parassiti esterni (zecche e pulci): 1 trattamento veterinario entro 16 giorni dalla spedizione con protezione continua. Parassiti interni (nematodi e cestodi incl. Echinococcus): 2 trattamenti (primo entro 30 giorni e ≥14 giorni prima del secondo; secondo entro 5 giorni dalla spedizione). Visita clinica entro 2 giorni; dichiarazione di 21 giorni senza malattie respiratorie; nessun test esclusivo dei cani.",
+              "ja": "外部寄生虫（マダニ・ノミ）：輸出16日以内に獣医師が1回処置し継続保護。内部寄生虫（線虫・条虫、エキノコックス含む）：2回処置（1回目は30日以内かつ2回目の14日以上前、2回目は輸出5日以内）。輸出2日以内の臨床検査、21日間の呼吸器疾患なし宣言が必要。犬専用検査（バベシア、ブルセラ、フィラリア等）は不要です。"
+            },
+            "verified": true,
+            "source": "https://www.mpi.govt.nz/dmsdocument/71909-Cats-and-Dogs-2026-Import-Health-Standard",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          },
+          "hybrids_and_quarantine": {
+            "value": {
+              "en": "Hybrid cats OTHER than Bengal cats (e.g. Savannah cats) are likely considered new organisms and require prior Environmental Protection Authority (EPA) approval. Minimum 10-day MPI quarantine at Auckland or Christchurch for Category 2 & 3 cats; online MPI import permit required (exempt for Category 1 Australia by air).",
+              "fr": "Les chats hybrides AUTRES que le Bengal (ex. Savannah) sont susceptibles d'être classés comme « new organisms » et exigent une autorisation préalable de l'EPA néo-zélandaise. Quarantaine MPI de 10 jours minimum à Auckland ou Christchurch pour les chats de catégories 2 et 3 ; permis d'importation MPI en ligne obligatoire (exempté pour l'Australie catégorie 1 par avion).",
+              "de": "Hybridkatzen AUSSER Bengalkatzen (z. B. Savannah) gelten voraussichtlich als neue Organismen und erfordern vorab eine Genehmigung der EPA. Mindestens 10 Tage MPI-Quarantäne in Auckland oder Christchurch für Katzen aus Kategorie 2 und 3; Online-Einfuhrgenehmigung des MPI erforderlich (Ausnahme: Kategorie 1 Australien per Luftweg).",
+              "es": "Los gatos híbridos DISTINTOS del Bengal (p. ej. Savannah) suelen considerarse nuevos organismos y requieren aprobación previa de la EPA. Cuarentena MPI mínima de 10 días en Auckland o Christchurch para gatos de categorías 2 y 3; permiso de importación MPI en línea obligatorio (exento para Australia categoría 1 por aire).",
+              "it": "I gatti ibridi DIVERSI dal Bengala (es. Savannah) sono generalmente considerati nuovi organismi e richiedono l'approvazione preventiva dell'EPA. Quarantena MPI minima di 10 giorni ad Auckland o Christchurch per gatti di categorie 2 e 3; permesso di importazione online MPI obbligatorio (esente per Australia categoria 1 per via aerea).",
+              "ja": "ベンガル以外のハイブリッド猫（サバンナ等）は新規生物とみなされる可能性が高く、環境保護庁（EPA）の事前承認が必要です。カテゴリー2・3の猫はオークランドまたはクライストチャーチで最低10日間のMPI検疫とオンライン輸入許可証が必須です（カテゴリー1のオーストラリア航空便は免除）。"
+            },
+            "verified": true,
+            "source": "https://www.mpi.govt.nz/bring-send-to-nz/pets-travelling-to-nz/bringing-cats-and-dogs-to-nz/bringing-cats-and-dogs-to-nz-using-the-2026-import-health-standard/step-by-step-guide-to-bringing-cats-and-dogs-to-nz-2026",
+            "checked": "2026-12-24",
+            "label": "Official rule"
+          }
+        }
+      }
     }
   },
   "origin_export": {

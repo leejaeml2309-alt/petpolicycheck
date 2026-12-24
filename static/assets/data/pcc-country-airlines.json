@@ -1450,6 +1450,106 @@
         ],
         "source_repo": "Dépôt (lecture seule, origin/main e7bb50be5) : fiche /airlines/brussels-airlines.html (EN) et /es/airlines/brussels-airlines.html (ES), HTTP 200 ; /fr/airlines/brussels-airlines.html HTTP 404 ; fiche PCC vérifiée le 07/12/2026, mêmes règles et tarifs."
       }
+    ],
+    "SG": [
+      {
+        "airline": "singapore-airlines",
+        "sources": [
+          "https://www.singaporeair.com/en_UK/sg/travel-info/special-assistance/travelling-with-pets/ (home carrier SIN; verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "korean-air",
+        "sources": [
+          "https://www.koreanair.com/ (ICN-SIN service; verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "qantas",
+        "sources": [
+          "https://www.qantas.com/ (Australia-SIN service; verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "emirates",
+        "sources": [
+          "https://www.emirates.com/ (DXB-SIN service; verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "qatar-airways",
+        "sources": [
+          "https://www.qatarairways.com/ (DOH-SIN service; verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "lufthansa",
+        "sources": [
+          "https://www.lufthansa.com/ (FRA-SIN service; verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "air-france",
+        "sources": [
+          "https://www.airfrance.com/ (CDG-SIN service; verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "british-airways",
+        "sources": [
+          "https://www.britishairways.com/ (LHR-SIN service; verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "united",
+        "sources": [
+          "https://www.united.com/ (SFO-SIN service; verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "turkish",
+        "sources": [
+          "https://www.turkishairlines.com/ (IST-SIN service; verified 2026-12-24)"
+        ]
+      }
+    ],
+    "NZ": [
+      {
+        "airline": "qantas",
+        "sources": [
+          "https://www.qantas.com/ (Trans-Tasman Australia-NZ manifested cargo; verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "united",
+        "sources": [
+          "https://www.united.com/ (US-AKL service; manifested cargo required for NZ; verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "air-canada",
+        "sources": [
+          "https://www.aircanada.com/ (YVR-AKL service; manifested cargo required for NZ; verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "emirates",
+        "sources": [
+          "https://www.emirates.com/ (DXB-AKL/CHC service; manifested cargo required for NZ; verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "korean-air",
+        "sources": [
+          "https://www.koreanair.com/ (ICN-AKL service; manifested cargo required for NZ; verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "hawaiian",
+        "sources": [
+          "https://www.hawaiianairlines.com/ (HNL-AKL service; manifested cargo required for NZ; verified 2026-12-24)"
+        ]
+      }
     ]
   }
 }

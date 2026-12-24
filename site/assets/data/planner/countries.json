@@ -4380,5 +4380,43 @@
     "verified_date": "2026-12-24",
     "verification_status": "checked",
     "verification_as_stated": "Checked 24 December 2026"
+  },
+  {
+    "id": "singapore",
+    "name": "Singapore",
+    "page_url": "https://petpolicycheck.com/countries/singapore.html",
+    "scope_as_stated": "Singapore classifies origins into Schedule I (AU, NZ, IE, UK — 0 quarantine, no rabies/titer), Schedule II (32 countries incl. US, CA, JP, EU/CH — rabies + RNATT ≥ 0.5 IU/ml + 90-day wait, 0-day quarantine if <5 days of owner entry & >6 months co-residence else 10-day home quarantine) and Schedule III (all others incl. South Korea — rabies + RNATT + 90-day wait + mandatory 30-day AQC quarantine). Since 1 April 2026, an AVS-recognised pet agent is mandatory for CAPQ clearance at Changi Airport (SIN)."
+  },
+  {
+    "id": "NZ",
+    "name": "New Zealand",
+    "page_url": "/countries/new-zealand.html",
+    "scope_as_stated": "Official MPI Import Health Standard CATSDOGS.GEN (2026, 9-month transition with 2021 IHS until 1 April 2027), MPI-STD-SAA Schedule 9, EPA new organisms, MCERT Dog Control Act 1996, Air New Zealand / Cargo, CDC US return.",
+    "requirements_keys": [
+      "microchip",
+      "rabies_vaccine",
+      "rabies_titer",
+      "disease_tests_and_treatments",
+      "parasite_treatments",
+      "import_permit",
+      "quarantine",
+      "transport_mode"
+    ],
+    "requirements_from_pcc_fees_rules": "pcc_fees_rules_destinations_NZ",
+    "cases": [
+      "Category 1 — Australia (incl. Norfolk Island & Cocos/Keeling): no import permit by air, no 10-day quarantine, no rabies vaccine/RNATT, 5 working days MPI notice",
+      "Category 2 — Rabies-free (Japan, Singapore, Hawaii, Iceland, Fiji, etc.): 6-month official pre-export ID check, MPI import permit (30 working days), govt-sealed crate, 10-day quarantine at AKL or CHC",
+      "Category 3 — Rabies absent or well-controlled (USA, Canada, UK, EU, South Korea, UAE, etc.): 6-month official pre-export ID check, rabies vaccine ≥6 months (primary), RNATT ≥0.5 IU/mL (3–12 months before shipment under 2026 IHS), dog disease panel, MPI import permit, 10-day quarantine at AKL or CHC",
+      "Non-categorised countries: direct import prohibited"
+    ],
+    "official_source_urls": [
+      "https://www.mpi.govt.nz/bring-send-to-nz/pets-travelling-to-nz/bringing-cats-and-dogs-to-nz",
+      "https://www.mpi.govt.nz/dmsdocument/71909-Cats-and-Dogs-2026-Import-Health-Standard",
+      "https://www.mpi.govt.nz/dmsdocument/2040-Specified-Approvals-for-Animal-Import-Health-Standards-MPI-STD-SAA",
+      "https://www.mpi.govt.nz/bring-send-to-nz/pets-travelling-to-nz/fees-and-charges-when-bringing-pets-to-nz"
+    ],
+    "verified_date": "2026-12-24",
+    "verification_status": "verified_official",
+    "verification_as_stated": "Official rules read on mpi.govt.nz, epa.govt.nz, mcert.govt.nz, airnewzealandcargo.com, airnewzealand.co.nz and cdc.gov on 2026-12-24 (25 HTTP 200 sources)."
   }
 ]

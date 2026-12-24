@@ -1039,6 +1039,42 @@
         "it": "/it/countries/belgium.html",
         "ja": "/ja/countries/belgium.html"
       }
+    },
+    "SG": {
+      "name": "Singapore (AVS Schedule I / II / III)",
+      "wait": 90,
+      "note": "Schedule I (AU, NZ, IE, UK): no rabies vaccine or titer, no quarantine. Schedule II (US, CA, JP, EU/CH) & Schedule III (incl. South Korea): RNATT ≥ 0.5 IU/ml drawn ≥ 28 days after rabies vaccination, ≥ 90 days and ≤ 12 months before export; Schedule III also requires 30-day AQC quarantine.",
+      "slug": "singapore",
+      "page": "/countries/singapore.html",
+      "pages": {
+        "en": "/countries/singapore.html",
+        "es": "/es/countries/singapore.html",
+        "fr": "/fr/countries/singapore.html",
+        "de": "/de/countries/singapore.html",
+        "it": "/it/countries/singapore.html",
+        "ja": "/ja/countries/singapore.html",
+        "ko": "/ko/countries/singapore.html"
+      }
+    },
+    "NZ": {
+      "name": "New Zealand",
+      "wait": "3 to 12 months before shipment (2026 IHS; primary rabies vaccine ≥6 months before shipment; 2021 IHS allowed 3–24 months until 1 April 2027)",
+      "note": "Required for Category 3 countries (USA, Canada, UK, EU, South Korea, UAE, etc.). Not required for Category 1 (Australia) or Category 2 rabies-free countries (Japan, Singapore, Hawaii, Iceland, Fiji) meeting residency rules.",
+      "titer_required": true,
+      "threshold_iu_ml": 0.5,
+      "wait_after_sample_days": 90,
+      "max_sample_age_months_2026_ihs": 12,
+      "approved_lab": "MPI-STD-SAA approved laboratory (FAVN / RFFIT)",
+      "slug": "new-zealand",
+      "page": "/countries/new-zealand.html",
+      "pages": {
+        "en": "/countries/new-zealand.html",
+        "fr": "/fr/countries/new-zealand.html",
+        "de": "/de/countries/new-zealand.html",
+        "es": "/es/countries/new-zealand.html",
+        "it": "/it/countries/new-zealand.html",
+        "ja": "/ja/countries/new-zealand.html"
+      }
     }
   },
   "_pages_note": "page/pages added by WD 15/12/2026 from file existence in site/ (country page of each language, else null). At integration, the loader can read site/assets/data/pcc-countries.json (planner branch) instead."
