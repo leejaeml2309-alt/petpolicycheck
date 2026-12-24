@@ -368,7 +368,7 @@ def generate_page(cfg: dict, lang: str, full_json: dict) -> str:
         "url": canonical,
         "inLanguage": lang,
         "dateModified": data["ticket"].get("verified_date", "2026-12-24"),
-        "publisher": {"@type": "Organization", "name": "PetPolicyCheck", "url": "https://petpolicycheck.com"},
+        "publisher": {"@type": "Organization", "name": "PetPolicyCheck", "url": "https://petpolicycheck.com", "sameAs": ["https://www.facebook.com/profile.php?id=61596615981846", "https://x.com/PetPolicyCheck", "https://www.instagram.com/petpolicycheck/", "https://www.youtube.com/@pawpartouttm"]},
     }
     ld_tag = f'<script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>'
     if '<script type="application/ld+json">' in out:
