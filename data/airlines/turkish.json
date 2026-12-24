@@ -1,0 +1,27 @@
+{
+  "slug": "turkish",
+  "name": "Turkish Airlines",
+  "iata": "TK",
+  "country": "Türkiye",
+  "official_url": "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/",
+  "watch_urls": [
+    "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/",
+    "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/transport-in-the-cabin/",
+    "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/pets-allowed-on-board/",
+    "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/fees-for-carrying-pets/",
+    "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/pet-fee-calculator/",
+    "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/all-terms-and-conditions/",
+    "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/country-based-situations/"
+  ],
+  "fetch_status": "ok",
+  "in_cabin_allowed": true,
+  "species": "Cats, dogs, and small songbirds (budgies and canaries) in cabin and hold; puppies/kittens <10–12 weeks require vet approval; pregnant pets not accepted.",
+  "max_carrier_dimensions": "Cabin (soft-sided only): 40 x 30 x 23 cm (15.7 x 11.8 x 9.1 in), ventilation holes >=2.5 cm on 3 sides. Hold (AVIH, hard-sided only): 125 x 75 x 75 cm (49.2 x 29.5 x 29.5 in).",
+  "max_combined_weight": "Cabin (PETC): 8 kg (17.6 lb) pet + soft carrier. Hold (AVIH): 50 kg (110 lb) pet + hard crate (weight fee tiers: 0–23 kg, 24–32 kg, 33–50 kg). Over 50 kg: Turkish Cargo.",
+  "fees": "Route-based via official Pet Fee Calculator (per carrier, per segment; IST connections summed per leg). Verified PETC quotes: Turkey domestic TRY 800; IST–CDG TRY 4,600; IST–JFK / IST–ICN TRY 10,223; JFK–IST USD 200; JFK–CDG from USD 250 (Business +50%). Published interline surcharge: +USD 75 PETC / +USD 150 AVIH. Static AVIH & Turkish Cargo tables: not_published.",
+  "checked_or_cargo": "Cabin (PETC <=8 kg, window seat only, book >=6h ahead) & Checked Hold (AVIH <=50 kg, hard-sided crate). Mandatory Turkish Cargo for >50 kg, >125 x 75 x 75 cm, restricted dangerous breeds, or cargo-only destination regimes (UK, UAE/Dubai inbound).",
+  "banned_breeds": "Completely banned on all TK flights: Bull Terrier, Staffordshire Bull Terrier, American Pitbull Terrier, American Staffordshire Terrier, Pitbull Terrier, Japanese Tosa, Dogo Argentino, Fila Brasileiro, American Bully & mixes. Cargo-only (if accepted by Turkish Cargo): American Bulldog, Bandog Tosa Inu, Caucasian Ovcharka, Dogue de Bordeaux, Doberman (all), Presa Canario, Rottweiler, Mastiff (except Bull Mastiff), wolf-dog hybrids, Anatolian Shepherd, Boerboel & mixes. Brachycephalic dogs & cats allowed in cabin (<=8 kg) but banned from checked hold (AVIH).",
+  "banned_routes": "No pets on flights terminating in UK stations (incl. connecting flights); no pets to Bilbao (BIO); UAE routes require MOCCAE permit & prior TK approval (Dubai inbound cargo); US dogs subject to CDC rules. Cats and dogs (or cats and birds) cannot fly on the same aircraft.",
+  "service_animal_note": "Trained service dogs (SVAN) accepted free of charge with advance documentation (US DOT & CDC forms apply on US routes).",
+  "verified_iso": "2026-12-24"
+}

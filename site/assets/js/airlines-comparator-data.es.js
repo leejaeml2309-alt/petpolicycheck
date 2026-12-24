@@ -364,5 +364,13 @@ window.PPC_COMPARE_ES = {
     "fee_text": "Bodega AVIH: 2×/3×/4× exceso de equipaje (USD 320–640 Asia · USD 480–960 EE. UU. Oeste · USD 540–1,080 EE. UU. Este/Europa); EVA Air Cargo no publicado",
     "hold_text": "Bodega (AVIH) ≤45 kg en vuelos elegibles (prohibido en A321 y B787 largo alcance; sin interline). EVA Air Cargo obligatorio hacia UK/AU/HKG o >45 kg.",
     "verified_text": "Última verificación: 24 dic 2026"
+  },
+  "turkish": {
+    "cabin_text": "Sí (gatos, perros y pequeños pájaros cantores ≤8 kg en transportadora blanda; asiento de ventana; reservar ≥6 h antes)",
+    "size_text": "Blanda: 40 × 30 × 23 cm (15.7 × 11.8 × 9.1 in) · Bodega: máx. 125 × 75 × 75 cm (rígida)",
+    "weight_text": "Hasta 8 kg (17.6 lb) en cabina · Hasta 50 kg (110 lb) en bodega (AVIH)",
+    "fee_text": "Según ruta (calculadora oficial, por tramo vía IST): cotizaciones PETC verificadas TRY 800 nacional · TRY 4,600 IST–CDG · USD 200 JFK–IST · desde USD 250 JFK–CDG (Business +50%). Interline: +USD 75 PETC / +USD 150 AVIH. AVIH/Turkish Cargo: no publicado.",
+    "hold_text": "Sí — bodega (AVIH) hasta 50 kg (jaula rígida máx. 125 × 75 × 75 cm; tramos 0–23 / 24–32 / 33–50 kg). >50 kg, jaulas mayores o destinos cargo (UK/EAU) vía Turkish Cargo.",
+    "verified_text": "Última verificación: 24 dic 2026"
   }
 };
