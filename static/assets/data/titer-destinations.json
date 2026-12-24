@@ -1094,6 +1094,25 @@
         "ja": "/ja/countries/brazil.html",
         "ko": "/ko/countries/brazil.html"
       }
+    },
+    "TR": {
+      "name": "Turkey (Tarım ve Orman Bakanlığı)",
+      "titer_required": true,
+      "note": "RNATT >= 0.5 IU/mL required >= 30 days after rabies vaccination at an EU-accredited lab + 90-day initial waiting period before travel. Also required for return to EU/UK (non-listed third country) and foreign-vaccinated dogs returning to the US (CDC High-Risk).",
+      "required_for_entry": true,
+      "required_for_us_return_foreign_vaccinated": true,
+      "required_for_eu_uk_return_without_prior_titer": true,
+      "slug": "turkey",
+      "page": "/countries/turkey.html",
+      "pages": {
+        "en": "/countries/turkey.html",
+        "fr": "/fr/countries/turkey.html",
+        "es": "/es/countries/turkey.html",
+        "it": "/it/countries/turkey.html",
+        "de": "/de/countries/turkey.html",
+        "ja": "/ja/countries/turkey.html",
+        "ko": "/ko/countries/turkey.html"
+      }
     }
   },
   "_pages_note": "page/pages added by WD 15/12/2026 from file existence in site/ (country page of each language, else null). At integration, the loader can read site/assets/data/pcc-countries.json (planner branch) instead."

@@ -1575,6 +1575,68 @@
           "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (via hub, verified 2026-12-24)"
         ]
       }
+    },
+    "pegasus-airlines": {
+      "TR": {
+        "served": true,
+        "sources": [
+          "https://www.flypgs.com/en/useful-info/other-info/extra-services-price-table (verified 2026-12-24: Pegasus hub SAW serves Turkey & Europe)"
+        ]
+      },
+      "FR": {
+        "served": true,
+        "sources": [
+          "https://www.flypgs.com/en/useful-info/other-info/extra-services-price-table (verified 2026-12-24: Pegasus hub SAW serves Turkey & Europe)"
+        ]
+      },
+      "DE": {
+        "served": true,
+        "sources": [
+          "https://www.flypgs.com/en/useful-info/other-info/extra-services-price-table (verified 2026-12-24: Pegasus hub SAW serves Turkey & Europe)"
+        ]
+      },
+      "IT": {
+        "served": true,
+        "sources": [
+          "https://www.flypgs.com/en/useful-info/other-info/extra-services-price-table (verified 2026-12-24: Pegasus hub SAW serves Turkey & Europe)"
+        ]
+      },
+      "ES": {
+        "served": true,
+        "sources": [
+          "https://www.flypgs.com/en/useful-info/other-info/extra-services-price-table (verified 2026-12-24: Pegasus hub SAW serves Turkey & Europe)"
+        ]
+      },
+      "NL": {
+        "served": true,
+        "sources": [
+          "https://www.flypgs.com/en/useful-info/other-info/extra-services-price-table (verified 2026-12-24: Pegasus hub SAW serves Turkey & Europe)"
+        ]
+      },
+      "CH": {
+        "served": true,
+        "sources": [
+          "https://www.flypgs.com/en/useful-info/other-info/extra-services-price-table (verified 2026-12-24: Pegasus hub SAW serves Turkey & Europe)"
+        ]
+      },
+      "AT": {
+        "served": true,
+        "sources": [
+          "https://www.flypgs.com/en/useful-info/other-info/extra-services-price-table (verified 2026-12-24: Pegasus hub SAW serves Turkey & Europe)"
+        ]
+      },
+      "BE": {
+        "served": true,
+        "sources": [
+          "https://www.flypgs.com/en/useful-info/other-info/extra-services-price-table (verified 2026-12-24: Pegasus hub SAW serves Turkey & Europe)"
+        ]
+      },
+      "GR": {
+        "served": true,
+        "sources": [
+          "https://www.flypgs.com/en/useful-info/other-info/extra-services-price-table (verified 2026-12-24: Pegasus hub SAW serves Turkey & Europe)"
+        ]
+      }
     }
   }
 }

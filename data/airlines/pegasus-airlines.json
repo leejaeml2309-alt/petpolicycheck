@@ -1,0 +1,21 @@
+{
+  "slug": "pegasus-airlines",
+  "name": "Pegasus Airlines",
+  "iata": "PC",
+  "country": "TR",
+  "hub": "SAW",
+  "official_url": "https://www.flypgs.com/en/useful-info/other-info/extra-services-price-table",
+  "general_rules_url": "https://www.flypgs.com/en/useful-info/info-about-flights/general-rules",
+  "cabin_allowed": true,
+  "hold_allowed": "domestic_only",
+  "cargo_allowed": false,
+  "max_combined_weight": "Cabin (PETC): 8 kg (17.6 lb) combined pet(s) + carrier. Hold (AVIH): Domestic Turkey flights only — AVIH(S) >8 to 15 kg, AVIH(B) >15 kg. International AVIH: NOT permitted.",
+  "carrier_dimensions": "32 x 32 x 50 cm (12.6 x 12.6 x 19.7 in) max; waterproof, sturdy, ventilated, scratch-resistant",
+  "fees": "Domestic Turkey: PETC 750 TRY, AVIH(S) 8-15 kg 850 TRY, AVIH(B) >15 kg 950 TRY each way. International flights (incl. TRNC): PETC 65 EUR each way; AVIH not permitted.",
+  "species_allowed": "Domestic Turkey: cats, dogs, birds (PETC); cats & dogs (AVIH). International (incl. TRNC): cats & dogs only (PETC).",
+  "min_age": "3 months (annual rabies vaccination required over 3 months; Kangal dogs accepted up to 6 months of age).",
+  "banned_breeds": "Wild, predatory and fighting dogs & birds banned: American Pit Bull, Pit Bull Terrier, Fila Brasileiro, Japanese Tosa, Dogo Argentino, American Staffordshire Terrier, Presa Canario, Rottweiler, Doberman, Mastiff, American Bulldog, Caucasian Ovcharka, Mastino Napoletano, Chow Chow.",
+  "banned_routes": "No live animals for departures to Saudi Arabia, Bahrain, UAE, and Qatar. No live animals to or from the UK. Import License required for TRNC (Northern Cyprus).",
+  "seat_restrictions": "No emergency exit or front-row seats for PETC passengers. Unaccompanied minors (<=12) cannot travel with PETC or AVIH.",
+  "verified_iso": "2026-12-24"
+}

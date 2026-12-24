@@ -1972,6 +1972,80 @@
         "hold_cargo_to_brazil": "Baggage compartment / Air Canada Cargo subject to seasonal embargoes and aircraft",
         "pcc_page": "/airlines/air-canada.html"
       }
+    ],
+    "TR": [
+      {
+        "airline": "turkish",
+        "pcc_page": "/airlines/turkish.html",
+        "sources": [
+          "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/ (verified 2026-12-24)"
+        ],
+        "cabin_to_turkey": "Allowed (PETC <= 8 kg, soft carrier 40 x 30 x 23 cm; window seat only; book >= 6h ahead)",
+        "hold_cargo_to_turkey": "Allowed (AVIH <= 50 kg hard crate; Turkish Cargo > 50 kg)"
+      },
+      {
+        "airline": "pegasus-airlines",
+        "pcc_page": "/airlines/pegasus-airlines.html",
+        "sources": [
+          "https://www.flypgs.com/en/useful-info/other-info/extra-services-price-table (verified 2026-12-24)"
+        ],
+        "cabin_to_turkey": "Allowed (PETC <= 8 kg, carrier <= 32 x 32 x 50 cm; 750 TRY domestic / 65 EUR international; no UK/UAE/Qatar/Bahrain/Saudi routes)",
+        "hold_cargo_to_turkey": "NOT permitted on international flights (AVIH domestic Turkey flights only: 850 TRY 8-15 kg / 950 TRY >15 kg)"
+      },
+      {
+        "airline": "air-france",
+        "pcc_page": "/airlines/air-france.html",
+        "sources": [
+          "Direct CDG-IST service"
+        ],
+        "cabin_to_turkey": "Allowed (<= 8 kg)",
+        "hold_cargo_to_turkey": "Allowed (<= 75 kg)"
+      },
+      {
+        "airline": "lufthansa",
+        "pcc_page": "/airlines/lufthansa.html",
+        "sources": [
+          "Direct FRA/MUC-IST service"
+        ],
+        "cabin_to_turkey": "Allowed (<= 8 kg)",
+        "hold_cargo_to_turkey": "Allowed (hold / Lufthansa Cargo)"
+      },
+      {
+        "airline": "klm",
+        "pcc_page": "/airlines/klm.html",
+        "sources": [
+          "Direct AMS-IST service"
+        ],
+        "cabin_to_turkey": "Allowed (<= 8 kg)",
+        "hold_cargo_to_turkey": "Allowed (<= 75 kg)"
+      },
+      {
+        "airline": "british-airways",
+        "pcc_page": "/airlines/british-airways.html",
+        "sources": [
+          "Direct LHR-IST service"
+        ],
+        "cabin_to_turkey": "No cabin pets (IAG Cargo only)",
+        "hold_cargo_to_turkey": "IAG Cargo"
+      },
+      {
+        "airline": "emirates",
+        "pcc_page": "/airlines/emirates.html",
+        "sources": [
+          "Direct DXB-IST service"
+        ],
+        "cabin_to_turkey": "No cabin pets",
+        "hold_cargo_to_turkey": "Hold / Emirates SkyCargo"
+      },
+      {
+        "airline": "qatar-airways",
+        "pcc_page": "/airlines/qatar-airways.html",
+        "sources": [
+          "Direct DOH-IST/SAW service"
+        ],
+        "cabin_to_turkey": "No cabin pets (falcons only)",
+        "hold_cargo_to_turkey": "Checked hold / Qatar Airways Cargo"
+      }
     ]
   }
 }
