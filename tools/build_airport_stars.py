@@ -191,7 +191,81 @@ def check_star_overlaps(boxes):
                 bad.append((boxes[i][0], boxes[j][0]))
     return bad
 
-def build_svg(data, lang='en'):
+def hexagon(cap=494.0):
+    return [(cap * math.cos(math.radians(a)), cap * math.sin(math.radians(a))) for a in ANG]
+
+def _axes(poly):
+    for i in range(len(poly)):
+        (x1, y1), (x2, y2) = poly[i], poly[(i + 1) % len(poly)]
+        nx, ny = y1 - y2, x2 - x1
+        n = math.hypot(nx, ny) or 1.0
+        yield nx / n, ny / n
+
+def sep_ok(p, q, g):
+    """convex polygons separated by at least g (some separating axis with a gap >= g)."""
+    for ax, ay in list(_axes(p)) + list(_axes(q)):
+        pp = [x * ax + y * ay for x, y in p]; qq = [x * ax + y * ay for x, y in q]
+        if min(pp) - max(qq) >= g or min(qq) - max(pp) >= g:
+            return True
+    return False
+
+def rect_poly(b):
+    return [(b[0], b[1]), (b[2], b[1]), (b[2], b[3]), (b[0], b[3])]
+
+def shift(poly, dx, dy):
+    return [(x + dx, y + dy) for x, y in poly]
+
+STAR_GAP = 16.0     # min gap between any two stars (hexagon outlines, labels, titles)
+TRI_ASPECT = 1.34   # target landscape aspect ratio (~4:3) of the triangle viewBox
+
+def triangle_layout(shapes_by_lang):
+    """A top-left, E top-right, P bottom-centre nested in the V. Uses the union of all languages'
+    label/title boxes so the 7 pages share one identical geometry."""
+    shapes = []
+    for i in range(3):
+        acc = [hexagon()]
+        for shapes_lang in shapes_by_lang:
+            for p in shapes_lang[i]:
+                if p not in acc:
+                    acc.append(p)
+        shapes.append(acc)
+    def placed(i, cx, cy):
+        return [shift(p, cx, cy) for p in shapes[i]]
+    def pair_ok(P, Q):
+        return all(sep_ok(a, b, STAR_GAP) for a in P for b in Q)
+    def extent(polys):
+        pts = [pt for poly in polys for pt in poly]
+        return (min(x for x, y in pts), min(y for x, y in pts), max(x for x, y in pts), max(y for x, y in pts))
+    D = 900.0
+    while not pair_ok(placed(0, 0, 0), placed(1, D, 0)):
+        D += 5
+    best = None
+    while D <= 1800:
+        A, Ee = placed(0, 0, 0), placed(1, D, 0)
+        if pair_ok(A, Ee):
+            dy = 300.0
+            while dy < 1400:
+                P = placed(2, D / 2, dy)
+                if pair_ok(A, P) and pair_ok(Ee, P):
+                    break
+                dy += 5
+            l, t, r, btm = extent(A + Ee + P)
+            aspect = (r - l + 2 * EDGE) / (btm - t + 2 * EDGE)
+            best = (D, dy, aspect)
+            if aspect >= TRI_ASPECT:
+                break
+        D += 5
+    D, dy, aspect = best
+    centres = [(0.0, 0.0), (D, 0.0), (D / 2, dy)]
+    l, t, r, btm = extent([p for i, (cx, cy) in enumerate(centres) for p in placed(i, cx, cy)])
+    W = int(math.ceil(r - l + 2 * EDGE)); H = int(math.ceil(btm - t + 2 * EDGE))
+    pos = [(cx - l + EDGE, cy - t + EDGE) for cx, cy in centres]
+    return pos, W, H, dict(D=D, dy=dy, aspect=aspect)
+
+def star_shapes(boxes, tb):
+    return [rect_poly(b) for _, b in boxes] + [rect_poly(tb)]
+
+def build_svg(data, lang='en', layout=None):
     by = {a['slug']: a for a in data}
     regs = CFG['regions']
     placed = [s for r in regs for s in r['slugs']]
@@ -203,34 +277,27 @@ def build_svg(data, lang='en'):
     assert all(s in CFG['short'] for s in placed), 'short label missing'
     L = I18N[lang]
     GLOBAL_RINGS[0] = max(max(len(r['slugs'][b::BR]) for b in range(BR)) for r in regs)
-    stars, exts = [], []
+    stars, shapes = [], []
     for r in regs:
         g, boxes, ext = star_svg(r, by, L['planes'], L['titles'])
         bad = check_star_overlaps(boxes)
         assert not bad, 'label overlap in star %s (%s): %s' % (r['key'], lang, bad)
-        stars.append(g); exts.append(ext)
-    half_w = max(max(-e['left'], e['right']) for e in exts) + EDGE
-    top = max(-e['top'] for e in exts) + EDGE
-    bot = max(e['bottom'] for e in exts) + EDGE
-    CELL_W = int(math.ceil(2 * half_w))
-    CELL_H = int(math.ceil(top + bot))
-    cy = top
-    n = len(regs)
-    # WDDE-210: 67 airlines -> longer branches. Three enlarged stars side by side would shrink the
-    # labels to ~5 px on load, so the stars are stacked (one per row) on desktop AND mobile: each star
-    # gets the full map width and its labels stay as legible as the old 44-plane row layout.
-    rowW, rowH = CELL_W, n * CELL_H
-    colW, colH = CELL_W, n * CELL_H
-    placed_stars = []
-    for i, g in enumerate(stars):
-        rt = 'translate(%d %s)' % (CELL_W // 2, f(cy + CELL_H * i))
-        ct = 'translate(%d %s)' % (CELL_W // 2, f(cy + CELL_H * i))
-        g = g.replace('data-row-t="" data-col-t=""', 'transform="%s" data-row-t="%s" data-col-t="%s"' % (rt, rt, ct), 1)
-        placed_stars.append(g)
+        title = '%s · %s' % (r['key'], L['titles'][r['key']])
+        tw = text_w(title, 15.0) * 1.12 + 2 * 1.8 * len(title) * 0.5
+        cap = 494.0
+        stars.append(g)
+        shapes.append(star_shapes(boxes, (-tw / 2, -cap - 64 - 16, tw / 2, -cap - 64 + 5)))
+    if layout is None:
+        return shapes
+    pos, W, H = layout
+    out = []
+    for g, (cx, cy) in zip(stars, pos):
+        t = 'translate(%s %s)' % (f(cx), f(cy))
+        out.append(g.replace('data-row-t="" data-col-t=""', 'transform="%s" data-row-t="%s" data-col-t="%s"' % (t, t, t), 1))
     title = L['svg_title'] % (len(placed), ', '.join('%s %d' % (L['region_names'][r['key']], len(r['slugs'])) for r in regs))
     return ('<svg class="sf-svg sf-svg--stars" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" '
-            'data-row="%d %d" data-col="%d %d" role="group" aria-labelledby="sf-title"><title id="sf-title">%s</title>%s</svg>') % (
-        rowW, rowH, rowW, rowH, rowW, rowH, colW, colH, html.escape(title), ''.join(placed_stars))
+            'data-row="%d %d" data-col="%d %d" data-layout="triangle" role="group" aria-labelledby="sf-title"><title id="sf-title">%s</title>%s</svg>') % (
+        W, H, W, H, W, H, W, H, html.escape(title), ''.join(out))
 
 def concourses(lang='en'):
     L = I18N[lang]
@@ -314,10 +381,10 @@ def directory(data, lang, names=None, summaries=None):
     items.sort(key=lambda x: unicodedata.normalize('NFKD', re.sub('<[^>]+>', '', x[0])).lower())
     return ''.join(x[1] for x in items)
 
-def sf_block(data, lang, dir_html):
+def sf_block(data, lang, dir_html, layout=None):
     L = I18N[lang]
     n = len(data)
-    svg = build_svg(data, lang)
+    svg = build_svg(data, lang, layout)
     leg = L['legend']
     return ('<div class="sf-tools"><label class="sf-find"><span class="sr">%(find)s</span>'
             '<input id="airline-filter" type="search" autocomplete="off" placeholder="%(ph)s" aria-describedby="airline-count"/></label>'
@@ -357,7 +424,7 @@ def localized_names(lang):
         if sp: summ[slug] = html.unescape(re.sub('<[^>]+>', '', sp.group(1))).strip()
     return names, summ
 
-def build_localized(data, lang):
+def build_localized(data, lang, layout=None):
     p = os.path.join(SITE, lang, PAGE)
     h = open(p, encoding='utf-8').read()
     names, summ = localized_names(lang) if 'sf-dir__l' not in h else ({}, {})
@@ -365,7 +432,7 @@ def build_localized(data, lang):
         m = re.search(r'<script id="sf-names" type="application/json">(.*?)</script>', h, re.S)
         if m:
             d = json.loads(m.group(1)); names, summ = d['names'], d['summaries']
-    block = sf_block(data, lang, directory(data, lang, names, summ))
+    block = sf_block(data, lang, directory(data, lang, names, summ), layout)
     for a in data:   # plane fallback links (no-JS) point to the localized guide when it exists, else English
         block = block.replace('href="%s.html" data-slug="%s"' % (a['slug'], a['slug']), 'href="%s" data-slug="%s"' % (guide_href(lang, a['slug']), a['slug']))
     # hero: keep the localized hero, add the Snowflake subtitle once
@@ -393,15 +460,15 @@ def build_localized(data, lang):
     h = h.replace('</body>', js + '</body>', 1)
     open(p, 'w', encoding='utf-8').write(h)
 
-V = '20261224sf68'
+V = '20261224sf68tri'
 
-def build_en(data):
+def build_en(data, layout=None):
     p = os.path.join(SITE, PAGE)
     h = open(p, encoding='utf-8').read()
     n = len(data)
     blob = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
     h = re.sub(r'(<script id="snowflake-data" type="application/json">).*?(</script>)', lambda x: x.group(1) + blob + x.group(2), h, count=1, flags=re.S)
-    svg = build_svg(data, 'en')
+    svg = build_svg(data, 'en', layout)
     i = h.index('<div class="sf-stage" id="sf-stage">') + len('<div class="sf-stage" id="sf-stage">')
     j = h.index('</svg>', i) + len('</svg>')
     h = h[:i] + svg + h[j:]
@@ -428,10 +495,14 @@ def main():
     live = json.load(open(os.path.join(SITE, 'assets/data/pcc-airlines.json'), encoding='utf-8'))['airlines']
     live_slugs = {a['slug'] for a in live if a.get('has_page')} - {'spirit'}
     assert {a['slug'] for a in data} == live_slugs, (sorted(live_slugs - {a['slug'] for a in data}), sorted({a['slug'] for a in data} - live_slugs))
-    build_en(data)
+    shapes_by_lang = [build_svg(data, lg) for lg in ['en'] + LANGS]
+    pos, W, H, info = triangle_layout(shapes_by_lang)
+    print('triangle: D %(D).0f dy %(dy).0f  viewBox 0 0 %(W)d %(H)d  aspect %(aspect).3f' % dict(info, W=W, H=H))
+    LAYOUT = (pos, W, H)
+    build_en(data, LAYOUT)
     rels = [PAGE]
     for lang in LANGS:
-        build_localized(data, lang)
+        build_localized(data, lang, LAYOUT)
         rels.append('%s/%s' % (lang, PAGE))
     for rel in rels:
         shutil.copy2(os.path.join(SITE, rel), os.path.join(STATIC, rel))
