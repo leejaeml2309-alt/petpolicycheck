@@ -7523,3 +7523,12 @@ html body.pcc2-theme main#main.airport-main section.airport-panel.airport-panel 
   color: #f7f4ec !important;
   -webkit-text-fill-color: #f7f4ec !important;
 }
+
+/* 4. Dark chamfered H2 ribbons inside pearl airport panels (SIN, SYD, BKK, BCN, FCO, YYZ, CDG, FRA, MAD, LHR, LIS, ZRH, AMS, DXB, GRU, DEL...) */
+html body.pcc2-theme main#main > section[id].airport-panel[class*="-pearl"] > h2,
+html body.pcc2-theme main#main > section[id].airport-panel[class*="-th-"] > h2,
+html body.pcc2-theme main#main section.airport-panel[class*="-pearl"] h2,
+html body.pcc2-theme main#main section.airport-panel[class*="-th-"] h2 {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
