@@ -343,6 +343,50 @@
         650,
         800
       ]
+    },
+    "singapore-airlines": {
+      "cabin_usd": null,
+      "hold": "yes",
+      "hold_max_kg": 32,
+      "hold_usd": [
+        300,
+        400,
+        500,
+        700
+      ]
+    },
+    "air-new-zealand": {
+      "cabin_usd": null,
+      "hold": "cargo",
+      "hold_usd": null
+    },
+    "latam": {
+      "cabin_usd": [
+        200,
+        250
+      ],
+      "hold": "yes",
+      "hold_max_kg": 45,
+      "hold_usd": [
+        170,
+        225
+      ]
+    },
+    "aer-lingus": {
+      "cabin_usd": null,
+      "hold": "cargo",
+      "hold_usd": null
+    },
+    "eva-air": {
+      "cabin_usd": null,
+      "hold": "yes",
+      "hold_max_kg": 45,
+      "hold_usd": [
+        320,
+        480,
+        540,
+        1080
+      ]
     }
   },
   "origins": {
@@ -7539,6 +7583,103 @@
       ],
       "source": "https://www.airindia.com/in/en/frequently-asked-questions/pet-travel.html",
       "checked_at": "2026-12-22 21:00 KST"
+    },
+    "singapore-airlines": {
+      "verified": true,
+      "status": "verified",
+      "name": "Singapore Airlines",
+      "fees": [
+        {
+          "route": "Hold AVIH non-US/CA (weight concept, eff. Nov 16, 2026)",
+          "amount": "USD 10–50/kg (SIN Band 1–4: $10/$15/$20/$25/kg)"
+        },
+        {
+          "route": "Hold AVIH US/CA (piece concept: 2 extra pieces, one way)",
+          "amount": "USD 300–700 (SIN–USA USD 400)"
+        },
+        {
+          "route": "SIA Cargo (AU/NZ/UK/HKG/DXB/ZA/Brunei/Bali or >32 kg)",
+          "amount": "not_published"
+        }
+      ],
+      "source": "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/",
+      "checked_at": "2026-12-24 09:37 KST"
+    },
+    "air-new-zealand": {
+      "verified": true,
+      "status": "not_published",
+      "name": "Air New Zealand",
+      "fees": [
+        {
+          "route": "Domestic NZ checked hold (<=60 kg)",
+          "amount": "NZD 120 one way (USD not_published)"
+        },
+        {
+          "route": "ALL international flights (Air New Zealand Cargo via MPI pet agent)",
+          "amount": "not_published"
+        }
+      ],
+      "source": "https://www.airnewzealand.com/travelling-with-pets",
+      "checked_at": "2026-12-24 09:37 KST"
+    },
+    "latam": {
+      "verified": true,
+      "status": "verified",
+      "name": "LATAM Airlines",
+      "fees": [
+        {
+          "route": "Cabin PETC regional / long-haul US & Europe (eff. Nov 18, 2026)",
+          "amount": "USD 200 regional / USD 250 long-haul one way"
+        },
+        {
+          "route": "Hold AVIH 0–45 kg regional / long-haul US & Europe",
+          "amount": "USD 170 regional / USD 225 long-haul one way"
+        },
+        {
+          "route": "LATAM Cargo",
+          "amount": "not_published"
+        }
+      ],
+      "source": "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation",
+      "checked_at": "2026-12-24 09:37 KST"
+    },
+    "aer-lingus": {
+      "verified": true,
+      "status": "not_published",
+      "name": "Aer Lingus",
+      "fees": [
+        {
+          "route": "All eligible routes (manifested cargo only via IAG Cargo pet agent)",
+          "amount": "not_published"
+        }
+      ],
+      "source": "https://www.aerlingus.com/prepare/bags/travelling-with-pets/",
+      "checked_at": "2026-12-24 09:37 KST"
+    },
+    "eva-air": {
+      "verified": true,
+      "status": "verified",
+      "name": "EVA Air",
+      "fees": [
+        {
+          "route": "Hold AVIH Taiwan <-> Asia Zone 1 (2x/3x/4x $160, eff. Sep 29, 2026)",
+          "amount": "USD 320 / 480 / 640 one way"
+        },
+        {
+          "route": "Hold AVIH Taiwan <-> US West Zone 3 (2x/3x/4x $240)",
+          "amount": "USD 480 / 720 / 960 one way"
+        },
+        {
+          "route": "Hold AVIH Taiwan <-> US East & Europe Zone 4 (2x/3x/4x $270)",
+          "amount": "USD 540 / 810 / 1,080 one way"
+        },
+        {
+          "route": "EVA Air Cargo (UK/AU/HKG, >45 kg, A321, long-haul B787)",
+          "amount": "not_published"
+        }
+      ],
+      "source": "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/",
+      "checked_at": "2026-12-24 09:37 KST"
     }
   }
 }

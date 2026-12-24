@@ -1,0 +1,22 @@
+{
+  "slug": "singapore-airlines",
+  "name": "Singapore Airlines",
+  "iata": "SQ",
+  "country": "Singapore",
+  "official_url": "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/",
+  "watch_urls": [
+    "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/",
+    "https://www.siacargo.com/products/live-animals/"
+  ],
+  "fetch_status": "ok",
+  "in_cabin_allowed": false,
+  "species": "No pets in cabin (trained assistance dogs >=4 months only). Checked hold (AVIH): domestic dogs and cats >=3 months old (pregnant excluded).",
+  "max_carrier_dimensions": "Not applicable for cabin. Hold (AVIH) max crate height by aircraft: A380 60 cm, A350 70 cm, B777 101 cm, B787 111 cm (IATA LAR rigid crate; linear max not_published).",
+  "max_combined_weight": "Hold (AVIH): 32 kg (70.5 lb) max combined (pet + crate). Over 32 kg must travel via SIA Cargo.",
+  "fees": "Hold (AVIH) eff. Nov 16, 2026: Non-US/CA weight concept USD 10–50/kg (SIN to Band 1–4: $10/$15/$20/$25/kg; BCN–MXP $6/kg). US/CA piece concept (2 extra pieces, one way): USD 300–700 (SIN–USA USD 400). SIA Cargo: not_published.",
+  "checked_or_cargo": "Checked hold (AVIH) on eligible SQ flights (no interline). Mandatory SIA Cargo >32 kg or into/out of AU, NZ, LGW/MAN, ZA, Brunei, Bali, and into LHR, HKG, DXB.",
+  "banned_breeds": "19 dog breed groups (Pit Bull, Akita, Boerboel, Dogo Argentino, Fila Brasileiro, Tosa, Mastiffs, Presa Canario, brachycephalic breeds) and 6 brachycephalic cat breeds + crossbreeds banned.",
+  "banned_routes": "All Boeing 737 aircraft (no hold temperature control), SQ21 (EWR–SIN), SQ23 (JFK–SIN; use SQ25). No interline transfers.",
+  "service_animal_note": "Trained assistance dogs only (>=4 months, free of charge, notify >=48h, no exit rows). ESAs, comfort dogs and dogs-in-training not accepted.",
+  "verified_iso": "2026-12-24"
+}

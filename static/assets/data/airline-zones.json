@@ -2693,115 +2693,13 @@
       "cabin": "yes",
       "cabin_banned_zones": [
         {
-          "zone": "Connections with other airlines or codeshare flights",
-          "scope": "all",
-          "type": "pets_banned",
+          "zone": "Premium Business cabin, Wamos Air flights, codeshare/interline flights, and cargo-only destinations (UK, AU, NZ, ZA, Galapagos)",
+          "scope": "cabin",
+          "type": "cabin_banned",
           "status": "verified",
-          "source_url": "https://www.latamairlines.com/us/en/help-center/faq/pets/transport/airplaine-flight",
-          "read_at": "2026-12-15 12:17 KST",
-          "official_quote": "on flights operated exclusively by LATAM (without connections with other airlines or codeshare flights)",
-          "note": "Restriction d'exploitant, pas de zone."
-        },
-        {
-          "zone": "Hold: Santiago (SCL) - Guayaquil (GYE), suspended until further notice",
-          "scope": "hold",
-          "type": "hold_banned",
-          "status": "verified",
-          "source_url": "https://www.latamairlines.com/us/en/help-center/faq/pets/transport/airplaine-flight",
-          "read_at": "2026-12-15 12:17 KST",
-          "official_quote": "the transportation of pets in the hold on the following routes is suspended until further notice: Santiago (SCL) - Guayaquil (GYE)"
-        }
-      ],
-      "fees": [
-        {
-          "service": "cabin",
-          "amount": 250,
-          "currency": "BRL",
-          "status": "verified",
-          "official_quote": "Within Brasil — BR $ 250 (for tickets issued on or after November 18, 2026)",
-          "zones": [
-            "Within Brasil"
-          ],
-          "_fix5": true
-        },
-        {
-          "service": "cabin",
-          "amount": 55000,
-          "currency": "CLP",
-          "status": "verified",
-          "official_quote": "Within Chile (except Easter Island) — CLP 55.000 (for tickets issued on or after November 18, 2026)",
-          "zones": [
-            "Within Chile (except Easter Island)"
-          ],
-          "_fix5": true
-        },
-        {
-          "service": "cabin",
-          "amount": 200,
-          "currency": "USD",
-          "status": "verified",
-          "official_quote": "Easter Island — USD 200 (for tickets issued on or after November 18, 2026)",
-          "zones": [
-            "Easter Island"
-          ],
-          "_fix5": true
-        },
-        {
-          "service": "cabin",
-          "amount": 90000,
-          "currency": "COP",
-          "status": "verified",
-          "official_quote": "Within Colombia — COP 90.000 (for tickets issued on or after November 18, 2026)",
-          "zones": [
-            "Within Colombia"
-          ],
-          "_fix5": true
-        },
-        {
-          "service": "cabin",
-          "amount": 45,
-          "currency": "USD",
-          "status": "verified",
-          "official_quote": "Within Ecuador — USD 45 (for tickets issued on or after November 18, 2026)",
-          "zones": [
-            "Within Ecuador"
-          ],
-          "_fix5": true
-        },
-        {
-          "service": "cabin",
-          "amount": 50,
-          "currency": "USD",
-          "status": "verified",
-          "official_quote": "Within Peru — USD 50 (for tickets issued on or after November 18, 2026)",
-          "zones": [
-            "Within Peru"
-          ],
-          "_fix5": true
-        },
-        {
-          "service": "cabin",
-          "amount": 200,
-          "currency": "USD",
-          "status": "verified",
-          "official_quote": "Regionals** — USD 200 (for tickets issued on or after November 18, 2026)",
-          "note": "Définition officielle : « Regional flights: Flights between countries in South America, between South America and Central America/Cancun. The following routes are also included: Punta Cana – Miami and Santiago and Easter Islands. »",
-          "zones": [
-            "Regional flights: between South American countries, between South America and Central America/Cancun; also Punta Cana – Miami"
-          ],
-          "_fix5": true
-        },
-        {
-          "service": "cabin",
-          "amount": 250,
-          "currency": "USD",
-          "status": "verified",
-          "official_quote": "Long Haul flights*** — USD 250 (for tickets issued on or after November 18, 2026)",
-          "note": "Définition officielle : « Long-haul flights: Flights between South American and Europe – North America. »",
-          "zones": [
-            "Long-haul flights: between South America and Europe – North America"
-          ],
-          "_fix5": true
+          "source_url": "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation",
+          "read_at": "2026-12-24 09:37 KST",
+          "official_quote": "Pets in cabin allowed in Economy & Premium Economy only (Premium Business excluded; no under-seat storage)."
         }
       ]
     },
@@ -3981,6 +3879,70 @@
           "source_url": "https://www.emirates.com/english/help/faq-topics/baggage-and-lost-property/faq/what-are-the-rules-and-charges-for-travelling-with-animals/",
           "read_at": "2026-12-22 21:55 KST",
           "official_quote": "When the animal and cage combined weight is over 32kg and dimensions between 59 inches(150cm) and 118 inches(300cm) | USD 800 / CAD 1150"
+        }
+      ]
+    },
+    "singapore-airlines": {
+      "id": "singapore-airlines",
+      "name": "Singapore Airlines",
+      "cabin": "no",
+      "cabin_banned_zones": [
+        {
+          "zone": "All routes: pets do not travel in the cabin (service/assistance dogs only)",
+          "scope": "cabin",
+          "type": "cabin_banned",
+          "status": "verified",
+          "source_url": "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/",
+          "read_at": "2026-12-24 09:37 KST",
+          "official_quote": "Pets are not permitted in the cabin (trained assistance dogs only). AVIH banned on B737, SQ21, SQ23."
+        }
+      ]
+    },
+    "air-new-zealand": {
+      "id": "air-new-zealand",
+      "name": "Air New Zealand",
+      "cabin": "no",
+      "cabin_banned_zones": [
+        {
+          "zone": "All routes: pets do not travel in the cabin (service/assistance dogs only)",
+          "scope": "cabin",
+          "type": "cabin_banned",
+          "status": "verified",
+          "source_url": "https://www.airnewzealand.com/travelling-with-pets",
+          "read_at": "2026-12-24 09:37 KST",
+          "official_quote": "No pets in cabin; all international pets must fly as Air New Zealand Cargo via an MPI-approved pet transporter."
+        }
+      ]
+    },
+    "aer-lingus": {
+      "id": "aer-lingus",
+      "name": "Aer Lingus",
+      "cabin": "no",
+      "cabin_banned_zones": [
+        {
+          "zone": "All routes: pets do not travel in the cabin (service/assistance dogs only)",
+          "scope": "cabin",
+          "type": "cabin_banned",
+          "status": "verified",
+          "source_url": "https://www.aerlingus.com/prepare/bags/travelling-with-pets/",
+          "read_at": "2026-12-24 09:37 KST",
+          "official_quote": "No pets in cabin or as checked baggage; cargo only via IAG Cargo (A321neo LR and Emerald Airlines excluded)."
+        }
+      ]
+    },
+    "eva-air": {
+      "id": "eva-air",
+      "name": "EVA Air",
+      "cabin": "no",
+      "cabin_banned_zones": [
+        {
+          "zone": "All routes: pets do not travel in the cabin (service/assistance dogs only)",
+          "scope": "cabin",
+          "type": "cabin_banned",
+          "status": "verified",
+          "source_url": "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/",
+          "read_at": "2026-12-24 09:37 KST",
+          "official_quote": "No pets in cabin (service dogs only); AVIH excluded on A321 & long-haul B787 and inbound UK/AU/HKG."
         }
       ]
     }

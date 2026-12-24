@@ -1,0 +1,22 @@
+{
+  "slug": "latam",
+  "name": "LATAM Airlines",
+  "iata": "LA",
+  "country": "Chile",
+  "official_url": "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation",
+  "watch_urls": [
+    "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation",
+    "https://web.latamcargo.com/en/products/live-animals"
+  ],
+  "fetch_status": "ok",
+  "in_cabin_allowed": true,
+  "species": "Domestic dogs and cats >=16 weeks (>=6 months for US entry); pregnant females or given birth within 7 days excluded.",
+  "max_carrier_dimensions": "Cabin soft-sided: 40 x 28 x 25 cm (15.7 x 11 x 9.8 in); rigid: 36 x 33 x 19 cm (14.2 x 13 x 7.5 in). Hold crate: max 300 cm (118 in) linear, max height 115 cm (45 in).",
+  "max_combined_weight": "Cabin: not_published (must fit comfortably in carrier). Hold (AVIH): up to 45 kg (99 lb) widebodies; 32 kg Europe/Argentina/Venezuela & single-aisle <=4h; 23 kg single-aisle 4–5h.",
+  "fees": "Eff. Nov 18, 2026 one way: Cabin USD 200 regional / USD 250 long-haul US & Europe (USD 500 RT). Hold (0–45 kg flat): USD 170 regional / USD 225 long-haul (USD 450 RT). LATAM Cargo: not_published.",
+  "checked_or_cargo": "Cabin (Economy/Premium Economy; Premium Business excluded) & Hold (AVIH) on LATAM-operated Airbus/Boeing flights (max 1 connection <=7h, no interline). Mandatory LATAM Cargo for UK, AU, NZ, ZA, Aruba, Curacao, Galapagos or >45 kg.",
+  "banned_breeds": "Brachycephalic dogs & cats (incl. crossbreeds) banned from hold (AVIH) and LATAM Cargo (vet non-brachycephalic cert required for hold). Dangerous non-brachycephalic breeds via LATAM Cargo.",
+  "banned_routes": "Wamos Air flights, codeshares/interline, Embraer domestic Brazil (hold), SCL–GYE direct (hold). Seasonal hold embargoes: domestic Brazil 10:01–15:59; JFK & BOS Dec 15 – Apr 15.",
+  "service_animal_note": "Service animals (SVAN) accepted; ESAN accepted only on specific routes where local law permits.",
+  "verified_iso": "2026-12-24"
+}

@@ -324,5 +324,45 @@ window.PPC_COMPARE_ES = {
     "fee_text": "Bodega AVIH: USD 500 (≤23 kg) · USD 650 (24–32 kg) · USD 800 (>32 kg); carga vía Emirates SkyCargo no publicada",
     "hold_text": "Carga obligatoria vía Emirates SkyCargo en todo itinerario que termine en Dubái (DXB), viaje >17 h, escala >6 h o jaula >300 cm. Bodega AVIH en rutas elegibles (<17 h, escala ≤6 h).",
     "snub_text": "Aplican restricciones y prohibiciones de importación para ciertas especies/razas (consultar oficina local de Emirates). Animales CITES solo como carga."
+  },
+  "singapore-airlines": {
+    "cabin_text": "No (solo perros de asistencia)",
+    "size_text": "No aplicable: Singapore Airlines no transporta mascotas en cabina (altura máx. bodega: A380 60 cm, A350 70 cm, B777 101 cm, B787 111 cm)",
+    "weight_text": "Bodega (AVIH): máx. 32 kg (70.5 lb) combinados; >32 kg vía SIA Cargo",
+    "fee_text": "Bodega AVIH: USD 10–50/kg fuera EE. UU./CA · USD 300–700 EE. UU./CA (SIN–USA USD 400); SIA Cargo no publicado",
+    "hold_text": "Bodega (AVIH) ≤32 kg en vuelos elegibles (prohibido en B737, SQ21 y SQ23; sin interline). SIA Cargo obligatorio en AU/NZ/UK/HKG/DXB/ZA/Brunéi/Bali o >32 kg.",
+    "verified_text": "Última verificación: 24 dic 2026"
+  },
+  "air-new-zealand": {
+    "cabin_text": "No (solo perros de servicio acreditados)",
+    "size_text": "No aplicable: sin mascotas en cabina (turbohélice doméstico NZ máx. 85×66×115 cm)",
+    "weight_text": "Bodega doméstica NZ: máx. 60 kg · Carga internacional: no publicado (agente MPI)",
+    "fee_text": "Doméstico NZ: NZD 120 · Carga internacional: no publicado (cotización vía agente MPI)",
+    "hold_text": "Carga obligatoria vía Air New Zealand Cargo + agente MPI en TODOS los vuelos internacionales. Bodega solo en vuelos domésticos de Nueva Zelanda.",
+    "verified_text": "Última verificación: 24 dic 2026"
+  },
+  "latam": {
+    "cabin_text": "Sí (perros y gatos en Economy / Premium Economy; Premium Business excluida)",
+    "size_text": "Blando: 40 × 28 × 25 cm · Rígido: 36 × 33 × 19 cm",
+    "weight_text": "Cabina: no publicado · Bodega: hasta 45 kg (32 kg Europa/Argentina/Venezuela y pasillo único ≤4 h)",
+    "fee_text": "Cabina: USD 200 regional / USD 250 largo alcance · Bodega (0–45 kg): USD 170 regional / USD 225 largo alcance · LATAM Cargo: no publicado",
+    "hold_text": "Bodega (AVIH) ≤45 kg en Airbus/Boeing de LATAM (máx. 1 conexión ≤7 h). LATAM Cargo obligatorio para UK, AU, NZ, ZA, Aruba, Curazao, Galápagos o >45 kg.",
+    "verified_text": "Última verificación: 24 dic 2026"
+  },
+  "aer-lingus": {
+    "cabin_text": "No (Solo carga — IAG Cargo)",
+    "size_text": "No aplicable: Aer Lingus no lleva mascotas en cabina ni en bodega facturada",
+    "weight_text": "No publicado (confirmar con agente especializado de IAG Cargo)",
+    "fee_text": "No publicado (cotización vía agente especializado de IAG Cargo)",
+    "hold_text": "Solo carga vía IAG Cargo mediante agente especializado (sin bodega AVIH). A321neo LR y Emerald Airlines excluidos.",
+    "verified_text": "Última verificación: 24 dic 2026"
+  },
+  "eva-air": {
+    "cabin_text": "No (solo perros de servicio)",
+    "size_text": "No aplicable: sin mascotas en cabina (bodega máx. 292 cm / 115 in lineales)",
+    "weight_text": "Bodega (AVIH): máx. 45 kg (perros, gatos y conejos ≥4 meses); >45 kg vía EVA Air Cargo",
+    "fee_text": "Bodega AVIH: 2×/3×/4× exceso de equipaje (USD 320–640 Asia · USD 480–960 EE. UU. Oeste · USD 540–1,080 EE. UU. Este/Europa); EVA Air Cargo no publicado",
+    "hold_text": "Bodega (AVIH) ≤45 kg en vuelos elegibles (prohibido en A321 y B787 largo alcance; sin interline). EVA Air Cargo obligatorio hacia UK/AU/HKG o >45 kg.",
+    "verified_text": "Última verificación: 24 dic 2026"
   }
 };

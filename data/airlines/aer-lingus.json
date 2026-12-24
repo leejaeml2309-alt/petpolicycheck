@@ -1,0 +1,22 @@
+{
+  "slug": "aer-lingus",
+  "name": "Aer Lingus",
+  "iata": "EI",
+  "country": "Ireland",
+  "official_url": "https://www.aerlingus.com/prepare/bags/travelling-with-pets/",
+  "watch_urls": [
+    "https://www.aerlingus.com/prepare/bags/travelling-with-pets/",
+    "https://www.iagcargo.com/en/products/pets/"
+  ],
+  "fetch_status": "ok",
+  "in_cabin_allowed": false,
+  "species": "No pets in cabin or as checked baggage. Manifested cargo via IAG Cargo: domestic dogs and cats >=15 weeks.",
+  "max_carrier_dimensions": "Not applicable for cabin. IAG Cargo requires IATA LAR 4-side ventilated crate; cats ex-USA/Canada min Series 200 (68 x 50 x 48 cm / 27 x 20 x 19 in; Series 100 elsewhere).",
+  "max_combined_weight": "not_published (confirmed by specialist IAG Cargo pet agent).",
+  "fees": "not_published (manifested cargo quote via IAG Cargo specialist pet agent; no cabin or checked-baggage AVIH).",
+  "checked_or_cargo": "Cargo only via IAG Cargo booked through a specialist pet agent. Pets brought to passenger check-in desks are never accepted.",
+  "banned_breeds": "Snub-nosed breeds where accepted by IAG Cargo require a container >=10% larger than standard IATA sizing.",
+  "banned_routes": "Airbus A321neo LR (cargo holds not ventilated — zero live animals) and Aer Lingus Regional operated by Emerald Airlines (no pets). Ireland DAFM advance notice >=24h for non-EU arrivals.",
+  "service_animal_note": "Trained service dogs accompanying passengers with a disability or reduced mobility only.",
+  "verified_iso": "2026-12-24"
+}
