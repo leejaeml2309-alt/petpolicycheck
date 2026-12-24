@@ -15,7 +15,7 @@
       ["France", "/countries/france.html"], ["Germany", "/countries/germany.html"], ["Italy", "/countries/italy.html"],
       ["Spain", "/countries/spain.html"], ["Japan", "/countries/japan.html"], ["South Korea", "/countries/south-korea.html"],
       ["Philippines", "/countries/philippines.html"], ["Thailand", "/countries/thailand.html"], ["India", "/countries/india.html"],
-      ["Australia", "/countries/australia.html"], ["UAE", "/countries/uae.html"], ["Portugal", "/countries/portugal.html"], ["Switzerland", "/countries/switzerland.html"], ["Netherlands", "/countries/netherlands.html"], ["Singapore", "/countries/singapore.html"], ["New Zealand", "/countries/new-zealand.html"] ] },
+      ["Australia", "/countries/australia.html"], ["UAE", "/countries/uae.html"], ["Portugal", "/countries/portugal.html"], ["Switzerland", "/countries/switzerland.html"], ["Netherlands", "/countries/netherlands.html"], ["Ireland", "/countries/ireland.html"], ["Greece", "/countries/greece.html"], ["Austria", "/countries/austria.html"], ["Belgium", "/countries/belgium.html"], ["Singapore", "/countries/singapore.html"], ["New Zealand", "/countries/new-zealand.html"] ] },
     { id: "vet", n: "2", name: "Vet & clinics", c: "#a7b1d3", core: true, st: [
       ["Vet hall", "/vet-paperwork/"], ["Vet prep", "/vet-prep/"], ["Vet checklist", "/vet-prep/checklist.html"], ["Vet info", "/vet-info/"],
       ["Titer countdown", "/titer-calculator/"], ["Pet passport", "/passport/"], ["CDC dog import", "/cdc-dog-import-form/"],
@@ -80,7 +80,7 @@
     de: { australia: 1, canada: 1, france: 1, germany: 1, italy: 1, japan: 1, mexico: 1, "south-korea": 1, spain: 1, uk: 1, usa: 1, portugal: 1, switzerland: 1, netherlands: 1, singapore: 1, "new-zealand": 1 },
     it: { australia: 1, canada: 1, france: 1, germany: 1, italy: 1, japan: 1, mexico: 1, "south-korea": 1, spain: 1, uk: 1, usa: 1, portugal: 1, switzerland: 1, netherlands: 1, singapore: 1, "new-zealand": 1 },
     ja: { australia: 1, canada: 1, france: 1, germany: 1, italy: 1, japan: 1, mexico: 1, "south-korea": 1, spain: 1, uk: 1, usa: 1, portugal: 1, switzerland: 1, netherlands: 1, singapore: 1, "new-zealand": 1 },
-    ko: { portugal: 1, switzerland: 1, netherlands: 1, singapore: 1, "new-zealand": 1 }
+    ko: { portugal: 1, switzerland: 1, netherlands: 1, ireland: 1, greece: 1, austria: 1, belgium: 1, singapore: 1, "new-zealand": 1 }
   };
   (function () {
     var bp = basePath();

@@ -12,9 +12,10 @@ Follows Marc's permanent rule (23/12/2026):
 import html
 import json
 import re
+import sys
 from pathlib import Path
 
-WT = Path("/workspace/wt-pcc2-pr58-20261223")
+WT = Path(__file__).resolve().parent.parent
 LANGS = ["en", "fr", "de", "es", "it", "ja", "ko"]
 
 UI = {
@@ -512,6 +513,206 @@ MAPS = [
             {"code": "EIN", "name": "Eindhoven Airport", "role": "Southern international airport", "regionId": "north-brabant", "x": 344, "y": 454, "hasSheet": False},
         ],
     },
+    {
+        "slug": "ireland",
+        "code": "IE",
+        "viewBox": "0 0 800 620",
+        "names": {
+            "en": "Ireland", "fr": "Irlande", "de": "Irland",
+            "es": "Irlanda", "it": "Irlanda", "ja": "アイルランド", "ko": "아일랜드",
+        },
+        "titles": {
+            "en": "Ireland Interactive Pet Travel Map",
+            "fr": "Carte interactive voyage avec animal : Irlande",
+            "de": "Interaktive Haustier-Reisekarte: Irland",
+            "es": "Mapa interactivo de viaje con mascotas: Irlanda",
+            "it": "Mappa interattiva viaggio con animali: Irlanda",
+            "ja": "アイルランド ペット旅行インタラクティブ地図",
+            "ko": "아일랜드 반려동물 여행 인터랙티브 지도",
+        },
+        "facts": [
+            ("Authority", "DAFM (Dept. of Agriculture)"),
+            ("Rules", "EU Reg. 2026/131 + IE rules"),
+            ("Dogs tapeworm", "24–120h before arrival"),
+            ("Non-EU arrival", "24h notice + compliance check"),
+        ],
+        "overviewText": "Ireland applies EU pet travel rules plus mandatory tapeworm treatment for dogs (24–120h before arrival, except from FI, MT, NO, NI) and advance notice with compliance checks for non-EU arrivals at designated Travellers' Points of Entry.",
+        "officialNote": "All Irish provinces follow national DAFM import rules. Aer Lingus accepts pets in the hold only via IAG Cargo (trained service dogs permitted in cabin).",
+        "insets": [],
+        "regions": [
+            {"id": "leinster", "name": "Leinster", "shortName": "Leinster", "fill": "#2e8b57", "d": "", "summary": "Eastern province including Dublin (capital) and Kilkenny. Primary international gateway is Dublin Airport (DUB).", "cities": [{"name": "Dublin", "capital": True}, {"name": "Kilkenny", "capital": False}]},
+            {"id": "munster", "name": "Munster", "shortName": "Munster", "fill": "#63b884", "d": "", "summary": "Southern and southwestern province (Cork, Limerick, Killarney). Served by Shannon (SNN) and Cork (ORK) airports.", "cities": [{"name": "Cork", "capital": False}, {"name": "Limerick", "capital": False}, {"name": "Killarney", "capital": False}]},
+            {"id": "connacht", "name": "Connacht", "shortName": "Connacht", "fill": "#f2efe6", "d": "", "summary": "Western Atlantic province including Galway, Mayo and Sligo.", "cities": [{"name": "Galway", "capital": False}]},
+            {"id": "ulster", "name": "Ulster (ROI)", "shortName": "Ulster (ROI)", "fill": "#e89c52", "d": "", "summary": "Northern province counties in the Republic of Ireland (Donegal, Cavan, Monaghan).", "cities": []},
+        ],
+        "cities": [
+            {"name": "Dublin", "x": 0, "y": 0, "capital": True},
+            {"name": "Cork", "x": 0, "y": 0, "capital": False},
+            {"name": "Galway", "x": 0, "y": 0, "capital": False},
+            {"name": "Limerick", "x": 0, "y": 0, "capital": False},
+            {"name": "Killarney", "x": 0, "y": 0, "capital": False},
+            {"name": "Kilkenny", "x": 0, "y": 0, "capital": False},
+        ],
+        "airports": [
+            {"code": "DUB", "name": "Dublin Airport", "role": "Primary DAFM Travellers' Point of Entry", "regionId": "leinster", "x": 0, "y": 0, "hasSheet": False},
+            {"code": "SNN", "name": "Shannon Airport", "role": "Western international gateway & TPE", "regionId": "munster", "x": 0, "y": 0, "hasSheet": False},
+            {"code": "ORK", "name": "Cork Airport", "role": "Southern international gateway & TPE", "regionId": "munster", "x": 0, "y": 0, "hasSheet": False},
+        ],
+    },
+    {
+        "slug": "greece",
+        "code": "GR",
+        "viewBox": "0 0 800 620",
+        "names": {
+            "en": "Greece", "fr": "Grèce", "de": "Griechenland",
+            "es": "Grecia", "it": "Grecia", "ja": "ギリシャ", "ko": "그리스",
+        },
+        "titles": {
+            "en": "Greece Interactive Pet Travel Map",
+            "fr": "Carte interactive voyage avec animal : Grèce",
+            "de": "Interaktive Haustier-Reisekarte: Griechenland",
+            "es": "Mapa interactivo de viaje con mascotas: Grecia",
+            "it": "Mappa interattiva viaggio con animali: Grecia",
+            "ja": "ギリシャ ペット旅行インタラクティブ地図",
+            "ko": "그리스 반려동물 여행 인터랙티브 지도",
+        },
+        "facts": [
+            ("Authority", "MinAAT (Min. of Rural Dev.)"),
+            ("Rules", "EU Reg. 2026/131"),
+            ("Tapeworm", "Not required for Greece"),
+            ("Breed ban", "No national dog breed ban"),
+        ],
+        "overviewText": "Greece applies standard EU pet travel rules across all 13 mainland and island regions: ISO microchip, valid rabies vaccination (>=12 weeks, 21-day wait), EU pet passport or health certificate, and rabies titer + 3-month wait from unlisted non-EU countries.",
+        "officialNote": "All 13 Greek regions share uniform national MinAAT import rules. Main international entry hubs are Athens (ATH), Thessaloniki (SKG), Heraklion (HER), Rhodes (RHO) and Corfu (CFU).",
+        "insets": [],
+        "regions": [
+            {"id": "attica", "name": "Attica", "shortName": "Attica", "fill": "#2e6fb5", "d": "", "summary": "Capital region including Athens and Piraeus. Served by Athens International Airport (ATH).", "cities": [{"name": "Athens", "capital": True}]},
+            {"id": "central_macedonia", "name": "Central Macedonia", "shortName": "C. Macedonia", "fill": "#4a89c8", "d": "", "summary": "Northern Greece hub including Thessaloniki. Served by Thessaloniki Airport (SKG).", "cities": [{"name": "Thessaloniki", "capital": False}]},
+            {"id": "east_macedonia_thrace", "name": "East Macedonia & Thrace", "shortName": "Thrace & E. Mac.", "fill": "#b4d3f0", "d": "", "summary": "Northeastern Greece bordering Bulgaria and Turkey.", "cities": []},
+            {"id": "west_macedonia", "name": "West Macedonia", "shortName": "W. Macedonia", "fill": "#dceaf8", "d": "", "summary": "Mountainous northwestern mainland region.", "cities": []},
+            {"id": "epirus", "name": "Epirus", "shortName": "Epirus", "fill": "#6aa3d8", "d": "", "summary": "Northwestern coastal and mountain region facing the Ionian Sea.", "cities": []},
+            {"id": "thessaly", "name": "Thessaly", "shortName": "Thessaly", "fill": "#eef5fc", "d": "", "summary": "Central mainland plains, Meteora and Sporades islands.", "cities": []},
+            {"id": "ionian_islands", "name": "Ionian Islands", "shortName": "Ionian Is.", "fill": "#2e6fb5", "d": "", "summary": "Western island chain including Corfu, Kefalonia and Zakynthos. Served by Corfu Airport (CFU).", "cities": [{"name": "Corfu", "capital": False}]},
+            {"id": "west_greece", "name": "Western Greece", "shortName": "W. Greece", "fill": "#8bbbe6", "d": "", "summary": "Patras and western Peloponnese / mainland coast.", "cities": []},
+            {"id": "central_greece", "name": "Central Greece", "shortName": "Central Greece", "fill": "#b4d3f0", "d": "", "summary": "Mainland heartland including Delphi and Evia.", "cities": []},
+            {"id": "peloponnese", "name": "Peloponnese", "shortName": "Peloponnese", "fill": "#6aa3d8", "d": "", "summary": "Southern peninsula including Nafplio, Sparta and Kalamata.", "cities": []},
+            {"id": "north_aegean", "name": "North Aegean", "shortName": "N. Aegean", "fill": "#4a89c8", "d": "", "summary": "Eastern Aegean islands including Lesbos, Chios and Samos.", "cities": []},
+            {"id": "south_aegean", "name": "South Aegean", "shortName": "S. Aegean", "fill": "#8bbbe6", "d": "", "summary": "Cyclades (Santorini, Mykonos) and Dodecanese (Rhodes, Kos). Served by Rhodes Airport (RHO).", "cities": [{"name": "Rhodes", "capital": False}, {"name": "Santorini", "capital": False}]},
+            {"id": "crete", "name": "Crete", "shortName": "Crete", "fill": "#4a89c8", "d": "", "summary": "Greece's largest island (Heraklion, Chania). Served by Heraklion Airport (HER).", "cities": [{"name": "Heraklion", "capital": False}]},
+        ],
+        "cities": [
+            {"name": "Athens", "x": 0, "y": 0, "capital": True},
+            {"name": "Thessaloniki", "x": 0, "y": 0, "capital": False},
+            {"name": "Heraklion", "x": 0, "y": 0, "capital": False},
+            {"name": "Rhodes", "x": 0, "y": 0, "capital": False},
+            {"name": "Santorini", "x": 0, "y": 0, "capital": False},
+            {"name": "Corfu", "x": 0, "y": 0, "capital": False},
+        ],
+        "airports": [
+            {"code": "ATH", "name": "Athens International Airport", "role": "Primary Greek gateway · Aegean hub", "regionId": "attica", "x": 0, "y": 0, "hasSheet": False},
+            {"code": "SKG", "name": "Thessaloniki Airport Makedonia", "role": "Northern Greece international gateway", "regionId": "central_macedonia", "x": 0, "y": 0, "hasSheet": False},
+            {"code": "HER", "name": "Heraklion Airport (Crete)", "role": "Main Crete international gateway", "regionId": "crete", "x": 0, "y": 0, "hasSheet": False},
+            {"code": "RHO", "name": "Rhodes International Airport", "role": "Dodecanese international gateway", "regionId": "south_aegean", "x": 0, "y": 0, "hasSheet": False},
+            {"code": "CFU", "name": "Corfu International Airport", "role": "Ionian Islands international gateway", "regionId": "ionian_islands", "x": 0, "y": 0, "hasSheet": False},
+        ],
+    },
+    {
+        "slug": "austria",
+        "code": "AT",
+        "viewBox": "0 0 800 620",
+        "names": {
+            "en": "Austria", "fr": "Autriche", "de": "Österreich",
+            "es": "Austria", "it": "Austria", "ja": "オーストリア", "ko": "오스트리아",
+        },
+        "titles": {
+            "en": "Austria Interactive Pet Travel Map",
+            "fr": "Carte interactive voyage avec animal : Autriche",
+            "de": "Interaktive Haustier-Reisekarte: Österreich",
+            "es": "Mapa interactivo de viaje con mascotas: Austria",
+            "it": "Mappa interattiva viaggio con animali: Austria",
+            "ja": "オーストリア ペット旅行インタラクティブ地図",
+            "ko": "오스트리아 반려동물 여행 인터랙티브 지도",
+        },
+        "facts": [
+            ("Authority", "BMASGPK · AGES · BMF Customs"),
+            ("Rules", "EU Reg. 2026/131"),
+            ("Breed rules", "State-level (Vienna, NÖ, OÖ)"),
+            ("Main hub", "Vienna Airport (VIE)"),
+        ],
+        "overviewText": "Austria applies uniform EU pet import rules nationwide, while local dog-handling rules (listed-breed Hundeführschein, leash and muzzle rules) are set by each of the 9 federal states (Bundesländer).",
+        "officialNote": "National border import rules are identical across all 9 Bundesländer. Check state-specific dog rules in Vienna, Lower Austria and Upper Austria before arrival.",
+        "insets": [],
+        "regions": [
+            {"id": "vienna", "name": "Vienna (Wien)", "shortName": "Vienna", "fill": "#c94646", "d": "", "summary": "Capital federal state. Listed-breed licence (Hundeführschein) and public-transport muzzle/leash rules apply locally.", "cities": [{"name": "Vienna", "capital": True}]},
+            {"id": "lower_austria", "name": "Lower Austria", "shortName": "Lower Austria", "fill": "#f2ece4", "d": "", "summary": "Surrounds Vienna and hosts Vienna International Airport (VIE) at Schwechat.", "cities": []},
+            {"id": "upper_austria", "name": "Upper Austria", "shortName": "Upper Austria", "fill": "#dc6868", "d": "", "summary": "Northern state including Linz and Hallstatt in the Salzkammergut.", "cities": [{"name": "Linz", "capital": False}, {"name": "Hallstatt", "capital": False}]},
+            {"id": "burgenland", "name": "Burgenland", "shortName": "Burgenland", "fill": "#e89292", "d": "", "summary": "Easternmost federal state bordering Hungary and Slovakia.", "cities": []},
+            {"id": "styria", "name": "Styria (Steiermark)", "shortName": "Styria", "fill": "#f7f3ee", "d": "", "summary": "Southeastern state including Graz. Served by Graz Airport (GRZ).", "cities": [{"name": "Graz", "capital": False}]},
+            {"id": "carinthia", "name": "Carinthia (Kärnten)", "shortName": "Carinthia", "fill": "#dc6868", "d": "", "summary": "Southern Alpine lake state bordering Italy and Slovenia.", "cities": []},
+            {"id": "salzburg", "name": "Salzburg", "shortName": "Salzburg", "fill": "#e89292", "d": "", "summary": "Alpine state of Salzburg. Served by Salzburg Airport (SZG).", "cities": [{"name": "Salzburg", "capital": False}]},
+            {"id": "tyrol", "name": "Tyrol (Tirol)", "shortName": "Tyrol", "fill": "#c94646", "d": "", "summary": "Western Alpine state including Innsbruck. Served by Innsbruck Airport (INN).", "cities": [{"name": "Innsbruck", "capital": False}]},
+            {"id": "vorarlberg", "name": "Vorarlberg", "shortName": "Vorarlberg", "fill": "#f2ece4", "d": "", "summary": "Westernmost state bordering Switzerland, Liechtenstein and Germany.", "cities": []},
+        ],
+        "cities": [
+            {"name": "Vienna", "x": 0, "y": 0, "capital": True},
+            {"name": "Salzburg", "x": 0, "y": 0, "capital": False},
+            {"name": "Innsbruck", "x": 0, "y": 0, "capital": False},
+            {"name": "Graz", "x": 0, "y": 0, "capital": False},
+            {"name": "Linz", "x": 0, "y": 0, "capital": False},
+            {"name": "Hallstatt", "x": 0, "y": 0, "capital": False},
+        ],
+        "airports": [
+            {"code": "VIE", "name": "Vienna International Airport", "role": "Primary Austrian gateway · Austrian Airlines hub", "regionId": "lower_austria", "x": 0, "y": 0, "hasSheet": False},
+            {"code": "SZG", "name": "Salzburg Airport", "role": "Alpine international gateway", "regionId": "salzburg", "x": 0, "y": 0, "hasSheet": False},
+            {"code": "INN", "name": "Innsbruck Airport", "role": "Tyrol international gateway", "regionId": "tyrol", "x": 0, "y": 0, "hasSheet": False},
+            {"code": "GRZ", "name": "Graz Airport", "role": "Styria international gateway", "regionId": "styria", "x": 0, "y": 0, "hasSheet": False},
+        ],
+    },
+    {
+        "slug": "belgium",
+        "code": "BE",
+        "viewBox": "0 0 800 620",
+        "names": {
+            "en": "Belgium", "fr": "Belgique", "de": "Belgien",
+            "es": "Bélgica", "it": "Belgio", "ja": "ベルギー", "ko": "벨기에",
+        },
+        "titles": {
+            "en": "Belgium Interactive Pet Travel Map",
+            "fr": "Carte interactive voyage avec animal : Belgique",
+            "de": "Interaktive Haustier-Reisekarte: Belgien",
+            "es": "Mapa interactivo de viaje con mascotas: Bélgica",
+            "it": "Mappa interattiva viaggio con animali: Belgio",
+            "ja": "ベルギー ペット旅行インタラクティブ地図",
+            "ko": "벨기에 반려동물 여행 인터랙티브 지도",
+        },
+        "facts": [
+            ("Authority", "AFSCA / FAVV · FPS Health"),
+            ("Rules", "EU Reg. 2026/131"),
+            ("Breed ban", "No federal dog breed ban"),
+            ("Main hub", "Brussels Airport (BRU)"),
+        ],
+        "overviewText": "Belgium applies EU pet import rules federally under AFSCA/FAVV and FPS Health across Flanders, Wallonia and Brussels-Capital, with regional animal-welfare registration (DogID/CatID) for long-term stays.",
+        "officialNote": "Federal border entry rules are uniform nationwide. Designated Travellers' Points of Entry include Brussels (BRU), Charleroi (CRL) and Liège (LGG).",
+        "insets": [],
+        "regions": [
+            {"id": "flanders", "name": "Flanders", "shortName": "Flanders", "fill": "#e8c65a", "d": "", "summary": "Northern Dutch-speaking region including Antwerp, Bruges and Ghent. Hosts Brussels Airport (BRU) at Zaventem.", "cities": [{"name": "Antwerp", "capital": False}, {"name": "Bruges", "capital": False}, {"name": "Ghent", "capital": False}]},
+            {"id": "wallonia", "name": "Wallonia", "shortName": "Wallonia", "fill": "#d45c5c", "d": "", "summary": "Southern French-speaking region including Liège and Namur. Served by Charleroi (CRL) and Liège (LGG) airports.", "cities": [{"name": "Liège", "capital": False}, {"name": "Namur", "capital": False}]},
+            {"id": "brussels", "name": "Brussels-Capital", "shortName": "Brussels", "fill": "#344256", "d": "", "summary": "Bilingual capital region at the heart of Belgium, linked directly to Brussels Airport (BRU).", "cities": [{"name": "Brussels", "capital": True}]},
+        ],
+        "cities": [
+            {"name": "Brussels", "x": 0, "y": 0, "capital": True},
+            {"name": "Antwerp", "x": 0, "y": 0, "capital": False},
+            {"name": "Bruges", "x": 0, "y": 0, "capital": False},
+            {"name": "Ghent", "x": 0, "y": 0, "capital": False},
+            {"name": "Liège", "x": 0, "y": 0, "capital": False},
+            {"name": "Namur", "x": 0, "y": 0, "capital": False},
+        ],
+        "airports": [
+            {"code": "BRU", "name": "Brussels Airport (Zaventem)", "role": "Primary AFSCA gateway · Brussels Airlines hub", "regionId": "flanders", "x": 0, "y": 0, "hasSheet": False},
+            {"code": "CRL", "name": "Brussels South Charleroi Airport", "role": "Wallonia international passenger gateway", "regionId": "wallonia", "x": 0, "y": 0, "hasSheet": False},
+            {"code": "LGG", "name": "Liège Airport", "role": "Eastern Belgium international cargo & TPE", "regionId": "wallonia", "x": 0, "y": 0, "hasSheet": False},
+        ],
+    },
 ]
 
 SWITCH_TABS = [
@@ -526,6 +727,10 @@ SWITCH_TABS = [
     ("portugal", "Portugal Map"),
     ("switzerland", "Switzerland Map"),
     ("netherlands", "Netherlands Map"),
+    ("ireland", "Ireland Map"),
+    ("greece", "Greece Map"),
+    ("austria", "Austria Map"),
+    ("belgium", "Belgium Map"),
     ("japan", "Japan Map"),
     ("south-korea", "Korea Map"),
     ("australia", "Australia Map"),
@@ -567,9 +772,9 @@ def build_hreflang_block(slug: str) -> str:
 
 # GEO_PATHS: real Natural Earth 10m admin-1 outlines (topology-aware simplification, shared borders, no gaps)
 GEO = json.loads((Path(__file__).resolve().parent / 'pcc2_country_geo_paths.json').read_text(encoding='utf-8'))
-LABELS = {'portugal': {'norte': (470, 95), 'centro': (452, 300), 'lisboa': None, 'alentejo': (432, 452), 'algarve': (352, 566), 'madeira': None, 'azores': None}, 'switzerland': {'geneva': None, 'vaud': (160, 262), 'valais': (262, 372), 'bern': None, 'basel': None, 'lucerne': None, 'zurich': None, 'ticino': (470, 362), 'graubunden': (600, 282)}, 'netherlands': {'groningen': (486, 92), 'friesland': (368, 122), 'drenthe': (470, 168), 'overijssel': (446, 256), 'flevoland': (333, 232), 'north-holland': (262, 206), 'utrecht': None, 'south-holland': (232, 398), 'gelderland': (388, 336), 'zeeland': (104, 490), 'north-brabant': (262, 432), 'limburg': (392, 520)}}
-CITY = {'portugal': {'Porto': (-9, -4, 'end'), 'Coimbra': (9, 4, 'start'), 'Sintra': (9, -5, 'start'), 'Lisbon': (-10, 15, 'end'), 'Faro': (-9, 12, 'end')}, 'switzerland': {'Basel': (9, 12, 'start'), 'Zurich': (9, 5, 'start'), 'Bern': (9, 4, 'start'), 'Lucerne': (9, 5, 'start'), 'Interlaken': (9, 4, 'start'), 'Geneva': (2, 24, 'middle'), 'Zermatt': (9, 4, 'start')}, 'netherlands': {'Amsterdam': (9, -5, 'start'), 'Rotterdam': (2, 18, 'middle'), 'The Hague': (-9, 4, 'end'), 'Utrecht': (9, -4, 'start'), 'Eindhoven': (-9, 13, 'end'), 'Maastricht': (9, 4, 'start')}}
-AP = {'portugal': {'OPO': (292, 128), 'LIS': (252, 404), 'FAO': (418, 622), 'FNC': (172, 566)}, 'switzerland': {'ZRH': (470, 52), 'GVA': (52, 440), 'BSL': (232, 30)}, 'netherlands': {'AMS': (168, 286), 'RTM': (118, 356), 'EIN': (372, 492)}}
+LABELS = {'portugal': {'norte': (470, 95), 'centro': (452, 300), 'lisboa': None, 'alentejo': (432, 452), 'algarve': (352, 566), 'madeira': None, 'azores': None}, 'switzerland': {'geneva': None, 'vaud': (160, 262), 'valais': (262, 372), 'bern': None, 'basel': None, 'lucerne': None, 'zurich': None, 'ticino': (470, 362), 'graubunden': (600, 282)}, 'netherlands': {'groningen': (486, 92), 'friesland': (368, 122), 'drenthe': (470, 168), 'overijssel': (446, 256), 'flevoland': (333, 232), 'north-holland': (262, 206), 'utrecht': None, 'south-holland': (232, 398), 'gelderland': (388, 336), 'zeeland': (104, 490), 'north-brabant': (262, 432), 'limburg': (392, 520)}, 'ireland': {'ulster': (435, 118), 'connacht': (332, 252), 'leinster': (492, 362), 'munster': (372, 474)}, 'greece': {'east_macedonia_thrace': (482, 68), 'central_macedonia': (340, 96), 'west_macedonia': (235, 144), 'epirus': (196, 206), 'thessaly': (288, 214), 'central_greece': (296, 282), 'west_greece': (238, 344), 'peloponnese': (305, 404), 'attica': None, 'ionian_islands': (138, 298), 'north_aegean': (556, 240), 'south_aegean': (576, 434), 'crete': (430, 566)}, 'austria': {'vorarlberg': (72, 376), 'tyrol': (206, 412), 'salzburg': None, 'carinthia': (454, 444), 'upper_austria': (464, 266), 'styria': (556, 366), 'lower_austria': (616, 210), 'vienna': None, 'burgenland': (712, 342)}, 'belgium': {'flanders': (300, 128), 'wallonia': (508, 412), 'brussels': None}}
+CITY = {'portugal': {'Porto': (-9, -4, 'end'), 'Coimbra': (9, 4, 'start'), 'Sintra': (9, -5, 'start'), 'Lisbon': (-10, 15, 'end'), 'Faro': (-9, 12, 'end')}, 'switzerland': {'Basel': (9, 12, 'start'), 'Zurich': (9, 5, 'start'), 'Bern': (9, 4, 'start'), 'Lucerne': (9, 5, 'start'), 'Interlaken': (9, 4, 'start'), 'Geneva': (2, 24, 'middle'), 'Zermatt': (9, 4, 'start')}, 'netherlands': {'Amsterdam': (9, -5, 'start'), 'Rotterdam': (2, 18, 'middle'), 'The Hague': (-9, 4, 'end'), 'Utrecht': (9, -4, 'start'), 'Eindhoven': (-9, 13, 'end'), 'Maastricht': (9, 4, 'start')}, 'ireland': {'Dublin': (10, 14, 'start'), 'Cork': (10, -4, 'start'), 'Galway': (-10, 4, 'end'), 'Limerick': (10, 4, 'start'), 'Killarney': (-10, 4, 'end'), 'Kilkenny': (10, 4, 'start')}, 'greece': {'Athens': (10, -8, 'start'), 'Thessaloniki': (10, 4, 'start'), 'Heraklion': (10, -8, 'start'), 'Rhodes': (10, -6, 'start'), 'Santorini': (-10, 4, 'end'), 'Corfu': (-10, -6, 'end')}, 'austria': {'Vienna': (10, -8, 'start'), 'Salzburg': (10, -6, 'start'), 'Innsbruck': (10, -6, 'start'), 'Graz': (10, -4, 'start'), 'Linz': (10, -6, 'start'), 'Hallstatt': (10, 4, 'start')}, 'belgium': {'Brussels': (-10, -8, 'end'), 'Antwerp': (10, 4, 'start'), 'Bruges': (-10, 4, 'end'), 'Ghent': (-10, 12, 'end'), 'Liège': (10, -6, 'start'), 'Namur': (10, 4, 'start')}}
+AP = {'portugal': {'OPO': (292, 128), 'LIS': (252, 404), 'FAO': (418, 622), 'FNC': (172, 566)}, 'switzerland': {'ZRH': (470, 52), 'GVA': (52, 440), 'BSL': (232, 30)}, 'netherlands': {'AMS': (168, 286), 'RTM': (118, 356), 'EIN': (372, 492)}, 'ireland': {'DUB': (635, 294), 'SNN': (272, 412), 'ORK': (378, 578)}, 'greece': {'ATH': (458, 356), 'SKG': (410, 154), 'HER': (544, 578), 'RHO': (666, 512), 'CFU': (92, 236)}, 'austria': {'VIE': (752, 278), 'SZG': (306, 278), 'INN': (154, 338), 'GRZ': (646, 442)}, 'belgium': {'BRU': (470, 186), 'CRL': (332, 344), 'LGG': (638, 304)}}
 
 def apply_geo(m):
     slug = m["slug"]; g = GEO[slug]
@@ -665,7 +870,7 @@ def render_map_page(mcfg: dict, lang: str) -> str:
     # Map switcher tabs (only link to existing localized maps or EN maps)
     tabs_html = [f'<a class="msw-tab world-back" href="{esc(world_url)}"><span>{esc(ui["worldMapBack"])}</span></a>']
     for t_slug, t_lbl in SWITCH_TABS:
-        if t_slug in ("portugal", "switzerland", "netherlands"):
+        if t_slug in ("portugal", "switzerland", "netherlands", "ireland", "greece", "austria", "belgium"):
             t_href = f"{pref}/countries/{t_slug}-map.html"
         else:
             # Existing maps exist in en, fr, de, es, it, ja (not ko)
@@ -745,13 +950,19 @@ def render_map_page(mcfg: dict, lang: str) -> str:
     out, n = re.subn(r"<main\b[^>]*>.*?</main>", lambda _: main_html, out, count=1, flags=re.S)
     assert n == 1, f"Failed to replace <main> in {lang}/{slug}-map"
 
-    out = re.sub(r'ppc-metro\.js\?v=[A-Za-z0-9._-]+', 'ppc-metro.js?v=20261223pr58', out)
+    out = re.sub(r'ppc-metro\.js\?v=[A-Za-z0-9._-]+', 'ppc-metro.js?v=20261224lota', out)
+    out = re.sub(r'pcc2-theme\.css\?v=[A-Za-z0-9._-]+', 'pcc2-theme.css?v=20261224hero3', out)
     return out
 
 
 def main():
     count = 0
+    only = None
+    if "--only" in sys.argv:
+        only = set(sys.argv[sys.argv.index("--only") + 1].split(","))
     for mcfg in MAPS:
+        if only and mcfg["slug"] not in only:
+            continue
         for lang in LANGS:
             html_out = render_map_page(mcfg, lang)
             rel = f"{lang}/countries/{mcfg['slug']}-map.html" if lang != "en" else f"countries/{mcfg['slug']}-map.html"
