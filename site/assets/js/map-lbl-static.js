@@ -22,7 +22,7 @@
     const vp=window.innerWidth||w;
     const mobile=vp<=500 || w<500;
     const vb=(m.viewBox && m.viewBox.baseVal && m.viewBox.baseVal.width) || plan.mapW || 975;
-    const k=vb/(plan.mapW||975);
+    const baseW=(CFG.view&&CFG.view[2])||plan.mapW||975; const k=vb/baseW;
     function score(t){
       const dk=Math.abs((t.k||1)-k);
       const dv=t.vp!=null ? Math.abs(t.vp-vp)/2000 : 0;
