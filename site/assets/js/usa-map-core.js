@@ -371,5 +371,5 @@ function render(html){const p=$("#panel");p.innerHTML=html;p.scrollTop=0;applySt
  if(innerWidth<=900&&cur)p.scrollIntoView({behavior:"smooth",block:"start"});
 }
 /* ---------- view box: zoomTo (state select on phones) + free zoom/pan (no d3) ---------- */
-const FULL=[-150, -45, 1205, 725],MAP_X=FULL[0],MAP_Y=FULL[1],MAP_H=FULL[3],MAXZ=8,MINW=FULL[2]/MAXZ;let vb=FULL.slice(),animId=0;
+const FULL=[-97, -10, 1122, 639],MAP_X=FULL[0],MAP_Y=FULL[1],MAP_H=FULL[3],MAXZ=8,MINW=FULL[2]/MAXZ;let vb=FULL.slice(),animId=0;
 /* clamp: never wider than FULL, never closer than 8x, keep the 975:610 ratio, no panning into empty space */

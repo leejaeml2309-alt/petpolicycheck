@@ -633,3 +633,17 @@ html[data-lbl="C"] #usa-map .legend .lg-ap{color:#8ED4C8}
  #usa-map .steps button,#country-map .steps button{font-size:.74rem;padding:5px 8px 5px 5px;gap:6px}
  #usa-map .steps button b,#country-map .steps button b{width:22px;height:22px;font-size:.72rem}
 }
+
+/* usa-map tight framing (24 Dec 2026): on desktop the map card stretches to the taller side panel;
+   anchor the SVG to the top of .mapwrap so there is no wasted space above the map. */
+@media (min-width: 861px) {
+  html body.pcc2-theme #usa-map.app.pcm-cockpit > section.card.mapcard > .mapwrap,
+  html body #usa-map .mapwrap { flex: 0 0 auto !important; align-items: flex-start !important; }
+  /* keep the note + label legend at the bottom of the stretched card (as before) */
+  html body.pcc2-theme #usa-map.app.pcm-cockpit > section.card.mapcard > .mapwrap + .mapnote { margin-top: auto !important; }
+}
+/* desktop zoom controls anchored to the bottom-right of the (now map-height) .mapwrap, below the
+   East-Coast callout pills (VT…MD) and right of Florida, so they never cover a state or pill. */
+@media (min-width: 901px) {
+  html body #usa-map .mapwrap > .zoom, html body #usa-map .zoom { bottom: 3% !important; }
+}
