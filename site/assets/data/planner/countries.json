@@ -4418,5 +4418,43 @@
     "verified_date": "2026-12-24",
     "verification_status": "verified_official",
     "verification_as_stated": "Official rules read on mpi.govt.nz, epa.govt.nz, mcert.govt.nz, airnewzealandcargo.com, airnewzealand.co.nz and cdc.gov on 2026-12-24 (25 HTTP 200 sources)."
+  },
+  {
+    "id": "BR",
+    "name": "Brazil",
+    "page_url": "/countries/brazil.html",
+    "scope_as_stated": "Portaria MAPA nº 741/2024 (MERCOSUL/GMC/RES. nº 20/24): CVI valid 60 days, 21-day wait after primary rabies vaccination, antiparasitic treatment within 15 days and clinical exam within 10 days before CVI issuance; no import permit, no RNATT, no quarantine if compliant. CDC High-Risk US return.",
+    "requirements_keys": [
+      "microchip",
+      "rabies_vaccine",
+      "rabies_wait",
+      "titer_test",
+      "health_certificate",
+      "endorsement",
+      "import_permit",
+      "quarantine",
+      "parasite_treatment",
+      "banned_breeds",
+      "cabin_into",
+      "key_deadlines"
+    ],
+    "requirements_from_pcc_fees_rules": "pcc_fees_rules_destinations_BR",
+    "region": "South America",
+    "rabies_status": "high_risk_cdc",
+    "quarantine": "none_if_compliant",
+    "titer_entry": false,
+    "titer_return_us": true,
+    "permit_required": false,
+    "cvi_validity_days": 60,
+    "currency": "BRL",
+    "official_source_urls": [
+      "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/entrar-no-brasil",
+      "https://www.gov.br/agricultura/pt-br/assuntos/vigilancia-agropecuaria/animais-estimacao/portaria-mapa-no-741_2024-caninos-e-felinos-domesticos-1.pdf",
+      "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-brazil",
+      "https://www.cdc.gov/importation/dogs/high-risk-countries.html"
+    ],
+    "verified_date": "2026-12-24",
+    "verification_status": "verified_official",
+    "verification_as_stated": "Official rules read on gov.br (MAPA/VIGIAGRO), aphis.usda.gov, cdc.gov and airline sites on 2026-12-24."
   }
 ]
