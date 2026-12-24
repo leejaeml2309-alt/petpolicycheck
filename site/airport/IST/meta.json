@@ -1,0 +1,16 @@
+{
+  "iata": "IST",
+  "city": "Istanbul",
+  "name": "Istanbul Airport",
+  "country": "TR",
+  "verified_at": "2026-12-24",
+  "languages": [
+    "en",
+    "fr",
+    "de",
+    "es",
+    "it",
+    "ja",
+    "ko"
+  ]
+}
