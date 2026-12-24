@@ -36,7 +36,9 @@ HALL = 44.0
 BR = 6
 ANG = [-90 + 60 * k for k in range(BR)]   # screen degrees, 0 = right, 90 = down
 LAB_FS, GATE_FS = 36.0, 25.2               # label / gate-number font sizes (CSS .sf-svg--stars)
-LAB_OFF = 34.0                            # label start distance from the plane centre
+LAB_OFF = 34.0                            # diagonal-branch label offset from the plane centre
+VLAB_OFF = 26.0                           # vertical-branch label: left edge distance from the plane centre (> pad r 15 + margin)
+                           # label start distance from the plane centre
 RING_STEP = 122
 RINGS_OUT = [226.0, 348.0, 470.0]          # outer ring radius
 MIN_GAP = 5.0                             # min gap between two label boxes (SVG units)
@@ -117,20 +119,34 @@ def plane_positions(slugs):
         out.append((slug, b, slot, radii[slot]))
     return out, radii
 
-def label_geom(ang, px, py, w):
-    # compact mode: vertical-branch labels centred above (top) / below (bottom) the plane;
-    # diagonal-branch labels sit beside the plane on the side facing away from the vertical branch.
+def label_geom(ang, px, py, w, r=None, slot=None, key=None):
+    # Marc 24/12/2026 (ask-wyfoy6): no label may be crossed by a branch line or a plane circle.
+    # Diagonal branches: labels beside the plane on the outer-horizontal side, shifted vertically AWAY
+    # from their own spoke (2h/10h below the plane, 4h/8h above it) -> exact left/right mirror symmetry.
+    # Vertical branches (12h/6h): labels beside the plane on the right (text-anchor start, left edge
+    # > pad radius + margin). Exceptions where the neighbouring diagonal planes sit right next to the
+    # innermost vertical plane: E1/P1 (12h) lifted above, the innermost 6h planes lowered, and the
+    # second 6h plane of each star lowered a little so it clears the lowered Southwest label.
     fs = LAB_FS
+    inner = slot == 0
     if ang == -90:
-        anc, lx, ly = 'middle', px, py - 0.95 * fs
+        anc, lx = 'start', px + VLAB_OFF
+        ly = py - (1.75 if inner and key in ('E', 'P') else 0.65) * fs
     elif ang == 90:
-        anc, lx, ly = 'middle', px, py + 1.55 * fs
+        anc, lx = 'start', px + VLAB_OFF
+        if inner:
+            k = 2.28
+        elif slot == 1:
+            k = 1.15
+        else:
+            k = 0.35
+        ly = py + k * fs
     elif ang in (-30, 30):
         anc, lx = 'start', px + LAB_OFF
-        ly = py + (0.95 * fs if ang == -30 else -0.55 * fs)
+        ly = py + (0.95 * fs if ang == -30 else -0.66 * fs)
     else:
         anc, lx = 'end', px - LAB_OFF
-        ly = py + (0.95 * fs if ang == 150 else -0.55 * fs)
+        ly = py + (0.95 * fs if ang == 210 else -0.66 * fs)
     x0 = lx if anc == 'start' else (lx - w if anc == 'end' else lx - w / 2)
     return anc, lx, ly, (x0, ly - 0.82 * fs, x0 + w, ly + 0.26 * fs)
 
@@ -165,7 +181,7 @@ def star_svg(reg, by, planes_word, key_titles):
         gate = '%s%d' % (key, i + 1)
         short = CFG['short'][slug]
         w = label_w(gate, short)
-        anc, lx, ly, box = label_geom(ang, px, py, w)
+        anc, lx, ly, box = label_geom(ang, px, py, w, r, slot, key)
         boxes.append((slug, box))
         extra = ' data-susp="1"' if slug in susp else ''
         out.append('<a class="sf-plane is-%s" href="%s.html" data-slug="%s" data-name="%s" data-short="%s"%s aria-label="%s — open cabin and hold rules">'
