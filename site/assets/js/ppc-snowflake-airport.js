@@ -44,7 +44,7 @@
     var ns = Math.max(st.fit, Math.min(st.max, st.s * f)), k = ns / st.s;
     st.tx = cx - (cx - st.tx) * k; st.ty = cy - (cy - st.ty) * k; st.s = ns; apply();
   }
-  /* 2026-12-11 (Marc): three regional stars. Desktop = one row, mobile (<= 820 px) = stacked; the builder
+  /* 2026-12-11 (Marc): three regional stars. Desktop = one row, mobile (<= 820 px) = stacked (since 2026-12-24 both layouts are stacked for 67 airlines); the builder
      writes both layouts (data-row / data-col on the svg, data-row-t / data-col-t on each star). */
   var stars = [].slice.call(svg.querySelectorAll(".sf-star"));
   function arrange(mob) {
@@ -58,7 +58,9 @@
     var vw = vp.clientWidth || 1000, mob = window.innerWidth <= 820, vh;
     arrange(mob);
     stage.style.width = W + "px"; stage.style.height = H + "px";
-    if (mob) {
+    /* WDDE-210: stacked stars (tall map, H > W) -> the viewport takes the map's aspect ratio on desktop too,
+       so the whole airport is shown at full width on load (labels stay legible). */
+    if (mob || H > W) {
       vh = Math.round(vw * H / W);
     } else {
       var top = vp.getBoundingClientRect().top + (window.pageYOffset || 0);
@@ -124,6 +126,88 @@
   vp.addEventListener("dragstart", function (e) { e.preventDefault(); });
   var rz; window.addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(layout, 120); });
 
+  /* WDDE-210 (2026-12-24): the Snowflake Airport is now on the 7 language versions of /airlines/.
+     UI strings below; the rule texts stay as copied from the airline pages. */
+  var LANG = (document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase();
+  var UI = {
+    en: { crates: "Compatible IATA crates →", count: function (n) { return n + " airlines"; }, none: "No airline found", one: "<b>1 match</b> · press Enter", many: function (n) { return "<b>" + n + " matches</b>"; },
+      gate: "Gate ", conc: " · Star ", open: "Open full airline guide →", src: "Official source ↗", unver: "Not yet verified",
+      cabH: "Cabin · under-seat ", holdH: "Hold / cargo ", cabA: "Cabin rules", holdA: "Hold and cargo rules",
+      pic: "Pets in cabin", size: "Max carrier size", weight: "Max weight (pet + carrier)", ctype: "Carrier type (soft / hard)", ctypeNA: "Not stated on this airline’s page", species: "Species accepted",
+      carriers: "Compatible under-seat carriers →", bags: "Checked bag vs cargo", hsize: "Hold crate size", hweight: "Hold weight", crate: "IATA / rigid crate rule", crateNA: "No crate wording on this airline’s page",
+      breed: "Breed restrictions", snub: "Snub-nosed rule · comparison page", season: "Seasonal / temperature", seasonNA: "Not stated on this airline’s page", snSeason: "Season / temperature · comparison page",
+      route: "Route notes:", note: "Rules copied from the PetPolicyCheck airline page. Confirm with the airline before you book.",
+      noCab: "Not applicable — no cabin pets (Pets in cabin: No)", notListed: "Not listed on this airline’s page", notListedCab: "Not listed for the cabin on this airline’s page",
+      diaA: "Aircraft cutaway: cabin under-seat zone ", diaB: ", hold or cargo zone ", diaCab: "CABIN · UNDER-SEAT", diaCabV: "Pets in cabin: ", diaHold: "HOLD / CARGO", diaHoldV: "Checked bag / cargo: ",
+      susp: "Suspended", suspNote: "Pet transport is currently suspended by this airline. See the airline guide for details.", yes: "Yes", no: "No" },
+    es: { crates: "Jaulas IATA compatibles →", count: function (n) { return n + " aerolíneas"; }, none: "No se encontró ninguna aerolínea", one: "<b>1 resultado</b> · pulse Intro", many: function (n) { return "<b>" + n + " resultados</b>"; },
+      gate: "Puerta ", conc: " · Estrella ", open: "Abrir la guía completa de la aerolínea →", src: "Fuente oficial ↗", unver: "Aún sin verificar",
+      cabH: "Cabina · bajo el asiento ", holdH: "Bodega / carga ", cabA: "Reglas de cabina", holdA: "Reglas de bodega y carga",
+      pic: "Mascotas en cabina", size: "Tamaño máximo del transportín", weight: "Peso máximo (mascota + transportín)", ctype: "Tipo de transportín (blando / rígido)", ctypeNA: "No indicado en la página de esta aerolínea", species: "Especies aceptadas",
+      carriers: "Transportines compatibles bajo el asiento →", bags: "Equipaje facturado vs carga", hsize: "Tamaño de la jaula de bodega", hweight: "Peso en bodega", crate: "Regla de jaula IATA / rígida", crateNA: "Sin indicaciones sobre la jaula en la página de esta aerolínea",
+      breed: "Restricciones de raza", snub: "Regla para hocico chato · página comparativa", season: "Temporada / temperatura", seasonNA: "No indicado en la página de esta aerolínea", snSeason: "Temporada / temperatura · página comparativa",
+      route: "Notas de ruta:", note: "Reglas copiadas de la página de la aerolínea en PetPolicyCheck. Confirme con la aerolínea antes de reservar.",
+      noCab: "No aplicable — sin mascotas en cabina (Mascotas en cabina: No)", notListed: "No indicado en la página de esta aerolínea", notListedCab: "No indicado para la cabina en la página de esta aerolínea",
+      diaA: "Corte del avión: zona de cabina bajo el asiento ", diaB: ", zona de bodega o carga ", diaCab: "CABINA · BAJO EL ASIENTO", diaCabV: "Mascotas en cabina: ", diaHold: "BODEGA / CARGA", diaHoldV: "Equipaje facturado / carga: ",
+      susp: "Suspendido", suspNote: "Esta aerolínea tiene suspendido actualmente el transporte de mascotas. Consulte la guía de la aerolínea para más detalles.", yes: "Sí", no: "No", statusMap: { "See rules": "Ver reglas", "Check with airline": "Consultar aerolínea", "Cargo only": "Solo carga", "Freight only": "Solo carga", "Domestic only": "Solo vuelos nacionales", "Cargo": "Carga" } },
+    fr: { crates: "Caisses IATA compatibles →", count: function (n) { return n + " compagnies"; }, none: "Aucune compagnie trouvée", one: "<b>1 résultat</b> · appuyez sur Entrée", many: function (n) { return "<b>" + n + " résultats</b>"; },
+      gate: "Porte ", conc: " · Étoile ", open: "Ouvrir la fiche complète de la compagnie →", src: "Source officielle ↗", unver: "Pas encore vérifié",
+      cabH: "Cabine · sous le siège ", holdH: "Soute / fret ", cabA: "Règles cabine", holdA: "Règles soute et fret",
+      pic: "Animaux en cabine", size: "Taille max. du sac de transport", weight: "Poids max. (animal + sac)", ctype: "Type de sac (souple / rigide)", ctypeNA: "Non indiqué sur la page de cette compagnie", species: "Espèces acceptées",
+      carriers: "Sacs compatibles sous le siège →", bags: "Bagage enregistré vs fret", hsize: "Taille de la caisse en soute", hweight: "Poids en soute", crate: "Règle caisse IATA / rigide", crateNA: "Aucune mention de caisse sur la page de cette compagnie",
+      breed: "Restrictions de race", snub: "Règle races brachycéphales · page comparative", season: "Saison / température", seasonNA: "Non indiqué sur la page de cette compagnie", snSeason: "Saison / température · page comparative",
+      route: "Notes d’itinéraire :", note: "Règles copiées depuis la page de la compagnie sur PetPolicyCheck. Confirmez auprès de la compagnie avant de réserver.",
+      noCab: "Sans objet — pas d’animaux en cabine (Animaux en cabine : Non)", notListed: "Non indiqué sur la page de cette compagnie", notListedCab: "Non indiqué pour la cabine sur la page de cette compagnie",
+      diaA: "Coupe de l’avion : zone cabine sous le siège ", diaB: ", zone soute ou fret ", diaCab: "CABINE · SOUS LE SIÈGE", diaCabV: "Animaux en cabine : ", diaHold: "SOUTE / FRET", diaHoldV: "Bagage enregistré / fret : ",
+      susp: "Suspendu", suspNote: "Le transport d’animaux est actuellement suspendu par cette compagnie. Voir la fiche de la compagnie pour les détails.", yes: "Oui", no: "Non", statusMap: { "See rules": "Voir les règles", "Check with airline": "Vérifier auprès de la compagnie", "Cargo only": "Fret uniquement", "Freight only": "Fret uniquement", "Domestic only": "Vols intérieurs uniquement", "Cargo": "Fret" } },
+    it: { crates: "Trasportini IATA compatibili →", count: function (n) { return n + " compagnie"; }, none: "Nessuna compagnia trovata", one: "<b>1 risultato</b> · prema Invio", many: function (n) { return "<b>" + n + " risultati</b>"; },
+      gate: "Gate ", conc: " · Stella ", open: "Apra la guida completa della compagnia →", src: "Fonte ufficiale ↗", unver: "Non ancora verificato",
+      cabH: "Cabina · sotto il sedile ", holdH: "Stiva / cargo ", cabA: "Regole di cabina", holdA: "Regole di stiva e cargo",
+      pic: "Animali in cabina", size: "Dimensione max del trasportino", weight: "Peso max (animale + trasportino)", ctype: "Tipo di trasportino (morbido / rigido)", ctypeNA: "Non indicato nella pagina di questa compagnia", species: "Specie accettate",
+      carriers: "Trasportini compatibili sotto il sedile →", bags: "Bagaglio registrato vs cargo", hsize: "Dimensione del trasportino in stiva", hweight: "Peso in stiva", crate: "Regola trasportino IATA / rigido", crateNA: "Nessuna indicazione sul trasportino nella pagina di questa compagnia",
+      breed: "Restrizioni di razza", snub: "Regola razze brachicefale · pagina comparativa", season: "Stagione / temperatura", seasonNA: "Non indicato nella pagina di questa compagnia", snSeason: "Stagione / temperatura · pagina comparativa",
+      route: "Note sulla rotta:", note: "Regole copiate dalla pagina della compagnia su PetPolicyCheck. Confermi con la compagnia prima di prenotare.",
+      noCab: "Non applicabile — nessun animale in cabina (Animali in cabina: No)", notListed: "Non indicato nella pagina di questa compagnia", notListedCab: "Non indicato per la cabina nella pagina di questa compagnia",
+      diaA: "Sezione dell’aereo: zona cabina sotto il sedile ", diaB: ", zona stiva o cargo ", diaCab: "CABINA · SOTTO IL SEDILE", diaCabV: "Animali in cabina: ", diaHold: "STIVA / CARGO", diaHoldV: "Bagaglio registrato / cargo: ",
+      susp: "Sospeso", suspNote: "Il trasporto di animali è attualmente sospeso da questa compagnia. Consulti la guida della compagnia per i dettagli.", yes: "Sì", no: "No", statusMap: { "See rules": "Veda le regole", "Check with airline": "Verificare con la compagnia", "Cargo only": "Solo cargo", "Freight only": "Solo cargo", "Domestic only": "Solo voli nazionali", "Cargo": "Cargo" } },
+    de: { crates: "Passende IATA-Boxen →", count: function (n) { return n + " Airlines"; }, none: "Keine Airline gefunden", one: "<b>1 Treffer</b> · Eingabetaste drücken", many: function (n) { return "<b>" + n + " Treffer</b>"; },
+      gate: "Gate ", conc: " · Stern ", open: "Vollständige Airline-Seite öffnen →", src: "Offizielle Quelle ↗", unver: "Noch nicht verifiziert",
+      cabH: "Kabine · unter dem Sitz ", holdH: "Frachtraum / Cargo ", cabA: "Kabinenregeln", holdA: "Frachtraum- und Cargoregeln",
+      pic: "Tiere in der Kabine", size: "Max. Größe der Transporttasche", weight: "Max. Gewicht (Tier + Tasche)", ctype: "Art der Tasche (weich / hart)", ctypeNA: "Auf der Seite dieser Airline nicht angegeben", species: "Akzeptierte Tierarten",
+      carriers: "Passende Taschen für unter den Sitz →", bags: "Aufgegebenes Gepäck vs. Cargo", hsize: "Größe der Box im Frachtraum", hweight: "Gewicht im Frachtraum", crate: "IATA- / Hartbox-Regel", crateNA: "Keine Angabe zur Box auf der Seite dieser Airline",
+      breed: "Rassebeschränkungen", snub: "Regel für kurzköpfige Rassen · Vergleichsseite", season: "Saison / Temperatur", seasonNA: "Auf der Seite dieser Airline nicht angegeben", snSeason: "Saison / Temperatur · Vergleichsseite",
+      route: "Hinweise zur Strecke:", note: "Regeln übernommen von der Airline-Seite auf PetPolicyCheck. Vor der Buchung bei der Airline bestätigen.",
+      noCab: "Nicht zutreffend — keine Tiere in der Kabine (Tiere in der Kabine: Nein)", notListed: "Auf der Seite dieser Airline nicht angegeben", notListedCab: "Für die Kabine auf der Seite dieser Airline nicht angegeben",
+      diaA: "Flugzeugquerschnitt: Kabinenbereich unter dem Sitz ", diaB: ", Frachtraum- oder Cargobereich ", diaCab: "KABINE · UNTER DEM SITZ", diaCabV: "Tiere in der Kabine: ", diaHold: "FRACHTRAUM / CARGO", diaHoldV: "Aufgegebenes Gepäck / Cargo: ",
+      susp: "Ausgesetzt", suspNote: "Der Tiertransport ist bei dieser Airline derzeit ausgesetzt. Details siehe Airline-Seite.", yes: "Ja", no: "Nein", statusMap: { "See rules": "Regeln ansehen", "Check with airline": "Bei der Airline prüfen", "Cargo only": "Nur Cargo", "Freight only": "Nur Cargo", "Domestic only": "Nur Inlandsflüge", "Cargo": "Cargo" } },
+    ja: { crates: "対応するIATAクレート →", count: function (n) { return "航空会社" + n + "社"; }, none: "該当する航空会社が見つかりません", one: "<b>1件一致</b> · Enterキーで表示", many: function (n) { return "<b>" + n + "件一致</b>"; },
+      gate: "ゲート ", conc: " · スター ", open: "航空会社の詳細ガイドを開く →", src: "公式情報 ↗", unver: "未確認",
+      cabH: "機内 · 座席の下 ", holdH: "貨物室 / 貨物 ", cabA: "機内の規定", holdA: "貨物室・貨物の規定",
+      pic: "機内へのペット持ち込み", size: "キャリーの最大サイズ", weight: "最大重量（ペット + キャリー）", ctype: "キャリーの種類（ソフト / ハード）", ctypeNA: "この航空会社のページに記載なし", species: "受け入れ可能な動物",
+      carriers: "座席の下に収まるキャリー →", bags: "受託手荷物 vs 貨物", hsize: "貨物室用クレートのサイズ", hweight: "貨物室の重量", crate: "IATA / ハードクレートの規定", crateNA: "この航空会社のページにクレートに関する記載なし",
+      breed: "犬種・猫種の制限", snub: "短頭種の規定 · 比較ページ", season: "季節 / 温度", seasonNA: "この航空会社のページに記載なし", snSeason: "季節 / 温度 · 比較ページ",
+      route: "路線に関する注意：", note: "規定はPetPolicyCheckの航空会社ページから転載しています。予約前に航空会社にご確認ください。",
+      noCab: "該当なし — 機内持ち込み不可（機内へのペット持ち込み：不可）", notListed: "この航空会社のページに記載なし", notListedCab: "この航空会社のページに機内についての記載なし",
+      diaA: "機内断面図：座席下の機内エリア ", diaB: "、貨物室・貨物エリア ", diaCab: "機内 · 座席の下", diaCabV: "機内へのペット持ち込み：", diaHold: "貨物室 / 貨物", diaHoldV: "受託手荷物 / 貨物：",
+      susp: "停止中", suspNote: "この航空会社は現在ペットの輸送を停止しています。詳細は航空会社のガイドをご覧ください。", yes: "可", no: "不可", statusMap: { "See rules": "規定を見る", "Check with airline": "航空会社に確認", "Cargo only": "貨物のみ", "Freight only": "貨物のみ", "Domestic only": "国内線のみ", "Cargo": "貨物" } },
+    ko: { crates: "호환되는 IATA 켄넬 →", count: function (n) { return "항공사 " + n + "곳"; }, none: "일치하는 항공사를 찾지 못했습니다", one: "<b>1곳 일치</b> · Enter를 누르십시오", many: function (n) { return "<b>" + n + "곳 일치</b>"; },
+      gate: "게이트 ", conc: " · 스타 ", open: "항공사 전체 가이드 열기 →", src: "공식 출처 ↗", unver: "아직 확인되지 않음",
+      cabH: "기내 · 좌석 아래 ", holdH: "화물칸 / 화물 ", cabA: "기내 규정", holdA: "화물칸 및 화물 규정",
+      pic: "기내 반려동물 반입", size: "이동장 최대 크기", weight: "최대 무게 (반려동물 + 이동장)", ctype: "이동장 유형 (소프트 / 하드)", ctypeNA: "해당 항공사 페이지에 명시되지 않음", species: "허용 동물",
+      carriers: "좌석 아래 수납 가능한 이동장 →", bags: "위탁 수하물 vs 화물", hsize: "화물칸 켄넬 크기", hweight: "화물칸 무게", crate: "IATA / 하드 켄넬 규정", crateNA: "해당 항공사 페이지에 켄넬 관련 문구 없음",
+      breed: "품종 제한", snub: "단두종 규정 · 비교 페이지", season: "계절 / 온도", seasonNA: "해당 항공사 페이지에 명시되지 않음", snSeason: "계절 / 온도 · 비교 페이지",
+      route: "노선 참고:", note: "규정은 PetPolicyCheck 항공사 페이지에서 옮긴 것입니다. 예약 전 항공사에 확인하시기 바랍니다.",
+      noCab: "해당 없음 — 기내 반입 불가 (기내 반려동물 반입: 불가)", notListed: "해당 항공사 페이지에 명시되지 않음", notListedCab: "해당 항공사 페이지에 기내 관련 내용 없음",
+      diaA: "항공기 단면도: 좌석 아래 기내 구역 ", diaB: ", 화물칸 또는 화물 구역 ", diaCab: "기내 · 좌석 아래", diaCabV: "기내 반려동물 반입: ", diaHold: "화물칸 / 화물", diaHoldV: "위탁 수하물 / 화물: ",
+      susp: "중단", suspNote: "이 항공사는 현재 반려동물 운송을 중단했습니다. 자세한 내용은 항공사 가이드를 확인하십시오.", yes: "가능", no: "불가", statusMap: { "See rules": "규정 보기", "Check with airline": "항공사 확인", "Cargo only": "화물 전용", "Freight only": "화물 전용", "Domestic only": "국내선만 가능", "Cargo": "화물" } }
+  };
+  var T = UI[LANG] || UI.en;
+  var PRE = LANG === "en" ? "" : "/" + LANG;
+  var GUIDES = {};
+  planes.forEach(function (p) { GUIDES[p.getAttribute("data-slug")] = p.getAttribute("href"); });
+  function guideUrl(slug) { var h = GUIDES[slug] || ""; return h.charAt(0) === "/" ? h : "/airlines/" + slug + ".html"; }
+  function stLabel(v) { if (v === "Yes") return T.yes; if (v === "No") return T.no; return (T.statusMap && T.statusMap[v]) || v; }
+
   /* ---------- filter ---------- */
   var input = document.getElementById("airline-filter"), count = document.getElementById("airline-count");
   function norm(s) { return (s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’'`.]/g, "").replace(/\s+/g, " ").trim(); }
@@ -134,10 +218,10 @@
     hits = [];
     planes.forEach(function (p) { var m = !!q && p._k.indexOf(q) !== -1; p.classList.toggle("is-hit", m); if (m) hits.push(p); });
     svg.classList.toggle("is-filtering", !!q);
-    if (!q) count.textContent = DATA.length + " airlines";
-    else if (!hits.length) count.textContent = "No airline found";
-    else if (hits.length === 1) count.innerHTML = "<b>1 match</b> · press Enter";
-    else count.innerHTML = "<b>" + hits.length + " matches</b>";
+    if (!q) count.textContent = T.count(DATA.length);
+    else if (!hits.length) count.textContent = T.none;
+    else if (hits.length === 1) count.innerHTML = T.one;
+    else count.innerHTML = T.many(hits.length);
   }
   if (input) {
     input.addEventListener("input", filter);
@@ -163,13 +247,13 @@
   }
   function cabinList(c, list, raw) {
     if (list && list.length) return list;
-    if (c.status === "No") return "Not applicable — no cabin pets (Pets in cabin: No)";
-    if (isNA(raw)) return raw || "Not listed on this airline’s page";
-    return "Not listed for the cabin on this airline’s page";
+    if (c.status === "No") return T.noCab;
+    if (isNA(raw)) return raw || T.notListed;
+    return T.notListedCab;
   }
   function badge(s) {
     var c = s === "Yes" ? "yes" : s === "No" ? "no" : "see";
-    return '<span class="sf-st ' + c + '">' + esc(s === "Yes" ? "Yes" : s === "No" ? "No" : s) + "</span>";
+    return '<span class="sf-st ' + c + '">' + esc(stLabel(s)) + "</span>";
   }
   function diagram(a) {
     var cy = a.cabin.status, hy = a.hold.status;
@@ -184,7 +268,7 @@
     var carrier = cOff ? "" : '<rect x="306" y="84" width="22" height="13" rx="4" fill="#f0d78c" stroke="#081426" stroke-width="1"/><path d="M310 84 q7 -7 14 0" fill="none" stroke="#f0d78c" stroke-width="2"/><g fill="#081426"><rect x="310" y="88" width="2" height="6"/><rect x="314" y="88" width="2" height="6"/><rect x="318" y="88" width="2" height="6"/><rect x="322" y="88" width="2" height="6"/></g>';
     var crate = hOff ? "" : '<g><rect x="370" y="110" width="44" height="30" rx="3" fill="#0c1b33" stroke="#8fb6e0" stroke-width="2"/><g stroke="#8fb6e0" stroke-width="1.6"><line x1="380" y1="116" x2="380" y2="134"/><line x1="388" y1="116" x2="388" y2="134"/><line x1="396" y1="116" x2="396" y2="134"/><line x1="404" y1="116" x2="404" y2="134"/></g></g>';
     var hatch = '<pattern id="sf-hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#4a5d80" stroke-width="2"/></pattern>';
-    return '<svg class="sf-m-dia" viewBox="0 0 640 190" role="img" aria-label="Aircraft cutaway: cabin under-seat zone ' + esc(cy) + ', hold or cargo zone ' + esc(hy) + '"><defs>' + hatch + '</defs>' +
+    return '<svg class="sf-m-dia" viewBox="0 0 640 190" role="img" aria-label="' + T.diaA + esc(stLabel(cy)) + T.diaB + esc(stLabel(hy)) + '"><defs>' + hatch + '</defs>' +
       '<path d="M600 92 L604 30 L578 30 L540 70 Z" fill="#14294d" stroke="#d9b765" stroke-width="1.5"/>' +
       '<path d="M70 104 C70 70 96 52 140 52 L560 52 C590 52 612 70 618 96 L622 112 C610 132 590 146 560 146 L140 146 C96 146 70 132 70 104 Z" fill="#0f2241" stroke="#d9b765" stroke-width="2"/>' +
       '<path d="M76 92 C82 72 100 62 120 60 L118 84 Z" fill="#8fb6e0" opacity=".35"/>' + win +
@@ -194,11 +278,11 @@
       '<rect x="160" y="106" width="330" height="36" rx="6" fill="' + (hOff ? "url(#sf-hatch)" : "rgba(143,182,224,.16)") + '" stroke="' + (hOff ? "#4a5d80" : "#8fb6e0") + '" stroke-width="1.6" stroke-dasharray="' + (hOff ? "5 4" : "0") + '"/>' + crate +
       '<path d="M250 146 L330 186 L370 186 L340 146 Z" fill="#14294d" stroke="#5d79a6" stroke-width="1.2"/>' +
       '<line x1="200" y1="58" x2="186" y2="24" stroke="#f0d78c" stroke-width="1.2"/><circle cx="200" cy="58" r="3" fill="#f0d78c"/>' +
-      '<text x="20" y="20" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="800" letter-spacing="1.4" fill="#f0d78c">CABIN · UNDER-SEAT</text>' +
-      '<text x="20" y="40" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700" fill="' + (cOff ? "#f0a3a3" : "#f5ecd6") + '">Pets in cabin: ' + esc(cy) + '</text>' +
+      '<text x="20" y="20" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="800" letter-spacing="1.4" fill="#f0d78c">' + T.diaCab + '</text>' +
+      '<text x="20" y="40" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700" fill="' + (cOff ? "#f0a3a3" : "#f5ecd6") + '">' + T.diaCabV + esc(stLabel(cy)) + '</text>' +
       '<line x1="490" y1="130" x2="520" y2="172" stroke="#8fb6e0" stroke-width="1.2"/><circle cx="490" cy="130" r="3" fill="#8fb6e0"/>' +
-      '<text x="628" y="166" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="800" letter-spacing="1.4" fill="#8fb6e0">HOLD / CARGO</text>' +
-      '<text x="628" y="186" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700" fill="' + (hOff ? "#f0a3a3" : "#f5ecd6") + '">Checked bag / cargo: ' + esc(hy) + '</text>' +
+      '<text x="628" y="166" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="15" font-weight="800" letter-spacing="1.4" fill="#8fb6e0">' + T.diaHold + '</text>' +
+      '<text x="628" y="186" text-anchor="end" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700" fill="' + (hOff ? "#f0a3a3" : "#f5ecd6") + '">' + T.diaHoldV + esc(stLabel(hy)) + '</text>' +
       "</svg>";
   }
   function render(a) {
@@ -208,33 +292,34 @@
     if (h.seasonal) season.push(h.seasonal);
     (h.season_notes || []).forEach(function (x) { if (season.indexOf(x) < 0) season.push(x); });
     var snubRow = "";
-    if (sn && (sn.hold || sn.hold_status)) snubRow = "<dt>Snub-nosed rule · comparison page" + (sn.checked ? " (" + esc(sn.checked) + ")" : "") + "</dt><dd>" + (sn.hold_status ? "<b>" + esc(sn.hold_status) + ":</b> " : "") + esc(sn.hold) + "</dd>";
-    var snSeason = sn && sn.season && sn.season.length ? row("Season / temperature · comparison page", sn.season) : "";
-    var src = a.source ? ' · <a href="' + esc(a.source) + '" target="_blank" rel="noopener">Official source ↗</a>' : "";
-    return '<p class="sf-m-kick">Gate ' + esc(gate) + (conc ? " · Concourse " + esc(conc) : "") + "</p>" +
+    if (sn && (sn.hold || sn.hold_status)) snubRow = "<dt>" + T.snub + (sn.checked ? " (" + esc(sn.checked) + ")" : "") + "</dt><dd>" + (sn.hold_status ? "<b>" + esc(sn.hold_status) + ":</b> " : "") + esc(sn.hold) + "</dd>";
+    var snSeason = sn && sn.season && sn.season.length ? row(T.snSeason, sn.season) : "";
+    var src = a.source ? ' · <a href="' + esc(a.source) + '" target="_blank" rel="noopener">' + T.src + '</a>' : "";
+    return '<p class="sf-m-kick">' + T.gate + esc(gate) + (conc ? T.conc + esc(conc) : "") + "</p>" +
       '<div class="sf-m-hd"><h2 class="sf-m-title" id="sf-m-title">' + esc(a.name) + "</h2>" +
-      '<a class="sf-full sf-full--top" href="/airlines/' + esc(a.slug) + '.html">Open full airline guide →</a></div>' +
-      '<p class="sf-m-ver">' + esc(a.verified) + src + (a.status === "unconfirmed" ? '<span class="sf-m-warn">Not yet verified</span>' : "") + "</p>" +
+      '<a class="sf-full sf-full--top" href="' + esc(guideUrl(a.slug)) + '">' + T.open + "</a></div>" +
+      '<p class="sf-m-ver">' + esc(a.verified) + src + (a.status === "unconfirmed" ? '<span class="sf-m-warn">' + T.unver + '</span>' : "") + "</p>" +
+      (a.suspended ? '<p class="sf-m-susp" role="note"><b>' + T.susp + "</b> · " + esc(a.summary || T.suspNote) + "</p>" : "") +
       diagram(a) +
-      '<div class="sf-m-grid"><section class="sf-z cabin" aria-label="Cabin rules"><h3>Cabin · under-seat ' + badge(c.status) + "</h3><dl>" +
-      row("Pets in cabin", c.pets_in_cabin) +
-      row("Max carrier size", cabinList(c, c.size_cabin, c.size)) +
-      row("Max weight (pet + carrier)", cabinList(c, c.weight_cabin, c.weight)) +
-      (c.status === "No" ? "" : (c.carrier_type || []).length && c.carrier_type.every(function (x) { return (c.size_cabin || []).some(function (y) { return y.indexOf(x) >= 0; }); }) ? "" : row("Carrier type (soft / hard)", c.carrier_type, "Not stated on this airline’s page")) +
-      row("Species accepted", c.species) +
-      '</dl><a class="sf-go" href="/products/carriers/under-seat/">Compatible under-seat carriers →</a></section>' +
-      '<section class="sf-z hold" aria-label="Hold and cargo rules"><h3>Hold / cargo ' + badge(h.status) + "</h3><dl>" +
-      row("Checked bag vs cargo", h.option) +
-      row("Hold crate size", h.size_hold) +
-      row("Hold weight", h.weight_hold) +
-      row("IATA / rigid crate rule", h.crate, "No crate wording on this airline’s page") +
-      row("Breed restrictions", h.breed) +
+      '<div class="sf-m-grid"><section class="sf-z cabin" aria-label="' + T.cabA + '"><h3>' + T.cabH + badge(c.status) + "</h3><dl>" +
+      row(T.pic, c.pets_in_cabin) +
+      row(T.size, cabinList(c, c.size_cabin, c.size)) +
+      row(T.weight, cabinList(c, c.weight_cabin, c.weight)) +
+      (c.status === "No" ? "" : (c.carrier_type || []).length && c.carrier_type.every(function (x) { return (c.size_cabin || []).some(function (y) { return y.indexOf(x) >= 0; }); }) ? "" : row(T.ctype, c.carrier_type, T.ctypeNA)) +
+      row(T.species, c.species) +
+      '</dl><a class="sf-go" href="' + PRE + '/products/carriers/under-seat/">' + T.carriers + '</a></section>' +
+      '<section class="sf-z hold" aria-label="' + T.holdA + '"><h3>' + T.holdH + badge(h.status) + "</h3><dl>" +
+      row(T.bags, h.option) +
+      row(T.hsize, h.size_hold) +
+      row(T.hweight, h.weight_hold) +
+      row(T.crate, h.crate, T.crateNA) +
+      row(T.breed, h.breed) +
       snubRow +
-      row("Seasonal / temperature", season, sn && sn.season && sn.season.length ? "" : "Not stated on this airline’s page") +
+      row(T.season, season, sn && sn.season && sn.season.length ? "" : T.seasonNA) +
       snSeason +
-      '</dl><a class="sf-go" href="/products/crates/hard-kennels/">Compatible IATA crates →</a></section></div>' +
-      (h.route ? '<p class="sf-m-route"><b>Route notes:</b> ' + esc(h.route) + "</p>" : "") +
-      '<p class="sf-m-cta"><a class="sf-full" href="/airlines/' + esc(a.slug) + '.html">Open full airline guide →</a><small>Rules copied from the PetPolicyCheck airline page. Confirm with the airline before you book.</small></p>';
+      '</dl><a class="sf-go" href="' + PRE + '/products/crates/hard-kennels/">' + T.crates + '</a></section></div>' +
+      (h.route ? '<p class="sf-m-route"><b>' + T.route + '</b> ' + esc(h.route) + "</p>" : "") +
+      '<p class="sf-m-cta"><a class="sf-full" href="' + esc(guideUrl(a.slug)) + '">' + T.open + "</a><small>" + T.note + '</small></p>';
   }
   function openModal(slug, from) {
     var a = BY[slug]; if (!a) return;

@@ -1,40 +1,144 @@
 #!/usr/bin/env python3
 """Snowflake Airport /airlines/: three regional stars (Marc 08/12 and 11/12/2026, lot urgent 11/12).
 
-Replaces ONLY the map <svg> inside #sf-stage and the "Concourses" list of site/airlines/index.html
-(the hero, Most viewed row, tools, directory, modal and data stay as they are), then mirrors the page
-to static/. Regions, order and short labels live in tools/airport_stars.json.
+WDDE-210 (24/12/2026): all 67 live airlines (Spirit ceased operations on 2 May 2026 and stays out),
+airy geometry that grows with the labels, and the same Snowflake Airport on the 6 localized
+/airlines/ index pages (es it fr ko ja de).
+
+Reads the airline records from site/airlines/data/airport-snowflake.json (written by the airline
+lots; --refresh-data re-extracts the legacy records only, never used here), replaces the map <svg>
+inside #sf-stage, #snowflake-data, the counts, the A-Z directory and the stars list of
+site/airlines/index.html, rebuilds the Snowflake block of the localized index pages, then mirrors
+every touched file to static/. Regions, order and short labels live in tools/airport_stars.json.
 
 Rules kept by construction:
 - three identical stars (same size, same 6 branches, same gate slots), one distinct colour per star;
 - airlines fill the 6 branches in turn (gate 1 of every branch first), so planes stay evenly spread;
 - one airline = one plane: a slug listed twice, missing from the data, or a data entry left out fails;
 - desktop shows the stars in a row, mobile (<= 820 px) stacks them (layout switched by the page JS
-  from data-row / data-col, no second SVG).
-
---refresh-data re-extracts #snowflake-data from the airline pages with build_snowflake_airport.build_data()
-(use it only when an airline page is added; it is not run by default so this lot changes no rule text).
+  from data-row / data-col, no second SVG);
+- labels: horizontal, never clipped (cell margins computed from the longest label) and never
+  overlapping on load (checked geometrically with conservative text metrics; the build fails otherwise).
 Never runs build.py, never deletes anything.
 """
-import html, json, math, os, re, shutil, sys
+import html, json, math, os, re, shutil, sys, unicodedata
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE, STATIC = os.path.join(ROOT, 'site'), os.path.join(ROOT, 'static')
 PAGE = 'airlines/index.html'
+DATA_REL = 'airlines/data/airport-snowflake.json'
 CFG = json.load(open(os.path.join(ROOT, 'tools', 'airport_stars.json'), encoding='utf-8'))
+LANGS = ['es', 'it', 'fr', 'ko', 'ja', 'de']
 PLANE = ('M0,-13 C1.6,-13 2.4,-11 2.4,-8.5 L2.4,-3 L13,3 L13,5.6 L2.4,2.6 L2.2,8.6 L5.6,11.2 L5.6,13 L0,11.8 '
          'L-5.6,13 L-5.6,11.2 L-2.2,8.6 L-2.4,2.6 L-13,5.6 L-13,3 L-2.4,-3 L-2.4,-8.5 C-2.4,-11 -1.6,-13 0,-13 Z')
 # one star, local coordinates around (0, 0)
-HALL, ZA, STEP = 44.0, 62.0, 42.0
+HALL = 44.0
 BR = 6
 ANG = [-90 + 60 * k for k in range(BR)]   # screen degrees, 0 = right, 90 = down
-CELL_W, CELL_H, PAD = 530, 530, 16       # one star cell (labels included), measured: widest star 500 x 522
+LAB_FS, GATE_FS = 36.0, 25.2               # label / gate-number font sizes (CSS .sf-svg--stars)
+LAB_OFF = 34.0                            # label start distance from the plane centre
+RING_STEP = 122
+RINGS_OUT = [226.0, 348.0, 470.0]          # outer ring radius
+MIN_GAP = 5.0                             # min gap between two label boxes (SVG units)
+EDGE = 14.0                               # min gap between a label/title and the cell edge
 
 def f(x): return ('%.1f' % x).rstrip('0').rstrip('.')
 
-def star_svg(reg, by, slots):
+# ---------- conservative text metrics (SVG units) ----------
+def char_w(ch, fs):
+    if unicodedata.east_asian_width(ch) in ('W', 'F'): return 1.0 * fs
+    if ch == ' ': return 0.30 * fs
+    if ch in "iljtfIrI.,:;'’|!()[]": return 0.36 * fs
+    if ch in 'mwMW@': return 0.90 * fs
+    if ch.isdigit(): return 0.60 * fs
+    if ch.isupper(): return 0.74 * fs
+    return 0.60 * fs
+
+def text_w(s, fs): return sum(char_w(c, fs) for c in s)
+
+def label_w(gate, short):
+    # gate tspan (smaller font) + space + name, 600 weight: add 4% safety
+    return (text_w(gate + ' ', GATE_FS) + text_w(short, LAB_FS)) * 1.04 + 3
+
+# ---------- data ----------
+def normalize(a):
+    """Compact records written by the recent airline lots (dims / fee / hold.text) -> modal schema."""
+    a = json.loads(json.dumps(a))
+    c, h = a['cabin'], a['hold']
+    if 'dims' in c or 'fee' in c:
+        dims, fee = c.pop('dims', None), c.pop('fee', None)
+        c.setdefault('size', dims or '')
+        c.setdefault('size_cabin', [dims] if dims else [])
+        c.setdefault('weight_cabin', [c['weight']] if c.get('weight') else [])
+        c.setdefault('carrier_type', [])
+        if fee and fee != 'Not applicable':
+            c['pets_in_cabin'] = (c.get('pets_in_cabin') or '') + ' · Fee: ' + fee
+        if c.get('weight') is None: c['weight'] = ''
+    if 'text' in h:
+        txt = h.pop('text', None)
+        snub = h.get('snub')
+        h['option'] = txt or ''
+        h.setdefault('crate', [])
+        h.setdefault('size_hold', [])
+        h.setdefault('weight_hold', [])
+        h.setdefault('breed', snub or '')
+        h.setdefault('seasonal', '')
+        h.setdefault('season_notes', [])
+        h.setdefault('route', '')
+    if 'snub' in h and isinstance(h['snub'], str):
+        h['snub'] = None
+    if a['slug'] in CFG.get('suspended', []):
+        a['suspended'] = True
+    return a
+
+def load_data():
+    return [normalize(a) for a in json.load(open(os.path.join(SITE, DATA_REL), encoding='utf-8'))]
+
+# ---------- geometry ----------
+class Star:
+    pass
+
+GLOBAL_RINGS = [1]
+
+def ring_layout(n_on_branch):
+    """rings used = max planes on one branch; radii spread evenly from the inner gate outward."""
+    k = max(1, n_on_branch, GLOBAL_RINGS[0])
+    outer = RINGS_OUT[min(k, 3) - 1] if k <= 3 else RINGS_OUT[2]
+    inner = 118.0
+    if k == 1: return [inner]
+    return [inner + (outer - inner) * s / (k - 1) for s in range(k)]
+
+def plane_positions(slugs):
+    per = [len(slugs[b::BR]) for b in range(BR)]
+    radii = ring_layout(max(per))
+    out = []
+    for i, slug in enumerate(slugs):
+        b, slot = i % BR, i // BR
+        out.append((slug, b, slot, radii[slot]))
+    return out, radii
+
+def label_geom(ang, px, py, w):
+    # compact mode: vertical-branch labels centred above (top) / below (bottom) the plane;
+    # diagonal-branch labels sit beside the plane on the side facing away from the vertical branch.
+    fs = LAB_FS
+    if ang == -90:
+        anc, lx, ly = 'middle', px, py - 0.95 * fs
+    elif ang == 90:
+        anc, lx, ly = 'middle', px, py + 1.55 * fs
+    elif ang in (-30, 30):
+        anc, lx = 'start', px + LAB_OFF
+        ly = py + (0.95 * fs if ang == -30 else -0.55 * fs)
+    else:
+        anc, lx = 'end', px - LAB_OFF
+        ly = py + (0.95 * fs if ang == 150 else -0.55 * fs)
+    x0 = lx if anc == 'start' else (lx - w if anc == 'end' else lx - w / 2)
+    return anc, lx, ly, (x0, ly - 0.82 * fs, x0 + w, ly + 0.26 * fs)
+
+def star_svg(reg, by, planes_word, key_titles):
     key, color, slugs = reg['key'], reg['color'], reg['slugs']
-    cap = ZA + slots * STEP + 10
+    pos, radii = plane_positions(slugs)
+    outer = radii[-1]
+    cap = outer + 24
     out = ['<g class="sf-star" data-c="%s" style="--sc:%s" data-row-t="" data-col-t="">' % (key, color)]
     out.append('<g class="sf-deco" aria-hidden="true">')
     ring = ' '.join('%s,%s' % (f(cap * math.cos(math.radians(a))), f(cap * math.sin(math.radians(a)))) for a in ANG)
@@ -45,87 +149,293 @@ def star_svg(reg, by, slots):
                    '<circle cx="%s" cy="0" r="5" class="sf-cap"/></g>' % (
                        key, a, f(HALL), f(cap), f(cap - 18), f(cap - 18 + 12 * math.cos(math.radians(60))), f(12 * math.sin(math.radians(60))),
                        f(cap - 18), f(cap - 18 + 12 * math.cos(math.radians(60))), f(-12 * math.sin(math.radians(60))), f(cap)))
-    # hall: key letter + count; the region name sits above the star
     out.append('<g class="sf-hall" aria-hidden="true"><circle r="%d" class="sf-hall-c"/><circle r="%d" class="sf-hall-i"/>'
-               '<text y="-2" class="sf-hall-k">%s</text><text y="16" class="sf-hall-n">%d planes</text></g>' % (HALL, HALL - 9, key, len(slugs)))
-    out.append('<text x="0" y="%s" class="sf-conc" text-anchor="middle">%s · %s</text>' % (f(-cap - 22), key, html.escape(reg['title'].upper())))
+               '<text y="-2" class="sf-hall-k">%s</text><text y="16" class="sf-hall-n">%d %s</text></g>' % (HALL, HALL - 9, key, len(slugs), html.escape(planes_word)))
+    title = '%s · %s' % (key, key_titles[key])
+    out.append('<text x="0" y="%s" class="sf-conc" text-anchor="middle">%s</text>' % (f(-cap - 64), html.escape(title)))
     out.append('<g class="sf-planes">')
-    for i, slug in enumerate(slugs):
-        b, slot = i % BR, i // BR
+    boxes = []
+    susp = set(CFG.get('suspended', []))
+    for i, (slug, b, slot, r) in enumerate(pos):
         ang = ANG[b]; a = math.radians(ang); d = (math.cos(a), math.sin(a))
-        r = ZA + (slot + 0.5) * STEP
-        px, py = r * d[0], r * d[1]          # the plane sits on its branch, nose pointing outward
-        # labels are horizontal and read away from the star: right half -> right, left half -> left,
-        # up branch -> right, down branch -> left (180 deg rotational symmetry). On a rising branch the
-        # label sits under its plane, on a falling one above it, so it never touches the next plane out.
-        if ang in (-90, -30, 30): anc, lx = 'start', px + 19
-        else: anc, lx = 'end', px - 19
-        ly = py + ((-3 if d[1] < 0 else 13) if abs(d[1]) > 0.9 else (20 if d[1] < 0 else -12))
+        px, py = r * d[0], r * d[1]
         A = by[slug]
         cls = 'yes' if A['cabin']['status'] == 'Yes' else ('no' if A['cabin']['status'] == 'No' else 'tbc')
+        if slug in susp: cls += ' is-susp'
         gate = '%s%d' % (key, i + 1)
-        out.append('<a class="sf-plane is-%s" href="%s.html" data-slug="%s" data-name="%s" data-short="%s" aria-label="%s — open cabin and hold rules">'
+        short = CFG['short'][slug]
+        w = label_w(gate, short)
+        anc, lx, ly, box = label_geom(ang, px, py, w)
+        boxes.append((slug, box))
+        extra = ' data-susp="1"' if slug in susp else ''
+        out.append('<a class="sf-plane is-%s" href="%s.html" data-slug="%s" data-name="%s" data-short="%s"%s aria-label="%s — open cabin and hold rules">'
                    '<g transform="translate(%s %s) rotate(%s)"><circle r="15" class="sf-pad"/><path d="%s" class="sf-ac" transform="scale(.9)"/></g>'
                    '<text x="%s" y="%s" text-anchor="%s" class="sf-lab"><tspan class="sf-gate">%s </tspan>%s</text></a>' % (
-                       cls, slug, slug, html.escape(A['name']), html.escape(CFG['short'][slug]), html.escape(A['name']),
+                       cls, slug, slug, html.escape(A['name']), html.escape(short), extra, html.escape(A['name']),
                        f(px), f(py), f(ang + 90), PLANE,
-                       f(lx), f(ly), anc, gate, html.escape(CFG['short'][slug])))
+                       f(lx), f(ly), anc, gate, html.escape(short)))
     out.append('</g></g>')
-    return ''.join(out)
+    tw = text_w(title, 15.0) * 1.12 + 2 * 1.8 * len(title) * 0.5
+    ext = dict(left=min([b[1][0] for b in boxes] + [-cap, -tw / 2]), right=max([b[1][2] for b in boxes] + [cap, tw / 2]),
+               top=min([b[1][1] for b in boxes] + [-cap - 64 - 16]), bottom=max([b[1][3] for b in boxes] + [cap]))
+    return ''.join(out), boxes, ext
 
-def build_svg(data):
+def overlap(b1, b2, gap=0.0):
+    return not (b1[2] + gap <= b2[0] or b2[2] + gap <= b1[0] or b1[3] + gap <= b2[1] or b2[3] + gap <= b1[1])
+
+def check_star_overlaps(boxes):
+    bad = []
+    for i in range(len(boxes)):
+        for j in range(i + 1, len(boxes)):
+            if overlap(boxes[i][1], boxes[j][1], MIN_GAP):
+                bad.append((boxes[i][0], boxes[j][0]))
+    return bad
+
+def build_svg(data, lang='en'):
     by = {a['slug']: a for a in data}
-    regs, slots = CFG['regions'], CFG['slots']
+    regs = CFG['regions']
     placed = [s for r in regs for s in r['slugs']]
     dup = sorted({s for s in placed if placed.count(s) > 1})
     assert not dup, 'airline listed twice: %s' % dup
     missing = sorted(set(placed) - set(by)); left = sorted(set(by) - set(placed))
-    assert not missing, 'no data for: %s (run with --refresh-data after adding the page)' % missing
+    assert not missing, 'no data for: %s' % missing
     assert not left, 'airline not placed in any star: %s' % left
     assert all(s in CFG['short'] for s in placed), 'short label missing'
-    for r in regs: assert len(r['slugs']) <= BR * slots, '%s is full: raise "slots"' % r['key']
+    L = I18N[lang]
+    GLOBAL_RINGS[0] = max(max(len(r['slugs'][b::BR]) for b in range(BR)) for r in regs)
+    stars, exts = [], []
+    for r in regs:
+        g, boxes, ext = star_svg(r, by, L['planes'], L['titles'])
+        bad = check_star_overlaps(boxes)
+        assert not bad, 'label overlap in star %s (%s): %s' % (r['key'], lang, bad)
+        stars.append(g); exts.append(ext)
+    half_w = max(max(-e['left'], e['right']) for e in exts) + EDGE
+    top = max(-e['top'] for e in exts) + EDGE
+    bot = max(e['bottom'] for e in exts) + EDGE
+    CELL_W = int(math.ceil(2 * half_w))
+    CELL_H = int(math.ceil(top + bot))
+    cy = top
     n = len(regs)
-    rowW, rowH = n * CELL_W + 2 * PAD, CELL_H + 2 * PAD
-    colW, colH = CELL_W + 2 * PAD, n * CELL_H + 2 * PAD
-    stars = []
-    for i, r in enumerate(regs):
-        g = star_svg(r, by, slots)
-        rt = 'translate(%d %d)' % (PAD + CELL_W * i + CELL_W // 2 + 6, PAD + 280)
-        ct = 'translate(%d %d)' % (PAD + CELL_W // 2 + 6, PAD + CELL_H * i + 280)
+    # WDDE-210: 67 airlines -> longer branches. Three enlarged stars side by side would shrink the
+    # labels to ~5 px on load, so the stars are stacked (one per row) on desktop AND mobile: each star
+    # gets the full map width and its labels stay as legible as the old 44-plane row layout.
+    rowW, rowH = CELL_W, n * CELL_H
+    colW, colH = CELL_W, n * CELL_H
+    placed_stars = []
+    for i, g in enumerate(stars):
+        rt = 'translate(%d %s)' % (CELL_W // 2, f(cy + CELL_H * i))
+        ct = 'translate(%d %s)' % (CELL_W // 2, f(cy + CELL_H * i))
         g = g.replace('data-row-t="" data-col-t=""', 'transform="%s" data-row-t="%s" data-col-t="%s"' % (rt, rt, ct), 1)
-        stars.append(g)
-    title = 'Snowflake Airport: %d airlines in three regional stars (%s)' % (
-        len(placed), ', '.join('%s %d' % (r['title'], len(r['slugs'])) for r in regs))
+        placed_stars.append(g)
+    title = L['svg_title'] % (len(placed), ', '.join('%s %d' % (L['region_names'][r['key']], len(r['slugs'])) for r in regs))
     return ('<svg class="sf-svg sf-svg--stars" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" '
             'data-row="%d %d" data-col="%d %d" role="group" aria-labelledby="sf-title"><title id="sf-title">%s</title>%s</svg>') % (
-        rowW, rowH, rowW, rowH, rowW, rowH, colW, colH, html.escape(title), ''.join(stars))
+        rowW, rowH, rowW, rowH, rowW, rowH, colW, colH, html.escape(title), ''.join(placed_stars))
 
-def concourses():
-    return ''.join('<li><b>%s · %s</b> %s</li>' % (r['key'], html.escape(r['title']), html.escape(', '.join(CFG['short'][s] for s in r['slugs'])))
+def concourses(lang='en'):
+    L = I18N[lang]
+    return ''.join('<li><b>%s · %s</b> %s</li>' % (r['key'], html.escape(L['region_names'][r['key']]), html.escape(', '.join(CFG['short'][s] for s in r['slugs'])))
                    for r in CFG['regions'])
 
-def main():
-    path = os.path.join(SITE, PAGE)
-    h = open(path, encoding='utf-8').read()
-    m = re.search(r'(<script id="snowflake-data" type="application/json">)(.*?)(</script>)', h, re.S)
-    if '--refresh-data' in sys.argv:
-        sys.path.insert(0, os.path.join(ROOT, 'tools'))
-        import build_snowflake_airport as B
-        data = B.build_data()
-        h = h[:m.start(2)] + json.dumps(data, ensure_ascii=False).replace('</', '<\\/') + h[m.end(2):]
-        json.dump(data, open(os.path.join(SITE, 'airlines/data/airport-snowflake.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+# ---------- localized UI strings ----------
+I18N = {
+ 'en': dict(planes='planes', titles={'A': 'AMERICAS', 'E': 'EUROPE & MIDDLE EAST', 'P': 'ASIA-PACIFIC'},
+            region_names={'A': 'Americas', 'E': 'Europe & Middle East', 'P': 'Asia-Pacific'},
+            svg_title='Snowflake Airport: %d airlines in three regional stars (%s)'),
+ 'es': dict(planes='aviones', titles={'A': 'AMÉRICAS', 'E': 'EUROPA Y ORIENTE MEDIO', 'P': 'ASIA-PACÍFICO'},
+            region_names={'A': 'Américas', 'E': 'Europa y Oriente Medio', 'P': 'Asia-Pacífico'},
+            svg_title='Snowflake Airport: %d aerolíneas en tres estrellas regionales (%s)',
+            sub='Snowflake Airport · toque un avión para ver sus reglas de cabina y bodega',
+            find='Buscar una aerolínea', ph='Buscar una aerolínea, p. ej. Delta, Air France', count='%d aerolíneas',
+            legend_label='Leyenda', legend=('Mascotas en cabina', 'Sin mascotas en cabina', 'Consultar aerolínea / ver reglas', 'Servicio suspendido'),
+            zoom='Zoom del mapa', zout='Alejar', zfit='Ver todo el aeropuerto', zin='Acercar',
+            hint_d='Desplace para hacer zoom · arrastre para mover · haga clic en un avión', hint_m='Pellizque para hacer zoom · arrastre para mover · toque un avión',
+            alldir='Las %d aerolíneas de la A a la Z', stars='Estrellas:', close='Cerrar'),
+ 'fr': dict(planes='avions', titles={'A': 'AMÉRIQUES', 'E': 'EUROPE ET MOYEN-ORIENT', 'P': 'ASIE-PACIFIQUE'},
+            region_names={'A': 'Amériques', 'E': 'Europe et Moyen-Orient', 'P': 'Asie-Pacifique'},
+            svg_title='Snowflake Airport : %d compagnies dans trois étoiles régionales (%s)',
+            sub='Snowflake Airport · touchez un avion pour voir ses règles cabine et soute',
+            find='Trouver une compagnie', ph='Trouver une compagnie, p. ex. Delta, Air France', count='%d compagnies',
+            legend_label='Légende', legend=('Animaux en cabine', 'Pas d’animaux en cabine', 'Vérifier auprès de la compagnie / voir les règles', 'Service suspendu'),
+            zoom='Zoom de la carte', zout='Zoom arrière', zfit='Voir tout l’aéroport', zin='Zoom avant',
+            hint_d='Molette pour zoomer · glisser pour déplacer · cliquer sur un avion', hint_m='Pincer pour zoomer · glisser pour déplacer · toucher un avion',
+            alldir='Les %d compagnies de A à Z', stars='Étoiles :', close='Fermer'),
+ 'it': dict(planes='aerei', titles={'A': 'AMERICHE', 'E': 'EUROPA E MEDIO ORIENTE', 'P': 'ASIA-PACIFICO'},
+            region_names={'A': 'Americhe', 'E': 'Europa e Medio Oriente', 'P': 'Asia-Pacifico'},
+            svg_title='Snowflake Airport: %d compagnie in tre stelle regionali (%s)',
+            sub='Snowflake Airport · tocchi un aereo per vedere le regole di cabina e stiva',
+            find='Trova una compagnia', ph='Trova una compagnia, ad es. Delta, Air France', count='%d compagnie',
+            legend_label='Legenda', legend=('Animali in cabina', 'Nessun animale in cabina', 'Verificare con la compagnia / vedere le regole', 'Servizio sospeso'),
+            zoom='Zoom della mappa', zout='Riduci zoom', zfit='Vedi tutto l’aeroporto', zin='Aumenta zoom',
+            hint_d='Scorra per lo zoom · trascini per spostare · clicchi su un aereo', hint_m='Pizzichi per lo zoom · trascini per spostare · tocchi un aereo',
+            alldir='Tutte le %d compagnie dalla A alla Z', stars='Stelle:', close='Chiudi'),
+ 'de': dict(planes='Flugzeuge', titles={'A': 'AMERIKA', 'E': 'EUROPA & NAHER OSTEN', 'P': 'ASIEN-PAZIFIK'},
+            region_names={'A': 'Amerika', 'E': 'Europa & Naher Osten', 'P': 'Asien-Pazifik'},
+            svg_title='Snowflake Airport: %d Airlines in drei regionalen Sternen (%s)',
+            sub='Snowflake Airport · Flugzeug antippen für Kabinen- und Frachtraumregeln',
+            find='Airline finden', ph='Airline finden, z. B. Delta, Air France', count='%d Airlines',
+            legend_label='Legende', legend=('Tiere in der Kabine', 'Keine Tiere in der Kabine', 'Bei der Airline prüfen / Regeln ansehen', 'Service ausgesetzt'),
+            zoom='Kartenzoom', zout='Verkleinern', zfit='Ganzen Flughafen zeigen', zin='Vergrößern',
+            hint_d='Scrollen zum Zoomen · ziehen zum Verschieben · Flugzeug anklicken', hint_m='Zum Zoomen zusammenziehen · ziehen zum Verschieben · Flugzeug antippen',
+            alldir='Alle %d Airlines A–Z', stars='Sterne:', close='Schließen'),
+ 'ja': dict(planes='社', titles={'A': 'アメリカ大陸', 'E': 'ヨーロッパ・中東', 'P': 'アジア太平洋'},
+            region_names={'A': 'アメリカ大陸', 'E': 'ヨーロッパ・中東', 'P': 'アジア太平洋'},
+            svg_title='Snowflake Airport：3つの地域スターに%d社の航空会社（%s）',
+            sub='Snowflake Airport · 飛行機をタップすると機内・貨物室の規定が表示されます',
+            find='航空会社を探す', ph='航空会社を探す（例：Delta、Air France）', count='%d社の航空会社',
+            legend_label='凡例', legend=('機内持ち込み可', '機内持ち込み不可', '航空会社に確認 / 規定を見る', 'サービス停止中'),
+            zoom='マップのズーム', zout='縮小', zfit='空港全体を表示', zin='拡大',
+            hint_d='スクロールでズーム · ドラッグで移動 · 飛行機をクリック', hint_m='ピンチでズーム · ドラッグで移動 · 飛行機をタップ',
+            alldir='全%d社の航空会社一覧（A–Z）', stars='スター：', close='閉じる'),
+ 'ko': dict(planes='개 항공사', titles={'A': '아메리카', 'E': '유럽·중동', 'P': '아시아·태평양'},
+            region_names={'A': '아메리카', 'E': '유럽·중동', 'P': '아시아·태평양'},
+            svg_title='Snowflake Airport: 3개 지역 스타에 항공사 %d곳 (%s)',
+            sub='Snowflake Airport · 비행기를 누르면 기내 및 화물칸 규정이 표시됩니다',
+            find='항공사 찾기', ph='항공사 찾기 (예: 대한항공, Air France)', count='항공사 %d곳',
+            legend_label='범례', legend=('기내 반입 가능', '기내 반입 불가', '항공사 확인 / 규정 보기', '서비스 중단'),
+            zoom='지도 확대/축소', zout='축소', zfit='공항 전체 보기', zin='확대',
+            hint_d='스크롤로 확대/축소 · 드래그로 이동 · 비행기 클릭', hint_m='두 손가락으로 확대/축소 · 드래그로 이동 · 비행기 누르기',
+            alldir='항공사 %d곳 전체 목록 (A–Z)', stars='스타:', close='닫기'),
+}
+
+def esc(s): return html.escape(s or '', quote=True)
+
+def guide_href(lang, slug):
+    if lang == 'en' or os.path.exists(os.path.join(SITE, lang, 'airlines', slug + '.html')):
+        return ('/%s/airlines/%s.html' % (lang, slug)) if lang != 'en' else '%s.html' % slug
+    return '/airlines/%s.html' % slug
+
+def directory(data, lang, names=None, summaries=None):
+    items = []
+    for a in data:
+        nm = (names or {}).get(a['slug']) or a['name']
+        sm = (summaries or {}).get(a['slug']) or a.get('summary', '')
+        items.append((nm, '<li><a href="%s">%s</a> <span>%s</span></li>' % (guide_href(lang, a['slug']), nm if '<' in nm else esc(nm), esc(sm))))
+    items.sort(key=lambda x: unicodedata.normalize('NFKD', re.sub('<[^>]+>', '', x[0])).lower())
+    return ''.join(x[1] for x in items)
+
+def sf_block(data, lang, dir_html):
+    L = I18N[lang]
+    n = len(data)
+    svg = build_svg(data, lang)
+    leg = L['legend']
+    return ('<div class="sf-tools"><label class="sf-find"><span class="sr">%(find)s</span>'
+            '<input id="airline-filter" type="search" autocomplete="off" placeholder="%(ph)s" aria-describedby="airline-count"/></label>'
+            '<p id="airline-count" class="sf-count" role="status" aria-live="polite">%(count)s</p>'
+            '<ul class="sf-legend" aria-label="%(legl)s"><li><i class="k-yes"></i>%(l1)s</li><li><i class="k-no"></i>%(l2)s</li>'
+            '<li><i class="k-tbc"></i>%(l3)s</li><li><i class="k-susp"></i>%(l4)s</li></ul>'
+            '<div class="sf-zoom" role="group" aria-label="%(zoom)s"><button type="button" class="sf-zb" data-z="out" aria-label="%(zout)s">−</button>'
+            '<button type="button" class="sf-zb" data-z="reset" aria-label="%(zfit)s">1:1</button>'
+            '<button type="button" class="sf-zb" data-z="in" aria-label="%(zin)s">+</button></div></div>'
+            '<div class="sf-mapwrap"><div class="sf-vp" id="sf-vp"><div class="sf-stage" id="sf-stage">%(svg)s</div></div>'
+            '<p class="sf-hint"><span class="sf-hd">%(hd)s</span><span class="sf-hm">%(hm)s</span></p></div>'
+            '<details class="sf-dir"><summary>%(alldir)s</summary><ul class="sf-dir__l">%(dir)s</ul>'
+            '<p class="sf-dir__b">%(stars)s</p><ul class="sf-dir__br">%(br)s</ul></details>') % dict(
+        find=esc(L['find']), ph=esc(L['ph']), count=esc(L['count'] % n), legl=esc(L['legend_label']),
+        l1=esc(leg[0]), l2=esc(leg[1]), l3=esc(leg[2]), l4=esc(leg[3]), zoom=esc(L['zoom']), zout=esc(L['zout']),
+        zfit=esc(L['zfit']), zin=esc(L['zin']), hd=esc(L['hint_d']), hm=esc(L['hint_m']), svg=svg,
+        alldir=esc(L['alldir'] % n), dir=dir_html, stars=esc(L['stars']), br=concourses(lang))
+
+MODAL = ('<div class="sf-modal" id="sf-modal" hidden><div class="sf-modal__bd" data-close></div>'
+         '<div class="sf-modal__box" role="dialog" aria-modal="true" aria-labelledby="sf-m-title" tabindex="-1">'
+         '<button type="button" class="sf-modal__x" data-close aria-label="%s">×</button><div id="sf-m-body"></div></div></div>')
+
+def localized_names(lang):
+    """Names + summaries as shown on the localized index cards / airlines-data (never invented)."""
+    p = os.path.join(SITE, lang, PAGE)
+    h = open(p, encoding='utf-8').read()
+    names, summ = {}, {}
+    m = re.search(r'<script id="airlines-data" type="application/json">(.*?)</script>', h, re.S)
+    if m:
+        for a in json.loads(m.group(1)):
+            names[a['slug']] = esc(a['name']); summ[a['slug']] = a.get('summary', '')
+    for href, inner in re.findall(r'<a class="airline-card"[^>]*href="([^"]+)"[^>]*>(.*?)</a>', h, re.S):
+        slug = href.rsplit('/', 1)[-1][:-5]
+        st = re.search(r'<strong>(.*?)</strong>', inner, re.S)
+        sp = re.search(r'<strong>.*?</strong>\s*<span>(.*?)</span>', inner, re.S)
+        if st: names[slug] = st.group(1).strip()
+        if sp: summ[slug] = html.unescape(re.sub('<[^>]+>', '', sp.group(1))).strip()
+    return names, summ
+
+def build_localized(data, lang):
+    p = os.path.join(SITE, lang, PAGE)
+    h = open(p, encoding='utf-8').read()
+    names, summ = localized_names(lang) if 'sf-dir__l' not in h else ({}, {})
+    if 'sf-dir__l' in h:   # already converted: keep the directory entries' names from data-sf-names
+        m = re.search(r'<script id="sf-names" type="application/json">(.*?)</script>', h, re.S)
+        if m:
+            d = json.loads(m.group(1)); names, summ = d['names'], d['summaries']
+    block = sf_block(data, lang, directory(data, lang, names, summ))
+    for a in data:   # plane fallback links (no-JS) point to the localized guide when it exists, else English
+        block = block.replace('href="%s.html" data-slug="%s"' % (a['slug'], a['slug']), 'href="%s" data-slug="%s"' % (guide_href(lang, a['slug']), a['slug']))
+    # hero: keep the localized hero, add the Snowflake subtitle once
+    if 'class="sf-sub"' not in h:
+        h = re.sub(r'(<section class="airport-hero pj6-hero">.*?</h1>)', lambda x: x.group(1) + '<p class="sf-sub">%s</p>' % esc(I18N[lang]['sub']), h, count=1, flags=re.S)
+    h = h.replace('<section class="airport-hero pj6-hero">', '<section class="airport-hero sf-head pj6-hero">', 1)
+    if '<section aria-labelledby="browse-title"' in h:
+        i = h.index('<section aria-labelledby="browse-title"')
     else:
-        data = json.loads(m.group(2).replace('<\\/', '</'))
-    svg = build_svg(data)
+        i = h.index('<div class="sf-tools">')
+    j = h.index('<p class="airport-disclaimer"')
+    tail_modal = MODAL % esc(I18N[lang]['close'])
+    blob = '<script id="snowflake-data" type="application/json">%s</script>' % json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+    nm = '<script id="sf-names" type="application/json">%s</script>' % json.dumps({'names': names, 'summaries': summ}, ensure_ascii=False).replace('</', '<\\/')
+    h = h[:i] + block + h[j:]
+    h = h.replace('</main>', tail_modal + blob + nm + '</main>', 1) if 'id="snowflake-data"' not in h else h
+    if 'id="snowflake-data"' in h:
+        h = re.sub(r'<div class="sf-modal" id="sf-modal".*?</main>', tail_modal + blob + nm + '</main>', h, count=1, flags=re.S)
+    h = h.replace('<main class="wrap airport-main pj6 pj6-idx" id="main">', '<main class="wrap airport-main sf-main pj6 pj6-idx" id="main">', 1)
+    css = '<link rel="stylesheet" id="sf-css" href="/assets/css/ppc-snowflake-airport.css?v=%s">' % V
+    js = '<script src="/assets/js/ppc-snowflake-airport.js?v=%s" defer></script>' % V
+    h = re.sub(r'<link rel="stylesheet" id="sf-css"[^>]*>', '', h)
+    h = re.sub(r'<script src="/assets/js/ppc-snowflake-airport\.js[^>]*></script>', '', h)
+    h = h.replace('</head>', css + '</head>', 1)
+    h = h.replace('</body>', js + '</body>', 1)
+    open(p, 'w', encoding='utf-8').write(h)
+
+V = '20261224sf68'
+
+def build_en(data):
+    p = os.path.join(SITE, PAGE)
+    h = open(p, encoding='utf-8').read()
+    n = len(data)
+    blob = json.dumps(data, ensure_ascii=False).replace('</', '<\\/')
+    h = re.sub(r'(<script id="snowflake-data" type="application/json">).*?(</script>)', lambda x: x.group(1) + blob + x.group(2), h, count=1, flags=re.S)
+    svg = build_svg(data, 'en')
     i = h.index('<div class="sf-stage" id="sf-stage">') + len('<div class="sf-stage" id="sf-stage">')
     j = h.index('</svg>', i) + len('</svg>')
     h = h[:i] + svg + h[j:]
-    h = re.sub(r'(<ul class="sf-dir__br">).*?(</ul>)', lambda x: x.group(1) + concourses() + x.group(2), h, count=1, flags=re.S)
-    h = h.replace('<p class="sf-dir__b">Concourses:</p>', '<p class="sf-dir__b">Stars:</p>', 1)
-    open(path, 'w', encoding='utf-8').write(h)
-    rels = [PAGE] + (['airlines/data/airport-snowflake.json'] if '--refresh-data' in sys.argv else [])
+    h = re.sub(r'(<ul class="sf-dir__br">).*?(</ul>)', lambda x: x.group(1) + concourses('en') + x.group(2), h, count=1, flags=re.S)
+    # directory: existing entries kept verbatim, missing airlines appended (A-Z)
+    m = re.search(r'<ul class="sf-dir__l">(.*?)</ul>', h, re.S)
+    lis = re.findall(r'<li>.*?</li>', m.group(1), re.S)
+    have = {re.search(r'href="([^"]+)\.html"', li).group(1) for li in lis}
+    for a in data:
+        if a['slug'] not in have:
+            lis.append('<li><a href="%s.html">%s</a> <span>%s</span></li>' % (a['slug'], esc(a['name']), esc(a.get('summary', ''))))
+    lis.sort(key=lambda li: html.unescape(re.sub('<[^>]+>', '', re.search(r'<a [^>]*>(.*?)</a>', li, re.S).group(1))).lower())
+    h = h[:m.start(1)] + ''.join(lis) + h[m.end(1):]
+    h = re.sub(r'All \d+ airlines A–Z', 'All %d airlines A–Z' % n, h)
+    h = re.sub(r'(<p id="airline-count"[^>]*>)\d+ airlines<', lambda x: x.group(1) + '%d airlines<' % n, h)
+    if 'k-susp' not in h:
+        h = h.replace('<li><i class="k-tbc"></i>Check airline / see rules</li></ul>', '<li><i class="k-tbc"></i>Check airline / see rules</li><li><i class="k-susp"></i>Suspended service</li></ul>', 1)
+    h = re.sub(r'ppc-snowflake-airport\.css\?v=[^"]*', 'ppc-snowflake-airport.css?v=%s' % V, h)
+    h = re.sub(r'ppc-snowflake-airport\.js\?v=[^"]*', 'ppc-snowflake-airport.js?v=%s' % V, h)
+    open(p, 'w', encoding='utf-8').write(h)
+
+def main():
+    data = load_data()
+    live = json.load(open(os.path.join(SITE, 'assets/data/pcc-airlines.json'), encoding='utf-8'))['airlines']
+    live_slugs = {a['slug'] for a in live if a.get('has_page')} - {'spirit'}
+    assert {a['slug'] for a in data} == live_slugs, (sorted(live_slugs - {a['slug'] for a in data}), sorted({a['slug'] for a in data} - live_slugs))
+    build_en(data)
+    rels = [PAGE]
+    for lang in LANGS:
+        build_localized(data, lang)
+        rels.append('%s/%s' % (lang, PAGE))
     for rel in rels:
         shutil.copy2(os.path.join(SITE, rel), os.path.join(STATIC, rel))
+    print('airlines:', len(data))
     for r in CFG['regions']:
         per = [len(r['slugs'][b::BR]) for b in range(BR)]
         print('%s %-22s %2d airlines  per branch %s' % (r['key'], r['title'], len(r['slugs']), per))
