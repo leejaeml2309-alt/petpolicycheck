@@ -950,3 +950,38 @@ body.pcc2-hub .ppc-yard__legend li:hover span:last-child{color:#f3d585 !importan
   #ppc-metro.ppc-metro--mil .ppc-al__st:first-child::before { left: 50% !important; border-radius: 3px 0 0 3px !important; }
   #ppc-metro.ppc-metro--mil .ppc-al__st:last-child::before { right: 50% !important; border-radius: 0 3px 3px 0 !important; }
 }
+
+/* 2026-12-25 MOBILE (Marc, ask-jpyowu + ask-3fqedh): country-map pages (*-map.html) header metro line
+   on <= 900px = ONE smooth horizontally scrollable line of 2-letter codes, with generously spaced stations
+   and comfortable tap targets (was squeezed to fit: 27 stations cramped, labels colliding). Desktop unchanged. */
+@media (max-width: 900px) {
+  #ppc-metro.ppc-metro--maps .ppc-al__scroller { flex: 1 1 auto !important; min-width: 0 !important; }
+  #ppc-metro.ppc-metro--maps .ppc-al__wrap {
+    overflow-x: auto !important; overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+    scrollbar-width: none; -webkit-mask-image: none !important; mask-image: none !important;
+    scroll-padding-inline: 8px;
+  }
+  #ppc-metro.ppc-metro--maps .ppc-al__wrap::-webkit-scrollbar { display: none; }
+  #ppc-metro.ppc-metro--maps .ppc-al {
+    display: flex !important; flex-wrap: nowrap !important; align-items: flex-start;
+    width: max-content !important; min-width: 100%; padding: 2px 6px 3px !important; margin: 0 !important;
+  }
+  #ppc-metro.ppc-metro--maps .ppc-al__st { flex: 0 0 auto !important; min-width: 44px !important; }
+  #ppc-metro.ppc-metro--maps .ppc-al__st a {
+    padding: 3px 10px 4px !important; gap: 4px !important; min-height: 40px; box-sizing: border-box;
+    justify-content: flex-start;
+  }
+  #ppc-metro.ppc-metro--maps .ppc-al__st:last-child a { padding: 3px 10px 4px !important; }
+  #ppc-metro.ppc-metro--maps .ppc-al__lbl {
+    font-size: .74rem !important; letter-spacing: .02em !important; font-weight: 700;
+    white-space: nowrap !important; overflow: visible !important; text-overflow: clip !important;
+  }
+  #ppc-metro.ppc-metro--maps .ppc-al__dot { width: 16px !important; height: 16px !important; }
+  #ppc-metro.ppc-metro--maps .ppc-al__st::before { top: 6px !important; height: 3px !important; left: 0 !important; right: 0 !important; border-radius: 0 !important; }
+  #ppc-metro.ppc-metro--maps .ppc-al__st:first-child::before { left: 50% !important; border-radius: 3px 0 0 3px !important; }
+  #ppc-metro.ppc-metro--maps .ppc-al__st:last-child::before { right: 50% !important; border-radius: 0 3px 3px 0 !important; }
+  /* keep the 2-letter mobile codes (pm-m) also between 821 and 900px */
+  #ppc-metro.ppc-metro--maps .pm-d { display: none !important; }
+  #ppc-metro.ppc-metro--maps .pm-m { display: inline !important; }
+}
