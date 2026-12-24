@@ -1,7 +1,7 @@
-function clampVB(v){const w=Math.min(975,Math.max(MINW,v[2])),h=w*610/975;
+function clampVB(v){const w=Math.min(FULL[2],Math.max(MINW,v[2])),h=w*FULL[3]/FULL[2];
  const cx=v[0]+v[2]/2,cy=v[1]+v[3]/2;let x=cx-w/2,y=cy-h/2;
- x=Math.max(0,Math.min(975-w,x));y=Math.max(0,Math.min(610-h,y));return [x,y,w,h]}
-const MAP_W=975;
+ x=Math.max(FULL[0],Math.min(FULL[0]+FULL[2]-w,x));y=Math.max(FULL[1],Math.min(FULL[1]+FULL[3]-h,y));return [x,y,w,h]}
+const MAP_W=FULL[2];
 function currentLbl(){
   return 'A';
 }
@@ -162,7 +162,7 @@ function _lblBucket(){
 }
 function _nearNE(){
   if(typeof isFull==='function' && isFull()) return false;
-  const v=vb||[0,0,975,610];
+  const v=vb||FULL;
   return Math.abs(v[0]-760)<8 && Math.abs(v[1]-70)<8 && Math.abs(v[2]-230)<8;
 }
 const LBL_REGIONS={
@@ -174,7 +174,7 @@ const LBL_REGIONS={
 };
 function _nearRegion(){
   if(typeof isFull==='function' && isFull()) return null;
-  const v=vb||[0,0,975,610];
+  const v=vb||FULL;
   for(const name of Object.keys(LBL_REGIONS)){
     const b=LBL_REGIONS[name];
     if(Math.abs(v[0]-b[0])<10 && Math.abs(v[1]-b[1])<10 && Math.abs(v[2]-b[2])<10) return name;
@@ -272,9 +272,9 @@ function packUsaLabelsFallback(){
   const zoomed=!(typeof isFull==='function' && isFull());
   const sizes=met.size[bucket][zoomed?'zoom':'rest'];
   const mapW=m.clientWidth||met.mapW[bucket]||830;
-  const v=vb||[0,0,975,610];
+  const v=vb||FULL;
   const sx=mapW/v[2]; /* screen px per user unit */
-  const k=v[2]/975;
+  const k=v[2]/FULL[2];
   const iconR=11.3137*k;
   function boxAt(ax,ay,wPx,ascPx,descPx,anchor){
     const w=wPx/sx, asc=ascPx/sx, desc=descPx/sx;
@@ -422,11 +422,11 @@ function refreshLabels(){
 }
 
 function applyViewBox(v){vb=v.slice();const m=$("#map");if(!m)return;
- const k=vb[2]/975;m.setAttribute("viewBox",vb.map(n=>+n.toFixed(2)).join(" "));m.style.setProperty("--k",k.toFixed(3));m.style.setProperty("--kt",Math.sqrt(k).toFixed(3));
+ const k=vb[2]/FULL[2];m.setAttribute("viewBox",vb.map(n=>+n.toFixed(2)).join(" "));m.style.setProperty("--k",k.toFixed(3));m.style.setProperty("--kt",Math.sqrt(k).toFixed(3));
  /* airport marks keep their screen size: scale each group around its own point (labels: fixed px in CSS) */
  m.querySelectorAll("#g-ap .ap .ap-mark").forEach(g=>{g.setAttribute("transform",k>0.999?"":"scale("+k.toFixed(4)+")")});
  syncZoomUI()}
-function isFull(){return vb[2]>=974.5}
+function isFull(){return vb[2]>=FULL[2]-0.5}
 function syncZoomUI(){const m=$("#map");if(!m)return;const full=isFull();m.classList.toggle("is-zoomed",!full);
  const zi=$("#zin"),zo=$("#zout"),zr=$("#zreset");
  if(zi)zi.disabled=vb[2]<=MINW+0.5;if(zo)zo.disabled=full;if(zr)zr.disabled=full;
@@ -438,13 +438,13 @@ function animateTo(t,ms){stopAnim();t=clampVB(t);const f=vb.slice(),t0=performan
 /* zoomTo(a): phones (<=900) zoom to the selected state as before. With no state and no selection
    (Show all states) the view goes back to FULL. On desktop a selection keeps the user's free-zoom view. */
 function zoomTo(a){let t=null;
- if(a&&innerWidth<=900){const b=$("#s-"+a).getBBox();const w=Math.max(b.width*1.5,220),h=Math.max(b.height*1.5,150);const sc=Math.max(w/975,h/610);const W=975*sc,H=610*sc;t=[b.x+b.width/2-W/2,b.y+b.height/2-H/2,W,H];}
+ if(a&&innerWidth<=900){const b=$("#s-"+a).getBBox();const w=Math.max(b.width*1.5,220),h=Math.max(b.height*1.5,150);const sc=Math.max(w/FULL[2],h/FULL[3]);const W=FULL[2]*sc,H=FULL[3]*sc;t=[b.x+b.width/2-W/2,b.y+b.height/2-H/2,W,H];}
  else if(!cur)t=FULL;
  $("#reset").hidden=!cur;
  if(t)animateTo(t,350);}
 /* zoom by factor f (>1 = in) keeping SVG point (px,py) under the same screen spot */
-function zoomAt(px,py,f,ms){const w=Math.min(975,Math.max(MINW,vb[2]/f)),s=w/vb[2];
- const t=[px-(px-vb[0])*s,py-(py-vb[1])*s,w,w*610/975];if(ms)animateTo(t,ms);else{stopAnim();applyViewBox(clampVB(t))}}
+function zoomAt(px,py,f,ms){const w=Math.min(FULL[2],Math.max(MINW,vb[2]/f)),s=w/vb[2];
+ const t=[px-(px-vb[0])*s,py-(py-vb[1])*s,w,w*FULL[3]/FULL[2]];if(ms)animateTo(t,ms);else{stopAnim();applyViewBox(clampVB(t))}}
 function hilite(a,key,apCode){zoomTo(a&&a!=="DC"?a:null);
  document.querySelectorAll(".st.sel,.lbl.sel,.ct.sel,.ap.sel").forEach(e=>e.classList.remove("sel"));
  document.querySelectorAll("#grid button.sel").forEach(e=>e.classList.remove("sel"));
@@ -655,7 +655,7 @@ $("#map").addEventListener("click",e=>{if(cur&&e.target===e.currentTarget)showAl
  if(note&&!note.querySelector(".mhint")){note.insertAdjacentHTML("afterbegin",'<span class="mhint">Pinch with two fingers to zoom, swipe sideways to move the map. </span><span class="dhint">Scroll over the map to zoom, drag to move. </span>')}
  syncZoomUI();
  const toSVG=(cx,cy)=>{const r=m.getBoundingClientRect();return [vb[0]+(cx-r.left)*vb[2]/r.width,vb[1]+(cy-r.top)*vb[3]/r.height]};
- const perPx=()=>vb[2]/(m.getBoundingClientRect().width||975);
+ const perPx=()=>vb[2]/(m.getBoundingClientRect().width||FULL[2]);
  /* swallow the click that ends a drag, so it neither selects a state nor runs Show all states */
  let eatClick=false;
  m.addEventListener("click",e=>{if(eatClick){eatClick=false;e.stopPropagation();e.preventDefault()}},true);
@@ -682,7 +682,7 @@ $("#map").addEventListener("click",e=>{if(cur&&e.target===e.currentTarget)showAl
  m.addEventListener("touchmove",e=>{
   if(mode==="pinch"&&e.touches.length>=2){if(!e.cancelable)return;e.preventDefault();
    const a=e.touches[0],b=e.touches[1],c=mid(a,b),r=m.getBoundingClientRect();
-   const w=Math.min(975,Math.max(MINW,T0[2]*P0.d/dist(a,b))),h=w*610/975;
+   const w=Math.min(FULL[2],Math.max(MINW,T0[2]*P0.d/dist(a,b))),h=w*FULL[3]/FULL[2];
    applyViewBox(clampVB([P0.w[0]-(c[0]-r.left)*w/r.width,P0.w[1]-(c[1]-r.top)*h/r.height,w,h]));return}
   if(mode==="maybe"){const t=e.touches[0],dx=t.clientX-c0[0],dy=t.clientY-c0[1];
    if(Math.abs(dx)<8&&Math.abs(dy)<8)return;
