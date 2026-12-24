@@ -149,6 +149,12 @@
       {
         "airline": "virgin-australia",
         "source": "/airlines/virgin-australia.html"
+      },
+      {
+        "airline": "china-airlines",
+        "sources": [
+          "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
+        ]
       }
     ],
     "CA": [
@@ -243,6 +249,24 @@
       {
         "airline": "cathay-pacific",
         "source": "/airlines/cathay-pacific.html"
+      },
+      {
+        "airline": "avianca",
+        "sources": [
+          "https://www.avianca.com/en/my-booking/accesibility-and-assistance/pets-and-service-dogs (Verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "copa",
+        "sources": [
+          "https://www.copaair.com/en-gs/travel-information/pets-program/ (Verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "china-airlines",
+        "sources": [
+          "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
+        ]
       }
     ],
     "DE": [
@@ -344,6 +368,18 @@
       {
         "airline": "cathay-pacific",
         "source": "/airlines/cathay-pacific.html"
+      },
+      {
+        "airline": "china-airlines",
+        "sources": [
+          "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "transavia",
+        "sources": [
+          "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
+        ]
       }
     ],
     "DO": [
@@ -444,6 +480,18 @@
       {
         "airline": "cathay-pacific",
         "source": "/airlines/cathay-pacific.html"
+      },
+      {
+        "airline": "avianca",
+        "sources": [
+          "https://www.avianca.com/en/my-booking/accesibility-and-assistance/pets-and-service-dogs (Verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "transavia",
+        "sources": [
+          "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
+        ]
       }
     ],
     "FR": [
@@ -566,6 +614,18 @@
       {
         "airline": "cathay-pacific",
         "source": "/airlines/cathay-pacific.html"
+      },
+      {
+        "airline": "avianca",
+        "sources": [
+          "https://www.avianca.com/en/my-booking/accesibility-and-assistance/pets-and-service-dogs (Verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "transavia",
+        "sources": [
+          "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
+        ]
       }
     ],
     "GB": [
@@ -671,6 +731,12 @@
       {
         "airline": "cathay-pacific",
         "source": "/airlines/cathay-pacific.html"
+      },
+      {
+        "airline": "china-airlines",
+        "sources": [
+          "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
+        ]
       }
     ],
     "HI": [
@@ -809,6 +875,18 @@
       {
         "airline": "cathay-pacific",
         "source": "/airlines/cathay-pacific.html"
+      },
+      {
+        "airline": "china-airlines",
+        "sources": [
+          "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "transavia",
+        "sources": [
+          "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
+        ]
       }
     ],
     "JP": [
@@ -934,6 +1012,12 @@
       {
         "airline": "cathay-pacific",
         "source": "/airlines/cathay-pacific.html"
+      },
+      {
+        "airline": "china-airlines",
+        "sources": [
+          "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
+        ]
       }
     ],
     "KR": [
@@ -1028,6 +1112,12 @@
       {
         "airline": "cathay-pacific",
         "source": "/airlines/cathay-pacific.html"
+      },
+      {
+        "airline": "china-airlines",
+        "sources": [
+          "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
+        ]
       }
     ],
     "MX": [
@@ -1084,6 +1174,18 @@
       {
         "airline": "gol",
         "source": "/airlines/gol.html"
+      },
+      {
+        "airline": "avianca",
+        "sources": [
+          "https://www.avianca.com/en/my-booking/accesibility-and-assistance/pets-and-service-dogs (Verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "copa",
+        "sources": [
+          "https://www.copaair.com/en-gs/travel-information/pets-program/ (Verified 2026-12-24)"
+        ]
       }
     ],
     "PH": [
@@ -1150,6 +1252,12 @@
       {
         "airline": "cathay-pacific",
         "source": "/airlines/cathay-pacific.html"
+      },
+      {
+        "airline": "china-airlines",
+        "sources": [
+          "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
+        ]
       }
     ],
     "TH": [
@@ -1211,6 +1319,12 @@
         "airline": "eva-air",
         "sources": [
           "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "china-airlines",
+        "sources": [
+          "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
         ]
       }
     ],
@@ -1324,6 +1438,24 @@
       {
         "airline": "cathay-pacific",
         "source": "/airlines/cathay-pacific.html"
+      },
+      {
+        "airline": "avianca",
+        "sources": [
+          "https://www.avianca.com/en/my-booking/accesibility-and-assistance/pets-and-service-dogs (Verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "copa",
+        "sources": [
+          "https://www.copaair.com/en-gs/travel-information/pets-program/ (Verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "china-airlines",
+        "sources": [
+          "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
+        ]
       }
     ],
     "PT": [
@@ -1402,6 +1534,12 @@
       {
         "airline": "vueling",
         "source": "/airlines/vueling.html"
+      },
+      {
+        "airline": "transavia",
+        "sources": [
+          "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
+        ]
       }
     ],
     "CH": [
@@ -1484,6 +1622,12 @@
       {
         "airline": "cathay-pacific",
         "source": "/airlines/cathay-pacific.html"
+      },
+      {
+        "airline": "transavia",
+        "sources": [
+          "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
+        ]
       }
     ],
     "NL": [
@@ -1572,6 +1716,18 @@
       {
         "airline": "cathay-pacific",
         "source": "/airlines/cathay-pacific.html"
+      },
+      {
+        "airline": "china-airlines",
+        "sources": [
+          "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "transavia",
+        "sources": [
+          "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
+        ]
       }
     ],
     "IE": [
@@ -1745,6 +1901,12 @@
       {
         "airline": "vueling",
         "source": "/airlines/vueling.html"
+      },
+      {
+        "airline": "transavia",
+        "sources": [
+          "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
+        ]
       }
     ],
     "AT": [
@@ -1834,6 +1996,18 @@
       {
         "airline": "vueling",
         "source": "/airlines/vueling.html"
+      },
+      {
+        "airline": "china-airlines",
+        "sources": [
+          "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "transavia",
+        "sources": [
+          "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
+        ]
       }
     ],
     "BE": [
@@ -1923,6 +2097,12 @@
       {
         "airline": "vueling",
         "source": "/airlines/vueling.html"
+      },
+      {
+        "airline": "transavia",
+        "sources": [
+          "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
+        ]
       }
     ],
     "SG": [
@@ -2005,6 +2185,12 @@
       {
         "airline": "cathay-pacific",
         "source": "/airlines/cathay-pacific.html"
+      },
+      {
+        "airline": "china-airlines",
+        "sources": [
+          "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
+        ]
       }
     ],
     "NZ": [
@@ -2065,6 +2251,12 @@
       {
         "airline": "cathay-pacific",
         "source": "/airlines/cathay-pacific.html"
+      },
+      {
+        "airline": "china-airlines",
+        "sources": [
+          "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
+        ]
       }
     ],
     "BR": [
@@ -2131,6 +2323,18 @@
       {
         "airline": "gol",
         "source": "/airlines/gol.html"
+      },
+      {
+        "airline": "avianca",
+        "sources": [
+          "https://www.avianca.com/en/my-booking/accesibility-and-assistance/pets-and-service-dogs (Verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "copa",
+        "sources": [
+          "https://www.copaair.com/en-gs/travel-information/pets-program/ (Verified 2026-12-24)"
+        ]
       }
     ],
     "TR": [
@@ -2209,6 +2413,12 @@
       {
         "airline": "etihad-airways",
         "source": "/airlines/etihad-airways.html"
+      },
+      {
+        "airline": "transavia",
+        "sources": [
+          "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
+        ]
       }
     ]
   }

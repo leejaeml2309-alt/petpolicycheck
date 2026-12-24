@@ -2391,5 +2391,110 @@
       "text": "Dog&Cat + Espaço (checked hold ≤30 kg) is currently suspended. Larger pets travel via GOLLOG Animais cargo (quote-based).",
       "snub": null
     }
+  },
+  {
+    "slug": "avianca",
+    "name": "Avianca",
+    "status": "verified",
+    "verified": "Last verified Dec 24, 2026",
+    "source": "https://www.avianca.com/en/my-booking/accesibility-and-assistance/pets-and-service-dogs",
+    "summary": "Cabin (PETC): Yes (≤10 kg, 55×35×25 cm flexible) · Hold (AVIH): Yes (≤70 kg, winter US/CA & summer ASU/GIG suspensions) · UK: Avianca Cargo only",
+    "cabin": {
+      "status": "Yes",
+      "pets_in_cabin": "Yes (dogs & cats >4m; >2m dom. CO)",
+      "species": "Dogs and cats",
+      "weight": "10 kg (22 lb) combined",
+      "dims": "55 × 35 × 25 cm flexible carrier",
+      "fee": "From COP 80,000 dom. CO / USD 170–220 intl (+up to USD 20 peak)"
+    },
+    "hold": {
+      "status": "Yes",
+      "text": "Hold (AVIH) ≤70 kg (from COP 225,000 / USD 250–290). Winter US/CA & summer ASU/GIG suspensions; UK cargo only via Avianca Cargo.",
+      "snub": "Brachycephalic dogs & cats cabin only."
+    }
+  },
+  {
+    "slug": "copa",
+    "name": "Copa Airlines",
+    "status": "verified",
+    "verified": "Last verified Dec 24, 2026",
+    "source": "https://www.copaair.com/en-gs/travel-information/pets-program/",
+    "summary": "Cabin (PETC): Yes (≤10 kg, 45.7×28×28 cm soft, Economy only, USD 125+taxes intl / USD 25 dom) · Hold (AVIH): No · Cargo: Copa Mascotas / Copa Cargo",
+    "cabin": {
+      "status": "Yes",
+      "pets_in_cabin": "Yes (dogs & cats ≥16w; Economy only, max 3/flight)",
+      "species": "Dogs and cats",
+      "weight": "10 kg (22 lb) combined",
+      "dims": "45.7 × 28 × 28 cm soft-sided",
+      "fee": "USD 125 + taxes intl / USD 25 dom PTY–DAV"
+    },
+    "hold": {
+      "status": "Cargo only",
+      "text": "No checked hold (AVIH) published. >10 kg via Copa Mascotas / Copa Cargo (fee not published officially).",
+      "snub": "Cargo prohibits fighting & snub-nosed breeds; no brachycephalic cargo to Brazil."
+    }
+  },
+  {
+    "slug": "china-airlines",
+    "name": "China Airlines",
+    "status": "verified",
+    "verified": "Last verified Dec 24, 2026",
+    "source": "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets",
+    "summary": "Cabin: No (assistance dogs only) · Hold (AVIH): Yes (max 70×90 cm ext., USD 400–775 ≤32 kg / USD 640–1,260 >32 kg; no B738/32C; HKG cargo only)",
+    "cabin": {
+      "status": "No",
+      "pets_in_cabin": "No (accredited assistance dogs only)",
+      "species": "Assistance dogs only in cabin",
+      "weight": null,
+      "dims": null,
+      "fee": "Not applicable"
+    },
+    "hold": {
+      "status": "Yes",
+      "text": "Checked hold (AVIH) max 70 cm H × 90 cm W (292 cm linear). USD 400–775 ≤32 kg / USD 640–1,260 >32 kg. No B738/32C; HKG cargo only; TPE–PHX suspended Apr 1–Oct 31.",
+      "snub": "Fighting breeds banned; snub-nosed seasonal windows only (<6h)."
+    }
+  },
+  {
+    "slug": "virgin-atlantic",
+    "name": "Virgin Atlantic",
+    "status": "verified",
+    "verified": "Last verified Dec 24, 2026",
+    "source": "https://www.virginatlantic.com/en-US/help/articles/can-i-book-a-flight-to-travel-with-my-pet----291a6729-8e4d-4ada-92b3-c8553503694a",
+    "summary": "SUSPENDED — Pet travel service (cabin, hold & Virgin Atlantic Cargo) currently unavailable. Accredited assistance dogs free in cabin (≥72h notice).",
+    "cabin": {
+      "status": "No",
+      "pets_in_cabin": "No (accredited assistance dogs ADI/IGDF/ADAA free with ≥72h notice)",
+      "species": "Assistance dogs only",
+      "weight": null,
+      "dims": null,
+      "fee": "Not published officially (suspended)"
+    },
+    "hold": {
+      "status": "No",
+      "text": "Suspended — Virgin Atlantic & Virgin Atlantic Cargo pet product currently unavailable.",
+      "snub": null
+    }
+  },
+  {
+    "slug": "transavia",
+    "name": "Transavia (HV / TO)",
+    "status": "verified",
+    "verified": "Last verified Dec 24, 2026",
+    "source": "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet",
+    "summary": "Cabin (PETC): Yes (≤8 kg, 40×30×24 cm flexible; HV EUR 50 / TO EUR 60–180) · Hold (AVIH): Yes (≤75 kg, 102×69×76 cm; HV EUR 77 / TO from EUR 100)",
+    "cabin": {
+      "status": "Yes",
+      "pets_in_cabin": "Yes (dogs & cats ≥15w, max 4/flight)",
+      "species": "Dogs and cats",
+      "weight": "8 kg (17.6 lb) combined",
+      "dims": "40 × 30 × 24 cm flexible bag",
+      "fee": "HV: EUR 50 · TO: EUR 60–180"
+    },
+    "hold": {
+      "status": "Yes",
+      "text": "Hold (AVIH) ≤75 kg, max 102 × 69 × 76 cm IATA kennel (HV EUR 77 / TO from EUR 100). Cargo not published officially.",
+      "snub": "Snub-nosed cabin only; fighting breeds banned."
+    }
   }
 ]

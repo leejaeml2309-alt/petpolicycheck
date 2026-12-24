@@ -1867,6 +1867,194 @@
           "Verified 2026-12-24 via official airline route network (/airlines/gol.html)"
         ]
       }
+    },
+    "avianca": {
+      "US": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/avianca.html)"
+        ]
+      },
+      "CA": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/avianca.html)"
+        ]
+      },
+      "MX": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/avianca.html)"
+        ]
+      },
+      "BR": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/avianca.html)"
+        ]
+      },
+      "ES": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/avianca.html)"
+        ]
+      },
+      "FR": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/avianca.html)"
+        ]
+      },
+      "GB": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/avianca.html)"
+        ]
+      }
+    },
+    "copa": {
+      "US": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/copa.html)"
+        ]
+      },
+      "CA": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/copa.html)"
+        ]
+      },
+      "MX": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/copa.html)"
+        ]
+      },
+      "BR": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/copa.html)"
+        ]
+      }
+    },
+    "china-airlines": {
+      "US": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/china-airlines.html)"
+        ]
+      },
+      "CA": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/china-airlines.html)"
+        ]
+      },
+      "JP": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/china-airlines.html)"
+        ]
+      },
+      "KR": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/china-airlines.html)"
+        ]
+      },
+      "AU": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/china-airlines.html)"
+        ]
+      },
+      "NZ": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/china-airlines.html)"
+        ]
+      },
+      "PH": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/china-airlines.html)"
+        ]
+      },
+      "SG": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/china-airlines.html)"
+        ]
+      },
+      "TH": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/china-airlines.html)"
+        ]
+      },
+      "NL": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/china-airlines.html)"
+        ]
+      },
+      "DE": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/china-airlines.html)"
+        ]
+      },
+      "IT": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/china-airlines.html)"
+        ]
+      },
+      "AT": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/china-airlines.html)"
+        ]
+      },
+      "GB": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/china-airlines.html)"
+        ]
+      }
+    },
+    "transavia": {
+      "NL": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/transavia.html)"
+        ]
+      },
+      "FR": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/transavia.html)"
+        ]
+      },
+      "ES": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/transavia.html)"
+        ]
+      },
+      "PT": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/transavia.html)"
+        ]
+      },
+      "IT": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/transavia.html)"
+        ]
+      },
+      "GR": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/transavia.html)"
+        ]
+      },
+      "DE": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/transavia.html)"
+        ]
+      },
+      "AT": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/transavia.html)"
+        ]
+      },
+      "CH": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/transavia.html)"
+        ]
+      },
+      "BE": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/transavia.html)"
+        ]
+      },
+      "TR": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/transavia.html)"
+        ]
+      }
     }
   }
 }

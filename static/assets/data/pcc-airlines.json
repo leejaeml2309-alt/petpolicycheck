@@ -288,17 +288,18 @@
     },
     {
       "slug": "copa",
-      "name": "Copa Airlines",
-      "page": null,
+      "name": "Copa Airlines (CM)",
+      "page": "/airlines/copa.html",
       "pages": {
-        "en": null,
-        "es": null,
-        "fr": null,
-        "de": null,
-        "it": null,
-        "ja": null
+        "en": "/airlines/copa.html",
+        "es": "/es/airlines/copa.html",
+        "fr": "/fr/airlines/copa.html",
+        "de": "/de/airlines/copa.html",
+        "it": "/it/airlines/copa.html",
+        "ja": "/ja/airlines/copa.html",
+        "ko": "/ko/airlines/copa.html"
       },
-      "has_page": false
+      "has_page": true
     },
     {
       "slug": "delta",
@@ -783,17 +784,18 @@
     },
     {
       "slug": "virgin-atlantic",
-      "name": "Virgin Atlantic",
-      "page": null,
+      "name": "Virgin Atlantic (VS)",
+      "page": "/airlines/virgin-atlantic.html",
       "pages": {
-        "en": null,
-        "es": null,
-        "fr": null,
-        "de": null,
-        "it": null,
-        "ja": null
+        "en": "/airlines/virgin-atlantic.html",
+        "es": "/es/airlines/virgin-atlantic.html",
+        "fr": "/fr/airlines/virgin-atlantic.html",
+        "de": "/de/airlines/virgin-atlantic.html",
+        "it": "/it/airlines/virgin-atlantic.html",
+        "ja": "/ja/airlines/virgin-atlantic.html",
+        "ko": "/ko/airlines/virgin-atlantic.html"
       },
-      "has_page": false
+      "has_page": true
     },
     {
       "slug": "viva-aerobus",
@@ -923,6 +925,51 @@
         "it": "/it/airlines/gol.html",
         "ja": "/ja/airlines/gol.html",
         "ko": "/ko/airlines/gol.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "avianca",
+      "name": "Avianca (AV)",
+      "page": "/airlines/avianca.html",
+      "pages": {
+        "en": "/airlines/avianca.html",
+        "es": "/es/airlines/avianca.html",
+        "fr": "/fr/airlines/avianca.html",
+        "de": "/de/airlines/avianca.html",
+        "it": "/it/airlines/avianca.html",
+        "ja": "/ja/airlines/avianca.html",
+        "ko": "/ko/airlines/avianca.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "china-airlines",
+      "name": "China Airlines (CI)",
+      "page": "/airlines/china-airlines.html",
+      "pages": {
+        "en": "/airlines/china-airlines.html",
+        "es": "/es/airlines/china-airlines.html",
+        "fr": "/fr/airlines/china-airlines.html",
+        "de": "/de/airlines/china-airlines.html",
+        "it": "/it/airlines/china-airlines.html",
+        "ja": "/ja/airlines/china-airlines.html",
+        "ko": "/ko/airlines/china-airlines.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "transavia",
+      "name": "Transavia (HV / TO)",
+      "page": "/airlines/transavia.html",
+      "pages": {
+        "en": "/airlines/transavia.html",
+        "es": "/es/airlines/transavia.html",
+        "fr": "/fr/airlines/transavia.html",
+        "de": "/de/airlines/transavia.html",
+        "it": "/it/airlines/transavia.html",
+        "ja": "/ja/airlines/transavia.html",
+        "ko": "/ko/airlines/transavia.html"
       },
       "has_page": true
     }

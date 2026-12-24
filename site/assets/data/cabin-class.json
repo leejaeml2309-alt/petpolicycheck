@@ -344,7 +344,7 @@
         "status": "verified"
       },
       "source": "https://www.virginatlantic.com/en-US/policies/conditions-of-carriage/article-16",
-      "checked_at": "2026-12-15 12:16 KST",
+      "checked_at": "2026-12-24",
       "note": "Conditions of Carriage 16.3 (a) : « only Assistance Dogs accompanying disabled passengers can be taken into the aircraft cabin » → aucun animal de compagnie en cabine, not_accepted pour les deux classes.",
       "public_note": "Only assistance dogs accompanying disabled passengers can be taken into the aircraft cabin."
     },
@@ -404,7 +404,7 @@
         "status": "not_published"
       },
       "source": "https://www.copaair.com/assets/eng-com-24-027-update-service-emotional-support-dog-pet-in-cabin-transportation-policy.pdf",
-      "checked_at": "2026-12-15 12:17 KST",
+      "checked_at": "2026-12-24",
       "note": "Document officiel « PETS ALLOWED PER CABIN : 0 Business Class ; 3 Main Cabin (Economy) » → Business not_accepted. First non mentionnée → not_published. (Lu via Firecrawl ; le téléchargement direct renvoyait 401.)",
       "public_note": "Pets allowed per cabin: 0 in Business Class, 3 in Main Cabin (Economy)."
     },
@@ -978,6 +978,48 @@
       "source": "https://www.voegol.com.br/en-us/gol-services/travelling-with-pets",
       "checked_at": "2026-12-24",
       "public_note": "Under-seat cabin stowage only (no first row or emergency exit seats)."
+    },
+    "avianca": {
+      "name": "Avianca",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.avianca.com/en/my-booking/accesibility-and-assistance/pets-and-service-dogs",
+      "checked_at": "2026-12-24",
+      "public_note": "Cabin pets allowed (<=10 kg, 55x35x25 cm flexible carrier under seat); class-specific restrictions not published officially."
+    },
+    "china-airlines": {
+      "name": "China Airlines",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "source": "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets",
+      "checked_at": "2026-12-24",
+      "public_note": "No ordinary pets in any passenger cabin (accredited assistance dogs only)."
+    },
+    "transavia": {
+      "name": "Transavia (HV / TO)",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet",
+      "checked_at": "2026-12-24",
+      "public_note": "Single-class Economy cabin; pets allowed <=8 kg in flexible carrier 40x30x24 cm (HV EUR 50 / TO EUR 60–180)."
     }
   }
 }

@@ -2142,9 +2142,9 @@
       "pet_acceptance": {
         "status": "suspended",
         "source_url": "https://www.virginatlantic.com/en-US/help/articles/can-i-book-a-flight-to-travel-with-my-pet----291a6729-8e4d-4ada-92b3-c8553503694a",
-        "read_at": "2026-12-15 12:45 KST",
-        "official_text": "Our flying with pets service is currently unavailable",
-        "public_note": "Virgin Atlantic's pet travel service is currently unavailable (assistance dogs only). Check with the airline before booking.",
+        "read_at": "2026-12-24 15:03 KST",
+        "official_text": "Our flying with pets service is currently unavailable (and Virgin Atlantic Cargo: Sorry, our pet product is currently unavailable).",
+        "public_note": "Virgin Atlantic's pet travel service (including Virgin Atlantic Cargo) is currently unavailable — assistance dogs only (free in cabin, >=72h notice, ADI/IGDF/ADAA).",
         "display_rule": "Do not offer as a pet-accepting airline in planner or Desk; show the explanatory line only when the user looks for Virgin Atlantic."
       }
     },
@@ -2735,7 +2735,7 @@
           "note": "Bulletin officiel Copa COM-24-027 du 1er février 2024."
         }
       ],
-      "note": "Vols vers/depuis AXM, FLL et TPA : animaux seulement du lundi au vendredi (pas une interdiction)."
+      "note": "Verified 2026-12-24: Cabin only <=10 kg (45.7x28x28 cm soft), USD 125+taxes intl / USD 25 dom PTY-DAV; no AVIH published (>10 kg via Copa Mascotas / Copa Cargo, fee not published). AXM/FLL/TPA Mon-Fri only; dogs banned to BOS/BWI/RDU."
     },
     "latam": {
       "id": "latam",
@@ -4075,6 +4075,152 @@
           "official_quote": "Dog&Cat Cabine is not available on flights to/from Fernando de Noronha, the United States, or Europe."
         }
       ]
+    },
+    "avianca": {
+      "id": "avianca",
+      "name": "Avianca",
+      "cabin": "yes",
+      "cabin_banned_zones": [
+        {
+          "zone": "Venezuela (cabin pets not allowed; service and emotional support dogs excepted)",
+          "scope": "cabin",
+          "type": "cabin_banned",
+          "status": "verified",
+          "source_url": "https://www.avianca.com/en/my-booking/accesibility-and-assistance/pets-and-service-dogs",
+          "read_at": "2026-12-24 15:03 KST"
+        },
+        {
+          "zone": "United Kingdom (cargo only via Avianca Cargo)",
+          "scope": "all",
+          "type": "pets_banned",
+          "status": "verified",
+          "source_url": "https://www.aviancacargo.com/eng/pys/special.aspx",
+          "read_at": "2026-12-24 15:03 KST"
+        },
+        {
+          "zone": "Galapagos Islands (no live animals)",
+          "scope": "all",
+          "type": "pets_banned",
+          "status": "verified",
+          "source_url": "https://www.avianca.com/en/my-booking/accesibility-and-assistance/pets-and-service-dogs",
+          "read_at": "2026-12-24 15:03 KST"
+        }
+      ],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": 170,
+          "currency": "USD",
+          "per": "one way (from; COP 80,000 dom. CO; USD 200 South America; USD 220 Europe; +up to USD 20 peak Jan/Jul/Nov/Dec)",
+          "zones": [
+            "North/Central America & Caribbean"
+          ],
+          "status": "verified",
+          "source_url": "https://www.avianca.com/en/my-booking/accesibility-and-assistance/pets-and-service-dogs",
+          "read_at": "2026-12-24 15:03 KST"
+        },
+        {
+          "service": "hold",
+          "amount": 250,
+          "currency": "USD",
+          "per": "one way (from; COP 225,000 dom. CO; USD 280 South America; USD 290 Europe)",
+          "zones": [
+            "North/Central America & Caribbean"
+          ],
+          "status": "verified",
+          "source_url": "https://www.avianca.com/en/my-booking/accesibility-and-assistance/pets-and-service-dogs",
+          "read_at": "2026-12-24 15:03 KST"
+        }
+      ],
+      "note": "Hold suspended winter 15 Dec–31 Mar (DFW/BOS/ORD/IAH/JFK/IAD/YYZ/YUL) & summer 1 Dec–28 Feb (ASU/GIG). Clic flights: no hold. Brachycephalic breeds cabin only."
+    },
+    "china-airlines": {
+      "id": "china-airlines",
+      "name": "China Airlines",
+      "cabin": "no",
+      "cabin_banned_zones": [
+        {
+          "zone": "ALL (no ordinary pets in cabin; accredited assistance dogs only)",
+          "scope": "cabin",
+          "type": "cabin_banned",
+          "status": "verified",
+          "source_url": "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets",
+          "read_at": "2026-12-24 15:03 KST"
+        },
+        {
+          "zone": "Hong Kong (checked baggage not accepted — China Airlines Cargo only)",
+          "scope": "hold",
+          "type": "hold_banned",
+          "status": "verified",
+          "source_url": "https://cargo.china-airlines.com/ccnetv2/content/services/LiveAnimals.aspx",
+          "read_at": "2026-12-24 15:03 KST"
+        },
+        {
+          "zone": "Taipei–Phoenix (suspended 1 Apr–31 Oct due to heat)",
+          "scope": "hold",
+          "type": "seasonal_embargo",
+          "status": "verified",
+          "source_url": "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets",
+          "read_at": "2026-12-24 15:03 KST"
+        }
+      ],
+      "fees": [
+        {
+          "service": "hold",
+          "amount": 400,
+          "currency": "USD",
+          "per": "per piece <=32 kg (USD 400–775 by zone; >32 kg USD 640–1,260)",
+          "zones": [
+            "Taiwan <-> Zone 1"
+          ],
+          "status": "verified",
+          "source_url": "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets",
+          "read_at": "2026-12-24 15:03 KST"
+        }
+      ],
+      "note": "No pets on B738 / A320 (32C). Max external crate height 70 cm, width 90 cm, linear 292 cm. Book >=48h ahead."
+    },
+    "transavia": {
+      "id": "transavia",
+      "name": "Transavia (HV / TO)",
+      "cabin": "yes",
+      "cabin_banned_zones": [
+        {
+          "zone": "UK, Iceland, Scotland, UAE, Chambery (HV & TO) + Ireland, Morocco (HV)",
+          "scope": "all",
+          "type": "pets_banned",
+          "status": "verified",
+          "source_url": "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet",
+          "read_at": "2026-12-24 15:03 KST"
+        }
+      ],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": 50,
+          "currency": "EUR",
+          "per": "one way (HV); TO: from EUR 60 to EUR 180 variable by destination",
+          "zones": [
+            "Europe"
+          ],
+          "status": "verified",
+          "source_url": "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet",
+          "read_at": "2026-12-24 15:03 KST"
+        },
+        {
+          "service": "hold",
+          "amount": 77,
+          "currency": "EUR",
+          "per": "one way per kennel (HV); TO: from EUR 100 variable",
+          "zones": [
+            "Europe"
+          ],
+          "status": "verified",
+          "source_url": "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet",
+          "read_at": "2026-12-24 15:03 KST"
+        }
+      ],
+      "note": "Cabin <=8 kg (40x30x24 cm flexible bag); hold <=75 kg (102x69x76 cm IATA kennel). Min age 15 weeks (3m 21d). Brachycephalic cabin only. Cargo not published."
     }
   }
 }
