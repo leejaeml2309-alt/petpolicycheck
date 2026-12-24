@@ -7678,3 +7678,44 @@ html[data-ppc-line][data-ppc-line] body.pcc2-theme.pcc2-l3 main#main section.cc-
 html[data-ppc-line][data-ppc-line] body.pcc2-theme.pcc2-l3 main#main #cc-match-panel .cc-msum {
   border-color: #e8c468 !important;
 }
+
+/* ==========================================================================
+   2026-12-25 MOBILE (Marc permanent rule): sticky multi-pill section bar (.ppc-split,
+   role=tablist) stays on ONE horizontally scrollable line on mobile <= 900px.
+   pcc2-theme sets flex-wrap:wrap !important on [role=tablist], which stacked the
+   country-guide pills over ~14 rows on narrow phones. Desktop unchanged.
+   ========================================================================== */
+@media (max-width: 900px) {
+  html body .ppc-split,
+  html body.pcc2-theme .ppc-split,
+  html body.pcc2-theme .ppc-split[role="tablist"] {
+    display: flex !important;
+    flex-flow: row nowrap !important;
+    flex-wrap: nowrap !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    gap: 6px !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    scroll-padding-inline: 8px;
+    background: #061c3d !important;
+    background-color: #061c3d !important;
+    padding: 6px 8px !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    max-height: 56px;
+    box-sizing: border-box;
+  }
+  html body .ppc-split::-webkit-scrollbar { display: none; }
+  html body .ppc-split > .ppc-split__tab,
+  html body.pcc2-theme .ppc-split[role="tablist"] > a {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+    max-width: none !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+}

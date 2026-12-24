@@ -1033,3 +1033,128 @@ body.pcc2-mil main#main.wrap {
     aspect-ratio: 16 / 9;
   }
 }
+
+/* ============================================================
+   2026-12-25 MOBILE CONCOURSE (Marc locked mockup pcc-page2-hub-mobile-8-gates.jpg)
+   /hub/ (7 langs): Civilian 2x4 vertical concourse replaces the 8-branch rosace on <= 900px.
+   /military/ + /es/military/: Military 2x2 (4 gates) concourse, same design.
+   Desktop (> 900px) keeps the rosace + photo frames untouched.
+   ============================================================ */
+.pcc2-concourse { display: none; }
+@media (max-width: 900px) {
+  body.pcc2-hub .pcc2-rosace-stage--hub,
+  body.pcc2-mil .pcc2-rosace-stage--mil { display: none !important; }
+  .pcc2-concourse {
+    --cc-gold: #e8c468;
+    --cc-line: #f4f7fc;
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 440px;
+    margin: 6px auto 14px;
+    padding: 14px 6px 16px;
+    box-sizing: border-box;
+    background-color: #061c3d;
+    background-image:
+      linear-gradient(rgba(140, 180, 230, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(140, 180, 230, 0.07) 1px, transparent 1px);
+    background-size: 22px 22px;
+    border: 1px solid rgba(232, 196, 104, 0.45);
+    color: #ffffff;
+  }
+  .pcc2-concourse__compass { display: block; width: 58px; height: 58px; margin: 0 auto 10px; text-decoration: none; }
+  .pcc2-concourse__compass svg { display: block; width: 100%; height: 100%; }
+  .pcc2-concourse__compass:focus-visible { outline: 2px solid #f5dc96; outline-offset: 3px; border-radius: 50%; }
+  .pcc2-concourse__body { position: relative; }
+  .pcc2-concourse__spine {
+    position: absolute; z-index: 0; pointer-events: none;
+    left: 50%; width: 26px; margin-left: -13px; top: 2px; bottom: 2px;
+  }
+  .pcc2-concourse__spine svg { display: block; width: 100%; height: 100%; overflow: visible; }
+  .pcc2-concourse__rows {
+    position: relative; z-index: 1; list-style: none; margin: 0; padding: 0;
+    display: grid; grid-template-columns: minmax(0, 1fr) 50px minmax(0, 1fr);
+    row-gap: 14px;
+  }
+  .pcc2-concourse__gate { min-width: 0; display: flex; }
+  .pcc2-concourse__gate--l { grid-column: 1; justify-content: flex-end; }
+  .pcc2-concourse__gate--r { grid-column: 3; justify-content: flex-start; }
+  .pcc2-concourse__gate > a {
+    position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px;
+    width: 100%; max-width: 150px; text-decoration: none !important; color: #ffffff !important;
+    -webkit-tap-highlight-color: rgba(232, 196, 104, 0.25);
+  }
+  /* diagonal boarding bridge from the gate bay to the spine, with gold docking collar */
+  .pcc2-concourse__gate > a::before {
+    content: ""; position: absolute; z-index: 0; top: 50px; width: 40px; height: 9px;
+    box-sizing: border-box; background: #061c3d;
+    border-top: 1.5px solid var(--cc-line); border-bottom: 1.5px solid var(--cc-line);
+  }
+  .pcc2-concourse__gate > a::after {
+    content: ""; position: absolute; z-index: 1; top: 48px; width: 4px; height: 13px; background: var(--cc-gold);
+  }
+  .pcc2-concourse__gate--l > a::before { right: -27px; transform: rotate(32deg); transform-origin: 0 50%; }
+  .pcc2-concourse__gate--r > a::before { left: -27px; transform: rotate(-32deg); transform-origin: 100% 50%; }
+  .pcc2-concourse__gate--l > a::after { right: -3px; }
+  .pcc2-concourse__gate--r > a::after { left: -3px; }
+  .pcc2-concourse__bay {
+    position: relative; z-index: 2; display: grid; place-items: center;
+    width: 92px; height: 92px; box-sizing: border-box; padding: 3px;
+    background: var(--cc-line);
+    clip-path: polygon(24% 0, 76% 0, 100% 24%, 100% 76%, 76% 100%, 24% 100%, 0 76%, 0 24%);
+  }
+  .pcc2-concourse__bayin {
+    position: relative; display: grid; place-items: center;
+    width: 100%; height: 100%; box-sizing: border-box; background: #061c3d;
+    clip-path: polygon(24% 0, 76% 0, 100% 24%, 100% 76%, 76% 100%, 24% 100%, 0 76%, 0 24%);
+  }
+  .pcc2-concourse__ring {
+    position: relative; display: grid; place-items: center;
+    width: 62px; height: 62px; border-radius: 50%; box-sizing: border-box;
+    border: 1.5px solid var(--cc-gold); background: #08224a;
+  }
+  .pcc2-concourse__ring svg { width: 32px; height: 32px; display: block; }
+  .pcc2-concourse__tick { position: absolute; background: var(--cc-gold); }
+  .pcc2-concourse__tick--n, .pcc2-concourse__tick--s { left: 50%; width: 2px; height: 7px; margin-left: -1px; }
+  .pcc2-concourse__tick--n { top: 3px; } .pcc2-concourse__tick--s { bottom: 3px; }
+  .pcc2-concourse__tick--e, .pcc2-concourse__tick--w { top: 50%; height: 2px; width: 7px; margin-top: -1px; }
+  .pcc2-concourse__tick--e { right: 3px; } .pcc2-concourse__tick--w { left: 3px; }
+  .pcc2-concourse__code {
+    position: absolute; top: -7px; left: 50%; transform: translateX(-50%);
+    min-width: 22px; padding: 1px 5px; box-sizing: border-box;
+    background: var(--cc-gold); color: #061c3d;
+    font: 800 0.66rem/1.25 Inter, system-ui, sans-serif; letter-spacing: 0.02em; text-align: center;
+    clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 50%, calc(100% - 4px) 100%, 4px 100%, 0 50%);
+  }
+  .pcc2-concourse__lbl {
+    position: relative; z-index: 2; display: block; width: 100%;
+    font: 700 0.86rem/1.22 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+    color: #ffffff !important; text-align: center; letter-spacing: 0;
+    overflow-wrap: break-word; word-break: normal; hyphens: none;
+  }
+  .pcc2-concourse__gate > a:focus-visible { outline: none; }
+  .pcc2-concourse__gate > a:focus-visible .pcc2-concourse__bay,
+  .pcc2-concourse__gate > a:hover .pcc2-concourse__bay { background: #f5dc96; }
+  .pcc2-concourse__gate > a:focus-visible .pcc2-concourse__ring { box-shadow: 0 0 0 3px rgba(245, 220, 150, 0.55); }
+  .pcc2-concourse__gate > a:active .pcc2-concourse__ring { background: #0d2f60; }
+  .pcc2-concourse [data-cc-l] { display: none; }
+  .pcc2-concourse [data-cc-l="en"] { display: inline; }
+  .pcc2-concourse[data-cc-lang="es"] [data-cc-l] { display: none; } .pcc2-concourse[data-cc-lang="es"] [data-cc-l="es"] { display: inline; }
+  .pcc2-concourse[data-cc-lang="it"] [data-cc-l] { display: none; } .pcc2-concourse[data-cc-lang="it"] [data-cc-l="it"] { display: inline; }
+  .pcc2-concourse[data-cc-lang="fr"] [data-cc-l] { display: none; } .pcc2-concourse[data-cc-lang="fr"] [data-cc-l="fr"] { display: inline; }
+  .pcc2-concourse[data-cc-lang="ko"] [data-cc-l] { display: none; } .pcc2-concourse[data-cc-lang="ko"] [data-cc-l="ko"] { display: inline; }
+  .pcc2-concourse[data-cc-lang="ja"] [data-cc-l] { display: none; } .pcc2-concourse[data-cc-lang="ja"] [data-cc-l="ja"] { display: inline; }
+  .pcc2-concourse[data-cc-lang="de"] [data-cc-l] { display: none; } .pcc2-concourse[data-cc-lang="de"] [data-cc-l="de"] { display: inline; }
+}
+@media (max-width: 359px) {
+  .pcc2-concourse { padding-left: 2px; padding-right: 2px; }
+  .pcc2-concourse__rows { grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1fr); row-gap: 12px; }
+  .pcc2-concourse__bay { width: 84px; height: 84px; }
+  .pcc2-concourse__ring { width: 56px; height: 56px; }
+  .pcc2-concourse__ring svg { width: 29px; height: 29px; }
+  .pcc2-concourse__gate > a::before { top: 46px; width: 36px; }
+  .pcc2-concourse__gate > a::after { top: 44px; }
+  .pcc2-concourse__gate--l > a::before { right: -24px; }
+  .pcc2-concourse__gate--r > a::before { left: -24px; }
+  .pcc2-concourse__lbl { font-size: 0.8rem; }
+}
