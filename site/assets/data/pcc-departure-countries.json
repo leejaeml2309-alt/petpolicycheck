@@ -1637,6 +1637,236 @@
           "https://www.flypgs.com/en/useful-info/other-info/extra-services-price-table (verified 2026-12-24: Pegasus hub SAW serves Turkey & Europe)"
         ]
       }
+    },
+    "etihad-airways": {
+      "AE": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/etihad-airways.html)"
+        ]
+      },
+      "US": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/etihad-airways.html)"
+        ]
+      },
+      "GB": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/etihad-airways.html)"
+        ]
+      },
+      "FR": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/etihad-airways.html)"
+        ]
+      },
+      "DE": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/etihad-airways.html)"
+        ]
+      },
+      "IT": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/etihad-airways.html)"
+        ]
+      },
+      "ES": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/etihad-airways.html)"
+        ]
+      },
+      "AU": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/etihad-airways.html)"
+        ]
+      },
+      "JP": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/etihad-airways.html)"
+        ]
+      },
+      "KR": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/etihad-airways.html)"
+        ]
+      },
+      "SG": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/etihad-airways.html)"
+        ]
+      },
+      "TR": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/etihad-airways.html)"
+        ]
+      }
+    },
+    "vueling": {
+      "ES": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/vueling.html)"
+        ]
+      },
+      "FR": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/vueling.html)"
+        ]
+      },
+      "IT": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/vueling.html)"
+        ]
+      },
+      "DE": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/vueling.html)"
+        ]
+      },
+      "PT": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/vueling.html)"
+        ]
+      },
+      "NL": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/vueling.html)"
+        ]
+      },
+      "BE": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/vueling.html)"
+        ]
+      },
+      "CH": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/vueling.html)"
+        ]
+      },
+      "AT": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/vueling.html)"
+        ]
+      },
+      "GR": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/vueling.html)"
+        ]
+      }
+    },
+    "cathay-pacific": {
+      "AU": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/cathay-pacific.html)"
+        ]
+      },
+      "JP": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/cathay-pacific.html)"
+        ]
+      },
+      "KR": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/cathay-pacific.html)"
+        ]
+      },
+      "SG": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/cathay-pacific.html)"
+        ]
+      },
+      "US": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/cathay-pacific.html)"
+        ]
+      },
+      "GB": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/cathay-pacific.html)"
+        ]
+      },
+      "CA": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/cathay-pacific.html)"
+        ]
+      },
+      "FR": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/cathay-pacific.html)"
+        ]
+      },
+      "DE": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/cathay-pacific.html)"
+        ]
+      },
+      "IT": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/cathay-pacific.html)"
+        ]
+      },
+      "ES": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/cathay-pacific.html)"
+        ]
+      },
+      "NL": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/cathay-pacific.html)"
+        ]
+      },
+      "CH": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/cathay-pacific.html)"
+        ]
+      },
+      "NZ": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/cathay-pacific.html)"
+        ]
+      },
+      "PH": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/cathay-pacific.html)"
+        ]
+      },
+      "AE": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/cathay-pacific.html)"
+        ]
+      }
+    },
+    "virgin-australia": {
+      "AU": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/virgin-australia.html)"
+        ]
+      }
+    },
+    "gol": {
+      "BR": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/gol.html)"
+        ]
+      },
+      "AR": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/gol.html)"
+        ]
+      },
+      "CL": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/gol.html)"
+        ]
+      },
+      "CO": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/gol.html)"
+        ]
+      },
+      "MX": {
+        "*": [
+          "Verified 2026-12-24 via official airline route network (/airlines/gol.html)"
+        ]
+      }
     }
   }
 }

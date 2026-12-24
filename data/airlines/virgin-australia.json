@@ -1,0 +1,21 @@
+{
+  "slug": "virgin-australia",
+  "name": "Virgin Australia",
+  "iata": "VA",
+  "country": "AU",
+  "hub": "BNE",
+  "official_url": "https://www.virginaustralia.com/au/en/travel-info/specific-travel/pets/pets-in-cabin/",
+  "cargo_url": "https://www.virginaustralia.com/au/en/travel-info/specific-travel/pets/",
+  "cabin_allowed": true,
+  "hold_allowed": false,
+  "cargo_allowed": true,
+  "max_combined_weight": "Cabin (Pets in Cabin): 8 kg (17.6 lb) combined pet + carrier on eligible domestic routes. Larger pets / other routes: Virgin Australia Cargo.",
+  "carrier_dimensions": "44 x 28 x 28 cm (17.3 x 11.0 x 11.0 in) max; soft-sided, double zips on all openings (no Velcro/single zip), leak-proof base with absorbent mat.",
+  "fees": "Pets in Cabin: AUD 149 per pet, per sector (one-way, introductory published price). Virgin Australia Cargo: quote-based (not_published).",
+  "species_allowed": "Small domesticated dogs and cats only in cabin (1 pet carrier per guest). Other animals via Virgin Australia Cargo.",
+  "min_age": "8 weeks (vet fit-to-fly certificate dated <=14 days required for 8-16 weeks or >12 years; some routes >=16 weeks).",
+  "banned_breeds": "Prohibited breeds (incl. crossbreeds) banned. Brachycephalic breeds require IPATA Brachycephalic Fit-to-Fly Assessment dated <=14 days before departure.",
+  "banned_routes": "Pets in Cabin available on selected domestic Virgin Australia-operated flights at Melbourne (to 30 Apr 2027), Gold Coast (ongoing), Sunshine Coast (ongoing), Adelaide (to 23 Mar 2027), and Cairns (ongoing). Not on codeshares or international flights.",
+  "seat_restrictions": "Assigned Economy window seats 18A, 18F, 20A, or 20F only. Book by phone (13 67 89) >72 hours before departure. Arrive >=75 min before flight.",
+  "verified_iso": "2026-12-24"
+}

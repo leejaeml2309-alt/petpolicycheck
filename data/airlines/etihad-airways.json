@@ -1,0 +1,21 @@
+{
+  "slug": "etihad-airways",
+  "name": "Etihad Airways",
+  "iata": "EY",
+  "country": "AE",
+  "hub": "AUH",
+  "official_url": "https://www.etihad.com/en/fly-etihad/baggage/travelling-with-pets",
+  "cargo_url": "https://www.etihadcargo.com/en/products/liveanimals",
+  "cabin_allowed": true,
+  "hold_allowed": false,
+  "cargo_allowed": true,
+  "max_combined_weight": "Cabin (PETC): 8 kg (17.6 lb) combined pet + carrier. Pets >8 kg must travel via Etihad Cargo LiveAnimals.",
+  "carrier_dimensions": "40 x 40 x 22 cm (15.7 x 15.7 x 8.7 in) under seat; 50 x 43 x 50 cm (19.7 x 16.9 x 19.7 in) with purchased extra seat. >=16% ventilation on >=3 sides.",
+  "fees": "Cabin: USD 399 per flight in Economy; Extra seat + USD 399 per flight in Business. Etihad Cargo LiveAnimals: quote-based (not_published).",
+  "species_allowed": "Small domesticated dogs and cats (only UAE airline allowing pets in cabin). Falcons allowed under separate rules; trained service dogs permitted.",
+  "min_age": "16 weeks",
+  "banned_breeds": "Dangerous breeds banned under UAE MOCCAE import rules; brachycephalic restrictions apply on cargo.",
+  "banned_routes": "No First Class cabin pets; no exit row or bulkhead seats. UAE MOCCAE Import Permit, UAE Health Certificate, Release request, and Abu Dhabi Customs Declaration required for AUH entry.",
+  "seat_restrictions": "Economy & Business only (extra seat required in Business). Passenger must be >=18 years old. Submit booking form >=7 days before flight and all documents >=72 hours before departure.",
+  "verified_iso": "2026-12-24"
+}

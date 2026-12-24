@@ -900,6 +900,84 @@
         "status": "verified",
         "note": "Single-class low-cost carrier (Economy only)."
       }
+    },
+    "etihad-airways": {
+      "name": "Etihad Airways",
+      "business": {
+        "value": "accepted_extra_seat",
+        "status": "verified",
+        "note": "Business Class allowed with extra seat + USD 399."
+      },
+      "first": {
+        "value": "not_accepted",
+        "status": "verified",
+        "note": "Pets in cabin permitted in Economy and Business only."
+      },
+      "source": "https://www.etihad.com/en/fly-etihad/baggage/travelling-with-pets",
+      "checked_at": "2026-12-24",
+      "public_note": "Economy (USD 399) and Business (extra seat + USD 399); First Class excluded."
+    },
+    "vueling": {
+      "name": "Vueling",
+      "business": {
+        "value": null,
+        "status": "verified",
+        "note": "All-Economy single-cabin LCC."
+      },
+      "first": {
+        "value": null,
+        "status": "verified",
+        "note": "All-Economy single-cabin LCC."
+      },
+      "source": "https://www.vueling.com/en/vueling-services/prepare-your-trip/pets-on-board",
+      "checked_at": "2026-12-24",
+      "public_note": "All-Economy cabin (no front row Space One or emergency exit seats)."
+    },
+    "cathay-pacific": {
+      "name": "Cathay Pacific",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "source": "https://www.cathaypacific.com/cx/en_HK/prepare-trip/help-for-passengers/travelling-with-animals/overview-cargo.html",
+      "checked_at": "2026-12-24",
+      "public_note": "No ordinary pets in any passenger cabin (guide/assistance dogs only)."
+    },
+    "virgin-australia": {
+      "name": "Virgin Australia",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified",
+        "note": "Assigned Economy window seats 18A, 18F, 20A, 20F only."
+      },
+      "first": {
+        "value": null,
+        "status": "verified",
+        "note": "No First Class cabin."
+      },
+      "source": "https://www.virginaustralia.com/au/en/travel-info/specific-travel/pets/pets-in-cabin/",
+      "checked_at": "2026-12-24",
+      "public_note": "Economy window seats 18A/18F/20A/20F only on eligible domestic routes."
+    },
+    "gol": {
+      "name": "GOL Linhas Aéreas",
+      "business": {
+        "value": null,
+        "status": "verified",
+        "note": "No lie-flat Business Class; standard under-seat Economy/GOL+."
+      },
+      "first": {
+        "value": null,
+        "status": "verified",
+        "note": "No First Class cabin."
+      },
+      "source": "https://www.voegol.com.br/en-us/gol-services/travelling-with-pets",
+      "checked_at": "2026-12-24",
+      "public_note": "Under-seat cabin stowage only (no first row or emergency exit seats)."
     }
   }
 }

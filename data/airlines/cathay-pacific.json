@@ -1,0 +1,20 @@
+{
+  "slug": "cathay-pacific",
+  "name": "Cathay Pacific",
+  "iata": "CX",
+  "country": "HK",
+  "hub": "HKG",
+  "official_url": "https://www.cathaypacific.com/cx/en_HK/prepare-trip/help-for-passengers/travelling-with-animals/overview-cargo.html",
+  "cabin_allowed": false,
+  "hold_allowed": false,
+  "cargo_allowed": true,
+  "max_combined_weight": "Cabin: NOT permitted (guide/assistance dogs only). Checked baggage (AVIH): suspended. Cargo: handled via Cathay Cargo (Cathay Live Animal).",
+  "carrier_dimensions": "IATA Live Animals Regulations (LAR) compliant rigid crate via Cathay Cargo.",
+  "fees": "Quote-based via IPATA/ATA member or IATA accredited freight forwarder (not_published).",
+  "species_allowed": "Dogs and cats via Cathay Cargo only. Guide/assistance dogs permitted in cabin.",
+  "min_age": "Per destination/origin import rules and IATA LAR.",
+  "banned_breeds": "Brachycephalic (snub-nosed) breeds accepted seasonally Jan-May & Oct-Dec on HKG->LHR, HKG->MEL, HKG->SIN only via IPATA-certified BOAS pet shipper (LHR->HKG temporarily unavailable).",
+  "banned_routes": "Effective 01 Sep 2025, direct booking with Cathay Cargo is accepted ONLY from an IPATA/ATA member, IATA Accredited Freight Forwarder, or IATA LAR certificate holder. HK AFCD Special Permit required for Hong Kong entry/transit.",
+  "seat_restrictions": "No ordinary pets in passenger cabin.",
+  "verified_iso": "2026-12-24"
+}

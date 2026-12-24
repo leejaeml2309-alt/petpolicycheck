@@ -4020,6 +4020,61 @@
           "official_quote": "Live animals are not accepted for departures to Saudi Arabia, Bahrain, the United Arab Emirates, and Qatar."
         }
       ]
+    },
+    "etihad-airways": {
+      "id": "etihad-airways",
+      "name": "Etihad Airways",
+      "cabin": "yes",
+      "cabin_banned_zones": [
+        {
+          "zone": "UK",
+          "official_quote": "UK national cabin pet import ban applies."
+        }
+      ]
+    },
+    "vueling": {
+      "id": "vueling",
+      "name": "Vueling",
+      "cabin": "yes",
+      "cabin_banned_zones": [
+        {
+          "zone": "UK/IE",
+          "official_quote": "National cabin pet entry bans apply to UK and Ireland."
+        }
+      ]
+    },
+    "cathay-pacific": {
+      "id": "cathay-pacific",
+      "name": "Cathay Pacific",
+      "cabin": "no",
+      "cabin_banned_zones": [
+        {
+          "zone": "ALL",
+          "official_quote": "No ordinary pets in cabin; Cathay Cargo only."
+        }
+      ]
+    },
+    "virgin-australia": {
+      "id": "virgin-australia",
+      "name": "Virgin Australia",
+      "cabin": "yes",
+      "cabin_banned_zones": [
+        {
+          "zone": "INTL",
+          "official_quote": "Pets in Cabin available on selected domestic Australian flights only (MEL/OOL/MCY/ADL/CNS)."
+        }
+      ]
+    },
+    "gol": {
+      "id": "gol",
+      "name": "GOL Linhas Aéreas",
+      "cabin": "yes",
+      "cabin_banned_zones": [
+        {
+          "zone": "US/EU/FEN",
+          "official_quote": "Dog&Cat Cabine is not available on flights to/from Fernando de Noronha, the United States, or Europe."
+        }
+      ]
     }
   }
 }

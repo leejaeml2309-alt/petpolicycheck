@@ -1,0 +1,21 @@
+{
+  "slug": "vueling",
+  "name": "Vueling",
+  "iata": "VY",
+  "country": "ES",
+  "hub": "BCN",
+  "official_url": "https://www.vueling.com/en/vueling-services/prepare-your-trip/pets-on-board",
+  "rates_url": "https://www.vueling.com/en/vueling-services/supplementary-service-rates",
+  "cabin_allowed": true,
+  "hold_allowed": false,
+  "cargo_allowed": false,
+  "max_combined_weight": "Cabin (PETC): 10 kg (22 lb) combined pet(s) + carrier. Hold/Cargo: NOT permitted under any circumstances.",
+  "carrier_dimensions": "45 x 39 x 21 cm (17.7 x 15.4 x 8.3 in) max; approved non-rigid (soft-sided) pet carrier only.",
+  "fees": "Flexible / dynamic pricing depending on destination, fare and dates (no fixed flat rate published on Vueling Supplementary Service Rates — not_published).",
+  "species_allowed": "Dogs, cats, birds, and turtles (up to 2 cats or dogs of same species/litter in 1 carrier within 10 kg limit). Cats & dogs only on GetJet/AirHub operated flights.",
+  "min_age": "EU pet travel rules apply (typically >=15 weeks for international rabies-vaccinated travel).",
+  "banned_breeds": "Animals with unpleasant smell, poor health, inadequate hygiene or violent behaviour refused.",
+  "banned_routes": "No hold or cargo transport on any route. National cabin pet entry bans apply to UK and Ireland.",
+  "seat_restrictions": "No front row (Space One) or emergency exit seats. Airport check-in desk mandatory to obtain allocated seat and boarding pass.",
+  "verified_iso": "2026-12-24"
+}

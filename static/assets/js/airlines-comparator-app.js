@@ -485,7 +485,7 @@
     westjet: "yes", avelo: "no", breeze: "no", frontier: "no", hawaiian: "yes", "sun-country": "no",
     qantas: "yes", "thai-airways": "yes", "philippine-airlines": "yes", "air-india": "yes",
     "qatar-airways": "yes", emirates: "yes",
-    "singapore-airlines": "yes", "air-new-zealand": "yes", latam: "yes", "aer-lingus": "yes", "eva-air": "yes"
+    "singapore-airlines": "yes", "air-new-zealand": "yes", latam: "yes", "aer-lingus": "yes", "eva-air": "yes", "etihad-airways": "yes", vueling: "no", "cathay-pacific": "yes", "virgin-australia": "yes", gol: "yes"
   };
   function holdPublic(a) {
     if (HOLD_PUBLIC[a.slug]) return HOLD_PUBLIC[a.slug];
