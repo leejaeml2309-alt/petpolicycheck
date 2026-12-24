@@ -173,4 +173,10 @@ html.sf-lock,html.sf-lock body{overflow:hidden}
 .sf-svg--stars .sf-conc{fill:var(--sc,#d9b765);font-size:15px;letter-spacing:1.8px}
 .sf-svg--stars .sf-gate{fill:var(--sc,#b9973f)}
 .sf-svg--stars .sf-jet{stroke:var(--sc,#5d79a6);opacity:.55}
-.sf-svg--stars .sf-lab{font-size:15px}.sf-svg--stars .sf-gate{font-size:10.5px}
+.sf-svg--stars .sf-lab{font-size:36.0px}.sf-svg--stars .sf-gate{font-size:25.2px}
+/* WDDE-210 (2026-12-24): 67 live airlines, stacked stars, suspended-service marker (Virgin Atlantic). */
+.sf-legend .k-susp{background:#0c1b33;border:2px dashed #ff8a7a;box-sizing:border-box}
+.sf-plane.is-susp .sf-pad{stroke:#ff8a7a;stroke-width:2.4;stroke-dasharray:3.2 2.4}
+.sf-plane.is-susp .sf-lab{text-decoration:line-through;text-decoration-color:#ff8a7a;text-decoration-thickness:2px}
+.sf-m-susp{margin:6px 0 10px;padding:9px 12px;border:1px solid #ff8a7a;border-left:5px solid #ff8a7a;border-radius:8px;background:rgba(255,138,122,.12);color:#ffd9d2;font-weight:600}
+.sf-m-susp b{color:#ff8a7a;text-transform:uppercase;letter-spacing:.6px}
