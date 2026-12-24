@@ -3995,6 +3995,31 @@
           "official_quote": "No pets in cabin (service dogs only); AVIH excluded on A321 & long-haul B787 and inbound UK/AU/HKG."
         }
       ]
+    },
+    "pegasus-airlines": {
+      "id": "pegasus-airlines",
+      "name": "Pegasus Airlines",
+      "cabin": "yes",
+      "cabin_banned_zones": [
+        {
+          "zone": "United Kingdom (to or from UK): no live animals",
+          "scope": "all",
+          "type": "pets_banned",
+          "status": "verified",
+          "source_url": "https://www.flypgs.com/en/useful-info/other-info/extra-services-price-table",
+          "read_at": "2026-12-24 11:32 KST",
+          "official_quote": "We do not transport live animals to or from the UK."
+        },
+        {
+          "zone": "Saudi Arabia, Bahrain, UAE, Qatar (departures to): no live animals",
+          "scope": "all",
+          "type": "pets_banned",
+          "status": "verified",
+          "source_url": "https://www.flypgs.com/en/useful-info/other-info/extra-services-price-table",
+          "read_at": "2026-12-24 11:32 KST",
+          "official_quote": "Live animals are not accepted for departures to Saudi Arabia, Bahrain, the United Arab Emirates, and Qatar."
+        }
+      ]
     }
   }
 }

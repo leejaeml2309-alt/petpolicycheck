@@ -396,6 +396,15 @@
       "hold": "yes",
       "hold_max_kg": 50,
       "hold_usd": null
+    },
+    "pegasus-airlines": {
+      "cabin_usd": [
+        70,
+        70
+      ],
+      "hold": "no",
+      "hold_max_kg": 0,
+      "hold_usd": null
     }
   },
   "origins": {
@@ -7382,6 +7391,26 @@
           }
         }
       }
+    },
+    "TR": {
+      "name": "Turkey",
+      "country_page": "/countries/turkey.html",
+      "authority": "Tarım ve Orman Bakanlığı (Ministry of Agriculture and Forestry)",
+      "legal_basis": "Regulation on Animal Health Requirements for Non-Commercial Movement of Pet Animals (Official Gazette 05/12/2011) & Law No. 5199 / 7332",
+      "health_certificate_window_days": 2,
+      "rabies_titer_required_entry": true,
+      "rabies_titer_wait_days": 90,
+      "rabies_titer_required_return_us": true,
+      "rabies_titer_return_us_note": "Türkiye is on the CDC High-Risk Dog Rabies List and is an EU non-listed third country. Prepare USDA-endorsed CDC return paperwork or EU pre-departure RNATT BEFORE traveling to Türkiye.",
+      "official_fees": [],
+      "entry": {
+        "microchip": "ISO 11784/11785 15-digit microchip implanted before rabies vaccination",
+        "rabies_vaccine": "Administered after microchip (age >= 12 weeks) and valid on travel date",
+        "titer_test": "RNATT >= 0.5 IU/mL drawn >= 30 days after rabies vaccination at an EU-accredited lab + 90-day initial waiting period",
+        "health_certificate": "Official Veterinary Health Certificate issued by competent authority within 48 hours (2 days) prior to travel",
+        "max_pets": "Maximum 2 non-commercial pets per passenger (customs rule)",
+        "banned_breeds": "6 dangerous dog breeds & mixes banned under Law 5199/7332: Pitbull Terrier, Japanese Tosa, Dogo Argentino, Fila Brasileiro, American Staffordshire Terrier, American Bully"
+      }
     }
   },
   "origin_export": {
@@ -8043,6 +8072,31 @@
       ],
       "source": "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/fees-for-carrying-pets/",
       "checked_at": "2026-12-24 11:15 KST"
+    },
+    "pegasus-airlines": {
+      "verified": true,
+      "status": "verified",
+      "name": "Pegasus Airlines",
+      "fees": [
+        {
+          "route": "Cabin PETC (0–8 kg) — Domestic Turkey",
+          "amount": "TRY 750 one way"
+        },
+        {
+          "route": "Cabin PETC (0–8 kg) — International flights (incl. TRNC)",
+          "amount": "EUR 65 one way (~USD 70)"
+        },
+        {
+          "route": "Hold AVIH(S) (8–15 kg) — Domestic Turkey ONLY",
+          "amount": "TRY 850 one way (International AVIH: NOT permitted)"
+        },
+        {
+          "route": "Hold AVIH(B) (>15 kg) — Domestic Turkey ONLY",
+          "amount": "TRY 950 one way (International AVIH: NOT permitted)"
+        }
+      ],
+      "source_url": "https://www.flypgs.com/en/useful-info/other-info/extra-services-price-table",
+      "verified_date": "2026-12-24"
     }
   }
 }
