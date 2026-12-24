@@ -1,0 +1,16 @@
+{
+  "iata": "MNL",
+  "city": "Manila",
+  "name": "Ninoy Aquino International Airport (NAIA)",
+  "country": "PH",
+  "verified_at": "2026-12-24",
+  "languages": [
+    "en",
+    "fr",
+    "de",
+    "es",
+    "it",
+    "ja",
+    "ko"
+  ]
+}

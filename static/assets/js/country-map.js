@@ -558,6 +558,7 @@ function planeSection(a, apCode){
   }
   hubs.forEach(h => {
     s += `<h4>${esc(h.iata)} · ${esc(h.name)}</h4><div class="links">${lk('🛫', h.name+' official site','',h.site,'off')}`;
+    if(h.sheet){ const _lp = (typeof lang!=='undefined' && lang && lang!=='en') ? '/'+lang : ''; s += lk('🗺️', h.iata+' airport pet guide','Blueprint map, quarantine & airlines', _lp+h.sheet, 'off').replace('Official','Site').replace(' target="_blank"',''); }
     if(h.relief_url) s += lk('🐾','Pet relief areas', honest(h.relief_note,''), h.relief_url, 'off');
     s += `</div>`;
     if(!h.relief_url && h.relief_note) s += `<div class="stubbox">${esc(h.relief_note)}</div>`;
