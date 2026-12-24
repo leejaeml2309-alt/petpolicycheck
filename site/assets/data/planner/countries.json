@@ -4456,5 +4456,38 @@
     "verified_date": "2026-12-24",
     "verification_status": "verified_official",
     "verification_as_stated": "Official rules read on gov.br (MAPA/VIGIAGRO), aphis.usda.gov, cdc.gov and airline sites on 2026-12-24."
+  },
+  {
+    "id": "TR",
+    "name": "Turkey",
+    "page_url": "/countries/turkey.html",
+    "scope_as_stated": "Tarım ve Orman Bakanlığı: max 2 pets/passenger, ISO microchip, rabies vaccine, RNATT >= 0.5 IU/mL (>= 30d after vaccine + 90d initial wait), official vet health certificate <= 48h before travel, 6 dangerous dog breeds banned (Law 5199/7332). CDC High-Risk & EU non-listed third country.",
+    "requirements_keys": [
+      "microchip",
+      "rabies_vaccine",
+      "titer_test",
+      "health_certificate",
+      "endorsement",
+      "banned_breeds",
+      "max_pets",
+      "return_rules"
+    ],
+    "requirements_from_pcc_fees_rules": "pcc_fees_rules_destinations_TR",
+    "region": "Europe / Asia",
+    "rabies_status": "high_risk_cdc",
+    "quarantine": "none_if_compliant",
+    "titer_entry": true,
+    "titer_return_us": true,
+    "permit_required": false,
+    "currency": "TRY",
+    "official_source_urls": [
+      "https://vskn.tarimorman.gov.tr/ataturk/Sayfalar/Detay.aspx?TermStoreId=368e785b-af33-487d-a98d-c11d5495130b&TermSetId=b7a9fd8b-b66d-4d36-8231-6d9cd8020324&TermId=649fe6ef-fb45-4790-872c-c558dba89f43&UrlSuffix=16/Kedi-Kopek-Gelincik-Seyahati",
+      "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-turkey",
+      "https://www.cdc.gov/importation/dogs/high-risk-countries.html",
+      "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en"
+    ],
+    "verified_date": "2026-12-24",
+    "verification_status": "verified_official",
+    "verification_as_stated": "Official rules verified live on vskn.tarimorman.gov.tr, aphis.usda.gov, cdc.gov and food.ec.europa.eu on 2026-12-24."
   }
 ]

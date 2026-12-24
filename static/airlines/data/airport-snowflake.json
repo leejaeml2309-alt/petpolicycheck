@@ -1572,6 +1572,45 @@
     }
   },
   {
+    "slug": "pegasus-airlines",
+    "name": "Pegasus Airlines",
+    "status": "verified",
+    "verified": "Last verified Dec 24, 2026",
+    "source": "https://www.flypgs.com/en/useful-info/other-info/extra-services-price-table",
+    "summary": "Cabin (PETC): Yes (≤8 kg, 32×32×50 cm; 750 TRY dom / 65 EUR intl) · Hold (AVIH): Domestic Turkey only (No international hold)",
+    "cabin": {
+      "status": "Yes",
+      "pets_in_cabin": "Yes (cats & dogs intl; cats, dogs & birds domestic)",
+      "species": "Cats & dogs ≥3 months (birds on domestic Turkey only)",
+      "size": "32 × 32 × 50 cm (12.6 × 12.6 × 19.7 in)",
+      "weight": "8 kg (17.6 lb) combined",
+      "size_cabin": [
+        "32 × 32 × 50 cm"
+      ],
+      "weight_cabin": [
+        "8 kg"
+      ],
+      "carrier_type": [
+        "waterproof ventilated carrier"
+      ]
+    },
+    "hold": {
+      "status": "Domestic only",
+      "option": "Domestic Turkey flights only: AVIH(S) 8–15 kg (850 TRY), AVIH(B) >15 kg (950 TRY). NOT permitted on international flights.",
+      "crate": [
+        "Sturdy locked cage (domestic Turkey only)"
+      ],
+      "size_hold": [],
+      "weight_hold": [
+        "8–15 kg / >15 kg (domestic only)"
+      ],
+      "breed": "14 fighting/predatory breeds banned; Kangal dogs accepted up to 6 months.",
+      "seasonal": "",
+      "season_notes": [],
+      "route": "No live animals to Saudi Arabia, Bahrain, UAE, Qatar; no live animals to/from UK."
+    }
+  },
+  {
     "slug": "philippine-airlines",
     "name": "Philippine Airlines",
     "status": "verified",

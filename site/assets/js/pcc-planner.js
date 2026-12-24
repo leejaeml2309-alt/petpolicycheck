@@ -15,7 +15,7 @@
   var EN = ALL.en || {};
   var LOC = { en: 'en-US', fr: 'fr-FR', de: 'de-DE', es: 'es-ES', it: 'it-IT', ja: 'ja-JP' }[LANG] || 'en-US';
   var PFX = LANG === 'en' ? '' : '/' + LANG;
-  var DESTS = ['FR', 'GB', 'JP', 'DE', 'PT', 'CH', 'NL', 'IE', 'GR', 'AT', 'BE', 'SG', 'NZ', 'BR'];
+  var DESTS = ['FR', 'GB', 'JP', 'DE', 'PT', 'CH', 'NL', 'IE', 'GR', 'AT', 'BE', 'SG', 'NZ', 'BR', 'TR'];
   var BADTO = '';
   var TIERS = ['eco', 'comfort', 'premium'];
   var R = null, AIR = {};
@@ -1472,7 +1472,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   }
   function getJSON(u) { return fetch(u, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
   function getOpt(u) { return getJSON(u).catch(function () { return null; }); }
-  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261224tk'), getJSON('/airlines/data/compare-airlines.json?v=20261224tk'), getOpt('/assets/data/pcc-airports.json?v=20261215p11'), getOpt('/assets/data/pcc-countries.json?v=20261215p11'), getOpt('/assets/data/pcc-airlines.json?v=20261224tk'), getOpt('/assets/data/pcc-country-airlines.json?v=20261222a5'), loadDirect(), getOpt('/assets/data/pcc-departure-countries.json?v=20261223p170'), getOpt('/assets/data/pcc-airport-operators.json?v=20261215p20'), getOpt('/assets/data/cabin-class.json?v=20261224tk'), getOpt('/assets/data/airline-zones.json?v=20261224tk'), getOpt('/assets/data/pcc-fx-rates.json?v=20261217c3')]).then(function (x) {
+  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261224tr'), getJSON('/airlines/data/compare-airlines.json?v=20261224tr'), getOpt('/assets/data/pcc-airports.json?v=20261215p11'), getOpt('/assets/data/pcc-countries.json?v=20261215p11'), getOpt('/assets/data/pcc-airlines.json?v=20261224tr'), getOpt('/assets/data/pcc-country-airlines.json?v=20261222a5'), loadDirect(), getOpt('/assets/data/pcc-departure-countries.json?v=20261223p170'), getOpt('/assets/data/pcc-airport-operators.json?v=20261215p20'), getOpt('/assets/data/cabin-class.json?v=20261224tr'), getOpt('/assets/data/airline-zones.json?v=20261224tr'), getOpt('/assets/data/pcc-fx-rates.json?v=20261217c3')]).then(function (x) {
     CAX = x[5]; DRX = x[6]; DPX = x[7]; CLX = x[9]; ZNX = x[10]; OPX = x[8]; if (window.PCCAirlineFilter.setZones) window.PCCAirlineFilter.setZones(ZNX);
     R = x[0]; APX = x[2]; CTX = x[3]; ALX = x[4];
     if (window.PCCCompare && window.PCCCompare.setFx) window.PCCCompare.setFx(x[x.length - 1]);

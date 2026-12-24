@@ -887,6 +887,19 @@
       "checked_at": "2026-12-24 09:37 KST",
       "note": "No pets in cabin on EVA Air (trained service dogs only; dogs/cats/rabbits in hold AVIH <=45 kg on eligible flights).",
       "public_note": "No pets in cabin on any class (trained service dogs only)."
+    },
+    "pegasus-airlines": {
+      "name": "Pegasus Airlines",
+      "business": {
+        "value": "not_applicable",
+        "status": "verified",
+        "note": "Single-class low-cost carrier (Economy only)."
+      },
+      "first": {
+        "value": "not_applicable",
+        "status": "verified",
+        "note": "Single-class low-cost carrier (Economy only)."
+      }
     }
   }
 }
