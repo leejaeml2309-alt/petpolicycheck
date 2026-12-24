@@ -98,3 +98,22 @@
   function init() { [].forEach.call(document.querySelectorAll("[data-ppc-split]"), run); }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
 })();
+
+/* 2026-12-25 mobile: stick the section pill bar exactly under the whole sticky metro header
+   (its height varies: station row, transfer row on USA...), so no pill is hidden behind it. Mobile <= 900px only. */
+(function () {
+  "use strict";
+  function place() {
+    var bars = document.querySelectorAll(".ppc-split"); if (!bars.length) return;
+    var metro = document.getElementById("ppc-metro");
+    var mobile = window.innerWidth <= 900;
+    var top = "";
+    if (mobile && metro) {
+      var pos = getComputedStyle(metro).position;
+      if (pos === "sticky" || pos === "fixed") top = Math.round(metro.getBoundingClientRect().height) + "px";
+    }
+    [].forEach.call(bars, function (b) { if (top) b.style.setProperty("top", top, "important"); else b.style.removeProperty("top"); });
+  }
+  function boot() { place(); window.addEventListener("resize", place); window.addEventListener("load", place); setTimeout(place, 600); setTimeout(place, 1800); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
+})();
