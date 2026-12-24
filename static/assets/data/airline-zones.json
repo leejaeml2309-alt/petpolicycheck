@@ -2505,9 +2505,18 @@
           "scope": "all",
           "type": "pets_banned",
           "status": "verified",
-          "source_url": "https://www.turkishairlines.com/en-us/any-questions/traveling-with-pets/country-based-situations/",
-          "read_at": "2026-12-15 12:35 KST",
+          "source_url": "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/country-based-situations/",
+          "read_at": "2026-12-24 11:15 KST",
           "official_quote": "Pets may not be transported on any Turkish Airlines flights terminating in UK stations, including connecting flights."
+        },
+        {
+          "zone": "Bilbao, Spain (BIO): pets not permitted on flights to Bilbao",
+          "scope": "all",
+          "type": "pets_banned",
+          "status": "verified",
+          "source_url": "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/country-based-situations/",
+          "read_at": "2026-12-24 11:15 KST",
+          "official_quote": "Pets are not allowed on flights to Bilbao."
         }
       ],
       "fees": [
@@ -2518,8 +2527,8 @@
           "currency": "TRY",
           "status": "verified",
           "source_url": "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/pet-fee-calculator/",
-          "read_at": "2026-12-15 12:51 KST",
-          "note": "Calculator result for cat, 5 kg, 20x30x40 cm crate, travel date 2026-12-20; fee may vary with flight, breed and cabin purchased.",
+          "read_at": "2026-12-24 11:15 KST",
+          "note": "Official Pet Fee Calculator quote (PETC 0–8 kg, 23×30×40 cm soft carrier); fee varies by route, date and cabin.",
           "service": "cabin",
           "zones": [
             "Turkey domestic"
@@ -2533,8 +2542,8 @@
           "currency": "TRY",
           "status": "verified",
           "source_url": "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/pet-fee-calculator/",
-          "read_at": "2026-12-15 12:51 KST",
-          "note": "Calculator result for cat, 5 kg, 20x30x40 cm crate, travel date 2026-12-20; fee may vary with flight, breed and cabin purchased.",
+          "read_at": "2026-12-24 11:15 KST",
+          "note": "Official Pet Fee Calculator quote (PETC 0–8 kg, 23×30×40 cm soft carrier); fee varies by route, date and cabin.",
           "service": "cabin",
           "zones": [
             "Istanbul to Europe"
@@ -2548,8 +2557,8 @@
           "currency": "TRY",
           "status": "verified",
           "source_url": "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/pet-fee-calculator/",
-          "read_at": "2026-12-15 12:51 KST",
-          "note": "Calculator result for cat, 5 kg, 20x30x40 cm crate, travel date 2026-12-20; fee may vary with flight, breed and cabin purchased.",
+          "read_at": "2026-12-24 11:15 KST",
+          "note": "Official Pet Fee Calculator quote (PETC 0–8 kg, 23×30×40 cm soft carrier); fee varies by route, date and cabin.",
           "service": "cabin",
           "zones": [
             "Istanbul to USA"
@@ -2563,8 +2572,8 @@
           "currency": "USD",
           "status": "verified",
           "source_url": "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/pet-fee-calculator/",
-          "read_at": "2026-12-15 12:51 KST",
-          "note": "Calculator result for cat, 5 kg, 20x30x40 cm crate, travel date 2026-12-20; fee may vary with flight, breed and cabin purchased.",
+          "read_at": "2026-12-24 11:15 KST",
+          "note": "Official Pet Fee Calculator quote (PETC 0–8 kg, 23×30×40 cm soft carrier); fee varies by route, date and cabin.",
           "service": "cabin",
           "zones": [
             "USA to Istanbul"
@@ -2578,8 +2587,8 @@
           "currency": "TRY",
           "status": "verified",
           "source_url": "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/pet-fee-calculator/",
-          "read_at": "2026-12-15 12:51 KST",
-          "note": "Calculator result for cat, 5 kg, 20x30x40 cm crate, travel date 2026-12-20; fee may vary with flight, breed and cabin purchased.",
+          "read_at": "2026-12-24 11:15 KST",
+          "note": "Official Pet Fee Calculator quote (PETC 0–8 kg, 23×30×40 cm soft carrier); fee varies by route, date and cabin.",
           "service": "cabin",
           "zones": [
             "Istanbul to Asia (Seoul)"
@@ -2593,14 +2602,40 @@
           "currency": "USD",
           "status": "verified",
           "source_url": "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/pet-fee-calculator/",
-          "read_at": "2026-12-15 12:51 KST",
-          "note": "Calculator result for cat, 5 kg, 20x30x40 cm crate, travel date 2026-12-20; fee may vary with flight, breed and cabin purchased.",
+          "read_at": "2026-12-24 11:15 KST",
+          "note": "Official Pet Fee Calculator quote (PETC 0–8 kg via IST; stopover itineraries summed per segment).",
           "service": "cabin",
           "zones": [
-            "USA to Europe via Istanbul (per-segment or per-trip not stated)"
+            "USA to Europe via Istanbul"
           ],
           "_turkish_fees": true,
           "from": true
+        },
+        {
+          "service": "cabin",
+          "mode": "cabin",
+          "amount": null,
+          "currency": "USD",
+          "status": "not_published",
+          "source_url": "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/fees-for-carrying-pets/",
+          "read_at": "2026-12-24 11:15 KST",
+          "note": "No static international PETC fee table published; calculated per route/segment via Turkish Airlines Pet Fee Calculator.",
+          "zones": [
+            "Other international routes (dynamic calculator)"
+          ]
+        },
+        {
+          "service": "hold",
+          "mode": "hold",
+          "amount": null,
+          "currency": "USD",
+          "status": "not_published",
+          "source_url": "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/fees-for-carrying-pets/",
+          "read_at": "2026-12-24 11:15 KST",
+          "note": "AVIH hold fees (0–23 kg light / 24–32 kg medium / 33–50 kg heavy) are calculated per route/segment via Turkish Airlines Pet Fee Calculator (Turkish Cargo >50 kg or cargo-only destinations).",
+          "zones": [
+            "All international & domestic routes (AVIH 0–23 / 24–32 / 33–50 kg · dynamic calculator)"
+          ]
         },
         {
           "service": "cabin, interline supplement",
@@ -2609,24 +2644,39 @@
           "per": "supplement, PETC 0-8 kg",
           "status": "verified",
           "source_url": "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/fees-for-carrying-pets/",
-          "read_at": "2026-12-15 12:42 KST",
+          "read_at": "2026-12-24 11:15 KST",
           "official_quote": "PETC 0-8KG | +75 USD",
-          "note": "Supplément interline seulement, pas le tarif cabine de base. Ne pas l'afficher comme tarif cabine.",
+          "note": "Interline supplement only, not base cabin fare.",
+          "zones": [
+            "Interline flights arriving to / departing from Türkiye, and transit flights"
+          ],
+          "_fix5": true
+        },
+        {
+          "service": "hold, interline supplement",
+          "amount": 150,
+          "currency": "USD",
+          "per": "supplement, AVIH 0-23 / 24-32 / 33+ kg",
+          "status": "verified",
+          "source_url": "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/fees-for-carrying-pets/",
+          "read_at": "2026-12-24 11:15 KST",
+          "official_quote": "AVIH 0-23KG / 24-32KG / 33KG+ | +150 USD",
+          "note": "Interline supplement only, not base hold fare.",
           "zones": [
             "Interline flights arriving to / departing from Türkiye, and transit flights"
           ],
           "_fix5": true
         }
       ],
-      "note": "Page « Country-based situations » lue le 15/12/2026 à 12:35 KST : seule interdiction de zone lue = vols se terminant au Royaume-Uni. Autres mentions : races dangereuses, certaines interdites « on some flights » sans liste de vols.",
+      "note": "Verified Dec 24, 2026 on turkishairlines.com: PETC <=8 kg (40x30x23 cm soft, window seat); AVIH <=50 kg (125x75x75 cm hard); UK terminating flights & Bilbao banned; UAE requires MOCCAE permit & prior approval; IST connections priced per segment.",
       "class_fee_multiplier": {
         "business": 1.5,
         "status": "verified",
         "public_note": "Business Class cabin: +50% on the pet fee.",
         "source_url": "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/pet-fee-calculator/",
-        "read_at": "2026-12-15 12:51 KST"
+        "read_at": "2026-12-24 11:15 KST"
       },
-      "public_note": "Fee depends on route, pet and crate; check Turkish Airlines' pet fee calculator before booking.",
+      "public_note": "Fee depends on route, weight tier and segment (IST stopovers summed per leg); check Turkish Airlines' official Pet Fee Calculator.",
       "fee_calculator_url": "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/pet-fee-calculator/"
     },
     "copa": {

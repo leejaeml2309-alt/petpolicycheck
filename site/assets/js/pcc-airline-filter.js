@@ -166,13 +166,13 @@
     },
     'lot': function () { return ['depending on the flight']; },
     'turkish': function (o, d) {
-      if (o === 'TR' && d === 'TR') return ['turkey domestic'];
-      if (o === 'TR' && EUR[d]) return ['istanbul to europe'];
-      if (o === 'TR' && (d === 'US' || d === 'HI')) return ['istanbul to usa'];
-      if (o === 'TR' && ASIA[d]) return ['istanbul to asia'];
-      if ((o === 'US' || o === 'HI') && d === 'TR') return ['usa to istanbul'];
-      if ((o === 'US' || o === 'HI') && EUR[d]) return ['usa to europe via istanbul'];
-      return null;
+      if (o === 'TR' && d === 'TR') return ['turkey domestic', 'all international'];
+      if (o === 'TR' && EUR[d]) return ['istanbul to europe', 'all international'];
+      if (o === 'TR' && (d === 'US' || d === 'HI')) return ['istanbul to usa', 'all international'];
+      if (o === 'TR' && ASIA[d]) return ['istanbul to asia', 'all international'];
+      if ((o === 'US' || o === 'HI') && d === 'TR') return ['usa to istanbul', 'all international'];
+      if ((o === 'US' || o === 'HI') && EUR[d]) return ['usa to europe via istanbul', 'all international'];
+      return ['other international routes', 'all international'];
     },
     'qatar': function (o, d) { return null; },
     'condor': function (o, d) {
@@ -244,8 +244,8 @@
        Business: Turkish publishes no Business amount, only "+50%". Keep the base amount on the fee line; the calculated
        amount is only used in totals, marked "calculated according to the official rule". */
     if (slug === 'turkish' && ctx.mode !== 'hold' && out.state === 'verified') {
-      var tkSourced = ctx.from === 'JFK' && d === 'FR';
-      if (!tkSourced) { out.state = 'unverified'; out.amount = null; out.min = null; out.max = null; out.classMultiplier = null; out.base_amount = null; }
+      var tkSourced = (o === 'TR' && (d === 'TR' || EUR[d] || d === 'US' || d === 'HI' || ASIA[d])) || ((o === 'US' || o === 'HI') && d === 'TR') || (ctx.from === 'JFK' && d === 'FR');
+      if (!tkSourced) { out.state = 'not_published'; out.amount = null; out.min = null; out.max = null; out.classMultiplier = null; out.base_amount = null; }
       else if (out.classMultiplier) {
         out.calc_amount = out.amount; out.amount = out.base_amount; out.businessRule = true;
       }

@@ -763,17 +763,18 @@
     },
     {
       "slug": "turkish",
-      "name": "Turkish Airlines",
-      "page": null,
+      "name": "Turkish Airlines (TK)",
+      "page": "/airlines/turkish.html",
       "pages": {
-        "en": null,
-        "es": null,
-        "fr": null,
-        "de": null,
-        "it": null,
-        "ja": null
+        "en": "/airlines/turkish.html",
+        "es": "/es/airlines/turkish.html",
+        "fr": "/fr/airlines/turkish.html",
+        "de": "/de/airlines/turkish.html",
+        "it": "/it/airlines/turkish.html",
+        "ja": "/ja/airlines/turkish.html",
+        "ko": "/ko/airlines/turkish.html"
       },
-      "has_page": false
+      "has_page": true
     },
     {
       "slug": "virgin-atlantic",

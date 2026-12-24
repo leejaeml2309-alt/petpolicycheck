@@ -292,16 +292,16 @@
       "name": "Turkish Airlines",
       "business": {
         "value": null,
-        "status": "not_published"
+        "status": "not_published",
+        "note": "Turkish Airlines does not publish a blanket Business Class cabin pet guarantee across all aircraft; where Business Class PETC is available, the official Pet Fee Calculator applies a +50% fee multiplier. Confirm aircraft seat eligibility before booking."
       },
       "first": {
-        "value": null,
-        "status": "not_published"
+        "value": "not_applicable",
+        "status": "verified",
+        "note": "Turkish Airlines does not operate a First Class cabin."
       },
-      "source": "https://www.turkishairlines.com/en-us/any-questions/traveling-with-pets/transport-in-the-cabin/",
-      "checked_at": "2026-12-15 12:13 KST",
-      "note": "Page « Transport in the cabin » lue : 8 kg sac compris ; « restricted to window seats (with the exception of emergency exit or infant bassinet rows) ». Aucune mention de classe → not_published.",
-      "public_note": null
+      "source": "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/transport-in-the-cabin/",
+      "checked_at": "2026-12-24 11:15 KST"
     },
     "porter": {
       "name": "Porter Airlines",

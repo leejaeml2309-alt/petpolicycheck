@@ -387,6 +387,15 @@
         540,
         1080
       ]
+    },
+    "turkish": {
+      "cabin_usd": [
+        200,
+        250
+      ],
+      "hold": "yes",
+      "hold_max_kg": 50,
+      "hold_usd": null
     }
   },
   "origins": {
@@ -8001,6 +8010,39 @@
       ],
       "source": "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/",
       "checked_at": "2026-12-24 09:37 KST"
+    },
+    "turkish": {
+      "verified": true,
+      "status": "verified",
+      "name": "Turkish Airlines",
+      "fees": [
+        {
+          "route": "Cabin PETC (0–8 kg) — Turkey domestic (IST–ESB, calculator quote)",
+          "amount": "TRY 800 one way"
+        },
+        {
+          "route": "Cabin PETC (0–8 kg) — Istanbul to Europe (IST–CDG, calculator quote)",
+          "amount": "TRY 4,600 one way"
+        },
+        {
+          "route": "Cabin PETC (0–8 kg) — Istanbul to USA / Asia (IST–JFK / IST–ICN, calculator quote)",
+          "amount": "TRY 10,223 one way"
+        },
+        {
+          "route": "Cabin PETC (0–8 kg) — USA to Istanbul (JFK–IST) / USA to Europe via IST (JFK–CDG)",
+          "amount": "USD 200 (JFK–IST) · from USD 250 (JFK–CDG) · Business Class +50%"
+        },
+        {
+          "route": "Interline flights to/from Türkiye & transit (published surcharge)",
+          "amount": "+USD 75 PETC (0–8 kg) · +USD 150 AVIH (0–23 / 24–32 / 33+ kg)"
+        },
+        {
+          "route": "Other international PETC, Hold AVIH (0–23 / 24–32 / 33–50 kg) & Turkish Cargo",
+          "amount": "not_published (route-based Pet Fee Calculator / Turkish Cargo quote)"
+        }
+      ],
+      "source": "https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/fees-for-carrying-pets/",
+      "checked_at": "2026-12-24 11:15 KST"
     }
   }
 }
