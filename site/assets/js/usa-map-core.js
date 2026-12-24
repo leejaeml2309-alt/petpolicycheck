@@ -350,6 +350,7 @@ function airportPlane(ap){
  let s=`<section class="sec" data-sec="3"><h3><span class="n">3</span>Plane</h3><h4>${esc(ap.code)} · ${esc(ap.name)}</h4><p>${esc(ap.code)} serves ${esc(ap.metroCity)}. Relief areas are the airport’s; the airline still sets cabin and cargo rules.</p><div class="links">`;
  s+=lk("🛫", ap.site[1], ap.name, ap.site[0], "off");
  if(ap.pets) s+=lk("🐾", ap.pets[1], ap.pets[2]||"Official pet or relief page", ap.pets[0], "off");
+ if(ap.code==="HNL") s+=lk("🗺️", "HNL airport pet guide", "Blueprint map, HDOA quarantine & airlines", siteUrl("/airport/HNL/"), "off").replace('Official','Site').replace(' target="_blank"','');
  s+=transconLink(ap);
  s+=airFedLinks()+`</div>`;
  if(ap.placeState!==ap.metroState) s+=`<p class="disc">${esc(ap.code)} is in ${esc(GEO[ap.placeState].name)}. Taxis and hotels continue on the ${esc(ap.metroCity)} panel.</p>`;
