@@ -1,0 +1,16 @@
+{
+  "iata": "DUB",
+  "city": "Dublin",
+  "name": "Dublin Airport",
+  "country": "IE",
+  "verified_at": "2026-12-24",
+  "languages": [
+    "en",
+    "fr",
+    "de",
+    "es",
+    "it",
+    "ja",
+    "ko"
+  ]
+}
