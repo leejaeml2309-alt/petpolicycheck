@@ -7532,3 +7532,149 @@ html body.pcc2-theme main#main section.airport-panel[class*="-th-"] h2 {
   color: #ffffff !important;
   -webkit-text-fill-color: #ffffff !important;
 }
+
+/* ===== 24 Dec 2026 (Marc): /crate-calculator/ contrast + IATA recommendation card (7 langs, body.pcc2-l3) ===== */
+/* 1. Brachycephalic / hold-prohibited alert: pale peach text on light peach -> deep brown on warm cream */
+html body.pcc2-theme.pcc2-l3 main#main div.cc-alert,
+html body.pcc2-theme.pcc2-l3 main#main div.cc-alert strong,
+html body.pcc2-theme.pcc2-l3 main#main div.cc-alert em,
+html body.pcc2-theme.pcc2-l3 main#main div.cc-alert span,
+html body.pcc2-theme.pcc2-l3 main#main div.cc-alert b {
+  color: #5c1a00 !important;
+  -webkit-text-fill-color: #5c1a00 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main div.cc-alert {
+  background: #fdf1e6 !important;
+  background-color: #fdf1e6 !important;
+  border: 1.5px solid #b4531a !important;
+  border-left: 5px solid #9a3412 !important;
+  border-radius: 0 !important;
+  padding: 10px 12px !important;
+  font-size: .82rem !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main div.cc-alert strong { font-weight: 800 !important; }
+html body.pcc2-theme.pcc2-l3 main#main div.cc-alert a,
+html body.pcc2-theme.pcc2-l3 main#main div.cc-alert a:visited {
+  color: #0a2240 !important;
+  -webkit-text-fill-color: #0a2240 !important;
+  text-decoration: underline !important;
+  text-decoration-thickness: 1.5px !important;
+}
+
+/* 2. Recommended IATA crate series -> primary result card (navy + champagne gold) */
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card div.cc-rec {
+  background: #0a2240 !important;
+  background-color: #0a2240 !important;
+  border: 2px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: var(--pcc2-cut-md) !important;
+  box-shadow: 0 6px 18px rgba(6, 28, 61, .28) !important;
+  padding: 14px 16px 15px !important;
+  margin: 4px 0 10px !important;
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card div.cc-rec small {
+  color: #f4d57a !important;
+  -webkit-text-fill-color: #f4d57a !important;
+  font-size: .74rem !important;
+  font-weight: 800 !important;
+  letter-spacing: .08em !important;
+  text-transform: uppercase !important;
+  line-height: 1.3 !important;
+  margin-bottom: 4px !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card div.cc-rec b#cc-rec,
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card div.cc-rec b {
+  color: #f4d57a !important;
+  -webkit-text-fill-color: #f4d57a !important;
+  font-weight: 800 !important;
+  font-size: 1.85rem !important;
+  line-height: 1.15 !important;
+  margin: 2px 0 6px !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card div.cc-rec .cc-recd,
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card div.cc-rec .cc-recd span,
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card div.cc-rec .cc-bumpbox,
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card div.cc-rec .cc-bumpbox span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-size: .86rem !important;
+  line-height: 1.4 !important;
+  font-weight: 600 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main section.cc-card div.cc-rec .cc-bumpbox .cc-bump {
+  color: #f4d57a !important;
+  -webkit-text-fill-color: #f4d57a !important;
+}
+
+/* 3. Audit: other low-contrast info / status blocks on /crate-calculator/ */
+/* Airline detail panel: pale gold labels on white -> deep navy labels */
+html body.pcc2-theme.pcc2-l3 main#main .cc-detail dt,
+html body.pcc2-theme.pcc2-l3 main#main .cc-detail a {
+  color: #0a2240 !important;
+  -webkit-text-fill-color: #0a2240 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .cc-detail dt { font-weight: 800 !important; }
+html body.pcc2-theme.pcc2-l3 main#main .cc-detail a { text-decoration: underline !important; }
+/* "Cabin possible" verdict badge: white on #2f9e6b (3.4:1) -> deep green */
+html body.pcc2-theme.pcc2-l3 main#main span.cc-badge.is-cabin {
+  background: #1b5e3b !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+/* Matching-crate panel: summary block solid navy, product card text was navy on navy (invisible) */
+html body.pcc2-theme.pcc2-l3 main#main #cc-match-panel .cc-msum {
+  background: #0a2240 !important;
+  background-color: #0a2240 !important;
+  border: 1.5px solid #e8c468 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main #cc-match-panel .cc-msum dt {
+  color: #f4d57a !important;
+  -webkit-text-fill-color: #f4d57a !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main #cc-match-panel .cc-msum dd,
+html body.pcc2-theme.pcc2-l3 main#main #cc-match-panel .cc-msum p.cc-mrule {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main #cc-match-panel .cc-mcard .cc-mname,
+html body.pcc2-theme.pcc2-l3 main#main #cc-match-panel .cc-mcard .cc-mname span {
+  color: #f4d57a !important;
+  -webkit-text-fill-color: #f4d57a !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main #cc-match-panel .cc-mcard .cc-mdims,
+html body.pcc2-theme.pcc2-l3 main#main #cc-match-panel .cc-mcard .cc-mwhy,
+html body.pcc2-theme.pcc2-l3 main#main #cc-match-panel .cc-mnote {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+/* FAQ rows: navy on slate ~4.3:1 (pixel) -> lighter slate */
+html body.pcc2-theme.pcc2-l3 main#main section#faq details.tqa-more {
+  background: #a9b4c0 !important;
+  background-color: #a9b4c0 !important;
+}
+/* "I already have a carrier" tab: figure captions + comparison table headers were navy on dark navy */
+html body.pcc2-theme.pcc2-l3 main#main #cc-pane-have figure.fit-view figcaption {
+  color: #dfe3fa !important;
+  -webkit-text-fill-color: #dfe3fa !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main #cc-pane-have table th,
+html body.pcc2-theme.pcc2-l3 main#main #cc-pane-have table th * {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+/* "I already have a carrier" tab: hero title + intro were cream on the cream panel (invisible) */
+html body.pcc2-theme.pcc2-l3 main#main #cc-pane-have .fit-hero h2,
+html body.pcc2-theme.pcc2-l3 main#main #cc-pane-have .fit-hero p.sub {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+/* Beat ppc-metro.css line-accent border-color (html[data-ppc-line][data-ppc-line] :is(...) takes an ID inside :is) so the gold frame wins */
+html[data-ppc-line][data-ppc-line] body.pcc2-theme.pcc2-l3 main#main section.cc-card div.cc-rec {
+  border: 2px solid #e8c468 !important;
+  border-color: #e8c468 !important;
+}
+html[data-ppc-line][data-ppc-line] body.pcc2-theme.pcc2-l3 main#main #cc-match-panel .cc-msum {
+  border-color: #e8c468 !important;
+}
