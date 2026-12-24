@@ -518,6 +518,15 @@
         "checked_at": "2026-12-15 12:15 KST",
         "seasonal": false
       }
+    ],
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
     ]
   },
   "MIA": {
@@ -772,6 +781,15 @@
         "dest_airport": "IAH",
         "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
         "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      }
+    ],
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
         "seasonal": false
       }
     ]
@@ -1276,6 +1294,15 @@
         "dest_airport": "MNL",
         "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
         "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      }
+    ],
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
         "seasonal": false
       }
     ]

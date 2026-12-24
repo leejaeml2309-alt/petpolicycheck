@@ -1033,9 +1033,17 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     if (Array.isArray(c['*']) && c['*'].some(function (x) { return typeof x === 'string' && x.indexOf('airline of this country') >= 0; })) return true;
     return false;
   }
-  function p15Keep(slug, direct, res) {
+  function destAirlineSet() {
+    var s = {}, c = CAX && CAX.countries && CAX.countries[st.to];
+    if (Array.isArray(c)) c.forEach(function (x) { var k = typeof x === 'string' ? x : (x && x.airline); if (k) s[k] = 1; });
+    var rt = R && R.routes && R.routes[st.to];
+    if (rt && Array.isArray(rt.airlines)) rt.airlines.forEach(function (k) { if (k) s[k] = 1; });
+    return s;
+  }
+  function p15Keep(slug, direct, res, destSet) {
     if (direct.indexOf(slug) > -1) return true;
     var f = fareOf(res, slug); if (f && f.price > 0) return true;
+    if (destSet && destSet[slug]) return true;
     return p15RouteDoc(slug);
   }
   function pickCols(P, collapsed, res) {
@@ -1066,35 +1074,52 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     /* auto-hide columns without a real fare as soon as one compatible airline has a real fare */
     var faresReady = !!res && res.status !== 'busy' && res.status !== 'off';
     var priced = pool.filter(function (x) { var f = fareOf(res, x); return !!(f && f.price > 0); });
-    pool = pool.filter(function (x) { return p15Keep(x, dset, res); });
+    var destSet = destAirlineSet();
+    pool = pool.filter(function (x) { return p15Keep(x, dset, res, destSet); });
+    /* 24/12/2026 (Marc permanent rule, ask-xylhgk & ask-yodbbu): on international routes, when airlines
+       documented as serving the destination country (or confirmed direct) exist, drop off-network / domestic-only
+       airlines (e.g. Alaska, Hawaiian on JFK -> DXB) that neither fly direct, nor serve the destination, nor have an observed fare. */
+    var depC2 = p13C(originCountry(st.from)), dstC2 = p13C(st.to);
+    if (depC2 && dstC2 && depC2 !== dstC2) {
+      var hasDestCarrier = pool.some(function (x) { return dset.indexOf(x) > -1 || !!destSet[x]; });
+      if (hasDestCarrier) {
+        pool = pool.filter(function (x) {
+          if (dset.indexOf(x) > -1 || destSet[x]) return true;
+          var fx = fareOf(res, x);
+          return !!(fx && fx.price > 0);
+        });
+      }
+    }
     var fullPool = pool.slice();
-    /* 23/12/2026 (Marc « ok », PR #45): never drop an eligible airline just because another airline has a cached
-       Aviasales fare (CDG->DXB: Turkish $481 hid Emirates confirmed direct, Air France, Qatar). Unpriced rows stay,
-       showing the existing « fares unavailable » ticket cell. Order: confirmed direct, then airlines with a cached fare,
-       then the other eligible airlines. Public cap CMP_N = 3 unchanged. */
-    /* 23/12/2026 (Marc via Manager, ask-ryoma3): airlines with a confirmed direct route AND an Aviasales price
-       always come first; then every other airline with an Aviasales price found; airlines without a found price
-       (e.g. Breeze on JFK -> SEA) only fill the remaining slots, confirmed direct ones first. Over-limit rows last. */
+    /* 24/12/2026 (Marc permanent rule, ask-yodbbu): strict 5-tier ranking order:
+       0 = confirmed direct (isDirect) WITH Aviasales price
+       1 = confirmed direct (isDirect) WITHOUT Aviasales price (MUST rank BEFORE unconfirmed+priced!)
+       2 = documented destination-country airline (servesDest in pcc-country-airlines.json) WITH Aviasales price
+       3 = documented destination-country airline (servesDest) WITHOUT Aviasales price
+       4 = other eligible airlines (collapsed = 5); over-weight rows +6 so they stay last. */
     function rank(x) {
       var f0 = fareOf(res, x), hasFare = !!(f0 && f0.price > 0);
       var isDirect = dset.indexOf(x) > -1;
-      var tier = hasFare ? (isDirect ? 0 : 1) : (isDirect ? 2 : CL[x].bucket === 'collapsed' ? 4 : 3);
-      if (CL[x].over) tier += 5;
+      var servesDest = !!destSet[x];
+      var tier = isDirect ? (hasFare ? 0 : 1)
+        : servesDest ? (hasFare ? 2 : 3)
+        : (CL[x].bucket === 'collapsed' ? 5 : 4);
+      if (CL[x].over) tier += 6;
       var f = fareOf(res, x);
-      return [tier, f ? 0 : 1, (f ? f.price : 0) + offLo(x), airlineName(x)];
+      return [tier, CL[x].bucket === 'collapsed' ? 1 : 0, f ? 0 : 1, (f ? f.price : 0) + offLo(x), airlineName(x)];
     }
     var R2 = {}; pool.forEach(function (x) { R2[x] = rank(x); });
     var ord = pool.slice().sort(function (a, b) {
       var A = R2[a], B = R2[b];
-      for (var i = 0; i < 3; i++) if (A[i] !== B[i]) return A[i] - B[i];
-      return String(A[3]).localeCompare(String(B[3]));
+      for (var i = 0; i < 4; i++) if (A[i] !== B[i]) return A[i] - B[i];
+      return String(A[4]).localeCompare(String(B[4]));
     });
     var n = Math.min(CMP_N, pool.length), out = [];
     var pick = (st.colPick || []).slice(0, CMP_N);
     if (st.airExplicit && st.airline && pool.indexOf(st.airline) > -1 && pick.indexOf(st.airline) < 0) pick[0] = st.airline;
     for (var i = 0; i < n; i++) { var p = pick[i]; out[i] = p && pool.indexOf(p) > -1 && out.indexOf(p) < 0 ? p : null; }
     for (var j = 0; j < n; j++) if (!out[j]) { for (var k = 0; k < ord.length; k++) if (out.indexOf(ord[k]) < 0) { out[j] = ord[k]; break; } }
-    var p15OffRoute = !pool.length && rawPool.length > 0 && !cargoDest && rawPool.some(function (x) { return !p15Keep(x, dset, res); });
+    var p15OffRoute = !pool.length && rawPool.length > 0 && !cargoDest && rawPool.some(function (x) { return !p15Keep(x, dset, res, destSet); });
     return { cols: out.filter(Boolean), pool: pool, CL: CL, fullPool: fullPool, priced: priced, faresReady: faresReady, dropped: dropped, cargoDest: cargoDest, raw: rawPool.length, p15OffRoute: p15OffRoute };
   }
   /* 19/12/2026 (Marc approved): compatible-airline pool for another departure airport (same filters as pickCols), without changing the form */
@@ -1185,7 +1210,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     if (ca && ca.note) critical.push({ label: airlineName(slug) + ' · ' + (T['cls_' + st.cls] || st.cls) + ':', text: ca.note, noTranslate: true });
     var cabin = { allowed: allowed, critical: critical };
     /* p14: exact transport mode for this pet on this airline */
-    var p14Cabin = c.cabin !== 'no' && !(ca && ca.state === 'no'), p14Hold = c.hold === 'yes';
+    var p14Cabin = c.cabin !== 'no' && !(ca && ca.state === 'no'), p14Hold = c.hold === 'yes' || (st.mode === 'hold' && c.hold === 'cargo');
     var modeExact = p14Cabin && p14Hold ? 'both' : p14Hold ? 'hold' : 'cabin';
     /* (4) Estimated vet fees (excluded from official subtotal) */
     var vet = [], oc = originCountry(st.from), FD = R.field || {}, rt = R.routes && R.routes[st.to];
@@ -1422,10 +1447,10 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   }
   /* lot5: every direct-routes*.json listed in direct-routes-index.json (a browser cannot list a folder); fallback pcc-direct-routes.json */
   function loadDirect() {
-    return getOpt('/assets/data/direct-routes-index.json?v=20261223p170').then(function (idx) {
+    return getOpt('/assets/data/direct-routes-index.json?v=20261224dxb1').then(function (idx) {
       var files = idx && Array.isArray(idx.files) ? idx.files : [];
-      if (!files.length) return getOpt('/assets/data/pcc-direct-routes.json?v=20261223p170');
-      return Promise.all(files.map(function (f) { return getOpt('/assets/data/' + f + '?v=20261223p170'); })).then(function (parts) {
+      if (!files.length) return getOpt('/assets/data/pcc-direct-routes.json?v=20261224dxb1');
+      return Promise.all(files.map(function (f) { return getOpt('/assets/data/' + f + '?v=20261224dxb1'); })).then(function (parts) {
         var m = {}, any = false;
         parts.forEach(function (d) {
           if (!d || typeof d !== 'object') return;
@@ -1441,7 +1466,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
             });
           });
         });
-        return any ? m : getOpt('/assets/data/pcc-direct-routes.json?v=20261223p170');
+        return any ? m : getOpt('/assets/data/pcc-direct-routes.json?v=20261224dxb1');
       });
     });
   }

@@ -780,6 +780,15 @@
         "checked_at": "2026-12-15 12:21 KST",
         "seasonal": false
       }
+    ],
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
     ]
   },
   "JFK": {
@@ -796,6 +805,15 @@
         "dest_airport": "MAN",
         "source": "https://www.virginatlantic.com/where-we-fly",
         "checked_at": "2026-12-15 12:23 KST",
+        "seasonal": false
+      }
+    ],
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
         "seasonal": false
       }
     ]
@@ -827,6 +845,15 @@
         "checked_at": "2026-12-15 12:23 KST",
         "seasonal": false
       }
+    ],
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
     ]
   },
   "SEA": {
@@ -838,6 +865,15 @@
         "checked_at": "2026-12-15 12:23 KST",
         "seasonal": false
       }
+    ],
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
     ]
   },
   "IAD": {
@@ -847,6 +883,15 @@
         "dest_airport": "LHR",
         "source": "https://www.virginatlantic.com/where-we-fly",
         "checked_at": "2026-12-15 12:23 KST",
+        "seasonal": false
+      }
+    ],
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
         "seasonal": false
       }
     ]
@@ -874,6 +919,15 @@
         "checked_at": "2026-12-15 12:23 KST",
         "seasonal": false
       }
+    ],
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
     ]
   },
   "ICN": {
@@ -883,6 +937,15 @@
         "dest_airport": "LHR",
         "source": "https://www.virginatlantic.com/where-we-fly",
         "checked_at": "2026-12-15 12:23 KST",
+        "seasonal": false
+      }
+    ],
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
         "seasonal": false
       }
     ]
@@ -1301,6 +1364,215 @@
         "dest_airport": "BKK",
         "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
         "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "DFW": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "IAH": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "YYZ": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "LHR": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "FRA": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "AMS": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "ZRH": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "MXP": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "FCO": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "MAD": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "BCN": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "SYD": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "MEL": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "SIN": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "NRT": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "HND": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "BKK": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "DEL": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "GRU": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
         "seasonal": false
       }
     ]

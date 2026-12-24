@@ -1,2590 +1,2889 @@
 {
- "CDG": {
-  "AE": [
-   {
-    "airline": "emirates",
-    "dest_airport": "DXB",
-    "source": "https://www.emirates.com/english/destinations/",
-    "checked_at": "2026-12-23 KST",
-    "seasonal": false
-   }
-  ]
- },
- "AUS": {
-  "DE": [
-   {
-    "airline": "lufthansa",
-    "dest_airport": "FRA",
-    "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   }
-  ],
-  "GB": [
-   {
-    "airline": "british-airways",
-    "dest_airport": "LHR",
-    "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   }
-  ],
-  "CA": [
-   {
-    "airline": "westjet",
-    "dest_airport": "YYC",
-    "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "YUL",
-    "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "YYZ",
-    "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "porter",
-    "dest_airport": "YYZ",
-    "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "YVR",
-    "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   }
-  ],
-  "MX": [
-   {
-    "airline": "aeromexico",
-    "dest_airport": "MEX",
-    "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "viva-aerobus",
-    "dest_airport": "MTY",
-    "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "american",
-    "dest_airport": "CUN",
-    "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "delta",
-    "dest_airport": "CUN",
-    "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "southwest",
-    "dest_airport": "CUN",
-    "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "southwest",
-    "dest_airport": "PVR",
-    "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "american",
-    "dest_airport": "SJD",
-    "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "delta",
-    "dest_airport": "SJD",
-    "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "southwest",
-    "dest_airport": "SJD",
-    "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   }
-  ],
-  "US": [
-   {
-    "airline": "southwest",
-    "dest_airport": "ABQ",
-    "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "delta",
-    "dest_airport": "ATL",
-    "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "frontier",
-    "dest_airport": "ATL",
-    "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "american",
-    "dest_airport": "DFW",
-    "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "IAH",
-    "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "alaska",
-    "dest_airport": "SEA",
-    "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "jetblue",
-    "dest_airport": "BOS",
-    "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   }
-  ]
- },
- "BNA": {
-  "GB": [
-   {
-    "airline": "british-airways",
-    "dest_airport": "LHR",
-    "source": "https://flynashville.com/flights/nonstop-destinations",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   }
-  ],
-  "CA": [
-   {
-    "airline": "westjet",
-    "dest_airport": "YYC",
-    "source": "https://flynashville.com/flights/nonstop-destinations",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": true
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "YUL",
-    "source": "https://flynashville.com/flights/nonstop-destinations",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "porter",
-    "dest_airport": "YTZ",
-    "source": "https://flynashville.com/flights/nonstop-destinations",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "YYZ",
-    "source": "https://flynashville.com/flights/nonstop-destinations",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "westjet",
-    "dest_airport": "YYZ",
-    "source": "https://flynashville.com/flights/nonstop-destinations",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": true
-   }
-  ],
-  "MX": [
-   {
-    "airline": "southwest",
-    "dest_airport": "SJD",
-    "source": "https://flynashville.com/flights/nonstop-destinations",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": true
-   },
-   {
-    "airline": "american",
-    "dest_airport": "CUN",
-    "source": "https://flynashville.com/flights/nonstop-destinations",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": true
-   },
-   {
-    "airline": "delta",
-    "dest_airport": "CUN",
-    "source": "https://flynashville.com/flights/nonstop-destinations",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": true
-   },
-   {
-    "airline": "southwest",
-    "dest_airport": "CUN",
-    "source": "https://flynashville.com/flights/nonstop-destinations",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "volaris",
-    "dest_airport": "GDL",
-    "source": "https://flynashville.com/flights/nonstop-destinations",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   }
-  ],
-  "US": [
-   {
-    "airline": "delta",
-    "dest_airport": "ATL",
-    "source": "https://flynashville.com/flights/nonstop-destinations",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "southwest",
-    "dest_airport": "ATL",
-    "source": "https://flynashville.com/flights/nonstop-destinations",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "jetblue",
-    "dest_airport": "BOS",
-    "source": "https://flynashville.com/flights/nonstop-destinations",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "american",
-    "dest_airport": "ORD",
-    "source": "https://flynashville.com/flights/nonstop-destinations",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "ORD",
-    "source": "https://flynashville.com/flights/nonstop-destinations",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "frontier",
-    "dest_airport": "DEN",
-    "source": "https://flynashville.com/flights/nonstop-destinations",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "alaska",
-    "dest_airport": "PDX",
-    "source": "https://flynashville.com/flights/nonstop-destinations",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "sun-country",
-    "dest_airport": "MSP",
-    "source": "https://flynashville.com/flights/nonstop-destinations",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "avelo",
-    "dest_airport": "ROC",
-    "source": "https://flynashville.com/flights/nonstop-destinations",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": true
-   }
-  ]
- },
- "SAN": {
-  "JP": [
-   {
-    "airline": "jal",
-    "dest_airport": "NRT",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   }
-  ],
-  "DE": [
-   {
-    "airline": "lufthansa",
-    "dest_airport": "MUC",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   }
-  ],
-  "GB": [
-   {
-    "airline": "british-airways",
-    "dest_airport": "LHR",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   }
-  ],
-  "CA": [
-   {
-    "airline": "westjet",
-    "dest_airport": "YYC",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "YUL",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": true
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "YYZ",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "YVR",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   }
-  ],
-  "MX": [
-   {
-    "airline": "alaska",
-    "dest_airport": "PVR",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "southwest",
-    "dest_airport": "PVR",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "alaska",
-    "dest_airport": "SJD",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "southwest",
-    "dest_airport": "SJD",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   }
-  ],
-  "US": [
-   {
-    "airline": "alaska",
-    "dest_airport": "ANC",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "southwest",
-    "dest_airport": "ABQ",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "DEN",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "delta",
-    "dest_airport": "ATL",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "frontier",
-    "dest_airport": "DEN",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "breeze",
-    "dest_airport": "CVG",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "american",
-    "dest_airport": "CLT",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "jetblue",
-    "dest_airport": "BOS",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "sun-country",
-    "dest_airport": "MSP",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   }
-  ],
-  "HI": [
-   {
-    "airline": "alaska",
-    "dest_airport": "HNL",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "hawaiian",
-    "dest_airport": "HNL",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "southwest",
-    "dest_airport": "HNL",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "alaska",
-    "dest_airport": "OGG",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "southwest",
-    "dest_airport": "OGG",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "alaska",
-    "dest_airport": "KOA",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "southwest",
-    "dest_airport": "KOA",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "alaska",
-    "dest_airport": "LIH",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "southwest",
-    "dest_airport": "LIH",
-    "source": "https://www.san.org/nonstop-destinations/",
-    "checked_at": "2026-12-15 12:20 KST",
-    "seasonal": false
-   }
-  ]
- },
- "BOS": {
-  "KR": [
-   {
-    "airline": "korean-air",
-    "dest_airport": "ICN",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/seoul",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   }
-  ],
-  "JP": [
-   {
-    "airline": "jal",
-    "dest_airport": "NRT",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/tokyo",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   }
-  ],
-  "FR": [
-   {
-    "airline": "air-france",
-    "dest_airport": "CDG",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/paris",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "delta",
-    "dest_airport": "CDG",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/paris",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "jetblue",
-    "dest_airport": "CDG",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/paris",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   }
-  ],
-  "DE": [
-   {
-    "airline": "lufthansa",
-    "dest_airport": "FRA",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/frankfurt",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "lufthansa",
-    "dest_airport": "MUC",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/munich",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   }
-  ],
-  "IT": [
-   {
-    "airline": "delta",
-    "dest_airport": "FCO",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/rome",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "ita-airways",
-    "dest_airport": "FCO",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/rome",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   }
-  ],
-  "ES": [
-   {
-    "airline": "delta",
-    "dest_airport": "BCN",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/barcelona",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "jetblue",
-    "dest_airport": "BCN",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/barcelona",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "iberia",
-    "dest_airport": "MAD",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/madrid",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "jetblue",
-    "dest_airport": "MAD",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/madrid",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   }
-  ],
-  "GB": [
-   {
-    "airline": "delta",
-    "dest_airport": "LHR",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/london",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "virgin-atlantic",
-    "dest_airport": "LHR",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/london",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "british-airways",
-    "dest_airport": "LHR",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/london",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "american",
-    "dest_airport": "LHR",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/london",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "jetblue",
-    "dest_airport": "LHR",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/london",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "delta",
-    "dest_airport": "EDI",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/edinburgh",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "jetblue",
-    "dest_airport": "EDI",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/edinburgh",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   }
-  ],
-  "CA": [
-   {
-    "airline": "westjet",
-    "dest_airport": "YYC",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/calgary",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "YUL",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/montreal",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "YYZ",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/toronto",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "porter",
-    "dest_airport": "YYZ",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/toronto",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "jetblue",
-    "dest_airport": "YVR",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/vancouver",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   }
-  ],
-  "MX": [
-   {
-    "airline": "american",
-    "dest_airport": "CUN",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/cancun",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "delta",
-    "dest_airport": "CUN",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/cancun",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "jetblue",
-    "dest_airport": "CUN",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/cancun",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "volaris",
-    "dest_airport": "GDL",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/guadalajara",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "aeromexico",
-    "dest_airport": "MEX",
-    "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/mexico-city",
-    "checked_at": "2026-12-15 12:21 KST",
-    "seasonal": false
-   }
-  ]
- },
- "JFK": {
-  "GB": [
-   {
-    "airline": "virgin-atlantic",
-    "dest_airport": "LHR",
-    "source": "https://www.virginatlantic.com/where-we-fly",
-    "checked_at": "2026-12-15 12:23 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "virgin-atlantic",
-    "dest_airport": "MAN",
-    "source": "https://www.virginatlantic.com/where-we-fly",
-    "checked_at": "2026-12-15 12:23 KST",
-    "seasonal": false
-   }
-  ]
- },
- "ATL": {
-  "GB": [
-   {
-    "airline": "virgin-atlantic",
-    "dest_airport": "LHR",
-    "source": "https://www.virginatlantic.com/where-we-fly",
-    "checked_at": "2026-12-15 12:23 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "virgin-atlantic",
-    "dest_airport": "MAN",
-    "source": "https://www.virginatlantic.com/where-we-fly",
-    "checked_at": "2026-12-15 12:23 KST",
-    "seasonal": false
-   }
-  ]
- },
- "LAX": {
-  "GB": [
-   {
-    "airline": "virgin-atlantic",
-    "dest_airport": "LHR",
-    "source": "https://www.virginatlantic.com/where-we-fly",
-    "checked_at": "2026-12-15 12:23 KST",
-    "seasonal": false
-   }
-  ]
- },
- "SEA": {
-  "GB": [
-   {
-    "airline": "virgin-atlantic",
-    "dest_airport": "LHR",
-    "source": "https://www.virginatlantic.com/where-we-fly",
-    "checked_at": "2026-12-15 12:23 KST",
-    "seasonal": false
-   }
-  ]
- },
- "IAD": {
-  "GB": [
-   {
-    "airline": "virgin-atlantic",
-    "dest_airport": "LHR",
-    "source": "https://www.virginatlantic.com/where-we-fly",
-    "checked_at": "2026-12-15 12:23 KST",
-    "seasonal": false
-   }
-  ]
- },
- "MCO": {
-  "GB": [
-   {
-    "airline": "virgin-atlantic",
-    "dest_airport": "LHR",
-    "source": "https://www.virginatlantic.com/where-we-fly",
-    "checked_at": "2026-12-15 12:23 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "virgin-atlantic",
-    "dest_airport": "MAN",
-    "source": "https://www.virginatlantic.com/where-we-fly",
-    "checked_at": "2026-12-15 12:23 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "virgin-atlantic",
-    "dest_airport": "EDI",
-    "source": "https://www.virginatlantic.com/where-we-fly",
-    "checked_at": "2026-12-15 12:23 KST",
-    "seasonal": false
-   }
-  ]
- },
- "ICN": {
-  "GB": [
-   {
-    "airline": "virgin-atlantic",
-    "dest_airport": "LHR",
-    "source": "https://www.virginatlantic.com/where-we-fly",
-    "checked_at": "2026-12-15 12:23 KST",
-    "seasonal": false
-   }
-  ]
- },
- "YVR": {
-  "KR": [
-   {
-    "airline": "air-canada",
-    "dest_airport": "ICN",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "korean-air",
-    "dest_airport": "ICN",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "tway",
-    "dest_airport": "ICN",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   }
-  ],
-  "JP": [
-   {
-    "airline": "air-canada",
-    "dest_airport": "KIX",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": true
-   },
-   {
-    "airline": "ana",
-    "dest_airport": "HND",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "NRT",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "jal",
-    "dest_airport": "NRT",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "ana",
-    "dest_airport": "NRT",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "zipair",
-    "dest_airport": "NRT",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   }
-  ],
-  "FR": [
-   {
-    "airline": "air-france",
-    "dest_airport": "CDG",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   }
-  ],
-  "DE": [
-   {
-    "airline": "air-canada",
-    "dest_airport": "FRA",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "condor",
-    "dest_airport": "FRA",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "lufthansa",
-    "dest_airport": "FRA",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "lufthansa",
-    "dest_airport": "MUC",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   }
-  ],
-  "GB": [
-   {
-    "airline": "british-airways",
-    "dest_airport": "LGW",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": true
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "LHR",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "british-airways",
-    "dest_airport": "LHR",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   }
-  ],
-  "CA": [
-   {
-    "airline": "air-canada",
-    "dest_airport": "YYC",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "westjet",
-    "dest_airport": "YYC",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "YUL",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "porter",
-    "dest_airport": "YUL",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "westjet",
-    "dest_airport": "YUL",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "porter",
-    "dest_airport": "YHU",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "YYZ",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "porter",
-    "dest_airport": "YYZ",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "westjet",
-    "dest_airport": "YYZ",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   }
-  ],
-  "MX": [
-   {
-    "airline": "air-canada",
-    "dest_airport": "CUN",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "westjet",
-    "dest_airport": "CUN",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "MEX",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "aeromexico",
-    "dest_airport": "MEX",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "PVR",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "westjet",
-    "dest_airport": "PVR",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "SJD",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "westjet",
-    "dest_airport": "SJD",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   }
-  ],
-  "AU": [
-   {
-    "airline": "air-canada",
-    "dest_airport": "BNE",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "SYD",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   }
-  ],
-  "US": [
-   {
-    "airline": "delta",
-    "dest_airport": "ATL",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "westjet",
-    "dest_airport": "ATL",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "AUS",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": true
-   },
-   {
-    "airline": "jetblue",
-    "dest_airport": "BOS",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": true
-   },
-   {
-    "airline": "american",
-    "dest_airport": "ORD",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "ORD",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "ORD",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "westjet",
-    "dest_airport": "DTW",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": true
-   },
-   {
-    "airline": "alaska",
-    "dest_airport": "PDX",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "delta",
-    "dest_airport": "SEA",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "sun-country",
-    "dest_airport": "MSP",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   }
-  ],
-  "HI": [
-   {
-    "airline": "air-canada",
-    "dest_airport": "HNL",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "westjet",
-    "dest_airport": "HNL",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "OGG",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "westjet",
-    "dest_airport": "OGG",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "KOA",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "westjet",
-    "dest_airport": "KOA",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "westjet",
-    "dest_airport": "LIH",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   }
-  ],
-  "PH": [
-   {
-    "airline": "air-canada",
-    "dest_airport": "MNL",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   }
-  ],
-  "TH": [
-   {
-    "airline": "air-canada",
-    "dest_airport": "BKK",
-    "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
-    "checked_at": "2026-12-15 12:25 KST",
-    "seasonal": false
-   }
-  ]
- },
- "ORD": {
-  "KR": [
-   {
-    "airline": "korean-air",
-    "dest_airport": "ICN",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   }
-  ],
-  "JP": [
-   {
-    "airline": "united",
-    "dest_airport": "HND",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "jal",
-    "dest_airport": "HND",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "ana",
-    "dest_airport": "HND",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "NRT",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "jal",
-    "dest_airport": "NRT",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "ana",
-    "dest_airport": "NRT",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   }
-  ],
-  "FR": [
-   {
-    "airline": "air-france",
-    "dest_airport": "CDG",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "CDG",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   }
-  ],
-  "DE": [
-   {
-    "airline": "lufthansa",
-    "dest_airport": "FRA",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "FRA",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "lufthansa",
-    "dest_airport": "MUC",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "MUC",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   }
-  ],
-  "IT": [
-   {
-    "airline": "united",
-    "dest_airport": "FCO",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   }
-  ],
-  "ES": [
-   {
-    "airline": "iberia",
-    "dest_airport": "MAD",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   }
-  ],
-  "GB": [
-   {
-    "airline": "american",
-    "dest_airport": "LHR",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "british-airways",
-    "dest_airport": "LHR",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "LHR",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   }
-  ],
-  "CA": [
-   {
-    "airline": "american",
-    "dest_airport": "YYC",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "YYC",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "YUL",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "american",
-    "dest_airport": "YUL",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "YUL",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "YOW",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "YQB",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "YYZ",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "american",
-    "dest_airport": "YYZ",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "YYZ",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "YTZ",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "porter",
-    "dest_airport": "YTZ",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "YVR",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "YVR",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "YWG",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   }
-  ],
-  "MX": [
-   {
-    "airline": "american",
-    "dest_airport": "CUN",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "frontier",
-    "dest_airport": "CUN",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "CUN",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "american",
-    "dest_airport": "CZM",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "CZM",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "aeromexico",
-    "dest_airport": "GDL",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "volaris",
-    "dest_airport": "GDL",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "viva-aerobus",
-    "dest_airport": "GDL",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "ZIH",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "volaris",
-    "dest_airport": "BJX",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "aeromexico",
-    "dest_airport": "MEX",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "american",
-    "dest_airport": "MEX",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "MEX",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "volaris",
-    "dest_airport": "MEX",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "viva-aerobus",
-    "dest_airport": "MEX",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "MTY",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "viva-aerobus",
-    "dest_airport": "MTY",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "volaris",
-    "dest_airport": "MLM",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "volaris",
-    "dest_airport": "PBC",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "american",
-    "dest_airport": "PVR",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "PVR",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "american",
-    "dest_airport": "QRO",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "volaris",
-    "dest_airport": "QRO",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "american",
-    "dest_airport": "SJD",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "SJD",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   }
-  ],
-  "US": [
-   {
-    "airline": "american",
-    "dest_airport": "ATL",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "delta",
-    "dest_airport": "ATL",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "frontier",
-    "dest_airport": "ATL",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "ATL",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "alaska",
-    "dest_airport": "SEA",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "jetblue",
-    "dest_airport": "BOS",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "sun-country",
-    "dest_airport": "MSP",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "avelo",
-    "dest_airport": "HVN",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   }
-  ],
-  "HI": [
-   {
-    "airline": "american",
-    "dest_airport": "HNL",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "HNL",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "american",
-    "dest_airport": "OGG",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "OGG",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "KOA",
-    "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
-    "checked_at": "2026-12-15 12:15 KST",
-    "seasonal": false
-   }
-  ]
- },
- "MIA": {
-  "FR": [
-   {
-    "airline": "air-france",
-    "dest_airport": "CDG",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   }
-  ],
-  "DE": [
-   {
-    "airline": "lufthansa",
-    "dest_airport": "FRA",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   }
-  ],
-  "IT": [
-   {
-    "airline": "american",
-    "dest_airport": "MXP",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "american",
-    "dest_airport": "FCO",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "ita-airways",
-    "dest_airport": "FCO",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   }
-  ],
-  "ES": [
-   {
-    "airline": "american",
-    "dest_airport": "MAD",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "iberia",
-    "dest_airport": "MAD",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-europa",
-    "dest_airport": "MAD",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "american",
-    "dest_airport": "BCN",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   }
-  ],
-  "GB": [
-   {
-    "airline": "american",
-    "dest_airport": "LHR",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "british-airways",
-    "dest_airport": "LHR",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "virgin-atlantic",
-    "dest_airport": "LHR",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   }
-  ],
-  "CA": [
-   {
-    "airline": "american",
-    "dest_airport": "YUL",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "YUL",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "YVR",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "american",
-    "dest_airport": "YYZ",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "YYZ",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   }
-  ],
-  "MX": [
-   {
-    "airline": "american",
-    "dest_airport": "CUN",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "american",
-    "dest_airport": "MID",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "viva-aerobus",
-    "dest_airport": "MID",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "american",
-    "dest_airport": "CZM",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "american",
-    "dest_airport": "MEX",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "aeromexico",
-    "dest_airport": "MEX",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "volaris",
-    "dest_airport": "MEX",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "volaris",
-    "dest_airport": "GDL",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "american",
-    "dest_airport": "MTY",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "viva-aerobus",
-    "dest_airport": "MTY",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   }
-  ],
-  "US": [
-   {
-    "airline": "american",
-    "dest_airport": "ATL",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "delta",
-    "dest_airport": "ATL",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "frontier",
-    "dest_airport": "ATL",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "southwest",
-    "dest_airport": "AUS",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "alaska",
-    "dest_airport": "SEA",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "sun-country",
-    "dest_airport": "MSP",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "IAH",
-    "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   }
-  ]
- },
- "SFO": {
-  "KR": [
-   {
-    "airline": "air-premia",
-    "dest_airport": "ICN",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "asiana",
-    "dest_airport": "ICN",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "korean-air",
-    "dest_airport": "ICN",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "ICN",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   }
-  ],
-  "JP": [
-   {
-    "airline": "united",
-    "dest_airport": "KIX",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "CTS",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "ana",
-    "dest_airport": "HND",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "jal",
-    "dest_airport": "HND",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "HND",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "ana",
-    "dest_airport": "NRT",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "jal",
-    "dest_airport": "NRT",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "NRT",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "zipair",
-    "dest_airport": "NRT",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   }
-  ],
-  "FR": [
-   {
-    "airline": "air-france",
-    "dest_airport": "CDG",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "CDG",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   }
-  ],
-  "DE": [
-   {
-    "airline": "condor",
-    "dest_airport": "FRA",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": true
-   },
-   {
-    "airline": "lufthansa",
-    "dest_airport": "FRA",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "FRA",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "lufthansa",
-    "dest_airport": "MUC",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "MUC",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   }
-  ],
-  "IT": [
-   {
-    "airline": "ita-airways",
-    "dest_airport": "FCO",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "FCO",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": true
-   }
-  ],
-  "ES": [
-   {
-    "airline": "united",
-    "dest_airport": "BCN",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": true
-   },
-   {
-    "airline": "iberia",
-    "dest_airport": "MAD",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": true
-   }
-  ],
-  "GB": [
-   {
-    "airline": "british-airways",
-    "dest_airport": "LHR",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "LHR",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "virgin-atlantic",
-    "dest_airport": "LHR",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   }
-  ],
-  "CA": [
-   {
-    "airline": "united",
-    "dest_airport": "YYC",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "westjet",
-    "dest_airport": "YYC",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "YEG",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "YUL",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": true
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "YYZ",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "porter",
-    "dest_airport": "YYZ",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "YYZ",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "air-canada",
-    "dest_airport": "YVR",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "YVR",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   }
-  ],
-  "MX": [
-   {
-    "airline": "alaska",
-    "dest_airport": "CUN",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "CUN",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "aeromexico",
-    "dest_airport": "GDL",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "alaska",
-    "dest_airport": "ZIH",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": true
-   },
-   {
-    "airline": "aeromexico",
-    "dest_airport": "MEX",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "MEX",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "MTY",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "alaska",
-    "dest_airport": "PVR",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "PVR",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "alaska",
-    "dest_airport": "SJD",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "SJD",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   }
-  ],
-  "AU": [
-   {
-    "airline": "united",
-    "dest_airport": "ADL",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-south-pacific-and-oceania",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": true
-   },
-   {
-    "airline": "united",
-    "dest_airport": "BNE",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-south-pacific-and-oceania",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "MEL",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-south-pacific-and-oceania",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "SYD",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-south-pacific-and-oceania",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   }
-  ],
-  "US": [
-   {
-    "airline": "united",
-    "dest_airport": "ABQ",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "delta",
-    "dest_airport": "ATL",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "southwest",
-    "dest_airport": "ATL",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "alaska",
-    "dest_airport": "AUS",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "frontier",
-    "dest_airport": "DFW",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "jetblue",
-    "dest_airport": "BOS",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "american",
-    "dest_airport": "CLT",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "breeze",
-    "dest_airport": "CVG",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   }
-  ],
-  "HI": [
-   {
-    "airline": "alaska",
-    "dest_airport": "HNL",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "hawaiian",
-    "dest_airport": "HNL",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "HNL",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "alaska",
-    "dest_airport": "OGG",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "hawaiian",
-    "dest_airport": "OGG",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "OGG",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "KOA",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   },
-   {
-    "airline": "united",
-    "dest_airport": "LIH",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   }
-  ],
-  "PH": [
-   {
-    "airline": "united",
-    "dest_airport": "MNL",
-    "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
-    "checked_at": "2026-12-15 12:16 KST",
-    "seasonal": false
-   }
-  ]
- },
- "_about": "Confirmed direct routes departure -> planner destination country (PCC Manager lot5). Merged from: direct-routes-part2.json, direct-routes.json. A departure present here is COVERED. Only entries with an official source count."
+  "CDG": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/",
+        "checked_at": "2026-12-23 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "AUS": {
+    "DE": [
+      {
+        "airline": "lufthansa",
+        "dest_airport": "FRA",
+        "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      }
+    ],
+    "GB": [
+      {
+        "airline": "british-airways",
+        "dest_airport": "LHR",
+        "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      }
+    ],
+    "CA": [
+      {
+        "airline": "westjet",
+        "dest_airport": "YYC",
+        "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "YUL",
+        "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "YYZ",
+        "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "porter",
+        "dest_airport": "YYZ",
+        "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "YVR",
+        "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      }
+    ],
+    "MX": [
+      {
+        "airline": "aeromexico",
+        "dest_airport": "MEX",
+        "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "viva-aerobus",
+        "dest_airport": "MTY",
+        "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "american",
+        "dest_airport": "CUN",
+        "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "delta",
+        "dest_airport": "CUN",
+        "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "southwest",
+        "dest_airport": "CUN",
+        "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "southwest",
+        "dest_airport": "PVR",
+        "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "american",
+        "dest_airport": "SJD",
+        "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "delta",
+        "dest_airport": "SJD",
+        "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "southwest",
+        "dest_airport": "SJD",
+        "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      }
+    ],
+    "US": [
+      {
+        "airline": "southwest",
+        "dest_airport": "ABQ",
+        "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "delta",
+        "dest_airport": "ATL",
+        "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "frontier",
+        "dest_airport": "ATL",
+        "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "american",
+        "dest_airport": "DFW",
+        "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "IAH",
+        "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "alaska",
+        "dest_airport": "SEA",
+        "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "jetblue",
+        "dest_airport": "BOS",
+        "source": "https://austin.widen.net/s/mknpn8n8sf/ausnonstopflyer2026-11",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "BNA": {
+    "GB": [
+      {
+        "airline": "british-airways",
+        "dest_airport": "LHR",
+        "source": "https://flynashville.com/flights/nonstop-destinations",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      }
+    ],
+    "CA": [
+      {
+        "airline": "westjet",
+        "dest_airport": "YYC",
+        "source": "https://flynashville.com/flights/nonstop-destinations",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": true
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "YUL",
+        "source": "https://flynashville.com/flights/nonstop-destinations",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "porter",
+        "dest_airport": "YTZ",
+        "source": "https://flynashville.com/flights/nonstop-destinations",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "YYZ",
+        "source": "https://flynashville.com/flights/nonstop-destinations",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "westjet",
+        "dest_airport": "YYZ",
+        "source": "https://flynashville.com/flights/nonstop-destinations",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": true
+      }
+    ],
+    "MX": [
+      {
+        "airline": "southwest",
+        "dest_airport": "SJD",
+        "source": "https://flynashville.com/flights/nonstop-destinations",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": true
+      },
+      {
+        "airline": "american",
+        "dest_airport": "CUN",
+        "source": "https://flynashville.com/flights/nonstop-destinations",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": true
+      },
+      {
+        "airline": "delta",
+        "dest_airport": "CUN",
+        "source": "https://flynashville.com/flights/nonstop-destinations",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": true
+      },
+      {
+        "airline": "southwest",
+        "dest_airport": "CUN",
+        "source": "https://flynashville.com/flights/nonstop-destinations",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "volaris",
+        "dest_airport": "GDL",
+        "source": "https://flynashville.com/flights/nonstop-destinations",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      }
+    ],
+    "US": [
+      {
+        "airline": "delta",
+        "dest_airport": "ATL",
+        "source": "https://flynashville.com/flights/nonstop-destinations",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "southwest",
+        "dest_airport": "ATL",
+        "source": "https://flynashville.com/flights/nonstop-destinations",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "jetblue",
+        "dest_airport": "BOS",
+        "source": "https://flynashville.com/flights/nonstop-destinations",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "american",
+        "dest_airport": "ORD",
+        "source": "https://flynashville.com/flights/nonstop-destinations",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "ORD",
+        "source": "https://flynashville.com/flights/nonstop-destinations",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "frontier",
+        "dest_airport": "DEN",
+        "source": "https://flynashville.com/flights/nonstop-destinations",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "alaska",
+        "dest_airport": "PDX",
+        "source": "https://flynashville.com/flights/nonstop-destinations",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "sun-country",
+        "dest_airport": "MSP",
+        "source": "https://flynashville.com/flights/nonstop-destinations",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "avelo",
+        "dest_airport": "ROC",
+        "source": "https://flynashville.com/flights/nonstop-destinations",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": true
+      }
+    ]
+  },
+  "SAN": {
+    "JP": [
+      {
+        "airline": "jal",
+        "dest_airport": "NRT",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      }
+    ],
+    "DE": [
+      {
+        "airline": "lufthansa",
+        "dest_airport": "MUC",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      }
+    ],
+    "GB": [
+      {
+        "airline": "british-airways",
+        "dest_airport": "LHR",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      }
+    ],
+    "CA": [
+      {
+        "airline": "westjet",
+        "dest_airport": "YYC",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "YUL",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": true
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "YYZ",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "YVR",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      }
+    ],
+    "MX": [
+      {
+        "airline": "alaska",
+        "dest_airport": "PVR",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "southwest",
+        "dest_airport": "PVR",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "alaska",
+        "dest_airport": "SJD",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "southwest",
+        "dest_airport": "SJD",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      }
+    ],
+    "US": [
+      {
+        "airline": "alaska",
+        "dest_airport": "ANC",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "southwest",
+        "dest_airport": "ABQ",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "DEN",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "delta",
+        "dest_airport": "ATL",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "frontier",
+        "dest_airport": "DEN",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "breeze",
+        "dest_airport": "CVG",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "american",
+        "dest_airport": "CLT",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "jetblue",
+        "dest_airport": "BOS",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "sun-country",
+        "dest_airport": "MSP",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      }
+    ],
+    "HI": [
+      {
+        "airline": "alaska",
+        "dest_airport": "HNL",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "hawaiian",
+        "dest_airport": "HNL",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "southwest",
+        "dest_airport": "HNL",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "alaska",
+        "dest_airport": "OGG",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "southwest",
+        "dest_airport": "OGG",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "alaska",
+        "dest_airport": "KOA",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "southwest",
+        "dest_airport": "KOA",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "alaska",
+        "dest_airport": "LIH",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "southwest",
+        "dest_airport": "LIH",
+        "source": "https://www.san.org/nonstop-destinations/",
+        "checked_at": "2026-12-15 12:20 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "BOS": {
+    "KR": [
+      {
+        "airline": "korean-air",
+        "dest_airport": "ICN",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/seoul",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      }
+    ],
+    "JP": [
+      {
+        "airline": "jal",
+        "dest_airport": "NRT",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/tokyo",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      }
+    ],
+    "FR": [
+      {
+        "airline": "air-france",
+        "dest_airport": "CDG",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/paris",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "delta",
+        "dest_airport": "CDG",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/paris",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "jetblue",
+        "dest_airport": "CDG",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/paris",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      }
+    ],
+    "DE": [
+      {
+        "airline": "lufthansa",
+        "dest_airport": "FRA",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/frankfurt",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "lufthansa",
+        "dest_airport": "MUC",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/munich",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      }
+    ],
+    "IT": [
+      {
+        "airline": "delta",
+        "dest_airport": "FCO",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/rome",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "ita-airways",
+        "dest_airport": "FCO",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/rome",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      }
+    ],
+    "ES": [
+      {
+        "airline": "delta",
+        "dest_airport": "BCN",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/barcelona",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "jetblue",
+        "dest_airport": "BCN",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/barcelona",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "iberia",
+        "dest_airport": "MAD",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/madrid",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "jetblue",
+        "dest_airport": "MAD",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/madrid",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      }
+    ],
+    "GB": [
+      {
+        "airline": "delta",
+        "dest_airport": "LHR",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/london",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "virgin-atlantic",
+        "dest_airport": "LHR",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/london",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "british-airways",
+        "dest_airport": "LHR",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/london",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "american",
+        "dest_airport": "LHR",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/london",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "jetblue",
+        "dest_airport": "LHR",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/london",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "delta",
+        "dest_airport": "EDI",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/edinburgh",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "jetblue",
+        "dest_airport": "EDI",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/edinburgh",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      }
+    ],
+    "CA": [
+      {
+        "airline": "westjet",
+        "dest_airport": "YYC",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/calgary",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "YUL",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/montreal",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "YYZ",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/toronto",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "porter",
+        "dest_airport": "YYZ",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/toronto",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "jetblue",
+        "dest_airport": "YVR",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/vancouver",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      }
+    ],
+    "MX": [
+      {
+        "airline": "american",
+        "dest_airport": "CUN",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/cancun",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "delta",
+        "dest_airport": "CUN",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/cancun",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "jetblue",
+        "dest_airport": "CUN",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/cancun",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "volaris",
+        "dest_airport": "GDL",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/guadalajara",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "aeromexico",
+        "dest_airport": "MEX",
+        "source": "https://www.massport.com/logan-airport/flights/airlines/nonstop-international-destinations/mexico-city",
+        "checked_at": "2026-12-15 12:21 KST",
+        "seasonal": false
+      }
+    ],
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "JFK": {
+    "GB": [
+      {
+        "airline": "virgin-atlantic",
+        "dest_airport": "LHR",
+        "source": "https://www.virginatlantic.com/where-we-fly",
+        "checked_at": "2026-12-15 12:23 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "virgin-atlantic",
+        "dest_airport": "MAN",
+        "source": "https://www.virginatlantic.com/where-we-fly",
+        "checked_at": "2026-12-15 12:23 KST",
+        "seasonal": false
+      }
+    ],
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "ATL": {
+    "GB": [
+      {
+        "airline": "virgin-atlantic",
+        "dest_airport": "LHR",
+        "source": "https://www.virginatlantic.com/where-we-fly",
+        "checked_at": "2026-12-15 12:23 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "virgin-atlantic",
+        "dest_airport": "MAN",
+        "source": "https://www.virginatlantic.com/where-we-fly",
+        "checked_at": "2026-12-15 12:23 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "LAX": {
+    "GB": [
+      {
+        "airline": "virgin-atlantic",
+        "dest_airport": "LHR",
+        "source": "https://www.virginatlantic.com/where-we-fly",
+        "checked_at": "2026-12-15 12:23 KST",
+        "seasonal": false
+      }
+    ],
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "SEA": {
+    "GB": [
+      {
+        "airline": "virgin-atlantic",
+        "dest_airport": "LHR",
+        "source": "https://www.virginatlantic.com/where-we-fly",
+        "checked_at": "2026-12-15 12:23 KST",
+        "seasonal": false
+      }
+    ],
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "IAD": {
+    "GB": [
+      {
+        "airline": "virgin-atlantic",
+        "dest_airport": "LHR",
+        "source": "https://www.virginatlantic.com/where-we-fly",
+        "checked_at": "2026-12-15 12:23 KST",
+        "seasonal": false
+      }
+    ],
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "MCO": {
+    "GB": [
+      {
+        "airline": "virgin-atlantic",
+        "dest_airport": "LHR",
+        "source": "https://www.virginatlantic.com/where-we-fly",
+        "checked_at": "2026-12-15 12:23 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "virgin-atlantic",
+        "dest_airport": "MAN",
+        "source": "https://www.virginatlantic.com/where-we-fly",
+        "checked_at": "2026-12-15 12:23 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "virgin-atlantic",
+        "dest_airport": "EDI",
+        "source": "https://www.virginatlantic.com/where-we-fly",
+        "checked_at": "2026-12-15 12:23 KST",
+        "seasonal": false
+      }
+    ],
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "ICN": {
+    "GB": [
+      {
+        "airline": "virgin-atlantic",
+        "dest_airport": "LHR",
+        "source": "https://www.virginatlantic.com/where-we-fly",
+        "checked_at": "2026-12-15 12:23 KST",
+        "seasonal": false
+      }
+    ],
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "YVR": {
+    "KR": [
+      {
+        "airline": "air-canada",
+        "dest_airport": "ICN",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "korean-air",
+        "dest_airport": "ICN",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "tway",
+        "dest_airport": "ICN",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      }
+    ],
+    "JP": [
+      {
+        "airline": "air-canada",
+        "dest_airport": "KIX",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": true
+      },
+      {
+        "airline": "ana",
+        "dest_airport": "HND",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "NRT",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "jal",
+        "dest_airport": "NRT",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "ana",
+        "dest_airport": "NRT",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "zipair",
+        "dest_airport": "NRT",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      }
+    ],
+    "FR": [
+      {
+        "airline": "air-france",
+        "dest_airport": "CDG",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      }
+    ],
+    "DE": [
+      {
+        "airline": "air-canada",
+        "dest_airport": "FRA",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "condor",
+        "dest_airport": "FRA",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "lufthansa",
+        "dest_airport": "FRA",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "lufthansa",
+        "dest_airport": "MUC",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      }
+    ],
+    "GB": [
+      {
+        "airline": "british-airways",
+        "dest_airport": "LGW",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": true
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "LHR",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "british-airways",
+        "dest_airport": "LHR",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      }
+    ],
+    "CA": [
+      {
+        "airline": "air-canada",
+        "dest_airport": "YYC",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "westjet",
+        "dest_airport": "YYC",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "YUL",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "porter",
+        "dest_airport": "YUL",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "westjet",
+        "dest_airport": "YUL",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "porter",
+        "dest_airport": "YHU",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "YYZ",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "porter",
+        "dest_airport": "YYZ",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "westjet",
+        "dest_airport": "YYZ",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      }
+    ],
+    "MX": [
+      {
+        "airline": "air-canada",
+        "dest_airport": "CUN",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "westjet",
+        "dest_airport": "CUN",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "MEX",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "aeromexico",
+        "dest_airport": "MEX",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "PVR",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "westjet",
+        "dest_airport": "PVR",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "SJD",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "westjet",
+        "dest_airport": "SJD",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      }
+    ],
+    "AU": [
+      {
+        "airline": "air-canada",
+        "dest_airport": "BNE",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "SYD",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      }
+    ],
+    "US": [
+      {
+        "airline": "delta",
+        "dest_airport": "ATL",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "westjet",
+        "dest_airport": "ATL",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "AUS",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": true
+      },
+      {
+        "airline": "jetblue",
+        "dest_airport": "BOS",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": true
+      },
+      {
+        "airline": "american",
+        "dest_airport": "ORD",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "ORD",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "ORD",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "westjet",
+        "dest_airport": "DTW",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": true
+      },
+      {
+        "airline": "alaska",
+        "dest_airport": "PDX",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "delta",
+        "dest_airport": "SEA",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "sun-country",
+        "dest_airport": "MSP",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      }
+    ],
+    "HI": [
+      {
+        "airline": "air-canada",
+        "dest_airport": "HNL",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "westjet",
+        "dest_airport": "HNL",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "OGG",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "westjet",
+        "dest_airport": "OGG",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "KOA",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "westjet",
+        "dest_airport": "KOA",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "westjet",
+        "dest_airport": "LIH",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      }
+    ],
+    "PH": [
+      {
+        "airline": "air-canada",
+        "dest_airport": "MNL",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      }
+    ],
+    "TH": [
+      {
+        "airline": "air-canada",
+        "dest_airport": "BKK",
+        "source": "https://www.yvr.ca/-/media/yvr/documents/maps/routes-brochure-2024/2026_routebrochure_july_english_adjusted.pdf",
+        "checked_at": "2026-12-15 12:25 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "DFW": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "IAH": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "YYZ": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "LHR": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "FRA": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "AMS": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "ZRH": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "MXP": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "FCO": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "MAD": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "BCN": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "SYD": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "MEL": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "SIN": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "NRT": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "HND": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "BKK": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "DEL": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "GRU": {
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "ORD": {
+    "KR": [
+      {
+        "airline": "korean-air",
+        "dest_airport": "ICN",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      }
+    ],
+    "JP": [
+      {
+        "airline": "united",
+        "dest_airport": "HND",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "jal",
+        "dest_airport": "HND",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "ana",
+        "dest_airport": "HND",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "NRT",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "jal",
+        "dest_airport": "NRT",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "ana",
+        "dest_airport": "NRT",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      }
+    ],
+    "FR": [
+      {
+        "airline": "air-france",
+        "dest_airport": "CDG",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "CDG",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      }
+    ],
+    "DE": [
+      {
+        "airline": "lufthansa",
+        "dest_airport": "FRA",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "FRA",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "lufthansa",
+        "dest_airport": "MUC",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "MUC",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      }
+    ],
+    "IT": [
+      {
+        "airline": "united",
+        "dest_airport": "FCO",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      }
+    ],
+    "ES": [
+      {
+        "airline": "iberia",
+        "dest_airport": "MAD",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      }
+    ],
+    "GB": [
+      {
+        "airline": "american",
+        "dest_airport": "LHR",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "british-airways",
+        "dest_airport": "LHR",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "LHR",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      }
+    ],
+    "CA": [
+      {
+        "airline": "american",
+        "dest_airport": "YYC",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "YYC",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "YUL",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "american",
+        "dest_airport": "YUL",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "YUL",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "YOW",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "YQB",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "YYZ",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "american",
+        "dest_airport": "YYZ",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "YYZ",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "YTZ",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "porter",
+        "dest_airport": "YTZ",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "YVR",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "YVR",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "YWG",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      }
+    ],
+    "MX": [
+      {
+        "airline": "american",
+        "dest_airport": "CUN",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "frontier",
+        "dest_airport": "CUN",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "CUN",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "american",
+        "dest_airport": "CZM",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "CZM",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "aeromexico",
+        "dest_airport": "GDL",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "volaris",
+        "dest_airport": "GDL",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "viva-aerobus",
+        "dest_airport": "GDL",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "ZIH",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "volaris",
+        "dest_airport": "BJX",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "aeromexico",
+        "dest_airport": "MEX",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "american",
+        "dest_airport": "MEX",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "MEX",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "volaris",
+        "dest_airport": "MEX",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "viva-aerobus",
+        "dest_airport": "MEX",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "MTY",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "viva-aerobus",
+        "dest_airport": "MTY",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "volaris",
+        "dest_airport": "MLM",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "volaris",
+        "dest_airport": "PBC",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "american",
+        "dest_airport": "PVR",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "PVR",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "american",
+        "dest_airport": "QRO",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "volaris",
+        "dest_airport": "QRO",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "american",
+        "dest_airport": "SJD",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "SJD",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/INTLnonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      }
+    ],
+    "US": [
+      {
+        "airline": "american",
+        "dest_airport": "ATL",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "delta",
+        "dest_airport": "ATL",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "frontier",
+        "dest_airport": "ATL",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "ATL",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "alaska",
+        "dest_airport": "SEA",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "jetblue",
+        "dest_airport": "BOS",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "sun-country",
+        "dest_airport": "MSP",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "avelo",
+        "dest_airport": "HVN",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      }
+    ],
+    "HI": [
+      {
+        "airline": "american",
+        "dest_airport": "HNL",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "HNL",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "american",
+        "dest_airport": "OGG",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "OGG",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "KOA",
+        "source": "https://www.flychicago.com/SiteCollectionDocuments/O%27Hare/ArchivedPDFs/MyFlight/DomesticNonstops.pdf",
+        "checked_at": "2026-12-15 12:15 KST",
+        "seasonal": false
+      }
+    ],
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "MIA": {
+    "FR": [
+      {
+        "airline": "air-france",
+        "dest_airport": "CDG",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      }
+    ],
+    "DE": [
+      {
+        "airline": "lufthansa",
+        "dest_airport": "FRA",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      }
+    ],
+    "IT": [
+      {
+        "airline": "american",
+        "dest_airport": "MXP",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "american",
+        "dest_airport": "FCO",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "ita-airways",
+        "dest_airport": "FCO",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      }
+    ],
+    "ES": [
+      {
+        "airline": "american",
+        "dest_airport": "MAD",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "iberia",
+        "dest_airport": "MAD",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-europa",
+        "dest_airport": "MAD",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "american",
+        "dest_airport": "BCN",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      }
+    ],
+    "GB": [
+      {
+        "airline": "american",
+        "dest_airport": "LHR",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "british-airways",
+        "dest_airport": "LHR",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "virgin-atlantic",
+        "dest_airport": "LHR",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      }
+    ],
+    "CA": [
+      {
+        "airline": "american",
+        "dest_airport": "YUL",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "YUL",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "YVR",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "american",
+        "dest_airport": "YYZ",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "YYZ",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      }
+    ],
+    "MX": [
+      {
+        "airline": "american",
+        "dest_airport": "CUN",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "american",
+        "dest_airport": "MID",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "viva-aerobus",
+        "dest_airport": "MID",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "american",
+        "dest_airport": "CZM",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "american",
+        "dest_airport": "MEX",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "aeromexico",
+        "dest_airport": "MEX",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "volaris",
+        "dest_airport": "MEX",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "volaris",
+        "dest_airport": "GDL",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "american",
+        "dest_airport": "MTY",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "viva-aerobus",
+        "dest_airport": "MTY",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      }
+    ],
+    "US": [
+      {
+        "airline": "american",
+        "dest_airport": "ATL",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "delta",
+        "dest_airport": "ATL",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "frontier",
+        "dest_airport": "ATL",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "southwest",
+        "dest_airport": "AUS",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "alaska",
+        "dest_airport": "SEA",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "sun-country",
+        "dest_airport": "MSP",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "IAH",
+        "source": "https://www.miami-airport.com/library/pdfdoc/Cities%20Served/MIA%20Cities%20Served%20September%202026.pdf",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      }
+    ],
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "SFO": {
+    "KR": [
+      {
+        "airline": "air-premia",
+        "dest_airport": "ICN",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "asiana",
+        "dest_airport": "ICN",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "korean-air",
+        "dest_airport": "ICN",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "ICN",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      }
+    ],
+    "JP": [
+      {
+        "airline": "united",
+        "dest_airport": "KIX",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "CTS",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "ana",
+        "dest_airport": "HND",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "jal",
+        "dest_airport": "HND",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "HND",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "ana",
+        "dest_airport": "NRT",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "jal",
+        "dest_airport": "NRT",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "NRT",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "zipair",
+        "dest_airport": "NRT",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      }
+    ],
+    "FR": [
+      {
+        "airline": "air-france",
+        "dest_airport": "CDG",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "CDG",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      }
+    ],
+    "DE": [
+      {
+        "airline": "condor",
+        "dest_airport": "FRA",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": true
+      },
+      {
+        "airline": "lufthansa",
+        "dest_airport": "FRA",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "FRA",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "lufthansa",
+        "dest_airport": "MUC",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "MUC",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      }
+    ],
+    "IT": [
+      {
+        "airline": "ita-airways",
+        "dest_airport": "FCO",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "FCO",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": true
+      }
+    ],
+    "ES": [
+      {
+        "airline": "united",
+        "dest_airport": "BCN",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": true
+      },
+      {
+        "airline": "iberia",
+        "dest_airport": "MAD",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": true
+      }
+    ],
+    "GB": [
+      {
+        "airline": "british-airways",
+        "dest_airport": "LHR",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "LHR",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "virgin-atlantic",
+        "dest_airport": "LHR",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-europe-and-middle-east",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      }
+    ],
+    "CA": [
+      {
+        "airline": "united",
+        "dest_airport": "YYC",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "westjet",
+        "dest_airport": "YYC",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "YEG",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "YUL",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": true
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "YYZ",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "porter",
+        "dest_airport": "YYZ",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "YYZ",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "air-canada",
+        "dest_airport": "YVR",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "YVR",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      }
+    ],
+    "MX": [
+      {
+        "airline": "alaska",
+        "dest_airport": "CUN",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "CUN",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "aeromexico",
+        "dest_airport": "GDL",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "alaska",
+        "dest_airport": "ZIH",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": true
+      },
+      {
+        "airline": "aeromexico",
+        "dest_airport": "MEX",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "MEX",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "MTY",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "alaska",
+        "dest_airport": "PVR",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "PVR",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "alaska",
+        "dest_airport": "SJD",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "SJD",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-canada-mexico-and-americas",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      }
+    ],
+    "AU": [
+      {
+        "airline": "united",
+        "dest_airport": "ADL",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-south-pacific-and-oceania",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": true
+      },
+      {
+        "airline": "united",
+        "dest_airport": "BNE",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-south-pacific-and-oceania",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "MEL",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-south-pacific-and-oceania",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "SYD",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-south-pacific-and-oceania",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      }
+    ],
+    "US": [
+      {
+        "airline": "united",
+        "dest_airport": "ABQ",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "delta",
+        "dest_airport": "ATL",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "southwest",
+        "dest_airport": "ATL",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "alaska",
+        "dest_airport": "AUS",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "frontier",
+        "dest_airport": "DFW",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "jetblue",
+        "dest_airport": "BOS",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "american",
+        "dest_airport": "CLT",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "breeze",
+        "dest_airport": "CVG",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      }
+    ],
+    "HI": [
+      {
+        "airline": "alaska",
+        "dest_airport": "HNL",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "hawaiian",
+        "dest_airport": "HNL",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "HNL",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "alaska",
+        "dest_airport": "OGG",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "hawaiian",
+        "dest_airport": "OGG",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "OGG",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "KOA",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "united",
+        "dest_airport": "LIH",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-united-states",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      }
+    ],
+    "PH": [
+      {
+        "airline": "united",
+        "dest_airport": "MNL",
+        "source": "https://www.flysfo.com/nonstop/where-we-fly-asia",
+        "checked_at": "2026-12-15 12:16 KST",
+        "seasonal": false
+      }
+    ],
+    "AE": [
+      {
+        "airline": "emirates",
+        "dest_airport": "DXB",
+        "source": "https://www.emirates.com/english/destinations/route-map/",
+        "checked_at": "2026-12-24 KST",
+        "seasonal": false
+      }
+    ]
+  },
+  "_about": "Confirmed direct routes departure -> planner destination country (PCC Manager lot5). Merged from: direct-routes-part2.json, direct-routes.json. A departure present here is COVERED. Only entries with an official source count."
 }
