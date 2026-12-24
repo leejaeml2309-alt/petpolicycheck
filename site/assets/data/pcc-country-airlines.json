@@ -1550,6 +1550,68 @@
           "https://www.hawaiianairlines.com/ (HNL-AKL service; manifested cargo required for NZ; verified 2026-12-24)"
         ]
       }
+    ],
+    "BR": [
+      {
+        "airline": "LATAM Airlines",
+        "sources": [
+          "Official LATAM Help Center verified 2026-12-24 (webFetch; site blocks automated curl)"
+        ],
+        "cabin_to_brazil": "Allowed (Economy / Premium Economy on LATAM-operated flights only; age >= 16 weeks, >= 6 months to/from U.S.; rigid 36x33x19 cm or soft 40x28x25 cm)",
+        "hold_cargo_to_brazil": "Allowed (hold / LATAM Cargo subject to aircraft and breed restrictions)"
+      },
+      {
+        "airline": "GOL Linhas Aéreas",
+        "sources": [
+          "Official voegol.com.br/dog-cat-cabine verified 2026-12-24 (webFetch)"
+        ],
+        "cabin_to_brazil": "Domestic & eligible regional flights: max 12 kg (pet + carrier), age >= 6 months, rigid 22x32x43 cm or soft 24x32x43 cm. NOT available on flights to/from the United States.",
+        "hold_cargo_to_brazil": "GOLLOG Animais (cargo) where applicable"
+      },
+      {
+        "airline": "Azul Linhas Aéreas",
+        "sources": [
+          "Official voeazul.com.br/br/pt/sua-viagem/pet-na-cabine verified 2026-12-24 (webFetch)"
+        ],
+        "cabin_to_brazil": "Max 10 kg (pet + carrier), max 20x31.5x43 cm, age >= 4 months (>= 6 months to U.S.); domestic R$300-320, U.S./Europe R$1,400-1,650 (or USD/EUR 250). Dogs NOT permitted on flights originating in Brazil to the U.S.",
+        "hold_cargo_to_brazil": "Azul Cargo Express where applicable"
+      },
+      {
+        "airline": "american",
+        "sources": [
+          "Official aa.com verified 2026-12-24 (webFetch)"
+        ],
+        "cabin_to_brazil": "NOT permitted (carry-on pets prohibited to/from Brazil, Argentina, Chile, Colombia, Uruguay; trained service dogs exempt)",
+        "hold_cargo_to_brazil": "Checked pets only for active-duty U.S. Military / State Dept; other pets via American Airlines Cargo",
+        "pcc_page": "/airlines/american.html"
+      },
+      {
+        "airline": "delta",
+        "sources": [
+          "Official delta.com/us/en/pet-travel/overview HTTP 200 verified 2026-12-24"
+        ],
+        "cabin_to_brazil": "NOT permitted (Brazil explicitly listed under In-Cabin Pet Exceptions; trained service dogs exempt)",
+        "hold_cargo_to_brazil": "Delta Cargo only for non-service pets",
+        "pcc_page": "/airlines/delta.html"
+      },
+      {
+        "airline": "united",
+        "sources": [
+          "Official united.com verified 2026-12-24 (webFetch)"
+        ],
+        "cabin_to_brazil": "NOT permitted (Brazil explicitly listed among countries where United does not allow pets to fly to, from, or through)",
+        "hold_cargo_to_brazil": "PetSafe cargo discontinued (active-duty military / State Dept only)",
+        "pcc_page": "/airlines/united.html"
+      },
+      {
+        "airline": "air-canada",
+        "sources": [
+          "Official aircanada.com HTTP 200 verified 2026-12-24"
+        ],
+        "cabin_to_brazil": "Check route/aircraft eligibility (YYZ/YUL–GRU widebody cabin restrictions apply in Business Class)",
+        "hold_cargo_to_brazil": "Baggage compartment / Air Canada Cargo subject to seasonal embargoes and aircraft",
+        "pcc_page": "/airlines/air-canada.html"
+      }
     ]
   }
 }
