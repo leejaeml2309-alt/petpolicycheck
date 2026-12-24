@@ -25,16 +25,8 @@ function ppcHomeLang(){
 }
 function ppcHS(k, en){var lang=ppcHomeLang();return (lang==='es' && ES[k]) ? ES[k] : (lang==='it' && IT[k]) ? IT[k] : (lang==='de' && DE[k]) ? DE[k] : (lang==='ja' && JA[k]) ? JA[k] : (lang==='ko' && KO[k]) ? KO[k] : en;}
 function ppcGuidePinText(G){
-  var raw=(G && (G.short||G.name))||'';
-  if(ppcHomeLang()==='de'){
-    var n=DE_PIN[raw]||DE_PIN[G && G.name]||raw;
-    return n+'-Leitfaden';
-  }
-  if(ppcHomeLang()==='ja'){
-    var nj=JA_PIN[raw]||JA_PIN[G && G.name]||raw;
-    return nj+'ガイド';
-  }
-  return raw+' guide';
+  /* Map pin labels: localized country name only (GUIDES.short is localized per language page). */
+  return (G && (G.short||G.name))||'';
 }
 window.PPC_HOME_I18N={lang:ppcHomeLang,es:ES,it:IT,de:DE,ja:JA,ko:KO,t:ppcHS,pin:ppcGuidePinText};
 window.ppcHS=ppcHS;window.ppcGuidePinText=ppcGuidePinText;
