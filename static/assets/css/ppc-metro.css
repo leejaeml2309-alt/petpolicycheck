@@ -921,3 +921,32 @@ body.pcc2-hub .ppc-yard__legend li:hover span:last-child{color:#f3d585 !importan
 /* Clickable CIVIL GATE & MILITARY GATE on global metro map (ask-u22axv 23/12/2026) */
 .ppc-yard__gate-link{cursor:pointer;text-decoration:none}
 .ppc-yard__gate-link:hover .ppc-yard__gate-in,.ppc-yard__gate-link:focus-visible .ppc-yard__gate-in{filter:brightness(1.16);stroke:#ffffff}
+
+/* 2026-12-25 MOBILE (Marc): Line M header on mobile <= 900px = same compact single-line,
+   horizontally scrollable station strip as every other line (was a 3-row 4/6-column grid,
+   header ~180-200px tall). Desktop unchanged. */
+@media (max-width: 900px) {
+  #ppc-metro.ppc-metro--mil .ppc-metro__bar { flex-wrap: wrap !important; align-items: center; row-gap: 4px !important; }
+  #ppc-metro.ppc-metro--mil .ppc-al__scroller {
+    order: 8 !important; flex: 1 1 100% !important; width: 100%; min-width: 100%; margin: 0;
+  }
+  #ppc-metro.ppc-metro--mil .ppc-al__wrap {
+    order: 8 !important; flex: 1 1 100% !important; width: 100%; min-width: 0; margin: 0;
+    overflow-x: auto !important; overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+    scrollbar-width: none; -webkit-mask-image: none; mask-image: none;
+  }
+  #ppc-metro.ppc-metro--mil .ppc-al {
+    display: flex !important; flex-wrap: nowrap !important; align-items: flex-start;
+    width: max-content !important; min-width: 100%; padding: 0 8px; margin: 0;
+  }
+  #ppc-metro.ppc-metro--mil .ppc-al__st { flex: 0 0 auto !important; min-width: 0; }
+  #ppc-metro.ppc-metro--mil .ppc-al__st a { padding: 0 7px; }
+  #ppc-metro.ppc-metro--mil .ppc-al__lbl {
+    white-space: nowrap !important; max-width: none !important; overflow: visible; text-overflow: clip;
+    word-break: normal; overflow-wrap: normal; hyphens: none;
+  }
+  #ppc-metro.ppc-metro--mil .ppc-al__st::before { left: 0 !important; right: 0 !important; border-radius: 0 !important; }
+  #ppc-metro.ppc-metro--mil .ppc-al__st:first-child::before { left: 50% !important; border-radius: 3px 0 0 3px !important; }
+  #ppc-metro.ppc-metro--mil .ppc-al__st:last-child::before { right: 50% !important; border-radius: 0 3px 3px 0 !important; }
+}
