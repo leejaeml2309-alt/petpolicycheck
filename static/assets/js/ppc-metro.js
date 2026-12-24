@@ -564,9 +564,10 @@
   }
   var fontsReady = false;
   /* ---------- v12: country-map metro line (11 maps + Country guides) ---------- */
-  var MAP_SLUGS = ["usa", "canada", "mexico", "uk", "france", "germany", "italy", "spain", "portugal", "switzerland", "netherlands", "japan", "south-korea", "australia", "philippines"];
-  var MAP_CODES = ["US", "CA", "MX", "UK", "FR", "DE", "IT", "ES", "PT", "CH", "NL", "JP", "KR", "AU", "PH"];
-  var MAP_EN = ["USA", "Canada", "Mexico", "UK", "France", "Germany", "Italy", "Spain", "Portugal", "Switzerland", "Netherlands", "Japan", "South Korea", "Australia", "Philippines"];
+  /* 24/12/2026 (Marc, ask-gqecwx): ALL 21 country maps share this line, incl. IE GR AT BE SG NZ */
+  var MAP_SLUGS = ["usa", "canada", "mexico", "uk", "france", "germany", "italy", "spain", "portugal", "switzerland", "netherlands", "ireland", "greece", "austria", "belgium", "japan", "south-korea", "australia", "philippines", "singapore", "new-zealand"];
+  var MAP_CODES = ["US", "CA", "MX", "UK", "FR", "DE", "IT", "ES", "PT", "CH", "NL", "IE", "GR", "AT", "BE", "JP", "KR", "AU", "PH", "SG", "NZ"]; /* always UK, never GB */
+  var MAP_EN = ["USA", "Canada", "Mexico", "UK", "France", "Germany", "Italy", "Spain", "Portugal", "Switzerland", "Netherlands", "Ireland", "Greece", "Austria", "Belgium", "Japan", "South Korea", "Australia", "Philippines", "Singapore", "New Zealand"];
   var MAP_NAMES = { /* compact labels (desktop); full localized names go in title / aria-label */
     "": ["USA", "Canada", "Mexico", "UK", "France", "Germany", "Italy", "Spain", "Portugal", "Switzerland", "Netherlands", "Japan", "S. Korea", "Australia", "Philippines"],
     es: ["EE. UU.", "Canadá", "México", "R. Unido", "Francia", "Alemania", "Italia", "España", "Portugal", "Suiza", "Países Bajos", "Japón", "Corea", "Australia", "Filipinas"],
@@ -576,17 +577,35 @@
     ja: ["米国", "カナダ", "メキシコ", "英国", "フランス", "ドイツ", "イタリア", "スペイン", "ポルトガル", "スイス", "オランダ", "日本", "韓国", "豪州", "フィリピン"],
     ko: ["미국", "캐나다", "멕시코", "영국", "프랑스", "독일", "이탈리아", "스페인", "포르투갈", "스위스", "네덜란드", "일본", "한국", "호주", "필리핀"]
   };
-  var MAP_ALL = { "": "All", es: "Todas", fr: "Tous", de: "Alle", it: "Tutte", ja: "一覧" };
+  /* full localized country names for title / aria-label (hover) */
+  var MAP_FULL = {
+    es: { Ireland: "Irlanda", Greece: "Grecia", Austria: "Austria", Belgium: "Bélgica" },
+    fr: { Ireland: "Irlande", Greece: "Grèce", Austria: "Autriche", Belgium: "Belgique" },
+    de: { Ireland: "Irland", Greece: "Griechenland", Austria: "Österreich", Belgium: "Belgien" },
+    it: { Ireland: "Irlanda", Greece: "Grecia", Austria: "Austria", Belgium: "Belgio" },
+    ja: { Ireland: "アイルランド", Greece: "ギリシャ", Austria: "オーストリア", Belgium: "ベルギー" },
+    ko: { Ireland: "아일랜드", Greece: "그리스", Austria: "오스트리아", Belgium: "벨기에" }
+  };
+  function mapFullName(en) { if (!LANG && en === "UK") return "United Kingdom"; var t = LANG ? T(en) : en; if (LANG && t === en && MAP_FULL[LANG] && MAP_FULL[LANG][en]) t = MAP_FULL[LANG][en]; return t; }
+  /* localized maps that exist per language (every *-map.html present under /<lang>/countries/) */
+  function mapHref(sl) {
+    if (!LANG) return "/countries/" + sl + "-map.html";
+    var ok = true;
+    if (sl === "philippines" && LANG !== "es") ok = false;
+    if (LANG === "ko") ok = ["austria", "belgium", "greece", "ireland", "netherlands", "new-zealand", "portugal", "singapore", "switzerland"].indexOf(sl) > -1;
+    return (ok ? "/" + LANG : "") + "/countries/" + sl + "-map.html";
+  }
+  var MAP_ALL = { "": "Guides", es: "Guías", fr: "Guides", de: "Guides", it: "Guide", ja: "ガイド", ko: "가이드" }; /* short red right terminus (never truncated) */
   function mapsLine(slug, base) {
     var idx = MAP_SLUGS.indexOf(slug);
     if (idx < 0) return null;
-    var pre = LANG ? "/" + LANG : "", names = MAP_NAMES[LANG] || MAP_NAMES[""];
     var st = MAP_SLUGS.map(function (sl, i) {
-      var mp = (sl === "philippines" && LANG && LANG !== "es") ? "" : pre; /* Philippines map exists in EN + ES only */
-      return [names[i], mp + "/countries/" + sl + "-map.html", MAP_CODES[i], LANG ? T(MAP_EN[i]) : MAP_EN[i]];
+      /* 2-letter code shown on desktop AND mobile; full localized name in title / aria-label */
+      return [MAP_CODES[i], mapHref(sl), MAP_CODES[i], mapFullName(MAP_EN[i])];
     });
     var gl = LANG ? T("Country guides") : "Country guides";
-    st.push([gl, locUrl("/countries/"), MAP_ALL[LANG] || MAP_ALL[""], gl]);
+    var gs = MAP_ALL[LANG || ""] || MAP_ALL[""];
+    st.push([gs, locUrl("/countries/"), gs, gl]);
     return { line: { id: base.id, n: base.n, c: base.c, name: base.name, en: base.en, st: st }, si: idx };
   }
   function injectCss(id, css) {
@@ -601,6 +620,9 @@
     "#ppc-metro.ppc-metro--maps .ppc-al__st{flex:1 1 auto;min-width:0}",
     "#ppc-metro.ppc-metro--maps .ppc-al__st a{padding:0 5px}",
     "#ppc-metro.ppc-metro--maps .ppc-al__lbl{font-size:.68rem;white-space:nowrap}",
+    "#ppc-metro.ppc-metro--maps .ppc-al__lbl{font-weight:700;letter-spacing:.03em}",
+    "#ppc-metro.ppc-metro--maps .ppc-al__st:last-child a{padding:0 8px}",
+    "#ppc-metro.ppc-metro--maps .ppc-al__st:last-child .ppc-al__lbl{overflow:visible;text-overflow:clip}",
     "#ppc-metro.ppc-metro--maps .pm-m{display:none}",
     "@media (min-width:821px) and (max-width:1100px){#ppc-metro.ppc-metro--maps .ppc-yard__tl,#ppc-metro.ppc-metro--maps .ppc-yard__tm{display:none}}",
     "@media (max-width:820px){",
@@ -608,7 +630,9 @@
     " #ppc-metro.ppc-metro--maps .ppc-mm{padding:0 5px;margin-right:0}#ppc-metro.ppc-metro--maps .ppc-mm__lbl{display:none}",
     " #ppc-metro.ppc-metro--maps .ppc-yard__toggle{display:none!important}",
     " #ppc-metro.ppc-metro--maps .ppc-al__st a{padding:0 1px;gap:2px}",
-    " #ppc-metro.ppc-metro--maps .ppc-al__lbl{font-size:.58rem;letter-spacing:0}",
+    " #ppc-metro.ppc-metro--maps .ppc-al__lbl{font-size:.56rem!important;letter-spacing:0!important;font-weight:700}",
+    " #ppc-metro.ppc-metro--maps .ppc-al__st a{padding:0!important;gap:1px}",
+    " #ppc-metro.ppc-metro--maps .ppc-al__st:last-child a{padding:0 3px!important}",
     " #ppc-metro.ppc-metro--maps .ppc-al__dot{width:12px;height:12px;box-shadow:inset 0 0 0 2.5px var(--lc,#d9b765),0 0 0 1.5px #071330}",
     " #ppc-metro.ppc-metro--maps .ppc-al__st.is-on .ppc-al__dot{box-shadow:0 0 0 1.5px #071330,0 0 0 3px #f5c84c}",
     " #ppc-metro.ppc-metro--maps .ppc-al__st::before{top:4px;height:3px}",
