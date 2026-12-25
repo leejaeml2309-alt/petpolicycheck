@@ -996,3 +996,49 @@ body.pcc2-hub .ppc-yard__legend li:hover span:last-child{color:#f3d585 !importan
   #ppc-metro.ppc-metro--maps .ppc-al__scroller { order: 8 !important; flex: 1 1 100% !important; width: 100% !important; min-width: 100% !important; margin: 0; }
   #ppc-metro.ppc-metro--maps .ppc-al__wrap { width: 100% !important; }
 }
+
+
+/* 2026-12-26 PR1 TABLET (Marc): landscape tablets (Galaxy Tab > 1180px) and touch devices still showed the
+   26 Line-1 country pills crammed on one desktop row. The mobile metro header (logo + menu on row 1, the
+   2-letter station strip on its own full-width, horizontally scrollable row) now applies up to 1280px and on
+   any coarse-pointer / no-hover (touch) screen. Desktop mouse screens wider than 1280px stay unchanged. */
+@media (max-width: 1280px), (hover: none) and (pointer: coarse) {
+  #ppc-metro.ppc-metro--maps .ppc-al__scroller { flex: 1 1 auto !important; min-width: 0 !important; }
+  #ppc-metro.ppc-metro--maps .ppc-al__wrap {
+    overflow-x: auto !important; overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain;
+    scrollbar-width: none; -webkit-mask-image: none !important; mask-image: none !important;
+    scroll-padding-inline: 8px;
+  }
+  #ppc-metro.ppc-metro--maps .ppc-al__wrap::-webkit-scrollbar { display: none; }
+  #ppc-metro.ppc-metro--maps .ppc-al {
+    display: flex !important; flex-wrap: nowrap !important; align-items: flex-start;
+    width: max-content !important; min-width: 100%; padding: 2px 6px 3px !important; margin: 0 !important;
+  }
+  #ppc-metro.ppc-metro--maps .ppc-al__st { flex: 0 0 auto !important; min-width: 44px !important; }
+  #ppc-metro.ppc-metro--maps .ppc-al__st a {
+    padding: 3px 10px 4px !important; gap: 4px !important; min-height: 40px; box-sizing: border-box;
+    justify-content: flex-start;
+  }
+  #ppc-metro.ppc-metro--maps .ppc-al__st:last-child a { padding: 3px 10px 4px !important; }
+  #ppc-metro.ppc-metro--maps .ppc-al__lbl {
+    font-size: .74rem !important; letter-spacing: .02em !important; font-weight: 700;
+    white-space: nowrap !important; overflow: visible !important; text-overflow: clip !important;
+  }
+  #ppc-metro.ppc-metro--maps .ppc-al__dot { width: 16px !important; height: 16px !important; }
+  #ppc-metro.ppc-metro--maps .ppc-al__st::before { top: 6px !important; height: 3px !important; left: 0 !important; right: 0 !important; border-radius: 0 !important; }
+  #ppc-metro.ppc-metro--maps .ppc-al__st:first-child::before { left: 50% !important; border-radius: 3px 0 0 3px !important; }
+  #ppc-metro.ppc-metro--maps .ppc-al__st:last-child::before { right: 50% !important; border-radius: 0 3px 3px 0 !important; }
+  #ppc-metro.ppc-metro--maps .pm-d { display: none !important; }
+  #ppc-metro.ppc-metro--maps .pm-m { display: inline !important; }
+  /* Main Menu pill: never shrunk or clipped on the left (tablet) */
+  #ppc-metro .ppc-mm { flex: 0 0 auto !important; flex-shrink: 0 !important; max-width: none !important; overflow: visible !important; }
+  #ppc-metro .ppc-mm__lbl { overflow: visible !important; text-overflow: clip !important; max-width: none !important; }
+  #ppc-metro .ppc-metro__bar { padding-left: 2px; }
+}
+@media (min-width: 901px) and (max-width: 1280px), (min-width: 901px) and (hover: none) and (pointer: coarse) {
+  html body #ppc-metro.ppc-metro--maps.ppc-metro--al .ppc-metro__bar,
+  html.ppc-metro-owns-header body #ppc-metro.ppc-metro--maps.ppc-metro--al .ppc-metro__bar { flex-wrap: wrap !important; align-items: center; row-gap: 4px !important; }
+  #ppc-metro.ppc-metro--maps .ppc-al__scroller { order: 8 !important; flex: 1 1 100% !important; width: 100% !important; min-width: 100% !important; margin: 0; }
+  #ppc-metro.ppc-metro--maps .ppc-al__wrap { width: 100% !important; }
+}
