@@ -110,6 +110,8 @@
       e.preventDefault(); return;
     }
     if (a.length === 1 && start) {
+      /* 25/12/2026 mobile: at default zoom one finger scrolls the page; pan the diagram with one finger only once zoomed (mouse drag unchanged). */
+      if (e.pointerType !== "mouse" && !(st.s > st.fit * 1.001)) return;
       var dx = a[0][0] - start.x, dy = a[0][1] - start.y;
       if (!moved && Math.hypot(dx, dy) < 6) return;
       if (!moved) { moved = true; vp.classList.add("is-grab"); try { vp.setPointerCapture(e.pointerId); } catch (x) {} }
