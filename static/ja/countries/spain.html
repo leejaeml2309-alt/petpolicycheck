@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html class="theme-law pcc-guide" data-ppc-locale="ja" data-section="law" lang="ja">
+<html class="theme-flight" data-ppc-locale="ja" data-section="flight" lang="ja">
 <head>
 <meta charset="utf-8"/>
 <script>/*ppc-pro-head 20261216: Pro plan stored on this device by the Desk -> class ppc-pro on <html> before first paint (no flash of promos/Amazon). Visitors: no class, no change.*/(function(){var h=document.documentElement;function P(){try{var s=JSON.parse(localStorage.getItem('petdesk')||'null'),p=JSON.parse(localStorage.getItem('pd_plan')||'null');return !!(s&&s.token&&p&&p.plan==='pro'&&Date.now()-(+p.at||0)<14*864e5)}catch(e){return false}}window.PPCProHead={sync:function(){try{h.classList.toggle('ppc-pro',P())}catch(e){}}};window.PPCProHead.sync()})();</script><style>html.ppc-pro .ppc-trip-pass,html.ppc-pro .pl2-passes,html.ppc-pro .pl2-pass,html.ppc-pro .tp-cta,html.ppc-pro .cc-b2b,html.ppc-pro .cc-prods,html.ppc-pro .c-prod,html.ppc-pro .ppc-amazon-sizes,html.ppc-pro .ppc-amz-specs,html.ppc-pro .ppc-xmas-products,html.ppc-pro a[href*="gumroad.com/l/"],html.ppc-pro a[href*="amazon.com"],html.ppc-pro a[href*="amazon.co."],html.ppc-pro a[href*="amzn.to"],html.ppc-pro [data-pro-hide],html.ppc-pro li:has(>a[href*="amazon."]:only-child),html.ppc-pro li:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p:has(>a[href*="amazon."]:only-child),html.ppc-pro p:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p.disc.small,html.ppc-pro p.cc-pdisc,html.ppc-pro p.pj4-disc,html.ppc-pro p.g-disc,html.ppc-pro .g-disc-bottom,html.ppc-pro [data-i18n="site.foot.aff"]{display:none!important}html.ppc-pro li:has(>a[href$="/trip-passes/"]),html.ppc-pro svg a[href$="/trip-passes/"],html.ppc-pro a.pl2-red[href$="/trip-passes/"]{display:none!important}html.ppc-pro body{padding-bottom:40px}html.ppc-pro body.intro-home .intro{top:var(--pp-ban,132px)!important;bottom:0!important;height:auto!important}@media print{html.ppc-pro body{padding-bottom:0}}</style>
@@ -91,8 +91,8 @@
 <link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
 <link href="/assets/css/ppc-pro-banner.css?v=20261110petdesk" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261225map">
-<link rel="stylesheet" href="/assets/css/pcc-top-answer.css?v=20261203t5">
-<link rel="stylesheet" href="/assets/css/pcc-country-guide.css?v=20261203g1">
+<link rel="stylesheet" href="/assets/css/pcc-jour6.css?v=20261204j6">
+<link rel="stylesheet" href="../../assets/css/pcc-boarding-pass.css?v=20261222a4">
 <!-- Meta Pixel Code (Meta Pixel 1150421140952610): loads only after the visitor accepts optional cookies in the cookie banner (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). No noscript pixel, so no hit without consent. -->
 <script>
 (function(){
@@ -118,11 +118,77 @@
 <!-- End Meta Pixel Code -->
 <link rel="stylesheet" href="/assets/css/pcc2-theme.css?v=20261225mob">
 <link rel="stylesheet" href="/assets/css/ppc-trip-pass.css?v=20261202tp2">
+<style>/* uae-country-fix 20261223: hero stacked in the ticket main column (injected section pill stays inside), dark headings on cream cards, readable table label column */
+.bp-page .bp-ticket__main{width:100%;box-sizing:border-box}
+.bp-page .bp-ticket{-webkit-mask-image:none;mask-image:none}
+.bp-page .bp-ticket .sec-eyebrow{display:none!important}/* country guide: no "Airlines" section pill */
+html[class*="theme-"] .bp-page .bp-section h2,html[class*="theme-"] .bp-page .bp-section h3{color:#0b2447!important}
+html[class*="theme-"] .bp-page .bp-cta-box h2{color:#f7f0de!important}
+html[class*="theme-"] .bp-page .bp-disclaimer h2{color:#d9b765!important}
+.bp-page h1,.bp-page h2{overflow-wrap:break-word;word-break:normal;white-space:normal!important}
+.bp-page .bp-tbl th,.bp-page .bp-tbl td{overflow-wrap:break-word;word-break:normal;white-space:normal!important;hyphens:manual}
+.bp-page .bp-tbl tbody th[scope="row"]{width:28%;min-width:180px;text-align:left}
+.bp-page .bp-tbl-wrap{max-width:100%;overflow-x:auto}
+@media(max-width:640px){.bp-page .bp-tbl{min-width:0!important;max-width:100%!important;width:100%!important;table-layout:fixed!important}.bp-page .bp-tbl tbody th[scope="row"]{width:36%;min-width:0}.bp-page .bp-tbl th,.bp-page .bp-tbl td{padding:.55rem .5rem}}
+</style>
+<style>/* old-guide-migration 20261225: legacy content blocks of the migrated guides rendered as the new template's cream bp-section cards (dark ink on cream), sticky one-line pill bar, airport guides block */
+.bp-page .ogm-pills{position:sticky;top:var(--ogm-top,0px);z-index:40;display:flex;flex-wrap:nowrap;align-items:center;gap:.45rem;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;margin:0 0 1rem;padding:.5rem .6rem;background:#0b1f3f;border:1px solid rgba(217,183,101,.45);border-radius:12px}
+.bp-page .ogm-pills a{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;min-height:36px;padding:.3rem .8rem;border-radius:999px;background:#f7f3e8;color:#0b2447;border:1px solid #cbb992;font-size:.84rem;font-weight:700;text-decoration:none}
+.bp-page .ogm-pills a:hover,.bp-page .ogm-pills a:focus-visible{background:#d9b765;color:#0b1719}
+.bp-page .bp-section[id],.bp-page section[id],.bp-page h2[id],.bp-page [id]{scroll-margin-top:calc(var(--ogm-top,0px) + 64px)}
+.bp-page>p,.bp-page>ul,.bp-page>h2,.bp-page>h3{color:#e9e2cf}
+.bp-page>p a,.bp-page>ul a{color:#f0d38a}
+.bp-page .bp-section{color:#13202a}
+.bp-page .bp-section p,.bp-page .bp-section li,.bp-page .bp-section dd,.bp-page .bp-section dt,.bp-page .bp-section td,.bp-page .bp-section figcaption,.bp-page .bp-section summary{color:#13202a}
+.bp-page .bp-section .small,.bp-page .bp-section .note,.bp-page .bp-section .mut,.bp-page .bp-section small{color:#3b4a55!important}
+.bp-page .bp-section h3,.bp-page .bp-section h4{color:#0b2447!important}
+.bp-page .bp-section a:not(.btn):not(.ppc-trip-pass__cta):not(.ppc-pro-banner__cta):not(.bp-cta-btn):not(.plink){color:#0d4666}
+.bp-page .bp-section .tablewrap,.bp-page .bp-section .bp-tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bp-page .bp-section table{width:100%;border-collapse:collapse;color:#13202a}
+.bp-page .bp-section table th,.bp-page .bp-section table td{color:#13202a;border-bottom:1px solid rgba(19,32,42,.13);background:transparent;vertical-align:top;text-align:left;overflow-wrap:break-word}
+.bp-page .bp-section table thead th{background:#e9e1cd;color:#0b2447}
+.bp-page .bp-section dl.kv dt{color:#0b2447;font-weight:700}
+.bp-page a[href^="http"],.bp-page a[href$=".pdf"]{overflow-wrap:anywhere}
+.bp-page td,.bp-page th,.bp-page li,.bp-page p,.bp-page dd{overflow-wrap:break-word;word-break:normal}
+.bp-page .bp-section table td:first-child,.bp-page .bp-section table th:first-child,.bp-page .bp-section table td:first-child a{overflow-wrap:normal!important;word-break:normal!important;white-space:nowrap}
+body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta,body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta span:not(.badge-off):not(.tqa-tag),body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta .ppc-ticket__arrow:not(.badge-off):not(.tqa-tag){color:#f3dc98!important}
+.bp-page .cc-steps li,.bp-page .cc-steps li *{color:#f7f4ec}
+.bp-page .cc-steps li a{color:#f0d38a!important}
+.bp-page .warn,.bp-page .usa-warn,.bp-page div.warn,.bp-page p.warn{background:#fff4d6!important;color:#3d2a00!important;border-left:4px solid #b8860b}
+.bp-page .warn *,.bp-page .usa-warn *{color:#3d2a00!important}
+.bp-page .warn a,.bp-page .usa-warn a{text-decoration:underline}
+.bp-page .usa-quick{background:#eef5ef!important;color:#13202a!important;border-left:4px solid #1e6b52}
+.bp-page .usa-quick *{color:#13202a!important}
+.bp-page .usa-quick h2{color:#0b2447!important}
+.bp-page .usa-quick a{color:#0d4666!important}
+.bp-page .bp-ticket .tqa-facts{list-style:none;margin:.4rem 0 .6rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.55rem}
+.bp-page .bp-ticket .tqa-facts li{background:#fffdf6;border:1px solid #d9cba6;border-radius:10px;padding:.55rem .7rem;display:flex;flex-direction:column;gap:.15rem}
+.bp-page .bp-ticket .tqa-facts .k{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4a5a66}
+.bp-page .bp-ticket .tqa-facts .v{font-weight:800;color:#0b2447}
+.bp-page .bp-ticket .tqa-facts .d{font-size:.84rem;color:#2c3a44}
+.bp-page .bp-ticket .pcg-tagrow{margin:.2rem 0 .4rem}
+.bp-page .bp-ticket .tqa-tag{display:inline-block;background:#0b2447;color:#f7f0de;border-radius:999px;padding:.15rem .6rem;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.bp-page .bp-ticket .pcg-note{font-size:.84rem;color:#3b4a55}
+.bp-page .bp-ticket .tqa-warn{margin:.3rem 0 .5rem;padding:.45rem .7rem .45rem 1.6rem;background:#fbe3df;border:1px solid #e3a3a8;border-radius:8px;color:#7a1c24;font-weight:700}
+.bp-page .bp-ticket .tqa-warn li{color:#7a1c24}
+.bp-page .bp-ticket .tqa-cta{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.bp-page .bp-ticket .bp-cta-btn.alt,.bp-page .bp-ticket a.alt{background:#0b2447;color:#f7f0de!important}
+.bp-page .ogm-ap-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.5rem}
+.bp-page .ogm-ap{border-radius:10px;padding:.5rem .7rem;line-height:1.35}
+.bp-page .ogm-ap--live{background:#e3f2ea;border:1.5px solid #1e6b52}
+.bp-page .ogm-ap--live a{color:#0b3d2c!important;text-decoration:none;font-weight:700}
+.bp-page .ogm-ap--live a:hover{text-decoration:underline}
+.bp-page .ogm-ap--soon{background:#ece7da;border:1.5px dashed #9a8c6a;color:#3b3426}
+.bp-page .ogm-ap__soon{display:inline-block;margin-left:.25rem;font-size:.76rem;font-weight:700;color:#4d4332;background:#e7e2d4;border:1px solid #c9be9f;border-radius:6px;padding:.05rem .4rem}
+.bp-page details.pcg-faq{border-top:1px solid rgba(19,32,42,.13);padding:.4rem 0}
+.bp-page details.pcg-faq summary{cursor:pointer;font-weight:700;color:#0b2447}
+@media (max-width:900px){.bp-page .ogm-pills{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.bp-page .ogm-pills a{flex:0 0 auto;white-space:nowrap}}
+</style>
 </head>
 <body class="v-c pcc2-theme pcc2-l1"><a class="skip" data-i18n="site.skip" href="#main">本文へスキップ</a>
 <header class="top"><div class="wrap">
 <a aria-label="PetPolicyCheck — ホーム" class="brand" href="/ja/"><span class="lbadge"><img alt="PetPolicyCheck" height="48" src="/assets/img/logo-mark-header.png" width="62"/></span></a>
-<nav aria-label="メイン" class="nav menu" id="site-menu"><a data-i18n="site.nav.map" href="/ja/?view=map">世界地図</a><a href="/ja/countries/usa.html#federal">法規</a><a href="/ja/vet-info/">獣医</a><a href="/ja/airlines/">飛行機</a><a href="/ja/hotels/">ホテル</a><a data-i18n="site.nav.grooming" href="/ja/grooming/">グルーミング</a><a data-i18n="site.nav.products" href="/products/gifts/" class="ppc-xmas-products" aria-label="製品 — ペットへのクリスマスギフト"><span class="ppc-xmas-lbl">製品</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a data-i18n="site.nav.rides" href="/ja/taxi/">移動</a><span aria-hidden="true" class="nav-group-sep"></span><a data-i18n="site.nav.forum" href="/ja/forum/">フォーラム</a><a href="/ja/k9/">K9</a><a href="/ja/veterans/#service-dog-support">補助犬</a><a class="nav-vet" data-i18n="site.nav.veterans" href="/ja/veterans/">退役軍人</a><a data-i18n="site.nav.adoptions" href="/adoptions/">里親</a><a data-i18n="site.nav.news" href="/news/">ニュース</a><a class="nav-biz" data-i18n="site.nav.pro" href="/ja/pro/">法人向け</a><a class="menu-only sub" href="/ja/#compare">比較</a><a class="menu-only sub" href="/ja/#gear">ガイド</a><a class="menu-only sub" href="/ja/updates.html">更新情報</a><a class="menu-only sub" href="/ja/about.html">概要</a></nav><button aria-controls="site-menu" aria-expanded="false" class="menu-btn" type="button"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><span data-i18n="site.nav.menu">メニュー</span></button>
+<nav aria-label="メイン" class="nav menu" id="site-menu"><a data-i18n="site.nav.map" href="/ja/?view=map">世界地図</a><a href="/ja/countries/usa.html#federal">法規</a><a href="/ja/vet-info/">獣医</a><a aria-current="page" href="/ja/airlines/">飛行機</a><a href="/ja/hotels/">ホテル</a><a data-i18n="site.nav.grooming" href="/ja/grooming/">グルーミング</a><a data-i18n="site.nav.products" href="/products/gifts/" class="ppc-xmas-products" aria-label="製品 — ペットへのクリスマスギフト"><span class="ppc-xmas-lbl">製品</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a data-i18n="site.nav.rides" href="/ja/taxi/">移動</a><span aria-hidden="true" class="nav-group-sep"></span><a data-i18n="site.nav.forum" href="/ja/forum/">フォーラム</a><a href="/ja/k9/">K9</a><a href="/ja/veterans/#service-dog-support">補助犬</a><a class="nav-vet" data-i18n="site.nav.veterans" href="/ja/veterans/">退役軍人</a><a data-i18n="site.nav.adoptions" href="/adoptions/">里親</a><a data-i18n="site.nav.news" href="/news/">ニュース</a><a class="nav-biz" data-i18n="site.nav.pro" href="/ja/pro/">法人向け</a><a class="menu-only sub" href="/ja/#compare">比較</a><a class="menu-only sub" href="/ja/#gear">ガイド</a><a class="menu-only sub" href="/ja/updates.html">更新情報</a><a class="menu-only sub" href="/ja/about.html">概要</a></nav><button aria-controls="site-menu" aria-expanded="false" class="menu-btn" type="button"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><span data-i18n="site.nav.menu">メニュー</span></button>
 </div></header><script>(function(){function init(){var m=document.getElementById('site-menu');if(!m)return;
 var T=[].slice.call(document.querySelectorAll('.top .menu-btn,[data-menu-trigger]')),last=null;if(!T.length)return;
 function set(o,f,t){m.classList.toggle('open',o);T.forEach(function(x){x.setAttribute('aria-expanded',o?'true':'false')});if(o){last=t||T[0];if(f){var a=m.querySelector('a');if(a)a.focus({preventScroll:true})}}else if(f&&last)last.focus()}
@@ -131,21 +197,29 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList
 document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target))set(false)});
 m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main">
-<nav class="crumbs"><a href="/ja/">ホーム</a> › スペイン</nav>
-<section class="tqa-hero pcg-hero"><p class="tqa-eyebrow">1号線 · 国別ガイド</p>
-<h1>スペインのペット旅行規定：EUへの入国、旅行者用の入国地点、危険の可能性がある犬</h1>
-<p class="tqa-sub">犬・猫の公式入国ルール。出典と確認日は下記に掲載しています。</p></section>
-<section class="tqa-card pcg-express" aria-label="早わかりと次のステップ"><p class="pcg-tagrow"><span class="tqa-tag">早わかり</span> <span class="pcg-note">このページの公式ルールから抜粋。出発前に必ず当局と航空会社にご確認ください。</span></p>
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main id="main" class="wrap bp-page">
+<nav class="bp-crumbs"><a href="/ja/">ホーム</a> › スペイン</nav>
+
+<section class="bp-ticket" aria-label="早わかりと次のステップ">
+  <div class="bp-ticket__main">
+  <p class="bp-eyebrow">1号線 · 国別ガイド</p>
+  <h1>スペインのペット旅行規定：EUへの入国、旅行者用の入国地点、危険の可能性がある犬</h1>
+  <p class="bp-verified">犬・猫の公式入国ルール。出典と確認日は下記に掲載しています。</p>
+<p class="pcg-tagrow"><span class="tqa-tag">早わかり</span> <span class="pcg-note">このページの公式ルールから抜粋。出発前に必ず当局と航空会社にご確認ください。</span></p>
 <ul class="tqa-facts"><li><span class="k">マイクロチップ</span><span class="v">ISO規格、ワクチン前</span><span class="d">入れ墨は2011年7月3日以前で判読可能な場合のみ</span></li><li><span class="k">狂犬病・抗体検査</span><span class="v">生後12週＋21日</span><span class="d">米国・カナダ・メキシコ・英国からは抗体検査不要。リスト外の国（韓国など）は抗体検査＋90日</span></li><li><span class="k">期限</span><span class="v">EU証明書は10日間</span><span class="d">入国検査まで10日間有効。少なくともスペイン語で提示</span></li><li><span class="k">年齢・犬種</span><span class="v">生後15週未満は不可</span><span class="d">危険な可能性のある犬に関する国内規則（法律50/1999）</span></li></ul>
-<div class="tqa-cta"><a class="tqa-btn" href="/ja/countries/spain-map.html">国別インタラクティブマップを開く</a><a class="tqa-btn" href="/ja/planner/">この旅を計画する</a></div></section>
+<div class="tqa-cta"><a class="bp-cta-btn" href="/ja/countries/spain-map.html">国別インタラクティブマップを開く</a><a class="bp-cta-btn" href="/ja/planner/">この旅を計画する</a></div>
+  </div>
+</section>
+
+<nav class="ogm-pills" aria-label="このページの内容"><a href="#entry-rules" title="入国規定（MAPA）">入国規定（MAPA）</a><a href="#from-countries" title="米国、カナダ、日本、韓国、EUから到着する場合">米国、カナダ、日本、韓国、EUから到着する場合</a><a href="#entry-points" title="入国地点">入国地点</a><a href="#national-rules" title="スペインの国内規定">スペインの国内規定</a><a href="#airports" title="Aenaの空港（旅客空港43か所）">Aenaの空港（旅客空港43か所）</a><a href="#return" title="米国への帰国">米国への帰国</a><a href="#taxi" title="タクシー・ハイヤー（VTC）">タクシー・ハイヤー（VTC）</a><a href="#bus" title="バスと地下鉄（EMT Madrid、Metro de Madrid、TMB Barcelona）">バスと地下鉄（EMT Madrid、Metro de Madrid、TMB Ba…</a><a href="#train" title="列車（Renfe）">列車（Renfe）</a><a href="#airlines" title="航空便 — Iberia、Vueling、スペインへの入国">航空便 — Iberia、Vueling、スペインへの入国</a><a href="#hotels" title="ホテル">ホテル</a><a href="#parks" title="公園とドッグスペース">公園とドッグスペース</a><a href="#vets" title="獣医師">獣医師</a><a href="#grooming" title="グルーミング">グルーミング</a><a href="#k9" title="K9・介助犬">K9・介助犬</a><a href="#related" title="関連ガイド">関連ガイド</a><a href="#faq" title="FAQ">FAQ</a><a href="#airport-guides" title="国際空港（ペット入国）">国際空港（ペット入国）</a></nav>
+
 <p class="lead">スペインは犬、猫、フェレットについてEUのペット入国規定を適用し、さらに独自の国内規定を加えています：EUの証明書は少なくともスペイン語で提示する必要があり、生後15週未満のペットは受け入れられず、危険の可能性がある犬に関する国内規定も引き続きあります。2026年4月22日から施行されているEUの枠組みは、委任規則（EU）2026/131と、施行規則（EU）2026/705（証明書の様式）および2026/636（リスト掲載国）です。スペインの省（MAPA）はすでにこれら2026年の法令を引用しています。2026年11月11日確認。移動前に必ずMAPA、旅行者用の入国地点、ご利用の航空会社にご確認ください。</p>
 <p class="small">以下の入国規定には、すべて<span class="badge-off">公式規定</span>のラベルを付けています。このページには「現地確認済み」のラベルが付いた情報はありません。USDA APHISは、2026年9月2日に最終更新されたスペインのページで、EU 2026/131に基づく新しいEUの証明書を説明しつつ、狂犬病の要件については依然として「EU 576/2013 Annex III」を参照しています。それが関係する箇所には注記しています。欧州委員会、MAPA、APHISの現行の証明書様式に従ってください。</p>
 <div class="warn" id="uk-eu-sps-update">
 <p><span class="badge-off">公式更新 · 2026年11月21日</span> <strong>英国・EU間のSPS協定が発表されました（未発効）：</strong>2026年11月20日、英国とEUは衛生植物検疫（SPS）協定の交渉を妥結し、英国およびEUの手続きを経たうえで<strong>2028年3月1日</strong>からの適用を目指すと表明しました。DEFRAのガイダンスによると、その後はEU渡航に有効な<strong>複数回使用可能なペットパスポート</strong>が、グレートブリテンからEUへの渡航ごとに新しい動物衛生証明書（AHC）を取得する手続きに代わります。<strong>この複数回使用可能なペットパスポートはまだ利用できません</strong>（2028年3月1日までは取得も使用もできません）。<strong>それまでは現行の入国規則に変更はなく、引き続きAHCが必要です</strong>（グレートブリテンからEUへ渡航するペットの場合。北アイルランドの居住者は引き続きEUペットパスポートでEUに入国できます）。</p>
 <p>公式情報源（2026年11月20日）：<a href="https://www.gov.uk/government/publications/ukeu-summit-2026-key-documents/uk-eu-summit-2026-joint-statement-html" rel="noopener" target="_blank">UK–EU Summit Joint Statement (GOV.UK)</a> · <a href="https://data.consilium.europa.eu/doc/document/ST-16174-2026-INIT/en/pdf" rel="noopener" target="_blank">EU Council ST 16174/26 (PDF)</a> · <a href="https://www.gov.uk/government/publications/ukeu-summit-2026-key-documents/uk-eu-summit-2026-explainer-sps-html" rel="noopener" target="_blank">GOV.UK SPS Explainer</a> · <a href="https://www.gov.uk/guidance/pet-animals-preparing-for-changes" rel="noopener" target="_blank">DEFRA: Pet animals: preparing for changes</a></p>
 </div>
-<section id="entry-rules">
+<section id="entry-rules" class="bp-section">
 <h2>入国規定（MAPA）</h2>
 <p>所管当局：<a href="https://www.mapa.gob.es/es/ganaderia/temas/comercio-exterior-ganadero/desplazamiento-animales-compania/viajar-perros-gatos-hurones" rel="noopener" target="_blank">MAPA — Viajar con la mascota. Perros, gatos, hurones</a>。EUの規定：<a href="https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en" rel="noopener" target="_blank">欧州委員会 — EU域外の国からEUにペットを持ち込む</a>、および施行規則（EU）2026/636に基づく<a href="https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en" rel="noopener" target="_blank">欧州委員会の地域・EU域外の国のリスト</a>（欧州委員会のページは2026年11月10日に最終確認）。米国を出発するペットについて：<a href="https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-spain" rel="noopener" target="_blank">USDA APHIS — 米国からスペインへのペット旅行</a>（更新日 2026年9月2日；2026年11月11日確認）。</p>
 <h3>犬</h3>
@@ -164,7 +238,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </ul>
 <p>これらの規定は非商業目的の移動を対象としています。文書化された例外なく5頭を超える動物を伴う場合を含め、移動が商業目的である場合は、商業目的の手続きに従ってください。このページではそれについて説明していません。<a href="https://www.mapa.gob.es/es/ganaderia/temas/comercio-exterior-ganadero/desplazamiento-animales-compania/viajar-perros-gatos-hurones" rel="noopener" target="_blank">MAPA</a></p>
 </section>
-<section id="from-countries">
+<section id="from-countries" class="bp-section">
 <h2>米国、カナダ、日本、韓国、EUから到着する場合</h2>
 <h3>米国から</h3>
 <ul>
@@ -188,7 +262,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><span class="badge-off">公式規定</span> EU加盟国、ノルウェー、北アイルランド、または施行規則（EU）2026/636の附属書Iの地域（アンドラ、スイス、フェロー諸島、ジブラルタル、グリーンランド、アイスランド、リヒテンシュタイン、モナコ、サンマリノ、バチカン市国）からの場合、ペットにはマイクロチップまたは要件を満たす入れ墨と、EUのペットパスポートに記録された有効な狂犬病ワクチン接種が必要で、生後15週以上でなければなりません。MAPAは、他の加盟国からの犬、猫、フェレットの持ち込みに関する同省の指示を案内しています。<a href="https://www.mapa.gob.es/es/ganaderia/temas/comercio-exterior-ganadero/desplazamiento-animales-compania/viajar-perros-gatos-hurones" rel="noopener" target="_blank">MAPA</a></li>
 </ul>
 </section>
-<section id="entry-points">
+<section id="entry-points" class="bp-section">
 <h2>入国地点</h2>
 <ul>
 <li><span class="badge-off">公式規定</span> EU域外の国から到着する犬、猫、フェレットは、認定された旅行者用の入国地点（<em>Punto de Entrada de Viajeros</em>、PEV）から入国しなければなりません。空港、港、陸路の国境で管理地点を探し、治安警察（Guardia Civil）の<em>Resguardo Fiscal</em>またはその他の認定された税関職員にペットを申告し、マイクロチップの読み取りを含む書類確認と個体確認のために書類を提示してください。<a href="https://www.mapa.gob.es/es/ganaderia/temas/comercio-exterior-ganadero/desplazamiento-animales-compania/viajar-perros-gatos-hurones" rel="noopener" target="_blank">MAPA</a></li>
@@ -200,7 +274,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p>MAPAは、そのリストでバルセロナ空港に関する個別の受け取り手順も公開しています（貨物倉庫の書類、次に動物衛生事務所、次に税関）。ご利用の空港の最新の公式手順に従ってください。</p>
 <p>APHISによると、別の国へ向かう途中でEUを通過するだけの場合、非商業目的のペットにはEUの健康証明書が不要な場合があり（EU 2026/131 第5条）、空港のペットホテルが国際乗り継ぎエリアの外にある場合もあります。その免除を当てにする前に、その空港・港における乗り継ぎの定義をご確認ください。<a href="https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-spain" rel="noopener" target="_blank">APHIS スペイン</a></p>
 </section>
-<section id="national-rules">
+<section id="national-rules" class="bp-section">
 <h2>スペインの国内規定</h2>
 <h3>危険の可能性がある犬</h3>
 <p><span class="badge-off">公式規定</span> 危険の可能性がある動物に関する国内規定は、引き続き法律50/1999と王令287/2002（統合版、最終更新の公布は2007年12月12日）によるものです。王令287/2002の附属書Iは、次の犬種とその交雑種を危険の可能性がある犬として挙げています：Pit Bull Terrier、Staffordshire Bull Terrier、American Staffordshire Terrier、Rottweiler、Dogo Argentino、Fila Brasileiro、Tosa Inu、Akita Inu。附属書IIは、一連の形態的特徴のすべてまたは大部分を備えた犬を加えています。著しく攻撃的な性格を示す犬、または人やほかの動物を襲ったことのある犬も、獣医師の報告書を受けて所管当局がそのように認定すれば、危険の可能性がある犬として扱われます。</p>
@@ -210,11 +284,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p>セウタとメリリャはスペインの自治都市です。2026年4月15日付のCDCの犬の狂犬病高リスク国リスト（2026年11月11日確認）には、別個に掲載されています。過去6か月間にセウタまたはメリリャに滞在した犬は、その後スペイン本土を経由して移動する場合でも、米国への入国時にCDCの高リスクの手続きに従います。<a href="https://www.cdc.gov/importation/dogs/high-risk-countries.html" rel="noopener" target="_blank">CDC — 高リスク国</a></p>
 <p>公式の入国規定に加えて、航空会社とフェリー運航会社はそれぞれ独自のペット運送規定を定めています。<a href="https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-spain" rel="noopener" target="_blank">APHIS スペイン</a>。貨物室で使用するIATA規格のハードクレートについては、既存の製品ページ<a href="/ja/products/iata-hard-crates-for-cargo.html">貨物輸送用のIATAハードクレート</a>をご覧ください。</p>
 </section>
-<section id="airports">
+<section id="airports" class="bp-section">
 <h2>Aenaの空港（旅客空港43か所）</h2>
 <p>2026年11月11日に確認したAenaの英語の公式ページ「Our airports」には、スペインのAenaネットワークが掲載されています。このページには46の空港と2つのヘリポートが記載されています。このガイドの下の表は、43の商業旅客空港（国の地図で用いている数）に従っています。3つのゼネラルアビエーション用飛行場 — マドリード・クアトロ・ビエントス（LECU）、サバデル（QSA）、ソン・ボネット（LESB） — と、2つのヘリポート、アルヘシラス（AEI）とセウタ（JCU）は除いています。公式名称とコードはAenaのページに記載されているものです（IATAコード。ただし、AenaがICAOコードを記載している2つのゼネラルアビエーション用飛行場を除きます）。<a href="https://www.aena.es/en/passengers/our-airports.html" rel="noopener" target="_blank">Aena — Our airports</a></p>
 <p>このAenaのリストは、旅行者用の入国地点のリストではありません。第三国から到着する場合は、MAPAのリストをご利用ください。</p>
-<div class="tablewrap"><table>
+<div class="tablewrap bp-tbl-wrap"><table class="bp-tbl">
 <thead>
 <tr>
 <th>公式名称（Aena、英語）</th>
@@ -441,29 +515,29 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </tbody>
 </table></div>
 </section>
-<section id="return">
+<section id="return" class="bp-section">
 <h2>米国への帰国</h2>
 <p><span class="badge-off">公式規定</span> CDC：米国に入国するすべての犬には、CDC Dog Import Formの受領証が必要で、生後6か月以上であり、マイクロチップを装着し、健康に見える必要があります。スペイン本土は、2026年4月15日付のCDCの犬の狂犬病高リスク国リスト（2026年11月11日確認）に入っていません。ただし、犬が過去6か月間に高リスク国（セウタまたはメリリャを含む）に滞在していないことが条件です。猫：連邦レベルでは健康に見えることが条件で、州と航空会社の規定は引き続き適用されます。EUのペットパスポートは、犬のCDC Dog Import Formの代わりにはなりません。<a href="https://www.cdc.gov/importation/dogs/high-risk-countries.html" rel="noopener" target="_blank">CDC — 高リスク国</a> · <a href="https://www.cdc.gov/importation/dogs/index.html" rel="noopener" target="_blank">CDC — 米国への犬の持ち込み</a> · <a href="https://www.aphis.usda.gov/pet-travel/another-country-to-us-import/cats" rel="noopener" target="_blank">APHIS — 猫</a></p>
 </section>
-<section id="taxi">
+<section id="taxi" class="bp-section">
 <h2>タクシー・ハイヤー（VTC）</h2>
 <h3>Uber Pet（スペイン）</h3>
 <p><span class="badge-off">公式規定</span> Uberは、Uber Petに関するスペインの利用者向けページを公開しています。アプリにこのオプションが表示される場合、ペット同伴可の配車を依頼できます。Uberによると、乗客3人とペット1頭まで乗車でき、1回の乗車につき犬や猫などのペットを1頭連れて行けます。利用可能かどうかは地域によって異なります。犬や猫にはリード、ハーネス、キャリーを使用し、その他のペットはキャリーに入れて移動してください。Uberによると、他の配車オプションと比べて追加料金がかかる場合があり、動物が排泄物や大量の毛を残したり損傷を与えたりした場合は清掃料金がかかることがあります。利用者向けページには固定の追加金額は掲載されていません — アプリで事前の料金をご確認ください。補助動物と移動する場合、Uber Petを選択する必要はなく、どの配車オプションでも依頼できます。<a href="https://www.uber.com/es/es-es/ride/uber-pet/" rel="noopener" target="_blank">Uber Pet（スペイン）</a> <span class="small">2026年11月14日確認</span></p>
 <p><span class="badge-off">公式規定</span> 5月27日の王令409/2025（2025年6月17日施行）は、補助犬のユニット — 使用者と犬 — に対し、公共交通機関を含む、公共または公共の用に供される私的な交通機関へのアクセス、通行、滞在の権利を保障しています。犬は定員や犬の最大受け入れ数の座席として数えられず、犬の乗車券や追加料金を請求することはできません。航空輸送では、規則（EC）No 1107/2006に基づき、航空会社、その代理店、またはツアーオペレーターへの事前通知を条件として受け入れられます。この王令は、一般のタクシーやハイヤーの運転手にペットの犬や猫を受け入れる義務を課すものではありません。<a href="https://www.boe.es/eli/es/rd/2025/05/27/409/con" rel="noopener" target="_blank">BOE — 王令409/2025</a> <span class="small">2025年6月17日施行；2026年11月14日確認</span></p>
 </section>
-<section id="bus">
+<section id="bus" class="bp-section">
 <h2>バスと地下鉄（EMT Madrid、Metro de Madrid、TMB Barcelona）</h2>
 <p><span class="badge-off">公式規定</span> 政令206/2000で承認され、現在もEMTが公開しているEMT Madridの旅客規則（運営会社のサイトにある版の更新日は2008年2月29日、2026年11月14日取得）は、目の見えない方に同伴する盲導犬、または臭いや騒音で迷惑をかけたり他の乗客の快適さを損なったりしない適切な容器に入れて飼い主が運ぶ小型の家庭動物を除き、動物を連れて乗車しないよう定めています。目の見えない方や重度の視覚障害のある方は、マドリード州の法律23/1998の条件に従って盲導犬と一緒に乗車できます。<a href="https://www.emtmadrid.es/Servicios/Normativa" rel="noopener" target="_blank">EMT Madrid — 規則</a> · <a href="https://www.emtmadrid.es/getattachment/Elementos-Cabecera/Enlaces-Pie-vertical/VIAJAR-EN-BUS/Reglamento-de-viajeros/Reglamento-Viajeros-EMT-Madrid.pdf.aspx" rel="noopener" target="_blank">EMT旅客規則（PDF）</a> <span class="small">2026年11月14日確認</span></p>
 <p><span class="badge-off">公式規定</span> Metro de Madridについては、政令73/2016（マドリード州官報、2016年7月6日）が、マドリード州の法律2/2015の条件に従い、訓練中の補助犬を含む補助犬の乗車を認めています。その他の犬は、マイクロチップで正しく個体識別されており、地域交通コンソーシアムが同官報で公布した決定で定める時間帯、路線、区間であり、次の条件を満たせば乗車できます：乗客1人につき犬1頭。駅の入口から地上の通りに出るまで、口輪と長さ50 cm以下のリードを着用。列車の最後尾の車両に乗車。犬は座席を占有してはいけません。エレベーターはふさがっておらず、定員に余裕があれば利用できます。エスカレーターと動く歩道は利用できません。混雑時や安全上の理由で、運営会社が利用を制限することがあります。小型の家庭動物は、形、大きさ、騒音、臭いで危険や迷惑とならない場合、逃げ出せない適切な容器に入れて移動できます。移動前にコンソーシアムの最新の時間帯をご確認ください。<a href="https://www.bocm.es/boletin/CM_Orden_BOCM/2016/07/06/BOCM-20160706-1.PDF" rel="noopener" target="_blank">BOCM、2016年7月6日 — Decreto 73/2016（PDF）</a> <span class="small">2026年11月14日確認</span></p>
 <p><span class="badge-off">公式規定</span> TMB（バルセロナの地下鉄とバス）の乗客の行動に関する公式ページ：盲導犬、バッジと青いケープで識別される補助犬、警備員に同伴する動物、そして他の利用者を汚したり迷惑をかけたりしないよう準備された適切な移動用バスケットに入れたペットは、地下鉄とバスの両方で時間の制限なく乗車できます。さらに地下鉄では、チップで電子的に個体識別され、市の登録簿に登録されている犬は、次の条件を満たせば乗車できます：9月11日から6月24日までの平日は、5:00～7:00、9:00～17:00、19:30から終電まで。週末と祝日、および6月24日から9月11日までは毎日、時間の制限はありません。混雑時には運行会社が乗車を制限することがあります。1人につき犬は1頭のみ。地下鉄の入口から地上の通りに出るまで、犬は口輪を着用し、伸縮しないリードで50 cm未満の距離に保たなければなりません。犬はエレベーターと石の階段を利用できますが、エスカレーターは利用できず、座席を占有してはいけません。18歳未満の人は、危険の可能性がある犬に分類される犬を扱うことはできません。<a href="https://www.tmb.cat/ca/atencio-al-client/guia-usuari/consells-us-i-convivencia" rel="noopener" target="_blank">TMB — 規則と行動</a> <span class="small">2026年11月14日確認</span></p>
 </section>
-<section id="train">
+<section id="train" class="bp-section">
 <h2>列車（Renfe）</h2>
 <p><span class="badge-off">公式規定</span> Renfeのペットに関する公式ページ（2026年11月14日取得）：AVE、スペイン–フランス間のAVE、長距離列車では、10 kgまでの小型の伴侶動物（犬、猫、フェレット、ハムスター、モルモット、ウサギ、家禽以外の鳥）が、最大60 × 35 × 35 cmのキャリーに入れて、1人につき1頭、ペット用の乗車券で、座席を占有せずに移動できます。ペット用の乗車券はPrémiumの乗車券では無料（スペイン–フランス間のAVEでは利用不可）、BásicoまたはEligeの乗車券では10ユーロです。Avloでも同じサイズと重量の規定が適用され、ペット用の乗車券は10ユーロです。RegionalとAvantでは、ペット用の乗車券は一般運賃の25%です。狭軌のRegionalでは、犬、猫、鳥は重量制限なしで無料、リードをつけて（犬は口輪の着用が必要）、1人につき1頭で、キャリーは不要です。Cercaníasでは、犬、猫、鳥は重量制限なしで無料、1人につき1頭、リードと口輪をつけて移動でき、キャリーは不要です。列車＋バスの連絡乗車券ではペットは受け入れられません。<a href="https://www.renfe.com/es/es/viajar/informacion-util/mascotas" rel="noopener" target="_blank">Renfe：ペットとの旅行</a> <span class="small">2026年11月14日確認</span></p>
 <p><span class="badge-off">公式規定</span> Renfeは、AVE、Avlo、長距離列車、Avant、Regionalの列車（乗り継ぎ列車と代替輸送計画が予定されている列車を除く）で、購入時に肉球マークが表示されている場合、40 kgまでの犬をキャリーなしで乗せるサービスも提供しています。危険の可能性がある犬種、生後1年未満の犬、発情期の雌犬は対象外です。1人につき大型犬1頭、1列車あたり大型犬は最大2頭で、指定された車両に乗ります。AVE、Avlo、長距離列車では、犬は隣の内側の窓側座席を占有します。駅構内と乗降時には口輪と長さ1.5 m以下の伸縮しないリードが必要です。移動中は口輪は不要ですが、犬は割り当てられた場所にいなければなりません。AvantとRegionalでは、犬を座席に乗せることはできません。「Perros hasta 40 kg」の追加料金は、AVE（フランス行きAVEのスペイン区間を含む）、Avlo、長距離列車で40ユーロで、AVEと長距離列車ではElige Estándarに限られます。AvantとRegionalでは、追加料金は一般運賃の乗車券1枚分に相当します。出発の24時間前まで購入でき、変更はできません。最新のワクチン接種証明書（獣医師の署名と押印があるもの）またはヨーロッパのペットパスポートを提示し、清掃用品をご自身でお持ちください。<a href="https://www.renfe.com/es/es/viajar/informacion-util/mascotas" rel="noopener" target="_blank">Renfe：ペットとの旅行</a> · <a href="https://www.renfe.com/content/dam/renfe/es/Viajeros/Secciones/Prepara-tu-viaje/Mascotas/pdf/jul2026/recomendaciones-y-obligaciones-perros40-2026.pdf" rel="noopener" target="_blank">Renfe：40 kgまでの犬（PDF）</a> <span class="small">2026年11月14日確認</span></p>
 <p><span class="badge-off">公式規定</span> Renfeでは盲導犬と補助犬は常に無料で、重量や車両の制限を受けません。王令409/2025に沿って、犬が補助犬であることを示す識別表示を目に見える形で着用し、訓練士が職業上の身分を証明できる場合、Renfeは訓練中の補助犬のアクセスも保証しています。<a href="https://www.renfe.com/es/es/viajar/informacion-util/mascotas" rel="noopener" target="_blank">Renfe：ペットとの旅行</a> <span class="small">2026年11月14日確認</span></p>
 </section>
-<section id="airlines">
+<section id="airlines" class="bp-section">
 <h2>航空便 — Iberia、Vueling、スペインへの入国</h2>
 <p>航空会社の機内・貨物室の規定は、スペインの入国規定（チップ、狂犬病、リスト掲載国か未掲載国かによる抗体価検査、EUの証明書またはパスポート、指定された旅行者用の入国地点、証明書に少なくともスペイン語）とは別です。航空会社に受け入れられたペットでも、国境で入国を拒否されることがあります。</p>
 <h3>Iberia</h3>
@@ -472,24 +546,24 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h3>Vueling</h3>
 <p><span class="badge-off">公式規定</span> Vuelingはペットを機内でのみ受け入れ、貨物室では受け入れていません：犬、猫、猛禽類以外の鳥、カメが対象で、承認された柔らかい素材のキャリー（最大45 × 39 × 21 cm、動物を含めて10 kg）に入れる必要があります。1人につき1頭、1便あたり最大5頭（Iberiaが運航する便では2頭）。同じ種および／または同じ腹の子で、サイズと重量の制限内であれば、犬または猫2頭まで1つのキャリーに入れられます。キャリーは前の座席の下に置き、降機するまで開けてはいけません。このサービスは英国またはアイスランドを発着する便では利用できません。Vueling Fly Light運賃またはIberia Basic運賃で予約します。すでに予約がある場合は、カスタマーサービスセンターを通じてペットを追加してください。2026年11月14日に確認した運航会社のページには、一律の固定ユーロ金額は掲載されていません — 予約時に料金をご確認ください。<a href="https://www.vueling.com/en/vueling-services/prepare-your-trip/pets-on-board" rel="noopener" target="_blank">Vueling：ペットとの旅行</a> · <a href="https://help.vueling.com/hc/es/articles/19798818168337-Mascotas" rel="noopener" target="_blank">Vuelingヘルプ：ペット</a> <span class="small">2026年11月14日確認</span></p>
 </section>
-<section id="hotels">
+<section id="hotels" class="bp-section">
 <h2>ホテル</h2>
 <p><span class="badge-off">公式規定</span> Accorは、スペインのペット同伴可ホテルの公式一覧を公開しています。ibis、ibis Styles、ibis budgetのページ（2026年11月14日取得）では、客室および共用エリアで犬と猫を歓迎しており（共用エリアではリードをつけて監督すること、家具に乗せないこと、キッチンエリアに入れないこと）、「1泊ごとに少額の料金がかかる」とし、アメニティと料金は各ホテルの規定によるとしています。グループ全体で共通のユーロ金額は掲載されていません。ホテルのサービス一覧でペット同伴可のマークをお探しください。<a href="https://all.accor.com/a/es/destination/country/hotels-spain-pes/pet-friendly.html" rel="noopener" target="_blank">Accor：スペインのペット同伴可ホテル</a> · <a href="https://ibis.accor.com/en/hub-offers/ena-pet-friendly.html" rel="noopener" target="_blank">ibisのペット同伴可ホテル</a> <span class="small">2026年11月14日確認</span></p>
 </section>
-<section id="parks">
+<section id="parks" class="bp-section">
 <h2>公園とドッグスペース</h2>
 <p><span class="badge-off">公式規定</span> マドリード市のページ「Los perros en los parques de Madrid」（2026年11月14日取得）は、動物の飼養と保護に関する市条例に基づき、公式のリードなし時間帯を除き、犬はリードにつないで公園を通ることができるとしています：冬時間は19:00から10:00、夏時間は20:00から10:00です。リードを外しているときは、責任者は犬を目の届く範囲に置き、すぐに対応できる距離にいなければなりません。犬は子ども向けや高齢者向けのエリア、明示的に立ち入りが禁止されているエリアに入れず、3つの公園 — エル・カプリチョ・デ・ラ・アラメダ・デ・オスナの歴史的庭園、キンタ・デ・トーレ・アリアス、サバティーニ庭園 — にも入れません。危険の可能性がある犬に分類される犬は、公共の場では常にリードと口輪を着用しなければなりません。市は全21区に柵で囲まれたドッグエリアも設けています。装飾用の噴水や池での水浴び、公共の水道から直接水を飲むことは禁止されています。<a href="https://www.madrid.es/portales/munimadrid/es/Los-perros-en-los-parques-de-Madrid/?vgnextchannel=0f7679ed268fe410VgnVCM1000000b205a0aRCRD&amp;vgnextoid=e9449e303270a610VgnVCM1000001d4a900aRCRD" rel="noopener" target="_blank">マドリード市：公園での犬</a> <span class="small">2026年11月14日確認</span></p>
 <p><span class="badge-off">公式規定</span> バルセロナ市の公式ページ「Els gossos a l’espai públic」（2026年11月14日取得）によると、運動と社会化のために設けられた施設を除き、公共の場では犬をリードにつながなければなりません：ドッグエリア（AG）、より広いドッグレクリエーションエリア（AEG）、掲示された時間帯の共用のリードなしスペース（ZUC）。都市公園では、ドッグレクリエーションゾーンでない限り、犬をリードにつなぐ必要があります。入口に禁止の掲示がある一部の歴史的・芸術的な庭園、子ども向けのエリア、海水浴シーズン中のビーチ（Platja de Llevantの区画されたゾーンを除く）には入れません。危険の可能性がある犬に分類される犬は、常にリードと口輪を着用しなければなりません。同ページによると、市内には犬のためのスペースが200か所以上あり、そのうち116か所がドッグエリアです（400 m²を超えるレクリエーションエリアおよびその他のエリア）。<a href="https://ajuntament.barcelona.cat/benestaranimal/ca/els-gossos-lespai-public" rel="noopener" target="_blank">バルセロナ市：公共の場での犬</a> <span class="small">2026年11月14日確認</span></p>
 </section>
-<section id="vets">
+<section id="vets" class="bp-section">
 <h2>獣医師</h2>
 <p><span class="badge-off">公式規定</span> スペインで免許を持つ獣医師は、スペイン獣医師会総評議会（Consejo General de Colegios Veterinarios）の単一窓口（Ventanilla Única）にある公式の会員検索で調べることができます。<a href="https://vucolvet.org/buscador-colegiados" rel="noopener" target="_blank">Ventanilla Única — 会員獣医師の検索</a> · <a href="https://colvet.es/" rel="noopener" target="_blank">Consejo General de Colegios Veterinarios</a> <span class="small">2026年11月14日確認</span></p>
 </section>
-<section id="grooming">
+<section id="grooming" class="bp-section">
 <h2>グルーミング</h2>
 <p>スペインのグルーミングサロンは、ワクチンと書類について独自の規則を定めています。このガイドで確認した政府や獣医師会のページには、全国的な公式のグルーミング料金表は掲載されていませんでした — 事前にお電話いただき、米国や韓国の狂犬病の証明書が認められると決めつけないでください。<a href="/ja/grooming/">グルーミングのディレクトリ</a>もご覧ください。</p>
 </section>
-<section id="k9">
+<section id="k9" class="bp-section">
 <h2>K9・介助犬</h2>
 <p><span class="badge-off">公式規定</span> 5月27日の王令409/2025（2025年6月17日施行）は、訓練中、使役中、引退後の補助犬を規制しています。少なくとも、盲導犬、聴導犬（音の知らせ）、介助犬、医療アラート犬、自閉スペクトラム症の方のための犬に分類されます。使用者と犬のユニットには、店舗、レストラン、観光宿泊施設、職場、公共交通機関を含む、公共または公共の用に供される私的な場所へのアクセス、通行、滞在の権利があり、追加料金はかからず、犬は座席や犬の受け入れ枠に数えられません。空の旅では、規則（EC）No 1107/2006に基づき、事前に航空会社へ通知する必要があります。1つの自治州によるユニットの認定はスペイン全土で有効です。他国で同じカテゴリーとして認定され、スペインに居住していない方に同伴する補助犬にも、同じアクセス権があります。犬が明らかに不衛生な状態にある場合、または差し迫った重大な危険がある場合はアクセスが制限されることがあり、手術室や食品調理エリアは引き続き制限されます。<a href="https://www.boe.es/eli/es/rd/2025/05/27/409/con" rel="noopener" target="_blank">BOE — 王令409/2025</a> <span class="small">2025年6月17日施行；2026年11月14日確認</span></p>
 <p>Fundación ONCE del Perro Guíaは、盲導犬使用者の全国的なアクセス権を改めて示し、王令409/2025と王令193/2023を案内しています。訓練中の盲導犬は、認定された訓練士または社会化担当者と一緒にいて、訓練中の犬であることが目に見えて識別できる場合、公共または集団的な私的空間や交通機関を同じ条件で利用できます。<a href="https://perrosguia.once.es/legislacion/derecho-de-acceso-1" rel="noopener" target="_blank">Fundación ONCE del Perro Guía — アクセス権</a> <span class="small">2026年11月14日確認</span></p>
@@ -508,7 +582,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </p>
 </div>
 </aside>
-<section id="related">
+<section id="related" class="bp-section">
 <h2>関連ガイド</h2>
 <ul>
 <li><a href="/ja/vet-info/">獣医情報</a> — 共通の健康の基本</li>
@@ -526,7 +600,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div>
 </aside>
 </section>
-<section id="faq">
+<section id="faq" class="bp-section">
 <h2>FAQ</h2>
 
 <details class="pcg-faq"><summary>米国、カナダ、日本からスペインへ行く場合、狂犬病抗体価検査は必要ですか？</summary>
@@ -546,6 +620,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </details>
 </section>
 <p class="disc">法的助言・獣医学的助言ではありません。規定は変更されます。MAPA、欧州委員会のページ、米国への旅行者はUSDA APHISとCDC、そしてご利用の航空会社にご確認ください。</p>
+<section class="bp-section ogm-airports" id="airport-guides">
+  <h2>国際空港（ペット入国）</h2>
+  <ul class="ogm-ap-list"><li class="ogm-ap ogm-ap--live"><a href="/ja/airport/BCN/"><strong>Josep Tarradellas Barcelona-El Prat Airport (<span translate="no">BCN</span>)</strong> <span aria-hidden="true">→</span></a></li><li class="ogm-ap ogm-ap--live"><a href="/ja/airport/MAD/"><strong>Adolfo Suárez Madrid-Barajas Airport (<span translate="no">MAD</span>)</strong> <span aria-hidden="true">→</span></a></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">César Manrique-Lanzarote Airport (<span translate="no">ACE</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Málaga-Costa del Sol Airport (<span translate="no">AGP</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Alicante-Elche Miguel Hernández Airport (<span translate="no">ALC</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Bilbao Airport (<span translate="no">BIO</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Fuerteventura Airport (<span translate="no">FUE</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Girona-Costa Brava Airport (<span translate="no">GRO</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Federico García Lorca Granada-Jaén Airport (<span translate="no">GRX</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Ibiza Airport (<span translate="no">IBZ</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">A Coruña Airport (<span translate="no">LCG</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Almería Airport (<span translate="no">LEI</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Gran Canaria Airport (<span translate="no">LPA</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Menorca Airport (<span translate="no">MAH</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Asturias Airport (<span translate="no">OVD</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Palma de Mallorca Airport (<span translate="no">PMI</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Reus Airport (<span translate="no">REU</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Región de Murcia International Airport (<span translate="no">RMU</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Santiago-Rosalía de Castro Airport (<span translate="no">SCQ</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Seve Ballesteros-Santander Airport (<span translate="no">SDR</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">La Palma Airport (<span translate="no">SPC</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Sevilla Airport (<span translate="no">SVQ</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Tenerife Norte-Ciudad de La Laguna Airport (<span translate="no">TFN</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Tenerife Sur Airport (<span translate="no">TFS</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Vigo Airport (<span translate="no">VGO</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Vitoria Airport (<span translate="no">VIT</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Valencia Airport (<span translate="no">VLC</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Valladolid Airport (<span translate="no">VLL</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Jerez Airport (<span translate="no">XRY</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Zaragoza Airport (<span translate="no">ZAZ</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li></ul>
+</section>
 <aside class="ppc-trip-pass" id="us-spain-trip-pass" aria-label="US to Spain A-to-Z Trip Pass（英語PDF）">
 <p class="ppc-trip-pass__note">英語の13ページPDF · US → Spain A-to-Z Trip Pass · $14.99</p>
 <p class="ppc-trip-pass__sum">EU 2026/131とスペインの入国ルール、90日間の逆算タイムライン、PPP犬種ルール、イベリア航空・デルタ・ユナイテッド・アメリカン航空、マドリード・バルセロナ・マラガ到着。</p>
@@ -560,10 +638,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><h4 data-i18n="site.foot.shop">ショップ＆コミュニティ</h4><ul><li><a data-i18n="site.nav.products" href="/ja/products/">製品</a></li><li><a data-i18n="nav.forum" href="/ja/forum/">フォーラム</a></li><li><a data-i18n="site.foot.stories" href="/ja/forum/pet-travel-stories/">体験談</a></li><li><a data-i18n="site.foot.pro" href="/ja/pro/">B2B Pet Desk</a></li></ul></div>
 <div><h4 data-i18n="site.foot.aboutcol">概要</h4><ul><li><a data-i18n="site.foot.about" href="/ja/about.html">概要と免責事項</a></li><li><a data-i18n="site.foot.terms" href="/ja/terms.html">利用規約</a></li><li><a data-i18n="site.foot.refund" href="/ja/refund-policy.html">返金ポリシー</a></li><li><a data-i18n="site.foot.privacy" href="/ja/privacy.html">プライバシー</a></li><li><a data-i18n="site.foot.contact" href="/ja/contact.html">お問い合わせ</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">旅行ブログ</a></li></ul></div>
 </div>
-<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. 無断転載を禁じます。コンテンツ、データ、デザイン、画像を書面による許可なく複製・転載することはできません。<a href="/ja/terms.html">利用規約</a>をご覧ください。</p></div></footer>
+<div class="wrap"><p class="disc"><span data-i18n="site.foot.aff">Amazonアソシエイトとして、当サイトは適格販売により収入を得ています。</span> © 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/ja/terms.html">Terms</a>.</p></div></footer>
 <script defer="" src="/assets/site-search.js?v=20261207name1"></script>
-<script defer="" src="/assets/ppc-header.js?v=20261111itespguides"></script>
+<script defer="" src="/assets/ppc-header.js?v=20261110footerk9"></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261219p11"></script>
-<script src="/assets/js/ppc-metro.js?v=20261223lot2c" defer></script>
+<script src="/assets/js/ppc-metro.js?v=20261223pr58" defer></script>
 <script src="/assets/js/ppc-gumroad-click.js?v=20261214gc5" defer></script>
+<script>/* old-guide-migration 20261225: keep the sticky pill bar just under the sticky site header */
+(function(){function set(){var h=document.querySelector('header.top');var m=document.querySelector('.ppc-metro,.metro-strip');var top=0;if(h){var cs=getComputedStyle(h);if(cs.position==='sticky'||cs.position==='fixed')top=h.getBoundingClientRect().height;}document.documentElement.style.setProperty('--ogm-top',Math.round(top)+'px');}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',set);else set();window.addEventListener('resize',set);window.addEventListener('load',set);})();
+</script>
 </body></html>

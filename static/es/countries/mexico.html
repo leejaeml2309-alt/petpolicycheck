@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="theme-law pcc-guide" data-ppc-locale="es" lang="es" data-section="law">
+<html class="theme-flight" data-ppc-locale="es" lang="es" data-section="flight">
 <head>
 <meta charset="utf-8"/>
 <script>/*ppc-pro-head 20261216: Pro plan stored on this device by the Desk -> class ppc-pro on <html> before first paint (no flash of promos/Amazon). Visitors: no class, no change.*/(function(){var h=document.documentElement;function P(){try{var s=JSON.parse(localStorage.getItem('petdesk')||'null'),p=JSON.parse(localStorage.getItem('pd_plan')||'null');return !!(s&&s.token&&p&&p.plan==='pro'&&Date.now()-(+p.at||0)<14*864e5)}catch(e){return false}}window.PPCProHead={sync:function(){try{h.classList.toggle('ppc-pro',P())}catch(e){}}};window.PPCProHead.sync()})();</script><style>html.ppc-pro .ppc-trip-pass,html.ppc-pro .pl2-passes,html.ppc-pro .pl2-pass,html.ppc-pro .tp-cta,html.ppc-pro .cc-b2b,html.ppc-pro .cc-prods,html.ppc-pro .c-prod,html.ppc-pro .ppc-amazon-sizes,html.ppc-pro .ppc-amz-specs,html.ppc-pro .ppc-xmas-products,html.ppc-pro a[href*="gumroad.com/l/"],html.ppc-pro a[href*="amazon.com"],html.ppc-pro a[href*="amazon.co."],html.ppc-pro a[href*="amzn.to"],html.ppc-pro [data-pro-hide],html.ppc-pro li:has(>a[href*="amazon."]:only-child),html.ppc-pro li:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p:has(>a[href*="amazon."]:only-child),html.ppc-pro p:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p.disc.small,html.ppc-pro p.cc-pdisc,html.ppc-pro p.pj4-disc,html.ppc-pro p.g-disc,html.ppc-pro .g-disc-bottom,html.ppc-pro [data-i18n="site.foot.aff"]{display:none!important}html.ppc-pro li:has(>a[href$="/trip-passes/"]),html.ppc-pro svg a[href$="/trip-passes/"],html.ppc-pro a.pl2-red[href$="/trip-passes/"]{display:none!important}html.ppc-pro body{padding-bottom:40px}html.ppc-pro body.intro-home .intro{top:var(--pp-ban,132px)!important;bottom:0!important;height:auto!important}@media print{html.ppc-pro body{padding-bottom:0}}</style>
@@ -92,9 +92,9 @@
 }
 </style>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261225map"/>
+<link rel="stylesheet" href="/assets/css/pcc-jour6.css?v=20261204j6">
+<link rel="stylesheet" href="../../assets/css/pcc-boarding-pass.css?v=20261222a4">
 <link rel="stylesheet" href="/assets/css/ppc-trip-pass.css?v=20261202tp2"/>
-<link rel="stylesheet" href="/assets/css/pcc-top-answer.css?v=20261203t5">
-<link rel="stylesheet" href="/assets/css/pcc-country-guide.css?v=20261203g1">
 <!-- Meta Pixel Code (Meta Pixel 1150421140952610): loads only after the visitor accepts optional cookies in the cookie banner (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). No noscript pixel, so no hit without consent. -->
 <script>
 (function(){
@@ -119,25 +119,99 @@
 </script>
 <!-- End Meta Pixel Code -->
 <link rel="stylesheet" href="/assets/css/pcc2-theme.css?v=20261225mob">
+<style>/* uae-country-fix 20261223: hero stacked in the ticket main column (injected section pill stays inside), dark headings on cream cards, readable table label column */
+.bp-page .bp-ticket__main{width:100%;box-sizing:border-box}
+.bp-page .bp-ticket{-webkit-mask-image:none;mask-image:none}
+.bp-page .bp-ticket .sec-eyebrow{display:none!important}/* country guide: no "Airlines" section pill */
+html[class*="theme-"] .bp-page .bp-section h2,html[class*="theme-"] .bp-page .bp-section h3{color:#0b2447!important}
+html[class*="theme-"] .bp-page .bp-cta-box h2{color:#f7f0de!important}
+html[class*="theme-"] .bp-page .bp-disclaimer h2{color:#d9b765!important}
+.bp-page h1,.bp-page h2{overflow-wrap:break-word;word-break:normal;white-space:normal!important}
+.bp-page .bp-tbl th,.bp-page .bp-tbl td{overflow-wrap:break-word;word-break:normal;white-space:normal!important;hyphens:manual}
+.bp-page .bp-tbl tbody th[scope="row"]{width:28%;min-width:180px;text-align:left}
+.bp-page .bp-tbl-wrap{max-width:100%;overflow-x:auto}
+@media(max-width:640px){.bp-page .bp-tbl{min-width:0!important;max-width:100%!important;width:100%!important;table-layout:fixed!important}.bp-page .bp-tbl tbody th[scope="row"]{width:36%;min-width:0}.bp-page .bp-tbl th,.bp-page .bp-tbl td{padding:.55rem .5rem}}
+</style>
+<style>/* old-guide-migration 20261225: legacy content blocks of the migrated guides rendered as the new template's cream bp-section cards (dark ink on cream), sticky one-line pill bar, airport guides block */
+.bp-page .ogm-pills{position:sticky;top:var(--ogm-top,0px);z-index:40;display:flex;flex-wrap:nowrap;align-items:center;gap:.45rem;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;margin:0 0 1rem;padding:.5rem .6rem;background:#0b1f3f;border:1px solid rgba(217,183,101,.45);border-radius:12px}
+.bp-page .ogm-pills a{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;min-height:36px;padding:.3rem .8rem;border-radius:999px;background:#f7f3e8;color:#0b2447;border:1px solid #cbb992;font-size:.84rem;font-weight:700;text-decoration:none}
+.bp-page .ogm-pills a:hover,.bp-page .ogm-pills a:focus-visible{background:#d9b765;color:#0b1719}
+.bp-page .bp-section[id],.bp-page section[id],.bp-page h2[id],.bp-page [id]{scroll-margin-top:calc(var(--ogm-top,0px) + 64px)}
+.bp-page>p,.bp-page>ul,.bp-page>h2,.bp-page>h3{color:#e9e2cf}
+.bp-page>p a,.bp-page>ul a{color:#f0d38a}
+.bp-page .bp-section{color:#13202a}
+.bp-page .bp-section p,.bp-page .bp-section li,.bp-page .bp-section dd,.bp-page .bp-section dt,.bp-page .bp-section td,.bp-page .bp-section figcaption,.bp-page .bp-section summary{color:#13202a}
+.bp-page .bp-section .small,.bp-page .bp-section .note,.bp-page .bp-section .mut,.bp-page .bp-section small{color:#3b4a55!important}
+.bp-page .bp-section h3,.bp-page .bp-section h4{color:#0b2447!important}
+.bp-page .bp-section a:not(.btn):not(.ppc-trip-pass__cta):not(.ppc-pro-banner__cta):not(.bp-cta-btn):not(.plink){color:#0d4666}
+.bp-page .bp-section .tablewrap,.bp-page .bp-section .bp-tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bp-page .bp-section table{width:100%;border-collapse:collapse;color:#13202a}
+.bp-page .bp-section table th,.bp-page .bp-section table td{color:#13202a;border-bottom:1px solid rgba(19,32,42,.13);background:transparent;vertical-align:top;text-align:left;overflow-wrap:break-word}
+.bp-page .bp-section table thead th{background:#e9e1cd;color:#0b2447}
+.bp-page .bp-section dl.kv dt{color:#0b2447;font-weight:700}
+.bp-page a[href^="http"],.bp-page a[href$=".pdf"]{overflow-wrap:anywhere}
+.bp-page td,.bp-page th,.bp-page li,.bp-page p,.bp-page dd{overflow-wrap:break-word;word-break:normal}
+.bp-page .bp-section table td:first-child,.bp-page .bp-section table th:first-child,.bp-page .bp-section table td:first-child a{overflow-wrap:normal!important;word-break:normal!important;white-space:nowrap}
+body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta,body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta span:not(.badge-off):not(.tqa-tag),body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta .ppc-ticket__arrow:not(.badge-off):not(.tqa-tag){color:#f3dc98!important}
+.bp-page .cc-steps li,.bp-page .cc-steps li *{color:#f7f4ec}
+.bp-page .cc-steps li a{color:#f0d38a!important}
+.bp-page .warn,.bp-page .usa-warn,.bp-page div.warn,.bp-page p.warn{background:#fff4d6!important;color:#3d2a00!important;border-left:4px solid #b8860b}
+.bp-page .warn *,.bp-page .usa-warn *{color:#3d2a00!important}
+.bp-page .warn a,.bp-page .usa-warn a{text-decoration:underline}
+.bp-page .usa-quick{background:#eef5ef!important;color:#13202a!important;border-left:4px solid #1e6b52}
+.bp-page .usa-quick *{color:#13202a!important}
+.bp-page .usa-quick h2{color:#0b2447!important}
+.bp-page .usa-quick a{color:#0d4666!important}
+.bp-page .bp-ticket .tqa-facts{list-style:none;margin:.4rem 0 .6rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.55rem}
+.bp-page .bp-ticket .tqa-facts li{background:#fffdf6;border:1px solid #d9cba6;border-radius:10px;padding:.55rem .7rem;display:flex;flex-direction:column;gap:.15rem}
+.bp-page .bp-ticket .tqa-facts .k{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4a5a66}
+.bp-page .bp-ticket .tqa-facts .v{font-weight:800;color:#0b2447}
+.bp-page .bp-ticket .tqa-facts .d{font-size:.84rem;color:#2c3a44}
+.bp-page .bp-ticket .pcg-tagrow{margin:.2rem 0 .4rem}
+.bp-page .bp-ticket .tqa-tag{display:inline-block;background:#0b2447;color:#f7f0de;border-radius:999px;padding:.15rem .6rem;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.bp-page .bp-ticket .pcg-note{font-size:.84rem;color:#3b4a55}
+.bp-page .bp-ticket .tqa-warn{margin:.3rem 0 .5rem;padding:.45rem .7rem .45rem 1.6rem;background:#fbe3df;border:1px solid #e3a3a8;border-radius:8px;color:#7a1c24;font-weight:700}
+.bp-page .bp-ticket .tqa-warn li{color:#7a1c24}
+.bp-page .bp-ticket .tqa-cta{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.bp-page .bp-ticket .bp-cta-btn.alt,.bp-page .bp-ticket a.alt{background:#0b2447;color:#f7f0de!important}
+.bp-page .ogm-ap-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.5rem}
+.bp-page .ogm-ap{border-radius:10px;padding:.5rem .7rem;line-height:1.35}
+.bp-page .ogm-ap--live{background:#e3f2ea;border:1.5px solid #1e6b52}
+.bp-page .ogm-ap--live a{color:#0b3d2c!important;text-decoration:none;font-weight:700}
+.bp-page .ogm-ap--live a:hover{text-decoration:underline}
+.bp-page .ogm-ap--soon{background:#ece7da;border:1.5px dashed #9a8c6a;color:#3b3426}
+.bp-page .ogm-ap__soon{display:inline-block;margin-left:.25rem;font-size:.76rem;font-weight:700;color:#4d4332;background:#e7e2d4;border:1px solid #c9be9f;border-radius:6px;padding:.05rem .4rem}
+.bp-page details.pcg-faq{border-top:1px solid rgba(19,32,42,.13);padding:.4rem 0}
+.bp-page details.pcg-faq summary{cursor:pointer;font-weight:700;color:#0b2447}
+@media (max-width:900px){.bp-page .ogm-pills{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.bp-page .ogm-pills a{flex:0 0 auto;white-space:nowrap}}
+</style>
 </head>
 <body class="v-c pcc2-theme pcc2-l1">
 <a class="skip" data-i18n="site.skip" href="#main">Saltar al contenido</a>
 <header class="top"><div class="wrap">
 <a aria-label="PetPolicyCheck — Inicio" class="brand" href="/es/"><span class="lbadge"><img alt="PetPolicyCheck" height="48" src="/assets/img/logo-mark-header.png" width="62"/></span></a>
-<nav aria-label="Principal" class="nav menu" id="site-menu"><a data-i18n="site.nav.map" href="/es/?view=map">Mapa mundial</a><a href="/es/countries/usa.html#federal">Leyes</a><a href="/es/vet-info/">Veterinario</a><a href="/es/airlines/compare/">Avión</a><a href="/es/hotels/">Hotel</a><a data-i18n="site.nav.grooming" href="/es/grooming/">Peluquería</a><a data-i18n="site.nav.products" href="/es/products/gifts/" class="ppc-xmas-products" aria-label="Productos — Regalos de Navidad para mascotas"><span class="ppc-xmas-lbl">Productos</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewbox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"></path><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"></path><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"></rect><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"></circle><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"></circle><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"></circle></svg></a><a data-i18n="site.nav.rides" href="/es/taxi/">Traslados</a><span aria-hidden="true" class="nav-group-sep"></span><a data-i18n="site.nav.forum" href="/es/forum/">Foro</a><a href="/es/k9/">K9</a><a href="/es/veterans/#service-dog-support">Perros de servicio</a><a class="nav-vet" data-i18n="site.nav.veterans" href="/es/veterans/">Veteranos</a><a href="/es/adoptions/" data-i18n="site.nav.adoptions">Adopciones</a><a href="/es/news/" data-i18n="site.nav.news">Noticias</a><a class="nav-biz" data-i18n="site.nav.pro" href="/es/pro/">Para empresas</a><a class="menu-only sub" href="/es/#compare">Comparar</a><a class="menu-only sub" href="/es/#gear">Guías</a><a class="menu-only sub" href="/es/updates.html">Actualizaciones</a><a class="menu-only sub" href="/es/about.html">Acerca de</a></nav><button aria-controls="site-menu" aria-expanded="false" class="menu-btn" type="button"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><span data-i18n="site.nav.menu">Menú</span></button>
+<nav aria-label="Principal" class="nav menu" id="site-menu"><a data-i18n="site.nav.map" href="/es/?view=map">Mapa mundial</a><a href="/es/countries/usa.html#federal">Leyes</a><a href="/es/vet-info/">Veterinario</a><a aria-current="page" href="/es/airlines/">Avión</a><a href="/es/hotels/">Hotel</a><a data-i18n="site.nav.grooming" href="/es/grooming/">Peluquería</a><a data-i18n="site.nav.products" href="/es/products/gifts/" class="ppc-xmas-products" aria-label="Productos — Regalos de Navidad para mascotas"><span class="ppc-xmas-lbl">Productos</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewbox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"></path><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"></path><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"></rect><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"></circle><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"></circle><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"></circle></svg></a><a data-i18n="site.nav.rides" href="/es/taxi/">Traslados</a><span aria-hidden="true" class="nav-group-sep"></span><a data-i18n="site.nav.forum" href="/es/forum/">Foro</a><a href="/es/k9/">K9</a><a href="/es/veterans/#service-dog-support">Perros de servicio</a><a class="nav-vet" data-i18n="site.nav.veterans" href="/es/veterans/">Veteranos</a><a href="/es/adoptions/" data-i18n="site.nav.adoptions">Adopciones</a><a href="/es/news/" data-i18n="site.nav.news">Noticias</a><a class="nav-biz" data-i18n="site.nav.pro" href="/es/pro/">Para empresas</a><a class="menu-only sub" href="/es/#compare">Comparar</a><a class="menu-only sub" href="/es/#gear">Guías</a><a class="menu-only sub" href="/es/updates.html">Actualizaciones</a><a class="menu-only sub" href="/es/about.html">Acerca de</a></nav><button aria-controls="site-menu" aria-expanded="false" class="menu-btn" type="button"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><span data-i18n="site.nav.menu">Menú</span></button>
 </div></header>
-<main class="wrap" id="main">
+<main id="main" class="wrap bp-page">
+<nav class="bp-crumbs"><a href="../">Inicio</a> › México</nav>
+
+<section class="bp-ticket" aria-label="Resumen exprés y próximos pasos">
+  <div class="bp-ticket__main">
+  <p class="bp-eyebrow">Línea 1 · Guía de país</p>
+  <h1>Normas de viaje con mascotas en México: SENASICA, OISA y el certificado NWS del gusano barrenador</h1>
+  <p class="bp-verified">Normas oficiales de entrada de perros y gatos, con fuentes y fechas de verificación más abajo.</p>
+<p class="pcg-tagrow"><span class="tqa-tag">Resumen exprés</span> <span class="pcg-note">Extraído de las normas oficiales de esta página. Confirme siempre con la autoridad y su aerolínea antes de volar.</span></p>
+<ul class="tqa-facts"><li><span class="k">Microchip</span><span class="v">México no lo exige</span><span class="d">El CDC lo exige para volver a EE. UU.</span></li><li><span class="k">Rabia y titulación</span><span class="v">Desde EE. UU./Canadá: no se pide</span><span class="d">Otros orígenes: vacuna vigente en un certificado sanitario de máximo 15 días</span></li><li><span class="k">Plazos</span><span class="v">Certificado NWS ≤ 5 días</span><span class="d">Perros desde EE. UU. desde el 3 ago 2026, firmado por un veterinario acreditado por el USDA</span></li><li><span class="k">A la llegada</span><span class="v">Inspección OISA + CZI</span><span class="d">Certificado Zoosanitario emitido tras una inspección física</span></li></ul>
+<div class="tqa-cta"><a class="bp-cta-btn" href="/es/countries/mexico-map.html">Abrir el mapa interactivo del país</a><a class="bp-cta-btn" href="/es/planner/">Planificar este viaje</a><a class="bp-cta-btn alt" href="/es/countries/">Todas las guías de país</a></div>
+  </div>
+</section>
+
+<nav class="ogm-pills" aria-label="En esta página"><a href="#federal" title="Normas federales (SENASICA / OISA)">Normas federales (SENASICA / OISA)</a><a href="#hubs" title="6 centros aeroportuarios">6 centros aeroportuarios</a><a href="#grooming" title="Peluquería">Peluquería</a><a href="#airport-guides" title="Aeropuertos internacionales (entrada de mascotas)">Aeropuertos internacionales (entrada de…</a></nav>
+
 <aside class="plink-callout" data-plink-callout="1"><p>Guías relacionadas</p><div class="plink-row"><a class="plink plink--route" href="../routes/usa-mexico.html"><span aria-hidden="true" class="plink__ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><circle cx="12" cy="12" r="8.6"></circle><path d="M3.4 12h17.2M12 3.4c2.4 2.5 3.6 5.4 3.6 8.6s-1.2 6.1-3.6 8.6M12 3.4C9.6 5.9 8.4 8.8 8.4 12s1.2 6.1 3.6 8.6"></path><path d="M16.2 8.2 19 12l-2.8 3.8"></path></svg></span><span class="plink__lbl">Guía completa: EE. UU. ↔ México</span><span aria-hidden="true" class="plink__arrow">→</span></a>
 <a class="plink plink--breeds" href="../airlines/snub-nosed-breeds.html"><span aria-hidden="true" class="plink__ico"><svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" viewbox="0 0 24 24"><path d="M7.2 9.2c0-2.6 2-4.7 4.8-4.7s4.8 2.1 4.8 4.7c0 .4 0 .8-.1 1.1"></path><path d="M5.4 10.2c-.9.2-1.6 1.1-1.4 2.2.3 1.4 1.6 2 2.7 1.7"></path><path d="M18.6 10.2c.9.2 1.6 1.1 1.4 2.2-.3 1.4-1.6 2-2.7 1.7"></path><path d="M8.2 14.2c.7 2.2 2.1 3.5 3.8 3.5s3.1-1.3 3.8-3.5"></path><path d="M10.2 13.1h.01M13.8 13.1h.01"></path><path d="M11.2 15.1h1.6"></path></svg></span><span class="plink__lbl">Razas braquicéfalas: normas de aerolíneas</span><span aria-hidden="true" class="plink__arrow">→</span></a></div></aside>
-<nav class="crumbs"><a href="../">Inicio</a> › México</nav>
-<section class="tqa-hero pcg-hero"><p class="tqa-eyebrow">Línea 1 · Guía de país</p>
-<h1>Normas de viaje con mascotas en México: SENASICA, OISA y el certificado NWS del gusano barrenador</h1>
-<p class="tqa-sub">Normas oficiales de entrada de perros y gatos, con fuentes y fechas de verificación más abajo.</p></section>
-<section class="tqa-card pcg-express" aria-label="Resumen exprés y próximos pasos"><p class="pcg-tagrow"><span class="tqa-tag">Resumen exprés</span> <span class="pcg-note">Extraído de las normas oficiales de esta página. Confirme siempre con la autoridad y su aerolínea antes de volar.</span></p>
-<ul class="tqa-facts"><li><span class="k">Microchip</span><span class="v">México no lo exige</span><span class="d">El CDC lo exige para volver a EE. UU.</span></li><li><span class="k">Rabia y titulación</span><span class="v">Desde EE. UU./Canadá: no se pide</span><span class="d">Otros orígenes: vacuna vigente en un certificado sanitario de máximo 15 días</span></li><li><span class="k">Plazos</span><span class="v">Certificado NWS ≤ 5 días</span><span class="d">Perros desde EE. UU. desde el 3 ago 2026, firmado por un veterinario acreditado por el USDA</span></li><li><span class="k">A la llegada</span><span class="v">Inspección OISA + CZI</span><span class="d">Certificado Zoosanitario emitido tras una inspección física</span></li></ul>
-<div class="tqa-cta"><a class="tqa-btn" href="/es/countries/mexico-map.html">Abrir el mapa interactivo del país</a><a class="tqa-btn" href="/es/planner/">Planificar este viaje</a><a class="tqa-btn alt" href="/es/countries/">Todas las guías de país</a></div></section>
 <p class="lead">Normas federales de SENASICA con inspección OISA en los puntos de entrada. Verificado 2026-11-06. Confirme siempre con SENASICA y su aerolínea antes de volar.</p>
-<section id="federal"><h2>Normas federales (SENASICA / OISA)</h2>
+<section id="federal" class="bp-section"><h2>Normas federales (SENASICA / OISA)</h2>
 <p>Autoridad: <a href="https://www.gob.mx/senasica" rel="noopener" target="_blank">SENASICA (Servicio Nacional de Sanidad, Inocuidad y Calidad Agroalimentaria) — oficinas de inspección OISA en los puntos de entrada</a>.</p>
 <h3>Perros (incluye la NUEVA norma NWS del 3 ago 2026)</h3>
 <dl class="kv"><dt>Rabia</dt><dd>Desde EE. UU./Canadá: no se revisa a la entrada. Desde otros países: rabia vigente (excepto &lt;3 meses) en certificado de salud ≤15 días (PDF del consulado).</dd>
@@ -153,12 +227,12 @@
 <h3 id="return">Regreso a los Estados Unidos</h3>
 <p>CDC: todo perro que entre a EE. UU. necesita ≥6 meses de edad, microchip, recibo del CDC Dog Import Form (https://www.cdc.gov/importation/dogs/faqs.html — HTTP 403 a curl, confirmado vía snippet oficial). Los perros desde México TAMBIÉN necesitan el certificado del gusano barrenador anterior. El recibo del CDC Dog Import Form debe indicar México como país de salida.</p>
 </section>
-<section id="hubs"><h2>6 centros aeroportuarios</h2>
-<div class="tablewrap"><table><thead><tr><th>Centro</th><th>Ciudad / estado</th><th>Área de alivio para mascotas</th><th>Veterinario verificado</th></tr></thead><tbody>
+<section id="hubs" class="bp-section"><h2>6 centros aeroportuarios</h2>
+<div class="tablewrap bp-tbl-wrap"><table class="bp-tbl"><thead><tr><th>Centro</th><th>Ciudad / estado</th><th>Área de alivio para mascotas</th><th>Veterinario verificado</th></tr></thead><tbody>
 <tr><td><a href="https://www.aicm.com.mx/" rel="noopener" target="_blank">MEX</a></td><td>Ciudad de México · CDMX</td><td>Página de mascotas de AICM; se reportan áreas de alivio en T1 y T2 (césped, agua, bolsas) — confirme en la página.</td><td>Hospital Veterinario UNAM-Banfield</td></tr><tr><td><a href="https://www.asur.com.mx/" rel="noopener" target="_blank">CUN</a></td><td>Cancún · Quintana Roo</td><td>No se encontró página oficial de alivio para mascotas en el sitio de ASUR; planifique alivio al aire libre al salir.</td><td>VetCancún – Urgencias 24h</td></tr><tr><td><a href="https://www.aeropuertosgap.com.mx/es/guadalajara" rel="noopener" target="_blank">GDL</a></td><td>Guadalajara · Jalisco</td><td>No se encontró página oficial de alivio para mascotas en el sitio de GAP.</td><td>Lomont – Urgencias 24h Guadalajara</td></tr><tr><td><a href="https://aeropuertomonterrey.oma.aero/" rel="noopener" target="_blank">MTY</a></td><td>Monterrey · Nuevo León</td><td>No se encontró página oficial de alivio para mascotas en el sitio de OMA.</td><td>Lomont – Urgencias 24h Monterrey</td></tr><tr><td><a href="https://www.aeropuertosgap.com.mx/en/los-cabos.html" rel="noopener" target="_blank">SJD</a></td><td>San José del Cabo · Baja California Sur</td><td>No se encontró página oficial de alivio para mascotas en el sitio de GAP.</td><td>PetVet SJC</td></tr><tr><td><a href="https://www.aeropuertosgap.com.mx/en/puerto-vallarta.html" rel="noopener" target="_blank">PVR</a></td><td>Puerto Vallarta · Jalisco</td><td>No se encontró página oficial de alivio para mascotas en el sitio de GAP.</td><td>Pet Friends Veterinary Hospital</td></tr>
 </tbody></table></div>
 </section>
-<section id="grooming"><h2>Peluquería</h2>
+<section id="grooming" class="bp-section"><h2>Peluquería</h2>
 <p>La cultura de estética canina es fuerte; las cadenas (Petco) exigen la «cartilla de vacunación» mexicana. Los servicios móviles «a domicilio» son comunes en CDMX y a menudo no piden papeles de vacunas.</p>
 <p class="warn">Las cadenas de estética piden «cartilla»: lleve el certificado de rabia traducido o use un groomer a domicilio.</p>
 <p>Vea también el <a href="/es/grooming/">Directorio de peluquería</a> y el paso 5 en la <a href="mexico-map.html">Mapa de México</a>.</p>
@@ -176,6 +250,10 @@
 </p>
 </div>
 </aside>
+<section class="bp-section ogm-airports" id="airport-guides">
+  <h2>Aeropuertos internacionales (entrada de mascotas)</h2>
+  <ul class="ogm-ap-list"><li class="ogm-ap ogm-ap--live"><a href="/es/airport/MEX/"><strong>Mexico City (<span translate="no">MEX</span>)</strong> <span aria-hidden="true">→</span></a></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Cancún (<span translate="no">CUN</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Guadalajara (<span translate="no">GDL</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Monterrey (<span translate="no">MTY</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Puerto Vallarta (<span translate="no">PVR</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">San José del Cabo (<span translate="no">SJD</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li></ul>
+</section>
 <aside class="ppc-trip-pass" id="us-mexico-trip-pass" aria-label="US to Mexico A-to-Z Trip Pass (PDF en inglés)">
 <p class="ppc-trip-pass__note">PDF de 13 páginas en inglés · US → Mexico A-to-Z Trip Pass · $14.99</p>
 <p class="ppc-trip-pass__sum">Certificado NWS de 5 días para perros y normas oficiales de entrada · Normas de cabina y bodega de Aeromexico, Volaris y Viva Aerobus · Llegada al aeropuerto de Ciudad de México, hoteles verificados y veterinarios 24 h</p>
@@ -190,15 +268,18 @@
 <footer class="foot foot-compact">
 <div class="wrap cols">
 <div class="fbrand"><p class="wm">PetPolicyCheck</p><p data-i18n="site.foot.rules">Las normas de mascotas de las aerolíneas cambian a menudo. Confirme siempre con la aerolínea y la autoridad oficial del destino antes de reservar. La información aquí no es asesoría legal ni veterinaria.</p><p class="soc"><a aria-label="Facebook" href="https://www.facebook.com/profile.php?id=61596615981846" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 24 24" width="20"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.83c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.78-.75 8.44-4.91 8.44-9.93z"></path></svg></a><a aria-label="X" href="https://x.com/PetPolicyCheck" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 24 24" width="20"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.725-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a><a aria-label="Instagram" href="https://www.instagram.com/petpolicycheck/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 24 24" width="20"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"></path></svg></a><a aria-label="YouTube" href="https://www.youtube.com/@pawpartouttm" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 24 24" width="20"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"></path></svg></a></p></div>
-<div><h4><a data-i18n="site.foot.vet_info" href="../vet-info/">Info veterinaria</a></h4><ul><li><a data-i18n="site.foot.vet_prep" href="../vet-prep/">Preparación veterinaria</a></li><li><a data-i18n="site.nav.health" href="usa.html#federal">Certificado de salud</a></li><li><a data-i18n="home.tools.titer" href="/es/titer-calculator/">Cuenta atrás del test de anticuerpos</a></li><li><a data-i18n="site.foot.vets" href="/es/partner-vets/">Veterinarios asociados</a></li><li><a data-i18n="site.foot.clinics_usa" href="/es/clinics/usa.html">Clínicas de EE. UU.</a></li></ul></div>
-<div><h4 data-i18n="site.foot.explore">Explorar</h4><ul><li><a data-i18n="site.nav.map" href="../?view=map">Mapa mundial</a></li><li><a data-i18n="site.foot.airlines" href="/es/airlines/">Políticas de aerolíneas</a></li><li><a data-i18n="site.nav.compare" href="../airlines/compare/">Comparar</a></li><li><a data-i18n="site.nav.guides" href="../#gear">Guías</a></li><li><a data-i18n="site.nav.updates" href="/es/updates.html">Actualizaciones</a></li><li><a href="../routes/">Rutas</a></li><li><a data-i18n="site.foot.k9" href="../k9/">K9</a></li><li><a data-i18n="site.foot.service_dogs_veterans" href="../veterans/">Perros de servicio y Veteranos</a></li><li><a href="/es/adoptions/" data-i18n="site.foot.adoptions">Adopciones</a></li><li><a href="/es/news/" data-i18n="site.foot.news">Noticias</a></li><li><a href="../crate-calculator/#have-carrier">Ajuste de la transportadora</a></li><li><a href="/es/planner/">Planificador de viaje</a></li><li><a href="/es/airport/">Guías de aeropuertos para viajar con mascotas</a></li></ul></div>
+<div><h4><a data-i18n="site.foot.vet_info" href="/es/vet-info/">Info veterinaria</a></h4><ul><li><a data-i18n="site.foot.vet_prep" href="/es/vet-prep/">Preparación veterinaria</a></li><li><a data-i18n="site.nav.health" href="/es/countries/usa.html#federal">Certificado de salud</a></li><li><a data-i18n="home.tools.titer" href="/es/titer-calculator/">Cuenta atrás del test de anticuerpos</a></li><li><a data-i18n="site.foot.vets" href="/es/partner-vets/">Veterinarios asociados</a></li><li><a data-i18n="site.foot.clinics_usa" href="/es/clinics/usa.html">Clínicas de EE. UU.</a></li></ul></div>
+<div><h4 data-i18n="site.foot.explore">Explorar</h4><ul><li><a data-i18n="site.nav.map" href="/es/?view=map">Mapa mundial</a></li><li><a data-i18n="site.foot.airlines" href="/es/airlines/">Políticas de aerolíneas</a></li><li><a data-i18n="site.nav.compare" href="/es/airlines/compare/">Comparar</a></li><li><a data-i18n="site.nav.guides" href="/es/#gear">Guías</a></li><li><a data-i18n="site.nav.updates" href="/es/updates.html">Actualizaciones</a></li><li><a href="/es/routes/">Rutas</a></li><li><a data-i18n="site.foot.k9" href="/es/k9/">K9</a></li><li><a data-i18n="site.foot.service_dogs_veterans" href="/es/veterans/">Perros de servicio y Veteranos</a></li><li><a href="/es/adoptions/" data-i18n="site.foot.adoptions">Adopciones</a></li><li><a href="/es/news/" data-i18n="site.foot.news">Noticias</a></li><li><a href="/es/crate-calculator/#have-carrier">Ajuste de la transportadora</a></li><li><a href="/es/planner/">Planificador de viaje</a></li><li><a href="/es/airport/">Guías de aeropuertos para viajar con mascotas</a></li></ul></div>
 <div><h4 data-i18n="site.foot.shop">Tienda y comunidad</h4><ul><li><a data-i18n="site.nav.products" href="/es/products/">Productos</a></li><li><a data-i18n="nav.forum" href="/es/forum/">Foro</a></li><li><a data-i18n="site.foot.stories" href="/es/forum/pet-travel-stories/">Historias</a></li><li><a data-i18n="site.foot.pro" href="/es/pro/">B2B Pet Desk</a></li></ul></div>
 <div><h4 data-i18n="site.foot.aboutcol">Acerca de</h4><ul><li><a data-i18n="site.foot.about" href="/es/about.html">Acerca de y descargo de responsabilidad</a></li><li><a data-i18n="site.foot.terms" href="/es/terms.html">Términos</a></li><li><a data-i18n="site.foot.refund" href="/es/refund-policy.html">Política de reembolso</a></li><li><a data-i18n="site.foot.privacy" href="/es/privacy.html">Privacidad</a></li><li><a data-i18n="site.foot.contact" href="/es/contact.html">Contacto</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">Nuestro blog de viajes</a></li></ul></div>
 </div>
-<div class="wrap"><p class="disc"><span data-i18n="site.foot.aff">Algunos enlaces pueden ser de afiliados; podemos ganar una comisión sin costo extra para usted. Eso nunca afecta nuestros datos.</span> © 2026 PetPolicyCheck · Paw Passport. Todos los derechos reservados. El contenido, los datos, el diseño y las imágenes no pueden copiarse ni reproducirse sin permiso por escrito. Consulte los <a href="/es/terms.html">Términos</a>.</p></div></footer>
+<div class="wrap"><p class="disc"><span data-i18n="site.foot.aff">Como Asociado de Amazon, obtengo ingresos por las compras que cumplen los requisitos.</span> © 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/es/terms.html">Terms</a>.</p></div></footer>
 <script defer="" src="/assets/site-search.js?v=20261207name1"></script>
 <script defer="" src="/assets/ppc-header.js?v=20261111vetinfo"></script>
 <script defer="" src="/assets/js/ppc-cookie.js?v=20261219p11"></script>
-<script src="/assets/js/ppc-metro.js?v=20261223lot2c" defer=""></script>
+<script src="/assets/js/ppc-metro.js?v=20261223pr58" defer=""></script>
 <script src="/assets/js/ppc-gumroad-click.js?v=20261214gc5" defer></script>
+<script>/* old-guide-migration 20261225: keep the sticky pill bar just under the sticky site header */
+(function(){function set(){var h=document.querySelector('header.top');var m=document.querySelector('.ppc-metro,.metro-strip');var top=0;if(h){var cs=getComputedStyle(h);if(cs.position==='sticky'||cs.position==='fixed')top=h.getBoundingClientRect().height;}document.documentElement.style.setProperty('--ogm-top',Math.round(top)+'px');}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',set);else set();window.addEventListener('resize',set);window.addEventListener('load',set);})();
+</script>
 </body></html>

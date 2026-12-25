@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html class="theme-law pcc-guide" data-ppc-locale="ja" data-section="law" lang="ja">
+<html class="theme-flight" data-ppc-locale="ja" data-section="flight" lang="ja">
 <head>
 <meta charset="utf-8"/>
 <script>/*ppc-pro-head 20261216: Pro plan stored on this device by the Desk -> class ppc-pro on <html> before first paint (no flash of promos/Amazon). Visitors: no class, no change.*/(function(){var h=document.documentElement;function P(){try{var s=JSON.parse(localStorage.getItem('petdesk')||'null'),p=JSON.parse(localStorage.getItem('pd_plan')||'null');return !!(s&&s.token&&p&&p.plan==='pro'&&Date.now()-(+p.at||0)<14*864e5)}catch(e){return false}}window.PPCProHead={sync:function(){try{h.classList.toggle('ppc-pro',P())}catch(e){}}};window.PPCProHead.sync()})();</script><style>html.ppc-pro .ppc-trip-pass,html.ppc-pro .pl2-passes,html.ppc-pro .pl2-pass,html.ppc-pro .tp-cta,html.ppc-pro .cc-b2b,html.ppc-pro .cc-prods,html.ppc-pro .c-prod,html.ppc-pro .ppc-amazon-sizes,html.ppc-pro .ppc-amz-specs,html.ppc-pro .ppc-xmas-products,html.ppc-pro a[href*="gumroad.com/l/"],html.ppc-pro a[href*="amazon.com"],html.ppc-pro a[href*="amazon.co."],html.ppc-pro a[href*="amzn.to"],html.ppc-pro [data-pro-hide],html.ppc-pro li:has(>a[href*="amazon."]:only-child),html.ppc-pro li:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p:has(>a[href*="amazon."]:only-child),html.ppc-pro p:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p.disc.small,html.ppc-pro p.cc-pdisc,html.ppc-pro p.pj4-disc,html.ppc-pro p.g-disc,html.ppc-pro .g-disc-bottom,html.ppc-pro [data-i18n="site.foot.aff"]{display:none!important}html.ppc-pro li:has(>a[href$="/trip-passes/"]),html.ppc-pro svg a[href$="/trip-passes/"],html.ppc-pro a.pl2-red[href$="/trip-passes/"]{display:none!important}html.ppc-pro body{padding-bottom:40px}html.ppc-pro body.intro-home .intro{top:var(--pp-ban,132px)!important;bottom:0!important;height:auto!important}@media print{html.ppc-pro body{padding-bottom:0}}</style>
@@ -92,8 +92,8 @@
 <link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
 <link href="/assets/css/ppc-pro-banner.css?v=20261110petdesk" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261225map">
-<link rel="stylesheet" href="/assets/css/pcc-top-answer.css?v=20261203t5">
-<link rel="stylesheet" href="/assets/css/pcc-country-guide.css?v=20261203g1">
+<link rel="stylesheet" href="/assets/css/pcc-jour6.css?v=20261204j6">
+<link rel="stylesheet" href="../../assets/css/pcc-boarding-pass.css?v=20261222a4">
 <!-- Meta Pixel Code (Meta Pixel 1150421140952610): loads only after the visitor accepts optional cookies in the cookie banner (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). No noscript pixel, so no hit without consent. -->
 <script>
 (function(){
@@ -119,11 +119,77 @@
 <!-- End Meta Pixel Code -->
 <link rel="stylesheet" href="/assets/css/pcc2-theme.css?v=20261225mob">
 <link rel="stylesheet" href="/assets/css/ppc-trip-pass.css?v=20261202tp2">
+<style>/* uae-country-fix 20261223: hero stacked in the ticket main column (injected section pill stays inside), dark headings on cream cards, readable table label column */
+.bp-page .bp-ticket__main{width:100%;box-sizing:border-box}
+.bp-page .bp-ticket{-webkit-mask-image:none;mask-image:none}
+.bp-page .bp-ticket .sec-eyebrow{display:none!important}/* country guide: no "Airlines" section pill */
+html[class*="theme-"] .bp-page .bp-section h2,html[class*="theme-"] .bp-page .bp-section h3{color:#0b2447!important}
+html[class*="theme-"] .bp-page .bp-cta-box h2{color:#f7f0de!important}
+html[class*="theme-"] .bp-page .bp-disclaimer h2{color:#d9b765!important}
+.bp-page h1,.bp-page h2{overflow-wrap:break-word;word-break:normal;white-space:normal!important}
+.bp-page .bp-tbl th,.bp-page .bp-tbl td{overflow-wrap:break-word;word-break:normal;white-space:normal!important;hyphens:manual}
+.bp-page .bp-tbl tbody th[scope="row"]{width:28%;min-width:180px;text-align:left}
+.bp-page .bp-tbl-wrap{max-width:100%;overflow-x:auto}
+@media(max-width:640px){.bp-page .bp-tbl{min-width:0!important;max-width:100%!important;width:100%!important;table-layout:fixed!important}.bp-page .bp-tbl tbody th[scope="row"]{width:36%;min-width:0}.bp-page .bp-tbl th,.bp-page .bp-tbl td{padding:.55rem .5rem}}
+</style>
+<style>/* old-guide-migration 20261225: legacy content blocks of the migrated guides rendered as the new template's cream bp-section cards (dark ink on cream), sticky one-line pill bar, airport guides block */
+.bp-page .ogm-pills{position:sticky;top:var(--ogm-top,0px);z-index:40;display:flex;flex-wrap:nowrap;align-items:center;gap:.45rem;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;margin:0 0 1rem;padding:.5rem .6rem;background:#0b1f3f;border:1px solid rgba(217,183,101,.45);border-radius:12px}
+.bp-page .ogm-pills a{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;min-height:36px;padding:.3rem .8rem;border-radius:999px;background:#f7f3e8;color:#0b2447;border:1px solid #cbb992;font-size:.84rem;font-weight:700;text-decoration:none}
+.bp-page .ogm-pills a:hover,.bp-page .ogm-pills a:focus-visible{background:#d9b765;color:#0b1719}
+.bp-page .bp-section[id],.bp-page section[id],.bp-page h2[id],.bp-page [id]{scroll-margin-top:calc(var(--ogm-top,0px) + 64px)}
+.bp-page>p,.bp-page>ul,.bp-page>h2,.bp-page>h3{color:#e9e2cf}
+.bp-page>p a,.bp-page>ul a{color:#f0d38a}
+.bp-page .bp-section{color:#13202a}
+.bp-page .bp-section p,.bp-page .bp-section li,.bp-page .bp-section dd,.bp-page .bp-section dt,.bp-page .bp-section td,.bp-page .bp-section figcaption,.bp-page .bp-section summary{color:#13202a}
+.bp-page .bp-section .small,.bp-page .bp-section .note,.bp-page .bp-section .mut,.bp-page .bp-section small{color:#3b4a55!important}
+.bp-page .bp-section h3,.bp-page .bp-section h4{color:#0b2447!important}
+.bp-page .bp-section a:not(.btn):not(.ppc-trip-pass__cta):not(.ppc-pro-banner__cta):not(.bp-cta-btn):not(.plink){color:#0d4666}
+.bp-page .bp-section .tablewrap,.bp-page .bp-section .bp-tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bp-page .bp-section table{width:100%;border-collapse:collapse;color:#13202a}
+.bp-page .bp-section table th,.bp-page .bp-section table td{color:#13202a;border-bottom:1px solid rgba(19,32,42,.13);background:transparent;vertical-align:top;text-align:left;overflow-wrap:break-word}
+.bp-page .bp-section table thead th{background:#e9e1cd;color:#0b2447}
+.bp-page .bp-section dl.kv dt{color:#0b2447;font-weight:700}
+.bp-page a[href^="http"],.bp-page a[href$=".pdf"]{overflow-wrap:anywhere}
+.bp-page td,.bp-page th,.bp-page li,.bp-page p,.bp-page dd{overflow-wrap:break-word;word-break:normal}
+.bp-page .bp-section table td:first-child,.bp-page .bp-section table th:first-child,.bp-page .bp-section table td:first-child a{overflow-wrap:normal!important;word-break:normal!important;white-space:nowrap}
+body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta,body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta span:not(.badge-off):not(.tqa-tag),body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta .ppc-ticket__arrow:not(.badge-off):not(.tqa-tag){color:#f3dc98!important}
+.bp-page .cc-steps li,.bp-page .cc-steps li *{color:#f7f4ec}
+.bp-page .cc-steps li a{color:#f0d38a!important}
+.bp-page .warn,.bp-page .usa-warn,.bp-page div.warn,.bp-page p.warn{background:#fff4d6!important;color:#3d2a00!important;border-left:4px solid #b8860b}
+.bp-page .warn *,.bp-page .usa-warn *{color:#3d2a00!important}
+.bp-page .warn a,.bp-page .usa-warn a{text-decoration:underline}
+.bp-page .usa-quick{background:#eef5ef!important;color:#13202a!important;border-left:4px solid #1e6b52}
+.bp-page .usa-quick *{color:#13202a!important}
+.bp-page .usa-quick h2{color:#0b2447!important}
+.bp-page .usa-quick a{color:#0d4666!important}
+.bp-page .bp-ticket .tqa-facts{list-style:none;margin:.4rem 0 .6rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.55rem}
+.bp-page .bp-ticket .tqa-facts li{background:#fffdf6;border:1px solid #d9cba6;border-radius:10px;padding:.55rem .7rem;display:flex;flex-direction:column;gap:.15rem}
+.bp-page .bp-ticket .tqa-facts .k{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4a5a66}
+.bp-page .bp-ticket .tqa-facts .v{font-weight:800;color:#0b2447}
+.bp-page .bp-ticket .tqa-facts .d{font-size:.84rem;color:#2c3a44}
+.bp-page .bp-ticket .pcg-tagrow{margin:.2rem 0 .4rem}
+.bp-page .bp-ticket .tqa-tag{display:inline-block;background:#0b2447;color:#f7f0de;border-radius:999px;padding:.15rem .6rem;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.bp-page .bp-ticket .pcg-note{font-size:.84rem;color:#3b4a55}
+.bp-page .bp-ticket .tqa-warn{margin:.3rem 0 .5rem;padding:.45rem .7rem .45rem 1.6rem;background:#fbe3df;border:1px solid #e3a3a8;border-radius:8px;color:#7a1c24;font-weight:700}
+.bp-page .bp-ticket .tqa-warn li{color:#7a1c24}
+.bp-page .bp-ticket .tqa-cta{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.bp-page .bp-ticket .bp-cta-btn.alt,.bp-page .bp-ticket a.alt{background:#0b2447;color:#f7f0de!important}
+.bp-page .ogm-ap-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.5rem}
+.bp-page .ogm-ap{border-radius:10px;padding:.5rem .7rem;line-height:1.35}
+.bp-page .ogm-ap--live{background:#e3f2ea;border:1.5px solid #1e6b52}
+.bp-page .ogm-ap--live a{color:#0b3d2c!important;text-decoration:none;font-weight:700}
+.bp-page .ogm-ap--live a:hover{text-decoration:underline}
+.bp-page .ogm-ap--soon{background:#ece7da;border:1.5px dashed #9a8c6a;color:#3b3426}
+.bp-page .ogm-ap__soon{display:inline-block;margin-left:.25rem;font-size:.76rem;font-weight:700;color:#4d4332;background:#e7e2d4;border:1px solid #c9be9f;border-radius:6px;padding:.05rem .4rem}
+.bp-page details.pcg-faq{border-top:1px solid rgba(19,32,42,.13);padding:.4rem 0}
+.bp-page details.pcg-faq summary{cursor:pointer;font-weight:700;color:#0b2447}
+@media (max-width:900px){.bp-page .ogm-pills{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.bp-page .ogm-pills a{flex:0 0 auto;white-space:nowrap}}
+</style>
 </head>
 <body class="v-c pcc2-theme pcc2-l1"><a class="skip" data-i18n="site.skip" href="#main">本文へスキップ</a>
 <header class="top"><div class="wrap">
 <a aria-label="PetPolicyCheck — ホーム" class="brand" href="/ja/"><span class="lbadge"><img alt="PetPolicyCheck" height="48" src="/assets/img/logo-mark-header.png" width="62"/></span></a>
-<nav aria-label="メイン" class="nav menu" id="site-menu"><a data-i18n="site.nav.map" href="/ja/?view=map">世界地図</a><a href="/ja/countries/usa.html#federal">法規</a><a href="/ja/vet-info/">獣医</a><a href="/ja/airlines/">飛行機</a><a href="/ja/hotels/">ホテル</a><a data-i18n="site.nav.grooming" href="/ja/grooming/">グルーミング</a><a data-i18n="site.nav.products" href="/products/gifts/" class="ppc-xmas-products" aria-label="製品 — ペットへのクリスマスギフト"><span class="ppc-xmas-lbl">製品</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a data-i18n="site.nav.rides" href="/ja/taxi/">移動</a><span aria-hidden="true" class="nav-group-sep"></span><a data-i18n="site.nav.forum" href="/ja/forum/">フォーラム</a><a href="/ja/k9/">K9</a><a href="/ja/veterans/#service-dog-support">補助犬</a><a class="nav-vet" data-i18n="site.nav.veterans" href="/ja/veterans/">退役軍人</a><a data-i18n="site.nav.adoptions" href="/adoptions/">里親</a><a data-i18n="site.nav.news" href="/news/">ニュース</a><a class="nav-biz" data-i18n="site.nav.pro" href="/ja/pro/">法人向け</a><a class="menu-only sub" href="/ja/#compare">比較</a><a class="menu-only sub" href="/ja/#gear">ガイド</a><a class="menu-only sub" href="/ja/updates.html">更新情報</a><a class="menu-only sub" href="/ja/about.html">概要</a></nav><button aria-controls="site-menu" aria-expanded="false" class="menu-btn" type="button"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><span data-i18n="site.nav.menu">メニュー</span></button>
+<nav aria-label="メイン" class="nav menu" id="site-menu"><a data-i18n="site.nav.map" href="/ja/?view=map">世界地図</a><a href="/ja/countries/usa.html#federal">法規</a><a href="/ja/vet-info/">獣医</a><a aria-current="page" href="/ja/airlines/">飛行機</a><a href="/ja/hotels/">ホテル</a><a data-i18n="site.nav.grooming" href="/ja/grooming/">グルーミング</a><a data-i18n="site.nav.products" href="/products/gifts/" class="ppc-xmas-products" aria-label="製品 — ペットへのクリスマスギフト"><span class="ppc-xmas-lbl">製品</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a data-i18n="site.nav.rides" href="/ja/taxi/">移動</a><span aria-hidden="true" class="nav-group-sep"></span><a data-i18n="site.nav.forum" href="/ja/forum/">フォーラム</a><a href="/ja/k9/">K9</a><a href="/ja/veterans/#service-dog-support">補助犬</a><a class="nav-vet" data-i18n="site.nav.veterans" href="/ja/veterans/">退役軍人</a><a data-i18n="site.nav.adoptions" href="/adoptions/">里親</a><a data-i18n="site.nav.news" href="/news/">ニュース</a><a class="nav-biz" data-i18n="site.nav.pro" href="/ja/pro/">法人向け</a><a class="menu-only sub" href="/ja/#compare">比較</a><a class="menu-only sub" href="/ja/#gear">ガイド</a><a class="menu-only sub" href="/ja/updates.html">更新情報</a><a class="menu-only sub" href="/ja/about.html">概要</a></nav><button aria-controls="site-menu" aria-expanded="false" class="menu-btn" type="button"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><span data-i18n="site.nav.menu">メニュー</span></button>
 </div></header><script>(function(){function init(){var m=document.getElementById('site-menu');if(!m)return;
 var T=[].slice.call(document.querySelectorAll('.top .menu-btn,[data-menu-trigger]')),last=null;if(!T.length)return;
 function set(o,f,t){m.classList.toggle('open',o);T.forEach(function(x){x.setAttribute('aria-expanded',o?'true':'false')});if(o){last=t||T[0];if(f){var a=m.querySelector('a');if(a)a.focus({preventScroll:true})}}else if(f&&last)last.focus()}
@@ -132,17 +198,25 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList
 document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target))set(false)});
 m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main">
-<nav class="crumbs"><a href="/ja/">ホーム</a> › オーストラリア</nav>
-<section class="tqa-hero pcg-hero"><p class="tqa-eyebrow">1号線 · 国別ガイド</p>
-<h1>オーストラリアのペット旅行の規則：DAFFの輸入、メルボルンへの到着、ミクルハムでの検疫</h1>
-<p class="tqa-sub">犬・猫の公式入国ルール。出典と確認日は下記に掲載しています。</p></section>
-<section class="tqa-card pcg-express" aria-label="早わかりと次のステップ"><p class="pcg-tagrow"><span class="tqa-tag">早わかり</span> <span class="pcg-note">このページの公式ルールから抜粋。出発前に必ず当局と航空会社にご確認ください。</span></p>
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main id="main" class="wrap bp-page">
+<nav class="bp-crumbs"><a href="/ja/">ホーム</a> › オーストラリア</nav>
+
+<section class="bp-ticket" aria-label="早わかりと次のステップ">
+  <div class="bp-ticket__main">
+  <p class="bp-eyebrow">1号線 · 国別ガイド</p>
+  <h1>オーストラリアのペット旅行の規則：DAFFの輸入、メルボルンへの到着、ミクルハムでの検疫</h1>
+  <p class="bp-verified">犬・猫の公式入国ルール。出典と確認日は下記に掲載しています。</p>
+<p class="pcg-tagrow"><span class="tqa-tag">早わかり</span> <span class="pcg-note">このページの公式ルールから抜粋。出発前に必ず当局と航空会社にご確認ください。</span></p>
 <ul class="tqa-facts"><li><span class="k">マイクロチップ</span><span class="v">ISO規格、10桁または15桁</span><span class="d">999で始まる番号と9桁のAVIDチップは不可</span></li><li><span class="k">狂犬病・抗体検査</span><span class="v">RNATT 0.5以上＋180日</span><span class="d">グループ3（米国本土を含む）：生後84日からワクチン</span></li><li><span class="k">期限</span><span class="v">約6〜7か月</span><span class="d">BICON輸入許可。到着はメルボルンへの貨物のみ</span></li><li><span class="k">検疫</span><span class="v">ミックルハム：30日</span><span class="d">公式の個体確認があれば10日（グループ3）。自宅検疫は不可</span></li></ul>
-<div class="tqa-cta"><a class="tqa-btn" href="/ja/countries/australia-map.html">国別インタラクティブマップを開く</a><a class="tqa-btn" href="/ja/planner/">この旅を計画する</a></div></section>
+<div class="tqa-cta"><a class="bp-cta-btn" href="/ja/countries/australia-map.html">国別インタラクティブマップを開く</a><a class="bp-cta-btn" href="/ja/planner/">この旅を計画する</a></div>
+  </div>
+</section>
+
+<nav class="ogm-pills" aria-label="このページの内容"><a href="#entry-rules" title="入国規則（DAFF）">入国規則（DAFF）</a><a href="#return" title="米国への帰国">米国への帰国</a><a href="#taxi" title="ペット同伴可のタクシー">ペット同伴可のタクシー</a><a href="#train" title="鉄道と公共交通機関（ビクトリア州）">鉄道と公共交通機関（ビクトリア州）</a><a href="#airlines" title="フライト">フライト</a><a href="#hotels" title="ホテル">ホテル</a><a href="#vets" title="動物病院">動物病院</a><a href="#grooming" title="グルーミング">グルーミング</a><a href="#k9" title="K9・介助犬">K9・介助犬</a><a href="#related" title="関連ガイド">関連ガイド</a><a href="#faq" title="FAQ">FAQ</a><a href="#airport-guides" title="国際空港（ペット入国）">国際空港（ペット入国）</a></nav>
+
 <p class="lead">オーストラリアは、3つのグループに分けられた承認国からのみ猫と犬を受け入れています。米国（ハワイとグアムを除く）を含むほとんどの出発地からは、約6～7か月の準備期間、BICONの輸入許可、狂犬病の抗体価検査、メルボルンへの貨物での到着後のミクルハム到着後検疫施設での滞在を見込んでください。DAFFの公式ページ（2026年11月12日の資料）と照合し、補助犬、ビクトリア州の公共交通機関、タクシー、航空会社のページは2026年11月14日に再確認しました。旅行前に必ずオーストラリア農林水産省（DAFF）とご利用の航空会社にご確認ください。</p>
 <p class="small">以下の入国規則にはすべて<span class="badge-off">公式規定</span>のラベルを付けています。ここに掲載している内容は法的助言・獣医学的助言ではありません。</p>
-<section id="entry-rules">
+<section id="entry-rules" class="bp-section">
 <h2>入国規則（DAFF）</h2>
 <p>当局：<a href="https://www.agriculture.gov.au/biosecurity-trade/cats-dogs" rel="noopener" target="_blank">DAFF — オーストラリアに猫や犬を持ち込む</a> · <a href="https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import" rel="noopener" target="_blank">輸入の方法</a> · <a href="https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/how-to-import/step-by-step-guides/category-3-step-by-step-guide-for-dogs" rel="noopener" target="_blank">犬のグループ3の手順ガイド</a>。<span class="small">2026年11月12日確認</span></p>
 <ul>
@@ -153,47 +227,47 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </ul>
 <p>DAFFが公表している料金表と、寄生虫、検査、禁止犬種の完全なリストは、上記の公式ガイドに掲載されています。<a href="https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-australia" rel="noopener" target="_blank">APHIS：米国からオーストラリアへ</a>とルートガイド<a href="/ja/routes/usa-to-australia.html">米国からオーストラリアへ</a>もご覧ください。</p>
 </section>
-<section id="return">
+<section id="return" class="bp-section">
 <h2>米国への帰国</h2>
 <p><span class="badge-off">公式規定</span> 米国に入国する犬にはCDC Dog Import Formが必要で、月齢、マイクロチップ、健康に関する規則を満たす必要があります。オーストラリアは2026年4月15日付のCDCの犬の狂犬病高リスク国リストに記載されていません。搭乗前に最新のCDCのページでご確認ください。<a href="https://www.cdc.gov/importation/dogs/index.html" rel="noopener" target="_blank">CDC：米国に犬を持ち込む</a> · <a href="https://www.cdc.gov/importation/dogs/high-risk-countries.html" rel="noopener" target="_blank">CDCの高リスク国</a></p>
 </section>
-<section id="taxi">
+<section id="taxi" class="bp-section">
 <h2>ペット同伴可のタクシー</h2>
 <p>一般のペットの犬や猫に関する、全国共通の公式なタクシーの規則はありません。一般のペットの受け入れは、事業者または州・準州が定めています。予約前にお尋ねください。</p>
 <p><span class="badge-off">公式規定</span> ニューサウスウェールズ州では、Point to Point Transport (Taxis and Hire Vehicles) Regulation 2017に基づき、タクシーやハイヤー（ライドシェアを含む）の運転手は、介助動物または訓練中の介助動物を連れた乗客の乗車を拒否してはなりません。アレルギーや、宗教的・文化的な理由は、拒否の正当な理由になりません。公式のファクトシートによると、乗車拒否に対する反則金は$3,000、違反の最高刑罰は$5,500です。介助動物の抜け毛について料金を請求することはできません。このファクトシートには、一般のペットを受け入れる義務は定められていません。<a href="https://www.pointtopoint.nsw.gov.au/learning-centre/fact-sheets/assistance-animals" rel="noopener" target="_blank">NSW Point to Point：介助動物</a> <span class="small">2026年11月14日確認</span></p>
 <p><span class="badge-off">公式規定</span> Safe Transport Victoria（2025年10月2日更新のページ）によると、盲導犬を含む介助動物は、ビクトリア州のすべてのタクシーとライドシェア車両に乗車でき、介助動物を連れた乗客へのサービスを拒否することは違法です。拒否された乗客は、Safe Transport Victoria（1800 638 802）、ビクトリア州機会均等・人権委員会、または予約事業者に苦情を申し立てることができます。公式ページには、ドルでの罰金額は掲載されていません。<a href="https://safetransport.vic.gov.au/news/helping-passengers-with-assistance-animals/" rel="noopener" target="_blank">Safe Transport Victoria：介助動物を連れた乗客への対応</a> <span class="small">2026年11月14日確認</span></p>
 </section>
-<section id="train">
+<section id="train" class="bp-section">
 <h2>鉄道と公共交通機関（ビクトリア州）</h2>
 <p><span class="badge-off">公式規定</span> Public Transport Victoria：盲導犬と介助動物は、ビクトリア州のすべての公共交通機関で無料で乗車できます。これには盲導犬、聴導犬、訓練中の盲導犬、介助動物パスまたは他州の認定を使用する介助動物が含まれます。<a href="https://www.ptv.vic.gov.au/more/travelling-on-the-network/animals-on-public-transport" rel="noopener" target="_blank">PTV：公共交通機関での動物</a> <span class="small">2026年11月14日確認</span></p>
 <p><span class="badge-off">公式規定</span> メルボルン都市圏のトラムとバス（鉄道の代行バスを含む）では、適切な動物用の容器に入れた小動物のみ乗車できます。都市圏の列車では、小動物は適切な容器に入れて乗車でき、犬はリードと口輪を着けて乗車することもできます。犬は制御下に置き、座席に座らせたりドアや通路をふさいだりしてはならず、平日の7:00～9:00と16:00～18:00は避けてください。V/Lineの列車では、猫や犬を含む小動物は、V/Lineのガイドラインを満たす適切な容器に入れて乗車できます。V/Lineのコーチ（鉄道の代行バスを含む）には、盲導犬または認定された介助動物を除き、動物は乗車できません。</p>
 <p>全国（全州）共通の公共交通機関のペットに関する公式規則は確認できませんでした。ご利用になる州または準州の事業者にご確認ください。</p>
 </section>
-<section id="airlines">
+<section id="airlines" class="bp-section">
 <h2>フライト</h2>
 <p><span class="badge-off">公式規定</span> 到着後検疫（PEQ）を伴う輸入の場合、DAFFはマニフェストに記載された貨物としてメルボルンに到着することを求めています。この手続きでは、一般のペットは客室で到着できません（補助犬の例外はDAFFの補助犬のページに記載されています）。<span class="small">2026年11月12～14日確認</span></p>
 <p><span class="badge-off">公式規定</span> <a href="/ja/airlines/qantas.html" style="font-weight:700;text-decoration:underline"><span translate="no">Qantas</span></a>：Qantasの便で移動する動物やペットは、旅客機の貨物室内の特別なエリアで輸送され、温度や騒音は客室と同程度です。動物を受け入れる便には制限があるため、ご自身の便よりも先にペットの便を予約してください。オーストラリア国内線の場合、予約はQantas Freightで行います。国際線の場合、Qantasはペット輸送の専門業者の利用を強く推奨しています。盲導犬、聴導犬、介助犬は客室に同伴できます。申請の規則は公式の補助犬のページをご覧ください。2026年11月14日に確認した公式のペットのページには、ドルでの単一の料金は掲載されていません。<a href="https://www.qantas.com/en-au/travel-information/pets" rel="noopener" target="_blank">Qantas：ペットとのご旅行</a> · <a href="https://www.qantas.com/en-au/travel-information/specific-needs-assistance/service-dogs" rel="noopener" target="_blank">Qantas：補助犬</a> <span class="small">2026年11月14日確認</span></p>
 <p><span class="badge-off">公式規定</span> <a href="/ja/airlines/virgin-australia.html" style="font-weight:700;text-decoration:underline"><span translate="no">Virgin Australia</span></a>のPets in Cabin（2025年10月13日時点の利用規約）：このサービスはVirgin Australiaが運航する一部の国内線で利用でき、第三者がVirgin Australiaに代わって運航する便や、コードシェア・その他の提携航空会社の便では利用できません。ペットとは、生後8週以上で、航空会社のウェブサイトに掲載された禁止犬種（交雑種を含む）ではない、小型の家庭で飼育されている犬または猫を指します。キャリーは座席の下に完全に収まり、44 cm（長さ）× 28 cm（幅）× 28 cm（高さ）を超えないソフトタイプで、ペットとキャリーの合計重量は8 kgを超えてはなりません。キャリー1つにつきペット1頭、お客様1人につきキャリー1つです。出発の少なくとも72時間前までにGuest Contact Centreに連絡してペットを追加してください。出発予定時刻の75分前までにペットと一緒にチェックインしてください。料金は予約時にウェブサイトに掲載されている金額です（ペット1頭、片道、1区間あたり）。規約には公表料金は変わる場合があると記載されているため、このガイドではドルの金額を記載していません。介助動物は別のサービスです。公式の介助動物のページをご覧ください。<a href="https://www.virginaustralia.com/au/en/travel-info/specific-travel/pets/pets-in-cabin/terms-and-conditions/" rel="noopener" target="_blank">Virgin Australia：Pets in Cabinの規約</a> · <a href="https://www.virginaustralia.com/au/en/travel-info/specific-travel/specific-needs-assistance/travelling-with-an-assistance-animal/" rel="noopener" target="_blank">Virgin Australia：介助動物</a> <span class="small">2026年11月14日確認</span></p>
 <p>航空会社にご確認いただき、ルートガイド<a href="/ja/routes/usa-to-australia.html">米国からオーストラリアへ</a>もご覧ください。</p>
 </section>
-<section id="hotels">
+<section id="hotels" class="bp-section">
 <h2>ホテル</h2>
 <p>全国的なホテルチェーンのペット料金表は確認できませんでした。一般のペットの受け入れと料金は各ホテルが定めています。予約時にご確認ください。</p>
 </section>
-<section id="vets">
+<section id="vets" class="bp-section">
 <h2>動物病院</h2>
 <p>このガイドで使用したDAFFの輸入のページには、全国の動物病院の一覧は掲載されていません。オーストラリアで獣医師を探すには、地元の自治体にお尋ねいただくか、<a href="/ja/vet-info/">獣医情報ガイド</a>をご覧ください。</p>
 </section>
-<section id="grooming">
+<section id="grooming" class="bp-section">
 <h2>グルーミング</h2>
 <p>全国的なグルーミングの料金表や、日付入りのワクチン規定を持つ具体的なサロンは確認できませんでした。事前にお電話ください。<a href="/ja/grooming/">グルーミングのディレクトリ</a>もご覧ください。</p>
 </section>
-<section id="k9">
+<section id="k9" class="bp-section">
 <h2>K9・介助犬</h2>
 <p><span class="badge-off">公式規定</span> DAFFの公式ページ「Travelling to Australia with an assistance dog」（2026年11月14日確認）によると、オーストラリアに来るすべての補助犬は、オーストラリアに戻るオーストラリアの犬を含め、輸入条件を満たす必要があります。対象となる補助犬は2016年生物安全保障規則で定義されており、障害のある方を補助するよう専門的に訓練され、必要性を示す医学的証拠がある犬です。輸入できるのは承認国からのみです。ほとんどの承認国からは輸入許可が必要で、BICONの「Assistance Dog」で申請します。DAFFによると、手続きには約6か月以上かかる場合があります。少なくとも3営業日前までに到着を当局に通知してください。補助犬は航空機でオーストラリアに渡航する必要があり、国際クルーズ船で到着することはできません。ニュージーランドとノーフォーク島からの補助犬は、輸入許可も到着後検疫も不要です。地域事務所に通知する際、機内での移動や料金の免除などの合理的配慮を求めることができます。<a href="https://www.agriculture.gov.au/biosecurity-trade/cats-dogs/assistance-dogs" rel="noopener" target="_blank">DAFF：補助犬とオーストラリアへ渡航する</a> <span class="small">2026年11月14日確認</span></p>
 <p>DAFFは、介助動物（猫と犬）の輸入経路について2026年11月27日まで意見を募集しています。1992年障害者差別禁止法に沿って、DAFFは生物安全保障上のリスクが管理され、標準的な輸入条件が満たされることを条件に、許可手続きの一環として合理的配慮を検討します。ビクトリア州の公共交通機関では、盲導犬と介助動物は無料で乗車できます — 鉄道の項目をご覧ください。<a href="/ja/k9/">K9ガイド</a>もご覧ください。</p>
 </section>
-<section id="related">
+<section id="related" class="bp-section">
 <h2>関連ガイド</h2>
 <ul>
 <li><a href="/ja/countries/australia-map.html">オーストラリアの州・準州マップ</a></li>
@@ -206,7 +280,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><a href="/ja/grooming/">グルーミング施設一覧</a></li>
 </ul>
 </section>
-<section id="faq">
+<section id="faq" class="bp-section">
 <h2>FAQ</h2>
 
 <details class="pcg-faq"><summary>一般のペットとして、犬はメルボルンに客室で到着できますか？</summary>
@@ -216,6 +290,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <details class="pcg-faq"><summary>メルボルンのトラムに、キャリーなしで犬を乗せられますか？</summary>
 <p><span class="badge-off">公式規定</span> 一般のペットとしてはできません。都市圏のトラムとバスでは、適切な容器に入れた小動物のみ乗車できます。盲導犬と介助動物は、ビクトリア州のすべての公共交通機関で無料で乗車できます。<span class="small">2026年11月14日確認</span></p>
 </details>
+</section>
+<section class="bp-section ogm-airports" id="airport-guides">
+  <h2>国際空港（ペット入国）</h2>
+  <ul class="ogm-ap-list"><li class="ogm-ap ogm-ap--live"><a href="/ja/airport/MEL/"><strong>Melbourne Airport (<span translate="no">MEL</span>)</strong> <span aria-hidden="true">→</span></a></li><li class="ogm-ap ogm-ap--live"><a href="/ja/airport/SYD/"><strong>Sydney Kingsford Smith International Airport (<span translate="no">SYD</span>)</strong> <span aria-hidden="true">→</span></a></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Adelaide International Airport (<span translate="no">ADL</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Brisbane International Airport (<span translate="no">BNE</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Cairns International Airport (<span translate="no">CNS</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Gold Coast Airport (<span translate="no">OOL</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Perth International Airport (<span translate="no">PER</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li></ul>
 </section>
 <aside class="ppc-trip-pass" id="us-australia-trip-pass" aria-label="US to Australia A-to-Z Trip Pass（英語PDF）">
 <p class="ppc-trip-pass__note">英語の13ページPDF · US → Australia A-to-Z Trip Pass · $14.99</p>
@@ -231,10 +309,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><h4 data-i18n="site.foot.shop">ショップ＆コミュニティ</h4><ul><li><a data-i18n="site.nav.products" href="/ja/products/">製品</a></li><li><a data-i18n="nav.forum" href="/ja/forum/">フォーラム</a></li><li><a data-i18n="site.foot.stories" href="/ja/forum/pet-travel-stories/">体験談</a></li><li><a data-i18n="site.foot.pro" href="/ja/pro/">B2B Pet Desk</a></li></ul></div>
 <div><h4 data-i18n="site.foot.aboutcol">概要</h4><ul><li><a data-i18n="site.foot.about" href="/ja/about.html">概要と免責事項</a></li><li><a data-i18n="site.foot.terms" href="/ja/terms.html">利用規約</a></li><li><a data-i18n="site.foot.refund" href="/ja/refund-policy.html">返金ポリシー</a></li><li><a data-i18n="site.foot.privacy" href="/ja/privacy.html">プライバシー</a></li><li><a data-i18n="site.foot.contact" href="/ja/contact.html">お問い合わせ</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">旅行ブログ</a></li></ul></div>
 </div>
-<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. 無断転載を禁じます。コンテンツ、データ、デザイン、画像を書面による許可なく複製・転載することはできません。<a href="/ja/terms.html">利用規約</a>をご覧ください。</p></div></footer>
+<div class="wrap"><p class="disc"><span data-i18n="site.foot.aff">Amazonアソシエイトとして、当サイトは適格販売により収入を得ています。</span> © 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/ja/terms.html">Terms</a>.</p></div></footer>
 <script defer="" src="/assets/site-search.js?v=20261207name1"></script>
-<script defer="" src="/assets/ppc-header.js?v=20261111itespguides"></script>
+<script defer="" src="/assets/ppc-header.js?v=20261110footerk9"></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261219p11"></script>
-<script src="/assets/js/ppc-metro.js?v=20261223lot2c" defer></script>
+<script src="/assets/js/ppc-metro.js?v=20261223pr58" defer></script>
 <script src="/assets/js/ppc-gumroad-click.js?v=20261214gc5" defer></script>
+<script>/* old-guide-migration 20261225: keep the sticky pill bar just under the sticky site header */
+(function(){function set(){var h=document.querySelector('header.top');var m=document.querySelector('.ppc-metro,.metro-strip');var top=0;if(h){var cs=getComputedStyle(h);if(cs.position==='sticky'||cs.position==='fixed')top=h.getBoundingClientRect().height;}document.documentElement.style.setProperty('--ogm-top',Math.round(top)+'px');}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',set);else set();window.addEventListener('resize',set);window.addEventListener('load',set);})();
+</script>
 </body></html>

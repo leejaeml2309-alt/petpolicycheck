@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html class="theme-law pcc-guide" data-ppc-locale="ja" data-section="law" lang="ja">
+<html class="theme-flight" data-ppc-locale="ja" data-section="flight" lang="ja">
 <head>
 <meta charset="utf-8"/>
 <script>/*ppc-pro-head 20261216: Pro plan stored on this device by the Desk -> class ppc-pro on <html> before first paint (no flash of promos/Amazon). Visitors: no class, no change.*/(function(){var h=document.documentElement;function P(){try{var s=JSON.parse(localStorage.getItem('petdesk')||'null'),p=JSON.parse(localStorage.getItem('pd_plan')||'null');return !!(s&&s.token&&p&&p.plan==='pro'&&Date.now()-(+p.at||0)<14*864e5)}catch(e){return false}}window.PPCProHead={sync:function(){try{h.classList.toggle('ppc-pro',P())}catch(e){}}};window.PPCProHead.sync()})();</script><style>html.ppc-pro .ppc-trip-pass,html.ppc-pro .pl2-passes,html.ppc-pro .pl2-pass,html.ppc-pro .tp-cta,html.ppc-pro .cc-b2b,html.ppc-pro .cc-prods,html.ppc-pro .c-prod,html.ppc-pro .ppc-amazon-sizes,html.ppc-pro .ppc-amz-specs,html.ppc-pro .ppc-xmas-products,html.ppc-pro a[href*="gumroad.com/l/"],html.ppc-pro a[href*="amazon.com"],html.ppc-pro a[href*="amazon.co."],html.ppc-pro a[href*="amzn.to"],html.ppc-pro [data-pro-hide],html.ppc-pro li:has(>a[href*="amazon."]:only-child),html.ppc-pro li:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p:has(>a[href*="amazon."]:only-child),html.ppc-pro p:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p.disc.small,html.ppc-pro p.cc-pdisc,html.ppc-pro p.pj4-disc,html.ppc-pro p.g-disc,html.ppc-pro .g-disc-bottom,html.ppc-pro [data-i18n="site.foot.aff"]{display:none!important}html.ppc-pro li:has(>a[href$="/trip-passes/"]),html.ppc-pro svg a[href$="/trip-passes/"],html.ppc-pro a.pl2-red[href$="/trip-passes/"]{display:none!important}html.ppc-pro body{padding-bottom:40px}html.ppc-pro body.intro-home .intro{top:var(--pp-ban,132px)!important;bottom:0!important;height:auto!important}@media print{html.ppc-pro body{padding-bottom:0}}</style>
@@ -91,9 +91,9 @@
 <link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
 <link href="/assets/css/ppc-pro-banner.css?v=20261110petdesk" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261225map">
+<link rel="stylesheet" href="/assets/css/pcc-jour6.css?v=20261204j6">
+<link rel="stylesheet" href="../../assets/css/pcc-boarding-pass.css?v=20261222a4">
 <link rel="stylesheet" href="/assets/css/ppc-trip-pass.css?v=20261202tp2">
-<link rel="stylesheet" href="/assets/css/pcc-top-answer.css?v=20261203t5">
-<link rel="stylesheet" href="/assets/css/pcc-country-guide.css?v=20261203g1">
 <!-- Meta Pixel Code (Meta Pixel 1150421140952610): loads only after the visitor accepts optional cookies in the cookie banner (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). No noscript pixel, so no hit without consent. -->
 <script>
 (function(){
@@ -118,11 +118,77 @@
 </script>
 <!-- End Meta Pixel Code -->
 <link rel="stylesheet" href="/assets/css/pcc2-theme.css?v=20261225mob">
+<style>/* uae-country-fix 20261223: hero stacked in the ticket main column (injected section pill stays inside), dark headings on cream cards, readable table label column */
+.bp-page .bp-ticket__main{width:100%;box-sizing:border-box}
+.bp-page .bp-ticket{-webkit-mask-image:none;mask-image:none}
+.bp-page .bp-ticket .sec-eyebrow{display:none!important}/* country guide: no "Airlines" section pill */
+html[class*="theme-"] .bp-page .bp-section h2,html[class*="theme-"] .bp-page .bp-section h3{color:#0b2447!important}
+html[class*="theme-"] .bp-page .bp-cta-box h2{color:#f7f0de!important}
+html[class*="theme-"] .bp-page .bp-disclaimer h2{color:#d9b765!important}
+.bp-page h1,.bp-page h2{overflow-wrap:break-word;word-break:normal;white-space:normal!important}
+.bp-page .bp-tbl th,.bp-page .bp-tbl td{overflow-wrap:break-word;word-break:normal;white-space:normal!important;hyphens:manual}
+.bp-page .bp-tbl tbody th[scope="row"]{width:28%;min-width:180px;text-align:left}
+.bp-page .bp-tbl-wrap{max-width:100%;overflow-x:auto}
+@media(max-width:640px){.bp-page .bp-tbl{min-width:0!important;max-width:100%!important;width:100%!important;table-layout:fixed!important}.bp-page .bp-tbl tbody th[scope="row"]{width:36%;min-width:0}.bp-page .bp-tbl th,.bp-page .bp-tbl td{padding:.55rem .5rem}}
+</style>
+<style>/* old-guide-migration 20261225: legacy content blocks of the migrated guides rendered as the new template's cream bp-section cards (dark ink on cream), sticky one-line pill bar, airport guides block */
+.bp-page .ogm-pills{position:sticky;top:var(--ogm-top,0px);z-index:40;display:flex;flex-wrap:nowrap;align-items:center;gap:.45rem;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;margin:0 0 1rem;padding:.5rem .6rem;background:#0b1f3f;border:1px solid rgba(217,183,101,.45);border-radius:12px}
+.bp-page .ogm-pills a{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;min-height:36px;padding:.3rem .8rem;border-radius:999px;background:#f7f3e8;color:#0b2447;border:1px solid #cbb992;font-size:.84rem;font-weight:700;text-decoration:none}
+.bp-page .ogm-pills a:hover,.bp-page .ogm-pills a:focus-visible{background:#d9b765;color:#0b1719}
+.bp-page .bp-section[id],.bp-page section[id],.bp-page h2[id],.bp-page [id]{scroll-margin-top:calc(var(--ogm-top,0px) + 64px)}
+.bp-page>p,.bp-page>ul,.bp-page>h2,.bp-page>h3{color:#e9e2cf}
+.bp-page>p a,.bp-page>ul a{color:#f0d38a}
+.bp-page .bp-section{color:#13202a}
+.bp-page .bp-section p,.bp-page .bp-section li,.bp-page .bp-section dd,.bp-page .bp-section dt,.bp-page .bp-section td,.bp-page .bp-section figcaption,.bp-page .bp-section summary{color:#13202a}
+.bp-page .bp-section .small,.bp-page .bp-section .note,.bp-page .bp-section .mut,.bp-page .bp-section small{color:#3b4a55!important}
+.bp-page .bp-section h3,.bp-page .bp-section h4{color:#0b2447!important}
+.bp-page .bp-section a:not(.btn):not(.ppc-trip-pass__cta):not(.ppc-pro-banner__cta):not(.bp-cta-btn):not(.plink){color:#0d4666}
+.bp-page .bp-section .tablewrap,.bp-page .bp-section .bp-tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bp-page .bp-section table{width:100%;border-collapse:collapse;color:#13202a}
+.bp-page .bp-section table th,.bp-page .bp-section table td{color:#13202a;border-bottom:1px solid rgba(19,32,42,.13);background:transparent;vertical-align:top;text-align:left;overflow-wrap:break-word}
+.bp-page .bp-section table thead th{background:#e9e1cd;color:#0b2447}
+.bp-page .bp-section dl.kv dt{color:#0b2447;font-weight:700}
+.bp-page a[href^="http"],.bp-page a[href$=".pdf"]{overflow-wrap:anywhere}
+.bp-page td,.bp-page th,.bp-page li,.bp-page p,.bp-page dd{overflow-wrap:break-word;word-break:normal}
+.bp-page .bp-section table td:first-child,.bp-page .bp-section table th:first-child,.bp-page .bp-section table td:first-child a{overflow-wrap:normal!important;word-break:normal!important;white-space:nowrap}
+body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta,body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta span:not(.badge-off):not(.tqa-tag),body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta .ppc-ticket__arrow:not(.badge-off):not(.tqa-tag){color:#f3dc98!important}
+.bp-page .cc-steps li,.bp-page .cc-steps li *{color:#f7f4ec}
+.bp-page .cc-steps li a{color:#f0d38a!important}
+.bp-page .warn,.bp-page .usa-warn,.bp-page div.warn,.bp-page p.warn{background:#fff4d6!important;color:#3d2a00!important;border-left:4px solid #b8860b}
+.bp-page .warn *,.bp-page .usa-warn *{color:#3d2a00!important}
+.bp-page .warn a,.bp-page .usa-warn a{text-decoration:underline}
+.bp-page .usa-quick{background:#eef5ef!important;color:#13202a!important;border-left:4px solid #1e6b52}
+.bp-page .usa-quick *{color:#13202a!important}
+.bp-page .usa-quick h2{color:#0b2447!important}
+.bp-page .usa-quick a{color:#0d4666!important}
+.bp-page .bp-ticket .tqa-facts{list-style:none;margin:.4rem 0 .6rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.55rem}
+.bp-page .bp-ticket .tqa-facts li{background:#fffdf6;border:1px solid #d9cba6;border-radius:10px;padding:.55rem .7rem;display:flex;flex-direction:column;gap:.15rem}
+.bp-page .bp-ticket .tqa-facts .k{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4a5a66}
+.bp-page .bp-ticket .tqa-facts .v{font-weight:800;color:#0b2447}
+.bp-page .bp-ticket .tqa-facts .d{font-size:.84rem;color:#2c3a44}
+.bp-page .bp-ticket .pcg-tagrow{margin:.2rem 0 .4rem}
+.bp-page .bp-ticket .tqa-tag{display:inline-block;background:#0b2447;color:#f7f0de;border-radius:999px;padding:.15rem .6rem;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.bp-page .bp-ticket .pcg-note{font-size:.84rem;color:#3b4a55}
+.bp-page .bp-ticket .tqa-warn{margin:.3rem 0 .5rem;padding:.45rem .7rem .45rem 1.6rem;background:#fbe3df;border:1px solid #e3a3a8;border-radius:8px;color:#7a1c24;font-weight:700}
+.bp-page .bp-ticket .tqa-warn li{color:#7a1c24}
+.bp-page .bp-ticket .tqa-cta{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.bp-page .bp-ticket .bp-cta-btn.alt,.bp-page .bp-ticket a.alt{background:#0b2447;color:#f7f0de!important}
+.bp-page .ogm-ap-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.5rem}
+.bp-page .ogm-ap{border-radius:10px;padding:.5rem .7rem;line-height:1.35}
+.bp-page .ogm-ap--live{background:#e3f2ea;border:1.5px solid #1e6b52}
+.bp-page .ogm-ap--live a{color:#0b3d2c!important;text-decoration:none;font-weight:700}
+.bp-page .ogm-ap--live a:hover{text-decoration:underline}
+.bp-page .ogm-ap--soon{background:#ece7da;border:1.5px dashed #9a8c6a;color:#3b3426}
+.bp-page .ogm-ap__soon{display:inline-block;margin-left:.25rem;font-size:.76rem;font-weight:700;color:#4d4332;background:#e7e2d4;border:1px solid #c9be9f;border-radius:6px;padding:.05rem .4rem}
+.bp-page details.pcg-faq{border-top:1px solid rgba(19,32,42,.13);padding:.4rem 0}
+.bp-page details.pcg-faq summary{cursor:pointer;font-weight:700;color:#0b2447}
+@media (max-width:900px){.bp-page .ogm-pills{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.bp-page .ogm-pills a{flex:0 0 auto;white-space:nowrap}}
+</style>
 </head>
 <body class="v-c pcc2-theme pcc2-l1"><a class="skip" data-i18n="site.skip" href="#main">本文へスキップ</a>
 <header class="top"><div class="wrap">
 <a aria-label="PetPolicyCheck — ホーム" class="brand" href="/ja/"><span class="lbadge"><img alt="PetPolicyCheck" height="48" src="/assets/img/logo-mark-header.png" width="62"/></span></a>
-<nav aria-label="メイン" class="nav menu" id="site-menu"><a data-i18n="site.nav.map" href="/ja/?view=map">世界地図</a><a href="/ja/countries/usa.html#federal">法規</a><a href="/ja/vet-info/">獣医</a><a href="/ja/airlines/">飛行機</a><a href="/ja/hotels/">ホテル</a><a data-i18n="site.nav.grooming" href="/ja/grooming/">グルーミング</a><a data-i18n="site.nav.products" href="/products/gifts/" class="ppc-xmas-products" aria-label="製品 — ペットへのクリスマスギフト"><span class="ppc-xmas-lbl">製品</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a data-i18n="site.nav.rides" href="/ja/taxi/">移動</a><span aria-hidden="true" class="nav-group-sep"></span><a data-i18n="site.nav.forum" href="/ja/forum/">フォーラム</a><a href="/ja/k9/">K9</a><a href="/ja/veterans/#service-dog-support">補助犬</a><a class="nav-vet" data-i18n="site.nav.veterans" href="/ja/veterans/">退役軍人</a><a data-i18n="site.nav.adoptions" href="/adoptions/">里親</a><a data-i18n="site.nav.news" href="/news/">ニュース</a><a class="nav-biz" data-i18n="site.nav.pro" href="/ja/pro/">法人向け</a><a class="menu-only sub" href="/ja/#compare">比較</a><a class="menu-only sub" href="/ja/#gear">ガイド</a><a class="menu-only sub" href="/ja/updates.html">更新情報</a><a class="menu-only sub" href="/ja/about.html">概要</a></nav><button aria-controls="site-menu" aria-expanded="false" class="menu-btn" type="button"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><span data-i18n="site.nav.menu">メニュー</span></button>
+<nav aria-label="メイン" class="nav menu" id="site-menu"><a data-i18n="site.nav.map" href="/ja/?view=map">世界地図</a><a href="/ja/countries/usa.html#federal">法規</a><a href="/ja/vet-info/">獣医</a><a aria-current="page" href="/ja/airlines/">飛行機</a><a href="/ja/hotels/">ホテル</a><a data-i18n="site.nav.grooming" href="/ja/grooming/">グルーミング</a><a data-i18n="site.nav.products" href="/products/gifts/" class="ppc-xmas-products" aria-label="製品 — ペットへのクリスマスギフト"><span class="ppc-xmas-lbl">製品</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a data-i18n="site.nav.rides" href="/ja/taxi/">移動</a><span aria-hidden="true" class="nav-group-sep"></span><a data-i18n="site.nav.forum" href="/ja/forum/">フォーラム</a><a href="/ja/k9/">K9</a><a href="/ja/veterans/#service-dog-support">補助犬</a><a class="nav-vet" data-i18n="site.nav.veterans" href="/ja/veterans/">退役軍人</a><a data-i18n="site.nav.adoptions" href="/adoptions/">里親</a><a data-i18n="site.nav.news" href="/news/">ニュース</a><a class="nav-biz" data-i18n="site.nav.pro" href="/ja/pro/">法人向け</a><a class="menu-only sub" href="/ja/#compare">比較</a><a class="menu-only sub" href="/ja/#gear">ガイド</a><a class="menu-only sub" href="/ja/updates.html">更新情報</a><a class="menu-only sub" href="/ja/about.html">概要</a></nav><button aria-controls="site-menu" aria-expanded="false" class="menu-btn" type="button"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><span data-i18n="site.nav.menu">メニュー</span></button>
 </div></header><script>(function(){function init(){var m=document.getElementById('site-menu');if(!m)return;
 var T=[].slice.call(document.querySelectorAll('.top .menu-btn,[data-menu-trigger]')),last=null;if(!T.length)return;
 function set(o,f,t){m.classList.toggle('open',o);T.forEach(function(x){x.setAttribute('aria-expanded',o?'true':'false')});if(o){last=t||T[0];if(f){var a=m.querySelector('a');if(a)a.focus({preventScroll:true})}}else if(f&&last)last.focus()}
@@ -131,21 +197,29 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList
 document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target))set(false)});
 m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main">
-<nav class="crumbs"><a href="/ja/">ホーム</a> › ドイツ</nav>
-<section class="tqa-hero pcg-hero"><p class="tqa-eyebrow">1号線 · 国別ガイド</p>
-<h1>ドイツのペット旅行の規則：EUへの入国、指定された入国地点、犬種の輸入禁止</h1>
-<p class="tqa-sub">犬・猫の公式入国ルール。出典と確認日は下記に掲載しています。</p></section>
-<section class="tqa-card pcg-express" aria-label="早わかりと次のステップ"><p class="pcg-tagrow"><span class="tqa-tag">早わかり</span> <span class="pcg-note">このページの公式ルールから抜粋。出発前に必ず当局と航空会社にご確認ください。</span></p>
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main id="main" class="wrap bp-page">
+<nav class="bp-crumbs"><a href="/ja/">ホーム</a> › ドイツ</nav>
+
+<section class="bp-ticket" aria-label="早わかりと次のステップ">
+  <div class="bp-ticket__main">
+  <p class="bp-eyebrow">1号線 · 国別ガイド</p>
+  <h1>ドイツのペット旅行の規則：EUへの入国、指定された入国地点、犬種の輸入禁止</h1>
+  <p class="bp-verified">犬・猫の公式入国ルール。出典と確認日は下記に掲載しています。</p>
+<p class="pcg-tagrow"><span class="tqa-tag">早わかり</span> <span class="pcg-note">このページの公式ルールから抜粋。出発前に必ず当局と航空会社にご確認ください。</span></p>
 <ul class="tqa-facts"><li><span class="k">マイクロチップ</span><span class="v">ISO規格、ワクチン前</span><span class="d">狂犬病ワクチン接種の前または当日に装着</span></li><li><span class="k">狂犬病・抗体検査</span><span class="v">生後12週＋21日</span><span class="d">米国・カナダ・メキシコ・英国からは抗体検査不要。リスト外の国（韓国など）は抗体検査＋3か月</span></li><li><span class="k">期限</span><span class="v">EU証明書は10日間</span><span class="d">入国検査まで10日間有効。書面の宣誓書も必要</span></li><li><span class="k">犬種規制</span><span class="v">連邦の輸入禁止</span><span class="d">HundVerbrEinfGで特定の犬種タイプの輸入を禁止。州ごとのリストもあり</span></li></ul>
-<div class="tqa-cta"><a class="tqa-btn" href="/ja/countries/germany-map.html">国別インタラクティブマップを開く</a><a class="tqa-btn" href="/ja/planner/">この旅を計画する</a></div></section>
+<div class="tqa-cta"><a class="bp-cta-btn" href="/ja/countries/germany-map.html">国別インタラクティブマップを開く</a><a class="bp-cta-btn" href="/ja/planner/">この旅を計画する</a></div>
+  </div>
+</section>
+
+<nav class="ogm-pills" aria-label="このページの内容"><a href="#federal" title="入国規則（BMLEH／税関）">入国規則（BMLEH／税関）</a><a href="#origins" title="米国、韓国、EUからの到着">米国、韓国、EUからの到着</a><a href="#entry-points" title="指定された旅行者用の入国地点">指定された旅行者用の入国地点</a><a href="#return" title="米国への帰国">米国への帰国</a><a href="#hubs" title="地図上の空港ハブ5か所">地図上の空港ハブ5か所</a><a href="#taxi" title="タクシー・ハイヤー（VTC）">タクシー・ハイヤー（VTC）</a><a href="#bus" title="バス（BVGとFlixBus）">バス（BVGとFlixBus）</a><a href="#train" title="鉄道（Deutsche BahnとEurostar）">鉄道（Deutsche BahnとEurostar）</a><a href="#airlines" title="フライト — ドイツの航空会社とドイツへの入国">フライト — ドイツの航空会社とドイツへの入国</a><a href="#hotels" title="ホテル">ホテル</a><a href="#parks" title="公園とドッグスペース">公園とドッグスペース</a><a href="#vets" title="獣医師">獣医師</a><a href="#grooming" title="グルーミング">グルーミング</a><a href="#k9" title="K9・介助犬">K9・介助犬</a><a href="#faq" title="FAQ">FAQ</a><a href="#airport-guides" title="国際空港（ペット入国）">国際空港（ペット入国）</a></nav>
+
 <p class="lead">ドイツはEUのペットの入国規則を適用しており、さらに特定の犬種に関する連邦の輸入禁止（HundVerbrEinfG）と州独自のリストがあります。2026年4月22日以降、EUの枠組みは委任規則（EU）2026/131です — 2026年7月24日公開のBMLEHのページにもわかりやすく記載されています。2026年11月10日確認。搭乗前に必ずBMLEH、税関、ご利用の航空会社にご確認ください。</p>
 <p class="small">以下の入国規則にはすべて<span class="badge-off">公式規定</span>と表示しています。このページには現地で確認済みと表示した情報はありません。</p>
 <div class="warn" id="uk-eu-sps-update">
 <p><span class="badge-off">公式更新 · 2026年11月21日</span> <strong>英国・EU間のSPS協定が発表されました（未発効）：</strong>2026年11月20日、英国とEUは衛生植物検疫（SPS）協定の交渉を妥結し、英国およびEUの手続きを経たうえで<strong>2028年3月1日</strong>からの適用を目指すと表明しました。DEFRAのガイダンスによると、その後はEU渡航に有効な<strong>複数回使用可能なペットパスポート</strong>が、グレートブリテンからEUへの渡航ごとに新しい動物衛生証明書（AHC）を取得する手続きに代わります。<strong>この複数回使用可能なペットパスポートはまだ利用できません</strong>（2028年3月1日までは取得も使用もできません）。<strong>それまでは現行の入国規則に変更はなく、引き続きAHCが必要です</strong>（グレートブリテンからEUへ渡航するペットの場合。北アイルランドの居住者は引き続きEUペットパスポートでEUに入国できます）。</p>
 <p>公式情報源（2026年11月20日）：<a href="https://www.gov.uk/government/publications/ukeu-summit-2026-key-documents/uk-eu-summit-2026-joint-statement-html" rel="noopener" target="_blank">UK–EU Summit Joint Statement (GOV.UK)</a> · <a href="https://data.consilium.europa.eu/doc/document/ST-16174-2026-INIT/en/pdf" rel="noopener" target="_blank">EU Council ST 16174/26 (PDF)</a> · <a href="https://www.gov.uk/government/publications/ukeu-summit-2026-key-documents/uk-eu-summit-2026-explainer-sps-html" rel="noopener" target="_blank">GOV.UK SPS Explainer</a> · <a href="https://www.gov.uk/guidance/pet-animals-preparing-for-changes" rel="noopener" target="_blank">DEFRA: Pet animals: preparing for changes</a></p>
 </div>
-<section id="federal">
+<section id="federal" class="bp-section">
 <h2>入国規則（BMLEH／税関）</h2>
 <p>当局：<a href="https://www.bmleh.de/DE/themen/tiere/haus-und-zootiere/reisen-hunde-katzen-frettchen.html" rel="noopener" target="_blank">BMLEH — ペットの犬、猫、フェレットとの旅行</a>（2026年7月24日公開）と<a href="https://www.zoll.de/DE/Privatpersonen/Reisen/Reisen-nach-Deutschland-aus-einem-nicht-eu-Staat/Einschraenkungen/Tiere-und-Pflanzen/Schutz-Tierseuchen/Regelungen-Heimtiere/regelungen-heimtiere.html" rel="noopener" target="_blank">税関 — ペットに関する規則</a>。EUのリスト掲載国の表：<a href="https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en" rel="noopener" target="_blank">欧州委員会のリストのページ</a>（dateModified 2026年7月7日）。</p>
 <h3>犬</h3>
@@ -170,7 +244,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <dd><span class="badge-off">公式規定</span> EUの個体識別、狂犬病、リスト掲載国／非掲載国の抗体価検査、証明書またはパスポート、申告書の規則は犬と同じです。確認したページには、猫についてドイツの連邦レベルの犬種のような輸入禁止はありません。<span class="small">2026年11月10日確認</span></dd>
 </dl>
 </section>
-<section id="origins">
+<section id="origins" class="bp-section">
 <h2>米国、韓国、EUからの到着</h2>
 <h3>米国から</h3>
 <ul>
@@ -188,7 +262,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><span class="badge-off">公式規定</span> EU加盟国（またはEUのペットパスポート制度の対象となる北アイルランド）から：マイクロチップまたは要件を満たす入れ墨、有効なEUのペットパスポート、有効な狂犬病ワクチン接種、そして犬のみ、フィンランド、アイルランド、マルタ、ノルウェー、北アイルランドなどの条虫清浄地域に行く場合は<i>Echinococcus multilocularis</i>（多包条虫）の駆虫。BMLEHの表現では、ドイツ自体はこの条虫清浄地域のリストに含まれていません。<a href="https://www.bmleh.de/DE/themen/tiere/haus-und-zootiere/reisen-hunde-katzen-frettchen.html" rel="noopener" target="_blank">BMLEH</a></li>
 </ul>
 </section>
-<section id="entry-points">
+<section id="entry-points" class="bp-section">
 <h2>指定された旅行者用の入国地点</h2>
 <ul>
 <li><span class="badge-off">公式規定</span> 第三国からは、原則として目的地のEU加盟国の指定された旅行者用の入国地点からのみ、犬、猫、フェレットとEUに入国でき、書類と個体の確認のためにそこで所管当局に連絡する必要があります。<a href="https://www.bmleh.de/DE/themen/tiere/haus-und-zootiere/reisen-hunde-katzen-frettchen.html" rel="noopener" target="_blank">BMLEHの旅行のページ</a> · <a href="https://www.bmleh.de/DE/themen/tiere/haus-und-zootiere/heimtiere-einreiseregelung.html" rel="noopener" target="_blank">BMLEH Einreiseorte</a> <span class="small">Einreiseorteのページ：2026年2月26日公開、2026年11月10日確認</span></li>
@@ -196,18 +270,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><span class="badge-off">公式規定</span> BMLEHの公式の旅行者用入国地点リスト（2026年2月26日公開のBMLEHのEinreiseorteのページからリンクされたPDF、2026年11月10日確認）には、次の空港が記載されています：シュトゥットガルト、ミュンヘン、ニュルンベルク、ベルリン・ブランデンブルク（シェーネフェルト）、ブレーメン、ハンブルク・フールスビュッテル、フランクフルト・アム・マイン、ロストック・ラーゲ、ハノーファー・ランゲンハーゲン、ドルトムント、デュッセルドルフ、ケルン、ミュンスター／オスナブリュック、パーダーボルン／リップシュタット、ヴェーツェ、フランクフルト・ハーン、ザールブリュッケン、ドレスデン、ライプツィヒ／ハレ、エアフルト・ヴァイマール。指定された港は、ブレーメン港、ブレーマーハーフェン港、ハンブルク港、ロストック港（記載された検査場所のみ：Passagierkai Warnemünde、およびWarnowkai、Hafenbecken A、B、C、Ölhafenbeckenを含むSeehafen Rostock）です。PDFのタイトルは旧規則（EU）No 576/2013を引用したままで、ファイルのメタデータは2021年4月7日付です — 旅行前に最新のPDFで受付時間と所管当局をご確認ください。古くなっている可能性があるため、ここでは受付時間を掲載していません。<a href="https://www.bmleh.de/DE/themen/tiere/haus-und-zootiere/heimtiere-einreiseregelung.html" rel="noopener" target="_blank">BMLEH：Einreiseorte</a> · <a href="https://www.bmleh.de/SharedDocs/Downloads/DE/_Tiere/Haus-Zootiere/Liste_Einreiseorte_Bundesrepublik_Deutschland.pdf?__blob=publicationFile&amp;v=4" rel="noopener" target="_blank">ドイツの入国地点の公式リスト（PDF）</a> <span class="small">2026年11月10日確認</span></li>
 </ul>
 </section>
-<section id="breeds">
+<section id="breeds" class="bp-section">
 <h3>ドイツに持ち込めない犬</h3>
 <div class="warn">
 <p><span class="badge-off">公式規定</span> Hundeverbringungs- und -einfuhrbeschränkungsgesetz（HundVerbrEinfG、2001年）に基づき、次のタイプの犬（子犬、およびこれらのタイプ同士やその他の犬との交雑種を含む）は、ドイツに輸入または持ち込むことができません：ピット・ブル・テリア、アメリカン・スタッフォードシャー・テリア、スタッフォードシャー・ブル・テリア、ブル・テリア。目的地の州（Bundesland）が危険と推定する場合は、その他の犬種とその交雑種も禁止されることがあります。税関の州の規則の概要には「Stand August 2024」（2024年8月時点）と記載されています。<a href="https://www.zoll.de/DE/Privatpersonen/Reisen/Reisen-nach-Deutschland-aus-einem-nicht-eu-Staat/Einschraenkungen/Gefaehrliche-Hunde/gefaehrliche_hunde.html" rel="noopener" target="_blank">税関 — Gefährliche Hunde</a> · <a href="https://www.gesetze-im-internet.de/hundverbreinfg/BJNR053010001.html" rel="noopener" target="_blank">HundVerbrEinfG</a> <span class="small">2026年11月10日確認</span></p>
 <p><span class="badge-off">公式規定</span> 例外（HundVerbrEinfVO）：4週間以内の滞在の訪問者（特に旅行者）、および補助犬、介助犬、盲導犬、災害救助犬は、犬の確認に必要な書類（例：血統書、ワクチン接種記録、気質テストの証明書、地方自治体の証明書）を携帯し、目的または犬が危険でないことを証明できれば、通常は禁止されている犬を持ち込むことができます。書類は原本でなければならず、外国語の書類には認証されたドイツ語の翻訳が必要です。<a href="https://www.gesetze-im-internet.de/hundverbreinfvo/__2.html" rel="noopener" target="_blank">HundVerbrEinfVO 第2条</a> · 上記の税関のページ。</p>
 </div>
 </section>
-<section id="return">
+<section id="return" class="bp-section">
 <h2>米国への帰国</h2>
 <p><span class="badge-off">公式規定</span> CDC：米国に入国するすべての犬には、CDC Dog Import Formの受領確認、生後6か月以上、マイクロチップ、健康な外見が必要です。犬が過去6か月間に高リスク国にいなかった場合、ドイツはCDCの犬の狂犬病高リスク国リストに含まれません。猫：連邦レベルでは健康に見えること。州と航空会社の規則は適用されます。EUのペットパスポートは、犬のCDC Dog Import Formの代わりにはなりません。<a href="https://www.cdc.gov/importation/dogs/rabies-free-low-risk-countries.html" rel="noopener" target="_blank">CDC</a> · <a href="https://www.aphis.usda.gov/pet-travel/another-country-to-us-import/cats" rel="noopener" target="_blank">APHISの猫のページ</a> <span class="small">2026年11月10日確認</span></p>
 </section>
-<section id="hubs">
+<section id="hubs" class="bp-section">
 <aside aria-label="プロ向けPet Desk" class="ppc-pro-banner" data-dept="pro" role="complementary">
 <div class="ppc-pro-banner__inner">
 <p class="ppc-pro-banner__eyebrow">旅行業界のプロ向け</p>
@@ -221,7 +295,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div>
 </aside>
 <h2>地図上の空港ハブ5か所</h2>
-<div class="tablewrap"><table>
+<div class="tablewrap bp-tbl-wrap"><table class="bp-tbl">
 <thead><tr><th>ハブ</th><th>都市／州</th><th>ペットに関する注記</th><th>獣医師の例</th></tr></thead>
 <tbody>
 <tr><td><a href="https://www.frankfurt-airport.com/en.html" rel="noopener" target="_blank">FRA</a></td><td>フランクフルト・アム・マイン · ヘッセン州</td><td>空港の動物に関するよくある質問：<a href="https://www.frankfurt-airport.com/en/faqs/faq-overview/faqs-pets.html" rel="noopener" target="_blank">frankfurt-airport.comのよくある質問</a>。</td><td>Tierklinik Kalbach</td></tr>
@@ -232,13 +306,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </tbody>
 </table></div>
 </section>
-<section id="taxi">
+<section id="taxi" class="bp-section">
 <h2>タクシー・ハイヤー（VTC）</h2>
 <h3>Uber Pet（ドイツ）</h3>
 <p><span class="badge-off">公式規定</span> Uberは、ドイツ語の公式のUber Petのページ（Haustierfreundliche Fahrten）を公開しています。このページ（2026年11月18日確認）では、Uber Petでのペットとの移動について説明しています。介助動物は無料で乗車でき、Uber Petを選ぶ必要はありません。お住まいの都市でUber Petが提供されているかはアプリでご確認ください — 提供状況は異なります。乗客向けの追加金額は、全国一律の数値としては公表されていません。アプリで事前確定料金をご確認ください。（運転手向けの追加報酬は、乗客の追加料金としては使用していません。）<a href="https://www.uber.com/de/de/ride/uber-pet/" rel="noopener" target="_blank">Uber Pet（ドイツ）</a> <span class="small">2026年11月18日確認</span></p>
 <p>規定の詳細は近日公開予定です。介助犬は、障害者に関する法律上の別のカテゴリーです。</p>
 </section>
-<section id="bus">
+<section id="bus" class="bp-section">
 <h2>バス（BVGとFlixBus）</h2>
 <h3>BVG (Berlin)</h3>
 <p><span class="badge-off">公式規定</span> BVGの英語の運送約款（2026年11月10日確認）：同伴する動物は、安全を損なったり他の乗客に迷惑をかけたりしてはならず、疑わしい場合は係員が判断します。危険ではなく、機内持ち込み手荷物のような閉じた容器に入れた小型のペット（家猫の大きさまで）は持ち込めます。容器は他の乗客や物に悪影響を与えないものでなければなりません。そのような容器に入れない（または入れられない）犬も、リードと口輪を着ければ乗車できます。時刻表での告知により、特定の交通手段から犬が除外される場合もあります。盲導犬と訓練中の盲導犬は、これらの制限の対象外です。視覚障害者の盲導犬と障害者の補助犬（身分証明書に、約款で定める同伴者を連れて行く資格の証明が記載されている場合）は、常に乗車できます。動物を座席に乗せることはできません。<a href="https://www.bvg.de/en/subscriptions-and-tickets/conditions-of-carriage" rel="noopener" target="_blank">BVG：運送約款</a> · <a href="https://www.bvg.de/de/abos-und-tickets/mitnahmebestimmungen" rel="noopener" target="_blank">BVG：Mitnahmebestimmungen</a> <span class="small">2026年11月10日確認</span></p>
@@ -246,14 +320,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h3>FlixBus</h3>
 <p><span class="badge-off">公式規定</span> 「安全上の理由から、当社のバスではペットを輸送できません。唯一の例外は補助犬です。」外部のパートナーが運行する便の場合は規定が異なることがあります — 予約時にご確認ください。<a href="https://support.flixbus.com/global/en/pets-special-items" rel="noopener" target="_blank">FlixBus：ペットと特殊な荷物</a> <span class="small">2026年11月10日確認</span></p>
 </section>
-<section id="train">
+<section id="train" class="bp-section">
 <h2>鉄道（Deutsche BahnとEurostar）</h2>
 <h3>Deutsche Bahn</h3>
 <p><span class="badge-off">公式規定</span> DBのよくある質問「Wie kann ich mein Tier mit auf Reisen nehmen?」（2026年11月10日確認）：小動物（家猫の大きさまで）は、輸送用の容器に入れれば無料で持ち込めます。ボックスは座席の下か座席の上の荷物棚に収まる必要があります。大型犬など、容器に入れて手荷物として持ち込めない動物を連れて行く場合は、Flexpreis、地域列車のNormalpreis、長距離列車のSparpreiseについて運賃の半額を支払います。地域列車では、割引のチケット（ページではQuer-durchs-Land-TicketとLänder-Ticketsを挙げています）も利用できます。予約時に乗客の種類「Hund」（犬）を追加すると、料金が自動的に計算されます。犬の座席指定はできません。容器に入れずに移動する犬は、車内でリードと口輪を着けなければなりません。盲導犬と介助犬は口輪を着ける必要はありません。「B」の記載がある重度障害者手帳を提示した場合も同様です。DBはこのよくある質問でユーロの単一の金額を公表していません（規則は「運賃の半額」です）。<a href="https://www.bahn.de/faq/wie-kann-ich-mein-tier-mit-auf-reisen-nehmen" rel="noopener" target="_blank">Deutsche Bahnのよくある質問</a> <span class="small">2026年11月10日確認</span></p>
 <h3>Eurostar</h3>
 <p><span class="badge-off">公式規定</span> 英国とフランスのページと同じEurostarの運行会社の規則が適用されます：ロンドン発着の列車はペット不可（介助犬と介助猫のみ。少なくとも24時間前までに予約）。ベルギー、フランス、ドイツ、オランダの間のその他の路線ではペットを歓迎しており、6 kg未満の小動物は45 × 30 × 25 cmのキャリーに入れて無料、それより大きい犬は€30の「犬」料金（リードと口輪が必要）です。<a href="https://www.eurostar.com/uk-en/travel-info/travel-planning/travel-with-pets" rel="noopener" target="_blank">Eurostar：ペットとの移動</a> <span class="small">2026年11月10日確認</span></p>
 </section>
-<section id="airlines">
+<section id="airlines" class="bp-section">
 <h2>フライト — ドイツの航空会社とドイツへの入国</h2>
 <p>航空会社の客室と貨物室の規則は、ドイツの入国規則（EUの証明書またはパスポート、リスト掲載国／非掲載国の抗体価検査、指定された旅行者用の入国地点、HundVerbrEinfGによる犬種の輸入禁止）とは別のものです。Lufthansaは、英国やアイルランド行きを含む一部の路線で動物の予約を断る場合があるとも記載しています。</p>
 <h3>Lufthansa</h3>
@@ -265,7 +339,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p><span class="badge-off">公式規定</span> 客室：犬と猫の数には限りがあります。動物は、IATA生きた動物規則を満たす、閉じられ、通気性と防水性があり、施錠できる容器（55 × 40 × 23 cm以下（手荷物サイズ）、ボックスを含め最大8 kg、ボックス1つにつき動物1頭）の中にいなければなりません。ボックスは運賃の機内持ち込み手荷物の許容量とは別です。客室での輸送は出発の24時間前まで予約できます。A330neoのビジネスクラス、非常口の列、客室の仕切りの後ろの座席では利用できません。記入済みの受け入れチェックリストをチェックインに持参してください。運航会社のページにゾーン別に掲載されている客室の料金（片道1区間あたり。変更の可能性あり）：ゾーン1 €59.99（事前登録がない場合の空港での当日申し込みは€120）、ゾーン2と6 €74.99（当日申し込み€135）、ゾーン3、4、5、7 €99.99（当日申し込み€160）。ご利用の路線のゾーンはCondorのページでご確認ください — どの国がどのゾーンに属するかを推測しないでください。<a href="https://www.condor.com/de/flug-vorbereiten/gepaeck-tiere/tierbefoerderung/tiere-in-der-kabine.jsp" rel="noopener" target="_blank">Condor：Tiere in der Kabine</a> <span class="small">2026年11月10日確認</span></p>
 <p><span class="badge-off">公式規定</span> 貨物室：スペースに限りあり。IATA準拠のクレート。ボックス1つにつき動物1頭。出発の48時間前まで予約可能。Condorの直行便のみ（接続便からのクレートの積み替えは不可）。運航会社のページにゾーンとクレートの幅ごとに料金が掲載されています（片道1区間あたり）。例：ゾーン1 €79.99（幅55 cmまでのクレート）または€154.99（幅75 cmまで）。その他のゾーンはより高い料金帯で、事前登録がない場合の当日申し込みはさらに高くなります。エジプト：この目的地では貨物室での輸送はできません（ゾーン2の表に記載）。訓練を受けた介助犬：追加料金なし。<a href="https://www.condor.com/de/flug-vorbereiten/gepaeck-tiere/tierbefoerderung/tiere-im-frachtraum.jsp" rel="noopener" target="_blank">Condor：Tiere im Frachtraum</a> · <a href="https://www.condor.com/de/flug-vorbereiten/gepaeck-tiere/tierbefoerderung.jsp" rel="noopener" target="_blank">Condor：Tierbeförderung</a></p>
 </section>
-<section id="hotels">
+<section id="hotels" class="bp-section">
 <h2>ホテル</h2>
 <ul>
 <li><span class="badge-off">公式規定</span> Premier Innの英国のよくある質問（同じページで、英国、アイルランド、ドイツのホテルはグループの禁煙規則の対象であるとしています）によると、訓練を受けた介助犬を除き、ペットは宿泊できません。ドイツのPremier Innを予約する場合は、個々のホテルにご確認ください。<a href="https://www.premierinn.com/gb/en/faq/smoking-and-pets.html" rel="noopener" target="_blank">Premier Inn：喫煙とペットの規定</a></li>
@@ -273,27 +347,27 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><span class="badge-off">公式規定</span> Motel Oneのよくある質問（2026年11月10日確認）によると、予約時に申告すれば犬を歓迎しています。公表されている料金は、スイス（CHF 25）、英国（GBP 15）、ポーランド（PLN 40）、チェコ（CZK 250）、デンマーク（DKK 200）を除くすべての国で、動物1頭・1泊あたりEUR 15です。盲導犬、聴導犬、および同等の補助犬は常に無料です。<a href="https://www.motel-one.com/de/services/faq/" rel="noopener" target="_blank">Motel Oneのよくある質問（Sind Hunde willkommen?）</a> <span class="small">2026年11月10日確認</span></li>
 </ul>
 </section>
-<section aria-hidden="true" hidden="" id="parks">
+<section aria-hidden="true" hidden="" id="parks" class="bp-section">
 <h2>公園とドッグスペース</h2>
 <p>規定の詳細は近日公開予定です。訪れる場所の区役所（Bezirksamt）や公園のページと、地域のリードに関する規則をご確認ください。</p>
 </section>
-<section id="vets">
+<section id="vets" class="bp-section">
 <h2>獣医師</h2>
 <p>各拠点の動物病院の例は、上記の空港の表に掲載しています。ほとんどの第三国からは、引き続き指定された旅行者用の入国地点でペットを提示する必要があります（BMLEHのEinreiseorteのページを参照）。</p>
 </section>
-<section id="grooming">
+<section id="grooming" class="bp-section">
 <h2>グルーミング</h2>
 <p>ドイツのグルーミングサロンでは、Impfpass（ワクチン手帳。EUのペットパスポートも該当します）の提示を求められることが多いです。GroomRoom Berlinは料金を公開しており、ドイツ語と英語で対応しています。来店時にワクチン手帳を持参するよう求めています。海外の書類が認められるかどうかは記載されていません — 事前にお電話ください。現地未確認。<a href="https://www.groomroom.net/preise" rel="noopener" target="_blank">GroomRoom Berlinの料金</a></p>
 <p>グルーミングサロンの個別のページは掲載していません。規定の詳細は近日公開予定です。</p>
 <p><a href="/ja/grooming/">グルーミング一覧</a>もご覧ください。</p>
 </section>
-<section id="k9">
+<section id="k9" class="bp-section">
 <h2>K9・介助犬</h2>
 <p><span class="badge-off">公式規定</span> HundVerbrEinfVO 第2条：4週間以内の滞在の訪問者（特に旅行者）、および補助犬、介助犬、盲導犬、災害救助犬は、犬の確認に必要な書類を携帯し、目的または犬が危険でないことを証明できれば、通常は禁止されている犬を持ち込むことができます。書類は原本でなければならず、外国語の書類には認証されたドイツ語の翻訳が必要です。上記の入国規則の項目をご覧ください。<a href="https://www.gesetze-im-internet.de/hundverbreinfvo/__2.html" rel="noopener" target="_blank">HundVerbrEinfVO 第2条</a> <span class="small">2026年11月14日確認</span></p>
 <p>BVGでは、視覚障害者の盲導犬と障害者の補助犬（身分証明書に、約款で定める資格の証明が記載されている場合）は常に乗車でき、盲導犬と訓練中の盲導犬は一般のペットの制限の対象外です。VBBの運賃規則では、盲導犬、介助犬、および訓練中のそれらの犬は無料です。FlixBusはバスでペットを輸送していませんが、「唯一の例外は補助犬です」。Deutsche Bahnでは、盲導犬と介助犬は口輪を着ける必要がなく、「B」の記載がある重度障害者手帳を提示した場合も同様です。Lufthansaは介助犬を客室で無料で輸送します（48時間前の期限）。Eurowingsによると、介助犬は追加料金なしです。Condorによると、訓練を受けた介助犬は追加料金なしです。詳細とリンクは上記のバス、鉄道、フライトの項目をご覧ください。補助犬に関する全国共通の公式なタクシーの規則は確認できませんでした — タクシーの項目をご覧ください。</p>
 <p>EU域外の国からEUにペットを持ち込むための欧州委員会のガイドには、使役犬や警察犬について衛生規則を免除する別の規定は記載されていません。認められた補助犬として移動しない軍用犬や探知犬にも、通常の入国規則が必要です。公務の使役犬について特別な取り決めが必要な場合は、ドイツの所管当局にお尋ねください。<a href="https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en" rel="noopener" target="_blank">欧州委員会：EU域外の国からEUにペットを持ち込む</a> · <a href="/ja/k9/">K9ガイド</a>をご覧ください。<span class="small">2026年11月14日確認</span></p>
 </section>
-<section id="faq">
+<section id="faq" class="bp-section">
 <h2>FAQ</h2>
 
 <details class="pcg-faq"><summary>米国からドイツに行く場合、狂犬病の抗体価検査は必要ですか？</summary>
@@ -312,7 +386,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p><span class="badge-off">公式規定</span> この日に、犬、猫、フェレットとの私的な旅行に関するEUの新しい規則（委任規則（EU）2026/131）が始まりました。証明書の様式は実施規則（EU）2026/705に定められています。旧規則（EU）576/2013および577/2013は、もはや施行中の枠組みではありません。</p>
 </details>
 </section>
-<section id="usa-route-guide">
+<section id="usa-route-guide" class="bp-section">
 <aside class="plink-callout" data-plink-callout="1">
 <p>関連ガイド</p>
 <div class="plink-row">
@@ -321,6 +395,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </aside>
 </section>
 <p class="disc">法的助言・獣医学的助言ではありません。規則は変わります。BMLEH、税関、欧州委員会のページ、米国の旅行者はUSDA APHISとCDC、ご利用の航空会社にご確認ください。</p>
+<section class="bp-section ogm-airports" id="airport-guides">
+  <h2>国際空港（ペット入国）</h2>
+  <ul class="ogm-ap-list"><li class="ogm-ap ogm-ap--live"><a href="/ja/airport/FRA/"><strong>Frankfurt Airport (<span translate="no">FRA</span>)</strong> <span aria-hidden="true">→</span></a></li><li class="ogm-ap ogm-ap--live"><a href="/ja/airport/MUC/"><strong>Munich Airport (<span translate="no">MUC</span>)</strong> <span aria-hidden="true">→</span></a></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Berlin Brandenburg Airport (<span translate="no">BER</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Bremen Airport (<span translate="no">BRE</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Cologne Bonn Airport (<span translate="no">CGN</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Dresden Airport (<span translate="no">DRS</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Dortmund Airport (<span translate="no">DTM</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Düsseldorf Airport (<span translate="no">DUS</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Erfurt-Weimar Airport (<span translate="no">ERF</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Friedrichshafen Airport (<span translate="no">FDH</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Karlsruhe/Baden-Baden Airport (<span translate="no">FKB</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Münster Osnabrück Airport (<span translate="no">FMO</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Hannover Airport (<span translate="no">HAJ</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Hamburg Airport (<span translate="no">HAM</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Frankfurt-Hahn Airport (<span translate="no">HHN</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Lübeck Airport (<span translate="no">LBC</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Leipzig/Halle Airport (<span translate="no">LEJ</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Weeze Airport (<span translate="no">NRN</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Nuremberg Airport (<span translate="no">NUE</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Paderborn Lippstadt Airport (<span translate="no">PAD</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Saarbrücken Airport (<span translate="no">SCN</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Stuttgart Airport (<span translate="no">STR</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li></ul>
+</section>
 <aside class="ppc-trip-pass" id="us-germany-trip-pass" aria-label="US to Germany A-to-Z Trip Pass（英語PDF）">
 <p class="ppc-trip-pass__note">英語の13ページPDF · US → Germany A-to-Z Trip Pass · $14.99</p>
 <p class="ppc-trip-pass__sum">2026年10月のUSDA/EU規則、犬種制限と4週間の観光滞在ルール、ルフトハンザ FRA/MUCと獣医チェックリスト。</p>
@@ -335,10 +413,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><h4 data-i18n="site.foot.shop">ショップ＆コミュニティ</h4><ul><li><a data-i18n="site.nav.products" href="/ja/products/">製品</a></li><li><a data-i18n="nav.forum" href="/ja/forum/">フォーラム</a></li><li><a data-i18n="site.foot.stories" href="/ja/forum/pet-travel-stories/">体験談</a></li><li><a data-i18n="site.foot.pro" href="/ja/pro/">B2B Pet Desk</a></li></ul></div>
 <div><h4 data-i18n="site.foot.aboutcol">概要</h4><ul><li><a data-i18n="site.foot.about" href="/ja/about.html">概要と免責事項</a></li><li><a data-i18n="site.foot.terms" href="/ja/terms.html">利用規約</a></li><li><a data-i18n="site.foot.refund" href="/ja/refund-policy.html">返金ポリシー</a></li><li><a data-i18n="site.foot.privacy" href="/ja/privacy.html">プライバシー</a></li><li><a data-i18n="site.foot.contact" href="/ja/contact.html">お問い合わせ</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">旅行ブログ</a></li></ul></div>
 </div>
-<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. 無断転載を禁じます。コンテンツ、データ、デザイン、画像を書面による許可なく複製・転載することはできません。<a href="/ja/terms.html">利用規約</a>をご覧ください。</p></div></footer>
+<div class="wrap"><p class="disc"><span data-i18n="site.foot.aff">Amazonアソシエイトとして、当サイトは適格販売により収入を得ています。</span> © 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/ja/terms.html">Terms</a>.</p></div></footer>
 <script defer="" src="/assets/site-search.js?v=20261207name1"></script>
 <script defer="" src="/assets/ppc-header.js?v=20261110footerk9"></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261219p11"></script>
-<script src="/assets/js/ppc-metro.js?v=20261223lot2c" defer></script>
+<script src="/assets/js/ppc-metro.js?v=20261223pr58" defer></script>
 <script src="/assets/js/ppc-gumroad-click.js?v=20261214gc5" defer></script>
+<script>/* old-guide-migration 20261225: keep the sticky pill bar just under the sticky site header */
+(function(){function set(){var h=document.querySelector('header.top');var m=document.querySelector('.ppc-metro,.metro-strip');var top=0;if(h){var cs=getComputedStyle(h);if(cs.position==='sticky'||cs.position==='fixed')top=h.getBoundingClientRect().height;}document.documentElement.style.setProperty('--ogm-top',Math.round(top)+'px');}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',set);else set();window.addEventListener('resize',set);window.addEventListener('load',set);})();
+</script>
 </body></html>

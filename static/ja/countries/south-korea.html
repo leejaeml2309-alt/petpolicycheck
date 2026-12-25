@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html class="theme-law pcc-guide" data-ppc-locale="ja" data-section="law" lang="ja">
+<html class="theme-flight" data-ppc-locale="ja" data-section="flight" lang="ja">
 <head>
 <meta charset="utf-8"/>
 <script>/*ppc-pro-head 20261216: Pro plan stored on this device by the Desk -> class ppc-pro on <html> before first paint (no flash of promos/Amazon). Visitors: no class, no change.*/(function(){var h=document.documentElement;function P(){try{var s=JSON.parse(localStorage.getItem('petdesk')||'null'),p=JSON.parse(localStorage.getItem('pd_plan')||'null');return !!(s&&s.token&&p&&p.plan==='pro'&&Date.now()-(+p.at||0)<14*864e5)}catch(e){return false}}window.PPCProHead={sync:function(){try{h.classList.toggle('ppc-pro',P())}catch(e){}}};window.PPCProHead.sync()})();</script><style>html.ppc-pro .ppc-trip-pass,html.ppc-pro .pl2-passes,html.ppc-pro .pl2-pass,html.ppc-pro .tp-cta,html.ppc-pro .cc-b2b,html.ppc-pro .cc-prods,html.ppc-pro .c-prod,html.ppc-pro .ppc-amazon-sizes,html.ppc-pro .ppc-amz-specs,html.ppc-pro .ppc-xmas-products,html.ppc-pro a[href*="gumroad.com/l/"],html.ppc-pro a[href*="amazon.com"],html.ppc-pro a[href*="amazon.co."],html.ppc-pro a[href*="amzn.to"],html.ppc-pro [data-pro-hide],html.ppc-pro li:has(>a[href*="amazon."]:only-child),html.ppc-pro li:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p:has(>a[href*="amazon."]:only-child),html.ppc-pro p:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p.disc.small,html.ppc-pro p.cc-pdisc,html.ppc-pro p.pj4-disc,html.ppc-pro p.g-disc,html.ppc-pro .g-disc-bottom,html.ppc-pro [data-i18n="site.foot.aff"]{display:none!important}html.ppc-pro li:has(>a[href$="/trip-passes/"]),html.ppc-pro svg a[href$="/trip-passes/"],html.ppc-pro a.pl2-red[href$="/trip-passes/"]{display:none!important}html.ppc-pro body{padding-bottom:40px}html.ppc-pro body.intro-home .intro{top:var(--pp-ban,132px)!important;bottom:0!important;height:auto!important}@media print{html.ppc-pro body{padding-bottom:0}}</style>
@@ -92,8 +92,8 @@
 <link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
 <link href="/assets/css/ppc-pro-banner.css?v=20261110petdesk" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261225map">
-<link rel="stylesheet" href="/assets/css/pcc-top-answer.css?v=20261203t5">
-<link rel="stylesheet" href="/assets/css/pcc-country-guide.css?v=20261203g1">
+<link rel="stylesheet" href="/assets/css/pcc-jour6.css?v=20261204j6">
+<link rel="stylesheet" href="../../assets/css/pcc-boarding-pass.css?v=20261222a4">
 <!-- Meta Pixel Code (Meta Pixel 1150421140952610): loads only after the visitor accepts optional cookies in the cookie banner (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). No noscript pixel, so no hit without consent. -->
 <script>
 (function(){
@@ -119,11 +119,77 @@
 <!-- End Meta Pixel Code -->
 <link rel="stylesheet" href="/assets/css/pcc2-theme.css?v=20261225mob">
 <link rel="stylesheet" href="/assets/css/ppc-trip-pass.css?v=20261202tp2">
+<style>/* uae-country-fix 20261223: hero stacked in the ticket main column (injected section pill stays inside), dark headings on cream cards, readable table label column */
+.bp-page .bp-ticket__main{width:100%;box-sizing:border-box}
+.bp-page .bp-ticket{-webkit-mask-image:none;mask-image:none}
+.bp-page .bp-ticket .sec-eyebrow{display:none!important}/* country guide: no "Airlines" section pill */
+html[class*="theme-"] .bp-page .bp-section h2,html[class*="theme-"] .bp-page .bp-section h3{color:#0b2447!important}
+html[class*="theme-"] .bp-page .bp-cta-box h2{color:#f7f0de!important}
+html[class*="theme-"] .bp-page .bp-disclaimer h2{color:#d9b765!important}
+.bp-page h1,.bp-page h2{overflow-wrap:break-word;word-break:normal;white-space:normal!important}
+.bp-page .bp-tbl th,.bp-page .bp-tbl td{overflow-wrap:break-word;word-break:normal;white-space:normal!important;hyphens:manual}
+.bp-page .bp-tbl tbody th[scope="row"]{width:28%;min-width:180px;text-align:left}
+.bp-page .bp-tbl-wrap{max-width:100%;overflow-x:auto}
+@media(max-width:640px){.bp-page .bp-tbl{min-width:0!important;max-width:100%!important;width:100%!important;table-layout:fixed!important}.bp-page .bp-tbl tbody th[scope="row"]{width:36%;min-width:0}.bp-page .bp-tbl th,.bp-page .bp-tbl td{padding:.55rem .5rem}}
+</style>
+<style>/* old-guide-migration 20261225: legacy content blocks of the migrated guides rendered as the new template's cream bp-section cards (dark ink on cream), sticky one-line pill bar, airport guides block */
+.bp-page .ogm-pills{position:sticky;top:var(--ogm-top,0px);z-index:40;display:flex;flex-wrap:nowrap;align-items:center;gap:.45rem;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;margin:0 0 1rem;padding:.5rem .6rem;background:#0b1f3f;border:1px solid rgba(217,183,101,.45);border-radius:12px}
+.bp-page .ogm-pills a{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;min-height:36px;padding:.3rem .8rem;border-radius:999px;background:#f7f3e8;color:#0b2447;border:1px solid #cbb992;font-size:.84rem;font-weight:700;text-decoration:none}
+.bp-page .ogm-pills a:hover,.bp-page .ogm-pills a:focus-visible{background:#d9b765;color:#0b1719}
+.bp-page .bp-section[id],.bp-page section[id],.bp-page h2[id],.bp-page [id]{scroll-margin-top:calc(var(--ogm-top,0px) + 64px)}
+.bp-page>p,.bp-page>ul,.bp-page>h2,.bp-page>h3{color:#e9e2cf}
+.bp-page>p a,.bp-page>ul a{color:#f0d38a}
+.bp-page .bp-section{color:#13202a}
+.bp-page .bp-section p,.bp-page .bp-section li,.bp-page .bp-section dd,.bp-page .bp-section dt,.bp-page .bp-section td,.bp-page .bp-section figcaption,.bp-page .bp-section summary{color:#13202a}
+.bp-page .bp-section .small,.bp-page .bp-section .note,.bp-page .bp-section .mut,.bp-page .bp-section small{color:#3b4a55!important}
+.bp-page .bp-section h3,.bp-page .bp-section h4{color:#0b2447!important}
+.bp-page .bp-section a:not(.btn):not(.ppc-trip-pass__cta):not(.ppc-pro-banner__cta):not(.bp-cta-btn):not(.plink){color:#0d4666}
+.bp-page .bp-section .tablewrap,.bp-page .bp-section .bp-tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bp-page .bp-section table{width:100%;border-collapse:collapse;color:#13202a}
+.bp-page .bp-section table th,.bp-page .bp-section table td{color:#13202a;border-bottom:1px solid rgba(19,32,42,.13);background:transparent;vertical-align:top;text-align:left;overflow-wrap:break-word}
+.bp-page .bp-section table thead th{background:#e9e1cd;color:#0b2447}
+.bp-page .bp-section dl.kv dt{color:#0b2447;font-weight:700}
+.bp-page a[href^="http"],.bp-page a[href$=".pdf"]{overflow-wrap:anywhere}
+.bp-page td,.bp-page th,.bp-page li,.bp-page p,.bp-page dd{overflow-wrap:break-word;word-break:normal}
+.bp-page .bp-section table td:first-child,.bp-page .bp-section table th:first-child,.bp-page .bp-section table td:first-child a{overflow-wrap:normal!important;word-break:normal!important;white-space:nowrap}
+body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta,body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta span:not(.badge-off):not(.tqa-tag),body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta .ppc-ticket__arrow:not(.badge-off):not(.tqa-tag){color:#f3dc98!important}
+.bp-page .cc-steps li,.bp-page .cc-steps li *{color:#f7f4ec}
+.bp-page .cc-steps li a{color:#f0d38a!important}
+.bp-page .warn,.bp-page .usa-warn,.bp-page div.warn,.bp-page p.warn{background:#fff4d6!important;color:#3d2a00!important;border-left:4px solid #b8860b}
+.bp-page .warn *,.bp-page .usa-warn *{color:#3d2a00!important}
+.bp-page .warn a,.bp-page .usa-warn a{text-decoration:underline}
+.bp-page .usa-quick{background:#eef5ef!important;color:#13202a!important;border-left:4px solid #1e6b52}
+.bp-page .usa-quick *{color:#13202a!important}
+.bp-page .usa-quick h2{color:#0b2447!important}
+.bp-page .usa-quick a{color:#0d4666!important}
+.bp-page .bp-ticket .tqa-facts{list-style:none;margin:.4rem 0 .6rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.55rem}
+.bp-page .bp-ticket .tqa-facts li{background:#fffdf6;border:1px solid #d9cba6;border-radius:10px;padding:.55rem .7rem;display:flex;flex-direction:column;gap:.15rem}
+.bp-page .bp-ticket .tqa-facts .k{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4a5a66}
+.bp-page .bp-ticket .tqa-facts .v{font-weight:800;color:#0b2447}
+.bp-page .bp-ticket .tqa-facts .d{font-size:.84rem;color:#2c3a44}
+.bp-page .bp-ticket .pcg-tagrow{margin:.2rem 0 .4rem}
+.bp-page .bp-ticket .tqa-tag{display:inline-block;background:#0b2447;color:#f7f0de;border-radius:999px;padding:.15rem .6rem;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.bp-page .bp-ticket .pcg-note{font-size:.84rem;color:#3b4a55}
+.bp-page .bp-ticket .tqa-warn{margin:.3rem 0 .5rem;padding:.45rem .7rem .45rem 1.6rem;background:#fbe3df;border:1px solid #e3a3a8;border-radius:8px;color:#7a1c24;font-weight:700}
+.bp-page .bp-ticket .tqa-warn li{color:#7a1c24}
+.bp-page .bp-ticket .tqa-cta{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.bp-page .bp-ticket .bp-cta-btn.alt,.bp-page .bp-ticket a.alt{background:#0b2447;color:#f7f0de!important}
+.bp-page .ogm-ap-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.5rem}
+.bp-page .ogm-ap{border-radius:10px;padding:.5rem .7rem;line-height:1.35}
+.bp-page .ogm-ap--live{background:#e3f2ea;border:1.5px solid #1e6b52}
+.bp-page .ogm-ap--live a{color:#0b3d2c!important;text-decoration:none;font-weight:700}
+.bp-page .ogm-ap--live a:hover{text-decoration:underline}
+.bp-page .ogm-ap--soon{background:#ece7da;border:1.5px dashed #9a8c6a;color:#3b3426}
+.bp-page .ogm-ap__soon{display:inline-block;margin-left:.25rem;font-size:.76rem;font-weight:700;color:#4d4332;background:#e7e2d4;border:1px solid #c9be9f;border-radius:6px;padding:.05rem .4rem}
+.bp-page details.pcg-faq{border-top:1px solid rgba(19,32,42,.13);padding:.4rem 0}
+.bp-page details.pcg-faq summary{cursor:pointer;font-weight:700;color:#0b2447}
+@media (max-width:900px){.bp-page .ogm-pills{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.bp-page .ogm-pills a{flex:0 0 auto;white-space:nowrap}}
+</style>
 </head>
 <body class="v-c pcc2-theme pcc2-l1"><a class="skip" data-i18n="site.skip" href="#main">本文へスキップ</a>
 <header class="top"><div class="wrap">
 <a aria-label="PetPolicyCheck — ホーム" class="brand" href="/ja/"><span class="lbadge"><img alt="PetPolicyCheck" height="48" src="/assets/img/logo-mark-header.png" width="62"/></span></a>
-<nav aria-label="メイン" class="nav menu" id="site-menu"><a data-i18n="site.nav.map" href="/ja/?view=map">世界地図</a><a href="/ja/countries/usa.html#federal">法規</a><a href="/ja/vet-info/">獣医</a><a href="/ja/airlines/">飛行機</a><a href="/ja/hotels/">ホテル</a><a data-i18n="site.nav.grooming" href="/ja/grooming/">グルーミング</a><a data-i18n="site.nav.products" href="/products/gifts/" class="ppc-xmas-products" aria-label="製品 — ペットへのクリスマスギフト"><span class="ppc-xmas-lbl">製品</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a data-i18n="site.nav.rides" href="/ja/taxi/">移動</a><span aria-hidden="true" class="nav-group-sep"></span><a data-i18n="site.nav.forum" href="/ja/forum/">フォーラム</a><a href="/ja/k9/">K9</a><a href="/ja/veterans/#service-dog-support">補助犬</a><a class="nav-vet" data-i18n="site.nav.veterans" href="/ja/veterans/">退役軍人</a><a data-i18n="site.nav.adoptions" href="/adoptions/">里親</a><a data-i18n="site.nav.news" href="/news/">ニュース</a><a class="nav-biz" data-i18n="site.nav.pro" href="/ja/pro/">法人向け</a><a class="menu-only sub" href="/ja/#compare">比較</a><a class="menu-only sub" href="/ja/#gear">ガイド</a><a class="menu-only sub" href="/ja/updates.html">更新情報</a><a class="menu-only sub" href="/ja/about.html">概要</a></nav><button aria-controls="site-menu" aria-expanded="false" class="menu-btn" type="button"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><span data-i18n="site.nav.menu">メニュー</span></button>
+<nav aria-label="メイン" class="nav menu" id="site-menu"><a data-i18n="site.nav.map" href="/ja/?view=map">世界地図</a><a href="/ja/countries/usa.html#federal">法規</a><a href="/ja/vet-info/">獣医</a><a aria-current="page" href="/ja/airlines/">飛行機</a><a href="/ja/hotels/">ホテル</a><a data-i18n="site.nav.grooming" href="/ja/grooming/">グルーミング</a><a data-i18n="site.nav.products" href="/products/gifts/" class="ppc-xmas-products" aria-label="製品 — ペットへのクリスマスギフト"><span class="ppc-xmas-lbl">製品</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a data-i18n="site.nav.rides" href="/ja/taxi/">移動</a><span aria-hidden="true" class="nav-group-sep"></span><a data-i18n="site.nav.forum" href="/ja/forum/">フォーラム</a><a href="/ja/k9/">K9</a><a href="/ja/veterans/#service-dog-support">補助犬</a><a class="nav-vet" data-i18n="site.nav.veterans" href="/ja/veterans/">退役軍人</a><a data-i18n="site.nav.adoptions" href="/adoptions/">里親</a><a data-i18n="site.nav.news" href="/news/">ニュース</a><a class="nav-biz" data-i18n="site.nav.pro" href="/ja/pro/">法人向け</a><a class="menu-only sub" href="/ja/#compare">比較</a><a class="menu-only sub" href="/ja/#gear">ガイド</a><a class="menu-only sub" href="/ja/updates.html">更新情報</a><a class="menu-only sub" href="/ja/about.html">概要</a></nav><button aria-controls="site-menu" aria-expanded="false" class="menu-btn" type="button"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><span data-i18n="site.nav.menu">メニュー</span></button>
 </div></header><script>(function(){function init(){var m=document.getElementById('site-menu');if(!m)return;
 var T=[].slice.call(document.querySelectorAll('.top .menu-btn,[data-menu-trigger]')),last=null;if(!T.length)return;
 function set(o,f,t){m.classList.toggle('open',o);T.forEach(function(x){x.setAttribute('aria-expanded',o?'true':'false')});if(o){last=t||T[0];if(f){var a=m.querySelector('a');if(a)a.focus({preventScroll:true})}}else if(f&&last)last.focus()}
@@ -132,17 +198,25 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList
 document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target))set(false)});
 m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main">
-<nav class="crumbs"><a href="/ja/">ホーム</a> › 韓国</nav>
-<section class="tqa-hero pcg-hero"><p class="tqa-eyebrow">1号線 · 国別ガイド</p>
-<h1>韓国のペット旅行の規則：APQAによる犬と猫の輸入</h1>
-<p class="tqa-sub">犬・猫の公式入国ルール。出典と確認日は下記に掲載しています。</p></section>
-<section class="tqa-card pcg-express" aria-label="早わかりと次のステップ"><p class="pcg-tagrow"><span class="tqa-tag">早わかり</span> <span class="pcg-note">このページの公式ルールから抜粋。出発前に必ず当局と航空会社にご確認ください。</span></p>
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main id="main" class="wrap bp-page">
+<nav class="bp-crumbs"><a href="/ja/">ホーム</a> › 韓国</nav>
+
+<section class="bp-ticket" aria-label="早わかりと次のステップ">
+  <div class="bp-ticket__main">
+  <p class="bp-eyebrow">1号線 · 国別ガイド</p>
+  <h1>韓国のペット旅行の規則：APQAによる犬と猫の輸入</h1>
+  <p class="bp-verified">犬・猫の公式入国ルール。出典と確認日は下記に掲載しています。</p>
+<p class="pcg-tagrow"><span class="tqa-tag">早わかり</span> <span class="pcg-note">このページの公式ルールから抜粋。出発前に必ず当局と航空会社にご確認ください。</span></p>
 <ul class="tqa-facts"><li><span class="k">マイクロチップ</span><span class="v">ISO 11784/11785</span><span class="d">その他のチップは読み取り機を持参</span></li><li><span class="k">狂犬病・抗体検査</span><span class="v">抗体価0.5 IU/ml以上</span><span class="d">狂犬病清浄国以外からの生後90日以上。採血は24か月以内</span></li><li><span class="k">衛生証明書</span><span class="v">政府発行の証明書</span><span class="d">マイクロチップ番号と抗体検査結果の記載が必要</span></li><li><span class="k">検疫</span><span class="v">当日リリース</span><span class="d">書類と検査に問題がなければ。延長検疫は平均10日</span></li></ul>
-<div class="tqa-cta"><a class="tqa-btn" href="/ja/countries/south-korea-map.html">国別インタラクティブマップを開く</a><a class="tqa-btn" href="/ja/planner/">この旅を計画する</a></div></section>
+<div class="tqa-cta"><a class="bp-cta-btn" href="/ja/countries/south-korea-map.html">国別インタラクティブマップを開く</a><a class="bp-cta-btn" href="/ja/planner/">この旅を計画する</a></div>
+  </div>
+</section>
+
+<nav class="ogm-pills" aria-label="このページの内容"><a href="#entry-rules" title="入国規則（APQA）">入国規則（APQA）</a><a href="#return" title="米国への帰国">米国への帰国</a><a href="#taxi" title="ペット同伴可のタクシー">ペット同伴可のタクシー</a><a href="#train" title="鉄道">鉄道</a><a href="#airlines" title="フライト">フライト</a><a href="#hotels" title="ホテル">ホテル</a><a href="#vets" title="動物病院">動物病院</a><a href="#grooming" title="グルーミング">グルーミング</a><a href="#k9" title="K9・介助犬">K9・介助犬</a><a href="#related" title="関連ガイド">関連ガイド</a><a href="#faq" title="FAQ">FAQ</a><a href="#airport-guides" title="国際空港（ペット入国）">国際空港（ペット入国）</a></nav>
+
 <p class="lead">農林畜産検疫本部（APQA）は、大韓民国に犬や猫を持ち込むための公式の規則を定めています。要件は動物の月齢と、出発国が狂犬病清浄国に指定されているかどうかによって異なります。2026年11月14日確認。旅行前に必ずAPQAとご利用の航空会社にご確認ください。</p>
 <p class="small">以下の入国規則にはすべて<span class="badge-off">公式規定</span>のラベルを付けています。ここに掲載している内容は法的助言・獣医学的助言ではありません。</p>
-<section id="entry-rules">
+<section id="entry-rules" class="bp-section">
 <h2>入国規則（APQA）</h2>
 <p>当局：<a href="https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp" rel="noopener" target="_blank">APQA — 韓国に犬や猫を持ち込む</a>。<span class="small">2026年11月14日確認</span></p>
 <ul>
@@ -153,45 +227,45 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </ul>
 <p>既存のルートガイド<a href="/ja/routes/usa-to-south-korea.html">米国から韓国へ</a>もご覧ください。</p>
 </section>
-<section id="return">
+<section id="return" class="bp-section">
 <h2>米国への帰国</h2>
 <p><span class="badge-off">公式規定</span> 米国に入国する犬にはCDC Dog Import Formが必要で、月齢、マイクロチップ、健康に関する規則を満たす必要があります。犬が高リスク国にいた場合は、該当する書類も必要です。韓国は2026年4月15日付のCDCの犬の狂犬病高リスク国リストに記載されていません。搭乗前に最新のCDCのページでご確認ください。<a href="https://www.cdc.gov/importation/dogs/index.html" rel="noopener" target="_blank">CDC：米国に犬を持ち込む</a> · <a href="https://www.cdc.gov/importation/dogs/high-risk-countries.html" rel="noopener" target="_blank">CDCの高リスク国</a></p>
 </section>
-<section id="taxi">
+<section id="taxi" class="bp-section">
 <h2>ペット同伴可のタクシー</h2>
 <p><span class="badge-off">公式規定</span> 公式のEasy Law（法制処）のガイドによると、ペットがタクシーに乗れるかどうかは、旅客自動車運輸事業法第9条に基づき、タクシー事業者の運送約款または事業方針によって決まります。予約前に事業者にお尋ねください。<a href="https://www.easylaw.go.kr/CSP/CnpClsMain.laf?ccfNo=2&amp;cciNo=2&amp;cnpClsNo=2&amp;csmSeq=1809" rel="noopener" target="_blank">Easy Law：ペットとの公共交通機関の利用</a> <span class="small">2026年11月14日確認</span></p>
 <p><span class="badge-off">公式規定</span> 同じ公式ガイドによると、障害のある方が公式の補助犬表示を着けた補助犬を同伴している場合、公共交通機関はその犬を受け入れなければならず、拒否すると過料が科されることがあります（障害者福祉法第40条第3項、第90条第3項第3号）。このガイドで確認した公式ページの抜粋には、ウォンでの金額は記載されていません。</p>
 <p><span class="badge-off">公式規定</span> Kakao T Petは、Kakao Mobilityの公式のペット専用輸送サービスです。日時と場所を指定した予約や、時間貸しの予約ができます。公式の有料サービス料金のページ（2026年11月14日確認）では、一般予約の料金として基本料金KRW 8,000＋100 mごとにKRW 97、需要に応じた0.5～2.0倍の倍率、通行料が掲載されています。料金は予約画面で確定します（目的地の変更や経由地の追加で料金が変わる場合があります）。時間貸しの料金表も掲載されており、30分（15 km）KRW 35,000からです。Kakao Mobilityによると、ペットによって車両が汚れた場合、清掃費用はKakao Tが負担します。予約前にアプリで最新の料金表をご確認ください。<a href="https://www.kakaomobility.com/service-kakaot/pet" rel="noopener" target="_blank">Kakao T Pet</a> · <a href="https://policy.kakaomobility.com/viewer/?pageCode=PAID_SERVICE" rel="noopener" target="_blank">Kakao Mobility：有料サービスの料金</a> <span class="small">2026年11月14日確認</span></p>
 </section>
-<section id="train">
+<section id="train" class="bp-section">
 <h2>鉄道</h2>
 <p><span class="badge-off">公式規定</span> Easy Law（鉄道安全法とKorailの約款を引用）：列車にペットを持ち込むには、キャリーを含めペットが座席や通路を占有してはならず、動物が外に出ないよう専用のバッグやキャリーに入れ、狂犬病を含む必要なワクチン接種を済ませている必要があります。これらの安全措置をとらずにペットと乗車し、他の乗客に危害を与えた場合、列車から降ろされたり、500,000ウォン以下の過料が科されたりすることがあります。<a href="https://www.easylaw.go.kr/CSP/CnpClsMain.laf?ccfNo=2&amp;cciNo=2&amp;cnpClsNo=2&amp;csmSeq=1809" rel="noopener" target="_blank">Easy Law：ペットとの公共交通機関の利用</a> <span class="small">2026年11月14日確認</span></p>
 <p><span class="badge-off">公式規定</span> Korailの公式の旅客運送約款（2025年4月18日改正、第22条）では、他の人に危害や迷惑を与えず、必要なワクチン接種を済ませ、専用のバッグ（またはそれに相当するもの）に入れたペットの持ち込みを認めています。その他の動物は対象外です。条文によると、詳細なサイズと重量の制限はKorailのウェブサイトに掲載されているため、そちらでご確認ください。このガイドでは、条文にない重量や長さは記載していません。Korailの公式FAQも同じキャリーとワクチン接種（狂犬病を含む）の規則を記載し、別の座席が必要な場合は大人の運賃を購入する必要があるとしています。<a href="https://www.korail.com/file/cubedata/COMMON/jfile/202504/18/2025041819647fb8f38770.pdf" rel="noopener" target="_blank">Korailの旅客運送約款（PDF、2025年4月18日）</a> · <a href="https://info.korail.com/info/selectBbsNttList.do?bbsNo=205&amp;integrDeptCode=&amp;key=817&amp;pageIndex=1&amp;searchCnd=SJ&amp;searchCtgry=&amp;searchKrwd=%EB%B0%98%EB%A0%A4%EB%8F%99%EB%AC%BC" rel="noopener" target="_blank">伴侶動物に関するKorailの公式FAQ</a> <span class="small">2026年11月14日確認</span></p>
 <p><span class="badge-off">公式規定</span> ソウル交通公社の1～8号線の旅客運送約款（2026年3月7日改正、第35条）は、駅構内と車内への動物の持ち込みを禁止していますが、次の例外があります：専用のキャリーに入れて外から見えないようにし、不快なにおいのない少数の鳥、小さな昆虫、小型のペット、および公式の補助犬表示を着けた補助犬。<a href="http://www.seoulmetro.co.kr/kr/page.do?menuIdx=528" rel="noopener" target="_blank">ソウル交通公社：旅客運送約款（1～8号線）</a> <span class="small">2026年11月14日確認</span></p>
 <p><span class="badge-off">公式規定</span> SR（SRTの運営会社）の2022年8月8日付の公式のお知らせ：ペットのために別の座席を予約することはできません。動物は手荷物として、キャリーに入れて膝の上か足元に置き、座席や通路を占有してはなりません。受け付けるのは体長60 cm以下の小型のペットのみで、動物とキャリーの合計重量は10 kgを超えてはなりません。狂犬病を含む必要なワクチン接種が求められます。視覚・聴覚・身体に障害のある方の補助犬は、キャリーなしで乗車できます。そのお知らせに記載された闘犬種（土佐犬、ドーベルマン、シェパード、ピットブル）、猛禽類、げっ歯類、爬虫類、家禽、家畜は受け付けていません。旅行前に、そのお知らせが現在の運送約款を反映しているかご確認ください。<a href="https://www.srail.or.kr/cms/article/view.do?pageId=KR0502000000&amp;postNo=792" rel="noopener" target="_blank">ペットに関するSRのお知らせ（2022年8月8日）</a></p>
 </section>
-<section id="airlines">
+<section id="airlines" class="bp-section">
 <h2>フライト</h2>
 <p><span class="badge-off">公式規定</span> アシアナ航空（公式英語ページ、2026年11月14日確認）：大人の乗客1人につき、機内にペット1頭、受託手荷物としてペット2頭まで持ち込めます。子どもは機内にペットを同伴できません。機内の場合、ペットと容器の合計重量は7 kgを超えてはならず、容器は高さ21 cm、幅32 cm、長さ45 cm以下で、座席の下に収まる必要があります。受託手荷物の場合、ペットとケージの合計重量は45 kg以下、ケージの3辺の合計は285 cm以下、高さは84 cm以下である必要があります（32 kgを含む、より低い重量制限を適用する国もあります）。ペットは無料手荷物許容量に含まれず、別途料金がかかります。公表されている料金には、ICN–米国路線で、ケージを含め32 kgまではKRW 200,000（USD 200）、32 kgから45 kgまではKRW 400,000（USD 400）があります — 米国以外の路線を含め、運航会社のページで最新の料金表をご確認ください。<a href="https://flyasiana.com/C/US/EN/contents/traveling-with-pets" rel="noopener" target="_blank">アシアナ航空：ペットとのご旅行</a></p>
 <p>航空会社のページ<a href="/ja/airlines/korean-air.html">Korean Air</a>もご覧ください。Korean Air（公式ページを2026年12月15日に確認）：犬と猫は事前承認を受けた場合に限り客室に同伴できます（国際線は出発の48時間前まで）。客室：ペットとキャリーの合計7 kgまで、キャリーは32 × 45 × 19 cm以内。受託手荷物：ペットとケージの合計45 kgまで。米国↔韓国を含む長距離路線で、客室または受託手荷物、32 kg以下の場合：ケージ1個につき片道300米ドル／300,000ウォン。英国発着便では、客室および受託手荷物でのペットの輸送はできません。<a href="https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets" rel="noopener" target="_blank">Korean Air：ペットとの旅行</a>・<a href="https://www.koreanair.com/contents/footer/others/service-fees" rel="noopener" target="_blank">Korean Air：サービス料金</a></p>
 </section>
-<section id="hotels">
+<section id="hotels" class="bp-section">
 <h2>ホテル</h2>
 <p>全国的なホテルチェーンのペット料金表は確認できませんでした。一般のペットの受け入れと料金は各ホテルが定めています。予約時にご確認ください。公共交通機関や一般に開かれた場所での補助犬については、タクシーとK9の項目をご覧ください。</p>
 </section>
-<section id="vets">
+<section id="vets" class="bp-section">
 <h2>動物病院</h2>
 <p>このガイドで確認したAPQAの輸入のページには、全国の動物病院の一覧は掲載されていません。韓国で獣医師を探すには、ご宿泊のホテルにお尋ねいただくか、<a href="/ja/vet-info/">獣医情報ガイド</a>をご覧ください。</p>
 </section>
-<section id="grooming">
+<section id="grooming" class="bp-section">
 <h2>グルーミング</h2>
 <p>全国的なグルーミングの料金表や、日付入りのワクチン規定を持つ具体的なサロンは確認できませんでした。事前にお電話ください。<a href="/ja/grooming/">グルーミングのディレクトリ</a>もご覧ください。</p>
 </section>
-<section id="k9">
+<section id="k9" class="bp-section">
 <h2>K9・介助犬</h2>
 <p><span class="badge-off">公式規定</span> Easy Lawによると、公式の補助犬表示を着けた補助犬を同伴する障害のある方は、公共交通機関で受け入れられなければならず、拒否すると過料が科されることがあります。SRの公式のお知らせでは、視覚・聴覚・身体に障害のある方の補助犬は、キャリーなしでSRTに乗車できます。このガイドで確認したAPQAの輸入のページには、使役犬や警察犬について通常の衛生規則を免除する規定は掲載されていません。上記のタクシーと鉄道の項目をご覧ください。<a href="https://www.easylaw.go.kr/CSP/CnpClsMain.laf?ccfNo=2&amp;cciNo=2&amp;cnpClsNo=2&amp;csmSeq=1809" rel="noopener" target="_blank">Easy Law</a> · <a href="https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp" rel="noopener" target="_blank">APQA</a> · <a href="/ja/k9/">K9ガイド</a>。<span class="small">2026年11月14日確認</span></p>
 </section>
-<section id="related">
+<section id="related" class="bp-section">
 <h2>関連ガイド</h2>
 <ul>
 <li><a href="/ja/countries/south-korea-map.html">韓国の行政区域マップ</a></li>
@@ -202,7 +276,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><a href="/ja/grooming/">グルーミング施設一覧</a></li>
 </ul>
 </section>
-<section id="faq">
+<section id="faq" class="bp-section">
 <h2>FAQ</h2>
 
 <details class="pcg-faq"><summary>韓国に到着したその日に犬は解放されますか？</summary>
@@ -212,6 +286,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <details class="pcg-faq"><summary>大型犬はキャリーなしでSRTに乗れますか？</summary>
 <p><span class="badge-off">公式規定</span> 2022年8月8日付のSRの公式のお知らせによると、一般のペットとしては乗れません（最大体長60 cm、動物とキャリーの合計重量10 kg、キャリーに入れること）。視覚・聴覚・身体に障害のある方の補助犬は、キャリーなしで乗車できます。旅行前に最新の条件をご確認ください。<span class="small">2026年11月14日確認</span></p>
 </details>
+</section>
+<section class="bp-section ogm-airports" id="airport-guides">
+  <h2>国際空港（ペット入国）</h2>
+  <ul class="ogm-ap-list"><li class="ogm-ap ogm-ap--live"><a href="/ja/airport/ICN/"><strong>Incheon International Airport (<span translate="no">ICN</span>)</strong> <span aria-hidden="true">→</span></a></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Gimpo International Airport (<span translate="no">GMP</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Gimhae International Airport (<span translate="no">PUS</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li></ul>
 </section>
 <aside class="ppc-trip-pass" id="us-south-korea-trip-pass" aria-label="US to South Korea A-to-Z Trip Pass（英語PDF）">
 <p class="ppc-trip-pass__note">英語の13ページPDF · US → South Korea A-to-Z Trip Pass · $14.99</p>
@@ -227,10 +305,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><h4 data-i18n="site.foot.shop">ショップ＆コミュニティ</h4><ul><li><a data-i18n="site.nav.products" href="/ja/products/">製品</a></li><li><a data-i18n="nav.forum" href="/ja/forum/">フォーラム</a></li><li><a data-i18n="site.foot.stories" href="/ja/forum/pet-travel-stories/">体験談</a></li><li><a data-i18n="site.foot.pro" href="/ja/pro/">B2B Pet Desk</a></li></ul></div>
 <div><h4 data-i18n="site.foot.aboutcol">概要</h4><ul><li><a data-i18n="site.foot.about" href="/ja/about.html">概要と免責事項</a></li><li><a data-i18n="site.foot.terms" href="/ja/terms.html">利用規約</a></li><li><a data-i18n="site.foot.refund" href="/ja/refund-policy.html">返金ポリシー</a></li><li><a data-i18n="site.foot.privacy" href="/ja/privacy.html">プライバシー</a></li><li><a data-i18n="site.foot.contact" href="/ja/contact.html">お問い合わせ</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">旅行ブログ</a></li></ul></div>
 </div>
-<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. 無断転載を禁じます。コンテンツ、データ、デザイン、画像を書面による許可なく複製・転載することはできません。<a href="/ja/terms.html">利用規約</a>をご覧ください。</p></div></footer>
+<div class="wrap"><p class="disc"><span data-i18n="site.foot.aff">Amazonアソシエイトとして、当サイトは適格販売により収入を得ています。</span> © 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/ja/terms.html">Terms</a>.</p></div></footer>
 <script defer="" src="/assets/site-search.js?v=20261207name1"></script>
-<script defer="" src="/assets/ppc-header.js?v=20261111itespguides"></script>
+<script defer="" src="/assets/ppc-header.js?v=20261110footerk9"></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261219p11"></script>
-<script src="/assets/js/ppc-metro.js?v=20261223lot2c" defer></script>
+<script src="/assets/js/ppc-metro.js?v=20261223pr58" defer></script>
 <script src="/assets/js/ppc-gumroad-click.js?v=20261214gc5" defer></script>
+<script>/* old-guide-migration 20261225: keep the sticky pill bar just under the sticky site header */
+(function(){function set(){var h=document.querySelector('header.top');var m=document.querySelector('.ppc-metro,.metro-strip');var top=0;if(h){var cs=getComputedStyle(h);if(cs.position==='sticky'||cs.position==='fixed')top=h.getBoundingClientRect().height;}document.documentElement.style.setProperty('--ogm-top',Math.round(top)+'px');}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',set);else set();window.addEventListener('resize',set);window.addEventListener('load',set);})();
+</script>
 </body></html>

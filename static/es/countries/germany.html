@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="theme-law pcc-guide" data-ppc-locale="es" lang="es" data-section="law">
+<html class="theme-flight" data-ppc-locale="es" lang="es" data-section="flight">
 <head>
 <meta charset="utf-8"/>
 <script>/*ppc-pro-head 20261216: Pro plan stored on this device by the Desk -> class ppc-pro on <html> before first paint (no flash of promos/Amazon). Visitors: no class, no change.*/(function(){var h=document.documentElement;function P(){try{var s=JSON.parse(localStorage.getItem('petdesk')||'null'),p=JSON.parse(localStorage.getItem('pd_plan')||'null');return !!(s&&s.token&&p&&p.plan==='pro'&&Date.now()-(+p.at||0)<14*864e5)}catch(e){return false}}window.PPCProHead={sync:function(){try{h.classList.toggle('ppc-pro',P())}catch(e){}}};window.PPCProHead.sync()})();</script><style>html.ppc-pro .ppc-trip-pass,html.ppc-pro .pl2-passes,html.ppc-pro .pl2-pass,html.ppc-pro .tp-cta,html.ppc-pro .cc-b2b,html.ppc-pro .cc-prods,html.ppc-pro .c-prod,html.ppc-pro .ppc-amazon-sizes,html.ppc-pro .ppc-amz-specs,html.ppc-pro .ppc-xmas-products,html.ppc-pro a[href*="gumroad.com/l/"],html.ppc-pro a[href*="amazon.com"],html.ppc-pro a[href*="amazon.co."],html.ppc-pro a[href*="amzn.to"],html.ppc-pro [data-pro-hide],html.ppc-pro li:has(>a[href*="amazon."]:only-child),html.ppc-pro li:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p:has(>a[href*="amazon."]:only-child),html.ppc-pro p:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p.disc.small,html.ppc-pro p.cc-pdisc,html.ppc-pro p.pj4-disc,html.ppc-pro p.g-disc,html.ppc-pro .g-disc-bottom,html.ppc-pro [data-i18n="site.foot.aff"]{display:none!important}html.ppc-pro li:has(>a[href$="/trip-passes/"]),html.ppc-pro svg a[href$="/trip-passes/"],html.ppc-pro a.pl2-red[href$="/trip-passes/"]{display:none!important}html.ppc-pro body{padding-bottom:40px}html.ppc-pro body.intro-home .intro{top:var(--pp-ban,132px)!important;bottom:0!important;height:auto!important}@media print{html.ppc-pro body{padding-bottom:0}}</style>
@@ -84,9 +84,9 @@
 <link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
 <link href="/assets/css/ppc-pro-banner.css?v=20261110petdesk" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261225map"/>
+<link rel="stylesheet" href="/assets/css/pcc-jour6.css?v=20261204j6">
+<link rel="stylesheet" href="../../assets/css/pcc-boarding-pass.css?v=20261222a4">
 <link rel="stylesheet" href="/assets/css/ppc-trip-pass.css?v=20261202tp2"/>
-<link rel="stylesheet" href="/assets/css/pcc-top-answer.css?v=20261203t5">
-<link rel="stylesheet" href="/assets/css/pcc-country-guide.css?v=20261203g1">
 <!-- Meta Pixel Code (Meta Pixel 1150421140952610): loads only after the visitor accepts optional cookies in the cookie banner (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). No noscript pixel, so no hit without consent. -->
 <script>
 (function(){
@@ -111,11 +111,77 @@
 </script>
 <!-- End Meta Pixel Code -->
 <link rel="stylesheet" href="/assets/css/pcc2-theme.css?v=20261225mob">
+<style>/* uae-country-fix 20261223: hero stacked in the ticket main column (injected section pill stays inside), dark headings on cream cards, readable table label column */
+.bp-page .bp-ticket__main{width:100%;box-sizing:border-box}
+.bp-page .bp-ticket{-webkit-mask-image:none;mask-image:none}
+.bp-page .bp-ticket .sec-eyebrow{display:none!important}/* country guide: no "Airlines" section pill */
+html[class*="theme-"] .bp-page .bp-section h2,html[class*="theme-"] .bp-page .bp-section h3{color:#0b2447!important}
+html[class*="theme-"] .bp-page .bp-cta-box h2{color:#f7f0de!important}
+html[class*="theme-"] .bp-page .bp-disclaimer h2{color:#d9b765!important}
+.bp-page h1,.bp-page h2{overflow-wrap:break-word;word-break:normal;white-space:normal!important}
+.bp-page .bp-tbl th,.bp-page .bp-tbl td{overflow-wrap:break-word;word-break:normal;white-space:normal!important;hyphens:manual}
+.bp-page .bp-tbl tbody th[scope="row"]{width:28%;min-width:180px;text-align:left}
+.bp-page .bp-tbl-wrap{max-width:100%;overflow-x:auto}
+@media(max-width:640px){.bp-page .bp-tbl{min-width:0!important;max-width:100%!important;width:100%!important;table-layout:fixed!important}.bp-page .bp-tbl tbody th[scope="row"]{width:36%;min-width:0}.bp-page .bp-tbl th,.bp-page .bp-tbl td{padding:.55rem .5rem}}
+</style>
+<style>/* old-guide-migration 20261225: legacy content blocks of the migrated guides rendered as the new template's cream bp-section cards (dark ink on cream), sticky one-line pill bar, airport guides block */
+.bp-page .ogm-pills{position:sticky;top:var(--ogm-top,0px);z-index:40;display:flex;flex-wrap:nowrap;align-items:center;gap:.45rem;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;margin:0 0 1rem;padding:.5rem .6rem;background:#0b1f3f;border:1px solid rgba(217,183,101,.45);border-radius:12px}
+.bp-page .ogm-pills a{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;min-height:36px;padding:.3rem .8rem;border-radius:999px;background:#f7f3e8;color:#0b2447;border:1px solid #cbb992;font-size:.84rem;font-weight:700;text-decoration:none}
+.bp-page .ogm-pills a:hover,.bp-page .ogm-pills a:focus-visible{background:#d9b765;color:#0b1719}
+.bp-page .bp-section[id],.bp-page section[id],.bp-page h2[id],.bp-page [id]{scroll-margin-top:calc(var(--ogm-top,0px) + 64px)}
+.bp-page>p,.bp-page>ul,.bp-page>h2,.bp-page>h3{color:#e9e2cf}
+.bp-page>p a,.bp-page>ul a{color:#f0d38a}
+.bp-page .bp-section{color:#13202a}
+.bp-page .bp-section p,.bp-page .bp-section li,.bp-page .bp-section dd,.bp-page .bp-section dt,.bp-page .bp-section td,.bp-page .bp-section figcaption,.bp-page .bp-section summary{color:#13202a}
+.bp-page .bp-section .small,.bp-page .bp-section .note,.bp-page .bp-section .mut,.bp-page .bp-section small{color:#3b4a55!important}
+.bp-page .bp-section h3,.bp-page .bp-section h4{color:#0b2447!important}
+.bp-page .bp-section a:not(.btn):not(.ppc-trip-pass__cta):not(.ppc-pro-banner__cta):not(.bp-cta-btn):not(.plink){color:#0d4666}
+.bp-page .bp-section .tablewrap,.bp-page .bp-section .bp-tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bp-page .bp-section table{width:100%;border-collapse:collapse;color:#13202a}
+.bp-page .bp-section table th,.bp-page .bp-section table td{color:#13202a;border-bottom:1px solid rgba(19,32,42,.13);background:transparent;vertical-align:top;text-align:left;overflow-wrap:break-word}
+.bp-page .bp-section table thead th{background:#e9e1cd;color:#0b2447}
+.bp-page .bp-section dl.kv dt{color:#0b2447;font-weight:700}
+.bp-page a[href^="http"],.bp-page a[href$=".pdf"]{overflow-wrap:anywhere}
+.bp-page td,.bp-page th,.bp-page li,.bp-page p,.bp-page dd{overflow-wrap:break-word;word-break:normal}
+.bp-page .bp-section table td:first-child,.bp-page .bp-section table th:first-child,.bp-page .bp-section table td:first-child a{overflow-wrap:normal!important;word-break:normal!important;white-space:nowrap}
+body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta,body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta span:not(.badge-off):not(.tqa-tag),body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta .ppc-ticket__arrow:not(.badge-off):not(.tqa-tag){color:#f3dc98!important}
+.bp-page .cc-steps li,.bp-page .cc-steps li *{color:#f7f4ec}
+.bp-page .cc-steps li a{color:#f0d38a!important}
+.bp-page .warn,.bp-page .usa-warn,.bp-page div.warn,.bp-page p.warn{background:#fff4d6!important;color:#3d2a00!important;border-left:4px solid #b8860b}
+.bp-page .warn *,.bp-page .usa-warn *{color:#3d2a00!important}
+.bp-page .warn a,.bp-page .usa-warn a{text-decoration:underline}
+.bp-page .usa-quick{background:#eef5ef!important;color:#13202a!important;border-left:4px solid #1e6b52}
+.bp-page .usa-quick *{color:#13202a!important}
+.bp-page .usa-quick h2{color:#0b2447!important}
+.bp-page .usa-quick a{color:#0d4666!important}
+.bp-page .bp-ticket .tqa-facts{list-style:none;margin:.4rem 0 .6rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.55rem}
+.bp-page .bp-ticket .tqa-facts li{background:#fffdf6;border:1px solid #d9cba6;border-radius:10px;padding:.55rem .7rem;display:flex;flex-direction:column;gap:.15rem}
+.bp-page .bp-ticket .tqa-facts .k{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4a5a66}
+.bp-page .bp-ticket .tqa-facts .v{font-weight:800;color:#0b2447}
+.bp-page .bp-ticket .tqa-facts .d{font-size:.84rem;color:#2c3a44}
+.bp-page .bp-ticket .pcg-tagrow{margin:.2rem 0 .4rem}
+.bp-page .bp-ticket .tqa-tag{display:inline-block;background:#0b2447;color:#f7f0de;border-radius:999px;padding:.15rem .6rem;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.bp-page .bp-ticket .pcg-note{font-size:.84rem;color:#3b4a55}
+.bp-page .bp-ticket .tqa-warn{margin:.3rem 0 .5rem;padding:.45rem .7rem .45rem 1.6rem;background:#fbe3df;border:1px solid #e3a3a8;border-radius:8px;color:#7a1c24;font-weight:700}
+.bp-page .bp-ticket .tqa-warn li{color:#7a1c24}
+.bp-page .bp-ticket .tqa-cta{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.bp-page .bp-ticket .bp-cta-btn.alt,.bp-page .bp-ticket a.alt{background:#0b2447;color:#f7f0de!important}
+.bp-page .ogm-ap-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.5rem}
+.bp-page .ogm-ap{border-radius:10px;padding:.5rem .7rem;line-height:1.35}
+.bp-page .ogm-ap--live{background:#e3f2ea;border:1.5px solid #1e6b52}
+.bp-page .ogm-ap--live a{color:#0b3d2c!important;text-decoration:none;font-weight:700}
+.bp-page .ogm-ap--live a:hover{text-decoration:underline}
+.bp-page .ogm-ap--soon{background:#ece7da;border:1.5px dashed #9a8c6a;color:#3b3426}
+.bp-page .ogm-ap__soon{display:inline-block;margin-left:.25rem;font-size:.76rem;font-weight:700;color:#4d4332;background:#e7e2d4;border:1px solid #c9be9f;border-radius:6px;padding:.05rem .4rem}
+.bp-page details.pcg-faq{border-top:1px solid rgba(19,32,42,.13);padding:.4rem 0}
+.bp-page details.pcg-faq summary{cursor:pointer;font-weight:700;color:#0b2447}
+@media (max-width:900px){.bp-page .ogm-pills{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.bp-page .ogm-pills a{flex:0 0 auto;white-space:nowrap}}
+</style>
 </head>
 <body class="v-c pcc2-theme pcc2-l1"><a class="skip" data-i18n="site.skip" href="#main">Saltar al contenido</a>
 <header class="top"><div class="wrap">
 <a aria-label="PetPolicyCheck — Inicio" class="brand" href="/es/"><span class="lbadge"><img alt="PetPolicyCheck" height="48" src="/assets/img/logo-mark-header.png" width="62"/></span></a>
-<nav aria-label="Principal" class="nav menu" id="site-menu"><a data-i18n="site.nav.map" href="/es/?view=map">Mapa mundial</a><a href="/es/countries/usa.html#federal">Leyes</a><a href="/es/vet-info/">Veterinario</a><a href="/es/airlines/">Avión</a><a href="/es/hotels/">Hotel</a><a data-i18n="site.nav.grooming" href="/es/grooming/">Peluquería</a><a data-i18n="site.nav.products" href="/es/products/gifts/" class="ppc-xmas-products" aria-label="Productos — Regalos de Navidad para mascotas"><span class="ppc-xmas-lbl">Productos</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewbox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"></path><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"></path><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"></rect><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"></circle><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"></circle><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"></circle></svg></a><a data-i18n="site.nav.rides" href="/es/taxi/">Traslados</a><span aria-hidden="true" class="nav-group-sep"></span><a data-i18n="site.nav.forum" href="/es/forum/">Foro</a><a href="/es/k9/">K9</a><a href="/es/veterans/#service-dog-support">Perros de servicio</a><a class="nav-vet" data-i18n="site.nav.veterans" href="/es/veterans/">Veteranos</a><a href="/es/adoptions/" data-i18n="site.nav.adoptions">Adopciones</a><a href="/es/news/" data-i18n="site.nav.news">Noticias</a><a class="nav-biz" data-i18n="site.nav.pro" href="/es/pro/">Para empresas</a><a class="menu-only sub" href="/es/#compare">Comparar</a><a class="menu-only sub" href="/es/#gear">Guías</a><a class="menu-only sub" href="/es/updates.html">Actualizaciones</a><a class="menu-only sub" href="/es/about.html">Acerca de</a></nav><button aria-controls="site-menu" aria-expanded="false" class="menu-btn" type="button"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><span data-i18n="site.nav.menu">Menú</span></button>
+<nav aria-label="Principal" class="nav menu" id="site-menu"><a data-i18n="site.nav.map" href="/es/?view=map">Mapa mundial</a><a href="/es/countries/usa.html#federal">Leyes</a><a href="/es/vet-info/">Veterinario</a><a aria-current="page" href="/es/airlines/">Avión</a><a href="/es/hotels/">Hotel</a><a data-i18n="site.nav.grooming" href="/es/grooming/">Peluquería</a><a data-i18n="site.nav.products" href="/es/products/gifts/" class="ppc-xmas-products" aria-label="Productos — Regalos de Navidad para mascotas"><span class="ppc-xmas-lbl">Productos</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewbox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"></path><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"></path><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"></rect><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"></circle><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"></circle><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"></circle></svg></a><a data-i18n="site.nav.rides" href="/es/taxi/">Traslados</a><span aria-hidden="true" class="nav-group-sep"></span><a data-i18n="site.nav.forum" href="/es/forum/">Foro</a><a href="/es/k9/">K9</a><a href="/es/veterans/#service-dog-support">Perros de servicio</a><a class="nav-vet" data-i18n="site.nav.veterans" href="/es/veterans/">Veteranos</a><a href="/es/adoptions/" data-i18n="site.nav.adoptions">Adopciones</a><a href="/es/news/" data-i18n="site.nav.news">Noticias</a><a class="nav-biz" data-i18n="site.nav.pro" href="/es/pro/">Para empresas</a><a class="menu-only sub" href="/es/#compare">Comparar</a><a class="menu-only sub" href="/es/#gear">Guías</a><a class="menu-only sub" href="/es/updates.html">Actualizaciones</a><a class="menu-only sub" href="/es/about.html">Acerca de</a></nav><button aria-controls="site-menu" aria-expanded="false" class="menu-btn" type="button"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><span data-i18n="site.nav.menu">Menú</span></button>
 </div></header><script>(function(){function init(){var m=document.getElementById('site-menu');if(!m)return;
 var T=[].slice.call(document.querySelectorAll('.top .menu-btn,[data-menu-trigger]')),last=null;if(!T.length)return;
 function set(o,f,t){m.classList.toggle('open',o);T.forEach(function(x){x.setAttribute('aria-expanded',o?'true':'false')});if(o){last=t||T[0];if(f){var a=m.querySelector('a');if(a)a.focus({preventScroll:true})}}else if(f&&last)last.focus()}
@@ -124,21 +190,29 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList
 document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target))set(false)});
 m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main">
-<nav class="crumbs"><a href="/es/">Inicio</a> › Alemania</nav>
-<section class="tqa-hero pcg-hero"><p class="tqa-eyebrow">Línea 1 · Guía de país</p>
-<h1>Normas para viajar con mascotas a Alemania: entrada en la UE, puntos designados y prohibición de importar ciertas razas</h1>
-<p class="tqa-sub">Normas oficiales de entrada de perros y gatos, con fuentes y fechas de verificación más abajo.</p></section>
-<section class="tqa-card pcg-express" aria-label="Resumen exprés y próximos pasos"><p class="pcg-tagrow"><span class="tqa-tag">Resumen exprés</span> <span class="pcg-note">Extraído de las normas oficiales de esta página. Confirme siempre con la autoridad y su aerolínea antes de volar.</span></p>
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main id="main" class="wrap bp-page">
+<nav class="bp-crumbs"><a href="/es/">Inicio</a> › Alemania</nav>
+
+<section class="bp-ticket" aria-label="Resumen exprés y próximos pasos">
+  <div class="bp-ticket__main">
+  <p class="bp-eyebrow">Línea 1 · Guía de país</p>
+  <h1>Normas para viajar con mascotas a Alemania: entrada en la UE, puntos designados y prohibición de importar ciertas razas</h1>
+  <p class="bp-verified">Normas oficiales de entrada de perros y gatos, con fuentes y fechas de verificación más abajo.</p>
+<p class="pcg-tagrow"><span class="tqa-tag">Resumen exprés</span> <span class="pcg-note">Extraído de las normas oficiales de esta página. Confirme siempre con la autoridad y su aerolínea antes de volar.</span></p>
 <ul class="tqa-facts"><li><span class="k">Microchip</span><span class="v">ISO, antes de la vacuna</span><span class="d">Implantado antes o el mismo día de la vacuna antirrábica</span></li><li><span class="k">Rabia y titulación</span><span class="v">12 semanas + 21 días</span><span class="d">Sin titulación desde EE. UU., Canadá, México o GB; países no listados (p. ej., Corea): titulación + 3 meses</span></li><li><span class="k">Plazos</span><span class="v">Certificado UE: 10 días</span><span class="d">Válido 10 días hasta los controles, más una declaración escrita</span></li><li><span class="k">Razas</span><span class="v">Prohibición federal</span><span class="d">Prohibición de importar ciertos tipos de perro (HundVerbrEinfG), más listas de los Länder</span></li></ul>
-<div class="tqa-cta"><a class="tqa-btn" href="/es/countries/germany-map.html">Abrir el mapa interactivo del país</a><a class="tqa-btn" href="/es/planner/">Planificar este viaje</a><a class="tqa-btn alt" href="/es/countries/">Todas las guías de país</a></div></section>
+<div class="tqa-cta"><a class="bp-cta-btn" href="/es/countries/germany-map.html">Abrir el mapa interactivo del país</a><a class="bp-cta-btn" href="/es/planner/">Planificar este viaje</a><a class="bp-cta-btn alt" href="/es/countries/">Todas las guías de país</a></div>
+  </div>
+</section>
+
+<nav class="ogm-pills" aria-label="En esta página"><a href="#federal" title="Normas de entrada (BMLEH / Zoll)">Normas de entrada (BMLEH / Zoll)</a><a href="#origins" title="Llegada desde EE. UU., Corea del Sur o la UE">Llegada desde EE. UU., Corea del Sur o l…</a><a href="#entry-points" title="Puntos de entrada de viajeros designados">Puntos de entrada de viajeros designados</a><a href="#return" title="Regreso a Estados Unidos">Regreso a Estados Unidos</a><a href="#hubs" title="5 hubs aeroportuarios en el mapa">5 hubs aeroportuarios en el mapa</a><a href="#taxi" title="Taxi y vehículo de turismo con conductor (VTC)">Taxi y vehículo de turismo con conductor…</a><a href="#bus" title="Autobús (BVG y FlixBus)">Autobús (BVG y FlixBus)</a><a href="#train" title="Tren (Deutsche Bahn y Eurostar)">Tren (Deutsche Bahn y Eurostar)</a><a href="#airlines" title="Vuelos: aerolíneas alemanas y entrada en Alemania">Vuelos: aerolíneas alemanas y entrada en…</a><a href="#hotels" title="Hoteles">Hoteles</a><a href="#parks" title="Parques y zonas para perros">Parques y zonas para perros</a><a href="#vets" title="Veterinarios">Veterinarios</a><a href="#grooming" title="Peluquería">Peluquería</a><a href="#k9" title="K9 y perros de asistencia">K9 y perros de asistencia</a><a href="#faq" title="FAQ">FAQ</a><a href="#airport-guides" title="Aeropuertos internacionales (entrada de mascotas)">Aeropuertos internacionales (entrada de…</a></nav>
+
 <p class="lead">Alemania aplica las normas de la UE para la entrada de mascotas, más una prohibición federal de importar ciertos tipos de perros (HundVerbrEinfG) y listas adicionales de cada Land. Desde el 22 de abril de 2026, el marco de la UE es el Reglamento Delegado (UE) 2026/131; la página del BMLEH publicada el 24 de julio de 2026 lo dice con claridad. Verificado el 10 de noviembre de 2026. Confirme siempre con el BMLEH, el Zoll y su aerolínea antes de volar.</p>
 <p class="small">Cada norma de entrada que figura a continuación está etiquetada como <span class="badge-off">Norma oficial</span>. Nada en esta página está etiquetado como verificado en campo.</p>
 <div class="warn" id="uk-eu-sps-update">
 <p><span class="badge-off">Actualización oficial · 21 nov. 2026</span> <strong>Acuerdo SPS Reino Unido–UE anunciado (aún no en vigor):</strong> El 20 de noviembre de 2026, el Reino Unido y la UE concluyeron las negociaciones sobre un acuerdo sanitario y fitosanitario (SPS) e indicaron que aspiran a aplicarlo a partir del <strong>1 de marzo de 2028</strong>, sujeto a los procedimientos del Reino Unido y de la UE. Según la guía del DEFRA, un <strong>pasaporte para mascotas válido para múltiples viajes</strong> entre Gran Bretaña y la UE sustituirá entonces al Animal Health Certificate (AHC) necesario para cada trayecto. <strong>Este pasaporte multiuso aún no está disponible</strong> (no puede obtenerse ni utilizarse hasta el 1 de marzo de 2028). <strong>Hasta entonces, las normas actuales siguen sin cambios y el AHC sigue siendo obligatorio</strong> para viajar con una mascota desde Gran Bretaña hacia la UE (los residentes de Irlanda del Norte pueden seguir entrando en la UE con un pasaporte europeo para mascotas).</p>
 <p>Fuentes oficiales (20 de noviembre de 2026): <a href="https://www.gov.uk/government/publications/ukeu-summit-2026-key-documents/uk-eu-summit-2026-joint-statement-html" rel="noopener" target="_blank">Declaración conjunta de la cumbre Reino Unido–UE (GOV.UK)</a> · <a href="https://data.consilium.europa.eu/doc/document/ST-16174-2026-INIT/en/pdf" rel="noopener" target="_blank">Consejo de la UE ST 16174/26 (PDF)</a> · <a href="https://www.gov.uk/government/publications/ukeu-summit-2026-key-documents/uk-eu-summit-2026-explainer-sps-html" rel="noopener" target="_blank">Nota explicativa SPS (GOV.UK)</a> · <a href="https://www.gov.uk/guidance/pet-animals-preparing-for-changes" rel="noopener" target="_blank">DEFRA: Pet animals: preparing for changes</a>.</p>
 </div>
-<section id="federal">
+<section id="federal" class="bp-section">
 <h2>Normas de entrada (BMLEH / Zoll)</h2>
 <p>Autoridad: <a href="https://www.bmleh.de/DE/themen/tiere/haus-und-zootiere/reisen-hunde-katzen-frettchen.html" rel="noopener" target="_blank">BMLEH — Viajar con perros, gatos y hurones de compañía</a> (publicada el 24 de julio de 2026) y <a href="https://www.zoll.de/DE/Privatpersonen/Reisen/Reisen-nach-Deutschland-aus-einem-nicht-eu-Staat/Einschraenkungen/Tiere-und-Pflanzen/Schutz-Tierseuchen/Regelungen-Heimtiere/regelungen-heimtiere.html" rel="noopener" target="_blank">Zoll — normas para animales de compañía</a>. Tabla de países incluidos de la UE: <a href="https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en" rel="noopener" target="_blank">página de la lista de la Comisión Europea</a> (dateModified 7 de julio de 2026).</p>
 <h3>Perros</h3>
@@ -163,7 +237,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <dd><span class="badge-off">Norma oficial</span> Las mismas normas de la UE que para los perros sobre identificación, rabia, titulación según país incluido o no, certificado o pasaporte y declaración. En las páginas revisadas no hay ninguna prohibición federal alemana de importación por raza para gatos. <span class="small">Verificado el 10 nov 2026</span></dd>
 </dl>
 </section>
-<section id="origins">
+<section id="origins" class="bp-section">
 <h2>Llegada desde EE. UU., Corea del Sur o la UE</h2>
 <h3>Desde Estados Unidos</h3>
 <ul>
@@ -182,7 +256,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><span class="badge-off">Norma oficial</span> Desde un país de la UE (o desde Irlanda del Norte, para el régimen del pasaporte europeo para mascotas): microchip o tatuaje válido, un pasaporte europeo para mascotas válido, una vacuna antirrábica válida y, solo para perros que vayan a un destino libre de tenia como Finlandia, Irlanda, Malta, Noruega o Irlanda del Norte, tratamiento contra <i>Echinococcus multilocularis</i>. Según la redacción del BMLEH, Alemania no figura en esa lista de destinos libres de tenia. <a href="https://www.bmleh.de/DE/themen/tiere/haus-und-zootiere/reisen-hunde-katzen-frettchen.html" rel="noopener" target="_blank">BMLEH</a></li>
 </ul>
 </section>
-<section id="entry-points">
+<section id="entry-points" class="bp-section">
 <h2>Puntos de entrada de viajeros designados</h2>
 <ul>
 <li><span class="badge-off">Norma oficial</span> Desde un tercer país, por lo general solo puede entrar en la UE con un perro, gato o hurón por un punto de entrada de viajeros designado del país de destino de la UE, y debe contactar con la autoridad competente de ese lugar para los controles documentales y de identidad. <a href="https://www.bmleh.de/DE/themen/tiere/haus-und-zootiere/reisen-hunde-katzen-frettchen.html" rel="noopener" target="_blank">Página de viajes del BMLEH</a> · <a href="https://www.bmleh.de/DE/themen/tiere/haus-und-zootiere/heimtiere-einreiseregelung.html" rel="noopener" target="_blank">BMLEH Einreiseorte</a> <span class="small">Página Einreiseorte: publicada el 26 feb 2026; verificado el 10 nov 2026</span></li>
@@ -190,18 +264,18 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><span class="badge-off">Norma oficial</span> La lista oficial de puntos de entrada de viajeros del BMLEH (PDF enlazado desde la página Einreiseorte del BMLEH publicada el 26 de febrero de 2026; consultado el 10 de noviembre de 2026) cita estos aeropuertos: Stuttgart; München; Nürnberg; Berlin Brandenburg (Schönefeld); Bremen; Hamburg Fuhlsbüttel; Frankfurt am Main; Rostock-Laage; Hannover-Langenhagen; Dortmund; Düsseldorf; Köln; Münster/Osnabrück; Paderborn/Lippstadt; Weeze; Frankfurt-Hahn; Saarbrücken; Dresden; Leipzig/Halle; y Erfurt-Weimar. Los puertos marítimos designados son Bremen Hafen, Bremerhaven Hafen, Hamburg Hafen y Rostock Hafen (solo los puestos de control indicados: Passagierkai Warnemünde, y Seehafen Rostock con Warnowkai, Hafenbecken A, B y C y el Ölhafenbecken). El título del PDF aún cita el Reglamento (UE) n.º 576/2013 y los metadatos del archivo tienen fecha del 7 de abril de 2021: confirme los horarios de apertura y la autoridad competente en el PDF vigente antes de viajar; los horarios no se reproducen aquí porque pueden estar desactualizados. <a href="https://www.bmleh.de/DE/themen/tiere/haus-und-zootiere/heimtiere-einreiseregelung.html" rel="noopener" target="_blank">BMLEH: Einreiseorte</a> · <a href="https://www.bmleh.de/SharedDocs/Downloads/DE/_Tiere/Haus-Zootiere/Liste_Einreiseorte_Bundesrepublik_Deutschland.pdf?__blob=publicationFile&amp;v=4" rel="noopener" target="_blank">Lista oficial de puntos de entrada de Alemania (PDF)</a> <span class="small">Verificado el 10 nov 2026</span></li>
 </ul>
 </section>
-<section id="breeds">
+<section id="breeds" class="bp-section">
 <h3>Perros que no pueden introducirse en Alemania</h3>
 <div class="warn">
 <p><span class="badge-off">Norma oficial</span> Según la Hundeverbringungs- und -einfuhrbeschränkungsgesetz (HundVerbrEinfG, 2001), los perros de los siguientes tipos — incluidos los cachorros y los cruces de estos tipos entre sí o con otros perros — no pueden importarse ni introducirse en Alemania: Pitbull-Terrier, American Staffordshire-Terrier, Staffordshire-Bullterrier y Bullterrier. Otras razas y sus cruces también pueden prohibirse si el Bundesland de destino las presume peligrosas. El resumen del Zoll sobre las normas de los Länder está marcado como «Stand August 2024». <a href="https://www.zoll.de/DE/Privatpersonen/Reisen/Reisen-nach-Deutschland-aus-einem-nicht-eu-Staat/Einschraenkungen/Gefaehrliche-Hunde/gefaehrliche_hunde.html" rel="noopener" target="_blank">Zoll — Gefährliche Hunde</a> · <a href="https://www.gesetze-im-internet.de/hundverbreinfg/BJNR053010001.html" rel="noopener" target="_blank">HundVerbrEinfG</a> <span class="small">Verificado el 10 nov 2026</span></p>
 <p><span class="badge-off">Norma oficial</span> Excepción (HundVerbrEinfVO): los visitantes que permanecen no más de cuatro semanas (en particular los turistas), así como los perros de servicio, de asistencia, guía y de rescate o salvamento, pueden traer un perro que de otro modo estaría prohibido si llevan los documentos necesarios para controlarlo (por ejemplo, pedigrí, cartilla de vacunación, certificado de prueba de carácter y cualquier certificado de la autoridad local) y pueden demostrar la finalidad o que el perro no es peligroso. Los documentos deben ser originales; los documentos en idioma extranjero necesitan una traducción certificada al alemán. <a href="https://www.gesetze-im-internet.de/hundverbreinfvo/__2.html" rel="noopener" target="_blank">HundVerbrEinfVO §2</a> · página del Zoll citada arriba.</p>
 </div>
 </section>
-<section id="return">
+<section id="return" class="bp-section">
 <h2>Regreso a Estados Unidos</h2>
 <p><span class="badge-off">Norma oficial</span> CDC: todo perro que entre en EE. UU. necesita el comprobante del CDC Dog Import Form, 6 meses de edad o más, microchip y aspecto saludable. Alemania no figura en la lista de países de alto riesgo de rabia canina de los CDC si el perro no ha estado en un país de alto riesgo en los últimos 6 meses. Gatos: deben parecer sanos a nivel federal; las normas estatales y de la aerolínea siguen aplicándose. Para los perros, un pasaporte europeo para mascotas no sustituye al CDC Dog Import Form. <a href="https://www.cdc.gov/importation/dogs/rabies-free-low-risk-countries.html" rel="noopener" target="_blank">CDC</a> · <a href="https://www.aphis.usda.gov/pet-travel/another-country-to-us-import/cats" rel="noopener" target="_blank">APHIS gatos</a> <span class="small">Verificado el 10 nov 2026</span></p>
 </section>
-<section id="hubs">
+<section id="hubs" class="bp-section">
 <aside aria-label="Pet Desk para profesionales" class="ppc-pro-banner" data-dept="pro" role="complementary">
 <div class="ppc-pro-banner__inner">
 <p class="ppc-pro-banner__eyebrow">Para profesionales del viaje</p>
@@ -215,7 +289,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div>
 </aside>
 <h2>5 hubs aeroportuarios en el mapa</h2>
-<div class="tablewrap"><table>
+<div class="tablewrap bp-tbl-wrap"><table class="bp-tbl">
 <thead><tr><th>Centro</th><th>Ciudad / estado federado</th><th>Notas para mascotas</th><th>Veterinario de ejemplo</th></tr></thead>
 <tbody>
 <tr><td><a href="https://www.frankfurt-airport.com/en.html" rel="noopener" target="_blank">FRA</a></td><td>Frankfurt am Main · Hessen</td><td>Preguntas frecuentes del aeropuerto sobre animales: <a href="https://www.frankfurt-airport.com/en/faqs/faq-overview/faqs-pets.html" rel="noopener" target="_blank">FAQ de frankfurt-airport.com</a>.</td><td>Tierklinik Kalbach</td></tr>
@@ -226,13 +300,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </tbody>
 </table></div>
 </section>
-<section id="taxi">
+<section id="taxi" class="bp-section">
 <h2>Taxi y vehículo de turismo con conductor (VTC)</h2>
 <h3>Uber Pet (Alemania)</h3>
 <p><span class="badge-off">Norma oficial</span> Uber publica un artículo de ayuda en alemán para pasajeros de Uber Pet (Fahrten mit Haustieren). El artículo (consultado el 10 de noviembre de 2026) describe cómo viajar con una mascota en Uber Pet; los animales de asistencia viajan gratis y no requieren el producto Uber Pet. Consulte en la app si Uber Pet se ofrece en su ciudad: la disponibilidad varía. El suplemento para pasajeros no se publica como una cifra nacional única. Consulte el precio anticipado en la app. (Los suplementos indicados para conductores no se usan como recargo para pasajeros.) <a href="https://www.uber.com/de/de/ride/uber-pet/" rel="noopener" target="_blank">Uber Pet (ayuda Alemania)</a> <span class="small">Verificado el 10 nov 2026</span></p>
 <p>Detalles de la política próximamente. Los perros de asistencia son una categoría aparte según la legislación sobre discapacidad. Detalles de la política próximamente.</p>
 </section>
-<section id="bus">
+<section id="bus" class="bp-section">
 <h2>Autobús (BVG y FlixBus)</h2>
 <h3>BVG (Berlin)</h3>
 <p><span class="badge-off">Norma oficial</span> Condiciones de transporte de la BVG en inglés (consultadas el 10 de noviembre de 2026): los animales que se lleven no deben comprometer la seguridad ni molestar a otros pasajeros; en caso de duda, decide el personal. Pueden llevarse mascotas pequeñas (hasta el tamaño de un gato doméstico) que no sean peligrosas y vayan en contenedores cerrados similares al equipaje de mano; los contenedores deben evitar cualquier perjuicio a los demás pasajeros y a los bienes. Los perros que no vayan (o no puedan ir) en un contenedor así pueden subir igualmente si llevan correa y bozal. Mediante aviso en el horario, los perros también pueden quedar excluidos de ciertos medios de transporte. Los perros guía y los perros guía en adiestramiento no se ven afectados por esas restricciones. Los perros guía para personas ciegas y los perros de servicio para personas con discapacidad (cuyo documento de identidad acredite el derecho a llevar acompañante, según lo definido en las condiciones) se admiten siempre. Los animales no pueden ir en los asientos. <a href="https://www.bvg.de/en/subscriptions-and-tickets/conditions-of-carriage" rel="noopener" target="_blank">BVG: condiciones de transporte</a> · <a href="https://www.bvg.de/de/abos-und-tickets/mitnahmebestimmungen" rel="noopener" target="_blank">BVG: Mitnahmebestimmungen</a> <span class="small">Verificado el 10 nov 2026</span></p>
@@ -240,14 +314,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h3>FlixBus</h3>
 <p><span class="badge-off">Norma oficial</span> «Por motivos de seguridad, no podemos transportar mascotas en nuestros autobuses. La única excepción son los perros de servicio.» Las políticas pueden variar si el viaje lo opera un socio externo: compruébelo al reservar. <a href="https://support.flixbus.com/global/en/pets-special-items" rel="noopener" target="_blank">FlixBus: mascotas y artículos especiales</a> <span class="small">Verificado el 10 nov 2026</span></p>
 </section>
-<section id="train">
+<section id="train" class="bp-section">
 <h2>Tren (Deutsche Bahn y Eurostar)</h2>
 <h3>Deutsche Bahn</h3>
 <p><span class="badge-off">Norma oficial</span> FAQ de DB «Wie kann ich mein Tier mit auf Reisen nehmen?» (consultada el 10 de noviembre de 2026): los animales pequeños (hasta el tamaño de un gato doméstico) pueden llevarse gratis en un contenedor de transporte. La caja debe caber bajo el asiento o en el portaequipajes sobre el asiento. Si lleva un animal que no puede viajar en un contenedor como equipaje de mano — por ejemplo, un perro grande —, paga la mitad de la tarifa, para el Flexpreis, para el Normalpreis en servicios regionales y para los Sparpreise en servicios de larga distancia. En los servicios regionales también puede usar ofertas promocionales (la página cita el Quer-durchs-Land-Ticket y los Länder-Tickets). Reserve añadiendo el tipo de pasajero «Hund» para que el precio se calcule automáticamente. No es posible reservar asiento para perros. Los perros que no viajan en contenedor deben llevar correa y bozal en el tren. Los perros guía y de asistencia no tienen que llevar bozal; lo mismo se aplica si se presenta una tarjeta de persona con discapacidad grave con la marca «B». DB no publica un importe único en euros en esa FAQ (la norma es «la mitad de la tarifa»). <a href="https://www.bahn.de/faq/wie-kann-ich-mein-tier-mit-auf-reisen-nehmen" rel="noopener" target="_blank">FAQ de Deutsche Bahn</a> <span class="small">Verificado el 10 nov 2026</span></p>
 <h3>Eurostar</h3>
 <p><span class="badge-off">Norma oficial</span> Se aplican las mismas normas del operador Eurostar que en las páginas del Reino Unido y Francia: sin mascotas en los trenes hacia y desde Londres (solo perros y gatos de asistencia, reservados con al menos 24 horas de antelación); mascotas bienvenidas en las demás rutas entre Bélgica, Francia, Alemania y los Países Bajos, con animales pequeños de menos de 6 kg gratis en una transportadora de 45 × 30 × 25 cm y una tarifa «perro» de €30 para perros más grandes (con correa y bozal). <a href="https://www.eurostar.com/uk-en/travel-info/travel-planning/travel-with-pets" rel="noopener" target="_blank">Eurostar: viajar con mascotas</a> <span class="small">Verificado el 10 nov 2026</span></p>
 </section>
-<section id="airlines">
+<section id="airlines" class="bp-section">
 <h2>Vuelos: aerolíneas alemanas y entrada en Alemania</h2>
 <p>Las normas de cabina y bodega de las aerolíneas son distintas de las normas de entrada en Alemania (certificado o pasaporte de la UE, titulación según país incluido o no, puntos de entrada de viajeros designados, prohibición de importación de razas de la HundVerbrEinfG). Lufthansa indica además que puede rechazar reservas de animales en ciertas rutas, incluidas las del Reino Unido o Irlanda.</p>
 <h3>Lufthansa</h3>
@@ -259,7 +333,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p><span class="badge-off">Norma oficial</span> Cabina: número limitado de perros y/o gatos; el animal debe permanecer en un contenedor cerrado, ventilado, impermeable y con cierre que cumpla la normativa IATA sobre animales vivos, de no más de 55 × 40 × 23 cm (tamaño de equipaje de mano), máximo 8 kg con la caja, un animal por caja. La caja se suma a la franquicia de equipaje de mano de la tarifa. Reserve el transporte en cabina hasta 24 horas antes de la salida. No es posible en Business Class en el A330neo, en las filas de salida de emergencia ni en los asientos detrás de los separadores de cabina. Lleve al mostrador de facturación la lista de verificación de aceptación cumplimentada. Precios de cabina publicados por zona en la página del operador (por trayecto de ida; sujetos a cambios): Zona 1 €59.99 (€120 en el aeropuerto sin registro previo); Zonas 2 y 6 €74.99 (sin registro €135); Zonas 3, 4, 5 y 7 €99.99 (sin registro €160). Compruebe la zona de su ruta en la página de Condor: no adivine qué países están en cada zona. <a href="https://www.condor.com/de/flug-vorbereiten/gepaeck-tiere/tierbefoerderung/tiere-in-der-kabine.jsp" rel="noopener" target="_blank">Condor: Tiere in der Kabine</a> <span class="small">Verificado el 10 nov 2026</span></p>
 <p><span class="badge-off">Norma oficial</span> Bodega: espacio limitado; jaula conforme a IATA; un animal por caja; reserve hasta 48 horas antes de la salida; solo en vuelos directos de Condor (sin traslado de la jaula desde vuelos de conexión). Precios publicados por zona y anchura de la jaula en la página del operador (por trayecto de ida), por ejemplo Zona 1 €79.99 (jaula de hasta 55 cm de ancho) o €154.99 (hasta 75 cm de ancho), con tramos más altos para otras zonas y precios más altos sin registro previo. Egipto: no es posible el transporte en bodega hacia ese destino (indicado en la tabla de la Zona 2). Perros de asistencia adiestrados: sin cargo adicional. <a href="https://www.condor.com/de/flug-vorbereiten/gepaeck-tiere/tierbefoerderung/tiere-im-frachtraum.jsp" rel="noopener" target="_blank">Condor: Tiere im Frachtraum</a> · <a href="https://www.condor.com/de/flug-vorbereiten/gepaeck-tiere/tierbefoerderung.jsp" rel="noopener" target="_blank">Condor: Tierbeförderung</a></p>
 </section>
-<section id="hotels">
+<section id="hotels" class="bp-section">
 <h2>Hoteles</h2>
 <ul>
 <li><span class="badge-off">Norma oficial</span> La FAQ de Premier Inn para el Reino Unido (la misma página indica que los hoteles del Reino Unido, Irlanda y Alemania están sujetos a la norma de no fumar del grupo) dice que no se admiten mascotas, salvo perros de asistencia adiestrados. Confírmelo con el Premier Inn alemán concreto si reserva allí. <a href="https://www.premierinn.com/gb/en/faq/smoking-and-pets.html" rel="noopener" target="_blank">Premier Inn: políticas sobre tabaco y mascotas</a></li>
@@ -267,27 +341,27 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><span class="badge-off">Norma oficial</span> La FAQ de Motel One (consultada el 10 de noviembre de 2026) indica que los perros son bienvenidos si los declara al reservar. La tarifa publicada es de EUR 15 por animal y noche en todos los países, salvo Suiza (CHF 25), el Reino Unido (GBP 15), Polonia (PLN 40), Chequia (CZK 250) y Dinamarca (DKK 200). Los perros guía, los perros para personas sordas y los perros de servicio similares viajan gratis en todo momento. <a href="https://www.motel-one.com/de/services/faq/" rel="noopener" target="_blank">FAQ de Motel One (Sind Hunde willkommen?)</a> <span class="small">Verificado el 10 nov 2026</span></li>
 </ul>
 </section>
-<section aria-hidden="true" hidden="" id="parks">
+<section aria-hidden="true" hidden="" id="parks" class="bp-section">
 <h2>Parques y zonas para perros</h2>
 <p>Detalles de la política próximamente. Consulte la página del distrito (Bezirksamt) o del parque del lugar que visitará, y las normas locales sobre correa.</p>
 </section>
-<section id="vets">
+<section id="vets" class="bp-section">
 <h2>Veterinarios</h2>
 <p>En la tabla de aeropuertos de arriba figuran clínicas de ejemplo para cada hub. Desde la mayoría de los terceros países, debe presentar igualmente la mascota en un punto de entrada de viajeros designado (vea la página Einreiseorte del BMLEH).</p>
 </section>
-<section id="grooming">
+<section id="grooming" class="bp-section">
 <h2>Peluquería</h2>
 <p>Las peluquerías alemanas suelen pedir el Impfpass (un pasaporte europeo para mascotas cuenta como tal). GroomRoom Berlin publica sus precios y atiende en alemán e inglés; pide a los clientes que traigan la cartilla de vacunación. No se indica si se aceptan documentos internacionales: llame antes. No verificado en campo. <a href="https://www.groomroom.net/preise" rel="noopener" target="_blank">Precios de GroomRoom Berlin</a></p>
 <p>No extra salon pages were added in this practical-sections pass. Detalles de la política próximamente.</p>
 <p>Vea también el <a href="/es/grooming/">directorio de peluquerías</a>.</p>
 </section>
-<section id="k9">
+<section id="k9" class="bp-section">
 <h2>K9 y perros de asistencia</h2>
 <p><span class="badge-off">Norma oficial</span> HundVerbrEinfVO §2: los visitantes que permanecen no más de cuatro semanas (en particular los turistas), así como los perros de servicio, de asistencia, guía y de rescate o salvamento, pueden traer un perro que de otro modo estaría prohibido si llevan los documentos necesarios para controlarlo y pueden demostrar la finalidad o que el perro no es peligroso. Los documentos deben ser originales; los documentos en idioma extranjero necesitan una traducción certificada al alemán. Vea la sección de normas de entrada más arriba. <a href="https://www.gesetze-im-internet.de/hundverbreinfvo/__2.html" rel="noopener" target="_blank">HundVerbrEinfVO §2</a> <span class="small">Verificado el 14 nov 2026</span></p>
 <p>En los servicios de la BVG, los perros guía para personas ciegas y los perros de servicio para personas con discapacidad (cuyo documento de identidad acredite el derecho, según lo definido en las condiciones) se admiten siempre; los perros guía y los perros guía en adiestramiento no se ven afectados por las restricciones ordinarias para mascotas. Con la tarifa VBB, los perros guía, los perros de asistencia y esos perros en adiestramiento viajan gratis. FlixBus no transporta mascotas en sus autobuses; «la única excepción son los perros de servicio». En Deutsche Bahn, los perros guía y de asistencia no tienen que llevar bozal; lo mismo se aplica si se presenta una tarjeta de persona con discapacidad grave con la marca «B». Lufthansa transporta gratis en cabina a los perros de asistencia (plazo de 48 horas). Eurowings indica que no hay cargo adicional para perros de asistencia. Condor indica que no hay cargo adicional para perros de asistencia adiestrados. Los detalles y enlaces figuran en las secciones de autobús, tren y vuelos de arriba. En esta revisión no se añadió ninguna norma nacional oficial sobre taxis para perros de asistencia: vea la sección de taxis.</p>
 <p>La guía de la Comisión Europea para introducir una mascota en la UE desde un país no perteneciente a la UE no describe ninguna exención sanitaria aparte para perros de trabajo o policiales. Un perro militar o de detección que no viaja como perro de asistencia reconocido necesita igualmente las normas de entrada ordinarias. Consulte a la autoridad competente alemana si necesita un régimen especial para un perro de trabajo oficial. Vea <a href="https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en" rel="noopener" target="_blank">Comisión Europea: introducir una mascota en la UE desde un país no perteneciente a la UE</a> · la <a href="/es/k9/">guía K9</a>. <span class="small">Verificado el 14 nov 2026</span></p>
 </section>
-<section id="faq">
+<section id="faq" class="bp-section">
 <h2>FAQ</h2>
 
 <details class="pcg-faq"><summary>¿Necesito una titulación antirrábica para ir de EE. UU. a Alemania?</summary>
@@ -306,7 +380,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p><span class="badge-off">Norma oficial</span> En esa fecha entraron en vigor las nuevas normas de la UE para viajes privados con perros, gatos y hurones (Reglamento Delegado (UE) 2026/131). Los modelos de certificado figuran en el Reglamento de Ejecución (UE) 2026/705. Los antiguos Reglamentos (UE) 576/2013 y 577/2013 ya no constituyen el marco vigente.</p>
 </details>
 </section>
-<section id="usa-route-guide">
+<section id="usa-route-guide" class="bp-section">
 <aside class="plink-callout" data-plink-callout="1">
 <p>Guías relacionadas</p>
 <div class="plink-row">
@@ -315,6 +389,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </aside>
 </section>
 <p class="disc">No constituye asesoramiento legal ni veterinario. Las normas cambian; confírmelas con el BMLEH, el Zoll, las páginas de la Comisión Europea, USDA APHIS y los CDC para viajeros de EE. UU., y su aerolínea.</p>
+<section class="bp-section ogm-airports" id="airport-guides">
+  <h2>Aeropuertos internacionales (entrada de mascotas)</h2>
+  <ul class="ogm-ap-list"><li class="ogm-ap ogm-ap--live"><a href="/es/airport/FRA/"><strong>Frankfurt Airport (<span translate="no">FRA</span>)</strong> <span aria-hidden="true">→</span></a></li><li class="ogm-ap ogm-ap--live"><a href="/es/airport/MUC/"><strong>Munich Airport (<span translate="no">MUC</span>)</strong> <span aria-hidden="true">→</span></a></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Berlin Brandenburg Airport (<span translate="no">BER</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Bremen Airport (<span translate="no">BRE</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Cologne Bonn Airport (<span translate="no">CGN</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Dresden Airport (<span translate="no">DRS</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Dortmund Airport (<span translate="no">DTM</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Düsseldorf Airport (<span translate="no">DUS</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Erfurt-Weimar Airport (<span translate="no">ERF</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Friedrichshafen Airport (<span translate="no">FDH</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Karlsruhe/Baden-Baden Airport (<span translate="no">FKB</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Münster Osnabrück Airport (<span translate="no">FMO</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Hannover Airport (<span translate="no">HAJ</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Hamburg Airport (<span translate="no">HAM</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Frankfurt-Hahn Airport (<span translate="no">HHN</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Lübeck Airport (<span translate="no">LBC</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Leipzig/Halle Airport (<span translate="no">LEJ</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Weeze Airport (<span translate="no">NRN</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Nuremberg Airport (<span translate="no">NUE</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Paderborn Lippstadt Airport (<span translate="no">PAD</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Saarbrücken Airport (<span translate="no">SCN</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Stuttgart Airport (<span translate="no">STR</span>)</span> <span class="ogm-ap__soon">Ficha próximamente</span></li></ul>
+</section>
 <aside class="ppc-trip-pass" id="us-germany-trip-pass" aria-label="US to Germany A-to-Z Trip Pass (PDF en inglés)">
 <p class="ppc-trip-pass__note">PDF de 13 páginas en inglés · US → Germany A-to-Z Trip Pass · $14.99</p>
 <p class="ppc-trip-pass__sum">Normas USDA/UE de octubre de 2026, restricciones de razas y regla turística de 4 semanas, Lufthansa FRA/MUC y lista de verificación veterinaria.</p>
@@ -329,10 +407,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><h4 data-i18n="site.foot.shop">Tienda y comunidad</h4><ul><li><a data-i18n="site.nav.products" href="/es/products/">Productos</a></li><li><a data-i18n="nav.forum" href="/es/forum/">Foro</a></li><li><a data-i18n="site.foot.stories" href="/es/forum/pet-travel-stories/">Historias</a></li><li><a data-i18n="site.foot.pro" href="/es/pro/">B2B Pet Desk</a></li></ul></div>
 <div><h4 data-i18n="site.foot.aboutcol">Acerca de</h4><ul><li><a data-i18n="site.foot.about" href="/es/about.html">Acerca de y descargo de responsabilidad</a></li><li><a data-i18n="site.foot.terms" href="/es/terms.html">Términos</a></li><li><a data-i18n="site.foot.refund" href="/es/refund-policy.html">Política de reembolso</a></li><li><a data-i18n="site.foot.privacy" href="/es/privacy.html">Privacidad</a></li><li><a data-i18n="site.foot.contact" href="/es/contact.html">Contacto</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">Nuestro blog de viajes</a></li></ul></div>
 </div>
-<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. Todos los derechos reservados. El contenido, los datos, el diseño y las imágenes no pueden copiarse ni reproducirse sin permiso por escrito. Consulte los <a href="/es/terms.html">Términos</a>.</p></div></footer>
+<div class="wrap"><p class="disc"><span data-i18n="site.foot.aff">Como Asociado de Amazon, obtengo ingresos por las compras que cumplen los requisitos.</span> © 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/es/terms.html">Terms</a>.</p></div></footer>
 <script defer="" src="/assets/site-search.js?v=20261207name1"></script>
 <script defer="" src="/assets/ppc-header.js?v=20261111vetinfo"></script>
 <script defer="" src="/assets/js/ppc-cookie.js?v=20261219p11"></script>
-<script src="/assets/js/ppc-metro.js?v=20261223lot2c" defer=""></script>
+<script src="/assets/js/ppc-metro.js?v=20261223pr58" defer=""></script>
 <script src="/assets/js/ppc-gumroad-click.js?v=20261214gc5" defer></script>
+<script>/* old-guide-migration 20261225: keep the sticky pill bar just under the sticky site header */
+(function(){function set(){var h=document.querySelector('header.top');var m=document.querySelector('.ppc-metro,.metro-strip');var top=0;if(h){var cs=getComputedStyle(h);if(cs.position==='sticky'||cs.position==='fixed')top=h.getBoundingClientRect().height;}document.documentElement.style.setProperty('--ogm-top',Math.round(top)+'px');}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',set);else set();window.addEventListener('resize',set);window.addEventListener('load',set);})();
+</script>
 </body></html>

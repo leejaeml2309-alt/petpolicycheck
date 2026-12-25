@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html class="theme-law pcc-guide" data-ppc-locale="ja" data-section="law" lang="ja">
+<html class="theme-flight" data-ppc-locale="ja" data-section="flight" lang="ja">
 <head>
 <meta charset="utf-8"/>
 <script>/*ppc-pro-head 20261216: Pro plan stored on this device by the Desk -> class ppc-pro on <html> before first paint (no flash of promos/Amazon). Visitors: no class, no change.*/(function(){var h=document.documentElement;function P(){try{var s=JSON.parse(localStorage.getItem('petdesk')||'null'),p=JSON.parse(localStorage.getItem('pd_plan')||'null');return !!(s&&s.token&&p&&p.plan==='pro'&&Date.now()-(+p.at||0)<14*864e5)}catch(e){return false}}window.PPCProHead={sync:function(){try{h.classList.toggle('ppc-pro',P())}catch(e){}}};window.PPCProHead.sync()})();</script><style>html.ppc-pro .ppc-trip-pass,html.ppc-pro .pl2-passes,html.ppc-pro .pl2-pass,html.ppc-pro .tp-cta,html.ppc-pro .cc-b2b,html.ppc-pro .cc-prods,html.ppc-pro .c-prod,html.ppc-pro .ppc-amazon-sizes,html.ppc-pro .ppc-amz-specs,html.ppc-pro .ppc-xmas-products,html.ppc-pro a[href*="gumroad.com/l/"],html.ppc-pro a[href*="amazon.com"],html.ppc-pro a[href*="amazon.co."],html.ppc-pro a[href*="amzn.to"],html.ppc-pro [data-pro-hide],html.ppc-pro li:has(>a[href*="amazon."]:only-child),html.ppc-pro li:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p:has(>a[href*="amazon."]:only-child),html.ppc-pro p:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p.disc.small,html.ppc-pro p.cc-pdisc,html.ppc-pro p.pj4-disc,html.ppc-pro p.g-disc,html.ppc-pro .g-disc-bottom,html.ppc-pro [data-i18n="site.foot.aff"]{display:none!important}html.ppc-pro li:has(>a[href$="/trip-passes/"]),html.ppc-pro svg a[href$="/trip-passes/"],html.ppc-pro a.pl2-red[href$="/trip-passes/"]{display:none!important}html.ppc-pro body{padding-bottom:40px}html.ppc-pro body.intro-home .intro{top:var(--pp-ban,132px)!important;bottom:0!important;height:auto!important}@media print{html.ppc-pro body{padding-bottom:0}}</style>
@@ -91,9 +91,9 @@
 <link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
 <link href="/assets/css/ppc-pro-banner.css?v=20261110petdesk" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261225map">
+<link rel="stylesheet" href="/assets/css/pcc-jour6.css?v=20261204j6">
+<link rel="stylesheet" href="../../assets/css/pcc-boarding-pass.css?v=20261222a4">
 <link rel="stylesheet" href="/assets/css/ppc-trip-pass.css?v=20261202tp2">
-<link rel="stylesheet" href="/assets/css/pcc-top-answer.css?v=20261203t5">
-<link rel="stylesheet" href="/assets/css/pcc-country-guide.css?v=20261203g1">
 <!-- Meta Pixel Code (Meta Pixel 1150421140952610): loads only after the visitor accepts optional cookies in the cookie banner (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). No noscript pixel, so no hit without consent. -->
 <script>
 (function(){
@@ -118,11 +118,77 @@
 </script>
 <!-- End Meta Pixel Code -->
 <link rel="stylesheet" href="/assets/css/pcc2-theme.css?v=20261225mob">
+<style>/* uae-country-fix 20261223: hero stacked in the ticket main column (injected section pill stays inside), dark headings on cream cards, readable table label column */
+.bp-page .bp-ticket__main{width:100%;box-sizing:border-box}
+.bp-page .bp-ticket{-webkit-mask-image:none;mask-image:none}
+.bp-page .bp-ticket .sec-eyebrow{display:none!important}/* country guide: no "Airlines" section pill */
+html[class*="theme-"] .bp-page .bp-section h2,html[class*="theme-"] .bp-page .bp-section h3{color:#0b2447!important}
+html[class*="theme-"] .bp-page .bp-cta-box h2{color:#f7f0de!important}
+html[class*="theme-"] .bp-page .bp-disclaimer h2{color:#d9b765!important}
+.bp-page h1,.bp-page h2{overflow-wrap:break-word;word-break:normal;white-space:normal!important}
+.bp-page .bp-tbl th,.bp-page .bp-tbl td{overflow-wrap:break-word;word-break:normal;white-space:normal!important;hyphens:manual}
+.bp-page .bp-tbl tbody th[scope="row"]{width:28%;min-width:180px;text-align:left}
+.bp-page .bp-tbl-wrap{max-width:100%;overflow-x:auto}
+@media(max-width:640px){.bp-page .bp-tbl{min-width:0!important;max-width:100%!important;width:100%!important;table-layout:fixed!important}.bp-page .bp-tbl tbody th[scope="row"]{width:36%;min-width:0}.bp-page .bp-tbl th,.bp-page .bp-tbl td{padding:.55rem .5rem}}
+</style>
+<style>/* old-guide-migration 20261225: legacy content blocks of the migrated guides rendered as the new template's cream bp-section cards (dark ink on cream), sticky one-line pill bar, airport guides block */
+.bp-page .ogm-pills{position:sticky;top:var(--ogm-top,0px);z-index:40;display:flex;flex-wrap:nowrap;align-items:center;gap:.45rem;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;margin:0 0 1rem;padding:.5rem .6rem;background:#0b1f3f;border:1px solid rgba(217,183,101,.45);border-radius:12px}
+.bp-page .ogm-pills a{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;min-height:36px;padding:.3rem .8rem;border-radius:999px;background:#f7f3e8;color:#0b2447;border:1px solid #cbb992;font-size:.84rem;font-weight:700;text-decoration:none}
+.bp-page .ogm-pills a:hover,.bp-page .ogm-pills a:focus-visible{background:#d9b765;color:#0b1719}
+.bp-page .bp-section[id],.bp-page section[id],.bp-page h2[id],.bp-page [id]{scroll-margin-top:calc(var(--ogm-top,0px) + 64px)}
+.bp-page>p,.bp-page>ul,.bp-page>h2,.bp-page>h3{color:#e9e2cf}
+.bp-page>p a,.bp-page>ul a{color:#f0d38a}
+.bp-page .bp-section{color:#13202a}
+.bp-page .bp-section p,.bp-page .bp-section li,.bp-page .bp-section dd,.bp-page .bp-section dt,.bp-page .bp-section td,.bp-page .bp-section figcaption,.bp-page .bp-section summary{color:#13202a}
+.bp-page .bp-section .small,.bp-page .bp-section .note,.bp-page .bp-section .mut,.bp-page .bp-section small{color:#3b4a55!important}
+.bp-page .bp-section h3,.bp-page .bp-section h4{color:#0b2447!important}
+.bp-page .bp-section a:not(.btn):not(.ppc-trip-pass__cta):not(.ppc-pro-banner__cta):not(.bp-cta-btn):not(.plink){color:#0d4666}
+.bp-page .bp-section .tablewrap,.bp-page .bp-section .bp-tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bp-page .bp-section table{width:100%;border-collapse:collapse;color:#13202a}
+.bp-page .bp-section table th,.bp-page .bp-section table td{color:#13202a;border-bottom:1px solid rgba(19,32,42,.13);background:transparent;vertical-align:top;text-align:left;overflow-wrap:break-word}
+.bp-page .bp-section table thead th{background:#e9e1cd;color:#0b2447}
+.bp-page .bp-section dl.kv dt{color:#0b2447;font-weight:700}
+.bp-page a[href^="http"],.bp-page a[href$=".pdf"]{overflow-wrap:anywhere}
+.bp-page td,.bp-page th,.bp-page li,.bp-page p,.bp-page dd{overflow-wrap:break-word;word-break:normal}
+.bp-page .bp-section table td:first-child,.bp-page .bp-section table th:first-child,.bp-page .bp-section table td:first-child a{overflow-wrap:normal!important;word-break:normal!important;white-space:nowrap}
+body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta,body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta span:not(.badge-off):not(.tqa-tag),body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta .ppc-ticket__arrow:not(.badge-off):not(.tqa-tag){color:#f3dc98!important}
+.bp-page .cc-steps li,.bp-page .cc-steps li *{color:#f7f4ec}
+.bp-page .cc-steps li a{color:#f0d38a!important}
+.bp-page .warn,.bp-page .usa-warn,.bp-page div.warn,.bp-page p.warn{background:#fff4d6!important;color:#3d2a00!important;border-left:4px solid #b8860b}
+.bp-page .warn *,.bp-page .usa-warn *{color:#3d2a00!important}
+.bp-page .warn a,.bp-page .usa-warn a{text-decoration:underline}
+.bp-page .usa-quick{background:#eef5ef!important;color:#13202a!important;border-left:4px solid #1e6b52}
+.bp-page .usa-quick *{color:#13202a!important}
+.bp-page .usa-quick h2{color:#0b2447!important}
+.bp-page .usa-quick a{color:#0d4666!important}
+.bp-page .bp-ticket .tqa-facts{list-style:none;margin:.4rem 0 .6rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.55rem}
+.bp-page .bp-ticket .tqa-facts li{background:#fffdf6;border:1px solid #d9cba6;border-radius:10px;padding:.55rem .7rem;display:flex;flex-direction:column;gap:.15rem}
+.bp-page .bp-ticket .tqa-facts .k{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4a5a66}
+.bp-page .bp-ticket .tqa-facts .v{font-weight:800;color:#0b2447}
+.bp-page .bp-ticket .tqa-facts .d{font-size:.84rem;color:#2c3a44}
+.bp-page .bp-ticket .pcg-tagrow{margin:.2rem 0 .4rem}
+.bp-page .bp-ticket .tqa-tag{display:inline-block;background:#0b2447;color:#f7f0de;border-radius:999px;padding:.15rem .6rem;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.bp-page .bp-ticket .pcg-note{font-size:.84rem;color:#3b4a55}
+.bp-page .bp-ticket .tqa-warn{margin:.3rem 0 .5rem;padding:.45rem .7rem .45rem 1.6rem;background:#fbe3df;border:1px solid #e3a3a8;border-radius:8px;color:#7a1c24;font-weight:700}
+.bp-page .bp-ticket .tqa-warn li{color:#7a1c24}
+.bp-page .bp-ticket .tqa-cta{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.bp-page .bp-ticket .bp-cta-btn.alt,.bp-page .bp-ticket a.alt{background:#0b2447;color:#f7f0de!important}
+.bp-page .ogm-ap-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.5rem}
+.bp-page .ogm-ap{border-radius:10px;padding:.5rem .7rem;line-height:1.35}
+.bp-page .ogm-ap--live{background:#e3f2ea;border:1.5px solid #1e6b52}
+.bp-page .ogm-ap--live a{color:#0b3d2c!important;text-decoration:none;font-weight:700}
+.bp-page .ogm-ap--live a:hover{text-decoration:underline}
+.bp-page .ogm-ap--soon{background:#ece7da;border:1.5px dashed #9a8c6a;color:#3b3426}
+.bp-page .ogm-ap__soon{display:inline-block;margin-left:.25rem;font-size:.76rem;font-weight:700;color:#4d4332;background:#e7e2d4;border:1px solid #c9be9f;border-radius:6px;padding:.05rem .4rem}
+.bp-page details.pcg-faq{border-top:1px solid rgba(19,32,42,.13);padding:.4rem 0}
+.bp-page details.pcg-faq summary{cursor:pointer;font-weight:700;color:#0b2447}
+@media (max-width:900px){.bp-page .ogm-pills{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.bp-page .ogm-pills a{flex:0 0 auto;white-space:nowrap}}
+</style>
 </head>
 <body class="v-c pcc2-theme pcc2-l1"><a class="skip" data-i18n="site.skip" href="#main">本文へスキップ</a>
 <header class="top"><div class="wrap">
 <a aria-label="PetPolicyCheck — ホーム" class="brand" href="/ja/"><span class="lbadge"><img alt="PetPolicyCheck" height="48" src="/assets/img/logo-mark-header.png" width="62"/></span></a>
-<nav aria-label="メイン" class="nav menu" id="site-menu"><a data-i18n="site.nav.map" href="/ja/?view=map">世界地図</a><a href="/ja/countries/usa.html#federal">法規</a><a href="/ja/vet-info/">獣医</a><a href="/ja/airlines/">飛行機</a><a href="/ja/hotels/">ホテル</a><a data-i18n="site.nav.grooming" href="/ja/grooming/">グルーミング</a><a data-i18n="site.nav.products" href="/products/gifts/" class="ppc-xmas-products" aria-label="製品 — ペットへのクリスマスギフト"><span class="ppc-xmas-lbl">製品</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a data-i18n="site.nav.rides" href="/ja/taxi/">移動</a><span aria-hidden="true" class="nav-group-sep"></span><a data-i18n="site.nav.forum" href="/ja/forum/">フォーラム</a><a href="/ja/k9/">K9</a><a href="/ja/veterans/#service-dog-support">補助犬</a><a class="nav-vet" data-i18n="site.nav.veterans" href="/ja/veterans/">退役軍人</a><a data-i18n="site.nav.adoptions" href="/adoptions/">里親</a><a data-i18n="site.nav.news" href="/news/">ニュース</a><a class="nav-biz" data-i18n="site.nav.pro" href="/ja/pro/">法人向け</a><a class="menu-only sub" href="/ja/#compare">比較</a><a class="menu-only sub" href="/ja/#gear">ガイド</a><a class="menu-only sub" href="/ja/updates.html">更新情報</a><a class="menu-only sub" href="/ja/about.html">概要</a></nav><button aria-controls="site-menu" aria-expanded="false" class="menu-btn" type="button"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><span data-i18n="site.nav.menu">メニュー</span></button>
+<nav aria-label="メイン" class="nav menu" id="site-menu"><a data-i18n="site.nav.map" href="/ja/?view=map">世界地図</a><a href="/ja/countries/usa.html#federal">法規</a><a href="/ja/vet-info/">獣医</a><a aria-current="page" href="/ja/airlines/">飛行機</a><a href="/ja/hotels/">ホテル</a><a data-i18n="site.nav.grooming" href="/ja/grooming/">グルーミング</a><a data-i18n="site.nav.products" href="/products/gifts/" class="ppc-xmas-products" aria-label="製品 — ペットへのクリスマスギフト"><span class="ppc-xmas-lbl">製品</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a data-i18n="site.nav.rides" href="/ja/taxi/">移動</a><span aria-hidden="true" class="nav-group-sep"></span><a data-i18n="site.nav.forum" href="/ja/forum/">フォーラム</a><a href="/ja/k9/">K9</a><a href="/ja/veterans/#service-dog-support">補助犬</a><a class="nav-vet" data-i18n="site.nav.veterans" href="/ja/veterans/">退役軍人</a><a data-i18n="site.nav.adoptions" href="/adoptions/">里親</a><a data-i18n="site.nav.news" href="/news/">ニュース</a><a class="nav-biz" data-i18n="site.nav.pro" href="/ja/pro/">法人向け</a><a class="menu-only sub" href="/ja/#compare">比較</a><a class="menu-only sub" href="/ja/#gear">ガイド</a><a class="menu-only sub" href="/ja/updates.html">更新情報</a><a class="menu-only sub" href="/ja/about.html">概要</a></nav><button aria-controls="site-menu" aria-expanded="false" class="menu-btn" type="button"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><span data-i18n="site.nav.menu">メニュー</span></button>
 </div></header><script>(function(){function init(){var m=document.getElementById('site-menu');if(!m)return;
 var T=[].slice.call(document.querySelectorAll('.top .menu-btn,[data-menu-trigger]')),last=null;if(!T.length)return;
 function set(o,f,t){m.classList.toggle('open',o);T.forEach(function(x){x.setAttribute('aria-expanded',o?'true':'false')});if(o){last=t||T[0];if(f){var a=m.querySelector('a');if(a)a.focus({preventScroll:true})}}else if(f&&last)last.focus()}
@@ -131,21 +197,29 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList
 document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target))set(false)});
 m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main">
-<nav class="crumbs"><a href="/ja/">ホーム</a> › 英国</nav>
-<section class="tqa-hero pcg-hero"><p class="tqa-eyebrow">1号線 · 国別ガイド</p>
-<h1>英国のペット旅行規定：犬や猫を連れたグレートブリテンへの入国</h1>
-<p class="tqa-sub">犬・猫の公式入国ルール。出典と確認日は下記に掲載しています。</p></section>
-<section class="tqa-card pcg-express" aria-label="早わかりと次のステップ"><p class="pcg-tagrow"><span class="tqa-tag">早わかり</span> <span class="pcg-note">このページの公式ルールから抜粋。出発前に必ず当局と航空会社にご確認ください。</span></p>
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main id="main" class="wrap bp-page">
+<nav class="bp-crumbs"><a href="/ja/">ホーム</a> › 英国</nav>
+
+<section class="bp-ticket" aria-label="早わかりと次のステップ">
+  <div class="bp-ticket__main">
+  <p class="bp-eyebrow">1号線 · 国別ガイド</p>
+  <h1>英国のペット旅行規定：犬や猫を連れたグレートブリテンへの入国</h1>
+  <p class="bp-verified">犬・猫の公式入国ルール。出典と確認日は下記に掲載しています。</p>
+<p class="pcg-tagrow"><span class="tqa-tag">早わかり</span> <span class="pcg-note">このページの公式ルールから抜粋。出発前に必ず当局と航空会社にご確認ください。</span></p>
 <ul class="tqa-facts"><li><span class="k">マイクロチップ</span><span class="v">狂犬病ワクチンの前</span><span class="d">ワクチン後に装着した場合は再接種が必要</span></li><li><span class="k">狂犬病・抗体検査</span><span class="v">初回接種から21日</span><span class="d">米国・カナダ・メキシコ（リスト掲載国）からは抗体検査不要</span></li><li><span class="k">期限</span><span class="v">証明書は10日間</span><span class="d">発行後10日以内に英国へ入国。犬は到着の24時間〜5日前に条虫駆除</span></li><li><span class="k">検疫</span><span class="v">最長4か月</span><span class="d">規則違反の場合は飼い主負担（海路では入国拒否も）</span></li></ul><ul class="tqa-warn"><li>禁止犬種は適用除外証明書が必要</li></ul>
-<div class="tqa-cta"><a class="tqa-btn" href="/ja/countries/uk-map.html">国別インタラクティブマップを開く</a><a class="tqa-btn" href="/ja/planner/">この旅を計画する</a></div></section>
+<div class="tqa-cta"><a class="bp-cta-btn" href="/ja/countries/uk-map.html">国別インタラクティブマップを開く</a><a class="bp-cta-btn" href="/ja/planner/">この旅を計画する</a></div>
+  </div>
+</section>
+
+<nav class="ogm-pills" aria-label="このページの内容"><a href="#federal" title="入国規定（Defra／APHA）">入国規定（Defra／APHA）</a><a href="#origins" title="米国、韓国、EUからの到着">米国、韓国、EUからの到着</a><a href="#entry-points" title="承認ルート — どこに着陸してもよいわけではありません">承認ルート — どこに着陸してもよいわけではありません</a><a href="#return" title="米国への帰国">米国への帰国</a><a href="#hubs" title="地図上の空港ハブ5か所">地図上の空港ハブ5か所</a><a href="#taxi" title="タクシー・ハイヤー（VTC）">タクシー・ハイヤー（VTC）</a><a href="#bus" title="バス（TfLとNational Express）">バス（TfLとNational Express）</a><a href="#train" title="列車（National Rail、LNER、Eurostar）">列車（National Rail、LNER、Eurostar）</a><a href="#airlines" title="航空便 — 英国の航空会社とグレートブリテンへの入国">航空便 — 英国の航空会社とグレートブリテンへの入国</a><a href="#hotels" title="ホテル">ホテル</a><a href="#parks" title="公園とドッグスペース">公園とドッグスペース</a><a href="#vets" title="獣医師">獣医師</a><a href="#grooming" title="グルーミング">グルーミング</a><a href="#k9" title="K9・介助犬">K9・介助犬</a><a href="#faq" title="FAQ">FAQ</a><a href="#airport-guides" title="国際空港（ペット入国）">国際空港（ペット入国）</a></nav>
+
 <p class="lead">犬、猫、フェレットをグレートブリテン（イングランド、スコットランド、ウェールズ）に持ち込むためのGOV.UK（Defra／APHA）の規定です。北アイルランドはこれらのGBの規定ではなく、EUのペット規則（DAERA）に従います。2026年11月10日確認。ご出発前に必ずGOV.UKとご利用の航空会社にご確認ください。</p>
 <p class="small">以下の入国規定には、すべて<span class="badge-off">公式規定</span>のラベルを付けています。このページには「現地確認済み」のラベルが付いた情報はありません。確認した公式ページに料金や詳細が記載されていない場合は、推測せずにその旨を記載しています。</p>
 <div class="warn" id="uk-eu-sps-update">
 <p><span class="badge-off">公式更新 · 2026年11月21日</span> <strong>英国・EU間のSPS協定が発表されました（未発効）：</strong>2026年11月20日、英国とEUは衛生植物検疫（SPS）協定の交渉を妥結し、英国およびEUの手続きを経たうえで<strong>2028年3月1日</strong>からの適用を目指すと表明しました。DEFRAのガイダンスによると、その後はEU渡航に有効な<strong>複数回使用可能なペットパスポート</strong>が、グレートブリテンからEUへの渡航ごとに新しい動物衛生証明書（AHC）を取得する手続きに代わります。<strong>この複数回使用可能なペットパスポートはまだ利用できません</strong>（2028年3月1日までは取得も使用もできません）。<strong>それまでは現行の入国規則に変更はなく、引き続きAHCが必要です</strong>（グレートブリテンからEUへ渡航するペットの場合。北アイルランドの居住者は引き続きEUペットパスポートでEUに入国できます）。</p>
 <p>公式情報源（2026年11月20日）：<a href="https://www.gov.uk/government/publications/ukeu-summit-2026-key-documents/uk-eu-summit-2026-joint-statement-html" rel="noopener" target="_blank">UK–EU Summit Joint Statement (GOV.UK)</a> · <a href="https://data.consilium.europa.eu/doc/document/ST-16174-2026-INIT/en/pdf" rel="noopener" target="_blank">EU Council ST 16174/26 (PDF)</a> · <a href="https://www.gov.uk/government/publications/ukeu-summit-2026-key-documents/uk-eu-summit-2026-explainer-sps-html" rel="noopener" target="_blank">GOV.UK SPS Explainer</a> · <a href="https://www.gov.uk/guidance/pet-animals-preparing-for-changes" rel="noopener" target="_blank">DEFRA: Pet animals: preparing for changes</a></p>
 </div>
-<section id="federal">
+<section id="federal" class="bp-section">
 <h2>入国規定（Defra／APHA）</h2>
 <p>所管当局：<a href="https://www.gov.uk/bring-pet-to-great-britain" rel="noopener" target="_blank">GOV.UK — 犬、猫、フェレットをグレートブリテンに連れて入る</a>。これらの手順は、盲導犬・補助犬を含め、犬、猫、フェレットをイングランド、ウェールズ、スコットランドに連れて入る場合に適用されます。</p>
 <h3>犬</h3>
@@ -175,7 +249,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <dd><span class="badge-off">公式規定</span> 条虫駆除のページは犬に適用されます。GOV.UKは猫にこの駆除を求めていません。<a href="https://www.gov.uk/bring-pet-to-great-britain/tapeworm-treatment-dogs" rel="noopener" target="_blank">情報源</a> <span class="small">2026年11月10日確認</span></dd>
 </dl>
 </section>
-<section id="origins">
+<section id="origins" class="bp-section">
 <h2>米国、韓国、EUからの到着</h2>
 <h3>米国から</h3>
 <ul>
@@ -195,7 +269,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><span class="badge-off">公式規定</span> フィンランド、アイルランド、北アイルランド、マルタ、ノルウェーから直接到着する場合を除き、犬には依然として条虫駆除が必要です。<a href="https://www.gov.uk/bring-pet-to-great-britain/tapeworm-treatment-dogs" rel="noopener" target="_blank">情報源</a></li>
 </ul>
 </section>
-<section id="entry-points">
+<section id="entry-points" class="bp-section">
 <h2>承認ルート — どこに着陸してもよいわけではありません</h2>
 <ul>
 <li><span class="badge-off">公式規定</span> グレートブリテンへの入国には、特定の移動ルートと事業者しか利用できません。予約前に承認済みのリストをご確認ください — リストは変更されることがあり、年間の特定の時期のみ運行される場合もあります。英国内の移動、またはアイルランドからの移動の場合は、承認ルートは必要ありません。<a href="https://www.gov.uk/bring-pet-to-great-britain/travel-routes-pets" rel="noopener" target="_blank">移動ルート</a> <span class="small">2026年11月10日確認</span></li>
@@ -205,7 +279,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><span class="badge-off">公式規定</span> 海上および鉄道：承認されたフェリー会社とEurotunnel LeShuttleはGOV.UKに掲載されています。2026年11月10日に取得したLeShuttle運営会社のページによると、ペット1頭あたり片道24ポンドで、登録された盲導犬および補助犬は無料です（英国側とフランス側の両ターミナルのペット受付で公式の登録証明書と、犬の渡航書類を提示してください）。1台の車両につきペットは最大5頭まで。犬、猫、フェレットは生後12週を超えている必要があります。チェックイン後、Pet Receptionへお越しください。予約した出発の少なくとも1時間前、かつ2時間以内にペットをチェックインし、予約番号をお持ちください。横断中、ペットは車内であなたと一緒にいます。<a href="https://www.leshuttle.com/uk-en/discover/traveller-guides/taking-your-pet-abroad" rel="noopener" target="_blank">LeShuttle：ペットを連れて海外へ</a> · <a href="https://www.gov.uk/government/publications/pet-travel-approved-air-sea-and-rail-carriers-and-routes/pet-travel-sea-routes-and-companies-you-can-use" rel="noopener" target="_blank">GOV.UKの海上ルート</a> <span class="small">2026年11月10日確認</span></li>
 </ul>
 </section>
-<section id="breeds">
+<section id="breeds" class="bp-section">
 <h3>禁止犬種</h3>
 <div class="warn">
 <p><span class="badge-off">公式規定</span> 有効な免除証明書（Certificate of Exemption）をすでに持っている場合を除き、禁止されている犬種をグレートブリテンに持ち込むことはできません。禁止犬種（書類や名前ではなく外見で判断されます）は、Pit Bull Terrier、Japanese Tosa、Dogo Argentino、Fila Brasileiro、XL Bullyです。禁止犬種の犬を販売、遺棄、譲渡、繁殖させることも違法です。<a href="https://www.gov.uk/control-dog-public/banned-dogs" rel="noopener" target="_blank">GOV.UK：禁止犬種</a> <span class="small">2026年11月10日確認</span></p>
@@ -214,12 +288,12 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p>スコットランドにはXL Bullyに関する独自の規定があります：<a href="https://www.gov.scot/publications/xl-bully-dog-rules/" rel="noopener" target="_blank">gov.scot</a> <span class="small">更新日 2026年9月25日</span>。北アイルランドにも別のガイダンスがあります — 北アイルランドとグレートブリテンの制度を混同しないでください。</p>
 </div>
 </section>
-<section id="return">
+<section id="return" class="bp-section">
 <h2>米国への帰国</h2>
 <p><span class="badge-off">公式規定</span> CDC（2024年8月1日以降）：米国に入国または帰国するすべての犬には、CDC Dog Import Formの受領証が必要で、生後6か月以上であり、マイクロチップを装着し、健康に見える必要があります。英国はCDCの犬の狂犬病高リスク国リストに入っていないため、犬が過去6か月間に狂犬病清浄国または低リスク国にのみ滞在していた場合、CDCの追加の狂犬病書類は不要です。猫：連邦レベルでは健康に見えることが条件です。航空会社と米国の州の規定をご確認ください。<a href="https://www.cdc.gov/importation/dogs/rabies-free-low-risk-countries.html" rel="noopener" target="_blank">CDC</a> · <a href="https://www.aphis.usda.gov/pet-travel/another-country-to-us-import/cats" rel="noopener" target="_blank">APHIS 猫</a> <span class="small">2026年11月10日確認</span></p>
 <p><span class="badge-off">公式規定</span> GOV.UKの「ペットを連れて海外へ」は、動物衛生証明書を用いたEUへの移動を中心に扱っています。米国への帰国のみを目的とした、グレートブリテン出国時の健康証明書の義務は、確認した英国の公式ページには記載されていません — 出発前にAPHAのペット旅行ヘルプラインとご利用の航空会社にご確認ください。<a href="https://www.gov.uk/taking-your-pet-abroad" rel="noopener" target="_blank">情報源</a></p>
 </section>
-<section id="hubs">
+<section id="hubs" class="bp-section">
 <aside aria-label="プロ向けPet Desk" class="ppc-pro-banner" data-dept="pro" role="complementary">
 <div class="ppc-pro-banner__inner">
 <p class="ppc-pro-banner__eyebrow">旅行業界のプロ向け</p>
@@ -234,7 +308,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </aside>
 <h2>地図上の空港ハブ5か所</h2>
 <p>2026年11月9日更新のGOV.UKの商業リストには、グラスゴーとニューカッスルも記載されています — これらはまだ地図上の独立したハブではありません。</p>
-<div class="tablewrap"><table>
+<div class="tablewrap bp-tbl-wrap"><table class="bp-tbl">
 <thead><tr><th>ハブ</th><th>都市・地域</th><th>ペットに関する注記</th><th>獣医師の例</th></tr></thead>
 <tbody>
 <tr><td><a href="https://www.heathrow.com/" rel="noopener" target="_blank">LHR</a></td><td>ロンドン · イングランド</td><td>ペットは貨物としてヒースロー動物受付センター（HARC）を経由して到着します — 手荷物受取所ではなく、HARCで引き取ってください。T2～T5の制限区域内に補助犬用の排泄エリアがあります。<a href="https://www.heathrow.com/customer-support/faq/travelling-with-animals" rel="noopener" target="_blank">ヒースロー空港 動物に関するFAQ</a></td><td><a href="https://www.partridgepractices.co.uk/molesey-vets/about-us/" rel="noopener" target="_blank">Molesey Vets (Partridge Practices)</a></td></tr>
@@ -245,14 +319,14 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </tbody>
 </table></div>
 </section>
-<section id="taxi">
+<section id="taxi" class="bp-section">
 <h2>タクシー・ハイヤー（VTC）</h2>
 <h3>ロンドンのブラックキャブ（TfL）</h3>
 <p><span class="badge-off">公式規定</span> TfLのロンドンタクシー（ブラックキャブ）運転手帳（2025年7月29日付の版。PDFは2026年11月10日取得）によると、免許を持つタクシー運転手は、障害者の補助犬を乗せ、常に乗客のそばにいさせる義務があり、補助犬を乗せるために追加料金を取ってはなりません。医学的な免除（重度の喘息、アレルギー、犬に対する急性の恐怖症など）は、TfLが発行した証明書を運転手が携帯し、営業中に掲示する標識がある場合にのみ可能です。乗客を伴わない荷物および／または動物のみの乗車、あるいはタクシーやその装備を損傷するおそれのある品物や動物の運送を受け入れる義務はありません — 「ただし、盲導犬およびその他の補助犬は乗せなければなりません。」手帳は、すべてのペットを受け入れる一般的な義務を定めていません。一般の犬や猫については、運転手にお尋ねください。<a href="https://content.tfl.gov.uk/taxi-driver-handbook.pdf" rel="noopener" target="_blank">TfLタクシー運転手帳</a>（PDF）· <a href="https://tfl.gov.uk/transport-accessibility/assistance-dogs" rel="noopener" target="_blank">TfL 補助犬</a> <span class="small">2026年11月10日確認</span></p>
 <h3>Uber Pet（英国）</h3>
 <p><span class="badge-off">公式規定</span> Uberは、Uber Petに関する英国の乗客向けページを公開しています。アプリにオプションが表示される場合は、ペット可の配車をリクエストできます。Uberによると、乗客は最大3人とペット1頭で乗車でき、1回の乗車につき犬や猫などのペット1頭を同伴できます。提供状況は地域によって異なる場合があります。犬や猫にはリード、ハーネス、またはキャリーを使用し、その他のペットはキャリーに入れてください。ペットから離れないでください。Uberによると、「他の配車オプションと比べて追加料金がかかる場合があり」、ペットが排泄物や大量の毛を残したり損傷を与えたりした場合は清掃料金がかかることがあります。乗客向けページには固定の追加金額は掲載されていません — リクエストする前にアプリで事前確定料金をご確認ください。（運転手向けの追加報酬は、乗客の追加料金としては使用していません。）補助犬と一緒に移動する場合は、Uber Petを選ぶ必要はなく、どの配車オプションでもリクエストできます。<a href="https://www.uber.com/gb/en/ride/uber-pet/" rel="noopener" target="_blank">Uber Pet（英国）</a> <span class="small">2026年11月10日確認</span></p>
 </section>
-<section id="bus">
+<section id="bus" class="bp-section">
 <h2>バス（TfLとNational Express）</h2>
 <h3>TfLのバス、地下鉄（Tube）、トラム、DLR、London Overground、Elizabeth line</h3>
 <p><span class="badge-off">公式規定</span> TfL運送約款（2026年9月24日から別途通知があるまで）第9.15～9.17条：バス、地下鉄（Tube）、トラム、DLR、London Overground、Elizabeth lineでは補助犬を連れて乗車できます。正当な拒否理由（例えば動物が危険に見える、または適切に管理されていない場合）がない限り、その他の犬や人に迷惑をかけない動物も連れて乗車できます。リードまたは適切な容器で動物を管理し、座席に乗せてはいけません。係員が動物を預かることはできません。駅では幅の広い改札を利用するか、動物を抱えて改札を通ってください。補助犬を連れていて幅の広い改札がない場合は、係員に改札を開けるよう依頼してください。階段やエレベーターがある場合はそれを利用してください。動いているエスカレーターを利用しなければならない場合は、動くエスカレーターを歩く訓練を受けた補助犬でない限り、動物を抱えてください。動物が大きすぎて抱えられない場合は、安全なとき（通常はラッシュアワー以外で駅が混雑していないとき）に係員がエスカレーターを停止します。<a href="https://content.tfl.gov.uk/tfl-conditions-of-carriage.pdf" rel="noopener" target="_blank">TfL運送約款</a>（PDFは2026年11月10日取得）</p>
@@ -260,7 +334,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h3>National Expressの長距離バス</h3>
 <p><span class="badge-off">公式規定</span> National Expressの運送約款は、高度な訓練を受けた補助犬および補助動物の長距離バスへの乗車を歓迎しており、事前予約を推奨しています。動物が高度な訓練を受けていることを示す情報（例えば証明書、訓練団体からの書簡、IDブック、飼い主の訓練記録、メール、口頭での評価）の提出を求められます。運行会社は、補助犬や補助動物が安全ハーネスを着用するか、座席に収まり空いているシートベルトに固定できるペットキャリーに入って移動するよう求めています（ハーネスやキャリーはご自身でご用意ください）。該当する場合、補助犬は1991年危険な犬に関する法律（Dangerous Dogs Act 1991）に沿って運ばれる必要があります。手荷物規定では、運送されない品目として「補助犬以外のあらゆるペット」が挙げられています。アクセシビリティのページには、生後12週未満の子犬やその他の幼い動物、鳥や飛ぶ哺乳類、家畜化されていない「野生」動物、爬虫類、昆虫、クモ、両生類、魚、家畜などの制限対象の動物も記載されています（このリストは網羅的ではありません）。<a href="https://www.nationalexpress.com/en/help/conditions-of-carriage" rel="noopener" target="_blank">運送約款</a> · <a href="https://www.nationalexpress.com/en/help/luggage-lost-property" rel="noopener" target="_blank">手荷物</a> · <a href="https://www.nationalexpress.com/en/help/accessibility" rel="noopener" target="_blank">アクセシビリティ</a> <span class="small">2026年11月10日確認</span></p>
 </section>
-<section id="train">
+<section id="train" class="bp-section">
 <h2>列車（National Rail、LNER、Eurostar）</h2>
 <h3>National Rail</h3>
 <p><span class="badge-off">公式規定</span> National Rail旅客運送約款（2026年7月30日から）第24条（PDFは2026年11月10日取得）：鉄道会社が特別な条件を定めていない限り、犬またはその他の小型の家庭動物を2頭まで無料で連れて乗車できます（その条件は乗車券の購入時と各社のウェブサイトで確認できます）。補助犬を除き、鉄道会社が特に認めていない限り、動物をビュッフェ車や食堂車（座席での食事サービスがあるファーストクラスを含む）に連れて入ることはできません。いかなる場合も動物を座席に乗せることはできません。犬以外の動物は、専用に設計された完全に閉じられるバスケットまたはペットキャリーに入れて移動する必要があり、そのサイズは85 × 60 × 60 cm以下で、動物が楽に立ったり伏せたりできる大きさでなければなりません。このサイズのキャリーに入らない大きさの動物は列車で運ぶことができません。犬は駅構内を含め、移動中ずっとリードにつないでおく必要があります。その他の動物はバスケットまたはキャリーの中にいなければなりません。迷惑をかける動物については、係員が連れ出すよう求める場合があります。寝台個室には特別な条件が適用されます — 予約前に鉄道会社にお問い合わせください。家畜および家庭動物以外の動物は運べません。<a href="https://assets.nationalrail.co.uk/e8xgegruud3g/7iflSDtwN50mQZMP6SKWH0/3bded7549df32c2f5eeadefac8bcb5d9/National_Rail_Conditions_of_Travel_July_2026.pdf" rel="noopener" target="_blank">National Rail旅客運送約款（2026年7月）</a></p>
@@ -271,7 +345,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p><span class="badge-off">公式規定</span> ロンドン発着の列車、ブリュッセルまたはオランダとリールの間の列車、Eurostar Sun and Snowの路線ではペットは不可です。ベルギー、フランス、ドイツ、オランダの間のその他のEurostarの路線ではペットを歓迎しています。それらの許可された路線では、6 kg未満の小型の家庭動物は45 × 30 × 25 cm以下のキャリーに入れて無料で乗車できます。キャリーに入らない大型犬は、車掌から一律€30の「犬」料金を購入する必要があり、犬は膝の上か床に座らせ、リードと口輪を着けなければなりません。盲導犬・介助犬・介助猫は常に無料です。危険な犬、野生動物、鳥は認められていません。近くの乗客がペットを気にしないか確認してください。不安を感じる人がいる場合、車掌が別の座席を探すことができます。<a href="https://www.eurostar.com/uk-en/travel-info/travel-planning/travel-with-pets" rel="noopener" target="_blank">Eurostar：ペットとの移動</a> <span class="small">2026年11月10日確認</span></p>
 <p><span class="badge-off">公式規定</span> ロンドン発着の列車に盲導犬・補助犬または補助猫を連れて乗車する場合、Eurostarは出発の少なくとも24時間前に同社へ連絡し、スペースを予約するよう求めています。動物の乗車券は無料です。1列車あたり盲導犬・補助犬または補助猫は最大4頭までです。Eurostarはお客様の隣の空席を予約します。出発の少なくとも60分前に駅に到着し、改札の前でEurostarの係員による最終的な書類確認を受けてください。英国↔EU間の移動の書類はGOV.UKのリストと一致します（マイクロチップ、または2011年7月3日以前に施された入れ墨、有効な狂犬病ワクチン接種、英国へ移動する場合の犬の条虫駆除、EU加盟国または北アイルランドで発行されたペットパスポートを持っていない場合は動物衛生証明書、さらにEurostarが動物を受け入れたことの証明）。英国の禁止犬種リストに該当する犬と、フランスのカテゴリー1および2の犬は、盲導犬・補助犬として登録されていても、Eurostarのどの便にも乗車できません。フランス、ベルギー、オランダ、ドイツ間の大陸路線では、盲導犬・補助動物の書類を提出する必要はなく、乗車券なしで無料で乗車でき、車内で車掌に伝えればよいとEurostarは案内しています。<a href="https://www.eurostar.com/uk-en/travel-info/travel-planning/assistance-dogs" rel="noopener" target="_blank">Eurostar：補助犬と補助猫</a> <span class="small">2026年11月10日確認</span></p>
 </section>
-<section id="airlines">
+<section id="airlines" class="bp-section">
 <h2>航空便 — 英国の航空会社とグレートブリテンへの入国</h2>
 <p><span class="badge-off">公式規定</span> まず国の規定です：グレートブリテンへの商業便では、チャーターの自家用機で飛ぶ場合、または盲導犬・補助犬と一緒に移動する場合を除き、ペットは貨物として運ぶ必要があります。承認されたルートと事業者も利用しなければなりません。このGOV.UKの規定は、航空会社が他の路線で提示する機内持ち込みの案内より優先されます。<a href="https://www.gov.uk/bring-pet-to-great-britain/travel-routes-pets" rel="noopener" target="_blank">GOV.UKの移動ルート</a></p>
 <h3>British Airways</h3>
@@ -283,7 +357,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h3>Jet2</h3>
 <p><span class="badge-off">公式規定</span> 「認められる場合、登録された補助犬は当社の便に搭乗できます。それ以外の動物は機内に運びません。」登録された補助犬は、International Guide Dog Federation（IGDF）の認定会員である団体、またはAssistance Dogs International（ADI）の正会員基準を満たす団体で訓練を受けている必要があり、マイクロチップの装着、狂犬病ワクチンの接種、有効なペットパスポートの所持が必要です。事前にJet2にお知らせください（予約時またはManage My Booking経由）。Assisted Travelの依頼はできるだけ早く、遅くとも出発の48時間前までに行ってください。一般のペット向けの機内または貨物室のサービスは提供されていないため、掲載するペット料金はありません。<a href="https://www.jet2.com/en/assisted-travel" rel="noopener" target="_blank">Jet2：Assisted travel</a> <span class="small">2026年11月10日確認</span></p>
 </section>
-<section id="hotels">
+<section id="hotels" class="bp-section">
 <h2>ホテル</h2>
 <p>以下のチェーンの規定は、2026年11月10日に取得したホテルの公式ページに基づいています。これらは「現地確認済み」の滞在先ではありません。予約前に必ず各ホテルをご確認ください。</p>
 <ul>
@@ -292,27 +366,27 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><span class="badge-off">公式規定</span> Accorのibis／ibis Styles／ibis budgetのペット同伴可のページ（2026年11月10日取得）では、客室および共用エリアで犬と猫を歓迎しています（共用エリアではリードをつけて監督すること、家具に乗せないこと、キッチンエリアに入れないこと、客室のシャワーやホテルのプールでペットを洗わないこと）。「1泊ごとに少額の料金がかかる」とあり、アメニティ、種類、料金は各ホテルの規定によるとしています。ホテルのサービス一覧でペット同伴可のロゴをお探しください。このページには、グループ全体で共通のユーロ金額は掲載されていません。<a href="https://ibis.accor.com/en/hub-offers/ena-pet-friendly.html" rel="noopener" target="_blank">ibisのペット同伴可ホテル</a> <span class="small">2026年11月10日確認</span></li>
 </ul>
 </section>
-<section id="parks">
+<section id="parks" class="bp-section">
 <h2>公園とドッグスペース</h2>
 <p><span class="badge-off">公式規定</span> ロイヤルパークスの公式リーフレット「Dogs in The Royal Parks」（2025年12月のパスにあるPDF、2026年11月10日取得）によると、すべてのロイヤルパークで犬は歓迎されますが、一部の場所では犬が禁止されているか、リードが必要です — 通常は生態的に敏感な場所、シカのいる公園、子どもの遊び場、レストラン、カフェ、一部のスポーツエリアです。すべてのロイヤルパークで、子どもの遊び場やトイレに犬を入れることはできず、車道の近くや水辺の近くではリードにつないでおかなければなりません。Bushy ParkとRichmond Parkでは、シカの出産期（5月1日～7月31日）を通じて、犬をリードにつなぎ、シカから離しておく必要があります。犬を管理し、ふんを片付けなければなりません（リーフレットによると、そうしない場合は法律違反です）。リーフレットには、公園ごとの犬禁止区域とリード必須区域も記載されています（例：ハイドパークのダイアナ記念噴水、リド、サーペンタイン湖。ケンジントン・ガーデンズのロングウォーター、ラウンドポンド、ピーターパン像）。このリストは網羅的ではありません — 現地の掲示に従ってください。<a href="https://www.royalparks.org.uk/sites/default/files/2025-12/Dogs%20In%20The%20Royal%20Parks.pdf" rel="noopener" target="_blank">ロイヤルパークス：Dogs in The Royal Parks（PDF）</a> <span class="small">2026年11月10日確認</span></p>
 </section>
-<section id="vets">
+<section id="vets" class="bp-section">
 <h2>獣医師</h2>
 <p>各ハブの動物病院の例は上の空港の表に掲載しています — 事前にお電話ください。英国のペット健康証明書と条虫駆除には、どの動物病院でもよいわけではなく、GOV.UKが定義する公的獣医師が必要です。</p>
 </section>
-<section id="grooming">
+<section id="grooming" class="bp-section">
 <h2>グルーミング</h2>
 <p>英国のトリマーは、主要なワクチン接種の証明を求めることが多く、ケンネルコフ（ボルデテラ）を追加するところもあります。狂犬病の記録しかない海外の犬は断られる場合があります。事前にお電話いただき、海外の書類が認められると確定したものとして扱わないでください。</p>
 <p>今回の実用情報セクションの更新では、日付入りの公式なワクチン規定を掲載したサロンのページは追加していません。詳細は近日公開予定です。</p>
 <p><a href="/ja/grooming/">グルーミング一覧</a>もご覧ください。</p>
 </section>
-<section id="k9">
+<section id="k9" class="bp-section">
 <h2>K9・介助犬</h2>
 <p><span class="badge-off">公式規定</span> 2010年平等法（Equality Act 2010）第168条（イングランド、ウェールズ、スコットランドで施行。2022年6月28日から改正）：補助犬を連れた障害者が、またはその人のために、あるいは補助犬を連れた障害者の同伴を希望する別の人がタクシーを利用する場合、運転手は犬を乗せ、その人のそばにいさせなければならず、追加料金を請求したり請求しようとしたりしてはなりません。従わない場合は犯罪となり、標準等級のレベル3を超えない罰金が科されます。公式の条文には、そのレベルのポンド金額は記載されていません。TfLのロンドンタクシー手帳はロンドンで同じ義務を適用しており、医学的な免除はTfLが証明書と掲示すべき標識を発行した場合に限るとしています — 上記のタクシーのセクションをご覧ください。<a href="https://www.legislation.gov.uk/ukpga/2010/15/section/168" rel="noopener" target="_blank">legislation.gov.uk — 2010年平等法 第168条</a> · <a href="https://tfl.gov.uk/transport-accessibility/assistance-dogs" rel="noopener" target="_blank">TfL 補助犬</a> <span class="small">2026年11月14日確認</span></p>
 <p>TfLのバス、地下鉄（Tube）、トラム、DLR、London Overground、Elizabeth lineでは、補助犬を連れて乗車できます。National Expressは、高度な訓練を受けた補助犬および補助動物の長距離バスへの乗車を受け入れており、事前予約を推奨しています。一般のペットは乗車できません。National Railでは、補助犬は常に無料で、寝台車の清掃料金もかかりません。ロンドン発着のEurostarの列車に盲導犬、補助犬、補助猫を連れて乗車する場合は、少なくとも24時間前に同社へご連絡ください（無料。1列車あたりこうした動物は最大4頭まで）。British Airwaysは、大半の便で補助犬を機内に無料で同伴できますが、エモーショナルサポートドッグの機内同伴は受け入れていません。easyJetとJet2は、Assistance Dogs InternationalまたはInternational Guide Dog Federationの認定団体で訓練を受けた補助犬を、許可された路線で無料で受け入れています。一般のペットは運送していません。Premier Innは訓練を受けた補助犬のみを受け入れています（一般のペットは不可）。Travelodgeでは、盲導犬、補助犬、聴導犬はペットの清掃料金が免除されます。詳細とリンクは、上記のバス、列車、航空便、ホテルの各セクションにあります。</p>
 <p>犬、猫、フェレットに関するGOV.UKの入国規定は、盲導犬・補助犬と一緒に移動する場合にも適用されます。グレートブリテンへの商業便では、一般のペットは貨物として運ぶ必要があります。機内持ち込みの例外は、盲導犬・補助犬、およびチャーターの自家用機です。英国法に同化された規則（EU）576/2013（Assimilated Regulation）第10条第3項により、所管当局は、飼い主または権限を与えられた人が事前に許可を申請し、犬がその許可で指定された場所で適合性の確認を受ける場合、登録された軍用犬や捜索救助犬が旅行者用の入国地点以外から入国することを認めることができます。これは入国地点に関する取り扱いであり、個体識別、狂犬病、書類に関する規定の免除ではありません。引退した使役犬を販売、譲渡、再譲渡する場合、グレートブリテンはその移動を商業目的とみなすことがあります。<a href="https://www.gov.uk/bring-pet-to-great-britain" rel="noopener" target="_blank">GOV.UK — ペットをグレートブリテンに連れて入る</a> · <a href="https://www.legislation.gov.uk/eur/2013/576/article/10?view=plain" rel="noopener" target="_blank">legislation.gov.uk — 規則576/2013 第10条</a> · <a href="/ja/k9/">K9ガイド</a>をご覧ください。<span class="small">2026年11月14日確認</span></p>
 </section>
-<section id="faq">
+<section id="faq" class="bp-section">
 <h2>FAQ</h2>
 
 <details class="pcg-faq"><summary>ロンドン行きの機内に犬を同伴できますか？</summary>
@@ -331,7 +405,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p><span class="badge-off">公式規定</span> いいえ。北アイルランドへの渡航についてはDAERAにお問い合わせください。2つの制度を混同しないでください。<a href="https://www.daera-ni.gov.uk/articles/travelling-pets" rel="noopener" target="_blank">DAERA</a></p>
 </details>
 </section>
-<section id="usa-route-guide">
+<section id="usa-route-guide" class="bp-section">
 <aside class="plink-callout" data-plink-callout="1">
 <p>関連ガイド</p>
 <div class="plink-row">
@@ -340,6 +414,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </aside>
 </section>
 <p class="disc">法的助言・獣医学的助言ではありません。規定は変更されます。GOV.UK（Defra／APHA）、北アイルランドについてはDAERA、米国への帰国についてはCDC／USDA、そしてご利用の航空会社にご確認ください。</p>
+<section class="bp-section ogm-airports" id="airport-guides">
+  <h2>国際空港（ペット入国）</h2>
+  <ul class="ogm-ap-list"><li class="ogm-ap ogm-ap--live"><a href="/ja/airport/LHR/"><strong>London Heathrow Airport (<span translate="no">LHR</span>)</strong> <span aria-hidden="true">→</span></a></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Aberdeen International Airport (<span translate="no">ABZ</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Belfast International Airport (<span translate="no">BFS</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">George Best Belfast City Airport (<span translate="no">BHD</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Birmingham Airport (<span translate="no">BHX</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Bristol Airport (<span translate="no">BRS</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Cardiff Airport (<span translate="no">CWL</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Edinburgh Airport (<span translate="no">EDI</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">East Midlands Airport (<span translate="no">EMA</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Glasgow Airport (<span translate="no">GLA</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Leeds Bradford Airport (<span translate="no">LBA</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">London City Airport (<span translate="no">LCY</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">London Gatwick Airport (<span translate="no">LGW</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Liverpool John Lennon Airport (<span translate="no">LPL</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">London Luton Airport (<span translate="no">LTN</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Manchester Airport (<span translate="no">MAN</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Newcastle International Airport (<span translate="no">NCL</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">London Stansted Airport (<span translate="no">STN</span>)</span> <span class="ogm-ap__soon">ページ準備中</span></li></ul>
+</section>
 <aside class="ppc-trip-pass" id="us-uk-trip-pass" aria-label="US to UK A-to-Z Trip Pass（英語PDF）">
 <p class="ppc-trip-pass__note">英語の13ページPDF · US → UK A-to-Z Trip Pass · $14.99</p>
 <p class="ppc-trip-pass__sum">APHISの英国（GB）規則、24～120時間の条虫駆虫ウィンドウ、機内・貨物・ユーロトンネルの3ルート比較、ロンドンのホテルと獣医。</p>
@@ -354,10 +432,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><h4 data-i18n="site.foot.shop">ショップ＆コミュニティ</h4><ul><li><a data-i18n="site.nav.products" href="/ja/products/">製品</a></li><li><a data-i18n="nav.forum" href="/ja/forum/">フォーラム</a></li><li><a data-i18n="site.foot.stories" href="/ja/forum/pet-travel-stories/">体験談</a></li><li><a data-i18n="site.foot.pro" href="/ja/pro/">B2B Pet Desk</a></li></ul></div>
 <div><h4 data-i18n="site.foot.aboutcol">概要</h4><ul><li><a data-i18n="site.foot.about" href="/ja/about.html">概要と免責事項</a></li><li><a data-i18n="site.foot.terms" href="/ja/terms.html">利用規約</a></li><li><a data-i18n="site.foot.refund" href="/ja/refund-policy.html">返金ポリシー</a></li><li><a data-i18n="site.foot.privacy" href="/ja/privacy.html">プライバシー</a></li><li><a data-i18n="site.foot.contact" href="/ja/contact.html">お問い合わせ</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">旅行ブログ</a></li></ul></div>
 </div>
-<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. 無断転載を禁じます。コンテンツ、データ、デザイン、画像を書面による許可なく複製・転載することはできません。<a href="/ja/terms.html">利用規約</a>をご覧ください。</p></div></footer>
+<div class="wrap"><p class="disc"><span data-i18n="site.foot.aff">Amazonアソシエイトとして、当サイトは適格販売により収入を得ています。</span> © 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/ja/terms.html">Terms</a>.</p></div></footer>
 <script defer="" src="/assets/site-search.js?v=20261207name1"></script>
 <script defer="" src="/assets/ppc-header.js?v=20261110footerk9"></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261219p11"></script>
-<script src="/assets/js/ppc-metro.js?v=20261223lot2c" defer></script>
+<script src="/assets/js/ppc-metro.js?v=20261223pr58" defer></script>
 <script src="/assets/js/ppc-gumroad-click.js?v=20261214gc5" defer></script>
+<script>/* old-guide-migration 20261225: keep the sticky pill bar just under the sticky site header */
+(function(){function set(){var h=document.querySelector('header.top');var m=document.querySelector('.ppc-metro,.metro-strip');var top=0;if(h){var cs=getComputedStyle(h);if(cs.position==='sticky'||cs.position==='fixed')top=h.getBoundingClientRect().height;}document.documentElement.style.setProperty('--ogm-top',Math.round(top)+'px');}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',set);else set();window.addEventListener('resize',set);window.addEventListener('load',set);})();
+</script>
 </body></html>

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html data-ppc-locale="fr" lang="fr" class="pcc-guide">
+<html data-ppc-locale="fr" lang="fr">
 <head>
 <meta charset="utf-8"/>
 <script>/*ppc-pro-head 20261216: Pro plan stored on this device by the Desk -> class ppc-pro on <html> before first paint (no flash of promos/Amazon). Visitors: no class, no change.*/(function(){var h=document.documentElement;function P(){try{var s=JSON.parse(localStorage.getItem('petdesk')||'null'),p=JSON.parse(localStorage.getItem('pd_plan')||'null');return !!(s&&s.token&&p&&p.plan==='pro'&&Date.now()-(+p.at||0)<14*864e5)}catch(e){return false}}window.PPCProHead={sync:function(){try{h.classList.toggle('ppc-pro',P())}catch(e){}}};window.PPCProHead.sync()})();</script><style>html.ppc-pro .ppc-trip-pass,html.ppc-pro .pl2-passes,html.ppc-pro .pl2-pass,html.ppc-pro .tp-cta,html.ppc-pro .cc-b2b,html.ppc-pro .cc-prods,html.ppc-pro .c-prod,html.ppc-pro .ppc-amazon-sizes,html.ppc-pro .ppc-amz-specs,html.ppc-pro .ppc-xmas-products,html.ppc-pro a[href*="gumroad.com/l/"],html.ppc-pro a[href*="amazon.com"],html.ppc-pro a[href*="amazon.co."],html.ppc-pro a[href*="amzn.to"],html.ppc-pro [data-pro-hide],html.ppc-pro li:has(>a[href*="amazon."]:only-child),html.ppc-pro li:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p:has(>a[href*="amazon."]:only-child),html.ppc-pro p:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p.disc.small,html.ppc-pro p.cc-pdisc,html.ppc-pro p.pj4-disc,html.ppc-pro p.g-disc,html.ppc-pro .g-disc-bottom,html.ppc-pro [data-i18n="site.foot.aff"]{display:none!important}html.ppc-pro li:has(>a[href$="/trip-passes/"]),html.ppc-pro svg a[href$="/trip-passes/"],html.ppc-pro a.pl2-red[href$="/trip-passes/"]{display:none!important}html.ppc-pro body{padding-bottom:40px}html.ppc-pro body.intro-home .intro{top:var(--pp-ban,132px)!important;bottom:0!important;height:auto!important}@media print{html.ppc-pro body{padding-bottom:0}}</style>
@@ -86,8 +86,8 @@
 <link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
 <link href="/assets/css/ppc-pro-banner.css?v=20261110petdesk" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261225map">
-<link rel="stylesheet" href="/assets/css/pcc-top-answer.css?v=20261203t5">
-<link rel="stylesheet" href="/assets/css/pcc-country-guide.css?v=20261203g1">
+<link rel="stylesheet" href="/assets/css/pcc-jour6.css?v=20261204j6">
+<link rel="stylesheet" href="../../assets/css/pcc-boarding-pass.css?v=20261222a4">
 <!-- Meta Pixel Code (Meta Pixel 1150421140952610): loads only after the visitor accepts optional cookies in the cookie banner (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). No noscript pixel, so no hit without consent. -->
 <script>
 (function(){
@@ -113,11 +113,77 @@
 <!-- End Meta Pixel Code -->
 <link rel="stylesheet" href="/assets/css/pcc2-theme.css?v=20261225mob">
 <link rel="stylesheet" href="/assets/css/ppc-trip-pass.css?v=20261202tp2">
+<style>/* uae-country-fix 20261223: hero stacked in the ticket main column (injected section pill stays inside), dark headings on cream cards, readable table label column */
+.bp-page .bp-ticket__main{width:100%;box-sizing:border-box}
+.bp-page .bp-ticket{-webkit-mask-image:none;mask-image:none}
+.bp-page .bp-ticket .sec-eyebrow{display:none!important}/* country guide: no "Airlines" section pill */
+html[class*="theme-"] .bp-page .bp-section h2,html[class*="theme-"] .bp-page .bp-section h3{color:#0b2447!important}
+html[class*="theme-"] .bp-page .bp-cta-box h2{color:#f7f0de!important}
+html[class*="theme-"] .bp-page .bp-disclaimer h2{color:#d9b765!important}
+.bp-page h1,.bp-page h2{overflow-wrap:break-word;word-break:normal;white-space:normal!important}
+.bp-page .bp-tbl th,.bp-page .bp-tbl td{overflow-wrap:break-word;word-break:normal;white-space:normal!important;hyphens:manual}
+.bp-page .bp-tbl tbody th[scope="row"]{width:28%;min-width:180px;text-align:left}
+.bp-page .bp-tbl-wrap{max-width:100%;overflow-x:auto}
+@media(max-width:640px){.bp-page .bp-tbl{min-width:0!important;max-width:100%!important;width:100%!important;table-layout:fixed!important}.bp-page .bp-tbl tbody th[scope="row"]{width:36%;min-width:0}.bp-page .bp-tbl th,.bp-page .bp-tbl td{padding:.55rem .5rem}}
+</style>
+<style>/* old-guide-migration 20261225: legacy content blocks of the migrated guides rendered as the new template's cream bp-section cards (dark ink on cream), sticky one-line pill bar, airport guides block */
+.bp-page .ogm-pills{position:sticky;top:var(--ogm-top,0px);z-index:40;display:flex;flex-wrap:nowrap;align-items:center;gap:.45rem;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;margin:0 0 1rem;padding:.5rem .6rem;background:#0b1f3f;border:1px solid rgba(217,183,101,.45);border-radius:12px}
+.bp-page .ogm-pills a{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;min-height:36px;padding:.3rem .8rem;border-radius:999px;background:#f7f3e8;color:#0b2447;border:1px solid #cbb992;font-size:.84rem;font-weight:700;text-decoration:none}
+.bp-page .ogm-pills a:hover,.bp-page .ogm-pills a:focus-visible{background:#d9b765;color:#0b1719}
+.bp-page .bp-section[id],.bp-page section[id],.bp-page h2[id],.bp-page [id]{scroll-margin-top:calc(var(--ogm-top,0px) + 64px)}
+.bp-page>p,.bp-page>ul,.bp-page>h2,.bp-page>h3{color:#e9e2cf}
+.bp-page>p a,.bp-page>ul a{color:#f0d38a}
+.bp-page .bp-section{color:#13202a}
+.bp-page .bp-section p,.bp-page .bp-section li,.bp-page .bp-section dd,.bp-page .bp-section dt,.bp-page .bp-section td,.bp-page .bp-section figcaption,.bp-page .bp-section summary{color:#13202a}
+.bp-page .bp-section .small,.bp-page .bp-section .note,.bp-page .bp-section .mut,.bp-page .bp-section small{color:#3b4a55!important}
+.bp-page .bp-section h3,.bp-page .bp-section h4{color:#0b2447!important}
+.bp-page .bp-section a:not(.btn):not(.ppc-trip-pass__cta):not(.ppc-pro-banner__cta):not(.bp-cta-btn):not(.plink){color:#0d4666}
+.bp-page .bp-section .tablewrap,.bp-page .bp-section .bp-tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bp-page .bp-section table{width:100%;border-collapse:collapse;color:#13202a}
+.bp-page .bp-section table th,.bp-page .bp-section table td{color:#13202a;border-bottom:1px solid rgba(19,32,42,.13);background:transparent;vertical-align:top;text-align:left;overflow-wrap:break-word}
+.bp-page .bp-section table thead th{background:#e9e1cd;color:#0b2447}
+.bp-page .bp-section dl.kv dt{color:#0b2447;font-weight:700}
+.bp-page a[href^="http"],.bp-page a[href$=".pdf"]{overflow-wrap:anywhere}
+.bp-page td,.bp-page th,.bp-page li,.bp-page p,.bp-page dd{overflow-wrap:break-word;word-break:normal}
+.bp-page .bp-section table td:first-child,.bp-page .bp-section table th:first-child,.bp-page .bp-section table td:first-child a{overflow-wrap:normal!important;word-break:normal!important;white-space:nowrap}
+body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta,body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta span:not(.badge-off):not(.tqa-tag),body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta .ppc-ticket__arrow:not(.badge-off):not(.tqa-tag){color:#f3dc98!important}
+.bp-page .cc-steps li,.bp-page .cc-steps li *{color:#f7f4ec}
+.bp-page .cc-steps li a{color:#f0d38a!important}
+.bp-page .warn,.bp-page .usa-warn,.bp-page div.warn,.bp-page p.warn{background:#fff4d6!important;color:#3d2a00!important;border-left:4px solid #b8860b}
+.bp-page .warn *,.bp-page .usa-warn *{color:#3d2a00!important}
+.bp-page .warn a,.bp-page .usa-warn a{text-decoration:underline}
+.bp-page .usa-quick{background:#eef5ef!important;color:#13202a!important;border-left:4px solid #1e6b52}
+.bp-page .usa-quick *{color:#13202a!important}
+.bp-page .usa-quick h2{color:#0b2447!important}
+.bp-page .usa-quick a{color:#0d4666!important}
+.bp-page .bp-ticket .tqa-facts{list-style:none;margin:.4rem 0 .6rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.55rem}
+.bp-page .bp-ticket .tqa-facts li{background:#fffdf6;border:1px solid #d9cba6;border-radius:10px;padding:.55rem .7rem;display:flex;flex-direction:column;gap:.15rem}
+.bp-page .bp-ticket .tqa-facts .k{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4a5a66}
+.bp-page .bp-ticket .tqa-facts .v{font-weight:800;color:#0b2447}
+.bp-page .bp-ticket .tqa-facts .d{font-size:.84rem;color:#2c3a44}
+.bp-page .bp-ticket .pcg-tagrow{margin:.2rem 0 .4rem}
+.bp-page .bp-ticket .tqa-tag{display:inline-block;background:#0b2447;color:#f7f0de;border-radius:999px;padding:.15rem .6rem;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.bp-page .bp-ticket .pcg-note{font-size:.84rem;color:#3b4a55}
+.bp-page .bp-ticket .tqa-warn{margin:.3rem 0 .5rem;padding:.45rem .7rem .45rem 1.6rem;background:#fbe3df;border:1px solid #e3a3a8;border-radius:8px;color:#7a1c24;font-weight:700}
+.bp-page .bp-ticket .tqa-warn li{color:#7a1c24}
+.bp-page .bp-ticket .tqa-cta{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.bp-page .bp-ticket .bp-cta-btn.alt,.bp-page .bp-ticket a.alt{background:#0b2447;color:#f7f0de!important}
+.bp-page .ogm-ap-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.5rem}
+.bp-page .ogm-ap{border-radius:10px;padding:.5rem .7rem;line-height:1.35}
+.bp-page .ogm-ap--live{background:#e3f2ea;border:1.5px solid #1e6b52}
+.bp-page .ogm-ap--live a{color:#0b3d2c!important;text-decoration:none;font-weight:700}
+.bp-page .ogm-ap--live a:hover{text-decoration:underline}
+.bp-page .ogm-ap--soon{background:#ece7da;border:1.5px dashed #9a8c6a;color:#3b3426}
+.bp-page .ogm-ap__soon{display:inline-block;margin-left:.25rem;font-size:.76rem;font-weight:700;color:#4d4332;background:#e7e2d4;border:1px solid #c9be9f;border-radius:6px;padding:.05rem .4rem}
+.bp-page details.pcg-faq{border-top:1px solid rgba(19,32,42,.13);padding:.4rem 0}
+.bp-page details.pcg-faq summary{cursor:pointer;font-weight:700;color:#0b2447}
+@media (max-width:900px){.bp-page .ogm-pills{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.bp-page .ogm-pills a{flex:0 0 auto;white-space:nowrap}}
+</style>
 </head>
 <body class="v-c pcc2-theme pcc2-l1"><a class="skip" data-i18n="site.skip" href="#main">Aller au contenu</a>
 <header class="top"><div class="wrap">
 <a aria-label="PetPolicyCheck — Accueil" class="brand" href="/fr/"><span class="lbadge"><img alt="PetPolicyCheck" height="48" src="/assets/img/logo-mark-header.png" width="62"/></span></a>
-<nav aria-label="Principal" class="nav menu" id="site-menu"><a data-i18n="site.nav.map" href="/fr/?view=map">Carte du monde</a><a href="/fr/countries/usa.html#federal">Lois</a><a href="/fr/vet-info/">Vétérinaire</a><a href="/fr/airlines/">Avion</a><a href="/fr/hotels/">Hôtel</a><a data-i18n="site.nav.grooming" href="/fr/grooming/">Toilettage</a><a data-i18n="site.nav.products" href="/products/gifts/" class="ppc-xmas-products" aria-label="Produits — Cadeaux de Noël pour animaux"><span class="ppc-xmas-lbl">Produits</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a data-i18n="site.nav.rides" href="/fr/taxi/">Trajets</a><span aria-hidden="true" class="nav-group-sep"></span><a data-i18n="site.nav.forum" href="/fr/forum/">Forum</a><a href="/fr/k9/">K9</a><a href="/fr/veterans/#service-dog-support">Chiens d’assistance</a><a class="nav-vet" data-i18n="site.nav.veterans" href="/fr/veterans/">Vétérans</a><a href="/adoptions/" data-i18n="site.nav.adoptions">Adoptions</a><a href="/news/" data-i18n="site.nav.news">News</a><a class="nav-biz" data-i18n="site.nav.pro" href="/fr/pro/">Pour les pros</a><a class="menu-only sub" href="/fr/#compare">Comparer</a><a class="menu-only sub" href="/fr/#gear">Guides</a><a class="menu-only sub" href="/fr/updates.html">Mises à jour</a><a class="menu-only sub" href="/fr/about.html">À propos</a></nav><button aria-controls="site-menu" aria-expanded="false" class="menu-btn" type="button"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><span data-i18n="site.nav.menu">Menu</span></button>
+<nav aria-label="Principal" class="nav menu" id="site-menu"><a data-i18n="site.nav.map" href="/fr/?view=map">Carte du monde</a><a href="/fr/countries/usa.html#federal">Lois</a><a href="/fr/vet-info/">Vétérinaire</a><a aria-current="page" href="/fr/airlines/">Avion</a><a href="/fr/hotels/">Hôtel</a><a data-i18n="site.nav.grooming" href="/fr/grooming/">Toilettage</a><a data-i18n="site.nav.products" href="/products/gifts/" class="ppc-xmas-products" aria-label="Produits — Cadeaux de Noël pour animaux"><span class="ppc-xmas-lbl">Produits</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a data-i18n="site.nav.rides" href="/fr/taxi/">Trajets</a><span aria-hidden="true" class="nav-group-sep"></span><a data-i18n="site.nav.forum" href="/fr/forum/">Forum</a><a href="/fr/k9/">K9</a><a href="/fr/veterans/#service-dog-support">Chiens d’assistance</a><a class="nav-vet" data-i18n="site.nav.veterans" href="/fr/veterans/">Vétérans</a><a href="/adoptions/" data-i18n="site.nav.adoptions">Adoptions</a><a href="/news/" data-i18n="site.nav.news">News</a><a class="nav-biz" data-i18n="site.nav.pro" href="/fr/pro/">Pour les pros</a><a class="menu-only sub" href="/fr/#compare">Comparer</a><a class="menu-only sub" href="/fr/#gear">Guides</a><a class="menu-only sub" href="/fr/updates.html">Mises à jour</a><a class="menu-only sub" href="/fr/about.html">À propos</a></nav><button aria-controls="site-menu" aria-expanded="false" class="menu-btn" type="button"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><span data-i18n="site.nav.menu">Menu</span></button>
 </div></header><script>(function(){function init(){var m=document.getElementById('site-menu');if(!m)return;
 var T=[].slice.call(document.querySelectorAll('.top .menu-btn,[data-menu-trigger]')),last=null;if(!T.length)return;
 function set(o,f,t){m.classList.toggle('open',o);T.forEach(function(x){x.setAttribute('aria-expanded',o?'true':'false')});if(o){last=t||T[0];if(f){var a=m.querySelector('a');if(a)a.focus({preventScroll:true})}}else if(f&&last)last.focus()}
@@ -126,17 +192,25 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList
 document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target))set(false)});
 m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main">
-<nav class="crumbs"><a href="/fr/">Accueil</a> › Corée du Sud</nav>
-<section class="tqa-hero pcg-hero"><p class="tqa-eyebrow">Ligne 1 · Guide pays</p>
-<h1>Règles de voyage avec un animal en Corée du Sud : importation APQA des chiens et des chats</h1>
-<p class="tqa-sub">Règles officielles d’entrée des chiens et chats, avec sources et dates de vérification ci-dessous.</p></section>
-<section class="tqa-card pcg-express" aria-label="Résumé express et prochaines étapes"><p class="pcg-tagrow"><span class="tqa-tag">Résumé express</span> <span class="pcg-note">Tiré des règles officielles de cette page. Vérifiez toujours auprès de l’autorité et de votre compagnie avant le vol.</span></p>
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main id="main" class="wrap bp-page">
+<nav class="bp-crumbs"><a href="/fr/">Accueil</a> › Corée du Sud</nav>
+
+<section class="bp-ticket" aria-label="Résumé express et prochaines étapes">
+  <div class="bp-ticket__main">
+  <p class="bp-eyebrow">Ligne 1 · Guide pays</p>
+  <h1>Règles de voyage avec un animal en Corée du Sud : importation APQA des chiens et des chats</h1>
+  <p class="bp-verified">Règles officielles d’entrée des chiens et chats, avec sources et dates de vérification ci-dessous.</p>
+<p class="pcg-tagrow"><span class="tqa-tag">Résumé express</span> <span class="pcg-note">Tiré des règles officielles de cette page. Vérifiez toujours auprès de l’autorité et de votre compagnie avant le vol.</span></p>
 <ul class="tqa-facts"><li><span class="k">Puce</span><span class="v">ISO 11784/11785</span><span class="d">Autre puce : apportez un lecteur compatible</span></li><li><span class="k">Rage et titrage</span><span class="v">Titrage ≥ 0,5 UI/ml</span><span class="d">Animaux de 90 jours et plus venant de pays non indemnes ; prise de sang de moins de 24 mois</span></li><li><span class="k">Certificat sanitaire</span><span class="v">Certificat officiel</span><span class="d">Doit indiquer le numéro de puce et le résultat du titrage</span></li><li><span class="k">Quarantaine</span><span class="v">Libération le jour même</span><span class="d">Si papiers et examen sont en règle ; quarantaine prolongée de 10 jours en moyenne</span></li></ul>
-<div class="tqa-cta"><a class="tqa-btn" href="/fr/countries/south-korea-map.html">Ouvrir la carte interactive du pays</a><a class="tqa-btn" href="/fr/planner/">Planifier ce trajet</a></div></section>
+<div class="tqa-cta"><a class="bp-cta-btn" href="/fr/countries/south-korea-map.html">Ouvrir la carte interactive du pays</a><a class="bp-cta-btn" href="/fr/planner/">Planifier ce trajet</a></div>
+  </div>
+</section>
+
+<nav class="ogm-pills" aria-label="Sur cette page"><a href="#entry-rules" title="Règles d’entrée (APQA)">Règles d’entrée (APQA)</a><a href="#leaving-korea-eu-japan" title="Départ de Corée du Sud vers l’UE ou le Japon : titrage des anticorps antirabiques (mise à jour du 24 novembre 2026)">Départ de Corée du Sud vers l’UE ou le J…</a><a href="#return" title="Retour aux États-Unis">Retour aux États-Unis</a><a href="#taxi" title="Taxi acceptant les animaux">Taxi acceptant les animaux</a><a href="#train" title="Train">Train</a><a href="#airlines" title="Vols">Vols</a><a href="#hotels" title="Hôtels">Hôtels</a><a href="#vets" title="Cliniques vétérinaires">Cliniques vétérinaires</a><a href="#grooming" title="Toilettage">Toilettage</a><a href="#k9" title="K9 et chiens d’assistance">K9 et chiens d’assistance</a><a href="#related" title="Guides associés">Guides associés</a><a href="#faq" title="FAQ">FAQ</a><a href="#airport-guides" title="Aéroports internationaux (entrée animaux)">Aéroports internationaux (entrée animaux)</a></nav>
+
 <p class="lead">L’Agence de quarantaine animale et végétale (APQA) fixe les règles officielles pour faire entrer un chien ou un chat en République de Corée. Les exigences dépendent de l’âge de l’animal et du fait que le pays d’origine est désigné ou non comme indemne de rage. Vérifié le 14 novembre 2026. Vérifiez toujours auprès de l’APQA et de votre compagnie avant de voyager.</p>
 <p class="small">Chaque règle d’entrée ci-dessous porte la mention <span class="badge-off">Règle officielle</span>. Rien ici ne constitue un conseil juridique ou vétérinaire.</p>
-<section id="entry-rules">
+<section id="entry-rules" class="bp-section">
 <h2>Règles d’entrée (APQA)</h2>
 <p>Autorité : <a href="https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp" rel="noopener" target="_blank">APQA — Bring a dog or a cat to Korea</a>. <span class="small">Vérifié le 14 nov. 2026</span></p>
 <ul>
@@ -147,49 +221,49 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </ul>
 <p>Consultez aussi le guide d’itinéraire existant <a href="/fr/routes/usa-to-south-korea.html">États-Unis → Corée du Sud</a>.</p>
 </section>
-<section id="leaving-korea-eu-japan">
+<section id="leaving-korea-eu-japan" class="bp-section">
 <h2>Départ de Corée du Sud vers l’UE ou le Japon : titrage des anticorps antirabiques (mise à jour du 24 novembre 2026)</h2>
 <p><span class="badge-off">Règle officielle</span> Selon les avis de l’Animal and Plant Quarantine Agency (APQA) datés du 3 novembre 2026, la Infectious Disease Testing Division du bureau régional de l’APQA à Séoul peut réaliser le titrage des anticorps antirabiques pour les animaux de compagnie se rendant dans l’Union européenne à partir de novembre 2026. Le système de demande de titrage de l’APQA indique que le changement s’applique à compter du 4 novembre 2026, sur la base de la date d’examen. Jusqu’à nouvel avis, ce bureau de Séoul n’effectue le test que pour les animaux partant vers le Japon ou l’UE. Les tests pour d’autres destinations, et pour une réentrée en Corée, doivent être demandés auprès des laboratoires privés nommés dans l’avis APQA n° 288. Les demandes se font par l’intermédiaire d’un vétérinaire en Corée, via le système de demande de titrage de l’APQA. Les échantillons sont envoyés à : (07670) 46 Deungchon-ro 39ga-gil, Gangseo-gu, Séoul (515-59 Deungchon-dong), annexe, 2e étage, Infectious Disease Testing Division. L’APQA indique que le bureau régional de Séoul a obtenu le 30 octobre 2026 l’accréditation KOLAS (KS Q ISO/IEC 17025) pour le titrage des anticorps antirabiques, que le laboratoire a été notifié à l’UE comme laboratoire désigné, et que la Virus Disease Division du siège de l’APQA à Gimcheon n’effectue plus ces tests d’exportation vers l’UE et le Japon à compter de cette même date de changement. Les voyageurs doivent confirmer le laboratoire sur la liste des laboratoires désignés de la Commission européenne avant de s’appuyer sur un résultat pour l’entrée dans l’UE. Un communiqué officiel de l’APQA publié le 3 novembre 2026 indique que le délai du test devrait passer d’environ deux à trois semaines à environ 10 jours ; les avis de l’APQA eux-mêmes n’indiquent pas de délai garanti. <a href="https://eminwon.apqa.go.kr/eminwons/notice/notice_view_pop.do?num=287" rel="noopener" target="_blank">Avis APQA n° 287</a> · <a href="https://eminwon.apqa.go.kr/eminwons/notice/notice_view_pop.do?num=286" rel="noopener" target="_blank">Avis APQA n° 286 (KOLAS)</a> · <a href="https://eminwon.apqa.go.kr/eminwons/notice/notice_view_pop.do?num=288" rel="noopener" target="_blank">Avis APQA n° 288</a> · <a href="https://eminwon.apqa.go.kr/eminwon/rabies/notice/noticeListPop.do" rel="noopener" target="_blank">Avis du système de demande de titrage APQA</a> · <a href="https://www.mafra.go.kr/bbs/home/792/582126/artclView.do" rel="noopener" target="_blank">Communiqué MAFRA / APQA, 3 novembre 2026</a> · <a href="https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/designated-laboratories-performing-rabies-antibody-titration-tests/non-eu-countries_en#rkr" rel="noopener" target="_blank">Commission européenne : laboratoires désignés (pays hors UE)</a> <span class="small">Vérifié le 24 nov. 2026</span></p>
 </section>
-<section id="return">
+<section id="return" class="bp-section">
 <h2>Retour aux États-Unis</h2>
 <p><span class="badge-off">Règle officielle</span> Les chiens entrant aux États-Unis ont besoin du CDC Dog Import Form et doivent respecter les règles d’âge, de puce et de santé, ainsi que fournir les documents applicables si le chien a séjourné dans un pays à haut risque. La Corée du Sud ne figure pas sur la liste du CDC des pays à haut risque de rage canine datée du 15 avril 2026. Vérifiez sur les pages actuelles du CDC avant de prendre l’avion. <a href="https://www.cdc.gov/importation/dogs/index.html" rel="noopener" target="_blank">CDC : faire entrer un chien aux États-Unis</a> · <a href="https://www.cdc.gov/importation/dogs/high-risk-countries.html" rel="noopener" target="_blank">CDC : pays à haut risque</a></p>
 </section>
-<section id="taxi">
+<section id="taxi" class="bp-section">
 <h2>Taxi acceptant les animaux</h2>
 <p><span class="badge-off">Règle officielle</span> Le guide officiel Easy Law (ministère de la Législation gouvernementale) indique que l’admission d’un animal dans un taxi dépend des conditions de transport ou des consignes d’exploitation du taxi, au titre de l’article 9 de la loi sur les services de transport de passagers. Renseignez-vous auprès de l’exploitant avant de réserver. <a href="https://www.easylaw.go.kr/CSP/CnpClsMain.laf?ccfNo=2&amp;cciNo=2&amp;cnpClsNo=2&amp;csmSeq=1809" rel="noopener" target="_blank">Easy Law : utiliser les transports en commun avec un animal</a> <span class="small">Vérifié le 14 nov. 2026</span></p>
 <p><span class="badge-off">Règle officielle</span> Le même guide officiel indique que lorsqu’une personne handicapée est accompagnée d’un chien d’assistance portant la marque officielle, le chien doit être admis dans les transports publics ; refuser cet accès peut entraîner une amende administrative (loi sur le bien-être des personnes handicapées, article 40(3) et article 90(3)3). La page officielle ne reprend pas de montant en wons dans l’extrait consulté pour ce guide.</p>
 <p><span class="badge-off">Règle officielle</span> Kakao T Pet est le service officiel de transport dédié aux animaux de Kakao Mobility. Vous pouvez réserver une date, une heure et un lieu, ou une location à la durée. La page officielle des tarifs des services payants (consultée le 14 novembre 2026) indique, pour une réservation générale, une prise en charge de KRW 8,000 plus KRW 97 par tranche de 100 m, un coefficient selon la demande de 0,5 à 2,0 fois, et les péages ; le tarif est confirmé sur l’écran de réservation (un changement de destination ou un arrêt supplémentaire peut le modifier). Un barème de location à la durée est aussi publié, à partir de KRW 35,000 pour 30 minutes (15 km). Kakao Mobility indique que si le véhicule est sali par l’animal, Kakao T prend en charge les frais de nettoyage. Vérifiez le barème actuel dans l’application avant de réserver. <a href="https://www.kakaomobility.com/service-kakaot/pet" rel="noopener" target="_blank">Kakao T Pet</a> · <a href="https://policy.kakaomobility.com/viewer/?pageCode=PAID_SERVICE" rel="noopener" target="_blank">Kakao Mobility : tarifs des services payants</a> <span class="small">Vérifié le 14 nov. 2026</span></p>
 </section>
-<section id="train">
+<section id="train" class="bp-section">
 <h2>Train</h2>
 <p><span class="badge-off">Règle officielle</span> Easy Law (citant la loi sur la sécurité ferroviaire et les conditions de Korail) : pour prendre le train avec un animal, l’animal et son sac de transport ne doivent occuper ni un siège ni l’allée ; l’animal doit voyager dans un sac ou un contenant dédié afin de ne pas être exposé ; et il doit avoir reçu les vaccinations nécessaires, y compris contre la rage. Monter avec un animal sans ces mesures de sécurité, s’il cause un préjudice à d’autres passagers, peut entraîner l’expulsion du train ou une amende administrative de 500 000 wons au maximum. <a href="https://www.easylaw.go.kr/CSP/CnpClsMain.laf?ccfNo=2&amp;cciNo=2&amp;cnpClsNo=2&amp;csmSeq=1809" rel="noopener" target="_blank">Easy Law : utiliser les transports en commun avec un animal</a> <span class="small">Vérifié le 14 nov. 2026</span></p>
 <p><span class="badge-off">Règle officielle</span> Les conditions officielles de transport de Korail (révisées le 18 avril 2025, article 22) admettent un animal de compagnie qui ne nuira pas aux autres ni ne les gênera, qui a reçu les vaccinations nécessaires et qui voyage dans un sac dédié (ou équivalent). Les autres animaux sont exclus. L’article précise que les limites détaillées de taille et de poids sont publiées sur le site de Korail : vérifiez-les sur ce site ; ce guide ne reprend pas de poids ni de longueur qui ne figurent pas dans cet article. La FAQ officielle de Korail reprend la même règle sur le sac et les vaccinations (y compris la rage) et ajoute que si un siège séparé est nécessaire, un billet au tarif adulte doit être acheté. <a href="https://www.korail.com/file/cubedata/COMMON/jfile/202504/18/2025041819647fb8f38770.pdf" rel="noopener" target="_blank">Conditions de transport de Korail (PDF, 18 avril 2025)</a> · <a href="https://info.korail.com/info/selectBbsNttList.do?bbsNo=205&amp;integrDeptCode=&amp;key=817&amp;pageIndex=1&amp;searchCnd=SJ&amp;searchCtgry=&amp;searchKrwd=%EB%B0%98%EB%A0%A4%EB%8F%99%EB%AC%BC" rel="noopener" target="_blank">FAQ officielle de Korail sur les animaux de compagnie</a> <span class="small">Vérifié le 14 nov. 2026</span></p>
 <p><span class="badge-off">Règle officielle</span> Les conditions de transport de Seoul Metro pour les lignes 1 à 8 (révisées le 7 mars 2026, article 35) interdisent les animaux dans les stations et les rames, avec ces exceptions : un petit nombre d’oiseaux, de petits insectes et de petits animaux de compagnie gardés hors de vue dans un contenant dédié, sans odeur incommodante ; et un chien d’assistance portant la marque officielle de chien d’assistance. <a href="http://www.seoulmetro.co.kr/kr/page.do?menuIdx=528" rel="noopener" target="_blank">Seoul Metro : conditions de transport (lignes 1–8)</a> <span class="small">Vérifié le 14 nov. 2026</span></p>
 <p><span class="badge-off">Règle officielle</span> SR (exploitant du SRT), dans un avis officiel du 8 août 2022 : il n’est pas possible de réserver un siège séparé pour un animal ; l’animal voyage comme bagage à main, dans un sac de transport, sur vos genoux ou à vos pieds, et ne doit occuper ni un siège ni l’allée. Seul un petit animal d’une longueur maximale de 60 cm est accepté, et le poids cumulé de l’animal et du sac ne doit pas dépasser 10 kg. Les vaccinations nécessaires, y compris contre la rage, sont exigées. Les chiens d’assistance des personnes ayant une déficience visuelle, auditive ou physique peuvent voyager sans sac de transport. Les types de chiens de combat cités dans cet avis (Tosa, Doberman, Berger et pit-bull), les rapaces, les rongeurs, les reptiles, les volailles et le bétail ne sont pas acceptés. Vérifiez que l’avis reflète toujours les conditions de transport en vigueur avant de voyager. <a href="https://www.srail.or.kr/cms/article/view.do?pageId=KR0502000000&amp;postNo=792" rel="noopener" target="_blank">Avis de SR sur les animaux (8 août 2022)</a></p>
 </section>
-<section id="airlines">
+<section id="airlines" class="bp-section">
 <h2>Vols</h2>
 <p><span class="badge-off">Règle officielle</span> Asiana Airlines (page officielle en anglais, vérifiée le 14 novembre 2026) : chaque passager adulte peut emmener un animal en cabine et deux animaux en bagage enregistré ; les enfants ne peuvent pas voyager avec un animal en cabine. En cabine, le poids cumulé de l’animal et de son contenant ne doit pas dépasser 7 kg, et le contenant ne doit pas dépasser 21 cm de hauteur, 32 cm de largeur et 45 cm de longueur, et doit tenir sous le siège. En bagage enregistré, l’animal et sa cage ne doivent pas peser plus de 45 kg, la somme des trois côtés de la cage ne doit pas dépasser 285 cm et la hauteur ne doit pas dépasser 84 cm (certains pays appliquent une limite de poids inférieure, notamment 32 kg). Les animaux ne sont pas compris dans la franchise bagages ; des frais distincts s’appliquent. Les frais publiés comprennent, sur les lignes ICN–États-Unis, KRW 200,000 (USD 200) jusqu’à 32 kg cage comprise, et KRW 400,000 (USD 400) entre 32 kg et 45 kg ; vérifiez le barème actuel sur la page de la compagnie, y compris pour les lignes hors États-Unis. <a href="https://flyasiana.com/C/US/EN/contents/traveling-with-pets" rel="noopener" target="_blank">Asiana : voyager avec des animaux</a></p>
 <p>Consultez aussi la page de la compagnie <a href="/fr/airlines/korean-air.html">Korean Air</a>. Korean Air (pages officielles vérifiées le 15 décembre 2026) : les chiens et les chats peuvent voyager en cabine sous réserve d’accord préalable (au moins 48 heures avant un vol international) ; en cabine : animal + sac jusqu’à 7 kg, sac de 32 × 45 × 19 cm maximum ; en soute : animal + cage jusqu’à 45 kg. Vols long-courriers, dont États-Unis ↔ Corée, cabine ou soute, 32 kg ou moins : 300 USD / 300 000 KRW par cage, aller simple. Les animaux ne sont pas acceptés en cabine ni en bagage enregistré au départ ou à destination du Royaume-Uni. <a href="https://www.koreanair.com/contents/plan-your-travel/special-assistance/travel-with-pets" rel="noopener" target="_blank">Korean Air : voyager avec un animal</a> · <a href="https://www.koreanair.com/contents/footer/others/service-fees" rel="noopener" target="_blank">Korean Air : frais de service</a></p>
 </section>
-<section id="hotels">
+<section id="hotels" class="bp-section">
 <h2>Hôtels</h2>
 <p>Aucun tarif national officiel des chaînes hôtelières pour les animaux n’a été consulté lors de cette vérification. L’acceptation d’un animal de compagnie ordinaire et les éventuels frais sont fixés par chaque hôtel : vérifiez au moment de réserver. Pour les chiens d’assistance dans les transports publics et les lieux ouverts au public, consultez les sections taxi et K9.</p>
 </section>
-<section id="vets">
+<section id="vets" class="bp-section">
 <h2>Cliniques vétérinaires</h2>
 <p>L’APQA ne publie pas d’annuaire national des cliniques sur la page d’importation consultée pour ce guide. Pour trouver un vétérinaire en Corée du Sud, renseignez-vous auprès de votre hôtel ou consultez le <a href="/fr/vet-info/">guide d’information vétérinaire</a>.</p>
 </section>
-<section id="grooming">
+<section id="grooming" class="bp-section">
 <h2>Toilettage</h2>
 <p>Aucun tarif national officiel de toilettage ni salon nommé avec des règles vaccinales datées n’a été consulté lors de cette vérification. Appelez avant de vous déplacer. Consultez aussi l’<a href="/fr/grooming/">annuaire du toilettage</a>.</p>
 </section>
-<section id="k9">
+<section id="k9" class="bp-section">
 <h2>K9 et chiens d’assistance</h2>
 <p><span class="badge-off">Règle officielle</span> Easy Law indique qu’une personne handicapée accompagnée d’un chien d’assistance portant la marque officielle doit être admise dans les transports publics ; refuser cet accès peut entraîner une amende administrative. L’avis officiel de SR autorise les chiens d’assistance des personnes ayant une déficience visuelle, auditive ou physique à voyager dans le SRT sans sac de transport. La page d’importation de l’APQA consultée pour ce guide ne publie pas de dérogation distincte aux règles sanitaires ordinaires pour les chiens de travail ou de police. Consultez les sections taxi et train ci-dessus. <a href="https://www.easylaw.go.kr/CSP/CnpClsMain.laf?ccfNo=2&amp;cciNo=2&amp;cnpClsNo=2&amp;csmSeq=1809" rel="noopener" target="_blank">Easy Law</a> · <a href="https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp" rel="noopener" target="_blank">APQA</a> · le <a href="/fr/k9/">guide K9</a>. <span class="small">Vérifié le 14 nov. 2026</span></p>
 </section>
-<section id="related">
+<section id="related" class="bp-section">
 <h2>Guides associés</h2>
 <ul>
 <li><a href="/fr/countries/south-korea-map.html">Carte des divisions administratives de la Corée du Sud</a></li>
@@ -200,7 +274,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><a href="/fr/grooming/">Annuaire de toilettage</a></li>
 </ul>
 </section>
-<section id="faq">
+<section id="faq" class="bp-section">
 <h2>FAQ</h2>
 
 <details class="pcg-faq"><summary>Mon chien sera-t-il libéré le jour de notre arrivée en Corée du Sud ?</summary>
@@ -210,6 +284,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <details class="pcg-faq"><summary>Un grand chien peut-il voyager dans le SRT sans sac de transport ?</summary>
 <p><span class="badge-off">Règle officielle</span> Pas comme animal de compagnie ordinaire selon l’avis officiel de SR du 8 août 2022 (longueur maximale 60 cm ; poids cumulé de l’animal et du sac 10 kg, dans un sac de transport). Les chiens d’assistance des personnes ayant une déficience visuelle, auditive ou physique peuvent voyager sans sac de transport. Vérifiez les conditions en vigueur avant de voyager. <span class="small">Vérifié le 14 nov. 2026</span></p>
 </details>
+</section>
+<section class="bp-section ogm-airports" id="airport-guides">
+  <h2>Aéroports internationaux (entrée animaux)</h2>
+  <ul class="ogm-ap-list"><li class="ogm-ap ogm-ap--live"><a href="/fr/airport/ICN/"><strong>Incheon International Airport (<span translate="no">ICN</span>)</strong> <span aria-hidden="true">→</span></a></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Gimpo International Airport (<span translate="no">GMP</span>)</span> <span class="ogm-ap__soon">Fiche bientôt disponible</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Gimhae International Airport (<span translate="no">PUS</span>)</span> <span class="ogm-ap__soon">Fiche bientôt disponible</span></li></ul>
 </section>
 <aside class="ppc-trip-pass" id="us-south-korea-trip-pass" aria-label="US to South Korea A-to-Z Trip Pass (PDF en anglais)">
 <p class="ppc-trip-pass__note">PDF de 13 pages en anglais · US → South Korea A-to-Z Trip Pass · $14.99</p>
@@ -226,10 +304,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><h4 data-i18n="site.foot.shop">Boutique et communauté</h4><ul><li><a data-i18n="site.nav.products" href="/fr/products/">Produits</a></li><li><a data-i18n="nav.forum" href="/fr/forum/">Forum</a></li><li><a data-i18n="site.foot.stories" href="/fr/forum/pet-travel-stories/">Récits</a></li><li><a data-i18n="site.foot.pro" href="/fr/pro/">B2B Pet Desk</a></li></ul></div>
 <div><h4 data-i18n="site.foot.aboutcol">À propos</h4><ul><li><a data-i18n="site.foot.about" href="/fr/about.html">À propos et mentions légales</a></li><li><a data-i18n="site.foot.terms" href="/fr/terms.html">Conditions</a></li><li><a data-i18n="site.foot.refund" href="/fr/refund-policy.html">Politique de remboursement</a></li><li><a data-i18n="site.foot.privacy" href="/fr/privacy.html">Confidentialité</a></li><li><a data-i18n="site.foot.contact" href="/fr/contact.html">Contact</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">Notre blog de voyage</a></li></ul></div>
 </div>
-<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. Tous droits réservés. Les contenus, données, visuels et images ne peuvent être copiés ni reproduits sans autorisation écrite. Voir les <a href="/fr/terms.html">Conditions</a>.</p></div></footer>
+<div class="wrap"><p class="disc"><span data-i18n="site.foot.aff">En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises.</span> © 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/fr/terms.html">Terms</a>.</p></div></footer>
 <script defer="" src="/assets/site-search.js?v=20261207name1"></script>
-<script defer="" src="/assets/ppc-header.js?v=20261111itespguides"></script>
+<script defer="" src="/assets/ppc-header.js?v=20261110footerk9"></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261219p11"></script>
-<script src="/assets/js/ppc-metro.js?v=20261223lot2c" defer></script>
+<script src="/assets/js/ppc-metro.js?v=20261223pr58" defer></script>
 <script src="/assets/js/ppc-gumroad-click.js?v=20261214gc5" defer></script>
+<script>/* old-guide-migration 20261225: keep the sticky pill bar just under the sticky site header */
+(function(){function set(){var h=document.querySelector('header.top');var m=document.querySelector('.ppc-metro,.metro-strip');var top=0;if(h){var cs=getComputedStyle(h);if(cs.position==='sticky'||cs.position==='fixed')top=h.getBoundingClientRect().height;}document.documentElement.style.setProperty('--ogm-top',Math.round(top)+'px');}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',set);else set();window.addEventListener('resize',set);window.addEventListener('load',set);})();
+</script>
 </body></html>
