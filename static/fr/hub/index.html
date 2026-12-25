@@ -31,15 +31,18 @@
    (unsubscribed / locked Pro look). Marc (later 26/12, ask-7hg24k): the ghost effect must cover the
    ENTIRE station — circle dot AND text label — at opacity 0.40 (SVG + mobile/tablet list), so the
    difference vs the 3 full-opacity active stations (Pet Desk, Partner contact, Free widgets) is
-   obvious at first glance. Hover / keyboard focus restores full opacity. Hub-only. */
-.tp-yard .ppc-yard__line[data-line="7"] a.ppc-yard__st.is-pro-ghost .ppc-yard__dot{opacity:.4;stroke-dasharray:2.2 2.4}
+   obvious at first glance. Hover / keyboard focus restores full opacity. Hub-only.
+   Marc (07:33 26/12): Pro circles = exact solid complete red circles like Pet Desk / Planner
+   (#dc2f3c, stroke-width 4, no dash) even when the station is not a "top" station (Airports Pro),
+   simply faded to opacity 0.40 with its label. Same solid red ring on the list markers. */
+.tp-yard .ppc-yard__line[data-line="7"] a.ppc-yard__st.is-pro-ghost .ppc-yard__dot{opacity:.4;stroke-dasharray:none!important;stroke:#dc2f3c!important;stroke-width:4}
 .tp-yard .ppc-yard__line[data-line="7"] a.ppc-yard__st.is-pro-ghost .ppc-yard__lbl,
 .tp-yard .ppc-yard__line[data-line="7"] a.ppc-yard__st.is-pro-ghost.is-top .ppc-yard__lbl{fill:#061c3d!important;opacity:.4!important;font-weight:700}
 .tp-yard .ppc-yard__line[data-line="7"] a.ppc-yard__st.is-pro-ghost:hover .ppc-yard__dot,
 .tp-yard .ppc-yard__line[data-line="7"] a.ppc-yard__st.is-pro-ghost:focus-visible .ppc-yard__dot{opacity:1}
 .tp-yard .ppc-yard__line[data-line="7"] a.ppc-yard__st.is-pro-ghost:hover .ppc-yard__lbl,
 .tp-yard .ppc-yard__line[data-line="7"] a.ppc-yard__st.is-pro-ghost:focus-visible .ppc-yard__lbl{opacity:1!important}
-.tp-yard .ppc-yl__line[data-line="7"] li.is-pro-ghost::before{opacity:.4;box-shadow:inset 0 0 0 3px #8b9ce2}
+.tp-yard .ppc-yl__line[data-line="7"] li.is-pro-ghost::before{opacity:.4;box-shadow:inset 0 0 0 3.5px #dc2f3c;border:0;outline:0}
 .tp-yard .ppc-yl__line[data-line="7"] li.is-pro-ghost a{color:#061c3d!important;opacity:.4!important;font-weight:700}
 .tp-yard .ppc-yl__line[data-line="7"] li.is-pro-ghost:hover::before,
 .tp-yard .ppc-yl__line[data-line="7"] li.is-pro-ghost:focus-within::before{opacity:1}
