@@ -125,3 +125,88 @@ html body main.wrap .pcm-list summary h2::after,html body main.wrap .pcm-list su
 @media (min-width:980px){html #country-map.pcm-root .mapcard svg#map{max-height:max(420px,calc(100vh - var(--hh,67px) - 190px))}}
 /* v12: the global fixed language switcher (ppc-metro.js) sits just under the metro bar at the right edge - keep the sticky side panel clear of it */
 @media (min-width:980px){html.ppc-lsw-on .pcm-side{top:calc(var(--hh,67px) + 28px)}html.ppc-lsw-on .pcm-panel{max-height:calc(100vh - var(--hh,67px) - 44px)}}
+
+/* 2026-12-25 (Marc): country maps went blank on the left when an airport was selected.
+   Selecting an airport opens the "Full details" drawer (#pcm-more), the side column grows to several
+   thousand px, and the desktop equal-height rule stretches the map card to match. The map (.mapwrap
+   flex:1 1 auto + align-items:center, or the USA auto margins of PR #110) was then centred in that very
+   tall card, far below the visible area. While the drawer is open, keep the map at the top of its card.
+   With the drawer closed (country overview / state selection) the vertical centring is unchanged. */
+@media (min-width: 861px) {
+  html body.pcc2-theme .app.pcm-cockpit:has(> .pcm-side > #pcm-more[open]) > section.card.mapcard > .mapwrap {
+    align-items: flex-start !important;
+  }
+  /* #usa-map is the .pcm-root wrapper around .app.pcm-cockpit (not the .app itself) */
+  html body.pcc2-theme #usa-map .app.pcm-cockpit:has(> .pcm-side > #pcm-more[open]) > section.card.mapcard > .mapwrap,
+  html body #usa-map .app.pcm-cockpit:has(> .pcm-side > #pcm-more[open]) .mapwrap {
+    margin-top: 0 !important;
+    margin-bottom: auto !important;
+  }
+}
+
+/* 2026-12-25 (Marc): dark note / link boxes in the map side panels had navy text (#061c3d forced by the
+   theme rule for .note) on a dark green background (~1.1:1). Light text, >= 7:1, long URLs wrap inside. */
+html body.pcc2-theme main#main .pcm-side #panel .note,
+html body.pcc2-theme main#main .pcm-side #panel .note :is(p, li, b, strong, span, small, time, em, i),
+html body.pcc2-theme main#main #panel .note,
+html body.pcc2-theme main#main #panel .note :is(p, li, b, strong, span, small, time, em, i) {
+  color: #f6efdc !important;
+  -webkit-text-fill-color: #f6efdc !important;
+}
+html body.pcc2-theme main#main #panel .note a,
+html body.pcc2-theme main#main #panel .note a * {
+  color: #f3d585 !important;
+  -webkit-text-fill-color: #f3d585 !important;
+}
+html body.pcc2-theme main#main #panel .note,
+html body.pcc2-theme main#main #panel .lk,
+html body.pcc2-theme main#main #panel .warn {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+html body.pcc2-theme main#main #panel .lk .t,
+html body.pcc2-theme main#main #panel .lk .t *,
+html body.pcc2-theme main#main #panel .lk .ic,
+html body.pcc2-theme main#main #panel .ap-badge,
+html body.pcc2-theme main#main #panel .ap-badge b {
+  color: #f6efdc !important;
+  -webkit-text-fill-color: #f6efdc !important;
+}
+html body.pcc2-theme main#main #panel .lk .t small,
+html body.pcc2-theme main#main #panel .lk small {
+  color: #d9cfb4 !important;
+  -webkit-text-fill-color: #d9cfb4 !important;
+}
+html body.pcc2-theme main#main #panel .lk .tag,
+html body.pcc2-theme main#main #panel .tag.off {
+  color: #f3d585 !important;
+  -webkit-text-fill-color: #f3d585 !important;
+}
+
+/* 2026-12-25 (Marc): airports that have a live PetPolicyCheck airport guide vs airports without one. */
+/* higher specificity + !important so the per-country accent rules (map-lbl-sm.css, philippines-map.css,
+   e.g. html.accent-tricolore #country-map.map-lbl-sm .ap .pad { fill:#0b1719 !important }) cannot flatten the distinction */
+html body #map .ap.pcc-ap-live .ap-mark .pad, html body #map .ap.pcc-ap-live.sel .ap-mark .pad { fill: #0f5a3c !important; stroke: #f3d585 !important; stroke-width: 2.2px !important; }
+html body #map .ap.pcc-ap-live .ap-mark .glyph { fill: #fff4d6 !important; }
+html body #map .ap.pcc-ap-soon .ap-mark .pad, html body #map .ap.pcc-ap-soon.sel .ap-mark .pad { fill: #f4efe2 !important; stroke: #6b7280 !important; stroke-width: 1.4px !important; stroke-dasharray: 2.2 1.6 !important; }
+html body #map .ap.pcc-ap-soon .ap-mark .glyph { fill: #4b5563 !important; }
+html body #map .ap.pcc-ap-live.sel .ap-mark .pad, html body #map .ap.pcc-ap-soon.sel .ap-mark .pad { stroke: #ff2e88 !important; stroke-width: 2.6px !important; }
+.pcm-chip.pcc-ap-live::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #1f8a5b; border: 1.5px solid #f3d585; margin-right: 5px; vertical-align: 1px; }
+.pcm-chip.pcc-ap-soon::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #f4efe2; border: 1.5px dashed #6b7280; margin-right: 5px; vertical-align: 1px; }
+.pcm-apguide { margin: 8px 0 0; }
+.pcm-apguide .pcm-apguide-btn {
+  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 8px 14px;
+  border-radius: 10px; border: 1.5px solid #f3d585; background: #0f5a3c; color: #fff8e6 !important;
+  -webkit-text-fill-color: #fff8e6 !important; font: 700 .92rem/1.25 Inter, system-ui, sans-serif;
+  text-decoration: none !important; text-align: center; overflow-wrap: anywhere;
+}
+.pcm-apguide .pcm-apguide-btn:hover, .pcm-apguide .pcm-apguide-btn:focus-visible { background: #13734c; }
+.pcm-apguide .pcm-apguide-soon {
+  display: block; padding: 7px 12px; border-radius: 10px; border: 1.5px dashed #8a8170; background: #f4efe2;
+  color: #2f3440 !important; -webkit-text-fill-color: #2f3440 !important; font: 600 .86rem/1.3 Inter, system-ui, sans-serif; text-align: center;
+}
+.pcm-aplegend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 0; font-size: .78rem; }
+.pcm-aplegend span { display: inline-flex; align-items: center; gap: 6px; }
+.pcm-aplegend i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
+.pcm-aplegend .lg-live i { background: #0f5a3c; border: 2px solid #c9a24f; }
+.pcm-aplegend .lg-soon i { background: #f4efe2; border: 1.5px dashed #6b7280; }

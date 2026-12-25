@@ -952,9 +952,9 @@ body.pcc2-hub .ppc-yard__legend li:hover span:last-child{color:#f3d585 !importan
 }
 
 /* 2026-12-25 MOBILE (Marc, ask-jpyowu + ask-3fqedh): country-map pages (*-map.html) header metro line
-   on <= 900px = ONE smooth horizontally scrollable line of 2-letter codes, with generously spaced stations
+   on <= 900px and on tablet up to 1180px = ONE smooth horizontally scrollable line of 2-letter codes, with generously spaced stations
    and comfortable tap targets (was squeezed to fit: 27 stations cramped, labels colliding). Desktop unchanged. */
-@media (max-width: 900px) {
+@media (max-width: 1180px) {
   #ppc-metro.ppc-metro--maps .ppc-al__scroller { flex: 1 1 auto !important; min-width: 0 !important; }
   #ppc-metro.ppc-metro--maps .ppc-al__wrap {
     overflow-x: auto !important; overflow-y: hidden !important;
@@ -984,4 +984,15 @@ body.pcc2-hub .ppc-yard__legend li:hover span:last-child{color:#f3d585 !importan
   /* keep the 2-letter mobile codes (pm-m) also between 821 and 900px */
   #ppc-metro.ppc-metro--maps .pm-d { display: none !important; }
   #ppc-metro.ppc-metro--maps .pm-m { display: inline !important; }
+}
+
+/* 2026-12-25 TABLET (Marc): between 901 and 1180px the country-map header uses the mobile layout
+   (logo + menu on the first row, the station strip on its own full-width row below), so the spaced,
+   horizontally scrollable 2-letter stations are not squeezed between the menu and the right controls. */
+@media (min-width: 901px) and (max-width: 1180px) {
+  /* beat the later desktop rule html.ppc-metro-owns-header #ppc-metro.ppc-metro--al .ppc-metro__bar{flex-wrap:nowrap!important} */
+  html body #ppc-metro.ppc-metro--maps.ppc-metro--al .ppc-metro__bar,
+  html.ppc-metro-owns-header body #ppc-metro.ppc-metro--maps.ppc-metro--al .ppc-metro__bar { flex-wrap: wrap !important; align-items: center; row-gap: 4px !important; }
+  #ppc-metro.ppc-metro--maps .ppc-al__scroller { order: 8 !important; flex: 1 1 100% !important; width: 100% !important; min-width: 100% !important; margin: 0; }
+  #ppc-metro.ppc-metro--maps .ppc-al__wrap { width: 100% !important; }
 }
