@@ -7768,3 +7768,63 @@ html[data-ppc-line][data-ppc-line] body.pcc2-theme.pcc2-l3 main#main #cc-match-p
   border-style: dashed;
   background: color-mix(in srgb, var(--pcc-pro-line8) 45%, #ffffff);
 }
+
+/* 2026-12-26 PR1 (Marc): airport guides - emergency vet card at the bottom of the pet map (.v2-vetbox).
+   The global "navy text on pearl panels" rule painted the heading, paragraph and button label navy on the
+   dark anthracite card (invisible). Light cream text >= 7:1 on the dark card, including inside the button. */
+html body.pcc2-theme main#main aside.v2-vetbox,
+html body.pcc2-theme main#main aside.v2-vetbox p,
+html body.pcc2-theme main#main aside.v2-vetbox h3,
+html body.pcc2-theme main#main aside.v2-vetbox strong,
+html body.pcc2-theme main#main aside.v2-vetbox li,
+html body.pcc2-theme main#main aside.v2-vetbox span:not(.v2-vetico) {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+html body.pcc2-theme main#main aside.v2-vetbox h3 { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+html body.pcc2-theme main#main aside.v2-vetbox .v2-vetico { color: #061c3d !important; -webkit-text-fill-color: #061c3d !important; background: #f5ecd6 !important; }
+html body.pcc2-theme main#main aside.v2-vetbox a.btn,
+html body.pcc2-theme main#main aside.v2-vetbox a.btn.ghost,
+html body.pcc2-theme main#main aside.v2-vetbox a.btn.ghost:hover,
+html body.pcc2-theme main#main aside.v2-vetbox a.btn.ghost:focus-visible {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+  border: 1.5px solid #8fc9ee !important;
+  background: rgba(143, 201, 238, .10) !important;
+  white-space: normal !important;
+  max-width: 100% !important;
+  text-align: center;
+}
+/* disclaimer box: text wraps inside the box, never clipped on the right (all viewports) */
+html body.pcc2-theme main#main aside.v2-vetbox p.airport-meta,
+html body.pcc2-theme.pcc2-l3 main#main aside.v2-vetbox p.airport-meta {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  text-overflow: clip !important;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 14px 24px !important;
+}
+/* relief-area list: discreet "verify on site" pill replacing the bare red "?" markers */
+html body main#main .pcc-verify-pill {
+  display: inline-block;
+  padding: 1px 8px 2px;
+  margin: 0 6px 0 0;
+  border-radius: 999px;
+  border: 1px solid #b9a36a;
+  background: #fbf6e8;
+  color: #5a4310 !important;
+  -webkit-text-fill-color: #5a4310 !important;
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.45;
+  letter-spacing: .01em;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+html body main#main .pm-key .pcc-verify-pill,
+html body main#main .bp-legend .pcc-verify-pill { margin-right: 6px; }
