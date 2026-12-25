@@ -350,13 +350,30 @@
   }
   /* D: {fees: pcc-fees-rules.json, countryAirlines: pcc-country-airlines.json, direct: lot5 merged, compare: compare-airlines.json}
      returns {direct:[slug], unconfirmed:[slug], info:{slug:entry}, covered} — same lists as the planner */
+  /* 25/12/2026 generator sync: country-airline entries written as {id: slug} (IE, GR, AT, BE home carriers) or with the
+     airline display name (BR: "LATAM Airlines", "GOL Linhas Aéreas") resolve to the canonical airline slug. */
+  var CA_NAME_SLUG = { 'LATAM Airlines': 'latam', 'GOL Linhas Aéreas': 'gol' };
+  function caSlug(x) {
+    if (!x) return null;
+    if (typeof x === 'string') return CA_NAME_SLUG[x] || x;
+    var s = x.airline || x.id || null;
+    if (s && CA_NAME_SLUG[s]) s = CA_NAME_SLUG[s];
+    return typeof s === 'string' ? s : null;
+  }
+  function caList(c, push) {
+    if (!Array.isArray(c)) return;
+    c.forEach(function (x) {
+      var s = caSlug(x); if (s) push(s);
+      if (x && Array.isArray(x.value)) x.value.forEach(function (y) { var t = caSlug(y); if (t) push(t); });
+    });
+  }
   function pairGroups(from, to, D) {
     var serves = [], seen = {};
     var R = D.fees || {};
     var rt = R.routes && R.routes[to];
     if (rt && Array.isArray(rt.airlines)) rt.airlines.forEach(function (s) { if (!seen[s]) { seen[s] = 1; serves.push(s); } });
     var c = D.countryAirlines && D.countryAirlines.countries && D.countryAirlines.countries[to];
-    if (c) c.forEach(function (x) { var s = x.airline || x; if (!seen[s]) { seen[s] = 1; serves.push(s); } });
+    caList(c, function (s) { if (!seen[s]) { seen[s] = 1; serves.push(s); } });
     var AIR = {};
     ((D.compare && D.compare.airlines) || []).forEach(function (a) { AIR[a.slug] = a; });
     /* 15/12/2026 (independent check E4): the earlier rule "confirmed direct to the country from ANY airport" was too broad.
