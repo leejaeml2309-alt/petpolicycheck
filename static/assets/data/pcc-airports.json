@@ -14,7 +14,7 @@
     "site/assets/js/australia-map-geo.js",
     "site/assets/js/philippines-map-geo.js"
   ],
-  "count": 227,
+  "count": 237,
   "airports": [
     {
       "iata": "AUH",
@@ -1604,6 +1604,76 @@
       "city": "Izmir",
       "name": "Izmir Adnan Menderes Airport",
       "source": "site/countries/turkey.html"
+    },
+    {
+      "iata": "AKL",
+      "country": "NZ",
+      "city": "Auckland",
+      "name": "Auckland Airport",
+      "source": "site/airport/AKL/meta.json"
+    },
+    {
+      "iata": "AMS",
+      "country": "NL",
+      "city": "Amsterdam",
+      "name": "Amsterdam Airport Schiphol",
+      "source": "site/airport/AMS/meta.json"
+    },
+    {
+      "iata": "ATH",
+      "country": "GR",
+      "city": "Athens (Spata), Greece",
+      "name": "Athens International Airport",
+      "source": "site/airport/ATH/meta.json"
+    },
+    {
+      "iata": "BRU",
+      "country": "BE",
+      "city": "Brussels (Zaventem), Belgium",
+      "name": "Brussels Airport",
+      "source": "site/airport/BRU/meta.json"
+    },
+    {
+      "iata": "DUB",
+      "country": "IE",
+      "city": "Dublin",
+      "name": "Dublin Airport",
+      "source": "site/airport/DUB/meta.json"
+    },
+    {
+      "iata": "GRU",
+      "country": "BR",
+      "city": "São Paulo / Guarulhos",
+      "name": "São Paulo/Guarulhos International Airport",
+      "source": "site/airport/GRU/meta.json"
+    },
+    {
+      "iata": "LIS",
+      "country": "PT",
+      "city": "Lisbon",
+      "name": "Lisbon Humberto Delgado Airport",
+      "source": "site/airport/LIS/meta.json"
+    },
+    {
+      "iata": "SIN",
+      "country": "SG",
+      "city": "Singapore",
+      "name": "Singapore Changi Airport",
+      "source": "site/airport/SIN/meta.json"
+    },
+    {
+      "iata": "VIE",
+      "country": "AT",
+      "city": "Vienna (Schwechat), Austria",
+      "name": "Vienna International Airport",
+      "source": "site/airport/VIE/meta.json"
+    },
+    {
+      "iata": "ZRH",
+      "country": "CH",
+      "city": "Zurich",
+      "name": "Zurich Airport",
+      "source": "site/airport/ZRH/meta.json"
     }
   ]
 }

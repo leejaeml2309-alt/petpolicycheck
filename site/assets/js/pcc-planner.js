@@ -367,11 +367,17 @@
     if (m) return m.names[LANG] || m.names.en;
     return t('g.' + cc) !== 'g.' + cc ? t('g.' + cc) : t('g.ZZ');
   }
+  /* IATA codes of the 54 published /airport/XXX/ guide pages (site/airport/XXX/), 25/12/2026 */
+  var GUIDE_AIRPORTS = {AKL: 1, AMS: 1, ATH: 1, ATL: 1, AUH: 1, AUS: 1, BCN: 1, BKK: 1, BNA: 1, BRU: 1, BTV: 1, CDG: 1, DEL: 1, DEN: 1, DFW: 1, DTW: 1, DUB: 1, DXB: 1, EWR: 1, FCO: 1, FRA: 1, GRU: 1, HND: 1, HNL: 1, IAH: 1, ICN: 1, IST: 1, JFK: 1, KIX: 1, LAX: 1, LHR: 1, LIS: 1, MAD: 1, MCO: 1, MEL: 1, MEX: 1, MIA: 1, MNL: 1, MUC: 1, MXP: 1, NRT: 1, ORD: 1, PDX: 1, SAN: 1, SEA: 1, SFO: 1, SIN: 1, SYD: 1, VCE: 1, VIE: 1, YUL: 1, YVR: 1, YYZ: 1, ZRH: 1};
   function buildLists() {
     DEP = {}; DST = {};
     /* departures = every airport of our country maps (pcc-airports.json, generated from usa-airports.js + *-map-geo.js) */
     var _aps = (APX && APX.airports) ? (window.PCCCompare && window.PCCCompare.majorAirports ? window.PCCCompare.majorAirports(APX.airports) : APX.airports) : [];
     _aps.forEach(function (a) { DEP[a.iata] = a; });
+    /* 25/12/2026 generator sync (Marc): every airport that has a published /airport/XXX/ guide page is selectable in
+       /planner/ (departure + arrival), even when the curated MAJOR_INTL list trims it (AUS, BNA, BTV, PDX, SAN).
+       The planner still never links to /airport/ pages (gen_indexes check 4b). */
+    if (APX && APX.airports) APX.airports.forEach(function (a) { if (a && a.iata && GUIDE_AIRPORTS[a.iata]) DEP[a.iata] = a; });
     if (!Object.keys(DEP).length) LEGACY_FROM.forEach(function (k) { DEP[k] = { iata: k, country: 'US', city: R.origins[k] ? R.origins[k].city : k, name: '' }; });
     if (CTX && CTX.countries) CTX.countries.forEach(function (c) { DST[c.code] = c; });
     /* destinations of the rules file (R.destinations, 15/12/2026: 14 countries + Hawaii) */
@@ -1033,9 +1039,26 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     if (Array.isArray(c['*']) && c['*'].some(function (x) { return typeof x === 'string' && x.indexOf('airline of this country') >= 0; })) return true;
     return false;
   }
+  /* 25/12/2026 generator sync: country-airline entries written as {id: slug} (IE, GR, AT, BE home carriers) or with the
+     airline display name (BR: "LATAM Airlines", "GOL Linhas Aéreas") resolve to the canonical airline slug. */
+  var CA_NAME_SLUG = { 'LATAM Airlines': 'latam', 'GOL Linhas Aéreas': 'gol' };
+  function caSlug(x) {
+    if (!x) return null;
+    if (typeof x === 'string') return CA_NAME_SLUG[x] || x;
+    var s = x.airline || x.id || null;
+    if (s && CA_NAME_SLUG[s]) s = CA_NAME_SLUG[s];
+    return typeof s === 'string' ? s : null;
+  }
+  function caList(c, push) {
+    if (!Array.isArray(c)) return;
+    c.forEach(function (x) {
+      var s = caSlug(x); if (s) push(s);
+      if (x && Array.isArray(x.value)) x.value.forEach(function (y) { var t = caSlug(y); if (t) push(t); });
+    });
+  }
   function destAirlineSet() {
     var s = {}, c = CAX && CAX.countries && CAX.countries[st.to];
-    if (Array.isArray(c)) c.forEach(function (x) { var k = typeof x === 'string' ? x : (x && x.airline); if (k) s[k] = 1; });
+    caList(c, function (k) { s[k] = 1; });
     var rt = R && R.routes && R.routes[st.to];
     if (rt && Array.isArray(rt.airlines)) rt.airlines.forEach(function (k) { if (k) s[k] = 1; });
     return s;
@@ -1472,7 +1495,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   }
   function getJSON(u) { return fetch(u, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
   function getOpt(u) { return getJSON(u).catch(function () { return null; }); }
-  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261224tr'), getJSON('/airlines/data/compare-airlines.json?v=20261224tr'), getOpt('/assets/data/pcc-airports.json?v=20261215p11'), getOpt('/assets/data/pcc-countries.json?v=20261215p11'), getOpt('/assets/data/pcc-airlines.json?v=20261224tr'), getOpt('/assets/data/pcc-country-airlines.json?v=20261222a5'), loadDirect(), getOpt('/assets/data/pcc-departure-countries.json?v=20261223p170'), getOpt('/assets/data/pcc-airport-operators.json?v=20261215p20'), getOpt('/assets/data/cabin-class.json?v=20261224tr'), getOpt('/assets/data/airline-zones.json?v=20261224tr'), getOpt('/assets/data/pcc-fx-rates.json?v=20261217c3')]).then(function (x) {
+  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261224tr'), getJSON('/airlines/data/compare-airlines.json?v=20261225gen68'), getOpt('/assets/data/pcc-airports.json?v=20261225gen68'), getOpt('/assets/data/pcc-countries.json?v=20261215p11'), getOpt('/assets/data/pcc-airlines.json?v=20261224tr'), getOpt('/assets/data/pcc-country-airlines.json?v=20261222a5'), loadDirect(), getOpt('/assets/data/pcc-departure-countries.json?v=20261223p170'), getOpt('/assets/data/pcc-airport-operators.json?v=20261215p20'), getOpt('/assets/data/cabin-class.json?v=20261224tr'), getOpt('/assets/data/airline-zones.json?v=20261224tr'), getOpt('/assets/data/pcc-fx-rates.json?v=20261217c3')]).then(function (x) {
     CAX = x[5]; DRX = x[6]; DPX = x[7]; CLX = x[9]; ZNX = x[10]; OPX = x[8]; if (window.PCCAirlineFilter.setZones) window.PCCAirlineFilter.setZones(ZNX);
     R = x[0]; APX = x[2]; CTX = x[3]; ALX = x[4];
     if (window.PCCCompare && window.PCCCompare.setFx) window.PCCCompare.setFx(x[x.length - 1]);
