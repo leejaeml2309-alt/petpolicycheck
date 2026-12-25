@@ -634,15 +634,19 @@ html[data-lbl="C"] #usa-map .legend .lg-ap{color:#8ED4C8}
  #usa-map .steps button b,#country-map .steps button b{width:22px;height:22px;font-size:.72rem}
 }
 
-/* usa-map tight framing (24 Dec 2026): on desktop the map card stretches to the taller side panel;
-   anchor the SVG to the top of .mapwrap so there is no wasted space above the map. */
+/* usa-map vertical centering (25 Dec 2026, Marc): the 24 Dec "tight framing" rule pinned .mapwrap
+   (flex:0 0 auto) to the top of the map card, which on desktop stretches to the taller side panel,
+   leaving ~40-50% of the cream card empty below the map. Keep .mapwrap shrink-wrapped to the SVG
+   (so the zoom controls stay anchored to the map) and center it vertically in the free space above
+   the note with auto margins. Mobile (<=860px) is unchanged. */
 @media (min-width: 861px) {
   html body.pcc2-theme #usa-map.app.pcm-cockpit > section.card.mapcard > .mapwrap,
-  html body #usa-map .mapwrap { flex: 0 0 auto !important; align-items: flex-start !important; }
-  /* keep the note + label legend at the bottom of the stretched card (as before) */
-  html body.pcc2-theme #usa-map.app.pcm-cockpit > section.card.mapcard > .mapwrap + .mapnote { margin-top: auto !important; }
+  html body #usa-map .mapwrap { flex: 0 0 auto !important; align-items: flex-start !important; margin-top: auto !important; margin-bottom: auto !important; }
+  /* the note + label legend stay at the bottom of the stretched card */
+  html body.pcc2-theme #usa-map .app.pcm-cockpit > section.card.mapcard > .mapwrap + .mapnote,
+  html body #usa-map .mapcard > .mapwrap + .mapnote { margin-top: 0 !important; }
 }
-/* desktop zoom controls anchored to the bottom-right of the (now map-height) .mapwrap, below the
+/* desktop zoom controls anchored to the bottom-right of the map-height .mapwrap, below the
    East-Coast callout pills (VT…MD) and right of Florida, so they never cover a state or pill. */
 @media (min-width: 901px) {
   html body #usa-map .mapwrap > .zoom, html body #usa-map .zoom { bottom: 3% !important; }
