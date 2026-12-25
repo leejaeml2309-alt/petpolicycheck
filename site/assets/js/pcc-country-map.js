@@ -13,6 +13,14 @@
      legacy detail panel in the "Full details" drawer). */
 (function () {
   'use strict';
+  /* Hidden sink for legacy engine (#panel) so removing #pcm-more never throws null.innerHTML */
+  if (document.body && !document.getElementById('panel')) {
+    var _sink = document.createElement('div');
+    _sink.id = 'panel';
+    _sink.hidden = true;
+    _sink.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(_sink);
+  }
   var cfgEl = document.getElementById('pcm-config');
   if (!cfgEl) return;
   var C;
@@ -148,25 +156,65 @@
     return '<div class="pcm-block pcm-nat"><h3>' + esc(C.natTitle) + '</h3>' + body + '</div>';
   }
 
-  function airportsHtml(z) {
-    var list = airportsFor(z.a);
-    var title = z.a ? T.airports : T.hubs;
-    if (!list.length) return '<div class="pcm-block pcm-aps"><h3>' + esc(title) + '</h3><p class="pcm-muted">' + esc(T.noAp) + '</p></div>';
-    if (!z.a && list.length > 10) list = list.slice(0, 10);
-    return '<div class="pcm-block pcm-aps"><h3>' + esc(title) + '</h3><div class="pcm-chips">' + list.map(function (ap) {
-      var on = ap.code === z.code ? ' aria-pressed="true"' : ' aria-pressed="false"';
-      return '<button type="button" class="pcm-chip" data-pcm-ap="' + esc(ap.code) + '"' + on + '>✈ ' + esc(ap.code) + ' · ' + esc(apCity(ap)) + '</button>';
-    }).join('') + '</div></div>';
-  }
-
-  function gmapsHtml(z) {
-    var nt = ' <span class="pcm-sr">(' + esc(T.newTab) + ')</span>';
-    function b(kind, icon, label) {
-      return '<a class="pcm-gbtn" data-pcm-gm="' + kind + '" href="' + esc(gmUrl(GM_TERMS[kind], z.q)) + '" target="_blank" rel="noopener noreferrer"><span class="pcm-gi" aria-hidden="true">' + icon + '</span><span class="pcm-gl">' + esc(label) + '</span><span class="pcm-gz">' + esc(z.label) + '</span>' + nt + '</a>';
+  var PCC2_TXT = {
+    en: {
+      airportsTitle: 'International airports (pet entry)',
+      airportsNote: 'Click an active gold airport card to open its full terminal & pet arrival guide.',
+      soon: 'Sheet coming soon',
+      liveLg: 'Airport with live guide',
+      soonLg: 'Sheet coming soon',
+      overviewLead: 'Select a region on the map to view official entry rules and international airport guides.'
+    },
+    fr: {
+      airportsTitle: 'Aéroports internationaux (entrée animaux)',
+      airportsNote: 'Cliquez sur une carte aéroport dorée pour ouvrir sa fiche complète des terminaux et de l’arrivée.',
+      soon: 'Fiche bientôt disponible',
+      liveLg: 'Aéroport avec fiche en ligne',
+      soonLg: 'Fiche bientôt disponible',
+      overviewLead: 'Sélectionnez une région sur la carte pour voir les règles d’entrée officielles et les fiches aéroports.'
+    },
+    es: {
+      airportsTitle: 'Aeropuertos internacionales (entrada con mascotas)',
+      airportsNote: 'Haz clic en una tarjeta dorada para abrir la guía completa de terminales y llegada con mascotas.',
+      soon: 'Ficha próximamente',
+      liveLg: 'Aeropuerto con guía activa',
+      soonLg: 'Ficha próximamente',
+      overviewLead: 'Selecciona una región en el mapa para ver las reglas oficiales de entrada y las fichas de aeropuertos.'
+    },
+    it: {
+      airportsTitle: 'Aeroporti internazionali (ingresso animali)',
+      airportsNote: 'Clicca su una scheda dorata per aprire la guida completa a terminal e arrivo animali.',
+      soon: 'Scheda in arrivo',
+      liveLg: 'Aeroporto con guida attiva',
+      soonLg: 'Scheda in arrivo',
+      overviewLead: 'Seleziona una regione sulla mappa per vedere le regole ufficiali di ingresso e le guide aeroportuali.'
+    },
+    de: {
+      airportsTitle: 'Internationale Flughäfen (Einreise mit Haustier)',
+      airportsNote: 'Klicken Sie auf eine goldene Flughafenkarte für den vollständigen Terminal- und Ankunftsguide.',
+      soon: 'Demnächst verfügbar',
+      liveLg: 'Flughafen mit aktivem Guide',
+      soonLg: 'Demnächst verfügbar',
+      overviewLead: 'Wählen Sie eine Region auf der Karte, um offizielle Einreiseregeln und Flughafen-Guides anzuzeigen.'
+    },
+    ja: {
+      airportsTitle: '国際空港（ペット入国）',
+      airportsNote: '金色の空港カードをクリックすると、ターミナル・ペット入国ガイドが開きます。',
+      soon: 'ページ準備中',
+      liveLg: 'ガイド公開中の空港',
+      soonLg: 'ページ準備中',
+      overviewLead: '地図上の地域をクリックすると、公式入国ルールと国際空港ガイドを表示します。'
+    },
+    ko: {
+      airportsTitle: '국제공항 (반려동물 입국)',
+      airportsNote: '활성화된 금색 공항 카드를 클릭하면 터미널 및 반려동물 입국 가이드로 이동합니다.',
+      soon: '가이드 준비 중',
+      liveLg: '가이드 공개 공항',
+      soonLg: '가이드 준비 중',
+      overviewLead: '지도에서 지역을 선택하면 공식 입국 규정과 국제공항 가이드를 확인할 수 있습니다.'
     }
-    return '<div class="pcm-block pcm-gm"><h3>' + esc(T.gm) + '</h3><div class="pcm-gbtns">' +
-      b('vet', '🩺', T.gVet) + b('air', '🐾', T.gAir) + b('hotel', '🏨', T.gHotel) + '</div></div>';
-  }
+  };
+  var P2 = PCC2_TXT[C.lang] || PCC2_TXT.en;
 
   /* ---- legacy label patch (map card + "Full details" drawer) ----
      The legacy map engines print some UI labels in English on translated pages.
@@ -278,19 +326,10 @@
 
   var lastSig = null, panel = null, userAt = 0;
 
-  /* 2026-12-25 (Marc): link to the live PetPolicyCheck airport guide + colour of airports with / without a guide.
-     Only airports whose /airport/XXX/ page exists are linked (KO exists for 18 airports only; otherwise EN). */
+  /* 2026-12-26 (Marc): Portugal-model right panel with clickable gold airport cards linking directly to /airport/XXX/
+     and clean "Sheet coming soon" cards for airports without a live sheet yet. */
   var AP_GUIDES = 'AKL AMS ATH ATL AUH AUS BCN BKK BNA BRU BTV CDG DEL DEN DFW DTW DUB DXB EWR FCO FRA GRU HND HNL IAH ICN IST JFK KIX LAX LHR LIS MAD MCO MEL MEX MIA MNL MUC MXP NRT ORD PDX SAN SEA SFO SIN SYD VCE VIE YUL YVR YYZ ZRH'.split(' ');
   var AP_GUIDES_KO = 'AKL ATH AUH BRU DEL DUB DXB GRU HNL IST LHR MEL MEX MNL MUC MXP VCE VIE'.split(' ');
-  var AP_TXT = {
-    en: { open: 'Open the {c} airport pet guide', soon: '{c}: airport guide coming soon', live: 'Airport with a PetPolicyCheck guide', nolive: 'Airport guide coming soon' },
-    fr: { open: 'Ouvrir la fiche aéroport {c}', soon: '{c} : fiche aéroport bientôt disponible', live: 'Aéroport avec fiche PetPolicyCheck', nolive: 'Fiche aéroport bientôt disponible' },
-    es: { open: 'Abrir la ficha del aeropuerto {c}', soon: '{c}: ficha del aeropuerto próximamente', live: 'Aeropuerto con ficha PetPolicyCheck', nolive: 'Ficha del aeropuerto próximamente' },
-    it: { open: 'Apri la scheda aeroporto {c}', soon: '{c}: scheda aeroporto in arrivo', live: 'Aeroporto con scheda PetPolicyCheck', nolive: 'Scheda aeroporto in arrivo' },
-    de: { open: 'Flughafen-Guide {c} öffnen', soon: '{c}: Flughafen-Guide folgt in Kürze', live: 'Flughafen mit PetPolicyCheck-Guide', nolive: 'Flughafen-Guide folgt in Kürze' },
-    ja: { open: '{c} 空港ガイドを見る', soon: '{c}：空港ガイドは近日公開', live: 'PetPolicyCheckの空港ガイドあり', nolive: '空港ガイドは近日公開' },
-    ko: { open: '{c} 공항 가이드 보기', soon: '{c}: 공항 가이드 준비 중', live: 'PetPolicyCheck 공항 가이드 있음', nolive: '공항 가이드 준비 중' }
-  };
   function apHasGuide(code) { return AP_GUIDES.indexOf(code) >= 0; }
   function apGuideHref(code) {
     var lang = C.lang || 'en';
@@ -298,12 +337,62 @@
     if (['fr', 'es', 'it', 'de', 'ja'].indexOf(lang) >= 0) return '/' + lang + '/airport/' + code + '/';
     return '/airport/' + code + '/';
   }
-  function apGuideHtml(code) {
-    if (!code) return '';
-    var tx = AP_TXT[C.lang] || AP_TXT.en;
-    if (apHasGuide(code)) return '<p class="pcm-apguide"><a class="pcm-apguide-btn" data-pcm-apguide="' + esc(code) + '" href="' + esc(apGuideHref(code)) + '">✈ ' + esc(tx.open.replace('{c}', code)) + ' →</a></p>';
-    return '<p class="pcm-apguide"><span class="pcm-apguide-soon" data-pcm-apsoon="' + esc(code) + '">' + esc(tx.soon.replace('{c}', code)) + '</span></p>';
+
+  function renderAirportsCards(list, selectedApCode) {
+    if (!list || !list.length) return '';
+    return '<div class="pcc2-ap-list">' + list.map(function (ap) {
+      var code = ap.code || '';
+      var name = ap.name || apCity(ap) || code;
+      var city = apCity(ap);
+      var sub = city && name.toLowerCase().indexOf(city.toLowerCase()) < 0 ? city : (ap.role || city || '');
+      var live = apHasGuide(code);
+      var selCls = code === selectedApCode ? ' is-focused' : '';
+      if (live) {
+        return '<a class="pcc2-ap-item is-active' + selCls + '" href="' + esc(apGuideHref(code)) + '">' +
+          '<span class="pcc2-ap-code">' + esc(code) + '</span>' +
+          '<span class="pcc2-ap-meta"><strong>' + esc(name) + '</strong>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' +
+          '<span class="pcc2-ap-arr" aria-hidden="true">→</span>' +
+        '</a>';
+      }
+      return '<div class="pcc2-ap-item is-paused' + selCls + '" aria-disabled="true">' +
+        '<span class="pcc2-ap-code">' + esc(code) + '</span>' +
+        '<span class="pcc2-ap-meta"><strong>' + esc(name) + '</strong>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' +
+        '<span class="pcc2-ap-badge">' + esc(P2.soon) + '</span>' +
+      '</div>';
+    }).join('') + '</div>';
   }
+
+  function airportsBlockHtml(z, s) {
+    var list = airportsFor(z.a).slice();
+    // Sort: selected airport first, then live guides first, then original order
+    list.sort(function (a, b) {
+      var sa = (s && s.ap && a.code === s.ap) ? 0 : 1;
+      var sb = (s && s.ap && b.code === s.ap) ? 0 : 1;
+      if (sa !== sb) return sa - sb;
+      var la = apHasGuide(a.code) ? 0 : 1;
+      var lb = apHasGuide(b.code) ? 0 : 1;
+      return la - lb;
+    });
+    if (!z.a && list.length > 12) list = list.slice(0, 12);
+    var title = P2.airportsTitle;
+    if (!list.length) {
+      var fallback = airportsFor(null).slice().sort(function (a, b) {
+        return (apHasGuide(a.code) ? 0 : 1) - (apHasGuide(b.code) ? 0 : 1);
+      }).slice(0, 8);
+      return '<div class="pcc2-mp-block">' +
+        '<h3>' + esc(title) + '</h3>' +
+        '<p class="pcc2-mp-note">' + esc(T.noAp) + '</p>' +
+        renderAirportsCards(fallback, null) +
+      '</div>';
+    }
+    var hasLive = list.some(function (a) { return apHasGuide(a.code); });
+    return '<div class="pcc2-mp-block">' +
+      '<h3>' + esc(title) + '</h3>' +
+      (hasLive ? '<p class="pcc2-mp-note">' + esc(P2.airportsNote) + '</p>' : '') +
+      renderAirportsCards(list, s && s.ap ? s.ap : null) +
+    '</div>';
+  }
+
   function markAirports() {
     var map = document.getElementById('map');
     if (!map) return;
@@ -316,18 +405,11 @@
       aps[i].classList.toggle('pcc-ap-soon', !ok);
       if (ok) live++; else soon++;
     }
-    var chips = document.querySelectorAll('#pcm-panel .pcm-chip[data-pcm-ap]');
-    for (var j = 0; j < chips.length; j++) {
-      var ok2 = apHasGuide(chips[j].getAttribute('data-pcm-ap'));
-      chips[j].classList.toggle('pcc-ap-live', ok2);
-      chips[j].classList.toggle('pcc-ap-soon', !ok2);
-    }
-    var legend = document.querySelector('.mapcard .lbl-legend');
+    var legend = document.querySelector('.mapcard .legend, .mapcard .lbl-legend');
     if (legend && aps.length > 1 && live && soon && !document.querySelector('.mapcard .pcm-aplegend')) {
-      var tx = AP_TXT[C.lang] || AP_TXT.en;
       var d = document.createElement('div');
       d.className = 'pcm-aplegend';
-      d.innerHTML = '<span class="lg-live"><i aria-hidden="true"></i>' + esc(tx.live) + '</span><span class="lg-soon"><i aria-hidden="true"></i>' + esc(tx.nolive) + '</span>';
+      d.innerHTML = '<span class="lg-live"><i aria-hidden="true"></i>' + esc(P2.liveLg) + '</span><span class="lg-soon"><i aria-hidden="true"></i>' + esc(P2.soonLg) + '</span>';
       legend.parentNode.insertBefore(d, legend.nextSibling);
     }
   }
@@ -342,23 +424,24 @@
     lastSig = sig;
     var z = zoneFor(s);
     var hasState = C.stateRules && z.a && window.USA_RULES && window.USA_RULES[z.a];
-    var h = '<p class="pcm-eye">' + esc(C.eyebrow || C.name) + '</p>' +
-      '<h2 class="pcm-h" id="pcm-h">' + esc(z.title) + '</h2>' +
-      '<p class="pcm-sub">' + esc(z.sub) + '</p>';
-    if (!z.a && C.pickHint) h += '<p class="pcm-hint">' + esc(C.pickHint) + '</p>';
-    h += gmapsHtml(z);
-    h += stateRulesHtml(z.a);
+    var eyebrow = z.a || (s && s.ap) ? z.sub : T.country;
+    var h = '<div class="pcc2-mp-eyebrow">' + esc(eyebrow) + '</div>' +
+      '<h2 class="pcm-h" id="pcm-h">' + esc(z.title) + '</h2>';
+    if (!z.a) {
+      h += '<p class="pcc2-mp-lead">' + esc(P2.overviewLead) + '</p>';
+    }
+    if (hasState) h += stateRulesHtml(z.a);
     if (!C.stateRules) h += specialHtml(z.a);
+    h += airportsBlockHtml(z, s);
     h += nationalHtml(!!hasState);
-    if (s && s.ap && z.code) h += apGuideHtml(z.code);
-    h += airportsHtml(z);
-    h += '<div class="pcm-links"><a class="pcm-btn" href="' + esc(C.planner) + '">' + esc(T.plan) + '</a><a class="pcm-btn alt" href="' + esc(C.guide) + '">' + esc(T.guide) + '</a></div>';
+    h += '<div class="pcc2-mp-actions">' +
+      '<a class="bp-cta-btn" href="' + esc(C.guide) + '">' + esc(T.guide) + '</a>' +
+      '<a class="bp-cta-btn" href="' + esc(C.planner) + '">' + esc(T.plan) + '</a>' +
+    '</div>';
     panel.innerHTML = h;
     panel.setAttribute('data-zone', z.code || C.q);
     markAirports();
-    var more = document.getElementById('pcm-more');
-    if (more && changed && (s && (s.city || s.ap))) more.open = true;
-    if (changed && Date.now() - userAt < 1500 && window.innerWidth < 980) {
+    if (changed && Date.now() - userAt < 1500 && window.innerWidth < 860) {
       try { panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
     }
   }
@@ -370,15 +453,7 @@
     (window.requestAnimationFrame || setTimeout)(function () { queued = false; render(false); });
   }
 
-  function onPanelClick(e) {
-    var b = e.target.closest && e.target.closest('[data-pcm-ap]');
-    if (!b) return;
-    var code = b.getAttribute('data-pcm-ap');
-    var el = document.querySelector('#map .ap[data-code="' + (window.CSS && CSS.escape ? CSS.escape(code) : code) + '"]');
-    if (!el) return;
-    userAt = Date.now();
-    el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, view: window }));
-  }
+  function onPanelClick() {}
 
   function boot() {
     panel = document.getElementById('pcm-panel');

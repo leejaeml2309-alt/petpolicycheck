@@ -1,212 +1,652 @@
-/* pcc-country-map 20261203m1 — PCC 2.0 "Cockpit" country-map template (shared).
-   Option A "Carte en vedette": centred hero, 1-line key strip with 2 red CTAs,
-   map (≈63%) + live cockpit panel (≈37%) side by side from 980px, stacked below.
-   Applies to any *-map.html page whose map root (#usa-map or #country-map) has
-   class "pcm-root". Loaded after the legacy map CSS. */
-.pcm-root{display:flex;flex-direction:column}
-.pcm-root>*{min-width:0}
-.pcm-root>.pcm-hero{order:1}.pcm-root>.pcm-strip{order:2}.pcm-root>.app{order:3}.pcm-root>.pcm-list{order:4}.pcm-root>#map-switch{order:5}
-/* hero */
-.pcm-hero{text-align:center;padding:2px 0 0;margin:0 auto;max-width:1040px}
-html body main.wrap .pcm-hero .sec-eyebrow,html[class*="theme-"] body .pcm-hero .sec-eyebrow{display:none!important}
-html body main.wrap .pcm-hero h1{margin:0 0 2px;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:clamp(1.4rem,2.3vw,1.8rem);line-height:1.15;color:#f6efd8;text-align:center}
-html body main.wrap .pcm-hero h1::after{content:none;display:none}
-.pcm-hero .pcm-subt{margin:0 auto;max-width:60rem;font-size:.84rem;line-height:1.35;color:#aab4d4}
-.pcm-hero .pcm-subt::before{content:"\2713\00a0";color:#d4af37}
-/* key strip */
-.pcm-strip{display:flex;align-items:center;justify-content:center;gap:8px;margin:8px 0 10px;padding:6px 8px;border:1px solid rgba(212,175,55,.35);border-radius:999px;background:linear-gradient(180deg,#0b2a4a,#072448);box-shadow:0 6px 18px rgba(0,0,0,.3)}
-.pcm-facts{display:flex;gap:6px;list-style:none;margin:0;padding:0;min-width:0;flex:1 1 auto}
-.pcm-facts>li{display:flex;align-items:baseline;gap:6px;margin:0;padding:4px 10px;min-width:0;flex:1 1 auto;border-radius:999px;background:rgba(4,16,40,.55);border:1px solid rgba(212,175,55,.22);white-space:nowrap;overflow:hidden}
-.pcm-facts .k{flex:none;font:700 .62rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#c9a24f}
-.pcm-facts .v{min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:.8rem;line-height:1.3;color:#eef1fa}
-.pcm-cta{display:flex;gap:6px;flex:none}
-.pcm-btn{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 14px;border-radius:999px;background:#dc2f3c;border:1.5px solid #dc2f3c;color:#fff!important;font:700 .82rem/1.2 Inter,system-ui,sans-serif;text-decoration:none!important;box-shadow:0 6px 16px rgba(220,47,60,.28);white-space:nowrap;box-sizing:border-box}
-.pcm-btn:hover,.pcm-btn:focus-visible{background:#c22533;border-color:#c22533}
-.pcm-btn:focus-visible,.pcm-gbtn:focus-visible,.pcm-chip:focus-visible,.pcm-list summary:focus-visible{outline:2px solid #f0d58c;outline-offset:2px}
-.pcm-btn.alt{background:transparent;border-color:#c9a24f;color:#f0d58c!important;box-shadow:none}
-.pcm-btn.alt:hover,.pcm-btn.alt:focus-visible{background:rgba(201,162,79,.14)}
-.pcm-btn::after{content:none!important}
-/* cockpit grid */
-#usa-map.pcm-root .app,#country-map.pcm-root .app{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:start}
-@media (min-width:980px){
- #usa-map.pcm-root .app,#country-map.pcm-root .app{grid-template-columns:minmax(0,63fr) minmax(0,37fr)}
-}
-#usa-map.pcm-root .mapcard,#country-map.pcm-root .mapcard{margin:0;padding:8px 10px 6px;border:1px solid rgba(212,175,55,.35);border-radius:14px;background:linear-gradient(180deg,#0b2a4a,#072448);box-shadow:0 10px 26px rgba(0,0,0,.35)}
-#usa-map.pcm-root .maptools,#country-map.pcm-root .maptools{margin:0 2px 4px;gap:8px;flex-wrap:nowrap}
-#usa-map.pcm-root .legend,#country-map.pcm-root .legend{font-size:.72rem;gap:4px 10px;color:#aab4d4}
-#usa-map.pcm-root .mapnote,#country-map.pcm-root .mapnote{margin:4px 4px 0;font-size:.72rem;color:#aab4d4}
-/* right column */
-.pcm-side{min-width:0;display:flex;flex-direction:column;gap:10px}
-@media (min-width:980px){.pcm-side{position:sticky;top:calc(var(--hh,67px) + 8px)}}
-.pcm-panel{box-sizing:border-box;margin:0;padding:12px 14px 14px;border:1px solid rgba(212,175,55,.35);border-radius:14px;background:linear-gradient(180deg,#0b2a4a,#072448);box-shadow:0 10px 26px rgba(0,0,0,.35);color:#e3e8f7;scroll-margin-top:calc(var(--hh,67px) + 10px)}
-@media (min-width:980px){.pcm-panel{max-height:calc(100vh - var(--hh,67px) - 24px);overflow:auto;scrollbar-width:thin;scrollbar-color:#3a5a8a transparent}}
-.pcm-eye{margin:0;font:700 .66rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#c9a24f}
-html body main.wrap .pcm-panel h2.pcm-h{margin:2px 0 0;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.45rem;line-height:1.15;color:#f6efd8;text-align:left}
-html body main.wrap .pcm-panel h2.pcm-h::after,html body main.wrap .pcm-panel h2.pcm-h::before{content:none;display:none}
-.pcm-sub{margin:2px 0 8px;font-size:.78rem;color:#aab4d4}
-.pcm-hint{margin:-2px 0 8px;font-size:.8rem;line-height:1.4;color:#c3cbe6}
-.pcm-block{margin:8px 0 0;padding:8px 0 0;border-top:1px solid rgba(212,175,55,.18)}
-html body main.wrap .pcm-block h3,.pcm-nat>summary{margin:0 0 6px;font:700 .68rem/1.3 Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#c9a24f}
-html body main.wrap .pcm-block h3::after{content:none;display:none}
-.pcm-nat>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:28px}
-.pcm-nat>summary::-webkit-details-marker{display:none}
-.pcm-nat>summary::before{content:"";flex:none;width:7px;height:7px;border-right:2px solid #c9a24f;border-bottom:2px solid #c9a24f;transform:rotate(-45deg);transition:transform .15s}
-.pcm-nat[open]>summary::before{transform:rotate(45deg)}
-.pcm-kv{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0;font-size:.82rem;line-height:1.35}
-.pcm-kv dt{color:#aab4d4}
-.pcm-kv dd{margin:0;color:#f6efd8}
-.pcm-note{margin:6px 0 0;font-size:.8rem;line-height:1.4;color:#c3cbe6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.pcm-src{margin:4px 0 0;font-size:.72rem;color:#8e9abd}
-.pcm-src a,.pcm-panel .pcm-rules a{color:#e9cf86}
-.pcm-rules{list-style:none;margin:0;padding:0}
-.pcm-rules li{position:relative;margin:0 0 5px;padding-left:16px;font-size:.8rem;line-height:1.38;color:#c3cbe6}
-.pcm-rules li::before{content:"\2713";position:absolute;left:0;top:0;color:#d4af37;font-weight:700}
-.pcm-rules li b{color:#f6efd8}
-.pcm-muted{margin:0;font-size:.8rem;color:#aab4d4}
-.pcm-chips{display:flex;flex-wrap:wrap;gap:5px}
-.pcm-chip{appearance:none;cursor:pointer;margin:0;padding:4px 10px;min-height:30px;border-radius:999px;border:1px solid rgba(120,170,230,.55);background:rgba(4,16,40,.55);color:#dbe6ff;font:600 .76rem/1.2 Inter,system-ui,sans-serif}
-.pcm-chip:hover,.pcm-chip[aria-pressed="true"]{border-color:#d4af37;color:#f6efd8;background:rgba(212,175,55,.16)}
-.pcm-gbtns{display:grid;grid-template-columns:1fr;gap:6px}
-.pcm-gbtn{display:flex;align-items:center;gap:8px;min-height:38px;padding:6px 12px;border-radius:10px;border:1px solid rgba(212,175,55,.38);background:rgba(4,16,40,.6);color:#f6efd8!important;text-decoration:none!important;font:600 .84rem/1.25 Inter,system-ui,sans-serif;box-sizing:border-box;min-width:0}
-.pcm-gbtn:hover,.pcm-gbtn:focus-visible{border-color:#d4af37;background:rgba(212,175,55,.14)}
-.pcm-gbtn::after{content:"\2197";margin-left:auto;color:#d4af37;font-weight:700}
-.pcm-gi{flex:none;font-size:1rem}
-.pcm-gl{flex:none}
-.pcm-gz{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;font-size:.76rem;color:#aab4d4}
-.pcm-gz::before{content:"· "}
-.pcm-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.pcm-links{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding-top:10px;border-top:1px solid rgba(212,175,55,.18)}
-.pcm-links .pcm-btn{flex:1 1 auto}
-/* legacy detail drawer (USA: city booking guides) */
-.pcm-more{border:1px solid rgba(212,175,55,.3);border-radius:12px;background:rgba(4,16,40,.55)}
-.pcm-more>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;font:600 .84rem/1.3 Inter,system-ui,sans-serif;color:#f0d58c}
-.pcm-more>summary::-webkit-details-marker{display:none}
-.pcm-more>summary::before{content:"";flex:none;width:7px;height:7px;border-right:2px solid #c9a24f;border-bottom:2px solid #c9a24f;transform:rotate(-45deg);transition:transform .15s}
-.pcm-more[open]>summary::before{transform:rotate(45deg)}
-#usa-map.pcm-root .pcm-more .panel,#country-map.pcm-root .pcm-more .panel{position:static;max-height:none;overflow:visible;margin:0;border:0;border-top:1px solid rgba(212,175,55,.2);border-radius:0 0 12px 12px;box-shadow:none}
-.pcm-root .pcm-more .panel .sec[data-sec="5"],.pcm-root .pcm-more .panel .empty>.disc:last-child{display:none!important}
-.pcm-root #panel[hidden]{display:none!important}
-/* list of states / prefectures below the map */
-#usa-map.pcm-root .pcm-list,#country-map.pcm-root .pcm-list{margin:16px 0 8px}
-.pcm-list>details{border:1px solid rgba(212,175,55,.3);border-radius:14px;background:linear-gradient(180deg,#0b2a4a,#072448);padding:0 12px}
-.pcm-list summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;min-height:46px}
-.pcm-list summary::-webkit-details-marker{display:none}
-.pcm-list summary::before{content:"";flex:none;width:8px;height:8px;border-right:2px solid #c9a24f;border-bottom:2px solid #c9a24f;transform:rotate(-45deg);transition:transform .15s}
-.pcm-list details[open]>summary::before{transform:rotate(45deg)}
-html body main.wrap .pcm-list summary h2{margin:0;font-family:Marcellus,Georgia,serif;font-weight:400;font-size:1.15rem;color:#f6efd8}
-html body main.wrap .pcm-list summary h2::after,html body main.wrap .pcm-list summary h2::before{content:none;display:none}
-#usa-map.pcm-root .pcm-list .grid,#country-map.pcm-root .pcm-list .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin:0 0 12px}
-#usa-map.pcm-root .pcm-list .grid button,#country-map.pcm-root .pcm-list .grid button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:row;align-items:center;gap:6px;min-height:36px;padding:5px 9px;border:1px solid rgba(212,175,55,.22);border-radius:9px;background:rgba(4,16,40,.55);font-size:.8rem;line-height:1.2;color:#dbe2f5;text-align:left;min-width:0}
-#usa-map.pcm-root .pcm-list .grid button:hover,#country-map.pcm-root .pcm-list .grid button:hover,#usa-map.pcm-root .pcm-list .grid button.sel,#country-map.pcm-root .pcm-list .grid button.sel{border-color:#d4af37;background:rgba(212,175,55,.16);color:#f6efd8}
-#usa-map.pcm-root .pcm-list .grid button:focus-visible,#country-map.pcm-root .pcm-list .grid button:focus-visible{outline:2px solid #f0d58c;outline-offset:1px}
-#usa-map.pcm-root .pcm-list .grid button>*,#country-map.pcm-root .pcm-list .grid button>*{min-width:0}
-#usa-map.pcm-root .pcm-list .grid button svg,#usa-map.pcm-root .pcm-list .grid button img{width:22px!important;height:22px!important;flex:none}
-#country-map.pcm-root .pcm-list .grid button b{flex:none;font:700 .7rem/1 Inter,system-ui,sans-serif;color:#c9a24f;letter-spacing:.06em}
-#country-map.pcm-root .pcm-list .grid button em{margin-left:auto;font-style:normal;font-size:.66rem;color:#e9cf86}
-#usa-map.pcm-root #map-switch,#country-map.pcm-root #map-switch{margin:6px 0 4px;justify-content:center}
-/* mobile */
-@media (max-width:979px){
- .pcm-strip{flex-direction:column;align-items:stretch;border-radius:16px}
- .pcm-facts{flex-direction:column}
- .pcm-facts>li{white-space:normal;border-radius:10px}
- .pcm-facts .v{overflow:visible}
- .pcm-cta .pcm-btn{flex:1 1 0}
-}
-@media (max-width:480px){
- html body main.wrap .pcm-hero h1{font-size:1.3rem}
- .pcm-hero .pcm-subt{font-size:.8rem}
- #usa-map.pcm-root .maptools,#country-map.pcm-root .maptools{flex-wrap:wrap}
- #usa-map.pcm-root .pcm-list .grid,#country-map.pcm-root .pcm-list .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .pcm-btn{padding:6px 10px;font-size:.78rem;white-space:normal;text-align:center}
-}
-.pcm-alert h3{color:#f0b45a!important;text-transform:none!important;letter-spacing:.02em!important;font-size:.76rem!important}
-.pcm-alert>p:not(.pcm-src){margin:0;font-size:.8rem;line-height:1.45;color:#e8ecf7}
-/* Tall maps (e.g. Germany) stay fully visible on a 1280x800 first screen. */
-@media (min-width:980px){html #country-map.pcm-root .mapcard svg#map{max-height:max(420px,calc(100vh - var(--hh,67px) - 190px))}}
-/* v12: the global fixed language switcher (ppc-metro.js) sits just under the metro bar at the right edge - keep the sticky side panel clear of it */
-@media (min-width:980px){html.ppc-lsw-on .pcm-side{top:calc(var(--hh,67px) + 28px)}html.ppc-lsw-on .pcm-panel{max-height:calc(100vh - var(--hh,67px) - 44px)}}
+/* pcc-country-map 20261226pr2 — PCC 2.0 Country Map (Portugal template model).
+   Matches pcc2-region-map.css: pearly-white #f7f4ec beveled gold panels, #061c3d navy ink,
+   airy 2-column cockpit (1.35fr / 0.95fr), clickable gold airport cards & Sheet coming soon cards.
+   Applies to any *-map.html page whose map root (#usa-map or #country-map) has class "pcm-root". */
 
-/* 2026-12-25 (Marc): country maps went blank on the left when an airport was selected.
-   Selecting an airport opens the "Full details" drawer (#pcm-more), the side column grows to several
-   thousand px, and the desktop equal-height rule stretches the map card to match. The map (.mapwrap
-   flex:1 1 auto + align-items:center, or the USA auto margins of PR #110) was then centred in that very
-   tall card, far below the visible area. While the drawer is open, keep the map at the top of its card.
-   With the drawer closed (country overview / state selection) the vertical centring is unchanged. */
-@media (min-width: 861px) {
-  html body.pcc2-theme .app.pcm-cockpit:has(> .pcm-side > #pcm-more[open]) > section.card.mapcard > .mapwrap {
-    align-items: flex-start !important;
-  }
-  /* #usa-map is the .pcm-root wrapper around .app.pcm-cockpit (not the .app itself) */
-  html body.pcc2-theme #usa-map .app.pcm-cockpit:has(> .pcm-side > #pcm-more[open]) > section.card.mapcard > .mapwrap,
-  html body #usa-map .app.pcm-cockpit:has(> .pcm-side > #pcm-more[open]) .mapwrap {
-    margin-top: 0 !important;
-    margin-bottom: auto !important;
+.pcm-root { display: block !important; }
+.pcm-root > * { min-width: 0; }
+
+/* Hero */
+.pcm-hero { text-align: center; padding: 2px 0 0; margin: 0 auto; max-width: 1040px; }
+html body main.wrap .pcm-hero .sec-eyebrow,
+html[class*="theme-"] body .pcm-hero .sec-eyebrow { display: none !important; }
+html body main.wrap .pcm-hero h1 {
+  margin: 0 0 2px;
+  font-family: Marcellus, Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.4rem, 2.3vw, 1.8rem);
+  line-height: 1.15;
+  color: #f6efd8;
+  text-align: center;
+}
+html body main.wrap .pcm-hero h1::after { content: none; display: none; }
+.pcm-hero .pcm-subt { margin: 0 auto; max-width: 60rem; font-size: .84rem; line-height: 1.35; color: #aab4d4; }
+.pcm-hero .pcm-subt::before { content: "\2713\00a0"; color: #d4af37; }
+
+/* Key strip */
+.pcm-strip {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin: 8px 0 10px; padding: 6px 8px;
+  border: 1px solid rgba(212, 175, 55, .35); border-radius: 999px;
+  background: linear-gradient(180deg, #0b2a4a, #072448);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .3);
+}
+.pcm-facts { display: flex; gap: 6px; list-style: none; margin: 0; padding: 0; min-width: 0; flex: 1 1 auto; }
+.pcm-facts > li {
+  display: flex; align-items: baseline; gap: 6px; margin: 0; padding: 4px 10px;
+  min-width: 0; flex: 1 1 auto; border-radius: 999px;
+  background: rgba(4, 16, 40, .55); border: 1px solid rgba(212, 175, 55, .22);
+  white-space: nowrap; overflow: hidden;
+}
+.pcm-facts .k { flex: none; font: 700 .62rem/1.3 Inter, system-ui, sans-serif; letter-spacing: .1em; text-transform: uppercase; color: #c9a24f; }
+.pcm-facts .v { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: .8rem; line-height: 1.3; color: #eef1fa; }
+.pcm-cta { display: flex; gap: 6px; flex: none; }
+.pcm-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 34px; padding: 6px 14px;
+  border-radius: 999px; background: #dc2f3c; border: 1.5px solid #dc2f3c; color: #fff !important;
+  font: 700 .82rem/1.2 Inter, system-ui, sans-serif; text-decoration: none !important;
+  box-shadow: 0 6px 16px rgba(220, 47, 60, .28); white-space: nowrap; box-sizing: border-box;
+}
+.pcm-btn:hover, .pcm-btn:focus-visible { background: #c22533; border-color: #c22533; }
+.pcm-btn.alt { background: transparent; border-color: #c9a24f; color: #f0d58c !important; box-shadow: none; }
+.pcm-btn.alt:hover, .pcm-btn.alt:focus-visible { background: rgba(201, 162, 79, .14); }
+.pcm-btn::after { content: none !important; }
+
+/* 2-column cockpit (exact portugal-map.html proportions) */
+#usa-map.pcm-root .app,
+#country-map.pcm-root .app {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.95fr) !important;
+  gap: 18px !important;
+  align-items: start !important;
+  margin: 14px 0 20px !important;
+}
+@media (max-width: 860px) {
+  #usa-map.pcm-root .app,
+  #country-map.pcm-root .app {
+    grid-template-columns: 1fr !important;
   }
 }
 
-/* 2026-12-25 (Marc): dark note / link boxes in the map side panels had navy text (#061c3d forced by the
-   theme rule for .note) on a dark green background (~1.1:1). Light text, >= 7:1, long URLs wrap inside. */
-html body.pcc2-theme main#main .pcm-side #panel .note,
-html body.pcc2-theme main#main .pcm-side #panel .note :is(p, li, b, strong, span, small, time, em, i),
-html body.pcc2-theme main#main #panel .note,
-html body.pcc2-theme main#main #panel .note :is(p, li, b, strong, span, small, time, em, i) {
-  color: #f6efdc !important;
-  -webkit-text-fill-color: #f6efdc !important;
+/* Pearly-white beveled gold cards (exact pcc2-rmap-card / pcc2-rmap-panel / pcc2-rmap-portal model) */
+#usa-map.pcm-root .mapcard,
+#country-map.pcm-root .mapcard,
+#usa-map.pcm-root .pcm-panel,
+#country-map.pcm-root .pcm-panel,
+#usa-map.pcm-root .portal.pcm-list,
+#country-map.pcm-root .portal.pcm-list {
+  position: relative !important;
+  isolation: isolate;
+  background: #f7f4ec !important;
+  color: #061c3d !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 20px 22px !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  align-self: start !important;
+  height: auto !important;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px) !important;
 }
-html body.pcc2-theme main#main #panel .note a,
-html body.pcc2-theme main#main #panel .note a * {
-  color: #f3d585 !important;
-  -webkit-text-fill-color: #f3d585 !important;
+#usa-map.pcm-root .mapcard::before,
+#country-map.pcm-root .mapcard::before,
+#usa-map.pcm-root .pcm-panel::before,
+#country-map.pcm-root .pcm-panel::before,
+#usa-map.pcm-root .portal.pcm-list::before,
+#country-map.pcm-root .portal.pcm-list::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: #ffffff;
+  clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px), calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
 }
-html body.pcc2-theme main#main #panel .note,
-html body.pcc2-theme main#main #panel .lk,
-html body.pcc2-theme main#main #panel .warn {
-  overflow-wrap: anywhere;
-  word-break: normal;
+#usa-map.pcm-root .mapcard::after,
+#country-map.pcm-root .mapcard::after,
+#usa-map.pcm-root .pcm-panel::after,
+#country-map.pcm-root .pcm-panel::after,
+#usa-map.pcm-root .portal.pcm-list::after,
+#country-map.pcm-root .portal.pcm-list::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  z-index: 0;
+  pointer-events: none;
+  background: #f7f4ec;
+  border: 2.5px solid #e8c468;
+  box-sizing: border-box;
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px);
 }
-html body.pcc2-theme main#main #panel .lk .t,
-html body.pcc2-theme main#main #panel .lk .t *,
-html body.pcc2-theme main#main #panel .lk .ic,
-html body.pcc2-theme main#main #panel .ap-badge,
-html body.pcc2-theme main#main #panel .ap-badge b {
-  color: #f6efdc !important;
-  -webkit-text-fill-color: #f6efdc !important;
+#usa-map.pcm-root .mapcard > *,
+#country-map.pcm-root .mapcard > *,
+#usa-map.pcm-root .pcm-panel > *,
+#country-map.pcm-root .pcm-panel > *,
+#usa-map.pcm-root .portal.pcm-list > *,
+#country-map.pcm-root .portal.pcm-list > * {
+  position: relative;
+  z-index: 2;
 }
-html body.pcc2-theme main#main #panel .lk .t small,
-html body.pcc2-theme main#main #panel .lk small {
-  color: #d9cfb4 !important;
-  -webkit-text-fill-color: #d9cfb4 !important;
-}
-html body.pcc2-theme main#main #panel .lk .tag,
-html body.pcc2-theme main#main #panel .tag.off {
-  color: #f3d585 !important;
-  -webkit-text-fill-color: #f3d585 !important;
+#usa-map.pcm-root .portal.pcm-list,
+#country-map.pcm-root .portal.pcm-list {
+  margin-bottom: 24px !important;
 }
 
-/* 2026-12-25 (Marc): airports that have a live PetPolicyCheck airport guide vs airports without one. */
-/* higher specificity + !important so the per-country accent rules (map-lbl-sm.css, philippines-map.css,
-   e.g. html.accent-tricolore #country-map.map-lbl-sm .ap .pad { fill:#0b1719 !important }) cannot flatten the distinction */
-html body #map .ap.pcc-ap-live .ap-mark .pad, html body #map .ap.pcc-ap-live.sel .ap-mark .pad { fill: #0f5a3c !important; stroke: #f3d585 !important; stroke-width: 2.2px !important; }
-html body #map .ap.pcc-ap-live .ap-mark .glyph { fill: #fff4d6 !important; }
-html body #map .ap.pcc-ap-soon .ap-mark .pad, html body #map .ap.pcc-ap-soon.sel .ap-mark .pad { fill: #f4efe2 !important; stroke: #6b7280 !important; stroke-width: 1.4px !important; stroke-dasharray: 2.2 1.6 !important; }
-html body #map .ap.pcc-ap-soon .ap-mark .glyph { fill: #4b5563 !important; }
-html body #map .ap.pcc-ap-live.sel .ap-mark .pad, html body #map .ap.pcc-ap-soon.sel .ap-mark .pad { stroke: #ff2e88 !important; stroke-width: 2.6px !important; }
-.pcm-chip.pcc-ap-live::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #1f8a5b; border: 1.5px solid #f3d585; margin-right: 5px; vertical-align: 1px; }
-.pcm-chip.pcc-ap-soon::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #f4efe2; border: 1.5px dashed #6b7280; margin-right: 5px; vertical-align: 1px; }
-.pcm-apguide { margin: 8px 0 0; }
-.pcm-apguide .pcm-apguide-btn {
-  display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 8px 14px;
-  border-radius: 10px; border: 1.5px solid #f3d585; background: #0f5a3c; color: #fff8e6 !important;
-  -webkit-text-fill-color: #fff8e6 !important; font: 700 .92rem/1.25 Inter, system-ui, sans-serif;
-  text-decoration: none !important; text-align: center; overflow-wrap: anywhere;
+/* Hide legacy "Full details" drawer everywhere */
+.pcm-more, #pcm-more { display: none !important; }
+
+/* Left card: tools, picker, reset, legend */
+#usa-map.pcm-root .maptools,
+#country-map.pcm-root .maptools {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 8px 14px !important;
+  margin: 0 0 12px !important;
+  color: #061c3d !important;
 }
-.pcm-apguide .pcm-apguide-btn:hover, .pcm-apguide .pcm-apguide-btn:focus-visible { background: #13734c; }
-.pcm-apguide .pcm-apguide-soon {
-  display: block; padding: 7px 12px; border-radius: 10px; border: 1.5px dashed #8a8170; background: #f4efe2;
-  color: #2f3440 !important; -webkit-text-fill-color: #2f3440 !important; font: 600 .86rem/1.3 Inter, system-ui, sans-serif; text-align: center;
+#usa-map.pcm-root .maptools label,
+#country-map.pcm-root .maptools label {
+  font-family: Inter, system-ui, sans-serif !important;
+  font-weight: 800 !important;
+  font-size: 0.88rem !important;
+  color: #061c3d !important;
 }
-.pcm-aplegend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 8px 0 0; font-size: .78rem; }
-.pcm-aplegend span { display: inline-flex; align-items: center; gap: 6px; }
+#usa-map.pcm-root .maptools select,
+#country-map.pcm-root .maptools select {
+  background: #ffffff !important;
+  color: #061c3d !important;
+  border: 1.5px solid #061c3d !important;
+  border-radius: 4px !important;
+  padding: 5px 10px !important;
+  font-size: 0.88rem !important;
+  font-weight: 600 !important;
+  height: auto !important;
+  max-width: min(240px, 75vw) !important;
+}
+#usa-map.pcm-root #reset,
+#country-map.pcm-root #reset {
+  background: #061c3d !important;
+  color: #ffffff !important;
+  border: 1.5px solid #e8c468 !important;
+  border-radius: 4px !important;
+  padding: 5px 12px !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  cursor: pointer;
+  margin: 0 0 8px !important;
+}
+#usa-map.pcm-root #reset:hover,
+#country-map.pcm-root #reset:hover {
+  background: #103263 !important;
+}
+#usa-map.pcm-root .legend,
+#country-map.pcm-root .legend,
+#usa-map.pcm-root .lbl-legend,
+#country-map.pcm-root .lbl-legend {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 6px 12px !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+  color: #061c3d !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+#usa-map.pcm-root .legend span,
+#country-map.pcm-root .legend span,
+#usa-map.pcm-root .lbl-legend span,
+#country-map.pcm-root .lbl-legend span {
+  color: #061c3d !important;
+}
+#usa-map.pcm-root .legend .lg-ap,
+#country-map.pcm-root .legend .lg-ap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 5px;
+  font-size: 0.72rem;
+  line-height: 1.2;
+  background: #061c3d;
+  color: #e8c468 !important;
+  border: 1px solid #061c3d;
+  border-radius: 3px;
+}
+#usa-map.pcm-root .legend i.ap,
+#country-map.pcm-root .legend i.ap {
+  width: 11px !important;
+  height: 11px !important;
+  border-radius: 50% !important;
+  background: #0f5a3c !important;
+  border: 1.5px solid #c9a24f !important;
+}
+#pcm-panel h2::before,
+#pcm-panel .pcm-h::before { content: none !important; display: none !important; }
+#usa-map.pcm-root .mapnote,
+#country-map.pcm-root .mapnote {
+  margin: 10px 0 0 !important;
+  font-size: 0.8rem !important;
+  color: #1f3354 !important;
+}
+.pcm-aplegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 6px 0 10px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #061c3d !important;
+}
+.pcm-aplegend span { display: inline-flex; align-items: center; gap: 6px; color: #061c3d !important; }
 .pcm-aplegend i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
 .pcm-aplegend .lg-live i { background: #0f5a3c; border: 2px solid #c9a24f; }
-.pcm-aplegend .lg-soon i { background: #f4efe2; border: 1.5px dashed #6b7280; }
+.pcm-aplegend .lg-soon i { background: #e3dcc8; border: 1.5px dashed #6c7585; }
+
+/* Zoom controls on light pearly card */
+#usa-map.pcm-root .mapcard .mz-bar,
+#country-map.pcm-root .mapcard .mz-bar,
+#usa-map.pcm-root .mapcard .zoom-bar,
+#country-map.pcm-root .mapcard .zoom-bar {
+  background: rgba(247, 244, 236, .95) !important;
+  border: 1.5px solid #061c3d !important;
+}
+#usa-map.pcm-root .mapcard .mz-bar button,
+#country-map.pcm-root .mapcard .mz-bar button,
+#usa-map.pcm-root .mapcard .zoom-bar button,
+#country-map.pcm-root .mapcard .zoom-bar button,
+#usa-map.pcm-root .mapcard .map-zoom button,
+#country-map.pcm-root .mapcard .map-zoom button {
+  background: #061c3d !important;
+  color: #ffffff !important;
+  border: 1px solid #e8c468 !important;
+}
+#usa-map.pcm-root .mapcard .mz-bar button:hover,
+#country-map.pcm-root .mapcard .mz-bar button:hover,
+#usa-map.pcm-root .mapcard .map-zoom button:hover,
+#country-map.pcm-root .mapcard .map-zoom button:hover {
+  background: #103263 !important;
+}
+
+/* Interactive SVG container — exact Portugal framing, zero vertical stretch */
+#usa-map.pcm-root svg#map,
+#country-map.pcm-root svg#map {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 540px !important;
+  background: #efeae0 !important;
+  border: 1px solid #d9cfb6 !important;
+  border-radius: 6px !important;
+}
+
+/* Crisp SVG styling on parchment #efeae0 canvas */
+html body #map .st {
+  stroke: #f7f4ec !important;
+  stroke-linejoin: round;
+}
+html body #map .st:hover,
+html body #map .st:focus-visible {
+  filter: brightness(1.08);
+  stroke: #061c3d !important;
+  stroke-width: 2px !important;
+}
+html body #map .st.sel {
+  fill: #d9b765 !important;
+  stroke: #061c3d !important;
+  stroke-width: 2.6px !important;
+}
+html body #map .lbl,
+html body #map .ct text,
+html body #map .ap text {
+  fill: #061c3d !important;
+  paint-order: stroke !important;
+  stroke: #f7f4ec !important;
+  stroke-width: 3px !important;
+  stroke-linejoin: round !important;
+}
+html body #map .ct.cap text {
+  fill: #7a1c14 !important;
+  font-weight: 800 !important;
+}
+html body #map .ct circle {
+  fill: #061c3d !important;
+  stroke: #ffffff !important;
+}
+html body #map .ct.cap circle {
+  fill: #962f24 !important;
+  stroke: #061c3d !important;
+}
+html body #map .ap-link {
+  stroke: #061c3d !important;
+  opacity: 0.55;
+}
+html body #map .ap.pcc-ap-live .ap-mark .pad,
+html body #map .ap.pcc-ap-live .pad {
+  fill: #0f5a3c !important;
+  stroke: #e8c468 !important;
+  stroke-width: 1.8px !important;
+}
+html body #map .ap.pcc-ap-live .ap-mark .glyph,
+html body #map .ap.pcc-ap-live .glyph {
+  fill: #ffffff !important;
+}
+html body #map .ap.pcc-ap-soon .ap-mark .pad,
+html body #map .ap.pcc-ap-soon .pad {
+  fill: #e3dcc8 !important;
+  stroke: #6c7585 !important;
+  stroke-dasharray: 2.4 1.8 !important;
+  stroke-width: 1.4px !important;
+}
+html body #map .ap.pcc-ap-soon .ap-mark .glyph,
+html body #map .ap.pcc-ap-soon .glyph {
+  fill: #2e3a4d !important;
+}
+html body #map .ap.pcc-ap-live.sel .ap-mark .pad,
+html body #map .ap.pcc-ap-soon.sel .ap-mark .pad,
+html body #map .ap.pcc-ap-live.sel .pad,
+html body #map .ap.pcc-ap-soon.sel .pad {
+  stroke: #ff2e88 !important;
+  stroke-width: 2.6px !important;
+}
+
+/* Right column (exact pcc2-rmap-panel typography & cards) */
+.pcm-side { min-width: 0; display: flex; flex-direction: column; gap: 12px; align-self: start; }
+#pcm-panel .pcc2-mp-eyebrow {
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b4e16 !important;
+  margin-bottom: 4px;
+}
+#pcm-panel h2,
+#pcm-panel .pcm-h {
+  margin: 0 0 8px !important;
+  font-family: Marcellus, Georgia, serif !important;
+  font-size: 1.38rem !important;
+  line-height: 1.2 !important;
+  color: #061c3d !important;
+  text-align: left !important;
+}
+#pcm-panel .pcc2-mp-lead {
+  margin: 0 0 14px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #061c3d !important;
+}
+#pcm-panel .pcc2-mp-block,
+#pcm-panel .pcm-block {
+  margin: 0 0 14px !important;
+  padding: 12px 0 0 !important;
+  border: 0 !important;
+  border-top: 1px solid #d9cfb6 !important;
+  background: transparent !important;
+}
+#pcm-panel .pcc2-mp-block h3,
+#pcm-panel .pcm-block h3 {
+  margin: 0 0 6px !important;
+  font-family: Inter, system-ui, sans-serif !important;
+  font-size: 0.95rem !important;
+  font-weight: 800 !important;
+  color: #061c3d !important;
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+#pcm-panel .pcc2-mp-block p,
+#pcm-panel .pcm-block p {
+  margin: 0 0 8px;
+  font-size: 0.87rem;
+  line-height: 1.45;
+  color: #061c3d !important;
+}
+#pcm-panel .pcc2-mp-note {
+  font-size: 0.82rem !important;
+  color: #2b3f61 !important;
+}
+#pcm-panel .pcm-kv {
+  margin: 6px 0 8px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 5px 12px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+#pcm-panel .pcm-kv dt { font-weight: 800; color: #061c3d !important; margin: 0; }
+#pcm-panel .pcm-kv dd { margin: 0; color: #162b4d !important; }
+#pcm-panel .pcm-note { font-size: 0.85rem; line-height: 1.45; color: #162b4d !important; }
+#pcm-panel .pcm-src { font-size: 0.78rem; color: #364966 !important; margin: 6px 0 0; overflow-wrap: anywhere; }
+#pcm-panel .pcm-src a { color: #061c3d !important; font-weight: 700; text-decoration: underline !important; }
+#pcm-panel .pcm-rules {
+  margin: 6px 0 0;
+  padding-left: 18px;
+  font-size: 0.86rem;
+  line-height: 1.45;
+  color: #061c3d !important;
+}
+#pcm-panel .pcm-rules li { margin: 0 0 5px; color: #061c3d !important; }
+#pcm-panel .pcm-rules b { color: #061c3d !important; font-weight: 800; }
+#pcm-panel details.pcm-block > summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #061c3d !important;
+  padding: 2px 0;
+}
+#pcm-panel .pcm-alert {
+  background: #fdf6e3 !important;
+  border: 1.5px solid #c9a24a !important;
+  border-radius: 6px;
+  padding: 10px 12px !important;
+}
+
+/* Airport cards (exact portugal-map.html gold clickable & Sheet coming soon cards) */
+#pcm-panel .pcc2-ap-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+#pcm-panel .pcc2-ap-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  box-sizing: border-box;
+  border: 1.5px solid #c9bfa7;
+  background: #ebe6d8;
+  color: #223047 !important;
+  text-decoration: none !important;
+}
+#pcm-panel .pcc2-ap-item.is-paused {
+  cursor: default;
+  pointer-events: none;
+}
+#pcm-panel .pcc2-ap-item.is-active {
+  background: #d9b765 !important;
+  border-color: #061c3d !important;
+  color: #061c3d !important;
+  cursor: pointer;
+}
+#pcm-panel .pcc2-ap-item.is-active:hover,
+#pcm-panel .pcc2-ap-item.is-active:focus-visible {
+  filter: brightness(1.06);
+}
+#pcm-panel .pcc2-ap-item.is-focused {
+  box-shadow: 0 0 0 2.5px #061c3d;
+}
+#pcm-panel .pcc2-ap-code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  padding: 4px 6px;
+  background: #2b3a52;
+  color: #ffffff !important;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  flex: 0 0 auto;
+}
+#pcm-panel .pcc2-ap-item.is-active .pcc2-ap-code {
+  background: #061c3d !important;
+  color: #e8c468 !important;
+}
+#pcm-panel .pcc2-ap-meta {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+#pcm-panel .pcc2-ap-meta strong {
+  font-size: 0.86rem;
+  color: #061c3d !important;
+  line-height: 1.25;
+}
+#pcm-panel .pcc2-ap-meta small {
+  font-size: 0.76rem;
+  color: #2d3c54 !important;
+  line-height: 1.25;
+}
+#pcm-panel .pcc2-ap-badge {
+  flex: 0 0 auto;
+  padding: 3px 7px;
+  background: #d9d1be;
+  color: #1f2b3d !important;
+  border: 1px solid #8a8372;
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+#pcm-panel .pcc2-ap-arr {
+  font-weight: 900;
+  font-size: 1rem;
+  color: #061c3d !important;
+  flex: 0 0 auto;
+}
+
+/* Action buttons at bottom of right panel */
+#pcm-panel .pcc2-mp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid #d9cfb6;
+}
+#pcm-panel .pcc2-mp-actions .bp-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 14px;
+  background: #061c3d !important;
+  color: #ffffff !important;
+  border: 1.5px solid #e8c468 !important;
+  font: 700 0.84rem/1.2 Inter, system-ui, sans-serif;
+  text-decoration: none !important;
+}
+#pcm-panel .pcc2-mp-actions .bp-cta-btn:hover {
+  background: #103263 !important;
+}
+
+/* Bottom region/state portal (exact pcc2-rmap-portal model) */
+#usa-map.pcm-root .portal.pcm-list summary,
+#country-map.pcm-root .portal.pcm-list summary {
+  list-style: none;
+  cursor: pointer;
+}
+#usa-map.pcm-root .portal.pcm-list summary::-webkit-details-marker,
+#country-map.pcm-root .portal.pcm-list summary::-webkit-details-marker {
+  display: none;
+}
+#usa-map.pcm-root .portal.pcm-list h2,
+#country-map.pcm-root .portal.pcm-list h2 {
+  margin: 0 0 12px !important;
+  font-family: Marcellus, Georgia, serif !important;
+  font-size: 1.15rem !important;
+  color: #061c3d !important;
+  text-align: left !important;
+}
+#usa-map.pcm-root .portal.pcm-list .grid,
+#country-map.pcm-root .portal.pcm-list .grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)) !important;
+  gap: 8px !important;
+}
+#usa-map.pcm-root .portal.pcm-list .grid button,
+#country-map.pcm-root .portal.pcm-list .grid button {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 6px !important;
+  padding: 9px 11px !important;
+  background: #ffffff !important;
+  color: #061c3d !important;
+  border: 1.5px solid #c9a24a !important;
+  border-radius: 0 !important;
+  font: 700 0.85rem/1.25 Inter, system-ui, sans-serif !important;
+  text-align: left !important;
+  cursor: pointer !important;
+}
+#usa-map.pcm-root .portal.pcm-list .grid button:hover,
+#country-map.pcm-root .portal.pcm-list .grid button:hover,
+#usa-map.pcm-root .portal.pcm-list .grid button[aria-pressed="true"],
+#country-map.pcm-root .portal.pcm-list .grid button[aria-pressed="true"] {
+  background: #d9b765 !important;
+  border-color: #061c3d !important;
+  color: #061c3d !important;
+}
+#usa-map.pcm-root .portal.pcm-list .grid button small,
+#country-map.pcm-root .portal.pcm-list .grid button small,
+#usa-map.pcm-root .portal.pcm-list .grid button span,
+#country-map.pcm-root .portal.pcm-list .grid button span {
+  color: #1f3354 !important;
+}
+
+/* Responsive strip */
+@media (max-width: 900px) {
+  .pcm-strip { flex-wrap: wrap; border-radius: 14px; padding: 8px 10px; }
+  .pcm-facts { flex-wrap: wrap; width: 100%; }
+  .pcm-facts > li { flex: 1 1 200px; white-space: normal; }
+  .pcm-cta { width: 100%; justify-content: center; flex-wrap: wrap; }
+}
+@media (max-width: 600px) {
+  #usa-map.pcm-root .mapcard,
+  #country-map.pcm-root .mapcard,
+  #usa-map.pcm-root .pcm-panel,
+  #country-map.pcm-root .pcm-panel,
+  #usa-map.pcm-root .portal.pcm-list,
+  #country-map.pcm-root .portal.pcm-list {
+    padding: 14px 14px !important;
+  }
+}
+
+/* High-specificity text-fill overrides so pcc2-theme.css never makes navy-badge text invisible */
+html body #usa-map.pcm-root #pcm-panel .pcc2-ap-item.is-active .pcc2-ap-code,
+html body #country-map.pcm-root #pcm-panel .pcc2-ap-item.is-active .pcc2-ap-code {
+  background: #061c3d !important;
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+html body #usa-map.pcm-root #pcm-panel .pcc2-ap-item.is-paused .pcc2-ap-code,
+html body #country-map.pcm-root #pcm-panel .pcc2-ap-item.is-paused .pcc2-ap-code {
+  background: #2b3a52 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body #usa-map.pcm-root .legend .lg-ap,
+html body #country-map.pcm-root .legend .lg-ap {
+  background: #061c3d !important;
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+html body #usa-map.pcm-root #reset,
+html body #country-map.pcm-root #reset,
+html body #usa-map.pcm-root #pcm-panel .pcc2-mp-actions .bp-cta-btn,
+html body #country-map.pcm-root #pcm-panel .pcc2-mp-actions .bp-cta-btn {
+  background: #061c3d !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
