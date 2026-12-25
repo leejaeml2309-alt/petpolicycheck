@@ -40,3 +40,169 @@ html body #ppc-passport form select,html body #ppc-passport form input{backgroun
 html body #ppc-passport form button{background:linear-gradient(180deg,#f7dc8f,#d4af37)!important;color:#3a0712!important}
 #ppc-passport form a{color:#f2d07b}
 #ppc-passport form,#ppc-passport form small,#ppc-passport form p{color:#fff6e0}
+
+/* 2026-12-25 (Marc): Pet Travel Passport generator restyled from the beige PCC 2.0 panels to an official
+   deep burgundy / brick-red passport cover with gold lines and finishes. Same file for all 7 languages.
+   Overrides the beige rules in pcc2-theme.css (loaded earlier) for #ppc-passport only. */
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport form#f,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen .card,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .card,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .pp-more{
+  background-color:#5e1020!important;
+  background-image:radial-gradient(120% 90% at 50% 0%,#7a1a2c 0%,#641222 42%,#470b18 100%)!important;
+  color:#fff6e0!important;
+  border:2px solid #d4af37!important;
+  box-shadow:inset 0 0 0 4px #4a0b18,inset 0 0 0 5px rgba(242,208,123,.6),0 10px 26px rgba(0,0,0,.4)!important;
+}
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport form#f label,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport form#f p,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport form#f span,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen h2,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen h3,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen p,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen b,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen li,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen div,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen span,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .card h2,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .card h3,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .card h4,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .card p,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .card li,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .card td,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .card summary{
+  color:#fff6e0!important;
+  -webkit-text-fill-color:#fff6e0!important;
+}
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport form#f label,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen .card h2,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .card h2,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .card h3,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .card h4,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .pp-more>details>summary h2{
+  color:#f6d98a!important;
+  -webkit-text-fill-color:#f6d98a!important;
+}
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen a,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .card a,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport form#f a{
+  color:#f6d98a!important;
+  -webkit-text-fill-color:#f6d98a!important;
+  text-decoration:underline;
+  text-decoration-color:#d4af37;
+}
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport form#f select,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport form#f input{
+  background:#fffaf0!important;
+  background-color:#fffaf0!important;
+  color:#3a0712!important;
+  -webkit-text-fill-color:#3a0712!important;
+  border:1.5px solid #d4af37!important;
+  color-scheme:light;
+}
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport form#f select option{background:#fffaf0;color:#3a0712}
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport form#f select:focus-visible,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport form#f input:focus-visible{outline:3px solid #f6d98a!important;outline-offset:1px}
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen .trap,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen .trap.hi,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen .trap.med,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen .box,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen .step{
+  background-color:#3d0a15!important;
+  color:#fff6e0!important;
+  border-left:4px solid #f2d07b!important;
+}
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen .trap.critical{border-left-color:#ffb4a8!important}
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen .trap b,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen .warn{color:#ffd2c9!important;-webkit-text-fill-color:#ffd2c9!important}
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen .when{
+  background-color:#f2d07b!important;
+  color:#3a0712!important;
+  -webkit-text-fill-color:#3a0712!important;
+}
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen .when small,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen .leg{color:#f3dfb8!important;-webkit-text-fill-color:#f3dfb8!important}
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen .when small{color:#3a0712!important;-webkit-text-fill-color:#3a0712!important}
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen .tl li{border-bottom:1px solid rgba(212,175,55,.45)!important}
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen .air{border-top:4px solid #d4af37!important}
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .card th{
+  background:#3d0a15!important;color:#f6d98a!important;-webkit-text-fill-color:#f6d98a!important;
+}
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .card th,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .card td{border-color:rgba(212,175,55,.5)!important}
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .pp-more .pp-src{border-color:rgba(212,175,55,.5)!important}
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport button,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .btn,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport form#f button,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport form#f .btn{
+  background:linear-gradient(180deg,#f7dc8f,#d4af37)!important;
+  background-color:#d4af37!important;
+  color:#3a0712!important;
+  -webkit-text-fill-color:#3a0712!important;
+  border:1.5px solid #f6d98a!important;
+  font-weight:700!important;
+}
+#ppc-passport form#f::before{color:#f6d98a}
+
+/* 2026-12-25: "Before you book" panel — the PCC 2.0 pearl interior (::after) and table cells stayed beige with cream text. */
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .pp-more::after{
+  background:#5e1020!important;
+  background-color:#5e1020!important;
+  background-image:radial-gradient(120% 90% at 50% 0%,#7a1a2c 0%,#641222 42%,#470b18 100%)!important;
+}
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .pp-more::before{
+  background:#d4af37!important;
+  background-color:#d4af37!important;
+}
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .pp-more .tablewrap,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .pp-more table,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .pp-more tr,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .pp-more td{
+  background:#3d0a15!important;
+  background-color:#3d0a15!important;
+  color:#fff6e0!important;
+  -webkit-text-fill-color:#fff6e0!important;
+}
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .pp-more .pp-more__body,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .pp-more .pp-more__body p,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .pp-more .pp-more__body li,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .pp-more .pp-more__body span,
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .pp-more summary{
+  color:#fff6e0!important;
+  -webkit-text-fill-color:#fff6e0!important;
+}
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .pp-more .pp-more__body a{color:#f6d98a!important;-webkit-text-fill-color:#f6d98a!important}
+
+/* 2026-12-25: "All Trip Passes →" button keeps its gold passport finish (pcc2-theme paints .ppc-trip-pass links with the metro line color). */
+html body.pcc2-theme aside.ppc-trip-pass--inline a.ppc-trip-pass__all{
+  background:linear-gradient(180deg,#f7dc8f,#d4af37)!important;
+  background-color:#d4af37!important;
+  color:#3a0712!important;
+  -webkit-text-fill-color:#3a0712!important;
+  border:1.5px solid #f6d98a!important;
+  border-radius:999px!important;
+  clip-path:none!important;
+  box-shadow:none!important;
+  padding:.42rem .95rem!important;
+}
+html body.pcc2-theme aside.ppc-trip-pass--inline a.ppc-trip-pass__all:hover,
+html body.pcc2-theme aside.ppc-trip-pass--inline a.ppc-trip-pass__all:focus-visible{
+  background:#f8e7b5!important;
+  color:#3a0712!important;
+  -webkit-text-fill-color:#3a0712!important;
+}
+
+/* 2026-12-25: airline warning line (.warn) kept the PCC 2.0 pearl interior (::after) with pale text. */
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen .warn::after{
+  background:#3d0a15!important;
+  background-color:#3d0a15!important;
+}
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen .warn::before{
+  background:#d4af37!important;
+  background-color:#d4af37!important;
+}
+html body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen p.warn{
+  color:#ffd9d0!important;
+  -webkit-text-fill-color:#ffd9d0!important;
+  background-color:#3d0a15!important;
+}
