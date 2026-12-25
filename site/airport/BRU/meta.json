@@ -1,0 +1,16 @@
+{
+  "iata": "BRU",
+  "city": "Brussels (Zaventem), Belgium",
+  "name": "Brussels Airport",
+  "country": "BE",
+  "verified_at": "2026-12-25",
+  "languages": [
+    "en",
+    "fr",
+    "de",
+    "es",
+    "it",
+    "ja",
+    "ko"
+  ]
+}
