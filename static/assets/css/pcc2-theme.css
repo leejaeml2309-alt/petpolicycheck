@@ -7828,3 +7828,33 @@ html body main#main .pcc-verify-pill {
 }
 html body main#main .pm-key .pcc-verify-pill,
 html body main#main .bp-legend .pcc-verify-pill { margin-right: 6px; }
+
+/* 2026-12-26 GRID (Marc, ask-wu63qp): airport guide bottom card grid (.airport-layout) — every card in a row
+   shares the same top and bottom edge, and mixed cream (chamfered) / dark-blue (rounded) cards share one
+   corner geometry. The cream chamfer came from the generic section[id] rule, which also added a 20px bottom
+   margin that shortened those cards inside the stretched grid row. */
+html body.pcc2-theme main#main .airport-layout {
+  align-items: stretch !important;
+}
+html body.pcc2-theme main#main .airport-layout > section.airport-panel,
+html body.pcc2-theme main#main .airport-layout > section.airport-panel[id][id] {
+  margin: 0 !important;
+  align-self: stretch !important;
+  box-sizing: border-box !important;
+  min-height: 0;
+}
+/* mixed grids only (a layout that holds at least one dark-blue card without id): cream id cards adopt the
+   same 14px rounded corners + 1.5px border as their dark-blue neighbours */
+html body.pcc2-theme main#main .airport-layout:has(> section.airport-panel:not([id])) > section.airport-panel[id] {
+  clip-path: none !important;
+  -webkit-clip-path: none !important;
+  border-radius: 14px !important;
+  border: 1.5px solid rgba(152, 198, 204, 0.58) !important;
+  box-shadow: none !important;
+  overflow: hidden;
+}
+html body.pcc2-theme main#main .airport-layout:has(> section.airport-panel:not([id])) > section.airport-panel[id]::before,
+html body.pcc2-theme main#main .airport-layout:has(> section.airport-panel:not([id])) > section.airport-panel[id]::after {
+  content: none !important;
+  display: none !important;
+}
