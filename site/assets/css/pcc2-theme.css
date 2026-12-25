@@ -7719,3 +7719,52 @@ html[data-ppc-line][data-ppc-line] body.pcc2-theme.pcc2-l3 main#main #cc-match-p
     text-overflow: clip !important;
   }
 }
+
+/* ==========================================================================
+   Pro panels — global reusable frame (26/12/2026, Marc)
+   For every future Pro panel across all tools (Planner Pro, Compare Pro,
+   Carrier Fit Pro, Passport Pro, Country Guides Pro, Airports Pro).
+   - Background / frame: exact Line 8 "Pro & Partners" colour #8b9ce2 (ppc-metro.js)
+   - Brass gold hairline border: #d4af37 (inner hairline #c9a24f)
+   - Text: near-black navy #020814, contrast >= 7:1 on #8b9ce2 (7.59:1) and on the brass badge (9.53:1)
+   Usage:
+     <section class="pcc-pro-panel">…</section>                 active Pro panel
+     <section class="pcc-pro-panel pcc-pro-panel--locked">…    locked / unsubscribed (ghost look)
+     <span class="pcc-pro-badge">Pro</span>                     "Pro" badge
+   ========================================================================== */
+.pcc-pro-panel {
+  --pcc-pro-line8: #8b9ce2;
+  --pcc-pro-brass: #d4af37;
+  --pcc-pro-brass-soft: #c9a24f;
+  --pcc-pro-ink: #020814;
+  position: relative;
+  box-sizing: border-box;
+  background: var(--pcc-pro-line8);
+  color: var(--pcc-pro-ink);
+  border: 1px solid var(--pcc-pro-brass);
+  outline: 1px solid var(--pcc-pro-brass-soft);
+  outline-offset: -4px;
+  padding: 18px 20px;
+}
+.pcc-pro-panel :where(h1, h2, h3, h4, h5, h6, p, li, span, strong, small, label, dt, dd) { color: var(--pcc-pro-ink); }
+.pcc-pro-panel :where(h1, h2, h3, h4, h5, h6) { font-weight: 800; }
+.pcc-pro-panel a { color: var(--pcc-pro-ink); text-decoration: underline; text-underline-offset: 2px; font-weight: 700; }
+.pcc-pro-panel a:hover, .pcc-pro-panel a:focus-visible { text-decoration-thickness: 2px; }
+.pcc-pro-panel .pcc-pro-badge,
+.pcc-pro-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  background: var(--pcc-pro-brass, #d4af37);
+  color: #020814;
+  border: 1px solid #020814;
+  font: 800 .72rem/1.3 Inter, system-ui, sans-serif;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+/* Locked / unsubscribed: dashed brass frame + ghost "eraser" opacity on the Line 8 frame only
+   (background layer at 0.45); text, links and badge stay fully opaque and readable. */
+.pcc-pro-panel--locked {
+  border-style: dashed;
+  background: color-mix(in srgb, var(--pcc-pro-line8) 45%, #ffffff);
+}
