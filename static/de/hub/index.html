@@ -28,17 +28,23 @@
 <script src="/assets/js/ppc-i18n.js?v=20261202es1" defer></script>
 <style id="pcc-hub-line8-pro">
 /* 26/12/2026 (Marc): /hub/ Line 8 "Pro & Partners" — 6 Pro stations shown as ghost / eraser stations
-   (unsubscribed / locked Pro look). Dots + list markers at ghost opacity 0.45; labels kept at 0.8 so
-   the "Pro" text stays clearly readable (navy #061c3d on pearl #f7f4ec, contrast >= 7:1). Hub-only. */
-.tp-yard .ppc-yard__line[data-line="7"] a.ppc-yard__st.is-pro-ghost .ppc-yard__dot{opacity:.45;stroke-dasharray:2.2 2.4}
+   (unsubscribed / locked Pro look). Marc (later 26/12, ask-7hg24k): the ghost effect must cover the
+   ENTIRE station — circle dot AND text label — at opacity 0.40 (SVG + mobile/tablet list), so the
+   difference vs the 3 full-opacity active stations (Pet Desk, Partner contact, Free widgets) is
+   obvious at first glance. Hover / keyboard focus restores full opacity. Hub-only. */
+.tp-yard .ppc-yard__line[data-line="7"] a.ppc-yard__st.is-pro-ghost .ppc-yard__dot{opacity:.4;stroke-dasharray:2.2 2.4}
 .tp-yard .ppc-yard__line[data-line="7"] a.ppc-yard__st.is-pro-ghost .ppc-yard__lbl,
-.tp-yard .ppc-yard__line[data-line="7"] a.ppc-yard__st.is-pro-ghost.is-top .ppc-yard__lbl{fill:#061c3d!important;opacity:.8;font-weight:700}
+.tp-yard .ppc-yard__line[data-line="7"] a.ppc-yard__st.is-pro-ghost.is-top .ppc-yard__lbl{fill:#061c3d!important;opacity:.4!important;font-weight:700}
 .tp-yard .ppc-yard__line[data-line="7"] a.ppc-yard__st.is-pro-ghost:hover .ppc-yard__dot,
-.tp-yard .ppc-yard__line[data-line="7"] a.ppc-yard__st.is-pro-ghost:focus-visible .ppc-yard__dot{opacity:.85}
+.tp-yard .ppc-yard__line[data-line="7"] a.ppc-yard__st.is-pro-ghost:focus-visible .ppc-yard__dot{opacity:1}
 .tp-yard .ppc-yard__line[data-line="7"] a.ppc-yard__st.is-pro-ghost:hover .ppc-yard__lbl,
-.tp-yard .ppc-yard__line[data-line="7"] a.ppc-yard__st.is-pro-ghost:focus-visible .ppc-yard__lbl{opacity:1}
-.tp-yard .ppc-yl__line[data-line="7"] li.is-pro-ghost::before{opacity:.45;box-shadow:inset 0 0 0 3px #8b9ce2}
-.tp-yard .ppc-yl__line[data-line="7"] li.is-pro-ghost a{color:#061c3d!important;opacity:.8;font-weight:700}
+.tp-yard .ppc-yard__line[data-line="7"] a.ppc-yard__st.is-pro-ghost:focus-visible .ppc-yard__lbl{opacity:1!important}
+.tp-yard .ppc-yl__line[data-line="7"] li.is-pro-ghost::before{opacity:.4;box-shadow:inset 0 0 0 3px #8b9ce2}
+.tp-yard .ppc-yl__line[data-line="7"] li.is-pro-ghost a{color:#061c3d!important;opacity:.4!important;font-weight:700}
+.tp-yard .ppc-yl__line[data-line="7"] li.is-pro-ghost:hover::before,
+.tp-yard .ppc-yl__line[data-line="7"] li.is-pro-ghost:focus-within::before{opacity:1}
+.tp-yard .ppc-yl__line[data-line="7"] li.is-pro-ghost a:hover,
+.tp-yard .ppc-yl__line[data-line="7"] li.is-pro-ghost a:focus-visible{opacity:1!important}
 </style>
 </head>
 <body class="v-c pcc2-hub">
@@ -283,20 +289,22 @@
 <script id="pcc-hub-line8-pro-js">
 /* 26/12/2026 (Marc): /hub/ only (7 langs) — Line 8 "Pro & Partners": remove the Trip Passes station
    (it stays on its consumer Line 5) and add 6 ghost "Pro" stations that reuse the existing localized
-   tool URLs (zero duplicate pages). Runs after ppc-metro.js and redraws the hub yard + list. */
+   tool URLs (zero duplicate pages). Runs after ppc-metro.js and redraws the hub yard + list.
+   Order (Marc, later 26/12): Pet Desk, Partner contact, Country Guides Pro, Compare Pro,
+   Carrier Fit Pro, Planner Pro, Airports Pro, Passport Pro, Free widgets (last). */
 (function () {
   "use strict";
   var LANG = (location.pathname.match(/^\/(es|fr|de|it|ja|ko)(?=\/)/) || [])[1] || "";
   var L = {
-    en: ["Planner Pro", "Compare Pro", "Carrier Fit Pro", "Passport Pro", "Country Guides Pro", "Airports Pro"],
-    fr: ["Planificateur Pro", "Comparer Pro", "Calcul de caisse Pro", "Passeport animal Pro", "Guides pays Pro", "A\u00e9roports Pro"],
-    es: ["Planificador Pro", "Comparar aerol\u00edneas Pro", "Calculadora de caja Pro", "Pasaporte mascota Pro", "Gu\u00edas por pa\u00eds Pro", "Aeropuertos Pro"],
-    de: ["Planer Pro", "Airlines vergleichen Pro", "Boxenrechner Pro", "Heimtierausweis Pro", "L\u00e4nderratgeber Pro", "Flugh\u00e4fen Pro"],
-    it: ["Pianificatore Pro", "Confronta compagnie Pro", "Calcolo trasportino Pro", "Passaporto per animali Pro", "Guide paese Pro", "Aeroporti Pro"],
-    ja: ["\u30d7\u30e9\u30f3\u30ca\u30fc Pro", "\u822a\u7a7a\u4f1a\u793e\u3092\u6bd4\u8f03 Pro", "\u30af\u30ec\u30fc\u30c8\u8a08\u7b97 Pro", "\u30da\u30c3\u30c8\u30d1\u30b9\u30dd\u30fc\u30c8 Pro", "\u56fd\u5225\u30ac\u30a4\u30c9 Pro", "\u7a7a\u6e2f Pro"],
-    ko: ["\ud50c\ub798\ub108 Pro", "\ud56d\uacf5\uc0ac \ube44\uad50 Pro", "\ud06c\ub808\uc774\ud2b8 \uacc4\uc0b0\uae30 Pro", "\ubc18\ub824\ub3d9\ubb3c \uc5ec\uad8c Pro", "\uad6d\uac00\ubcc4 \uac00\uc774\ub4dc Pro", "\uacf5\ud56d Pro"]
+    en: ["Country Guides Pro", "Compare Pro", "Carrier Fit Pro", "Planner Pro", "Airports Pro", "Passport Pro"],
+    fr: ["Guides pays Pro", "Comparer Pro", "Calcul de caisse Pro", "Planificateur Pro", "A\u00e9roports Pro", "Passeport animal Pro"],
+    es: ["Gu\u00edas por pa\u00eds Pro", "Comparar aerol\u00edneas Pro", "Calculadora de caja Pro", "Planificador Pro", "Aeropuertos Pro", "Pasaporte mascota Pro"],
+    de: ["L\u00e4nderratgeber Pro", "Airlines vergleichen Pro", "Boxenrechner Pro", "Planer Pro", "Flugh\u00e4fen Pro", "Heimtierausweis Pro"],
+    it: ["Guide paese Pro", "Confronta compagnie Pro", "Calcolo trasportino Pro", "Pianificatore Pro", "Aeroporti Pro", "Passaporto per animali Pro"],
+    ja: ["\u56fd\u5225\u30ac\u30a4\u30c9 Pro", "\u822a\u7a7a\u4f1a\u793e\u3092\u6bd4\u8f03 Pro", "\u30af\u30ec\u30fc\u30c8\u8a08\u7b97 Pro", "\u30d7\u30e9\u30f3\u30ca\u30fc Pro", "\u7a7a\u6e2f Pro", "\u30da\u30c3\u30c8\u30d1\u30b9\u30dd\u30fc\u30c8 Pro"],
+    ko: ["\uad6d\uac00\ubcc4 \uac00\uc774\ub4dc Pro", "\ud56d\uacf5\uc0ac \ube44\uad50 Pro", "\ud06c\ub808\uc774\ud2b8 \uacc4\uc0b0\uae30 Pro", "\ud50c\ub798\ub108 Pro", "\uacf5\ud56d Pro", "\ubc18\ub824\ub3d9\ubb3c \uc5ec\uad8c Pro"]
   };
-  var PATHS = ["/planner/", "/airlines/compare/", "/crate-calculator/", "/passport/", "/countries/", "/airport/"];
+  var PATHS = ["/countries/", "/airlines/compare/", "/crate-calculator/", "/planner/", "/airport/", "/passport/"];
   var LOCK = { en: "Pro \u2014 locked until subscribed", fr: "Pro \u2014 verrouill\u00e9 jusqu\u2019\u00e0 l\u2019abonnement", es: "Pro \u2014 bloqueado hasta la suscripci\u00f3n", de: "Pro \u2014 gesperrt bis zum Abonnement", it: "Pro \u2014 bloccato fino all\u2019abbonamento", ja: "Pro \u2014 \u767b\u9332\u307e\u3067\u30ed\u30c3\u30af", ko: "Pro \u2014 \uad6c\ub3c5 \uc804 \uc7a0\uae40" };
   function strip(u) { return String(u || "").replace(/^\/(es|fr|de|it|ja|ko)(?=\/)/, "").split("#")[0].split("?")[0]; }
   function url(p) { return LANG ? "/" + LANG + p : p; }
@@ -311,6 +319,12 @@
     pro.st = pro.st.filter(function (s) { return strip(s[1]) !== "/trip-passes/"; });
     var labels = L[LANG || "en"];
     PATHS.forEach(function (p, i) { var u = url(p); urls.push(u); pro.st.push([labels[i], u]); });
+    /* 26/12/2026 (Marc): exact Line 8 order = chronological Pro client dossier, Free widgets last:
+       1 Pet Desk, 2 Partner contact, 3 Country Guides Pro, 4 Compare Pro, 5 Carrier Fit Pro,
+       6 Planner Pro, 7 Airports Pro, 8 Passport Pro, 9 Free widgets. Matched by URL (all langs). */
+    var ORDER = ["/pro/", "/pro/partner/", "/countries/", "/airlines/compare/", "/crate-calculator/", "/planner/", "/airport/", "/passport/", "/widgets/"];
+    var rank = function (s) { var k = ORDER.indexOf(strip(s[1])); return k < 0 ? ORDER.length : k; };
+    pro.st = pro.st.map(function (s, i) { return [s, i]; }).sort(function (a, b) { return rank(a[0]) - rank(b[0]) || a[1] - b[1]; }).map(function (x) { return x[0]; });
     return true;
   }
   function mark() {
