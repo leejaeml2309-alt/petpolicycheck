@@ -231,7 +231,7 @@
     var need = 0;
     rows.forEach(function (r) {
       var L = r.L, n = L.st.length, xs = [x0], box = [], ws = [];
-      if (L.id === "world") { var rs = n; while (rs > 0 && L.st[rs - 1][1] !== "/countries/australia.html") rs--; if (rs > 0 && rs < n) { r.retStart = rs; n = rs; } }
+      if (L.id === "world") { var rs = n; while (rs > 0 && stripLang(L.st[rs - 1][1]) !== "/countries/australia.html") rs--; if (rs > 0 && rs < n) { r.retStart = rs; n = rs; } }
       var wt = measure(L.name.toUpperCase(), FS_THEME, 800);
       box[0] = [x0 - BUL_R, x0 - BUL_R + wt];
       for (i = 0; i < L.st.length; i++) ws[i] = measure(L.st[i][0], r.g.fs, 700);
@@ -284,13 +284,41 @@
       var n1 = L1.L.st.length, Rb = 30, y2 = L1.y + L1.retGap;
       L1.y2 = y2;
       L1.bendX = Math.min(xEnd, L1.x[L1.retStart] + L1.ws[L1.retStart - 1] / 2 + 14);
-      var rx = [], prev = L1.bendX - Rb - 4;
-      for (var q = L1.retStart + 1; q <= n1; q++) {
-        var wq = L1.ws[q - 1];
-        var xq = prev - 14 - wq / 2;
-        rx[q] = xq; prev = xq - wq / 2;
+      /* 25/12/2026: every return station (UAE ... Singapore, New Zealand, Brazil, Turkey) sits ON the
+         continuous return rail, evenly spaced; the left end stays right of the yellow diagonal
+         (S, port) -> (XL, y) that climbs from CIVIL GATE, and inside the SVG. */
+      var rx = [], nRet = n1 - L1.retStart, g1 = L1.g;
+      var xRight = L1.bendX - Rb - 4 - 14 - L1.ws[L1.retStart] / 2; /* first return station (UAE) */
+      var dTop = y2 - (g1.r + 5) - L1.h, dBot = y2 + (g1.r + 5) + L1.h; /* label bands above / below */
+      function diagAt(yy) { var den = L1.port - L1.y; return den > 0 ? S + (L1.port - yy) / den * (XL - S) : XL; }
+      var diagMax = Math.max(diagAt(dTop), diagAt(y2), diagAt(dBot));
+      if (diagAt(dTop) > XL || dTop < L1.y) diagMax = Math.max(diagMax, XL);
+      var xLeftMin = Math.max(8, diagMax + 12); /* leftmost allowed dot / label edge */
+      var prevEdge = Infinity, need = 0;
+      for (var q0 = L1.retStart + 1; q0 <= n1; q0++) {
+        var w0 = L1.ws[q0 - 1], e0 = w0 / 2;
+        if (q0 > L1.retStart + 1) need += Math.max(2 * g1.r + 12, prevEdge + GAP + 4 + e0);
+        prevEdge = e0;
       }
-      L1.rx = rx; L1.retEnd = Math.max(x0 + 4, prev - 12);
+      var xLeftNat = xRight - need; /* natural left end with minimum label gaps */
+      var xLeft = Math.max(xLeftMin + L1.ws[n1 - 1] / 2, Math.min(xLeftNat, xRight));
+      for (var q = L1.retStart + 1; q <= n1; q++) {
+        var kq = q - L1.retStart - 1;
+        rx[q] = nRet > 1 ? xRight - (xRight - xLeft) * kq / (nRet - 1) : xRight;
+      }
+      /* keep same-side labels (every 2nd station) from overlapping: nudge locally if needed */
+      for (var pass = 0; pass < 4; pass++) {
+        for (var q2 = L1.retStart + 3; q2 <= n1; q2++) {
+          var lim = rx[q2 - 2] - L1.ws[q2 - 3] / 2 - GAP - 4 - L1.ws[q2 - 1] / 2;
+          if (rx[q2] > lim) rx[q2] = lim;
+        }
+        for (var q3 = L1.retStart + 2; q3 <= n1; q3++) {
+          if (rx[q3] > rx[q3 - 1] - 2 * g1.r - 6) rx[q3] = rx[q3 - 1] - 2 * g1.r - 6;
+        }
+      }
+      var lastX = rx[n1], lastHalf = Math.max(L1.ws[n1 - 1] / 2, g1.r);
+      L1.rx = rx; L1.retEnd = Math.max(xLeftMin, lastX - lastHalf - 12);
+      if (L1.retEnd > lastX - g1.r - 2) L1.retEnd = lastX - g1.r - 2;
     }
     return { W: W, H: H, GW: GW, rows: rows, S: S, XL: XL, x0: x0, xEnd: xEnd, cy: cy, civRows: civRows, milRow: milRow };
   }
@@ -535,6 +563,8 @@
         e.preventDefault(); return;
       }
       if (a.length === 1 && start) {
+        /* 25/12/2026 mobile: at default zoom one finger scrolls the page; pan the map with one finger only once zoomed (mouse drag unchanged). */
+        if (e.pointerType !== "mouse" && !(st.s > st.fit * 1.001)) return;
         var dx = a[0][0] - start.x, dy = a[0][1] - start.y;
         if (!moved && Math.hypot(dx, dy) < 6) return;
         if (!moved) { moved = true; vp.classList.add("is-grab"); try { vp.setPointerCapture(e.pointerId); } catch (x) {} }
