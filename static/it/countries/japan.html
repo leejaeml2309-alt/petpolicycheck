@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-ppc-locale="it" lang="it" class="theme-law pcc-guide" data-section="law">
+<html data-ppc-locale="it" lang="it" class="theme-flight" data-section="flight">
 <head>
 <meta charset="utf-8"/>
 <script>/*ppc-pro-head 20261216: Pro plan stored on this device by the Desk -> class ppc-pro on <html> before first paint (no flash of promos/Amazon). Visitors: no class, no change.*/(function(){var h=document.documentElement;function P(){try{var s=JSON.parse(localStorage.getItem('petdesk')||'null'),p=JSON.parse(localStorage.getItem('pd_plan')||'null');return !!(s&&s.token&&p&&p.plan==='pro'&&Date.now()-(+p.at||0)<14*864e5)}catch(e){return false}}window.PPCProHead={sync:function(){try{h.classList.toggle('ppc-pro',P())}catch(e){}}};window.PPCProHead.sync()})();</script><style>html.ppc-pro .ppc-trip-pass,html.ppc-pro .pl2-passes,html.ppc-pro .pl2-pass,html.ppc-pro .tp-cta,html.ppc-pro .cc-b2b,html.ppc-pro .cc-prods,html.ppc-pro .c-prod,html.ppc-pro .ppc-amazon-sizes,html.ppc-pro .ppc-amz-specs,html.ppc-pro .ppc-xmas-products,html.ppc-pro a[href*="gumroad.com/l/"],html.ppc-pro a[href*="amazon.com"],html.ppc-pro a[href*="amazon.co."],html.ppc-pro a[href*="amzn.to"],html.ppc-pro [data-pro-hide],html.ppc-pro li:has(>a[href*="amazon."]:only-child),html.ppc-pro li:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p:has(>a[href*="amazon."]:only-child),html.ppc-pro p:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p.disc.small,html.ppc-pro p.cc-pdisc,html.ppc-pro p.pj4-disc,html.ppc-pro p.g-disc,html.ppc-pro .g-disc-bottom,html.ppc-pro [data-i18n="site.foot.aff"]{display:none!important}html.ppc-pro li:has(>a[href$="/trip-passes/"]),html.ppc-pro svg a[href$="/trip-passes/"],html.ppc-pro a.pl2-red[href$="/trip-passes/"]{display:none!important}html.ppc-pro body{padding-bottom:40px}html.ppc-pro body.intro-home .intro{top:var(--pp-ban,132px)!important;bottom:0!important;height:auto!important}@media print{html.ppc-pro body{padding-bottom:0}}</style>
@@ -86,9 +86,9 @@
 <link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
 <link href="/assets/css/ppc-pro-banner.css?v=20261110petdesk" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261225map">
+<link rel="stylesheet" href="/assets/css/pcc-jour6.css?v=20261204j6">
+<link rel="stylesheet" href="../../assets/css/pcc-boarding-pass.css?v=20261222a4">
 <link rel="stylesheet" href="/assets/css/ppc-trip-pass.css?v=20261202tp2">
-<link rel="stylesheet" href="/assets/css/pcc-top-answer.css?v=20261203t5">
-<link rel="stylesheet" href="/assets/css/pcc-country-guide.css?v=20261203g1">
 <!-- Meta Pixel Code (Meta Pixel 1150421140952610): loads only after the visitor accepts optional cookies in the cookie banner (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). No noscript pixel, so no hit without consent. -->
 <script>
 (function(){
@@ -113,11 +113,77 @@
 </script>
 <!-- End Meta Pixel Code -->
 <link rel="stylesheet" href="/assets/css/pcc2-theme.css?v=20261225mob">
+<style>/* uae-country-fix 20261223: hero stacked in the ticket main column (injected section pill stays inside), dark headings on cream cards, readable table label column */
+.bp-page .bp-ticket__main{width:100%;box-sizing:border-box}
+.bp-page .bp-ticket{-webkit-mask-image:none;mask-image:none}
+.bp-page .bp-ticket .sec-eyebrow{display:none!important}/* country guide: no "Airlines" section pill */
+html[class*="theme-"] .bp-page .bp-section h2,html[class*="theme-"] .bp-page .bp-section h3{color:#0b2447!important}
+html[class*="theme-"] .bp-page .bp-cta-box h2{color:#f7f0de!important}
+html[class*="theme-"] .bp-page .bp-disclaimer h2{color:#d9b765!important}
+.bp-page h1,.bp-page h2{overflow-wrap:break-word;word-break:normal;white-space:normal!important}
+.bp-page .bp-tbl th,.bp-page .bp-tbl td{overflow-wrap:break-word;word-break:normal;white-space:normal!important;hyphens:manual}
+.bp-page .bp-tbl tbody th[scope="row"]{width:28%;min-width:180px;text-align:left}
+.bp-page .bp-tbl-wrap{max-width:100%;overflow-x:auto}
+@media(max-width:640px){.bp-page .bp-tbl{min-width:0!important;max-width:100%!important;width:100%!important;table-layout:fixed!important}.bp-page .bp-tbl tbody th[scope="row"]{width:36%;min-width:0}.bp-page .bp-tbl th,.bp-page .bp-tbl td{padding:.55rem .5rem}}
+</style>
+<style>/* old-guide-migration 20261225: legacy content blocks of the migrated guides rendered as the new template's cream bp-section cards (dark ink on cream), sticky one-line pill bar, airport guides block */
+.bp-page .ogm-pills{position:sticky;top:var(--ogm-top,0px);z-index:40;display:flex;flex-wrap:nowrap;align-items:center;gap:.45rem;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;margin:0 0 1rem;padding:.5rem .6rem;background:#0b1f3f;border:1px solid rgba(217,183,101,.45);border-radius:12px}
+.bp-page .ogm-pills a{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;min-height:36px;padding:.3rem .8rem;border-radius:999px;background:#f7f3e8;color:#0b2447;border:1px solid #cbb992;font-size:.84rem;font-weight:700;text-decoration:none}
+.bp-page .ogm-pills a:hover,.bp-page .ogm-pills a:focus-visible{background:#d9b765;color:#0b1719}
+.bp-page .bp-section[id],.bp-page section[id],.bp-page h2[id],.bp-page [id]{scroll-margin-top:calc(var(--ogm-top,0px) + 64px)}
+.bp-page>p,.bp-page>ul,.bp-page>h2,.bp-page>h3{color:#e9e2cf}
+.bp-page>p a,.bp-page>ul a{color:#f0d38a}
+.bp-page .bp-section{color:#13202a}
+.bp-page .bp-section p,.bp-page .bp-section li,.bp-page .bp-section dd,.bp-page .bp-section dt,.bp-page .bp-section td,.bp-page .bp-section figcaption,.bp-page .bp-section summary{color:#13202a}
+.bp-page .bp-section .small,.bp-page .bp-section .note,.bp-page .bp-section .mut,.bp-page .bp-section small{color:#3b4a55!important}
+.bp-page .bp-section h3,.bp-page .bp-section h4{color:#0b2447!important}
+.bp-page .bp-section a:not(.btn):not(.ppc-trip-pass__cta):not(.ppc-pro-banner__cta):not(.bp-cta-btn):not(.plink){color:#0d4666}
+.bp-page .bp-section .tablewrap,.bp-page .bp-section .bp-tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bp-page .bp-section table{width:100%;border-collapse:collapse;color:#13202a}
+.bp-page .bp-section table th,.bp-page .bp-section table td{color:#13202a;border-bottom:1px solid rgba(19,32,42,.13);background:transparent;vertical-align:top;text-align:left;overflow-wrap:break-word}
+.bp-page .bp-section table thead th{background:#e9e1cd;color:#0b2447}
+.bp-page .bp-section dl.kv dt{color:#0b2447;font-weight:700}
+.bp-page a[href^="http"],.bp-page a[href$=".pdf"]{overflow-wrap:anywhere}
+.bp-page td,.bp-page th,.bp-page li,.bp-page p,.bp-page dd{overflow-wrap:break-word;word-break:normal}
+.bp-page .bp-section table td:first-child,.bp-page .bp-section table th:first-child,.bp-page .bp-section table td:first-child a{overflow-wrap:normal!important;word-break:normal!important;white-space:nowrap}
+body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta,body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta span:not(.badge-off):not(.tqa-tag),body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta .ppc-ticket__arrow:not(.badge-off):not(.tqa-tag){color:#f3dc98!important}
+.bp-page .cc-steps li,.bp-page .cc-steps li *{color:#f7f4ec}
+.bp-page .cc-steps li a{color:#f0d38a!important}
+.bp-page .warn,.bp-page .usa-warn,.bp-page div.warn,.bp-page p.warn{background:#fff4d6!important;color:#3d2a00!important;border-left:4px solid #b8860b}
+.bp-page .warn *,.bp-page .usa-warn *{color:#3d2a00!important}
+.bp-page .warn a,.bp-page .usa-warn a{text-decoration:underline}
+.bp-page .usa-quick{background:#eef5ef!important;color:#13202a!important;border-left:4px solid #1e6b52}
+.bp-page .usa-quick *{color:#13202a!important}
+.bp-page .usa-quick h2{color:#0b2447!important}
+.bp-page .usa-quick a{color:#0d4666!important}
+.bp-page .bp-ticket .tqa-facts{list-style:none;margin:.4rem 0 .6rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.55rem}
+.bp-page .bp-ticket .tqa-facts li{background:#fffdf6;border:1px solid #d9cba6;border-radius:10px;padding:.55rem .7rem;display:flex;flex-direction:column;gap:.15rem}
+.bp-page .bp-ticket .tqa-facts .k{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4a5a66}
+.bp-page .bp-ticket .tqa-facts .v{font-weight:800;color:#0b2447}
+.bp-page .bp-ticket .tqa-facts .d{font-size:.84rem;color:#2c3a44}
+.bp-page .bp-ticket .pcg-tagrow{margin:.2rem 0 .4rem}
+.bp-page .bp-ticket .tqa-tag{display:inline-block;background:#0b2447;color:#f7f0de;border-radius:999px;padding:.15rem .6rem;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.bp-page .bp-ticket .pcg-note{font-size:.84rem;color:#3b4a55}
+.bp-page .bp-ticket .tqa-warn{margin:.3rem 0 .5rem;padding:.45rem .7rem .45rem 1.6rem;background:#fbe3df;border:1px solid #e3a3a8;border-radius:8px;color:#7a1c24;font-weight:700}
+.bp-page .bp-ticket .tqa-warn li{color:#7a1c24}
+.bp-page .bp-ticket .tqa-cta{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.bp-page .bp-ticket .bp-cta-btn.alt,.bp-page .bp-ticket a.alt{background:#0b2447;color:#f7f0de!important}
+.bp-page .ogm-ap-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.5rem}
+.bp-page .ogm-ap{border-radius:10px;padding:.5rem .7rem;line-height:1.35}
+.bp-page .ogm-ap--live{background:#e3f2ea;border:1.5px solid #1e6b52}
+.bp-page .ogm-ap--live a{color:#0b3d2c!important;text-decoration:none;font-weight:700}
+.bp-page .ogm-ap--live a:hover{text-decoration:underline}
+.bp-page .ogm-ap--soon{background:#ece7da;border:1.5px dashed #9a8c6a;color:#3b3426}
+.bp-page .ogm-ap__soon{display:inline-block;margin-left:.25rem;font-size:.76rem;font-weight:700;color:#4d4332;background:#e7e2d4;border:1px solid #c9be9f;border-radius:6px;padding:.05rem .4rem}
+.bp-page details.pcg-faq{border-top:1px solid rgba(19,32,42,.13);padding:.4rem 0}
+.bp-page details.pcg-faq summary{cursor:pointer;font-weight:700;color:#0b2447}
+@media (max-width:900px){.bp-page .ogm-pills{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.bp-page .ogm-pills a{flex:0 0 auto;white-space:nowrap}}
+</style>
 </head>
 <body class="v-c pcc2-theme pcc2-l1"><a class="skip" data-i18n="site.skip" href="#main">Vai al contenuto</a>
 <header class="top"><div class="wrap">
 <a aria-label="PetPolicyCheck — Pagina iniziale" class="brand" href="/it/"><span class="lbadge"><img alt="PetPolicyCheck" height="48" src="/assets/img/logo-mark-header.png" width="62"/></span></a>
-<nav class="nav menu" id="site-menu" aria-label="Navigazione principale"><a href="/it/?view=map" data-i18n="site.nav.map">Mappa del mondo</a><a href="/it/countries/usa.html#federal">Norme</a><a href="/it/vet-info/">Veterinario</a><a href="/it/airlines/">Aereo</a><a href="/it/hotels/">Hotel</a><a href="/it/grooming/" data-i18n="site.nav.grooming">Toelettatura</a><a href="/products/gifts/" data-i18n="site.nav.products" class="ppc-xmas-products" aria-label="Prodotti — Regali di Natale per animali"><span class="ppc-xmas-lbl">Prodotti</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a href="/it/taxi/" data-i18n="site.nav.rides">Trasferimenti</a><span class="nav-group-sep" aria-hidden="true"></span><a href="/it/forum/" data-i18n="site.nav.forum">Forum</a><a href="/it/k9/">K9</a><a href="/it/veterans/#service-dog-support">Cani di servizio</a><a class="nav-vet" href="/it/veterans/" data-i18n="site.nav.veterans">Veterani</a><a href="/adoptions/" data-i18n="site.nav.adoptions">Adozioni</a><a href="/news/" data-i18n="site.nav.news">Notizie</a><a class="nav-biz" href="/it/pro/" data-i18n="site.nav.pro">Per le aziende</a><a class="menu-only sub" href="/it/#compare">Confronta</a><a class="menu-only sub" href="/it/#gear">Guide</a><a class="menu-only sub" href="/it/updates.html">Aggiornamenti</a><a class="menu-only sub" href="/it/about.html">Chi siamo</a></nav><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><span data-i18n="site.nav.menu">Menu</span></button>
+<nav class="nav menu" id="site-menu" aria-label="Navigazione principale"><a href="/it/?view=map" data-i18n="site.nav.map">Mappa del mondo</a><a href="/it/countries/usa.html#federal">Norme</a><a href="/it/vet-info/">Veterinario</a><a href="/it/airlines/" aria-current="page">Aereo</a><a href="/it/hotels/">Hotel</a><a href="/it/grooming/" data-i18n="site.nav.grooming">Toelettatura</a><a href="/products/gifts/" data-i18n="site.nav.products" class="ppc-xmas-products" aria-label="Prodotti — Regali di Natale per animali"><span class="ppc-xmas-lbl">Prodotti</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a href="/it/taxi/" data-i18n="site.nav.rides">Trasferimenti</a><span class="nav-group-sep" aria-hidden="true"></span><a href="/it/forum/" data-i18n="site.nav.forum">Forum</a><a href="/it/k9/">K9</a><a href="/it/veterans/#service-dog-support">Cani di servizio</a><a class="nav-vet" href="/it/veterans/" data-i18n="site.nav.veterans">Veterani</a><a href="/adoptions/" data-i18n="site.nav.adoptions">Adozioni</a><a href="/news/" data-i18n="site.nav.news">Notizie</a><a class="nav-biz" href="/it/pro/" data-i18n="site.nav.pro">Per le aziende</a><a class="menu-only sub" href="/it/#compare">Confronta</a><a class="menu-only sub" href="/it/#gear">Guide</a><a class="menu-only sub" href="/it/updates.html">Aggiornamenti</a><a class="menu-only sub" href="/it/about.html">Chi siamo</a></nav><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><span data-i18n="site.nav.menu">Menu</span></button>
 </div></header><script>(function(){function init(){var m=document.getElementById('site-menu');if(!m)return;
 var T=[].slice.call(document.querySelectorAll('.top .menu-btn,[data-menu-trigger]')),last=null;if(!T.length)return;
 function set(o,f,t){m.classList.toggle('open',o);T.forEach(function(x){x.setAttribute('aria-expanded',o?'true':'false')});if(o){last=t||T[0];if(f){var a=m.querySelector('a');if(a)a.focus({preventScroll:true})}}else if(f&&last)last.focus()}
@@ -126,18 +192,25 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList
 document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target))set(false)});
 m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main">
-<nav class="crumbs"><a href="/it/">Inizio</a> &rsaquo; Giappone</nav>
-<section class="tqa-hero pcg-hero"><p class="tqa-eyebrow">Linea 1 · Guida paese</p>
-<h1>Norme di viaggio con animali per il Giappone: importazione AQS da regioni non designate</h1>
-<p class="tqa-sub">Regole ufficiali d’ingresso per cani e gatti, con fonti e date di verifica più sotto.</p></section>
-<section class="tqa-card pcg-express" aria-label="Riepilogo express e prossimi passi"><p class="pcg-tagrow"><span class="tqa-tag">Riepilogo express</span> <span class="pcg-note">Tratto dalle regole ufficiali di questa pagina. Verificate sempre con l’autorità e la compagnia prima del volo.</span></p>
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main id="main" class="wrap bp-page">
+<nav class="bp-crumbs"><a href="/it/">Inizio</a> &rsaquo; Giappone</nav>
+
+<section class="bp-ticket" aria-label="Riepilogo express e prossimi passi">
+  <div class="bp-ticket__main">
+  <p class="bp-eyebrow">Linea 1 · Guida paese</p>
+  <h1>Norme di viaggio con animali per il Giappone: importazione AQS da regioni non designate</h1>
+  <p class="bp-verified">Regole ufficiali d’ingresso per cani e gatti, con fonti e date di verifica più sotto.</p>
+<p class="pcg-tagrow"><span class="tqa-tag">Riepilogo express</span> <span class="pcg-note">Tratto dalle regole ufficiali di questa pagina. Verificate sempre con l’autorità e la compagnia prima del volo.</span></p>
 <ul class="tqa-facts"><li><span class="k">Microchip</span><span class="v">ISO, prima del 1º vaccino</span><span class="d">Chip ISO 11784/11785 a 15 cifre; per ora non accettati i numeri che iniziano con 900 202</span></li><li><span class="k">Rabbia e titolazione</span><span class="v">2 vaccini + titolazione ≥ 0,5</span><span class="d">Poi almeno 180 giorni di attesa dal prelievo (regioni non designate)</span></li><li><span class="k">Tempi</span><span class="v">Avvisare l’AQS 40 giorni prima</span><span class="d">Visita clinica veterinaria entro 10 giorni prima dell’imbarco</span></li><li><span class="k">Quarantena</span><span class="v">Fino a 180 giorni</span><span class="d">Se i certificati sono carenti, a spese dell’importatore (o rispedizione)</span></li></ul>
-<div class="tqa-cta"><a class="tqa-btn" href="/it/countries/japan-map.html">Apri la mappa interattiva del paese</a><a class="tqa-btn" href="/it/planner/">Pianifica questo viaggio</a></div></section>
+<div class="tqa-cta"><a class="bp-cta-btn" href="/it/countries/japan-map.html">Apri la mappa interattiva del paese</a><a class="bp-cta-btn" href="/it/planner/">Pianifica questo viaggio</a></div>
+  </div>
+</section>
+
+<nav class="ogm-pills" aria-label="In questa pagina"><a href="#entry-rules" title="Norme di ingresso (AQS)">Norme di ingresso (AQS)</a><a href="#return" title="Rientro negli Stati Uniti">Rientro negli Stati Uniti</a><a href="#taxi" title="Taxi che accettano animali">Taxi che accettano animali</a><a href="#train" title="Treno e metropolitana">Treno e metropolitana</a><a href="#airlines" title="Voli">Voli</a><a href="#hotels" title="Hotel">Hotel</a><a href="#vets" title="Cliniche veterinarie">Cliniche veterinarie</a><a href="#grooming" title="Toelettatura">Toelettatura</a><a href="#k9" title="K9 e cani di assistenza">K9 e cani di assistenza</a><a href="#related" title="Guide correlate">Guide correlate</a><a href="#faq" title="Domande frequenti">Domande frequenti</a><a href="#airport-guides" title="Aeroporti internazionali (ingresso animali)">Aeroporti internazionali (ingresso anima…</a></nav>
+
 <p class="lead">L’Animal Quarantine Service (AQS) del Giappone distingue i paesi di origine in regioni designate e non designate. I passaggi seguenti sono le norme ufficiali per importare un cane o un gatto da una regione non designata. Consulti l’elenco aggiornato delle regioni designate sulle pagine AQS prima di pianificare il viaggio. Verificato il 14 novembre 2026. Confermi sempre con AQS e con la compagnia aerea prima di partire.</p>
 <p class="small">Ogni norma di ingresso è contrassegnata da <span class="badge-off">Norma ufficiale</span>. Nulla di quanto segue costituisce parere legale o veterinario.</p>
-
-<section id="entry-rules">
+<section id="entry-rules" class="bp-section">
 <h2>Norme di ingresso (AQS)</h2>
 <p>Autorità: <a href="https://www.maff.go.jp/aqs/english/animal/dog/import-other.html" rel="noopener" target="_blank">MAFF AQS — Importazione di cani e gatti da regioni non designate</a> · <a href="https://www.maff.go.jp/aqs/english/animal/dog/index.html" rel="noopener" target="_blank">Indice AQS cani e gatti</a>. <span class="small">Verificato il 14 nov 2026</span></p>
 <ul>
@@ -148,54 +221,45 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </ul>
 <p>Una pagina USDA APHIS illustra la procedura di visto per gli Stati Uniti verso il Giappone. Si veda anche la guida di tratta <a href="/it/routes/usa-to-japan.html">USA verso il Giappone</a>. <a href="https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-japan" rel="noopener" target="_blank">APHIS: USA verso il Giappone</a></p>
 </section>
-
-<section id="return">
+<section id="return" class="bp-section">
 <h2>Rientro negli Stati Uniti</h2>
 <p><span class="badge-off">Norma ufficiale</span> I cani che entrano negli Stati Uniti necessitano del modulo CDC Dog Import Form e devono rispettare le norme su età, microchip e salute, oltre a eventuali documenti se il cane è stato in un paese ad alto rischio. Il Giappone non è indicato nell’elenco CDC dei paesi ad alto rischio per la rabbia canina datato 15 aprile 2026. Confermi sulle pagine CDC aggiornate prima di volare. <a href="https://www.cdc.gov/importation/dogs/index.html" rel="noopener" target="_blank">CDC: portare un cane negli Stati Uniti</a> · <a href="https://www.cdc.gov/importation/dogs/high-risk-countries.html" rel="noopener" target="_blank">CDC paesi ad alto rischio</a></p>
 </section>
-
-<section id="taxi">
+<section id="taxi" class="bp-section">
 <h2>Taxi che accettano animali</h2>
 <p>Non è stata aperta una norma nazionale ufficiale che obblighi i taxi ordinari ad accettare un cane o un gatto da compagnia. Chieda all’operatore prima di prenotare.</p>
 <p><span class="badge-off">Norma ufficiale</span> Ai sensi della legge sui cani di assistenza per le persone con disabilità fisica (legge n. 49 del 2002), gli operatori di trasporto pubblico non devono rifiutare una persona con disabilità fisica accompagnata da un cane di assistenza certificato (cane guida, cane per la mobilità o cane per l’udito), salvo un motivo inevitabile, ad esempio un rischio di grave danno al veicolo o ad altri utenti. Gli stessi obblighi valgono per le strutture utilizzate da un numero indeterminato di persone. <a href="https://laws.e-gov.go.jp/law/414AC1000000049/" rel="noopener" target="_blank">e-Gov — legge sui cani di assistenza</a> · <a href="https://www.mhlw.go.jp/bunya/shougaihoken/hojoken/ukeire.html" rel="noopener" target="_blank">MHLW: accoglienza dei cani di assistenza</a> <span class="small">Verificato il 14 nov 2026</span></p>
 </section>
-
-<section id="train">
+<section id="train" class="bp-section">
 <h2>Treno e metropolitana</h2>
 <p><span class="badge-off">Norma ufficiale</span> JR East consente a bordo piccoli animali come cuccioli e gatti in un trasportino dedicato la cui somma di lunghezza, larghezza e altezza è inferiore a 120 cm, con un peso complessivo inferiore a 10 kg. Presenti il trasportino al tornello e acquisti un biglietto per il bagaglio a mano di 290 yen prima di salire. Conservi l’animale nel trasportino in stazione e sul treno. <a href="https://www.jreast.co.jp/en/multi/faq/" rel="noopener" target="_blank">FAQ JR East</a> <span class="small">Verificato il 14 nov 2026</span></p>
 <p><span class="badge-off">Norma ufficiale</span> Le condizioni di trasporto JR East consentono inoltre a un cane di assistenza certificato ai sensi della legge sui cani di assistenza (con il contrassegno prescritto e il certificato) o a un cane guida ai sensi del codice della strada (con pettorina e certificato dell’utente) di accompagnare il passeggero gratuitamente. <a href="https://www.jreast.co.jp/ryokaku/02_hen/10_syo/01_setsu/" rel="noopener" target="_blank">Condizioni di trasporto JR East, capitolo 10</a></p>
 <p>Le altre compagnie JR e i gestori della metropolitana fissano le proprie condizioni. Tokyo Metro pubblica una pagina sull’accesso con cani di assistenza (cani guida, cani per la mobilità e cani per l’udito). Confermi con l’operatore che utilizzerà. <a href="https://www.tokyometro.jp/safety/barrierfree/barrierfree6/index.html" rel="noopener" target="_blank">Tokyo Metro: cani di assistenza</a></p>
 </section>
-
-<section id="airlines">
+<section id="airlines" class="bp-section">
 <h2>Voli</h2>
 <p><span class="badge-off">Norma ufficiale</span> Sui voli operati da ANA, un animale da compagnia ordinario è trasportato in stiva sotto la cabina. Deve prenotare in anticipo contattando ANA. Tariffe e limiti non sono pubblicati come cifra unica su quella pagina: li chieda ad ANA. Il servizio vale soltanto per i voli operati da ANA; in caso di codeshare, verifichi il vettore operante. <a href="https://www.ana.co.jp/en/jp/guide/reservation/support/international/pets/" rel="noopener" target="_blank">ANA: viaggiare con animali (internazionale)</a> <span class="small">Verificato il 14 nov 2026</span></p>
 <p><span class="badge-off">Norma ufficiale</span> I cani di assistenza certificati (cani guida, cani per la mobilità e cani per l’udito) possono accompagnare il passeggero in cabina gratuitamente su tutte le rotte ANA. Registri i dati al momento della prenotazione, oppure informi ANA per e-mail o telefono. Sui voli in partenza da o diretti verso gli Stati Uniti, il Canada o il Messico, altri cani di servizio (ad esempio cani di allerta o cani di assistenza psichiatrica) possono essere ammessi in cabina se rispettano le norme locali; su altre rotte, o se le condizioni non sono soddisfatte, il cane è trasportato in stiva in un contenitore rigido a tenuta, con serratura, che Lei fornisce. Secondo le regole di gestione degli aeroporti giapponesi, i cani diversi dai cani di assistenza certificati possono stare nei terminal soltanto in un trasportino o gabbia adeguati; non è consentito farli camminare sul pavimento del terminal. <a href="https://www.ana.co.jp/en/jp/guide/flight_service_info/assist/dogs/" rel="noopener" target="_blank">ANA: cani di assistenza</a></p>
 <p><span class="badge-off">Norma ufficiale</span> Sui voli internazionali Japan Airlines, un animale da compagnia ordinario è trasportato come merce. È obbligatoria la prenotazione anticipata. I French Bulldog e i Bulldog non sono accettati su nessun volo JAL. Cani e gatti devono avere almeno 8 settimane; gli animali in gravidanza non sono accettati. Arrivi almeno 120 minuti prima della partenza. Gli importi sono comunicati al check-in; la pagina ufficiale non pubblica un importo unico in yen. I cani di assistenza (cani guida, cani di servizio, cani per l’udito) possono accompagnare il passeggero a bordo senza costi: registri il cane al momento della prenotazione. <a href="https://www.jal.co.jp/jp/en/inter/support/pet/" rel="noopener" target="_blank">JAL: viaggiare con animali</a> · <a href="https://www.jal.co.jp/jp/en/jalpri/pre-application/dog.html" rel="noopener" target="_blank">JAL: cani di assistenza</a> <span class="small">Verificato il 14 nov 2026</span></p>
 <p>Si vedano anche le pagine <a href="/it/airlines/ana.html">ANA</a> e <a href="/it/airlines/jal.html">JAL</a>.</p>
 </section>
-
-<section id="hotels">
+<section id="hotels" class="bp-section">
 <h2>Hotel</h2>
 <p><span class="badge-off">Norma ufficiale</span> Una persona che usa un cane di assistenza certificato non deve essere rifiutata nelle strutture utilizzate da un numero indeterminato di persone, compresi gli hotel, salvo un motivo inevitabile previsto dalla legge. Il MHLW indica gli hotel tra i luoghi in cui un cane di assistenza certificato può accompagnare l’utente. Il ministero precisa inoltre che un esercente può chiedere di vedere il certificato dell’utente. Le politiche per gli animali da compagnia ordinari e gli eventuali supplementi sono fissati da ciascun hotel: li verifichi al momento della prenotazione. <a href="https://www.mhlw.go.jp/bunya/shougaihoken/hojoken/ukeire.html" rel="noopener" target="_blank">MHLW: accoglienza dei cani di assistenza</a> · <a href="https://www.mhlw.go.jp/bunya/shougaihoken/hojoken/mikaketa.html" rel="noopener" target="_blank">MHLW: quando incontra un cane di assistenza</a> <span class="small">Verificato il 14 nov 2026</span></p>
 </section>
-
-<section id="vets">
+<section id="vets" class="bp-section">
 <h2>Cliniche veterinarie</h2>
 <p>AQS non pubblica un elenco nazionale di cliniche sulle pagine di importazione aperte per questa guida. Per un veterinario in Giappone, chieda all’hotel, a un ufficio dell’amministrazione locale, oppure consulti la <a href="/it/vet-info/">guida vet-info</a>.</p>
 </section>
-
-<section id="grooming">
+<section id="grooming" class="bp-section">
 <h2>Toelettatura</h2>
 <p>Non è stata aperta una tariffa nazionale ufficiale di toelettatura né il regolamento vaccinale datato di un salone nominato. Chiami in anticipo e non consideri confermata l’accettazione di un certificato antirabbico estero. Si veda anche la <a href="/it/grooming/">directory di toelettatura</a>.</p>
 </section>
-
-<section id="k9">
+<section id="k9" class="bp-section">
 <h2>K9 e cani di assistenza</h2>
 <p><span class="badge-off">Norma ufficiale</span> La legge sui cani di assistenza definisce cane di assistenza certificato un cane guida, un cane per la mobilità o un cane per l’udito. Gli operatori di trasporto pubblico e le strutture utilizzate da un numero indeterminato di persone (il MHLW cita strutture pubbliche, trasporti, ristoranti, supermercati e hotel) non devono rifiutare l’utente, salvo un motivo inevitabile. L’utente deve esporre il contrassegno prescritto e portare i documenti che attestano che il cane non costituisce un rischio per la salute pubblica, e deve esibirli su richiesta. Le pagine AQS di importazione aperte per questa guida non pubblicano una deroga distinta, per cani da lavoro o della polizia, alle norme sanitarie ordinarie. Si vedano le sezioni taxi, treno, voli e hotel qui sopra. <a href="https://laws.e-gov.go.jp/law/414AC1000000049/" rel="noopener" target="_blank">e-Gov — legge sui cani di assistenza</a> · <a href="https://www.maff.go.jp/aqs/english/animal/dog/import-other.html" rel="noopener" target="_blank">AQS</a> · la <a href="/it/k9/">guida K9</a>. <span class="small">Verificato il 14 nov 2026</span></p>
 </section>
-
-<section id="related">
+<section id="related" class="bp-section">
 <h2>Guide correlate</h2>
 <ul>
   <li><a href="/it/countries/japan-map.html">Mappa delle prefetture del Giappone</a></li>
@@ -206,8 +270,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
   <li><a href="/it/grooming/">Directory di toelettatura</a></li>
 </ul>
 </section>
-
-<section id="faq">
+<section id="faq" class="bp-section">
 <h2>Domande frequenti</h2>
 
 <details class="pcg-faq"><summary>Il mio cane può volare in cabina verso il Giappone come animale da compagnia ordinario?</summary>
@@ -217,6 +280,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <details class="pcg-faq"><summary>Devo avere una titolazione antirabbica per entrare in Giappone dagli Stati Uniti?</summary>
 <p><span class="badge-off">Norma ufficiale</span> Se l’origine è una regione non designata, sì: un titolo di almeno 0,5 IU/ml e un’attesa di 180 giorni dopo il prelievo, oltre agli altri passaggi AQS. Consulti l’elenco aggiornato delle regioni designate sulle pagine AQS. <span class="small">Verificato il 14 nov 2026</span></p>
 </details>
+</section>
+<section class="bp-section ogm-airports" id="airport-guides">
+  <h2>Aeroporti internazionali (ingresso animali)</h2>
+  <ul class="ogm-ap-list"><li class="ogm-ap ogm-ap--live"><a href="/it/airport/HND/"><strong>Tokyo International Airport (Haneda) (<span translate="no">HND</span>)</strong> <span aria-hidden="true">→</span></a></li><li class="ogm-ap ogm-ap--live"><a href="/it/airport/KIX/"><strong>Kansai International Airport (<span translate="no">KIX</span>)</strong> <span aria-hidden="true">→</span></a></li><li class="ogm-ap ogm-ap--live"><a href="/it/airport/NRT/"><strong>Narita International Airport (<span translate="no">NRT</span>)</strong> <span aria-hidden="true">→</span></a></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">New Chitose Airport (<span translate="no">CTS</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Fukuoka Airport (<span translate="no">FUK</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Chubu Centrair International Airport (<span translate="no">NGO</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Naha Airport (<span translate="no">OKA</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li></ul>
 </section>
 <aside class="ppc-trip-pass" id="us-japan-trip-pass" aria-label="US to Japan A-to-Z Trip Pass (PDF in inglese)">
 <p class="ppc-trip-pass__note">PDF di 13 pagine in inglese · US → Japan A-to-Z Trip Pass · $14.99</p>
@@ -247,10 +314,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><h4 data-i18n="site.foot.aboutcol">Chi siamo</h4><ul><li><a href="/it/about.html" data-i18n="site.foot.about">Chi siamo e avvertenze</a></li><li><a href="/it/terms.html" data-i18n="site.foot.terms">Termini</a></li><li><a href="/it/refund-policy.html" data-i18n="site.foot.refund">Politica di rimborso</a></li><li><a href="/it/privacy.html" data-i18n="site.foot.privacy">Privacy</a></li><li><a href="/it/contact.html" data-i18n="site.foot.contact">Contatti</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">Il nostro blog di viaggio</a></li></ul></div>
 </div>
 
-<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. Tutti i diritti riservati. Contenuti, dati, grafica e immagini non possono essere copiati o riprodotti senza autorizzazione scritta. Vedere i <a href="/it/terms.html">Termini</a>.</p></div></footer>
+<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/it/terms.html">Terms</a>.</p></div></footer>
 <script defer="" src="/assets/site-search.js?v=20261207name1"></script>
-<script defer="" src="/assets/ppc-header.js?v=20261111itespguides"></script>
+<script defer="" src="/assets/ppc-header.js?v=20261110footerk9"></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261219p11"></script>
-<script src="/assets/js/ppc-metro.js?v=20261223lot2c" defer></script>
+<script src="/assets/js/ppc-metro.js?v=20261223pr58" defer></script>
 <script src="/assets/js/ppc-gumroad-click.js?v=20261214gc5" defer></script>
+<script>/* old-guide-migration 20261225: keep the sticky pill bar just under the sticky site header */
+(function(){function set(){var h=document.querySelector('header.top');var m=document.querySelector('.ppc-metro,.metro-strip');var top=0;if(h){var cs=getComputedStyle(h);if(cs.position==='sticky'||cs.position==='fixed')top=h.getBoundingClientRect().height;}document.documentElement.style.setProperty('--ogm-top',Math.round(top)+'px');}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',set);else set();window.addEventListener('resize',set);window.addEventListener('load',set);})();
+</script>
 </body></html>

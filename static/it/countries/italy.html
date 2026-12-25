@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-ppc-locale="it" lang="it" class="theme-law pcc-guide" data-section="law">
+<html data-ppc-locale="it" lang="it" class="theme-flight" data-section="flight">
 <head>
 <meta charset="utf-8"/>
 <script>/*ppc-pro-head 20261216: Pro plan stored on this device by the Desk -> class ppc-pro on <html> before first paint (no flash of promos/Amazon). Visitors: no class, no change.*/(function(){var h=document.documentElement;function P(){try{var s=JSON.parse(localStorage.getItem('petdesk')||'null'),p=JSON.parse(localStorage.getItem('pd_plan')||'null');return !!(s&&s.token&&p&&p.plan==='pro'&&Date.now()-(+p.at||0)<14*864e5)}catch(e){return false}}window.PPCProHead={sync:function(){try{h.classList.toggle('ppc-pro',P())}catch(e){}}};window.PPCProHead.sync()})();</script><style>html.ppc-pro .ppc-trip-pass,html.ppc-pro .pl2-passes,html.ppc-pro .pl2-pass,html.ppc-pro .tp-cta,html.ppc-pro .cc-b2b,html.ppc-pro .cc-prods,html.ppc-pro .c-prod,html.ppc-pro .ppc-amazon-sizes,html.ppc-pro .ppc-amz-specs,html.ppc-pro .ppc-xmas-products,html.ppc-pro a[href*="gumroad.com/l/"],html.ppc-pro a[href*="amazon.com"],html.ppc-pro a[href*="amazon.co."],html.ppc-pro a[href*="amzn.to"],html.ppc-pro [data-pro-hide],html.ppc-pro li:has(>a[href*="amazon."]:only-child),html.ppc-pro li:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p:has(>a[href*="amazon."]:only-child),html.ppc-pro p:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p.disc.small,html.ppc-pro p.cc-pdisc,html.ppc-pro p.pj4-disc,html.ppc-pro p.g-disc,html.ppc-pro .g-disc-bottom,html.ppc-pro [data-i18n="site.foot.aff"]{display:none!important}html.ppc-pro li:has(>a[href$="/trip-passes/"]),html.ppc-pro svg a[href$="/trip-passes/"],html.ppc-pro a.pl2-red[href$="/trip-passes/"]{display:none!important}html.ppc-pro body{padding-bottom:40px}html.ppc-pro body.intro-home .intro{top:var(--pp-ban,132px)!important;bottom:0!important;height:auto!important}@media print{html.ppc-pro body{padding-bottom:0}}</style>
@@ -85,8 +85,8 @@
 <link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
 <link href="/assets/css/ppc-pro-banner.css?v=20261110petdesk" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261225map">
-<link rel="stylesheet" href="/assets/css/pcc-top-answer.css?v=20261203t5">
-<link rel="stylesheet" href="/assets/css/pcc-country-guide.css?v=20261203g1">
+<link rel="stylesheet" href="/assets/css/pcc-jour6.css?v=20261204j6">
+<link rel="stylesheet" href="../../assets/css/pcc-boarding-pass.css?v=20261222a4">
 <!-- Meta Pixel Code (Meta Pixel 1150421140952610): loads only after the visitor accepts optional cookies in the cookie banner (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). No noscript pixel, so no hit without consent. -->
 <script>
 (function(){
@@ -112,11 +112,77 @@
 <!-- End Meta Pixel Code -->
 <link rel="stylesheet" href="/assets/css/pcc2-theme.css?v=20261225mob">
 <link rel="stylesheet" href="/assets/css/ppc-trip-pass.css?v=20261202tp2">
+<style>/* uae-country-fix 20261223: hero stacked in the ticket main column (injected section pill stays inside), dark headings on cream cards, readable table label column */
+.bp-page .bp-ticket__main{width:100%;box-sizing:border-box}
+.bp-page .bp-ticket{-webkit-mask-image:none;mask-image:none}
+.bp-page .bp-ticket .sec-eyebrow{display:none!important}/* country guide: no "Airlines" section pill */
+html[class*="theme-"] .bp-page .bp-section h2,html[class*="theme-"] .bp-page .bp-section h3{color:#0b2447!important}
+html[class*="theme-"] .bp-page .bp-cta-box h2{color:#f7f0de!important}
+html[class*="theme-"] .bp-page .bp-disclaimer h2{color:#d9b765!important}
+.bp-page h1,.bp-page h2{overflow-wrap:break-word;word-break:normal;white-space:normal!important}
+.bp-page .bp-tbl th,.bp-page .bp-tbl td{overflow-wrap:break-word;word-break:normal;white-space:normal!important;hyphens:manual}
+.bp-page .bp-tbl tbody th[scope="row"]{width:28%;min-width:180px;text-align:left}
+.bp-page .bp-tbl-wrap{max-width:100%;overflow-x:auto}
+@media(max-width:640px){.bp-page .bp-tbl{min-width:0!important;max-width:100%!important;width:100%!important;table-layout:fixed!important}.bp-page .bp-tbl tbody th[scope="row"]{width:36%;min-width:0}.bp-page .bp-tbl th,.bp-page .bp-tbl td{padding:.55rem .5rem}}
+</style>
+<style>/* old-guide-migration 20261225: legacy content blocks of the migrated guides rendered as the new template's cream bp-section cards (dark ink on cream), sticky one-line pill bar, airport guides block */
+.bp-page .ogm-pills{position:sticky;top:var(--ogm-top,0px);z-index:40;display:flex;flex-wrap:nowrap;align-items:center;gap:.45rem;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;margin:0 0 1rem;padding:.5rem .6rem;background:#0b1f3f;border:1px solid rgba(217,183,101,.45);border-radius:12px}
+.bp-page .ogm-pills a{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;min-height:36px;padding:.3rem .8rem;border-radius:999px;background:#f7f3e8;color:#0b2447;border:1px solid #cbb992;font-size:.84rem;font-weight:700;text-decoration:none}
+.bp-page .ogm-pills a:hover,.bp-page .ogm-pills a:focus-visible{background:#d9b765;color:#0b1719}
+.bp-page .bp-section[id],.bp-page section[id],.bp-page h2[id],.bp-page [id]{scroll-margin-top:calc(var(--ogm-top,0px) + 64px)}
+.bp-page>p,.bp-page>ul,.bp-page>h2,.bp-page>h3{color:#e9e2cf}
+.bp-page>p a,.bp-page>ul a{color:#f0d38a}
+.bp-page .bp-section{color:#13202a}
+.bp-page .bp-section p,.bp-page .bp-section li,.bp-page .bp-section dd,.bp-page .bp-section dt,.bp-page .bp-section td,.bp-page .bp-section figcaption,.bp-page .bp-section summary{color:#13202a}
+.bp-page .bp-section .small,.bp-page .bp-section .note,.bp-page .bp-section .mut,.bp-page .bp-section small{color:#3b4a55!important}
+.bp-page .bp-section h3,.bp-page .bp-section h4{color:#0b2447!important}
+.bp-page .bp-section a:not(.btn):not(.ppc-trip-pass__cta):not(.ppc-pro-banner__cta):not(.bp-cta-btn):not(.plink){color:#0d4666}
+.bp-page .bp-section .tablewrap,.bp-page .bp-section .bp-tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bp-page .bp-section table{width:100%;border-collapse:collapse;color:#13202a}
+.bp-page .bp-section table th,.bp-page .bp-section table td{color:#13202a;border-bottom:1px solid rgba(19,32,42,.13);background:transparent;vertical-align:top;text-align:left;overflow-wrap:break-word}
+.bp-page .bp-section table thead th{background:#e9e1cd;color:#0b2447}
+.bp-page .bp-section dl.kv dt{color:#0b2447;font-weight:700}
+.bp-page a[href^="http"],.bp-page a[href$=".pdf"]{overflow-wrap:anywhere}
+.bp-page td,.bp-page th,.bp-page li,.bp-page p,.bp-page dd{overflow-wrap:break-word;word-break:normal}
+.bp-page .bp-section table td:first-child,.bp-page .bp-section table th:first-child,.bp-page .bp-section table td:first-child a{overflow-wrap:normal!important;word-break:normal!important;white-space:nowrap}
+body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta,body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta span:not(.badge-off):not(.tqa-tag),body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta .ppc-ticket__arrow:not(.badge-off):not(.tqa-tag){color:#f3dc98!important}
+.bp-page .cc-steps li,.bp-page .cc-steps li *{color:#f7f4ec}
+.bp-page .cc-steps li a{color:#f0d38a!important}
+.bp-page .warn,.bp-page .usa-warn,.bp-page div.warn,.bp-page p.warn{background:#fff4d6!important;color:#3d2a00!important;border-left:4px solid #b8860b}
+.bp-page .warn *,.bp-page .usa-warn *{color:#3d2a00!important}
+.bp-page .warn a,.bp-page .usa-warn a{text-decoration:underline}
+.bp-page .usa-quick{background:#eef5ef!important;color:#13202a!important;border-left:4px solid #1e6b52}
+.bp-page .usa-quick *{color:#13202a!important}
+.bp-page .usa-quick h2{color:#0b2447!important}
+.bp-page .usa-quick a{color:#0d4666!important}
+.bp-page .bp-ticket .tqa-facts{list-style:none;margin:.4rem 0 .6rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.55rem}
+.bp-page .bp-ticket .tqa-facts li{background:#fffdf6;border:1px solid #d9cba6;border-radius:10px;padding:.55rem .7rem;display:flex;flex-direction:column;gap:.15rem}
+.bp-page .bp-ticket .tqa-facts .k{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4a5a66}
+.bp-page .bp-ticket .tqa-facts .v{font-weight:800;color:#0b2447}
+.bp-page .bp-ticket .tqa-facts .d{font-size:.84rem;color:#2c3a44}
+.bp-page .bp-ticket .pcg-tagrow{margin:.2rem 0 .4rem}
+.bp-page .bp-ticket .tqa-tag{display:inline-block;background:#0b2447;color:#f7f0de;border-radius:999px;padding:.15rem .6rem;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.bp-page .bp-ticket .pcg-note{font-size:.84rem;color:#3b4a55}
+.bp-page .bp-ticket .tqa-warn{margin:.3rem 0 .5rem;padding:.45rem .7rem .45rem 1.6rem;background:#fbe3df;border:1px solid #e3a3a8;border-radius:8px;color:#7a1c24;font-weight:700}
+.bp-page .bp-ticket .tqa-warn li{color:#7a1c24}
+.bp-page .bp-ticket .tqa-cta{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.bp-page .bp-ticket .bp-cta-btn.alt,.bp-page .bp-ticket a.alt{background:#0b2447;color:#f7f0de!important}
+.bp-page .ogm-ap-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.5rem}
+.bp-page .ogm-ap{border-radius:10px;padding:.5rem .7rem;line-height:1.35}
+.bp-page .ogm-ap--live{background:#e3f2ea;border:1.5px solid #1e6b52}
+.bp-page .ogm-ap--live a{color:#0b3d2c!important;text-decoration:none;font-weight:700}
+.bp-page .ogm-ap--live a:hover{text-decoration:underline}
+.bp-page .ogm-ap--soon{background:#ece7da;border:1.5px dashed #9a8c6a;color:#3b3426}
+.bp-page .ogm-ap__soon{display:inline-block;margin-left:.25rem;font-size:.76rem;font-weight:700;color:#4d4332;background:#e7e2d4;border:1px solid #c9be9f;border-radius:6px;padding:.05rem .4rem}
+.bp-page details.pcg-faq{border-top:1px solid rgba(19,32,42,.13);padding:.4rem 0}
+.bp-page details.pcg-faq summary{cursor:pointer;font-weight:700;color:#0b2447}
+@media (max-width:900px){.bp-page .ogm-pills{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.bp-page .ogm-pills a{flex:0 0 auto;white-space:nowrap}}
+</style>
 </head>
 <body class="v-c pcc2-theme pcc2-l1"><a class="skip" data-i18n="site.skip" href="#main">Vai al contenuto</a>
 <header class="top"><div class="wrap">
 <a aria-label="PetPolicyCheck — Pagina iniziale" class="brand" href="/it/"><span class="lbadge"><img alt="PetPolicyCheck" height="48" src="/assets/img/logo-mark-header.png" width="62"/></span></a>
-<nav class="nav menu" id="site-menu" aria-label="Navigazione principale"><a href="/it/?view=map" data-i18n="site.nav.map">Mappa del mondo</a><a href="/it/countries/usa.html#federal">Norme</a><a href="/it/vet-info/">Veterinario</a><a href="/it/airlines/">Aereo</a><a href="/it/hotels/">Hotel</a><a href="/it/grooming/" data-i18n="site.nav.grooming">Toelettatura</a><a href="/products/gifts/" data-i18n="site.nav.products" class="ppc-xmas-products" aria-label="Prodotti — Regali di Natale per animali"><span class="ppc-xmas-lbl">Prodotti</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a href="/it/taxi/" data-i18n="site.nav.rides">Trasferimenti</a><span class="nav-group-sep" aria-hidden="true"></span><a href="/it/forum/" data-i18n="site.nav.forum">Forum</a><a href="/it/k9/">K9</a><a href="/it/veterans/#service-dog-support">Cani di servizio</a><a class="nav-vet" href="/it/veterans/" data-i18n="site.nav.veterans">Veterani</a><a href="/adoptions/" data-i18n="site.nav.adoptions">Adozioni</a><a href="/news/" data-i18n="site.nav.news">Notizie</a><a class="nav-biz" href="/it/pro/" data-i18n="site.nav.pro">Per le aziende</a><a class="menu-only sub" href="/it/#compare">Confronta</a><a class="menu-only sub" href="/it/#gear">Guide</a><a class="menu-only sub" href="/it/updates.html">Aggiornamenti</a><a class="menu-only sub" href="/it/about.html">Chi siamo</a></nav><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><span data-i18n="site.nav.menu">Menu</span></button>
+<nav class="nav menu" id="site-menu" aria-label="Navigazione principale"><a href="/it/?view=map" data-i18n="site.nav.map">Mappa del mondo</a><a href="/it/countries/usa.html#federal">Norme</a><a href="/it/vet-info/">Veterinario</a><a href="/it/airlines/" aria-current="page">Aereo</a><a href="/it/hotels/">Hotel</a><a href="/it/grooming/" data-i18n="site.nav.grooming">Toelettatura</a><a href="/products/gifts/" data-i18n="site.nav.products" class="ppc-xmas-products" aria-label="Prodotti — Regali di Natale per animali"><span class="ppc-xmas-lbl">Prodotti</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a href="/it/taxi/" data-i18n="site.nav.rides">Trasferimenti</a><span class="nav-group-sep" aria-hidden="true"></span><a href="/it/forum/" data-i18n="site.nav.forum">Forum</a><a href="/it/k9/">K9</a><a href="/it/veterans/#service-dog-support">Cani di servizio</a><a class="nav-vet" href="/it/veterans/" data-i18n="site.nav.veterans">Veterani</a><a href="/adoptions/" data-i18n="site.nav.adoptions">Adozioni</a><a href="/news/" data-i18n="site.nav.news">Notizie</a><a class="nav-biz" href="/it/pro/" data-i18n="site.nav.pro">Per le aziende</a><a class="menu-only sub" href="/it/#compare">Confronta</a><a class="menu-only sub" href="/it/#gear">Guide</a><a class="menu-only sub" href="/it/updates.html">Aggiornamenti</a><a class="menu-only sub" href="/it/about.html">Chi siamo</a></nav><button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><span data-i18n="site.nav.menu">Menu</span></button>
 </div></header><script>(function(){function init(){var m=document.getElementById('site-menu');if(!m)return;
 var T=[].slice.call(document.querySelectorAll('.top .menu-btn,[data-menu-trigger]')),last=null;if(!T.length)return;
 function set(o,f,t){m.classList.toggle('open',o);T.forEach(function(x){x.setAttribute('aria-expanded',o?'true':'false')});if(o){last=t||T[0];if(f){var a=m.querySelector('a');if(a)a.focus({preventScroll:true})}}else if(f&&last)last.focus()}
@@ -125,22 +191,30 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList
 document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target))set(false)});
 m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main">
-<nav class="crumbs"><a href="/it/">Inizio</a> &rsaquo; Italia</nav>
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main id="main" class="wrap bp-page">
+<nav class="bp-crumbs"><a href="/it/">Inizio</a> &rsaquo; Italia</nav>
 
-<section class="tqa-hero pcg-hero"><p class="tqa-eyebrow">Linea 1 · Guida paese</p>
-<h1>Norme di viaggio con animali per l’Italia: ingresso UE e punti di ingresso per i viaggiatori</h1>
-<p class="tqa-sub">Regole ufficiali d’ingresso per cani e gatti, con fonti e date di verifica più sotto.</p></section>
-<section class="tqa-card pcg-express" aria-label="Riepilogo express e prossimi passi"><p class="pcg-tagrow"><span class="tqa-tag">Riepilogo express</span> <span class="pcg-note">Tratto dalle regole ufficiali di questa pagina. Verificate sempre con l’autorità e la compagnia prima del volo.</span></p>
+<section class="bp-ticket" aria-label="Riepilogo express e prossimi passi">
+  <div class="bp-ticket__main">
+  <p class="bp-eyebrow">Linea 1 · Guida paese</p>
+  <h1>Norme di viaggio con animali per l’Italia: ingresso UE e punti di ingresso per i viaggiatori</h1>
+  <p class="bp-verified">Regole ufficiali d’ingresso per cani e gatti, con fonti e date di verifica più sotto.</p>
+<p class="pcg-tagrow"><span class="tqa-tag">Riepilogo express</span> <span class="pcg-note">Tratto dalle regole ufficiali di questa pagina. Verificate sempre con l’autorità e la compagnia prima del volo.</span></p>
 <ul class="tqa-facts"><li><span class="k">Microchip</span><span class="v">ISO, prima del vaccino</span><span class="d">Tatuaggio solo se precedente al 3 luglio 2011 e ancora leggibile</span></li><li><span class="k">Rabbia e titolazione</span><span class="v">12 settimane + 21 giorni</span><span class="d">Nessuna titolazione da USA, Canada, Messico o GB; paesi non elencati (es. Corea): titolazione + 3 mesi</span></li><li><span class="k">Tempi</span><span class="v">Certificato UE: 10 giorni</span><span class="d">Valido 10 giorni dal rilascio fino ai controlli al punto d’ingresso</span></li><li><span class="k">Parassiti</span><span class="v">Niente zecche né tenia</span><span class="d">L’Italia non richiede trattamenti contro zecche o tenia; nessuna deroga per i cuccioli</span></li></ul>
-<div class="tqa-cta"><a class="tqa-btn" href="/it/countries/italy-map.html">Apri la mappa interattiva del paese</a><a class="tqa-btn" href="/it/planner/">Pianifica questo viaggio</a></div></section>
+<div class="tqa-cta"><a class="bp-cta-btn" href="/it/countries/italy-map.html">Apri la mappa interattiva del paese</a><a class="bp-cta-btn" href="/it/planner/">Pianifica questo viaggio</a></div>
+  </div>
+</section>
+
+<nav class="ogm-pills" aria-label="In questa pagina"><a href="#ogm-sec-1" title="Norme di ingresso (Ministero della Salute)">Norme di ingresso (Ministero della Salute)</a><a href="#ogm-sec-2" title="In arrivo da USA, Canada, Giappone, Corea del Sud o UE">In arrivo da USA, Canada, Giappone, Core…</a><a href="#ogm-sec-3" title="Dove si entra">Dove si entra</a><a href="#ogm-sec-4" title="Norme nazionali in Italia">Norme nazionali in Italia</a><a href="#ogm-sec-5" title="Aeroporti di interesse nazionale (ENAC, 39)">Aeroporti di interesse nazionale (ENAC,…</a><a href="#ogm-sec-6" title="Rientro negli Stati Uniti">Rientro negli Stati Uniti</a><a href="#ogm-sec-7" title="Guide correlate">Guide correlate</a><a href="#ogm-sec-8" title="FAQ">FAQ</a><a href="#airport-guides" title="Aeroporti internazionali (ingresso animali)">Aeroporti internazionali (ingresso anima…</a></nav>
+
 <p class="lead">L’Italia applica le norme UE di ingresso per cani, gatti e furetti da compagnia, con alcuni punti nazionali propri: l’Italia non ammette la deroga sulla rabbia per i cuccioli e non richiede un trattamento contro le zecche o la tenia per l’ingresso. Il quadro UE in vigore dal 22 aprile 2026 è il regolamento delegato (UE) 2026/131 e i regolamenti di esecuzione (UE) 2026/705 (modelli di certificato) e 2026/636 (paesi elencati). Verificato l’11 novembre 2026. Confermi sempre le informazioni con il Ministero della Salute, il punto di ingresso per i viaggiatori e la Sua compagnia aerea prima di partire.</p>
 <p class="small">Ogni norma di ingresso riportata di seguito è etichettata <span class="badge-off">Norma ufficiale</span>. Nulla in questa pagina è etichettato Field-Verified. La pagina del Ministero della Salute «In viaggio verso l’Italia» è stata aggiornata da ultimo il 3 luglio 2024 e cita ancora i regolamenti (UE) 576/2013 e 577/2013, che hanno cessato di applicarsi il 21 aprile 2026. USDA APHIS, nella pagina sull’Italia modificata da ultimo il 2 settembre 2026, fa ancora riferimento a «EU 576/2013 Annex III» per i requisiti antirabbici, pur descrivendo i nuovi certificati UE ai sensi del regolamento (UE) 2026/131. Laddove ciò rileva, è segnalato. Segua i modelli di certificato attuali della Commissione e di APHIS.</p>
 <div class="warn" id="uk-eu-sps-update">
   <p><span class="badge-off">Aggiornamento ufficiale · 21 nov. 2026</span> <strong>Accordo SPS Regno Unito–UE annunciato (non ancora in vigore):</strong> Il 20 novembre 2026, il Regno Unito e l’UE hanno concluso i negoziati su un accordo sanitario e fitosanitario (SPS) e hanno indicato che puntano ad applicarlo dal <strong>1º marzo 2028</strong>, fatte salve le procedure del Regno Unito e dell’UE. Secondo le linee guida del DEFRA, un <strong>passaporto per animali valido per più viaggi</strong> tra la Gran Bretagna e l’UE sostituirà allora l’Animal Health Certificate (AHC) richiesto per ogni viaggio. <strong>Questo passaporto multiuso non è ancora disponibile</strong> (non può essere ottenuto né utilizzato fino al 1º marzo 2028). <strong>Fino ad allora, le norme attuali restano invariate e l’AHC rimane obbligatorio</strong> per viaggiare con un animale dalla Gran Bretagna verso l’UE (i residenti in Irlanda del Nord possono continuare a entrare nell’UE con un passaporto UE per animali da compagnia).</p>
   <p>Fonti ufficiali (20 novembre 2026): <a href="https://www.gov.uk/government/publications/ukeu-summit-2026-key-documents/uk-eu-summit-2026-joint-statement-html" rel="noopener" target="_blank">Dichiarazione congiunta del vertice Regno Unito–UE (GOV.UK)</a> · <a href="https://data.consilium.europa.eu/doc/document/ST-16174-2026-INIT/en/pdf" rel="noopener" target="_blank">Consiglio dell’UE ST 16174/26 (PDF)</a> · <a href="https://www.gov.uk/government/publications/ukeu-summit-2026-key-documents/uk-eu-summit-2026-explainer-sps-html" rel="noopener" target="_blank">Nota esplicativa SPS (GOV.UK)</a> · <a href="https://www.gov.uk/guidance/pet-animals-preparing-for-changes" rel="noopener" target="_blank">DEFRA: Pet animals: preparing for changes</a>.</p>
 </div>
-<h2>Norme di ingresso (Ministero della Salute)</h2>
+<section class="bp-section ogm-card">
+<h2 id="ogm-sec-1">Norme di ingresso (Ministero della Salute)</h2>
 <p>Autorità: <a href="https://www.salute.gov.it/new/it/tema/animali-daffezione/viaggio-verso-litalia/">Ministero della Salute — In viaggio verso l’Italia</a> (aggiornata il 3 luglio 2024). Norme UE: <a href="https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en">Commissione europea — ingresso di un animale da compagnia nell’UE da un paese extra-UE</a> e l’<a href="https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en">elenco della Commissione dei territori e dei paesi extra-UE</a> previsto dal regolamento di esecuzione (UE) 2026/636 (pagine della Commissione confermate da ultimo il 10 novembre 2026). Per gli animali che partono dagli Stati Uniti: <a href="https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-italy">USDA APHIS — Viaggio con animali dagli Stati Uniti all’Italia</a> (dateModified 2 settembre 2026; verificato l’11 novembre 2026).</p>
 <h3>Cani</h3>
 <ul>
@@ -157,7 +231,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><span class="badge-off">Norma ufficiale</span> Le stesse norme su identificazione, rabbia, titolazione per paesi elencati/non elencati, certificato o passaporto, accompagnamento ed età si applicano ai gatti (e ai furetti) come ai cani. <a href="https://www.salute.gov.it/new/it/tema/animali-daffezione/viaggio-verso-litalia/">Ministero della Salute</a> · <a href="https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en">Commissione</a></li>
 </ul>
 <p>Queste norme riguardano i movimenti a carattere non commerciale con il proprietario o una persona designata. Gli animali destinati alla vendita, al trasferimento di proprietà o all’adozione seguono le procedure commerciali, che questa pagina non espone. <a href="https://www.salute.gov.it/new/it/tema/animali-daffezione/viaggio-verso-litalia/">Ministero della Salute</a></p>
-<h2>In arrivo da USA, Canada, Giappone, Corea del Sud o UE</h2>
+</section>
+<section class="bp-section ogm-card">
+<h2 id="ogm-sec-2">In arrivo da USA, Canada, Giappone, Corea del Sud o UE</h2>
 <h3>Dagli Stati Uniti</h3>
 <ul>
 <li><span class="badge-off">Norma ufficiale</span> Gli Stati Uniti figurano nell’allegato II del regolamento di esecuzione (UE) 2026/636 — nessuna titolazione antirabbica. <a href="https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en">Elenco della Commissione</a></li>
@@ -180,7 +256,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <ul>
 <li><span class="badge-off">Norma ufficiale</span> Da uno Stato membro dell’UE, l’animale deve essere identificato, avere una vaccinazione antirabbica valida e un passaporto europeo per animali da compagnia. Il Ministero applica inoltre le stesse condizioni intra-UE, laddove la Commissione ha ritenuto le norme equivalenti, ai movimenti dai territori dell’allegato I elencati con il regolamento di esecuzione (UE) 2026/636 (Andorra, Svizzera, Isole Fær Øer, Gibilterra, Groenlandia, Islanda, Liechtenstein, Monaco, San Marino e Stato della Città del Vaticano; Norvegia e Irlanda del Nord sono trattate come equivalenti a questi fini sanitari). <a href="https://www.salute.gov.it/new/it/tema/animali-daffezione/viaggio-verso-litalia/">Ministero della Salute</a> · <a href="https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en">Elenco della Commissione</a></li>
 </ul>
-<h2>Dove si entra</h2>
+</section>
+<section class="bp-section ogm-card">
+<h2 id="ogm-sec-3">Dove si entra</h2>
 <ul>
 <li><span class="badge-off">Norma ufficiale</span> Da un paese extra-UE diverso dai territori dell’allegato I, il cane, il gatto o il furetto deve entrare attraverso un punto di ingresso per i viaggiatori designato dall’Italia, e essere presentato per i controlli documentali e di identità. <a href="https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/travellers-points-entry_en">Commissione — Punti di ingresso per i viaggiatori</a></li>
 <li><span class="badge-off">Norma ufficiale</span> L’elenco ufficiale italiano più recente citato in questa pagina è datato gennaio 2021. È un elenco designato ai sensi del precedente regolamento (UE) n. 576/2013 e resta l’elenco ufficiale più recente pubblicato dal Ministero. Indica <strong>41 aeroporti</strong> e una serie di porti (numerati da 42 a 65 in quel PDF). Dal 22 aprile 2026 i requisiti di sanità animale veri e propri figurano nel <a href="https://eur-lex.europa.eu/eli/reg/2016/429/oj/eng" rel="noopener" target="_blank">regolamento (UE) 2016/429</a>, integrato dal <a href="https://eur-lex.europa.eu/eli/reg_del/2026/131/oj/eng" rel="noopener" target="_blank">regolamento delegato (UE) 2026/131</a>, con i modelli dei documenti di identificazione nel <a href="https://eur-lex.europa.eu/eli/reg_impl/2026/705/oj/eng" rel="noopener" target="_blank">regolamento di esecuzione (UE) 2026/705</a>. <a href="https://www.salute.gov.it/new/sites/default/files/imported/C_17_pagineAree_4278_3_file.pdf">Ministero della Salute — punti di ingresso (PDF, gennaio 2021)</a></li>
@@ -190,18 +268,22 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p>Porti di quell’elenco: Ancona; Bari; Brindisi; Cagliari; Catania; Civitavecchia; Genova Passo Nuovo; Livorno; Monfalcone; Napoli; Olbia; Oristano; Palermo; Piombino; Porto Empedocle; Porto Torres; Portoferraio; Ravenna; Salerno; Santa Teresa di Gallura; Savona; Trieste Porto Industriale; Trieste Punto Franco Nuovo; Trieste Punto Franco Vecchio.</p>
 <p>Due aeroporti di quell’elenco di ingresso del 2021 — Bolzano e Grosseto — non figurano nell’elenco attuale ENAC dei 39 aeroporti di interesse nazionale (si veda sotto). Non consideri l’elenco ENAC come elenco dei punti di ingresso per i viaggiatori.</p>
 <p>APHIS precisa che, se l’animale è solo in transito nell’UE verso un altro paese, un animale in movimento a carattere non commerciale potrebbe non necessitare di un certificato sanitario UE (articolo 5 del regolamento (UE) 2026/131), e che un pet hotel aeroportuale può trovarsi fuori dalla zona di transito internazionale. Confermi la definizione di transito adottata dallo scalo prima di fare affidamento su tale esenzione. <a href="https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-italy">APHIS Italia</a></p>
-<h2>Norme nazionali in Italia</h2>
+</section>
+<section class="bp-section ogm-card">
+<h2 id="ogm-sec-4">Norme nazionali in Italia</h2>
 <ul>
 <li><span class="badge-off">Norma ufficiale</span> L’ordinanza del Ministro della Salute del 6 agosto 2013 sulla tutela della sicurezza pubblica dall’aggressione dei cani, come successivamente modificata, resta in vigore. È stata prorogata per ulteriori 12 mesi a decorrere dal 5 settembre 2026 dall’ordinanza del 16 luglio 2026 (Gazzetta Ufficiale, Serie generale n. 206 del 5 settembre 2026); il termine attuale arriva quindi al 5 settembre 2027. L’atto del 2026 è solo una proroga; gli obblighi operativi sono nell’ordinanza del 2013 come successivamente modificata. <a href="https://www.gazzettaufficiale.it/eli/id/2026/09/05/26A04624/SG">Ordinanza 16 luglio 2026 (26A04624)</a> · <a href="https://www.gazzettaufficiale.it/eli/id/2013/09/06/13A07313/sg">Ordinanza 6 agosto 2013 (13A07313), GU n. 209 del 6 settembre 2013</a></li>
 <li>Le norme comunali e regionali possono aggiungere condizioni locali su guinzaglio, museruola o accesso. Questa pagina non inventa tali norme locali.</li>
 <li><span class="badge-off">Norma ufficiale</span> L’Italia non richiede un trattamento contro le zecche o l’<em>Echinococcus</em> per l’ingresso, come già indicato sopra. <a href="https://www.salute.gov.it/new/it/tema/animali-daffezione/viaggio-verso-litalia/">Ministero della Salute</a></li>
 </ul>
 <p>Le compagnie aeree e gli operatori di traghetti fissano le proprie regole di trasporto degli animali, in aggiunta alle norme ufficiali di ingresso. <a href="https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-italy">APHIS Italia</a>. Per le gabbie rigide di tipo IATA usate in stiva, si veda la pagina prodotto esistente <a href="/it/products/iata-hard-crates-for-cargo.html">Gabbie rigide IATA per il cargo</a>.</p>
-<h2>Aeroporti di interesse nazionale (ENAC, 39)</h2>
+</section>
+<section class="bp-section ogm-card">
+<h2 id="ogm-sec-5">Aeroporti di interesse nazionale (ENAC, 39)</h2>
 <p><span class="badge-off">Norma ufficiale</span> La pagina ENAC «Aeroporti in Italia», aggiornata il 23 giugno 2026, elenca <strong>39 aeroporti di interesse nazionale</strong> ai sensi del d.P.R. n. 201/2015. Tre sono indicati come hub internazionali strategici (*): Milano Malpensa, Roma Fiumicino e Venezia. Altri dieci aeroporti sono indicati come strategici (**): Bari, Bologna, Cagliari, Catania, Firenze, Lamezia Terme, Napoli, Palermo, Pisa e Torino. <a href="https://www.enac.gov.it/aeroporti/infrastrutture-aeroportuali/aeroporti-in-italia/">ENAC — Aeroporti in Italia</a></p>
 <p>I codici IATA e ICAO, e i nomi ufficiali degli aeroporti nella tabella, sono tratti dai <em>Dati di traffico 2025</em> dell’ENAC, che elencano anche 44 aeroporti aperti al traffico aereo civile commerciale. I cinque aeroporti commerciali che <strong>non</strong> figurano nell’elenco di interesse nazionale dei 39 sono Albenga (ALL), Aosta (AOT), Bolzano (BZO), Forlì (FRL) e Marina di Campo / Elba (EBA). <a href="https://www.enac.gov.it/app/uploads/2026/05/Dati-di-traffico-2025-v.0.7.pdf">ENAC — Dati di traffico 2025 (PDF)</a></p>
 <p>Questo elenco ENAC non è l’elenco dei punti di ingresso per i viaggiatori. Usi l’elenco dei punti di ingresso del Ministero della Salute quando arriva da un paese terzo.</p>
-<div class="tablewrap"><table>
+<div class="tablewrap bp-tbl-wrap"><table class="bp-tbl">
 <thead>
 <tr>
 <th>Nome ufficiale (traffico ENAC 2025)</th>
@@ -447,7 +529,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </tr>
 </tbody>
 </table></div>
-<h2>Rientro negli Stati Uniti</h2>
+</section>
+<section class="bp-section ogm-card">
+<h2 id="ogm-sec-6">Rientro negli Stati Uniti</h2>
 <p><span class="badge-off">Norma ufficiale</span> CDC: ogni cane che entra negli Stati Uniti deve avere la ricevuta del modulo CDC Dog Import Form, deve avere almeno 6 mesi, deve avere un microchip e deve apparire in buona salute. L’Italia non figura nell’elenco CDC dei paesi ad alto rischio di rabbia canina datato 15 aprile 2026 (verificato l’11 novembre 2026), purché il cane non sia stato in un paese ad alto rischio negli ultimi 6 mesi. Gatti: devono apparire in buona salute a livello federale; restano applicabili le norme degli Stati e delle compagnie aeree. Un passaporto europeo per animali da compagnia non sostituisce il CDC Dog Import Form per i cani. <a href="https://www.cdc.gov/importation/dogs/high-risk-countries.html">CDC — paesi ad alto rischio</a> · <a href="https://www.cdc.gov/importation/dogs/index.html">CDC — Ingresso di un cane negli Stati Uniti</a> · <a href="https://www.aphis.usda.gov/pet-travel/another-country-to-us-import/cats">APHIS — Gatti</a></p>
 <section id="taxi">
 <h2>Taxi e noleggio con conducente (VTC)</h2>
@@ -504,7 +588,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p>Trenitalia ammette gratuitamente i cani da assistenza su tutte le categorie di treni e sui relativi servizi di bus, con certificato di addestramento (il cane guida per un passeggero con disabilità visiva può non presentare quel certificato). ITA Airways trasporta gratuitamente in cabina i cani guida e i cani da assistenza riconosciuti — e sempre a titolo gratuito se il cane deve viaggiare in stiva — se richiede il servizio almeno 48 ore prima e presenta un certificato di addestramento; i cani da supporto emotivo sono tariffati come animali domestici ordinari. Su Uber non deve selezionare Uber Pet quando viaggia con un animale di assistenza. I dettagli e i collegamenti sono nelle sezioni su treno, voli e taxi.</p>
 <p>La guida della Commissione europea sull’ingresso di un animale da compagnia nell’UE da un paese extra-UE non descrive una deroga sanitaria distinta per i cani da lavoro o della polizia. Un cane militare o da rilevamento che non viaggia come cane da assistenza riconosciuto deve rispettare le norme ordinarie di ingresso (microchip, vaccinazione antirabbica, titolazione se il paese non è elencato, certificato o passaporto UE e punto di ingresso per i viaggiatori). Si rivolga al Ministero della Salute se Le occorre un regime particolare per un cane da lavoro ufficiale. Veda anche la <a href="/it/k9/">guida K9</a>.</p>
 </section>
-<h2>Guide correlate</h2>
+</section>
+<section class="bp-section ogm-card">
+<h2 id="ogm-sec-7">Guide correlate</h2>
 <ul>
 <li><a href="/it/vet-info/">Info veterinarie</a> — basi sanitarie comuni</li>
 <li><a href="/it/vet-prep/">Cosa deve preparare il veterinario</a></li>
@@ -515,7 +601,9 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><a href="/it/airlines/snub-nosed-breeds.html">Razze brachicefale: regole delle compagnie aeree</a></li>
 <li><a href="/it/products/iata-hard-crates-for-cargo.html">Gabbie rigide IATA per il cargo</a></li>
 </ul>
-<h2>FAQ</h2>
+</section>
+<section class="bp-section ogm-card">
+<h2 id="ogm-sec-8">FAQ</h2>
 <h3>È necessaria una titolazione antirabbica per l’Italia se si parte dagli Stati Uniti, dal Canada o dal Giappone?</h3>
 <p><span class="badge-off">Norma ufficiale</span> No. Questi paesi sono elencati nel regolamento di esecuzione (UE) 2026/636. La Corea del Sud non è elencata, quindi da quella origine si applicano una titolazione e un’attesa di 3 mesi.</p>
 <h3>Quale modello di certificato va usato nel 2026?</h3>
@@ -525,6 +613,11 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <h3>L’Italia richiede il trattamento contro la tenia?</h3>
 <p><span class="badge-off">Norma ufficiale</span> Non per l’ingresso in Italia. Un trattamento del cane contro la tenia da 24 a 120 ore prima è richiesto solo se poi si entra in Finlandia, Irlanda, Malta, Irlanda del Nord o Norvegia.</p>
 <p class="disc">Non costituisce parere legale o veterinario. Le norme cambiano; confermi le informazioni con il Ministero della Salute, le pagine della Commissione europea, USDA APHIS e i CDC per chi viaggia dagli Stati Uniti, e con la Sua compagnia aerea.</p>
+</section>
+<section class="bp-section ogm-airports" id="airport-guides">
+  <h2>Aeroporti internazionali (ingresso animali)</h2>
+  <ul class="ogm-ap-list"><li class="ogm-ap ogm-ap--live"><a href="/it/airport/FCO/"><strong>Rome Fiumicino Airport (<span translate="no">FCO</span>)</strong> <span aria-hidden="true">→</span></a></li><li class="ogm-ap ogm-ap--live"><a href="/it/airport/MXP/"><strong>Milan Malpensa Airport (<span translate="no">MXP</span>)</strong> <span aria-hidden="true">→</span></a></li><li class="ogm-ap ogm-ap--live"><a href="/it/airport/VCE/"><strong>Venice Marco Polo Airport (<span translate="no">VCE</span>)</strong> <span aria-hidden="true">→</span></a></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Alghero-Fertilia Airport (<span translate="no">AHO</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Ancona Falconara Airport (<span translate="no">AOI</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Brindisi Airport (<span translate="no">BDS</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Milan Bergamo Airport (<span translate="no">BGY</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Bologna Guglielmo Marconi Airport (<span translate="no">BLQ</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Bari Karol Wojtyła Airport (<span translate="no">BRI</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Cagliari Elmas Airport (<span translate="no">CAG</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Rome Ciampino Airport (<span translate="no">CIA</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Catania Fontanarossa Airport (<span translate="no">CTA</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Florence Airport (<span translate="no">FLR</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Genoa Cristoforo Colombo Airport (<span translate="no">GOA</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Milan Linate Airport (<span translate="no">LIN</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Naples International Airport (<span translate="no">NAP</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Olbia Costa Smeralda Airport (<span translate="no">OLB</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Perugia San Francesco d'Assisi Airport (<span translate="no">PEG</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Palermo Airport (<span translate="no">PMO</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Pisa International Airport (<span translate="no">PSA</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Abruzzo Airport (<span translate="no">PSR</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Reggio Calabria Airport (<span translate="no">REG</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Federico Fellini International Airport (<span translate="no">RMI</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Lamezia Terme International Airport (<span translate="no">SUF</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Vincenzo Florio Airport Trapani-Birgi (<span translate="no">TPS</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Turin Airport (<span translate="no">TRN</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Trieste – Friuli Venezia Giulia Airport (<span translate="no">TRS</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Treviso Airport (<span translate="no">TSF</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Verona Villafranca Airport (<span translate="no">VRN</span>)</span> <span class="ogm-ap__soon">Scheda in arrivo</span></li></ul>
+</section>
 <aside class="ppc-trip-pass" id="us-italy-trip-pass" aria-label="US to Italy A-to-Z Trip Pass (PDF in inglese)">
 <p class="ppc-trip-pass__note">PDF di 13 pagine in inglese · US → Italy A-to-Z Trip Pass · $14.99</p>
 <p class="ppc-trip-pass__sum">Regole di ingresso UE 2026/131 e Italia, cronologia a ritroso di 90 giorni, ITA Airways/Delta/United/American, arrivo a Roma, Milano e Venezia.</p>
@@ -554,10 +647,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><h4 data-i18n="site.foot.aboutcol">Chi siamo</h4><ul><li><a href="/it/about.html" data-i18n="site.foot.about">Chi siamo e avvertenze</a></li><li><a href="/it/terms.html" data-i18n="site.foot.terms">Termini</a></li><li><a href="/it/refund-policy.html" data-i18n="site.foot.refund">Politica di rimborso</a></li><li><a href="/it/privacy.html" data-i18n="site.foot.privacy">Privacy</a></li><li><a href="/it/contact.html" data-i18n="site.foot.contact">Contatti</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">Il nostro blog di viaggio</a></li></ul></div>
 </div>
 
-<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. Tutti i diritti riservati. Contenuti, dati, grafica e immagini non possono essere copiati o riprodotti senza autorizzazione scritta. Vedere i <a href="/it/terms.html">Termini</a>.</p></div></footer>
+<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/it/terms.html">Terms</a>.</p></div></footer>
 <script defer="" src="/assets/site-search.js?v=20261207name1"></script>
-<script defer="" src="/assets/ppc-header.js?v=20261111itespguides"></script>
+<script defer="" src="/assets/ppc-header.js?v=20261110footerk9"></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261219p11"></script>
-<script src="/assets/js/ppc-metro.js?v=20261223lot2c" defer></script>
+<script src="/assets/js/ppc-metro.js?v=20261223pr58" defer></script>
 <script src="/assets/js/ppc-gumroad-click.js?v=20261214gc5" defer></script>
+<script>/* old-guide-migration 20261225: keep the sticky pill bar just under the sticky site header */
+(function(){function set(){var h=document.querySelector('header.top');var m=document.querySelector('.ppc-metro,.metro-strip');var top=0;if(h){var cs=getComputedStyle(h);if(cs.position==='sticky'||cs.position==='fixed')top=h.getBoundingClientRect().height;}document.documentElement.style.setProperty('--ogm-top',Math.round(top)+'px');}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',set);else set();window.addEventListener('resize',set);window.addEventListener('load',set);})();
+</script>
 </body></html>

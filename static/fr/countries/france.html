@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html data-ppc-locale="fr" lang="fr" class="pcc-guide">
+<html data-ppc-locale="fr" lang="fr">
 <head>
 <meta charset="utf-8"/>
 <script>/*ppc-pro-head 20261216: Pro plan stored on this device by the Desk -> class ppc-pro on <html> before first paint (no flash of promos/Amazon). Visitors: no class, no change.*/(function(){var h=document.documentElement;function P(){try{var s=JSON.parse(localStorage.getItem('petdesk')||'null'),p=JSON.parse(localStorage.getItem('pd_plan')||'null');return !!(s&&s.token&&p&&p.plan==='pro'&&Date.now()-(+p.at||0)<14*864e5)}catch(e){return false}}window.PPCProHead={sync:function(){try{h.classList.toggle('ppc-pro',P())}catch(e){}}};window.PPCProHead.sync()})();</script><style>html.ppc-pro .ppc-trip-pass,html.ppc-pro .pl2-passes,html.ppc-pro .pl2-pass,html.ppc-pro .tp-cta,html.ppc-pro .cc-b2b,html.ppc-pro .cc-prods,html.ppc-pro .c-prod,html.ppc-pro .ppc-amazon-sizes,html.ppc-pro .ppc-amz-specs,html.ppc-pro .ppc-xmas-products,html.ppc-pro a[href*="gumroad.com/l/"],html.ppc-pro a[href*="amazon.com"],html.ppc-pro a[href*="amazon.co."],html.ppc-pro a[href*="amzn.to"],html.ppc-pro [data-pro-hide],html.ppc-pro li:has(>a[href*="amazon."]:only-child),html.ppc-pro li:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p:has(>a[href*="amazon."]:only-child),html.ppc-pro p:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p.disc.small,html.ppc-pro p.cc-pdisc,html.ppc-pro p.pj4-disc,html.ppc-pro p.g-disc,html.ppc-pro .g-disc-bottom,html.ppc-pro [data-i18n="site.foot.aff"]{display:none!important}html.ppc-pro li:has(>a[href$="/trip-passes/"]),html.ppc-pro svg a[href$="/trip-passes/"],html.ppc-pro a.pl2-red[href$="/trip-passes/"]{display:none!important}html.ppc-pro body{padding-bottom:40px}html.ppc-pro body.intro-home .intro{top:var(--pp-ban,132px)!important;bottom:0!important;height:auto!important}@media print{html.ppc-pro body{padding-bottom:0}}</style>
@@ -86,9 +86,9 @@
 <link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
 <link href="/assets/css/ppc-pro-banner.css?v=20261110petdesk" rel="stylesheet"/>
 <link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261225map">
+<link rel="stylesheet" href="/assets/css/pcc-jour6.css?v=20261204j6">
+<link rel="stylesheet" href="../../assets/css/pcc-boarding-pass.css?v=20261222a4">
 <link rel="stylesheet" href="/assets/css/ppc-trip-pass.css?v=20261202tp2">
-<link rel="stylesheet" href="/assets/css/pcc-top-answer.css?v=20261203t5">
-<link rel="stylesheet" href="/assets/css/pcc-country-guide.css?v=20261203g1">
 <!-- Meta Pixel Code (Meta Pixel 1150421140952610): loads only after the visitor accepts optional cookies in the cookie banner (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). No noscript pixel, so no hit without consent. -->
 <script>
 (function(){
@@ -113,11 +113,77 @@
 </script>
 <!-- End Meta Pixel Code -->
 <link rel="stylesheet" href="/assets/css/pcc2-theme.css?v=20261225mob">
+<style>/* uae-country-fix 20261223: hero stacked in the ticket main column (injected section pill stays inside), dark headings on cream cards, readable table label column */
+.bp-page .bp-ticket__main{width:100%;box-sizing:border-box}
+.bp-page .bp-ticket{-webkit-mask-image:none;mask-image:none}
+.bp-page .bp-ticket .sec-eyebrow{display:none!important}/* country guide: no "Airlines" section pill */
+html[class*="theme-"] .bp-page .bp-section h2,html[class*="theme-"] .bp-page .bp-section h3{color:#0b2447!important}
+html[class*="theme-"] .bp-page .bp-cta-box h2{color:#f7f0de!important}
+html[class*="theme-"] .bp-page .bp-disclaimer h2{color:#d9b765!important}
+.bp-page h1,.bp-page h2{overflow-wrap:break-word;word-break:normal;white-space:normal!important}
+.bp-page .bp-tbl th,.bp-page .bp-tbl td{overflow-wrap:break-word;word-break:normal;white-space:normal!important;hyphens:manual}
+.bp-page .bp-tbl tbody th[scope="row"]{width:28%;min-width:180px;text-align:left}
+.bp-page .bp-tbl-wrap{max-width:100%;overflow-x:auto}
+@media(max-width:640px){.bp-page .bp-tbl{min-width:0!important;max-width:100%!important;width:100%!important;table-layout:fixed!important}.bp-page .bp-tbl tbody th[scope="row"]{width:36%;min-width:0}.bp-page .bp-tbl th,.bp-page .bp-tbl td{padding:.55rem .5rem}}
+</style>
+<style>/* old-guide-migration 20261225: legacy content blocks of the migrated guides rendered as the new template's cream bp-section cards (dark ink on cream), sticky one-line pill bar, airport guides block */
+.bp-page .ogm-pills{position:sticky;top:var(--ogm-top,0px);z-index:40;display:flex;flex-wrap:nowrap;align-items:center;gap:.45rem;overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:thin;margin:0 0 1rem;padding:.5rem .6rem;background:#0b1f3f;border:1px solid rgba(217,183,101,.45);border-radius:12px}
+.bp-page .ogm-pills a{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;min-height:36px;padding:.3rem .8rem;border-radius:999px;background:#f7f3e8;color:#0b2447;border:1px solid #cbb992;font-size:.84rem;font-weight:700;text-decoration:none}
+.bp-page .ogm-pills a:hover,.bp-page .ogm-pills a:focus-visible{background:#d9b765;color:#0b1719}
+.bp-page .bp-section[id],.bp-page section[id],.bp-page h2[id],.bp-page [id]{scroll-margin-top:calc(var(--ogm-top,0px) + 64px)}
+.bp-page>p,.bp-page>ul,.bp-page>h2,.bp-page>h3{color:#e9e2cf}
+.bp-page>p a,.bp-page>ul a{color:#f0d38a}
+.bp-page .bp-section{color:#13202a}
+.bp-page .bp-section p,.bp-page .bp-section li,.bp-page .bp-section dd,.bp-page .bp-section dt,.bp-page .bp-section td,.bp-page .bp-section figcaption,.bp-page .bp-section summary{color:#13202a}
+.bp-page .bp-section .small,.bp-page .bp-section .note,.bp-page .bp-section .mut,.bp-page .bp-section small{color:#3b4a55!important}
+.bp-page .bp-section h3,.bp-page .bp-section h4{color:#0b2447!important}
+.bp-page .bp-section a:not(.btn):not(.ppc-trip-pass__cta):not(.ppc-pro-banner__cta):not(.bp-cta-btn):not(.plink){color:#0d4666}
+.bp-page .bp-section .tablewrap,.bp-page .bp-section .bp-tbl-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bp-page .bp-section table{width:100%;border-collapse:collapse;color:#13202a}
+.bp-page .bp-section table th,.bp-page .bp-section table td{color:#13202a;border-bottom:1px solid rgba(19,32,42,.13);background:transparent;vertical-align:top;text-align:left;overflow-wrap:break-word}
+.bp-page .bp-section table thead th{background:#e9e1cd;color:#0b2447}
+.bp-page .bp-section dl.kv dt{color:#0b2447;font-weight:700}
+.bp-page a[href^="http"],.bp-page a[href$=".pdf"]{overflow-wrap:anywhere}
+.bp-page td,.bp-page th,.bp-page li,.bp-page p,.bp-page dd{overflow-wrap:break-word;word-break:normal}
+.bp-page .bp-section table td:first-child,.bp-page .bp-section table th:first-child,.bp-page .bp-section table td:first-child a{overflow-wrap:normal!important;word-break:normal!important;white-space:nowrap}
+body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta,body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta span:not(.badge-off):not(.tqa-tag),body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta .ppc-ticket__arrow:not(.badge-off):not(.tqa-tag){color:#f3dc98!important}
+.bp-page .cc-steps li,.bp-page .cc-steps li *{color:#f7f4ec}
+.bp-page .cc-steps li a{color:#f0d38a!important}
+.bp-page .warn,.bp-page .usa-warn,.bp-page div.warn,.bp-page p.warn{background:#fff4d6!important;color:#3d2a00!important;border-left:4px solid #b8860b}
+.bp-page .warn *,.bp-page .usa-warn *{color:#3d2a00!important}
+.bp-page .warn a,.bp-page .usa-warn a{text-decoration:underline}
+.bp-page .usa-quick{background:#eef5ef!important;color:#13202a!important;border-left:4px solid #1e6b52}
+.bp-page .usa-quick *{color:#13202a!important}
+.bp-page .usa-quick h2{color:#0b2447!important}
+.bp-page .usa-quick a{color:#0d4666!important}
+.bp-page .bp-ticket .tqa-facts{list-style:none;margin:.4rem 0 .6rem;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:.55rem}
+.bp-page .bp-ticket .tqa-facts li{background:#fffdf6;border:1px solid #d9cba6;border-radius:10px;padding:.55rem .7rem;display:flex;flex-direction:column;gap:.15rem}
+.bp-page .bp-ticket .tqa-facts .k{font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#4a5a66}
+.bp-page .bp-ticket .tqa-facts .v{font-weight:800;color:#0b2447}
+.bp-page .bp-ticket .tqa-facts .d{font-size:.84rem;color:#2c3a44}
+.bp-page .bp-ticket .pcg-tagrow{margin:.2rem 0 .4rem}
+.bp-page .bp-ticket .tqa-tag{display:inline-block;background:#0b2447;color:#f7f0de;border-radius:999px;padding:.15rem .6rem;font-size:.74rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+.bp-page .bp-ticket .pcg-note{font-size:.84rem;color:#3b4a55}
+.bp-page .bp-ticket .tqa-warn{margin:.3rem 0 .5rem;padding:.45rem .7rem .45rem 1.6rem;background:#fbe3df;border:1px solid #e3a3a8;border-radius:8px;color:#7a1c24;font-weight:700}
+.bp-page .bp-ticket .tqa-warn li{color:#7a1c24}
+.bp-page .bp-ticket .tqa-cta{margin-top:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.bp-page .bp-ticket .bp-cta-btn.alt,.bp-page .bp-ticket a.alt{background:#0b2447;color:#f7f0de!important}
+.bp-page .ogm-ap-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.5rem}
+.bp-page .ogm-ap{border-radius:10px;padding:.5rem .7rem;line-height:1.35}
+.bp-page .ogm-ap--live{background:#e3f2ea;border:1.5px solid #1e6b52}
+.bp-page .ogm-ap--live a{color:#0b3d2c!important;text-decoration:none;font-weight:700}
+.bp-page .ogm-ap--live a:hover{text-decoration:underline}
+.bp-page .ogm-ap--soon{background:#ece7da;border:1.5px dashed #9a8c6a;color:#3b3426}
+.bp-page .ogm-ap__soon{display:inline-block;margin-left:.25rem;font-size:.76rem;font-weight:700;color:#4d4332;background:#e7e2d4;border:1px solid #c9be9f;border-radius:6px;padding:.05rem .4rem}
+.bp-page details.pcg-faq{border-top:1px solid rgba(19,32,42,.13);padding:.4rem 0}
+.bp-page details.pcg-faq summary{cursor:pointer;font-weight:700;color:#0b2447}
+@media (max-width:900px){.bp-page .ogm-pills{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}.bp-page .ogm-pills a{flex:0 0 auto;white-space:nowrap}}
+</style>
 </head>
 <body class="v-c pcc2-theme pcc2-l1"><a class="skip" data-i18n="site.skip" href="#main">Aller au contenu</a>
 <header class="top"><div class="wrap">
 <a aria-label="PetPolicyCheck — Accueil" class="brand" href="/fr/"><span class="lbadge"><img alt="PetPolicyCheck" height="48" src="/assets/img/logo-mark-header.png" width="62"/></span></a>
-<nav aria-label="Principal" class="nav menu" id="site-menu"><a data-i18n="site.nav.map" href="/fr/?view=map">Carte du monde</a><a href="/fr/countries/usa.html#federal">Lois</a><a href="/fr/vet-info/">Vétérinaire</a><a href="/fr/airlines/">Avion</a><a href="/fr/hotels/">Hôtel</a><a data-i18n="site.nav.grooming" href="/fr/grooming/">Toilettage</a><a data-i18n="site.nav.products" href="/products/gifts/" class="ppc-xmas-products" aria-label="Produits — Cadeaux de Noël pour animaux"><span class="ppc-xmas-lbl">Produits</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a data-i18n="site.nav.rides" href="/fr/taxi/">Trajets</a><span aria-hidden="true" class="nav-group-sep"></span><a data-i18n="site.nav.forum" href="/fr/forum/">Forum</a><a href="/fr/k9/">K9</a><a href="/fr/veterans/#service-dog-support">Chiens d’assistance</a><a class="nav-vet" data-i18n="site.nav.veterans" href="/fr/veterans/">Vétérans</a><a href="/adoptions/" data-i18n="site.nav.adoptions">Adoptions</a><a href="/news/" data-i18n="site.nav.news">News</a><a class="nav-biz" data-i18n="site.nav.pro" href="/fr/pro/">Pour les pros</a><a class="menu-only sub" href="/fr/#compare">Comparer</a><a class="menu-only sub" href="/fr/#gear">Guides</a><a class="menu-only sub" href="/fr/updates.html">Mises à jour</a><a class="menu-only sub" href="/fr/about.html">À propos</a></nav><button aria-controls="site-menu" aria-expanded="false" class="menu-btn" type="button"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><span data-i18n="site.nav.menu">Menu</span></button>
+<nav aria-label="Principal" class="nav menu" id="site-menu"><a data-i18n="site.nav.map" href="/fr/?view=map">Carte du monde</a><a href="/fr/countries/usa.html#federal">Lois</a><a href="/fr/vet-info/">Vétérinaire</a><a aria-current="page" href="/fr/airlines/">Avion</a><a href="/fr/hotels/">Hôtel</a><a data-i18n="site.nav.grooming" href="/fr/grooming/">Toilettage</a><a data-i18n="site.nav.products" href="/products/gifts/" class="ppc-xmas-products" aria-label="Produits — Cadeaux de Noël pour animaux"><span class="ppc-xmas-lbl">Produits</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a data-i18n="site.nav.rides" href="/fr/taxi/">Trajets</a><span aria-hidden="true" class="nav-group-sep"></span><a data-i18n="site.nav.forum" href="/fr/forum/">Forum</a><a href="/fr/k9/">K9</a><a href="/fr/veterans/#service-dog-support">Chiens d’assistance</a><a class="nav-vet" data-i18n="site.nav.veterans" href="/fr/veterans/">Vétérans</a><a href="/adoptions/" data-i18n="site.nav.adoptions">Adoptions</a><a href="/news/" data-i18n="site.nav.news">News</a><a class="nav-biz" data-i18n="site.nav.pro" href="/fr/pro/">Pour les pros</a><a class="menu-only sub" href="/fr/#compare">Comparer</a><a class="menu-only sub" href="/fr/#gear">Guides</a><a class="menu-only sub" href="/fr/updates.html">Mises à jour</a><a class="menu-only sub" href="/fr/about.html">À propos</a></nav><button aria-controls="site-menu" aria-expanded="false" class="menu-btn" type="button"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><span data-i18n="site.nav.menu">Menu</span></button>
 </div></header><script>(function(){function init(){var m=document.getElementById('site-menu');if(!m)return;
 var T=[].slice.call(document.querySelectorAll('.top .menu-btn,[data-menu-trigger]')),last=null;if(!T.length)return;
 function set(o,f,t){m.classList.toggle('open',o);T.forEach(function(x){x.setAttribute('aria-expanded',o?'true':'false')});if(o){last=t||T[0];if(f){var a=m.querySelector('a');if(a)a.focus({preventScroll:true})}}else if(f&&last)last.focus()}
@@ -126,21 +192,29 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList
 document.addEventListener('click',function(e){if(m.classList.contains('open')&&!m.contains(e.target))set(false)});
 m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap" id="main">
-<nav class="crumbs"><a href="/fr/">Accueil</a> › France</nav>
-<section class="tqa-hero pcg-hero"><p class="tqa-eyebrow">Ligne 1 · Guide pays</p>
-<h1>Règles de voyage avec un animal en France : entrée dans l’UE, douane et interdiction des chiens de catégorie</h1>
-<p class="tqa-sub">Règles officielles d’entrée des chiens et chats, avec sources et dates de vérification ci-dessous.</p></section>
-<section class="tqa-card pcg-express" aria-label="Résumé express et prochaines étapes"><p class="pcg-tagrow"><span class="tqa-tag">Résumé express</span> <span class="pcg-note">Tiré des règles officielles de cette page. Vérifiez toujours auprès de l’autorité et de votre compagnie avant le vol.</span></p>
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main id="main" class="wrap bp-page">
+<nav class="bp-crumbs"><a href="/fr/">Accueil</a> › France</nav>
+
+<section class="bp-ticket" aria-label="Résumé express et prochaines étapes">
+  <div class="bp-ticket__main">
+  <p class="bp-eyebrow">Ligne 1 · Guide pays</p>
+  <h1>Règles de voyage avec un animal en France : entrée dans l’UE, douane et interdiction des chiens de catégorie</h1>
+  <p class="bp-verified">Règles officielles d’entrée des chiens et chats, avec sources et dates de vérification ci-dessous.</p>
+<p class="pcg-tagrow"><span class="tqa-tag">Résumé express</span> <span class="pcg-note">Tiré des règles officielles de cette page. Vérifiez toujours auprès de l’autorité et de votre compagnie avant le vol.</span></p>
 <ul class="tqa-facts"><li><span class="k">Puce</span><span class="v">ISO, avant le vaccin</span><span class="d">Posée avant ou le jour même du vaccin antirabique</span></li><li><span class="k">Rage et titrage</span><span class="v">12 semaines + 21 jours</span><span class="d">Pas de titrage depuis les États-Unis, le Canada, le Mexique ou la G.-B. ; pays non listés (ex. Corée) : titrage + 3 mois</span></li><li><span class="k">Délais</span><span class="v">Certificat UE : 10 jours</span><span class="d">Valable 10 jours jusqu’aux contrôles ; documents en français ou bilingues</span></li><li><span class="k">Quarantaine</span><span class="v">Seulement si non conforme</span><span class="d">Les agents peuvent ordonner le refoulement, la quarantaine ou l’euthanasie aux frais du propriétaire</span></li></ul><ul class="tqa-warn"><li>Chiens de catégorie 1 : importation et transit interdits</li></ul>
-<div class="tqa-cta"><a class="tqa-btn" href="/fr/countries/france-map.html">Ouvrir la carte interactive du pays</a><a class="tqa-btn" href="/fr/planner/">Planifier ce trajet</a></div></section>
+<div class="tqa-cta"><a class="bp-cta-btn" href="/fr/countries/france-map.html">Ouvrir la carte interactive du pays</a><a class="bp-cta-btn" href="/fr/planner/">Planifier ce trajet</a></div>
+  </div>
+</section>
+
+<nav class="ogm-pills" aria-label="Sur cette page"><a href="#federal" title="Règles d’entrée (ministère de l’Agriculture / Douanes)">Règles d’entrée (ministère de l’Agricult…</a><a href="#origins" title="En provenance des États-Unis, de la Corée du Sud ou de l’UE">En provenance des États-Unis, de la Coré…</a><a href="#entry-points" title="Par où entrer">Par où entrer</a><a href="#return" title="Retour aux États-Unis">Retour aux États-Unis</a><a href="#taxi" title="Taxi et VTC">Taxi et VTC</a><a href="#bus" title="Bus, métro, RER et tramway (RATP)">Bus, métro, RER et tramway (RATP)</a><a href="#train" title="Train (SNCF et Eurostar)">Train (SNCF et Eurostar)</a><a href="#hubs" title="5 aéroports sur la carte">5 aéroports sur la carte</a><a href="#airlines" title="Vols — compagnies françaises et entrée en France">Vols — compagnies françaises et entrée e…</a><a href="#hotels" title="Hôtels">Hôtels</a><a href="#parks" title="Parcs et espaces pour chiens">Parcs et espaces pour chiens</a><a href="#vets" title="Vétérinaires">Vétérinaires</a><a href="#grooming" title="Toilettage">Toilettage</a><a href="#k9" title="K9 et chiens d’assistance">K9 et chiens d’assistance</a><a href="#faq" title="FAQ">FAQ</a><a href="#airport-guides" title="Aéroports internationaux (entrée animaux)">Aéroports internationaux (entrée animaux)</a></nav>
+
 <p class="lead">La France applique les règles de l’UE relatives à l’entrée des animaux, avec des règles nationales supplémentaires (documents en français, dent adulte pour les chiens venant de pays tiers, et interdiction d’importer ou de faire transiter des chiens de catégorie 1). Le cadre de l’UE en vigueur depuis le 22 avril 2026 est le règlement délégué (UE) 2026/131 et le règlement d’exécution (UE) 2026/705. Vérifié le 10 novembre 2026. Vérifiez toujours auprès du ministère, de la douane et de votre compagnie avant votre vol.</p>
 <p class="small">Chaque règle d’entrée ci-dessous porte l’étiquette <span class="badge-off">Règle officielle</span>. Rien sur cette page ne porte l’étiquette « Vérifié sur le terrain ». La page FAQ du ministère français est datée du 11 juin 2025 et cite encore les anciens règlements (UE) 576/2013 et 577/2013 — nous le signalons chaque fois que cela a de l’importance.</p>
 <div class="warn" id="uk-eu-sps-update">
   <p><span class="badge-off">Mise à jour officielle · 21 nov. 2026</span> <strong>Accord SPS Royaume-Uni–UE annoncé (pas encore en vigueur) :</strong> Le 20 novembre 2026, le Royaume-Uni et l’UE ont conclu les négociations sur un accord sanitaire et phytosanitaire (SPS) et indiqué qu’ils visent une application à partir du <strong>1er mars 2028</strong>, sous réserve des procédures britanniques et européennes. Selon les orientations du DEFRA, un <strong>passeport pour animal valable pour plusieurs voyages</strong> entre la Grande-Bretagne et l’UE remplacera alors l’Animal Health Certificate (AHC) exigé à chaque trajet. <strong>Ce passeport multi-usage n’est pas encore disponible</strong> (il ne peut être ni obtenu ni utilisé avant le 1er mars 2028). <strong>D’ici là, les règles actuelles restent inchangées et l’AHC reste obligatoire</strong> pour voyager avec un animal de Grande-Bretagne vers l’UE (les résidents d’Irlande du Nord peuvent toujours entrer dans l’UE avec un passeport européen pour animal de compagnie).</p>
   <p>Sources officielles (20 novembre 2026) : <a href="https://www.gov.uk/government/publications/ukeu-summit-2026-key-documents/uk-eu-summit-2026-joint-statement-html" rel="noopener" target="_blank">Déclaration conjointe du sommet Royaume-Uni–UE (GOV.UK)</a> · <a href="https://data.consilium.europa.eu/doc/document/ST-16174-2026-INIT/en/pdf" rel="noopener" target="_blank">Conseil de l’UE ST 16174/26 (PDF)</a> · <a href="https://www.gov.uk/government/publications/ukeu-summit-2026-key-documents/uk-eu-summit-2026-explainer-sps-html" rel="noopener" target="_blank">Note explicative SPS (GOV.UK)</a> · <a href="https://www.gov.uk/guidance/pet-animals-preparing-for-changes" rel="noopener" target="_blank">DEFRA : Pet animals: preparing for changes</a>.</p>
 </div>
-<section id="federal">
+<section id="federal" class="bp-section">
 <h2>Règles d’entrée (ministère de l’Agriculture / Douanes)</h2>
 <p>Autorité : <a href="https://agriculture.gouv.fr/faq-modalites-dimportation-des-animaux-de-compagnie-en-provenance-de-pays-tiers" rel="noopener" target="_blank">FAQ du ministère de l’Agriculture — importer des animaux de compagnie depuis des pays tiers</a> (page datée du 11 juin 2025) et <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F35788" rel="noopener" target="_blank">Service-Public F35788</a> (vérifié le 23 juillet 2026). Tableau des pays listés par l’UE : <a href="https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en" rel="noopener" target="_blank">page de la liste de la Commission européenne</a> (dateModified 7 juillet 2026).</p>
 <h3>Chiens</h3>
@@ -172,7 +246,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><span class="badge-off">Règle officielle</span> Les chats Bengal ou Savannah des générations F1 à F4 sont considérés comme non domestiques (CITES / autorisation spéciale). À partir de la génération F5 et avec un pedigree reconnu, ils sont considérés comme des chats domestiques. <a href="https://agriculture.gouv.fr/faq-modalites-dimportation-des-animaux-de-compagnie-en-provenance-de-pays-tiers" rel="noopener" target="_blank">FAQ du ministère</a></li>
 </ul>
 </section>
-<section id="origins">
+<section id="origins" class="bp-section">
 <h2>En provenance des États-Unis, de la Corée du Sud ou de l’UE</h2>
 <h3>Depuis les États-Unis</h3>
 <ul>
@@ -191,42 +265,42 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <li><span class="badge-off">Règle officielle</span> Depuis un État membre de l’UE : au moins 15 semaines, identifié, vacciné contre la rage (primovaccination à 12 semaines ou plus, valable 3 semaines après la première injection) et accompagné d’un passeport européen pour animaux de compagnie valable. <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F35788" rel="noopener" target="_blank">F35788</a> <span class="small">Vérifié le 23 juillet 2026 ; contrôlé le 10 nov. 2026</span></li>
 </ul>
 </section>
-<section id="entry-points">
+<section id="entry-points" class="bp-section">
 <h2>Par où entrer</h2>
 <ul>
 <li><span class="badge-off">Règle officielle</span> Depuis un pays tiers, l’animal doit passer par un point d’entrée des voyageurs. Présentez-vous spontanément à la douane avec les documents originaux. N’envoyez pas les documents à l’avance et ne prenez pas de rendez-vous en douane. <a href="https://agriculture.gouv.fr/faq-modalites-dimportation-des-animaux-de-compagnie-en-provenance-de-pays-tiers" rel="noopener" target="_blank">FAQ du ministère</a></li>
 <li><span class="badge-off">Règle officielle</span> Le transit par la France compte tout de même comme une entrée dans l’UE : l’animal doit respecter les règles de l’UE. Le transit d’un chien de catégorie 1 par la France est interdit. <a href="https://agriculture.gouv.fr/faq-modalites-dimportation-des-animaux-de-compagnie-en-provenance-de-pays-tiers" rel="noopener" target="_blank">Source</a></li>
 </ul>
 </section>
-<section id="breeds">
+<section id="breeds" class="bp-section">
 <h3>Chiens de catégorie 1 et de catégorie 2</h3>
 <div class="warn">
 <p><span class="badge-off">Règle officielle</span> Catégorie 1 (« chiens d’attaque » : chiens non inscrits au LOF de morphotype American Staffordshire Terrier / « pit-bulls », Mastiff / « boerbulls » ou Tosa) : l’importation <em>et</em> le transit en France sont interdits (Code rural L211-15 / L215-2). L’achat, la vente, le don ou l’introduction d’un chien de catégorie 1 constitue une infraction (la page du ministère datée du 23 juillet 2026 mentionne 6 mois d’emprisonnement et 15 000 € d’amende). <a href="https://agriculture.gouv.fr/les-chiens-de-categorie-1-et-2-et-les-chiens-dangereux" rel="noopener" target="_blank">Ministère — chiens catégorisés</a> · <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F1839" rel="noopener" target="_blank">Service-Public F1839</a> (désormais la page consacrée aux chiens catégorisés, vérifiée le 7 novembre 2025) · <a href="https://www.douane.gouv.fr/sites/default/files/2026-07/23/Fiche%20chiens%20de%20cat%C3%A9gorie%201%20et%202.pdf" rel="noopener" target="_blank">PDF de la Douane (juillet 2026)</a></p>
 <p><span class="badge-off">Règle officielle</span> Catégorie 2 (American Staffordshire Terrier, Rottweiler ou Tosa inscrits au LOF, ainsi que les chiens de type Rottweiler sans pedigree) : l’importation est autorisée si le propriétaire dispose des documents français requis pour la catégorie 2 (permis de détention et obligations associées). Le Staffordshire Bull Terrier (« Staffie ») est une race différente et n’est pas un chien catégorisé. La ressemblance ne suffit pas automatiquement — c’est un vétérinaire qui détermine le morphotype. Le ministère recommande une attestation signée, traduite en français si nécessaire, indiquant que le chien ne relève pas des catégories de l’annexe de l’arrêté du 27 avril 1999 ; les agents peuvent toutefois procéder à un nouvel examen.</p>
 </div>
 </section>
-<section id="return">
+<section id="return" class="bp-section">
 <h2>Retour aux États-Unis</h2>
 <p><span class="badge-off">Règle officielle</span> CDC : tout chien entrant aux États-Unis doit disposer d’un reçu du CDC Dog Import Form, avoir 6 mois ou plus, porter une puce électronique et paraître en bonne santé. La France ne figure pas sur la liste du CDC des pays à haut risque de rage canine, à condition que le chien n’ait pas séjourné dans un pays à haut risque au cours des 6 derniers mois. Chats : ils doivent paraître en bonne santé au niveau fédéral ; les règles des États et des compagnies s’appliquent toujours. Un passeport européen pour animaux ne remplace pas le CDC Dog Import Form pour les chiens. <a href="https://www.cdc.gov/importation/dogs/rabies-free-low-risk-countries.html" rel="noopener" target="_blank">CDC</a> · <a href="https://www.aphis.usda.gov/pet-travel/another-country-to-us-import/cats" rel="noopener" target="_blank">APHIS chats</a> <span class="small">Vérifié le 10 nov. 2026</span></p>
 <p>Les pages de l’APHIS consacrées à la France et du CDC que nous avons consultées n’indiquent pas qu’un certificat de sortie français/européen soit obligatoire pour le seul retour aux États-Unis — vérifiez auprès de votre compagnie et d’un vétérinaire français si on vous le demande.</p>
 </section>
-<section id="taxi">
+<section id="taxi" class="bp-section">
 <h2>Taxi et VTC</h2>
 <h3>Uber Pet (France)</h3>
 <p><span class="badge-off">Règle officielle</span> Uber publie une page passagers Uber Pet pour la France. Lorsque l’option apparaît dans l’application, vous pouvez demander une course acceptant les animaux. Selon Uber, vous pouvez voyager avec 3 passagers et 1 animal au maximum, et emmener un animal par course, par exemple un chien ou un chat ; la disponibilité peut varier selon le lieu. Utilisez une laisse, un harnais ou un sac de transport pour un chien ou un chat ; les autres animaux doivent voyager dans un sac de transport. Uber indique que les courses peuvent comporter un supplément par rapport aux autres options, et que des frais de nettoyage peuvent s’appliquer si l’animal laisse des déjections, beaucoup de poils ou cause des dégâts. La page passagers n’indique pas de montant fixe de supplément — vérifiez le prix affiché à l’avance dans l’application. (Les suppléments destinés aux chauffeurs ne sont pas présentés comme le supplément passager.) Vous n’avez pas besoin de choisir Uber Pet lorsque vous voyagez avec un animal d’assistance ; vous pouvez demander n’importe quelle option de course. <a href="https://www.uber.com/fr/fr/ride/uber-pet/" rel="noopener" target="_blank">Uber Pet (France)</a> <span class="small">Vérifié le 10 nov. 2026</span></p>
 <p><span class="badge-off">Règle officielle</span> Service-Public F35787 (vérifiée le 13 mars 2026 ; consultée le 10 novembre 2026) : les chiens guides et chiens d’assistance accompagnant une personne titulaire d’une carte mobilité inclusion (CMI) portant les mentions « invalidité » et « priorité » sont admis dans les commerces et, plus généralement, dans tous les lieux ouverts au public, dans les transports, ainsi que dans les lieux de travail, de formation et les établissements scolaires. Il en va de même lorsque le chien est avec la personne chargée de son éducation pendant sa formation. La présence du chien ne doit entraîner aucun supplément (la page cite l’exemple des trains). Refuser l’accès aux lieux ouverts au public est puni d’une amende pouvant aller jusqu’à 450 € pour une personne physique et 2 250 € pour une personne morale (loi n° 87-588 du 30 juillet 1987, article 88 ; article R241-23 du Code pénal). La page ne crée aucune obligation pour les taxis ordinaires d’accepter un chien ou un chat de compagnie. <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F35787" rel="noopener" target="_blank">Service-Public F35787</a> <span class="small">Vérifié le 13 mars 2026 ; contrôlé le 10 nov. 2026</span></p>
 </section>
-<section id="bus">
+<section id="bus" class="bp-section">
 <h2>Bus, métro, RER et tramway (RATP)</h2>
 <p><span class="badge-off">Règle officielle</span> Page de la RATP « Voyager avec un animal » (modifiée le 28 août 2026 ; consultée le 10 novembre 2026) : les petits animaux (la page cite les chats, les petits chiens, les lapins et les rongeurs) voyagent gratuitement sur tout le réseau dans un sac, un panier ou une caisse fermés et adaptés à leur taille. Les chiens plus grands ne sont acceptés que dans le métro et le RER (pas dans les bus ni les tramways), gratuitement, et doivent être muselés et tenus en laisse. Les chiens d’assistance et chiens guides sont admis partout gratuitement, sans muselière, en laisse et avec un harnais d’identification ; un agent peut demander un justificatif. Les chiens de catégorie 1 et de catégorie 2 ne sont pas admis (sous peine d’amende). Un animal hors d’un contenant adapté, ou un grand chien sans muselière, peut aussi vous exposer à une amende. <a href="https://www.ratp.fr/aide-contact/questions/preparer-mon-trajet/voyage-en-regle/voyager-animal" rel="noopener" target="_blank">RATP : voyager avec un animal</a> <span class="small">Modifié le 28 août 2026 ; contrôlé le 10 nov. 2026</span></p>
 </section>
-<section id="train">
+<section id="train" class="bp-section">
 <h2>Train (SNCF et Eurostar)</h2>
 <p><span class="badge-off">Règle officielle</span> TGV INOUI (national) : un petit animal voyage dans un sac ou un panier fermé ne dépassant pas 45 × 30 × 25 cm, sur vos genoux ou à vos pieds ; un chien plus grand doit être tenu en laisse, muselé et rester à vos pieds. La page TGV INOUI indique un tarif national de 10 € par TGV INOUI. SNCF Connect indique « à partir de 10€ » pour chaque train emprunté, et deux animaux au maximum par voyageur. INTERCITÉS de nuit : 19 € en places assises ; les animaux ne sont pas admis en voiture-couchettes, sauf les chiens d’assistance. OUIGO : 10 € quel que soit le poids. Les animaux ne sont pas acceptés sur les trains Eurostar vers l’Angleterre, sauf les chiens d’assistance. <a href="https://www.tgvinoui.sncf/voyager/preparer-votre-voyage/avec-un-animal-de-compagnie" rel="noopener" target="_blank">TGV INOUI</a> · <a href="https://www.sncf-connect.com/aide/voyager-avec-un-animal" rel="noopener" target="_blank">SNCF Connect</a> <span class="small">Vérifié le 10 nov. 2026</span></p>
 <p>Les pages SNCF Connect et TGV INOUI consultées le 10 novembre 2026 n’indiquent pas de limite de poids de 6 kg — elle n’est donc pas publiée ici comme règle officielle. (Eurostar publie bien sa propre règle de 6 kg / 45 × 30 × 25 cm, de type cabine, sur les liaisons continentales autorisées — il s’agit d’un chiffre d’Eurostar, pas d’un chiffre de la SNCF pour les trajets intérieurs.)</p>
 <p><span class="badge-off">Règle officielle</span> Eurostar (page de l’opérateur, vérifiée le 10 novembre 2026), plus strict qu’une règle générale de la SNCF pour les trajets intérieurs : les animaux ne sont pas admis dans les trains vers et depuis Londres, dans les trains entre Bruxelles ou les Pays-Bas et Lille, ni sur Eurostar Sun and Snow. Ils sont les bienvenus sur les autres liaisons Eurostar entre la Belgique, la France, l’Allemagne et les Pays-Bas. Sur ces liaisons autorisées, les petits animaux domestiques de moins de 6 kg voyagent gratuitement dans un sac de transport ne dépassant pas 45 × 30 × 25 cm ; les chiens plus grands nécessitent un billet « chien » à prix unique de 30 €, acheté auprès du chef de bord, et doivent être tenus en laisse et muselés. Les chiens et chats guides et d’assistance voyagent toujours gratuitement. Pour les animaux d’assistance sur les trains de Londres, contactez Eurostar au moins 24 heures à l’avance (gratuit ; quatre animaux d’assistance au maximum par train ; présentez-vous 60 minutes à l’avance). Les chiens dangereux figurant sur la liste britannique des types interdits et les chiens français de catégorie 1 et 2 sont refusés sur tous les trains Eurostar. <a href="https://www.eurostar.com/uk-en/travel-info/travel-planning/travel-with-pets" rel="noopener" target="_blank">Eurostar : voyager avec des animaux</a> · <a href="https://www.eurostar.com/uk-en/travel-info/travel-planning/assistance-dogs" rel="noopener" target="_blank">Eurostar : chiens et chats d’assistance</a></p>
 </section>
-<section id="hubs">
+<section id="hubs" class="bp-section">
 <aside aria-label="Pet Desk pour les professionnels" class="ppc-pro-banner" data-dept="pro" role="complementary">
 <div class="ppc-pro-banner__inner">
 <p class="ppc-pro-banner__eyebrow">Pour les professionnels du voyage</p>
@@ -240,7 +314,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </div>
 </aside>
 <h2>5 aéroports sur la carte</h2>
-<div class="tablewrap"><table>
+<div class="tablewrap bp-tbl-wrap"><table class="bp-tbl">
 <thead><tr><th>Aéroport</th><th>Ville / région</th><th>Notes sur les animaux</th><th>Exemple de vétérinaire</th></tr></thead>
 <tbody>
 <tr><td><a href="https://www.parisaeroport.fr/en/roissy-charles-de-gaulle" rel="noopener" target="_blank">CDG</a></td><td>Paris (Roissy) · Île-de-France</td><td>Des espaces sanitaires pour chiens au T2F (côté ville) et au T2E (côté piste) ont été signalés par des sites tiers — non vérifiés sur parisaeroport.fr (pas de vérification sur le terrain).</td><td><a href="https://www.vet-alfort.fr/services-cliniques/hopital-des-animaux-de-compagnie/infos-pratiques" rel="noopener" target="_blank">CHUVA — École nationale vétérinaire d’Alfort</a></td></tr>
@@ -251,7 +325,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </tbody>
 </table></div>
 </section>
-<section id="airlines">
+<section id="airlines" class="bp-section">
 <h2>Vols — compagnies françaises et entrée en France</h2>
 <p>Les règles de cabine et de soute des compagnies sont distinctes des règles d’entrée en France (puce, vaccination antirabique, titrage selon le statut listé ou non listé, certificat ou passeport de l’UE, documents en français, dent adulte pour les chiens venant de pays tiers, interdiction d’importation et de transit des chiens de catégorie 1). Un animal accepté par la compagnie peut tout de même être refoulé à la frontière.</p>
 <h3>Air France</h3>
@@ -261,31 +335,31 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p><span class="badge-off">Règle officielle</span> Cabine : chiens et chats dans un sac de transport officiel souple (pas en plastique rigide), 40 × 30 × 24 cm au maximum, 8 kg au maximum sac compris, âge minimal 15 semaines. L’animal doit rester dans le sac fermé sous le siège ; vous ne pouvez ni l’ouvrir ni le déplacer pendant le vol. Si deux personnes de votre groupe voyagent chacune avec un animal, elles ne peuvent pas être assises sur la même rangée. En plus de l’animal, vous pouvez emporter un bagage à main. Les animaux de soutien émotionnel et les petits rongeurs (hamsters, lapins, cochons d’Inde, etc.) ne sont pas acceptés. Prix publié sur la page de l’opérateur : si le numéro de vol commence par HV, 50 € par animal et par vol aller simple ; s’il commence par TO, entre 60 € et 180 € par animal et par vol aller simple. <a href="https://www.transavia.com/help/en-eu/children-pets-groups/pets-on-board/cabin" rel="noopener" target="_blank">Transavia : animal en cabine</a> <span class="small">Vérifié le 10 nov. 2026</span></p>
 <p><span class="badge-off">Règle officielle</span> Caisse pour la soute : 102 × 69 × 76 cm au maximum ; 75 kg au maximum animal compris ; règles des caisses rigides de type IATA (fibre de verre ou plastique rigide ; pas de caisses en bois, à barreaux métalliques ni en grillage soudé ; fermeture centrale ; autres détails de construction sur la page). Détails de la politique à venir. <a href="https://www.transavia.com/help/en-eu/children-pets-groups/pets-on-board/terms-and-conditions-pets-in-hold" rel="noopener" target="_blank">Transavia : animaux en soute</a></p>
 </section>
-<section id="hotels">
+<section id="hotels" class="bp-section">
 <h2>Hôtels</h2>
 <p><span class="badge-off">Règle officielle</span> Accor publie des listes officielles d’hôtels acceptant les animaux en France. La page ibis / ibis Styles / ibis budget (consultée le 10 novembre 2026) accueille les chiens et les chats dans la chambre et dans les espaces communs (en laisse et sous surveillance dans les espaces communs ; pas sur les meubles ; pas dans les zones de cuisine) et indique que de « petits frais [sont] facturés par nuit », les équipements et les frais dépendant de la politique de chaque hôtel. Elle ne publie pas de montant unique en euros pour tout le groupe. <a href="https://all.accor.com/a/en/destination/country/hotels-france-pfr/pet-friendly.html" rel="noopener" target="_blank">Accor : hôtels acceptant les animaux en France</a> · <a href="https://ibis.accor.com/en/hub-offers/ena-pet-friendly.html" rel="noopener" target="_blank">Hôtels ibis acceptant les animaux</a> <span class="small">Vérifié le 10 nov. 2026</span></p>
 </section>
-<section id="parks">
+<section id="parks" class="bp-section">
 <h2>Parcs et espaces pour chiens</h2>
 <p><span class="badge-off">Règle officielle</span> La page de la Ville de Paris « Les chiens à Paris » (mise à jour le 2 septembre 2026 ; consultée le 10 novembre 2026) indique que les animaux tenus en laisse peuvent entrer dans 165 espaces verts signalés comme accessibles aux chiens. Sur ces sites, ils peuvent emprunter les allées et doivent rester hors des pelouses et des massifs. En décembre 2025, la ville a ajouté d’autres espaces, dont le parc Monceau (8e), le square de la place Pasdeloup (11e) et le parc de Bercy (12e). Il existe 45 espaces canins où les chiens peuvent être lâchés. Des espaces de liberté plus vastes, de plus d’un hectare, existent dans le bois de Boulogne et le bois de Vincennes. Les chiens ne sont pas admis sur la Petite Ceinture. Sur la voie publique, un chien doit être tenu en laisse. Vous devez ramasser les déjections de votre chien ; l’amende indiquée en cas de manquement est de 135 €. Les chiens sont interdits dans les cimetières, sauf les chiens guides et d’assistance (y compris en formation), qui sont admis partout. <a href="https://www.paris.fr/pages/les-chiens-a-paris-33527" rel="noopener" target="_blank">paris.fr : Les chiens à Paris</a> <span class="small">Mise à jour le 02/09/2026 ; contrôlé le 10 nov. 2026</span></p>
 </section>
-<section id="vets">
+<section id="vets" class="bp-section">
 <h2>Vétérinaires</h2>
 <p>Des exemples de cliniques pour chaque aéroport figurent dans le tableau des aéroports ci-dessus. Après l’arrivée, les chiens et les chats doivent toujours être enregistrés auprès de l’I-Cad dans les 7 jours (voir les règles d’entrée).</p>
 </section>
-<section id="grooming">
+<section id="grooming" class="bp-section">
 <h2>Toilettage</h2>
 <p>Les salons parisiens pratiquent souvent des tarifs « sur devis ». Two Tails indique ne jamais administrer de médicaments ni de sédatifs (la sédation relève uniquement d’un vétérinaire). Woof and Love accueille chiens et chats. Aucun salon n’est marqué « Vérifié sur le terrain », et aucune des pages consultées n’indique si un certificat antirabique américain ou coréen est accepté — appelez à l’avance. <a href="https://www.twotails.fr/content/toilettage.html" rel="noopener" target="_blank">Two Tails</a> · <a href="https://woofandlove.com/" rel="noopener" target="_blank">Woof and Love</a></p>
 <p>Aucune page de salon de toilettage supplémentaire n’a été ajoutée lors de cette mise à jour des sections pratiques. Détails de la politique à venir.</p>
 <p>Consultez aussi l’<a href="/fr/grooming/">annuaire du toilettage</a>.</p>
 </section>
-<section id="k9">
+<section id="k9" class="bp-section">
 <h2>K9 et chiens d’assistance</h2>
 <p><span class="badge-off">Règle officielle</span> Service-Public F35787 (vérifiée le 13 mars 2026) : les chiens guides et chiens d’assistance accompagnant une personne titulaire d’une carte mobilité inclusion (CMI) portant les mentions « invalidité » et « priorité » sont admis dans les commerces et, plus généralement, dans tous les lieux ouverts au public, dans les transports, ainsi que dans les lieux de travail, de formation et les établissements scolaires. Il en va de même lorsque le chien est avec la personne chargée de son éducation pendant sa formation. La présence du chien ne doit entraîner aucun supplément. Refuser l’accès aux lieux ouverts au public est puni d’une amende pouvant aller jusqu’à 450 € pour une personne physique et 2 250 € pour une personne morale (loi n° 87-588 du 30 juillet 1987, article 88 ; article R241-23 du Code pénal). Consultez la section taxi ci-dessus. <a href="https://www.service-public.gouv.fr/particuliers/vosdroits/F35787" rel="noopener" target="_blank">Service-Public F35787</a> <span class="small">Vérifié le 13 mars 2026 ; contrôlé le 14 nov. 2026</span></p>
 <p>Sur le réseau RATP, les chiens d’assistance et chiens guides sont admis partout gratuitement, sans muselière, en laisse et avec un harnais d’identification ; un agent peut demander un justificatif. Dans les trains SNCF, les chiens d’assistance font exception là où les animaux ordinaires sont refusés (par exemple en voiture-couchettes INTERCITÉS de nuit et sur les trains Eurostar vers l’Angleterre). Pour un animal d’assistance sur un train Eurostar vers ou depuis Londres, contactez la compagnie au moins 24 heures à l’avance (gratuit ; quatre animaux d’assistance au maximum par train). Air France transporte les chiens d’assistance ; elle demande de faire la demande de réservation 96 heures à l’avance pour les chiens d’assistance vers ou depuis le Royaume-Uni et les Émirats arabes unis, et les chiens d’assistance peuvent rester avec vous, en laisse, dans les salons Air France. Les détails et les liens figurent dans les sections bus, train et vols ci-dessus.</p>
 <p>Le guide de la Commission européenne sur l’introduction d’un animal dans l’UE depuis un pays tiers ne prévoit pas de dérogation sanitaire distincte pour les chiens de travail ou de police. Un chien militaire ou de détection qui ne voyage pas en tant que chien d’assistance reconnu doit tout de même respecter les règles d’entrée ordinaires (puce, vaccination antirabique, titrage si le pays n’est pas listé, certificat ou passeport de l’UE, et point d’entrée des voyageurs désigné). Adressez-vous à l’autorité française compétente si vous avez besoin d’un arrangement particulier pour un chien de travail officiel. Consultez <a href="https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en" rel="noopener" target="_blank">Commission européenne : introduire un animal de compagnie dans l’UE depuis un pays tiers</a> · le <a href="/fr/k9/">guide K9</a>. <span class="small">Vérifié le 14 nov. 2026</span></p>
 </section>
-<section id="faq">
+<section id="faq" class="bp-section">
 <h2>FAQ</h2>
 
 <details class="pcg-faq"><summary>Faut-il un titrage antirabique pour la France depuis les États-Unis ?</summary>
@@ -304,7 +378,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p>La fiche F1839 explique désormais les règles de détention d’un chien catégorisé (vérifiée le 7 novembre 2025). La fiche Service-Public actuelle sur le retour en France d’un chien ou d’un chat depuis l’étranger est la F35788 (vérifiée le 23 juillet 2026).</p>
 </details>
 </section>
-<section id="usa-route-guide">
+<section id="usa-route-guide" class="bp-section">
 <aside class="plink-callout" data-plink-callout="1">
 <p>Guides associés</p>
 <div class="plink-row">
@@ -313,6 +387,10 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </aside>
 </section>
 <p class="disc">Ceci n’est pas un avis juridique ni vétérinaire. Les règles changent ; vérifiez auprès du ministère et de la douane français, sur les pages de la Commission européenne, auprès de l’USDA APHIS et du CDC pour les voyageurs américains, et auprès de votre compagnie aérienne.</p>
+<section class="bp-section ogm-airports" id="airport-guides">
+  <h2>Aéroports internationaux (entrée animaux)</h2>
+  <ul class="ogm-ap-list"><li class="ogm-ap ogm-ap--live"><a href="/fr/airport/CDG/"><strong>Paris Charles de Gaulle Airport (<span translate="no">CDG</span>)</strong> <span aria-hidden="true">→</span></a></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Bordeaux-Mérignac Airport (<span translate="no">BOD</span>)</span> <span class="ogm-ap__soon">Fiche bientôt disponible</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">EuroAirport Basel-Mulhouse-Freiburg (<span translate="no">BSL</span>)</span> <span class="ogm-ap__soon">Fiche bientôt disponible</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Paris Beauvais-Tillé Airport (<span translate="no">BVA</span>)</span> <span class="ogm-ap__soon">Fiche bientôt disponible</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Lyon-Saint-Exupéry Airport (<span translate="no">LYS</span>)</span> <span class="ogm-ap__soon">Fiche bientôt disponible</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Marseille Provence Airport (<span translate="no">MRS</span>)</span> <span class="ogm-ap__soon">Fiche bientôt disponible</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Nice Côte d'Azur Airport (<span translate="no">NCE</span>)</span> <span class="ogm-ap__soon">Fiche bientôt disponible</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Nantes Atlantique Airport (<span translate="no">NTE</span>)</span> <span class="ogm-ap__soon">Fiche bientôt disponible</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Paris Orly Airport (<span translate="no">ORY</span>)</span> <span class="ogm-ap__soon">Fiche bientôt disponible</span></li><li class="ogm-ap ogm-ap--soon"><span class="ogm-ap__name">Toulouse-Blagnac Airport (<span translate="no">TLS</span>)</span> <span class="ogm-ap__soon">Fiche bientôt disponible</span></li></ul>
+</section>
 <aside class="ppc-trip-pass" id="us-france-trip-pass" aria-label="US to France A-to-Z Trip Pass (PDF en anglais)">
 <p class="ppc-trip-pass__note">PDF de 13 pages en anglais · US → France A-to-Z Trip Pass · $14.99</p>
 <p class="ppc-trip-pass__sum">Calendrier inversé, règles USDA/UE d’octobre 2026, guide compagnies aériennes et CDG, liste de contrôle vétérinaire.</p>
@@ -328,10 +406,13 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <div><h4 data-i18n="site.foot.shop">Boutique et communauté</h4><ul><li><a data-i18n="site.nav.products" href="/fr/products/">Produits</a></li><li><a data-i18n="nav.forum" href="/fr/forum/">Forum</a></li><li><a data-i18n="site.foot.stories" href="/fr/forum/pet-travel-stories/">Récits</a></li><li><a data-i18n="site.foot.pro" href="/fr/pro/">B2B Pet Desk</a></li></ul></div>
 <div><h4 data-i18n="site.foot.aboutcol">À propos</h4><ul><li><a data-i18n="site.foot.about" href="/fr/about.html">À propos et mentions légales</a></li><li><a data-i18n="site.foot.terms" href="/fr/terms.html">Conditions</a></li><li><a data-i18n="site.foot.refund" href="/fr/refund-policy.html">Politique de remboursement</a></li><li><a data-i18n="site.foot.privacy" href="/fr/privacy.html">Confidentialité</a></li><li><a data-i18n="site.foot.contact" href="/fr/contact.html">Contact</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">Notre blog de voyage</a></li></ul></div>
 </div>
-<div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. Tous droits réservés. Les contenus, données, visuels et images ne peuvent être copiés ni reproduits sans autorisation écrite. Voir les <a href="/fr/terms.html">Conditions</a>.</p></div></footer>
+<div class="wrap"><p class="disc"><span data-i18n="site.foot.aff">En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises.</span> © 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/fr/terms.html">Terms</a>.</p></div></footer>
 <script defer="" src="/assets/site-search.js?v=20261207name1"></script>
 <script defer="" src="/assets/ppc-header.js?v=20261110footerk9"></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261219p11"></script>
-<script src="/assets/js/ppc-metro.js?v=20261223lot2c" defer></script>
+<script src="/assets/js/ppc-metro.js?v=20261223pr58" defer></script>
 <script src="/assets/js/ppc-gumroad-click.js?v=20261214gc5" defer></script>
+<script>/* old-guide-migration 20261225: keep the sticky pill bar just under the sticky site header */
+(function(){function set(){var h=document.querySelector('header.top');var m=document.querySelector('.ppc-metro,.metro-strip');var top=0;if(h){var cs=getComputedStyle(h);if(cs.position==='sticky'||cs.position==='fixed')top=h.getBoundingClientRect().height;}document.documentElement.style.setProperty('--ogm-top',Math.round(top)+'px');}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',set);else set();window.addEventListener('resize',set);window.addEventListener('load',set);})();
+</script>
 </body></html>
