@@ -1132,6 +1132,24 @@
         "ja": "/ja/countries/taiwan.html",
         "ko": "/ko/countries/taiwan.html"
       }
+    },
+    "HK": {
+      "name": "Hong Kong (AFCD)",
+      "titer_required": false,
+      "note": "No from Group I and Group II (incl. continental U.S. and Hawaii); Yes from Group IIIA (RNATT >= 0.5 IU/mL). Hong Kong is excluded from the CDC high-risk entry \"China (excluding Hong Kong, Macau, and Taiwan)\".",
+      "required_for_entry": "No from Group I and Group II (incl. continental U.S. and Hawaii); Yes from Group IIIA (RNATT >= 0.5 IU/mL)",
+      "required_for_us_return_foreign_vaccinated": false,
+      "slug": "hong-kong",
+      "page": "/countries/hong-kong.html",
+      "pages": {
+        "en": "/countries/hong-kong.html",
+        "fr": "/fr/countries/hong-kong.html",
+        "de": "/de/countries/hong-kong.html",
+        "es": "/es/countries/hong-kong.html",
+        "it": "/it/countries/hong-kong.html",
+        "ja": "/ja/countries/hong-kong.html",
+        "ko": "/ko/countries/hong-kong.html"
+      }
     }
   },
   "_pages_note": "page/pages added by WD 15/12/2026 from file existence in site/ (country page of each language, else null). At integration, the loader can read site/assets/data/pcc-countries.json (planner branch) instead."

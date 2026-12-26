@@ -86,7 +86,7 @@ function guidePinXY(id,f){
   }
   return path.centroid(f);
 }
-Object.keys(GUIDES).forEach(function(id){var f=countries.find(function(c){return c.id===id});if(!f)return;var c=guidePinXY(id,f);
+Object.keys(GUIDES).forEach(function(id){var f=countries.find(function(c){return c.id===id});if(!f&&!(GUIDES[id]&&GUIDES[id].pin))return;var c=f?guidePinXY(id,f):proj(GUIDES[id].pin);
  var pin=g.append('g').attr('class','pin').attr('transform','translate('+c+')');marks.push([pin,c]);pin.style('cursor','pointer').on('click',function(){openCountry(id)});
  pin.append('circle').attr('class','ring').attr('r',6);pin.append('circle').attr('class','p').attr('r',5);
  var Gpin=GUIDES[id], lx=Gpin.label_dx!=null?Gpin.label_dx:(Gpin.label_left?-9:9), ly=Gpin.label_dy!=null?Gpin.label_dy:4;

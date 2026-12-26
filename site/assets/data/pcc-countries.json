@@ -596,6 +596,29 @@
         "ja": "/ja/countries/taiwan.html",
         "ko": "/ko/countries/taiwan.html"
       }
+    },
+    {
+      "slug": "hong-kong",
+      "code": "HK",
+      "names": {
+        "en": "Hong Kong",
+        "fr": "Hong Kong",
+        "de": "Hongkong",
+        "es": "Hong Kong",
+        "it": "Hong Kong",
+        "ja": "香港",
+        "ko": "홍콩"
+      },
+      "page": "/countries/hong-kong.html",
+      "pages": {
+        "en": "/countries/hong-kong.html",
+        "fr": "/fr/countries/hong-kong.html",
+        "de": "/de/countries/hong-kong.html",
+        "es": "/es/countries/hong-kong.html",
+        "it": "/it/countries/hong-kong.html",
+        "ja": "/ja/countries/hong-kong.html",
+        "ko": "/ko/countries/hong-kong.html"
+      }
     }
   ]
 }
