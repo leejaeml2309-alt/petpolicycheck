@@ -1113,6 +1113,24 @@
         "ja": "/ja/countries/turkey.html",
         "ko": "/ko/countries/turkey.html"
       }
+    },
+    "CO": {
+      "name": "Colombia (ICA)",
+      "titer_required": false,
+      "note": "No. Colombia is on the CDC high-risk list (Apr 15, 2026). Foreign-vaccinated dogs need a valid titer from a CDC-approved laboratory, or a 28-day quarantine reservation at a CDC-registered animal care facility.",
+      "required_for_entry": "No",
+      "required_for_us_return_foreign_vaccinated": true,
+      "slug": "colombia",
+      "page": "/countries/colombia.html",
+      "pages": {
+        "en": "/countries/colombia.html",
+        "fr": "/fr/countries/colombia.html",
+        "de": "/de/countries/colombia.html",
+        "es": "/es/countries/colombia.html",
+        "it": "/it/countries/colombia.html",
+        "ja": "/ja/countries/colombia.html",
+        "ko": "/ko/countries/colombia.html"
+      }
     }
   },
   "_pages_note": "page/pages added by WD 15/12/2026 from file existence in site/ (country page of each language, else null). At integration, the loader can read site/assets/data/pcc-countries.json (planner branch) instead."

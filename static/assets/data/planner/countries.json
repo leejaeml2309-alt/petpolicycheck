@@ -4489,5 +4489,38 @@
     "verified_date": "2026-12-24",
     "verification_status": "verified_official",
     "verification_as_stated": "Official rules verified live on vskn.tarimorman.gov.tr, aphis.usda.gov, cdc.gov and food.ec.europa.eu on 2026-12-24."
+  },
+  {
+    "id": "CO",
+    "name": "Colombia",
+    "page_url": "/countries/colombia.html",
+    "scope_as_stated": "Colombia (ICA) applies Resolution 00023102 of Nov 25, 2026, in force since Nov 26, 2026. Dogs and cats from the United States travel with a health certificate issued by a USDA-accredited veterinarian and endorsed by USDA APHIS, which accepts digital endorsement through VEHCS; the certificate is issued no more than 10 calendar days before entry. The certificate records a microchip readable by HDX or FDX-B readers (15 digits), now mandatory for pets of all ages. Pets are older than 3 months, have at least one rabies vaccine, and received internal and external parasite treatment within 60 days. Before arrival, the traveler files the inspection request in SISPAP, and at the ICA office of the arrival airport the official veterinarian issues the Sanitary Inspection Certificate (CIS). Pit bull-type breeds and their crosses cannot be imported. For the return, Colombia is on the CDC high-risk list for dog rabies, and USDA APHIS lists Colombia as affected by screwworm, so every dog needs a screwworm certificate issued within 5 days before shipment.",
+    "requirements_keys": [
+      "microchip",
+      "rabies_vaccine",
+      "import_permit",
+      "quarantine",
+      "health_certificate",
+      "parasite_treatment",
+      "banned_breeds",
+      "return_rules"
+    ],
+    "requirements_from_pcc_fees_rules": "pcc_fees_rules_destinations_CO",
+    "region": "South America",
+    "rabies_status": "high_risk_cdc",
+    "quarantine": "none (home quarantine only if origin does not vaccinate rabies)",
+    "titer_entry": false,
+    "titer_return_us": "foreign_vaccinated_dogs_only",
+    "permit_required": false,
+    "min_prep_days_entry": 21,
+    "currency": "COP",
+    "official_source_urls": [
+      "https://www.ica.gov.co/getattachment/ad2d24f3-58b9-40b1-9ccd-2ffefcbf9a24/2026R000023102.aspx",
+      "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-colombia",
+      "https://www.cdc.gov/importation/dogs/high-risk-countries.html"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "verified_official",
+    "verification_as_stated": "Official rules verified live on ica.gov.co, aphis.usda.gov and cdc.gov on 2026-12-26."
   }
 ]

@@ -2420,6 +2420,70 @@
           "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
         ]
       }
+    ],
+    "CO": [
+      {
+        "airline": "american",
+        "pcc_page": "/airlines/american.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/american.html (verified 2026-12-26)"
+        ],
+        "cabin_to_colombia": "No carry-on pets to/from Colombia (official aa.com page)",
+        "hold_cargo_to_colombia": "Checked only for active-duty military / State Department; others via American Airlines Cargo"
+      },
+      {
+        "airline": "delta",
+        "pcc_page": "/airlines/delta.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/delta.html (verified 2026-12-26)"
+        ],
+        "cabin_to_colombia": "Colombia listed among destinations with no in-cabin pets to/from; no pet travel for pets originating in Colombia (official delta.com page)",
+        "hold_cargo_to_colombia": "No checked pets for general public"
+      },
+      {
+        "airline": "united",
+        "pcc_page": "/airlines/united.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/united.html (verified 2026-12-26)"
+        ],
+        "cabin_to_colombia": "Yes; $150 each way; Colombia not in United exclusion list (PCC guide verified Dec 22, 2026)",
+        "hold_cargo_to_colombia": "PetSafe ended"
+      },
+      {
+        "airline": "avianca",
+        "pcc_page": "/airlines/avianca.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/avianca.html (verified 2026-12-26)"
+        ],
+        "cabin_to_colombia": "<= 10 kg, from USD 170 North/Central America & Caribbean",
+        "hold_cargo_to_colombia": "<= 70 kg, from USD 250, winter suspension on several U.S. routes"
+      },
+      {
+        "airline": "latam",
+        "pcc_page": "/airlines/latam.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/latam.html (verified 2026-12-26)"
+        ],
+        "cabin_to_colombia": "USD 250 one way long-haul USA",
+        "hold_cargo_to_colombia": "<= 45 kg, USD 225 one way long-haul USA"
+      },
+      {
+        "airline": "copa",
+        "pcc_page": "/airlines/copa.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/copa.html (verified 2026-12-26)"
+        ],
+        "cabin_to_colombia": "Economy only, <= 10 kg, USD 125 + taxes international",
+        "hold_cargo_to_colombia": "No AVIH published; > 10 kg via Copa Mascotas / Copa Cargo"
+      },
+      {
+        "airline": "jetblue",
+        "pcc_page": "/airlines/jetblue.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/jetblue.html (verified 2026-12-26)"
+        ],
+        "cabin_to_colombia": "Small dogs and cats, cabin only"
+      }
     ]
   }
 }

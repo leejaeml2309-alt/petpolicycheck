@@ -14,7 +14,7 @@
     "site/assets/js/australia-map-geo.js",
     "site/assets/js/philippines-map-geo.js"
   ],
-  "count": 237,
+  "count": 241,
   "airports": [
     {
       "iata": "AUH",
@@ -1674,6 +1674,35 @@
       "city": "Zurich",
       "name": "Zurich Airport",
       "source": "site/airport/ZRH/meta.json"
+    },
+    {
+      "iata": "BOG",
+      "country": "CO",
+      "city": "Bogotá",
+      "name": "El Dorado International Airport",
+      "source": "site/countries/colombia.html",
+      "page": "/airport/BOG/"
+    },
+    {
+      "iata": "MDE",
+      "country": "CO",
+      "city": "Rionegro (Medellín)",
+      "name": "José María Córdova International Airport",
+      "source": "site/countries/colombia.html"
+    },
+    {
+      "iata": "CTG",
+      "country": "CO",
+      "city": "Cartagena",
+      "name": "Rafael Núñez International Airport",
+      "source": "site/countries/colombia.html"
+    },
+    {
+      "iata": "CLO",
+      "country": "CO",
+      "city": "Palmira (Cali)",
+      "name": "Alfonso Bonilla Aragón International Airport",
+      "source": "site/countries/colombia.html"
     }
   ]
 }
