@@ -14,7 +14,7 @@
     "site/assets/js/australia-map-geo.js",
     "site/assets/js/philippines-map-geo.js"
   ],
-  "count": 248,
+  "count": 249,
   "airports": [
     {
       "iata": "AUH",
@@ -1751,6 +1751,13 @@
       "city": "Kaohsiung",
       "name": "Kaohsiung International Airport",
       "source": "site/countries/taiwan.html"
+    },
+    {
+      "iata": "LIR",
+      "country": "CR",
+      "city": "Liberia",
+      "name": "Aeropuerto Internacional Daniel Oduber Quiros (Guanacaste)",
+      "source": "site/countries/costa-rica.html"
     }
   ]
 }
