@@ -1347,6 +1347,111 @@
         "ko": "/ko/airlines/scoot.html"
       },
       "has_page": true
+    },
+    {
+      "slug": "fiji-airways",
+      "name": "Fiji Airways (FJ)",
+      "page": "/airlines/fiji-airways.html",
+      "pages": {
+        "en": "/airlines/fiji-airways.html",
+        "es": "/es/airlines/fiji-airways.html",
+        "fr": "/fr/airlines/fiji-airways.html",
+        "de": "/de/airlines/fiji-airways.html",
+        "it": "/it/airlines/fiji-airways.html",
+        "ja": "/ja/airlines/fiji-airways.html",
+        "ko": "/ko/airlines/fiji-airways.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "air-tahiti-nui",
+      "name": "Air Tahiti Nui (TN)",
+      "page": "/airlines/air-tahiti-nui.html",
+      "pages": {
+        "en": "/airlines/air-tahiti-nui.html",
+        "es": "/es/airlines/air-tahiti-nui.html",
+        "fr": "/fr/airlines/air-tahiti-nui.html",
+        "de": "/de/airlines/air-tahiti-nui.html",
+        "it": "/it/airlines/air-tahiti-nui.html",
+        "ja": "/ja/airlines/air-tahiti-nui.html",
+        "ko": "/ko/airlines/air-tahiti-nui.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "indigo",
+      "name": "IndiGo (6E)",
+      "page": "/airlines/indigo.html",
+      "pages": {
+        "en": "/airlines/indigo.html",
+        "es": "/es/airlines/indigo.html",
+        "fr": "/fr/airlines/indigo.html",
+        "de": "/de/airlines/indigo.html",
+        "it": "/it/airlines/indigo.html",
+        "ja": "/ja/airlines/indigo.html",
+        "ko": "/ko/airlines/indigo.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "cebu-pacific",
+      "name": "Cebu Pacific (5J)",
+      "page": "/airlines/cebu-pacific.html",
+      "pages": {
+        "en": "/airlines/cebu-pacific.html",
+        "es": "/es/airlines/cebu-pacific.html",
+        "fr": "/fr/airlines/cebu-pacific.html",
+        "de": "/de/airlines/cebu-pacific.html",
+        "it": "/it/airlines/cebu-pacific.html",
+        "ja": "/ja/airlines/cebu-pacific.html",
+        "ko": "/ko/airlines/cebu-pacific.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "bangkok-airways",
+      "name": "Bangkok Airways (PG)",
+      "page": "/airlines/bangkok-airways.html",
+      "pages": {
+        "en": "/airlines/bangkok-airways.html",
+        "es": "/es/airlines/bangkok-airways.html",
+        "fr": "/fr/airlines/bangkok-airways.html",
+        "de": "/de/airlines/bangkok-airways.html",
+        "it": "/it/airlines/bangkok-airways.html",
+        "ja": "/ja/airlines/bangkok-airways.html",
+        "ko": "/ko/airlines/bangkok-airways.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "croatia-airlines",
+      "name": "Croatia Airlines (OU)",
+      "page": "/airlines/croatia-airlines.html",
+      "pages": {
+        "en": "/airlines/croatia-airlines.html",
+        "es": "/es/airlines/croatia-airlines.html",
+        "fr": "/fr/airlines/croatia-airlines.html",
+        "de": "/de/airlines/croatia-airlines.html",
+        "it": "/it/airlines/croatia-airlines.html",
+        "ja": "/ja/airlines/croatia-airlines.html",
+        "ko": "/ko/airlines/croatia-airlines.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "air-serbia",
+      "name": "Air Serbia (JU)",
+      "page": "/airlines/air-serbia.html",
+      "pages": {
+        "en": "/airlines/air-serbia.html",
+        "es": "/es/airlines/air-serbia.html",
+        "fr": "/fr/airlines/air-serbia.html",
+        "de": "/de/airlines/air-serbia.html",
+        "it": "/it/airlines/air-serbia.html",
+        "ja": "/ja/airlines/air-serbia.html",
+        "ko": "/ko/airlines/air-serbia.html"
+      },
+      "has_page": true
     }
   ]
 }
