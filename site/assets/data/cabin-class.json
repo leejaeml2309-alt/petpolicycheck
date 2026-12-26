@@ -1090,6 +1090,146 @@
       "source": "https://m.airchina.com.cn/ac/c/invoke/animalInstruction%40pg",
       "checked_at": "2026-12-26",
       "public_note": "Cabin class conditions not published officially."
+    },
+    "royal-air-maroc": {
+      "name": "Royal Air Maroc",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.royalairmaroc.com/int-en/information/travel-with-animals",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
+    },
+    "ethiopian-airlines": {
+      "name": "Ethiopian Airlines",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
+    },
+    "south-african-airways": {
+      "name": "South African Airways",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.flysaa.com/manage-fly/baggage/checked-baggage/animals",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
+    },
+    "egyptair": {
+      "name": "EGYPTAIR",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.egyptair.com/en/fly/special-services/Pages/traveling-with-pets.aspx",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
+    },
+    "kenya-airways": {
+      "name": "Kenya Airways",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.kenya-airways.com/en/plan/baggage-information/pet-carriage/",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
+    },
+    "hong-kong-airlines": {
+      "name": "Hong Kong Airlines",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.hongkongairlines.com/en_HK/valueadd/flyingwithpets",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
+    },
+    "wingo": {
+      "name": "Wingo",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.wingo.com/centro-de-ayuda/viajar-con-mascotas",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
+    },
+    "jetsmart": {
+      "name": "JetSMART",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://jetsmart.com/cl/es/minisitios/mascotas-a-bordo",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
+    },
+    "ryanair": {
+      "name": "Ryanair",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://help.ryanair.com/hc/en-gb/articles/12890968181521-Does-Ryanair-carry-animals",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
+    },
+    "easyjet": {
+      "name": "easyJet",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.easyjet.com/en/help/boarding-and-flying/special-assistance",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
     }
   }
 }

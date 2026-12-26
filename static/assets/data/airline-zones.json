@@ -1953,33 +1953,9 @@
       "id": "volaris",
       "name": "Volaris",
       "cabin": "yes",
-      "cabin_banned_zones": [
-        {
-          "zone": "Flights operated by Frontier",
-          "scope": "all",
-          "type": "pets_banned",
-          "status": "verified",
-          "source_url": "https://cms.volaris.com/es/informacion-util/servicios-opcionales/viaja-con-tu-mascota/",
-          "read_at": "2026-12-15 12:16 KST",
-          "official_quote": "Los servicios de mascota a bordo y documentada no están disponibles para vuelos operados por Frontier."
-        }
-      ],
-      "fees": [
-        {
-          "service": "cabin",
-          "amount": null,
-          "currency": null,
-          "per": "one way",
-          "zones": [
-            "All routes"
-          ],
-          "status": "not_published",
-          "source_url": "https://cms.volaris.com/es/informacion-util/servicios-opcionales/viaja-con-tu-mascota/",
-          "read_at": "2026-12-15 09:50 KST",
-          "official_quote": "Paga el cargo de transportación, si no lo hiciste en línea.",
-          "note": "Aucun montant sur la page officielle lue (lot 3)."
-        }
-      ]
+      "cabin_banned_zones": [],
+      "fees": [],
+      "note": "Cabin: Yes (dogs & cats <=12 kg incl. 44x30x19 cm soft/rigid/bubble carrier; up to 1,650 MXN dom / 192 USD intl). Hold AVIH: Yes (<=45 kg, max height 90 cm, no wheels; up to 1,750 MXN dom / 190 USD intl). Up to 16 pets/flight (6 on Bogotá). Brachycephalic: waiver; dangerous breeds banned."
     },
     "westjet": {
       "id": "westjet",
@@ -4464,6 +4440,122 @@
         }
       ],
       "note": "Cabin soft crate <=35x28x24 cm, cabin weight not published officially; hold <=32 kg; no hold on A319/A320/737-8MAX/ARJ21-700."
+    },
+    "royal-air-maroc": {
+      "id": "royal-air-maroc",
+      "name": "Royal Air Maroc",
+      "cabin": "yes",
+      "cabin_banned_zones": [],
+      "fees": [],
+      "note": "Direct CMN-JFK/IAD/MIA (LAX seasonal); CDC High-Risk dog rules for MA->USA; strict hold ban on snub-nosed breeds; >=48 h notice"
+    },
+    "ethiopian-airlines": {
+      "id": "ethiopian-airlines",
+      "name": "Ethiopian Airlines",
+      "cabin": "yes",
+      "cabin_banned_zones": [],
+      "fees": [],
+      "note": "Major Africa-USA connector via ADD (serves JNB/CPT); note $300 cabin / $500 hold fee on ADD->USA; snub-nosed breeds banned; cabin quotas per aircraft"
+    },
+    "south-african-airways": {
+      "id": "south-african-airways",
+      "name": "South African Airways",
+      "cabin": "no",
+      "cabin_banned_zones": [
+        {
+          "zone": "ALL (no ordinary pets in cabin; qualified service dogs only)",
+          "scope": "cabin",
+          "type": "cabin_banned",
+          "status": "verified",
+          "source_url": "https://www.flysaa.com/manage-fly/baggage/checked-baggage/animals",
+          "read_at": "2026-12-26 10:35 KST"
+        }
+      ],
+      "fees": [],
+      "note": "Critical Pack #31 South Africa rule: ALL international pets on SAA must travel as manifested cargo under AWB (matches DALRRD South Africa entry rule)"
+    },
+    "egyptair": {
+      "id": "egyptair",
+      "name": "EGYPTAIR",
+      "cabin": "yes",
+      "cabin_banned_zones": [],
+      "fees": [],
+      "note": "Major alerts: CAI AVIH transit suspended; UK/UAE/Kenya/South Africa cargo-only; snub-nosed breeds banned on interline/connecting flights (waiver on MS-only); Egypt->USA = CDC High-Risk; >=48 h notice"
+    },
+    "kenya-airways": {
+      "id": "kenya-airways",
+      "name": "Kenya Airways",
+      "cabin": "no",
+      "cabin_banned_zones": [
+        {
+          "zone": "ALL (no ordinary pets in cabin; qualified service dogs only)",
+          "scope": "cabin",
+          "type": "cabin_banned",
+          "status": "verified",
+          "source_url": "https://www.kenya-airways.com/en/plan/baggage-information/pet-carriage/",
+          "read_at": "2026-12-26 10:35 KST"
+        }
+      ],
+      "fees": [],
+      "note": "Zero PETC and zero AVIH on Kenya Airways; route all pets via KQ Cargo (KQ Live); certified service dogs free in cabin (PNR ESAN; >=8 h relief proof); Kenya is CDC High-Risk for USA"
+    },
+    "hong-kong-airlines": {
+      "id": "hong-kong-airlines",
+      "name": "Hong Kong Airlines",
+      "cabin": "yes",
+      "cabin_banned_zones": [],
+      "fees": [],
+      "note": "Pack #28 Hong Kong alert: cabin PETC strictly HKG->NRT/KIX via Pet Holidays (cannot buy ticket on HX site); inbound HKG = manifested cargo; >=7 days notice; snub-nosed banned"
+    },
+    "wingo": {
+      "id": "wingo",
+      "name": "Wingo",
+      "cabin": "yes",
+      "cabin_banned_zones": [],
+      "fees": [],
+      "note": "Pack #30 Colombia low-cost: 10 kg cabin limit (generous for dogs/cats), soft carrier only, max 6/flight, excl. AUA/CUR/HAV, Panama Dec 2026 rabies/titer alert"
+    },
+    "jetsmart": {
+      "id": "jetsmart",
+      "name": "JetSMART",
+      "cabin": "yes",
+      "cabin_banned_zones": [],
+      "fees": [],
+      "note": "Covers JA/WJ/JZ/J6 group; watch compact carrier dimensions (38x35x22 cm) despite 10 kg weight; direct flights only; max 4/flight; no online check-in"
+    },
+    "ryanair": {
+      "id": "ryanair",
+      "name": "Ryanair",
+      "cabin": "no",
+      "cabin_banned_zones": [
+        {
+          "zone": "ALL (no ordinary pets in cabin; qualified service dogs only)",
+          "scope": "cabin",
+          "type": "cabin_banned",
+          "status": "verified",
+          "source_url": "https://help.ryanair.com/hc/en-gb/articles/12890968181521-Does-Ryanair-carry-animals",
+          "read_at": "2026-12-26 10:35 KST"
+        }
+      ],
+      "fees": [],
+      "note": "High-SEO negative policy: zero pets; ADI/IGDF/ADUK assistance dogs free (max 4/flight, >=48 h notice, banned on Morocco & Israel routes); suggest Vueling/Iberia/Air France/Lufthansa alternatives for pet owners"
+    },
+    "easyjet": {
+      "id": "easyjet",
+      "name": "easyJet",
+      "cabin": "no",
+      "cabin_banned_zones": [
+        {
+          "zone": "ALL (no ordinary pets in cabin; qualified service dogs only)",
+          "scope": "cabin",
+          "type": "cabin_banned",
+          "status": "verified",
+          "source_url": "https://www.easyjet.com/en/help/boarding-and-flying/special-assistance",
+          "read_at": "2026-12-26 10:35 KST"
+        }
+      ],
+      "fees": [],
+      "note": "High-SEO negative policy: zero pets; ADI/IGDF assistance dogs free (>=48 h notice; excluded EG/IL/XK/ME/MA/TR); suggest Air France/Vueling/Lufthansa/Transavia alternatives for pet owners"
     }
   }
 }
