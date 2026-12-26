@@ -1456,6 +1456,30 @@
         "sources": [
           "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
         ]
+      },
+      {
+        "airline": "starlux",
+        "sources": [
+          "https://www.starlux-airlines.com/en-US/booking/animal/carriage-of-live-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "el-al",
+        "sources": [
+          "https://www.elal.com/eng/baggage/pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "vietnam-airlines",
+        "sources": [
+          "https://www.vietnamairlines.com/us/en/travel-information/special-services/traveling-with-pet (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "air-china",
+        "sources": [
+          "https://m.airchina.com.cn/ac/c/invoke/animalInstruction%40pg (Verified 2026-12-26)"
+        ]
       }
     ],
     "PT": [
