@@ -7411,6 +7411,266 @@
         "max_pets": "Maximum 2 non-commercial pets per passenger (customs rule)",
         "banned_breeds": "6 dangerous dog breeds & mixes banned under Law 5199/7332: Pitbull Terrier, Japanese Tosa, Dogo Argentino, Fila Brasileiro, American Staffordshire Terrier, American Bully"
       }
+    },
+    "TW": {
+      "name": "Taiwan",
+      "country_page": "/countries/taiwan.html",
+      "authority": "APHIA — Animal and Plant Health Inspection Agency, Ministry of Agriculture (Taiwan)",
+      "legal_basis": "Quarantine Requirements for the Importation of Dogs and Cats (amended 29/03/2022, in force 29/04/2022; amended by Ministry of Agriculture 29/02/2024)",
+      "import_permit_required": true,
+      "import_permit_note": "APHIA import quarantine permit mandatory for every dog and cat; apply online at https://pet-epermit.aphia.gov.tw at least 20 days before arrival (120 days for the early-application quarantine waiver; 30 days serious medical condition; 60 days project-oriented quarantine). No fee. Permit states an approved arrival window; one change of date/port allowed before expiry and at least 10 days before the new date. New permit format since 05/01/2026; old format accepted during 2026 only.",
+      "import_permit_min_days_before_arrival": 20,
+      "quarantine_required": "conditional",
+      "quarantine_days": 7,
+      "quarantine_note": "7-day post-entry quarantine for dogs/cats from countries (zones) Taiwan does not recognize as rabies-free, including the U.S. mainland. No post-entry quarantine for rabies-free origins (Japan, Singapore, Australia, New Zealand, Hawaii, Guam, United Kingdom, Sweden, Iceland, Norway except Svalbard, Estonia, Czech Republic) if compliant. Waiver of the 7 days possible since Feb 2024 (see quarantine_waiver).",
+      "rabies_titer_required_entry": "conditional",
+      "rabies_titer_note": "RNATT >= 0.5 IU/mL required from rabies-infected origins (incl. U.S. mainland); blood sampled within 90 days to 1 year before importation. Not required from rabies-free origins (incl. Hawaii and Guam).",
+      "rabies_titer_min_days_before_arrival": 90,
+      "rabies_primary_wait_days": 30,
+      "rabies_titer_required_return_us": false,
+      "rabies_titer_return_us_note": "LOW_RISK / NOT HIGH-RISK (CDC list dated Apr 15, 2026: 'China (excluding Hong Kong, Macau, and Taiwan)'). CDC Dog Import Form receipt required for all dogs; dogs only in dog rabies-free or low-risk countries in the last 6 months need no other CDC documents, but must appear healthy, have a microchip and be at least 6 months old; any port of entry. Taiwan listed as Screwworm-affected (9 CFR 93.600, USDA region health status updated Dec 16, 2026): dogs need a certificate signed by a full-time salaried official government veterinarian (APHIA) of inspection within 5 days before shipment.",
+      "official_fees": {
+        "aphia_import_permit_ntd": 0,
+        "aphia_computer_processing_fee_ntd": 100,
+        "transport_to_quarantine_2026_ntd": {
+          "TPE_to_Guanyin": {
+            "working_day": 1480,
+            "holiday": 1980
+          },
+          "TSA_to_Guanyin": {
+            "working_day": 2500,
+            "holiday": 3500
+          },
+          "RMQ_KHH_Taipei_Port": "importer provides transport vehicle"
+        },
+        "quarantine_7_days_guanyin_ntd": 6625,
+        "quarantine_7_days_npust_ntd": {
+          "dog_under_20kg": 12000,
+          "dog_20kg_and_over": 14000,
+          "cat": 10000
+        },
+        "quarantine_nchu": "temporarily suspended",
+        "usda_aphis_endorsement_usd": 160,
+        "usda_aphis_endorsement_note": "$160 per certificate for 1 pet with 1-2 laboratory tests (RNATT counts as a test). Electronic signature by accredited vet accepted; original ink endorsement and embossing by APHIS VMO required. State health certificate forms not accepted.",
+        "taiwan_export_certificate_fee": "not_published_authority",
+        "customs_duty_free_allowance_ntd": 20000
+      },
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": {
+              "en": "Required: the dog or cat must be implanted with a microchip that can be scanned and is functional. APHIA does not state the ISO 11784/11785 standard or that the chip must be implanted before the rabies vaccination on the official pages read; an ISO microchip is still strongly advised for any later international trip.",
+              "fr": "Obligatoire : le chien ou le chat doit porter une puce lisible et fonctionnelle. Sur les pages officielles consultées, l'APHIA ne mentionne ni la norme ISO 11784/11785 ni l'obligation d'implanter la puce avant le vaccin antirabique ; une puce ISO reste fortement conseillée pour tout voyage international ultérieur.",
+              "de": "Pflicht: Hund oder Katze brauchen einen implantierten Mikrochip, der scanbar und funktionsfähig ist. Auf den gelesenen offiziellen Seiten nennt die APHIA weder die Norm ISO 11784/11785 noch die Pflicht, den Chip vor der Tollwutimpfung zu setzen; ein ISO-Chip ist für spätere internationale Reisen dennoch sehr zu empfehlen.",
+              "es": "Obligatorio: el perro o gato debe llevar un microchip implantado que pueda leerse y funcione. En las páginas oficiales consultadas, la APHIA no menciona la norma ISO 11784/11785 ni la obligación de implantar el chip antes de la vacuna antirrábica; un microchip ISO sigue siendo muy recomendable para cualquier viaje internacional posterior.",
+              "it": "Obbligatorio: il cane o il gatto deve avere un microchip impiantato, leggibile e funzionante. Nelle pagine ufficiali consultate l'APHIA non indica lo standard ISO 11784/11785 né l'obbligo di impiantare il chip prima del vaccino antirabbico; un microchip ISO resta comunque fortemente consigliato per ogni successivo viaggio internazionale.",
+              "ja": "必須：犬・猫には、読み取り可能で正常に作動するマイクロチップが装着されていなければなりません。確認した公式ページでは、APHIAはISO 11784/11785規格や、狂犬病ワクチン接種前の装着義務には触れていません。ただし、その後の国際渡航のためISOチップを強く推奨します。",
+              "ko": "필수: 개와 고양이는 스캔이 가능하고 정상 작동하는 마이크로칩이 삽입되어 있어야 합니다. 확인한 공식 페이지에서 APHIA는 ISO 11784/11785 표준이나 광견병 백신 접종 전 삽입 의무를 명시하지 않았습니다. 다만 이후 국제 여행을 위해 ISO 칩을 강력히 권장합니다."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": {
+              "en": "Inactivated rabies vaccine (or a vaccine licensed in Taiwan), given when the pet is over 90 days (3 months) old, between 30 days and 1 year before importation. A 3-year vaccine given more than 1 year before arrival does not meet this rule.",
+              "fr": "Vaccin antirabique inactivé (ou vaccin autorisé à Taïwan), administré quand l'animal a plus de 90 jours (3 mois), entre 30 jours et 1 an avant l'importation. Un vaccin de 3 ans administré plus d'un an avant l'arrivée ne respecte pas cette règle.",
+              "de": "Inaktivierter Tollwutimpfstoff (oder ein in Taiwan zugelassener Impfstoff), verabreicht im Alter von über 90 Tagen (3 Monaten), zwischen 30 Tagen und 1 Jahr vor der Einfuhr. Ein 3-Jahres-Impfstoff, der mehr als 1 Jahr vor der Ankunft gegeben wurde, erfüllt diese Regel nicht.",
+              "es": "Vacuna antirrábica inactivada (o vacuna autorizada en Taiwán), administrada cuando la mascota tiene más de 90 días (3 meses), entre 30 días y 1 año antes de la importación. Una vacuna de 3 años administrada más de 1 año antes de la llegada no cumple esta norma.",
+              "it": "Vaccino antirabbico inattivato (o vaccino autorizzato a Taiwan), somministrato quando l'animale ha più di 90 giorni (3 mesi), tra 30 giorni e 1 anno prima dell'importazione. Un vaccino triennale somministrato più di 1 anno prima dell'arrivo non soddisfa questa regola.",
+              "ja": "不活化狂犬病ワクチン（または台湾で認可されたワクチン）を、生後90日（3か月）を超えてから接種し、輸入の30日前から1年前までの間に接種していること。到着の1年以上前に接種した3年有効ワクチンは、この条件を満たしません。",
+              "ko": "불활화 광견병 백신(또는 대만에서 허가된 백신)을 생후 90일(3개월)이 넘은 뒤 접종하고, 수입 30일 전부터 1년 전 사이에 접종해야 합니다. 도착 1년 넘게 전에 접종한 3년 유효 백신은 이 조건을 충족하지 않습니다."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "en": "Required for pets from countries Taiwan does not recognize as rabies-free, including the U.S. mainland: titer of at least 0.5 IU/mL, tested by a WOAH rabies reference laboratory or an APHIA-designated laboratory, with blood sampled within 90 days to 1 year before importation (or 90 days to 1 year after a previous passing sample, and within 1 year before importation).",
+              "fr": "Obligatoire pour les animaux venant de pays que Taïwan ne reconnaît pas comme indemnes de rage, dont les États-Unis continentaux : titre d'au moins 0,5 UI/mL, analysé par un laboratoire de référence rage de l'OMSA (WOAH) ou un laboratoire désigné par l'APHIA, avec une prise de sang entre 90 jours et 1 an avant l'importation (ou entre 90 jours et 1 an après une prise de sang précédente conforme, et moins d'un an avant l'importation).",
+              "de": "Pflicht für Tiere aus Ländern, die Taiwan nicht als tollwutfrei anerkennt, darunter das US-Festland: Titer von mindestens 0,5 IE/ml, untersucht von einem WOAH-Tollwut-Referenzlabor oder einem von der APHIA benannten Labor, mit Blutentnahme zwischen 90 Tagen und 1 Jahr vor der Einfuhr (oder zwischen 90 Tagen und 1 Jahr nach einer früheren bestandenen Blutentnahme und innerhalb eines Jahres vor der Einfuhr).",
+              "es": "Obligatoria para mascotas de países que Taiwán no reconoce como libres de rabia, incluido EE. UU. continental: título de al menos 0,5 UI/ml, analizado por un laboratorio de referencia de rabia de la OMSA (WOAH) o un laboratorio designado por la APHIA, con sangre extraída entre 90 días y 1 año antes de la importación (o entre 90 días y 1 año después de una extracción anterior aprobada, y dentro del año previo a la importación).",
+              "it": "Obbligatorio per animali provenienti da paesi che Taiwan non riconosce come indenni da rabbia, compresi gli USA continentali: titolo di almeno 0,5 UI/ml, analizzato da un laboratorio di riferimento per la rabbia della WOAH (OMSA) o da un laboratorio designato dall'APHIA, con prelievo di sangue tra 90 giorni e 1 anno prima dell'importazione (oppure tra 90 giorni e 1 anno dopo un precedente prelievo con esito positivo, ed entro un anno prima dell'importazione).",
+              "ja": "米国本土を含め、台湾が狂犬病清浄と認めていない国からのペットに必須：抗体価0.5 IU/mL以上、WOAH（国際獣疫事務局）の狂犬病リファレンスラボまたはAPHIA指定ラボで検査し、輸入の90日前から1年前までの間に採血していること（または前回合格した採血から90日～1年後で、かつ輸入前1年以内の採血）。",
+              "ko": "미국 본토를 포함해 대만이 광견병 비발생으로 인정하지 않는 국가에서 오는 반려동물에게 필수: 항체 역가 0.5 IU/mL 이상, WOAH(세계동물보건기구) 광견병 표준실험실 또는 APHIA 지정 실험실에서 검사하며, 수입 90일 전부터 1년 전 사이에 채혈해야 합니다(또는 이전 합격 채혈일로부터 90일~1년 후이면서 수입 전 1년 이내 채혈)."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": {
+              "en": "Mandatory. Apply online at pet-epermit.aphia.gov.tw (recommended) or by post, email or fax to the APHIA branch at the port of entry, at least 20 days before arrival (at least 120 days if applying for the quarantine waiver by early application; 30 days for a serious medical condition; 60 days for project-oriented quarantine). Upload ID or passport, the veterinarian-signed rabies vaccination certificate, and, from rabies-infected origins, the RNATT report. No fee is charged for the permit. The permit states an approved arrival period; a change of date or port must be requested before it expires and at least 10 days before the new date, once only.",
+              "fr": "Obligatoire. Demande en ligne sur pet-epermit.aphia.gov.tw (recommandé) ou par courrier, e-mail ou fax à la division APHIA du point d'entrée, au moins 20 jours avant l'arrivée (au moins 120 jours pour demander l'exemption de quarantaine par demande anticipée ; 30 jours pour une maladie grave ; 60 jours pour une quarantaine sur projet). Joindre pièce d'identité ou passeport, certificat de vaccination antirabique signé par un vétérinaire et, depuis une origine infectée, le rapport RNATT. Le permis est gratuit. Il indique une période d'arrivée autorisée ; un changement de date ou de point d'entrée se demande avant son expiration et au moins 10 jours avant la nouvelle date, une seule fois.",
+              "de": "Pflicht. Online-Antrag auf pet-epermit.aphia.gov.tw (empfohlen) oder per Post, E-Mail oder Fax an die APHIA-Zweigstelle des Einreiseorts, mindestens 20 Tage vor Ankunft (mindestens 120 Tage, wenn die Quarantäneausnahme durch frühen Antrag beantragt wird; 30 Tage bei schwerer Erkrankung; 60 Tage bei projektbezogener Quarantäne). Beizufügen: Ausweis oder Reisepass, vom Tierarzt unterschriebene Tollwutimpfbescheinigung und bei Herkunft mit Tollwut der RNATT-Bericht. Die Genehmigung ist gebührenfrei. Sie nennt einen genehmigten Ankunftszeitraum; eine Änderung von Datum oder Einreiseort ist vor Ablauf und mindestens 10 Tage vor dem neuen Datum zu beantragen, nur einmal.",
+              "es": "Obligatorio. Solicitud en línea en pet-epermit.aphia.gov.tw (recomendado) o por correo postal, correo electrónico o fax a la delegación APHIA del punto de entrada, al menos 20 días antes de la llegada (al menos 120 días si se pide la exención de cuarentena mediante solicitud anticipada; 30 días por enfermedad grave; 60 días para cuarentena por proyecto). Adjuntar documento de identidad o pasaporte, certificado de vacunación antirrábica firmado por un veterinario y, desde orígenes con rabia, el informe RNATT. El permiso es gratuito. Indica un periodo de llegada aprobado; un cambio de fecha o de punto de entrada se solicita antes de que expire y al menos 10 días antes de la nueva fecha, una sola vez.",
+              "it": "Obbligatorio. Domanda online su pet-epermit.aphia.gov.tw (consigliata) oppure per posta, e-mail o fax alla sede APHIA del punto di ingresso, almeno 20 giorni prima dell'arrivo (almeno 120 giorni se si chiede l'esenzione dalla quarantena con domanda anticipata; 30 giorni per grave malattia; 60 giorni per quarantena su progetto). Allegare documento d'identità o passaporto, certificato di vaccinazione antirabbica firmato da un veterinario e, da origini con rabbia, il referto RNATT. Il permesso è gratuito. Indica un periodo di arrivo approvato; una modifica di data o punto di ingresso va richiesta prima della scadenza e almeno 10 giorni prima della nuova data, una sola volta.",
+              "ja": "必須。pet-epermit.aphia.gov.twでのオンライン申請（推奨）、または入国港のAPHIA分署へ郵送・メール・FAXで、到着の少なくとも20日前までに申請します（早期申請による検疫免除を求める場合は120日以上前、重大な疾病の場合は30日前、プロジェクト型検疫は60日前）。身分証またはパスポート、獣医師署名の狂犬病ワクチン接種証明、狂犬病発生地域からの場合はRNATT結果を添付します。許可申請は無料です。許可証には承認された到着期間が記載され、日付や入国港の変更は有効期限前かつ新しい日付の10日以上前に、1回のみ申請できます。",
+              "ko": "필수. pet-epermit.aphia.gov.tw 온라인 신청(권장) 또는 입국 항구의 APHIA 분서에 우편·이메일·팩스로 도착 최소 20일 전까지 신청합니다(조기 신청으로 검역 면제를 받으려면 120일 전, 중증 질환의 경우 30일 전, 프로젝트형 검역은 60일 전). 신분증 또는 여권, 수의사 서명 광견병 예방접종 증명서, 광견병 발생 지역 출발 시 RNATT 결과를 첨부합니다. 허가 신청은 무료입니다. 허가서에는 승인된 도착 기간이 적혀 있으며, 날짜나 입국 항구 변경은 유효기간 만료 전 및 새 날짜 10일 전까지 1회만 신청할 수 있습니다."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": {
+              "en": "Original veterinary certificate issued by the animal quarantine authority of the exporting country (APHIA Form 002 for rabies-infected origins, Form 001 for rabies-free origins). For the U.S., use the Taiwan certificate supplied by USDA APHIS: state health certificate forms are not accepted. The certificate must show the microchip number, rabies vaccination details and, for rabies-infected origins, the RNATT date, result and laboratory.",
+              "fr": "Certificat vétérinaire original délivré par l'autorité de quarantaine animale du pays exportateur (formulaire APHIA 002 pour les origines infectées par la rage, formulaire 001 pour les origines indemnes). Pour les États-Unis, utiliser le certificat Taïwan fourni par l'USDA APHIS : les formulaires d'État ne sont pas acceptés. Le certificat indique le numéro de puce, les détails du vaccin antirabique et, pour les origines infectées, la date, le résultat et le laboratoire du RNATT.",
+              "de": "Original des tierärztlichen Zeugnisses der Tierquarantänebehörde des Ausfuhrlandes (APHIA-Formular 002 für Herkunft mit Tollwut, Formular 001 für tollwutfreie Herkunft). Für die USA das von USDA APHIS bereitgestellte Taiwan-Zeugnis verwenden: Formulare einzelner Bundesstaaten werden nicht akzeptiert. Das Zeugnis enthält Chipnummer, Angaben zur Tollwutimpfung und bei Herkunft mit Tollwut Datum, Ergebnis und Labor des RNATT.",
+              "es": "Certificado veterinario original emitido por la autoridad de cuarentena animal del país exportador (formulario APHIA 002 para orígenes con rabia, formulario 001 para orígenes libres de rabia). Para EE. UU., usar el certificado para Taiwán facilitado por USDA APHIS: no se aceptan formularios estatales. El certificado indica el número de microchip, los datos de la vacuna antirrábica y, para orígenes con rabia, la fecha, el resultado y el laboratorio del RNATT.",
+              "it": "Certificato veterinario originale rilasciato dall'autorità di quarantena animale del paese esportatore (modulo APHIA 002 per origini con rabbia, modulo 001 per origini indenni). Per gli USA usare il certificato per Taiwan fornito da USDA APHIS: i moduli dei singoli Stati non sono accettati. Il certificato riporta il numero di microchip, i dati del vaccino antirabbico e, per origini con rabbia, data, esito e laboratorio del RNATT.",
+              "ja": "輸出国の動物検疫当局が発行した獣医証明書の原本（狂犬病発生地域からはAPHIA様式002、清浄地域からは様式001）。米国からはUSDA APHISが提供する台湾向け証明書を使用し、州の様式は受理されません。証明書にはチップ番号、狂犬病ワクチンの詳細、発生地域からの場合はRNATTの採血日・結果・検査機関を記載します。",
+              "ko": "수출국 동물검역 기관이 발급한 수의 증명서 원본(광견병 발생 지역은 APHIA 서식 002, 비발생 지역은 서식 001). 미국에서는 USDA APHIS가 제공하는 대만용 증명서를 사용하며, 주 정부 서식은 인정되지 않습니다. 증명서에는 칩 번호, 광견병 백신 정보, 발생 지역 출발 시 RNATT 채혈일·결과·검사기관이 기재됩니다."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": {
+              "en": "Pets from rabies-infected origins are detained for 7 days in a designated quarantine facility, where blood is sampled and tested again for rabies antibodies; if the titer is under 0.5 IU/mL, the pet is revaccinated. Pets from rabies-free origins are released after document and identity checks if compliant.",
+              "fr": "Les animaux venant d'origines infectées par la rage sont placés 7 jours dans un centre de quarantaine désigné, où une prise de sang est refaite pour le titrage antirabique ; si le titre est inférieur à 0,5 UI/mL, l'animal est revacciné. Les animaux venant d'origines indemnes sont libérés après contrôle des documents et de l'identité s'ils sont conformes.",
+              "de": "Tiere aus Herkunft mit Tollwut werden 7 Tage in einer benannten Quarantänestation untergebracht, wo erneut Blut für den Antikörpertest entnommen wird; liegt der Titer unter 0,5 IE/ml, wird das Tier nachgeimpft. Tiere aus tollwutfreier Herkunft werden bei Konformität nach Dokumenten- und Identitätsprüfung freigegeben.",
+              "es": "Las mascotas de orígenes con rabia permanecen 7 días en una instalación de cuarentena designada, donde se extrae sangre de nuevo para la prueba de anticuerpos; si el título es inferior a 0,5 UI/ml, se revacuna a la mascota. Las mascotas de orígenes libres de rabia se liberan tras revisar documentos e identidad si cumplen los requisitos.",
+              "it": "Gli animali provenienti da origini con rabbia restano 7 giorni in una struttura di quarantena designata, dove viene ripetuto il prelievo per il test degli anticorpi; se il titolo è inferiore a 0,5 UI/ml, l'animale viene rivaccinato. Gli animali provenienti da origini indenni vengono rilasciati dopo il controllo di documenti e identità se conformi.",
+              "ja": "狂犬病発生地域からのペットは指定検疫施設で7日間留め置かれ、その間に再度採血して抗体検査を行います。抗体価が0.5 IU/mL未満の場合は再接種となります。清浄地域からのペットは、条件を満たしていれば書類と個体確認の後に引き渡されます。",
+              "ko": "광견병 발생 지역에서 온 반려동물은 지정 검역시설에서 7일간 계류되며, 그 기간에 다시 채혈해 항체검사를 합니다. 역가가 0.5 IU/mL 미만이면 재접종합니다. 비발생 지역에서 온 반려동물은 요건을 충족하면 서류와 개체 확인 후 인도됩니다."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": {
+              "en": "Breeding or importing pit bulls is banned: American Pit Bull Terrier or American Pit Bull, and American Staffordshire Terrier (Ministry of Agriculture announcement, Executive Yuan Gazette Oct 27, 2021). Dogs already kept before Mar 1, 2022 follow a registration exception.",
+              "fr": "L'élevage et l'importation des pit bulls sont interdits : American Pit Bull Terrier ou American Pit Bull, et American Staffordshire Terrier (annonce du ministère de l'Agriculture, Journal officiel de l'Executive Yuan du 27 octobre 2021). Les chiens déjà détenus avant le 1er mars 2022 relèvent d'une exception par enregistrement.",
+              "de": "Zucht und Einfuhr von Pitbulls sind verboten: American Pit Bull Terrier oder American Pit Bull sowie American Staffordshire Terrier (Bekanntmachung des Ministeriums für Landwirtschaft, Amtsblatt des Executive Yuan vom 27. Oktober 2021). Vor dem 1. März 2022 gehaltene Hunde fallen unter eine Registrierungsausnahme.",
+              "es": "Están prohibidas la cría y la importación de pit bulls: American Pit Bull Terrier o American Pit Bull, y American Staffordshire Terrier (anuncio del Ministerio de Agricultura, Boletín Oficial del Yuan Ejecutivo del 27 de octubre de 2021). Los perros ya en posesión antes del 1 de marzo de 2022 tienen una excepción mediante registro.",
+              "it": "Sono vietati l'allevamento e l'importazione dei pit bull: American Pit Bull Terrier o American Pit Bull, e American Staffordshire Terrier (comunicato del Ministero dell'Agricoltura, Gazzetta dello Yuan Esecutivo del 27 ottobre 2021). I cani già detenuti prima del 1° marzo 2022 rientrano in un'eccezione tramite registrazione.",
+              "ja": "ピットブルの飼養・輸入は禁止されています：アメリカン・ピット・ブル・テリアまたはアメリカン・ピット・ブル、およびアメリカン・スタッフォードシャー・テリア（農業部公告、2021年10月27日行政院公報）。2022年3月1日より前から飼養していた犬は登録による例外があります。",
+              "ko": "핏불의 사육과 수입은 금지됩니다: 아메리칸 핏불 테리어 또는 아메리칸 핏불, 그리고 아메리칸 스태퍼드셔 테리어(농업부 공고, 2021년 10월 27일 행정원 공보). 2022년 3월 1일 이전에 이미 기르던 개는 등록에 따른 예외가 있습니다."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          }
+        },
+        "cat": {
+          "microchip": {
+            "value": {
+              "en": "Required: the dog or cat must be implanted with a microchip that can be scanned and is functional. APHIA does not state the ISO 11784/11785 standard or that the chip must be implanted before the rabies vaccination on the official pages read; an ISO microchip is still strongly advised for any later international trip.",
+              "fr": "Obligatoire : le chien ou le chat doit porter une puce lisible et fonctionnelle. Sur les pages officielles consultées, l'APHIA ne mentionne ni la norme ISO 11784/11785 ni l'obligation d'implanter la puce avant le vaccin antirabique ; une puce ISO reste fortement conseillée pour tout voyage international ultérieur.",
+              "de": "Pflicht: Hund oder Katze brauchen einen implantierten Mikrochip, der scanbar und funktionsfähig ist. Auf den gelesenen offiziellen Seiten nennt die APHIA weder die Norm ISO 11784/11785 noch die Pflicht, den Chip vor der Tollwutimpfung zu setzen; ein ISO-Chip ist für spätere internationale Reisen dennoch sehr zu empfehlen.",
+              "es": "Obligatorio: el perro o gato debe llevar un microchip implantado que pueda leerse y funcione. En las páginas oficiales consultadas, la APHIA no menciona la norma ISO 11784/11785 ni la obligación de implantar el chip antes de la vacuna antirrábica; un microchip ISO sigue siendo muy recomendable para cualquier viaje internacional posterior.",
+              "it": "Obbligatorio: il cane o il gatto deve avere un microchip impiantato, leggibile e funzionante. Nelle pagine ufficiali consultate l'APHIA non indica lo standard ISO 11784/11785 né l'obbligo di impiantare il chip prima del vaccino antirabbico; un microchip ISO resta comunque fortemente consigliato per ogni successivo viaggio internazionale.",
+              "ja": "必須：犬・猫には、読み取り可能で正常に作動するマイクロチップが装着されていなければなりません。確認した公式ページでは、APHIAはISO 11784/11785規格や、狂犬病ワクチン接種前の装着義務には触れていません。ただし、その後の国際渡航のためISOチップを強く推奨します。",
+              "ko": "필수: 개와 고양이는 스캔이 가능하고 정상 작동하는 마이크로칩이 삽입되어 있어야 합니다. 확인한 공식 페이지에서 APHIA는 ISO 11784/11785 표준이나 광견병 백신 접종 전 삽입 의무를 명시하지 않았습니다. 다만 이후 국제 여행을 위해 ISO 칩을 강력히 권장합니다."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": {
+              "en": "Inactivated rabies vaccine (or a vaccine licensed in Taiwan), given when the pet is over 90 days (3 months) old, between 30 days and 1 year before importation. A 3-year vaccine given more than 1 year before arrival does not meet this rule.",
+              "fr": "Vaccin antirabique inactivé (ou vaccin autorisé à Taïwan), administré quand l'animal a plus de 90 jours (3 mois), entre 30 jours et 1 an avant l'importation. Un vaccin de 3 ans administré plus d'un an avant l'arrivée ne respecte pas cette règle.",
+              "de": "Inaktivierter Tollwutimpfstoff (oder ein in Taiwan zugelassener Impfstoff), verabreicht im Alter von über 90 Tagen (3 Monaten), zwischen 30 Tagen und 1 Jahr vor der Einfuhr. Ein 3-Jahres-Impfstoff, der mehr als 1 Jahr vor der Ankunft gegeben wurde, erfüllt diese Regel nicht.",
+              "es": "Vacuna antirrábica inactivada (o vacuna autorizada en Taiwán), administrada cuando la mascota tiene más de 90 días (3 meses), entre 30 días y 1 año antes de la importación. Una vacuna de 3 años administrada más de 1 año antes de la llegada no cumple esta norma.",
+              "it": "Vaccino antirabbico inattivato (o vaccino autorizzato a Taiwan), somministrato quando l'animale ha più di 90 giorni (3 mesi), tra 30 giorni e 1 anno prima dell'importazione. Un vaccino triennale somministrato più di 1 anno prima dell'arrivo non soddisfa questa regola.",
+              "ja": "不活化狂犬病ワクチン（または台湾で認可されたワクチン）を、生後90日（3か月）を超えてから接種し、輸入の30日前から1年前までの間に接種していること。到着の1年以上前に接種した3年有効ワクチンは、この条件を満たしません。",
+              "ko": "불활화 광견병 백신(또는 대만에서 허가된 백신)을 생후 90일(3개월)이 넘은 뒤 접종하고, 수입 30일 전부터 1년 전 사이에 접종해야 합니다. 도착 1년 넘게 전에 접종한 3년 유효 백신은 이 조건을 충족하지 않습니다."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "en": "Required for pets from countries Taiwan does not recognize as rabies-free, including the U.S. mainland: titer of at least 0.5 IU/mL, tested by a WOAH rabies reference laboratory or an APHIA-designated laboratory, with blood sampled within 90 days to 1 year before importation (or 90 days to 1 year after a previous passing sample, and within 1 year before importation).",
+              "fr": "Obligatoire pour les animaux venant de pays que Taïwan ne reconnaît pas comme indemnes de rage, dont les États-Unis continentaux : titre d'au moins 0,5 UI/mL, analysé par un laboratoire de référence rage de l'OMSA (WOAH) ou un laboratoire désigné par l'APHIA, avec une prise de sang entre 90 jours et 1 an avant l'importation (ou entre 90 jours et 1 an après une prise de sang précédente conforme, et moins d'un an avant l'importation).",
+              "de": "Pflicht für Tiere aus Ländern, die Taiwan nicht als tollwutfrei anerkennt, darunter das US-Festland: Titer von mindestens 0,5 IE/ml, untersucht von einem WOAH-Tollwut-Referenzlabor oder einem von der APHIA benannten Labor, mit Blutentnahme zwischen 90 Tagen und 1 Jahr vor der Einfuhr (oder zwischen 90 Tagen und 1 Jahr nach einer früheren bestandenen Blutentnahme und innerhalb eines Jahres vor der Einfuhr).",
+              "es": "Obligatoria para mascotas de países que Taiwán no reconoce como libres de rabia, incluido EE. UU. continental: título de al menos 0,5 UI/ml, analizado por un laboratorio de referencia de rabia de la OMSA (WOAH) o un laboratorio designado por la APHIA, con sangre extraída entre 90 días y 1 año antes de la importación (o entre 90 días y 1 año después de una extracción anterior aprobada, y dentro del año previo a la importación).",
+              "it": "Obbligatorio per animali provenienti da paesi che Taiwan non riconosce come indenni da rabbia, compresi gli USA continentali: titolo di almeno 0,5 UI/ml, analizzato da un laboratorio di riferimento per la rabbia della WOAH (OMSA) o da un laboratorio designato dall'APHIA, con prelievo di sangue tra 90 giorni e 1 anno prima dell'importazione (oppure tra 90 giorni e 1 anno dopo un precedente prelievo con esito positivo, ed entro un anno prima dell'importazione).",
+              "ja": "米国本土を含め、台湾が狂犬病清浄と認めていない国からのペットに必須：抗体価0.5 IU/mL以上、WOAH（国際獣疫事務局）の狂犬病リファレンスラボまたはAPHIA指定ラボで検査し、輸入の90日前から1年前までの間に採血していること（または前回合格した採血から90日～1年後で、かつ輸入前1年以内の採血）。",
+              "ko": "미국 본토를 포함해 대만이 광견병 비발생으로 인정하지 않는 국가에서 오는 반려동물에게 필수: 항체 역가 0.5 IU/mL 이상, WOAH(세계동물보건기구) 광견병 표준실험실 또는 APHIA 지정 실험실에서 검사하며, 수입 90일 전부터 1년 전 사이에 채혈해야 합니다(또는 이전 합격 채혈일로부터 90일~1년 후이면서 수입 전 1년 이내 채혈)."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": {
+              "en": "Mandatory. Apply online at pet-epermit.aphia.gov.tw (recommended) or by post, email or fax to the APHIA branch at the port of entry, at least 20 days before arrival (at least 120 days if applying for the quarantine waiver by early application; 30 days for a serious medical condition; 60 days for project-oriented quarantine). Upload ID or passport, the veterinarian-signed rabies vaccination certificate, and, from rabies-infected origins, the RNATT report. No fee is charged for the permit. The permit states an approved arrival period; a change of date or port must be requested before it expires and at least 10 days before the new date, once only.",
+              "fr": "Obligatoire. Demande en ligne sur pet-epermit.aphia.gov.tw (recommandé) ou par courrier, e-mail ou fax à la division APHIA du point d'entrée, au moins 20 jours avant l'arrivée (au moins 120 jours pour demander l'exemption de quarantaine par demande anticipée ; 30 jours pour une maladie grave ; 60 jours pour une quarantaine sur projet). Joindre pièce d'identité ou passeport, certificat de vaccination antirabique signé par un vétérinaire et, depuis une origine infectée, le rapport RNATT. Le permis est gratuit. Il indique une période d'arrivée autorisée ; un changement de date ou de point d'entrée se demande avant son expiration et au moins 10 jours avant la nouvelle date, une seule fois.",
+              "de": "Pflicht. Online-Antrag auf pet-epermit.aphia.gov.tw (empfohlen) oder per Post, E-Mail oder Fax an die APHIA-Zweigstelle des Einreiseorts, mindestens 20 Tage vor Ankunft (mindestens 120 Tage, wenn die Quarantäneausnahme durch frühen Antrag beantragt wird; 30 Tage bei schwerer Erkrankung; 60 Tage bei projektbezogener Quarantäne). Beizufügen: Ausweis oder Reisepass, vom Tierarzt unterschriebene Tollwutimpfbescheinigung und bei Herkunft mit Tollwut der RNATT-Bericht. Die Genehmigung ist gebührenfrei. Sie nennt einen genehmigten Ankunftszeitraum; eine Änderung von Datum oder Einreiseort ist vor Ablauf und mindestens 10 Tage vor dem neuen Datum zu beantragen, nur einmal.",
+              "es": "Obligatorio. Solicitud en línea en pet-epermit.aphia.gov.tw (recomendado) o por correo postal, correo electrónico o fax a la delegación APHIA del punto de entrada, al menos 20 días antes de la llegada (al menos 120 días si se pide la exención de cuarentena mediante solicitud anticipada; 30 días por enfermedad grave; 60 días para cuarentena por proyecto). Adjuntar documento de identidad o pasaporte, certificado de vacunación antirrábica firmado por un veterinario y, desde orígenes con rabia, el informe RNATT. El permiso es gratuito. Indica un periodo de llegada aprobado; un cambio de fecha o de punto de entrada se solicita antes de que expire y al menos 10 días antes de la nueva fecha, una sola vez.",
+              "it": "Obbligatorio. Domanda online su pet-epermit.aphia.gov.tw (consigliata) oppure per posta, e-mail o fax alla sede APHIA del punto di ingresso, almeno 20 giorni prima dell'arrivo (almeno 120 giorni se si chiede l'esenzione dalla quarantena con domanda anticipata; 30 giorni per grave malattia; 60 giorni per quarantena su progetto). Allegare documento d'identità o passaporto, certificato di vaccinazione antirabbica firmato da un veterinario e, da origini con rabbia, il referto RNATT. Il permesso è gratuito. Indica un periodo di arrivo approvato; una modifica di data o punto di ingresso va richiesta prima della scadenza e almeno 10 giorni prima della nuova data, una sola volta.",
+              "ja": "必須。pet-epermit.aphia.gov.twでのオンライン申請（推奨）、または入国港のAPHIA分署へ郵送・メール・FAXで、到着の少なくとも20日前までに申請します（早期申請による検疫免除を求める場合は120日以上前、重大な疾病の場合は30日前、プロジェクト型検疫は60日前）。身分証またはパスポート、獣医師署名の狂犬病ワクチン接種証明、狂犬病発生地域からの場合はRNATT結果を添付します。許可申請は無料です。許可証には承認された到着期間が記載され、日付や入国港の変更は有効期限前かつ新しい日付の10日以上前に、1回のみ申請できます。",
+              "ko": "필수. pet-epermit.aphia.gov.tw 온라인 신청(권장) 또는 입국 항구의 APHIA 분서에 우편·이메일·팩스로 도착 최소 20일 전까지 신청합니다(조기 신청으로 검역 면제를 받으려면 120일 전, 중증 질환의 경우 30일 전, 프로젝트형 검역은 60일 전). 신분증 또는 여권, 수의사 서명 광견병 예방접종 증명서, 광견병 발생 지역 출발 시 RNATT 결과를 첨부합니다. 허가 신청은 무료입니다. 허가서에는 승인된 도착 기간이 적혀 있으며, 날짜나 입국 항구 변경은 유효기간 만료 전 및 새 날짜 10일 전까지 1회만 신청할 수 있습니다."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": {
+              "en": "Original veterinary certificate issued by the animal quarantine authority of the exporting country (APHIA Form 002 for rabies-infected origins, Form 001 for rabies-free origins). For the U.S., use the Taiwan certificate supplied by USDA APHIS: state health certificate forms are not accepted. The certificate must show the microchip number, rabies vaccination details and, for rabies-infected origins, the RNATT date, result and laboratory.",
+              "fr": "Certificat vétérinaire original délivré par l'autorité de quarantaine animale du pays exportateur (formulaire APHIA 002 pour les origines infectées par la rage, formulaire 001 pour les origines indemnes). Pour les États-Unis, utiliser le certificat Taïwan fourni par l'USDA APHIS : les formulaires d'État ne sont pas acceptés. Le certificat indique le numéro de puce, les détails du vaccin antirabique et, pour les origines infectées, la date, le résultat et le laboratoire du RNATT.",
+              "de": "Original des tierärztlichen Zeugnisses der Tierquarantänebehörde des Ausfuhrlandes (APHIA-Formular 002 für Herkunft mit Tollwut, Formular 001 für tollwutfreie Herkunft). Für die USA das von USDA APHIS bereitgestellte Taiwan-Zeugnis verwenden: Formulare einzelner Bundesstaaten werden nicht akzeptiert. Das Zeugnis enthält Chipnummer, Angaben zur Tollwutimpfung und bei Herkunft mit Tollwut Datum, Ergebnis und Labor des RNATT.",
+              "es": "Certificado veterinario original emitido por la autoridad de cuarentena animal del país exportador (formulario APHIA 002 para orígenes con rabia, formulario 001 para orígenes libres de rabia). Para EE. UU., usar el certificado para Taiwán facilitado por USDA APHIS: no se aceptan formularios estatales. El certificado indica el número de microchip, los datos de la vacuna antirrábica y, para orígenes con rabia, la fecha, el resultado y el laboratorio del RNATT.",
+              "it": "Certificato veterinario originale rilasciato dall'autorità di quarantena animale del paese esportatore (modulo APHIA 002 per origini con rabbia, modulo 001 per origini indenni). Per gli USA usare il certificato per Taiwan fornito da USDA APHIS: i moduli dei singoli Stati non sono accettati. Il certificato riporta il numero di microchip, i dati del vaccino antirabbico e, per origini con rabbia, data, esito e laboratorio del RNATT.",
+              "ja": "輸出国の動物検疫当局が発行した獣医証明書の原本（狂犬病発生地域からはAPHIA様式002、清浄地域からは様式001）。米国からはUSDA APHISが提供する台湾向け証明書を使用し、州の様式は受理されません。証明書にはチップ番号、狂犬病ワクチンの詳細、発生地域からの場合はRNATTの採血日・結果・検査機関を記載します。",
+              "ko": "수출국 동물검역 기관이 발급한 수의 증명서 원본(광견병 발생 지역은 APHIA 서식 002, 비발생 지역은 서식 001). 미국에서는 USDA APHIS가 제공하는 대만용 증명서를 사용하며, 주 정부 서식은 인정되지 않습니다. 증명서에는 칩 번호, 광견병 백신 정보, 발생 지역 출발 시 RNATT 채혈일·결과·검사기관이 기재됩니다."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": {
+              "en": "Pets from rabies-infected origins are detained for 7 days in a designated quarantine facility, where blood is sampled and tested again for rabies antibodies; if the titer is under 0.5 IU/mL, the pet is revaccinated. Pets from rabies-free origins are released after document and identity checks if compliant.",
+              "fr": "Les animaux venant d'origines infectées par la rage sont placés 7 jours dans un centre de quarantaine désigné, où une prise de sang est refaite pour le titrage antirabique ; si le titre est inférieur à 0,5 UI/mL, l'animal est revacciné. Les animaux venant d'origines indemnes sont libérés après contrôle des documents et de l'identité s'ils sont conformes.",
+              "de": "Tiere aus Herkunft mit Tollwut werden 7 Tage in einer benannten Quarantänestation untergebracht, wo erneut Blut für den Antikörpertest entnommen wird; liegt der Titer unter 0,5 IE/ml, wird das Tier nachgeimpft. Tiere aus tollwutfreier Herkunft werden bei Konformität nach Dokumenten- und Identitätsprüfung freigegeben.",
+              "es": "Las mascotas de orígenes con rabia permanecen 7 días en una instalación de cuarentena designada, donde se extrae sangre de nuevo para la prueba de anticuerpos; si el título es inferior a 0,5 UI/ml, se revacuna a la mascota. Las mascotas de orígenes libres de rabia se liberan tras revisar documentos e identidad si cumplen los requisitos.",
+              "it": "Gli animali provenienti da origini con rabbia restano 7 giorni in una struttura di quarantena designata, dove viene ripetuto il prelievo per il test degli anticorpi; se il titolo è inferiore a 0,5 UI/ml, l'animale viene rivaccinato. Gli animali provenienti da origini indenni vengono rilasciati dopo il controllo di documenti e identità se conformi.",
+              "ja": "狂犬病発生地域からのペットは指定検疫施設で7日間留め置かれ、その間に再度採血して抗体検査を行います。抗体価が0.5 IU/mL未満の場合は再接種となります。清浄地域からのペットは、条件を満たしていれば書類と個体確認の後に引き渡されます。",
+              "ko": "광견병 발생 지역에서 온 반려동물은 지정 검역시설에서 7일간 계류되며, 그 기간에 다시 채혈해 항체검사를 합니다. 역가가 0.5 IU/mL 미만이면 재접종합니다. 비발생 지역에서 온 반려동물은 요건을 충족하면 서류와 개체 확인 후 인도됩니다."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": {
+              "en": "Breeding or importing pit bulls is banned: American Pit Bull Terrier or American Pit Bull, and American Staffordshire Terrier (Ministry of Agriculture announcement, Executive Yuan Gazette Oct 27, 2021). Dogs already kept before Mar 1, 2022 follow a registration exception.",
+              "fr": "L'élevage et l'importation des pit bulls sont interdits : American Pit Bull Terrier ou American Pit Bull, et American Staffordshire Terrier (annonce du ministère de l'Agriculture, Journal officiel de l'Executive Yuan du 27 octobre 2021). Les chiens déjà détenus avant le 1er mars 2022 relèvent d'une exception par enregistrement.",
+              "de": "Zucht und Einfuhr von Pitbulls sind verboten: American Pit Bull Terrier oder American Pit Bull sowie American Staffordshire Terrier (Bekanntmachung des Ministeriums für Landwirtschaft, Amtsblatt des Executive Yuan vom 27. Oktober 2021). Vor dem 1. März 2022 gehaltene Hunde fallen unter eine Registrierungsausnahme.",
+              "es": "Están prohibidas la cría y la importación de pit bulls: American Pit Bull Terrier o American Pit Bull, y American Staffordshire Terrier (anuncio del Ministerio de Agricultura, Boletín Oficial del Yuan Ejecutivo del 27 de octubre de 2021). Los perros ya en posesión antes del 1 de marzo de 2022 tienen una excepción mediante registro.",
+              "it": "Sono vietati l'allevamento e l'importazione dei pit bull: American Pit Bull Terrier o American Pit Bull, e American Staffordshire Terrier (comunicato del Ministero dell'Agricoltura, Gazzetta dello Yuan Esecutivo del 27 ottobre 2021). I cani già detenuti prima del 1° marzo 2022 rientrano in un'eccezione tramite registrazione.",
+              "ja": "ピットブルの飼養・輸入は禁止されています：アメリカン・ピット・ブル・テリアまたはアメリカン・ピット・ブル、およびアメリカン・スタッフォードシャー・テリア（農業部公告、2021年10月27日行政院公報）。2022年3月1日より前から飼養していた犬は登録による例外があります。",
+              "ko": "핏불의 사육과 수입은 금지됩니다: 아메리칸 핏불 테리어 또는 아메리칸 핏불, 그리고 아메리칸 스태퍼드셔 테리어(농업부 공고, 2021년 10월 27일 행정원 공보). 2022년 3월 1일 이전에 이미 기르던 개는 등록에 따른 예외가 있습니다."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          }
+        }
+      }
     }
   },
   "origin_export": {

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" role="img" aria-label="Flag of Taiwan">
+  <rect width="900" height="600" fill="#FE0000"/>
+  <rect width="450" height="300" fill="#000095"/>
+  <g fill="#FFFFFF" transform="translate(225 150)">
+    <polygon points="0,-118 14,-42 88,-62 36,0 88,62 14,42 0,118 -14,42 -88,62 -36,0 -88,-62 -14,-42"/>
+    <circle r="40" fill="#000095"/>
+    <circle r="33" fill="#FFFFFF"/>
+  </g>
+</svg>

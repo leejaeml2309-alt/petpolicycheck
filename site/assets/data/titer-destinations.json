@@ -1113,6 +1113,25 @@
         "ja": "/ja/countries/turkey.html",
         "ko": "/ko/countries/turkey.html"
       }
+    },
+    "TW": {
+      "name": "Taiwan (APHIA)",
+      "titer_required": true,
+      "note": "Yes from rabies-infected origins (incl. U.S. mainland), blood sampled 90 days to 1 year before importation; No from rabies-free origins incl. Hawaii and Guam. Taiwan is not on the CDC High-Risk list and is listed by the EU (Annex II, Implementing Regulation (EU) 2026/636) among territories not requiring a rabies antibody titration test.",
+      "required_for_entry": "Yes from rabies-infected origins (incl. U.S. mainland), blood sampled 90 days to 1 year before importation; No from rabies-free origins incl. Hawaii and Guam",
+      "required_for_us_return_foreign_vaccinated": false,
+      "required_for_eu_uk_return_without_prior_titer": false,
+      "slug": "taiwan",
+      "page": "/countries/taiwan.html",
+      "pages": {
+        "en": "/countries/taiwan.html",
+        "fr": "/fr/countries/taiwan.html",
+        "de": "/de/countries/taiwan.html",
+        "es": "/es/countries/taiwan.html",
+        "it": "/it/countries/taiwan.html",
+        "ja": "/ja/countries/taiwan.html",
+        "ko": "/ko/countries/taiwan.html"
+      }
     }
   },
   "_pages_note": "page/pages added by WD 15/12/2026 from file existence in site/ (country page of each language, else null). At integration, the loader can read site/assets/data/pcc-countries.json (planner branch) instead."
