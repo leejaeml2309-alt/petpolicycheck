@@ -642,6 +642,29 @@
         "ja": "/ja/countries/costa-rica.html",
         "ko": "/ko/countries/costa-rica.html"
       }
+    },
+    {
+      "slug": "colombia",
+      "code": "CO",
+      "names": {
+        "en": "Colombia",
+        "fr": "Colombie",
+        "de": "Kolumbien",
+        "es": "Colombia",
+        "it": "Colombia",
+        "ja": "コロンビア",
+        "ko": "콜롬비아"
+      },
+      "page": "/countries/colombia.html",
+      "pages": {
+        "en": "/countries/colombia.html",
+        "fr": "/fr/countries/colombia.html",
+        "de": "/de/countries/colombia.html",
+        "es": "/es/countries/colombia.html",
+        "it": "/it/countries/colombia.html",
+        "ja": "/ja/countries/colombia.html",
+        "ko": "/ko/countries/colombia.html"
+      }
     }
   ]
 }

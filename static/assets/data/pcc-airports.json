@@ -14,7 +14,7 @@
     "site/assets/js/australia-map-geo.js",
     "site/assets/js/philippines-map-geo.js"
   ],
-  "count": 249,
+  "count": 252,
   "airports": [
     {
       "iata": "AUH",
@@ -1758,6 +1758,27 @@
       "city": "Liberia",
       "name": "Aeropuerto Internacional Daniel Oduber Quiros (Guanacaste)",
       "source": "site/countries/costa-rica.html"
+    },
+    {
+      "iata": "MDE",
+      "country": "CO",
+      "city": "Rionegro (Medellín)",
+      "name": "José María Córdova International Airport",
+      "source": "site/countries/colombia.html"
+    },
+    {
+      "iata": "CTG",
+      "country": "CO",
+      "city": "Cartagena",
+      "name": "Rafael Núñez International Airport",
+      "source": "site/countries/colombia.html"
+    },
+    {
+      "iata": "CLO",
+      "country": "CO",
+      "city": "Palmira (Cali)",
+      "name": "Alfonso Bonilla Aragón International Airport",
+      "source": "site/countries/colombia.html"
     }
   ]
 }
