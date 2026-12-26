@@ -575,6 +575,75 @@
       }
     },
     {
+      "slug": "taiwan",
+      "code": "TW",
+      "names": {
+        "en": "Taiwan",
+        "fr": "Taïwan",
+        "de": "Taiwan",
+        "es": "Taiwán",
+        "it": "Taiwan",
+        "ja": "台湾",
+        "ko": "대만"
+      },
+      "page": "/countries/taiwan.html",
+      "pages": {
+        "en": "/countries/taiwan.html",
+        "fr": "/fr/countries/taiwan.html",
+        "de": "/de/countries/taiwan.html",
+        "es": "/es/countries/taiwan.html",
+        "it": "/it/countries/taiwan.html",
+        "ja": "/ja/countries/taiwan.html",
+        "ko": "/ko/countries/taiwan.html"
+      }
+    },
+    {
+      "slug": "hong-kong",
+      "code": "HK",
+      "names": {
+        "en": "Hong Kong",
+        "fr": "Hong Kong",
+        "de": "Hongkong",
+        "es": "Hong Kong",
+        "it": "Hong Kong",
+        "ja": "香港",
+        "ko": "홍콩"
+      },
+      "page": "/countries/hong-kong.html",
+      "pages": {
+        "en": "/countries/hong-kong.html",
+        "fr": "/fr/countries/hong-kong.html",
+        "de": "/de/countries/hong-kong.html",
+        "es": "/es/countries/hong-kong.html",
+        "it": "/it/countries/hong-kong.html",
+        "ja": "/ja/countries/hong-kong.html",
+        "ko": "/ko/countries/hong-kong.html"
+      }
+    },
+    {
+      "slug": "costa-rica",
+      "code": "CR",
+      "names": {
+        "en": "Costa Rica",
+        "fr": "Costa Rica",
+        "de": "Costa Rica",
+        "es": "Costa Rica",
+        "it": "Costa Rica",
+        "ja": "コスタリカ",
+        "ko": "코스타리카"
+      },
+      "page": "/countries/costa-rica.html",
+      "pages": {
+        "en": "/countries/costa-rica.html",
+        "fr": "/fr/countries/costa-rica.html",
+        "de": "/de/countries/costa-rica.html",
+        "es": "/es/countries/costa-rica.html",
+        "it": "/it/countries/costa-rica.html",
+        "ja": "/ja/countries/costa-rica.html",
+        "ko": "/ko/countries/costa-rica.html"
+      }
+    },
+    {
       "slug": "colombia",
       "code": "CO",
       "names": {

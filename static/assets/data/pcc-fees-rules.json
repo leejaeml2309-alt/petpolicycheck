@@ -7412,6 +7412,1023 @@
         "banned_breeds": "6 dangerous dog breeds & mixes banned under Law 5199/7332: Pitbull Terrier, Japanese Tosa, Dogo Argentino, Fila Brasileiro, American Staffordshire Terrier, American Bully"
       }
     },
+    "TW": {
+      "name": "Taiwan",
+      "country_page": "/countries/taiwan.html",
+      "authority": "APHIA — Animal and Plant Health Inspection Agency, Ministry of Agriculture (Taiwan)",
+      "legal_basis": "Quarantine Requirements for the Importation of Dogs and Cats (amended 29/03/2022, in force 29/04/2022; amended by Ministry of Agriculture 29/02/2024)",
+      "import_permit_required": true,
+      "import_permit_note": "APHIA import quarantine permit mandatory for every dog and cat; apply online at https://pet-epermit.aphia.gov.tw at least 20 days before arrival (120 days for the early-application quarantine waiver; 30 days serious medical condition; 60 days project-oriented quarantine). No fee. Permit states an approved arrival window; one change of date/port allowed before expiry and at least 10 days before the new date. New permit format since 05/01/2026; old format accepted during 2026 only.",
+      "import_permit_min_days_before_arrival": 20,
+      "quarantine_required": "conditional",
+      "quarantine_days": 7,
+      "quarantine_note": "7-day post-entry quarantine for dogs/cats from countries (zones) Taiwan does not recognize as rabies-free, including the U.S. mainland. No post-entry quarantine for rabies-free origins (Japan, Singapore, Australia, New Zealand, Hawaii, Guam, United Kingdom, Sweden, Iceland, Norway except Svalbard, Estonia, Czech Republic) if compliant. Waiver of the 7 days possible since Feb 2024 (see quarantine_waiver).",
+      "rabies_titer_required_entry": "conditional",
+      "rabies_titer_note": "RNATT >= 0.5 IU/mL required from rabies-infected origins (incl. U.S. mainland); blood sampled within 90 days to 1 year before importation. Not required from rabies-free origins (incl. Hawaii and Guam).",
+      "rabies_titer_min_days_before_arrival": 90,
+      "rabies_primary_wait_days": 30,
+      "rabies_titer_required_return_us": false,
+      "rabies_titer_return_us_note": "LOW_RISK / NOT HIGH-RISK (CDC list dated Apr 15, 2026: 'China (excluding Hong Kong, Macau, and Taiwan)'). CDC Dog Import Form receipt required for all dogs; dogs only in dog rabies-free or low-risk countries in the last 6 months need no other CDC documents, but must appear healthy, have a microchip and be at least 6 months old; any port of entry. Taiwan listed as Screwworm-affected (9 CFR 93.600, USDA region health status updated Dec 16, 2026): dogs need a certificate signed by a full-time salaried official government veterinarian (APHIA) of inspection within 5 days before shipment.",
+      "official_fees": {
+        "aphia_import_permit_ntd": 0,
+        "aphia_computer_processing_fee_ntd": 100,
+        "transport_to_quarantine_2026_ntd": {
+          "TPE_to_Guanyin": {
+            "working_day": 1480,
+            "holiday": 1980
+          },
+          "TSA_to_Guanyin": {
+            "working_day": 2500,
+            "holiday": 3500
+          },
+          "RMQ_KHH_Taipei_Port": "importer provides transport vehicle"
+        },
+        "quarantine_7_days_guanyin_ntd": 6625,
+        "quarantine_7_days_npust_ntd": {
+          "dog_under_20kg": 12000,
+          "dog_20kg_and_over": 14000,
+          "cat": 10000
+        },
+        "quarantine_nchu": "temporarily suspended",
+        "usda_aphis_endorsement_usd": 160,
+        "usda_aphis_endorsement_note": "$160 per certificate for 1 pet with 1-2 laboratory tests (RNATT counts as a test). Electronic signature by accredited vet accepted; original ink endorsement and embossing by APHIS VMO required. State health certificate forms not accepted.",
+        "taiwan_export_certificate_fee": "not_published_authority",
+        "customs_duty_free_allowance_ntd": 20000
+      },
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": {
+              "en": "Required: the dog or cat must be implanted with a microchip that can be scanned and is functional. APHIA does not state the ISO 11784/11785 standard or that the chip must be implanted before the rabies vaccination on the official pages read; an ISO microchip is still strongly advised for any later international trip.",
+              "fr": "Obligatoire : le chien ou le chat doit porter une puce lisible et fonctionnelle. Sur les pages officielles consultées, l'APHIA ne mentionne ni la norme ISO 11784/11785 ni l'obligation d'implanter la puce avant le vaccin antirabique ; une puce ISO reste fortement conseillée pour tout voyage international ultérieur.",
+              "de": "Pflicht: Hund oder Katze brauchen einen implantierten Mikrochip, der scanbar und funktionsfähig ist. Auf den gelesenen offiziellen Seiten nennt die APHIA weder die Norm ISO 11784/11785 noch die Pflicht, den Chip vor der Tollwutimpfung zu setzen; ein ISO-Chip ist für spätere internationale Reisen dennoch sehr zu empfehlen.",
+              "es": "Obligatorio: el perro o gato debe llevar un microchip implantado que pueda leerse y funcione. En las páginas oficiales consultadas, la APHIA no menciona la norma ISO 11784/11785 ni la obligación de implantar el chip antes de la vacuna antirrábica; un microchip ISO sigue siendo muy recomendable para cualquier viaje internacional posterior.",
+              "it": "Obbligatorio: il cane o il gatto deve avere un microchip impiantato, leggibile e funzionante. Nelle pagine ufficiali consultate l'APHIA non indica lo standard ISO 11784/11785 né l'obbligo di impiantare il chip prima del vaccino antirabbico; un microchip ISO resta comunque fortemente consigliato per ogni successivo viaggio internazionale.",
+              "ja": "必須：犬・猫には、読み取り可能で正常に作動するマイクロチップが装着されていなければなりません。確認した公式ページでは、APHIAはISO 11784/11785規格や、狂犬病ワクチン接種前の装着義務には触れていません。ただし、その後の国際渡航のためISOチップを強く推奨します。",
+              "ko": "필수: 개와 고양이는 스캔이 가능하고 정상 작동하는 마이크로칩이 삽입되어 있어야 합니다. 확인한 공식 페이지에서 APHIA는 ISO 11784/11785 표준이나 광견병 백신 접종 전 삽입 의무를 명시하지 않았습니다. 다만 이후 국제 여행을 위해 ISO 칩을 강력히 권장합니다."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": {
+              "en": "Inactivated rabies vaccine (or a vaccine licensed in Taiwan), given when the pet is over 90 days (3 months) old, between 30 days and 1 year before importation. A 3-year vaccine given more than 1 year before arrival does not meet this rule.",
+              "fr": "Vaccin antirabique inactivé (ou vaccin autorisé à Taïwan), administré quand l'animal a plus de 90 jours (3 mois), entre 30 jours et 1 an avant l'importation. Un vaccin de 3 ans administré plus d'un an avant l'arrivée ne respecte pas cette règle.",
+              "de": "Inaktivierter Tollwutimpfstoff (oder ein in Taiwan zugelassener Impfstoff), verabreicht im Alter von über 90 Tagen (3 Monaten), zwischen 30 Tagen und 1 Jahr vor der Einfuhr. Ein 3-Jahres-Impfstoff, der mehr als 1 Jahr vor der Ankunft gegeben wurde, erfüllt diese Regel nicht.",
+              "es": "Vacuna antirrábica inactivada (o vacuna autorizada en Taiwán), administrada cuando la mascota tiene más de 90 días (3 meses), entre 30 días y 1 año antes de la importación. Una vacuna de 3 años administrada más de 1 año antes de la llegada no cumple esta norma.",
+              "it": "Vaccino antirabbico inattivato (o vaccino autorizzato a Taiwan), somministrato quando l'animale ha più di 90 giorni (3 mesi), tra 30 giorni e 1 anno prima dell'importazione. Un vaccino triennale somministrato più di 1 anno prima dell'arrivo non soddisfa questa regola.",
+              "ja": "不活化狂犬病ワクチン（または台湾で認可されたワクチン）を、生後90日（3か月）を超えてから接種し、輸入の30日前から1年前までの間に接種していること。到着の1年以上前に接種した3年有効ワクチンは、この条件を満たしません。",
+              "ko": "불활화 광견병 백신(또는 대만에서 허가된 백신)을 생후 90일(3개월)이 넘은 뒤 접종하고, 수입 30일 전부터 1년 전 사이에 접종해야 합니다. 도착 1년 넘게 전에 접종한 3년 유효 백신은 이 조건을 충족하지 않습니다."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "en": "Required for pets from countries Taiwan does not recognize as rabies-free, including the U.S. mainland: titer of at least 0.5 IU/mL, tested by a WOAH rabies reference laboratory or an APHIA-designated laboratory, with blood sampled within 90 days to 1 year before importation (or 90 days to 1 year after a previous passing sample, and within 1 year before importation).",
+              "fr": "Obligatoire pour les animaux venant de pays que Taïwan ne reconnaît pas comme indemnes de rage, dont les États-Unis continentaux : titre d'au moins 0,5 UI/mL, analysé par un laboratoire de référence rage de l'OMSA (WOAH) ou un laboratoire désigné par l'APHIA, avec une prise de sang entre 90 jours et 1 an avant l'importation (ou entre 90 jours et 1 an après une prise de sang précédente conforme, et moins d'un an avant l'importation).",
+              "de": "Pflicht für Tiere aus Ländern, die Taiwan nicht als tollwutfrei anerkennt, darunter das US-Festland: Titer von mindestens 0,5 IE/ml, untersucht von einem WOAH-Tollwut-Referenzlabor oder einem von der APHIA benannten Labor, mit Blutentnahme zwischen 90 Tagen und 1 Jahr vor der Einfuhr (oder zwischen 90 Tagen und 1 Jahr nach einer früheren bestandenen Blutentnahme und innerhalb eines Jahres vor der Einfuhr).",
+              "es": "Obligatoria para mascotas de países que Taiwán no reconoce como libres de rabia, incluido EE. UU. continental: título de al menos 0,5 UI/ml, analizado por un laboratorio de referencia de rabia de la OMSA (WOAH) o un laboratorio designado por la APHIA, con sangre extraída entre 90 días y 1 año antes de la importación (o entre 90 días y 1 año después de una extracción anterior aprobada, y dentro del año previo a la importación).",
+              "it": "Obbligatorio per animali provenienti da paesi che Taiwan non riconosce come indenni da rabbia, compresi gli USA continentali: titolo di almeno 0,5 UI/ml, analizzato da un laboratorio di riferimento per la rabbia della WOAH (OMSA) o da un laboratorio designato dall'APHIA, con prelievo di sangue tra 90 giorni e 1 anno prima dell'importazione (oppure tra 90 giorni e 1 anno dopo un precedente prelievo con esito positivo, ed entro un anno prima dell'importazione).",
+              "ja": "米国本土を含め、台湾が狂犬病清浄と認めていない国からのペットに必須：抗体価0.5 IU/mL以上、WOAH（国際獣疫事務局）の狂犬病リファレンスラボまたはAPHIA指定ラボで検査し、輸入の90日前から1年前までの間に採血していること（または前回合格した採血から90日～1年後で、かつ輸入前1年以内の採血）。",
+              "ko": "미국 본토를 포함해 대만이 광견병 비발생으로 인정하지 않는 국가에서 오는 반려동물에게 필수: 항체 역가 0.5 IU/mL 이상, WOAH(세계동물보건기구) 광견병 표준실험실 또는 APHIA 지정 실험실에서 검사하며, 수입 90일 전부터 1년 전 사이에 채혈해야 합니다(또는 이전 합격 채혈일로부터 90일~1년 후이면서 수입 전 1년 이내 채혈)."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": {
+              "en": "Mandatory. Apply online at pet-epermit.aphia.gov.tw (recommended) or by post, email or fax to the APHIA branch at the port of entry, at least 20 days before arrival (at least 120 days if applying for the quarantine waiver by early application; 30 days for a serious medical condition; 60 days for project-oriented quarantine). Upload ID or passport, the veterinarian-signed rabies vaccination certificate, and, from rabies-infected origins, the RNATT report. No fee is charged for the permit. The permit states an approved arrival period; a change of date or port must be requested before it expires and at least 10 days before the new date, once only.",
+              "fr": "Obligatoire. Demande en ligne sur pet-epermit.aphia.gov.tw (recommandé) ou par courrier, e-mail ou fax à la division APHIA du point d'entrée, au moins 20 jours avant l'arrivée (au moins 120 jours pour demander l'exemption de quarantaine par demande anticipée ; 30 jours pour une maladie grave ; 60 jours pour une quarantaine sur projet). Joindre pièce d'identité ou passeport, certificat de vaccination antirabique signé par un vétérinaire et, depuis une origine infectée, le rapport RNATT. Le permis est gratuit. Il indique une période d'arrivée autorisée ; un changement de date ou de point d'entrée se demande avant son expiration et au moins 10 jours avant la nouvelle date, une seule fois.",
+              "de": "Pflicht. Online-Antrag auf pet-epermit.aphia.gov.tw (empfohlen) oder per Post, E-Mail oder Fax an die APHIA-Zweigstelle des Einreiseorts, mindestens 20 Tage vor Ankunft (mindestens 120 Tage, wenn die Quarantäneausnahme durch frühen Antrag beantragt wird; 30 Tage bei schwerer Erkrankung; 60 Tage bei projektbezogener Quarantäne). Beizufügen: Ausweis oder Reisepass, vom Tierarzt unterschriebene Tollwutimpfbescheinigung und bei Herkunft mit Tollwut der RNATT-Bericht. Die Genehmigung ist gebührenfrei. Sie nennt einen genehmigten Ankunftszeitraum; eine Änderung von Datum oder Einreiseort ist vor Ablauf und mindestens 10 Tage vor dem neuen Datum zu beantragen, nur einmal.",
+              "es": "Obligatorio. Solicitud en línea en pet-epermit.aphia.gov.tw (recomendado) o por correo postal, correo electrónico o fax a la delegación APHIA del punto de entrada, al menos 20 días antes de la llegada (al menos 120 días si se pide la exención de cuarentena mediante solicitud anticipada; 30 días por enfermedad grave; 60 días para cuarentena por proyecto). Adjuntar documento de identidad o pasaporte, certificado de vacunación antirrábica firmado por un veterinario y, desde orígenes con rabia, el informe RNATT. El permiso es gratuito. Indica un periodo de llegada aprobado; un cambio de fecha o de punto de entrada se solicita antes de que expire y al menos 10 días antes de la nueva fecha, una sola vez.",
+              "it": "Obbligatorio. Domanda online su pet-epermit.aphia.gov.tw (consigliata) oppure per posta, e-mail o fax alla sede APHIA del punto di ingresso, almeno 20 giorni prima dell'arrivo (almeno 120 giorni se si chiede l'esenzione dalla quarantena con domanda anticipata; 30 giorni per grave malattia; 60 giorni per quarantena su progetto). Allegare documento d'identità o passaporto, certificato di vaccinazione antirabbica firmato da un veterinario e, da origini con rabbia, il referto RNATT. Il permesso è gratuito. Indica un periodo di arrivo approvato; una modifica di data o punto di ingresso va richiesta prima della scadenza e almeno 10 giorni prima della nuova data, una sola volta.",
+              "ja": "必須。pet-epermit.aphia.gov.twでのオンライン申請（推奨）、または入国港のAPHIA分署へ郵送・メール・FAXで、到着の少なくとも20日前までに申請します（早期申請による検疫免除を求める場合は120日以上前、重大な疾病の場合は30日前、プロジェクト型検疫は60日前）。身分証またはパスポート、獣医師署名の狂犬病ワクチン接種証明、狂犬病発生地域からの場合はRNATT結果を添付します。許可申請は無料です。許可証には承認された到着期間が記載され、日付や入国港の変更は有効期限前かつ新しい日付の10日以上前に、1回のみ申請できます。",
+              "ko": "필수. pet-epermit.aphia.gov.tw 온라인 신청(권장) 또는 입국 항구의 APHIA 분서에 우편·이메일·팩스로 도착 최소 20일 전까지 신청합니다(조기 신청으로 검역 면제를 받으려면 120일 전, 중증 질환의 경우 30일 전, 프로젝트형 검역은 60일 전). 신분증 또는 여권, 수의사 서명 광견병 예방접종 증명서, 광견병 발생 지역 출발 시 RNATT 결과를 첨부합니다. 허가 신청은 무료입니다. 허가서에는 승인된 도착 기간이 적혀 있으며, 날짜나 입국 항구 변경은 유효기간 만료 전 및 새 날짜 10일 전까지 1회만 신청할 수 있습니다."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": {
+              "en": "Original veterinary certificate issued by the animal quarantine authority of the exporting country (APHIA Form 002 for rabies-infected origins, Form 001 for rabies-free origins). For the U.S., use the Taiwan certificate supplied by USDA APHIS: state health certificate forms are not accepted. The certificate must show the microchip number, rabies vaccination details and, for rabies-infected origins, the RNATT date, result and laboratory.",
+              "fr": "Certificat vétérinaire original délivré par l'autorité de quarantaine animale du pays exportateur (formulaire APHIA 002 pour les origines infectées par la rage, formulaire 001 pour les origines indemnes). Pour les États-Unis, utiliser le certificat Taïwan fourni par l'USDA APHIS : les formulaires d'État ne sont pas acceptés. Le certificat indique le numéro de puce, les détails du vaccin antirabique et, pour les origines infectées, la date, le résultat et le laboratoire du RNATT.",
+              "de": "Original des tierärztlichen Zeugnisses der Tierquarantänebehörde des Ausfuhrlandes (APHIA-Formular 002 für Herkunft mit Tollwut, Formular 001 für tollwutfreie Herkunft). Für die USA das von USDA APHIS bereitgestellte Taiwan-Zeugnis verwenden: Formulare einzelner Bundesstaaten werden nicht akzeptiert. Das Zeugnis enthält Chipnummer, Angaben zur Tollwutimpfung und bei Herkunft mit Tollwut Datum, Ergebnis und Labor des RNATT.",
+              "es": "Certificado veterinario original emitido por la autoridad de cuarentena animal del país exportador (formulario APHIA 002 para orígenes con rabia, formulario 001 para orígenes libres de rabia). Para EE. UU., usar el certificado para Taiwán facilitado por USDA APHIS: no se aceptan formularios estatales. El certificado indica el número de microchip, los datos de la vacuna antirrábica y, para orígenes con rabia, la fecha, el resultado y el laboratorio del RNATT.",
+              "it": "Certificato veterinario originale rilasciato dall'autorità di quarantena animale del paese esportatore (modulo APHIA 002 per origini con rabbia, modulo 001 per origini indenni). Per gli USA usare il certificato per Taiwan fornito da USDA APHIS: i moduli dei singoli Stati non sono accettati. Il certificato riporta il numero di microchip, i dati del vaccino antirabbico e, per origini con rabbia, data, esito e laboratorio del RNATT.",
+              "ja": "輸出国の動物検疫当局が発行した獣医証明書の原本（狂犬病発生地域からはAPHIA様式002、清浄地域からは様式001）。米国からはUSDA APHISが提供する台湾向け証明書を使用し、州の様式は受理されません。証明書にはチップ番号、狂犬病ワクチンの詳細、発生地域からの場合はRNATTの採血日・結果・検査機関を記載します。",
+              "ko": "수출국 동물검역 기관이 발급한 수의 증명서 원본(광견병 발생 지역은 APHIA 서식 002, 비발생 지역은 서식 001). 미국에서는 USDA APHIS가 제공하는 대만용 증명서를 사용하며, 주 정부 서식은 인정되지 않습니다. 증명서에는 칩 번호, 광견병 백신 정보, 발생 지역 출발 시 RNATT 채혈일·결과·검사기관이 기재됩니다."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": {
+              "en": "Pets from rabies-infected origins are detained for 7 days in a designated quarantine facility, where blood is sampled and tested again for rabies antibodies; if the titer is under 0.5 IU/mL, the pet is revaccinated. Pets from rabies-free origins are released after document and identity checks if compliant.",
+              "fr": "Les animaux venant d'origines infectées par la rage sont placés 7 jours dans un centre de quarantaine désigné, où une prise de sang est refaite pour le titrage antirabique ; si le titre est inférieur à 0,5 UI/mL, l'animal est revacciné. Les animaux venant d'origines indemnes sont libérés après contrôle des documents et de l'identité s'ils sont conformes.",
+              "de": "Tiere aus Herkunft mit Tollwut werden 7 Tage in einer benannten Quarantänestation untergebracht, wo erneut Blut für den Antikörpertest entnommen wird; liegt der Titer unter 0,5 IE/ml, wird das Tier nachgeimpft. Tiere aus tollwutfreier Herkunft werden bei Konformität nach Dokumenten- und Identitätsprüfung freigegeben.",
+              "es": "Las mascotas de orígenes con rabia permanecen 7 días en una instalación de cuarentena designada, donde se extrae sangre de nuevo para la prueba de anticuerpos; si el título es inferior a 0,5 UI/ml, se revacuna a la mascota. Las mascotas de orígenes libres de rabia se liberan tras revisar documentos e identidad si cumplen los requisitos.",
+              "it": "Gli animali provenienti da origini con rabbia restano 7 giorni in una struttura di quarantena designata, dove viene ripetuto il prelievo per il test degli anticorpi; se il titolo è inferiore a 0,5 UI/ml, l'animale viene rivaccinato. Gli animali provenienti da origini indenni vengono rilasciati dopo il controllo di documenti e identità se conformi.",
+              "ja": "狂犬病発生地域からのペットは指定検疫施設で7日間留め置かれ、その間に再度採血して抗体検査を行います。抗体価が0.5 IU/mL未満の場合は再接種となります。清浄地域からのペットは、条件を満たしていれば書類と個体確認の後に引き渡されます。",
+              "ko": "광견병 발생 지역에서 온 반려동물은 지정 검역시설에서 7일간 계류되며, 그 기간에 다시 채혈해 항체검사를 합니다. 역가가 0.5 IU/mL 미만이면 재접종합니다. 비발생 지역에서 온 반려동물은 요건을 충족하면 서류와 개체 확인 후 인도됩니다."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": {
+              "en": "Breeding or importing pit bulls is banned: American Pit Bull Terrier or American Pit Bull, and American Staffordshire Terrier (Ministry of Agriculture announcement, Executive Yuan Gazette Oct 27, 2021). Dogs already kept before Mar 1, 2022 follow a registration exception.",
+              "fr": "L'élevage et l'importation des pit bulls sont interdits : American Pit Bull Terrier ou American Pit Bull, et American Staffordshire Terrier (annonce du ministère de l'Agriculture, Journal officiel de l'Executive Yuan du 27 octobre 2021). Les chiens déjà détenus avant le 1er mars 2022 relèvent d'une exception par enregistrement.",
+              "de": "Zucht und Einfuhr von Pitbulls sind verboten: American Pit Bull Terrier oder American Pit Bull sowie American Staffordshire Terrier (Bekanntmachung des Ministeriums für Landwirtschaft, Amtsblatt des Executive Yuan vom 27. Oktober 2021). Vor dem 1. März 2022 gehaltene Hunde fallen unter eine Registrierungsausnahme.",
+              "es": "Están prohibidas la cría y la importación de pit bulls: American Pit Bull Terrier o American Pit Bull, y American Staffordshire Terrier (anuncio del Ministerio de Agricultura, Boletín Oficial del Yuan Ejecutivo del 27 de octubre de 2021). Los perros ya en posesión antes del 1 de marzo de 2022 tienen una excepción mediante registro.",
+              "it": "Sono vietati l'allevamento e l'importazione dei pit bull: American Pit Bull Terrier o American Pit Bull, e American Staffordshire Terrier (comunicato del Ministero dell'Agricoltura, Gazzetta dello Yuan Esecutivo del 27 ottobre 2021). I cani già detenuti prima del 1° marzo 2022 rientrano in un'eccezione tramite registrazione.",
+              "ja": "ピットブルの飼養・輸入は禁止されています：アメリカン・ピット・ブル・テリアまたはアメリカン・ピット・ブル、およびアメリカン・スタッフォードシャー・テリア（農業部公告、2021年10月27日行政院公報）。2022年3月1日より前から飼養していた犬は登録による例外があります。",
+              "ko": "핏불의 사육과 수입은 금지됩니다: 아메리칸 핏불 테리어 또는 아메리칸 핏불, 그리고 아메리칸 스태퍼드셔 테리어(농업부 공고, 2021년 10월 27일 행정원 공보). 2022년 3월 1일 이전에 이미 기르던 개는 등록에 따른 예외가 있습니다."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          }
+        },
+        "cat": {
+          "microchip": {
+            "value": {
+              "en": "Required: the dog or cat must be implanted with a microchip that can be scanned and is functional. APHIA does not state the ISO 11784/11785 standard or that the chip must be implanted before the rabies vaccination on the official pages read; an ISO microchip is still strongly advised for any later international trip.",
+              "fr": "Obligatoire : le chien ou le chat doit porter une puce lisible et fonctionnelle. Sur les pages officielles consultées, l'APHIA ne mentionne ni la norme ISO 11784/11785 ni l'obligation d'implanter la puce avant le vaccin antirabique ; une puce ISO reste fortement conseillée pour tout voyage international ultérieur.",
+              "de": "Pflicht: Hund oder Katze brauchen einen implantierten Mikrochip, der scanbar und funktionsfähig ist. Auf den gelesenen offiziellen Seiten nennt die APHIA weder die Norm ISO 11784/11785 noch die Pflicht, den Chip vor der Tollwutimpfung zu setzen; ein ISO-Chip ist für spätere internationale Reisen dennoch sehr zu empfehlen.",
+              "es": "Obligatorio: el perro o gato debe llevar un microchip implantado que pueda leerse y funcione. En las páginas oficiales consultadas, la APHIA no menciona la norma ISO 11784/11785 ni la obligación de implantar el chip antes de la vacuna antirrábica; un microchip ISO sigue siendo muy recomendable para cualquier viaje internacional posterior.",
+              "it": "Obbligatorio: il cane o il gatto deve avere un microchip impiantato, leggibile e funzionante. Nelle pagine ufficiali consultate l'APHIA non indica lo standard ISO 11784/11785 né l'obbligo di impiantare il chip prima del vaccino antirabbico; un microchip ISO resta comunque fortemente consigliato per ogni successivo viaggio internazionale.",
+              "ja": "必須：犬・猫には、読み取り可能で正常に作動するマイクロチップが装着されていなければなりません。確認した公式ページでは、APHIAはISO 11784/11785規格や、狂犬病ワクチン接種前の装着義務には触れていません。ただし、その後の国際渡航のためISOチップを強く推奨します。",
+              "ko": "필수: 개와 고양이는 스캔이 가능하고 정상 작동하는 마이크로칩이 삽입되어 있어야 합니다. 확인한 공식 페이지에서 APHIA는 ISO 11784/11785 표준이나 광견병 백신 접종 전 삽입 의무를 명시하지 않았습니다. 다만 이후 국제 여행을 위해 ISO 칩을 강력히 권장합니다."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": {
+              "en": "Inactivated rabies vaccine (or a vaccine licensed in Taiwan), given when the pet is over 90 days (3 months) old, between 30 days and 1 year before importation. A 3-year vaccine given more than 1 year before arrival does not meet this rule.",
+              "fr": "Vaccin antirabique inactivé (ou vaccin autorisé à Taïwan), administré quand l'animal a plus de 90 jours (3 mois), entre 30 jours et 1 an avant l'importation. Un vaccin de 3 ans administré plus d'un an avant l'arrivée ne respecte pas cette règle.",
+              "de": "Inaktivierter Tollwutimpfstoff (oder ein in Taiwan zugelassener Impfstoff), verabreicht im Alter von über 90 Tagen (3 Monaten), zwischen 30 Tagen und 1 Jahr vor der Einfuhr. Ein 3-Jahres-Impfstoff, der mehr als 1 Jahr vor der Ankunft gegeben wurde, erfüllt diese Regel nicht.",
+              "es": "Vacuna antirrábica inactivada (o vacuna autorizada en Taiwán), administrada cuando la mascota tiene más de 90 días (3 meses), entre 30 días y 1 año antes de la importación. Una vacuna de 3 años administrada más de 1 año antes de la llegada no cumple esta norma.",
+              "it": "Vaccino antirabbico inattivato (o vaccino autorizzato a Taiwan), somministrato quando l'animale ha più di 90 giorni (3 mesi), tra 30 giorni e 1 anno prima dell'importazione. Un vaccino triennale somministrato più di 1 anno prima dell'arrivo non soddisfa questa regola.",
+              "ja": "不活化狂犬病ワクチン（または台湾で認可されたワクチン）を、生後90日（3か月）を超えてから接種し、輸入の30日前から1年前までの間に接種していること。到着の1年以上前に接種した3年有効ワクチンは、この条件を満たしません。",
+              "ko": "불활화 광견병 백신(또는 대만에서 허가된 백신)을 생후 90일(3개월)이 넘은 뒤 접종하고, 수입 30일 전부터 1년 전 사이에 접종해야 합니다. 도착 1년 넘게 전에 접종한 3년 유효 백신은 이 조건을 충족하지 않습니다."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "titer_test": {
+            "value": {
+              "en": "Required for pets from countries Taiwan does not recognize as rabies-free, including the U.S. mainland: titer of at least 0.5 IU/mL, tested by a WOAH rabies reference laboratory or an APHIA-designated laboratory, with blood sampled within 90 days to 1 year before importation (or 90 days to 1 year after a previous passing sample, and within 1 year before importation).",
+              "fr": "Obligatoire pour les animaux venant de pays que Taïwan ne reconnaît pas comme indemnes de rage, dont les États-Unis continentaux : titre d'au moins 0,5 UI/mL, analysé par un laboratoire de référence rage de l'OMSA (WOAH) ou un laboratoire désigné par l'APHIA, avec une prise de sang entre 90 jours et 1 an avant l'importation (ou entre 90 jours et 1 an après une prise de sang précédente conforme, et moins d'un an avant l'importation).",
+              "de": "Pflicht für Tiere aus Ländern, die Taiwan nicht als tollwutfrei anerkennt, darunter das US-Festland: Titer von mindestens 0,5 IE/ml, untersucht von einem WOAH-Tollwut-Referenzlabor oder einem von der APHIA benannten Labor, mit Blutentnahme zwischen 90 Tagen und 1 Jahr vor der Einfuhr (oder zwischen 90 Tagen und 1 Jahr nach einer früheren bestandenen Blutentnahme und innerhalb eines Jahres vor der Einfuhr).",
+              "es": "Obligatoria para mascotas de países que Taiwán no reconoce como libres de rabia, incluido EE. UU. continental: título de al menos 0,5 UI/ml, analizado por un laboratorio de referencia de rabia de la OMSA (WOAH) o un laboratorio designado por la APHIA, con sangre extraída entre 90 días y 1 año antes de la importación (o entre 90 días y 1 año después de una extracción anterior aprobada, y dentro del año previo a la importación).",
+              "it": "Obbligatorio per animali provenienti da paesi che Taiwan non riconosce come indenni da rabbia, compresi gli USA continentali: titolo di almeno 0,5 UI/ml, analizzato da un laboratorio di riferimento per la rabbia della WOAH (OMSA) o da un laboratorio designato dall'APHIA, con prelievo di sangue tra 90 giorni e 1 anno prima dell'importazione (oppure tra 90 giorni e 1 anno dopo un precedente prelievo con esito positivo, ed entro un anno prima dell'importazione).",
+              "ja": "米国本土を含め、台湾が狂犬病清浄と認めていない国からのペットに必須：抗体価0.5 IU/mL以上、WOAH（国際獣疫事務局）の狂犬病リファレンスラボまたはAPHIA指定ラボで検査し、輸入の90日前から1年前までの間に採血していること（または前回合格した採血から90日～1年後で、かつ輸入前1年以内の採血）。",
+              "ko": "미국 본토를 포함해 대만이 광견병 비발생으로 인정하지 않는 국가에서 오는 반려동물에게 필수: 항체 역가 0.5 IU/mL 이상, WOAH(세계동물보건기구) 광견병 표준실험실 또는 APHIA 지정 실험실에서 검사하며, 수입 90일 전부터 1년 전 사이에 채혈해야 합니다(또는 이전 합격 채혈일로부터 90일~1년 후이면서 수입 전 1년 이내 채혈)."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": {
+              "en": "Mandatory. Apply online at pet-epermit.aphia.gov.tw (recommended) or by post, email or fax to the APHIA branch at the port of entry, at least 20 days before arrival (at least 120 days if applying for the quarantine waiver by early application; 30 days for a serious medical condition; 60 days for project-oriented quarantine). Upload ID or passport, the veterinarian-signed rabies vaccination certificate, and, from rabies-infected origins, the RNATT report. No fee is charged for the permit. The permit states an approved arrival period; a change of date or port must be requested before it expires and at least 10 days before the new date, once only.",
+              "fr": "Obligatoire. Demande en ligne sur pet-epermit.aphia.gov.tw (recommandé) ou par courrier, e-mail ou fax à la division APHIA du point d'entrée, au moins 20 jours avant l'arrivée (au moins 120 jours pour demander l'exemption de quarantaine par demande anticipée ; 30 jours pour une maladie grave ; 60 jours pour une quarantaine sur projet). Joindre pièce d'identité ou passeport, certificat de vaccination antirabique signé par un vétérinaire et, depuis une origine infectée, le rapport RNATT. Le permis est gratuit. Il indique une période d'arrivée autorisée ; un changement de date ou de point d'entrée se demande avant son expiration et au moins 10 jours avant la nouvelle date, une seule fois.",
+              "de": "Pflicht. Online-Antrag auf pet-epermit.aphia.gov.tw (empfohlen) oder per Post, E-Mail oder Fax an die APHIA-Zweigstelle des Einreiseorts, mindestens 20 Tage vor Ankunft (mindestens 120 Tage, wenn die Quarantäneausnahme durch frühen Antrag beantragt wird; 30 Tage bei schwerer Erkrankung; 60 Tage bei projektbezogener Quarantäne). Beizufügen: Ausweis oder Reisepass, vom Tierarzt unterschriebene Tollwutimpfbescheinigung und bei Herkunft mit Tollwut der RNATT-Bericht. Die Genehmigung ist gebührenfrei. Sie nennt einen genehmigten Ankunftszeitraum; eine Änderung von Datum oder Einreiseort ist vor Ablauf und mindestens 10 Tage vor dem neuen Datum zu beantragen, nur einmal.",
+              "es": "Obligatorio. Solicitud en línea en pet-epermit.aphia.gov.tw (recomendado) o por correo postal, correo electrónico o fax a la delegación APHIA del punto de entrada, al menos 20 días antes de la llegada (al menos 120 días si se pide la exención de cuarentena mediante solicitud anticipada; 30 días por enfermedad grave; 60 días para cuarentena por proyecto). Adjuntar documento de identidad o pasaporte, certificado de vacunación antirrábica firmado por un veterinario y, desde orígenes con rabia, el informe RNATT. El permiso es gratuito. Indica un periodo de llegada aprobado; un cambio de fecha o de punto de entrada se solicita antes de que expire y al menos 10 días antes de la nueva fecha, una sola vez.",
+              "it": "Obbligatorio. Domanda online su pet-epermit.aphia.gov.tw (consigliata) oppure per posta, e-mail o fax alla sede APHIA del punto di ingresso, almeno 20 giorni prima dell'arrivo (almeno 120 giorni se si chiede l'esenzione dalla quarantena con domanda anticipata; 30 giorni per grave malattia; 60 giorni per quarantena su progetto). Allegare documento d'identità o passaporto, certificato di vaccinazione antirabbica firmato da un veterinario e, da origini con rabbia, il referto RNATT. Il permesso è gratuito. Indica un periodo di arrivo approvato; una modifica di data o punto di ingresso va richiesta prima della scadenza e almeno 10 giorni prima della nuova data, una sola volta.",
+              "ja": "必須。pet-epermit.aphia.gov.twでのオンライン申請（推奨）、または入国港のAPHIA分署へ郵送・メール・FAXで、到着の少なくとも20日前までに申請します（早期申請による検疫免除を求める場合は120日以上前、重大な疾病の場合は30日前、プロジェクト型検疫は60日前）。身分証またはパスポート、獣医師署名の狂犬病ワクチン接種証明、狂犬病発生地域からの場合はRNATT結果を添付します。許可申請は無料です。許可証には承認された到着期間が記載され、日付や入国港の変更は有効期限前かつ新しい日付の10日以上前に、1回のみ申請できます。",
+              "ko": "필수. pet-epermit.aphia.gov.tw 온라인 신청(권장) 또는 입국 항구의 APHIA 분서에 우편·이메일·팩스로 도착 최소 20일 전까지 신청합니다(조기 신청으로 검역 면제를 받으려면 120일 전, 중증 질환의 경우 30일 전, 프로젝트형 검역은 60일 전). 신분증 또는 여권, 수의사 서명 광견병 예방접종 증명서, 광견병 발생 지역 출발 시 RNATT 결과를 첨부합니다. 허가 신청은 무료입니다. 허가서에는 승인된 도착 기간이 적혀 있으며, 날짜나 입국 항구 변경은 유효기간 만료 전 및 새 날짜 10일 전까지 1회만 신청할 수 있습니다."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": {
+              "en": "Original veterinary certificate issued by the animal quarantine authority of the exporting country (APHIA Form 002 for rabies-infected origins, Form 001 for rabies-free origins). For the U.S., use the Taiwan certificate supplied by USDA APHIS: state health certificate forms are not accepted. The certificate must show the microchip number, rabies vaccination details and, for rabies-infected origins, the RNATT date, result and laboratory.",
+              "fr": "Certificat vétérinaire original délivré par l'autorité de quarantaine animale du pays exportateur (formulaire APHIA 002 pour les origines infectées par la rage, formulaire 001 pour les origines indemnes). Pour les États-Unis, utiliser le certificat Taïwan fourni par l'USDA APHIS : les formulaires d'État ne sont pas acceptés. Le certificat indique le numéro de puce, les détails du vaccin antirabique et, pour les origines infectées, la date, le résultat et le laboratoire du RNATT.",
+              "de": "Original des tierärztlichen Zeugnisses der Tierquarantänebehörde des Ausfuhrlandes (APHIA-Formular 002 für Herkunft mit Tollwut, Formular 001 für tollwutfreie Herkunft). Für die USA das von USDA APHIS bereitgestellte Taiwan-Zeugnis verwenden: Formulare einzelner Bundesstaaten werden nicht akzeptiert. Das Zeugnis enthält Chipnummer, Angaben zur Tollwutimpfung und bei Herkunft mit Tollwut Datum, Ergebnis und Labor des RNATT.",
+              "es": "Certificado veterinario original emitido por la autoridad de cuarentena animal del país exportador (formulario APHIA 002 para orígenes con rabia, formulario 001 para orígenes libres de rabia). Para EE. UU., usar el certificado para Taiwán facilitado por USDA APHIS: no se aceptan formularios estatales. El certificado indica el número de microchip, los datos de la vacuna antirrábica y, para orígenes con rabia, la fecha, el resultado y el laboratorio del RNATT.",
+              "it": "Certificato veterinario originale rilasciato dall'autorità di quarantena animale del paese esportatore (modulo APHIA 002 per origini con rabbia, modulo 001 per origini indenni). Per gli USA usare il certificato per Taiwan fornito da USDA APHIS: i moduli dei singoli Stati non sono accettati. Il certificato riporta il numero di microchip, i dati del vaccino antirabbico e, per origini con rabbia, data, esito e laboratorio del RNATT.",
+              "ja": "輸出国の動物検疫当局が発行した獣医証明書の原本（狂犬病発生地域からはAPHIA様式002、清浄地域からは様式001）。米国からはUSDA APHISが提供する台湾向け証明書を使用し、州の様式は受理されません。証明書にはチップ番号、狂犬病ワクチンの詳細、発生地域からの場合はRNATTの採血日・結果・検査機関を記載します。",
+              "ko": "수출국 동물검역 기관이 발급한 수의 증명서 원본(광견병 발생 지역은 APHIA 서식 002, 비발생 지역은 서식 001). 미국에서는 USDA APHIS가 제공하는 대만용 증명서를 사용하며, 주 정부 서식은 인정되지 않습니다. 증명서에는 칩 번호, 광견병 백신 정보, 발생 지역 출발 시 RNATT 채혈일·결과·검사기관이 기재됩니다."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": {
+              "en": "Pets from rabies-infected origins are detained for 7 days in a designated quarantine facility, where blood is sampled and tested again for rabies antibodies; if the titer is under 0.5 IU/mL, the pet is revaccinated. Pets from rabies-free origins are released after document and identity checks if compliant.",
+              "fr": "Les animaux venant d'origines infectées par la rage sont placés 7 jours dans un centre de quarantaine désigné, où une prise de sang est refaite pour le titrage antirabique ; si le titre est inférieur à 0,5 UI/mL, l'animal est revacciné. Les animaux venant d'origines indemnes sont libérés après contrôle des documents et de l'identité s'ils sont conformes.",
+              "de": "Tiere aus Herkunft mit Tollwut werden 7 Tage in einer benannten Quarantänestation untergebracht, wo erneut Blut für den Antikörpertest entnommen wird; liegt der Titer unter 0,5 IE/ml, wird das Tier nachgeimpft. Tiere aus tollwutfreier Herkunft werden bei Konformität nach Dokumenten- und Identitätsprüfung freigegeben.",
+              "es": "Las mascotas de orígenes con rabia permanecen 7 días en una instalación de cuarentena designada, donde se extrae sangre de nuevo para la prueba de anticuerpos; si el título es inferior a 0,5 UI/ml, se revacuna a la mascota. Las mascotas de orígenes libres de rabia se liberan tras revisar documentos e identidad si cumplen los requisitos.",
+              "it": "Gli animali provenienti da origini con rabbia restano 7 giorni in una struttura di quarantena designata, dove viene ripetuto il prelievo per il test degli anticorpi; se il titolo è inferiore a 0,5 UI/ml, l'animale viene rivaccinato. Gli animali provenienti da origini indenni vengono rilasciati dopo il controllo di documenti e identità se conformi.",
+              "ja": "狂犬病発生地域からのペットは指定検疫施設で7日間留め置かれ、その間に再度採血して抗体検査を行います。抗体価が0.5 IU/mL未満の場合は再接種となります。清浄地域からのペットは、条件を満たしていれば書類と個体確認の後に引き渡されます。",
+              "ko": "광견병 발생 지역에서 온 반려동물은 지정 검역시설에서 7일간 계류되며, 그 기간에 다시 채혈해 항체검사를 합니다. 역가가 0.5 IU/mL 미만이면 재접종합니다. 비발생 지역에서 온 반려동물은 요건을 충족하면 서류와 개체 확인 후 인도됩니다."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": {
+              "en": "Breeding or importing pit bulls is banned: American Pit Bull Terrier or American Pit Bull, and American Staffordshire Terrier (Ministry of Agriculture announcement, Executive Yuan Gazette Oct 27, 2021). Dogs already kept before Mar 1, 2022 follow a registration exception.",
+              "fr": "L'élevage et l'importation des pit bulls sont interdits : American Pit Bull Terrier ou American Pit Bull, et American Staffordshire Terrier (annonce du ministère de l'Agriculture, Journal officiel de l'Executive Yuan du 27 octobre 2021). Les chiens déjà détenus avant le 1er mars 2022 relèvent d'une exception par enregistrement.",
+              "de": "Zucht und Einfuhr von Pitbulls sind verboten: American Pit Bull Terrier oder American Pit Bull sowie American Staffordshire Terrier (Bekanntmachung des Ministeriums für Landwirtschaft, Amtsblatt des Executive Yuan vom 27. Oktober 2021). Vor dem 1. März 2022 gehaltene Hunde fallen unter eine Registrierungsausnahme.",
+              "es": "Están prohibidas la cría y la importación de pit bulls: American Pit Bull Terrier o American Pit Bull, y American Staffordshire Terrier (anuncio del Ministerio de Agricultura, Boletín Oficial del Yuan Ejecutivo del 27 de octubre de 2021). Los perros ya en posesión antes del 1 de marzo de 2022 tienen una excepción mediante registro.",
+              "it": "Sono vietati l'allevamento e l'importazione dei pit bull: American Pit Bull Terrier o American Pit Bull, e American Staffordshire Terrier (comunicato del Ministero dell'Agricoltura, Gazzetta dello Yuan Esecutivo del 27 ottobre 2021). I cani già detenuti prima del 1° marzo 2022 rientrano in un'eccezione tramite registrazione.",
+              "ja": "ピットブルの飼養・輸入は禁止されています：アメリカン・ピット・ブル・テリアまたはアメリカン・ピット・ブル、およびアメリカン・スタッフォードシャー・テリア（農業部公告、2021年10月27日行政院公報）。2022年3月1日より前から飼養していた犬は登録による例外があります。",
+              "ko": "핏불의 사육과 수입은 금지됩니다: 아메리칸 핏불 테리어 또는 아메리칸 핏불, 그리고 아메리칸 스태퍼드셔 테리어(농업부 공고, 2021년 10월 27일 행정원 공보). 2022년 3월 1일 이전에 이미 기르던 개는 등록에 따른 예외가 있습니다."
+            },
+            "verified": true,
+            "source": "https://www.aphia.gov.tw/ws.php?id=14261",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          }
+        }
+      }
+    },
+    "HK": {
+      "name": "Hong Kong",
+      "country_page": "/countries/hong-kong.html",
+      "authority": "AFCD — Agriculture, Fisheries and Conservation Department (Hong Kong SAR)",
+      "legal_basis": "Public Health (Animals and Birds) Ordinance Cap. 139; Rabies Ordinance Cap. 421; Dogs and Cats Ordinance Cap. 167 and Dangerous Dogs Regulation Cap. 167D",
+      "import_permit_required": true,
+      "import_permit_note": "AFCD Special Permit mandatory for every dog and cat, import or transit with change of aircraft. Forms AF240 + UN110. Processing 5 working days from receipt of application and fee. Valid 6 months, one consignment; extensions of 30 days. Sent by mail or collected, never by fax/email.",
+      "import_permit_processing_working_days": 5,
+      "import_permit_validity_months": 6,
+      "import_permit_fee_hkd": 432,
+      "import_permit_fee_additional_animal_hkd": 102,
+      "arrival_mode": "MANIFESTED CARGO only (air waybill). Excess baggage or hand-carried baggage not permitted (permit terms Groups I, II, IIIA, IIIB). Exception: disability assistance dogs may travel in cabin only with AFCD approval obtained in advance.",
+      "arrival_notice_hours": 24,
+      "quarantine_required": "conditional_by_group",
+      "quarantine_note": "Group I: normally exempt if compliant. Group II (incl. continental USA): exemption possible if compliant (microchip, 180-day residence, rabies vaccine 30 d-1 y, core vaccines 14 d-1 y). Group IIIA: minimum 30 days. Group IIIB: minimum 120 days. Non-compliant or undocumented animals: minimum 4-month quarantine or return.",
+      "microchip_standard": "ISO or AVID compliant, readable by AVID or other ISO-compatible reader",
+      "rabies_titer_required_entry": "conditional",
+      "rabies_titer_note": "Not part of Group I or Group II permit terms. Required for Group IIIA (RNATT >= 0.5 IU/mL, blood sampled 90 days to 1 year before export, AFCD-approved laboratory, FAVN or RFFIT). Also used by the Residence Certification Waiver Scheme for Hong Kong pets returning from Group II.",
+      "health_certificate_validity": "Dated not more than 14 days before export (Group I and II); not more than 7 days before export (Group IIIA)",
+      "dog_licence_on_arrival": "Dogs 5 months or older licensed and vaccinated against rabies on arrival, HK$80",
+      "rabies_titer_required_return_us": false,
+      "rabies_titer_return_us_note": "LOW-RISK / NOT HIGH-RISK (CDC list dated Apr 15, 2026: 'China (excluding Hong Kong, Macau, and Taiwan)'). CDC Dog Import Form receipt required for all dogs; dogs only in dog rabies-free or low-risk countries in the last 6 months need no other CDC documents, but must appear healthy, have a microchip and be at least 6 months old. Hong Kong listed as Screwworm-affected (9 CFR 93.600, USDA region health status modified Dec 16, 2026): dogs need a certificate signed by a full-time salaried official government veterinarian of inspection within 5 days before shipment.",
+      "official_fees": {
+        "afcd_special_permit_hkd": 432,
+        "afcd_special_permit_additional_animal_hkd": 102,
+        "dog_licence_on_arrival_hkd": 80,
+        "quarantine_government_amc_per_day_hkd": {
+          "dog": 90,
+          "cat": 46
+        },
+        "licensed_quarantine_centre_fees": "set by the licensed centre (SPCA)",
+        "usda_aphis_endorsement_usd": {
+          "no_lab_tests": 101,
+          "one_pet_1_2_lab_tests": 160
+        },
+        "usda_aphis_endorsement_note": "Continental U.S. certificate for Hong Kong lists no laboratory test; vaccines are not tests.",
+        "afcd_export_single_mammal_hkd": 410,
+        "afcd_export_endorsement_or_alteration_hkd": 155,
+        "afcd_export_certified_true_copy_hkd": 160,
+        "airline_cargo_charges": "not_published_authority"
+      },
+      "afcd_groups": {
+        "revised": "Grouping revised with effect from 1 December 2024 (Groups I and II unchanged; former Group III renamed Group IIIB; new Group IIIA). Mainland included in Group IIIA from 3 June 2025. AFCD page dated 2026/09/15.",
+        "group_I": [
+          "Australia",
+          "Fiji",
+          "Hawaii",
+          "Ireland",
+          "Japan",
+          "New Zealand",
+          "United Kingdom",
+          "Bailiwick of Jersey"
+        ],
+        "group_I_rule": "Normally exempt from quarantine if fully compliant; minimum age 60 days",
+        "group_II": [
+          "Austria",
+          "Bahamas",
+          "Bahrain",
+          "Belgium",
+          "Bermuda",
+          "Brunei",
+          "Canada",
+          "Cayman Island",
+          "Cyprus",
+          "Czech Republic",
+          "Denmark",
+          "Finland",
+          "France",
+          "Germany",
+          "Gibraltar",
+          "Guam",
+          "Iceland",
+          "Italy",
+          "Jamaica",
+          "Luxembourg",
+          "Maldives",
+          "Malta",
+          "Mauritius",
+          "New Caledonia",
+          "Norway",
+          "Papua New Guinea",
+          "Portugal",
+          "Republic of Korea",
+          "Seychelles",
+          "Singapore",
+          "Solomon Islands",
+          "Spain",
+          "Sweden",
+          "Switzerland",
+          "Taiwan, China",
+          "The Netherlands",
+          "USA (Continental)",
+          "Vanuatu",
+          "Virgin Islands"
+        ],
+        "group_II_rule": "May be exempted from quarantine if fully compliant; minimum age 5 months; rabies vaccine required",
+        "group_IIIA": [
+          "Chinese Mainland",
+          "Hungary",
+          "Lithuania",
+          "Macao China",
+          "Malaysia",
+          "Thailand"
+        ],
+        "group_IIIA_rule": "Minimum 30 days quarantine; RNATT >= 0.5 IU/mL",
+        "group_IIIB": "Other countries/places not included in Groups I, II and IIIA (e.g. Philippines)",
+        "group_IIIB_rule": "Minimum 120 days quarantine",
+        "quarantine_waiting_time": "AFCD estimate: about 3 months for dogs and 5 months for cats at government Animal Management Centre",
+        "source": "afcd-import-dogs-cats"
+      },
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": {
+              "en": "The animal must carry a microchip compliant with ISO or AVID standards that can be read by an AVID or other ISO-compatible reader. If the chip cannot be found or read on arrival, the owner or agent must provide a reader; otherwise the animal may be returned to the place of origin at their expense.",
+              "fr": "L'animal doit porter une puce conforme aux normes ISO ou AVID, lisible par un lecteur AVID ou compatible ISO. Si la puce est introuvable ou illisible à l'arrivée, le propriétaire ou l'agent doit fournir un lecteur ; sinon l'animal peut être renvoyé au lieu d'origine à leurs frais.",
+              "de": "Das Tier trägt einen Mikrochip nach ISO- oder AVID-Standard, der mit einem AVID- oder anderen ISO-kompatiblen Lesegerät gelesen werden kann. Ist der Chip bei Ankunft nicht auffindbar oder lesbar, stellt der Halter oder Vertreter ein Lesegerät bereit; andernfalls kann das Tier auf deren Kosten an den Herkunftsort zurückgeschickt werden.",
+              "es": "El animal lleva un microchip conforme a las normas ISO o AVID que pueda leerse con un lector AVID u otro compatible con ISO. Si el chip no se encuentra o no se lee a la llegada, el propietario o agente aporta un lector; de lo contrario, el animal puede ser devuelto al lugar de origen a su costa.",
+              "it": "L'animale porta un microchip conforme agli standard ISO o AVID, leggibile con un lettore AVID o compatibile ISO. Se all'arrivo il chip non si trova o non si legge, il proprietario o l'agente fornisce un lettore; altrimenti l'animale può essere rispedito al luogo di origine a loro spese.",
+              "ja": "動物にはISOまたはAVID規格に適合し、AVIDまたは他のISO対応リーダーで読み取れるマイクロチップが必要です。到着時にチップが見つからない、または読み取れない場合、飼い主か代理人はリーダーを用意します。用意できない場合、動物は飼い主等の費用負担で出発地へ返送されることがあります。",
+              "ko": "동물은 ISO 또는 AVID 표준에 맞고 AVID 또는 기타 ISO 호환 리더기로 읽을 수 있는 마이크로칩을 이식받아야 합니다. 도착 시 칩을 찾거나 읽을 수 없으면 소유자나 대리인이 리더기를 제공해야 하며, 그렇지 않으면 동물이 소유자 등의 비용으로 출발지로 반송될 수 있습니다."
+            },
+            "verified": true,
+            "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": {
+              "en": "Vaccinated against rabies not less than 30 days and not more than 1 year before export; for a primary vaccination, the animal was at least 90 days old. A copy of the vaccination record is attached. No rabies antibody test is part of the Group II permit terms.",
+              "fr": "Vacciné contre la rage au moins 30 jours et au plus 1 an avant l'exportation ; pour une primovaccination, l'animal avait au moins 90 jours. Une copie du carnet de vaccination est jointe. Les conditions de permis du groupe II ne prévoient pas de titrage des anticorps antirabiques.",
+              "de": "Gegen Tollwut geimpft, mindestens 30 Tage und höchstens 1 Jahr vor der Ausfuhr; bei einer Erstimpfung war das Tier mindestens 90 Tage alt. Eine Kopie des Impfnachweises wird beigefügt. Die Genehmigungsbedingungen der Gruppe II sehen keinen Tollwut-Antikörpertest vor.",
+              "es": "Vacunado contra la rabia no menos de 30 días ni más de 1 año antes de la exportación; en una primovacunación, el animal tenía al menos 90 días. Se adjunta copia del registro de vacunación. Las condiciones del permiso del grupo II no incluyen prueba de anticuerpos contra la rabia.",
+              "it": "Vaccinato contro la rabbia non meno di 30 giorni e non più di 1 anno prima dell'esportazione; per una prima vaccinazione l'animale aveva almeno 90 giorni. Si allega copia del libretto vaccinale. Le condizioni del permesso del gruppo II non prevedono il test degli anticorpi antirabbici.",
+              "ja": "輸出前30日以上1年以内に狂犬病ワクチンを接種していること。初回接種の場合は接種時に生後90日以上であること。ワクチン接種記録の写しを添付します。グループIIの許可条件には狂犬病抗体検査は含まれていません。",
+              "ko": "수출 전 30일 이상 1년 이내에 광견병 예방접종을 받아야 하며, 첫 접종인 경우 접종 당시 생후 90일 이상이어야 합니다. 접종 기록 사본을 첨부합니다. 그룹 II 허가 조건에는 광견병 항체검사가 포함되지 않습니다."
+            },
+            "verified": true,
+            "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": {
+              "en": "Apply with Form AF240 and Form UN110 (if someone else handles the application), plus a copy of the applicant's HKID or passport, in person or by post to the Permit & Certification Section, or through the Trade Single Window. Fee: HK$432 for one animal, plus HK$102 for each additional animal on the same permit and shipment. Processing takes 5 working days from receipt of the application and fee. The permit is valid for 6 months and one consignment; each extension adds 30 days. The permit is sent by mail or collected in person, never by fax or email.",
+              "fr": "Demande avec le formulaire AF240 et le formulaire UN110 (si une autre personne s'en charge), plus une copie de la HKID ou du passeport du demandeur, en personne ou par courrier à la Permit & Certification Section, ou via le Trade Single Window. Frais : HK$432 pour un animal, plus HK$102 par animal supplémentaire sur le même permis et le même envoi. Délai : 5 jours ouvrés à compter de la réception de la demande et des frais. Le permis est valable 6 mois pour un seul envoi ; chaque prolongation ajoute 30 jours. Il est envoyé par courrier ou retiré sur place, jamais par fax ni par e-mail.",
+              "de": "Antrag mit Formular AF240 und Formular UN110 (wenn eine andere Person den Antrag stellt), dazu eine Kopie der HKID oder des Reisepasses, persönlich oder per Post bei der Permit & Certification Section oder über das Trade Single Window. Gebühr: HK$432 für ein Tier, plus HK$102 für jedes weitere Tier auf derselben Genehmigung und Sendung. Bearbeitung: 5 Werktage ab Eingang von Antrag und Gebühr. Die Genehmigung gilt 6 Monate für eine Sendung; jede Verlängerung beträgt 30 Tage. Sie wird per Post gesendet oder persönlich abgeholt, nie per Fax oder E-Mail.",
+              "es": "Solicitud con el formulario AF240 y el formulario UN110 (si otra persona la tramita), más copia de la HKID o del pasaporte del solicitante, en persona o por correo en la Permit & Certification Section, o mediante el Trade Single Window. Tasa: HK$432 por un animal, más HK$102 por cada animal adicional en el mismo permiso y envío. Tramitación: 5 días hábiles desde la recepción de la solicitud y la tasa. El permiso vale 6 meses para un solo envío; cada prórroga añade 30 días. Se envía por correo o se recoge en persona, nunca por fax ni correo electrónico.",
+              "it": "Domanda con il modulo AF240 e il modulo UN110 (se la presenta un'altra persona), più copia della HKID o del passaporto del richiedente, di persona o per posta alla Permit & Certification Section, oppure tramite il Trade Single Window. Tariffa: HK$432 per un animale, più HK$102 per ogni animale aggiuntivo sullo stesso permesso e sulla stessa spedizione. Tempi: 5 giorni lavorativi dal ricevimento della domanda e della tariffa. Il permesso vale 6 mesi per una sola spedizione; ogni proroga aggiunge 30 giorni. Viene spedito per posta o ritirato di persona, mai via fax o e-mail.",
+              "ja": "申請はAF240とUN110（代理人が申請する場合）、申請者のHKIDまたはパスポートの写しを添えて、Permit & Certification Sectionへ持参または郵送、あるいはTrade Single Windowから行います。手数料は1頭HK$432、同じ許可・同じ輸送で追加する動物1頭ごとにHK$102です。処理は申請と手数料の受領から5営業日です。許可は6か月間、1回の輸送に有効で、延長は1回につき30日です。許可証は郵送または窓口での受け取りとなり、ファクスやメールでは送られません。",
+              "ko": "신청은 AF240과 UN110(다른 사람이 신청을 처리하는 경우), 신청자의 HKID 또는 여권 사본을 갖추어 Permit & Certification Section에 방문 또는 우편으로, 또는 Trade Single Window를 통해 합니다. 수수료는 한 마리 HK$432이며, 같은 허가와 같은 운송에 추가되는 동물 한 마리마다 HK$102입니다. 처리는 신청서와 수수료 접수일로부터 5영업일이 걸립니다. 허가는 6개월간 한 번의 운송에 유효하며, 연장할 때마다 30일이 추가됩니다. 허가증은 우편 발송 또는 방문 수령이며 팩스나 이메일로는 보내지 않습니다."
+            },
+            "verified": true,
+            "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "arrival_mode": {
+            "value": {
+              "en": "The AFCD permit terms for Groups I, II, IIIA and IIIB state that animals must be transported to Hong Kong as MANIFESTED CARGO; transport as excess baggage or hand-carried baggage is not permitted. By air, dogs and cats therefore arrive at HKG under an air waybill and are collected at the cargo terminal, not in the passenger baggage hall. The only exception published by the AFCD concerns disability assistance dogs: approval must be obtained in advance before a disability assistance dog travels in the cabin.",
+              "fr": "Les conditions de permis AFCD des groupes I, II, IIIA et IIIB précisent que les animaux doivent être transportés vers Hong Kong en FRET MANIFESTÉ ; le transport en bagage excédentaire ou en bagage à main est interdit. Par avion, les chiens et chats arrivent donc à HKG sous lettre de transport aérien et sont retirés au terminal fret, pas dans la salle des bagages passagers. La seule exception publiée par l'AFCD concerne les chiens d'assistance aux personnes handicapées : une autorisation préalable est nécessaire avant qu'un tel chien voyage en cabine.",
+              "de": "Die AFCD-Genehmigungsbedingungen für die Gruppen I, II, IIIA und IIIB legen fest, dass Tiere als MANIFESTIERTE FRACHT nach Hongkong befördert werden; die Beförderung als Übergepäck oder Handgepäck ist nicht erlaubt. Per Flugzeug kommen Hunde und Katzen daher mit Luftfrachtbrief in HKG an und werden im Frachtterminal abgeholt, nicht in der Gepäckhalle. Die einzige von der AFCD veröffentlichte Ausnahme betrifft Behindertenbegleithunde: Vor einer Reise in der Kabine ist eine vorherige Genehmigung einzuholen.",
+              "es": "Las condiciones del permiso AFCD para los grupos I, II, IIIA y IIIB indican que los animales se transportan a Hong Kong como CARGA MANIFESTADA; no se permite transportarlos como exceso de equipaje ni como equipaje de mano. Por vía aérea, perros y gatos llegan a HKG con guía aérea y se recogen en la terminal de carga, no en la sala de equipajes. La única excepción publicada por AFCD se refiere a los perros de asistencia para personas con discapacidad: se necesita aprobación previa para que viajen en cabina.",
+              "it": "Le condizioni del permesso AFCD per i gruppi I, II, IIIA e IIIB stabiliscono che gli animali sono trasportati a Hong Kong come CARGO MANIFESTATO; il trasporto come bagaglio in eccesso o a mano non è consentito. Per via aerea cani e gatti arrivano quindi a HKG con lettera di vettura aerea e si ritirano al terminal cargo, non nella sala bagagli. L'unica eccezione pubblicata dall'AFCD riguarda i cani di assistenza per persone con disabilità: serve un'approvazione preventiva prima che viaggino in cabina.",
+              "ja": "グループI、II、IIIA、IIIBのAFCD許可条件は、動物をマニフェスト貨物として香港へ輸送することを定めており、超過手荷物や手荷物としての輸送は認められません。そのため飛行機では、犬猫は航空運送状（AWB）によりHKGに到着し、旅客の手荷物受取所ではなく貨物ターミナルで受け取ります。AFCDが公表している唯一の例外は障がい者補助犬で、補助犬が客室で渡航する前に事前承認を得る必要があります。",
+              "ko": "그룹 I, II, IIIA, IIIB의 AFCD 허가 조건은 동물을 적하목록 화물(MANIFESTED CARGO)로 홍콩에 운송하도록 정하며, 초과 수하물이나 휴대 수하물로 운송하는 것은 허용되지 않습니다. 따라서 항공편으로 오는 개와 고양이는 항공화물운송장(AWB)으로 HKG에 도착하며, 여객 수하물 찾는 곳이 아닌 화물 터미널에서 찾습니다. AFCD가 공표한 유일한 예외는 장애인 보조견으로, 보조견이 기내에서 이동하기 전에 사전 승인을 받아야 합니다."
+            },
+            "verified": true,
+            "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": {
+              "en": "On arrival the animal is accompanied by certificates in English or Chinese: an animal health certificate dated not more than 14 days before export, the residence certificate, the vaccination certificates and an airline certificate (captain's affidavit, Form PC101) stating that the animal stayed in its crate for the whole journey and, in transit, did not leave the cargo transshipment area. Certificates are signed and stamped by a government veterinary officer, or by a registered veterinarian and endorsed by a government veterinary officer. One animal per health, residence and vaccination certificate.",
+              "fr": "À l'arrivée, l'animal est accompagné de certificats en anglais ou en chinois : un certificat sanitaire daté de 14 jours au plus avant l'exportation, le certificat de résidence, les certificats de vaccination et un certificat de la compagnie (déclaration du commandant, formulaire PC101) attestant que l'animal est resté dans sa caisse pendant tout le voyage et, en transit, n'a pas quitté la zone de transbordement du fret. Les certificats sont signés et tamponnés par un vétérinaire officiel, ou par un vétérinaire agréé puis endossés par un vétérinaire officiel. Un animal par certificat sanitaire, de résidence et de vaccination.",
+              "de": "Bei Ankunft begleiten das Tier Bescheinigungen auf Englisch oder Chinesisch: ein Gesundheitszeugnis, das höchstens 14 Tage vor der Ausfuhr ausgestellt wurde, das Aufenthaltszeugnis, die Impfzeugnisse und eine Airline-Bescheinigung (Erklärung des Kapitäns, Formular PC101), dass das Tier die ganze Reise in seiner Box blieb und beim Transit den Frachtumschlagsbereich nicht verlassen hat. Die Bescheinigungen sind von einem Amtstierarzt unterschrieben und gestempelt oder von einem zugelassenen Tierarzt und von einem Amtstierarzt bestätigt. Ein Tier je Gesundheits-, Aufenthalts- und Impfzeugnis.",
+              "es": "A la llegada, el animal va acompañado de certificados en inglés o chino: un certificado sanitario fechado no más de 14 días antes de la exportación, el certificado de residencia, los certificados de vacunación y un certificado de la aerolínea (declaración del capitán, formulario PC101) que indique que el animal permaneció en su transportín todo el viaje y, en tránsito, no salió de la zona de transbordo de carga. Los certificados están firmados y sellados por un veterinario oficial, o por un veterinario registrado y endosados por un veterinario oficial. Un animal por certificado sanitario, de residencia y de vacunación.",
+              "it": "All'arrivo l'animale è accompagnato da certificati in inglese o cinese: un certificato sanitario datato non più di 14 giorni prima dell'esportazione, il certificato di residenza, i certificati vaccinali e un certificato della compagnia (dichiarazione del comandante, modulo PC101) che attesti che l'animale è rimasto nel trasportino per tutto il viaggio e, in transito, non ha lasciato l'area di trasbordo merci. I certificati sono firmati e timbrati da un veterinario ufficiale, oppure da un veterinario registrato e convalidati da un veterinario ufficiale. Un animale per certificato sanitario, di residenza e vaccinale.",
+              "ja": "到着時には英語または中国語の証明書が必要です。輸出前14日以内に発行された動物健康証明書、居住証明書、ワクチン接種証明書、および動物が全行程でケージから出ず、乗り継ぎ時に貨物積替区域を離れなかったことを示す航空会社証明書（機長宣誓書、PC101）です。証明書は政府獣医官が署名・押印するか、登録獣医師が署名・押印し政府獣医官が裏書きします。健康証明書、居住証明書、ワクチン接種証明書は動物1頭につき1通です。",
+              "ko": "도착 시 영어 또는 중국어로 된 증명서가 필요합니다. 수출 전 14일 이내에 발급된 동물 건강증명서, 거주 증명서, 예방접종 증명서, 그리고 동물이 전 여정 동안 케이지를 벗어나지 않았고 환승 시 화물 환적 구역을 떠나지 않았음을 확인하는 항공사 증명서(기장 선서, PC101)입니다. 증명서는 정부 수의관이 서명·날인하거나, 등록 수의사가 서명·날인한 뒤 정부 수의관이 인증합니다. 건강증명서, 거주 증명서, 예방접종 증명서는 동물 한 마리당 한 부입니다."
+            },
+            "verified": true,
+            "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": {
+              "en": "Includes the continental USA, Canada, Austria, Belgium, Denmark, France, Germany, Italy, the Netherlands, Portugal, Spain, Switzerland, Singapore, Republic of Korea, Taiwan (listed as \"Taiwan, China\"), Guam, Bermuda, Iceland, Norway and Sweden, among others. Pets from Group II may be exempted from quarantine if all permit conditions are met: microchip, 180-day residence, rabies vaccine and core vaccines.",
+              "fr": "Comprend notamment les États-Unis continentaux, le Canada, l'Autriche, la Belgique, le Danemark, la France, l'Allemagne, l'Italie, les Pays-Bas, le Portugal, l'Espagne, la Suisse, Singapour, la République de Corée, Taïwan (inscrit « Taiwan, China »), Guam, les Bermudes, l'Islande, la Norvège et la Suède. Les animaux du groupe II peuvent être dispensés de quarantaine si toutes les conditions du permis sont remplies : puce, résidence de 180 jours, vaccin antirabique et vaccins de base.",
+              "de": "Umfasst unter anderem die kontinentalen USA, Kanada, Österreich, Belgien, Dänemark, Frankreich, Deutschland, Italien, die Niederlande, Portugal, Spanien, die Schweiz, Singapur, die Republik Korea, Taiwan (als „Taiwan, China“ geführt), Guam, Bermuda, Island, Norwegen und Schweden. Tiere aus Gruppe II können von der Quarantäne befreit werden, wenn alle Genehmigungsbedingungen erfüllt sind: Mikrochip, 180 Tage Aufenthalt, Tollwutimpfung und Grundimpfungen.",
+              "es": "Incluye, entre otros, EE. UU. continental, Canadá, Austria, Bélgica, Dinamarca, Francia, Alemania, Italia, Países Bajos, Portugal, España, Suiza, Singapur, República de Corea, Taiwán (figura como «Taiwan, China»), Guam, Bermudas, Islandia, Noruega y Suecia. Las mascotas del grupo II pueden quedar exentas de cuarentena si cumplen todas las condiciones del permiso: microchip, residencia de 180 días, vacuna antirrábica y vacunas básicas.",
+              "it": "Comprende, tra gli altri, USA continentali, Canada, Austria, Belgio, Danimarca, Francia, Germania, Italia, Paesi Bassi, Portogallo, Spagna, Svizzera, Singapore, Repubblica di Corea, Taiwan (indicato come «Taiwan, China»), Guam, Bermuda, Islanda, Norvegia e Svezia. Gli animali del gruppo II possono essere esentati dalla quarantena se tutte le condizioni del permesso sono rispettate: microchip, residenza di 180 giorni, vaccino antirabbico e vaccini di base.",
+              "ja": "米国本土、カナダ、オーストリア、ベルギー、デンマーク、フランス、ドイツ、イタリア、オランダ、ポルトガル、スペイン、スイス、シンガポール、韓国、台湾（「Taiwan, China」と表記）、グアム、バミューダ、アイスランド、ノルウェー、スウェーデンなどが含まれます。グループIIからのペットは、マイクロチップ、180日の居住、狂犬病ワクチン、基本ワクチンなど許可条件をすべて満たせば検疫を免除される場合があります。",
+              "ko": "미국 본토, 캐나다, 오스트리아, 벨기에, 덴마크, 프랑스, 독일, 이탈리아, 네덜란드, 포르투갈, 스페인, 스위스, 싱가포르, 대한민국, 대만(\"Taiwan, China\"로 표기), 괌, 버뮤다, 아이슬란드, 노르웨이, 스웨덴 등이 포함됩니다. 그룹 II에서 오는 반려동물은 마이크로칩, 180일 거주, 광견병 예방접종, 기본 예방접종 등 허가 조건을 모두 충족하면 검역이 면제될 수 있습니다."
+            },
+            "verified": true,
+            "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": {
+              "en": "Fighting dogs listed in Schedule 1 of the Dangerous Dogs Regulation (Cap. 167D): Pit Bull Terrier (also known as American Staffordshire Terrier), Japanese Tosa, Dogo Argentino and Fila Brasileiro, and any crossbreed of these four types, are prohibited from import or transshipment.",
+              "fr": "Les chiens de combat inscrits à l'annexe 1 de la Dangerous Dogs Regulation (Cap. 167D) : Pit Bull Terrier (aussi appelé American Staffordshire Terrier), Tosa japonais, Dogo Argentino et Fila Brasileiro, ainsi que tout croisement de ces quatre types, sont interdits d'importation ou de transbordement.",
+              "de": "Kampfhunde nach Anhang 1 der Dangerous Dogs Regulation (Cap. 167D): Pit Bull Terrier (auch American Staffordshire Terrier), Japanischer Tosa, Dogo Argentino und Fila Brasileiro sowie jede Kreuzung dieser vier Typen dürfen weder eingeführt noch umgeladen werden.",
+              "es": "Los perros de pelea del Anexo 1 de la Dangerous Dogs Regulation (Cap. 167D): Pit Bull Terrier (también llamado American Staffordshire Terrier), Tosa japonés, Dogo Argentino y Fila Brasileiro, y cualquier cruce de estos cuatro tipos, tienen prohibida la importación o el transbordo.",
+              "it": "I cani da combattimento elencati nell'allegato 1 della Dangerous Dogs Regulation (Cap. 167D): Pit Bull Terrier (detto anche American Staffordshire Terrier), Tosa giapponese, Dogo Argentino e Fila Brasileiro, e ogni incrocio di questi quattro tipi, non possono essere importati né trasbordati.",
+              "ja": "危険犬規制（Cap. 167D）附表1に記載された闘犬、すなわちピットブルテリア（アメリカンスタッフォードシャーテリアとも呼ばれる）、土佐犬、ドゴアルヘンティーノ、フィラブラジレイロ、およびこれら4犬種の交雑犬は、輸入も積替えも禁止されています。",
+              "ko": "위험견 규정(Cap. 167D) 별표 1에 열거된 투견, 즉 핏불 테리어(아메리칸 스태퍼드셔 테리어라고도 함), 일본 도사견, 도고 아르헨티노, 필라 브라질레이로 및 이 네 견종의 교잡견은 수입과 환적이 금지됩니다."
+            },
+            "verified": true,
+            "source": "https://www.pets.gov.hk/english/proper_care_of_pets/dogs/fighting_and_known_dangerous_dogs.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          }
+        },
+        "cat": {
+          "microchip": {
+            "value": {
+              "en": "The animal must carry a microchip compliant with ISO or AVID standards that can be read by an AVID or other ISO-compatible reader. If the chip cannot be found or read on arrival, the owner or agent must provide a reader; otherwise the animal may be returned to the place of origin at their expense.",
+              "fr": "L'animal doit porter une puce conforme aux normes ISO ou AVID, lisible par un lecteur AVID ou compatible ISO. Si la puce est introuvable ou illisible à l'arrivée, le propriétaire ou l'agent doit fournir un lecteur ; sinon l'animal peut être renvoyé au lieu d'origine à leurs frais.",
+              "de": "Das Tier trägt einen Mikrochip nach ISO- oder AVID-Standard, der mit einem AVID- oder anderen ISO-kompatiblen Lesegerät gelesen werden kann. Ist der Chip bei Ankunft nicht auffindbar oder lesbar, stellt der Halter oder Vertreter ein Lesegerät bereit; andernfalls kann das Tier auf deren Kosten an den Herkunftsort zurückgeschickt werden.",
+              "es": "El animal lleva un microchip conforme a las normas ISO o AVID que pueda leerse con un lector AVID u otro compatible con ISO. Si el chip no se encuentra o no se lee a la llegada, el propietario o agente aporta un lector; de lo contrario, el animal puede ser devuelto al lugar de origen a su costa.",
+              "it": "L'animale porta un microchip conforme agli standard ISO o AVID, leggibile con un lettore AVID o compatibile ISO. Se all'arrivo il chip non si trova o non si legge, il proprietario o l'agente fornisce un lettore; altrimenti l'animale può essere rispedito al luogo di origine a loro spese.",
+              "ja": "動物にはISOまたはAVID規格に適合し、AVIDまたは他のISO対応リーダーで読み取れるマイクロチップが必要です。到着時にチップが見つからない、または読み取れない場合、飼い主か代理人はリーダーを用意します。用意できない場合、動物は飼い主等の費用負担で出発地へ返送されることがあります。",
+              "ko": "동물은 ISO 또는 AVID 표준에 맞고 AVID 또는 기타 ISO 호환 리더기로 읽을 수 있는 마이크로칩을 이식받아야 합니다. 도착 시 칩을 찾거나 읽을 수 없으면 소유자나 대리인이 리더기를 제공해야 하며, 그렇지 않으면 동물이 소유자 등의 비용으로 출발지로 반송될 수 있습니다."
+            },
+            "verified": true,
+            "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": {
+              "en": "Vaccinated against rabies not less than 30 days and not more than 1 year before export; for a primary vaccination, the animal was at least 90 days old. A copy of the vaccination record is attached. No rabies antibody test is part of the Group II permit terms.",
+              "fr": "Vacciné contre la rage au moins 30 jours et au plus 1 an avant l'exportation ; pour une primovaccination, l'animal avait au moins 90 jours. Une copie du carnet de vaccination est jointe. Les conditions de permis du groupe II ne prévoient pas de titrage des anticorps antirabiques.",
+              "de": "Gegen Tollwut geimpft, mindestens 30 Tage und höchstens 1 Jahr vor der Ausfuhr; bei einer Erstimpfung war das Tier mindestens 90 Tage alt. Eine Kopie des Impfnachweises wird beigefügt. Die Genehmigungsbedingungen der Gruppe II sehen keinen Tollwut-Antikörpertest vor.",
+              "es": "Vacunado contra la rabia no menos de 30 días ni más de 1 año antes de la exportación; en una primovacunación, el animal tenía al menos 90 días. Se adjunta copia del registro de vacunación. Las condiciones del permiso del grupo II no incluyen prueba de anticuerpos contra la rabia.",
+              "it": "Vaccinato contro la rabbia non meno di 30 giorni e non più di 1 anno prima dell'esportazione; per una prima vaccinazione l'animale aveva almeno 90 giorni. Si allega copia del libretto vaccinale. Le condizioni del permesso del gruppo II non prevedono il test degli anticorpi antirabbici.",
+              "ja": "輸出前30日以上1年以内に狂犬病ワクチンを接種していること。初回接種の場合は接種時に生後90日以上であること。ワクチン接種記録の写しを添付します。グループIIの許可条件には狂犬病抗体検査は含まれていません。",
+              "ko": "수출 전 30일 이상 1년 이내에 광견병 예방접종을 받아야 하며, 첫 접종인 경우 접종 당시 생후 90일 이상이어야 합니다. 접종 기록 사본을 첨부합니다. 그룹 II 허가 조건에는 광견병 항체검사가 포함되지 않습니다."
+            },
+            "verified": true,
+            "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": {
+              "en": "Apply with Form AF240 and Form UN110 (if someone else handles the application), plus a copy of the applicant's HKID or passport, in person or by post to the Permit & Certification Section, or through the Trade Single Window. Fee: HK$432 for one animal, plus HK$102 for each additional animal on the same permit and shipment. Processing takes 5 working days from receipt of the application and fee. The permit is valid for 6 months and one consignment; each extension adds 30 days. The permit is sent by mail or collected in person, never by fax or email.",
+              "fr": "Demande avec le formulaire AF240 et le formulaire UN110 (si une autre personne s'en charge), plus une copie de la HKID ou du passeport du demandeur, en personne ou par courrier à la Permit & Certification Section, ou via le Trade Single Window. Frais : HK$432 pour un animal, plus HK$102 par animal supplémentaire sur le même permis et le même envoi. Délai : 5 jours ouvrés à compter de la réception de la demande et des frais. Le permis est valable 6 mois pour un seul envoi ; chaque prolongation ajoute 30 jours. Il est envoyé par courrier ou retiré sur place, jamais par fax ni par e-mail.",
+              "de": "Antrag mit Formular AF240 und Formular UN110 (wenn eine andere Person den Antrag stellt), dazu eine Kopie der HKID oder des Reisepasses, persönlich oder per Post bei der Permit & Certification Section oder über das Trade Single Window. Gebühr: HK$432 für ein Tier, plus HK$102 für jedes weitere Tier auf derselben Genehmigung und Sendung. Bearbeitung: 5 Werktage ab Eingang von Antrag und Gebühr. Die Genehmigung gilt 6 Monate für eine Sendung; jede Verlängerung beträgt 30 Tage. Sie wird per Post gesendet oder persönlich abgeholt, nie per Fax oder E-Mail.",
+              "es": "Solicitud con el formulario AF240 y el formulario UN110 (si otra persona la tramita), más copia de la HKID o del pasaporte del solicitante, en persona o por correo en la Permit & Certification Section, o mediante el Trade Single Window. Tasa: HK$432 por un animal, más HK$102 por cada animal adicional en el mismo permiso y envío. Tramitación: 5 días hábiles desde la recepción de la solicitud y la tasa. El permiso vale 6 meses para un solo envío; cada prórroga añade 30 días. Se envía por correo o se recoge en persona, nunca por fax ni correo electrónico.",
+              "it": "Domanda con il modulo AF240 e il modulo UN110 (se la presenta un'altra persona), più copia della HKID o del passaporto del richiedente, di persona o per posta alla Permit & Certification Section, oppure tramite il Trade Single Window. Tariffa: HK$432 per un animale, più HK$102 per ogni animale aggiuntivo sullo stesso permesso e sulla stessa spedizione. Tempi: 5 giorni lavorativi dal ricevimento della domanda e della tariffa. Il permesso vale 6 mesi per una sola spedizione; ogni proroga aggiunge 30 giorni. Viene spedito per posta o ritirato di persona, mai via fax o e-mail.",
+              "ja": "申請はAF240とUN110（代理人が申請する場合）、申請者のHKIDまたはパスポートの写しを添えて、Permit & Certification Sectionへ持参または郵送、あるいはTrade Single Windowから行います。手数料は1頭HK$432、同じ許可・同じ輸送で追加する動物1頭ごとにHK$102です。処理は申請と手数料の受領から5営業日です。許可は6か月間、1回の輸送に有効で、延長は1回につき30日です。許可証は郵送または窓口での受け取りとなり、ファクスやメールでは送られません。",
+              "ko": "신청은 AF240과 UN110(다른 사람이 신청을 처리하는 경우), 신청자의 HKID 또는 여권 사본을 갖추어 Permit & Certification Section에 방문 또는 우편으로, 또는 Trade Single Window를 통해 합니다. 수수료는 한 마리 HK$432이며, 같은 허가와 같은 운송에 추가되는 동물 한 마리마다 HK$102입니다. 처리는 신청서와 수수료 접수일로부터 5영업일이 걸립니다. 허가는 6개월간 한 번의 운송에 유효하며, 연장할 때마다 30일이 추가됩니다. 허가증은 우편 발송 또는 방문 수령이며 팩스나 이메일로는 보내지 않습니다."
+            },
+            "verified": true,
+            "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "arrival_mode": {
+            "value": {
+              "en": "The AFCD permit terms for Groups I, II, IIIA and IIIB state that animals must be transported to Hong Kong as MANIFESTED CARGO; transport as excess baggage or hand-carried baggage is not permitted. By air, dogs and cats therefore arrive at HKG under an air waybill and are collected at the cargo terminal, not in the passenger baggage hall. The only exception published by the AFCD concerns disability assistance dogs: approval must be obtained in advance before a disability assistance dog travels in the cabin.",
+              "fr": "Les conditions de permis AFCD des groupes I, II, IIIA et IIIB précisent que les animaux doivent être transportés vers Hong Kong en FRET MANIFESTÉ ; le transport en bagage excédentaire ou en bagage à main est interdit. Par avion, les chiens et chats arrivent donc à HKG sous lettre de transport aérien et sont retirés au terminal fret, pas dans la salle des bagages passagers. La seule exception publiée par l'AFCD concerne les chiens d'assistance aux personnes handicapées : une autorisation préalable est nécessaire avant qu'un tel chien voyage en cabine.",
+              "de": "Die AFCD-Genehmigungsbedingungen für die Gruppen I, II, IIIA und IIIB legen fest, dass Tiere als MANIFESTIERTE FRACHT nach Hongkong befördert werden; die Beförderung als Übergepäck oder Handgepäck ist nicht erlaubt. Per Flugzeug kommen Hunde und Katzen daher mit Luftfrachtbrief in HKG an und werden im Frachtterminal abgeholt, nicht in der Gepäckhalle. Die einzige von der AFCD veröffentlichte Ausnahme betrifft Behindertenbegleithunde: Vor einer Reise in der Kabine ist eine vorherige Genehmigung einzuholen.",
+              "es": "Las condiciones del permiso AFCD para los grupos I, II, IIIA y IIIB indican que los animales se transportan a Hong Kong como CARGA MANIFESTADA; no se permite transportarlos como exceso de equipaje ni como equipaje de mano. Por vía aérea, perros y gatos llegan a HKG con guía aérea y se recogen en la terminal de carga, no en la sala de equipajes. La única excepción publicada por AFCD se refiere a los perros de asistencia para personas con discapacidad: se necesita aprobación previa para que viajen en cabina.",
+              "it": "Le condizioni del permesso AFCD per i gruppi I, II, IIIA e IIIB stabiliscono che gli animali sono trasportati a Hong Kong come CARGO MANIFESTATO; il trasporto come bagaglio in eccesso o a mano non è consentito. Per via aerea cani e gatti arrivano quindi a HKG con lettera di vettura aerea e si ritirano al terminal cargo, non nella sala bagagli. L'unica eccezione pubblicata dall'AFCD riguarda i cani di assistenza per persone con disabilità: serve un'approvazione preventiva prima che viaggino in cabina.",
+              "ja": "グループI、II、IIIA、IIIBのAFCD許可条件は、動物をマニフェスト貨物として香港へ輸送することを定めており、超過手荷物や手荷物としての輸送は認められません。そのため飛行機では、犬猫は航空運送状（AWB）によりHKGに到着し、旅客の手荷物受取所ではなく貨物ターミナルで受け取ります。AFCDが公表している唯一の例外は障がい者補助犬で、補助犬が客室で渡航する前に事前承認を得る必要があります。",
+              "ko": "그룹 I, II, IIIA, IIIB의 AFCD 허가 조건은 동물을 적하목록 화물(MANIFESTED CARGO)로 홍콩에 운송하도록 정하며, 초과 수하물이나 휴대 수하물로 운송하는 것은 허용되지 않습니다. 따라서 항공편으로 오는 개와 고양이는 항공화물운송장(AWB)으로 HKG에 도착하며, 여객 수하물 찾는 곳이 아닌 화물 터미널에서 찾습니다. AFCD가 공표한 유일한 예외는 장애인 보조견으로, 보조견이 기내에서 이동하기 전에 사전 승인을 받아야 합니다."
+            },
+            "verified": true,
+            "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": {
+              "en": "On arrival the animal is accompanied by certificates in English or Chinese: an animal health certificate dated not more than 14 days before export, the residence certificate, the vaccination certificates and an airline certificate (captain's affidavit, Form PC101) stating that the animal stayed in its crate for the whole journey and, in transit, did not leave the cargo transshipment area. Certificates are signed and stamped by a government veterinary officer, or by a registered veterinarian and endorsed by a government veterinary officer. One animal per health, residence and vaccination certificate.",
+              "fr": "À l'arrivée, l'animal est accompagné de certificats en anglais ou en chinois : un certificat sanitaire daté de 14 jours au plus avant l'exportation, le certificat de résidence, les certificats de vaccination et un certificat de la compagnie (déclaration du commandant, formulaire PC101) attestant que l'animal est resté dans sa caisse pendant tout le voyage et, en transit, n'a pas quitté la zone de transbordement du fret. Les certificats sont signés et tamponnés par un vétérinaire officiel, ou par un vétérinaire agréé puis endossés par un vétérinaire officiel. Un animal par certificat sanitaire, de résidence et de vaccination.",
+              "de": "Bei Ankunft begleiten das Tier Bescheinigungen auf Englisch oder Chinesisch: ein Gesundheitszeugnis, das höchstens 14 Tage vor der Ausfuhr ausgestellt wurde, das Aufenthaltszeugnis, die Impfzeugnisse und eine Airline-Bescheinigung (Erklärung des Kapitäns, Formular PC101), dass das Tier die ganze Reise in seiner Box blieb und beim Transit den Frachtumschlagsbereich nicht verlassen hat. Die Bescheinigungen sind von einem Amtstierarzt unterschrieben und gestempelt oder von einem zugelassenen Tierarzt und von einem Amtstierarzt bestätigt. Ein Tier je Gesundheits-, Aufenthalts- und Impfzeugnis.",
+              "es": "A la llegada, el animal va acompañado de certificados en inglés o chino: un certificado sanitario fechado no más de 14 días antes de la exportación, el certificado de residencia, los certificados de vacunación y un certificado de la aerolínea (declaración del capitán, formulario PC101) que indique que el animal permaneció en su transportín todo el viaje y, en tránsito, no salió de la zona de transbordo de carga. Los certificados están firmados y sellados por un veterinario oficial, o por un veterinario registrado y endosados por un veterinario oficial. Un animal por certificado sanitario, de residencia y de vacunación.",
+              "it": "All'arrivo l'animale è accompagnato da certificati in inglese o cinese: un certificato sanitario datato non più di 14 giorni prima dell'esportazione, il certificato di residenza, i certificati vaccinali e un certificato della compagnia (dichiarazione del comandante, modulo PC101) che attesti che l'animale è rimasto nel trasportino per tutto il viaggio e, in transito, non ha lasciato l'area di trasbordo merci. I certificati sono firmati e timbrati da un veterinario ufficiale, oppure da un veterinario registrato e convalidati da un veterinario ufficiale. Un animale per certificato sanitario, di residenza e vaccinale.",
+              "ja": "到着時には英語または中国語の証明書が必要です。輸出前14日以内に発行された動物健康証明書、居住証明書、ワクチン接種証明書、および動物が全行程でケージから出ず、乗り継ぎ時に貨物積替区域を離れなかったことを示す航空会社証明書（機長宣誓書、PC101）です。証明書は政府獣医官が署名・押印するか、登録獣医師が署名・押印し政府獣医官が裏書きします。健康証明書、居住証明書、ワクチン接種証明書は動物1頭につき1通です。",
+              "ko": "도착 시 영어 또는 중국어로 된 증명서가 필요합니다. 수출 전 14일 이내에 발급된 동물 건강증명서, 거주 증명서, 예방접종 증명서, 그리고 동물이 전 여정 동안 케이지를 벗어나지 않았고 환승 시 화물 환적 구역을 떠나지 않았음을 확인하는 항공사 증명서(기장 선서, PC101)입니다. 증명서는 정부 수의관이 서명·날인하거나, 등록 수의사가 서명·날인한 뒤 정부 수의관이 인증합니다. 건강증명서, 거주 증명서, 예방접종 증명서는 동물 한 마리당 한 부입니다."
+            },
+            "verified": true,
+            "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": {
+              "en": "Includes the continental USA, Canada, Austria, Belgium, Denmark, France, Germany, Italy, the Netherlands, Portugal, Spain, Switzerland, Singapore, Republic of Korea, Taiwan (listed as \"Taiwan, China\"), Guam, Bermuda, Iceland, Norway and Sweden, among others. Pets from Group II may be exempted from quarantine if all permit conditions are met: microchip, 180-day residence, rabies vaccine and core vaccines.",
+              "fr": "Comprend notamment les États-Unis continentaux, le Canada, l'Autriche, la Belgique, le Danemark, la France, l'Allemagne, l'Italie, les Pays-Bas, le Portugal, l'Espagne, la Suisse, Singapour, la République de Corée, Taïwan (inscrit « Taiwan, China »), Guam, les Bermudes, l'Islande, la Norvège et la Suède. Les animaux du groupe II peuvent être dispensés de quarantaine si toutes les conditions du permis sont remplies : puce, résidence de 180 jours, vaccin antirabique et vaccins de base.",
+              "de": "Umfasst unter anderem die kontinentalen USA, Kanada, Österreich, Belgien, Dänemark, Frankreich, Deutschland, Italien, die Niederlande, Portugal, Spanien, die Schweiz, Singapur, die Republik Korea, Taiwan (als „Taiwan, China“ geführt), Guam, Bermuda, Island, Norwegen und Schweden. Tiere aus Gruppe II können von der Quarantäne befreit werden, wenn alle Genehmigungsbedingungen erfüllt sind: Mikrochip, 180 Tage Aufenthalt, Tollwutimpfung und Grundimpfungen.",
+              "es": "Incluye, entre otros, EE. UU. continental, Canadá, Austria, Bélgica, Dinamarca, Francia, Alemania, Italia, Países Bajos, Portugal, España, Suiza, Singapur, República de Corea, Taiwán (figura como «Taiwan, China»), Guam, Bermudas, Islandia, Noruega y Suecia. Las mascotas del grupo II pueden quedar exentas de cuarentena si cumplen todas las condiciones del permiso: microchip, residencia de 180 días, vacuna antirrábica y vacunas básicas.",
+              "it": "Comprende, tra gli altri, USA continentali, Canada, Austria, Belgio, Danimarca, Francia, Germania, Italia, Paesi Bassi, Portogallo, Spagna, Svizzera, Singapore, Repubblica di Corea, Taiwan (indicato come «Taiwan, China»), Guam, Bermuda, Islanda, Norvegia e Svezia. Gli animali del gruppo II possono essere esentati dalla quarantena se tutte le condizioni del permesso sono rispettate: microchip, residenza di 180 giorni, vaccino antirabbico e vaccini di base.",
+              "ja": "米国本土、カナダ、オーストリア、ベルギー、デンマーク、フランス、ドイツ、イタリア、オランダ、ポルトガル、スペイン、スイス、シンガポール、韓国、台湾（「Taiwan, China」と表記）、グアム、バミューダ、アイスランド、ノルウェー、スウェーデンなどが含まれます。グループIIからのペットは、マイクロチップ、180日の居住、狂犬病ワクチン、基本ワクチンなど許可条件をすべて満たせば検疫を免除される場合があります。",
+              "ko": "미국 본토, 캐나다, 오스트리아, 벨기에, 덴마크, 프랑스, 독일, 이탈리아, 네덜란드, 포르투갈, 스페인, 스위스, 싱가포르, 대한민국, 대만(\"Taiwan, China\"로 표기), 괌, 버뮤다, 아이슬란드, 노르웨이, 스웨덴 등이 포함됩니다. 그룹 II에서 오는 반려동물은 마이크로칩, 180일 거주, 광견병 예방접종, 기본 예방접종 등 허가 조건을 모두 충족하면 검역이 면제될 수 있습니다."
+            },
+            "verified": true,
+            "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": {
+              "en": "Fighting dogs listed in Schedule 1 of the Dangerous Dogs Regulation (Cap. 167D): Pit Bull Terrier (also known as American Staffordshire Terrier), Japanese Tosa, Dogo Argentino and Fila Brasileiro, and any crossbreed of these four types, are prohibited from import or transshipment.",
+              "fr": "Les chiens de combat inscrits à l'annexe 1 de la Dangerous Dogs Regulation (Cap. 167D) : Pit Bull Terrier (aussi appelé American Staffordshire Terrier), Tosa japonais, Dogo Argentino et Fila Brasileiro, ainsi que tout croisement de ces quatre types, sont interdits d'importation ou de transbordement.",
+              "de": "Kampfhunde nach Anhang 1 der Dangerous Dogs Regulation (Cap. 167D): Pit Bull Terrier (auch American Staffordshire Terrier), Japanischer Tosa, Dogo Argentino und Fila Brasileiro sowie jede Kreuzung dieser vier Typen dürfen weder eingeführt noch umgeladen werden.",
+              "es": "Los perros de pelea del Anexo 1 de la Dangerous Dogs Regulation (Cap. 167D): Pit Bull Terrier (también llamado American Staffordshire Terrier), Tosa japonés, Dogo Argentino y Fila Brasileiro, y cualquier cruce de estos cuatro tipos, tienen prohibida la importación o el transbordo.",
+              "it": "I cani da combattimento elencati nell'allegato 1 della Dangerous Dogs Regulation (Cap. 167D): Pit Bull Terrier (detto anche American Staffordshire Terrier), Tosa giapponese, Dogo Argentino e Fila Brasileiro, e ogni incrocio di questi quattro tipi, non possono essere importati né trasbordati.",
+              "ja": "危険犬規制（Cap. 167D）附表1に記載された闘犬、すなわちピットブルテリア（アメリカンスタッフォードシャーテリアとも呼ばれる）、土佐犬、ドゴアルヘンティーノ、フィラブラジレイロ、およびこれら4犬種の交雑犬は、輸入も積替えも禁止されています。",
+              "ko": "위험견 규정(Cap. 167D) 별표 1에 열거된 투견, 즉 핏불 테리어(아메리칸 스태퍼드셔 테리어라고도 함), 일본 도사견, 도고 아르헨티노, 필라 브라질레이로 및 이 네 견종의 교잡견은 수입과 환적이 금지됩니다."
+            },
+            "verified": true,
+            "source": "https://www.pets.gov.hk/english/proper_care_of_pets/dogs/fighting_and_known_dangerous_dogs.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          }
+        }
+      }
+    },
+    "CR": {
+      "name": "Costa Rica",
+      "country_page": "/countries/costa-rica.html",
+      "authority": "SENASA — Servicio Nacional de Salud Animal, Ministerio de Agricultura y Ganaderia",
+      "legal_basis": "SENASA DCA-PG-02-RS-01-IN-007 V09 (perros y gatos de Estados Unidos, en vigueur 19/07/2024) ; DCA-PG-02-RS-01-IN-006 V11 (general)",
+      "import_permit_required": "conditional",
+      "import_permit_note": "Aucun permis prealable pour un animal accompagne voyageant en cabine ou en bagage enregistre : certificat sanitaire seulement. Fret manifeste ou animal non accompagne : agence en douane au Costa Rica + permis prealable (Formulario de Requisitos Sanitarios), decision sous 24 h ouvrables maximum.",
+      "import_permit_processing": "24 working hours maximum (cargo/unaccompanied only)",
+      "health_certificate": "Veterinary Health Certificate for the Export of Dogs and Cats from the United States of America to Costa Rica, issued by USDA-accredited veterinarian and endorsed by USDA VS",
+      "us_vehcs_digital": true,
+      "clinical_exam": "Within 2 weeks of departure",
+      "parasite_treatment": "Internal and external, within 15 days prior to export; date, brand, lot, active ingredient",
+      "dog_vaccines": "Distemper, hepatitis, parvovirus, leptospirosis (no interval published)",
+      "cat_vaccines": "Feline viral rhinotracheitis, calicivirus, panleukopenia (no interval published)",
+      "rabies_vaccination": "Dogs and cats over 3 months: vaccinated, valid on day of entry; under 3 months: should not be vaccinated against rabies, vaccination plan certified",
+      "microchip_required_entry": false,
+      "microchip_note": "SENASA: identification (microchip or transponder) only if available. Microchip needed for CDC return to the U.S.",
+      "quarantine_required": false,
+      "rabies_titer_required_entry": false,
+      "rabies_titer_note": "Titer >= 0.5 IU/mL only for pets from EU, UK or EFTA returning to their country of origin (general instruction 5.7).",
+      "entry_inspection": "Inspection at border inspection post; refusal if tumors, fresh or healing wounds, ectoparasites; non-compliance = return to origin",
+      "screwworm_entry": "No separate screwworm certificate published for pets entering Costa Rica",
+      "notary_or_consular_stamp": false,
+      "microchip_future_rule": {
+        "effective": "2027-02-24",
+        "resolution": "Resolución N.° SENASA-DCA-R007-2026",
+        "published": "2026-11-25",
+        "value": {
+          "en": "From February 24, 2027, Resolución N.° SENASA-DCA-R007-2026 (published November 25, 2026) makes individual microchip identification mandatory for all dogs and cats entering, transiting or leaving Costa Rica. SENASA staff at the border inspection posts scan the microchip, and the health certificate must clearly link the pet to its microchip number.",
+          "fr": "À partir du 24 février 2027, la Resolución N.° SENASA-DCA-R007-2026 (publiée le 25 novembre 2026) rend obligatoire l’identification individuelle par micropuce de tous les chiens et chats qui entrent au Costa Rica, y transitent ou en sortent. Le personnel du SENASA dans les postes d’inspection frontaliers scanne la micropuce, et le certificat sanitaire doit relier clairement l’animal à son numéro de micropuce.",
+          "de": "Ab dem 24. Februar 2027 schreibt die Resolución N.° SENASA-DCA-R007-2026 (veröffentlicht am 25. November 2026) die individuelle Kennzeichnung per Mikrochip für alle Hunde und Katzen vor, die nach Costa Rica einreisen, durch Costa Rica durchreisen oder Costa Rica verlassen. Das SENASA-Personal an den Grenzkontrollstellen scannt den Mikrochip, und das Gesundheitszeugnis muss das Tier eindeutig seiner Mikrochip-Nummer zuordnen.",
+          "es": "A partir del 24 de febrero de 2027, la Resolución N.° SENASA-DCA-R007-2026 (publicada el 25 de noviembre de 2026) hace obligatoria la identificación individual mediante microchip de todos los perros y gatos que ingresen a Costa Rica, transiten por el país o salgan de él. El personal del SENASA en los puestos de inspección fronterizos escanea el microchip, y el certificado sanitario debe vincular claramente a la mascota con su número de microchip.",
+          "it": "Dal 24 febbraio 2027, la Resolución N.° SENASA-DCA-R007-2026 (pubblicata il 25 novembre 2026) rende obbligatoria l’identificazione individuale tramite microchip per tutti i cani e i gatti che entrano in Costa Rica, vi transitano o ne escono. Il personale del SENASA nei posti di ispezione frontalieri esegue la scansione del microchip, e il certificato sanitario deve collegare chiaramente l’animale al suo numero di microchip.",
+          "ja": "2027年2月24日から、Resolución N.° SENASA-DCA-R007-2026（2026年11月25日公表）により、コスタリカに入国、通過、または出国するすべての犬と猫について、マイクロチップによる個体識別が義務付けられます。国境検査所のSENASA職員がマイクロチップを読み取り、健康証明書には動物とそのマイクロチップ番号を明確に関連付ける必要があります。",
+          "ko": "2027년 2월 24일부터 Resolución N.° SENASA-DCA-R007-2026(2026년 11월 25일 공표)에 따라 코스타리카에 입국하거나 경유하거나 출국하는 모든 개와 고양이는 마이크로칩으로 개체를 식별해야 합니다. 국경 검사소의 SENASA 직원이 마이크로칩을 스캔하며, 건강증명서에는 동물과 해당 마이크로칩 번호가 명확히 연결되어 있어야 합니다."
+        }
+      },
+      "rabies_titer_required_return_us": false,
+      "rabies_titer_return_us_note": "LOW-RISK / NOT HIGH-RISK (CDC list dated Apr 15, 2026: Costa Rica not listed). CDC Dog Import Form receipt for all dogs; dogs only in dog rabies-free or low-risk countries in the last 6 months need no other CDC documents, but must appear healthy, have a microchip and be at least 6 months old. Costa Rica listed as Screwworm-affected (9 CFR 93.600, USDA region health status modified Dec 16, 2026): certificate signed by a full-time salaried official government veterinarian, inspection within 5 days before shipment.",
+      "cdc_us_return": {
+        "status": "LOW-RISK / NOT HIGH-RISK (CDC list dated Apr 15, 2026: Costa Rica not listed)",
+        "dogs": "CDC Dog Import Form receipt for all dogs; dogs only in dog rabies-free or low-risk countries in the last 6 months need no other CDC documents, but must appear healthy, have a microchip and be at least 6 months old.",
+        "cats": "CDC does not require general health certificates for pets; state rules may apply. SENASA: cats keep vaccinations up to date for age + SENASA export certificate.",
+        "usda_screwworm": "Costa Rica listed as Screwworm-affected (9 CFR 93.600, USDA region health status modified Dec 16, 2026): certificate signed by a full-time salaried official government veterinarian, inspection within 5 days before shipment.",
+        "usda_fmd": "Costa Rica listed as FMD-free (9 CFR 94.1): FMD dog requirements do not apply.",
+        "senasa_export": "Private veterinarian issues national export certificate (CMV); SENASA official veterinarian checks and signs; stamps CRC 5 + CRC 25; tariff C.16 CRC 17,322; screwworm certification within 5 days (circular DCA-C004-2024).",
+        "hawaii": "Hawaii exempt areas: British Isles, Australia, Guam, New Zealand. Costa Rica is NOT exempt: 5 Day Or Less or up to 120-day quarantine."
+      },
+      "official_fees": {
+        "usda_aphis_endorsement_usd": {
+          "no_lab_tests": 101,
+          "one_pet_1_2_lab_tests": 160
+        },
+        "senasa_export_certificate_crc": 17322,
+        "senasa_export_certificate_code": "C.16",
+        "senasa_export_stamps_crc": {
+          "archivo": 5,
+          "fiscal": 25
+        },
+        "senasa_import_inspection_fee": "not_published_authority",
+        "prior_import_permit_fee": "not_published_authority",
+        "airline_fees": "not_published_authority"
+      },
+      "entry": {
+        "dog": {
+          "health_certificate": {
+            "value": {
+              "en": "Dogs and cats from the United States travel with the Veterinary Health Certificate for the Export of Dogs and Cats from the United States of America to Costa Rica, issued by a USDA-accredited veterinarian and endorsed by a USDA Veterinary Services veterinarian. USDA page updated Feb 6, 2026: electronic signature by the accredited veterinarian and digital endorsement by the APHIS veterinary medical officer are accepted; the endorsed certificate can be printed from VEHCS and travels with the animal. SENASA accepts electronic certificates if the issuing authority has an online system to verify authenticity. The certificate is numbered, each page signed and stamped, in Spanish or English, and needs neither a notary nor a Costa Rican consular stamp.",
+              "fr": "Les chiens et chats venant des États-Unis voyagent avec le Veterinary Health Certificate for the Export of Dogs and Cats from the United States of America to Costa Rica, délivré par un vétérinaire accrédité USDA et endossé par un vétérinaire des USDA Veterinary Services. Page USDA mise à jour le 6 février 2026 : la signature électronique du vétérinaire accrédité et l'endossement numérique du vétérinaire APHIS sont acceptés ; le certificat endossé s'imprime depuis VEHCS et accompagne l'animal. Le SENASA accepte les certificats électroniques si l'autorité émettrice dispose d'un système en ligne de vérification d'authenticité. Le certificat est numéroté, chaque page est signée et tamponnée, en espagnol ou en anglais, et n'exige ni notaire ni cachet consulaire costaricien.",
+              "de": "Hunde und Katzen aus den USA reisen mit dem Veterinary Health Certificate for the Export of Dogs and Cats from the United States of America to Costa Rica, ausgestellt von einem USDA-akkreditierten Tierarzt und bestätigt von einem Tierarzt der USDA Veterinary Services. USDA-Seite, aktualisiert am 6. Februar 2026: Die elektronische Unterschrift des akkreditierten Tierarztes und die digitale Bestätigung durch den APHIS-Tierarzt werden akzeptiert; das bestätigte Zeugnis lässt sich aus VEHCS drucken und begleitet das Tier. SENASA akzeptiert elektronische Zeugnisse, wenn die ausstellende Behörde ein Online-System zur Echtheitsprüfung hat. Das Zeugnis ist nummeriert, jede Seite unterschrieben und gestempelt, auf Spanisch oder Englisch, und braucht weder einen Notar noch einen konsularischen Stempel Costa Ricas.",
+              "es": "Los perros y gatos procedentes de Estados Unidos viajan con el Veterinary Health Certificate for the Export of Dogs and Cats from the United States of America to Costa Rica, emitido por un veterinario autorizado por el USDA y refrendado por un veterinario de Veterinary Services del USDA. Página del USDA actualizada el 6 de febrero de 2026: se aceptan la firma electrónica del veterinario acreditado y el refrendo digital del veterinario de APHIS; el certificado refrendado se imprime desde VEHCS y acompaña al animal. SENASA acepta certificados electrónicos si la autoridad emisora cuenta con un sistema en línea para verificar su autenticidad. El certificado está numerado, cada hoja firmada y sellada, en español o inglés, y no necesita notario ni sello consular de Costa Rica.",
+              "it": "Cani e gatti provenienti dagli Stati Uniti viaggiano con il Veterinary Health Certificate for the Export of Dogs and Cats from the United States of America to Costa Rica, rilasciato da un veterinario accreditato USDA e vidimato da un veterinario dei USDA Veterinary Services. Pagina USDA aggiornata il 6 febbraio 2026: la firma elettronica del veterinario accreditato e la vidimazione digitale del veterinario APHIS sono accettate; il certificato vidimato si stampa da VEHCS e accompagna l'animale. Il SENASA accetta certificati elettronici se l'autorità emittente dispone di un sistema online per verificarne l'autenticità. Il certificato è numerato, ogni pagina è firmata e timbrata, in spagnolo o inglese, e non richiede né notaio né timbro consolare costaricano.",
+              "ja": "米国からの犬猫は、USDA 認定獣医師が発行し USDA Veterinary Services の獣医師が裏書きした「米国からコスタリカへの犬猫輸出用健康証明書」を携行します。USDA のページ（2026年2月6日更新）によると、認定獣医師の電子署名と APHIS 獣医官のデジタル裏書きが認められており、裏書き済み証明書は VEHCS から印刷して動物とともに携行します。SENASA は、発行当局が真正性を確認できるオンラインシステムを持つ場合、電子証明書を認めます。証明書には番号があり、各ページに署名と押印があり、スペイン語または英語で作成され、公証人やコスタリカ領事の押印は不要です。",
+              "ko": "미국발 개와 고양이는 USDA 공인 수의사가 발급하고 USDA Veterinary Services 수의사가 인증한 '미국에서 코스타리카로 수출하는 개·고양이 건강증명서'를 지참합니다. USDA 페이지(2026년 2월 6일 업데이트)에 따르면 공인 수의사의 전자서명과 APHIS 수의관의 디지털 인증이 허용되며, 인증된 증명서는 VEHCS에서 인쇄해 동물과 함께 지참합니다. SENASA는 발급 당국이 진위를 확인할 수 있는 온라인 시스템을 갖춘 경우 전자 증명서를 허용합니다. 증명서에는 번호가 있고 각 페이지에 서명과 날인이 있으며 스페인어 또는 영어로 작성되고, 공증이나 코스타리카 영사 날인은 필요하지 않습니다."
+            },
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-costa-rica",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "clinical_exam": {
+            "value": {
+              "en": "A licensed veterinarian examines the dog or cat within 2 weeks of the departure date and certifies that it is healthy, shows no tumors and no fresh or healing wounds, and is free of ectoparasites and of signs of transmissible disease.",
+              "fr": "Un vétérinaire autorisé examine le chien ou le chat dans les 2 semaines avant la date de départ et certifie qu'il est en bonne santé, sans tumeur ni plaie fraîche ou en voie de cicatrisation, et exempt d'ectoparasites et de signes de maladie transmissible.",
+              "de": "Ein zugelassener Tierarzt untersucht den Hund oder die Katze innerhalb von 2 Wochen vor dem Abreisedatum und bescheinigt, dass das Tier gesund ist, keine Tumoren und keine frischen oder heilenden Wunden zeigt und frei von Ektoparasiten und Anzeichen übertragbarer Krankheiten ist.",
+              "es": "Un médico veterinario autorizado examina al perro o gato dentro de las 2 semanas previas a la fecha de salida y certifica que está sano, que no muestra tumoraciones ni heridas frescas o en proceso de cicatrización, y que está libre de ectoparásitos y de signos de enfermedad transmisible.",
+              "it": "Un veterinario autorizzato visita il cane o il gatto entro 2 settimane dalla data di partenza e certifica che è sano, non presenta tumori né ferite fresche o in via di cicatrizzazione, ed è privo di ectoparassiti e di segni di malattia trasmissibile.",
+              "ja": "認可獣医師が出発日の2週間以内に犬猫を診察し、健康で、腫瘍や新鮮な傷・治癒途中の傷がなく、外部寄生虫や伝染性疾患の兆候がないことを証明します。",
+              "ko": "면허 수의사가 출발일 2주 이내에 개나 고양이를 진찰하고, 건강하며 종양이나 새 상처 또는 아물고 있는 상처가 없고 외부 기생충이나 전염성 질병의 징후가 없음을 증명합니다."
+            },
+            "verified": true,
+            "source": "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas/requisitos-para-importar-a-costa-rica/9811-dca-pg-02-rs-01-in-007-v09-perros-y-gatos-usa-1/file",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "parasite_treatment": {
+            "value": {
+              "en": "The animals are treated within the fifteen (15) days prior to exportation with approved veterinary drugs against external and internal parasites, so that they are free of ticks and other parasites. The certificate records the treatment date, brand name, lot number and active ingredient.",
+              "fr": "Les animaux sont traités dans les quinze (15) jours précédant l'exportation avec des médicaments vétérinaires autorisés contre les parasites externes et internes, afin d'être exempts de tiques et d'autres parasites. Le certificat indique la date du traitement, la marque commerciale, le numéro de lot et le principe actif.",
+              "de": "Die Tiere werden innerhalb der fünfzehn (15) Tage vor der Ausfuhr mit zugelassenen Tierarzneimitteln gegen äußere und innere Parasiten behandelt, damit sie frei von Zecken und anderen Parasiten sind. Das Zeugnis nennt Behandlungsdatum, Handelsname, Chargennummer und Wirkstoff.",
+              "es": "Los animales son tratados dentro de los quince (15) días previos a la exportación con medicamentos veterinarios autorizados contra parásitos externos e internos, para que estén libres de garrapatas y otros parásitos. El certificado indica la fecha del tratamiento, la marca comercial, el número de lote y el principio activo.",
+              "it": "Gli animali sono trattati entro i quindici (15) giorni precedenti l'esportazione con farmaci veterinari autorizzati contro parassiti esterni e interni, in modo da essere privi di zecche e altri parassiti. Il certificato riporta la data del trattamento, il nome commerciale, il numero di lotto e il principio attivo.",
+              "ja": "動物は輸出前15日以内に、承認された動物用医薬品で外部・内部寄生虫の駆除を受け、ダニやその他の寄生虫がいない状態にします。証明書には処置日、製品名、ロット番号、有効成分を記載します。",
+              "ko": "동물은 수출 전 15일 이내에 승인된 동물용 의약품으로 외부 및 내부 기생충 구제를 받아 진드기와 기타 기생충이 없는 상태가 됩니다. 증명서에는 처치일, 제품명, 로트 번호, 유효 성분을 기재합니다."
+            },
+            "verified": true,
+            "source": "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas/requisitos-para-importar-a-costa-rica/9811-dca-pg-02-rs-01-in-007-v09-perros-y-gatos-usa-1/file",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "dog_vaccines": {
+            "value": {
+              "en": "Dogs are vaccinated against distemper, hepatitis, parvovirus and leptospirosis. SENASA does not publish a minimum interval or validity window for these four vaccines.",
+              "fr": "Les chiens sont vaccinés contre la maladie de Carré, l'hépatite, la parvovirose et la leptospirose. Le SENASA ne publie ni délai minimum ni durée de validité pour ces quatre vaccins.",
+              "de": "Hunde sind gegen Staupe, Hepatitis, Parvovirose und Leptospirose geimpft. SENASA veröffentlicht für diese vier Impfungen weder einen Mindestabstand noch eine Gültigkeitsdauer.",
+              "es": "Los perros están vacunados contra distemper, hepatitis, parvovirus y leptospirosis. SENASA no publica un intervalo mínimo ni un período de validez para estas cuatro vacunas.",
+              "it": "I cani sono vaccinati contro cimurro, epatite, parvovirosi e leptospirosi. Il SENASA non pubblica un intervallo minimo né una durata di validità per questi quattro vaccini.",
+              "ja": "犬はジステンパー、肝炎、パルボウイルス、レプトスピラのワクチンを接種します。SENASA はこれら4種のワクチンについて、最短間隔や有効期間を公表していません。",
+              "ko": "개는 디스템퍼, 간염, 파보바이러스, 렙토스피라 백신을 접종합니다. SENASA는 이 네 가지 백신에 대해 최소 간격이나 유효 기간을 공표하지 않습니다."
+            },
+            "verified": true,
+            "source": "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas/requisitos-para-importar-a-costa-rica/9811-dca-pg-02-rs-01-in-007-v09-perros-y-gatos-usa-1/file",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "cat_vaccines": {
+            "value": {
+              "en": "Cats are vaccinated against feline viral rhinotracheitis, calicivirus and panleukopenia. SENASA does not publish a minimum interval or validity window for these vaccines.",
+              "fr": "Les chats sont vaccinés contre la rhinotrachéite virale féline, le calicivirus et la panleucopénie. Le SENASA ne publie ni délai minimum ni durée de validité pour ces vaccins.",
+              "de": "Katzen sind gegen feline virale Rhinotracheitis, Calicivirus und Panleukopenie geimpft. SENASA veröffentlicht für diese Impfungen weder einen Mindestabstand noch eine Gültigkeitsdauer.",
+              "es": "Los gatos están vacunados contra rinotraqueítis viral felina, calicivirus y panleucopenia. SENASA no publica un intervalo mínimo ni un período de validez para estas vacunas.",
+              "it": "I gatti sono vaccinati contro rinotracheite virale felina, calicivirus e panleucopenia. Il SENASA non pubblica un intervallo minimo né una durata di validità per questi vaccini.",
+              "ja": "猫は猫ウイルス性鼻気管炎、カリシウイルス、汎白血球減少症のワクチンを接種します。SENASA はこれらのワクチンについて、最短間隔や有効期間を公表していません。",
+              "ko": "고양이는 고양이 바이러스성 비기관염, 칼리시바이러스, 범백혈구감소증 백신을 접종합니다. SENASA는 이 백신들에 대해 최소 간격이나 유효 기간을 공표하지 않습니다."
+            },
+            "verified": true,
+            "source": "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas/requisitos-para-importar-a-costa-rica/9811-dca-pg-02-rs-01-in-007-v09-perros-y-gatos-usa-1/file",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": {
+              "en": "Dogs and cats over 3 months of age are vaccinated against rabies, and the vaccine is valid on the day of entry. The certificate records the vaccination date, brand, manufacturer, lot number and validity period. Puppies and kittens younger than 3 months should not be vaccinated against rabies; their vaccination plan is certified according to age and species.",
+              "fr": "Les chiens et chats de plus de 3 mois sont vaccinés contre la rage, et le vaccin est valide le jour de l'entrée. Le certificat indique la date de vaccination, la marque, le fabricant, le numéro de lot et la période de validité. Les chiots et chatons de moins de 3 mois ne doivent pas être vaccinés contre la rage ; leur plan de vaccination est certifié selon l'âge et l'espèce.",
+              "de": "Hunde und Katzen über 3 Monate sind gegen Tollwut geimpft, und die Impfung ist am Tag der Einreise gültig. Das Zeugnis nennt Impfdatum, Handelsname, Hersteller, Chargennummer und Gültigkeitsdauer. Welpen und Kätzchen unter 3 Monaten sollen nicht gegen Tollwut geimpft werden; ihr Impfplan wird nach Alter und Tierart bescheinigt.",
+              "es": "Los perros y gatos mayores de 3 meses están vacunados contra la rabia, y la vacuna está vigente el día del ingreso. El certificado indica la fecha de vacunación, la marca, el laboratorio fabricante, el número de lote y el período de validez. Los cachorros de perro o gato menores de 3 meses no deben ser vacunados contra la rabia; se certifica su plan de vacunas según la edad y la especie.",
+              "it": "Cani e gatti di oltre 3 mesi sono vaccinati contro la rabbia, e il vaccino è valido il giorno dell'ingresso. Il certificato riporta la data di vaccinazione, il nome commerciale, il produttore, il numero di lotto e il periodo di validità. Cuccioli di cane o gatto di meno di 3 mesi non devono essere vaccinati contro la rabbia; il loro piano vaccinale è certificato in base all'età e alla specie.",
+              "ja": "生後3か月を超える犬猫は狂犬病ワクチンを接種し、入国日にワクチンが有効である必要があります。証明書には接種日、製品名、製造元、ロット番号、有効期間を記載します。生後3か月未満の子犬・子猫には狂犬病ワクチンを接種しないこととされ、年齢と種に応じたワクチン計画が証明されます。",
+              "ko": "생후 3개월이 넘은 개와 고양이는 광견병 백신을 접종하며, 입국일에 백신이 유효해야 합니다. 증명서에는 접종일, 제품명, 제조사, 로트 번호, 유효 기간을 기재합니다. 생후 3개월 미만의 강아지와 새끼 고양이는 광견병 백신을 접종하지 않도록 하며, 나이와 종에 따른 백신 계획이 증명됩니다."
+            },
+            "verified": true,
+            "source": "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas/requisitos-para-importar-a-costa-rica/9811-dca-pg-02-rs-01-in-007-v09-perros-y-gatos-usa-1/file",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "microchip": {
+            "value": {
+              "en": "SENASA does not require a microchip for entry: the certificate lists the animal's identification (microchip or transponder) only if available. A microchip is nevertheless needed for the return to the United States, where CDC requires every dog to have a microchip. From February 24, 2027, Resolución N.° SENASA-DCA-R007-2026 (published November 25, 2026) makes individual microchip identification mandatory for all dogs and cats entering, transiting or leaving Costa Rica. SENASA staff at the border inspection posts scan the microchip, and the health certificate must clearly link the pet to its microchip number.",
+              "fr": "Le SENASA n'exige pas de micropuce à l'entrée : le certificat mentionne l'identification de l'animal (micropuce ou transpondeur) seulement si elle existe. Une micropuce reste nécessaire pour le retour aux États-Unis, où le CDC exige une micropuce pour chaque chien. À partir du 24 février 2027, la Resolución N.° SENASA-DCA-R007-2026 (publiée le 25 novembre 2026) rend obligatoire l’identification individuelle par micropuce de tous les chiens et chats qui entrent au Costa Rica, y transitent ou en sortent. Le personnel du SENASA dans les postes d’inspection frontaliers scanne la micropuce, et le certificat sanitaire doit relier clairement l’animal à son numéro de micropuce.",
+              "de": "SENASA verlangt für die Einreise keinen Mikrochip: Das Zeugnis nennt die Kennzeichnung des Tieres (Mikrochip oder Transponder) nur, falls vorhanden. Für die Rückkehr in die USA ist ein Mikrochip dennoch nötig, da die CDC für jeden Hund einen Mikrochip verlangt. Ab dem 24. Februar 2027 schreibt die Resolución N.° SENASA-DCA-R007-2026 (veröffentlicht am 25. November 2026) die individuelle Kennzeichnung per Mikrochip für alle Hunde und Katzen vor, die nach Costa Rica einreisen, durch Costa Rica durchreisen oder Costa Rica verlassen. Das SENASA-Personal an den Grenzkontrollstellen scannt den Mikrochip, und das Gesundheitszeugnis muss das Tier eindeutig seiner Mikrochip-Nummer zuordnen.",
+              "es": "SENASA no exige microchip para entrar: el certificado indica la identificación del animal (microchip o transpondedor) solo si la posee. Aun así, el microchip es necesario para regresar a Estados Unidos, donde el CDC exige microchip a todos los perros. A partir del 24 de febrero de 2027, la Resolución N.° SENASA-DCA-R007-2026 (publicada el 25 de noviembre de 2026) hace obligatoria la identificación individual mediante microchip de todos los perros y gatos que ingresen a Costa Rica, transiten por el país o salgan de él. El personal del SENASA en los puestos de inspección fronterizos escanea el microchip, y el certificado sanitario debe vincular claramente a la mascota con su número de microchip.",
+              "it": "Il SENASA non richiede il microchip per l'ingresso: il certificato riporta l'identificazione dell'animale (microchip o transponder) solo se presente. Il microchip resta comunque necessario per il rientro negli Stati Uniti, dove il CDC richiede il microchip per ogni cane. Dal 24 febbraio 2027, la Resolución N.° SENASA-DCA-R007-2026 (pubblicata il 25 novembre 2026) rende obbligatoria l’identificazione individuale tramite microchip per tutti i cani e i gatti che entrano in Costa Rica, vi transitano o ne escono. Il personale del SENASA nei posti di ispezione frontalieri esegue la scansione del microchip, e il certificato sanitario deve collegare chiaramente l’animale al suo numero di microchip.",
+              "ja": "SENASA は入国時にマイクロチップを義務付けていません。証明書には、装着している場合に限り識別情報（マイクロチップまたはトランスポンダー）を記載します。ただし米国への帰国では、CDC がすべての犬にマイクロチップを求めるため必要です。 2027年2月24日から、Resolución N.° SENASA-DCA-R007-2026（2026年11月25日公表）により、コスタリカに入国、通過、または出国するすべての犬と猫について、マイクロチップによる個体識別が義務付けられます。国境検査所のSENASA職員がマイクロチップを読み取り、健康証明書には動物とそのマイクロチップ番号を明確に関連付ける必要があります。",
+              "ko": "SENASA는 입국 시 마이크로칩을 의무화하지 않습니다. 증명서에는 장착한 경우에만 식별 정보(마이크로칩 또는 트랜스폰더)를 기재합니다. 다만 미국으로 귀국할 때는 CDC가 모든 개에게 마이크로칩을 요구하므로 필요합니다. 2027년 2월 24일부터 Resolución N.° SENASA-DCA-R007-2026(2026년 11월 25일 공표)에 따라 코스타리카에 입국하거나 경유하거나 출국하는 모든 개와 고양이는 마이크로칩으로 개체를 식별해야 합니다. 국경 검사소의 SENASA 직원이 마이크로칩을 스캔하며, 건강증명서에는 동물과 해당 마이크로칩 번호가 명확히 연결되어 있어야 합니다."
+            },
+            "verified": true,
+            "source": "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas/requisitos-para-importar-a-costa-rica/9811-dca-pg-02-rs-01-in-007-v09-perros-y-gatos-usa-1/file",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": {
+              "en": "Pets transported in the cabin as hand luggage or as checked baggage and accompanied by their owner present only the health certificate at the border inspection post. Pets transported as manifested cargo or arriving without their owner need a customs broker in Costa Rica, who requests the prior import permit (Formulario de Requisitos Sanitarios) before arrival; SENASA resolves the request within a maximum of 24 working hours. USDA also states that an import permit issued by Costa Rica is required for unaccompanied pets.",
+              "fr": "Les animaux transportés en cabine comme bagage à main ou en bagage enregistré et accompagnés de leur maître présentent uniquement le certificat sanitaire au poste d'inspection frontalier. Les animaux transportés en fret manifesté ou arrivant sans leur maître doivent passer par une agence en douane au Costa Rica, qui demande le permis d'importation préalable (Formulario de Requisitos Sanitarios) avant l'arrivée ; le SENASA traite la demande en 24 heures ouvrables au maximum. L'USDA indique aussi qu'un permis d'importation délivré par le Costa Rica est exigé pour les animaux non accompagnés.",
+              "de": "Tiere, die in der Kabine als Handgepäck oder als aufgegebenes Gepäck reisen und von ihrem Halter begleitet werden, legen an der Grenzkontrollstelle nur das Gesundheitszeugnis vor. Tiere, die als manifestierte Fracht reisen oder ohne ihren Halter ankommen, brauchen einen Zollagenten in Costa Rica, der vor der Ankunft die vorherige Einfuhrgenehmigung (Formulario de Requisitos Sanitarios) beantragt; SENASA entscheidet innerhalb von höchstens 24 Arbeitsstunden. Auch das USDA gibt an, dass für unbegleitete Tiere eine von Costa Rica ausgestellte Einfuhrgenehmigung erforderlich ist.",
+              "es": "Las mascotas transportadas en cabina como equipaje de mano o como equipaje documentado y acompañadas por su dueño presentan únicamente el certificado sanitario en el puesto de inspección fronterizo. Las mascotas transportadas como carga manifiesta o que llegan sin su dueño necesitan una agencia aduanal en Costa Rica, que tramita el permiso previo de importación (Formulario de Requisitos Sanitarios) antes de la llegada; SENASA resuelve la solicitud en un plazo máximo de 24 horas hábiles. El USDA también indica que se requiere un permiso de importación emitido por Costa Rica para mascotas no acompañadas.",
+              "it": "Gli animali trasportati in cabina come bagaglio a mano o come bagaglio registrato e accompagnati dal proprietario presentano solo il certificato sanitario al posto di ispezione frontaliero. Gli animali trasportati come carico manifestato o che arrivano senza il proprietario devono rivolgersi a un'agenzia doganale in Costa Rica, che richiede il permesso di importazione preventivo (Formulario de Requisitos Sanitarios) prima dell'arrivo; il SENASA decide entro un massimo di 24 ore lavorative. Anche l'USDA indica che per gli animali non accompagnati è richiesto un permesso di importazione rilasciato dal Costa Rica.",
+              "ja": "機内持ち込みまたは預け荷物として運ばれ、飼い主が同伴するペットは、国境検査所で健康証明書のみを提示します。マニフェスト貨物として運ばれるペットや飼い主が同伴しないペットは、コスタリカの通関業者を通じて到着前に事前輸入許可（Formulario de Requisitos Sanitarios）を申請します。SENASA は申請を最長24営業時間以内に処理します。USDA も、同伴者のいないペットにはコスタリカ発行の輸入許可が必要としています。",
+              "ko": "기내 반입 또는 위탁 수하물로 운송되고 보호자가 동반하는 반려동물은 국경 검사소에서 건강증명서만 제시합니다. 적하목록 화물로 운송되거나 보호자 없이 도착하는 반려동물은 코스타리카의 관세사를 통해 도착 전에 사전 수입허가(Formulario de Requisitos Sanitarios)를 신청하며, SENASA는 최대 24 영업시간 이내에 처리합니다. USDA도 동반자가 없는 반려동물에는 코스타리카가 발급한 수입허가가 필요하다고 밝히고 있습니다."
+            },
+            "verified": true,
+            "source": "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas/requisitos-para-importar-a-costa-rica/9811-dca-pg-02-rs-01-in-007-v09-perros-y-gatos-usa-1/file",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": {
+              "en": "SENASA publishes no quarantine and no rabies antibody test for dogs and cats entering from the United States. The rabies antibody test (at least 0.5 IU/mL) appears only in SENASA's general requirements, for pets coming from the European Union, the United Kingdom or EFTA countries that will return to their country of origin.",
+              "fr": "Le SENASA ne prévoit ni quarantaine ni titrage des anticorps antirabiques pour les chiens et chats entrant depuis les États-Unis. Le titrage antirabique (au moins 0,5 UI/mL) figure seulement dans les exigences générales du SENASA, pour les animaux venant de l'Union européenne, du Royaume-Uni ou des pays de l'AELE qui retourneront dans leur pays d'origine.",
+              "de": "SENASA sieht für Hunde und Katzen aus den USA weder eine Quarantäne noch einen Tollwut-Antikörpertiter vor. Der Tollwut-Antikörpertiter (mindestens 0,5 IE/ml) erscheint nur in den allgemeinen SENASA-Anforderungen, für Tiere aus der Europäischen Union, dem Vereinigten Königreich oder EFTA-Staaten, die in ihr Herkunftsland zurückkehren.",
+              "es": "SENASA no establece cuarentena ni titulación de anticuerpos contra la rabia para perros y gatos que entran desde Estados Unidos. La titulación antirrábica (al menos 0,5 UI/mL) aparece solo en los requisitos generales de SENASA, para mascotas procedentes de la Unión Europea, el Reino Unido o países de la AELC que regresarán a su país de origen.",
+              "it": "Il SENASA non prevede né quarantena né titolazione degli anticorpi antirabbici per cani e gatti che entrano dagli Stati Uniti. La titolazione antirabbica (almeno 0,5 UI/mL) compare solo nei requisiti generali del SENASA, per animali provenienti dall'Unione europea, dal Regno Unito o dai paesi EFTA che torneranno nel loro paese d'origine.",
+              "ja": "SENASA は、米国から入国する犬猫について検疫も狂犬病抗体検査も定めていません。狂犬病抗体検査（0.5 IU/mL 以上）は SENASA の一般要件にのみ記載され、EU、英国、EFTA 諸国から来て出身国へ戻るペットが対象です。",
+              "ko": "SENASA는 미국에서 입국하는 개와 고양이에 대해 검역이나 광견병 항체검사를 규정하지 않습니다. 광견병 항체검사(0.5 IU/mL 이상)는 SENASA 일반 요건에만 나오며, EU, 영국 또는 EFTA 국가에서 와서 출신국으로 돌아가는 반려동물이 대상입니다."
+            },
+            "verified": true,
+            "source": "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas/requisitos-para-importar-a-costa-rica/9811-dca-pg-02-rs-01-in-007-v09-perros-y-gatos-usa-1/file",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "arrival_inspection": {
+            "value": {
+              "en": "Pets are inspected at the border inspection post on entry; entry is refused to pets showing tumors, fresh or healing wounds, or ectoparasites. If health requirements are not met, SENASA refuses entry and returns the pet to the country of origin. SENASA publishes no separate screwworm certificate for pets entering Costa Rica; the wound and parasite check is the control applied on arrival.",
+              "fr": "Les animaux sont inspectés au poste d'inspection frontalier à l'entrée ; l'entrée est refusée aux animaux présentant des tumeurs, des plaies fraîches ou en voie de cicatrisation, ou des ectoparasites. Si les exigences sanitaires ne sont pas remplies, le SENASA refuse l'entrée et renvoie l'animal vers le pays d'origine. Le SENASA ne publie pas de certificat lucilie bouchère distinct pour les animaux entrant au Costa Rica ; le contrôle des plaies et des parasites est la vérification appliquée à l'arrivée.",
+              "de": "Die Tiere werden bei der Einreise an der Grenzkontrollstelle untersucht; Tieren mit Tumoren, frischen oder heilenden Wunden oder Ektoparasiten wird die Einreise verweigert. Sind die Gesundheitsanforderungen nicht erfüllt, verweigert SENASA die Einreise und schickt das Tier in das Herkunftsland zurück. SENASA veröffentlicht kein gesondertes Schraubenwurm-Zeugnis für Tiere, die nach Costa Rica einreisen; die Kontrolle von Wunden und Parasiten ist die bei der Ankunft angewandte Prüfung.",
+              "es": "Las mascotas se inspeccionan en el puesto de inspección fronterizo al ingresar; se deniega el ingreso a las que presenten tumoraciones, heridas frescas o en proceso de cicatrización, o ectoparásitos. Si no se cumplen los requisitos sanitarios, SENASA deniega el ingreso y devuelve la mascota al país de origen. SENASA no publica un certificado específico de gusano barrenador para mascotas que entran a Costa Rica; la revisión de heridas y parásitos es el control aplicado al ingreso.",
+              "it": "Gli animali sono ispezionati al posto di ispezione frontaliero all'ingresso; l'ingresso è negato agli animali che presentano tumori, ferite fresche o in via di cicatrizzazione, o ectoparassiti. Se i requisiti sanitari non sono rispettati, il SENASA nega l'ingresso e rimanda l'animale al paese d'origine. Il SENASA non pubblica un certificato screwworm distinto per gli animali che entrano in Costa Rica; il controllo di ferite e parassiti è la verifica applicata all'arrivo.",
+              "ja": "ペットは入国時に国境検査所で検査され、腫瘍、新鮮な傷や治癒途中の傷、外部寄生虫がある場合は入国が拒否されます。衛生要件を満たさない場合、SENASA は入国を拒否し、ペットを出身国へ送り返します。SENASA はコスタリカに入国するペット向けの独立したラセンウジバエ証明を公表しておらず、到着時には傷と寄生虫の検査が行われます。",
+              "ko": "반려동물은 입국 시 국경 검사소에서 검사를 받으며, 종양, 새 상처나 아물고 있는 상처, 외부 기생충이 있으면 입국이 거부됩니다. 위생 요건을 충족하지 못하면 SENASA는 입국을 거부하고 반려동물을 출신국으로 돌려보냅니다. SENASA는 코스타리카에 입국하는 반려동물에 대한 별도의 나사벌레 증명서를 공표하지 않으며, 도착 시에는 상처와 기생충 검사가 이루어집니다."
+            },
+            "verified": true,
+            "source": "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas/requisitos-para-importar-a-costa-rica/9811-dca-pg-02-rs-01-in-007-v09-perros-y-gatos-usa-1/file",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "return_rules": {
+            "value": {
+              "en": "Costa Rica is not on the CDC list of high-risk countries for dog rabies (list dated Apr 15, 2026). SENASA circular SENASA-DCA-C004-2024 (May 23, 2024) also describes Costa Rica as a country the United States considers free of rabies or low-risk. Every dog needs a CDC Dog Import Form receipt. A dog that has been only in dog rabies-free or low-risk countries during the past 6 months needs no other CDC document, but appears healthy, has a microchip and is at least 6 months old. SENASA's circular adds, for dogs that stayed in Costa Rica for the 6 months before entry, rabies vaccination from 3 months of age, the SENASA export certificate and the screwworm certification; U.S.-vaccinated dogs returning with a valid vaccine need the export certificate and the screwworm certification. USDA APHIS region health status (modified Dec 16, 2026) lists Costa Rica as affected by screwworm (9 CFR 93.600). A pet dog may enter the United States only with a certificate signed by a full-time salaried official government veterinarian of the region of origin stating that the dog was inspected for screwworm within 5 days before shipment and is free of screwworm, or was treated until free. The certification may be a standalone document or part of the export health certificate.",
+              "fr": "Le Costa Rica ne figure pas sur la liste CDC des pays à haut risque pour la rage canine (liste du 15 avril 2026). La circulaire SENASA SENASA-DCA-C004-2024 (23 mai 2024) décrit aussi le Costa Rica comme un pays que les États-Unis considèrent indemne de rage ou à faible risque. Chaque chien doit avoir un reçu du CDC Dog Import Form. Un chien resté uniquement dans des pays indemnes de rage canine ou à faible risque pendant les 6 derniers mois n'a besoin d'aucun autre document CDC, mais doit paraître en bonne santé, avoir une micropuce et être âgé d'au moins 6 mois. La circulaire du SENASA ajoute, pour les chiens restés au Costa Rica pendant les 6 mois avant l'entrée, la vaccination antirabique à partir de 3 mois, le certificat d'exportation SENASA et la certification lucilie bouchère ; les chiens vaccinés aux États-Unis qui reviennent avec un vaccin valide doivent avoir le certificat d'exportation et la certification lucilie bouchère. Le statut sanitaire régional de l'USDA APHIS (modifié le 16 décembre 2026) classe le Costa Rica comme touché par la lucilie bouchère (9 CFR 93.600). Un chien de compagnie ne peut entrer aux États-Unis qu'avec un certificat signé par un vétérinaire officiel salarié à temps plein de la région d'origine attestant que le chien a été inspecté pour la lucilie bouchère dans les 5 jours avant l'expédition et en est exempt, ou a été traité jusqu'à guérison. La certification peut être un document séparé ou figurer dans le certificat sanitaire d'exportation.",
+              "de": "Costa Rica steht nicht auf der CDC-Liste der Hochrisikoländer für Hundetollwut (Liste vom 15. April 2026). Das SENASA-Rundschreiben SENASA-DCA-C004-2024 (23. Mai 2024) beschreibt Costa Rica ebenfalls als ein Land, das die USA als tollwutfrei oder risikoarm einstufen. Jeder Hund braucht eine Quittung des CDC Dog Import Form. Ein Hund, der in den letzten 6 Monaten nur in hundstollwutfreien Ländern oder Ländern mit niedrigem Risiko war, braucht kein weiteres CDC-Dokument, muss aber gesund wirken, einen Mikrochip haben und mindestens 6 Monate alt sein. Das SENASA-Rundschreiben ergänzt für Hunde, die sich in den 6 Monaten vor der Einreise in Costa Rica aufgehalten haben, die Tollwutimpfung ab 3 Monaten, das SENASA-Ausfuhrzeugnis und die Schraubenwurm-Bescheinigung; in den USA geimpfte Hunde, die mit gültiger Impfung zurückkehren, brauchen das Ausfuhrzeugnis und die Schraubenwurm-Bescheinigung. Der regionale Gesundheitsstatus von USDA APHIS (geändert am 16. Dezember 2026) führt Costa Rica als von Schraubenwürmern betroffen (9 CFR 93.600). Ein Hundeheimtier darf nur mit einem Zeugnis in die USA einreisen, das ein hauptamtlich angestellter amtlicher Tierarzt der Herkunftsregion unterschreibt und das bestätigt, dass der Hund innerhalb von 5 Tagen vor dem Versand auf Schraubenwürmer untersucht wurde und frei davon ist oder bis zur Befreiung behandelt wurde. Die Bescheinigung kann ein eigenes Dokument sein oder Teil des Ausfuhrgesundheitszeugnisses.",
+              "es": "Costa Rica no figura en la lista CDC de países de alto riesgo para la rabia canina (lista del 15 de abril de 2026). La circular SENASA-DCA-C004-2024 (23 de mayo de 2024) también describe a Costa Rica como un país que Estados Unidos considera libre de rabia o de bajo riesgo. Todo perro necesita el recibo del CDC Dog Import Form. Un perro que ha estado solo en países libres de rabia canina o de bajo riesgo durante los últimos 6 meses no necesita otro documento del CDC, pero debe verse sano, tener microchip y tener al menos 6 meses de edad. La circular de SENASA añade, para perros que permanecieron en Costa Rica los 6 meses anteriores a la entrada, la vacunación antirrábica a partir de los 3 meses, el certificado de exportación de SENASA y la certificación del gusano barrenador; los perros vacunados en Estados Unidos que regresan con vacuna vigente necesitan el certificado de exportación y la certificación del gusano barrenador. El estado sanitario regional de USDA APHIS (modificado el 16 de diciembre de 2026) clasifica a Costa Rica como afectado por el gusano barrenador (9 CFR 93.600). Un perro de compañía solo puede entrar a Estados Unidos con un certificado firmado por un veterinario oficial asalariado a tiempo completo de la región de origen que indique que el perro fue inspeccionado para detectar gusano barrenador dentro de los 5 días previos al envío y está libre de él, o fue tratado hasta quedar libre. La certificación puede ser un documento aparte o formar parte del certificado sanitario de exportación.",
+              "it": "Il Costa Rica non figura nell'elenco CDC dei paesi ad alto rischio per la rabbia canina (elenco del 15 aprile 2026). La circolare SENASA SENASA-DCA-C004-2024 (23 maggio 2024) descrive anch'essa il Costa Rica come un paese che gli Stati Uniti considerano indenne da rabbia o a basso rischio. Ogni cane deve avere la ricevuta del CDC Dog Import Form. Un cane rimasto solo in paesi indenni da rabbia canina o a basso rischio negli ultimi 6 mesi non ha bisogno di altri documenti CDC, ma deve apparire sano, avere un microchip e avere almeno 6 mesi. La circolare del SENASA aggiunge, per i cani rimasti in Costa Rica nei 6 mesi prima dell'ingresso, la vaccinazione antirabbica a partire dai 3 mesi, il certificato di esportazione SENASA e la certificazione screwworm; i cani vaccinati negli Stati Uniti che rientrano con vaccino valido devono avere il certificato di esportazione e la certificazione screwworm. Lo stato sanitario regionale di USDA APHIS (modificato il 16 dicembre 2026) classifica il Costa Rica come colpito dalla mosca screwworm (9 CFR 93.600). Un cane da compagnia può entrare negli Stati Uniti solo con un certificato firmato da un veterinario ufficiale stipendiato a tempo pieno della regione d'origine che attesti che il cane è stato ispezionato per la screwworm entro 5 giorni prima della spedizione ed è indenne, oppure è stato trattato fino a esserne libero. La certificazione può essere un documento a sé o essere inclusa nel certificato sanitario di esportazione.",
+              "ja": "コスタリカは CDC の犬の狂犬病高リスク国リスト（2026年4月15日付）に含まれていません。SENASA の通達 SENASA-DCA-C004-2024（2024年5月23日）も、コスタリカを米国が狂犬病清浄または低リスクとみなす国として説明しています。 すべての犬に CDC Dog Import Form の受領証が必要です。過去6か月間、犬の狂犬病清浄国または低リスク国にのみ滞在した犬は、他の CDC 書類は不要ですが、健康に見え、マイクロチップを装着し、生後6か月以上である必要があります。SENASA の通達は、入国前6か月間コスタリカに滞在した犬について、生後3か月以降の狂犬病ワクチン、SENASA 輸出証明書、ラセンウジバエ証明を挙げています。米国でワクチンを接種し有効なワクチンで帰国する犬は、輸出証明書とラセンウジバエ証明が必要です。 USDA APHIS の地域衛生状況（2026年12月16日更新）は、コスタリカをラセンウジバエ発生地域（9 CFR 93.600）としています。ペットの犬は、出身地域の常勤の公式獣医師が署名した証明書があり、出荷前5日以内にラセンウジバエの検査を受けて陰性である、または感染後に隔離・治療されて陰性になったことを示す場合にのみ米国に入国できます。この証明は単独の書類でも、輸出健康証明書に含まれていても構いません。",
+              "ko": "코스타리카는 CDC의 개 광견병 고위험 국가 목록(2026년 4월 15일자)에 없습니다. SENASA 공문 SENASA-DCA-C004-2024(2024년 5월 23일)도 코스타리카를 미국이 광견병 청정 또는 저위험으로 보는 국가로 설명합니다. 모든 개는 CDC Dog Import Form 접수증이 필요합니다. 지난 6개월 동안 개 광견병 청정국 또는 저위험국에만 머문 개는 다른 CDC 서류가 필요 없지만, 건강해 보여야 하고 마이크로칩이 있어야 하며 생후 6개월 이상이어야 합니다. SENASA 공문은 입국 전 6개월 동안 코스타리카에 머문 개에 대해 생후 3개월 이후의 광견병 백신, SENASA 수출증명서, 나사벌레 증명을 제시합니다. 미국에서 백신을 접종하고 유효한 백신으로 귀국하는 개는 수출증명서와 나사벌레 증명이 필요합니다. USDA APHIS 지역 위생 현황(2026년 12월 16일 수정)은 코스타리카를 나사벌레 발생 지역(9 CFR 93.600)으로 분류합니다. 반려견은 출신 지역의 상근 공식 수의사가 서명한 증명서로, 선적 전 5일 이내에 나사벌레 검사를 받아 음성이거나 감염 후 격리·치료되어 음성이 되었음을 보여주는 경우에만 미국에 입국할 수 있습니다. 이 증명은 별도 문서이거나 수출 건강증명서에 포함될 수 있습니다."
+            },
+            "verified": true,
+            "source": "https://www.cdc.gov/importation/dogs/high-risk-countries.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": {
+              "en": "The SENASA import instructions for dogs and cats, including the United States instruction, list no prohibited breed. The certificate records the breed, sex, color and age of each animal.",
+              "fr": "Les instructions d'importation du SENASA pour les chiens et chats, y compris celle des États-Unis, ne listent aucune race interdite. Le certificat indique la race, le sexe, la couleur et l'âge de chaque animal.",
+              "de": "Die SENASA-Einfuhranweisungen für Hunde und Katzen, einschließlich der Anweisung für die USA, nennen keine verbotene Rasse. Das Zeugnis nennt Rasse, Geschlecht, Farbe und Alter jedes Tieres.",
+              "es": "Los instructivos de importación de SENASA para perros y gatos, incluido el de Estados Unidos, no enumeran ninguna raza prohibida. El certificado indica la raza, el sexo, el color y la edad de cada animal.",
+              "it": "Le istruzioni di importazione del SENASA per cani e gatti, compresa quella per gli Stati Uniti, non elencano alcuna razza vietata. Il certificato riporta razza, sesso, colore ed età di ogni animale.",
+              "ja": "犬猫に関する SENASA の輸入規程（米国向け規程を含む）には、禁止犬種は記載されていません。証明書には各動物の犬種・猫種、性別、毛色、年齢を記載します。",
+              "ko": "개와 고양이에 대한 SENASA 수입 지침(미국용 지침 포함)에는 금지 견종이 나와 있지 않습니다. 증명서에는 각 동물의 품종, 성별, 털색, 나이를 기재합니다."
+            },
+            "verified": true,
+            "source": "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas/requisitos-para-importar-a-costa-rica/9811-dca-pg-02-rs-01-in-007-v09-perros-y-gatos-usa-1/file",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          }
+        },
+        "cat": {
+          "health_certificate": {
+            "value": {
+              "en": "Dogs and cats from the United States travel with the Veterinary Health Certificate for the Export of Dogs and Cats from the United States of America to Costa Rica, issued by a USDA-accredited veterinarian and endorsed by a USDA Veterinary Services veterinarian. USDA page updated Feb 6, 2026: electronic signature by the accredited veterinarian and digital endorsement by the APHIS veterinary medical officer are accepted; the endorsed certificate can be printed from VEHCS and travels with the animal. SENASA accepts electronic certificates if the issuing authority has an online system to verify authenticity. The certificate is numbered, each page signed and stamped, in Spanish or English, and needs neither a notary nor a Costa Rican consular stamp.",
+              "fr": "Les chiens et chats venant des États-Unis voyagent avec le Veterinary Health Certificate for the Export of Dogs and Cats from the United States of America to Costa Rica, délivré par un vétérinaire accrédité USDA et endossé par un vétérinaire des USDA Veterinary Services. Page USDA mise à jour le 6 février 2026 : la signature électronique du vétérinaire accrédité et l'endossement numérique du vétérinaire APHIS sont acceptés ; le certificat endossé s'imprime depuis VEHCS et accompagne l'animal. Le SENASA accepte les certificats électroniques si l'autorité émettrice dispose d'un système en ligne de vérification d'authenticité. Le certificat est numéroté, chaque page est signée et tamponnée, en espagnol ou en anglais, et n'exige ni notaire ni cachet consulaire costaricien.",
+              "de": "Hunde und Katzen aus den USA reisen mit dem Veterinary Health Certificate for the Export of Dogs and Cats from the United States of America to Costa Rica, ausgestellt von einem USDA-akkreditierten Tierarzt und bestätigt von einem Tierarzt der USDA Veterinary Services. USDA-Seite, aktualisiert am 6. Februar 2026: Die elektronische Unterschrift des akkreditierten Tierarztes und die digitale Bestätigung durch den APHIS-Tierarzt werden akzeptiert; das bestätigte Zeugnis lässt sich aus VEHCS drucken und begleitet das Tier. SENASA akzeptiert elektronische Zeugnisse, wenn die ausstellende Behörde ein Online-System zur Echtheitsprüfung hat. Das Zeugnis ist nummeriert, jede Seite unterschrieben und gestempelt, auf Spanisch oder Englisch, und braucht weder einen Notar noch einen konsularischen Stempel Costa Ricas.",
+              "es": "Los perros y gatos procedentes de Estados Unidos viajan con el Veterinary Health Certificate for the Export of Dogs and Cats from the United States of America to Costa Rica, emitido por un veterinario autorizado por el USDA y refrendado por un veterinario de Veterinary Services del USDA. Página del USDA actualizada el 6 de febrero de 2026: se aceptan la firma electrónica del veterinario acreditado y el refrendo digital del veterinario de APHIS; el certificado refrendado se imprime desde VEHCS y acompaña al animal. SENASA acepta certificados electrónicos si la autoridad emisora cuenta con un sistema en línea para verificar su autenticidad. El certificado está numerado, cada hoja firmada y sellada, en español o inglés, y no necesita notario ni sello consular de Costa Rica.",
+              "it": "Cani e gatti provenienti dagli Stati Uniti viaggiano con il Veterinary Health Certificate for the Export of Dogs and Cats from the United States of America to Costa Rica, rilasciato da un veterinario accreditato USDA e vidimato da un veterinario dei USDA Veterinary Services. Pagina USDA aggiornata il 6 febbraio 2026: la firma elettronica del veterinario accreditato e la vidimazione digitale del veterinario APHIS sono accettate; il certificato vidimato si stampa da VEHCS e accompagna l'animale. Il SENASA accetta certificati elettronici se l'autorità emittente dispone di un sistema online per verificarne l'autenticità. Il certificato è numerato, ogni pagina è firmata e timbrata, in spagnolo o inglese, e non richiede né notaio né timbro consolare costaricano.",
+              "ja": "米国からの犬猫は、USDA 認定獣医師が発行し USDA Veterinary Services の獣医師が裏書きした「米国からコスタリカへの犬猫輸出用健康証明書」を携行します。USDA のページ（2026年2月6日更新）によると、認定獣医師の電子署名と APHIS 獣医官のデジタル裏書きが認められており、裏書き済み証明書は VEHCS から印刷して動物とともに携行します。SENASA は、発行当局が真正性を確認できるオンラインシステムを持つ場合、電子証明書を認めます。証明書には番号があり、各ページに署名と押印があり、スペイン語または英語で作成され、公証人やコスタリカ領事の押印は不要です。",
+              "ko": "미국발 개와 고양이는 USDA 공인 수의사가 발급하고 USDA Veterinary Services 수의사가 인증한 '미국에서 코스타리카로 수출하는 개·고양이 건강증명서'를 지참합니다. USDA 페이지(2026년 2월 6일 업데이트)에 따르면 공인 수의사의 전자서명과 APHIS 수의관의 디지털 인증이 허용되며, 인증된 증명서는 VEHCS에서 인쇄해 동물과 함께 지참합니다. SENASA는 발급 당국이 진위를 확인할 수 있는 온라인 시스템을 갖춘 경우 전자 증명서를 허용합니다. 증명서에는 번호가 있고 각 페이지에 서명과 날인이 있으며 스페인어 또는 영어로 작성되고, 공증이나 코스타리카 영사 날인은 필요하지 않습니다."
+            },
+            "verified": true,
+            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-costa-rica",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "clinical_exam": {
+            "value": {
+              "en": "A licensed veterinarian examines the dog or cat within 2 weeks of the departure date and certifies that it is healthy, shows no tumors and no fresh or healing wounds, and is free of ectoparasites and of signs of transmissible disease.",
+              "fr": "Un vétérinaire autorisé examine le chien ou le chat dans les 2 semaines avant la date de départ et certifie qu'il est en bonne santé, sans tumeur ni plaie fraîche ou en voie de cicatrisation, et exempt d'ectoparasites et de signes de maladie transmissible.",
+              "de": "Ein zugelassener Tierarzt untersucht den Hund oder die Katze innerhalb von 2 Wochen vor dem Abreisedatum und bescheinigt, dass das Tier gesund ist, keine Tumoren und keine frischen oder heilenden Wunden zeigt und frei von Ektoparasiten und Anzeichen übertragbarer Krankheiten ist.",
+              "es": "Un médico veterinario autorizado examina al perro o gato dentro de las 2 semanas previas a la fecha de salida y certifica que está sano, que no muestra tumoraciones ni heridas frescas o en proceso de cicatrización, y que está libre de ectoparásitos y de signos de enfermedad transmisible.",
+              "it": "Un veterinario autorizzato visita il cane o il gatto entro 2 settimane dalla data di partenza e certifica che è sano, non presenta tumori né ferite fresche o in via di cicatrizzazione, ed è privo di ectoparassiti e di segni di malattia trasmissibile.",
+              "ja": "認可獣医師が出発日の2週間以内に犬猫を診察し、健康で、腫瘍や新鮮な傷・治癒途中の傷がなく、外部寄生虫や伝染性疾患の兆候がないことを証明します。",
+              "ko": "면허 수의사가 출발일 2주 이내에 개나 고양이를 진찰하고, 건강하며 종양이나 새 상처 또는 아물고 있는 상처가 없고 외부 기생충이나 전염성 질병의 징후가 없음을 증명합니다."
+            },
+            "verified": true,
+            "source": "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas/requisitos-para-importar-a-costa-rica/9811-dca-pg-02-rs-01-in-007-v09-perros-y-gatos-usa-1/file",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "parasite_treatment": {
+            "value": {
+              "en": "The animals are treated within the fifteen (15) days prior to exportation with approved veterinary drugs against external and internal parasites, so that they are free of ticks and other parasites. The certificate records the treatment date, brand name, lot number and active ingredient.",
+              "fr": "Les animaux sont traités dans les quinze (15) jours précédant l'exportation avec des médicaments vétérinaires autorisés contre les parasites externes et internes, afin d'être exempts de tiques et d'autres parasites. Le certificat indique la date du traitement, la marque commerciale, le numéro de lot et le principe actif.",
+              "de": "Die Tiere werden innerhalb der fünfzehn (15) Tage vor der Ausfuhr mit zugelassenen Tierarzneimitteln gegen äußere und innere Parasiten behandelt, damit sie frei von Zecken und anderen Parasiten sind. Das Zeugnis nennt Behandlungsdatum, Handelsname, Chargennummer und Wirkstoff.",
+              "es": "Los animales son tratados dentro de los quince (15) días previos a la exportación con medicamentos veterinarios autorizados contra parásitos externos e internos, para que estén libres de garrapatas y otros parásitos. El certificado indica la fecha del tratamiento, la marca comercial, el número de lote y el principio activo.",
+              "it": "Gli animali sono trattati entro i quindici (15) giorni precedenti l'esportazione con farmaci veterinari autorizzati contro parassiti esterni e interni, in modo da essere privi di zecche e altri parassiti. Il certificato riporta la data del trattamento, il nome commerciale, il numero di lotto e il principio attivo.",
+              "ja": "動物は輸出前15日以内に、承認された動物用医薬品で外部・内部寄生虫の駆除を受け、ダニやその他の寄生虫がいない状態にします。証明書には処置日、製品名、ロット番号、有効成分を記載します。",
+              "ko": "동물은 수출 전 15일 이내에 승인된 동물용 의약품으로 외부 및 내부 기생충 구제를 받아 진드기와 기타 기생충이 없는 상태가 됩니다. 증명서에는 처치일, 제품명, 로트 번호, 유효 성분을 기재합니다."
+            },
+            "verified": true,
+            "source": "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas/requisitos-para-importar-a-costa-rica/9811-dca-pg-02-rs-01-in-007-v09-perros-y-gatos-usa-1/file",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "dog_vaccines": {
+            "value": {
+              "en": "Dogs are vaccinated against distemper, hepatitis, parvovirus and leptospirosis. SENASA does not publish a minimum interval or validity window for these four vaccines.",
+              "fr": "Les chiens sont vaccinés contre la maladie de Carré, l'hépatite, la parvovirose et la leptospirose. Le SENASA ne publie ni délai minimum ni durée de validité pour ces quatre vaccins.",
+              "de": "Hunde sind gegen Staupe, Hepatitis, Parvovirose und Leptospirose geimpft. SENASA veröffentlicht für diese vier Impfungen weder einen Mindestabstand noch eine Gültigkeitsdauer.",
+              "es": "Los perros están vacunados contra distemper, hepatitis, parvovirus y leptospirosis. SENASA no publica un intervalo mínimo ni un período de validez para estas cuatro vacunas.",
+              "it": "I cani sono vaccinati contro cimurro, epatite, parvovirosi e leptospirosi. Il SENASA non pubblica un intervallo minimo né una durata di validità per questi quattro vaccini.",
+              "ja": "犬はジステンパー、肝炎、パルボウイルス、レプトスピラのワクチンを接種します。SENASA はこれら4種のワクチンについて、最短間隔や有効期間を公表していません。",
+              "ko": "개는 디스템퍼, 간염, 파보바이러스, 렙토스피라 백신을 접종합니다. SENASA는 이 네 가지 백신에 대해 최소 간격이나 유효 기간을 공표하지 않습니다."
+            },
+            "verified": true,
+            "source": "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas/requisitos-para-importar-a-costa-rica/9811-dca-pg-02-rs-01-in-007-v09-perros-y-gatos-usa-1/file",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "cat_vaccines": {
+            "value": {
+              "en": "Cats are vaccinated against feline viral rhinotracheitis, calicivirus and panleukopenia. SENASA does not publish a minimum interval or validity window for these vaccines.",
+              "fr": "Les chats sont vaccinés contre la rhinotrachéite virale féline, le calicivirus et la panleucopénie. Le SENASA ne publie ni délai minimum ni durée de validité pour ces vaccins.",
+              "de": "Katzen sind gegen feline virale Rhinotracheitis, Calicivirus und Panleukopenie geimpft. SENASA veröffentlicht für diese Impfungen weder einen Mindestabstand noch eine Gültigkeitsdauer.",
+              "es": "Los gatos están vacunados contra rinotraqueítis viral felina, calicivirus y panleucopenia. SENASA no publica un intervalo mínimo ni un período de validez para estas vacunas.",
+              "it": "I gatti sono vaccinati contro rinotracheite virale felina, calicivirus e panleucopenia. Il SENASA non pubblica un intervallo minimo né una durata di validità per questi vaccini.",
+              "ja": "猫は猫ウイルス性鼻気管炎、カリシウイルス、汎白血球減少症のワクチンを接種します。SENASA はこれらのワクチンについて、最短間隔や有効期間を公表していません。",
+              "ko": "고양이는 고양이 바이러스성 비기관염, 칼리시바이러스, 범백혈구감소증 백신을 접종합니다. SENASA는 이 백신들에 대해 최소 간격이나 유효 기간을 공표하지 않습니다."
+            },
+            "verified": true,
+            "source": "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas/requisitos-para-importar-a-costa-rica/9811-dca-pg-02-rs-01-in-007-v09-perros-y-gatos-usa-1/file",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": {
+              "en": "Dogs and cats over 3 months of age are vaccinated against rabies, and the vaccine is valid on the day of entry. The certificate records the vaccination date, brand, manufacturer, lot number and validity period. Puppies and kittens younger than 3 months should not be vaccinated against rabies; their vaccination plan is certified according to age and species.",
+              "fr": "Les chiens et chats de plus de 3 mois sont vaccinés contre la rage, et le vaccin est valide le jour de l'entrée. Le certificat indique la date de vaccination, la marque, le fabricant, le numéro de lot et la période de validité. Les chiots et chatons de moins de 3 mois ne doivent pas être vaccinés contre la rage ; leur plan de vaccination est certifié selon l'âge et l'espèce.",
+              "de": "Hunde und Katzen über 3 Monate sind gegen Tollwut geimpft, und die Impfung ist am Tag der Einreise gültig. Das Zeugnis nennt Impfdatum, Handelsname, Hersteller, Chargennummer und Gültigkeitsdauer. Welpen und Kätzchen unter 3 Monaten sollen nicht gegen Tollwut geimpft werden; ihr Impfplan wird nach Alter und Tierart bescheinigt.",
+              "es": "Los perros y gatos mayores de 3 meses están vacunados contra la rabia, y la vacuna está vigente el día del ingreso. El certificado indica la fecha de vacunación, la marca, el laboratorio fabricante, el número de lote y el período de validez. Los cachorros de perro o gato menores de 3 meses no deben ser vacunados contra la rabia; se certifica su plan de vacunas según la edad y la especie.",
+              "it": "Cani e gatti di oltre 3 mesi sono vaccinati contro la rabbia, e il vaccino è valido il giorno dell'ingresso. Il certificato riporta la data di vaccinazione, il nome commerciale, il produttore, il numero di lotto e il periodo di validità. Cuccioli di cane o gatto di meno di 3 mesi non devono essere vaccinati contro la rabbia; il loro piano vaccinale è certificato in base all'età e alla specie.",
+              "ja": "生後3か月を超える犬猫は狂犬病ワクチンを接種し、入国日にワクチンが有効である必要があります。証明書には接種日、製品名、製造元、ロット番号、有効期間を記載します。生後3か月未満の子犬・子猫には狂犬病ワクチンを接種しないこととされ、年齢と種に応じたワクチン計画が証明されます。",
+              "ko": "생후 3개월이 넘은 개와 고양이는 광견병 백신을 접종하며, 입국일에 백신이 유효해야 합니다. 증명서에는 접종일, 제품명, 제조사, 로트 번호, 유효 기간을 기재합니다. 생후 3개월 미만의 강아지와 새끼 고양이는 광견병 백신을 접종하지 않도록 하며, 나이와 종에 따른 백신 계획이 증명됩니다."
+            },
+            "verified": true,
+            "source": "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas/requisitos-para-importar-a-costa-rica/9811-dca-pg-02-rs-01-in-007-v09-perros-y-gatos-usa-1/file",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "microchip": {
+            "value": {
+              "en": "SENASA does not require a microchip for entry: the certificate lists the animal's identification (microchip or transponder) only if available. A microchip is nevertheless needed for the return to the United States, where CDC requires every dog to have a microchip. From February 24, 2027, Resolución N.° SENASA-DCA-R007-2026 (published November 25, 2026) makes individual microchip identification mandatory for all dogs and cats entering, transiting or leaving Costa Rica. SENASA staff at the border inspection posts scan the microchip, and the health certificate must clearly link the pet to its microchip number.",
+              "fr": "Le SENASA n'exige pas de micropuce à l'entrée : le certificat mentionne l'identification de l'animal (micropuce ou transpondeur) seulement si elle existe. Une micropuce reste nécessaire pour le retour aux États-Unis, où le CDC exige une micropuce pour chaque chien. À partir du 24 février 2027, la Resolución N.° SENASA-DCA-R007-2026 (publiée le 25 novembre 2026) rend obligatoire l’identification individuelle par micropuce de tous les chiens et chats qui entrent au Costa Rica, y transitent ou en sortent. Le personnel du SENASA dans les postes d’inspection frontaliers scanne la micropuce, et le certificat sanitaire doit relier clairement l’animal à son numéro de micropuce.",
+              "de": "SENASA verlangt für die Einreise keinen Mikrochip: Das Zeugnis nennt die Kennzeichnung des Tieres (Mikrochip oder Transponder) nur, falls vorhanden. Für die Rückkehr in die USA ist ein Mikrochip dennoch nötig, da die CDC für jeden Hund einen Mikrochip verlangt. Ab dem 24. Februar 2027 schreibt die Resolución N.° SENASA-DCA-R007-2026 (veröffentlicht am 25. November 2026) die individuelle Kennzeichnung per Mikrochip für alle Hunde und Katzen vor, die nach Costa Rica einreisen, durch Costa Rica durchreisen oder Costa Rica verlassen. Das SENASA-Personal an den Grenzkontrollstellen scannt den Mikrochip, und das Gesundheitszeugnis muss das Tier eindeutig seiner Mikrochip-Nummer zuordnen.",
+              "es": "SENASA no exige microchip para entrar: el certificado indica la identificación del animal (microchip o transpondedor) solo si la posee. Aun así, el microchip es necesario para regresar a Estados Unidos, donde el CDC exige microchip a todos los perros. A partir del 24 de febrero de 2027, la Resolución N.° SENASA-DCA-R007-2026 (publicada el 25 de noviembre de 2026) hace obligatoria la identificación individual mediante microchip de todos los perros y gatos que ingresen a Costa Rica, transiten por el país o salgan de él. El personal del SENASA en los puestos de inspección fronterizos escanea el microchip, y el certificado sanitario debe vincular claramente a la mascota con su número de microchip.",
+              "it": "Il SENASA non richiede il microchip per l'ingresso: il certificato riporta l'identificazione dell'animale (microchip o transponder) solo se presente. Il microchip resta comunque necessario per il rientro negli Stati Uniti, dove il CDC richiede il microchip per ogni cane. Dal 24 febbraio 2027, la Resolución N.° SENASA-DCA-R007-2026 (pubblicata il 25 novembre 2026) rende obbligatoria l’identificazione individuale tramite microchip per tutti i cani e i gatti che entrano in Costa Rica, vi transitano o ne escono. Il personale del SENASA nei posti di ispezione frontalieri esegue la scansione del microchip, e il certificato sanitario deve collegare chiaramente l’animale al suo numero di microchip.",
+              "ja": "SENASA は入国時にマイクロチップを義務付けていません。証明書には、装着している場合に限り識別情報（マイクロチップまたはトランスポンダー）を記載します。ただし米国への帰国では、CDC がすべての犬にマイクロチップを求めるため必要です。 2027年2月24日から、Resolución N.° SENASA-DCA-R007-2026（2026年11月25日公表）により、コスタリカに入国、通過、または出国するすべての犬と猫について、マイクロチップによる個体識別が義務付けられます。国境検査所のSENASA職員がマイクロチップを読み取り、健康証明書には動物とそのマイクロチップ番号を明確に関連付ける必要があります。",
+              "ko": "SENASA는 입국 시 마이크로칩을 의무화하지 않습니다. 증명서에는 장착한 경우에만 식별 정보(마이크로칩 또는 트랜스폰더)를 기재합니다. 다만 미국으로 귀국할 때는 CDC가 모든 개에게 마이크로칩을 요구하므로 필요합니다. 2027년 2월 24일부터 Resolución N.° SENASA-DCA-R007-2026(2026년 11월 25일 공표)에 따라 코스타리카에 입국하거나 경유하거나 출국하는 모든 개와 고양이는 마이크로칩으로 개체를 식별해야 합니다. 국경 검사소의 SENASA 직원이 마이크로칩을 스캔하며, 건강증명서에는 동물과 해당 마이크로칩 번호가 명확히 연결되어 있어야 합니다."
+            },
+            "verified": true,
+            "source": "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas/requisitos-para-importar-a-costa-rica/9811-dca-pg-02-rs-01-in-007-v09-perros-y-gatos-usa-1/file",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": {
+              "en": "Pets transported in the cabin as hand luggage or as checked baggage and accompanied by their owner present only the health certificate at the border inspection post. Pets transported as manifested cargo or arriving without their owner need a customs broker in Costa Rica, who requests the prior import permit (Formulario de Requisitos Sanitarios) before arrival; SENASA resolves the request within a maximum of 24 working hours. USDA also states that an import permit issued by Costa Rica is required for unaccompanied pets.",
+              "fr": "Les animaux transportés en cabine comme bagage à main ou en bagage enregistré et accompagnés de leur maître présentent uniquement le certificat sanitaire au poste d'inspection frontalier. Les animaux transportés en fret manifesté ou arrivant sans leur maître doivent passer par une agence en douane au Costa Rica, qui demande le permis d'importation préalable (Formulario de Requisitos Sanitarios) avant l'arrivée ; le SENASA traite la demande en 24 heures ouvrables au maximum. L'USDA indique aussi qu'un permis d'importation délivré par le Costa Rica est exigé pour les animaux non accompagnés.",
+              "de": "Tiere, die in der Kabine als Handgepäck oder als aufgegebenes Gepäck reisen und von ihrem Halter begleitet werden, legen an der Grenzkontrollstelle nur das Gesundheitszeugnis vor. Tiere, die als manifestierte Fracht reisen oder ohne ihren Halter ankommen, brauchen einen Zollagenten in Costa Rica, der vor der Ankunft die vorherige Einfuhrgenehmigung (Formulario de Requisitos Sanitarios) beantragt; SENASA entscheidet innerhalb von höchstens 24 Arbeitsstunden. Auch das USDA gibt an, dass für unbegleitete Tiere eine von Costa Rica ausgestellte Einfuhrgenehmigung erforderlich ist.",
+              "es": "Las mascotas transportadas en cabina como equipaje de mano o como equipaje documentado y acompañadas por su dueño presentan únicamente el certificado sanitario en el puesto de inspección fronterizo. Las mascotas transportadas como carga manifiesta o que llegan sin su dueño necesitan una agencia aduanal en Costa Rica, que tramita el permiso previo de importación (Formulario de Requisitos Sanitarios) antes de la llegada; SENASA resuelve la solicitud en un plazo máximo de 24 horas hábiles. El USDA también indica que se requiere un permiso de importación emitido por Costa Rica para mascotas no acompañadas.",
+              "it": "Gli animali trasportati in cabina come bagaglio a mano o come bagaglio registrato e accompagnati dal proprietario presentano solo il certificato sanitario al posto di ispezione frontaliero. Gli animali trasportati come carico manifestato o che arrivano senza il proprietario devono rivolgersi a un'agenzia doganale in Costa Rica, che richiede il permesso di importazione preventivo (Formulario de Requisitos Sanitarios) prima dell'arrivo; il SENASA decide entro un massimo di 24 ore lavorative. Anche l'USDA indica che per gli animali non accompagnati è richiesto un permesso di importazione rilasciato dal Costa Rica.",
+              "ja": "機内持ち込みまたは預け荷物として運ばれ、飼い主が同伴するペットは、国境検査所で健康証明書のみを提示します。マニフェスト貨物として運ばれるペットや飼い主が同伴しないペットは、コスタリカの通関業者を通じて到着前に事前輸入許可（Formulario de Requisitos Sanitarios）を申請します。SENASA は申請を最長24営業時間以内に処理します。USDA も、同伴者のいないペットにはコスタリカ発行の輸入許可が必要としています。",
+              "ko": "기내 반입 또는 위탁 수하물로 운송되고 보호자가 동반하는 반려동물은 국경 검사소에서 건강증명서만 제시합니다. 적하목록 화물로 운송되거나 보호자 없이 도착하는 반려동물은 코스타리카의 관세사를 통해 도착 전에 사전 수입허가(Formulario de Requisitos Sanitarios)를 신청하며, SENASA는 최대 24 영업시간 이내에 처리합니다. USDA도 동반자가 없는 반려동물에는 코스타리카가 발급한 수입허가가 필요하다고 밝히고 있습니다."
+            },
+            "verified": true,
+            "source": "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas/requisitos-para-importar-a-costa-rica/9811-dca-pg-02-rs-01-in-007-v09-perros-y-gatos-usa-1/file",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": {
+              "en": "SENASA publishes no quarantine and no rabies antibody test for dogs and cats entering from the United States. The rabies antibody test (at least 0.5 IU/mL) appears only in SENASA's general requirements, for pets coming from the European Union, the United Kingdom or EFTA countries that will return to their country of origin.",
+              "fr": "Le SENASA ne prévoit ni quarantaine ni titrage des anticorps antirabiques pour les chiens et chats entrant depuis les États-Unis. Le titrage antirabique (au moins 0,5 UI/mL) figure seulement dans les exigences générales du SENASA, pour les animaux venant de l'Union européenne, du Royaume-Uni ou des pays de l'AELE qui retourneront dans leur pays d'origine.",
+              "de": "SENASA sieht für Hunde und Katzen aus den USA weder eine Quarantäne noch einen Tollwut-Antikörpertiter vor. Der Tollwut-Antikörpertiter (mindestens 0,5 IE/ml) erscheint nur in den allgemeinen SENASA-Anforderungen, für Tiere aus der Europäischen Union, dem Vereinigten Königreich oder EFTA-Staaten, die in ihr Herkunftsland zurückkehren.",
+              "es": "SENASA no establece cuarentena ni titulación de anticuerpos contra la rabia para perros y gatos que entran desde Estados Unidos. La titulación antirrábica (al menos 0,5 UI/mL) aparece solo en los requisitos generales de SENASA, para mascotas procedentes de la Unión Europea, el Reino Unido o países de la AELC que regresarán a su país de origen.",
+              "it": "Il SENASA non prevede né quarantena né titolazione degli anticorpi antirabbici per cani e gatti che entrano dagli Stati Uniti. La titolazione antirabbica (almeno 0,5 UI/mL) compare solo nei requisiti generali del SENASA, per animali provenienti dall'Unione europea, dal Regno Unito o dai paesi EFTA che torneranno nel loro paese d'origine.",
+              "ja": "SENASA は、米国から入国する犬猫について検疫も狂犬病抗体検査も定めていません。狂犬病抗体検査（0.5 IU/mL 以上）は SENASA の一般要件にのみ記載され、EU、英国、EFTA 諸国から来て出身国へ戻るペットが対象です。",
+              "ko": "SENASA는 미국에서 입국하는 개와 고양이에 대해 검역이나 광견병 항체검사를 규정하지 않습니다. 광견병 항체검사(0.5 IU/mL 이상)는 SENASA 일반 요건에만 나오며, EU, 영국 또는 EFTA 국가에서 와서 출신국으로 돌아가는 반려동물이 대상입니다."
+            },
+            "verified": true,
+            "source": "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas/requisitos-para-importar-a-costa-rica/9811-dca-pg-02-rs-01-in-007-v09-perros-y-gatos-usa-1/file",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "arrival_inspection": {
+            "value": {
+              "en": "Pets are inspected at the border inspection post on entry; entry is refused to pets showing tumors, fresh or healing wounds, or ectoparasites. If health requirements are not met, SENASA refuses entry and returns the pet to the country of origin. SENASA publishes no separate screwworm certificate for pets entering Costa Rica; the wound and parasite check is the control applied on arrival.",
+              "fr": "Les animaux sont inspectés au poste d'inspection frontalier à l'entrée ; l'entrée est refusée aux animaux présentant des tumeurs, des plaies fraîches ou en voie de cicatrisation, ou des ectoparasites. Si les exigences sanitaires ne sont pas remplies, le SENASA refuse l'entrée et renvoie l'animal vers le pays d'origine. Le SENASA ne publie pas de certificat lucilie bouchère distinct pour les animaux entrant au Costa Rica ; le contrôle des plaies et des parasites est la vérification appliquée à l'arrivée.",
+              "de": "Die Tiere werden bei der Einreise an der Grenzkontrollstelle untersucht; Tieren mit Tumoren, frischen oder heilenden Wunden oder Ektoparasiten wird die Einreise verweigert. Sind die Gesundheitsanforderungen nicht erfüllt, verweigert SENASA die Einreise und schickt das Tier in das Herkunftsland zurück. SENASA veröffentlicht kein gesondertes Schraubenwurm-Zeugnis für Tiere, die nach Costa Rica einreisen; die Kontrolle von Wunden und Parasiten ist die bei der Ankunft angewandte Prüfung.",
+              "es": "Las mascotas se inspeccionan en el puesto de inspección fronterizo al ingresar; se deniega el ingreso a las que presenten tumoraciones, heridas frescas o en proceso de cicatrización, o ectoparásitos. Si no se cumplen los requisitos sanitarios, SENASA deniega el ingreso y devuelve la mascota al país de origen. SENASA no publica un certificado específico de gusano barrenador para mascotas que entran a Costa Rica; la revisión de heridas y parásitos es el control aplicado al ingreso.",
+              "it": "Gli animali sono ispezionati al posto di ispezione frontaliero all'ingresso; l'ingresso è negato agli animali che presentano tumori, ferite fresche o in via di cicatrizzazione, o ectoparassiti. Se i requisiti sanitari non sono rispettati, il SENASA nega l'ingresso e rimanda l'animale al paese d'origine. Il SENASA non pubblica un certificato screwworm distinto per gli animali che entrano in Costa Rica; il controllo di ferite e parassiti è la verifica applicata all'arrivo.",
+              "ja": "ペットは入国時に国境検査所で検査され、腫瘍、新鮮な傷や治癒途中の傷、外部寄生虫がある場合は入国が拒否されます。衛生要件を満たさない場合、SENASA は入国を拒否し、ペットを出身国へ送り返します。SENASA はコスタリカに入国するペット向けの独立したラセンウジバエ証明を公表しておらず、到着時には傷と寄生虫の検査が行われます。",
+              "ko": "반려동물은 입국 시 국경 검사소에서 검사를 받으며, 종양, 새 상처나 아물고 있는 상처, 외부 기생충이 있으면 입국이 거부됩니다. 위생 요건을 충족하지 못하면 SENASA는 입국을 거부하고 반려동물을 출신국으로 돌려보냅니다. SENASA는 코스타리카에 입국하는 반려동물에 대한 별도의 나사벌레 증명서를 공표하지 않으며, 도착 시에는 상처와 기생충 검사가 이루어집니다."
+            },
+            "verified": true,
+            "source": "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas/requisitos-para-importar-a-costa-rica/9811-dca-pg-02-rs-01-in-007-v09-perros-y-gatos-usa-1/file",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "return_rules": {
+            "value": {
+              "en": "Costa Rica is not on the CDC list of high-risk countries for dog rabies (list dated Apr 15, 2026). SENASA circular SENASA-DCA-C004-2024 (May 23, 2024) also describes Costa Rica as a country the United States considers free of rabies or low-risk. Every dog needs a CDC Dog Import Form receipt. A dog that has been only in dog rabies-free or low-risk countries during the past 6 months needs no other CDC document, but appears healthy, has a microchip and is at least 6 months old. SENASA's circular adds, for dogs that stayed in Costa Rica for the 6 months before entry, rabies vaccination from 3 months of age, the SENASA export certificate and the screwworm certification; U.S.-vaccinated dogs returning with a valid vaccine need the export certificate and the screwworm certification. USDA APHIS region health status (modified Dec 16, 2026) lists Costa Rica as affected by screwworm (9 CFR 93.600). A pet dog may enter the United States only with a certificate signed by a full-time salaried official government veterinarian of the region of origin stating that the dog was inspected for screwworm within 5 days before shipment and is free of screwworm, or was treated until free. The certification may be a standalone document or part of the export health certificate.",
+              "fr": "Le Costa Rica ne figure pas sur la liste CDC des pays à haut risque pour la rage canine (liste du 15 avril 2026). La circulaire SENASA SENASA-DCA-C004-2024 (23 mai 2024) décrit aussi le Costa Rica comme un pays que les États-Unis considèrent indemne de rage ou à faible risque. Chaque chien doit avoir un reçu du CDC Dog Import Form. Un chien resté uniquement dans des pays indemnes de rage canine ou à faible risque pendant les 6 derniers mois n'a besoin d'aucun autre document CDC, mais doit paraître en bonne santé, avoir une micropuce et être âgé d'au moins 6 mois. La circulaire du SENASA ajoute, pour les chiens restés au Costa Rica pendant les 6 mois avant l'entrée, la vaccination antirabique à partir de 3 mois, le certificat d'exportation SENASA et la certification lucilie bouchère ; les chiens vaccinés aux États-Unis qui reviennent avec un vaccin valide doivent avoir le certificat d'exportation et la certification lucilie bouchère. Le statut sanitaire régional de l'USDA APHIS (modifié le 16 décembre 2026) classe le Costa Rica comme touché par la lucilie bouchère (9 CFR 93.600). Un chien de compagnie ne peut entrer aux États-Unis qu'avec un certificat signé par un vétérinaire officiel salarié à temps plein de la région d'origine attestant que le chien a été inspecté pour la lucilie bouchère dans les 5 jours avant l'expédition et en est exempt, ou a été traité jusqu'à guérison. La certification peut être un document séparé ou figurer dans le certificat sanitaire d'exportation.",
+              "de": "Costa Rica steht nicht auf der CDC-Liste der Hochrisikoländer für Hundetollwut (Liste vom 15. April 2026). Das SENASA-Rundschreiben SENASA-DCA-C004-2024 (23. Mai 2024) beschreibt Costa Rica ebenfalls als ein Land, das die USA als tollwutfrei oder risikoarm einstufen. Jeder Hund braucht eine Quittung des CDC Dog Import Form. Ein Hund, der in den letzten 6 Monaten nur in hundstollwutfreien Ländern oder Ländern mit niedrigem Risiko war, braucht kein weiteres CDC-Dokument, muss aber gesund wirken, einen Mikrochip haben und mindestens 6 Monate alt sein. Das SENASA-Rundschreiben ergänzt für Hunde, die sich in den 6 Monaten vor der Einreise in Costa Rica aufgehalten haben, die Tollwutimpfung ab 3 Monaten, das SENASA-Ausfuhrzeugnis und die Schraubenwurm-Bescheinigung; in den USA geimpfte Hunde, die mit gültiger Impfung zurückkehren, brauchen das Ausfuhrzeugnis und die Schraubenwurm-Bescheinigung. Der regionale Gesundheitsstatus von USDA APHIS (geändert am 16. Dezember 2026) führt Costa Rica als von Schraubenwürmern betroffen (9 CFR 93.600). Ein Hundeheimtier darf nur mit einem Zeugnis in die USA einreisen, das ein hauptamtlich angestellter amtlicher Tierarzt der Herkunftsregion unterschreibt und das bestätigt, dass der Hund innerhalb von 5 Tagen vor dem Versand auf Schraubenwürmer untersucht wurde und frei davon ist oder bis zur Befreiung behandelt wurde. Die Bescheinigung kann ein eigenes Dokument sein oder Teil des Ausfuhrgesundheitszeugnisses.",
+              "es": "Costa Rica no figura en la lista CDC de países de alto riesgo para la rabia canina (lista del 15 de abril de 2026). La circular SENASA-DCA-C004-2024 (23 de mayo de 2024) también describe a Costa Rica como un país que Estados Unidos considera libre de rabia o de bajo riesgo. Todo perro necesita el recibo del CDC Dog Import Form. Un perro que ha estado solo en países libres de rabia canina o de bajo riesgo durante los últimos 6 meses no necesita otro documento del CDC, pero debe verse sano, tener microchip y tener al menos 6 meses de edad. La circular de SENASA añade, para perros que permanecieron en Costa Rica los 6 meses anteriores a la entrada, la vacunación antirrábica a partir de los 3 meses, el certificado de exportación de SENASA y la certificación del gusano barrenador; los perros vacunados en Estados Unidos que regresan con vacuna vigente necesitan el certificado de exportación y la certificación del gusano barrenador. El estado sanitario regional de USDA APHIS (modificado el 16 de diciembre de 2026) clasifica a Costa Rica como afectado por el gusano barrenador (9 CFR 93.600). Un perro de compañía solo puede entrar a Estados Unidos con un certificado firmado por un veterinario oficial asalariado a tiempo completo de la región de origen que indique que el perro fue inspeccionado para detectar gusano barrenador dentro de los 5 días previos al envío y está libre de él, o fue tratado hasta quedar libre. La certificación puede ser un documento aparte o formar parte del certificado sanitario de exportación.",
+              "it": "Il Costa Rica non figura nell'elenco CDC dei paesi ad alto rischio per la rabbia canina (elenco del 15 aprile 2026). La circolare SENASA SENASA-DCA-C004-2024 (23 maggio 2024) descrive anch'essa il Costa Rica come un paese che gli Stati Uniti considerano indenne da rabbia o a basso rischio. Ogni cane deve avere la ricevuta del CDC Dog Import Form. Un cane rimasto solo in paesi indenni da rabbia canina o a basso rischio negli ultimi 6 mesi non ha bisogno di altri documenti CDC, ma deve apparire sano, avere un microchip e avere almeno 6 mesi. La circolare del SENASA aggiunge, per i cani rimasti in Costa Rica nei 6 mesi prima dell'ingresso, la vaccinazione antirabbica a partire dai 3 mesi, il certificato di esportazione SENASA e la certificazione screwworm; i cani vaccinati negli Stati Uniti che rientrano con vaccino valido devono avere il certificato di esportazione e la certificazione screwworm. Lo stato sanitario regionale di USDA APHIS (modificato il 16 dicembre 2026) classifica il Costa Rica come colpito dalla mosca screwworm (9 CFR 93.600). Un cane da compagnia può entrare negli Stati Uniti solo con un certificato firmato da un veterinario ufficiale stipendiato a tempo pieno della regione d'origine che attesti che il cane è stato ispezionato per la screwworm entro 5 giorni prima della spedizione ed è indenne, oppure è stato trattato fino a esserne libero. La certificazione può essere un documento a sé o essere inclusa nel certificato sanitario di esportazione.",
+              "ja": "コスタリカは CDC の犬の狂犬病高リスク国リスト（2026年4月15日付）に含まれていません。SENASA の通達 SENASA-DCA-C004-2024（2024年5月23日）も、コスタリカを米国が狂犬病清浄または低リスクとみなす国として説明しています。 すべての犬に CDC Dog Import Form の受領証が必要です。過去6か月間、犬の狂犬病清浄国または低リスク国にのみ滞在した犬は、他の CDC 書類は不要ですが、健康に見え、マイクロチップを装着し、生後6か月以上である必要があります。SENASA の通達は、入国前6か月間コスタリカに滞在した犬について、生後3か月以降の狂犬病ワクチン、SENASA 輸出証明書、ラセンウジバエ証明を挙げています。米国でワクチンを接種し有効なワクチンで帰国する犬は、輸出証明書とラセンウジバエ証明が必要です。 USDA APHIS の地域衛生状況（2026年12月16日更新）は、コスタリカをラセンウジバエ発生地域（9 CFR 93.600）としています。ペットの犬は、出身地域の常勤の公式獣医師が署名した証明書があり、出荷前5日以内にラセンウジバエの検査を受けて陰性である、または感染後に隔離・治療されて陰性になったことを示す場合にのみ米国に入国できます。この証明は単独の書類でも、輸出健康証明書に含まれていても構いません。",
+              "ko": "코스타리카는 CDC의 개 광견병 고위험 국가 목록(2026년 4월 15일자)에 없습니다. SENASA 공문 SENASA-DCA-C004-2024(2024년 5월 23일)도 코스타리카를 미국이 광견병 청정 또는 저위험으로 보는 국가로 설명합니다. 모든 개는 CDC Dog Import Form 접수증이 필요합니다. 지난 6개월 동안 개 광견병 청정국 또는 저위험국에만 머문 개는 다른 CDC 서류가 필요 없지만, 건강해 보여야 하고 마이크로칩이 있어야 하며 생후 6개월 이상이어야 합니다. SENASA 공문은 입국 전 6개월 동안 코스타리카에 머문 개에 대해 생후 3개월 이후의 광견병 백신, SENASA 수출증명서, 나사벌레 증명을 제시합니다. 미국에서 백신을 접종하고 유효한 백신으로 귀국하는 개는 수출증명서와 나사벌레 증명이 필요합니다. USDA APHIS 지역 위생 현황(2026년 12월 16일 수정)은 코스타리카를 나사벌레 발생 지역(9 CFR 93.600)으로 분류합니다. 반려견은 출신 지역의 상근 공식 수의사가 서명한 증명서로, 선적 전 5일 이내에 나사벌레 검사를 받아 음성이거나 감염 후 격리·치료되어 음성이 되었음을 보여주는 경우에만 미국에 입국할 수 있습니다. 이 증명은 별도 문서이거나 수출 건강증명서에 포함될 수 있습니다."
+            },
+            "verified": true,
+            "source": "https://www.cdc.gov/importation/dogs/high-risk-countries.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": {
+              "en": "The SENASA import instructions for dogs and cats, including the United States instruction, list no prohibited breed. The certificate records the breed, sex, color and age of each animal.",
+              "fr": "Les instructions d'importation du SENASA pour les chiens et chats, y compris celle des États-Unis, ne listent aucune race interdite. Le certificat indique la race, le sexe, la couleur et l'âge de chaque animal.",
+              "de": "Die SENASA-Einfuhranweisungen für Hunde und Katzen, einschließlich der Anweisung für die USA, nennen keine verbotene Rasse. Das Zeugnis nennt Rasse, Geschlecht, Farbe und Alter jedes Tieres.",
+              "es": "Los instructivos de importación de SENASA para perros y gatos, incluido el de Estados Unidos, no enumeran ninguna raza prohibida. El certificado indica la raza, el sexo, el color y la edad de cada animal.",
+              "it": "Le istruzioni di importazione del SENASA per cani e gatti, compresa quella per gli Stati Uniti, non elencano alcuna razza vietata. Il certificato riporta razza, sesso, colore ed età di ogni animale.",
+              "ja": "犬猫に関する SENASA の輸入規程（米国向け規程を含む）には、禁止犬種は記載されていません。証明書には各動物の犬種・猫種、性別、毛色、年齢を記載します。",
+              "ko": "개와 고양이에 대한 SENASA 수입 지침(미국용 지침 포함)에는 금지 견종이 나와 있지 않습니다. 증명서에는 각 동물의 품종, 성별, 털색, 나이를 기재합니다."
+            },
+            "verified": true,
+            "source": "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas/requisitos-para-importar-a-costa-rica/9811-dca-pg-02-rs-01-in-007-v09-perros-y-gatos-usa-1/file",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          }
+        }
+      }
+    },
     "CO": {
       "name": "Colombia",
       "country_page": "/countries/colombia.html",

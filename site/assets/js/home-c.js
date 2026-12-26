@@ -49,7 +49,7 @@ g.append('path').attr('class','sphere').attr('d',path({type:'Sphere'}));
 g.append('path').attr('class','grat').attr('d',path(d3.geoGraticule10()));
 var cg=g.append('g');
 /* Distinct fills: covered guides get signature country colors; uncovered get muted tonal variety so neighbors stay readable on Option B ocean. */
-var COV_KEY={'840':'us','124':'ca','484':'mx','410':'kr','392':'jp','826':'uk','250':'fr','276':'de','380':'it','724':'es','036':'au','608':'ph','356':'in','764':'th','784':'ae','620':'pt','756':'ch','528':'nl','372':'ie','300':'gr','040':'at','056':'be','702':'sg','554':'nz','076':'br','792':'tr'};
+var COV_KEY={'840':'us','124':'ca','484':'mx','410':'kr','392':'jp','826':'uk','250':'fr','276':'de','380':'it','724':'es','036':'au','608':'ph','356':'in','764':'th','784':'ae','620':'pt','756':'ch','528':'nl','372':'ie','300':'gr','040':'at','056':'be','702':'sg','554':'nz','076':'br','792':'tr','158':'tw'};
 function soonTone(id){var n=0,s=String(id||'');for(var i=0;i<s.length;i++)n=((n<<5)-n)+s.charCodeAt(i)|0;return Math.abs(n)%5}
 cg.selectAll('path').data(countries).join('path')
  .attr('class',function(d){
@@ -86,7 +86,7 @@ function guidePinXY(id,f){
   }
   return path.centroid(f);
 }
-Object.keys(GUIDES).forEach(function(id){var f=countries.find(function(c){return c.id===id});if(!f)return;var c=guidePinXY(id,f);
+Object.keys(GUIDES).forEach(function(id){var f=countries.find(function(c){return c.id===id});if(!f&&!(GUIDES[id]&&GUIDES[id].pin))return;var c=f?guidePinXY(id,f):proj(GUIDES[id].pin);
  var pin=g.append('g').attr('class','pin').attr('transform','translate('+c+')');marks.push([pin,c]);pin.style('cursor','pointer').on('click',function(){openCountry(id)});
  pin.append('circle').attr('class','ring').attr('r',6);pin.append('circle').attr('class','p').attr('r',5);
  var Gpin=GUIDES[id], lx=Gpin.label_dx!=null?Gpin.label_dx:(Gpin.label_left?-9:9), ly=Gpin.label_dy!=null?Gpin.label_dy:4;
