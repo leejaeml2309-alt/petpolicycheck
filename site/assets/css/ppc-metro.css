@@ -1042,3 +1042,64 @@ body.pcc2-hub .ppc-yard__legend li:hover span:last-child{color:#f3d585 !importan
   #ppc-metro.ppc-metro--maps .ppc-al__scroller { order: 8 !important; flex: 1 1 100% !important; width: 100% !important; min-width: 100% !important; margin: 0; }
   #ppc-metro.ppc-metro--maps .ppc-al__wrap { width: 100% !important; }
 }
+
+
+/* 2026-12-26 HDR2 (Marc, ask-5zq74v): visual polish of the 2-row tablet/mobile metro header.
+   Row 1 = action bar: [logo + Main Menu] left, [Pawpartout + Open the metro map + search] right.
+   Row 2 = scrollable metro line, separated from row 1 by vertical space + a subtle hairline.
+   The > scroll cue gets its own slot so it never covers a station label.
+   Desktop mouse screens wider than 1280px keep the single compact line (rules scoped below). */
+@media (max-width: 1280px), (hover: none) and (pointer: coarse) {
+  /* push the right controls group to the right edge of row 1 */
+  #ppc-metro.ppc-metro--al:not(.ppc-metro--mil) .ppc-metro__bar > .ppc-pp { margin-left: auto !important; }
+  /* search loupe visible on tablet/mobile too (site-search.css hides it under 1280px) */
+  #ppc-metro.ppc-metro--al .ppc-metro__bar > .ppc-header-search {
+    display: block !important; flex: 0 0 36px !important; width: 36px !important; min-width: 36px !important;
+    height: 36px !important; align-self: center !important;
+  }
+  /* country maps <= 820px: keep the Main Menu label and the metro-map button (were hidden) */
+  #ppc-metro.ppc-metro--maps .ppc-mm__lbl {
+    display: inline-block !important; position: static !important; width: auto !important; height: auto !important;
+    overflow: visible !important; clip: auto !important;
+  }
+  #ppc-metro.ppc-metro--maps .ppc-yard__toggle { display: inline-flex !important; }
+}
+/* 2-row headers only: separation between row 1 and the metro line + reserved cue slots */
+@media (max-width: 820px) {
+  #ppc-metro.ppc-metro--al:not(.ppc-metro--mil) .ppc-metro__bar > .ppc-al__scroller {
+    margin-top: 6px !important; padding-top: 9px !important;
+    border-top: 1px solid rgba(232, 196, 104, 0.22) !important;
+    box-sizing: border-box;
+  }
+  #ppc-metro.ppc-metro--al:not(.ppc-metro--mil) .ppc-al__scroller.has-next { padding-right: 34px !important; box-sizing: border-box; }
+  #ppc-metro.ppc-metro--al:not(.ppc-metro--mil) .ppc-al__scroller.has-prev { padding-left: 34px !important; box-sizing: border-box; }
+  #ppc-metro.ppc-metro--al:not(.ppc-metro--mil) .ppc-al__cue--next {
+    width: 32px; justify-content: flex-end;
+    background: linear-gradient(270deg, #071330 0%, #071330 78%, rgba(7, 19, 48, 0) 100%) !important;
+  }
+  #ppc-metro.ppc-metro--al:not(.ppc-metro--mil) .ppc-al__cue--prev {
+    width: 32px; justify-content: flex-start;
+    background: linear-gradient(90deg, #071330 0%, #071330 78%, rgba(7, 19, 48, 0) 100%) !important;
+  }
+}
+@media (min-width: 821px) and (max-width: 1280px) {
+  #ppc-metro.ppc-metro--maps.ppc-metro--al .ppc-metro__bar > .ppc-al__scroller {
+    margin-top: 6px !important; padding-top: 9px !important;
+    border-top: 1px solid rgba(232, 196, 104, 0.22) !important;
+    box-sizing: border-box;
+  }
+  #ppc-metro.ppc-metro--maps.ppc-metro--al .ppc-al__scroller.has-next { padding-right: 34px !important; box-sizing: border-box; }
+  #ppc-metro.ppc-metro--maps.ppc-metro--al .ppc-al__scroller.has-prev { padding-left: 34px !important; box-sizing: border-box; }
+  #ppc-metro.ppc-metro--maps.ppc-metro--al .ppc-al__cue--next {
+    width: 32px; justify-content: flex-end;
+    background: linear-gradient(270deg, #071330 0%, #071330 78%, rgba(7, 19, 48, 0) 100%) !important;
+  }
+  #ppc-metro.ppc-metro--maps.ppc-metro--al .ppc-al__cue--prev {
+    width: 32px; justify-content: flex-start;
+    background: linear-gradient(90deg, #071330 0%, #071330 78%, rgba(7, 19, 48, 0) 100%) !important;
+  }
+}
+/* very narrow phones: compact row 1 so every control fits on one line */
+@media (max-width: 420px) {
+  #ppc-metro.ppc-metro--al:not(.ppc-metro--mil) .ppc-metro__bar { column-gap: 6px !important; }
+}

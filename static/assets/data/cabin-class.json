@@ -1020,6 +1020,76 @@
       "source": "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet",
       "checked_at": "2026-12-24",
       "public_note": "Single-class Economy cabin; pets allowed <=8 kg in flexible carrier 40x30x24 cm (HV EUR 50 / TO EUR 60–180)."
+    },
+    "starlux": {
+      "name": "STARLUX Airlines",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "source": "https://www.starlux-airlines.com/en-US/booking/animal/carriage-of-live-animals",
+      "checked_at": "2026-12-26",
+      "public_note": "No ordinary pets in any passenger cabin (qualified service animals only)."
+    },
+    "icelandair": {
+      "name": "Icelandair",
+      "business": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "first": {
+        "value": "not_accepted",
+        "status": "verified"
+      },
+      "source": "https://www.icelandair.com/support/special-assistance/animal-transportation",
+      "checked_at": "2026-12-26",
+      "public_note": "No pets in cabin (certified service dogs only); no pets on international flights."
+    },
+    "el-al": {
+      "name": "EL AL Israel Airlines",
+      "business": {
+        "value": "conditional",
+        "status": "verified"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.elal.com/eng/baggage/pets",
+      "checked_at": "2026-12-26",
+      "public_note": "Business class allowed on 737 and 787; not possible in Business on 777."
+    },
+    "vietnam-airlines": {
+      "name": "Vietnam Airlines",
+      "business": {
+        "value": "conditional",
+        "status": "verified"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.vietnamairlines.com/us/en/travel-information/special-services/traveling-with-pet",
+      "checked_at": "2026-12-26",
+      "public_note": "Business: A321 only (max 1); not applicable in Business on A350 and B787. Premium Economy and Economy max 2."
+    },
+    "air-china": {
+      "name": "Air China",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://m.airchina.com.cn/ac/c/invoke/animalInstruction%40pg",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
     }
   }
 }
