@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html class="theme-flight" data-ppc-locale="ja" data-section="flight" data-site-root="../../" lang="ja"><head>
+<meta charset="utf-8"/>
+<script>/*ppc-pro-head 20261216: Pro plan stored on this device by the Desk -> class ppc-pro on <html> before first paint (no flash of promos/Amazon). Visitors: no class, no change.*/(function(){var h=document.documentElement;function P(){try{var s=JSON.parse(localStorage.getItem('petdesk')||'null'),p=JSON.parse(localStorage.getItem('pd_plan')||'null');return !!(s&&s.token&&p&&p.plan==='pro'&&Date.now()-(+p.at||0)<14*864e5)}catch(e){return false}}window.PPCProHead={sync:function(){try{h.classList.toggle('ppc-pro',P())}catch(e){}}};window.PPCProHead.sync()})();</script><style>html.ppc-pro .ppc-trip-pass,html.ppc-pro .pl2-passes,html.ppc-pro .pl2-pass,html.ppc-pro .tp-cta,html.ppc-pro .cc-b2b,html.ppc-pro .cc-prods,html.ppc-pro .c-prod,html.ppc-pro .ppc-amazon-sizes,html.ppc-pro .ppc-amz-specs,html.ppc-pro .ppc-xmas-products,html.ppc-pro a[href*="gumroad.com/l/"],html.ppc-pro a[href*="amazon.com"],html.ppc-pro a[href*="amazon.co."],html.ppc-pro a[href*="amzn.to"],html.ppc-pro [data-pro-hide],html.ppc-pro li:has(>a[href*="amazon."]:only-child),html.ppc-pro li:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p:has(>a[href*="amazon."]:only-child),html.ppc-pro p:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p.disc.small,html.ppc-pro p.cc-pdisc,html.ppc-pro p.pj4-disc,html.ppc-pro p.g-disc,html.ppc-pro .g-disc-bottom,html.ppc-pro [data-i18n="site.foot.aff"]{display:none!important}html.ppc-pro li:has(>a[href$="/trip-passes/"]),html.ppc-pro svg a[href$="/trip-passes/"],html.ppc-pro a.pl2-red[href$="/trip-passes/"]{display:none!important}html.ppc-pro body{padding-bottom:40px}html.ppc-pro body.intro-home .intro{top:var(--pp-ban,132px)!important;bottom:0!important;height:auto!important}@media print{html.ppc-pro body{padding-bottom:0}}</style>
+<script>/* ppc-lang-guard 20261129b1: the page language follows the URL (or ?lang=, or a language the visitor clicked), never the browser language. */(function(){var d=document.documentElement,m=location.pathname.match(/^\/(es|it|fr|de|ja)(?=\/|$)/);try{var s=localStorage,L=['en','es','it','fr','de','ja'],q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2).toLowerCase();if(m)s.setItem('ppc_lang',m[1]);else if(L.indexOf(q)>=0)s.setItem('ppc_lang',q);else if(s.getItem('ppc_lang_explicit')!=='1'||L.indexOf(s.getItem('ppc_lang')||'')<0)s.setItem('ppc_lang','en');}catch(e){}d.classList.add('ppc-boot');document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){d.classList.remove('ppc-boot');},0);});})();</script><style>/* ppc-boot 20261129b1: inner content stays hidden until the metro strip and boarding-pass frames are built (no layout jump); CSS fallback after 2.5s. */html.ppc-boot body>*:not(header):not(.skip){visibility:hidden;animation:ppcBootReveal 0s linear 2.5s forwards}@keyframes ppcBootReveal{to{visibility:visible}}</style>
+<link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function(){
+  var skip=false;
+  try{
+    var p=new URLSearchParams(location.search);
+    if(p.get('qa')==='0') localStorage.removeItem('ppc_qa');
+    else if(p.get('qa')==='1') localStorage.setItem('ppc_qa','1');
+    if(p.get('qa')==='1'||localStorage.getItem('ppc_qa')==='1') skip=true;
+  }catch(e){}
+  if(navigator.webdriver===true) skip=true;
+  if(/HeadlessChrome|Headless|PhantomJS|Lighthouse|Chrome-Lighthouse|PageSpeed|GTmetrix|bot|crawler|spider|Playwright|Puppeteer/i.test(navigator.userAgent||'')) skip=true;
+  if(skip) return;
+  /* Consent Mode v2 by region (2026-12-14): consent defaults are set BEFORE gtag.js loads.
+     EU/EEA + GB + CH: analytics_storage denied (banner choice applies). Elsewhere: analytics_storage granted.
+     ad_storage, ad_user_data and ad_personalization stay denied everywhere. GA4 loads on every page without a click;
+     an explicit Decline (localStorage ppc-cookie-consent = 'denied', set by ppc-cookie.js) forces analytics_storage denied. */
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag=gtag;
+  gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','wait_for_update':500,'region':['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+  gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'granted'});
+  try{
+    var ppcChoice=localStorage.getItem('ppc-cookie-consent');
+    if(ppcChoice==='denied') gtag('consent','update',{'analytics_storage':'denied'});
+    else if(ppcChoice==='granted') gtag('consent','update',{'analytics_storage':'granted'});
+  }catch(e){}
+  window.__pccLoadGA4=function(){
+    if(window.__pccGA4Init) return;
+    window.__pccGA4Init=1;
+  var s=document.createElement('script');
+  s.async=true;
+  s.src='https://www.googletagmanager.com/gtag/js?id=G-K45B2WNXMC';
+  document.head.appendChild(s);
+  gtag('js',new Date());
+  gtag('config','G-K45B2WNXMC');
+  };
+  window.__pccLoadGA4();
+})();
+</script>
+<meta content="width=device-width,initial-scale=1" name="viewport"/><title>ロードアイランド T. F. グリーン国際空港 (PVD) — プロビデンス／ウォリック | PetPolicyCheck</title><link href="https://petpolicycheck.com/ja/airport/PVD/" rel="canonical"/>
+<link href="https://petpolicycheck.com/airport/PVD/" hreflang="en" rel="alternate"/>
+<link href="https://petpolicycheck.com/es/airport/PVD/" hreflang="es" rel="alternate"/>
+<link href="https://petpolicycheck.com/it/airport/PVD/" hreflang="it" rel="alternate"/>
+<link href="https://petpolicycheck.com/fr/airport/PVD/" hreflang="fr" rel="alternate"/>
+<link href="https://petpolicycheck.com/de/airport/PVD/" hreflang="de" rel="alternate"/>
+<link href="https://petpolicycheck.com/ja/airport/PVD/" hreflang="ja" rel="alternate"/>
+<link rel="alternate" hreflang="ko" href="https://petpolicycheck.com/ko/airport/PVD/"/>
+<link href="https://petpolicycheck.com/airport/PVD/" hreflang="x-default" rel="alternate"/><meta content="空港のペットリリーフエリア、公式情報源、航空会社のペット規定、既存の地域情報。" name="description"/>
+
+
+
+
+<link href="/assets/css/theme.css?v=20261126xmas2" rel="stylesheet"/><link href="/style.css?v=20261201hc" rel="stylesheet"/><link href="/assets/css/airport-qr.css?v=20261129b2" rel="stylesheet"/><script defer="" src="/assets/js/pastilles.js?v=20261206ko1"></script><script defer="" src="/assets/js/airport-qr.js?v=20261202es1"></script><link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
+<link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261226pr1">
+<link rel="stylesheet" href="/assets/css/pcc-jour9.css?v=20261204r1">
+<!-- Meta Pixel Code (Meta Pixel 1150421140952610): loads only after the visitor accepts optional cookies in the cookie banner (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). No noscript pixel, so no hit without consent. -->
+<script>
+(function(){
+  function granted(){ try{ return localStorage.getItem('ppc-cookie-consent')==='granted'; }catch(e){ return false; } }
+  window.__pccMetaPixelLoad=function(){
+    if(!granted()||window.__pccMetaPixelInit) return;
+    window.__pccMetaPixelInit=1;
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('consent', 'grant');
+    fbq('init', '1150421140952610');
+    fbq('track', 'PageView');
+  };
+  window.__pccMetaPixelLoad();
+})();
+</script>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/css/pcc2-theme.css?v=20261226pr1">
+<link rel="stylesheet" href="/assets/css/pcc2-airport-map.css?v=20261224air4">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Airport", "name": "アテネ国際空港", "iataCode": "ATH", "url": "https://petpolicycheck.com/ja/airport/PVD/"}</script>
+<style id="pvd-pcc20-css">
+/* PVD · PCC 2.0 V3.1 boarding-pass panels + OSM blueprint map (scoped to PVD pages only, 2026-12-23) */
+/* Page background: official PCC 2.0 tapestry from ppc-metro.css (PR #42): /assets/img/pcc2-compass-bg.svg?v=20261223bg2, 320px desktop / 260px mobile */
+main.pvd20{--pvd-navy:#061c3d;--pvd-navy2:#0a2a52;--pvd-gold:#e8c468;--pvd-tx:#e6e9f5;--pvd-mut:#c3c9e4;--c:22px;--ny:40px;--nty:100px;--nh:13px;--nd:15px;max-width:100%}
+main.pvd20 .airport-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;max-width:960px;margin-left:auto;margin-right:auto}
+main.pvd20 .airport-hero{max-width:960px;margin-left:auto;margin-right:auto;text-align:center}
+main.pvd20 .airport-back{display:block;max-width:960px;margin-left:auto;margin-right:auto}
+main.pvd20 .airport-panel{position:relative;isolation:isolate;width:100%;max-width:960px;margin-left:auto;margin-right:auto;box-sizing:border-box;
+  background-color:#12305c!important;
+  background-image:linear-gradient(rgba(232,196,104,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(232,196,104,.05) 1px,transparent 1px),linear-gradient(180deg,#143668,#102c56)!important;
+  filter:drop-shadow(0 12px 20px rgba(0,0,0,.55)) drop-shadow(0 2px 4px rgba(0,0,0,.35));
+  background-size:28px 28px,28px 28px,100% 100%!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--pvd-tx);
+  padding:calc(var(--ny) + var(--nh) + 22px) 38px 30px!important;
+  clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(var(--nty) - var(--nh)),calc(100% - var(--nd)) var(--nty),100% calc(var(--nty) + var(--nh)),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 calc(var(--nty) + var(--nh)),var(--nd) var(--nty),0 calc(var(--nty) - var(--nh)),0 var(--c));
+  margin-bottom:26px}
+main.pvd20 .airport-layout .airport-panel{margin-bottom:0}
+
+/* Permanent PCC 2.0 stacking rule: decorative frame/perforations strictly behind (z-index:1), all content strictly above (z-index:2+) */
+main.pvd20 .airport-panel>svg.pvd-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+main.pvd20 .airport-panel>:not(svg.pvd-frame):not(.pvd-below){position:relative;z-index:2}
+main.pvd20 svg.pvd-frame .fo{fill:none;stroke:#ffffff;stroke-width:4;stroke-linejoin:miter}
+main.pvd20 svg.pvd-frame .fi{fill:none;stroke:#e8c468;stroke-width:3;stroke-linejoin:miter}
+main.pvd20 svg.pvd-frame .fd{fill:none;stroke:#e8c468;stroke-width:2.5;stroke-dasharray:12 9;opacity:.9}
+
+main.pvd20 .airport-panel h2,main.pvd20 .airport-panel h3{color:#ffffff;text-align:center}
+main.pvd20 .airport-panel h2{color:#e8c468;letter-spacing:.02em;position:relative;z-index:3}
+main.pvd20 .airport-panel p,main.pvd20 .airport-panel li,main.pvd20 .airport-panel small{color:var(--pvd-tx)}
+main.pvd20 .airport-panel a{color:#cfd6ff}
+main.pvd20 .airport-panel .airport-meta,main.pvd20 .airport-panel .pm-disc{color:var(--pvd-mut)}
+main.pvd20 .airport-panel .airport-code{color:#e8c468;text-align:center}
+main.pvd20 .airport-zone{border-top:1px solid rgba(232,196,104,.28)}
+main.pvd20 .airport-zone strong{color:#f0d58c}
+main.pvd20 .airport-note{border-left:3px solid #e8c468;background:rgba(232,196,104,.07);padding:8px 12px;border-radius:0}
+main.pvd20 .airport-tag{background:rgba(232,196,104,.14);color:#ffffff;border:1px solid rgba(232,196,104,.6);border-radius:0;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,6px 100%,0 50%)}
+main.pvd20 .airport-airlines{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;list-style:none;padding:0}
+main.pvd20 .airport-airlines li{margin:0}
+main.pvd20 .airport-airlines a{display:inline-block;border:1.5px solid rgba(232,196,104,.7);color:#ffffff;padding:7px 16px;text-decoration:none;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%);background:rgba(10,42,82,.7)}
+main.pvd20 .airport-airlines a small{color:#e8c468;margin-left:6px}
+main.pvd20 .airport-airlines li.pvd-ba a{border-color:#ffffff;box-shadow:inset 0 0 0 1.5px #e8c468}
+main.pvd20 .btn{clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%);border-radius:0}
+main.pvd20 .airport-disclaimer,main.pvd20 .scan-counts{max-width:960px;margin-left:auto;margin-right:auto;text-align:center}
+
+/* ===== Blueprint Map Canvas (V3.1: deep navy #082047 + luminous strokes) ===== */
+main.pvd20 .pvd-mapwrap{position:relative;width:100%;margin:10px auto 0;border:2px solid #e8c468;outline:2px solid #0c2c5c;outline-offset:1px;background:#082047;z-index:2}
+main.pvd20 svg.pvd-bp{display:block;width:100%;height:auto}
+.pvd-bp .bp-bg{fill:#082047}
+.pvd-bp .bp-grid line{stroke:#8ec5ff;stroke-opacity:.22;stroke-width:1}
+.pvd-bp .bp-grid line.bp-grid-major{stroke:#8ec5ff;stroke-opacity:.38;stroke-width:1.4}
+.pvd-bp .bp-bldg path{fill:#8ec5ff;fill-opacity:.14;stroke:#b9dcff;stroke-opacity:.7;stroke-width:.9}
+.pvd-bp .bp-apron path{fill:#dceeff;fill-opacity:.09;stroke:#dceeff;stroke-opacity:.6;stroke-width:.9}
+.pvd-bp .bp-taxi path{fill:none;stroke:#8ec5ff;stroke-opacity:.8;stroke-width:1.3}
+.pvd-bp .bp-runway .rw-edge{fill:none;stroke:#f7f4ec;stroke-width:16;stroke-opacity:1}
+.pvd-bp .bp-runway .rw-mid{fill:none;stroke:#082047;stroke-width:2;stroke-dasharray:14 12}
+/* Piccadilly Line (brick red) & Elizabeth Line / Heathrow Express (luminous lavender-purple) */
+.pvd-bp .bp-metro path{fill:none;stroke:#d14d3d;stroke-width:3.4;stroke-dasharray:9 6;stroke-opacity:1}
+.pvd-bp .bp-rail-eliz path{fill:none;stroke:#b89eff;stroke-width:3.2;stroke-dasharray:12 6;stroke-opacity:.95}
+/* Cargo Area / IAG Cargo: deep copper fill + dashed gold outline */
+.pvd-bp .bp-sky path{fill:#b36324;fill-opacity:.85;stroke:#f3d585;stroke-width:2.4;stroke-dasharray:7 5;cursor:pointer;transition:fill .2s}
+main.pvd20 .bp-sky.is-active path{fill:#c97b36;fill-opacity:1;stroke:#f7f4ec;stroke-width:3.4}
+/* HARC (Heathrow Animal Reception Centre): deep brick red fill + pearl outline */
+.pvd-bp .bp-harc path{fill:#962f24;fill-opacity:.95;stroke:#f7f4ec;stroke-width:2.8;cursor:pointer;transition:fill .2s}
+main.pvd20 .bp-harc.is-active path{fill:#c97b36;fill-opacity:1;stroke:#f3d585;stroke-width:4}
+/* Civil terminals T2, T3, T4, T5: deep velvet green + pearl outline */
+.pvd-bp .bp-term{fill:#165b49;stroke:#f7f4ec;stroke-width:2.8;cursor:pointer;transition:fill .2s}
+main.pvd20 .bp-term.is-active{fill:#c97b36;fill-opacity:1;stroke:#f3d585;stroke-width:4}
+.pvd-bp .bp-rwlbl{fill:#f3d585;font:700 17px Inter,Arial,sans-serif;letter-spacing:.05em}
+.pvd-bp .bp-route-glow{fill:none;stroke:#061c3d;stroke-width:19;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.pvd-bp .bp-route-dash{fill:none;stroke:#f3d585;stroke-width:11;stroke-dasharray:26 15;stroke-linecap:butt;stroke-linejoin:round}
+.pvd-bp .bp-route-arrow{fill:#f3d585;stroke:#061c3d;stroke-width:2}
+
+/* Map overlay */
+main.pvd20 .pvd-ov{position:absolute;inset:0;pointer-events:none}
+main.pvd20 .pvd-lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+main.pvd20 .pvd-lead line{stroke:#e8c468;stroke-width:1.4;stroke-dasharray:4 4;opacity:.9}
+main.pvd20 .pvd-chip{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);white-space:nowrap;cursor:pointer;
+  font:700 13px/1.15 Inter,"Segoe UI",Roboto,system-ui,sans-serif;color:#f7f4ec;background:#134e3f;border:2px solid #f7f4ec;padding:7px 14px;
+  clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%);box-shadow:inset 0 0 0 1.5px #e8c468, inset 0 0 0 3.5px #134e3f}
+main.pvd20 .pvd-chip[data-term=cargo]{background:#8f4c1a;color:#f7f4ec;border-color:#f3d585;box-shadow:inset 0 0 0 1.5px #f3d585, inset 0 0 0 3.5px #8f4c1a}
+main.pvd20 .pvd-chip[data-term=harc]{background:#962f24;color:#f7f4ec;border-color:#f2a093;box-shadow:inset 0 0 0 1.5px #f2a093, inset 0 0 0 3.5px #962f24}
+main.pvd20 .pvd-chip[data-term=relief]{background:#0c2c5c;color:#f3d585;border-color:#f3d585;box-shadow:inset 0 0 0 1.5px #f3d585, inset 0 0 0 3.5px #0c2c5c}
+main.pvd20 .pvd-chip[aria-pressed=true]{background:#f3d585!important;color:#061c3d!important;border-color:#f7f4ec!important;box-shadow:inset 0 0 0 1.5px #061c3d!important;font-weight:700!important}
+main.pvd20 .pvd-chip:focus-visible{outline:3px solid #ffffff;outline-offset:2px}
+main.pvd20 .pvd-pin{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 14px/1 Inter,sans-serif;cursor:default;padding:0;box-sizing:border-box}
+main.pvd20 .pvd-pin-step{background:#f3d585;color:#061c3d!important;font-weight:700!important;border:2px solid #ffffff}
+main.pvd20 .pvd-pin-relief{background:#061c3d;color:#f3d585;border:2px dashed #f3d585;cursor:pointer}
+main.pvd20 .pvd-steplbl{position:absolute;pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap;font:700 12px/1 Inter,sans-serif;color:#061c3d!important;font-weight:700!important;background:#f3d585;padding:4px 8px;border:1.5px solid #ffffff}
+main.pvd20 .pvd-legend{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+main.pvd20 .pvd-legend li{display:flex;align-items:center;gap:10px;color:#061c3d;font-size:.92rem}
+main.pvd20 .pvd-sw{flex:0 0 34px;height:0;box-sizing:border-box}
+main.pvd20 .pvd-sw.route{height:8px;border-top:8px dashed #9a6b12;filter:drop-shadow(0 1px 0 #061c3d) drop-shadow(0 -1px 0 #061c3d)}
+main.pvd20 .pvd-sw.term{height:14px;border:2px solid #061c3d;background:#165b49}
+main.pvd20 .pvd-sw.sky{height:14px;border:2px dashed #9a6b12;background:#b36324}
+main.pvd20 .pvd-sw.harc{height:14px;border:2px solid #061c3d;background:#962f24}
+main.pvd20 .pvd-sw.metro{border-top:3.4px dashed #b84336}
+main.pvd20 .pvd-sw.eliz{border-top:3.4px dashed #6b46c1}
+main.pvd20 .pvd-sw.relief{height:18px;border:2px dashed #061c3d;border-radius:50%;flex-basis:18px;color:#061c3d!important;text-align:center;font-weight:800;line-height:14px}
+main.pvd20 .pvd-steps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 0;padding:0;list-style:none}
+main.pvd20 .pvd-steps li{font-weight:700!important;color:#061c3d!important;background:#f3d585;padding:5px 14px;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%);filter:drop-shadow(0 0 .6px #c9a246) drop-shadow(0 0 .6px #c9a246) drop-shadow(0 1px 1px rgba(6,28,61,.18))}
+main.pvd20 .pvd-chips-m{display:none;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 0}
+main.pvd20 .pvd-chips-m .pvd-chip{position:static;transform:none;filter:drop-shadow(0 1px 1px rgba(6,28,61,.25))}
+main.pvd20 .pvd-info{margin-top:14px;padding:12px 16px;min-height:60px}
+main.pvd20 .pvd-info p{margin:.3em 0 0}
+main.pvd20 template{display:none}
+
+@media (max-width:899px){
+ main.pvd20 .pvd-ov .pvd-chip,main.pvd20 .pvd-lead{display:none}
+ main.pvd20 .pvd-chips-m{display:flex}
+ main.pvd20 .pvd-steplbl{display:none}
+ main.pvd20 .pvd-pin{width:20px;height:20px;font-size:11px}
+}
+@media (max-width:600px){
+ main.pvd20{--c:14px;--ny:34px;--nty:84px;--nh:10px;--nd:11px}
+ main.pvd20 .airport-panel{padding:calc(var(--ny) + var(--nh) + 16px) 18px 20px!important}
+ main.pvd20 .pvd-legend{grid-template-columns:minmax(0,1fr)}
+ main.pvd20 svg.pvd-frame .fo{stroke-width:3}
+ main.pvd20 svg.pvd-frame .fi{stroke-width:2.2}
+ main.pvd20 .pvd-chips-m .pvd-chip{font-size:12px;padding:6px 12px}
+}
+
+/* Panel fill must beat html body main.pj9 :is(.airport-panel) (pcc-jour9.css) */
+html body main#main.pvd20.pj9 section.airport-panel{padding:calc(var(--ny) + var(--nh) + 22px) 38px 30px!important;background:#12305c linear-gradient(180deg,#143668,#102c56)!important;background-image:linear-gradient(rgba(232,196,104,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(232,196,104,.05) 1px,transparent 1px),linear-gradient(180deg,#143668,#102c56)!important;background-size:28px 28px,28px 28px,100% 100%!important}
+
+/* ===== V3.1 Pearl zone under the blueprint canvas ===== */
+main.pvd20 .petmap .pvd-below{background:#f7f4ec;color:#061c3d;margin:4px -38px -30px;padding:18px 38px 26px;border-top:2px solid #e8c468;position:relative;z-index:0}
+main.pvd20 .petmap .pvd-below>*{position:relative;z-index:2}
+html body main#main.pvd20.pj9 section.airport-panel.petmap .pvd-below :is(p,li,span,strong,div,ol){color:#061c3d}
+main.pvd20 .petmap .pvd-below .pvd-legend li,main.pvd20 .petmap .pvd-below .pvd-legend li span{color:#061c3d!important}
+main.pvd20 .pvd-below .pvd-info{background:#fffdf8;border:1.5px solid #c9a246;box-shadow:inset 0 0 0 1px rgba(12,44,92,.18);color:#061c3d!important}
+html body main#main.pvd20.pj9 section.airport-panel.petmap .pvd-below .pvd-info :is(p,strong){color:#061c3d!important}
+main.pvd20 .pvd-below .pvd-info strong{color:#0c2c5c!important;font-weight:700}
+html body main#main.pvd20.pj9 section.airport-panel.petmap .pvd-below .pvd-info a{color:#0b3d91!important;font-weight:700}
+main.pvd20 .petmap .pvd-below .airport-note{background:#f2ede0;border-left:4px solid #c97b36;color:#061c3d!important;padding:9px 14px}
+html body main#main.pvd20.pj9 section.airport-panel.petmap .pvd-below .airport-meta{color:#3d4e66!important}
+html body main#main.pvd20.pj9 section.airport-panel.petmap .pvd-below .airport-meta a:not(.btn){color:#0b3d91!important;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:600px){main.pvd20 .petmap .pvd-below{margin:4px -18px -20px;padding:14px 18px 18px}}
+
+/* ===== V3.1 Pearl content cards + deep thematic colour bands ===== */
+html body main#main.pvd20.pj9 section.airport-panel.pvd-pearl{background:#f7f4ec!important;background-image:none!important;color:#061c3d!important}
+main.pvd20 .airport-panel.pvd-pearl svg.pvd-frame .fo{stroke:#e8c468}
+main.pvd20 .airport-panel.pvd-pearl svg.pvd-frame .fi{stroke:#061c3d}
+main.pvd20 .airport-panel.pvd-pearl svg.pvd-frame .fd{stroke:#c9a246;opacity:.85}
+html body main#main.pvd20.pj9 section.airport-panel.pvd-pearl :is(p,li,dd,dt,td,small,em,span,strong,div){color:#061c3d}
+html body main#main.pvd20.pj9 section.airport-panel.pvd-pearl :is(h2,h3){color:#061c3d!important}
+html body main#main.pvd20.pj9 section.airport-panel.pvd-pearl a:not(.btn){color:#0b3d91!important;text-decoration:underline;text-underline-offset:2px}
+html body main#main.pvd20.pj9 section.airport-panel.pvd-pearl .airport-meta,html body main#main.pvd20.pj9 section.airport-panel.pvd-pearl .airport-meta :is(time,span){color:#3d4e66!important}
+html body main#main.pvd20.pj9 section.airport-panel.pvd-pearl .airport-meta a{color:#0b3d91!important}
+main.pvd20 .airport-panel.pvd-pearl .airport-zone{border-top:1px solid rgba(6,28,61,.18)}
+html body main#main.pvd20.pj9 section.airport-panel.pvd-pearl .airport-zone strong{color:#061c3d!important;font-weight:700}
+main.pvd20 .airport-panel.pvd-pearl mark.pvd-hl{background:#f9e7b2;color:#061c3d!important;font-weight:700;padding:.02em .2em;border-radius:2px}
+main.pvd20 .airport-panel.pvd-pearl .airport-note{background:#fbf3df;color:#061c3d!important;border-left:4px solid #c97b36;padding:9px 14px}
+
+/* Thematic header ribbons (strictly z-index:3, opaque, above frame & perforation) */
+main.pvd20 .airport-panel.pvd-pearl h2{display:block;width:fit-content;max-width:100%;margin:0 auto 16px;padding:9px 34px;color:#f7f4ec!important;position:relative;z-index:3;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%);letter-spacing:.02em}
+main.pvd20 .airport-panel.pvd-th-green h2{background:#165b49!important;box-shadow:inset 0 -3px 0 #e8c468}
+main.pvd20 .airport-panel.pvd-th-brick h2{background:#962f24!important;box-shadow:inset 0 -3px 0 #e8c468}
+main.pvd20 .airport-panel.pvd-th-amber h2{background:#8f4c1a!important;box-shadow:inset 0 -3px 0 #f3d585}
+main.pvd20 .airport-panel.pvd-th-navy h2{background:#0c2c5c!important;box-shadow:inset 0 -3px 0 #e8c468}
+html body main#main.pvd20.pj9 section.airport-panel.pvd-pearl h2{color:#f7f4ec!important}
+
+/* Theme accents on sub-headings and zones */
+main.pvd20 .airport-panel.pvd-th-green .airport-zone strong{border-left:3px solid #165b49;padding-left:8px}
+main.pvd20 .airport-panel.pvd-th-brick .airport-zone strong{border-left:3px solid #962f24;padding-left:8px}
+main.pvd20 .airport-panel.pvd-th-amber .airport-zone strong{border-left:3px solid #b36324;padding-left:8px}
+main.pvd20 .airport-panel.pvd-th-navy .airport-zone strong{border-left:3px solid #0c2c5c;padding-left:8px}
+
+/* Before/after security badges */
+main.pvd20 .airport-panel.pvd-pearl .airport-tag{background:#165b49;color:#f7f4ec!important;border:1px solid #165b49;font-weight:700}
+
+/* Critical restriction notes */
+main.pvd20 .airport-panel.pvd-th-brick .airport-note,main.pvd20 .airport-panel#cargo-PVD .airport-note{background:#fbefec;border-left:4px solid #962f24;color:#061c3d!important}
+
+/* Airline pills */
+main.pvd20 .airport-panel.pvd-pearl .airport-airlines a{background:#0c2c5c;border:1.5px solid #0c2c5c;color:#f7f4ec!important;text-decoration:none!important}
+html body main#main.pvd20.pj9 section.airport-panel.pvd-pearl .airport-airlines a small{color:#f3d585!important}
+main.pvd20 .airport-panel.pvd-pearl .airport-airlines li.pvd-ba a{background:#0c2c5c;border-color:#e8c468;box-shadow:inset 0 0 0 1.5px #e8c468}
+main.pvd20 .airport-panel.pvd-pearl .airport-airlines a:hover{background:#165b49;border-color:#165b49}
+html body main#main.pvd20.pj9 section.airport-panel.pvd-pearl .airport-airlines a:not(.btn){color:#f7f4ec!important}
+@media (max-width:600px){main.pvd20 .airport-panel.pvd-pearl h2{padding:8px 24px}}
+
+@media (max-width:600px){html body main#main.pvd20.pj9 section.airport-panel{padding:calc(var(--ny) + var(--nh) + 16px) 18px 20px!important}}
+
+
+main.pvd20 .airport-panel::before,main.pvd20 .airport-panel::after{display:none!important;content:none!important}
+main.pvd20 .airport-panel>svg.pvd-frame{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;pointer-events:none!important;z-index:1!important;overflow:visible!important}
+main.pvd20 .airport-panel>:not(svg.pvd-frame):not(.pvd-below){position:relative!important;z-index:2!important}
+main.pvd20 .airport-panel h2{position:relative!important;z-index:3!important}
+main.pvd20 .airport-panel.pvd-map-panel{padding:22px 22px 20px!important;background:#082047!important}
+main.pvd20 .airport-panel.pvd-map-panel .pvd-below{position:relative!important;z-index:2!important;background:#f7f4ec!important;color:#061c3d!important;padding:14px 18px 14px!important;margin:16px -4px -4px!important;border-top:2px solid #e8c468}
+body.pcc2-theme main.pvd20 .airport-panel.pvd-pearl{background:#f7f4ec!important;color:#061c3d!important;padding:58px 28px 26px!important;--ny:34px!important}
+/* Guaranteed crisp white H2 text on dark chamfered section ribbons (>=8.5:1 contrast) */
+html body.pcc2-theme main#main.pvd20 section.airport-panel.pvd-pearl h2,
+html body.pcc2-theme main#main.pvd20 section[id].airport-panel.pvd-pearl h2,
+html body.pcc2-theme main#main.pvd20 section.airport-panel.pvd-map-panel h2,
+html body.pcc2-theme main#main.pvd20 section[id].airport-panel.pvd-map-panel h2,
+main.pvd20 .airport-panel.pvd-pearl h2{margin-top:0!important;top:auto!important;transform:none!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+/* Guaranteed >=7:1 contrast on emergency vet / Pawpartout panel & pearl body text/links (no clipping) */
+main.pvd20 .airport-panel.pvd-pearl p,
+main.pvd20 .airport-panel.pvd-pearl li,
+main.pvd20 .airport-panel.pvd-pearl strong,
+main.pvd20 .airport-panel.pvd-pearl .airport-note{color:#0b1f3a!important;overflow-wrap:anywhere}
+main.pvd20 .airport-panel.pvd-pearl a:not(.vet-pawpartout-cta){color:#082f66!important;text-decoration:underline;text-underline-offset:2px}
+main.pvd20 .airport-panel.pvd-pearl a:not(.vet-pawpartout-cta):hover{color:#041a3b!important}
+html body.pcc2-theme main#main.pvd20 section[id^="vet-"].airport-panel.pvd-pearl a.vet-pawpartout-cta,main.pvd20 section[id^="vet-"] a.vet-pawpartout-cta{
+  display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:10px 16px;
+  background:#061c3d!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;
+  border:1.5px solid #e8c468;font:700 13.5px/1.35 Inter,sans-serif;text-decoration:none!important;
+  white-space:normal;overflow:visible;
+  clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);
+}
+html body.pcc2-theme main#main.pvd20 section[id^="vet-"].airport-panel.pvd-pearl a.vet-pawpartout-cta:hover,main.pvd20 section[id^="vet-"] a.vet-pawpartout-cta:hover{background:#0c2c5c!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+body.pcc2-theme main.pvd20 a.bp-chip,body.pcc2-theme main.pvd20 a.bp-chip:visited,body.pcc2-theme main.pvd20 a.bp-chip:hover,main.pvd20 a.bp-chip{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;text-decoration:none!important}
+
+main.pvd20 .bp-stage{position:relative;background:#082047;border:2px solid #e8c468;overflow:hidden;aspect-ratio:16/10}
+main.pvd20 .bp-svg{display:block;width:100%;height:100%}
+main.pvd20 .bp-grid line{stroke:rgba(168,204,255,.10)}
+main.pvd20 .bp-grid line.bp-grid-major{stroke:rgba(232,196,104,.20)}
+main.pvd20 .bp-bldg path{fill:rgba(195,218,248,.16);stroke:rgba(210,228,252,.42);stroke-linejoin:miter}
+main.pvd20 .bp-road-min path{fill:none;stroke:#5cc8ff;stroke-dasharray:none;stroke-linecap:round;stroke-linejoin:round}
+main.pvd20 .bp-road-maj path{fill:none;stroke:#5cc8ff;stroke-dasharray:none;stroke-linecap:round;stroke-linejoin:round}
+main.pvd20 .bp-road-focus path{fill:none;stroke:#5cc8ff;stroke-dasharray:none;stroke-linecap:round;stroke-linejoin:round;opacity:.98}
+main.pvd20 .bp-term path{fill:#1e6b52;stroke:#f7f4ec;stroke-linejoin:miter}
+main.pvd20 .bp-rail path{fill:none;stroke:#a78bfa;stroke-dasharray:none;stroke-linecap:round;stroke-linejoin:round}
+main.pvd20 .bp-metro path{fill:none;stroke:#e05a47;stroke-dasharray:none;stroke-linecap:round;stroke-linejoin:round}
+main.pvd20 .bp-cargo-box{fill:#b86b2a;stroke:#f7f4ec}
+main.pvd20 .bp-bcp-box{fill:#a33226;stroke:#f7f4ec}
+main.pvd20 .bp-route-dots{fill:none;stroke:#FF2E88;stroke-linecap:round;stroke-linejoin:round}
+main.pvd20 .bp-route-halo{fill:none;stroke:#061c3d;stroke-linecap:round;stroke-linejoin:round}
+main.pvd20 .bp-route-arrow{fill:#FF2E88;stroke:#061c3d;stroke-width:2}
+main.pvd20 .bp-pin circle{fill:#FF2E88;stroke:#061c3d;stroke-width:3}
+main.pvd20 .bp-pin text{fill:#FFFFFF;font-family:Inter,sans-serif;font-weight:800;paint-order:stroke;stroke:#061c3d;stroke-width:1.5px}
+main.pvd20 .bp-leader{stroke:rgba(247,244,236,.88)}
+main.pvd20 .bp-dot{fill:#e8c468;stroke:#061c3d}
+main.pvd20 .bp-legend{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font:600 12px/1.3 Inter,sans-serif;color:#061c3d;margin-bottom:10px}
+main.pvd20 .bp-legend span{display:inline-flex;align-items:center;gap:6px}
+main.pvd20 .bp-sw{display:inline-block;width:14px;height:10px;border:1px solid #061c3d;flex:0 0 auto}
+main.pvd20 .bp-sw.sw-term{background:#1e6b52}
+main.pvd20 .bp-sw.sw-cargo{background:#b86b2a}
+main.pvd20 .bp-sw.sw-bcp{background:#a33226}
+main.pvd20 .bp-sw.sw-road{height:5px;width:24px;border:0;border-radius:2px;background:#5cc8ff}
+main.pvd20 .bp-sw.sw-rail{height:2.5px;width:24px;border:0;border-radius:1.5px;background:#a78bfa}
+main.pvd20 .bp-sw.sw-metro{height:2.5px;width:24px;border:0;border-radius:1.5px;background:#e05a47}
+main.pvd20 .bp-sw.sw-route{height:7px;width:24px;border:0;background:radial-gradient(circle,#FF2E88 2.2px,#061c3d 2.6px,transparent 3px) 0 50%/7px 7px repeat-x}
+
+html body.pcc2-theme main#main.pvd20.pj9 section#pet-map button.bp-chip,main.pvd20 button.bp-chip{
+  position:absolute;transform:translate(-50%,-50%);z-index:4;
+  font:800 11px/1.15 Inter,sans-serif;letter-spacing:.03em;text-transform:uppercase;
+  color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;
+  padding:5px 10px;border:1.5px solid #e8c468;border-radius:0!important;cursor:pointer;white-space:nowrap;
+  background:#0c2c5c!important;box-shadow:0 2px 6px rgba(0,0,0,.45);
+  clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px);
+}
+html body.pcc2-theme main#main.pvd20.pj9 section#pet-map button.bp-chip.k-term{background:#124b3c!important}
+html body.pcc2-theme main#main.pvd20.pj9 section#pet-map button.bp-chip.k-cargo{background:#733a10!important}
+html body.pcc2-theme main#main.pvd20.pj9 section#pet-map button.bp-chip.k-bcp{background:#741f16!important}
+
+main.pvd20 .bp-steps{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 8px}
+html body.pcc2-theme main#main.pvd20.pj9 button.bp-step,main.pvd20 button.bp-step{
+  font:700 12px/1.2 Inter,sans-serif;padding:7px 12px;border:1.5px solid #0c2c5c;border-radius:0!important;
+  background:#ffffff!important;color:#061c3d!important;-webkit-text-fill-color:#061c3d!important;cursor:pointer;
+  clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px);
+}
+html body.pcc2-theme main#main.pvd20.pj9 button.bp-step[aria-pressed="true"],main.pvd20 button.bp-step[aria-pressed="true"]{
+  background:#0c2c5c!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;border-color:#e8c468;
+}
+main.pvd20 .bp-step-box{font:500 13.5px/1.55 Inter,sans-serif;color:#061c3d;background:#ffffff;border:1px solid #d4cbb8;border-left:4px solid #733a10;padding:10px 14px;margin-bottom:8px}
+main.pvd20 .bp-meta-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font:500 11.5px/1.4 Inter,sans-serif;color:#1f2d40}
+@media(max-width:680px){
+  html body.pcc2-theme main#main.pvd20.pj9 section#pet-map button.bp-chip,main.pvd20 button.bp-chip{font-size:9px;padding:3px 6px}
+  main.pvd20 .airport-panel.pvd-map-panel{padding:12px!important}
+  body.pcc2-theme main.pvd20 .airport-panel.pvd-pearl{padding:54px 16px 20px!important}
+}
+
+</style>
+</head><body class="v-c ath-page pcc2-theme pcc2-l3"><a class="skip" href="#main">本文へスキップ</a><header class="top"><div class="wrap">
+<a aria-label="PetPolicyCheck — ホーム" class="brand" href="/ja/"><span class="lbadge"><img alt="PetPolicyCheck" height="48" src="/assets/img/logo-mark-header.png" width="62"/></span></a>
+<nav aria-label="メイン" class="nav menu" id="site-menu"><a data-i18n="site.nav.map" href="/ja/?view=map">世界地図</a><a href="/ja/countries/usa.html#federal">法規</a><a href="/ja/vet-info/">獣医</a><a href="/ja/airlines/">飛行機</a><a href="/ja/hotels/">ホテル</a><a data-i18n="site.nav.grooming" href="/ja/grooming/">グルーミング</a><a data-i18n="site.nav.products" href="/products/gifts/" class="ppc-xmas-products" aria-label="製品 — ペットへのクリスマスギフト"><span class="ppc-xmas-lbl">製品</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a data-i18n="site.nav.rides" href="/ja/taxi/">移動</a><span aria-hidden="true" class="nav-group-sep"></span><a data-i18n="site.nav.forum" href="/ja/forum/">フォーラム</a><a href="/ja/k9/">K9</a><a href="/ja/veterans/#service-dog-support">補助犬</a><a class="nav-vet" data-i18n="site.nav.veterans" href="/ja/veterans/">退役軍人</a><a data-i18n="site.nav.adoptions" href="/adoptions/">里親</a><a data-i18n="site.nav.news" href="/news/">ニュース</a><a class="nav-biz" data-i18n="site.nav.pro" href="/ja/pro/">法人向け</a><a class="menu-only sub" href="/ja/#compare">比較</a><a class="menu-only sub" href="/ja/#gear">ガイド</a><a class="menu-only sub" href="/ja/updates.html">更新情報</a><a class="menu-only sub" href="/ja/about.html">概要</a></nav><button aria-controls="site-menu" aria-expanded="false" class="menu-btn" type="button"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><span data-i18n="site.nav.menu">メニュー</span></button>
+</div></header><main class="wrap airport-main pj9 pj9-apt pvd20" id="main">
+<a class="airport-back" href="/ja/airport/">← すべての空港</a>
+<section class="airport-hero"><div class="airport-code" translate="no">PVD</div><h1><span translate="no">プロビデンス／ウォリック</span><br>ロードアイランド T. F. グリーン国際空港</h1><p class="airport-sub">米国ロードアイランド州 · ブルース・サンドラン・ターミナル · ペット用エリア（24時間） · MBTA通勤鉄道（InterLinkスカイウォーク直結）＆RIPTA 1・14・20・66</p><div class="airport-actions"><a class="btn ghost" href="/ja/airlines/compare/">航空会社のペット規定を比較</a></div></section>
+<div class="airport-layout">
+<section class="airport-panel pvd-map-panel" id="pet-map" aria-label="PVD blueprint map"><div class="bp-stage"><svg class="bp-svg pvd-bp" viewBox="-680 -340 1120 700" role="img" aria-label="PVD airport architectural blueprint map"><g class="bp-grid" stroke-width="0.7"><line x1="-705" y1="-340" x2="-705" y2="360"/><line x1="-658" y1="-340" x2="-658" y2="360"/><line x1="-611" y1="-340" x2="-611" y2="360"/><line class="bp-grid-major" x1="-564" y1="-340" x2="-564" y2="360"/><line x1="-517" y1="-340" x2="-517" y2="360"/><line x1="-470" y1="-340" x2="-470" y2="360"/><line x1="-423" y1="-340" x2="-423" y2="360"/><line class="bp-grid-major" x1="-376" y1="-340" x2="-376" y2="360"/><line x1="-329" y1="-340" x2="-329" y2="360"/><line x1="-282" y1="-340" x2="-282" y2="360"/><line x1="-235" y1="-340" x2="-235" y2="360"/><line class="bp-grid-major" x1="-188" y1="-340" x2="-188" y2="360"/><line x1="-141" y1="-340" x2="-141" y2="360"/><line x1="-94" y1="-340" x2="-94" y2="360"/><line x1="-47" y1="-340" x2="-47" y2="360"/><line class="bp-grid-major" x1="0" y1="-340" x2="0" y2="360"/><line x1="47" y1="-340" x2="47" y2="360"/><line x1="94" y1="-340" x2="94" y2="360"/><line x1="141" y1="-340" x2="141" y2="360"/><line class="bp-grid-major" x1="188" y1="-340" x2="188" y2="360"/><line x1="235" y1="-340" x2="235" y2="360"/><line x1="282" y1="-340" x2="282" y2="360"/><line x1="329" y1="-340" x2="329" y2="360"/><line class="bp-grid-major" x1="376" y1="-340" x2="376" y2="360"/><line x1="423" y1="-340" x2="423" y2="360"/><line class="bp-grid-major" x1="-680" y1="-376" x2="440" y2="-376"/><line x1="-680" y1="-329" x2="440" y2="-329"/><line x1="-680" y1="-282" x2="440" y2="-282"/><line x1="-680" y1="-235" x2="440" y2="-235"/><line class="bp-grid-major" x1="-680" y1="-188" x2="440" y2="-188"/><line x1="-680" y1="-141" x2="440" y2="-141"/><line x1="-680" y1="-94" x2="440" y2="-94"/><line x1="-680" y1="-47" x2="440" y2="-47"/><line class="bp-grid-major" x1="-680" y1="0" x2="440" y2="0"/><line x1="-680" y1="47" x2="440" y2="47"/><line x1="-680" y1="94" x2="440" y2="94"/><line x1="-680" y1="141" x2="440" y2="141"/><line class="bp-grid-major" x1="-680" y1="188" x2="440" y2="188"/><line x1="-680" y1="235" x2="440" y2="235"/><line x1="-680" y1="282" x2="440" y2="282"/><line x1="-680" y1="329" x2="440" y2="329"/></g><g class="bp-bldg" stroke-width="0.7"><path d="M-666.8 242.9 L-636.7 252.5 L-643.3 273.2 L-673.5 263.5 L-666.8 242.9 Z"/><path d="M-347.4 -114.0 L-342.9 -130.5 L-316.0 -123.3 L-313.8 -131.4 L-340.9 -138.7 L-335.0 -160.7 L-281.6 -146.3 L-287.9 -122.8 L-271.9 -118.5 L-277.4 -98.0 L-319.2 -109.3 L-323.2 -108.3 L-347.4 -114.0 Z"/><path d="M-468.2 -459.5 L-480.1 -404.9 L-455.9 -399.6 L-442.4 -461.2 L-450.6 -463.0 L-452.1 -456.0 L-468.2 -459.5 Z"/><path d="M-808.9 602.5 L-807.5 597.3 L-816.4 594.8 L-812.4 580.3 L-803.5 582.8 L-765.8 448.3 L-745.0 364.2 L-685.3 380.9 L-675.2 344.8 L-658.4 349.5 L-733.5 617.7 L-775.9 605.8 L-779.7 607.7 L-789.7 606.5 L-808.9 602.5 Z"/><path d="M-394.0 -253.5 L-335.0 -236.0 L-343.6 -206.9 L-402.7 -224.4 L-394.0 -253.5 Z"/><path d="M-1002.1 125.8 L-955.3 -46.6 L-852.7 -18.7 L-817.4 -148.5 L-725.3 -123.5 L-720.2 -142.5 L-662.7 -126.9 L-693.8 -12.5 L-751.5 -28.2 L-807.7 178.7 L-1002.1 125.8 Z"/><path d="M-318.5 -208.7 L-324.3 -186.8 L-273.9 -173.4 L-268.1 -195.3 L-318.5 -208.7 Z"/><path d="M-522.7 -28.3 L-500.7 -21.4 L-508.7 3.9 L-530.7 -3.0 L-522.7 -28.3 Z"/><path d="M-387.5 -305.3 L-343.1 -293.4 L-347.7 -276.4 L-392.1 -288.3 L-387.5 -305.3 Z"/><path d="M-377.5 2.3 L-356.1 8.0 L-363.2 34.1 L-384.5 28.4 L-377.5 2.3 Z"/><path d="M-413.0 -29.8 L-395.8 -25.2 L-408.2 21.2 L-425.4 16.6 L-413.0 -29.8 Z"/><path d="M-353.8 -89.2 L-326.9 -81.9 L-331.8 -63.7 L-358.7 -70.9 L-353.8 -89.2 Z"/><path d="M-253.2 -194.3 L-306.3 -208.3 L-302.8 -221.5 L-249.7 -207.5 L-253.2 -194.3 Z"/></g><g class="bp-road-min" stroke-width="2.1" opacity="0.72"><path d="M-122.7 200.6 L-152.6 263.9 L-162.1 279.3 L-172.1 293.6 L-184.3 309.3 L-197.8 323.6 L-212.8 336.4 L-230.3 352.3 L-239.9 361.3 L-248.6 373.8 L-252.0 378.5 L-256.3 386.3"/><path d="M-403.2 412.0 L-399.6 404.1 L-397.5 397.7 L-393.9 377.8 L-391.0 369.9 L-387.5 364.2 L-381.1 358.5 L-373.9 354.2 L-367.5 352.8 L-350.4 352.1 L-326.9 350.6 L-311.9 349.2 L-296.9 346.4 L-267.5 338.9 L-257.6 336.1 L-250.2 334.0 L-243.3 330.8 L-235.6 326.6"/><path d="M-522.1 -368.5 L-515.4 -353.0 L-499.2 -314.4 L-494.4 -302.7 L-487.1 -288.4"/><path d="M-530.2 -382.5 L-536.5 -388.2 L-543.3 -392.8 L-546.1 -394.5 L-549.0 -396.3 L-557.4 -399.5"/><path d="M-570.4 -351.0 L-561.1 -363.9 L-554.0 -370.2 L-548.9 -372.5 L-545.1 -374.1 L-539.4 -374.2 L-533.5 -373.6 L-524.2 -373.4"/><path d="M-557.4 -399.5 L-593.7 -407.7 L-627.1 -417.3 L-650.9 -423.1 L-666.9 -427.1 L-733.1 -444.6 L-749.7 -449.2 L-804.2 -464.1 L-819.4 -466.8 L-830.1 -468.4 L-837.1 -469.2 L-840.2 -468.7 L-846.6 -468.0 L-856.1 -466.2 L-861.1 -464.5 L-872.6 -461.6 L-887.8 -455.2 L-910.0 -445.1 L-946.7 -428.7 L-958.6 -423.0 L-992.6 -406.9 L-995.6 -405.5 L-1019.4 -394.4 L-1063.6 -372.7 L-1085.6 -363.9 L-1097.6 -359.0 L-1107.2 -356.2 L-1110.3 -355.7 L-1115.4 -355.0 L-1121.2 -355.3 L-1136.2 -354.6 L-1176.1 -353.9 L-1212.6 -353.5 L-1218.1 -353.5 L-1246.7 -353.2 L-1275.5 -352.5 L-1286.3 -352.5 L-1331.5 -352.6 L-1346.7 -353.4 L-1370.1 -354.6 L-1385.0 -354.6 L-1397.2 -354.6 L-1477.8 -354.4 L-1489.3 -353.8 L-1500.7 -353.0"/><path d="M-403.2 412.0 L-398.2 407.0 L-393.2 403.4 L-387.5 399.9 L-373.2 392.7 L-336.8 372.8 L-326.2 369.2 L-316.9 367.8 L-307.6 367.8 L-297.6 369.2 L-287.6 372.0 L-256.3 386.3"/><path d="M-252.0 378.5 L-284.8 365.6 L-296.2 362.8 L-306.2 361.3 L-315.5 361.3 L-326.2 363.5 L-337.6 367.8 L-354.7 377.0"/><path d="M-354.7 377.0 L-360.4 378.5 L-366.1 376.3 L-369.7 372.8 L-371.1 367.1 L-368.9 360.6 L-364.7 356.4 L-358.2 353.5 L-350.4 352.1"/><path d="M-455.5 -242.5 L-450.3 -236.7 L-434.6 -222.1 L-415.1 -207.3 L-397.0 -197.2 L-378.1 -187.9 L-358.7 -181.3 L-343.8 -177.0 L-338.4 -175.4"/><path d="M-487.1 -288.4 L-483.0 -280.6 L-473.7 -264.6 L-467.2 -255.7 L-455.5 -242.5"/><path d="M-60.7 27.5 L-59.0 24.7 L-53.4 15.8 L-49.2 9.1 L11.5 -86.1 L13.0 -88.4"/><path d="M-132.3 -108.2 L-149.4 -105.3 L-161.3 -102.0 L-174.1 -95.6 L-180.5 -92.4 L-186.8 -88.7 L-192.4 -84.0 L-196.9 -79.4 L-200.7 -74.3 L-203.8 -69.7 L-206.6 -65.5"/><path d="M-248.4 49.2 L-251.0 59.4 L-255.7 74.2 L-257.2 79.2 L-258.3 82.8 L-258.9 86.0 L-259.4 90.9 L-259.3 94.9 L-258.9 98.2 L-258.1 101.8 L-257.1 105.1 L-256.0 107.9 L-252.5 113.8 L-247.7 119.0 L-244.0 122.0 L-239.7 124.8 L-234.3 127.1 L-228.4 128.9 L-195.6 136.6 L-190.2 138.6 L-187.4 140.1 L-184.5 142.3 L-179.7 147.1"/><path d="M-84.4 23.0 L-17.7 -83.5"/><path d="M-132.4 122.9 L-130.3 120.4 L-127.9 116.0 L-124.2 107.0"/><path d="M-243.2 -150.2 L-251.5 -152.5 L-263.4 -155.6 L-283.8 -161.1 L-305.2 -166.8 L-321.9 -171.5 L-338.4 -175.4"/><path d="M0.2 -126.1 L-5.5 -132.5 L-8.6 -134.0 L-12.4 -134.8 L-21.0 -136.1 L-29.7 -136.2 L-34.5 -135.7 L-40.3 -135.0 L-109.2 -121.3 L-120.2 -119.7 L-143.2 -115.8"/><path d="M-124.2 107.0 L-110.6 71.3 L-108.8 66.7 L-107.0 62.0 L-105.1 57.8 L-103.1 53.8 L-100.5 49.0 L-97.2 43.7"/><path d="M-570.4 -351.0 L-572.2 -344.6 L-584.1 -301.6 L-587.4 -289.9 L-599.8 -244.9 L-601.1 -240.1 L-607.3 -216.8 L-624.9 -154.7 L-630.8 -133.9 L-637.4 -111.1 L-660.2 -25.3 L-671.1 14.0 L-679.8 46.2 L-712.6 166.8 L-730.6 232.2 L-737.8 257.4 L-754.0 317.5 L-756.5 326.5"/><path d="M-235.6 326.6 L-228.2 323.6 L-219.3 319.2 L-213.5 315.9 L-207.5 311.9 L-201.8 307.9 L-194.5 301.6 L-187.6 294.7 L-181.0 287.5 L-175.0 280.2 L-169.7 272.8 L-164.0 264.4 L-156.9 252.0 L-149.3 236.1 L-144.2 221.9 L-137.3 195.1 L-134.8 185.5 L-132.2 173.4 L-130.9 169.3 L-126.5 151.2 L-120.8 133.0 L-117.6 123.9 L-116.4 119.3 L-113.8 113.8 L-110.0 106.6 L-107.5 103.1 L-105.0 99.0"/><path d="M13.0 -88.4 L14.2 -95.0 L14.2 -99.7 L13.5 -104.4 L13.0 -108.0 L9.7 -113.3 L7.8 -115.8 L3.4 -119.7 L-1.6 -123.8 L-8.0 -126.3 L-14.4 -127.7 L-28.3 -127.8 L-132.3 -108.2"/><path d="M-17.7 -83.5 L-8.1 -98.4 L-3.6 -106.5 L0.7 -115.3 L1.2 -117.2"/><path d="M-143.2 -115.8 L-151.5 -114.6"/><path d="M-151.5 -114.6 L-162.8 -112.0 L-173.4 -107.6 L-178.5 -104.5 L-183.5 -101.9 L-188.7 -98.3 L-193.7 -94.1 L-200.6 -87.4 L-205.2 -81.4 L-209.7 -73.2 L-213.1 -67.3"/><path d="M-220.2 -40.0 L-222.8 -32.2 L-226.2 -21.9 L-229.5 -13.0 L-234.2 0.5"/><path d="M-234.2 0.5 L-241.4 20.6 L-248.4 49.2"/><path d="M-213.9 -142.9 L-225.2 -145.8 L-243.2 -150.2"/><path d="M-517.1 -554.6 L-527.7 -510.8 L-535.4 -483.0 L-546.0 -444.8"/><path d="M-546.0 -444.8 L-548.0 -437.4 L-553.1 -417.5 L-557.4 -399.5"/><path d="M-557.4 -399.5 L-570.4 -351.0"/><path d="M-213.1 -67.3 L-216.4 -58.8"/><path d="M-211.2 -57.3 L-217.8 -44.5 L-220.2 -40.0"/><path d="M-216.4 -58.8 L-220.2 -40.0"/><path d="M-97.2 43.7 L-92.5 36.2 L-84.4 23.0"/><path d="M-105.0 99.0 L-65.7 35.4"/><path d="M-65.7 35.4 L-60.7 27.5"/><path d="M1.2 -117.2 L2.5 -122.1 L0.2 -126.1"/><path d="M-756.5 326.5 L-760.9 343.6"/><path d="M-760.9 343.6 L-765.1 358.7"/><path d="M-765.1 358.7 L-790.5 452.0 L-793.0 461.4 L-804.3 503.3 L-807.3 514.5 L-827.4 588.0 L-834.5 613.3 L-835.9 618.2 L-859.6 710.5 L-861.0 715.5 L-888.4 814.5 L-894.0 835.5 L-899.2 854.9 L-902.8 868.7 L-908.4 890.5 L-913.2 908.9 L-920.3 970.1 L-925.8 1030.6 L-940.9 1095.1 L-948.0 1121.2 L-953.3 1140.8 L-955.3 1148.4 L-964.1 1181.2 L-979.7 1239.6 L-991.9 1282.8 L-996.7 1299.4 L-1009.5 1343.3 L-1012.7 1356.5 L-1016.0 1370.7 L-1026.8 1416.0 L-1027.9 1420.8 L-1030.1 1429.7 L-1034.9 1449.8 L-1043.7 1481.1"/><path d="M-524.2 -373.4 L-522.1 -368.5"/><path d="M-524.2 -373.4 L-527.1 -379.0 L-530.2 -382.5"/><path d="M-139.3 140.2 L-138.5 134.1 L-137.7 130.5 L-135.6 126.8 L-132.4 122.9"/><path d="M-439.2 426.8 L-429.4 431.4 L-424.6 432.7 L-419.6 431.2 L-414.6 427.0 L-409.6 420.5 L-403.2 412.0"/><path d="M-139.3 140.2 L-141.1 135.9 L-143.8 132.1 L-147.3 129.1 L-151.4 126.9 L-155.8 125.6 L-160.5 125.4 L-165.0 126.2 L-169.3 128.0 L-173.0 130.8 L-176.1 134.2 L-178.3 138.3 L-179.5 142.8 L-179.7 147.1 L-178.9 151.9"/><path d="M-178.9 151.9 L-177.1 156.2 L-174.4 160.0 L-170.9 163.0 L-166.9 165.2 L-162.4 166.5 L-157.8 166.7 L-153.2 165.9 L-149.0 164.1"/><path d="M-149.0 164.1 L-146.3 162.1 L-142.2 157.9 L-140.0 153.8 L-138.7 149.3 L-138.5 144.7 L-139.3 140.2"/><path d="M-146.3 162.1 L-142.9 162.5 L-139.8 163.0 L-135.1 164.1 L-131.3 165.4 L-127.4 167.4 L-124.8 170.0 L-122.8 172.5 L-121.1 175.3 L-119.9 178.5 L-119.2 181.6 L-119.2 184.6 L-119.8 189.0 L-121.1 194.0 L-122.7 200.6"/><path d="M-122.7 200.6 L-117.7 193.5 L-115.7 190.0 L-113.9 186.6 L-112.1 182.3 L-111.3 177.9 L-111.3 174.7 L-112.0 169.3 L-113.4 164.2 L-114.9 161.1 L-118.4 156.7 L-122.4 153.9 L-128.2 150.9 L-131.7 148.6 L-134.6 145.8 L-139.3 140.2"/></g><g class="bp-road-maj" stroke-width="3.5" opacity="0.96"><path d="M-737.8 257.4 L-748.2 254.4 L-770.3 247.3 L-893.8 220.8 L-909.6 217.3 L-925.2 213.2 L-939.6 208.4 L-953.4 203.2 L-968.2 197.3 L-986.1 188.9 L-1006.9 178.7 L-1028.2 167.7 L-1049.8 155.9 L-1117.0 127.3"/><path d="M-1079.9 168.3 L-952.8 248.3 L-932.9 259.6 L-915.3 269.3 L-900.2 277.6 L-885.7 285.2 L-869.4 292.6 L-852.6 299.7 L-834.4 306.3 L-816.3 311.8 L-789.0 319.4"/><path d="M-728.1 300.6 L-687.0 314.8 L-651.4 323.4"/><path d="M-386.3 303.6 L-390.2 301.8 L-394.6 300.5 L-398.6 299.9 L-402.8 299.6 L-420.3 300.1"/><path d="M-789.0 319.4 L-784.0 322.7 L-780.3 325.7 L-777.6 328.4 L-775.1 331.6 L-772.3 335.4 L-770.3 339.4 L-769.2 342.5 L-768.1 346.2 L-765.1 358.7"/><path d="M-351.6 327.4 L-318.6 325.5 L-291.7 325.0 L-279.3 324.8 L-271.9 324.5 L-265.2 323.8 L-258.2 322.7 L-250.6 321.1 L-243.8 319.3 L-238.1 317.3 L-233.3 315.4 L-229.2 313.5 L-224.0 310.8 L-219.5 308.2 L-215.3 305.5 L-210.6 302.2 L-206.6 299.2 L-201.9 295.3 L-196.7 290.5 L-192.5 286.5 L-190.1 283.8 L-187.3 280.5 L-185.2 277.8 L-182.8 274.6 L-179.5 269.9 L-176.3 264.7 L-173.7 259.6 L-171.5 255.2 L-169.4 250.6 L-167.6 246.2 L-165.6 241.1 L-164.5 237.8 L-163.4 234.0 L-162.4 230.7 L-161.3 227.2 L-160.1 222.4 L-159.1 217.7 L-158.4 213.4 L-157.9 209.3 L-157.4 204.3 L-157.2 200.4 L-157.1 197.0 L-157.2 191.3 L-157.3 185.3 L-156.9 179.9 L-154.9 174.3 L-153.1 170.8 L-149.0 164.1"/><path d="M-170.9 163.0 L-166.9 171.7 L-164.9 177.1 L-163.6 182.4 L-162.9 187.5 L-162.7 193.5 L-162.8 200.2"/><path d="M-351.6 327.4 L-318.2 329.8 L-277.2 330.8 L-267.1 330.8 L-258.3 330.6 L-251.9 329.9 L-243.8 328.5 L-235.6 326.6"/><path d="M-367.2 259.7 L-390.6 281.9 L-396.7 287.3 L-403.8 292.1 L-408.4 294.4 L-414.2 297.4 L-420.3 300.1"/><path d="M-413.0 363.3 L-386.3 303.6"/><path d="M-374.8 317.3 L-379.5 317.4 L-412.0 317.7"/><path d="M-413.6 327.3 L-378.2 327.2"/><path d="M-412.0 317.7 L-470.4 318.2 L-494.4 318.1 L-517.9 317.4 L-541.9 316.2 L-566.3 314.5 L-591.4 312.0 L-619.3 308.9"/><path d="M-645.1 300.3 L-688.5 298.5"/><path d="M-651.4 323.4 L-623.9 329.9"/><path d="M-619.3 308.9 L-646.1 305.1"/><path d="M-649.2 314.5 L-623.7 318.5"/><path d="M-623.7 318.5 L-573.7 323.6 L-562.7 324.5 L-547.3 325.7 L-534.8 326.4 L-522.4 327.0 L-511.0 327.5 L-494.8 328.0 L-468.6 328.2 L-413.6 327.3"/><path d="M-623.9 329.9 L-608.8 333.1 L-592.7 336.1 L-577.3 338.9 L-559.4 341.8 L-542.2 344.3 L-521.9 346.8 L-504.6 348.5 L-472.0 351.2"/><path d="M-646.1 305.1 L-667.2 302.0 L-688.5 298.5"/><path d="M-618.0 302.3 L-640.8 300.2 L-645.1 300.3"/><path d="M-735.0 298.9 L-728.1 300.6"/><path d="M-771.0 280.1 L-795.6 273.4 L-819.8 266.3 L-845.1 258.6 L-868.0 250.6 L-892.6 241.8 L-915.9 232.9 L-939.5 223.1 L-962.0 213.4 L-984.7 202.9 L-1007.9 191.1 L-1029.4 179.4 L-1053.1 165.3 L-1073.4 152.8 L-1095.8 139.8 L-1117.0 127.3"/><path d="M-731.7 289.9 L-751.9 285.0 L-771.0 280.1"/><path d="M-774.1 289.3 L-755.3 294.2 L-735.0 298.9"/><path d="M-177.3 250.9 L-180.1 256.0 L-182.9 260.4 L-185.3 264.1 L-187.8 267.7 L-190.1 270.9 L-193.0 274.5 L-196.3 278.2 L-201.1 283.2 L-205.0 286.7 L-209.9 290.7 L-218.3 296.9 L-223.5 300.4 L-228.8 303.4 L-234.5 306.3 L-239.5 308.5 L-245.5 310.8 L-251.3 312.6 L-257.0 314.0 L-263.1 315.2 L-269.1 316.1 L-275.0 316.5 L-281.0 316.7 L-287.4 316.8 L-370.4 317.3 L-374.8 317.3"/><path d="M-688.5 298.5 L-712.3 294.1 L-731.7 289.9"/><path d="M-420.3 300.1 L-538.1 305.1 L-553.8 305.3 L-569.6 305.4 L-585.9 304.8 L-600.6 303.9 L-618.0 302.3"/><path d="M-275.5 52.8 L-277.3 58.0 L-298.0 106.4 L-302.4 116.7 L-307.0 127.6 L-311.1 137.1 L-321.3 159.5 L-322.6 162.3 L-342.7 206.0 L-344.3 209.3 L-348.5 218.6 L-357.7 238.4 L-367.2 259.7"/><path d="M-503.0 564.9 L-488.0 532.5 L-459.3 470.4 L-453.1 457.0"/><path d="M-204.2 -177.1 L-207.4 -165.8"/><path d="M-378.2 327.2 L-351.6 327.4"/><path d="M-728.1 300.6 L-702.7 305.9 L-678.1 310.2 L-649.2 314.5"/><path d="M-789.0 319.4 L-767.8 324.2 L-756.5 326.5"/><path d="M-1079.9 168.3 L-1056.1 180.9 L-1036.7 190.4 L-1012.9 201.7 L-986.1 214.1 L-957.2 226.5 L-932.2 236.9 L-908.6 246.4 L-883.4 255.9 L-861.7 263.4 L-839.6 270.7 L-818.0 277.2 L-796.9 283.2 L-774.1 289.3"/><path d="M-453.1 457.0 L-451.2 452.8 L-444.1 437.3 L-439.2 426.8"/><path d="M-439.2 426.8 L-426.3 396.2"/><path d="M-373.2 273.6 L-367.2 259.7"/><path d="M-472.0 351.2 L-459.7 351.7 L-450.5 352.5 L-442.8 353.5 L-436.5 354.8 L-429.4 356.7 L-422.1 359.3 L-417.7 361.2 L-413.0 363.3"/><path d="M-386.3 303.6 L-373.2 273.6"/><path d="M-426.3 396.2 L-413.0 363.3"/><path d="M-213.9 -142.9 L-216.0 -136.4 L-219.2 -126.3 L-225.1 -106.7 L-227.5 -98.8"/><path d="M-257.2 -0.5 L-275.5 52.8"/><path d="M-251.5 -19.0 L-257.2 -0.5"/><path d="M-239.2 -60.8 L-251.5 -19.0"/><path d="M-227.5 -98.8 L-235.2 -73.4"/><path d="M-200.2 -191.4 L-204.2 -177.1"/><path d="M-96.1 -522.2 L-108.4 -481.9 L-121.8 -438.6 L-126.7 -422.9 L-131.5 -407.7 L-134.5 -398.5 L-144.2 -368.4 L-152.5 -344.2 L-169.2 -287.4 L-175.1 -270.1 L-180.1 -255.5 L-181.7 -251.0 L-187.4 -233.4 L-193.8 -210.8"/><path d="M-235.2 -73.4 L-235.5 -72.4"/><path d="M-235.5 -72.4 L-237.9 -64.7"/><path d="M-730.6 232.2 L-735.7 235.9 L-741.3 239.6 L-745.9 241.7 L-750.6 243.7 L-755.8 245.3 L-762.4 246.5 L-770.3 247.3"/><path d="M-237.9 -64.7 L-239.2 -60.8"/><path d="M-193.8 -210.8 L-200.2 -191.4"/><path d="M-207.4 -165.8 L-213.9 -142.9"/><path d="M-239.7 124.8 L-227.8 132.8 L-220.6 134.6 L-212.6 136.4 L-209.4 137.4 L-206.3 138.4 L-203.3 139.7 L-198.3 142.4 L-195.6 144.2 L-191.3 147.6 L-187.3 151.8 L-184.2 156.2 L-181.4 160.9 L-179.8 164.1 L-177.6 168.8 L-175.6 173.2 L-173.9 177.4 L-172.5 180.7 L-171.4 184.0 L-170.2 187.6 L-169.2 191.3 L-168.6 194.5 L-168.1 198.2 L-167.6 203.0 L-167.4 207.2 L-167.6 211.7 L-168.2 216.9 L-169.3 221.9 L-170.2 225.4 L-177.3 250.9"/><path d="M-162.8 200.2 L-163.2 205.7 L-163.8 211.1 L-164.5 215.9 L-165.4 220.7 L-166.4 225.0 L-167.7 229.4 L-169.7 234.6 L-172.5 241.5 L-176.3 249.1 L-177.3 250.9"/></g><g class="bp-road-focus" stroke-width="3.5"></g><g class="bp-rail-casing" stroke="#061c3d" stroke-opacity="0.85" stroke-width="2.7" fill="none"><path d="M-490.8 -206.1 L-477.8 -255.0 L-472.1 -277.1 L-443.2 -384.7 L-435.4 -411.9 L-418.0 -478.5 L-368.4 -662.1 L-340.9 -758.0 L-307.2 -882.5 L-285.5 -961.7 L-200.0 -1272.1 L-168.1 -1388.5 L-146.7 -1469.2 L-135.0 -1512.3 L-67.5 -1762.6"/><path d="M-519.5 -116.5 L-565.5 55.5 L-603.4 194.1 L-640.4 331.5 L-702.0 559.6 L-724.9 641.0 L-763.2 782.9 L-780.2 848.3 L-819.4 993.1 L-835.9 1056.6 L-860.7 1148.3 L-869.2 1177.6 L-872.9 1190.0 L-892.1 1254.3 L-924.0 1366.1 L-939.1 1422.0 L-976.9 1568.8 L-987.7 1609.1 L-994.9 1635.3 L-1007.8 1683.1 L-1043.7 1816.8 L-1087.1 1977.2 L-1097.3 2014.2 L-1105.1 2043.2 L-1113.4 2073.6 L-1119.4 2095.9 L-1121.3 2102.9 L-1125.9 2119.7 L-1131.8 2141.2 L-1137.5 2162.5 L-1151.3 2212.9"/><path d="M-1187.5 2362.1 L-1182.8 2344.1 L-1175.3 2317.0 L-1162.5 2269.0 L-1155.7 2244.2 L-1141.7 2191.8 L-1127.4 2139.4 L-1122.1 2120.3 L-1117.6 2103.8 L-1109.6 2073.7 L-1101.3 2043.6 L-1093.5 2015.0 L-1075.5 1948.6 L-1040.0 1817.7 L-1025.6 1763.2 L-1004.2 1684.0 L-991.1 1635.7 L-984.0 1609.8 L-972.7 1569.6 L-935.6 1423.7 L-919.7 1367.4 L-914.4 1347.7 L-894.3 1274.8 L-889.4 1258.0 L-869.0 1191.5 L-856.7 1149.5 L-832.4 1058.6 L-759.9 784.2 L-720.5 640.8 L-712.2 610.5 L-672.6 465.2 L-637.4 332.4 L-599.8 195.5 L-562.0 56.3 L-518.2 -106.2 L-515.7 -115.5"/><path d="M-1151.3 2212.9 L-1146.9 2196.1 L-1142.9 2179.4 L-1139.2 2162.9 L-1136.2 2149.6 L-1134.9 2143.4 L-1133.5 2137.2 L-1131.5 2128.3 L-1129.6 2119.8 L-1127.4 2110.8 L-1125.2 2101.7 L-1122.9 2092.5 L-1120.5 2083.2 L-1118.1 2074.2 L-1109.7 2043.2 L-1101.2 2012.3 L-1092.8 1981.4 L-1082.1 1941.6 L-1066.3 1883.0 L-1048.0 1815.9 L-1033.5 1760.8 L-1011.6 1681.4 L-999.4 1635.0 L-992.3 1609.1 L-960.9 1486.9 L-948.1 1438.9 L-919.2 1333.1 L-901.4 1268.7 L-868.2 1160.8 L-849.0 1088.2 L-836.7 1043.1 L-822.1 987.0 L-799.7 904.7 L-767.4 781.6 L-715.3 592.6 L-692.5 508.4 L-681.3 469.7 L-669.5 425.4 L-654.8 368.0 L-644.2 329.8"/><path d="M-524.1 -117.8 L-500.4 -202.9 L-499.2 -208.4"/><path d="M-494.9 -207.2 L-508.8 -156.6 L-519.5 -116.5"/><path d="M-515.7 -115.5 L-504.6 -155.9"/><path d="M-504.6 -155.9 L-490.8 -206.1"/><path d="M-499.2 -208.4 L-491.5 -236.9 L-484.9 -258.1 L-476.2 -291.4 L-468.3 -322.5 L-459.7 -353.9 L-450.6 -387.3 L-434.8 -445.4 L-422.2 -494.1 L-405.2 -556.9 L-386.6 -624.2 L-371.1 -681.8 L-349.2 -760.2 L-314.9 -884.8 L-298.0 -948.4 L-277.0 -1026.9 L-259.5 -1085.0 L-244.9 -1138.0 L-222.5 -1218.0 L-193.3 -1326.5 L-171.6 -1406.9 L-150.2 -1485.8 L-121.5 -1594.2 L-100.0 -1672.6 L-76.7 -1765.9"/><path d="M-70.9 -1763.7 L-140.7 -1504.6 L-150.6 -1469.6 L-202.7 -1276.4 L-246.5 -1116.1 L-310.6 -884.2 L-345.0 -759.5 L-367.1 -679.4 L-421.4 -479.7 L-447.1 -383.9 L-474.8 -280.7 L-480.5 -257.8 L-486.8 -236.4 L-494.9 -207.2"/><path d="M-644.2 329.8 L-630.8 281.1 L-620.5 242.2 L-608.1 191.6 L-586.6 117.0 L-576.0 73.9 L-566.7 38.0 L-553.2 -10.9 L-540.8 -56.8 L-524.1 -117.8"/></g><g class="bp-rail" stroke-width="1.4"><path d="M-490.8 -206.1 L-477.8 -255.0 L-472.1 -277.1 L-443.2 -384.7 L-435.4 -411.9 L-418.0 -478.5 L-368.4 -662.1 L-340.9 -758.0 L-307.2 -882.5 L-285.5 -961.7 L-200.0 -1272.1 L-168.1 -1388.5 L-146.7 -1469.2 L-135.0 -1512.3 L-67.5 -1762.6"/><path d="M-519.5 -116.5 L-565.5 55.5 L-603.4 194.1 L-640.4 331.5 L-702.0 559.6 L-724.9 641.0 L-763.2 782.9 L-780.2 848.3 L-819.4 993.1 L-835.9 1056.6 L-860.7 1148.3 L-869.2 1177.6 L-872.9 1190.0 L-892.1 1254.3 L-924.0 1366.1 L-939.1 1422.0 L-976.9 1568.8 L-987.7 1609.1 L-994.9 1635.3 L-1007.8 1683.1 L-1043.7 1816.8 L-1087.1 1977.2 L-1097.3 2014.2 L-1105.1 2043.2 L-1113.4 2073.6 L-1119.4 2095.9 L-1121.3 2102.9 L-1125.9 2119.7 L-1131.8 2141.2 L-1137.5 2162.5 L-1151.3 2212.9"/><path d="M-1187.5 2362.1 L-1182.8 2344.1 L-1175.3 2317.0 L-1162.5 2269.0 L-1155.7 2244.2 L-1141.7 2191.8 L-1127.4 2139.4 L-1122.1 2120.3 L-1117.6 2103.8 L-1109.6 2073.7 L-1101.3 2043.6 L-1093.5 2015.0 L-1075.5 1948.6 L-1040.0 1817.7 L-1025.6 1763.2 L-1004.2 1684.0 L-991.1 1635.7 L-984.0 1609.8 L-972.7 1569.6 L-935.6 1423.7 L-919.7 1367.4 L-914.4 1347.7 L-894.3 1274.8 L-889.4 1258.0 L-869.0 1191.5 L-856.7 1149.5 L-832.4 1058.6 L-759.9 784.2 L-720.5 640.8 L-712.2 610.5 L-672.6 465.2 L-637.4 332.4 L-599.8 195.5 L-562.0 56.3 L-518.2 -106.2 L-515.7 -115.5"/><path d="M-1151.3 2212.9 L-1146.9 2196.1 L-1142.9 2179.4 L-1139.2 2162.9 L-1136.2 2149.6 L-1134.9 2143.4 L-1133.5 2137.2 L-1131.5 2128.3 L-1129.6 2119.8 L-1127.4 2110.8 L-1125.2 2101.7 L-1122.9 2092.5 L-1120.5 2083.2 L-1118.1 2074.2 L-1109.7 2043.2 L-1101.2 2012.3 L-1092.8 1981.4 L-1082.1 1941.6 L-1066.3 1883.0 L-1048.0 1815.9 L-1033.5 1760.8 L-1011.6 1681.4 L-999.4 1635.0 L-992.3 1609.1 L-960.9 1486.9 L-948.1 1438.9 L-919.2 1333.1 L-901.4 1268.7 L-868.2 1160.8 L-849.0 1088.2 L-836.7 1043.1 L-822.1 987.0 L-799.7 904.7 L-767.4 781.6 L-715.3 592.6 L-692.5 508.4 L-681.3 469.7 L-669.5 425.4 L-654.8 368.0 L-644.2 329.8"/><path d="M-524.1 -117.8 L-500.4 -202.9 L-499.2 -208.4"/><path d="M-494.9 -207.2 L-508.8 -156.6 L-519.5 -116.5"/><path d="M-515.7 -115.5 L-504.6 -155.9"/><path d="M-504.6 -155.9 L-490.8 -206.1"/><path d="M-499.2 -208.4 L-491.5 -236.9 L-484.9 -258.1 L-476.2 -291.4 L-468.3 -322.5 L-459.7 -353.9 L-450.6 -387.3 L-434.8 -445.4 L-422.2 -494.1 L-405.2 -556.9 L-386.6 -624.2 L-371.1 -681.8 L-349.2 -760.2 L-314.9 -884.8 L-298.0 -948.4 L-277.0 -1026.9 L-259.5 -1085.0 L-244.9 -1138.0 L-222.5 -1218.0 L-193.3 -1326.5 L-171.6 -1406.9 L-150.2 -1485.8 L-121.5 -1594.2 L-100.0 -1672.6 L-76.7 -1765.9"/><path d="M-70.9 -1763.7 L-140.7 -1504.6 L-150.6 -1469.6 L-202.7 -1276.4 L-246.5 -1116.1 L-310.6 -884.2 L-345.0 -759.5 L-367.1 -679.4 L-421.4 -479.7 L-447.1 -383.9 L-474.8 -280.7 L-480.5 -257.8 L-486.8 -236.4 L-494.9 -207.2"/><path d="M-644.2 329.8 L-630.8 281.1 L-620.5 242.2 L-608.1 191.6 L-586.6 117.0 L-576.0 73.9 L-566.7 38.0 L-553.2 -10.9 L-540.8 -56.8 L-524.1 -117.8"/></g><g class="bp-metro-casing" stroke="#061c3d" stroke-opacity="0.85" stroke-width="2.7" fill="none"></g><g class="bp-metro" stroke-width="1.4"></g><g class="bp-term" stroke-width="1.5"><path d="M-49.0 46.0 L-35.5 54.4 L-33.8 51.7 L13.5 81.2 L1.4 100.6 L-18.8 132.9 L-34.5 158.1 L-45.1 175.8 L-44.1 177.6 L-29.4 186.8 L-25.1 189.5 L-17.9 178.0 L-16.1 175.1 L-12.0 177.6 L-7.3 170.0 L-11.6 167.3 L-9.3 163.6 L5.3 140.2 L10.9 131.3 L15.1 134.0 L19.8 126.5 L15.7 124.0 L32.6 96.9 L34.4 94.0 L38.3 96.4 L42.3 89.9 L38.8 87.7 L49.1 71.3 L57.9 57.2 L61.5 59.5 L64.9 54.2 L76.5 61.0 L98.0 18.2 L85.9 12.4 L91.0 4.4 L96.2 -4.0 L108.4 -23.6 L112.2 -21.3 L116.9 -28.8 L112.9 -31.3 L123.2 -47.7 L131.5 -60.9 L135.4 -58.5 L140.2 -66.2 L136.7 -68.3 L138.7 -71.5 L150.8 -90.9 L159.4 -104.6 L163.0 -102.3 L167.7 -109.9 L163.8 -112.3 L183.3 -143.6 L187.6 -140.9 L192.2 -148.2 L188.4 -150.6 L190.6 -154.0 L205.3 -177.5 L206.9 -180.1 L210.4 -177.9 L214.8 -185.0 L211.2 -187.2 L218.0 -198.0 L219.9 -201.1 L216.6 -203.2 L203.0 -211.7 L199.0 -214.2 L190.6 -200.7 L186.8 -203.1 L181.9 -195.3 L185.3 -193.2 L183.9 -191.0 L169.3 -167.5 L166.5 -163.2 L163.3 -165.2 L158.4 -157.4 L161.5 -155.4 L142.5 -124.9 L138.7 -127.3 L134.3 -120.2 L137.8 -118.0 L133.2 -110.7 L116.0 -83.2 L109.5 -69.0 L108.0 -70.0 L98.7 -45.5 L95.8 -41.7 L46.6 -72.1 L65.7 -102.8 L48.5 -113.5 L27.3 -79.7 L34.1 -75.4 L21.0 -54.4 L16.7 -57.0 L8.4 -43.7 L14.1 -40.3 L6.9 -28.4 L0.5 -32.3 L-15.3 -6.8 L-8.9 -2.7 L-16.3 8.8 L-21.8 5.3 L-30.4 19.3 L-36.0 15.8 L-40.9 23.3 L-43.1 26.5 L-48.6 35.2 L-44.0 38.0 L-49.0 46.0 Z"/></g><g class="bp-special"><rect class="bp-cargo-box" x="-306.2" y="267.8" width="30.8" height="21.0" stroke-width="1.8"/><rect class="bp-bcp-box" x="67.7" y="-99.6" width="30.8" height="21.0" stroke-width="1.8"/></g><g class="bp-rail-casing" stroke="#061c3d" stroke-opacity="0.85" stroke-width="2.7" fill="none"><path d="M-490.8 -206.1 L-477.8 -255.0 L-472.1 -277.1 L-455.2 -340.0"/><path d="M-519.5 -116.5 L-565.5 55.5 L-603.4 194.1 L-640.4 331.5 L-648.1 360.0"/><path d="M-644.7 360.0 L-637.4 332.4 L-599.8 195.5 L-562.0 56.3 L-518.2 -106.2 L-515.7 -115.5"/><path d="M-652.6 360.0 L-644.2 329.8"/><path d="M-524.1 -117.8 L-500.4 -202.9 L-499.2 -208.4"/><path d="M-494.9 -207.2 L-508.8 -156.6 L-519.5 -116.5"/><path d="M-515.7 -115.5 L-504.6 -155.9"/><path d="M-504.6 -155.9 L-490.8 -206.1"/><path d="M-499.2 -208.4 L-491.5 -236.9 L-484.9 -258.1 L-476.2 -291.4 L-468.3 -322.5 L-463.5 -340.0"/><path d="M-458.9 -340.0 L-474.8 -280.7 L-480.5 -257.8 L-486.8 -236.4 L-494.9 -207.2"/><path d="M-644.2 329.8 L-630.8 281.1 L-620.5 242.2 L-608.1 191.6 L-586.6 117.0 L-576.0 73.9 L-566.7 38.0 L-553.2 -10.9 L-540.8 -56.8 L-524.1 -117.8"/></g><g class="bp-rail bp-rail-top" stroke-width="1.4"><path d="M-490.8 -206.1 L-477.8 -255.0 L-472.1 -277.1 L-455.2 -340.0"/><path d="M-519.5 -116.5 L-565.5 55.5 L-603.4 194.1 L-640.4 331.5 L-648.1 360.0"/><path d="M-644.7 360.0 L-637.4 332.4 L-599.8 195.5 L-562.0 56.3 L-518.2 -106.2 L-515.7 -115.5"/><path d="M-652.6 360.0 L-644.2 329.8"/><path d="M-524.1 -117.8 L-500.4 -202.9 L-499.2 -208.4"/><path d="M-494.9 -207.2 L-508.8 -156.6 L-519.5 -116.5"/><path d="M-515.7 -115.5 L-504.6 -155.9"/><path d="M-504.6 -155.9 L-490.8 -206.1"/><path d="M-499.2 -208.4 L-491.5 -236.9 L-484.9 -258.1 L-476.2 -291.4 L-468.3 -322.5 L-463.5 -340.0"/><path d="M-458.9 -340.0 L-474.8 -280.7 L-480.5 -257.8 L-486.8 -236.4 L-494.9 -207.2"/><path d="M-644.2 329.8 L-630.8 281.1 L-620.5 242.2 L-608.1 191.6 L-586.6 117.0 L-576.0 73.9 L-566.7 38.0 L-553.2 -10.9 L-540.8 -56.8 L-524.1 -117.8"/></g><g class="bp-metro-casing" stroke="#061c3d" stroke-opacity="0.85" stroke-width="2.7" fill="none"></g><g class="bp-metro bp-metro-top" stroke-width="1.4"></g><g class="bp-term-access-dots"></g><g class="bp-term-access-anchors"></g><g class="bp-leaders"><line class="bp-leader" x1="66.5" y1="-22.3" x2="193.6" y2="-32.0" stroke-width="1.3" stroke-dasharray="3.1 3.1"/><circle class="bp-dot" cx="66.5" cy="-22.3" r="3.8" stroke-width="1.4"/><line class="bp-leader" x1="149.5" y1="-133.6" x2="193.6" y2="-214.0" stroke-width="1.3" stroke-dasharray="3.1 3.1"/><circle class="bp-dot" cx="149.5" cy="-133.6" r="3.8" stroke-width="1.4"/><line class="bp-leader" x1="99.7" y1="133.6" x2="193.6" y2="192.0" stroke-width="1.3" stroke-dasharray="3.1 3.1"/><circle class="bp-dot" cx="99.7" cy="133.6" r="3.8" stroke-width="1.4"/><line class="bp-leader" x1="-506.8" y1="-167.0" x2="-456.0" y2="-158.0" stroke-width="1.3" stroke-dasharray="3.1 3.1"/><circle class="bp-dot" cx="-506.8" cy="-167.0" r="3.8" stroke-width="1.4"/><line class="bp-leader" x1="-290.8" y1="278.3" x2="-433.6" y2="234.0" stroke-width="1.3" stroke-dasharray="3.1 3.1"/><circle class="bp-dot" cx="-290.8" cy="278.3" r="3.8" stroke-width="1.4"/><line class="bp-leader" x1="83.1" y1="-89.1" x2="-142.4" y2="-242.0" stroke-width="1.3" stroke-dasharray="3.1 3.1"/><circle class="bp-dot" cx="83.1" cy="-89.1" r="3.8" stroke-width="1.4"/></g><g class="bp-route"><path class="bp-route-halo" d="M-506.8 -178.1 L40.0 -80.0" stroke-width="7.4" stroke-dasharray="0.1 9.8"/><path class="bp-route-dots" d="M-506.8 -178.1 L40.0 -80.0" stroke-width="4.9" stroke-dasharray="0.1 9.8"/><path class="bp-route-halo" d="M-99.7 44.5 L40.0 -80.0" stroke-width="7.4" stroke-dasharray="0.1 9.8"/><path class="bp-route-dots" d="M-99.7 44.5 L40.0 -80.0" stroke-width="4.9" stroke-dasharray="0.1 9.8"/><path class="bp-route-halo" d="M40.0 -80.0 L40.0 -28.0 L40.0 24.0 L40.0 76.0" stroke-width="8.0" stroke-dasharray="0.1 9.8"/><path class="bp-route-dots" d="M40.0 -80.0 L40.0 -28.0 L40.0 24.0 L40.0 76.0" stroke-width="5.3" stroke-dasharray="0.1 9.8"/><g class="bp-pin" transform="translate(40.0 -80.0)"><circle r="18.0"/><text y="6.5" font-size="18.9" text-anchor="middle">1</text></g><g class="bp-pin" transform="translate(40.0 -28.0)"><circle r="18.0"/><text y="6.5" font-size="18.9" text-anchor="middle">2</text></g><g class="bp-pin" transform="translate(40.0 24.0)"><circle r="18.0"/><text y="6.5" font-size="18.9" text-anchor="middle">3</text></g><g class="bp-pin" transform="translate(40.0 76.0)"><circle r="18.0"/><text y="6.5" font-size="18.9" text-anchor="middle">4</text></g></g><g class="bp-arrivals"><line class="bp-arr-ldr" x1="-506.8" y1="-178.1" x2="-361.8" y2="-283.1" stroke="#a78bfa" stroke-width="1.7"/><circle cx="-506.8" cy="-178.1" r="5.9" fill="#a78bfa" stroke="#061c3d" stroke-width="1.7"/><g class="bp-arr-badge" transform="translate(-361.8 -283.1)"><rect x="-115.8" y="-10.5" width="231.7" height="21.0" fill="#061c3d" fill-opacity="0.94" stroke="#a78bfa" stroke-width="1.5"/><rect x="-115.8" y="-10.5" width="4.9" height="21.0" fill="#a78bfa"/><text x="2.4" y="3.8" font-size="10.5" fill="#f7f4ec" font-family="Inter,sans-serif" font-weight="800" text-anchor="middle">MBTA Commuter Rail · T.F. Green Stn</text></g><line class="bp-arr-ldr" x1="-99.7" y1="44.5" x2="-274.7" y2="194.5" stroke="#5cc8ff" stroke-width="1.7"/><circle cx="-99.7" cy="44.5" r="5.9" fill="#5cc8ff" stroke="#061c3d" stroke-width="1.7"/><g class="bp-arr-badge" transform="translate(-274.7 194.5)"><rect x="-118.9" y="-10.5" width="237.7" height="21.0" fill="#061c3d" fill-opacity="0.94" stroke="#5cc8ff" stroke-width="1.5"/><rect x="-118.9" y="-10.5" width="4.9" height="21.0" fill="#5cc8ff"/><text x="2.4" y="3.8" font-size="10.5" fill="#f7f4ec" font-family="Inter,sans-serif" font-weight="800" text-anchor="middle">RIPTA 1 · 20 · 66 / Post Rd Drop-off</text></g></g><g class="bp-compass" transform="translate(-629.6 -280.5) rotate(0.0)"><circle r="16.8" fill="rgba(6,28,61,.78)" stroke="#e8c468" stroke-width="1.3"/><polygon points="0,-11.9 4.5,7.7 0,3.1 -4.5,7.7" fill="#e8c468"/><text y="-19.6" font-size="8.4" fill="#f7f4ec" font-family="Inter,sans-serif" font-weight="800" text-anchor="middle">N</text></g></svg><button type="button" class="bp-chip k-term" data-target="terminals-PVD" style="left:78.0%;top:44.0%">ブルース・サンドラン・ターミナル</button><button type="button" class="bp-chip k-term" data-target="terminals-PVD" style="left:78.0%;top:18.0%">北コンコース</button><button type="button" class="bp-chip k-term" data-target="terminals-PVD" style="left:78.0%;top:76.0%">南コンコース</button><button type="button" class="bp-chip k-rail" data-target="transport-PVD" style="left:20.0%;top:26.0%">MBTA鉄道・InterLink</button><button type="button" class="bp-chip k-cargo" data-target="cargo-PVD" style="left:22.0%;top:82.0%">貨物エリア</button><button type="button" class="bp-chip k-bcp" data-target="authority-PVD" style="left:48.0%;top:14.0%">CBP入国審査</button></div><div class="pvd-below"><div class="bp-legend" aria-label="Map legend"><span><i class="bp-sw sw-road"></i>道路アクセス（車・タクシー・バス）</span><span><i class="bp-sw sw-rail"></i>鉄道（列車）</span><span><i class="bp-sw sw-route"></i>旅客動線 1 → 4</span><span><i class="bp-sw sw-term"></i>ターミナル</span><span><i class="bp-sw sw-cargo"></i>貨物</span><span><i class="bp-sw sw-bcp"></i>税関・検疫（CBP/CDC）</span></div><div class="bp-steps" role="group" aria-label="Passenger journey steps"><button type="button" class="bp-step" aria-pressed="true" data-desc="1 · 到着：Post Rd（2000 Post Rd, Warwick, RI 02886）、ターミナル前発着のRIPTA 1・20・66系統、または連絡スカイウォーク直結のInterLink（700 Jefferson Blvd）発着MBTA通勤鉄道（平日）・RIPTA 14系統で到着。">1 · 到着</button><button type="button" class="bp-step" aria-pressed="false" data-desc="2 · ターミナル：ブルース・サンドラン・ターミナルでチェックイン（下階に案内カウンターあり）。補助犬以外のペットは承認キャリーに収容してください。">2 · チェックイン</button><button type="button" class="bp-step" aria-pressed="false" data-desc="3 · 保安検査：北・南コンコース共通の中央TSA検査場を通過。ペットをキャリーから出して探知機を通り、空のキャリーをX線に通します。TSA Cares +1 (855) 787-2227。">3 · 保安検査</button><button type="button" class="bp-step" aria-pressed="false" data-desc="4 · 搭乗：北または南コンコースの搭乗口へ進みます。PVD公式案内では24時間利用可能なサービスアニマル用エリアが案内されていますが、改修等による一時移設の可能性もあるため正確な場所は現地確認してください。">4 · 搭乗</button></div><div class="bp-step-box" aria-live="polite">1 · 到着：Post Rd（2000 Post Rd, Warwick, RI 02886）、ターミナル前発着のRIPTA 1・20・66系統、または連絡スカイウォーク直結のInterLink（700 Jefferson Blvd）発着MBTA通勤鉄道（平日）・RIPTA 14系統で到着。</div><div class="bp-meta-row"><span>縮尺不同 — 現地では空港の公式案内表示をご確認ください</span><span>地図データ：© OpenStreetMap contributors（Overpass）· 2026-12-26 KST 確認</span></div></div></section>
+<section class="airport-panel pvd-pearl pvd-th-green" id="relief-PVD" aria-labelledby="relief-h-PVD"><h2 id="relief-h-PVD">ペット用トイレ・リリーフエリア（保安検査前・後）</h2><div class="airport-zone"><strong>保安検査前（ランドサイド）— ターミナル外エリア</strong><p>ターミナル下階車寄せ外の屋外エリア — 保安検査前の正確な指定区画は案内カウンター等で現地確認が必要です。</p></div><div class="airport-zone"><strong>保安検査後（エアサイド）— サービスアニマル用エリア（24時間）</strong><p>PVD公式サイト（flyri.com）で24時間利用可能なサービスアニマル用エリアが案内されています。改修工事で一時移設される場合があるため、保安検査通過後の正確なゲート位置は現地確認が必要です。</p></div><p class="airport-meta"><a href="https://flyri.com/passengers/accessibility/" rel="noopener noreferrer" target="_blank"><span translate="no">PVD — Accessibility & Amenities</span> ↗</a></p></section>
+<section class="airport-panel pvd-pearl pvd-th-navy" id="terminals-PVD" aria-labelledby="terminals-h-PVD"><h2 id="terminals-h-PVD">ターミナルと旅客動線</h2><p>ロードアイランド T. F. グリーン国際空港（2000 Post Road, Warwick, RI 02886 / +1 401-691-2000）は<strong>北・南コンコース</strong>を備えた<strong>ブルース・サンドラン・ターミナル</strong>で運用され、高架スカイウォークでInterLink駅と直結しています。</p><p class="airport-meta"><a href="https://flyri.com/flights/airline-information/" rel="noopener noreferrer" target="_blank"><span translate="no">PVD — Airline Information</span> ↗</a></p></section>
+<section class="airport-panel pvd-pearl pvd-th-navy" id="airlines-PVD" aria-labelledby="airlines-h-PVD"><h2 id="airlines-h-PVD">PetPolicyCheck対応の航空会社</h2><p>当空港に就航し、PetPolicyCheckのペット規定ガイドがある航空会社：</p><ul class="airport-airlines"><li><a href="/ja/airlines/american.html"><span translate="no">American Airlines</span></a></li><li><a href="/airlines/breeze.html"><span translate="no">Breeze Airways</span></a></li><li><a href="/ja/airlines/delta.html"><span translate="no">Delta Air Lines</span></a></li><li><a href="/ja/airlines/jetblue.html"><span translate="no">JetBlue</span></a></li><li><a href="/ja/airlines/southwest.html"><span translate="no">Southwest Airlines</span></a></li><li><a href="/airlines/sun-country.html"><span translate="no">Sun Country Airlines</span></a></li><li><a href="/ja/airlines/united.html"><span translate="no">United Airlines</span></a></li></ul></section>
+<section class="airport-panel pvd-pearl pvd-th-brick" id="vet-PVD"><h2>空港外の24時間救急動物病院</h2><p><strong translate="no">VEG ER for Pets — Warwick</strong></p><p><span translate="no">989 Centerville Rd (Rt. 117), Warwick, RI 02886</span><br><span translate="no">+1 (401) 287-7130</span></p><p>24時間365日対応（空港外の救急動物病院）</p><p class="airport-meta"><a href="https://www.veg.com/locations/rhode-island/warwick" rel="noopener noreferrer" target="_blank"><span translate="no">VEG ER for Pets — Warwick</span> ↗</a></p><p class="airport-meta"><a class="vet-pawpartout-cta" href="https://pawpartout.com/vet-24-7/#find" rel="noopener noreferrer" target="_blank">Pawpartoutで米国内の24時間救急動物病院を検索 → ↗</a></p><p class="airport-note">空港外の救急動物病院です（距離順ではありません）。救急診療と公式な輸出入検疫証明は別手続きです。</p></section>
+<section class="airport-panel pvd-pearl pvd-th-amber" id="cargo-PVD" aria-labelledby="cargo-h-PVD"><h2 id="cargo-h-PVD">貨物・生体動物（カーゴ）取扱い</h2><p>PVDの貨物施設は地域の商業貨物を扱っています。生体動物の受託可否・気温制限・搬入締切は航空会社により異なるため、<em>現地確認が必要</em>です。</p><p class="airport-meta"><a href="https://flyri.com/" rel="noopener noreferrer" target="_blank"><span translate="no">Rhode Island T. F. Green International — Official Site</span> ↗</a></p></section>
+<section class="airport-panel pvd-pearl pvd-th-brick" id="authorities-PVD" aria-labelledby="authorities-h-PVD"><h2 id="authorities-h-PVD">公式検疫・税関・出入国当局</h2><p><strong>CDC（犬）：</strong>PVDは高リスク狂犬病国からの犬を受け入れるCDC登録施設対象港では<strong>ありません</strong>（<code>cdc.gov</code>確認済、ニューイングランド最寄りの登録港はBOS）。清浄国・低リスク国からの犬もオンライン<em>CDC Dog Import Form</em>受領証が必要です。<strong>CBP・USDA APHIS：</strong>国際線にはCBP検査が適用されます（手続きは現地確認）。輸出時はUSDA認定獣医師証明書と必要に応じたUSDA APHIS裏書が必要です。</p><p class="airport-meta"><a href="https://www.cdc.gov/importation/dogs/index.html" rel="noopener noreferrer" target="_blank"><span translate="no">CDC — Bringing a Dog into the U.S.</span> ↗</a> · <a href="https://www.cdc.gov/importation/dogs/approved-care-facilities.html" rel="noopener noreferrer" target="_blank"><span translate="no">CDC — Registered Animal Care Facilities</span> ↗</a> · <a href="https://www.aphis.usda.gov/pet-travel" rel="noopener noreferrer" target="_blank"><span translate="no">USDA APHIS — Pet Travel</span> ↗</a></p></section>
+<section class="airport-panel pvd-pearl pvd-th-green" id="transport-PVD" aria-labelledby="transport-h-PVD"><h2 id="transport-h-PVD">公共交通・空港アクセス</h2><p><strong>MBTA通勤鉄道：</strong>平日のProvidence/Stoughton線がInterLink（700 Jefferson Blvd、高架スカイウォーク直結）の<strong>T. F. Green Airport駅</strong>に停車し、プロビデンス（Amtrak乗換）やボストンへ直結（+1 800-392-6100）。<strong>RIPTAバス：</strong><strong>1・20・66系統</strong>がターミナル前、<strong>14系統</strong>がInterLink発着（+1 401-781-9400）。乗車時のペット規定は<em>現地確認が必要</em>。<strong>道路：</strong>I-95からAirport Connector・Post Rd直結。</p><p class="airport-meta"><a href="https://flyri.com/passengers/public-transit-buses/" rel="noopener noreferrer" target="_blank"><span translate="no">PVD — Public Transit Buses & Trains (MBTA & RIPTA)</span> ↗</a></p></section>
+<section class="airport-panel pvd-pearl pvd-th-green" id="hotels-PVD"><h2>ペット可ホテル</h2><p>ご搭乗前後の宿泊予約の前に、PetPolicyCheckのペット可ホテルガイドをご確認ください：</p><p><a href="/ja/hotels/">PetPolicyCheckのペット可ホテルガイドを見る →</a></p></section>
+</div>
+<p class="airport-disclaimer">空港施設、連邦・州の輸入規定、営業時間は予告なく変更される場合があります。ご出発前に必ず航空会社およびUSDA APHIS・CDC・CBPの最新情報をご確認ください。</p>
+<p class="airport-meta">公式情報確認日：2026-12-26（KST）</p>
+</main><footer class="foot foot-compact">
+<div class="wrap cols">
+<div class="fbrand"><p class="wm">PetPolicyCheck</p><p data-i18n="site.foot.rules">航空会社のペット規定は頻繁に変わります。予約前に必ず航空会社と渡航先の公的機関にご確認ください。ここに掲載している情報は、法的助言や獣医学的助言ではありません。</p><p class="soc"><a aria-label="Facebook" href="https://www.facebook.com/profile.php?id=61596615981846" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 24 24" width="20"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.83c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.78-.75 8.44-4.91 8.44-9.93z"></path></svg></a><a aria-label="X" href="https://x.com/PetPolicyCheck" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 24 24" width="20"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.725-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a><a aria-label="Instagram" href="https://www.instagram.com/petpolicycheck/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 24 24" width="20"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"></path></svg></a><a aria-label="YouTube" href="https://www.youtube.com/@pawpartouttm" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 24 24" width="20"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"></path></svg></a></p></div>
+<div><h4><a data-i18n="site.foot.vet_info" href="/ja/vet-info/">獣医情報</a></h4><ul><li><a data-i18n="site.foot.vet_prep" href="/ja/vet-prep/">獣医の準備</a></li><li><a data-i18n="site.nav.health" href="/ja/countries/usa.html#federal">健康証明書</a></li><li><a data-i18n="home.tools.titer" href="/ja/titer-calculator/">抗体価カウントダウン</a></li><li><a data-i18n="site.foot.vets" href="/ja/partner-vets/">提携獣医</a></li><li><a data-i18n="site.foot.clinics_usa" href="/ja/clinics/usa.html">米国クリニック</a></li></ul></div>
+<div><h4 data-i18n="site.foot.explore">探す</h4><ul><li><a data-i18n="site.nav.map" href="/ja/?view=map">世界地図</a></li><li><a data-i18n="site.foot.airlines" href="/ja/airlines/">航空会社の規定</a></li><li><a data-i18n="site.nav.compare" href="/ja/airlines/compare/">比較</a></li><li><a data-i18n="site.nav.guides" href="/ja/#gear">ガイド</a></li><li><a data-i18n="site.nav.updates" href="/ja/updates.html">更新情報</a></li><li><a href="/ja/routes/">ルート</a></li><li><a data-i18n="site.foot.k9" href="/ja/k9/">K9</a></li><li><a data-i18n="site.foot.service_dogs_veterans" href="/ja/veterans/">補助犬・退役軍人</a></li><li><a data-i18n="site.foot.adoptions" href="/adoptions/">譲渡</a></li><li><a data-i18n="site.foot.news" href="/news/">ニュース</a></li><li><a href="/ja/crate-calculator/#have-carrier">キャリーのサイズ確認</a></li><li><a href="/ja/planner/">ペット旅行プランナー</a></li><li><a href="/ja/airport/">空港のペット旅行ガイド</a></li></ul></div>
+<div><h4 data-i18n="site.foot.shop">ショップ＆コミュニティ</h4><ul><li><a data-i18n="site.nav.products" href="/ja/products/">製品</a></li><li><a data-i18n="nav.forum" href="/ja/forum/">フォーラム</a></li><li><a data-i18n="site.foot.stories" href="/ja/forum/pet-travel-stories/">体験談</a></li><li><a data-i18n="site.foot.pro" href="/ja/pro/">B2B Pet Desk</a></li></ul></div>
+<div><h4 data-i18n="site.foot.aboutcol">概要</h4><ul><li><a data-i18n="site.foot.about" href="/ja/about.html">概要と免責事項</a></li><li><a data-i18n="site.foot.terms" href="/ja/terms.html">利用規約</a></li><li><a data-i18n="site.foot.refund" href="/ja/refund-policy.html">返金ポリシー</a></li><li><a data-i18n="site.foot.privacy" href="/ja/privacy.html">プライバシー</a></li><li><a data-i18n="site.foot.contact" href="/ja/contact.html">お問い合わせ</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">旅行ブログ</a></li></ul></div>
+</div>
+<div class="wrap"><p class="disc"><span data-i18n="site.foot.aff">Amazonアソシエイトとして、当サイトは適格販売により収入を得ています。</span> © 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/ja/terms.html">Terms</a>.</p></div>
+</footer><script defer="" src="/assets/site-search.js?v=20261207name1"></script>
+<script defer="" src="/assets/ppc-header.js?v=20261226pr1"></script>
+<script defer src="/assets/js/ppc-cookie.js?v=20261219p11"></script>
+<script src="/assets/js/ppc-metro.js?v=20261226pr1" defer></script>
+<script src="/assets/js/pcc2-airport-map.js?v=20261223zoom1" defer></script>
+<script id="pvd-pcc20-js">
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function shape(w,h,i,c,nty,nh,nd){
+    var x0=i,y0=i,x1=w-i,y1=h-i,cc=Math.max(2,c);
+    return 'M'+(x0+cc)+' '+y0+' L'+(x1-cc)+' '+y0+' L'+x1+' '+(y0+cc)+
+      ' L'+x1+' '+(nty-nh)+' L'+(x1-nd)+' '+nty+' L'+x1+' '+(nty+nh)+
+      ' L'+x1+' '+(y1-cc)+' L'+(x1-cc)+' '+y1+' L'+(x0+cc)+' '+y1+' L'+x0+' '+(y1-cc)+
+      ' L'+x0+' '+(nty+nh)+' L'+(x0+nd)+' '+nty+' L'+x0+' '+(nty-nh)+
+      ' L'+x0+' '+(y0+cc)+' Z';
+  }
+  function draw(p){
+    var s=p.querySelector(':scope > svg.pvd-frame');
+    if(!s){s=document.createElementNS(NS,'svg');s.setAttribute('class','pvd-frame');s.setAttribute('aria-hidden','true');s.setAttribute('focusable','false');p.insertBefore(s,p.firstChild);}
+    var w=p.offsetWidth,h=p.offsetHeight; if(!w||!h) return;
+    var cs=getComputedStyle(p);
+    var c=parseFloat(cs.getPropertyValue('--c'))||22, ny=parseFloat(cs.getPropertyValue('--ny'))||40, nty=parseFloat(cs.getPropertyValue('--nty'))||100, nh=parseFloat(cs.getPropertyValue('--nh'))||13, nd=parseFloat(cs.getPropertyValue('--nd'))||15;
+    var small=w<600; var ow=small?3:4, gw=small?2.2:3;
+    var o1=ow/2+1, gap=small?4:5; var o2=o1+ow/2+gap+gw/2;
+    s.setAttribute('viewBox','0 0 '+w+' '+h);
+    var mk=function(cls,d){var e=document.createElementNS(NS,'path');e.setAttribute('class',cls);e.setAttribute('d',d);return e;};
+    while(s.firstChild) s.removeChild(s.firstChild);
+    s.appendChild(mk('fo',shape(w,h,o1,c,nty,nh,nd)));
+    s.appendChild(mk('fi',shape(w,h,o2,c,nty,nh,nd)));
+    var dl=document.createElementNS(NS,'line');dl.setAttribute('class','fd');
+    dl.setAttribute('x1',o2+nd+6);dl.setAttribute('x2',w-o2-nd-6);dl.setAttribute('y1',ny);dl.setAttribute('y2',ny);
+    s.appendChild(dl);
+  }
+  function all(){document.querySelectorAll('main.pvd20 .airport-panel').forEach(draw);}
+  function init(){
+    all();
+    if(window.ResizeObserver){var ro=new ResizeObserver(function(es){es.forEach(function(e){draw(e.target);});});document.querySelectorAll('main.pvd20 .airport-panel').forEach(function(p){ro.observe(p);});}
+    else window.addEventListener('resize',all);
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(all);
+    var info=document.getElementById('pvd-info');
+    var chips=Array.prototype.slice.call(document.querySelectorAll('main.pvd20 [data-term]')).filter(function(e){return e.tagName!=='path'&&e.tagName!=='g';});
+    function select(k){
+      chips.forEach(function(b){b.setAttribute('aria-pressed', b.getAttribute('data-term')===k ? 'true':'false');});
+      document.querySelectorAll('main.pvd20 .bp-term').forEach(function(pth){
+        var t=pth.getAttribute('data-term');
+        pth.classList.toggle('is-active', !!k && t===k);
+      });
+      var sky=document.querySelector('main.pvd20 .bp-sky');
+      if(sky) sky.classList.toggle('is-active', k==='cargo');
+      var harc=document.querySelector('main.pvd20 .bp-harc');
+      if(harc) harc.classList.toggle('is-active', k==='harc');
+      if(!info) return;
+      var src=document.getElementById('pvd-info-'+k);
+      info.innerHTML = src ? src.innerHTML : info.getAttribute('data-default');
+    }
+    chips.forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-term');select(b.getAttribute('aria-pressed')==='true'?null:k);});});
+    document.querySelectorAll('main.pvd20 svg.pvd-bp .bp-term').forEach(function(pth){pth.addEventListener('click',function(){select(pth.getAttribute('data-term'));});});
+    var sky=document.querySelector('main.pvd20 svg.pvd-bp .bp-sky');
+    if(sky) sky.addEventListener('click',function(){select('cargo');});
+    var harc=document.querySelector('main.pvd20 svg.pvd-bp .bp-harc');
+    if(harc) harc.addEventListener('click',function(){select('harc');});
+    document.querySelectorAll('main.pvd20 .pvd-pin-relief').forEach(function(b){b.addEventListener('click',function(){select('relief');});});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+
+(function(){
+  var m = document.querySelector('main.pvd20');
+  if (!m) return;
+  m.querySelectorAll('button.bp-chip[data-target]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var el = document.getElementById(b.getAttribute('data-target'));
+      if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  var box = m.querySelector('.bp-step-box');
+  var steps = m.querySelectorAll('button.bp-step');
+  steps.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      steps.forEach(function(x){ x.setAttribute('aria-pressed', x===btn ? 'true' : 'false'); });
+      if (box) box.textContent = btn.getAttribute('data-desc') || '';
+    });
+  });
+})();
+
+</script>
+</body></html>
