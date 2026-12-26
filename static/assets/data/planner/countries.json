@@ -4489,5 +4489,40 @@
     "verified_date": "2026-12-24",
     "verification_status": "verified_official",
     "verification_as_stated": "Official rules verified live on vskn.tarimorman.gov.tr, aphis.usda.gov, cdc.gov and food.ec.europa.eu on 2026-12-24."
+  },
+  {
+    "id": "TW",
+    "name": "Taiwan",
+    "page_url": "/countries/taiwan.html",
+    "scope_as_stated": "Taiwan requires an APHIA import quarantine permit for every dog and cat, applied for at least 20 days before arrival. Pets from the U.S. mainland (a country Taiwan does not recognize as rabies-free) also need a rabies antibody test (RNATT ≥ 0.5 IU/mL) and normally 7 days of post-entry quarantine, unless a 2024 waiver condition is met. For the return, Taiwan is NOT on the CDC high-risk list, but USDA APHIS lists Taiwan as screwworm-affected.",
+    "requirements_keys": [
+      "microchip",
+      "rabies_vaccine",
+      "titer_test",
+      "import_permit",
+      "quarantine",
+      "health_certificate",
+      "banned_breeds",
+      "return_rules"
+    ],
+    "requirements_from_pcc_fees_rules": "pcc_fees_rules_destinations_TW",
+    "region": "East Asia",
+    "rabies_status": "low_risk_cdc",
+    "quarantine": "7_days_from_rabies_infected_origins_waiver_possible",
+    "titer_entry": true,
+    "titer_return_us": false,
+    "permit_required": true,
+    "permit_min_days": 20,
+    "min_prep_days_entry": 90,
+    "currency": "TWD",
+    "official_source_urls": [
+      "https://www.aphia.gov.tw/ws.php?id=14261",
+      "https://pet-epermit.aphia.gov.tw",
+      "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-taiwan",
+      "https://www.cdc.gov/importation/dogs/high-risk-countries.html"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "verified_official",
+    "verification_as_stated": "Official rules verified live on aphia.gov.tw, aphis.usda.gov and cdc.gov on 2026-12-26."
   }
 ]

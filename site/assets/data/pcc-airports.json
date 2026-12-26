@@ -14,7 +14,7 @@
     "site/assets/js/australia-map-geo.js",
     "site/assets/js/philippines-map-geo.js"
   ],
-  "count": 245,
+  "count": 248,
   "airports": [
     {
       "iata": "AUH",
@@ -1730,6 +1730,27 @@
       "city": "Johannesburg / Kempton Park",
       "name": "O.R. Tambo International Airport",
       "source": "site/airport/JNB/meta.json"
+    },
+    {
+      "iata": "TSA",
+      "country": "TW",
+      "city": "Taipei",
+      "name": "Taipei Songshan Airport",
+      "source": "site/countries/taiwan.html"
+    },
+    {
+      "iata": "RMQ",
+      "country": "TW",
+      "city": "Taichung",
+      "name": "Taichung International Airport",
+      "source": "site/countries/taiwan.html"
+    },
+    {
+      "iata": "KHH",
+      "country": "TW",
+      "city": "Kaohsiung",
+      "name": "Kaohsiung International Airport",
+      "source": "site/countries/taiwan.html"
     }
   ]
 }
