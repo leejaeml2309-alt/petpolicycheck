@@ -1,0 +1,16 @@
+{
+  "iata": "CPT",
+  "city": "Cape Town",
+  "name": "Cape Town International Airport",
+  "country": "ZA",
+  "verified_at": "2026-12-26",
+  "languages": [
+    "en",
+    "fr",
+    "de",
+    "es",
+    "it",
+    "ja",
+    "ko"
+  ]
+}
