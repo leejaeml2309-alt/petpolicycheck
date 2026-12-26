@@ -27,7 +27,9 @@
     "latam",
     "gol",
     "avianca",
-    "copa"
+    "copa",
+    "wingo",
+    "jetsmart"
    ]
   },
   {
@@ -62,7 +64,14 @@
     "virgin-atlantic",
     "transavia",
     "icelandair",
-    "el-al"
+    "el-al",
+    "royal-air-maroc",
+    "ethiopian-airlines",
+    "south-african-airways",
+    "egyptair",
+    "kenya-airways",
+    "ryanair",
+    "easyjet"
    ]
   },
   {
@@ -91,7 +100,8 @@
     "china-airlines",
     "starlux",
     "vietnam-airlines",
-    "air-china"
+    "air-china",
+    "hong-kong-airlines"
    ]
   }
  ],
@@ -167,7 +177,17 @@
   "icelandair": "Icelandair",
   "el-al": "EL AL",
   "vietnam-airlines": "Vietnam Air",
-  "air-china": "Air China"
+  "air-china": "Air China",
+  "royal-air-maroc": "Royal Air Maroc",
+  "ethiopian-airlines": "Ethiopian",
+  "south-african-airways": "SAA",
+  "egyptair": "EGYPTAIR",
+  "kenya-airways": "Kenya Airways",
+  "hong-kong-airlines": "HK Airlines",
+  "wingo": "Wingo",
+  "jetsmart": "JetSMART",
+  "ryanair": "Ryanair",
+  "easyjet": "easyJet"
  },
  "suspended": [
   "virgin-atlantic"

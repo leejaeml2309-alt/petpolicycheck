@@ -2640,46 +2640,19 @@
     "id": "volaris",
     "name": "Volaris",
     "iata": "Y4",
-    "iata_source": "https://www.iata.org/en/about/members/airline-list/volaris/397/",
+    "iata_source": "pcc-airlines-lot-2026.12",
     "page_url": "https://petpolicycheck.com/airlines/volaris.html",
     "cabin": true,
     "hold": true,
-    "cargo": null,
-    "cabin_as_stated": "Yes",
-    "hold_or_cargo_as_stated": "Yes: max 45 kg incl. rigid crate, max height 90 cm; 4 checked pets per flight",
-    "species_allowed": [
-      "dogs",
-      "cats"
-    ],
-    "species_as_stated": "Dogs and cats",
-    "cabin_max_weight": {
-      "kg": null,
-      "lb": null,
-      "as_stated": "To be confirmed with the airline",
-      "scope": null,
-      "notes": null,
-      "conditions": [],
-      "weight_includes": null
-    },
-    "carrier_dimensions_as_stated": "44 × 30 × 19 cm; cats in rigid carriers",
-    "hold_limits_as_stated": "Yes: max 45 kg incl. rigid crate, max height 90 cm; 4 checked pets per flight",
-    "weight_as_stated": "To be confirmed with the airline",
-    "fees": [],
-    "fees_as_stated": "To be confirmed with the airline",
-    "restrictions": {
-      "brachycephalic_as_stated": "To be confirmed with the airline",
-      "breeds_as_stated": "To be confirmed with the airline",
-      "routes_as_stated": "Not available on Frontier-operated flights. Minimum age: To be confirmed with the airline. Official web page and PDF disagree.",
-      "cargo_only_as_stated": null
-    },
-    "service_animals_as_stated": "To be confirmed with the airline",
+    "cargo": false,
+    "cabin_as_stated": "Cabin: Yes (<=12 kg, 44x30x19 cm, up to $192 intl) · Hold: Yes (<=45 kg, up to $190 intl) · Cargo: No",
+    "hold_or_cargo_as_stated": "Cabin: Yes (dogs & cats <=12 kg incl. 44x30x19 cm soft/rigid/bubble carrier; up to 1,650 MXN dom / 192 USD intl). Hold AVIH: Yes (<=45 kg, max height 90 cm, no wheels; up to 1,750 MXN dom / 190 USD intl). Up to 16 pets/flight (6 on Bogotá). Brachycephalic: waiver; dangerous breeds banned.",
     "official_source_urls": [
-      "https://cms.volaris.com/es/informacion-util/servicios-opcionales/viaja-con-tu-mascota/",
-      "https://cms.volaris.com/globalassets/pdfs/esp/terminos-y-condiciones-mascotas.pdf"
+      "https://cms.volaris.com/en/travel-info/optional-services/traveling-with-your-pet/"
     ],
-    "verified_date": "2026-11-07",
+    "verified_date": "2026-12-26",
     "verification_status": "checked",
-    "verification_as_stated": "Checked 7 Nov 2026"
+    "verification_as_stated": "Checked 26 Dec 2026"
   },
   {
     "id": "westjet",
@@ -3009,6 +2982,186 @@
     "hold_or_cargo_as_stated": "Checked hold (AVIH) ≤32 kg; USD 600 / 800 / 1,200 by weight. Dogs to the USA suspended since 1 Feb 2025.",
     "official_source_urls": [
       "https://m.airchina.com.cn/ac/c/invoke/animalInstruction%40pg"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "royal-air-maroc",
+    "name": "Royal Air Maroc",
+    "iata": "AT",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/royal-air-maroc.html",
+    "cabin": true,
+    "hold": true,
+    "cargo": true,
+    "cabin_as_stated": "Cabin: Yes (<=8 kg, 55x40x20 cm, $120 intl) · Hold: Yes (<70 kg, $180-$520 intl) · Cargo: Yes",
+    "hold_or_cargo_as_stated": "Cabin: Yes (dogs, cats, birds, <=8 kg incl. solid carrier 55x40x20 cm, 290 MAD dom / 70 EUR EU-Maghreb / 120 USD-EUR long-haul). Hold AVIH: Yes (<70 kg, tiered fees 60-520 EUR/USD). Cargo: CARGO LIVE (>=70 kg). Strict brachycephalic ban in hold. Service dogs free.",
+    "official_source_urls": [
+      "https://www.royalairmaroc.com/int-en/information/travel-with-animals"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "ethiopian-airlines",
+    "name": "Ethiopian Airlines",
+    "iata": "ET",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/ethiopian-airlines.html",
+    "cabin": true,
+    "hold": true,
+    "cargo": true,
+    "cabin_as_stated": "Cabin: Yes (<=8 kg, 55x40x20 cm, $150 intl) · Hold: Yes (<=45 kg, $370-$500) · Cargo: Yes",
+    "hold_or_cargo_as_stated": "Cabin: Yes (dogs & cats <=8 kg, 55x40x20 cm, $150 intl / $300 ADD->USA / $100 dom). Hold AVIH: Yes (<=45 kg, $370 for 8-32 kg, $500 for 32-45 kg). Cargo: >45 kg. Snub-nosed breeds not accepted. Revised fees effective 20 Jun 2025.",
+    "official_source_urls": [
+      "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "south-african-airways",
+    "name": "South African Airways",
+    "iata": "SA",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/south-african-airways.html",
+    "cabin": false,
+    "hold": true,
+    "cargo": true,
+    "cabin_as_stated": "Cabin: No · Hold: Domestic only (<=23 kg, ZAR 300) · Cargo: Mandatory for all international flights",
+    "hold_or_cargo_as_stated": "Cabin: No (guide/service dogs only). Hold AVIH: Domestic South Africa only (dogs, cats, birds <=23 kg, crate <=1 m x 1 m, ZAR 300 incl. VAT, check-in >=90 min). International & transit transfers: Manifested Cargo (AWB) mandatory.",
+    "official_source_urls": [
+      "https://www.flysaa.com/manage-fly/baggage/checked-baggage/animals"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "egyptair",
+    "name": "EGYPTAIR",
+    "iata": "MS",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/egyptair.html",
+    "cabin": true,
+    "hold": true,
+    "cargo": true,
+    "cabin_as_stated": "Cabin: Yes (<=8 kg, 55x40x20 cm, fee not_published) · Hold: Yes (no CAI transit) · Cargo: Yes (UK/UAE/KE/ZA)",
+    "hold_or_cargo_as_stated": "Cabin: Yes (dogs, cats <=8 kg, 55x40x20 cm, hard or soft kennel, 2/zone; falcons by special rule). Hold AVIH: Yes (rigid crate, 235 cm rec.; >23 kg = 2 pieces; >32 kg banned TN/TZ). CAI AVIH transit SUSPENDED. Cargo only to UK/UAE/KE & to/from ZA. Fees not_published. SVAN free (>=48 h).",
+    "official_source_urls": [
+      "https://www.egyptair.com/en/fly/special-services/Pages/traveling-with-pets.aspx"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "kenya-airways",
+    "name": "Kenya Airways",
+    "iata": "KQ",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/kenya-airways.html",
+    "cabin": false,
+    "hold": false,
+    "cargo": true,
+    "cabin_as_stated": "Cabin: No · Hold: No · Cargo: Mandatory (KQ Live, fee not_published)",
+    "hold_or_cargo_as_stated": "Cabin: No (certified service dogs only, free; ESAs banned). Hold AVIH: No. Cargo: Mandatory for all pets via KQ Cargo (KQ Live). Kenya->USA dogs subject to CDC High-Risk rabies rules.",
+    "official_source_urls": [
+      "https://www.kenya-airways.com/en/plan/baggage-information/pet-carriage/"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "hong-kong-airlines",
+    "name": "Hong Kong Airlines",
+    "iata": "HX",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/hong-kong-airlines.html",
+    "cabin": true,
+    "hold": true,
+    "cargo": true,
+    "cabin_as_stated": "Cabin: Restricted (HKG->NRT/KIX, <=8 kg, 45x37x21 cm) · Hold: Outbound HKG only · Cargo: Inbound HKG",
+    "hold_or_cargo_as_stated": "Cabin: Yes ONLY HKG->NRT/KIX nonstop via Pet Holidays agent (<=8 kg, 45x37x21 cm soft bag, >=7 d notice). Hold AVIH: Outbound from HKG only (excl. Australia). Inbound to HKG: Manifested Cargo mandatory. Brachycephalic & fighting breeds banned. Service dogs free.",
+    "official_source_urls": [
+      "https://www.hongkongairlines.com/en_HK/valueadd/flyingwithpets"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "wingo",
+    "name": "Wingo",
+    "iata": "P5",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/wingo.html",
+    "cabin": true,
+    "hold": false,
+    "cargo": false,
+    "cabin_as_stated": "Cabin: Yes (<=10 kg, 43x33x25 cm, from 70k COP / $60) · Hold: No · Cargo: No",
+    "hold_or_cargo_as_stated": "Cabin ONLY: dogs & cats <=10 kg incl. 100% soft carrier (43x33x25 cm), max 6/flight, min age 8 weeks, from 70,000 COP / 60 USD, >=48 h via call center. NO hold, NO cargo. Excluded: Aruba, Curaçao, Havana. Service dogs <=35 kg free.",
+    "official_source_urls": [
+      "https://www.wingo.com/centro-de-ayuda/viajar-con-mascotas"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "jetsmart",
+    "name": "JetSMART",
+    "iata": "JA",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/jetsmart.html",
+    "cabin": true,
+    "hold": false,
+    "cargo": false,
+    "cabin_as_stated": "Cabin: Yes (<=10 kg, 38x35x22 cm soft only, fee at booking) · Hold: No · Cargo: No",
+    "hold_or_cargo_as_stated": "JetSMART Group (JA Chile, WJ Argentina, JZ Peru, J6 Colombia) — Cabin ONLY: dogs & cats <=10 kg incl. soft carrier (38x35x22 cm, strict height 22 cm), max 4/flight, min age 3 months, direct flights only, no hold, fee not_published (shown at booking). No web check-in.",
+    "official_source_urls": [
+      "https://jetsmart.com/cl/es/minisitios/mascotas-a-bordo"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "ryanair",
+    "name": "Ryanair",
+    "iata": "FR",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/ryanair.html",
+    "cabin": false,
+    "hold": false,
+    "cargo": false,
+    "cabin_as_stated": "Cabin: No · Hold: No · Cargo: No · Assistance dogs: Free (ADI/IGDF, >=48 h, excl. MA/IL)",
+    "hold_or_cargo_as_stated": "NO PETS ALLOWED (cabin, hold, or cargo; no emotional support animals). Recognized guide/assistance dogs ONLY (ADI, Assistance Dogs UK, or IGDF accredited): free in cabin, max 4/flight, intra-EU/EEA & domestic routes ONLY (excluded: Morocco & Israel), pre-book >=48 h online.",
+    "official_source_urls": [
+      "https://help.ryanair.com/hc/en-gb/articles/12890968181521-Does-Ryanair-carry-animals"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "easyjet",
+    "name": "easyJet",
+    "iata": "U2",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/easyjet.html",
+    "cabin": false,
+    "hold": false,
+    "cargo": false,
+    "cabin_as_stated": "Cabin: No · Hold: No · Cargo: No · Assistance dogs: Free (ADI/IGDF, >=48 h, 6 excluded countries)",
+    "hold_or_cargo_as_stated": "NO PETS ALLOWED (cabin, hold, or cargo; no emotional support dogs). Recognized guide/assistance dogs ONLY (ADI or IGDF accredited; comparable EU/CH orgs case-by-case excl. UK): free in cabin, >=48 h advance notice. Excluded routes: Egypt, Israel, Kosovo, Montenegro, Morocco, Turkey.",
+    "official_source_urls": [
+      "https://www.easyjet.com/en/help/boarding-and-flying/special-assistance"
     ],
     "verified_date": "2026-12-26",
     "verification_status": "checked",

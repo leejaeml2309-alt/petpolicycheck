@@ -1047,6 +1047,156 @@
         "ko": "/ko/airlines/air-china.html"
       },
       "has_page": true
+    },
+    {
+      "slug": "royal-air-maroc",
+      "name": "Royal Air Maroc (AT)",
+      "page": "/airlines/royal-air-maroc.html",
+      "pages": {
+        "en": "/airlines/royal-air-maroc.html",
+        "es": "/es/airlines/royal-air-maroc.html",
+        "fr": "/fr/airlines/royal-air-maroc.html",
+        "de": "/de/airlines/royal-air-maroc.html",
+        "it": "/it/airlines/royal-air-maroc.html",
+        "ja": "/ja/airlines/royal-air-maroc.html",
+        "ko": "/ko/airlines/royal-air-maroc.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "ethiopian-airlines",
+      "name": "Ethiopian Airlines (ET)",
+      "page": "/airlines/ethiopian-airlines.html",
+      "pages": {
+        "en": "/airlines/ethiopian-airlines.html",
+        "es": "/es/airlines/ethiopian-airlines.html",
+        "fr": "/fr/airlines/ethiopian-airlines.html",
+        "de": "/de/airlines/ethiopian-airlines.html",
+        "it": "/it/airlines/ethiopian-airlines.html",
+        "ja": "/ja/airlines/ethiopian-airlines.html",
+        "ko": "/ko/airlines/ethiopian-airlines.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "south-african-airways",
+      "name": "South African Airways (SA)",
+      "page": "/airlines/south-african-airways.html",
+      "pages": {
+        "en": "/airlines/south-african-airways.html",
+        "es": "/es/airlines/south-african-airways.html",
+        "fr": "/fr/airlines/south-african-airways.html",
+        "de": "/de/airlines/south-african-airways.html",
+        "it": "/it/airlines/south-african-airways.html",
+        "ja": "/ja/airlines/south-african-airways.html",
+        "ko": "/ko/airlines/south-african-airways.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "egyptair",
+      "name": "EGYPTAIR (MS)",
+      "page": "/airlines/egyptair.html",
+      "pages": {
+        "en": "/airlines/egyptair.html",
+        "es": "/es/airlines/egyptair.html",
+        "fr": "/fr/airlines/egyptair.html",
+        "de": "/de/airlines/egyptair.html",
+        "it": "/it/airlines/egyptair.html",
+        "ja": "/ja/airlines/egyptair.html",
+        "ko": "/ko/airlines/egyptair.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "kenya-airways",
+      "name": "Kenya Airways (KQ)",
+      "page": "/airlines/kenya-airways.html",
+      "pages": {
+        "en": "/airlines/kenya-airways.html",
+        "es": "/es/airlines/kenya-airways.html",
+        "fr": "/fr/airlines/kenya-airways.html",
+        "de": "/de/airlines/kenya-airways.html",
+        "it": "/it/airlines/kenya-airways.html",
+        "ja": "/ja/airlines/kenya-airways.html",
+        "ko": "/ko/airlines/kenya-airways.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "hong-kong-airlines",
+      "name": "Hong Kong Airlines (HX)",
+      "page": "/airlines/hong-kong-airlines.html",
+      "pages": {
+        "en": "/airlines/hong-kong-airlines.html",
+        "es": "/es/airlines/hong-kong-airlines.html",
+        "fr": "/fr/airlines/hong-kong-airlines.html",
+        "de": "/de/airlines/hong-kong-airlines.html",
+        "it": "/it/airlines/hong-kong-airlines.html",
+        "ja": "/ja/airlines/hong-kong-airlines.html",
+        "ko": "/ko/airlines/hong-kong-airlines.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "wingo",
+      "name": "Wingo (P5)",
+      "page": "/airlines/wingo.html",
+      "pages": {
+        "en": "/airlines/wingo.html",
+        "es": "/es/airlines/wingo.html",
+        "fr": "/fr/airlines/wingo.html",
+        "de": "/de/airlines/wingo.html",
+        "it": "/it/airlines/wingo.html",
+        "ja": "/ja/airlines/wingo.html",
+        "ko": "/ko/airlines/wingo.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "jetsmart",
+      "name": "JetSMART (JA)",
+      "page": "/airlines/jetsmart.html",
+      "pages": {
+        "en": "/airlines/jetsmart.html",
+        "es": "/es/airlines/jetsmart.html",
+        "fr": "/fr/airlines/jetsmart.html",
+        "de": "/de/airlines/jetsmart.html",
+        "it": "/it/airlines/jetsmart.html",
+        "ja": "/ja/airlines/jetsmart.html",
+        "ko": "/ko/airlines/jetsmart.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "ryanair",
+      "name": "Ryanair (FR)",
+      "page": "/airlines/ryanair.html",
+      "pages": {
+        "en": "/airlines/ryanair.html",
+        "es": "/es/airlines/ryanair.html",
+        "fr": "/fr/airlines/ryanair.html",
+        "de": "/de/airlines/ryanair.html",
+        "it": "/it/airlines/ryanair.html",
+        "ja": "/ja/airlines/ryanair.html",
+        "ko": "/ko/airlines/ryanair.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "easyjet",
+      "name": "easyJet (U2)",
+      "page": "/airlines/easyjet.html",
+      "pages": {
+        "en": "/airlines/easyjet.html",
+        "es": "/es/airlines/easyjet.html",
+        "fr": "/fr/airlines/easyjet.html",
+        "de": "/de/airlines/easyjet.html",
+        "it": "/it/airlines/easyjet.html",
+        "ja": "/ja/airlines/easyjet.html",
+        "ko": "/ko/airlines/easyjet.html"
+      },
+      "has_page": true
     }
   ]
 }
