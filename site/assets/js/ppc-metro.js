@@ -75,12 +75,12 @@
   /* 2026-12-23 (Marc): "Country maps" station points dynamically to the current country's *-map.html (localized if available, else EN), fallback usa-map.html */
   var COUNTRY_MAPS = { australia: 1, canada: 1, france: 1, germany: 1, italy: 1, japan: 1, mexico: 1, netherlands: 1, philippines: 1, portugal: 1, "south-korea": 1, spain: 1, switzerland: 1, uk: 1, usa: 1, singapore: 1, "new-zealand": 1 , india: 1, thailand: 1, uae: 1, ireland: 1, greece: 1, austria: 1, belgium: 1, brazil: 1, turkey: 1, taiwan: 1, "hong-kong": 1, "costa-rica": 1, "colombia": 1, "south-africa": 1, "morocco": 1 };
   var MAP_LOCALES = {
-    es: { australia: 1, canada: 1, france: 1, germany: 1, italy: 1, japan: 1, mexico: 1, philippines: 1, "south-korea": 1, spain: 1, uk: 1, usa: 1, portugal: 1, switzerland: 1, netherlands: 1, singapore: 1, "new-zealand": 1, brazil: 1, turkey: 1, taiwan: 1 },
-    fr: { australia: 1, canada: 1, france: 1, germany: 1, italy: 1, japan: 1, mexico: 1, "south-korea": 1, spain: 1, uk: 1, usa: 1, portugal: 1, switzerland: 1, netherlands: 1, singapore: 1, "new-zealand": 1, brazil: 1, turkey: 1, taiwan: 1 },
-    de: { australia: 1, canada: 1, france: 1, germany: 1, italy: 1, japan: 1, mexico: 1, "south-korea": 1, spain: 1, uk: 1, usa: 1, portugal: 1, switzerland: 1, netherlands: 1, singapore: 1, "new-zealand": 1, brazil: 1, turkey: 1, taiwan: 1 },
-    it: { australia: 1, canada: 1, france: 1, germany: 1, italy: 1, japan: 1, mexico: 1, "south-korea": 1, spain: 1, uk: 1, usa: 1, portugal: 1, switzerland: 1, netherlands: 1, singapore: 1, "new-zealand": 1, brazil: 1, turkey: 1, taiwan: 1 },
-    ja: { australia: 1, canada: 1, france: 1, germany: 1, italy: 1, japan: 1, mexico: 1, "south-korea": 1, spain: 1, uk: 1, usa: 1, portugal: 1, switzerland: 1, netherlands: 1, singapore: 1, "new-zealand": 1, brazil: 1, turkey: 1, taiwan: 1 },
-    ko: { portugal: 1, switzerland: 1, netherlands: 1, ireland: 1, greece: 1, austria: 1, belgium: 1, singapore: 1, "new-zealand": 1, brazil: 1, turkey: 1 }
+    es: { australia: 1, canada: 1, france: 1, germany: 1, italy: 1, japan: 1, mexico: 1, philippines: 1, "south-korea": 1, spain: 1, uk: 1, usa: 1, portugal: 1, switzerland: 1, netherlands: 1, ireland: 1, greece: 1, austria: 1, belgium: 1, singapore: 1, "new-zealand": 1, india: 1, thailand: 1, uae: 1, brazil: 1, turkey: 1, taiwan: 1, "hong-kong": 1, "costa-rica": 1, colombia: 1, "south-africa": 1, morocco: 1 },
+    fr: { australia: 1, canada: 1, france: 1, germany: 1, italy: 1, japan: 1, mexico: 1, "south-korea": 1, spain: 1, uk: 1, usa: 1, portugal: 1, switzerland: 1, netherlands: 1, ireland: 1, greece: 1, austria: 1, belgium: 1, singapore: 1, "new-zealand": 1, india: 1, thailand: 1, uae: 1, brazil: 1, turkey: 1, taiwan: 1, "hong-kong": 1, "costa-rica": 1, colombia: 1, "south-africa": 1, morocco: 1 },
+    de: { australia: 1, canada: 1, france: 1, germany: 1, italy: 1, japan: 1, mexico: 1, "south-korea": 1, spain: 1, uk: 1, usa: 1, portugal: 1, switzerland: 1, netherlands: 1, ireland: 1, greece: 1, austria: 1, belgium: 1, singapore: 1, "new-zealand": 1, india: 1, thailand: 1, uae: 1, brazil: 1, turkey: 1, taiwan: 1, "hong-kong": 1, "costa-rica": 1, colombia: 1, "south-africa": 1, morocco: 1 },
+    it: { australia: 1, canada: 1, france: 1, germany: 1, italy: 1, japan: 1, mexico: 1, "south-korea": 1, spain: 1, uk: 1, usa: 1, portugal: 1, switzerland: 1, netherlands: 1, ireland: 1, greece: 1, austria: 1, belgium: 1, singapore: 1, "new-zealand": 1, india: 1, thailand: 1, uae: 1, brazil: 1, turkey: 1, taiwan: 1, "hong-kong": 1, "costa-rica": 1, colombia: 1, "south-africa": 1, morocco: 1 },
+    ja: { australia: 1, canada: 1, france: 1, germany: 1, italy: 1, japan: 1, mexico: 1, "south-korea": 1, spain: 1, uk: 1, usa: 1, portugal: 1, switzerland: 1, netherlands: 1, ireland: 1, greece: 1, austria: 1, belgium: 1, singapore: 1, "new-zealand": 1, india: 1, thailand: 1, uae: 1, brazil: 1, turkey: 1, taiwan: 1, "hong-kong": 1, "costa-rica": 1, colombia: 1, "south-africa": 1, morocco: 1 },
+    ko: { austria: 1, belgium: 1, brazil: 1, colombia: 1, "costa-rica": 1, greece: 1, "hong-kong": 1, india: 1, ireland: 1, morocco: 1, netherlands: 1, "new-zealand": 1, portugal: 1, singapore: 1, "south-africa": 1, switzerland: 1, taiwan: 1, thailand: 1, turkey: 1, uae: 1 }
   };
   (function () {
     var bp = basePath();
@@ -645,7 +645,7 @@
   }
   injectCss("ppc-maps-line-css", [
     "#ppc-metro.ppc-metro--maps .ppc-metro__where{display:none!important}",
-    "#ppc-metro.ppc-metro--maps .ppc-al__wrap{overflow:hidden;-webkit-mask-image:none;mask-image:none;flex:1 1 auto;min-width:0}",
+    "#ppc-metro.ppc-metro--maps .ppc-al__wrap{overflow-x:auto;overflow-y:hidden;-webkit-mask-image:none;mask-image:none;flex:1 1 auto;min-width:0}",
     "#ppc-metro.ppc-metro--maps .ppc-al{width:100%;min-width:0;padding:0 2px;margin:0}",
     "#ppc-metro.ppc-metro--maps .ppc-al__st{flex:1 1 auto;min-width:0}",
     "#ppc-metro.ppc-metro--maps .ppc-al__st a{padding:0 5px}",

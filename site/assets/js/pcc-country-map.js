@@ -373,7 +373,19 @@
       var lb = apHasGuide(b.code) ? 0 : 1;
       return la - lb;
     });
-    if (!z.a && list.length > 12) list = list.slice(0, 12);
+    var isUsaOverview = !!(C.stateRules && !z.a);
+    if (isUsaOverview) {
+      var MAJOR_US = ['JFK', 'DEN', 'LAX', 'MIA', 'SEA', 'IAH'];
+      var byCode = {};
+      for (var ui = 0; ui < list.length; ui++) byCode[list[ui].code] = list[ui];
+      var picked = [];
+      for (var mi = 0; mi < MAJOR_US.length; mi++) {
+        if (byCode[MAJOR_US[mi]]) picked.push(byCode[MAJOR_US[mi]]);
+      }
+      if (picked.length) list = picked;
+    } else if (!z.a && list.length > 12) {
+      list = list.slice(0, 12);
+    }
     var title = P2.airportsTitle;
     if (!list.length) {
       var fallback = airportsFor(null).slice().sort(function (a, b) {
@@ -386,10 +398,30 @@
       '</div>';
     }
     var hasLive = list.some(function (a) { return apHasGuide(a.code); });
+    var usaExtraHtml = '';
+    if (isUsaOverview) {
+      var US_ALL_NOTE = {
+        en: ['The 48 other US airport sheets (50/50 states) are available by clicking any state on the map or in the list below.', 'View all airports →'],
+        fr: ['Les 48 autres fiches aéroports américains (50/50 États) sont accessibles en cliquant sur chaque État sur la carte ou dans la liste ci-dessous.', 'Voir tous les aéroports →'],
+        es: ['Las otras 48 fichas de aeropuertos de EE. UU. (50/50 estados) están disponibles haciendo clic en cada estado del mapa o en la lista inferior.', 'Ver todos los aeropuertos →'],
+        de: ['Die 48 weiteren US-Flughafen-Steckbriefe (50/50 Bundesstaaten) sind per Klick auf jeden Bundesstaat auf der Karte oder in der Liste unten abrufbar.', 'Alle Flughäfen ansehen →'],
+        it: ['Le altre 48 schede degli aeroporti statunitensi (50/50 Stati) sono accessibili cliccando su ogni Stato sulla mappa o nell’elenco qui sotto.', 'Vedi tutti gli aeroporti →'],
+        ja: ['他の48の米国空港ガイド（全50州対応）は、地図上の各州をクリックするか下のリストからご覧いただけます。', 'すべての空港を見る →'],
+        ko: ['나머지 48개 미국 공항 가이드(50개 주 전체)는 지도에서 각 주를 클릭하거나 아래 목록에서 확인하실 수 있습니다.', '모든 공항 보기 →']
+      };
+      var uLang = C.lang || 'en';
+      var uMsg = US_ALL_NOTE[uLang] || US_ALL_NOTE.en;
+      var allApHref = (['fr', 'es', 'it', 'de', 'ja', 'ko'].indexOf(uLang) >= 0) ? '/' + uLang + '/airport/' : '/airport/';
+      usaExtraHtml = '<div class="pcc2-us-all-note">' +
+        '<p>' + esc(uMsg[0]) + '</p>' +
+        '<a class="pcc2-us-all-link" href="' + esc(allApHref) + '">' + esc(uMsg[1]) + '</a>' +
+      '</div>';
+    }
     return '<div class="pcc2-mp-block">' +
       '<h3>' + esc(title) + '</h3>' +
       (hasLive ? '<p class="pcc2-mp-note">' + esc(P2.airportsNote) + '</p>' : '') +
       renderAirportsCards(list, s && s.ap ? s.ap : null) +
+      usaExtraHtml +
     '</div>';
   }
 

@@ -1103,3 +1103,48 @@ body.pcc2-hub .ppc-yard__legend li:hover span:last-child{color:#f3d585 !importan
 @media (max-width: 420px) {
   #ppc-metro.ppc-metro--al:not(.ppc-metro--mil) .ppc-metro__bar { column-gap: 6px !important; }
 }
+
+/* 2026-12-26 MAPS32: generous clearance before > / < scroll cues so no country code ever brushes the chevron */
+#ppc-metro.ppc-metro--maps.ppc-metro--al .ppc-al__scroller.has-next,
+#ppc-metro.ppc-metro--maps .ppc-al__scroller.has-next {
+  padding-right: 44px !important;
+  box-sizing: border-box !important;
+}
+#ppc-metro.ppc-metro--maps.ppc-metro--al .ppc-al__scroller.has-prev,
+#ppc-metro.ppc-metro--maps .ppc-al__scroller.has-prev {
+  padding-left: 44px !important;
+  box-sizing: border-box !important;
+}
+#ppc-metro.ppc-metro--maps.ppc-metro--al .ppc-al__scroller .ppc-al__wrap,
+#ppc-metro.ppc-metro--maps .ppc-al__scroller .ppc-al__wrap {
+  width: auto !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+#ppc-metro.ppc-metro--maps.ppc-metro--al .ppc-al__scroller.has-next .ppc-al__wrap,
+#ppc-metro.ppc-metro--maps .ppc-al__scroller.has-next .ppc-al__wrap {
+  -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 16px), transparent 100%) !important;
+  mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 16px), transparent 100%) !important;
+}
+#ppc-metro.ppc-metro--maps.ppc-metro--al .ppc-al__scroller.has-prev .ppc-al__wrap,
+#ppc-metro.ppc-metro--maps .ppc-al__scroller.has-prev .ppc-al__wrap {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 100%) !important;
+  mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 100%) !important;
+}
+#ppc-metro.ppc-metro--maps.ppc-metro--al .ppc-al__scroller.has-prev.has-next .ppc-al__wrap,
+#ppc-metro.ppc-metro--maps .ppc-al__scroller.has-prev.has-next .ppc-al__wrap {
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%) !important;
+  mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%) !important;
+}
+#ppc-metro.ppc-metro--maps.ppc-metro--al .ppc-al__cue--next,
+#ppc-metro.ppc-metro--maps .ppc-al__cue--next {
+  width: 34px !important;
+  justify-content: flex-end !important;
+  background: linear-gradient(270deg, #071330 0%, #071330 82%, rgba(7, 19, 48, 0) 100%) !important;
+}
+#ppc-metro.ppc-metro--maps.ppc-metro--al .ppc-al__cue--prev,
+#ppc-metro.ppc-metro--maps .ppc-al__cue--prev {
+  width: 34px !important;
+  justify-content: flex-start !important;
+  background: linear-gradient(90deg, #071330 0%, #071330 82%, rgba(7, 19, 48, 0) 100%) !important;
+}

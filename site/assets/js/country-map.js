@@ -37,6 +37,7 @@ function el(tag, attrs){
 function buildSwitcher(){
   const host = document.getElementById('map-switch');
   if(!host) return;
+  if(host.querySelectorAll('a.msw-tab').length >= 32) return;
   /* US-tourist popularity order (Marc 2026-11-12); only maps that exist in the page language.
      Dominican Republic (after France), Portugal and Greece (after Germany) join once their pages exist. */
   const path=(location.pathname||'');
