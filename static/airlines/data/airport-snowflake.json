@@ -2796,5 +2796,215 @@
       "text": "NO PETS ALLOWED (cabin, hold, or cargo; no emotional support dogs). Recognized guide/assistance dogs ONLY (ADI or IGDF accredited; comparable EU/CH orgs case-by-case excl. UK): free in cabin, >=48 h advance notice. Excluded routes: Egypt, Israel, Kosovo, Montenegro, Morocco, Turkey.",
       "snub": "not_applicable (no pets carried)"
     }
+  },
+  {
+    "slug": "norwegian",
+    "name": "Norwegian",
+    "status": "verified",
+    "verified": "Last verified Dec 26, 2026",
+    "source": "https://www.norwegian.com/en/travel-info/baggage/travelling-with-pets/",
+    "summary": "Cabin: Yes (<=8 kg, 55-75 EUR) · Hold: Yes (125x81x86 cm, 150-180 EUR) · Cargo: No",
+    "cabin": {
+      "status": "Yes",
+      "pets_in_cabin": "Yes — Dogs, cats",
+      "species": "Dogs, cats",
+      "weight": "8 kg (17.6 lb) combined",
+      "dims": "43 × 31 × 20 cm",
+      "fee": "Online: 55 - 75 EUR per animal, each way · Airport: 60 - 85 EUR per animal, each way"
+    },
+    "hold": {
+      "status": "Yes",
+      "text": "Cabin: Yes (dogs/cats, <=8 kg incl. 43x31x20 cm bag, 55-75 EUR online / 60-85 EUR airport, max 2/flight, Schengen/EU excl. IS; Svalbard dogs only). Hold AVIH: Yes (125x81x86 cm, no weight limit, 150-180 EUR online / 170-200 EUR airport, Schengen/EU excl. IE & IS; Norway connections via OSL/BGO/TRD 1-2h). Brachycephalic: release form required. Service dogs: free (excl. UK connections).",
+      "snub": "Brachycephalic (snub-nosed) dogs and cats are NOT banned outright, but owners must sign a risk release form at check-in acknowledging respiratory/overheating risks."
+    }
+  },
+  {
+    "slug": "wizz-air",
+    "name": "Wizz Air",
+    "status": "verified",
+    "verified": "Last verified Dec 26, 2026",
+    "source": "https://www.wizzair.com/en-gb/help-centre/booking-modification/special-assistance",
+    "summary": "Cabin: No (guide/assistance dogs only, max 1/flight) · Hold: No · Cargo: No",
+    "cabin": {
+      "status": "No",
+      "pets_in_cabin": "No ordinary pets in cabin (qualified service dogs only)",
+      "species": "Service dogs only",
+      "weight": null,
+      "dims": null,
+      "fee": "Not applicable"
+    },
+    "hold": {
+      "status": "No",
+      "text": "NO PETS ALLOWED (cabin, hold, or cargo; no Emotional Support Animals). Certified guide & assistance dogs ONLY (per Decree No. 27/2009): free in cabin on intra-EU and EU-to-non-EU flights, max 1 dog/flight, must not occupy a seat, submit certificate + travel docs >=48 h before departure.",
+      "snub": "not_applicable (no pets carried)"
+    }
+  },
+  {
+    "slug": "airbaltic",
+    "name": "airBaltic",
+    "status": "verified",
+    "verified": "Last verified Dec 26, 2026",
+    "source": "https://www.airbaltic.com/en/assisted-travel/travelling-with-pets",
+    "summary": "Cabin: Yes (<=8 kg, 70 EUR) · Hold: Yes (<=75 kg, 130-220 EUR) · Cargo: airBaltic Cargo",
+    "cabin": {
+      "status": "Yes",
+      "pets_in_cabin": "Yes — Dogs, cats",
+      "species": "Dogs, cats",
+      "weight": "8 kg (17.6 lb) combined",
+      "dims": "55 × 40 × 23 cm",
+      "fee": "Per direction: 70 EUR per crate per direction (non-refundable; separate fee if layover >24 h)"
+    },
+    "hold": {
+      "status": "Yes",
+      "text": "Cabin: Yes (dogs/cats >=15 wks, <=8 kg incl. 55x40x23 cm carrier, 70 EUR/way). Hold AVIH: Yes (<=75 kg, <=39 kg to/from AMS, 84x142x84 cm, 130 EUR <=32 kg / 220 EUR 33-75 kg). Cargo: airBaltic Cargo (>75 kg or rabbits/birds; EU auth 067731). Assistance dogs: free (ADI/IGDF/ADEu/EGDFEF only; DOT form/self-training rejected).",
+      "snub": "not_published on official pet policy page"
+    }
+  },
+  {
+    "slug": "saudia",
+    "name": "Saudia",
+    "status": "verified",
+    "verified": "Last verified Dec 26, 2026",
+    "source": "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets",
+    "summary": "Cabin: Cats only (<=5 kg, $100) · Hold: Yes ($300; no US dogs) · Cargo: Required for US dogs",
+    "cabin": {
+      "status": "Yes",
+      "pets_in_cabin": "Yes — Cats",
+      "species": "Cats",
+      "weight": "5 kg (11 lb) combined",
+      "dims": "52.5 × 32.5 × 40 cm",
+      "fee": "Domestic and intl excl us ca: 100 USD · Us and canada: not_published on main page (check regional pages / sales office)"
+    },
+    "hold": {
+      "status": "Yes",
+      "text": "Cabin: Yes (cats <=5 kg incl. 52.5x32.5x40 cm container, $100 USD dom/intl excl. US/CA, direct routes). Hold AVIH: Yes ($300 USD excl. US/CA, direct routes). Cargo: Mandatory for ALL dogs to USA (CDC Dog Import Form, >=6 mo, microchip). Mandatory Saudi NAAMA portal (naama.sa) registration. Visual/hearing service dogs allowed.",
+      "snub": "not_published on official pet policy page"
+    }
+  },
+  {
+    "slug": "oman-air",
+    "name": "Oman Air",
+    "status": "verified",
+    "verified": "Last verified Dec 26, 2026",
+    "source": "https://www.omanair.com/en/travelling-w-pets",
+    "summary": "Cabin: No · Hold: Yes (<=75 kg, $113-$750) · Cargo: Oman Air Cargo (MCT LAC)",
+    "cabin": {
+      "status": "No",
+      "pets_in_cabin": "No ordinary pets in cabin (qualified service dogs only)",
+      "species": "Service dogs only",
+      "weight": null,
+      "dims": null,
+      "fee": "Not applicable"
+    },
+    "hold": {
+      "status": "Yes",
+      "text": "Cabin: NO pets in cabin (special rules for service/rescue dogs). Hold AVIH: Yes (<=75 kg / <=292 cm, max 2 kennels/guest; 3 tiers: <=23 kg $113-$219, <=45 kg $250-$375, <=75 kg $313-$750; rigid bolted fiberglass/plastic kennel). Cargo: Oman Air Cargo (>75 kg / >292 cm / unaccompanied; 2,500 sqm MCT Live Animals Centre). Oman entry bans 16 dog breeds + requires Bayan permit & RNATT 3-12 mo.",
+      "snub": "Boxer banned on Oman import list; full airline brachycephalic hold list not_published beyond Oman's 16 banned dog breeds."
+    }
+  },
+  {
+    "slug": "royal-jordanian",
+    "name": "Royal Jordanian",
+    "status": "verified",
+    "verified": "Last verified Dec 26, 2026",
+    "source": "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets",
+    "summary": "Cabin: Yes (<=7 kg, <=5h30, $60-$185) · Hold: Yes (<=45 kg, $60-$800) · Cargo: >45 kg manual",
+    "cabin": {
+      "status": "Yes",
+      "pets_in_cabin": "Yes — Dogs, cats, falcons (gulf/limited occasions)",
+      "species": "Dogs, cats, falcons (gulf/limited occasions)",
+      "weight": "7 kg (15.4 lb) combined",
+      "dims": "50 × 40 × 26 cm",
+      "fee": "Aqaba station: 60 USD · Jordan beirut: 75 USD · Middle east: 85 USD · Europe 1 ath ist lca: 100 - 135 USD · Europe 2 tas bom: 160 - 185 USD · Falcons: 3x normal excess baggage rate (window seat; max 10 narrowbody / 15 widebody)"
+    },
+    "hold": {
+      "status": "Yes",
+      "text": "Cabin: Yes (Economy only, dogs/cats <=7 kg incl. 50x40x26 cm crate, max flight 5h30, max 2/flight, $60-$185; falcons allowed under special rules). Hold AVIH: Yes (<=45 kg, max 4/aircraft, $60-$800 by zone/size; >45 kg manual). Strict brachycephalic AVIH ban (23 dog breeds + 3 cat breeds); rodents banned. Book via sales office/call center >=48 h (no web/app booking).",
+      "snub": "Strict ban on snub-nosed / brachycephalic cats and dogs (and mixes) in the hold (AVIH)."
+    }
+  },
+  {
+    "slug": "azul",
+    "name": "Azul Brazilian Airlines",
+    "status": "verified",
+    "verified": "Last verified Dec 26, 2026",
+    "source": "https://www.voeazul.com.br/br/pt/sua-viagem/pet-na-cabine",
+    "summary": "Cabin: Yes (<=10 kg, $55-$300) · Hold: No · Cargo: Not published",
+    "cabin": {
+      "status": "Yes",
+      "pets_in_cabin": "Yes — Dogs, cats",
+      "species": "Dogs, cats",
+      "weight": "10 kg (22 lb) combined",
+      "dims": "43 × 31.5 × 20 cm",
+      "fee": "Domestic and south america: R$ 300 - R$ 320 (or USD 55 / EUR 55 / ARS 55,000) per segment · Usa and europe economy: R$ 1,400 (or USD 250 / EUR 250 / ARS 300,000) per segment · Usa and europe business: R$ 1,650 (or USD 300 / EUR 300 / ARS 400,000) per segment"
+    },
+    "hold": {
+      "status": "No",
+      "text": "Cabin ONLY (NO hold AVIH): dogs & cats >=4 mo (>=6 mo USA), <=10 kg incl. 43x31.5x20 cm rigid/flexible carrier, max 3/flight domestic; R$300-320/$55 dom/SA, R$1,400/$250 Econ & R$1,650/$300 Bus US/EU. CRITICAL: NO dogs (even guide/service dogs) on Brazil->USA flights (cats OK); NO animals SA/CA->Curacao; no codeshare/interline; no ESA.",
+      "snub": "not_published on official cabin pet page"
+    }
+  },
+  {
+    "slug": "garuda-indonesia",
+    "name": "Garuda Indonesia",
+    "status": "verified",
+    "verified": "Last verified Dec 26, 2026",
+    "source": "https://www.garuda-indonesia.com/id/en/garuda-indonesia-experience/baggage-info",
+    "summary": "Cabin: Not published · Hold: Contact airline · Cargo: Garuda Indonesia Cargo",
+    "cabin": {
+      "status": "Check",
+      "pets_in_cabin": "Not published officially",
+      "species": "Not published officially",
+      "weight": "Not published officially",
+      "dims": null,
+      "fee": "Not published officially"
+    },
+    "hold": {
+      "status": "Check",
+      "text": "Cargo (Verified): Garuda Indonesia Cargo ships pets & live animals via Regulated Agent (RA) with Air Waybill, Shipper's Certification for Live Animal, CITES (if applicable), official quarantine clearance & CGK Live Animal Room. Cabin & Hold AVIH passenger weights/fees: not_published in accessible official text (confirm with Garuda Indonesia).",
+      "snub": "not_published on official Garuda Indonesia Cargo pages"
+    }
+  },
+  {
+    "slug": "malaysia-airlines",
+    "name": "Malaysia Airlines",
+    "status": "verified",
+    "verified": "Last verified Dec 26, 2026",
+    "source": "https://www.malaysiaairlines.com/content/dam/mas/pdf/2020-General%20Conditions-of-Carriage%20-%20Malaysia-Airlines.pdf",
+    "summary": "Cabin: No (guide dogs free) · Hold: Yes (excess baggage) · Cargo: MASkargo MK Live",
+    "cabin": {
+      "status": "No",
+      "pets_in_cabin": "No ordinary pets in cabin (qualified service dogs only)",
+      "species": "Service dogs only",
+      "weight": null,
+      "dims": null,
+      "fee": "Not applicable"
+    },
+    "hold": {
+      "status": "Yes",
+      "text": "Cabin: NO pets in cabin (GCC Art. 9.11.2; guide dogs for sight/hearing impairments free under Art. 9.11.3). Hold AVIH: Yes (dogs, cats, birds; charged as excess baggage, no interline, IATA LAR >=16% ventilation). Cargo: MASkargo MK Live (KUL Animal Hotel). Snub-nosed dogs banned; puppies <8 weeks banned; live pigs excluded.",
+      "snub": "Snub-nosed (brachycephalic) dog breeds are NOT accepted due to health and safety concerns (AskMH official FAQ)."
+    }
+  },
+  {
+    "slug": "scoot",
+    "name": "Scoot",
+    "status": "verified",
+    "verified": "Last verified Dec 26, 2026",
+    "source": "https://www.flyscoot.com/en/plan/before-you-fly/travel-information",
+    "summary": "Cabin: No (service/hearing dogs only, max 2/flight) · Hold: No · Cargo: No",
+    "cabin": {
+      "status": "No",
+      "pets_in_cabin": "No ordinary pets in cabin (qualified service dogs only)",
+      "species": "Service dogs only",
+      "weight": null,
+      "dims": null,
+      "fee": "Not applicable"
+    },
+    "hold": {
+      "status": "No",
+      "text": "NO PETS ALLOWED (cabin, hold, or cargo). Service & Hearing Assistance dogs ONLY (for passengers with visual or hearing impairments): up to 2 service dogs in cabin (max 2 assistance animals/flight), notify Call Centre at booking or >=48 h prior, mandatory Meet & Assist if unaccompanied.",
+      "snub": "not_applicable (no pets carried)"
+    }
   }
 ]
