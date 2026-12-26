@@ -14,7 +14,7 @@
     "site/assets/js/australia-map-geo.js",
     "site/assets/js/philippines-map-geo.js"
   ],
-  "count": 242,
+  "count": 245,
   "airports": [
     {
       "iata": "AUH",
@@ -1116,6 +1116,13 @@
       "source": "site/assets/js/south-korea-map-geo.js"
     },
     {
+      "iata": "CMN",
+      "country": "MA",
+      "city": "Casablanca / Nouaceur",
+      "name": "Mohammed V International Airport",
+      "source": "site/airport/CMN/meta.json"
+    },
+    {
       "iata": "CUN",
       "country": "MX",
       "city": "Cancún",
@@ -1709,6 +1716,20 @@
       "city": "Tampa",
       "name": "Tampa International",
       "source": "site/assets/js/usa-airports.js"
+    },
+    {
+      "iata": "CPT",
+      "country": "ZA",
+      "city": "Cape Town",
+      "name": "Cape Town International Airport",
+      "source": "site/airport/CPT/meta.json"
+    },
+    {
+      "iata": "JNB",
+      "country": "ZA",
+      "city": "Johannesburg / Kempton Park",
+      "name": "O.R. Tambo International Airport",
+      "source": "site/airport/JNB/meta.json"
     }
   ]
 }
