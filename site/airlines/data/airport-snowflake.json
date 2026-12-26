@@ -2496,5 +2496,110 @@
       "text": "Hold (AVIH) ≤75 kg, max 102 × 69 × 76 cm IATA kennel (HV EUR 77 / TO from EUR 100). Cargo not published officially.",
       "snub": "Snub-nosed cabin only; fighting breeds banned."
     }
+  },
+  {
+    "slug": "starlux",
+    "name": "STARLUX Airlines",
+    "status": "verified",
+    "verified": "Last verified Dec 26, 2026",
+    "source": "https://www.starlux-airlines.com/en-US/booking/animal/carriage-of-live-animals",
+    "summary": "Cabin: No (service animals only) · Hold (AVIH): Yes (dogs, cats, rabbits ≤50 kg; 2 or 4 overpiece charges) · STARLUX-operated flights only · PHX ban Apr 1–Oct 31",
+    "cabin": {
+      "status": "No",
+      "pets_in_cabin": "No (qualified service animals only)",
+      "species": "Service animals only in cabin",
+      "weight": null,
+      "dims": null,
+      "fee": "Not applicable"
+    },
+    "hold": {
+      "status": "Yes",
+      "text": "Checked hold (AVIH) for dogs, cats & rabbits ≥10 weeks, ≤50 kg (110 lb) pet + container, L+W+H ≤292 cm. Fee = 2 overpiece charges (≤32 kg) or 4 (32–50 kg) for tickets issued on/after 1 Sep 2026. STARLUX-operated international flights only; PHX prohibited Apr 1–Oct 31.",
+      "snub": "Dangerous breeds banned all year; snub-nosed dogs/cats seasonal windows only, banned year-round via SE/South Asia."
+    }
+  },
+  {
+    "slug": "icelandair",
+    "name": "Icelandair",
+    "status": "verified",
+    "verified": "Last verified Dec 26, 2026",
+    "source": "https://www.icelandair.com/support/special-assistance/animal-transportation",
+    "summary": "Cabin: No (certified service dogs only) · Hold: No on international flights (since Nov 1, 2024) · Cargo: Unavailable — domestic Iceland hold only",
+    "cabin": {
+      "status": "No",
+      "pets_in_cabin": "No (specially trained, certified service dogs only)",
+      "species": "Certified service dogs only in cabin",
+      "weight": null,
+      "dims": null,
+      "fee": "Not applicable"
+    },
+    "hold": {
+      "status": "No",
+      "text": "No animal transport on international flights (hold unavailable internationally since 1 November 2024). Domestic Iceland only: ≤50 kg, crate ≤92 × 64 × 71 cm, ISK 7,500 per crate. Icelandair Cargo animal service unavailable.",
+      "snub": null
+    }
+  },
+  {
+    "slug": "el-al",
+    "name": "EL AL",
+    "status": "verified",
+    "verified": "Last verified Dec 26, 2026",
+    "source": "https://www.elal.com/eng/baggage/pets",
+    "summary": "Cabin: Yes (dogs, cats, exotic birds ≤9 kg incl. cage) · Hold (AVIH): Yes (9–100 kg) · Cargo: EL AL Cargo · No cabin to London/Dubai",
+    "cabin": {
+      "status": "Yes",
+      "pets_in_cabin": "Yes — dogs, cats & exotic birds ≤9 kg (19.8 lb) pet + cage",
+      "species": "Dogs, cats, exotic birds",
+      "weight": "9 kg (19.8 lb) combined",
+      "dims": "By aircraft/class, e.g. 787 Economy 43 × 17.78 × 17.78 cm; 737 Economy 41 × 38 × 17.7 cm",
+      "fee": "USD 150 (North America / Far East) · USD 100 (Europe / Middle East)"
+    },
+    "hold": {
+      "status": "Yes",
+      "text": "Checked hold (AVIH) for dogs & cats, usually 9–100 kg combined. USD 250 (9–50 kg) / USD 450 (50–100 kg) North America / Far East. 737: cage height ≤80 cm.",
+      "snub": "Snub-nosed dog and cat breeds not approved in the hold or as cargo."
+    }
+  },
+  {
+    "slug": "vietnam-airlines",
+    "name": "Vietnam Airlines",
+    "status": "verified",
+    "verified": "Last verified Dec 26, 2026",
+    "source": "https://www.vietnamairlines.com/us/en/travel-information/special-services/traveling-with-pet",
+    "summary": "Cabin: Yes (dogs & cats ≤6 kg, 35 × 30 × 20 cm) · Hold (AVIH): Yes (≤32 kg) · Cargo: Vietnam Airlines Cargo · Dogs not carried Vietnam ↔ USA",
+    "cabin": {
+      "status": "Yes",
+      "pets_in_cabin": "Yes — dogs & cats ≥10 weeks, ≤6 kg (13.2 lb) pet + carrier",
+      "species": "Dogs and cats",
+      "weight": "6 kg (13.2 lb) combined",
+      "dims": "35 × 30 × 20 cm soft carrier",
+      "fee": "Zone D (incl. USA) USD 650 per sector, excl. VAT"
+    },
+    "hold": {
+      "status": "Yes",
+      "text": "Checked hold (AVIH) for dogs, cats & ornamental birds ≤32 kg pet + cage; zone D USD 350 (≤9 kg) / 450 (9–16 kg) / 550 (16–32 kg). >32 kg cargo. Dogs not transported between Vietnam and the USA; Australia not accepted.",
+      "snub": "Listed snub-nosed and fighting breeds not allowed (official PDF list)."
+    }
+  },
+  {
+    "slug": "air-china",
+    "name": "Air China",
+    "status": "verified",
+    "verified": "Last verified Dec 26, 2026",
+    "source": "https://m.airchina.com.cn/ac/c/invoke/animalInstruction%40pg",
+    "summary": "Cabin: Yes (dogs & cats ≥6 months, soft crate 35 × 28 × 24 cm, CNY 1,399) · Hold (AVIH): Yes (≤32 kg) · Dogs to the USA suspended since Feb 1, 2025",
+    "cabin": {
+      "status": "Yes",
+      "pets_in_cabin": "Yes — dogs & cats ≥6 months, soft-sided crate ≤35 × 28 × 24 cm",
+      "species": "Dogs and cats",
+      "weight": "Not published officially",
+      "dims": "35 × 28 × 24 cm soft crate",
+      "fee": "CNY 1,399 per pet per segment"
+    },
+    "hold": {
+      "status": "Yes",
+      "text": "Checked hold (AVIH) for dogs & cats ≤32 kg combined: USD 600 (2–8 kg) / 800 (8–23 kg) / 1,200 (23–32 kg). Not on A319 / A320 / 737-8MAX / ARJ21-700. Dogs to the USA temporarily suspended since 1 Feb 2025.",
+      "snub": "Aggressive cats/dogs and short-snout breeds not accepted in checked baggage."
+    }
   }
 ]

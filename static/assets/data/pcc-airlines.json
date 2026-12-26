@@ -972,6 +972,81 @@
         "ko": "/ko/airlines/transavia.html"
       },
       "has_page": true
+    },
+    {
+      "slug": "starlux",
+      "name": "STARLUX Airlines (JX)",
+      "page": "/airlines/starlux.html",
+      "pages": {
+        "en": "/airlines/starlux.html",
+        "es": "/es/airlines/starlux.html",
+        "fr": "/fr/airlines/starlux.html",
+        "de": "/de/airlines/starlux.html",
+        "it": "/it/airlines/starlux.html",
+        "ja": "/ja/airlines/starlux.html",
+        "ko": "/ko/airlines/starlux.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "icelandair",
+      "name": "Icelandair (FI)",
+      "page": "/airlines/icelandair.html",
+      "pages": {
+        "en": "/airlines/icelandair.html",
+        "es": "/es/airlines/icelandair.html",
+        "fr": "/fr/airlines/icelandair.html",
+        "de": "/de/airlines/icelandair.html",
+        "it": "/it/airlines/icelandair.html",
+        "ja": "/ja/airlines/icelandair.html",
+        "ko": "/ko/airlines/icelandair.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "el-al",
+      "name": "EL AL (LY)",
+      "page": "/airlines/el-al.html",
+      "pages": {
+        "en": "/airlines/el-al.html",
+        "es": "/es/airlines/el-al.html",
+        "fr": "/fr/airlines/el-al.html",
+        "de": "/de/airlines/el-al.html",
+        "it": "/it/airlines/el-al.html",
+        "ja": "/ja/airlines/el-al.html",
+        "ko": "/ko/airlines/el-al.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "vietnam-airlines",
+      "name": "Vietnam Airlines (VN)",
+      "page": "/airlines/vietnam-airlines.html",
+      "pages": {
+        "en": "/airlines/vietnam-airlines.html",
+        "es": "/es/airlines/vietnam-airlines.html",
+        "fr": "/fr/airlines/vietnam-airlines.html",
+        "de": "/de/airlines/vietnam-airlines.html",
+        "it": "/it/airlines/vietnam-airlines.html",
+        "ja": "/ja/airlines/vietnam-airlines.html",
+        "ko": "/ko/airlines/vietnam-airlines.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "air-china",
+      "name": "Air China (CA)",
+      "page": "/airlines/air-china.html",
+      "pages": {
+        "en": "/airlines/air-china.html",
+        "es": "/es/airlines/air-china.html",
+        "fr": "/fr/airlines/air-china.html",
+        "de": "/de/airlines/air-china.html",
+        "it": "/it/airlines/air-china.html",
+        "ja": "/ja/airlines/air-china.html",
+        "ko": "/ko/airlines/air-china.html"
+      },
+      "has_page": true
     }
   ]
 }

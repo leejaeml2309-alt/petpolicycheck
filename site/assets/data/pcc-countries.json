@@ -575,6 +575,29 @@
       }
     },
     {
+      "slug": "taiwan",
+      "code": "TW",
+      "names": {
+        "en": "Taiwan",
+        "fr": "Taïwan",
+        "de": "Taiwan",
+        "es": "Taiwán",
+        "it": "Taiwan",
+        "ja": "台湾",
+        "ko": "대만"
+      },
+      "page": "/countries/taiwan.html",
+      "pages": {
+        "en": "/countries/taiwan.html",
+        "fr": "/fr/countries/taiwan.html",
+        "de": "/de/countries/taiwan.html",
+        "es": "/es/countries/taiwan.html",
+        "it": "/it/countries/taiwan.html",
+        "ja": "/ja/countries/taiwan.html",
+        "ko": "/ko/countries/taiwan.html"
+      }
+    },
+    {
       "slug": "hong-kong",
       "code": "HK",
       "names": {
