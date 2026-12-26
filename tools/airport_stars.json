@@ -78,7 +78,9 @@
     "airbaltic",
     "saudia",
     "oman-air",
-    "royal-jordanian"
+    "royal-jordanian",
+    "croatia-airlines",
+    "air-serbia"
    ]
   },
   {
@@ -111,7 +113,12 @@
     "hong-kong-airlines",
     "garuda-indonesia",
     "malaysia-airlines",
-    "scoot"
+    "scoot",
+    "fiji-airways",
+    "air-tahiti-nui",
+    "indigo",
+    "cebu-pacific",
+    "bangkok-airways"
    ]
   }
  ],
@@ -207,7 +214,14 @@
   "azul": "Azul",
   "garuda-indonesia": "Garuda",
   "malaysia-airlines": "Malaysia",
-  "scoot": "Scoot"
+  "scoot": "Scoot",
+  "fiji-airways": "Fiji Airways",
+  "air-tahiti-nui": "Air Tahiti Nui",
+  "indigo": "IndiGo",
+  "cebu-pacific": "Cebu Pacific",
+  "bangkok-airways": "Bangkok Airways",
+  "croatia-airlines": "Croatia",
+  "air-serbia": "Air Serbia"
  },
  "suspended": [
   "virgin-atlantic"

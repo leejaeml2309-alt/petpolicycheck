@@ -3346,5 +3346,131 @@
     "verified_date": "2026-12-26",
     "verification_status": "checked",
     "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "fiji-airways",
+    "name": "Fiji Airways",
+    "iata": "FJ",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/fiji-airways.html",
+    "cabin": false,
+    "hold": false,
+    "cargo": true,
+    "cabin_as_stated": "Cabin: No · Hold: via Cargo · Cargo: Yes (NAN-AU/NZ FJD 1500)",
+    "hold_or_cargo_as_stated": "Cabin: No pets (service dogs only; no ESA). Pets: Fiji Airways Cargo only (domestic pets accepted in appropriate enclosures). Animals in Hold from NAN to AU/NZ: FJD 1500. No live animal uplift from Twin Otter/ATR domestic & regional ports. Dogs to USA: AWB mandatory, CDC Dog Import Form, >= 6 months, microchip.",
+    "official_source_urls": [
+      "https://www.fijiairways.com/en-us/faqs-flight-reservations-and-loyalty"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "air-tahiti-nui",
+    "name": "Air Tahiti Nui",
+    "iata": "TN",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/air-tahiti-nui.html",
+    "cabin": true,
+    "hold": false,
+    "cargo": true,
+    "cabin_as_stated": "Cabin: Yes (<= 8 kg, 40x35x20 cm, from 150 USD/EUR) · Hold: Cargo · Cargo: Yes",
+    "hold_or_cargo_as_stated": "Cabin: Yes (vaccinated dogs/cats, <= 8 kg incl. carrier, 40x35x20 cm) only on LAX-CDG, CDG-LAX, PPT-LAX, PPT-CDG; 150 USD / 150 EUR / 14,000 XPF / 24,000 XPF. Hold: via Air Tahiti Nui Cargo (CDG, PPT, AKL, LAX, NRT), IATA cage, >= 6 months. Category 1 & 2 dogs prohibited; brachycephalic not in hold.",
+    "official_source_urls": [
+      "https://www.airtahitinui.com/en/transporting-pets-and-animals"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "indigo",
+    "name": "IndiGo",
+    "iata": "6E",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/indigo.html",
+    "cabin": false,
+    "hold": false,
+    "cargo": false,
+    "cabin_as_stated": "Cabin: No · Hold: No · Cargo: No · Service dogs: Yes (except ATR, max 1/aircraft)",
+    "hold_or_cargo_as_stated": "NO PETS: no pet cabin service published, live animals listed among prohibited baggage items, IndiGo CarGo does not carry pet dogs ('does not carry livestock'). Service/guide dogs only: all aircraft except ATRs, max 1 per aircraft, >= 48 h via call centre.",
+    "official_source_urls": [
+      "https://www.goindigo.in/information/special-and-disability-assistance.html"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "cebu-pacific",
+    "name": "Cebu Pacific",
+    "iata": "5J",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/cebu-pacific.html",
+    "cabin": false,
+    "hold": false,
+    "cargo": true,
+    "cabin_as_stated": "Cabin: No · Hold: No · Cargo: Yes (CEB Cargo)",
+    "hold_or_cargo_as_stated": "Cabin: No pets (only service dogs and emotional support dogs, 1 dog/flight). Hold: No. Pets: CEB Cargo only (domestic permits via BOQ, booking 1-3 days before, no live animals 08:00-16:00, pet >= 3 months; international via IATA freight forwarder). Brachycephalic generally not accepted as cargo.",
+    "official_source_urls": [
+      "https://help.cebupacificair.com/article/traveling-with-service-and-emotional-support-animals-121965"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "bangkok-airways",
+    "name": "Bangkok Airways",
+    "iata": "PG",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/bangkok-airways.html",
+    "cabin": false,
+    "hold": true,
+    "cargo": false,
+    "cabin_as_stated": "Cabin: No · Hold: Yes (20 kg AT72 / 60 kg A319-A320) · Cargo: contact",
+    "hold_or_cargo_as_stated": "Cabin: No pets. Hold AVIH: Yes (dogs/cats, temperature-controlled hold) — AT72: 80x45x65 cm, 20 kg, 2 containers; A319/A320: 100x60x75 cm, 60 kg. Domestic THB 180/kg/sector; international zonal fare. Notify >= 24 h. 25 dog + 5 cat brachycephalic/listed breeds refused. Service dogs free on Airbus flights.",
+    "official_source_urls": [
+      "https://www.bangkokair.com/traveling-with-pet"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "croatia-airlines",
+    "name": "Croatia Airlines",
+    "iata": "OU",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/croatia-airlines.html",
+    "cabin": true,
+    "hold": true,
+    "cargo": true,
+    "cabin_as_stated": "Cabin: Yes (<= 8 kg, 118 cm sum) · Hold: Yes (max 125x75x85 cm) · Cargo: Yes",
+    "hold_or_cargo_as_stated": "Cabin: Yes (dogs/cats, <= 8 kg incl. soft bag, sum of dimensions <= 118 cm, max 3/flight; 32 EUR+VAT domestic / 50 EUR Europe / 70 EUR outside Europe). Hold: Yes (80x55x55 or 125x75x85 cm; 40/56 EUR+VAT domestic, 100/200 EUR Europe, 150/300 EUR outside Europe). No pets Croatia->UK; UK->Croatia except LGW. No hold pets Ireland->Croatia. Brachycephalic cabin only. Service dogs free.",
+    "official_source_urls": [
+      "https://www.croatiaairlines.com/Baggage/Animals"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "air-serbia",
+    "name": "Air Serbia",
+    "iata": "JU",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/air-serbia.html",
+    "cabin": true,
+    "hold": false,
+    "cargo": true,
+    "cabin_as_stated": "Cabin: Yes (<= 8 kg, sum 94 cm, 40-130 EUR) · Hold: not published · Cargo: Yes",
+    "hold_or_cargo_as_stated": "Cabin: Yes (dogs/cats > 12 weeks, <= 8 kg incl. carrier, sum <= 94 cm, e.g. 40x30x24). Fees: 40 EUR regional, 70 EUR Europe, 80 EUR Middle East/Africa, 100 EUR Russia, 130 EUR USA/Canada/China. No pets to/from UK, UAE, Qatar. Hold AVIH: not published. Cargo AVI: allowed via Air Serbia Cargo. Guide dogs free (muzzle).",
+    "official_source_urls": [
+      "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
   }
 ]

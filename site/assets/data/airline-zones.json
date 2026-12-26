@@ -4672,6 +4672,98 @@
       ],
       "fees": [],
       "note": "High-SEO negative policy (Singapore LCC): zero pets; visual/hearing service dogs only (max 2/flight, >=48 h Call Centre notice, mandatory meet & assist if solo); suggest Singapore Airlines (SQ) for hold/cargo pet travel via SIN"
+    },
+    "fiji-airways": {
+      "id": "fiji-airways",
+      "name": "Fiji Airways",
+      "cabin": "no",
+      "cabin_banned_zones": [
+        {
+          "zone": "ALL (no ordinary pets in cabin; qualified service dogs only)",
+          "scope": "cabin",
+          "type": "cabin_banned",
+          "status": "verified",
+          "source_url": "https://www.fijiairways.com/en-us/faqs-flight-reservations-and-loyalty",
+          "read_at": "2026-12-26 11:17 KST"
+        }
+      ],
+      "fees": [],
+      "note": "Pets cargo-only; no ESA; service dog request >=48 h incl. 1 business day (accessible@fijiairways.com); USA dogs need AWB + CDC form"
+    },
+    "air-tahiti-nui": {
+      "id": "air-tahiti-nui",
+      "name": "Air Tahiti Nui",
+      "cabin": "yes",
+      "cabin_banned_zones": [],
+      "fees": [],
+      "note": "Cabin only on LAX/PPT <-> CDG and PPT-LAX; dogs to/via USA >= 6 months; category 1/2 dogs banned; cargo booking by email from PPT"
+    },
+    "indigo": {
+      "id": "indigo",
+      "name": "IndiGo",
+      "cabin": "no",
+      "cabin_banned_zones": [
+        {
+          "zone": "ALL (no ordinary pets in cabin; qualified service dogs only)",
+          "scope": "cabin",
+          "type": "cabin_banned",
+          "status": "verified",
+          "source_url": "https://www.goindigo.in/information/special-and-disability-assistance.html",
+          "read_at": "2026-12-26 11:17 KST"
+        }
+      ],
+      "fees": [],
+      "note": "High-SEO negative policy: pets not carried in cabin, hold or cargo; guide dogs only (sensory impairment, >= 48 h, no ATR)"
+    },
+    "cebu-pacific": {
+      "id": "cebu-pacific",
+      "name": "Cebu Pacific",
+      "cabin": "no",
+      "cabin_banned_zones": [
+        {
+          "zone": "ALL (no ordinary pets in cabin; qualified service dogs only)",
+          "scope": "cabin",
+          "type": "cabin_banned",
+          "status": "verified",
+          "source_url": "https://help.cebupacificair.com/article/traveling-with-service-and-emotional-support-animals-121965",
+          "read_at": "2026-12-26 11:17 KST"
+        }
+      ],
+      "fees": [],
+      "note": "Pets cargo-only; ESA dogs accepted in cabin (unusual for Asia); brachycephalic generally refused as cargo; Singapore AVS licence"
+    },
+    "bangkok-airways": {
+      "id": "bangkok-airways",
+      "name": "Bangkok Airways",
+      "cabin": "no",
+      "cabin_banned_zones": [
+        {
+          "zone": "ALL (no ordinary pets in cabin; qualified service dogs only)",
+          "scope": "cabin",
+          "type": "cabin_banned",
+          "status": "verified",
+          "source_url": "https://www.bangkokair.com/traveling-with-pet",
+          "read_at": "2026-12-26 11:17 KST"
+        }
+      ],
+      "fees": [],
+      "note": "Hold only; AVIH international->domestic transfer not accepted; brachycephalic ban; Trat permit; >= 24 h notice"
+    },
+    "croatia-airlines": {
+      "id": "croatia-airlines",
+      "name": "Croatia Airlines",
+      "cabin": "yes",
+      "cabin_banned_zones": [],
+      "fees": [],
+      "note": "UK direction rule (no pets HR->UK; LGW excluded); Ireland->Croatia no hold; OU4001/OU4002 no hold; book via sales office/Contact Center"
+    },
+    "air-serbia": {
+      "id": "air-serbia",
+      "name": "Air Serbia",
+      "cabin": "yes",
+      "cabin_banned_zones": [],
+      "fees": [],
+      "note": "Direct USA-Belgrade flights: cabin 130 EUR; no pets UK/UAE/Qatar; request via Contact Centre; airport check-in only, >= 2 h"
     }
   }
 }

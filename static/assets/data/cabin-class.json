@@ -1370,6 +1370,104 @@
       "source": "https://www.flyscoot.com/en/plan/before-you-fly/travel-information",
       "checked_at": "2026-12-26",
       "public_note": "Cabin class conditions not published officially."
+    },
+    "fiji-airways": {
+      "name": "Fiji Airways",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.fijiairways.com/en-us/faqs-flight-reservations-and-loyalty",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
+    },
+    "air-tahiti-nui": {
+      "name": "Air Tahiti Nui",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.airtahitinui.com/en/transporting-pets-and-animals",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
+    },
+    "indigo": {
+      "name": "IndiGo",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.goindigo.in/information/special-and-disability-assistance.html",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
+    },
+    "cebu-pacific": {
+      "name": "Cebu Pacific",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://help.cebupacificair.com/article/traveling-with-service-and-emotional-support-animals-121965",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
+    },
+    "bangkok-airways": {
+      "name": "Bangkok Airways",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.bangkokair.com/traveling-with-pet",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
+    },
+    "croatia-airlines": {
+      "name": "Croatia Airlines",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.croatiaairlines.com/Baggage/Animals",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
+    },
+    "air-serbia": {
+      "name": "Air Serbia",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
     }
   }
 }
