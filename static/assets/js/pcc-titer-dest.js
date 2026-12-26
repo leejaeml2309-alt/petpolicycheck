@@ -9,7 +9,7 @@
      à l'intégration, il peut lire /assets/data/pcc-countries.json (champ pages) à la place. */
 (function () {
   'use strict';
-  var DATA_URL = '/assets/data/titer-destinations.json?v=20261215t3';
+  var DATA_URL = '/assets/data/titer-destinations.json?v=20261226hk1';
   var LEGACY = ['JP', 'KR', 'EU', 'GB', 'US', 'CA', 'MX'];
   var LEGACY_CALC = {
     KR: { name: 'South Korea (APQA)', wait: 0 },

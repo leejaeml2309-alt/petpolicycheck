@@ -4489,5 +4489,40 @@
     "verified_date": "2026-12-24",
     "verification_status": "verified_official",
     "verification_as_stated": "Official rules verified live on vskn.tarimorman.gov.tr, aphis.usda.gov, cdc.gov and food.ec.europa.eu on 2026-12-24."
+  },
+  {
+    "id": "HK",
+    "name": "Hong Kong",
+    "page_url": "/countries/hong-kong.html",
+    "scope_as_stated": "Hong Kong requires an AFCD Special Permit (HK$432) for every dog and cat, and pets arriving by air must travel as manifested air cargo: cabin and checked-baggage arrival are not permitted. The continental United States is a Group II place, so a compliant pet is released without quarantine. For the return, Hong Kong is not on the CDC high-risk list, but USDA APHIS lists Hong Kong as affected by screwworm and not declared free of foot-and-mouth disease.",
+    "requirements_keys": [
+      "microchip",
+      "rabies_vaccine",
+      "import_permit",
+      "quarantine",
+      "health_certificate",
+      "banned_breeds",
+      "arrival_mode",
+      "return_rules"
+    ],
+    "requirements_from_pcc_fees_rules": "pcc_fees_rules_destinations_HK",
+    "region": "East Asia",
+    "rabies_status": "low_risk_cdc",
+    "quarantine": "none_if_compliant_from_group_I_II",
+    "titer_entry": false,
+    "titer_return_us": false,
+    "permit_required": true,
+    "permit_fee_hkd": 432,
+    "arrival_mode": "manifested_cargo_only",
+    "min_prep_days_entry": 30,
+    "currency": "HKD",
+    "official_source_urls": [
+      "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+      "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-hong-kong",
+      "https://www.cdc.gov/importation/dogs/high-risk-countries.html"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "verified_official",
+    "verification_as_stated": "Official rules verified live on afcd.gov.hk, aphis.usda.gov and cdc.gov on 2026-12-26."
   }
 ]

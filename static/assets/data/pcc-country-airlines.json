@@ -2420,6 +2420,35 @@
           "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
         ]
       }
+    ],
+    "HK": [
+      {
+        "airline": "cathay-pacific",
+        "pcc_page": "/airlines/cathay-pacific.html",
+        "sources": [
+          "https://www.cathaypacific.com/cx/en_HK/prepare-trip/help-for-passengers/travelling-with-animals/overview-cargo.html (verified 2026-12-26)"
+        ],
+        "cabin_to_hong_kong": "Guide/assistance dogs only",
+        "hold_cargo_to_hong_kong": "Pets via Cathay Cargo live animal service; since 01/09/2025 direct cargo bookings only from IPATA/ATA members, IATA accredited forwarders or IATA LAR certificate holders; from Hong Kong any agent can book",
+        "note": "Arrival in Hong Kong must be manifested cargo anyway"
+      },
+      {
+        "airline": "united",
+        "pcc_page": "/airlines/united.html",
+        "sources": [
+          "https://www.united.com/en/us/fly/travel/animals.html (verified 2026-12-26)"
+        ],
+        "cabin_to_hong_kong": "Hong Kong listed: pets not allowed to, from or through",
+        "hold_cargo_to_hong_kong": "PetSafe discontinued except certain active-duty military / State Department"
+      },
+      {
+        "airline": "delta",
+        "pcc_page": "/airlines/delta.html",
+        "sources": [
+          "https://www.delta.com/us/en/pet-travel/overview (verified 2026-12-26)"
+        ],
+        "cabin_to_hong_kong": "Hong Kong listed: pets not permitted in cabin to or from Hong Kong"
+      }
     ]
   }
 }

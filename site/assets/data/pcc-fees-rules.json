@@ -7411,6 +7411,333 @@
         "max_pets": "Maximum 2 non-commercial pets per passenger (customs rule)",
         "banned_breeds": "6 dangerous dog breeds & mixes banned under Law 5199/7332: Pitbull Terrier, Japanese Tosa, Dogo Argentino, Fila Brasileiro, American Staffordshire Terrier, American Bully"
       }
+    },
+    "HK": {
+      "name": "Hong Kong",
+      "country_page": "/countries/hong-kong.html",
+      "authority": "AFCD — Agriculture, Fisheries and Conservation Department (Hong Kong SAR)",
+      "legal_basis": "Public Health (Animals and Birds) Ordinance Cap. 139; Rabies Ordinance Cap. 421; Dogs and Cats Ordinance Cap. 167 and Dangerous Dogs Regulation Cap. 167D",
+      "import_permit_required": true,
+      "import_permit_note": "AFCD Special Permit mandatory for every dog and cat, import or transit with change of aircraft. Forms AF240 + UN110. Processing 5 working days from receipt of application and fee. Valid 6 months, one consignment; extensions of 30 days. Sent by mail or collected, never by fax/email.",
+      "import_permit_processing_working_days": 5,
+      "import_permit_validity_months": 6,
+      "import_permit_fee_hkd": 432,
+      "import_permit_fee_additional_animal_hkd": 102,
+      "arrival_mode": "MANIFESTED CARGO only (air waybill). Excess baggage or hand-carried baggage not permitted (permit terms Groups I, II, IIIA, IIIB). Exception: disability assistance dogs may travel in cabin only with AFCD approval obtained in advance.",
+      "arrival_notice_hours": 24,
+      "quarantine_required": "conditional_by_group",
+      "quarantine_note": "Group I: normally exempt if compliant. Group II (incl. continental USA): exemption possible if compliant (microchip, 180-day residence, rabies vaccine 30 d-1 y, core vaccines 14 d-1 y). Group IIIA: minimum 30 days. Group IIIB: minimum 120 days. Non-compliant or undocumented animals: minimum 4-month quarantine or return.",
+      "microchip_standard": "ISO or AVID compliant, readable by AVID or other ISO-compatible reader",
+      "rabies_titer_required_entry": "conditional",
+      "rabies_titer_note": "Not part of Group I or Group II permit terms. Required for Group IIIA (RNATT >= 0.5 IU/mL, blood sampled 90 days to 1 year before export, AFCD-approved laboratory, FAVN or RFFIT). Also used by the Residence Certification Waiver Scheme for Hong Kong pets returning from Group II.",
+      "health_certificate_validity": "Dated not more than 14 days before export (Group I and II); not more than 7 days before export (Group IIIA)",
+      "dog_licence_on_arrival": "Dogs 5 months or older licensed and vaccinated against rabies on arrival, HK$80",
+      "rabies_titer_required_return_us": false,
+      "rabies_titer_return_us_note": "LOW-RISK / NOT HIGH-RISK (CDC list dated Apr 15, 2026: 'China (excluding Hong Kong, Macau, and Taiwan)'). CDC Dog Import Form receipt required for all dogs; dogs only in dog rabies-free or low-risk countries in the last 6 months need no other CDC documents, but must appear healthy, have a microchip and be at least 6 months old. Hong Kong listed as Screwworm-affected (9 CFR 93.600, USDA region health status modified Dec 16, 2026): dogs need a certificate signed by a full-time salaried official government veterinarian of inspection within 5 days before shipment.",
+      "official_fees": {
+        "afcd_special_permit_hkd": 432,
+        "afcd_special_permit_additional_animal_hkd": 102,
+        "dog_licence_on_arrival_hkd": 80,
+        "quarantine_government_amc_per_day_hkd": {
+          "dog": 90,
+          "cat": 46
+        },
+        "licensed_quarantine_centre_fees": "set by the licensed centre (SPCA)",
+        "usda_aphis_endorsement_usd": {
+          "no_lab_tests": 101,
+          "one_pet_1_2_lab_tests": 160
+        },
+        "usda_aphis_endorsement_note": "Continental U.S. certificate for Hong Kong lists no laboratory test; vaccines are not tests.",
+        "afcd_export_single_mammal_hkd": 410,
+        "afcd_export_endorsement_or_alteration_hkd": 155,
+        "afcd_export_certified_true_copy_hkd": 160,
+        "airline_cargo_charges": "not_published_authority"
+      },
+      "afcd_groups": {
+        "revised": "Grouping revised with effect from 1 December 2024 (Groups I and II unchanged; former Group III renamed Group IIIB; new Group IIIA). Mainland included in Group IIIA from 3 June 2025. AFCD page dated 2026/09/15.",
+        "group_I": [
+          "Australia",
+          "Fiji",
+          "Hawaii",
+          "Ireland",
+          "Japan",
+          "New Zealand",
+          "United Kingdom",
+          "Bailiwick of Jersey"
+        ],
+        "group_I_rule": "Normally exempt from quarantine if fully compliant; minimum age 60 days",
+        "group_II": [
+          "Austria",
+          "Bahamas",
+          "Bahrain",
+          "Belgium",
+          "Bermuda",
+          "Brunei",
+          "Canada",
+          "Cayman Island",
+          "Cyprus",
+          "Czech Republic",
+          "Denmark",
+          "Finland",
+          "France",
+          "Germany",
+          "Gibraltar",
+          "Guam",
+          "Iceland",
+          "Italy",
+          "Jamaica",
+          "Luxembourg",
+          "Maldives",
+          "Malta",
+          "Mauritius",
+          "New Caledonia",
+          "Norway",
+          "Papua New Guinea",
+          "Portugal",
+          "Republic of Korea",
+          "Seychelles",
+          "Singapore",
+          "Solomon Islands",
+          "Spain",
+          "Sweden",
+          "Switzerland",
+          "Taiwan, China",
+          "The Netherlands",
+          "USA (Continental)",
+          "Vanuatu",
+          "Virgin Islands"
+        ],
+        "group_II_rule": "May be exempted from quarantine if fully compliant; minimum age 5 months; rabies vaccine required",
+        "group_IIIA": [
+          "Chinese Mainland",
+          "Hungary",
+          "Lithuania",
+          "Macao China",
+          "Malaysia",
+          "Thailand"
+        ],
+        "group_IIIA_rule": "Minimum 30 days quarantine; RNATT >= 0.5 IU/mL",
+        "group_IIIB": "Other countries/places not included in Groups I, II and IIIA (e.g. Philippines)",
+        "group_IIIB_rule": "Minimum 120 days quarantine",
+        "quarantine_waiting_time": "AFCD estimate: about 3 months for dogs and 5 months for cats at government Animal Management Centre",
+        "source": "afcd-import-dogs-cats"
+      },
+      "entry": {
+        "dog": {
+          "microchip": {
+            "value": {
+              "en": "The animal must carry a microchip compliant with ISO or AVID standards that can be read by an AVID or other ISO-compatible reader. If the chip cannot be found or read on arrival, the owner or agent must provide a reader; otherwise the animal may be returned to the place of origin at their expense.",
+              "fr": "L'animal doit porter une puce conforme aux normes ISO ou AVID, lisible par un lecteur AVID ou compatible ISO. Si la puce est introuvable ou illisible à l'arrivée, le propriétaire ou l'agent doit fournir un lecteur ; sinon l'animal peut être renvoyé au lieu d'origine à leurs frais.",
+              "de": "Das Tier trägt einen Mikrochip nach ISO- oder AVID-Standard, der mit einem AVID- oder anderen ISO-kompatiblen Lesegerät gelesen werden kann. Ist der Chip bei Ankunft nicht auffindbar oder lesbar, stellt der Halter oder Vertreter ein Lesegerät bereit; andernfalls kann das Tier auf deren Kosten an den Herkunftsort zurückgeschickt werden.",
+              "es": "El animal lleva un microchip conforme a las normas ISO o AVID que pueda leerse con un lector AVID u otro compatible con ISO. Si el chip no se encuentra o no se lee a la llegada, el propietario o agente aporta un lector; de lo contrario, el animal puede ser devuelto al lugar de origen a su costa.",
+              "it": "L'animale porta un microchip conforme agli standard ISO o AVID, leggibile con un lettore AVID o compatibile ISO. Se all'arrivo il chip non si trova o non si legge, il proprietario o l'agente fornisce un lettore; altrimenti l'animale può essere rispedito al luogo di origine a loro spese.",
+              "ja": "動物にはISOまたはAVID規格に適合し、AVIDまたは他のISO対応リーダーで読み取れるマイクロチップが必要です。到着時にチップが見つからない、または読み取れない場合、飼い主か代理人はリーダーを用意します。用意できない場合、動物は飼い主等の費用負担で出発地へ返送されることがあります。",
+              "ko": "동물은 ISO 또는 AVID 표준에 맞고 AVID 또는 기타 ISO 호환 리더기로 읽을 수 있는 마이크로칩을 이식받아야 합니다. 도착 시 칩을 찾거나 읽을 수 없으면 소유자나 대리인이 리더기를 제공해야 하며, 그렇지 않으면 동물이 소유자 등의 비용으로 출발지로 반송될 수 있습니다."
+            },
+            "verified": true,
+            "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": {
+              "en": "Vaccinated against rabies not less than 30 days and not more than 1 year before export; for a primary vaccination, the animal was at least 90 days old. A copy of the vaccination record is attached. No rabies antibody test is part of the Group II permit terms.",
+              "fr": "Vacciné contre la rage au moins 30 jours et au plus 1 an avant l'exportation ; pour une primovaccination, l'animal avait au moins 90 jours. Une copie du carnet de vaccination est jointe. Les conditions de permis du groupe II ne prévoient pas de titrage des anticorps antirabiques.",
+              "de": "Gegen Tollwut geimpft, mindestens 30 Tage und höchstens 1 Jahr vor der Ausfuhr; bei einer Erstimpfung war das Tier mindestens 90 Tage alt. Eine Kopie des Impfnachweises wird beigefügt. Die Genehmigungsbedingungen der Gruppe II sehen keinen Tollwut-Antikörpertest vor.",
+              "es": "Vacunado contra la rabia no menos de 30 días ni más de 1 año antes de la exportación; en una primovacunación, el animal tenía al menos 90 días. Se adjunta copia del registro de vacunación. Las condiciones del permiso del grupo II no incluyen prueba de anticuerpos contra la rabia.",
+              "it": "Vaccinato contro la rabbia non meno di 30 giorni e non più di 1 anno prima dell'esportazione; per una prima vaccinazione l'animale aveva almeno 90 giorni. Si allega copia del libretto vaccinale. Le condizioni del permesso del gruppo II non prevedono il test degli anticorpi antirabbici.",
+              "ja": "輸出前30日以上1年以内に狂犬病ワクチンを接種していること。初回接種の場合は接種時に生後90日以上であること。ワクチン接種記録の写しを添付します。グループIIの許可条件には狂犬病抗体検査は含まれていません。",
+              "ko": "수출 전 30일 이상 1년 이내에 광견병 예방접종을 받아야 하며, 첫 접종인 경우 접종 당시 생후 90일 이상이어야 합니다. 접종 기록 사본을 첨부합니다. 그룹 II 허가 조건에는 광견병 항체검사가 포함되지 않습니다."
+            },
+            "verified": true,
+            "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": {
+              "en": "Apply with Form AF240 and Form UN110 (if someone else handles the application), plus a copy of the applicant's HKID or passport, in person or by post to the Permit & Certification Section, or through the Trade Single Window. Fee: HK$432 for one animal, plus HK$102 for each additional animal on the same permit and shipment. Processing takes 5 working days from receipt of the application and fee. The permit is valid for 6 months and one consignment; each extension adds 30 days. The permit is sent by mail or collected in person, never by fax or email.",
+              "fr": "Demande avec le formulaire AF240 et le formulaire UN110 (si une autre personne s'en charge), plus une copie de la HKID ou du passeport du demandeur, en personne ou par courrier à la Permit & Certification Section, ou via le Trade Single Window. Frais : HK$432 pour un animal, plus HK$102 par animal supplémentaire sur le même permis et le même envoi. Délai : 5 jours ouvrés à compter de la réception de la demande et des frais. Le permis est valable 6 mois pour un seul envoi ; chaque prolongation ajoute 30 jours. Il est envoyé par courrier ou retiré sur place, jamais par fax ni par e-mail.",
+              "de": "Antrag mit Formular AF240 und Formular UN110 (wenn eine andere Person den Antrag stellt), dazu eine Kopie der HKID oder des Reisepasses, persönlich oder per Post bei der Permit & Certification Section oder über das Trade Single Window. Gebühr: HK$432 für ein Tier, plus HK$102 für jedes weitere Tier auf derselben Genehmigung und Sendung. Bearbeitung: 5 Werktage ab Eingang von Antrag und Gebühr. Die Genehmigung gilt 6 Monate für eine Sendung; jede Verlängerung beträgt 30 Tage. Sie wird per Post gesendet oder persönlich abgeholt, nie per Fax oder E-Mail.",
+              "es": "Solicitud con el formulario AF240 y el formulario UN110 (si otra persona la tramita), más copia de la HKID o del pasaporte del solicitante, en persona o por correo en la Permit & Certification Section, o mediante el Trade Single Window. Tasa: HK$432 por un animal, más HK$102 por cada animal adicional en el mismo permiso y envío. Tramitación: 5 días hábiles desde la recepción de la solicitud y la tasa. El permiso vale 6 meses para un solo envío; cada prórroga añade 30 días. Se envía por correo o se recoge en persona, nunca por fax ni correo electrónico.",
+              "it": "Domanda con il modulo AF240 e il modulo UN110 (se la presenta un'altra persona), più copia della HKID o del passaporto del richiedente, di persona o per posta alla Permit & Certification Section, oppure tramite il Trade Single Window. Tariffa: HK$432 per un animale, più HK$102 per ogni animale aggiuntivo sullo stesso permesso e sulla stessa spedizione. Tempi: 5 giorni lavorativi dal ricevimento della domanda e della tariffa. Il permesso vale 6 mesi per una sola spedizione; ogni proroga aggiunge 30 giorni. Viene spedito per posta o ritirato di persona, mai via fax o e-mail.",
+              "ja": "申請はAF240とUN110（代理人が申請する場合）、申請者のHKIDまたはパスポートの写しを添えて、Permit & Certification Sectionへ持参または郵送、あるいはTrade Single Windowから行います。手数料は1頭HK$432、同じ許可・同じ輸送で追加する動物1頭ごとにHK$102です。処理は申請と手数料の受領から5営業日です。許可は6か月間、1回の輸送に有効で、延長は1回につき30日です。許可証は郵送または窓口での受け取りとなり、ファクスやメールでは送られません。",
+              "ko": "신청은 AF240과 UN110(다른 사람이 신청을 처리하는 경우), 신청자의 HKID 또는 여권 사본을 갖추어 Permit & Certification Section에 방문 또는 우편으로, 또는 Trade Single Window를 통해 합니다. 수수료는 한 마리 HK$432이며, 같은 허가와 같은 운송에 추가되는 동물 한 마리마다 HK$102입니다. 처리는 신청서와 수수료 접수일로부터 5영업일이 걸립니다. 허가는 6개월간 한 번의 운송에 유효하며, 연장할 때마다 30일이 추가됩니다. 허가증은 우편 발송 또는 방문 수령이며 팩스나 이메일로는 보내지 않습니다."
+            },
+            "verified": true,
+            "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "arrival_mode": {
+            "value": {
+              "en": "The AFCD permit terms for Groups I, II, IIIA and IIIB state that animals must be transported to Hong Kong as MANIFESTED CARGO; transport as excess baggage or hand-carried baggage is not permitted. By air, dogs and cats therefore arrive at HKG under an air waybill and are collected at the cargo terminal, not in the passenger baggage hall. The only exception published by the AFCD concerns disability assistance dogs: approval must be obtained in advance before a disability assistance dog travels in the cabin.",
+              "fr": "Les conditions de permis AFCD des groupes I, II, IIIA et IIIB précisent que les animaux doivent être transportés vers Hong Kong en FRET MANIFESTÉ ; le transport en bagage excédentaire ou en bagage à main est interdit. Par avion, les chiens et chats arrivent donc à HKG sous lettre de transport aérien et sont retirés au terminal fret, pas dans la salle des bagages passagers. La seule exception publiée par l'AFCD concerne les chiens d'assistance aux personnes handicapées : une autorisation préalable est nécessaire avant qu'un tel chien voyage en cabine.",
+              "de": "Die AFCD-Genehmigungsbedingungen für die Gruppen I, II, IIIA und IIIB legen fest, dass Tiere als MANIFESTIERTE FRACHT nach Hongkong befördert werden; die Beförderung als Übergepäck oder Handgepäck ist nicht erlaubt. Per Flugzeug kommen Hunde und Katzen daher mit Luftfrachtbrief in HKG an und werden im Frachtterminal abgeholt, nicht in der Gepäckhalle. Die einzige von der AFCD veröffentlichte Ausnahme betrifft Behindertenbegleithunde: Vor einer Reise in der Kabine ist eine vorherige Genehmigung einzuholen.",
+              "es": "Las condiciones del permiso AFCD para los grupos I, II, IIIA y IIIB indican que los animales se transportan a Hong Kong como CARGA MANIFESTADA; no se permite transportarlos como exceso de equipaje ni como equipaje de mano. Por vía aérea, perros y gatos llegan a HKG con guía aérea y se recogen en la terminal de carga, no en la sala de equipajes. La única excepción publicada por AFCD se refiere a los perros de asistencia para personas con discapacidad: se necesita aprobación previa para que viajen en cabina.",
+              "it": "Le condizioni del permesso AFCD per i gruppi I, II, IIIA e IIIB stabiliscono che gli animali sono trasportati a Hong Kong come CARGO MANIFESTATO; il trasporto come bagaglio in eccesso o a mano non è consentito. Per via aerea cani e gatti arrivano quindi a HKG con lettera di vettura aerea e si ritirano al terminal cargo, non nella sala bagagli. L'unica eccezione pubblicata dall'AFCD riguarda i cani di assistenza per persone con disabilità: serve un'approvazione preventiva prima che viaggino in cabina.",
+              "ja": "グループI、II、IIIA、IIIBのAFCD許可条件は、動物をマニフェスト貨物として香港へ輸送することを定めており、超過手荷物や手荷物としての輸送は認められません。そのため飛行機では、犬猫は航空運送状（AWB）によりHKGに到着し、旅客の手荷物受取所ではなく貨物ターミナルで受け取ります。AFCDが公表している唯一の例外は障がい者補助犬で、補助犬が客室で渡航する前に事前承認を得る必要があります。",
+              "ko": "그룹 I, II, IIIA, IIIB의 AFCD 허가 조건은 동물을 적하목록 화물(MANIFESTED CARGO)로 홍콩에 운송하도록 정하며, 초과 수하물이나 휴대 수하물로 운송하는 것은 허용되지 않습니다. 따라서 항공편으로 오는 개와 고양이는 항공화물운송장(AWB)으로 HKG에 도착하며, 여객 수하물 찾는 곳이 아닌 화물 터미널에서 찾습니다. AFCD가 공표한 유일한 예외는 장애인 보조견으로, 보조견이 기내에서 이동하기 전에 사전 승인을 받아야 합니다."
+            },
+            "verified": true,
+            "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": {
+              "en": "On arrival the animal is accompanied by certificates in English or Chinese: an animal health certificate dated not more than 14 days before export, the residence certificate, the vaccination certificates and an airline certificate (captain's affidavit, Form PC101) stating that the animal stayed in its crate for the whole journey and, in transit, did not leave the cargo transshipment area. Certificates are signed and stamped by a government veterinary officer, or by a registered veterinarian and endorsed by a government veterinary officer. One animal per health, residence and vaccination certificate.",
+              "fr": "À l'arrivée, l'animal est accompagné de certificats en anglais ou en chinois : un certificat sanitaire daté de 14 jours au plus avant l'exportation, le certificat de résidence, les certificats de vaccination et un certificat de la compagnie (déclaration du commandant, formulaire PC101) attestant que l'animal est resté dans sa caisse pendant tout le voyage et, en transit, n'a pas quitté la zone de transbordement du fret. Les certificats sont signés et tamponnés par un vétérinaire officiel, ou par un vétérinaire agréé puis endossés par un vétérinaire officiel. Un animal par certificat sanitaire, de résidence et de vaccination.",
+              "de": "Bei Ankunft begleiten das Tier Bescheinigungen auf Englisch oder Chinesisch: ein Gesundheitszeugnis, das höchstens 14 Tage vor der Ausfuhr ausgestellt wurde, das Aufenthaltszeugnis, die Impfzeugnisse und eine Airline-Bescheinigung (Erklärung des Kapitäns, Formular PC101), dass das Tier die ganze Reise in seiner Box blieb und beim Transit den Frachtumschlagsbereich nicht verlassen hat. Die Bescheinigungen sind von einem Amtstierarzt unterschrieben und gestempelt oder von einem zugelassenen Tierarzt und von einem Amtstierarzt bestätigt. Ein Tier je Gesundheits-, Aufenthalts- und Impfzeugnis.",
+              "es": "A la llegada, el animal va acompañado de certificados en inglés o chino: un certificado sanitario fechado no más de 14 días antes de la exportación, el certificado de residencia, los certificados de vacunación y un certificado de la aerolínea (declaración del capitán, formulario PC101) que indique que el animal permaneció en su transportín todo el viaje y, en tránsito, no salió de la zona de transbordo de carga. Los certificados están firmados y sellados por un veterinario oficial, o por un veterinario registrado y endosados por un veterinario oficial. Un animal por certificado sanitario, de residencia y de vacunación.",
+              "it": "All'arrivo l'animale è accompagnato da certificati in inglese o cinese: un certificato sanitario datato non più di 14 giorni prima dell'esportazione, il certificato di residenza, i certificati vaccinali e un certificato della compagnia (dichiarazione del comandante, modulo PC101) che attesti che l'animale è rimasto nel trasportino per tutto il viaggio e, in transito, non ha lasciato l'area di trasbordo merci. I certificati sono firmati e timbrati da un veterinario ufficiale, oppure da un veterinario registrato e convalidati da un veterinario ufficiale. Un animale per certificato sanitario, di residenza e vaccinale.",
+              "ja": "到着時には英語または中国語の証明書が必要です。輸出前14日以内に発行された動物健康証明書、居住証明書、ワクチン接種証明書、および動物が全行程でケージから出ず、乗り継ぎ時に貨物積替区域を離れなかったことを示す航空会社証明書（機長宣誓書、PC101）です。証明書は政府獣医官が署名・押印するか、登録獣医師が署名・押印し政府獣医官が裏書きします。健康証明書、居住証明書、ワクチン接種証明書は動物1頭につき1通です。",
+              "ko": "도착 시 영어 또는 중국어로 된 증명서가 필요합니다. 수출 전 14일 이내에 발급된 동물 건강증명서, 거주 증명서, 예방접종 증명서, 그리고 동물이 전 여정 동안 케이지를 벗어나지 않았고 환승 시 화물 환적 구역을 떠나지 않았음을 확인하는 항공사 증명서(기장 선서, PC101)입니다. 증명서는 정부 수의관이 서명·날인하거나, 등록 수의사가 서명·날인한 뒤 정부 수의관이 인증합니다. 건강증명서, 거주 증명서, 예방접종 증명서는 동물 한 마리당 한 부입니다."
+            },
+            "verified": true,
+            "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": {
+              "en": "Includes the continental USA, Canada, Austria, Belgium, Denmark, France, Germany, Italy, the Netherlands, Portugal, Spain, Switzerland, Singapore, Republic of Korea, Taiwan (listed as \"Taiwan, China\"), Guam, Bermuda, Iceland, Norway and Sweden, among others. Pets from Group II may be exempted from quarantine if all permit conditions are met: microchip, 180-day residence, rabies vaccine and core vaccines.",
+              "fr": "Comprend notamment les États-Unis continentaux, le Canada, l'Autriche, la Belgique, le Danemark, la France, l'Allemagne, l'Italie, les Pays-Bas, le Portugal, l'Espagne, la Suisse, Singapour, la République de Corée, Taïwan (inscrit « Taiwan, China »), Guam, les Bermudes, l'Islande, la Norvège et la Suède. Les animaux du groupe II peuvent être dispensés de quarantaine si toutes les conditions du permis sont remplies : puce, résidence de 180 jours, vaccin antirabique et vaccins de base.",
+              "de": "Umfasst unter anderem die kontinentalen USA, Kanada, Österreich, Belgien, Dänemark, Frankreich, Deutschland, Italien, die Niederlande, Portugal, Spanien, die Schweiz, Singapur, die Republik Korea, Taiwan (als „Taiwan, China“ geführt), Guam, Bermuda, Island, Norwegen und Schweden. Tiere aus Gruppe II können von der Quarantäne befreit werden, wenn alle Genehmigungsbedingungen erfüllt sind: Mikrochip, 180 Tage Aufenthalt, Tollwutimpfung und Grundimpfungen.",
+              "es": "Incluye, entre otros, EE. UU. continental, Canadá, Austria, Bélgica, Dinamarca, Francia, Alemania, Italia, Países Bajos, Portugal, España, Suiza, Singapur, República de Corea, Taiwán (figura como «Taiwan, China»), Guam, Bermudas, Islandia, Noruega y Suecia. Las mascotas del grupo II pueden quedar exentas de cuarentena si cumplen todas las condiciones del permiso: microchip, residencia de 180 días, vacuna antirrábica y vacunas básicas.",
+              "it": "Comprende, tra gli altri, USA continentali, Canada, Austria, Belgio, Danimarca, Francia, Germania, Italia, Paesi Bassi, Portogallo, Spagna, Svizzera, Singapore, Repubblica di Corea, Taiwan (indicato come «Taiwan, China»), Guam, Bermuda, Islanda, Norvegia e Svezia. Gli animali del gruppo II possono essere esentati dalla quarantena se tutte le condizioni del permesso sono rispettate: microchip, residenza di 180 giorni, vaccino antirabbico e vaccini di base.",
+              "ja": "米国本土、カナダ、オーストリア、ベルギー、デンマーク、フランス、ドイツ、イタリア、オランダ、ポルトガル、スペイン、スイス、シンガポール、韓国、台湾（「Taiwan, China」と表記）、グアム、バミューダ、アイスランド、ノルウェー、スウェーデンなどが含まれます。グループIIからのペットは、マイクロチップ、180日の居住、狂犬病ワクチン、基本ワクチンなど許可条件をすべて満たせば検疫を免除される場合があります。",
+              "ko": "미국 본토, 캐나다, 오스트리아, 벨기에, 덴마크, 프랑스, 독일, 이탈리아, 네덜란드, 포르투갈, 스페인, 스위스, 싱가포르, 대한민국, 대만(\"Taiwan, China\"로 표기), 괌, 버뮤다, 아이슬란드, 노르웨이, 스웨덴 등이 포함됩니다. 그룹 II에서 오는 반려동물은 마이크로칩, 180일 거주, 광견병 예방접종, 기본 예방접종 등 허가 조건을 모두 충족하면 검역이 면제될 수 있습니다."
+            },
+            "verified": true,
+            "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": {
+              "en": "Fighting dogs listed in Schedule 1 of the Dangerous Dogs Regulation (Cap. 167D): Pit Bull Terrier (also known as American Staffordshire Terrier), Japanese Tosa, Dogo Argentino and Fila Brasileiro, and any crossbreed of these four types, are prohibited from import or transshipment.",
+              "fr": "Les chiens de combat inscrits à l'annexe 1 de la Dangerous Dogs Regulation (Cap. 167D) : Pit Bull Terrier (aussi appelé American Staffordshire Terrier), Tosa japonais, Dogo Argentino et Fila Brasileiro, ainsi que tout croisement de ces quatre types, sont interdits d'importation ou de transbordement.",
+              "de": "Kampfhunde nach Anhang 1 der Dangerous Dogs Regulation (Cap. 167D): Pit Bull Terrier (auch American Staffordshire Terrier), Japanischer Tosa, Dogo Argentino und Fila Brasileiro sowie jede Kreuzung dieser vier Typen dürfen weder eingeführt noch umgeladen werden.",
+              "es": "Los perros de pelea del Anexo 1 de la Dangerous Dogs Regulation (Cap. 167D): Pit Bull Terrier (también llamado American Staffordshire Terrier), Tosa japonés, Dogo Argentino y Fila Brasileiro, y cualquier cruce de estos cuatro tipos, tienen prohibida la importación o el transbordo.",
+              "it": "I cani da combattimento elencati nell'allegato 1 della Dangerous Dogs Regulation (Cap. 167D): Pit Bull Terrier (detto anche American Staffordshire Terrier), Tosa giapponese, Dogo Argentino e Fila Brasileiro, e ogni incrocio di questi quattro tipi, non possono essere importati né trasbordati.",
+              "ja": "危険犬規制（Cap. 167D）附表1に記載された闘犬、すなわちピットブルテリア（アメリカンスタッフォードシャーテリアとも呼ばれる）、土佐犬、ドゴアルヘンティーノ、フィラブラジレイロ、およびこれら4犬種の交雑犬は、輸入も積替えも禁止されています。",
+              "ko": "위험견 규정(Cap. 167D) 별표 1에 열거된 투견, 즉 핏불 테리어(아메리칸 스태퍼드셔 테리어라고도 함), 일본 도사견, 도고 아르헨티노, 필라 브라질레이로 및 이 네 견종의 교잡견은 수입과 환적이 금지됩니다."
+            },
+            "verified": true,
+            "source": "https://www.pets.gov.hk/english/proper_care_of_pets/dogs/fighting_and_known_dangerous_dogs.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          }
+        },
+        "cat": {
+          "microchip": {
+            "value": {
+              "en": "The animal must carry a microchip compliant with ISO or AVID standards that can be read by an AVID or other ISO-compatible reader. If the chip cannot be found or read on arrival, the owner or agent must provide a reader; otherwise the animal may be returned to the place of origin at their expense.",
+              "fr": "L'animal doit porter une puce conforme aux normes ISO ou AVID, lisible par un lecteur AVID ou compatible ISO. Si la puce est introuvable ou illisible à l'arrivée, le propriétaire ou l'agent doit fournir un lecteur ; sinon l'animal peut être renvoyé au lieu d'origine à leurs frais.",
+              "de": "Das Tier trägt einen Mikrochip nach ISO- oder AVID-Standard, der mit einem AVID- oder anderen ISO-kompatiblen Lesegerät gelesen werden kann. Ist der Chip bei Ankunft nicht auffindbar oder lesbar, stellt der Halter oder Vertreter ein Lesegerät bereit; andernfalls kann das Tier auf deren Kosten an den Herkunftsort zurückgeschickt werden.",
+              "es": "El animal lleva un microchip conforme a las normas ISO o AVID que pueda leerse con un lector AVID u otro compatible con ISO. Si el chip no se encuentra o no se lee a la llegada, el propietario o agente aporta un lector; de lo contrario, el animal puede ser devuelto al lugar de origen a su costa.",
+              "it": "L'animale porta un microchip conforme agli standard ISO o AVID, leggibile con un lettore AVID o compatibile ISO. Se all'arrivo il chip non si trova o non si legge, il proprietario o l'agente fornisce un lettore; altrimenti l'animale può essere rispedito al luogo di origine a loro spese.",
+              "ja": "動物にはISOまたはAVID規格に適合し、AVIDまたは他のISO対応リーダーで読み取れるマイクロチップが必要です。到着時にチップが見つからない、または読み取れない場合、飼い主か代理人はリーダーを用意します。用意できない場合、動物は飼い主等の費用負担で出発地へ返送されることがあります。",
+              "ko": "동물은 ISO 또는 AVID 표준에 맞고 AVID 또는 기타 ISO 호환 리더기로 읽을 수 있는 마이크로칩을 이식받아야 합니다. 도착 시 칩을 찾거나 읽을 수 없으면 소유자나 대리인이 리더기를 제공해야 하며, 그렇지 않으면 동물이 소유자 등의 비용으로 출발지로 반송될 수 있습니다."
+            },
+            "verified": true,
+            "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "rabies_vaccine": {
+            "value": {
+              "en": "Vaccinated against rabies not less than 30 days and not more than 1 year before export; for a primary vaccination, the animal was at least 90 days old. A copy of the vaccination record is attached. No rabies antibody test is part of the Group II permit terms.",
+              "fr": "Vacciné contre la rage au moins 30 jours et au plus 1 an avant l'exportation ; pour une primovaccination, l'animal avait au moins 90 jours. Une copie du carnet de vaccination est jointe. Les conditions de permis du groupe II ne prévoient pas de titrage des anticorps antirabiques.",
+              "de": "Gegen Tollwut geimpft, mindestens 30 Tage und höchstens 1 Jahr vor der Ausfuhr; bei einer Erstimpfung war das Tier mindestens 90 Tage alt. Eine Kopie des Impfnachweises wird beigefügt. Die Genehmigungsbedingungen der Gruppe II sehen keinen Tollwut-Antikörpertest vor.",
+              "es": "Vacunado contra la rabia no menos de 30 días ni más de 1 año antes de la exportación; en una primovacunación, el animal tenía al menos 90 días. Se adjunta copia del registro de vacunación. Las condiciones del permiso del grupo II no incluyen prueba de anticuerpos contra la rabia.",
+              "it": "Vaccinato contro la rabbia non meno di 30 giorni e non più di 1 anno prima dell'esportazione; per una prima vaccinazione l'animale aveva almeno 90 giorni. Si allega copia del libretto vaccinale. Le condizioni del permesso del gruppo II non prevedono il test degli anticorpi antirabbici.",
+              "ja": "輸出前30日以上1年以内に狂犬病ワクチンを接種していること。初回接種の場合は接種時に生後90日以上であること。ワクチン接種記録の写しを添付します。グループIIの許可条件には狂犬病抗体検査は含まれていません。",
+              "ko": "수출 전 30일 이상 1년 이내에 광견병 예방접종을 받아야 하며, 첫 접종인 경우 접종 당시 생후 90일 이상이어야 합니다. 접종 기록 사본을 첨부합니다. 그룹 II 허가 조건에는 광견병 항체검사가 포함되지 않습니다."
+            },
+            "verified": true,
+            "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "import_permit": {
+            "value": {
+              "en": "Apply with Form AF240 and Form UN110 (if someone else handles the application), plus a copy of the applicant's HKID or passport, in person or by post to the Permit & Certification Section, or through the Trade Single Window. Fee: HK$432 for one animal, plus HK$102 for each additional animal on the same permit and shipment. Processing takes 5 working days from receipt of the application and fee. The permit is valid for 6 months and one consignment; each extension adds 30 days. The permit is sent by mail or collected in person, never by fax or email.",
+              "fr": "Demande avec le formulaire AF240 et le formulaire UN110 (si une autre personne s'en charge), plus une copie de la HKID ou du passeport du demandeur, en personne ou par courrier à la Permit & Certification Section, ou via le Trade Single Window. Frais : HK$432 pour un animal, plus HK$102 par animal supplémentaire sur le même permis et le même envoi. Délai : 5 jours ouvrés à compter de la réception de la demande et des frais. Le permis est valable 6 mois pour un seul envoi ; chaque prolongation ajoute 30 jours. Il est envoyé par courrier ou retiré sur place, jamais par fax ni par e-mail.",
+              "de": "Antrag mit Formular AF240 und Formular UN110 (wenn eine andere Person den Antrag stellt), dazu eine Kopie der HKID oder des Reisepasses, persönlich oder per Post bei der Permit & Certification Section oder über das Trade Single Window. Gebühr: HK$432 für ein Tier, plus HK$102 für jedes weitere Tier auf derselben Genehmigung und Sendung. Bearbeitung: 5 Werktage ab Eingang von Antrag und Gebühr. Die Genehmigung gilt 6 Monate für eine Sendung; jede Verlängerung beträgt 30 Tage. Sie wird per Post gesendet oder persönlich abgeholt, nie per Fax oder E-Mail.",
+              "es": "Solicitud con el formulario AF240 y el formulario UN110 (si otra persona la tramita), más copia de la HKID o del pasaporte del solicitante, en persona o por correo en la Permit & Certification Section, o mediante el Trade Single Window. Tasa: HK$432 por un animal, más HK$102 por cada animal adicional en el mismo permiso y envío. Tramitación: 5 días hábiles desde la recepción de la solicitud y la tasa. El permiso vale 6 meses para un solo envío; cada prórroga añade 30 días. Se envía por correo o se recoge en persona, nunca por fax ni correo electrónico.",
+              "it": "Domanda con il modulo AF240 e il modulo UN110 (se la presenta un'altra persona), più copia della HKID o del passaporto del richiedente, di persona o per posta alla Permit & Certification Section, oppure tramite il Trade Single Window. Tariffa: HK$432 per un animale, più HK$102 per ogni animale aggiuntivo sullo stesso permesso e sulla stessa spedizione. Tempi: 5 giorni lavorativi dal ricevimento della domanda e della tariffa. Il permesso vale 6 mesi per una sola spedizione; ogni proroga aggiunge 30 giorni. Viene spedito per posta o ritirato di persona, mai via fax o e-mail.",
+              "ja": "申請はAF240とUN110（代理人が申請する場合）、申請者のHKIDまたはパスポートの写しを添えて、Permit & Certification Sectionへ持参または郵送、あるいはTrade Single Windowから行います。手数料は1頭HK$432、同じ許可・同じ輸送で追加する動物1頭ごとにHK$102です。処理は申請と手数料の受領から5営業日です。許可は6か月間、1回の輸送に有効で、延長は1回につき30日です。許可証は郵送または窓口での受け取りとなり、ファクスやメールでは送られません。",
+              "ko": "신청은 AF240과 UN110(다른 사람이 신청을 처리하는 경우), 신청자의 HKID 또는 여권 사본을 갖추어 Permit & Certification Section에 방문 또는 우편으로, 또는 Trade Single Window를 통해 합니다. 수수료는 한 마리 HK$432이며, 같은 허가와 같은 운송에 추가되는 동물 한 마리마다 HK$102입니다. 처리는 신청서와 수수료 접수일로부터 5영업일이 걸립니다. 허가는 6개월간 한 번의 운송에 유효하며, 연장할 때마다 30일이 추가됩니다. 허가증은 우편 발송 또는 방문 수령이며 팩스나 이메일로는 보내지 않습니다."
+            },
+            "verified": true,
+            "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "arrival_mode": {
+            "value": {
+              "en": "The AFCD permit terms for Groups I, II, IIIA and IIIB state that animals must be transported to Hong Kong as MANIFESTED CARGO; transport as excess baggage or hand-carried baggage is not permitted. By air, dogs and cats therefore arrive at HKG under an air waybill and are collected at the cargo terminal, not in the passenger baggage hall. The only exception published by the AFCD concerns disability assistance dogs: approval must be obtained in advance before a disability assistance dog travels in the cabin.",
+              "fr": "Les conditions de permis AFCD des groupes I, II, IIIA et IIIB précisent que les animaux doivent être transportés vers Hong Kong en FRET MANIFESTÉ ; le transport en bagage excédentaire ou en bagage à main est interdit. Par avion, les chiens et chats arrivent donc à HKG sous lettre de transport aérien et sont retirés au terminal fret, pas dans la salle des bagages passagers. La seule exception publiée par l'AFCD concerne les chiens d'assistance aux personnes handicapées : une autorisation préalable est nécessaire avant qu'un tel chien voyage en cabine.",
+              "de": "Die AFCD-Genehmigungsbedingungen für die Gruppen I, II, IIIA und IIIB legen fest, dass Tiere als MANIFESTIERTE FRACHT nach Hongkong befördert werden; die Beförderung als Übergepäck oder Handgepäck ist nicht erlaubt. Per Flugzeug kommen Hunde und Katzen daher mit Luftfrachtbrief in HKG an und werden im Frachtterminal abgeholt, nicht in der Gepäckhalle. Die einzige von der AFCD veröffentlichte Ausnahme betrifft Behindertenbegleithunde: Vor einer Reise in der Kabine ist eine vorherige Genehmigung einzuholen.",
+              "es": "Las condiciones del permiso AFCD para los grupos I, II, IIIA y IIIB indican que los animales se transportan a Hong Kong como CARGA MANIFESTADA; no se permite transportarlos como exceso de equipaje ni como equipaje de mano. Por vía aérea, perros y gatos llegan a HKG con guía aérea y se recogen en la terminal de carga, no en la sala de equipajes. La única excepción publicada por AFCD se refiere a los perros de asistencia para personas con discapacidad: se necesita aprobación previa para que viajen en cabina.",
+              "it": "Le condizioni del permesso AFCD per i gruppi I, II, IIIA e IIIB stabiliscono che gli animali sono trasportati a Hong Kong come CARGO MANIFESTATO; il trasporto come bagaglio in eccesso o a mano non è consentito. Per via aerea cani e gatti arrivano quindi a HKG con lettera di vettura aerea e si ritirano al terminal cargo, non nella sala bagagli. L'unica eccezione pubblicata dall'AFCD riguarda i cani di assistenza per persone con disabilità: serve un'approvazione preventiva prima che viaggino in cabina.",
+              "ja": "グループI、II、IIIA、IIIBのAFCD許可条件は、動物をマニフェスト貨物として香港へ輸送することを定めており、超過手荷物や手荷物としての輸送は認められません。そのため飛行機では、犬猫は航空運送状（AWB）によりHKGに到着し、旅客の手荷物受取所ではなく貨物ターミナルで受け取ります。AFCDが公表している唯一の例外は障がい者補助犬で、補助犬が客室で渡航する前に事前承認を得る必要があります。",
+              "ko": "그룹 I, II, IIIA, IIIB의 AFCD 허가 조건은 동물을 적하목록 화물(MANIFESTED CARGO)로 홍콩에 운송하도록 정하며, 초과 수하물이나 휴대 수하물로 운송하는 것은 허용되지 않습니다. 따라서 항공편으로 오는 개와 고양이는 항공화물운송장(AWB)으로 HKG에 도착하며, 여객 수하물 찾는 곳이 아닌 화물 터미널에서 찾습니다. AFCD가 공표한 유일한 예외는 장애인 보조견으로, 보조견이 기내에서 이동하기 전에 사전 승인을 받아야 합니다."
+            },
+            "verified": true,
+            "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "health_certificate": {
+            "value": {
+              "en": "On arrival the animal is accompanied by certificates in English or Chinese: an animal health certificate dated not more than 14 days before export, the residence certificate, the vaccination certificates and an airline certificate (captain's affidavit, Form PC101) stating that the animal stayed in its crate for the whole journey and, in transit, did not leave the cargo transshipment area. Certificates are signed and stamped by a government veterinary officer, or by a registered veterinarian and endorsed by a government veterinary officer. One animal per health, residence and vaccination certificate.",
+              "fr": "À l'arrivée, l'animal est accompagné de certificats en anglais ou en chinois : un certificat sanitaire daté de 14 jours au plus avant l'exportation, le certificat de résidence, les certificats de vaccination et un certificat de la compagnie (déclaration du commandant, formulaire PC101) attestant que l'animal est resté dans sa caisse pendant tout le voyage et, en transit, n'a pas quitté la zone de transbordement du fret. Les certificats sont signés et tamponnés par un vétérinaire officiel, ou par un vétérinaire agréé puis endossés par un vétérinaire officiel. Un animal par certificat sanitaire, de résidence et de vaccination.",
+              "de": "Bei Ankunft begleiten das Tier Bescheinigungen auf Englisch oder Chinesisch: ein Gesundheitszeugnis, das höchstens 14 Tage vor der Ausfuhr ausgestellt wurde, das Aufenthaltszeugnis, die Impfzeugnisse und eine Airline-Bescheinigung (Erklärung des Kapitäns, Formular PC101), dass das Tier die ganze Reise in seiner Box blieb und beim Transit den Frachtumschlagsbereich nicht verlassen hat. Die Bescheinigungen sind von einem Amtstierarzt unterschrieben und gestempelt oder von einem zugelassenen Tierarzt und von einem Amtstierarzt bestätigt. Ein Tier je Gesundheits-, Aufenthalts- und Impfzeugnis.",
+              "es": "A la llegada, el animal va acompañado de certificados en inglés o chino: un certificado sanitario fechado no más de 14 días antes de la exportación, el certificado de residencia, los certificados de vacunación y un certificado de la aerolínea (declaración del capitán, formulario PC101) que indique que el animal permaneció en su transportín todo el viaje y, en tránsito, no salió de la zona de transbordo de carga. Los certificados están firmados y sellados por un veterinario oficial, o por un veterinario registrado y endosados por un veterinario oficial. Un animal por certificado sanitario, de residencia y de vacunación.",
+              "it": "All'arrivo l'animale è accompagnato da certificati in inglese o cinese: un certificato sanitario datato non più di 14 giorni prima dell'esportazione, il certificato di residenza, i certificati vaccinali e un certificato della compagnia (dichiarazione del comandante, modulo PC101) che attesti che l'animale è rimasto nel trasportino per tutto il viaggio e, in transito, non ha lasciato l'area di trasbordo merci. I certificati sono firmati e timbrati da un veterinario ufficiale, oppure da un veterinario registrato e convalidati da un veterinario ufficiale. Un animale per certificato sanitario, di residenza e vaccinale.",
+              "ja": "到着時には英語または中国語の証明書が必要です。輸出前14日以内に発行された動物健康証明書、居住証明書、ワクチン接種証明書、および動物が全行程でケージから出ず、乗り継ぎ時に貨物積替区域を離れなかったことを示す航空会社証明書（機長宣誓書、PC101）です。証明書は政府獣医官が署名・押印するか、登録獣医師が署名・押印し政府獣医官が裏書きします。健康証明書、居住証明書、ワクチン接種証明書は動物1頭につき1通です。",
+              "ko": "도착 시 영어 또는 중국어로 된 증명서가 필요합니다. 수출 전 14일 이내에 발급된 동물 건강증명서, 거주 증명서, 예방접종 증명서, 그리고 동물이 전 여정 동안 케이지를 벗어나지 않았고 환승 시 화물 환적 구역을 떠나지 않았음을 확인하는 항공사 증명서(기장 선서, PC101)입니다. 증명서는 정부 수의관이 서명·날인하거나, 등록 수의사가 서명·날인한 뒤 정부 수의관이 인증합니다. 건강증명서, 거주 증명서, 예방접종 증명서는 동물 한 마리당 한 부입니다."
+            },
+            "verified": true,
+            "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "quarantine": {
+            "value": {
+              "en": "Includes the continental USA, Canada, Austria, Belgium, Denmark, France, Germany, Italy, the Netherlands, Portugal, Spain, Switzerland, Singapore, Republic of Korea, Taiwan (listed as \"Taiwan, China\"), Guam, Bermuda, Iceland, Norway and Sweden, among others. Pets from Group II may be exempted from quarantine if all permit conditions are met: microchip, 180-day residence, rabies vaccine and core vaccines.",
+              "fr": "Comprend notamment les États-Unis continentaux, le Canada, l'Autriche, la Belgique, le Danemark, la France, l'Allemagne, l'Italie, les Pays-Bas, le Portugal, l'Espagne, la Suisse, Singapour, la République de Corée, Taïwan (inscrit « Taiwan, China »), Guam, les Bermudes, l'Islande, la Norvège et la Suède. Les animaux du groupe II peuvent être dispensés de quarantaine si toutes les conditions du permis sont remplies : puce, résidence de 180 jours, vaccin antirabique et vaccins de base.",
+              "de": "Umfasst unter anderem die kontinentalen USA, Kanada, Österreich, Belgien, Dänemark, Frankreich, Deutschland, Italien, die Niederlande, Portugal, Spanien, die Schweiz, Singapur, die Republik Korea, Taiwan (als „Taiwan, China“ geführt), Guam, Bermuda, Island, Norwegen und Schweden. Tiere aus Gruppe II können von der Quarantäne befreit werden, wenn alle Genehmigungsbedingungen erfüllt sind: Mikrochip, 180 Tage Aufenthalt, Tollwutimpfung und Grundimpfungen.",
+              "es": "Incluye, entre otros, EE. UU. continental, Canadá, Austria, Bélgica, Dinamarca, Francia, Alemania, Italia, Países Bajos, Portugal, España, Suiza, Singapur, República de Corea, Taiwán (figura como «Taiwan, China»), Guam, Bermudas, Islandia, Noruega y Suecia. Las mascotas del grupo II pueden quedar exentas de cuarentena si cumplen todas las condiciones del permiso: microchip, residencia de 180 días, vacuna antirrábica y vacunas básicas.",
+              "it": "Comprende, tra gli altri, USA continentali, Canada, Austria, Belgio, Danimarca, Francia, Germania, Italia, Paesi Bassi, Portogallo, Spagna, Svizzera, Singapore, Repubblica di Corea, Taiwan (indicato come «Taiwan, China»), Guam, Bermuda, Islanda, Norvegia e Svezia. Gli animali del gruppo II possono essere esentati dalla quarantena se tutte le condizioni del permesso sono rispettate: microchip, residenza di 180 giorni, vaccino antirabbico e vaccini di base.",
+              "ja": "米国本土、カナダ、オーストリア、ベルギー、デンマーク、フランス、ドイツ、イタリア、オランダ、ポルトガル、スペイン、スイス、シンガポール、韓国、台湾（「Taiwan, China」と表記）、グアム、バミューダ、アイスランド、ノルウェー、スウェーデンなどが含まれます。グループIIからのペットは、マイクロチップ、180日の居住、狂犬病ワクチン、基本ワクチンなど許可条件をすべて満たせば検疫を免除される場合があります。",
+              "ko": "미국 본토, 캐나다, 오스트리아, 벨기에, 덴마크, 프랑스, 독일, 이탈리아, 네덜란드, 포르투갈, 스페인, 스위스, 싱가포르, 대한민국, 대만(\"Taiwan, China\"로 표기), 괌, 버뮤다, 아이슬란드, 노르웨이, 스웨덴 등이 포함됩니다. 그룹 II에서 오는 반려동물은 마이크로칩, 180일 거주, 광견병 예방접종, 기본 예방접종 등 허가 조건을 모두 충족하면 검역이 면제될 수 있습니다."
+            },
+            "verified": true,
+            "source": "https://www.afcd.gov.hk/english/quarantine/qua_ie/qua_ie_ipab/qua_ie_ipab_idc/qua_ie_ipab_idc.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          },
+          "banned_breeds": {
+            "value": {
+              "en": "Fighting dogs listed in Schedule 1 of the Dangerous Dogs Regulation (Cap. 167D): Pit Bull Terrier (also known as American Staffordshire Terrier), Japanese Tosa, Dogo Argentino and Fila Brasileiro, and any crossbreed of these four types, are prohibited from import or transshipment.",
+              "fr": "Les chiens de combat inscrits à l'annexe 1 de la Dangerous Dogs Regulation (Cap. 167D) : Pit Bull Terrier (aussi appelé American Staffordshire Terrier), Tosa japonais, Dogo Argentino et Fila Brasileiro, ainsi que tout croisement de ces quatre types, sont interdits d'importation ou de transbordement.",
+              "de": "Kampfhunde nach Anhang 1 der Dangerous Dogs Regulation (Cap. 167D): Pit Bull Terrier (auch American Staffordshire Terrier), Japanischer Tosa, Dogo Argentino und Fila Brasileiro sowie jede Kreuzung dieser vier Typen dürfen weder eingeführt noch umgeladen werden.",
+              "es": "Los perros de pelea del Anexo 1 de la Dangerous Dogs Regulation (Cap. 167D): Pit Bull Terrier (también llamado American Staffordshire Terrier), Tosa japonés, Dogo Argentino y Fila Brasileiro, y cualquier cruce de estos cuatro tipos, tienen prohibida la importación o el transbordo.",
+              "it": "I cani da combattimento elencati nell'allegato 1 della Dangerous Dogs Regulation (Cap. 167D): Pit Bull Terrier (detto anche American Staffordshire Terrier), Tosa giapponese, Dogo Argentino e Fila Brasileiro, e ogni incrocio di questi quattro tipi, non possono essere importati né trasbordati.",
+              "ja": "危険犬規制（Cap. 167D）附表1に記載された闘犬、すなわちピットブルテリア（アメリカンスタッフォードシャーテリアとも呼ばれる）、土佐犬、ドゴアルヘンティーノ、フィラブラジレイロ、およびこれら4犬種の交雑犬は、輸入も積替えも禁止されています。",
+              "ko": "위험견 규정(Cap. 167D) 별표 1에 열거된 투견, 즉 핏불 테리어(아메리칸 스태퍼드셔 테리어라고도 함), 일본 도사견, 도고 아르헨티노, 필라 브라질레이로 및 이 네 견종의 교잡견은 수입과 환적이 금지됩니다."
+            },
+            "verified": true,
+            "source": "https://www.pets.gov.hk/english/proper_care_of_pets/dogs/fighting_and_known_dangerous_dogs.html",
+            "checked": "2026-12-26",
+            "label": "Official rule"
+          }
+        }
+      }
     }
   },
   "origin_export": {

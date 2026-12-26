@@ -14,7 +14,7 @@
     "site/assets/js/australia-map-geo.js",
     "site/assets/js/philippines-map-geo.js"
   ],
-  "count": 237,
+  "count": 238,
   "airports": [
     {
       "iata": "AUH",
@@ -1674,6 +1674,13 @@
       "city": "Zurich",
       "name": "Zurich Airport",
       "source": "site/airport/ZRH/meta.json"
+    },
+    {
+      "iata": "HKG",
+      "country": "HK",
+      "city": "Hong Kong",
+      "name": "Hong Kong International Airport",
+      "source": "site/countries/hong-kong.html"
     }
   ]
 }
