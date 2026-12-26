@@ -14,7 +14,7 @@
     "site/assets/js/australia-map-geo.js",
     "site/assets/js/philippines-map-geo.js"
   ],
-  "count": 252,
+  "count": 253,
   "airports": [
     {
       "iata": "AUH",
@@ -1779,6 +1779,13 @@
       "city": "Palmira (Cali)",
       "name": "Alfonso Bonilla Aragón International Airport",
       "source": "site/countries/colombia.html"
+    },
+    {
+      "iata": "DUR",
+      "country": "ZA",
+      "city": "Durban",
+      "name": "King Shaka International Airport",
+      "source": "site/countries/south-africa.html"
     }
   ]
 }

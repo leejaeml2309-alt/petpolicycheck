@@ -4625,5 +4625,39 @@
     "verified_date": "2026-12-26",
     "verification_status": "verified_official",
     "verification_as_stated": "Official rules verified live on ica.gov.co, aphis.usda.gov and cdc.gov on 2026-12-26."
+  },
+  {
+    "id": "ZA",
+    "name": "South Africa",
+    "page_url": "/countries/south-africa.html",
+    "scope_as_stated": "South Africa requires a veterinary import permit for every dog and cat, issued by the Permit Office of the Department of Agriculture (DALRRD) before shipment; the fee is R250 from 1 April 2026 and the application should be made at least four weeks before arrival. The permit comes with the model health certificate, completed in English within 10 days of departure by a USDA-accredited veterinarian and endorsed by USDA APHIS, which must ink-sign and emboss it (digital endorsement is not accepted). Dogs need negative blood tests for five diseases (Babesia gibsoni, Brucella canis, Dirofilaria immitis, Trypanosoma evansi and Leishmania) on samples drawn within 30 days, plus heartworm prevention; cats do not need these tests. All dogs and cats must be registered as manifest cargo and can only be released through the cargo terminal at OR Tambo (JNB), Cape Town (CPT) or King Shaka (DUR). Dogs and cats from the United States are not quarantined if all requirements are met. For the return, South Africa is on the CDC high-risk list for dog rabies and USDA APHIS lists it as affected by screwworm, so every dog needs a screwworm certificate issued within 5 days before shipment.",
+    "requirements_keys": [
+      "microchip",
+      "rabies_vaccine",
+      "import_permit",
+      "quarantine",
+      "health_certificate",
+      "blood_tests",
+      "manifest_cargo",
+      "banned_breeds",
+      "return_rules"
+    ],
+    "requirements_from_pcc_fees_rules": "pcc_fees_rules_destinations_ZA",
+    "region": "Africa",
+    "rabies_status": "high_risk_cdc",
+    "quarantine": "none for dogs and cats from the United States (about 14 days for dogs from non-listed countries)",
+    "titer_entry": false,
+    "titer_return_us": "foreign_vaccinated_dogs_only",
+    "permit_required": true,
+    "min_prep_days_entry": 28,
+    "currency": "ZAR",
+    "official_source_urls": [
+      "https://www.nda.gov.za/images/Branches/AgricProducHealthFoodSafety/animal-health/importexport/import/import-procedures/information-document-for-import-of-dogs-and-cats-to-rsa-06-2022.pdf",
+      "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-south-africa",
+      "https://www.cdc.gov/importation/dogs/high-risk-countries.html"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "verified_official",
+    "verification_as_stated": "Official rules verified live on nda.gov.za, gov.za, aphis.usda.gov and cdc.gov on 2026-12-26."
   }
 ]

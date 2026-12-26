@@ -73,7 +73,7 @@
   function homeUrl() { return LANG && LOCAVAIL[LANG] && LOCAVAIL[LANG]["/"] ? "/" + LANG + "/" : "/"; }
   function basePath() { return LANG ? location.pathname.slice(LANG.length + 1) || "/" : location.pathname; }
   /* 2026-12-23 (Marc): "Country maps" station points dynamically to the current country's *-map.html (localized if available, else EN), fallback usa-map.html */
-  var COUNTRY_MAPS = { australia: 1, canada: 1, france: 1, germany: 1, italy: 1, japan: 1, mexico: 1, netherlands: 1, philippines: 1, portugal: 1, "south-korea": 1, spain: 1, switzerland: 1, uk: 1, usa: 1, singapore: 1, "new-zealand": 1 , india: 1, thailand: 1, uae: 1, ireland: 1, greece: 1, austria: 1, belgium: 1, brazil: 1, turkey: 1, taiwan: 1, "hong-kong": 1, "costa-rica": 1, "colombia": 1 };
+  var COUNTRY_MAPS = { australia: 1, canada: 1, france: 1, germany: 1, italy: 1, japan: 1, mexico: 1, netherlands: 1, philippines: 1, portugal: 1, "south-korea": 1, spain: 1, switzerland: 1, uk: 1, usa: 1, singapore: 1, "new-zealand": 1 , india: 1, thailand: 1, uae: 1, ireland: 1, greece: 1, austria: 1, belgium: 1, brazil: 1, turkey: 1, taiwan: 1, "hong-kong": 1, "costa-rica": 1, "colombia": 1, "south-africa": 1 };
   var MAP_LOCALES = {
     es: { australia: 1, canada: 1, france: 1, germany: 1, italy: 1, japan: 1, mexico: 1, philippines: 1, "south-korea": 1, spain: 1, uk: 1, usa: 1, portugal: 1, switzerland: 1, netherlands: 1, singapore: 1, "new-zealand": 1, brazil: 1, turkey: 1, taiwan: 1 },
     fr: { australia: 1, canada: 1, france: 1, germany: 1, italy: 1, japan: 1, mexico: 1, "south-korea": 1, spain: 1, uk: 1, usa: 1, portugal: 1, switzerland: 1, netherlands: 1, singapore: 1, "new-zealand": 1, brazil: 1, turkey: 1, taiwan: 1 },
@@ -595,8 +595,8 @@
   var fontsReady = false;
   /* ---------- v12: country-map metro line (11 maps + Country guides) ---------- */
   /* 24/12/2026 (Marc, ask-gqecwx): ALL 21 country maps share this line, incl. IE GR AT BE SG NZ */
-  var MAP_SLUGS = ["usa","canada","mexico","uk","france","germany","italy","spain","portugal","switzerland","netherlands","ireland","greece","austria","belgium","japan","south-korea","australia","philippines","singapore","new-zealand","india","thailand","uae","brazil","turkey","taiwan","hong-kong","costa-rica","colombia"];
-  var MAP_CODES = ["US","CA","MX","UK","FR","DE","IT","ES","PT","CH","NL","IE","GR","AT","BE","JP","KR","AU","PH","SG","NZ","IN","TH","AE","BR","TR","TW","HK","CR","CO"]; /* always UK, never GB */
+  var MAP_SLUGS = ["usa","canada","mexico","uk","france","germany","italy","spain","portugal","switzerland","netherlands","ireland","greece","austria","belgium","japan","south-korea","australia","philippines","singapore","new-zealand","india","thailand","uae","brazil","turkey","taiwan","hong-kong","costa-rica","colombia","south-africa"];
+  var MAP_CODES = ["US","CA","MX","UK","FR","DE","IT","ES","PT","CH","NL","IE","GR","AT","BE","JP","KR","AU","PH","SG","NZ","IN","TH","AE","BR","TR","TW","HK","CR","CO","ZA"]; /* always UK, never GB */
   var MAP_EN = ["USA", "Canada", "Mexico", "UK", "France", "Germany", "Italy", "Spain", "Portugal", "Switzerland", "Netherlands", "Ireland", "Greece", "Austria", "Belgium", "Japan", "South Korea", "Australia", "Philippines", "Singapore", "New Zealand", "India", "Thailand", "UAE", "Brazil", "Turkey", "Taiwan"];
   var MAP_NAMES = { /* compact labels (desktop); full localized names go in title / aria-label */
     "": ["USA", "Canada", "Mexico", "UK", "France", "Germany", "Italy", "Spain", "Portugal", "Switzerland", "Netherlands", "Japan", "S. Korea", "Australia", "Philippines"],
@@ -622,7 +622,7 @@
     if (!LANG) return "/countries/" + sl + "-map.html";
     var ok = true;
     if (sl === "philippines" && LANG !== "es") ok = false;
-    if (LANG === "ko") ok = ["austria","belgium","greece","ireland","netherlands","new-zealand","portugal","singapore","switzerland","india","thailand","uae","brazil","turkey","taiwan","hong-kong","costa-rica","colombia"].indexOf(sl) > -1;
+    if (LANG === "ko") ok = ["austria","belgium","greece","ireland","netherlands","new-zealand","portugal","singapore","switzerland","india","thailand","uae","brazil","turkey","taiwan","hong-kong","costa-rica","colombia","south-africa"].indexOf(sl) > -1;
     return (ok ? "/" + LANG : "") + "/countries/" + sl + "-map.html";
   }
   var MAP_ALL = { "": "Guides", es: "Guías", fr: "Guides", de: "Guides", it: "Guide", ja: "ガイド", ko: "가이드" }; /* short red right terminus (never truncated) */

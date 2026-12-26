@@ -2655,6 +2655,96 @@
         ],
         "cabin_to_colombia": "Small dogs and cats, cabin only"
       }
+    ],
+    "ZA": [
+      {
+        "airline": "united",
+        "pcc_page": "/airlines/united.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/united.html (verified 2026-12-26)"
+        ],
+        "note_south_africa": "No pets to/from/through South Africa (route restrictions)"
+      },
+      {
+        "airline": "delta",
+        "pcc_page": "/airlines/delta.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/delta.html (verified 2026-12-26)"
+        ],
+        "note_south_africa": "No in-cabin pets to/from South Africa; Delta Cargo only military/State Department"
+      },
+      {
+        "airline": "american",
+        "pcc_page": "/airlines/american.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/american.html (verified 2026-12-26)"
+        ],
+        "note_south_africa": "Checked pets only military/State Department; others via American Airlines Cargo"
+      },
+      {
+        "airline": "british-airways",
+        "pcc_page": "/airlines/british-airways.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/british-airways.html (verified 2026-12-26)"
+        ],
+        "note_south_africa": "No cabin pets; cargo via PetAir UK or IAG Cargo"
+      },
+      {
+        "airline": "lufthansa",
+        "pcc_page": "/airlines/lufthansa.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/lufthansa.html (verified 2026-12-26)"
+        ],
+        "note_south_africa": "Cabin <= 8 kg; hold for larger dogs and cats; Lufthansa Cargo"
+      },
+      {
+        "airline": "klm",
+        "pcc_page": "/airlines/klm.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/klm.html (verified 2026-12-26)"
+        ],
+        "note_south_africa": "Cabin <= 8 kg; hold <= 75 kg with kennel"
+      },
+      {
+        "airline": "air-france",
+        "pcc_page": "/airlines/air-france.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/air-france.html (verified 2026-12-26)"
+        ],
+        "note_south_africa": "Hold for pets over 8 kg up to 75 kg"
+      },
+      {
+        "airline": "qatar-airways",
+        "pcc_page": "/airlines/qatar-airways.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/qatar-airways.html (verified 2026-12-26)"
+        ],
+        "note_south_africa": "No cabin pets; AVIH <= 75 kg; Qatar Airways Cargo"
+      },
+      {
+        "airline": "emirates",
+        "pcc_page": "/airlines/emirates.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/emirates.html (verified 2026-12-26)"
+        ],
+        "note_south_africa": "No cabin pets; AVIH on eligible routes; Emirates SkyCargo"
+      },
+      {
+        "airline": "turkish",
+        "pcc_page": "/airlines/turkish.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/turkish.html (verified 2026-12-26)"
+        ],
+        "note_south_africa": "Cabin <= 8 kg; hold <= 50 kg; Turkish Cargo"
+      },
+      {
+        "airline": "virgin-atlantic",
+        "pcc_page": "/airlines/virgin-atlantic.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/virgin-atlantic.html (verified 2026-12-26)"
+        ],
+        "note_south_africa": "Pet service suspended; accredited assistance dogs only"
+      }
     ]
   }
 }
