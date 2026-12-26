@@ -1204,6 +1204,24 @@
         "ja": "/ja/countries/south-africa.html",
         "ko": "/ko/countries/south-africa.html"
       }
+    },
+    "MA": {
+      "name": "Morocco (ONSSA)",
+      "titer_required": false,
+      "note": "No titer listed on official sources read. Morocco (including Western Sahara) is on the CDC high-risk list (Apr 15, 2026). Foreign-vaccinated dogs need a valid titer (>= 0.5 IU/mL) from a CDC-approved laboratory, or a 28-day quarantine reservation at a CDC-registered animal care facility. No Moroccan laboratory is on the CDC-approved laboratory list (updated July 13, 2026); samples go to an approved laboratory abroad (e.g. France or Spain).",
+      "required_for_entry": "No titer listed on official sources read",
+      "required_for_us_return_foreign_vaccinated": true,
+      "slug": "morocco",
+      "page": "/countries/morocco.html",
+      "pages": {
+        "en": "/countries/morocco.html",
+        "fr": "/fr/countries/morocco.html",
+        "de": "/de/countries/morocco.html",
+        "es": "/es/countries/morocco.html",
+        "it": "/it/countries/morocco.html",
+        "ja": "/ja/countries/morocco.html",
+        "ko": "/ko/countries/morocco.html"
+      }
     }
   },
   "_pages_note": "page/pages added by WD 15/12/2026 from file existence in site/ (country page of each language, else null). At integration, the loader can read site/assets/data/pcc-countries.json (planner branch) instead."
