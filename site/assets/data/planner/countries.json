@@ -4489,5 +4489,38 @@
     "verified_date": "2026-12-24",
     "verification_status": "verified_official",
     "verification_as_stated": "Official rules verified live on vskn.tarimorman.gov.tr, aphis.usda.gov, cdc.gov and food.ec.europa.eu on 2026-12-24."
+  },
+  {
+    "id": "CR",
+    "name": "Costa Rica",
+    "page_url": "/countries/costa-rica.html",
+    "scope_as_stated": "Costa Rica (SENASA) asks for an official health certificate: from the United States, a certificate issued by a USDA-accredited veterinarian and endorsed by USDA APHIS, which accepts digital endorsement through VEHCS. Dogs and cats are examined within 2 weeks of departure and treated against internal and external parasites within 15 days before export; dogs and cats over 3 months need a valid rabies vaccine. A pet travelling with its owner in the cabin or as checked baggage needs no prior import permit, and SENASA publishes no quarantine and no rabies antibody test for entry from the United States. For the return, Costa Rica is not on the CDC high-risk list, but USDA APHIS lists Costa Rica as affected by screwworm, so every dog needs a screwworm certificate issued within 5 days before shipment.",
+    "requirements_keys": [
+      "microchip",
+      "rabies_vaccine",
+      "import_permit",
+      "quarantine",
+      "health_certificate",
+      "parasite_treatment",
+      "banned_breeds",
+      "return_rules"
+    ],
+    "requirements_from_pcc_fees_rules": "pcc_fees_rules_destinations_CR",
+    "region": "Central America",
+    "rabies_status": "low_risk_cdc",
+    "quarantine": "none",
+    "titer_entry": false,
+    "titer_return_us": false,
+    "permit_required": "cargo_or_unaccompanied_only",
+    "min_prep_days_entry": 15,
+    "currency": "CRC",
+    "official_source_urls": [
+      "https://www.senasa.go.cr/informacion/centro-de-informacion/informacion/sgc/dca/mascotas/requisitos-para-importar-a-costa-rica/9811-dca-pg-02-rs-01-in-007-v09-perros-y-gatos-usa-1/file",
+      "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-costa-rica",
+      "https://www.cdc.gov/importation/dogs/high-risk-countries.html"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "verified_official",
+    "verification_as_stated": "Official rules verified live on senasa.go.cr, aphis.usda.gov and cdc.gov on 2026-12-26."
   }
 ]

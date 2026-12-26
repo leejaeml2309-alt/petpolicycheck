@@ -14,7 +14,7 @@
     "site/assets/js/australia-map-geo.js",
     "site/assets/js/philippines-map-geo.js"
   ],
-  "count": 237,
+  "count": 239,
   "airports": [
     {
       "iata": "AUH",
@@ -1674,6 +1674,21 @@
       "city": "Zurich",
       "name": "Zurich Airport",
       "source": "site/airport/ZRH/meta.json"
+    },
+    {
+      "iata": "SJO",
+      "country": "CR",
+      "city": "San José / Alajuela",
+      "name": "Aeropuerto Internacional Juan Santamaria",
+      "source": "site/countries/costa-rica.html",
+      "page": "/airport/SJO/"
+    },
+    {
+      "iata": "LIR",
+      "country": "CR",
+      "city": "Liberia",
+      "name": "Aeropuerto Internacional Daniel Oduber Quiros (Guanacaste)",
+      "source": "site/countries/costa-rica.html"
     }
   ]
 }

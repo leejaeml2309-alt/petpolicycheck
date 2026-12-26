@@ -1113,6 +1113,24 @@
         "ja": "/ja/countries/turkey.html",
         "ko": "/ko/countries/turkey.html"
       }
+    },
+    "CR": {
+      "name": "Costa Rica (SENASA)",
+      "titer_required": false,
+      "note": "No from the United States. Costa Rica is not on the CDC high-risk list (Apr 15, 2026).",
+      "required_for_entry": "No from the United States",
+      "required_for_us_return_foreign_vaccinated": false,
+      "slug": "costa-rica",
+      "page": "/countries/costa-rica.html",
+      "pages": {
+        "en": "/countries/costa-rica.html",
+        "fr": "/fr/countries/costa-rica.html",
+        "de": "/de/countries/costa-rica.html",
+        "es": "/es/countries/costa-rica.html",
+        "it": "/it/countries/costa-rica.html",
+        "ja": "/ja/countries/costa-rica.html",
+        "ko": "/ko/countries/costa-rica.html"
+      }
     }
   },
   "_pages_note": "page/pages added by WD 15/12/2026 from file existence in site/ (country page of each language, else null). At integration, the loader can read site/assets/data/pcc-countries.json (planner branch) instead."
