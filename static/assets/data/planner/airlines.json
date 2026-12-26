@@ -3166,5 +3166,185 @@
     "verified_date": "2026-12-26",
     "verification_status": "checked",
     "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "norwegian",
+    "name": "Norwegian",
+    "iata": "DY",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/norwegian.html",
+    "cabin": true,
+    "hold": true,
+    "cargo": false,
+    "cabin_as_stated": "Cabin: Yes (<=8 kg, 43x31x20 cm, 55-75 EUR) · Hold: Yes (no max kg, 150-180 EUR) · Cargo: No",
+    "hold_or_cargo_as_stated": "Cabin: Yes (dogs/cats, <=8 kg incl. 43x31x20 cm bag, 55-75 EUR online / 60-85 EUR airport, max 2/flight, Schengen/EU excl. IS; Svalbard dogs only). Hold AVIH: Yes (125x81x86 cm, no weight limit, 150-180 EUR online / 170-200 EUR airport, Schengen/EU excl. IE & IS; Norway connections via OSL/BGO/TRD 1-2h). Brachycephalic: release form required. Service dogs: free (excl. UK connections).",
+    "official_source_urls": [
+      "https://www.norwegian.com/en/travel-info/baggage/travelling-with-pets/"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "wizz-air",
+    "name": "Wizz Air",
+    "iata": "W6",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/wizz-air.html",
+    "cabin": false,
+    "hold": false,
+    "cargo": false,
+    "cabin_as_stated": "Cabin: No · Hold: No · Cargo: No · Assistance dogs: Free (max 1/flight, >=48 h, no ESA)",
+    "hold_or_cargo_as_stated": "NO PETS ALLOWED (cabin, hold, or cargo; no Emotional Support Animals). Certified guide & assistance dogs ONLY (per Decree No. 27/2009): free in cabin on intra-EU and EU-to-non-EU flights, max 1 dog/flight, must not occupy a seat, submit certificate + travel docs >=48 h before departure.",
+    "official_source_urls": [
+      "https://www.wizzair.com/en-gb/help-centre/booking-modification/special-assistance"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "airbaltic",
+    "name": "airBaltic",
+    "iata": "BT",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/airbaltic.html",
+    "cabin": true,
+    "hold": true,
+    "cargo": true,
+    "cabin_as_stated": "Cabin: Yes (<=8 kg, 55x40x23 cm, 70 EUR) · Hold: Yes (<=75 kg / 39 kg AMS, 130-220 EUR) · Cargo: Yes",
+    "hold_or_cargo_as_stated": "Cabin: Yes (dogs/cats >=15 wks, <=8 kg incl. 55x40x23 cm carrier, 70 EUR/way). Hold AVIH: Yes (<=75 kg, <=39 kg to/from AMS, 84x142x84 cm, 130 EUR <=32 kg / 220 EUR 33-75 kg). Cargo: airBaltic Cargo (>75 kg or rabbits/birds; EU auth 067731). Assistance dogs: free (ADI/IGDF/ADEu/EGDFEF only; DOT form/self-training rejected).",
+    "official_source_urls": [
+      "https://www.airbaltic.com/en/assisted-travel/travelling-with-pets"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "saudia",
+    "name": "Saudia",
+    "iata": "SV",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/saudia.html",
+    "cabin": true,
+    "hold": true,
+    "cargo": true,
+    "cabin_as_stated": "Cabin: Cats <=5 kg (52.5x32.5x40 cm, $100) · Hold: Yes ($300) · Cargo: Mandatory for dogs->USA",
+    "hold_or_cargo_as_stated": "Cabin: Yes (cats <=5 kg incl. 52.5x32.5x40 cm container, $100 USD dom/intl excl. US/CA, direct routes). Hold AVIH: Yes ($300 USD excl. US/CA, direct routes). Cargo: Mandatory for ALL dogs to USA (CDC Dog Import Form, >=6 mo, microchip). Mandatory Saudi NAAMA portal (naama.sa) registration. Visual/hearing service dogs allowed.",
+    "official_source_urls": [
+      "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "oman-air",
+    "name": "Oman Air",
+    "iata": "WY",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/oman-air.html",
+    "cabin": false,
+    "hold": true,
+    "cargo": true,
+    "cabin_as_stated": "Cabin: No · Hold: Yes (<=75 kg / 292 cm, $113-$750) · Cargo: Yes (MCT Live Animals Centre)",
+    "hold_or_cargo_as_stated": "Cabin: NO pets in cabin (special rules for service/rescue dogs). Hold AVIH: Yes (<=75 kg / <=292 cm, max 2 kennels/guest; 3 tiers: <=23 kg $113-$219, <=45 kg $250-$375, <=75 kg $313-$750; rigid bolted fiberglass/plastic kennel). Cargo: Oman Air Cargo (>75 kg / >292 cm / unaccompanied; 2,500 sqm MCT Live Animals Centre). Oman entry bans 16 dog breeds + requires Bayan permit & RNATT 3-12 mo.",
+    "official_source_urls": [
+      "https://www.omanair.com/en/travelling-w-pets"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "royal-jordanian",
+    "name": "Royal Jordanian",
+    "iata": "RJ",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/royal-jordanian.html",
+    "cabin": true,
+    "hold": true,
+    "cargo": true,
+    "cabin_as_stated": "Cabin: Yes (<=7 kg, 50x40x26 cm, <=5h30) · Hold: Yes (<=45 kg, $175-$800 intl) · Cargo: Manual >45 kg",
+    "hold_or_cargo_as_stated": "Cabin: Yes (Economy only, dogs/cats <=7 kg incl. 50x40x26 cm crate, max flight 5h30, max 2/flight, $60-$185; falcons allowed under special rules). Hold AVIH: Yes (<=45 kg, max 4/aircraft, $60-$800 by zone/size; >45 kg manual). Strict brachycephalic AVIH ban (23 dog breeds + 3 cat breeds); rodents banned. Book via sales office/call center >=48 h (no web/app booking).",
+    "official_source_urls": [
+      "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "azul",
+    "name": "Azul Brazilian Airlines",
+    "iata": "AD",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/azul.html",
+    "cabin": true,
+    "hold": false,
+    "cargo": false,
+    "cabin_as_stated": "Cabin: Yes (<=10 kg, 43x31.5x20 cm, $55 dom / $250-$300 US-EU) · Hold: No · No dogs BR->USA",
+    "hold_or_cargo_as_stated": "Cabin ONLY (NO hold AVIH): dogs & cats >=4 mo (>=6 mo USA), <=10 kg incl. 43x31.5x20 cm rigid/flexible carrier, max 3/flight domestic; R$300-320/$55 dom/SA, R$1,400/$250 Econ & R$1,650/$300 Bus US/EU. CRITICAL: NO dogs (even guide/service dogs) on Brazil->USA flights (cats OK); NO animals SA/CA->Curacao; no codeshare/interline; no ESA.",
+    "official_source_urls": [
+      "https://www.voeazul.com.br/br/pt/sua-viagem/pet-na-cabine"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "garuda-indonesia",
+    "name": "Garuda Indonesia",
+    "iata": "GA",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/garuda-indonesia.html",
+    "cabin": false,
+    "hold": false,
+    "cargo": true,
+    "cabin_as_stated": "Cabin: Not published · Hold: Not published · Cargo: Yes (Garuda Cargo via RA + quarantine)",
+    "hold_or_cargo_as_stated": "Cargo (Verified): Garuda Indonesia Cargo ships pets & live animals via Regulated Agent (RA) with Air Waybill, Shipper's Certification for Live Animal, CITES (if applicable), official quarantine clearance & CGK Live Animal Room. Cabin & Hold AVIH passenger weights/fees: not_published in accessible official text (confirm with Garuda Indonesia).",
+    "official_source_urls": [
+      "https://www.garuda-indonesia.com/id/en/garuda-indonesia-experience/baggage-info"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "malaysia-airlines",
+    "name": "Malaysia Airlines",
+    "iata": "MH",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/malaysia-airlines.html",
+    "cabin": false,
+    "hold": true,
+    "cargo": true,
+    "cabin_as_stated": "Cabin: No · Hold: Yes (excess baggage, no interline, no snub-nosed dogs) · Cargo: MASkargo MK Live",
+    "hold_or_cargo_as_stated": "Cabin: NO pets in cabin (GCC Art. 9.11.2; guide dogs for sight/hearing impairments free under Art. 9.11.3). Hold AVIH: Yes (dogs, cats, birds; charged as excess baggage, no interline, IATA LAR >=16% ventilation). Cargo: MASkargo MK Live (KUL Animal Hotel). Snub-nosed dogs banned; puppies <8 weeks banned; live pigs excluded.",
+    "official_source_urls": [
+      "https://www.malaysiaairlines.com/content/dam/mas/pdf/2020-General%20Conditions-of-Carriage%20-%20Malaysia-Airlines.pdf"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "scoot",
+    "name": "Scoot",
+    "iata": "TR",
+    "iata_source": "pcc-airlines-lot-2026.12",
+    "page_url": "https://petpolicycheck.com/airlines/scoot.html",
+    "cabin": false,
+    "hold": false,
+    "cargo": false,
+    "cabin_as_stated": "Cabin: No · Hold: No · Cargo: No · Service dogs: Max 2/flight (>=48 h via Call Centre)",
+    "hold_or_cargo_as_stated": "NO PETS ALLOWED (cabin, hold, or cargo). Service & Hearing Assistance dogs ONLY (for passengers with visual or hearing impairments): up to 2 service dogs in cabin (max 2 assistance animals/flight), notify Call Centre at booking or >=48 h prior, mandatory Meet & Assist if unaccompanied.",
+    "official_source_urls": [
+      "https://www.flyscoot.com/en/plan/before-you-fly/travel-information"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
   }
 ]

@@ -1230,6 +1230,146 @@
       "source": "https://www.easyjet.com/en/help/boarding-and-flying/special-assistance",
       "checked_at": "2026-12-26",
       "public_note": "Cabin class conditions not published officially."
+    },
+    "norwegian": {
+      "name": "Norwegian",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.norwegian.com/en/travel-info/baggage/travelling-with-pets/",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
+    },
+    "wizz-air": {
+      "name": "Wizz Air",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.wizzair.com/en-gb/help-centre/booking-modification/special-assistance",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
+    },
+    "airbaltic": {
+      "name": "airBaltic",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.airbaltic.com/en/assisted-travel/travelling-with-pets",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
+    },
+    "saudia": {
+      "name": "Saudia",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
+    },
+    "oman-air": {
+      "name": "Oman Air",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.omanair.com/en/travelling-w-pets",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
+    },
+    "royal-jordanian": {
+      "name": "Royal Jordanian",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
+    },
+    "azul": {
+      "name": "Azul Brazilian Airlines",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.voeazul.com.br/br/pt/sua-viagem/pet-na-cabine",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
+    },
+    "garuda-indonesia": {
+      "name": "Garuda Indonesia",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.garuda-indonesia.com/id/en/garuda-indonesia-experience/baggage-info",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
+    },
+    "malaysia-airlines": {
+      "name": "Malaysia Airlines",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.malaysiaairlines.com/content/dam/mas/pdf/2020-General%20Conditions-of-Carriage%20-%20Malaysia-Airlines.pdf",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
+    },
+    "scoot": {
+      "name": "Scoot",
+      "business": {
+        "value": null,
+        "status": "not_published"
+      },
+      "first": {
+        "value": null,
+        "status": "not_published"
+      },
+      "source": "https://www.flyscoot.com/en/plan/before-you-fly/travel-information",
+      "checked_at": "2026-12-26",
+      "public_note": "Cabin class conditions not published officially."
     }
   }
 }

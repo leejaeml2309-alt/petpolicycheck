@@ -1197,6 +1197,156 @@
         "ko": "/ko/airlines/easyjet.html"
       },
       "has_page": true
+    },
+    {
+      "slug": "norwegian",
+      "name": "Norwegian (DY)",
+      "page": "/airlines/norwegian.html",
+      "pages": {
+        "en": "/airlines/norwegian.html",
+        "es": "/es/airlines/norwegian.html",
+        "fr": "/fr/airlines/norwegian.html",
+        "de": "/de/airlines/norwegian.html",
+        "it": "/it/airlines/norwegian.html",
+        "ja": "/ja/airlines/norwegian.html",
+        "ko": "/ko/airlines/norwegian.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "wizz-air",
+      "name": "Wizz Air (W6)",
+      "page": "/airlines/wizz-air.html",
+      "pages": {
+        "en": "/airlines/wizz-air.html",
+        "es": "/es/airlines/wizz-air.html",
+        "fr": "/fr/airlines/wizz-air.html",
+        "de": "/de/airlines/wizz-air.html",
+        "it": "/it/airlines/wizz-air.html",
+        "ja": "/ja/airlines/wizz-air.html",
+        "ko": "/ko/airlines/wizz-air.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "airbaltic",
+      "name": "airBaltic (BT)",
+      "page": "/airlines/airbaltic.html",
+      "pages": {
+        "en": "/airlines/airbaltic.html",
+        "es": "/es/airlines/airbaltic.html",
+        "fr": "/fr/airlines/airbaltic.html",
+        "de": "/de/airlines/airbaltic.html",
+        "it": "/it/airlines/airbaltic.html",
+        "ja": "/ja/airlines/airbaltic.html",
+        "ko": "/ko/airlines/airbaltic.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "saudia",
+      "name": "Saudia (SV)",
+      "page": "/airlines/saudia.html",
+      "pages": {
+        "en": "/airlines/saudia.html",
+        "es": "/es/airlines/saudia.html",
+        "fr": "/fr/airlines/saudia.html",
+        "de": "/de/airlines/saudia.html",
+        "it": "/it/airlines/saudia.html",
+        "ja": "/ja/airlines/saudia.html",
+        "ko": "/ko/airlines/saudia.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "oman-air",
+      "name": "Oman Air (WY)",
+      "page": "/airlines/oman-air.html",
+      "pages": {
+        "en": "/airlines/oman-air.html",
+        "es": "/es/airlines/oman-air.html",
+        "fr": "/fr/airlines/oman-air.html",
+        "de": "/de/airlines/oman-air.html",
+        "it": "/it/airlines/oman-air.html",
+        "ja": "/ja/airlines/oman-air.html",
+        "ko": "/ko/airlines/oman-air.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "royal-jordanian",
+      "name": "Royal Jordanian (RJ)",
+      "page": "/airlines/royal-jordanian.html",
+      "pages": {
+        "en": "/airlines/royal-jordanian.html",
+        "es": "/es/airlines/royal-jordanian.html",
+        "fr": "/fr/airlines/royal-jordanian.html",
+        "de": "/de/airlines/royal-jordanian.html",
+        "it": "/it/airlines/royal-jordanian.html",
+        "ja": "/ja/airlines/royal-jordanian.html",
+        "ko": "/ko/airlines/royal-jordanian.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "azul",
+      "name": "Azul Brazilian Airlines (AD)",
+      "page": "/airlines/azul.html",
+      "pages": {
+        "en": "/airlines/azul.html",
+        "es": "/es/airlines/azul.html",
+        "fr": "/fr/airlines/azul.html",
+        "de": "/de/airlines/azul.html",
+        "it": "/it/airlines/azul.html",
+        "ja": "/ja/airlines/azul.html",
+        "ko": "/ko/airlines/azul.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "garuda-indonesia",
+      "name": "Garuda Indonesia (GA)",
+      "page": "/airlines/garuda-indonesia.html",
+      "pages": {
+        "en": "/airlines/garuda-indonesia.html",
+        "es": "/es/airlines/garuda-indonesia.html",
+        "fr": "/fr/airlines/garuda-indonesia.html",
+        "de": "/de/airlines/garuda-indonesia.html",
+        "it": "/it/airlines/garuda-indonesia.html",
+        "ja": "/ja/airlines/garuda-indonesia.html",
+        "ko": "/ko/airlines/garuda-indonesia.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "malaysia-airlines",
+      "name": "Malaysia Airlines (MH)",
+      "page": "/airlines/malaysia-airlines.html",
+      "pages": {
+        "en": "/airlines/malaysia-airlines.html",
+        "es": "/es/airlines/malaysia-airlines.html",
+        "fr": "/fr/airlines/malaysia-airlines.html",
+        "de": "/de/airlines/malaysia-airlines.html",
+        "it": "/it/airlines/malaysia-airlines.html",
+        "ja": "/ja/airlines/malaysia-airlines.html",
+        "ko": "/ko/airlines/malaysia-airlines.html"
+      },
+      "has_page": true
+    },
+    {
+      "slug": "scoot",
+      "name": "Scoot (TR)",
+      "page": "/airlines/scoot.html",
+      "pages": {
+        "en": "/airlines/scoot.html",
+        "es": "/es/airlines/scoot.html",
+        "fr": "/fr/airlines/scoot.html",
+        "de": "/de/airlines/scoot.html",
+        "it": "/it/airlines/scoot.html",
+        "ja": "/ja/airlines/scoot.html",
+        "ko": "/ko/airlines/scoot.html"
+      },
+      "has_page": true
     }
   ]
 }

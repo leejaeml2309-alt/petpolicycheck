@@ -29,7 +29,8 @@
     "avianca",
     "copa",
     "wingo",
-    "jetsmart"
+    "jetsmart",
+    "azul"
    ]
   },
   {
@@ -71,7 +72,13 @@
     "egyptair",
     "kenya-airways",
     "ryanair",
-    "easyjet"
+    "easyjet",
+    "norwegian",
+    "wizz-air",
+    "airbaltic",
+    "saudia",
+    "oman-air",
+    "royal-jordanian"
    ]
   },
   {
@@ -101,7 +108,10 @@
     "starlux",
     "vietnam-airlines",
     "air-china",
-    "hong-kong-airlines"
+    "hong-kong-airlines",
+    "garuda-indonesia",
+    "malaysia-airlines",
+    "scoot"
    ]
   }
  ],
@@ -187,7 +197,17 @@
   "wingo": "Wingo",
   "jetsmart": "JetSMART",
   "ryanair": "Ryanair",
-  "easyjet": "easyJet"
+  "easyjet": "easyJet",
+  "norwegian": "Norwegian",
+  "wizz-air": "Wizz Air",
+  "airbaltic": "airBaltic",
+  "saudia": "Saudia",
+  "oman-air": "Oman Air",
+  "royal-jordanian": "Royal Jordanian",
+  "azul": "Azul",
+  "garuda-indonesia": "Garuda",
+  "malaysia-airlines": "Malaysia",
+  "scoot": "Scoot"
  },
  "suspended": [
   "virgin-atlantic"
