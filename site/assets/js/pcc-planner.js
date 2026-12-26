@@ -367,8 +367,8 @@
     if (m) return m.names[LANG] || m.names.en;
     return t('g.' + cc) !== 'g.' + cc ? t('g.' + cc) : t('g.ZZ');
   }
-  /* IATA codes of the 54 published /airport/XXX/ guide pages (site/airport/XXX/), 25/12/2026 */
-  var GUIDE_AIRPORTS = {AKL: 1, AMS: 1, ATH: 1, ATL: 1, AUH: 1, AUS: 1, BCN: 1, BKK: 1, BNA: 1, BRU: 1, BTV: 1, CDG: 1, DEL: 1, DEN: 1, DFW: 1, DTW: 1, DUB: 1, DXB: 1, EWR: 1, FCO: 1, FRA: 1, GRU: 1, HND: 1, HNL: 1, IAH: 1, ICN: 1, IST: 1, JFK: 1, KIX: 1, LAX: 1, LHR: 1, LIS: 1, MAD: 1, MCO: 1, MEL: 1, MEX: 1, MIA: 1, MNL: 1, MUC: 1, MXP: 1, NRT: 1, ORD: 1, PDX: 1, SAN: 1, SEA: 1, SFO: 1, SIN: 1, SYD: 1, VCE: 1, VIE: 1, YUL: 1, YVR: 1, YYZ: 1, ZRH: 1};
+  /* IATA codes of the 64 published /airport/XXX/ guide pages (site/airport/XXX/), 26/12/2026 */
+  var GUIDE_AIRPORTS = {AKL: 1, AMS: 1, ANC: 1, ATH: 1, ATL: 1, AUH: 1, AUS: 1, BCN: 1, BKK: 1, BNA: 1, BOS: 1, BRU: 1, BTV: 1, BWI: 1, CDG: 1, CLT: 1, DEL: 1, DEN: 1, DFW: 1, DTW: 1, DUB: 1, DXB: 1, EWR: 1, FCO: 1, FRA: 1, GRU: 1, HND: 1, HNL: 1, IAD: 1, IAH: 1, ICN: 1, IST: 1, JFK: 1, KIX: 1, LAS: 1, LAX: 1, LHR: 1, LIS: 1, MAD: 1, MCO: 1, MEL: 1, MEX: 1, MIA: 1, MNL: 1, MSP: 1, MUC: 1, MXP: 1, NRT: 1, ORD: 1, PDX: 1, PHL: 1, PHX: 1, SAN: 1, SEA: 1, SFO: 1, SIN: 1, SLC: 1, SYD: 1, VCE: 1, VIE: 1, YUL: 1, YVR: 1, YYZ: 1, ZRH: 1};
   function buildLists() {
     DEP = {}; DST = {};
     /* departures = every airport of our country maps (pcc-airports.json, generated from usa-airports.js + *-map-geo.js) */
