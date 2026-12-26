@@ -1456,6 +1456,30 @@
         "sources": [
           "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
         ]
+      },
+      {
+        "airline": "starlux",
+        "sources": [
+          "https://www.starlux-airlines.com/en-US/booking/animal/carriage-of-live-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "el-al",
+        "sources": [
+          "https://www.elal.com/eng/baggage/pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "vietnam-airlines",
+        "sources": [
+          "https://www.vietnamairlines.com/us/en/travel-information/special-services/traveling-with-pet (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "air-china",
+        "sources": [
+          "https://m.airchina.com.cn/ac/c/invoke/animalInstruction%40pg (Verified 2026-12-26)"
+        ]
       }
     ],
     "PT": [
@@ -2419,6 +2443,73 @@
         "sources": [
           "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
         ]
+      }
+    ],
+    "TW": [
+      {
+        "airline": "eva-air",
+        "pcc_page": "/airlines/eva-air.html",
+        "sources": [
+          "https://www.evaair.com/en-us/fly-prepare/baggage/travelling-with-pets/ (verified 2026-12-26)"
+        ],
+        "cabin_to_taiwan": "No (service dogs only)",
+        "hold_cargo_to_taiwan": "AVIH dogs, cats, rabbits >= 4 months, <= 45 kg pet+crate, <= 292 cm linear; not on A321 and long-haul B787 (incl. North America) -> EVA Air Cargo; book >= 48 h ahead"
+      },
+      {
+        "airline": "china-airlines",
+        "pcc_page": "/airlines/china-airlines.html",
+        "sources": [
+          "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (verified 2026-12-26)"
+        ],
+        "cabin_to_taiwan": "No ordinary pets (trained assistance dogs only)",
+        "hold_cargo_to_taiwan": "Checked baggage in hold; >= 10 weeks; not on B738/32C; Taiwan-Hong Kong suspended; Taipei-Phoenix suspended Apr 1-Oct 31; apply >= 48 h ahead"
+      },
+      {
+        "airline": "united",
+        "pcc_page": "/airlines/united.html",
+        "sources": [
+          "https://www.united.com/en/us/fly/travel/animals.html (verified 2026-12-26)"
+        ],
+        "cabin_to_taiwan": "Taiwan listed with an asterisk; footnote: in-cabin pets prohibited from Kaohsiung to/from Tokyo-Narita and from Taipei to/from Guam; no ban stated for other Taiwan routes",
+        "hold_cargo_to_taiwan": "PetSafe discontinued except certain active-duty military / State Department"
+      },
+      {
+        "airline": "delta",
+        "pcc_page": "/airlines/delta.html",
+        "sources": [
+          "https://www.delta.com/us/en/pet-travel/overview (verified 2026-12-26)"
+        ],
+        "cabin_to_taiwan": "Taiwan not on Delta in-cabin exception list; international in-cabin fee $200",
+        "hold_cargo_to_taiwan": "Confirm with Delta"
+      }
+    ],
+    "HK": [
+      {
+        "airline": "cathay-pacific",
+        "pcc_page": "/airlines/cathay-pacific.html",
+        "sources": [
+          "https://www.cathaypacific.com/cx/en_HK/prepare-trip/help-for-passengers/travelling-with-animals/overview-cargo.html (verified 2026-12-26)"
+        ],
+        "cabin_to_hong_kong": "Guide/assistance dogs only",
+        "hold_cargo_to_hong_kong": "Pets via Cathay Cargo live animal service; since 01/09/2025 direct cargo bookings only from IPATA/ATA members, IATA accredited forwarders or IATA LAR certificate holders; from Hong Kong any agent can book",
+        "note": "Arrival in Hong Kong must be manifested cargo anyway"
+      },
+      {
+        "airline": "united",
+        "pcc_page": "/airlines/united.html",
+        "sources": [
+          "https://www.united.com/en/us/fly/travel/animals.html (verified 2026-12-26)"
+        ],
+        "cabin_to_hong_kong": "Hong Kong listed: pets not allowed to, from or through",
+        "hold_cargo_to_hong_kong": "PetSafe discontinued except certain active-duty military / State Department"
+      },
+      {
+        "airline": "delta",
+        "pcc_page": "/airlines/delta.html",
+        "sources": [
+          "https://www.delta.com/us/en/pet-travel/overview (verified 2026-12-26)"
+        ],
+        "cabin_to_hong_kong": "Hong Kong listed: pets not permitted in cabin to or from Hong Kong"
       }
     ],
     "CR": [
