@@ -190,7 +190,8 @@
       'accent-maple': 'map.switch.canada',
       'accent-mxgreen': 'map.switch.mexico'
     };
-    document.querySelectorAll('#map-switch a.msw-tab').forEach(function (a) {
+    var mswTabs = document.querySelectorAll('#map-switch a.msw-tab');
+    if (mswTabs.length < 32) mswTabs.forEach(function (a) {
       var key = null;
       if (a.classList.contains('world-back')) key = 'map.switch.world';
       else if (a.classList.contains('accent-usa')) key = 'map.switch.usa';
