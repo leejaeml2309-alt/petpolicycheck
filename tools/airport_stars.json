@@ -27,7 +27,10 @@
     "latam",
     "gol",
     "avianca",
-    "copa"
+    "copa",
+    "wingo",
+    "jetsmart",
+    "azul"
    ]
   },
   {
@@ -62,7 +65,22 @@
     "virgin-atlantic",
     "transavia",
     "icelandair",
-    "el-al"
+    "el-al",
+    "royal-air-maroc",
+    "ethiopian-airlines",
+    "south-african-airways",
+    "egyptair",
+    "kenya-airways",
+    "ryanair",
+    "easyjet",
+    "norwegian",
+    "wizz-air",
+    "airbaltic",
+    "saudia",
+    "oman-air",
+    "royal-jordanian",
+    "croatia-airlines",
+    "air-serbia"
    ]
   },
   {
@@ -91,7 +109,16 @@
     "china-airlines",
     "starlux",
     "vietnam-airlines",
-    "air-china"
+    "air-china",
+    "hong-kong-airlines",
+    "garuda-indonesia",
+    "malaysia-airlines",
+    "scoot",
+    "fiji-airways",
+    "air-tahiti-nui",
+    "indigo",
+    "cebu-pacific",
+    "bangkok-airways"
    ]
   }
  ],
@@ -167,7 +194,34 @@
   "icelandair": "Icelandair",
   "el-al": "EL AL",
   "vietnam-airlines": "Vietnam Air",
-  "air-china": "Air China"
+  "air-china": "Air China",
+  "royal-air-maroc": "Royal Air Maroc",
+  "ethiopian-airlines": "Ethiopian",
+  "south-african-airways": "SAA",
+  "egyptair": "EGYPTAIR",
+  "kenya-airways": "Kenya Airways",
+  "hong-kong-airlines": "HK Airlines",
+  "wingo": "Wingo",
+  "jetsmart": "JetSMART",
+  "ryanair": "Ryanair",
+  "easyjet": "easyJet",
+  "norwegian": "Norwegian",
+  "wizz-air": "Wizz Air",
+  "airbaltic": "airBaltic",
+  "saudia": "Saudia",
+  "oman-air": "Oman Air",
+  "royal-jordanian": "Royal Jordanian",
+  "azul": "Azul",
+  "garuda-indonesia": "Garuda",
+  "malaysia-airlines": "Malaysia",
+  "scoot": "Scoot",
+  "fiji-airways": "Fiji Airways",
+  "air-tahiti-nui": "Air Tahiti Nui",
+  "indigo": "IndiGo",
+  "cebu-pacific": "Cebu Pacific",
+  "bangkok-airways": "Bangkok Airways",
+  "croatia-airlines": "Croatia",
+  "air-serbia": "Air Serbia"
  },
  "suspended": [
   "virgin-atlantic"

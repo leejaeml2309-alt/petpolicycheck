@@ -69,6 +69,84 @@
       {
         "airline": "cathay-pacific",
         "source": "/airlines/cathay-pacific.html"
+      },
+      {
+        "airline": "royal-air-maroc",
+        "sources": [
+          "https://www.royalairmaroc.com/int-en/information/travel-with-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "ethiopian-airlines",
+        "sources": [
+          "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "egyptair",
+        "sources": [
+          "https://www.egyptair.com/en/fly/special-services/Pages/traveling-with-pets.aspx (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "kenya-airways",
+        "sources": [
+          "https://www.kenya-airways.com/en/plan/baggage-information/pet-carriage/ (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "norwegian",
+        "sources": [
+          "https://www.norwegian.com/en/travel-info/baggage/travelling-with-pets/ (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "wizz-air",
+        "sources": [
+          "https://www.wizzair.com/en-gb/help-centre/booking-modification/special-assistance (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "airbaltic",
+        "sources": [
+          "https://www.airbaltic.com/en/assisted-travel/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "saudia",
+        "sources": [
+          "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "oman-air",
+        "sources": [
+          "https://www.omanair.com/en/travelling-w-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "royal-jordanian",
+        "sources": [
+          "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "indigo",
+        "sources": [
+          "https://www.goindigo.in/information/special-and-disability-assistance.html (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "cebu-pacific",
+        "sources": [
+          "https://help.cebupacificair.com/article/traveling-with-service-and-emotional-support-animals-121965 (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "air-serbia",
+        "sources": [
+          "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets (Verified 2026-12-26)"
+        ]
       }
     ],
     "AU": [
@@ -154,6 +232,48 @@
         "airline": "china-airlines",
         "sources": [
           "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "south-african-airways",
+        "sources": [
+          "https://www.flysaa.com/manage-fly/baggage/checked-baggage/animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "hong-kong-airlines",
+        "sources": [
+          "https://www.hongkongairlines.com/en_HK/valueadd/flyingwithpets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "garuda-indonesia",
+        "sources": [
+          "https://www.garuda-indonesia.com/id/en/garuda-indonesia-experience/baggage-info (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "malaysia-airlines",
+        "sources": [
+          "https://www.malaysiaairlines.com/content/dam/mas/pdf/2020-General%20Conditions-of-Carriage%20-%20Malaysia-Airlines.pdf (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "scoot",
+        "sources": [
+          "https://www.flyscoot.com/en/plan/before-you-fly/travel-information (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "fiji-airways",
+        "sources": [
+          "https://www.fijiairways.com/en-us/faqs-flight-reservations-and-loyalty (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "cebu-pacific",
+        "sources": [
+          "https://help.cebupacificair.com/article/traveling-with-service-and-emotional-support-animals-121965 (Verified 2026-12-26)"
         ]
       }
     ],
@@ -266,6 +386,48 @@
         "airline": "china-airlines",
         "sources": [
           "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "royal-air-maroc",
+        "sources": [
+          "https://www.royalairmaroc.com/int-en/information/travel-with-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "ethiopian-airlines",
+        "sources": [
+          "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "egyptair",
+        "sources": [
+          "https://www.egyptair.com/en/fly/special-services/Pages/traveling-with-pets.aspx (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "hong-kong-airlines",
+        "sources": [
+          "https://www.hongkongairlines.com/en_HK/valueadd/flyingwithpets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "saudia",
+        "sources": [
+          "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "royal-jordanian",
+        "sources": [
+          "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "fiji-airways",
+        "sources": [
+          "https://www.fijiairways.com/en-us/faqs-flight-reservations-and-loyalty (Verified 2026-12-26)"
         ]
       }
     ],
@@ -380,6 +542,90 @@
         "sources": [
           "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
         ]
+      },
+      {
+        "airline": "royal-air-maroc",
+        "sources": [
+          "https://www.royalairmaroc.com/int-en/information/travel-with-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "ethiopian-airlines",
+        "sources": [
+          "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "egyptair",
+        "sources": [
+          "https://www.egyptair.com/en/fly/special-services/Pages/traveling-with-pets.aspx (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "ryanair",
+        "sources": [
+          "https://help.ryanair.com/hc/en-gb/articles/12890968181521-Does-Ryanair-carry-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "easyjet",
+        "sources": [
+          "https://www.easyjet.com/en/help/boarding-and-flying/special-assistance (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "norwegian",
+        "sources": [
+          "https://www.norwegian.com/en/travel-info/baggage/travelling-with-pets/ (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "wizz-air",
+        "sources": [
+          "https://www.wizzair.com/en-gb/help-centre/booking-modification/special-assistance (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "airbaltic",
+        "sources": [
+          "https://www.airbaltic.com/en/assisted-travel/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "saudia",
+        "sources": [
+          "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "oman-air",
+        "sources": [
+          "https://www.omanair.com/en/travelling-w-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "royal-jordanian",
+        "sources": [
+          "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "scoot",
+        "sources": [
+          "https://www.flyscoot.com/en/plan/before-you-fly/travel-information (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "croatia-airlines",
+        "sources": [
+          "https://www.croatiaairlines.com/Baggage/Animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "air-serbia",
+        "sources": [
+          "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets (Verified 2026-12-26)"
+        ]
       }
     ],
     "DO": [
@@ -423,6 +669,12 @@
         "airline": "lufthansa",
         "sources": [
           "https://www.lufthansa.com/lhg/de/en/o-d/cy-cy/frankfurt-punta-cana (Frankfurt FRA - Punta Cana PUJ, may be operated by a partner; read 2026-12-16)"
+        ]
+      },
+      {
+        "airline": "wingo",
+        "sources": [
+          "https://www.wingo.com/centro-de-ayuda/viajar-con-mascotas (Verified 2026-12-26)"
         ]
       }
     ],
@@ -491,6 +743,84 @@
         "airline": "transavia",
         "sources": [
           "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "royal-air-maroc",
+        "sources": [
+          "https://www.royalairmaroc.com/int-en/information/travel-with-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "ethiopian-airlines",
+        "sources": [
+          "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "egyptair",
+        "sources": [
+          "https://www.egyptair.com/en/fly/special-services/Pages/traveling-with-pets.aspx (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "ryanair",
+        "sources": [
+          "https://help.ryanair.com/hc/en-gb/articles/12890968181521-Does-Ryanair-carry-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "easyjet",
+        "sources": [
+          "https://www.easyjet.com/en/help/boarding-and-flying/special-assistance (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "norwegian",
+        "sources": [
+          "https://www.norwegian.com/en/travel-info/baggage/travelling-with-pets/ (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "wizz-air",
+        "sources": [
+          "https://www.wizzair.com/en-gb/help-centre/booking-modification/special-assistance (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "airbaltic",
+        "sources": [
+          "https://www.airbaltic.com/en/assisted-travel/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "saudia",
+        "sources": [
+          "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "royal-jordanian",
+        "sources": [
+          "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "azul",
+        "sources": [
+          "https://www.voeazul.com.br/br/pt/sua-viagem/pet-na-cabine (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "croatia-airlines",
+        "sources": [
+          "https://www.croatiaairlines.com/Baggage/Animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "air-serbia",
+        "sources": [
+          "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets (Verified 2026-12-26)"
         ]
       }
     ],
@@ -626,6 +956,102 @@
         "sources": [
           "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
         ]
+      },
+      {
+        "airline": "royal-air-maroc",
+        "sources": [
+          "https://www.royalairmaroc.com/int-en/information/travel-with-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "ethiopian-airlines",
+        "sources": [
+          "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "egyptair",
+        "sources": [
+          "https://www.egyptair.com/en/fly/special-services/Pages/traveling-with-pets.aspx (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "kenya-airways",
+        "sources": [
+          "https://www.kenya-airways.com/en/plan/baggage-information/pet-carriage/ (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "ryanair",
+        "sources": [
+          "https://help.ryanair.com/hc/en-gb/articles/12890968181521-Does-Ryanair-carry-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "easyjet",
+        "sources": [
+          "https://www.easyjet.com/en/help/boarding-and-flying/special-assistance (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "norwegian",
+        "sources": [
+          "https://www.norwegian.com/en/travel-info/baggage/travelling-with-pets/ (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "wizz-air",
+        "sources": [
+          "https://www.wizzair.com/en-gb/help-centre/booking-modification/special-assistance (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "airbaltic",
+        "sources": [
+          "https://www.airbaltic.com/en/assisted-travel/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "saudia",
+        "sources": [
+          "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "oman-air",
+        "sources": [
+          "https://www.omanair.com/en/travelling-w-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "royal-jordanian",
+        "sources": [
+          "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "azul",
+        "sources": [
+          "https://www.voeazul.com.br/br/pt/sua-viagem/pet-na-cabine (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "air-tahiti-nui",
+        "sources": [
+          "https://www.airtahitinui.com/en/transporting-pets-and-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "croatia-airlines",
+        "sources": [
+          "https://www.croatiaairlines.com/Baggage/Animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "air-serbia",
+        "sources": [
+          "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets (Verified 2026-12-26)"
+        ]
       }
     ],
     "GB": [
@@ -737,6 +1163,96 @@
         "sources": [
           "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
         ]
+      },
+      {
+        "airline": "royal-air-maroc",
+        "sources": [
+          "https://www.royalairmaroc.com/int-en/information/travel-with-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "ethiopian-airlines",
+        "sources": [
+          "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "egyptair",
+        "sources": [
+          "https://www.egyptair.com/en/fly/special-services/Pages/traveling-with-pets.aspx (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "kenya-airways",
+        "sources": [
+          "https://www.kenya-airways.com/en/plan/baggage-information/pet-carriage/ (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "ryanair",
+        "sources": [
+          "https://help.ryanair.com/hc/en-gb/articles/12890968181521-Does-Ryanair-carry-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "easyjet",
+        "sources": [
+          "https://www.easyjet.com/en/help/boarding-and-flying/special-assistance (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "norwegian",
+        "sources": [
+          "https://www.norwegian.com/en/travel-info/baggage/travelling-with-pets/ (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "wizz-air",
+        "sources": [
+          "https://www.wizzair.com/en-gb/help-centre/booking-modification/special-assistance (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "airbaltic",
+        "sources": [
+          "https://www.airbaltic.com/en/assisted-travel/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "saudia",
+        "sources": [
+          "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "oman-air",
+        "sources": [
+          "https://www.omanair.com/en/travelling-w-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "royal-jordanian",
+        "sources": [
+          "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "malaysia-airlines",
+        "sources": [
+          "https://www.malaysiaairlines.com/content/dam/mas/pdf/2020-General%20Conditions-of-Carriage%20-%20Malaysia-Airlines.pdf (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "croatia-airlines",
+        "sources": [
+          "https://www.croatiaairlines.com/Baggage/Animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "air-serbia",
+        "sources": [
+          "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets (Verified 2026-12-26)"
+        ]
       }
     ],
     "HI": [
@@ -750,6 +1266,12 @@
         "airline": "hawaiian",
         "sources": [
           "/hawaii/index.html"
+        ]
+      },
+      {
+        "airline": "fiji-airways",
+        "sources": [
+          "https://www.fijiairways.com/en-us/faqs-flight-reservations-and-loyalty (Verified 2026-12-26)"
         ]
       }
     ],
@@ -800,6 +1322,54 @@
         "airline": "singapore-airlines",
         "sources": [
           "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "ethiopian-airlines",
+        "sources": [
+          "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "egyptair",
+        "sources": [
+          "https://www.egyptair.com/en/fly/special-services/Pages/traveling-with-pets.aspx (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "kenya-airways",
+        "sources": [
+          "https://www.kenya-airways.com/en/plan/baggage-information/pet-carriage/ (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "saudia",
+        "sources": [
+          "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "oman-air",
+        "sources": [
+          "https://www.omanair.com/en/travelling-w-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "malaysia-airlines",
+        "sources": [
+          "https://www.malaysiaairlines.com/content/dam/mas/pdf/2020-General%20Conditions-of-Carriage%20-%20Malaysia-Airlines.pdf (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "scoot",
+        "sources": [
+          "https://www.flyscoot.com/en/plan/before-you-fly/travel-information (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "indigo",
+        "sources": [
+          "https://www.goindigo.in/information/special-and-disability-assistance.html (Verified 2026-12-26)"
         ]
       }
     ],
@@ -886,6 +1456,84 @@
         "airline": "transavia",
         "sources": [
           "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "royal-air-maroc",
+        "sources": [
+          "https://www.royalairmaroc.com/int-en/information/travel-with-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "ethiopian-airlines",
+        "sources": [
+          "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "egyptair",
+        "sources": [
+          "https://www.egyptair.com/en/fly/special-services/Pages/traveling-with-pets.aspx (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "ryanair",
+        "sources": [
+          "https://help.ryanair.com/hc/en-gb/articles/12890968181521-Does-Ryanair-carry-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "easyjet",
+        "sources": [
+          "https://www.easyjet.com/en/help/boarding-and-flying/special-assistance (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "norwegian",
+        "sources": [
+          "https://www.norwegian.com/en/travel-info/baggage/travelling-with-pets/ (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "wizz-air",
+        "sources": [
+          "https://www.wizzair.com/en-gb/help-centre/booking-modification/special-assistance (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "airbaltic",
+        "sources": [
+          "https://www.airbaltic.com/en/assisted-travel/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "saudia",
+        "sources": [
+          "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "oman-air",
+        "sources": [
+          "https://www.omanair.com/en/travelling-w-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "royal-jordanian",
+        "sources": [
+          "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "croatia-airlines",
+        "sources": [
+          "https://www.croatiaairlines.com/Baggage/Animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "air-serbia",
+        "sources": [
+          "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets (Verified 2026-12-26)"
         ]
       }
     ],
@@ -1018,6 +1666,60 @@
         "sources": [
           "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
         ]
+      },
+      {
+        "airline": "ethiopian-airlines",
+        "sources": [
+          "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "egyptair",
+        "sources": [
+          "https://www.egyptair.com/en/fly/special-services/Pages/traveling-with-pets.aspx (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "hong-kong-airlines",
+        "sources": [
+          "https://www.hongkongairlines.com/en_HK/valueadd/flyingwithpets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "garuda-indonesia",
+        "sources": [
+          "https://www.garuda-indonesia.com/id/en/garuda-indonesia-experience/baggage-info (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "malaysia-airlines",
+        "sources": [
+          "https://www.malaysiaairlines.com/content/dam/mas/pdf/2020-General%20Conditions-of-Carriage%20-%20Malaysia-Airlines.pdf (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "scoot",
+        "sources": [
+          "https://www.flyscoot.com/en/plan/before-you-fly/travel-information (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "fiji-airways",
+        "sources": [
+          "https://www.fijiairways.com/en-us/faqs-flight-reservations-and-loyalty (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "air-tahiti-nui",
+        "sources": [
+          "https://www.airtahitinui.com/en/transporting-pets-and-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "cebu-pacific",
+        "sources": [
+          "https://help.cebupacificair.com/article/traveling-with-service-and-emotional-support-animals-121965 (Verified 2026-12-26)"
+        ]
       }
     ],
     "KR": [
@@ -1118,6 +1820,48 @@
         "sources": [
           "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
         ]
+      },
+      {
+        "airline": "ethiopian-airlines",
+        "sources": [
+          "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "hong-kong-airlines",
+        "sources": [
+          "https://www.hongkongairlines.com/en_HK/valueadd/flyingwithpets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "saudia",
+        "sources": [
+          "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "garuda-indonesia",
+        "sources": [
+          "https://www.garuda-indonesia.com/id/en/garuda-indonesia-experience/baggage-info (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "malaysia-airlines",
+        "sources": [
+          "https://www.malaysiaairlines.com/content/dam/mas/pdf/2020-General%20Conditions-of-Carriage%20-%20Malaysia-Airlines.pdf (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "scoot",
+        "sources": [
+          "https://www.flyscoot.com/en/plan/before-you-fly/travel-information (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "cebu-pacific",
+        "sources": [
+          "https://help.cebupacificair.com/article/traveling-with-service-and-emotional-support-animals-121965 (Verified 2026-12-26)"
+        ]
       }
     ],
     "MX": [
@@ -1185,6 +1929,12 @@
         "airline": "copa",
         "sources": [
           "https://www.copaair.com/en-gs/travel-information/pets-program/ (Verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "wingo",
+        "sources": [
+          "https://www.wingo.com/centro-de-ayuda/viajar-con-mascotas (Verified 2026-12-26)"
         ]
       }
     ],
@@ -1258,6 +2008,42 @@
         "sources": [
           "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
         ]
+      },
+      {
+        "airline": "hong-kong-airlines",
+        "sources": [
+          "https://www.hongkongairlines.com/en_HK/valueadd/flyingwithpets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "saudia",
+        "sources": [
+          "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "oman-air",
+        "sources": [
+          "https://www.omanair.com/en/travelling-w-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "malaysia-airlines",
+        "sources": [
+          "https://www.malaysiaairlines.com/content/dam/mas/pdf/2020-General%20Conditions-of-Carriage%20-%20Malaysia-Airlines.pdf (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "scoot",
+        "sources": [
+          "https://www.flyscoot.com/en/plan/before-you-fly/travel-information (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "cebu-pacific",
+        "sources": [
+          "https://help.cebupacificair.com/article/traveling-with-service-and-emotional-support-animals-121965 (Verified 2026-12-26)"
+        ]
       }
     ],
     "TH": [
@@ -1325,6 +2111,84 @@
         "airline": "china-airlines",
         "sources": [
           "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "ethiopian-airlines",
+        "sources": [
+          "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "egyptair",
+        "sources": [
+          "https://www.egyptair.com/en/fly/special-services/Pages/traveling-with-pets.aspx (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "kenya-airways",
+        "sources": [
+          "https://www.kenya-airways.com/en/plan/baggage-information/pet-carriage/ (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "hong-kong-airlines",
+        "sources": [
+          "https://www.hongkongairlines.com/en_HK/valueadd/flyingwithpets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "saudia",
+        "sources": [
+          "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "oman-air",
+        "sources": [
+          "https://www.omanair.com/en/travelling-w-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "royal-jordanian",
+        "sources": [
+          "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "garuda-indonesia",
+        "sources": [
+          "https://www.garuda-indonesia.com/id/en/garuda-indonesia-experience/baggage-info (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "malaysia-airlines",
+        "sources": [
+          "https://www.malaysiaairlines.com/content/dam/mas/pdf/2020-General%20Conditions-of-Carriage%20-%20Malaysia-Airlines.pdf (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "scoot",
+        "sources": [
+          "https://www.flyscoot.com/en/plan/before-you-fly/travel-information (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "indigo",
+        "sources": [
+          "https://www.goindigo.in/information/special-and-disability-assistance.html (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "cebu-pacific",
+        "sources": [
+          "https://help.cebupacificair.com/article/traveling-with-service-and-emotional-support-animals-121965 (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "bangkok-airways",
+        "sources": [
+          "https://www.bangkokair.com/traveling-with-pet (Verified 2026-12-26)"
         ]
       }
     ],
@@ -1480,6 +2344,66 @@
         "sources": [
           "https://m.airchina.com.cn/ac/c/invoke/animalInstruction%40pg (Verified 2026-12-26)"
         ]
+      },
+      {
+        "airline": "royal-air-maroc",
+        "sources": [
+          "https://www.royalairmaroc.com/int-en/information/travel-with-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "ethiopian-airlines",
+        "sources": [
+          "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "egyptair",
+        "sources": [
+          "https://www.egyptair.com/en/fly/special-services/Pages/traveling-with-pets.aspx (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "kenya-airways",
+        "sources": [
+          "https://www.kenya-airways.com/en/plan/baggage-information/pet-carriage/ (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "saudia",
+        "sources": [
+          "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "royal-jordanian",
+        "sources": [
+          "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "azul",
+        "sources": [
+          "https://www.voeazul.com.br/br/pt/sua-viagem/pet-na-cabine (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "fiji-airways",
+        "sources": [
+          "https://www.fijiairways.com/en-us/faqs-flight-reservations-and-loyalty (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "air-tahiti-nui",
+        "sources": [
+          "https://www.airtahitinui.com/en/transporting-pets-and-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "air-serbia",
+        "sources": [
+          "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets (Verified 2026-12-26)"
+        ]
       }
     ],
     "PT": [
@@ -1563,6 +2487,54 @@
         "airline": "transavia",
         "sources": [
           "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "royal-air-maroc",
+        "sources": [
+          "https://www.royalairmaroc.com/int-en/information/travel-with-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "ryanair",
+        "sources": [
+          "https://help.ryanair.com/hc/en-gb/articles/12890968181521-Does-Ryanair-carry-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "easyjet",
+        "sources": [
+          "https://www.easyjet.com/en/help/boarding-and-flying/special-assistance (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "norwegian",
+        "sources": [
+          "https://www.norwegian.com/en/travel-info/baggage/travelling-with-pets/ (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "wizz-air",
+        "sources": [
+          "https://www.wizzair.com/en-gb/help-centre/booking-modification/special-assistance (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "airbaltic",
+        "sources": [
+          "https://www.airbaltic.com/en/assisted-travel/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "azul",
+        "sources": [
+          "https://www.voeazul.com.br/br/pt/sua-viagem/pet-na-cabine (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "air-serbia",
+        "sources": [
+          "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets (Verified 2026-12-26)"
         ]
       }
     ],
@@ -1651,6 +2623,78 @@
         "airline": "transavia",
         "sources": [
           "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "royal-air-maroc",
+        "sources": [
+          "https://www.royalairmaroc.com/int-en/information/travel-with-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "ethiopian-airlines",
+        "sources": [
+          "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "egyptair",
+        "sources": [
+          "https://www.egyptair.com/en/fly/special-services/Pages/traveling-with-pets.aspx (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "easyjet",
+        "sources": [
+          "https://www.easyjet.com/en/help/boarding-and-flying/special-assistance (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "norwegian",
+        "sources": [
+          "https://www.norwegian.com/en/travel-info/baggage/travelling-with-pets/ (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "wizz-air",
+        "sources": [
+          "https://www.wizzair.com/en-gb/help-centre/booking-modification/special-assistance (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "airbaltic",
+        "sources": [
+          "https://www.airbaltic.com/en/assisted-travel/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "saudia",
+        "sources": [
+          "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "oman-air",
+        "sources": [
+          "https://www.omanair.com/en/travelling-w-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "royal-jordanian",
+        "sources": [
+          "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "croatia-airlines",
+        "sources": [
+          "https://www.croatiaairlines.com/Baggage/Animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "air-serbia",
+        "sources": [
+          "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets (Verified 2026-12-26)"
         ]
       }
     ],
@@ -1752,6 +2796,84 @@
         "sources": [
           "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
         ]
+      },
+      {
+        "airline": "royal-air-maroc",
+        "sources": [
+          "https://www.royalairmaroc.com/int-en/information/travel-with-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "egyptair",
+        "sources": [
+          "https://www.egyptair.com/en/fly/special-services/Pages/traveling-with-pets.aspx (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "kenya-airways",
+        "sources": [
+          "https://www.kenya-airways.com/en/plan/baggage-information/pet-carriage/ (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "ryanair",
+        "sources": [
+          "https://help.ryanair.com/hc/en-gb/articles/12890968181521-Does-Ryanair-carry-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "easyjet",
+        "sources": [
+          "https://www.easyjet.com/en/help/boarding-and-flying/special-assistance (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "norwegian",
+        "sources": [
+          "https://www.norwegian.com/en/travel-info/baggage/travelling-with-pets/ (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "wizz-air",
+        "sources": [
+          "https://www.wizzair.com/en-gb/help-centre/booking-modification/special-assistance (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "airbaltic",
+        "sources": [
+          "https://www.airbaltic.com/en/assisted-travel/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "saudia",
+        "sources": [
+          "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "royal-jordanian",
+        "sources": [
+          "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "garuda-indonesia",
+        "sources": [
+          "https://www.garuda-indonesia.com/id/en/garuda-indonesia-experience/baggage-info (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "croatia-airlines",
+        "sources": [
+          "https://www.croatiaairlines.com/Baggage/Animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "air-serbia",
+        "sources": [
+          "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets (Verified 2026-12-26)"
+        ]
       }
     ],
     "IE": [
@@ -1793,6 +2915,36 @@
         "airline": "aer-lingus",
         "sources": [
           "https://www.aerlingus.com/prepare/bags/travelling-with-pets/ (verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "egyptair",
+        "sources": [
+          "https://www.egyptair.com/en/fly/special-services/Pages/traveling-with-pets.aspx (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "ryanair",
+        "sources": [
+          "https://help.ryanair.com/hc/en-gb/articles/12890968181521-Does-Ryanair-carry-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "norwegian",
+        "sources": [
+          "https://www.norwegian.com/en/travel-info/baggage/travelling-with-pets/ (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "airbaltic",
+        "sources": [
+          "https://www.airbaltic.com/en/assisted-travel/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "croatia-airlines",
+        "sources": [
+          "https://www.croatiaairlines.com/Baggage/Animals (Verified 2026-12-26)"
         ]
       }
     ],
@@ -1931,6 +3083,78 @@
         "sources": [
           "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
         ]
+      },
+      {
+        "airline": "ethiopian-airlines",
+        "sources": [
+          "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "egyptair",
+        "sources": [
+          "https://www.egyptair.com/en/fly/special-services/Pages/traveling-with-pets.aspx (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "ryanair",
+        "sources": [
+          "https://help.ryanair.com/hc/en-gb/articles/12890968181521-Does-Ryanair-carry-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "easyjet",
+        "sources": [
+          "https://www.easyjet.com/en/help/boarding-and-flying/special-assistance (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "norwegian",
+        "sources": [
+          "https://www.norwegian.com/en/travel-info/baggage/travelling-with-pets/ (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "wizz-air",
+        "sources": [
+          "https://www.wizzair.com/en-gb/help-centre/booking-modification/special-assistance (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "airbaltic",
+        "sources": [
+          "https://www.airbaltic.com/en/assisted-travel/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "saudia",
+        "sources": [
+          "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "royal-jordanian",
+        "sources": [
+          "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "scoot",
+        "sources": [
+          "https://www.flyscoot.com/en/plan/before-you-fly/travel-information (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "croatia-airlines",
+        "sources": [
+          "https://www.croatiaairlines.com/Baggage/Animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "air-serbia",
+        "sources": [
+          "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets (Verified 2026-12-26)"
+        ]
       }
     ],
     "AT": [
@@ -2032,6 +3256,78 @@
         "sources": [
           "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
         ]
+      },
+      {
+        "airline": "ethiopian-airlines",
+        "sources": [
+          "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "egyptair",
+        "sources": [
+          "https://www.egyptair.com/en/fly/special-services/Pages/traveling-with-pets.aspx (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "ryanair",
+        "sources": [
+          "https://help.ryanair.com/hc/en-gb/articles/12890968181521-Does-Ryanair-carry-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "easyjet",
+        "sources": [
+          "https://www.easyjet.com/en/help/boarding-and-flying/special-assistance (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "norwegian",
+        "sources": [
+          "https://www.norwegian.com/en/travel-info/baggage/travelling-with-pets/ (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "wizz-air",
+        "sources": [
+          "https://www.wizzair.com/en-gb/help-centre/booking-modification/special-assistance (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "airbaltic",
+        "sources": [
+          "https://www.airbaltic.com/en/assisted-travel/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "saudia",
+        "sources": [
+          "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "royal-jordanian",
+        "sources": [
+          "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "scoot",
+        "sources": [
+          "https://www.flyscoot.com/en/plan/before-you-fly/travel-information (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "croatia-airlines",
+        "sources": [
+          "https://www.croatiaairlines.com/Baggage/Animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "air-serbia",
+        "sources": [
+          "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets (Verified 2026-12-26)"
+        ]
       }
     ],
     "BE": [
@@ -2127,6 +3423,72 @@
         "sources": [
           "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
         ]
+      },
+      {
+        "airline": "royal-air-maroc",
+        "sources": [
+          "https://www.royalairmaroc.com/int-en/information/travel-with-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "ethiopian-airlines",
+        "sources": [
+          "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "egyptair",
+        "sources": [
+          "https://www.egyptair.com/en/fly/special-services/Pages/traveling-with-pets.aspx (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "ryanair",
+        "sources": [
+          "https://help.ryanair.com/hc/en-gb/articles/12890968181521-Does-Ryanair-carry-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "easyjet",
+        "sources": [
+          "https://www.easyjet.com/en/help/boarding-and-flying/special-assistance (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "norwegian",
+        "sources": [
+          "https://www.norwegian.com/en/travel-info/baggage/travelling-with-pets/ (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "wizz-air",
+        "sources": [
+          "https://www.wizzair.com/en-gb/help-centre/booking-modification/special-assistance (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "airbaltic",
+        "sources": [
+          "https://www.airbaltic.com/en/assisted-travel/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "royal-jordanian",
+        "sources": [
+          "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "croatia-airlines",
+        "sources": [
+          "https://www.croatiaairlines.com/Baggage/Animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "air-serbia",
+        "sources": [
+          "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets (Verified 2026-12-26)"
+        ]
       }
     ],
     "SG": [
@@ -2215,6 +3577,60 @@
         "sources": [
           "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
         ]
+      },
+      {
+        "airline": "ethiopian-airlines",
+        "sources": [
+          "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "saudia",
+        "sources": [
+          "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "garuda-indonesia",
+        "sources": [
+          "https://www.garuda-indonesia.com/id/en/garuda-indonesia-experience/baggage-info (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "malaysia-airlines",
+        "sources": [
+          "https://www.malaysiaairlines.com/content/dam/mas/pdf/2020-General%20Conditions-of-Carriage%20-%20Malaysia-Airlines.pdf (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "scoot",
+        "sources": [
+          "https://www.flyscoot.com/en/plan/before-you-fly/travel-information (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "fiji-airways",
+        "sources": [
+          "https://www.fijiairways.com/en-us/faqs-flight-reservations-and-loyalty (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "indigo",
+        "sources": [
+          "https://www.goindigo.in/information/special-and-disability-assistance.html (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "cebu-pacific",
+        "sources": [
+          "https://help.cebupacificair.com/article/traveling-with-service-and-emotional-support-animals-121965 (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "bangkok-airways",
+        "sources": [
+          "https://www.bangkokair.com/traveling-with-pet (Verified 2026-12-26)"
+        ]
       }
     ],
     "NZ": [
@@ -2280,6 +3696,24 @@
         "airline": "china-airlines",
         "sources": [
           "https://www.china-airlines.com/sea/en/fly/prepare-for-the-fly/baggage/pets (Verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "malaysia-airlines",
+        "sources": [
+          "https://www.malaysiaairlines.com/content/dam/mas/pdf/2020-General%20Conditions-of-Carriage%20-%20Malaysia-Airlines.pdf (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "fiji-airways",
+        "sources": [
+          "https://www.fijiairways.com/en-us/faqs-flight-reservations-and-loyalty (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "air-tahiti-nui",
+        "sources": [
+          "https://www.airtahitinui.com/en/transporting-pets-and-animals (Verified 2026-12-26)"
         ]
       }
     ],
@@ -2358,6 +3792,36 @@
         "airline": "copa",
         "sources": [
           "https://www.copaair.com/en-gs/travel-information/pets-program/ (Verified 2026-12-24)"
+        ]
+      },
+      {
+        "airline": "royal-air-maroc",
+        "sources": [
+          "https://www.royalairmaroc.com/int-en/information/travel-with-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "ethiopian-airlines",
+        "sources": [
+          "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "south-african-airways",
+        "sources": [
+          "https://www.flysaa.com/manage-fly/baggage/checked-baggage/animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "jetsmart",
+        "sources": [
+          "https://jetsmart.com/cl/es/minisitios/mascotas-a-bordo (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "azul",
+        "sources": [
+          "https://www.voeazul.com.br/br/pt/sua-viagem/pet-na-cabine (Verified 2026-12-26)"
         ]
       }
     ],
@@ -2443,6 +3907,60 @@
         "sources": [
           "https://www.transavia.com/help/en-eu/baggage/pets/taking-pet (Verified 2026-12-24)"
         ]
+      },
+      {
+        "airline": "royal-air-maroc",
+        "sources": [
+          "https://www.royalairmaroc.com/int-en/information/travel-with-animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "egyptair",
+        "sources": [
+          "https://www.egyptair.com/en/fly/special-services/Pages/traveling-with-pets.aspx (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "norwegian",
+        "sources": [
+          "https://www.norwegian.com/en/travel-info/baggage/travelling-with-pets/ (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "wizz-air",
+        "sources": [
+          "https://www.wizzair.com/en-gb/help-centre/booking-modification/special-assistance (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "saudia",
+        "sources": [
+          "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "oman-air",
+        "sources": [
+          "https://www.omanair.com/en/travelling-w-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "royal-jordanian",
+        "sources": [
+          "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "indigo",
+        "sources": [
+          "https://www.goindigo.in/information/special-and-disability-assistance.html (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "air-serbia",
+        "sources": [
+          "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets (Verified 2026-12-26)"
+        ]
       }
     ],
     "TW": [
@@ -2481,6 +3999,30 @@
         ],
         "cabin_to_taiwan": "Taiwan not on Delta in-cabin exception list; international in-cabin fee $200",
         "hold_cargo_to_taiwan": "Confirm with Delta"
+      },
+      {
+        "airline": "hong-kong-airlines",
+        "sources": [
+          "https://www.hongkongairlines.com/en_HK/valueadd/flyingwithpets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "malaysia-airlines",
+        "sources": [
+          "https://www.malaysiaairlines.com/content/dam/mas/pdf/2020-General%20Conditions-of-Carriage%20-%20Malaysia-Airlines.pdf (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "scoot",
+        "sources": [
+          "https://www.flyscoot.com/en/plan/before-you-fly/travel-information (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "cebu-pacific",
+        "sources": [
+          "https://help.cebupacificair.com/article/traveling-with-service-and-emotional-support-animals-121965 (Verified 2026-12-26)"
+        ]
       }
     ],
     "HK": [
@@ -2510,6 +4052,48 @@
           "https://www.delta.com/us/en/pet-travel/overview (verified 2026-12-26)"
         ],
         "cabin_to_hong_kong": "Hong Kong listed: pets not permitted in cabin to or from Hong Kong"
+      },
+      {
+        "airline": "hong-kong-airlines",
+        "sources": [
+          "https://www.hongkongairlines.com/en_HK/valueadd/flyingwithpets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "garuda-indonesia",
+        "sources": [
+          "https://www.garuda-indonesia.com/id/en/garuda-indonesia-experience/baggage-info (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "malaysia-airlines",
+        "sources": [
+          "https://www.malaysiaairlines.com/content/dam/mas/pdf/2020-General%20Conditions-of-Carriage%20-%20Malaysia-Airlines.pdf (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "fiji-airways",
+        "sources": [
+          "https://www.fijiairways.com/en-us/faqs-flight-reservations-and-loyalty (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "indigo",
+        "sources": [
+          "https://www.goindigo.in/information/special-and-disability-assistance.html (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "cebu-pacific",
+        "sources": [
+          "https://help.cebupacificair.com/article/traveling-with-service-and-emotional-support-animals-121965 (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "bangkok-airways",
+        "sources": [
+          "https://www.bangkokair.com/traveling-with-pet (Verified 2026-12-26)"
+        ]
       }
     ],
     "CR": [
@@ -2590,6 +4174,12 @@
         ],
         "cabin_to_costa_rica": "<= 10 kg, from USD 170 North/Central America & Caribbean",
         "hold_cargo_to_costa_rica": "<= 70 kg, from USD 250, seasonal suspensions"
+      },
+      {
+        "airline": "wingo",
+        "sources": [
+          "https://www.wingo.com/centro-de-ayuda/viajar-con-mascotas (Verified 2026-12-26)"
+        ]
       }
     ],
     "CO": [
@@ -2654,6 +4244,18 @@
           "https://petpolicycheck.com/airlines/jetblue.html (verified 2026-12-26)"
         ],
         "cabin_to_colombia": "Small dogs and cats, cabin only"
+      },
+      {
+        "airline": "wingo",
+        "sources": [
+          "https://www.wingo.com/centro-de-ayuda/viajar-con-mascotas (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "jetsmart",
+        "sources": [
+          "https://jetsmart.com/cl/es/minisitios/mascotas-a-bordo (Verified 2026-12-26)"
+        ]
       }
     ],
     "ZA": [
@@ -2744,6 +4346,36 @@
           "https://petpolicycheck.com/airlines/virgin-atlantic.html (verified 2026-12-26)"
         ],
         "note_south_africa": "Pet service suspended; accredited assistance dogs only"
+      },
+      {
+        "airline": "ethiopian-airlines",
+        "sources": [
+          "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "south-african-airways",
+        "sources": [
+          "https://www.flysaa.com/manage-fly/baggage/checked-baggage/animals (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "egyptair",
+        "sources": [
+          "https://www.egyptair.com/en/fly/special-services/Pages/traveling-with-pets.aspx (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "kenya-airways",
+        "sources": [
+          "https://www.kenya-airways.com/en/plan/baggage-information/pet-carriage/ (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "saudia",
+        "sources": [
+          "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets (Verified 2026-12-26)"
+        ]
       }
     ],
     "MA": [

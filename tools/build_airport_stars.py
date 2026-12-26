@@ -105,7 +105,7 @@ GLOBAL_RINGS = [1]
 def ring_layout(n_on_branch):
     """rings used = max planes on one branch; radii spread evenly from the inner gate outward."""
     k = max(1, n_on_branch, GLOBAL_RINGS[0])
-    outer = RINGS_OUT[min(k, 3) - 1] if k <= 3 else RINGS_OUT[2]
+    outer = RINGS_OUT[min(k, 3) - 1] if k <= 3 else max(RINGS_OUT[2], 118.0 + 88.0 * (k - 1))
     inner = 118.0
     if k == 1: return [inner]
     return [inner + (outer - inner) * s / (k - 1) for s in range(k)]
@@ -239,7 +239,9 @@ def triangle_layout(shapes_by_lang):
     label/title boxes so the 7 pages share one identical geometry."""
     shapes = []
     for i in range(3):
-        acc = [hexagon()]
+        k_max = GLOBAL_RINGS[0]
+        cap_cur = (RINGS_OUT[min(k_max, 3) - 1] if k_max <= 3 else max(RINGS_OUT[2], 118.0 + 88.0 * (k_max - 1))) + 24.0
+        acc = [hexagon(cap_cur)]
         for shapes_lang in shapes_by_lang:
             for p in shapes_lang[i]:
                 if p not in acc:
@@ -256,11 +258,11 @@ def triangle_layout(shapes_by_lang):
     while not pair_ok(placed(0, 0, 0), placed(1, D, 0)):
         D += 5
     best = None
-    while D <= 1800:
+    while D <= 3600:
         A, Ee = placed(0, 0, 0), placed(1, D, 0)
         if pair_ok(A, Ee):
             dy = 300.0
-            while dy < 1400:
+            while dy < 2800:
                 P = placed(2, D / 2, dy)
                 if pair_ok(A, P) and pair_ok(Ee, P):
                     break
@@ -300,7 +302,8 @@ def build_svg(data, lang='en', layout=None):
         assert not bad, 'label overlap in star %s (%s): %s' % (r['key'], lang, bad)
         title = '%s · %s' % (r['key'], L['titles'][r['key']])
         tw = text_w(title, 15.0) * 1.12 + 2 * 1.8 * len(title) * 0.5
-        cap = 494.0
+        k_max = GLOBAL_RINGS[0]
+        cap = (RINGS_OUT[min(k_max, 3) - 1] if k_max <= 3 else max(RINGS_OUT[2], 118.0 + 88.0 * (k_max - 1))) + 24.0
         stars.append(g)
         shapes.append(star_shapes(boxes, (-tw / 2, -cap - 64 - 16, tw / 2, -cap - 64 + 5)))
     if layout is None:
@@ -322,8 +325,8 @@ def concourses(lang='en'):
 
 # ---------- localized UI strings ----------
 I18N = {
- 'en': dict(planes='planes', titles={'A': 'AMERICAS', 'E': 'EUROPE & MIDDLE EAST', 'P': 'ASIA-PACIFIC'},
-            region_names={'A': 'Americas', 'E': 'Europe & Middle East', 'P': 'Asia-Pacific'},
+ 'en': dict(planes='planes', titles={'A': 'AMERICAS', 'E': 'EUROPE, MIDDLE EAST & AFRICA', 'P': 'ASIA-PACIFIC'},
+            region_names={'A': 'Americas', 'E': 'Europe, Middle East & Africa', 'P': 'Asia-Pacific'},
             svg_title='Snowflake Airport: %d airlines in three regional stars (%s)'),
  'es': dict(planes='aviones', titles={'A': 'AMÉRICAS', 'E': 'EUROPA Y ORIENTE MEDIO', 'P': 'ASIA-PACÍFICO'},
             region_names={'A': 'Américas', 'E': 'Europa y Oriente Medio', 'P': 'Asia-Pacífico'},
@@ -334,8 +337,8 @@ I18N = {
             zoom='Zoom del mapa', zout='Alejar', zfit='Ver todo el aeropuerto', zin='Acercar',
             hint_d='Desplace para hacer zoom · arrastre para mover · haga clic en un avión', hint_m='Pellizque para hacer zoom · arrastre para mover · toque un avión',
             alldir='Las %d aerolíneas de la A a la Z', stars='Estrellas:', close='Cerrar'),
- 'fr': dict(planes='avions', titles={'A': 'AMÉRIQUES', 'E': 'EUROPE ET MOYEN-ORIENT', 'P': 'ASIE-PACIFIQUE'},
-            region_names={'A': 'Amériques', 'E': 'Europe et Moyen-Orient', 'P': 'Asie-Pacifique'},
+ 'fr': dict(planes='avions', titles={'A': 'AMÉRIQUES', 'E': 'EUROPE, MOYEN-ORIENT & AFRIQUE', 'P': 'ASIE-PACIFIQUE'},
+            region_names={'A': 'Amériques', 'E': 'Europe, Moyen-Orient & Afrique', 'P': 'Asie-Pacifique'},
             svg_title='Snowflake Airport : %d compagnies dans trois étoiles régionales (%s)',
             sub='Snowflake Airport · touchez un avion pour voir ses règles cabine et soute',
             find='Trouver une compagnie', ph='Trouver une compagnie, p. ex. Delta, Air France', count='%d compagnies',
