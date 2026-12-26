@@ -14,7 +14,7 @@
     "site/assets/js/australia-map-geo.js",
     "site/assets/js/philippines-map-geo.js"
   ],
-  "count": 240,
+  "count": 253,
   "airports": [
     {
       "iata": "AUH",
@@ -29,6 +29,13 @@
       "city": "Dubai",
       "name": "Dubai International Airport",
       "source": "site/countries/uae.html"
+    },
+    {
+      "iata": "VIE",
+      "country": "AT",
+      "city": "Vienna (Schwechat), Austria",
+      "name": "Vienna International Airport",
+      "source": "site/airport/VIE/meta.json"
     },
     {
       "iata": "ADL",
@@ -78,6 +85,20 @@
       "city": "Sydney",
       "name": "Sydney Kingsford Smith International Airport",
       "source": "site/assets/js/australia-map-geo.js"
+    },
+    {
+      "iata": "BRU",
+      "country": "BE",
+      "city": "Brussels (Zaventem), Belgium",
+      "name": "Brussels Airport",
+      "source": "site/airport/BRU/meta.json"
+    },
+    {
+      "iata": "GRU",
+      "country": "BR",
+      "city": "São Paulo / Guarulhos",
+      "name": "São Paulo/Guarulhos International Airport",
+      "source": "site/airport/GRU/meta.json"
     },
     {
       "iata": "YFB",
@@ -169,6 +190,27 @@
       "city": "Yellowknife",
       "name": "",
       "source": "site/assets/js/canada-map-geo.js"
+    },
+    {
+      "iata": "ZRH",
+      "country": "CH",
+      "city": "Zurich",
+      "name": "Zurich Airport",
+      "source": "site/airport/ZRH/meta.json"
+    },
+    {
+      "iata": "BOG",
+      "country": "CO",
+      "city": "Bogotá",
+      "name": "El Dorado International Airport",
+      "source": "site/airport/BOG/meta.json"
+    },
+    {
+      "iata": "SJO",
+      "country": "CR",
+      "city": "San José",
+      "name": "Juan Santamaría International Airport",
+      "source": "site/airport/SJO/meta.json"
     },
     {
       "iata": "BER",
@@ -731,6 +773,27 @@
       "source": "site/assets/js/uk-map-geo.js"
     },
     {
+      "iata": "ATH",
+      "country": "GR",
+      "city": "Athens (Spata), Greece",
+      "name": "Athens International Airport",
+      "source": "site/airport/ATH/meta.json"
+    },
+    {
+      "iata": "HKG",
+      "country": "HK",
+      "city": "Hong Kong",
+      "name": "Hong Kong International Airport",
+      "source": "site/airport/HKG/meta.json"
+    },
+    {
+      "iata": "DUB",
+      "country": "IE",
+      "city": "Dublin",
+      "name": "Dublin Airport",
+      "source": "site/airport/DUB/meta.json"
+    },
+    {
       "iata": "BLR",
       "country": "IN",
       "city": "Bengaluru",
@@ -1053,6 +1116,13 @@
       "source": "site/assets/js/south-korea-map-geo.js"
     },
     {
+      "iata": "CMN",
+      "country": "MA",
+      "city": "Casablanca / Nouaceur",
+      "name": "Mohammed V International Airport",
+      "source": "site/airport/CMN/meta.json"
+    },
+    {
       "iata": "CUN",
       "country": "MX",
       "city": "Cancún",
@@ -1095,6 +1165,20 @@
       "source": "site/assets/js/mexico-map-geo.js"
     },
     {
+      "iata": "AMS",
+      "country": "NL",
+      "city": "Amsterdam",
+      "name": "Amsterdam Airport Schiphol",
+      "source": "site/airport/AMS/meta.json"
+    },
+    {
+      "iata": "AKL",
+      "country": "NZ",
+      "city": "Auckland",
+      "name": "Auckland Airport",
+      "source": "site/airport/AKL/meta.json"
+    },
+    {
       "iata": "CEB",
       "country": "PH",
       "city": "Lapu-Lapu",
@@ -1114,6 +1198,20 @@
       "city": "Pasay",
       "name": "Ninoy Aquino International Airport",
       "source": "site/assets/js/philippines-map-geo.js"
+    },
+    {
+      "iata": "LIS",
+      "country": "PT",
+      "city": "Lisbon",
+      "name": "Lisbon Humberto Delgado Airport",
+      "source": "site/airport/LIS/meta.json"
+    },
+    {
+      "iata": "SIN",
+      "country": "SG",
+      "city": "Singapore",
+      "name": "Singapore Changi Airport",
+      "source": "site/airport/SIN/meta.json"
     },
     {
       "iata": "BKK",
@@ -1142,6 +1240,48 @@
       "city": "Phuket",
       "name": "Phuket International Airport",
       "source": "site/countries/thailand.html"
+    },
+    {
+      "iata": "ADB",
+      "country": "TR",
+      "city": "Izmir",
+      "name": "Izmir Adnan Menderes Airport",
+      "source": "site/countries/turkey.html"
+    },
+    {
+      "iata": "AYT",
+      "country": "TR",
+      "city": "Antalya",
+      "name": "Antalya Airport",
+      "source": "site/countries/turkey.html"
+    },
+    {
+      "iata": "ESB",
+      "country": "TR",
+      "city": "Ankara",
+      "name": "Ankara Esenboğa Airport",
+      "source": "site/countries/turkey.html"
+    },
+    {
+      "iata": "IST",
+      "country": "TR",
+      "city": "Istanbul",
+      "name": "Istanbul Airport",
+      "source": "site/countries/turkey.html"
+    },
+    {
+      "iata": "SAW",
+      "country": "TR",
+      "city": "Istanbul (Sabiha Gökçen)",
+      "name": "Istanbul Sabiha Gökçen International Airport",
+      "source": "site/countries/turkey.html"
+    },
+    {
+      "iata": "TPE",
+      "country": "TW",
+      "city": "Taipei / Taoyuan",
+      "name": "Taiwan Taoyuan International Airport",
+      "source": "site/airport/TPE/meta.json"
     },
     {
       "iata": "ABQ",
@@ -1536,6 +1676,13 @@
       "source": "site/assets/js/usa-airports.js"
     },
     {
+      "iata": "SDF",
+      "country": "US",
+      "city": "Louisville",
+      "name": "Louisville Muhammad Ali International",
+      "source": "site/assets/js/usa-airports.js"
+    },
+    {
       "iata": "SEA",
       "country": "US",
       "city": "Seattle",
@@ -1571,125 +1718,67 @@
       "source": "site/assets/js/usa-airports.js"
     },
     {
-      "iata": "IST",
-      "country": "TR",
-      "city": "Istanbul",
-      "name": "Istanbul Airport",
-      "source": "site/countries/turkey.html"
-    },
-    {
-      "iata": "SAW",
-      "country": "TR",
-      "city": "Istanbul (Sabiha Gökçen)",
-      "name": "Istanbul Sabiha Gökçen International Airport",
-      "source": "site/countries/turkey.html"
-    },
-    {
-      "iata": "ESB",
-      "country": "TR",
-      "city": "Ankara",
-      "name": "Ankara Esenboğa Airport",
-      "source": "site/countries/turkey.html"
-    },
-    {
-      "iata": "AYT",
-      "country": "TR",
-      "city": "Antalya",
-      "name": "Antalya Airport",
-      "source": "site/countries/turkey.html"
-    },
-    {
-      "iata": "ADB",
-      "country": "TR",
-      "city": "Izmir",
-      "name": "Izmir Adnan Menderes Airport",
-      "source": "site/countries/turkey.html"
-    },
-    {
-      "iata": "AKL",
-      "country": "NZ",
-      "city": "Auckland",
-      "name": "Auckland Airport",
-      "source": "site/airport/AKL/meta.json"
-    },
-    {
-      "iata": "AMS",
-      "country": "NL",
-      "city": "Amsterdam",
-      "name": "Amsterdam Airport Schiphol",
-      "source": "site/airport/AMS/meta.json"
-    },
-    {
-      "iata": "ATH",
-      "country": "GR",
-      "city": "Athens (Spata), Greece",
-      "name": "Athens International Airport",
-      "source": "site/airport/ATH/meta.json"
-    },
-    {
-      "iata": "BRU",
-      "country": "BE",
-      "city": "Brussels (Zaventem), Belgium",
-      "name": "Brussels Airport",
-      "source": "site/airport/BRU/meta.json"
-    },
-    {
-      "iata": "DUB",
-      "country": "IE",
-      "city": "Dublin",
-      "name": "Dublin Airport",
-      "source": "site/airport/DUB/meta.json"
-    },
-    {
-      "iata": "GRU",
-      "country": "BR",
-      "city": "São Paulo / Guarulhos",
-      "name": "São Paulo/Guarulhos International Airport",
-      "source": "site/airport/GRU/meta.json"
-    },
-    {
-      "iata": "LIS",
-      "country": "PT",
-      "city": "Lisbon",
-      "name": "Lisbon Humberto Delgado Airport",
-      "source": "site/airport/LIS/meta.json"
-    },
-    {
-      "iata": "SIN",
-      "country": "SG",
-      "city": "Singapore",
-      "name": "Singapore Changi Airport",
-      "source": "site/airport/SIN/meta.json"
-    },
-    {
-      "iata": "VIE",
-      "country": "AT",
-      "city": "Vienna (Schwechat), Austria",
-      "name": "Vienna International Airport",
-      "source": "site/airport/VIE/meta.json"
-    },
-    {
-      "iata": "ZRH",
-      "country": "CH",
-      "city": "Zurich",
-      "name": "Zurich Airport",
-      "source": "site/airport/ZRH/meta.json"
-    },
-    {
-      "iata": "JNB",
-      "country": "ZA",
-      "city": "Johannesburg",
-      "name": "O. R. Tambo International Airport",
-      "source": "site/countries/south-africa.html",
-      "page": "/airport/JNB/"
-    },
-    {
       "iata": "CPT",
       "country": "ZA",
       "city": "Cape Town",
       "name": "Cape Town International Airport",
-      "source": "site/countries/south-africa.html",
-      "page": "/airport/CPT/"
+      "source": "site/airport/CPT/meta.json"
+    },
+    {
+      "iata": "JNB",
+      "country": "ZA",
+      "city": "Johannesburg / Kempton Park",
+      "name": "O.R. Tambo International Airport",
+      "source": "site/airport/JNB/meta.json"
+    },
+    {
+      "iata": "TSA",
+      "country": "TW",
+      "city": "Taipei",
+      "name": "Taipei Songshan Airport",
+      "source": "site/countries/taiwan.html"
+    },
+    {
+      "iata": "RMQ",
+      "country": "TW",
+      "city": "Taichung",
+      "name": "Taichung International Airport",
+      "source": "site/countries/taiwan.html"
+    },
+    {
+      "iata": "KHH",
+      "country": "TW",
+      "city": "Kaohsiung",
+      "name": "Kaohsiung International Airport",
+      "source": "site/countries/taiwan.html"
+    },
+    {
+      "iata": "LIR",
+      "country": "CR",
+      "city": "Liberia",
+      "name": "Aeropuerto Internacional Daniel Oduber Quiros (Guanacaste)",
+      "source": "site/countries/costa-rica.html"
+    },
+    {
+      "iata": "MDE",
+      "country": "CO",
+      "city": "Rionegro (Medellín)",
+      "name": "José María Córdova International Airport",
+      "source": "site/countries/colombia.html"
+    },
+    {
+      "iata": "CTG",
+      "country": "CO",
+      "city": "Cartagena",
+      "name": "Rafael Núñez International Airport",
+      "source": "site/countries/colombia.html"
+    },
+    {
+      "iata": "CLO",
+      "country": "CO",
+      "city": "Palmira (Cali)",
+      "name": "Alfonso Bonilla Aragón International Airport",
+      "source": "site/countries/colombia.html"
     },
     {
       "iata": "DUR",

@@ -4221,6 +4221,249 @@
         }
       ],
       "note": "Cabin <=8 kg (40x30x24 cm flexible bag); hold <=75 kg (102x69x76 cm IATA kennel). Min age 15 weeks (3m 21d). Brachycephalic cabin only. Cargo not published."
+    },
+    "starlux": {
+      "id": "starlux",
+      "name": "STARLUX Airlines",
+      "cabin": "no",
+      "cabin_banned_zones": [
+        {
+          "zone": "ALL (no ordinary pets in cabin; qualified service animals only)",
+          "scope": "cabin",
+          "type": "cabin_banned",
+          "status": "verified",
+          "source_url": "https://www.starlux-airlines.com/en-US/booking/animal/carriage-of-live-animals",
+          "read_at": "2026-12-26 08:25 KST"
+        },
+        {
+          "zone": "Phoenix PHX (pets as checked baggage prohibited 1 Apr–31 Oct)",
+          "scope": "hold",
+          "type": "seasonal_embargo",
+          "status": "verified",
+          "source_url": "https://www.starlux-airlines.com/en-US/booking/animal/carriage-of-live-animals",
+          "read_at": "2026-12-26 08:25 KST"
+        },
+        {
+          "zone": "Codeshare / other-carrier segments (STARLUX-operated international flights only)",
+          "scope": "hold",
+          "type": "hold_banned",
+          "status": "verified",
+          "source_url": "https://www.starlux-airlines.com/en-US/booking/animal/carriage-of-live-animals",
+          "read_at": "2026-12-26 08:25 KST"
+        }
+      ],
+      "fees": [
+        {
+          "service": "hold",
+          "amount": null,
+          "currency": null,
+          "per": "2 overpiece charges (<=32 kg) or 4 (32-50 kg), tickets issued on/after 1 Sep 2026",
+          "zones": [
+            "All"
+          ],
+          "status": "verified",
+          "source_url": "https://www.starlux-airlines.com/en-US/booking/animal/carriage-of-live-animals",
+          "read_at": "2026-12-26 08:25 KST"
+        }
+      ],
+      "note": "Overpiece from Taiwan USD 150 (Asia) / 200 (West US, Canada, Oceania) / 220 (other US, Europe). Max 50 kg pet + container; L+W+H <= 292 cm."
+    },
+    "icelandair": {
+      "id": "icelandair",
+      "name": "Icelandair",
+      "cabin": "no",
+      "cabin_banned_zones": [
+        {
+          "zone": "ALL international flights (no pet transport; certified service dogs only)",
+          "scope": "cabin",
+          "type": "cabin_banned",
+          "status": "verified",
+          "source_url": "https://www.icelandair.com/support/special-assistance/animal-transportation",
+          "read_at": "2026-12-26 08:25 KST"
+        }
+      ],
+      "fees": [
+        {
+          "service": "hold",
+          "amount": 7500,
+          "currency": "ISK",
+          "per": "per crate, domestic Iceland only",
+          "zones": [
+            "Domestic Iceland"
+          ],
+          "status": "verified",
+          "source_url": "https://www.icelandair.com/support/special-assistance/animal-transportation",
+          "read_at": "2026-12-26 08:25 KST"
+        }
+      ],
+      "note": "No pets on international flights; hold unavailable internationally since 1 Nov 2024; Icelandair Cargo animal service unavailable.",
+      "pet_acceptance": {
+        "status": "not_accepted_international",
+        "source_url": "https://www.icelandair.com/support/special-assistance/animal-transportation",
+        "read_at": "2026-12-26 08:25 KST"
+      }
+    },
+    "el-al": {
+      "id": "el-al",
+      "name": "EL AL Israel Airlines",
+      "cabin": "yes",
+      "cabin_banned_zones": [
+        {
+          "zone": "London (no animals in cabin; cargo/bill of lading only)",
+          "scope": "cabin",
+          "type": "cabin_banned",
+          "status": "verified",
+          "source_url": "https://www.elal.com/eng/baggage/pets",
+          "read_at": "2026-12-26 08:25 KST"
+        },
+        {
+          "zone": "Dubai (no animals in cabin; cargo/bill of lading only)",
+          "scope": "cabin",
+          "type": "cabin_banned",
+          "status": "verified",
+          "source_url": "https://www.elal.com/eng/baggage/pets",
+          "read_at": "2026-12-26 08:25 KST"
+        }
+      ],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": 150,
+          "currency": "USD",
+          "per": "per animal up to 9 kg",
+          "zones": [
+            "North America / Far East"
+          ],
+          "status": "verified",
+          "source_url": "https://www.elal.com/eng/baggage/pets",
+          "read_at": "2026-12-26 08:25 KST"
+        },
+        {
+          "service": "cabin",
+          "amount": 100,
+          "currency": "USD",
+          "per": "per animal up to 9 kg",
+          "zones": [
+            "Europe / Middle East"
+          ],
+          "status": "verified",
+          "source_url": "https://www.elal.com/eng/baggage/pets",
+          "read_at": "2026-12-26 08:25 KST"
+        },
+        {
+          "service": "hold",
+          "amount": 250,
+          "currency": "USD",
+          "per": "9-50 kg",
+          "zones": [
+            "North America / Far East"
+          ],
+          "status": "verified",
+          "source_url": "https://www.elal.com/eng/baggage/pets",
+          "read_at": "2026-12-26 08:25 KST"
+        }
+      ],
+      "note": "Cabin <=9 kg pet + cage; hold 9-100 kg; no Business cabin on 777; snub-nosed breeds not in hold/cargo."
+    },
+    "vietnam-airlines": {
+      "id": "vietnam-airlines",
+      "name": "Vietnam Airlines",
+      "cabin": "yes",
+      "cabin_banned_zones": [
+        {
+          "zone": "Dogs on flights between Vietnam and the United States",
+          "scope": "cabin",
+          "type": "route_banned",
+          "status": "verified",
+          "source_url": "https://www.vietnamairlines.com/us/en/travel-information/special-services/traveling-with-pet",
+          "read_at": "2026-12-26 08:25 KST"
+        },
+        {
+          "zone": "Australia (pets not accepted in cabin or as checked baggage)",
+          "scope": "cabin",
+          "type": "route_banned",
+          "status": "verified",
+          "source_url": "https://www.vietnamairlines.com/us/en/travel-information/special-services/traveling-with-pet",
+          "read_at": "2026-12-26 08:25 KST"
+        },
+        {
+          "zone": "To UK (cargo only)",
+          "scope": "cabin",
+          "type": "cargo_only",
+          "status": "verified",
+          "source_url": "https://www.vietnamairlines.com/us/en/travel-information/special-services/traveling-with-pet",
+          "read_at": "2026-12-26 08:25 KST"
+        }
+      ],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": 650,
+          "currency": "USD",
+          "per": "per flight sector, excl. VAT",
+          "zones": [
+            "Zone D (Russia, Australia, United States and other countries in the Americas)"
+          ],
+          "status": "verified",
+          "source_url": "https://www.vietnamairlines.com/us/en/travel-information/special-services/traveling-with-pet",
+          "read_at": "2026-12-26 08:25 KST"
+        },
+        {
+          "service": "hold",
+          "amount": 350,
+          "currency": "USD",
+          "per": "per cage <=9 kg, excl. VAT",
+          "zones": [
+            "Zone D"
+          ],
+          "status": "verified",
+          "source_url": "https://www.vietnamairlines.com/us/en/travel-information/special-services/traveling-with-pet",
+          "read_at": "2026-12-26 08:25 KST"
+        }
+      ],
+      "note": "Cabin <=6 kg, 35x30x20 cm; hold <=32 kg; >32 kg cargo."
+    },
+    "air-china": {
+      "id": "air-china",
+      "name": "Air China",
+      "cabin": "yes",
+      "cabin_banned_zones": [
+        {
+          "zone": "Dogs to the United States (temporary suspension since 1 Feb 2025, incl. guide/hearing dogs)",
+          "scope": "hold",
+          "type": "route_banned",
+          "status": "verified",
+          "source_url": "https://m.airchina.com.cn/ac/c/invoke/animalInstruction%40pg",
+          "read_at": "2026-12-26 08:25 KST"
+        }
+      ],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": 1399,
+          "currency": "CNY",
+          "per": "per pet per flight segment",
+          "zones": [
+            "All"
+          ],
+          "status": "verified",
+          "source_url": "https://m.airchina.com.cn/ac/c/invoke/animalInstruction%40pg",
+          "read_at": "2026-12-26 08:25 KST"
+        },
+        {
+          "service": "hold",
+          "amount": 600,
+          "currency": "USD",
+          "per": "per container 2-8 kg (USD 800 8-23 kg; USD 1,200 23-32 kg)",
+          "zones": [
+            "International"
+          ],
+          "status": "verified",
+          "source_url": "https://m.airchina.com.cn/ac/c/invoke/animalInstruction%40pg",
+          "read_at": "2026-12-26 08:25 KST"
+        }
+      ],
+      "note": "Cabin soft crate <=35x28x24 cm, cabin weight not published officially; hold <=32 kg; no hold on A319/A320/737-8MAX/ARJ21-700."
     }
   }
 }
