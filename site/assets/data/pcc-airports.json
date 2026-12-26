@@ -14,7 +14,7 @@
     "site/assets/js/australia-map-geo.js",
     "site/assets/js/philippines-map-geo.js"
   ],
-  "count": 237,
+  "count": 240,
   "airports": [
     {
       "iata": "AUH",
@@ -1674,6 +1674,29 @@
       "city": "Zurich",
       "name": "Zurich Airport",
       "source": "site/airport/ZRH/meta.json"
+    },
+    {
+      "iata": "JNB",
+      "country": "ZA",
+      "city": "Johannesburg",
+      "name": "O. R. Tambo International Airport",
+      "source": "site/countries/south-africa.html",
+      "page": "/airport/JNB/"
+    },
+    {
+      "iata": "CPT",
+      "country": "ZA",
+      "city": "Cape Town",
+      "name": "Cape Town International Airport",
+      "source": "site/countries/south-africa.html",
+      "page": "/airport/CPT/"
+    },
+    {
+      "iata": "DUR",
+      "country": "ZA",
+      "city": "Durban",
+      "name": "King Shaka International Airport",
+      "source": "site/countries/south-africa.html"
     }
   ]
 }

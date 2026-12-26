@@ -1113,6 +1113,24 @@
         "ja": "/ja/countries/turkey.html",
         "ko": "/ko/countries/turkey.html"
       }
+    },
+    "ZA": {
+      "name": "South Africa (Department of Agriculture)",
+      "titer_required": false,
+      "note": "No. South Africa is on the CDC high-risk list (Apr 15, 2026). Foreign-vaccinated dogs need a valid titer (>= 0.5 IU/mL) from a CDC-approved laboratory, or a 28-day quarantine reservation at a CDC-registered animal care facility. ARC-Onderstepoort Veterinary Institute (South Africa) is on the CDC-approved laboratory list (updated July 13, 2026).",
+      "required_for_entry": "No",
+      "required_for_us_return_foreign_vaccinated": true,
+      "slug": "south-africa",
+      "page": "/countries/south-africa.html",
+      "pages": {
+        "en": "/countries/south-africa.html",
+        "fr": "/fr/countries/south-africa.html",
+        "de": "/de/countries/south-africa.html",
+        "es": "/es/countries/south-africa.html",
+        "it": "/it/countries/south-africa.html",
+        "ja": "/ja/countries/south-africa.html",
+        "ko": "/ko/countries/south-africa.html"
+      }
     }
   },
   "_pages_note": "page/pages added by WD 15/12/2026 from file existence in site/ (country page of each language, else null). At integration, the loader can read site/assets/data/pcc-countries.json (planner branch) instead."
