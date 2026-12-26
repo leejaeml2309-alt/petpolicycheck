@@ -14,7 +14,7 @@
     "site/assets/js/australia-map-geo.js",
     "site/assets/js/philippines-map-geo.js"
   ],
-  "count": 238,
+  "count": 242,
   "airports": [
     {
       "iata": "AUH",
@@ -197,6 +197,20 @@
       "city": "Zurich",
       "name": "Zurich Airport",
       "source": "site/airport/ZRH/meta.json"
+    },
+    {
+      "iata": "BOG",
+      "country": "CO",
+      "city": "Bogotá",
+      "name": "El Dorado International Airport",
+      "source": "site/airport/BOG/meta.json"
+    },
+    {
+      "iata": "SJO",
+      "country": "CR",
+      "city": "San José",
+      "name": "Juan Santamaría International Airport",
+      "source": "site/airport/SJO/meta.json"
     },
     {
       "iata": "BER",
@@ -766,6 +780,13 @@
       "source": "site/airport/ATH/meta.json"
     },
     {
+      "iata": "HKG",
+      "country": "HK",
+      "city": "Hong Kong",
+      "name": "Hong Kong International Airport",
+      "source": "site/airport/HKG/meta.json"
+    },
+    {
       "iata": "DUB",
       "country": "IE",
       "city": "Dublin",
@@ -1247,6 +1268,13 @@
       "city": "Istanbul (Sabiha Gökçen)",
       "name": "Istanbul Sabiha Gökçen International Airport",
       "source": "site/countries/turkey.html"
+    },
+    {
+      "iata": "TPE",
+      "country": "TW",
+      "city": "Taipei / Taoyuan",
+      "name": "Taiwan Taoyuan International Airport",
+      "source": "site/airport/TPE/meta.json"
     },
     {
       "iata": "ABQ",
