@@ -60,7 +60,9 @@
     "etihad-airways",
     "vueling",
     "virgin-atlantic",
-    "transavia"
+    "transavia",
+    "icelandair",
+    "el-al"
    ]
   },
   {
@@ -86,7 +88,10 @@
     "thai-airways",
     "cathay-pacific",
     "virgin-australia",
-    "china-airlines"
+    "china-airlines",
+    "starlux",
+    "vietnam-airlines",
+    "air-china"
    ]
   }
  ],
@@ -157,7 +162,12 @@
   "thai-airways": "Thai Airways",
   "cathay-pacific": "Cathay Pacific",
   "virgin-australia": "Virgin Aus.",
-  "china-airlines": "China Airlines"
+  "china-airlines": "China Airlines",
+  "starlux": "STARLUX",
+  "icelandair": "Icelandair",
+  "el-al": "EL AL",
+  "vietnam-airlines": "Vietnam Air",
+  "air-china": "Air China"
  },
  "suspended": [
   "virgin-atlantic"

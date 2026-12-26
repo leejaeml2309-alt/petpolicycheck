@@ -2923,5 +2923,95 @@
     "verified_date": "2026-12-24",
     "verification_status": "checked",
     "verification_as_stated": "Checked 24 Dec 2026"
+  },
+  {
+    "id": "starlux",
+    "name": "STARLUX Airlines",
+    "iata": "JX",
+    "iata_source": "airlines-cap-70plus.json",
+    "page_url": "https://petpolicycheck.com/airlines/starlux.html",
+    "cabin": false,
+    "hold": true,
+    "cargo": true,
+    "cabin_as_stated": "No (qualified service animals only)",
+    "hold_or_cargo_as_stated": "Checked hold (AVIH) dogs, cats & rabbits ≤50 kg pet + container; 2 or 4 overpiece charges (STARLUX-operated international flights only; PHX prohibited Apr 1–Oct 31).",
+    "official_source_urls": [
+      "https://www.starlux-airlines.com/en-US/booking/animal/carriage-of-live-animals"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "icelandair",
+    "name": "Icelandair",
+    "iata": "FI",
+    "iata_source": "airlines-cap-70plus.json",
+    "page_url": "https://petpolicycheck.com/airlines/icelandair.html",
+    "cabin": false,
+    "hold": false,
+    "cargo": false,
+    "cabin_as_stated": "No (certified service dogs only)",
+    "hold_or_cargo_as_stated": "No animal transport on international flights since 1 Nov 2024 (domestic Iceland hold only); Icelandair Cargo animal service unavailable.",
+    "official_source_urls": [
+      "https://www.icelandair.com/support/special-assistance/animal-transportation"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "el-al",
+    "name": "EL AL Israel Airlines",
+    "iata": "LY",
+    "iata_source": "airlines-cap-70plus.json",
+    "page_url": "https://petpolicycheck.com/airlines/el-al.html",
+    "cabin": true,
+    "hold": true,
+    "cargo": true,
+    "cabin_as_stated": "Yes (dogs, cats & exotic birds ≤9 kg pet + cage; USD 150 North America / Far East, USD 100 Europe / Middle East)",
+    "hold_or_cargo_as_stated": "Checked hold (AVIH) dogs & cats, usually 9–100 kg; USD 250–450 North America / Far East.",
+    "official_source_urls": [
+      "https://www.elal.com/eng/baggage/pets"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "vietnam-airlines",
+    "name": "Vietnam Airlines",
+    "iata": "VN",
+    "iata_source": "airlines-cap-70plus.json",
+    "page_url": "https://petpolicycheck.com/airlines/vietnam-airlines.html",
+    "cabin": true,
+    "hold": true,
+    "cargo": true,
+    "cabin_as_stated": "Yes (dogs & cats ≤6 kg pet + carrier, 35x30x20 cm; zone D USD 650)",
+    "hold_or_cargo_as_stated": "Checked hold (AVIH) ≤32 kg; zone D USD 350–550; >32 kg cargo. Dogs not transported between Vietnam and the USA.",
+    "official_source_urls": [
+      "https://www.vietnamairlines.com/us/en/travel-information/special-services/traveling-with-pet"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
+  },
+  {
+    "id": "air-china",
+    "name": "Air China",
+    "iata": "CA",
+    "iata_source": "airlines-cap-70plus.json",
+    "page_url": "https://petpolicycheck.com/airlines/air-china.html",
+    "cabin": true,
+    "hold": true,
+    "cargo": false,
+    "cabin_as_stated": "Yes (dogs & cats ≥6 months, soft crate 35x28x24 cm; CNY 1,399 per segment; cabin weight not published officially)",
+    "hold_or_cargo_as_stated": "Checked hold (AVIH) ≤32 kg; USD 600 / 800 / 1,200 by weight. Dogs to the USA suspended since 1 Feb 2025.",
+    "official_source_urls": [
+      "https://m.airchina.com.cn/ac/c/invoke/animalInstruction%40pg"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "checked",
+    "verification_as_stated": "Checked 26 Dec 2026"
   }
 ]

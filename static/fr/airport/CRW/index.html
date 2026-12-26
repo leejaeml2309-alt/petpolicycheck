@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+
+<html data-ppc-locale="fr" data-site-root="../../" lang="fr"><head><meta charset="utf-8"/>
+<script>/*ppc-pro-head 20261216: Pro plan stored on this device by the Desk -> class ppc-pro on <html> before first paint (no flash of promos/Amazon). Visitors: no class, no change.*/(function(){var h=document.documentElement;function P(){try{var s=JSON.parse(localStorage.getItem('petdesk')||'null'),p=JSON.parse(localStorage.getItem('pd_plan')||'null');return !!(s&&s.token&&p&&p.plan==='pro'&&Date.now()-(+p.at||0)<14*864e5)}catch(e){return false}}window.PPCProHead={sync:function(){try{h.classList.toggle('ppc-pro',P())}catch(e){}}};window.PPCProHead.sync()})();</script><style>html.ppc-pro .ppc-trip-pass,html.ppc-pro .pl2-passes,html.ppc-pro .pl2-pass,html.ppc-pro .tp-cta,html.ppc-pro .cc-b2b,html.ppc-pro .cc-prods,html.ppc-pro .c-prod,html.ppc-pro .ppc-amazon-sizes,html.ppc-pro .ppc-amz-specs,html.ppc-pro .ppc-xmas-products,html.ppc-pro a[href*="gumroad.com/l/"],html.ppc-pro a[href*="amazon.com"],html.ppc-pro a[href*="amazon.co."],html.ppc-pro a[href*="amzn.to"],html.ppc-pro [data-pro-hide],html.ppc-pro li:has(>a[href*="amazon."]:only-child),html.ppc-pro li:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p:has(>a[href*="amazon."]:only-child),html.ppc-pro p:has(>a[href*="amzn.to"]:only-child),html.ppc-pro p.disc.small,html.ppc-pro p.cc-pdisc,html.ppc-pro p.pj4-disc,html.ppc-pro p.g-disc,html.ppc-pro .g-disc-bottom,html.ppc-pro [data-i18n="site.foot.aff"]{display:none!important}html.ppc-pro li:has(>a[href$="/trip-passes/"]),html.ppc-pro svg a[href$="/trip-passes/"],html.ppc-pro a.pl2-red[href$="/trip-passes/"]{display:none!important}html.ppc-pro body{padding-bottom:40px}html.ppc-pro body.intro-home .intro{top:var(--pp-ban,132px)!important;bottom:0!important;height:auto!important}@media print{html.ppc-pro body{padding-bottom:0}}</style>
+<script>/* ppc-lang-guard 20261129b1: the page language follows the URL (or ?lang=, or a language the visitor clicked), never the browser language. */(function(){var d=document.documentElement,m=location.pathname.match(/^\/(es|it|fr|de|ja)(?=\/|$)/);try{var s=localStorage,L=['en','es','it','fr','de','ja'],q=(new URLSearchParams(location.search).get('lang')||'').slice(0,2).toLowerCase();if(m)s.setItem('ppc_lang',m[1]);else if(L.indexOf(q)>=0)s.setItem('ppc_lang',q);else if(s.getItem('ppc_lang_explicit')!=='1'||L.indexOf(s.getItem('ppc_lang')||'')<0)s.setItem('ppc_lang','en');}catch(e){}d.classList.add('ppc-boot');document.addEventListener('DOMContentLoaded',function(){setTimeout(function(){d.classList.remove('ppc-boot');},0);});})();</script><style>/* ppc-boot 20261129b1: inner content stays hidden until the metro strip and boarding-pass frames are built (no layout jump); CSS fallback after 2.5s. */html.ppc-boot body>*:not(header):not(.skip){visibility:hidden;animation:ppcBootReveal 0s linear 2.5s forwards}@keyframes ppcBootReveal{to{visibility:visible}}</style>
+<link rel="preload" href="/assets/fonts/inter-var-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/assets/fonts/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+(function(){
+  var skip=false;
+  try{
+    var p=new URLSearchParams(location.search);
+    if(p.get('qa')==='0') localStorage.removeItem('ppc_qa');
+    else if(p.get('qa')==='1') localStorage.setItem('ppc_qa','1');
+    if(p.get('qa')==='1'||localStorage.getItem('ppc_qa')==='1') skip=true;
+  }catch(e){}
+  if(navigator.webdriver===true) skip=true;
+  if(/HeadlessChrome|Headless|PhantomJS|Lighthouse|Chrome-Lighthouse|PageSpeed|GTmetrix|bot|crawler|spider|Playwright|Puppeteer/i.test(navigator.userAgent||'')) skip=true;
+  if(skip) return;
+  /* Consent Mode v2 by region (2026-12-14): consent defaults are set BEFORE gtag.js loads.
+     EU/EEA + GB + CH: analytics_storage denied (banner choice applies). Elsewhere: analytics_storage granted.
+     ad_storage, ad_user_data and ad_personalization stay denied everywhere. GA4 loads on every page without a click;
+     an explicit Decline (localStorage ppc-cookie-consent = 'denied', set by ppc-cookie.js) forces analytics_storage denied. */
+  window.dataLayer=window.dataLayer||[];
+  function gtag(){dataLayer.push(arguments);}
+  window.gtag=gtag;
+  gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'denied','wait_for_update':500,'region':['AT','BE','BG','HR','CY','CZ','DK','EE','FI','FR','DE','GR','HU','IE','IT','LV','LT','LU','MT','NL','PL','PT','RO','SK','SI','ES','SE','IS','LI','NO','GB','CH']});
+  gtag('consent','default',{'ad_storage':'denied','ad_user_data':'denied','ad_personalization':'denied','analytics_storage':'granted'});
+  try{
+    var ppcChoice=localStorage.getItem('ppc-cookie-consent');
+    if(ppcChoice==='denied') gtag('consent','update',{'analytics_storage':'denied'});
+    else if(ppcChoice==='granted') gtag('consent','update',{'analytics_storage':'granted'});
+  }catch(e){}
+  window.__pccLoadGA4=function(){
+    if(window.__pccGA4Init) return;
+    window.__pccGA4Init=1;
+  var s=document.createElement('script');
+  s.async=true;
+  s.src='https://www.googletagmanager.com/gtag/js?id=G-K45B2WNXMC';
+  document.head.appendChild(s);
+  gtag('js',new Date());
+  gtag('config','G-K45B2WNXMC');
+  };
+  window.__pccLoadGA4();
+})();
+</script>
+<meta content="width=device-width,initial-scale=1" name="viewport"/><title>Aéroport international West Virginia Yeager (CRW) — Charleston | PetPolicyCheck</title><link href="https://petpolicycheck.com/fr/airport/CRW/" rel="canonical"/>
+<link href="https://petpolicycheck.com/airport/CRW/" hreflang="en" rel="alternate"/>
+<link href="https://petpolicycheck.com/es/airport/CRW/" hreflang="es" rel="alternate"/>
+<link href="https://petpolicycheck.com/it/airport/CRW/" hreflang="it" rel="alternate"/>
+<link href="https://petpolicycheck.com/fr/airport/CRW/" hreflang="fr" rel="alternate"/>
+<link href="https://petpolicycheck.com/de/airport/CRW/" hreflang="de" rel="alternate"/>
+<link href="https://petpolicycheck.com/ja/airport/CRW/" hreflang="ja" rel="alternate"/>
+<link rel="alternate" hreflang="ko" href="https://petpolicycheck.com/ko/airport/CRW/"/>
+<link href="https://petpolicycheck.com/airport/CRW/" hreflang="x-default" rel="alternate"/><meta content="Espaces sanitaires pour animaux de l’aéroport, sources officielles, politiques animaux des compagnies et ressources locales existantes." name="description"/>
+<link href="/assets/css/theme.css?v=20261126xmas2" rel="stylesheet"/><link href="/style.css?v=20261201hc" rel="stylesheet"/><link href="/assets/css/airport-qr.css?v=20261129b2" rel="stylesheet"/><script defer="" src="/assets/js/pastilles.js?v=20261206ko1"></script><script defer="" src="/assets/js/airport-qr.js?v=20261202es1"></script><link href="/assets/site-search.css?v=20261117sb2" rel="stylesheet"/>
+<link rel="stylesheet" id="ppc-metro-css" href="/assets/css/ppc-metro.css?v=20261226pr1">
+<link rel="stylesheet" href="/assets/css/pcc-jour9.css?v=20261204r1">
+<!-- Meta Pixel Code (Meta Pixel 1150421140952610): loads only after the visitor accepts optional cookies in the cookie banner (localStorage ppc-cookie-consent = granted, set by ppc-cookie.js). No noscript pixel, so no hit without consent. -->
+<script>
+(function(){
+  function granted(){ try{ return localStorage.getItem('ppc-cookie-consent')==='granted'; }catch(e){ return false; } }
+  window.__pccMetaPixelLoad=function(){
+    if(!granted()||window.__pccMetaPixelInit) return;
+    window.__pccMetaPixelInit=1;
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('consent', 'grant');
+    fbq('init', '1150421140952610');
+    fbq('track', 'PageView');
+  };
+  window.__pccMetaPixelLoad();
+})();
+</script>
+<!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/css/pcc2-theme.css?v=20261226pr1">
+<link rel="stylesheet" href="/assets/css/pcc2-airport-map.css?v=20261224air4">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Airport", "name": "Aéroport international d'Athènes", "iataCode": "ATH", "url": "https://petpolicycheck.com/fr/airport/CRW/"}</script>
+<style id="crw-pcc20-css">
+/* CRW · PCC 2.0 V3.1 boarding-pass panels + OSM blueprint map (scoped to CRW pages only, 2026-12-23) */
+/* Page background: official PCC 2.0 tapestry from ppc-metro.css (PR #42): /assets/img/pcc2-compass-bg.svg?v=20261223bg2, 320px desktop / 260px mobile */
+main.crw20{--crw-navy:#061c3d;--crw-navy2:#0a2a52;--crw-gold:#e8c468;--crw-tx:#e6e9f5;--crw-mut:#c3c9e4;--c:22px;--ny:40px;--nty:100px;--nh:13px;--nd:15px;max-width:100%}
+main.crw20 .airport-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:26px;max-width:960px;margin-left:auto;margin-right:auto}
+main.crw20 .airport-hero{max-width:960px;margin-left:auto;margin-right:auto;text-align:center}
+main.crw20 .airport-back{display:block;max-width:960px;margin-left:auto;margin-right:auto}
+main.crw20 .airport-panel{position:relative;isolation:isolate;width:100%;max-width:960px;margin-left:auto;margin-right:auto;box-sizing:border-box;
+  background-color:#12305c!important;
+  background-image:linear-gradient(rgba(232,196,104,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(232,196,104,.05) 1px,transparent 1px),linear-gradient(180deg,#143668,#102c56)!important;
+  filter:drop-shadow(0 12px 20px rgba(0,0,0,.55)) drop-shadow(0 2px 4px rgba(0,0,0,.35));
+  background-size:28px 28px,28px 28px,100% 100%!important;
+  border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--crw-tx);
+  padding:calc(var(--ny) + var(--nh) + 22px) 38px 30px!important;
+  clip-path:polygon(var(--c) 0,calc(100% - var(--c)) 0,100% var(--c),100% calc(var(--nty) - var(--nh)),calc(100% - var(--nd)) var(--nty),100% calc(var(--nty) + var(--nh)),100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,var(--c) 100%,0 calc(100% - var(--c)),0 calc(var(--nty) + var(--nh)),var(--nd) var(--nty),0 calc(var(--nty) - var(--nh)),0 var(--c));
+  margin-bottom:26px}
+main.crw20 .airport-layout .airport-panel{margin-bottom:0}
+
+/* Permanent PCC 2.0 stacking rule: decorative frame/perforations strictly behind (z-index:1), all content strictly above (z-index:2+) */
+main.crw20 .airport-panel>svg.crw-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;overflow:visible}
+main.crw20 .airport-panel>:not(svg.crw-frame):not(.crw-below){position:relative;z-index:2}
+main.crw20 svg.crw-frame .fo{fill:none;stroke:#ffffff;stroke-width:4;stroke-linejoin:miter}
+main.crw20 svg.crw-frame .fi{fill:none;stroke:#e8c468;stroke-width:3;stroke-linejoin:miter}
+main.crw20 svg.crw-frame .fd{fill:none;stroke:#e8c468;stroke-width:2.5;stroke-dasharray:12 9;opacity:.9}
+
+main.crw20 .airport-panel h2,main.crw20 .airport-panel h3{color:#ffffff;text-align:center}
+main.crw20 .airport-panel h2{color:#e8c468;letter-spacing:.02em;position:relative;z-index:3}
+main.crw20 .airport-panel p,main.crw20 .airport-panel li,main.crw20 .airport-panel small{color:var(--crw-tx)}
+main.crw20 .airport-panel a{color:#cfd6ff}
+main.crw20 .airport-panel .airport-meta,main.crw20 .airport-panel .pm-disc{color:var(--crw-mut)}
+main.crw20 .airport-panel .airport-code{color:#e8c468;text-align:center}
+main.crw20 .airport-zone{border-top:1px solid rgba(232,196,104,.28)}
+main.crw20 .airport-zone strong{color:#f0d58c}
+main.crw20 .airport-note{border-left:3px solid #e8c468;background:rgba(232,196,104,.07);padding:8px 12px;border-radius:0}
+main.crw20 .airport-tag{background:rgba(232,196,104,.14);color:#ffffff;border:1px solid rgba(232,196,104,.6);border-radius:0;clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 50%,calc(100% - 6px) 100%,6px 100%,0 50%)}
+main.crw20 .airport-airlines{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;list-style:none;padding:0}
+main.crw20 .airport-airlines li{margin:0}
+main.crw20 .airport-airlines a{display:inline-block;border:1.5px solid rgba(232,196,104,.7);color:#ffffff;padding:7px 16px;text-decoration:none;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%);background:rgba(10,42,82,.7)}
+main.crw20 .airport-airlines a small{color:#e8c468;margin-left:6px}
+main.crw20 .airport-airlines li.crw-ba a{border-color:#ffffff;box-shadow:inset 0 0 0 1.5px #e8c468}
+main.crw20 .btn{clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%);border-radius:0}
+main.crw20 .airport-disclaimer,main.crw20 .scan-counts{max-width:960px;margin-left:auto;margin-right:auto;text-align:center}
+
+/* ===== Blueprint Map Canvas (V3.1: deep navy #082047 + luminous strokes) ===== */
+main.crw20 .crw-mapwrap{position:relative;width:100%;margin:10px auto 0;border:2px solid #e8c468;outline:2px solid #0c2c5c;outline-offset:1px;background:#082047;z-index:2}
+main.crw20 svg.crw-bp{display:block;width:100%;height:auto}
+.crw-bp .bp-bg{fill:#082047}
+.crw-bp .bp-grid line{stroke:#8ec5ff;stroke-opacity:.22;stroke-width:1}
+.crw-bp .bp-grid line.bp-grid-major{stroke:#8ec5ff;stroke-opacity:.38;stroke-width:1.4}
+.crw-bp .bp-bldg path{fill:#8ec5ff;fill-opacity:.14;stroke:#b9dcff;stroke-opacity:.7;stroke-width:.9}
+.crw-bp .bp-apron path{fill:#dceeff;fill-opacity:.09;stroke:#dceeff;stroke-opacity:.6;stroke-width:.9}
+.crw-bp .bp-taxi path{fill:none;stroke:#8ec5ff;stroke-opacity:.8;stroke-width:1.3}
+.crw-bp .bp-runway .rw-edge{fill:none;stroke:#f7f4ec;stroke-width:16;stroke-opacity:1}
+.crw-bp .bp-runway .rw-mid{fill:none;stroke:#082047;stroke-width:2;stroke-dasharray:14 12}
+/* Piccadilly Line (brick red) & Elizabeth Line / Heathrow Express (luminous lavender-purple) */
+.crw-bp .bp-metro path{fill:none;stroke:#d14d3d;stroke-width:3.4;stroke-dasharray:9 6;stroke-opacity:1}
+.crw-bp .bp-rail-eliz path{fill:none;stroke:#b89eff;stroke-width:3.2;stroke-dasharray:12 6;stroke-opacity:.95}
+/* Cargo Area / IAG Cargo: deep copper fill + dashed gold outline */
+.crw-bp .bp-sky path{fill:#b36324;fill-opacity:.85;stroke:#f3d585;stroke-width:2.4;stroke-dasharray:7 5;cursor:pointer;transition:fill .2s}
+main.crw20 .bp-sky.is-active path{fill:#c97b36;fill-opacity:1;stroke:#f7f4ec;stroke-width:3.4}
+/* HARC (Heathrow Animal Reception Centre): deep brick red fill + pearl outline */
+.crw-bp .bp-harc path{fill:#962f24;fill-opacity:.95;stroke:#f7f4ec;stroke-width:2.8;cursor:pointer;transition:fill .2s}
+main.crw20 .bp-harc.is-active path{fill:#c97b36;fill-opacity:1;stroke:#f3d585;stroke-width:4}
+/* Civil terminals T2, T3, T4, T5: deep velvet green + pearl outline */
+.crw-bp .bp-term{fill:#165b49;stroke:#f7f4ec;stroke-width:2.8;cursor:pointer;transition:fill .2s}
+main.crw20 .bp-term.is-active{fill:#c97b36;fill-opacity:1;stroke:#f3d585;stroke-width:4}
+.crw-bp .bp-rwlbl{fill:#f3d585;font:700 17px Inter,Arial,sans-serif;letter-spacing:.05em}
+.crw-bp .bp-route-glow{fill:none;stroke:#061c3d;stroke-width:19;stroke-linecap:round;stroke-linejoin:round;opacity:.75}
+.crw-bp .bp-route-dash{fill:none;stroke:#f3d585;stroke-width:11;stroke-dasharray:26 15;stroke-linecap:butt;stroke-linejoin:round}
+.crw-bp .bp-route-arrow{fill:#f3d585;stroke:#061c3d;stroke-width:2}
+
+/* Map overlay */
+main.crw20 .crw-ov{position:absolute;inset:0;pointer-events:none}
+main.crw20 .crw-lead{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+main.crw20 .crw-lead line{stroke:#e8c468;stroke-width:1.4;stroke-dasharray:4 4;opacity:.9}
+main.crw20 .crw-chip{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);white-space:nowrap;cursor:pointer;
+  font:700 13px/1.15 Inter,"Segoe UI",Roboto,system-ui,sans-serif;color:#f7f4ec;background:#134e3f;border:2px solid #f7f4ec;padding:7px 14px;
+  clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%);box-shadow:inset 0 0 0 1.5px #e8c468, inset 0 0 0 3.5px #134e3f}
+main.crw20 .crw-chip[data-term=cargo]{background:#8f4c1a;color:#f7f4ec;border-color:#f3d585;box-shadow:inset 0 0 0 1.5px #f3d585, inset 0 0 0 3.5px #8f4c1a}
+main.crw20 .crw-chip[data-term=harc]{background:#962f24;color:#f7f4ec;border-color:#f2a093;box-shadow:inset 0 0 0 1.5px #f2a093, inset 0 0 0 3.5px #962f24}
+main.crw20 .crw-chip[data-term=relief]{background:#0c2c5c;color:#f3d585;border-color:#f3d585;box-shadow:inset 0 0 0 1.5px #f3d585, inset 0 0 0 3.5px #0c2c5c}
+main.crw20 .crw-chip[aria-pressed=true]{background:#f3d585!important;color:#061c3d!important;border-color:#f7f4ec!important;box-shadow:inset 0 0 0 1.5px #061c3d!important;font-weight:700!important}
+main.crw20 .crw-chip:focus-visible{outline:3px solid #ffffff;outline-offset:2px}
+main.crw20 .crw-pin{position:absolute;pointer-events:auto;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:800 14px/1 Inter,sans-serif;cursor:default;padding:0;box-sizing:border-box}
+main.crw20 .crw-pin-step{background:#f3d585;color:#061c3d!important;font-weight:700!important;border:2px solid #ffffff}
+main.crw20 .crw-pin-relief{background:#061c3d;color:#f3d585;border:2px dashed #f3d585;cursor:pointer}
+main.crw20 .crw-steplbl{position:absolute;pointer-events:none;transform:translate(-50%,-50%);white-space:nowrap;font:700 12px/1 Inter,sans-serif;color:#061c3d!important;font-weight:700!important;background:#f3d585;padding:4px 8px;border:1.5px solid #ffffff}
+main.crw20 .crw-legend{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+main.crw20 .crw-legend li{display:flex;align-items:center;gap:10px;color:#061c3d;font-size:.92rem}
+main.crw20 .crw-sw{flex:0 0 34px;height:0;box-sizing:border-box}
+main.crw20 .crw-sw.route{height:8px;border-top:8px dashed #9a6b12;filter:drop-shadow(0 1px 0 #061c3d) drop-shadow(0 -1px 0 #061c3d)}
+main.crw20 .crw-sw.term{height:14px;border:2px solid #061c3d;background:#165b49}
+main.crw20 .crw-sw.sky{height:14px;border:2px dashed #9a6b12;background:#b36324}
+main.crw20 .crw-sw.harc{height:14px;border:2px solid #061c3d;background:#962f24}
+main.crw20 .crw-sw.metro{border-top:3.4px dashed #b84336}
+main.crw20 .crw-sw.eliz{border-top:3.4px dashed #6b46c1}
+main.crw20 .crw-sw.relief{height:18px;border:2px dashed #061c3d;border-radius:50%;flex-basis:18px;color:#061c3d!important;text-align:center;font-weight:800;line-height:14px}
+main.crw20 .crw-steps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 0;padding:0;list-style:none}
+main.crw20 .crw-steps li{font-weight:700!important;color:#061c3d!important;background:#f3d585;padding:5px 14px;clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 50%,calc(100% - 8px) 100%,8px 100%,0 50%);filter:drop-shadow(0 0 .6px #c9a246) drop-shadow(0 0 .6px #c9a246) drop-shadow(0 1px 1px rgba(6,28,61,.18))}
+main.crw20 .crw-chips-m{display:none;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0 0}
+main.crw20 .crw-chips-m .crw-chip{position:static;transform:none;filter:drop-shadow(0 1px 1px rgba(6,28,61,.25))}
+main.crw20 .crw-info{margin-top:14px;padding:12px 16px;min-height:60px}
+main.crw20 .crw-info p{margin:.3em 0 0}
+main.crw20 template{display:none}
+
+@media (max-width:899px){
+ main.crw20 .crw-ov .crw-chip,main.crw20 .crw-lead{display:none}
+ main.crw20 .crw-chips-m{display:flex}
+ main.crw20 .crw-steplbl{display:none}
+ main.crw20 .crw-pin{width:20px;height:20px;font-size:11px}
+}
+@media (max-width:600px){
+ main.crw20{--c:14px;--ny:34px;--nty:84px;--nh:10px;--nd:11px}
+ main.crw20 .airport-panel{padding:calc(var(--ny) + var(--nh) + 16px) 18px 20px!important}
+ main.crw20 .crw-legend{grid-template-columns:minmax(0,1fr)}
+ main.crw20 svg.crw-frame .fo{stroke-width:3}
+ main.crw20 svg.crw-frame .fi{stroke-width:2.2}
+ main.crw20 .crw-chips-m .crw-chip{font-size:12px;padding:6px 12px}
+}
+
+/* Panel fill must beat html body main.pj9 :is(.airport-panel) (pcc-jour9.css) */
+html body main#main.crw20.pj9 section.airport-panel{padding:calc(var(--ny) + var(--nh) + 22px) 38px 30px!important;background:#12305c linear-gradient(180deg,#143668,#102c56)!important;background-image:linear-gradient(rgba(232,196,104,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(232,196,104,.05) 1px,transparent 1px),linear-gradient(180deg,#143668,#102c56)!important;background-size:28px 28px,28px 28px,100% 100%!important}
+
+/* ===== V3.1 Pearl zone under the blueprint canvas ===== */
+main.crw20 .petmap .crw-below{background:#f7f4ec;color:#061c3d;margin:4px -38px -30px;padding:18px 38px 26px;border-top:2px solid #e8c468;position:relative;z-index:0}
+main.crw20 .petmap .crw-below>*{position:relative;z-index:2}
+html body main#main.crw20.pj9 section.airport-panel.petmap .crw-below :is(p,li,span,strong,div,ol){color:#061c3d}
+main.crw20 .petmap .crw-below .crw-legend li,main.crw20 .petmap .crw-below .crw-legend li span{color:#061c3d!important}
+main.crw20 .crw-below .crw-info{background:#fffdf8;border:1.5px solid #c9a246;box-shadow:inset 0 0 0 1px rgba(12,44,92,.18);color:#061c3d!important}
+html body main#main.crw20.pj9 section.airport-panel.petmap .crw-below .crw-info :is(p,strong){color:#061c3d!important}
+main.crw20 .crw-below .crw-info strong{color:#0c2c5c!important;font-weight:700}
+html body main#main.crw20.pj9 section.airport-panel.petmap .crw-below .crw-info a{color:#0b3d91!important;font-weight:700}
+main.crw20 .petmap .crw-below .airport-note{background:#f2ede0;border-left:4px solid #c97b36;color:#061c3d!important;padding:9px 14px}
+html body main#main.crw20.pj9 section.airport-panel.petmap .crw-below .airport-meta{color:#3d4e66!important}
+html body main#main.crw20.pj9 section.airport-panel.petmap .crw-below .airport-meta a:not(.btn){color:#0b3d91!important;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:600px){main.crw20 .petmap .crw-below{margin:4px -18px -20px;padding:14px 18px 18px}}
+
+/* ===== V3.1 Pearl content cards + deep thematic colour bands ===== */
+html body main#main.crw20.pj9 section.airport-panel.crw-pearl{background:#f7f4ec!important;background-image:none!important;color:#061c3d!important}
+main.crw20 .airport-panel.crw-pearl svg.crw-frame .fo{stroke:#e8c468}
+main.crw20 .airport-panel.crw-pearl svg.crw-frame .fi{stroke:#061c3d}
+main.crw20 .airport-panel.crw-pearl svg.crw-frame .fd{stroke:#c9a246;opacity:.85}
+html body main#main.crw20.pj9 section.airport-panel.crw-pearl :is(p,li,dd,dt,td,small,em,span,strong,div){color:#061c3d}
+html body main#main.crw20.pj9 section.airport-panel.crw-pearl :is(h2,h3){color:#061c3d!important}
+html body main#main.crw20.pj9 section.airport-panel.crw-pearl a:not(.btn){color:#0b3d91!important;text-decoration:underline;text-underline-offset:2px}
+html body main#main.crw20.pj9 section.airport-panel.crw-pearl .airport-meta,html body main#main.crw20.pj9 section.airport-panel.crw-pearl .airport-meta :is(time,span){color:#3d4e66!important}
+html body main#main.crw20.pj9 section.airport-panel.crw-pearl .airport-meta a{color:#0b3d91!important}
+main.crw20 .airport-panel.crw-pearl .airport-zone{border-top:1px solid rgba(6,28,61,.18)}
+html body main#main.crw20.pj9 section.airport-panel.crw-pearl .airport-zone strong{color:#061c3d!important;font-weight:700}
+main.crw20 .airport-panel.crw-pearl mark.crw-hl{background:#f9e7b2;color:#061c3d!important;font-weight:700;padding:.02em .2em;border-radius:2px}
+main.crw20 .airport-panel.crw-pearl .airport-note{background:#fbf3df;color:#061c3d!important;border-left:4px solid #c97b36;padding:9px 14px}
+
+/* Thematic header ribbons (strictly z-index:3, opaque, above frame & perforation) */
+main.crw20 .airport-panel.crw-pearl h2{display:block;width:fit-content;max-width:100%;margin:0 auto 16px;padding:9px 34px;color:#f7f4ec!important;position:relative;z-index:3;clip-path:polygon(14px 0,calc(100% - 14px) 0,100% 50%,calc(100% - 14px) 100%,14px 100%,0 50%);letter-spacing:.02em}
+main.crw20 .airport-panel.crw-th-green h2{background:#165b49!important;box-shadow:inset 0 -3px 0 #e8c468}
+main.crw20 .airport-panel.crw-th-brick h2{background:#962f24!important;box-shadow:inset 0 -3px 0 #e8c468}
+main.crw20 .airport-panel.crw-th-amber h2{background:#8f4c1a!important;box-shadow:inset 0 -3px 0 #f3d585}
+main.crw20 .airport-panel.crw-th-navy h2{background:#0c2c5c!important;box-shadow:inset 0 -3px 0 #e8c468}
+html body main#main.crw20.pj9 section.airport-panel.crw-pearl h2{color:#f7f4ec!important}
+
+/* Theme accents on sub-headings and zones */
+main.crw20 .airport-panel.crw-th-green .airport-zone strong{border-left:3px solid #165b49;padding-left:8px}
+main.crw20 .airport-panel.crw-th-brick .airport-zone strong{border-left:3px solid #962f24;padding-left:8px}
+main.crw20 .airport-panel.crw-th-amber .airport-zone strong{border-left:3px solid #b36324;padding-left:8px}
+main.crw20 .airport-panel.crw-th-navy .airport-zone strong{border-left:3px solid #0c2c5c;padding-left:8px}
+
+/* Before/after security badges */
+main.crw20 .airport-panel.crw-pearl .airport-tag{background:#165b49;color:#f7f4ec!important;border:1px solid #165b49;font-weight:700}
+
+/* Critical restriction notes */
+main.crw20 .airport-panel.crw-th-brick .airport-note,main.crw20 .airport-panel#cargo-CRW .airport-note{background:#fbefec;border-left:4px solid #962f24;color:#061c3d!important}
+
+/* Airline pills */
+main.crw20 .airport-panel.crw-pearl .airport-airlines a{background:#0c2c5c;border:1.5px solid #0c2c5c;color:#f7f4ec!important;text-decoration:none!important}
+html body main#main.crw20.pj9 section.airport-panel.crw-pearl .airport-airlines a small{color:#f3d585!important}
+main.crw20 .airport-panel.crw-pearl .airport-airlines li.crw-ba a{background:#0c2c5c;border-color:#e8c468;box-shadow:inset 0 0 0 1.5px #e8c468}
+main.crw20 .airport-panel.crw-pearl .airport-airlines a:hover{background:#165b49;border-color:#165b49}
+html body main#main.crw20.pj9 section.airport-panel.crw-pearl .airport-airlines a:not(.btn){color:#f7f4ec!important}
+@media (max-width:600px){main.crw20 .airport-panel.crw-pearl h2{padding:8px 24px}}
+
+@media (max-width:600px){html body main#main.crw20.pj9 section.airport-panel{padding:calc(var(--ny) + var(--nh) + 16px) 18px 20px!important}}
+
+
+main.crw20 .airport-panel::before,main.crw20 .airport-panel::after{display:none!important;content:none!important}
+main.crw20 .airport-panel>svg.crw-frame{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;pointer-events:none!important;z-index:1!important;overflow:visible!important}
+main.crw20 .airport-panel>:not(svg.crw-frame):not(.crw-below){position:relative!important;z-index:2!important}
+main.crw20 .airport-panel h2{position:relative!important;z-index:3!important}
+main.crw20 .airport-panel.crw-map-panel{padding:22px 22px 20px!important;background:#082047!important}
+main.crw20 .airport-panel.crw-map-panel .crw-below{position:relative!important;z-index:2!important;background:#f7f4ec!important;color:#061c3d!important;padding:14px 18px 14px!important;margin:16px -4px -4px!important;border-top:2px solid #e8c468}
+body.pcc2-theme main.crw20 .airport-panel.crw-pearl{background:#f7f4ec!important;color:#061c3d!important;padding:58px 28px 26px!important;--ny:34px!important}
+/* Guaranteed crisp white H2 text on dark chamfered section ribbons (>=8.5:1 contrast) */
+html body.pcc2-theme main#main.crw20 section.airport-panel.crw-pearl h2,
+html body.pcc2-theme main#main.crw20 section[id].airport-panel.crw-pearl h2,
+html body.pcc2-theme main#main.crw20 section.airport-panel.crw-map-panel h2,
+html body.pcc2-theme main#main.crw20 section[id].airport-panel.crw-map-panel h2,
+main.crw20 .airport-panel.crw-pearl h2{margin-top:0!important;top:auto!important;transform:none!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+/* Guaranteed >=7:1 contrast on emergency vet / Pawpartout panel & pearl body text/links (no clipping) */
+main.crw20 .airport-panel.crw-pearl p,
+main.crw20 .airport-panel.crw-pearl li,
+main.crw20 .airport-panel.crw-pearl strong,
+main.crw20 .airport-panel.crw-pearl .airport-note{color:#0b1f3a!important;overflow-wrap:anywhere}
+main.crw20 .airport-panel.crw-pearl a:not(.vet-pawpartout-cta){color:#082f66!important;text-decoration:underline;text-underline-offset:2px}
+main.crw20 .airport-panel.crw-pearl a:not(.vet-pawpartout-cta):hover{color:#041a3b!important}
+html body.pcc2-theme main#main.crw20 section[id^="vet-"].airport-panel.crw-pearl a.vet-pawpartout-cta,main.crw20 section[id^="vet-"] a.vet-pawpartout-cta{
+  display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:10px 16px;
+  background:#061c3d!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;
+  border:1.5px solid #e8c468;font:700 13.5px/1.35 Inter,sans-serif;text-decoration:none!important;
+  white-space:normal;overflow:visible;
+  clip-path:polygon(7px 0,calc(100% - 7px) 0,100% 7px,100% calc(100% - 7px),calc(100% - 7px) 100%,7px 100%,0 calc(100% - 7px),0 7px);
+}
+html body.pcc2-theme main#main.crw20 section[id^="vet-"].airport-panel.crw-pearl a.vet-pawpartout-cta:hover,main.crw20 section[id^="vet-"] a.vet-pawpartout-cta:hover{background:#0c2c5c!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important}
+body.pcc2-theme main.crw20 a.bp-chip,body.pcc2-theme main.crw20 a.bp-chip:visited,body.pcc2-theme main.crw20 a.bp-chip:hover,main.crw20 a.bp-chip{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;text-decoration:none!important}
+
+main.crw20 .bp-stage{position:relative;background:#082047;border:2px solid #e8c468;overflow:hidden;aspect-ratio:16/10}
+main.crw20 .bp-svg{display:block;width:100%;height:100%}
+main.crw20 .bp-grid line{stroke:rgba(168,204,255,.10)}
+main.crw20 .bp-grid line.bp-grid-major{stroke:rgba(232,196,104,.20)}
+main.crw20 .bp-bldg path{fill:rgba(195,218,248,.16);stroke:rgba(210,228,252,.42);stroke-linejoin:miter}
+main.crw20 .bp-road-min path{fill:none;stroke:#5cc8ff;stroke-dasharray:none;stroke-linecap:round;stroke-linejoin:round}
+main.crw20 .bp-road-maj path{fill:none;stroke:#5cc8ff;stroke-dasharray:none;stroke-linecap:round;stroke-linejoin:round}
+main.crw20 .bp-road-focus path{fill:none;stroke:#5cc8ff;stroke-dasharray:none;stroke-linecap:round;stroke-linejoin:round;opacity:.98}
+main.crw20 .bp-term path{fill:#1e6b52;stroke:#f7f4ec;stroke-linejoin:miter}
+main.crw20 .bp-rail path{fill:none;stroke:#a78bfa;stroke-dasharray:none;stroke-linecap:round;stroke-linejoin:round}
+main.crw20 .bp-metro path{fill:none;stroke:#e05a47;stroke-dasharray:none;stroke-linecap:round;stroke-linejoin:round}
+main.crw20 .bp-cargo-box{fill:#b86b2a;stroke:#f7f4ec}
+main.crw20 .bp-bcp-box{fill:#a33226;stroke:#f7f4ec}
+main.crw20 .bp-route-dots{fill:none;stroke:#FF2E88;stroke-linecap:round;stroke-linejoin:round}
+main.crw20 .bp-route-halo{fill:none;stroke:#061c3d;stroke-linecap:round;stroke-linejoin:round}
+main.crw20 .bp-route-arrow{fill:#FF2E88;stroke:#061c3d;stroke-width:2}
+main.crw20 .bp-pin circle{fill:#FF2E88;stroke:#061c3d;stroke-width:3}
+main.crw20 .bp-pin text{fill:#FFFFFF;font-family:Inter,sans-serif;font-weight:800;paint-order:stroke;stroke:#061c3d;stroke-width:1.5px}
+main.crw20 .bp-leader{stroke:rgba(247,244,236,.88)}
+main.crw20 .bp-dot{fill:#e8c468;stroke:#061c3d}
+main.crw20 .bp-legend{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;font:600 12px/1.3 Inter,sans-serif;color:#061c3d;margin-bottom:10px}
+main.crw20 .bp-legend span{display:inline-flex;align-items:center;gap:6px}
+main.crw20 .bp-sw{display:inline-block;width:14px;height:10px;border:1px solid #061c3d;flex:0 0 auto}
+main.crw20 .bp-sw.sw-term{background:#1e6b52}
+main.crw20 .bp-sw.sw-cargo{background:#b86b2a}
+main.crw20 .bp-sw.sw-bcp{background:#a33226}
+main.crw20 .bp-sw.sw-road{height:5px;width:24px;border:0;border-radius:2px;background:#5cc8ff}
+main.crw20 .bp-sw.sw-rail{height:2.5px;width:24px;border:0;border-radius:1.5px;background:#a78bfa}
+main.crw20 .bp-sw.sw-metro{height:2.5px;width:24px;border:0;border-radius:1.5px;background:#e05a47}
+main.crw20 .bp-sw.sw-route{height:7px;width:24px;border:0;background:radial-gradient(circle,#FF2E88 2.2px,#061c3d 2.6px,transparent 3px) 0 50%/7px 7px repeat-x}
+
+html body.pcc2-theme main#main.crw20.pj9 section#pet-map button.bp-chip,main.crw20 button.bp-chip{
+  position:absolute;transform:translate(-50%,-50%);z-index:4;
+  font:800 11px/1.15 Inter,sans-serif;letter-spacing:.03em;text-transform:uppercase;
+  color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;
+  padding:5px 10px;border:1.5px solid #e8c468;border-radius:0!important;cursor:pointer;white-space:nowrap;
+  background:#0c2c5c!important;box-shadow:0 2px 6px rgba(0,0,0,.45);
+  clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px);
+}
+html body.pcc2-theme main#main.crw20.pj9 section#pet-map button.bp-chip.k-term{background:#124b3c!important}
+html body.pcc2-theme main#main.crw20.pj9 section#pet-map button.bp-chip.k-cargo{background:#733a10!important}
+html body.pcc2-theme main#main.crw20.pj9 section#pet-map button.bp-chip.k-bcp{background:#741f16!important}
+
+main.crw20 .bp-steps{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 8px}
+html body.pcc2-theme main#main.crw20.pj9 button.bp-step,main.crw20 button.bp-step{
+  font:700 12px/1.2 Inter,sans-serif;padding:7px 12px;border:1.5px solid #0c2c5c;border-radius:0!important;
+  background:#ffffff!important;color:#061c3d!important;-webkit-text-fill-color:#061c3d!important;cursor:pointer;
+  clip-path:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px);
+}
+html body.pcc2-theme main#main.crw20.pj9 button.bp-step[aria-pressed="true"],main.crw20 button.bp-step[aria-pressed="true"]{
+  background:#0c2c5c!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;border-color:#e8c468;
+}
+main.crw20 .bp-step-box{font:500 13.5px/1.55 Inter,sans-serif;color:#061c3d;background:#ffffff;border:1px solid #d4cbb8;border-left:4px solid #733a10;padding:10px 14px;margin-bottom:8px}
+main.crw20 .bp-meta-row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font:500 11.5px/1.4 Inter,sans-serif;color:#1f2d40}
+@media(max-width:680px){
+  html body.pcc2-theme main#main.crw20.pj9 section#pet-map button.bp-chip,main.crw20 button.bp-chip{font-size:9px;padding:3px 6px}
+  main.crw20 .airport-panel.crw-map-panel{padding:12px!important}
+  body.pcc2-theme main.crw20 .airport-panel.crw-pearl{padding:54px 16px 20px!important}
+}
+
+</style>
+</head><body class="v-c ath-page pcc2-theme pcc2-l3">
+<a class="skip" href="#main">Aller au contenu</a><header class="top"><div class="wrap">
+<a aria-label="PetPolicyCheck — Accueil" class="brand" href="/fr/"><span class="lbadge"><img alt="PetPolicyCheck" height="48" src="/assets/img/logo-mark-header.png" width="62"/></span></a>
+<nav aria-label="Principal" class="nav menu" id="site-menu"><a data-i18n="site.nav.map" href="/fr/?view=map">Carte du monde</a><a href="/fr/countries/usa.html#federal">Lois</a><a href="/fr/vet-info/">Vétérinaire</a><a href="/fr/airlines/">Avion</a><a href="/fr/hotels/">Hôtel</a><a data-i18n="site.nav.grooming" href="/fr/grooming/">Toilettage</a><a data-i18n="site.nav.products" href="/products/gifts/" class="ppc-xmas-products" aria-label="Produits — Cadeaux de Noël pour animaux"><span class="ppc-xmas-lbl">Produits</span><!-- XMAS-TREE-2026: remove ~6 Jan 2027 --><svg class="ppc-xmas-tree" viewBox="0 0 16 20" width="14" height="17" aria-hidden="true" focusable="false"><path class="ppc-xmas-star" fill="#d9b765" d="M8 1.15l.82 1.66 1.84.27-1.33 1.3.31 1.82L8 5.26 6.36 6.2l.31-1.82-1.33-1.3 1.84-.27z"/><path class="ppc-xmas-body" fill="#3f9b6e" stroke="#d9b765" stroke-width=".7" stroke-linejoin="round" d="M8 5.05l4.15 4.35h-1.55l2.15 3.15h-2.35L14 16.35H2l3.6-3.8H3.25l2.15-3.15H3.85z"/><rect class="ppc-xmas-trunk" x="7.15" y="16.25" width="1.7" height="2.35" rx=".25" fill="#3f9b6e" stroke="#d9b765" stroke-width=".5"/><circle class="ppc-xmas-light l1" cx="6.25" cy="10.15" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l2" cx="9.55" cy="11.85" r=".7" fill="#d9b765"/><circle class="ppc-xmas-light l3" cx="7.35" cy="14.35" r=".7" fill="#d9b765"/></svg></a><a data-i18n="site.nav.rides" href="/fr/taxi/">Trajets</a><span aria-hidden="true" class="nav-group-sep"></span><a data-i18n="site.nav.forum" href="/fr/forum/">Forum</a><a href="/fr/k9/">K9</a><a href="/fr/veterans/#service-dog-support">Chiens d’assistance</a><a class="nav-vet" data-i18n="site.nav.veterans" href="/fr/veterans/">Vétérans</a><a href="/adoptions/" data-i18n="site.nav.adoptions">Adoptions</a><a href="/news/" data-i18n="site.nav.news">News</a><a class="nav-biz" data-i18n="site.nav.pro" href="/fr/pro/">Pour les pros</a><a class="menu-only sub" href="/fr/#compare">Comparer</a><a class="menu-only sub" href="/fr/#gear">Guides</a><a class="menu-only sub" href="/fr/updates.html">Mises à jour</a><a class="menu-only sub" href="/fr/about.html">À propos</a></nav><button aria-controls="site-menu" aria-expanded="false" class="menu-btn" type="button"><svg aria-hidden="true" focusable="false" height="20" viewbox="0 0 24 24" width="20"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg><span data-i18n="site.nav.menu">Menu</span></button>
+</div></header><main class="wrap airport-main pj9 pj9-apt crw20" id="main">
+<a class="airport-back" href="/fr/airport/">← Tous les aéroports</a>
+<section class="airport-hero"><div class="airport-code" translate="no">CRW</div><h1><span translate="no">Charleston</span><br>Aéroport international West Virginia Yeager</h1><p class="airport-sub">Virginie-Occidentale, États-Unis · Terminal principal unique (Concourses A, B & C) · American, Breeze, Delta & United · Bus KRT & Taxis</p><div class="airport-actions"><a class="btn ghost" href="/fr/airlines/compare/">Comparer les règles compagnies</a></div></section>
+<div class="airport-layout">
+<section class="airport-panel crw-map-panel" id="pet-map" aria-label="CRW blueprint map"><div class="bp-stage"><svg class="bp-svg crw-bp" viewBox="-340 -195 680 425" role="img" aria-label="CRW airport architectural blueprint map"><g class="bp-grid" stroke-width="0.4"><line x1="-364" y1="-195" x2="-364" y2="230"/><line class="bp-grid-major" x1="-336" y1="-195" x2="-336" y2="230"/><line x1="-308" y1="-195" x2="-308" y2="230"/><line x1="-280" y1="-195" x2="-280" y2="230"/><line x1="-252" y1="-195" x2="-252" y2="230"/><line class="bp-grid-major" x1="-224" y1="-195" x2="-224" y2="230"/><line x1="-196" y1="-195" x2="-196" y2="230"/><line x1="-168" y1="-195" x2="-168" y2="230"/><line x1="-140" y1="-195" x2="-140" y2="230"/><line class="bp-grid-major" x1="-112" y1="-195" x2="-112" y2="230"/><line x1="-84" y1="-195" x2="-84" y2="230"/><line x1="-56" y1="-195" x2="-56" y2="230"/><line x1="-28" y1="-195" x2="-28" y2="230"/><line class="bp-grid-major" x1="0" y1="-195" x2="0" y2="230"/><line x1="28" y1="-195" x2="28" y2="230"/><line x1="56" y1="-195" x2="56" y2="230"/><line x1="84" y1="-195" x2="84" y2="230"/><line class="bp-grid-major" x1="112" y1="-195" x2="112" y2="230"/><line x1="140" y1="-195" x2="140" y2="230"/><line x1="168" y1="-195" x2="168" y2="230"/><line x1="196" y1="-195" x2="196" y2="230"/><line class="bp-grid-major" x1="224" y1="-195" x2="224" y2="230"/><line x1="252" y1="-195" x2="252" y2="230"/><line x1="280" y1="-195" x2="280" y2="230"/><line x1="308" y1="-195" x2="308" y2="230"/><line class="bp-grid-major" x1="336" y1="-195" x2="336" y2="230"/><line x1="-340" y1="-196" x2="340" y2="-196"/><line x1="-340" y1="-168" x2="340" y2="-168"/><line x1="-340" y1="-140" x2="340" y2="-140"/><line class="bp-grid-major" x1="-340" y1="-112" x2="340" y2="-112"/><line x1="-340" y1="-84" x2="340" y2="-84"/><line x1="-340" y1="-56" x2="340" y2="-56"/><line x1="-340" y1="-28" x2="340" y2="-28"/><line class="bp-grid-major" x1="-340" y1="0" x2="340" y2="0"/><line x1="-340" y1="28" x2="340" y2="28"/><line x1="-340" y1="56" x2="340" y2="56"/><line x1="-340" y1="84" x2="340" y2="84"/><line class="bp-grid-major" x1="-340" y1="112" x2="340" y2="112"/><line x1="-340" y1="140" x2="340" y2="140"/><line x1="-340" y1="168" x2="340" y2="168"/><line x1="-340" y1="196" x2="340" y2="196"/><line class="bp-grid-major" x1="-340" y1="224" x2="340" y2="224"/></g><g class="bp-bldg" stroke-width="0.4"><path d="M-50.8 31.6 L-63.8 25.3 L-110.5 122.4 L-77.4 138.3 L-62.2 106.7 L-37.6 55.6 L-33.0 46.0 L-41.6 41.9 L-39.3 37.1 L-50.8 31.6 Z"/><path d="M385.7 58.0 L350.3 13.1 L361.0 4.7 L358.6 1.7 L375.3 -11.4 L461.5 -79.3 L487.0 -99.5 L527.4 -48.4 L494.8 -22.7 L483.8 -36.5 L479.0 -32.7 L493.3 -14.4 L431.4 34.4 L419.2 18.9 L412.6 24.1 L423.0 37.4 L403.6 52.7 L399.3 47.2 L385.7 58.0 Z"/><path d="M-143.7 167.2 L-127.1 149.3 L-117.7 158.1 L-134.2 176.0 L-143.7 167.2 Z"/><path d="M-160.6 112.3 L-152.0 104.2 L-118.2 139.8 L-126.8 147.9 L-160.6 112.3 Z"/><path d="M-133.7 83.0 L-174.0 121.2 L-182.4 112.4 L-142.1 74.2 L-133.7 83.0 Z"/><path d="M-141.5 268.6 L-92.7 262.6 L-91.5 272.1 L-140.3 278.1 L-141.5 268.6 Z"/><path d="M-145.6 246.9 L-143.6 261.3 L-135.4 260.1 L-97.4 252.7 L-88.7 254.3 L-90.8 239.2 L-145.6 246.9 Z"/><path d="M116.3 291.8 L104.5 286.2 L91.0 314.7 L102.9 320.2 L116.3 291.8 Z"/></g><g class="bp-road-min" stroke-width="1.3" opacity="0.72"><path d="M-58.5 211.7 L-55.5 219.7 L-51.3 228.1 L-46.0 235.8 L-40.2 243.5 L-34.2 249.5 L-25.0 253.7"/><path d="M-25.0 253.7 L-27.5 246.9 L-30.7 240.6 L-32.8 235.4 L-33.9 230.0 L-34.4 224.5 L-33.6 218.5 L-31.5 211.7 L-29.3 207.2 L-26.5 202.2 L-23.9 199.4 L-20.7 196.8 L-17.4 195.1"/><path d="M-58.5 211.7 L-51.8 206.5 L-47.1 203.7 L-41.6 201.3 L-38.1 200.3 L-31.8 198.8 L-27.0 197.7 L-20.7 196.8"/><path d="M44.5 33.7 L40.0 32.3 L35.3 31.5 L28.1 30.3 L21.5 29.6 L1.3 28.2 L-3.4 28.3 L-10.1 30.1 L-13.0 32.0 L-15.1 34.7 L-20.0 43.1 L-26.4 56.0 L-28.7 60.5 L-55.4 109.7 L-57.9 114.7 L-59.3 119.5 L-60.2 123.8 L-60.9 129.1 L-61.3 134.5 L-62.9 177.8 L-62.8 184.1 L-62.2 191.9 L-60.8 202.0 L-58.5 211.7"/><path d="M-17.4 195.1 L-13.7 193.4 L-9.2 191.7 L-3.6 190.5 L1.4 189.8 L7.1 189.7 L11.6 190.5 L15.6 192.1 L20.0 194.6 L23.8 197.4 L35.2 206.5 L38.2 208.0 L42.1 208.9 L45.9 209.0 L49.5 208.0 L53.1 206.3 L57.9 202.4 L117.7 138.5 L120.3 135.2 L122.2 131.6 L123.5 127.3 L123.0 120.5 L121.1 116.0 L113.5 102.4 L102.3 85.0 L95.8 75.7 L91.6 69.8 L84.7 62.3 L79.0 57.4 L59.9 42.2 L54.7 38.4 L51.6 36.4 L48.8 35.1 L44.5 33.7"/><path d="M-25.0 253.7 L-18.2 259.2 L-11.9 263.1 L-3.9 266.8 L6.4 270.0 L17.0 272.0 L26.1 272.8 L35.1 272.8 L44.4 271.6 L53.4 269.7 L61.5 267.0 L69.0 264.0 L76.8 259.8 L83.6 255.1 L89.6 250.3 L94.9 245.6 L115.5 225.8 L122.0 220.1 L129.5 214.8 L135.6 211.3 L141.7 207.8 L148.2 205.5 L154.5 203.3 L161.0 201.8 L166.7 200.9 L181.7 199.3 L188.2 199.2 L194.6 199.4 L200.8 200.1 L209.4 201.6 L217.2 203.4 L224.9 205.7 L231.8 208.4 L239.0 211.8 L245.0 215.5 L251.5 219.9 L257.4 224.9 L262.7 229.8 L267.3 234.8 L271.6 240.4 L275.6 246.2 L279.7 253.0 L283.0 259.9 L285.9 267.2 L287.7 275.0 L289.5 283.6 L290.4 291.2 L291.5 301.2 L293.9 336.8 L294.8 350.1 L294.6 360.1 L294.0 372.8 L293.0 383.3 L291.1 395.7 L289.4 405.0 L286.8 415.5 L283.3 425.8 L279.7 434.4 L276.2 442.0 L271.6 449.6 L249.9 482.1 L243.7 491.3 L239.3 498.6 L234.7 507.7 L231.0 516.4 L227.9 524.9 L225.3 533.7 L223.3 542.2 L221.5 551.7 L220.8 560.8 L220.7 570.8 L221.4 581.0 L222.5 592.1 L224.2 603.3 L225.7 611.8 L227.4 620.3 L236.2 653.7 L239.5 669.5 L241.9 682.6 L243.6 692.4 L244.6 701.4 L245.3 713.3 L246.0 725.0 L245.8 738.0 L245.2 748.5 L244.5 759.9 L243.5 769.4 L238.0 810.1 L236.0 824.3 L233.5 849.3 L231.9 869.6 L231.3 885.2 L230.8 900.9 L231.0 922.6 L231.4 936.1 L232.1 949.8 L233.3 964.9 L235.3 983.5 L237.5 1000.1 L239.8 1014.0 L241.8 1024.2 L243.6 1033.0 L254.7 1078.4 L256.4 1086.1 L258.2 1095.6 L259.4 1104.5 L260.2 1111.8 L260.5 1120.9 L260.1 1132.1 L259.7 1140.1 L258.5 1150.9 L256.1 1162.4 L253.5 1172.3 L250.6 1181.4 L247.1 1190.8 L243.3 1199.2 L239.2 1206.9 L232.8 1218.1 L220.5 1238.7 L203.7 1265.6"/><path d="M-62.8 184.1 L-50.4 194.2 L-46.7 196.5 L-42.8 198.4 L-38.1 200.3"/><path d="M-899.9 415.7 L-894.3 414.8 L-883.7 415.0 L-877.6 414.5 L-870.4 413.6 L-862.5 411.7 L-854.0 410.0 L-846.2 409.3 L-833.3 408.8 L-816.8 408.4 L-796.3 408.5 L-785.0 408.7 L-749.3 406.9 L-742.3 406.8 L-734.5 407.0 L-705.8 409.4 L-694.8 409.7 L-686.6 409.5 L-678.5 408.1 L-669.3 405.9 L-549.5 362.9 L-537.2 358.8 L-529.6 356.6 L-520.5 354.5 L-512.3 353.3 L-504.2 353.4 L-495.0 354.2 L-482.0 356.9 L-466.8 360.8 L-455.8 364.4 L-447.1 368.0 L-441.4 370.5 L-436.6 373.2 L-431.4 376.6 L-427.7 379.9 L-424.3 383.9 L-421.4 388.5 L-395.7 435.5 L-388.4 447.7 L-380.5 458.5 L-374.1 467.0 L-367.8 474.6 L-359.3 482.4 L-350.6 489.4 L-342.8 494.9 L-336.8 498.8 L-331.2 501.7 L-325.7 503.8 L-319.7 506.0 L-314.1 507.5 L-308.1 508.7 L-302.4 509.3 L-277.3 509.3 L-270.5 509.1 L-264.3 508.8 L-257.5 507.8 L-250.8 506.2 L-242.0 503.3 L-233.6 500.3 L-196.9 483.3 L-189.6 480.1 L-183.2 477.6 L-176.5 475.1 L-168.4 472.1 L-161.8 470.3 L-99.8 455.1 L-59.4 443.5 L-52.2 441.8 L-46.7 440.8 L-41.9 440.3 L-35.9 440.0 L-29.9 440.2 L-25.1 440.7 L-20.7 441.2 L-16.7 442.3 L-3.3 449.3 L18.0 461.2 L35.8 475.9 L65.7 499.7 L89.4 520.7 L112.9 542.1 L129.9 565.1 L139.0 584.4 L148.5 610.2 L153.2 637.5 L157.9 682.2 L162.7 717.7 L163.4 740.4 L162.4 760.6 L156.6 799.5 L154.1 826.7 L154.1 854.0 L157.7 881.0 L163.4 906.8 L189.3 980.7 L206.5 1027.6 L222.5 1074.6 L227.4 1094.3 L229.9 1112.1 L228.2 1133.4 L224.6 1147.0 L217.7 1163.6 L203.2 1189.9 L200.2 1199.2 L201.1 1210.6 L205.0 1220.8 L220.5 1238.7"/></g><g class="bp-road-maj" stroke-width="2.1" opacity="0.96"><path d="M210.8 -1483.6 L200.5 -1471.9 L174.8 -1456.9 L126.5 -1433.9 L55.4 -1400.3 L-29.4 -1361.4 L-91.2 -1328.2 L-131.2 -1299.4 L-234.9 -1223.3 L-288.3 -1177.5 L-325.3 -1137.2 L-365.1 -1093.2 L-465.6 -949.4 L-687.5 -582.9 L-725.9 -518.8 L-763.4 -447.2 L-801.7 -377.9 L-841.5 -293.6 L-864.4 -248.0 L-877.0 -223.1 L-890.1 -196.9 L-899.6 -178.0 L-909.9 -157.3 L-944.7 -87.5 L-954.4 -67.9 L-997.4 18.1 L-1000.7 24.8 L-1019.5 64.7 L-1033.0 93.6 L-1064.4 151.6 L-1092.0 200.3 L-1124.3 251.8 L-1160.9 304.3 L-1191.7 344.5 L-1214.7 373.1 L-1240.9 403.1 L-1258.9 423.8"/></g><g class="bp-road-focus" stroke-width="2.1"></g><g class="bp-rail-casing" stroke="#061c3d" stroke-opacity="0.85" stroke-width="1.6" fill="none"></g><g class="bp-rail" stroke-width="0.8"></g><g class="bp-metro-casing" stroke="#061c3d" stroke-opacity="0.85" stroke-width="1.6" fill="none"></g><g class="bp-metro" stroke-width="0.8"></g><g class="bp-term" stroke-width="0.9"><path d="M-29.3 47.7 L-33.0 46.0 L-41.6 41.9 L-39.3 37.1 L-50.8 31.6 L-36.9 3.8 L-32.8 6.0 L-32.2 -1.4 L-21.9 -1.0 L-19.9 -19.3 L-28.0 -19.4 L-40.1 -19.6 L-72.6 7.1 L-74.1 5.4 L-78.6 -0.0 L-80.7 -2.5 L-60.0 -20.5 L-56.7 -23.4 L-53.5 -19.7 L-42.8 -30.0 L-40.9 -30.2 L-31.0 -31.2 L-27.0 -31.6 L-19.0 -32.9 L27.6 -29.8 L40.4 -29.0 L39.7 -19.8 L46.1 -19.4 L56.2 -14.8 L87.3 -0.6 L90.7 0.9 L102.1 6.1 L100.8 9.0 L96.9 18.0 L94.9 17.1 L56.8 -0.5 L59.7 -6.6 L47.6 -11.4 L47.2 9.1 L55.9 9.7 L54.8 25.0 L49.7 24.5 L-2.1 19.6 L-7.9 19.9 L-12.7 21.6 L-16.4 24.5 L-19.0 28.4 L-29.3 47.7 Z"/></g><g class="bp-special"><rect class="bp-cargo-box" x="-66.1" y="57.1" width="18.7" height="12.8" stroke-width="1.1"/><rect class="bp-bcp-box" x="45.6" y="11.4" width="18.7" height="12.8" stroke-width="1.1"/></g><g class="bp-rail-casing" stroke="#061c3d" stroke-opacity="0.85" stroke-width="1.6" fill="none"></g><g class="bp-rail bp-rail-top" stroke-width="0.8"></g><g class="bp-metro-casing" stroke="#061c3d" stroke-opacity="0.85" stroke-width="1.6" fill="none"></g><g class="bp-metro bp-metro-top" stroke-width="0.8"></g><g class="bp-term-access-dots"></g><g class="bp-term-access-anchors"></g><g class="bp-leaders"><line class="bp-leader" x1="0.0" y1="0.0" x2="-190.4" y2="-101.5" stroke-width="0.8" stroke-dasharray="1.9 1.9"/><circle class="bp-dot" cx="0.0" cy="0.0" r="2.3" stroke-width="0.8"/><line class="bp-leader" x1="37.5" y1="-21.2" x2="190.4" y2="-101.5" stroke-width="0.8" stroke-dasharray="1.9 1.9"/><circle class="bp-dot" cx="37.5" cy="-21.2" r="2.3" stroke-width="0.8"/><line class="bp-leader" x1="-56.7" y1="63.5" x2="-190.4" y2="145.0" stroke-width="0.8" stroke-dasharray="1.9 1.9"/><circle class="bp-dot" cx="-56.7" cy="63.5" r="2.3" stroke-width="0.8"/><line class="bp-leader" x1="55.0" y1="17.8" x2="190.4" y2="145.0" stroke-width="0.8" stroke-dasharray="1.9 1.9"/><circle class="bp-dot" cx="55.0" cy="17.8" r="2.3" stroke-width="0.8"/></g><g class="bp-route"><path class="bp-route-halo" d="M-14.8 140.3 L-52.0 -21.0" stroke-width="4.5" stroke-dasharray="0.1 6.0"/><path class="bp-route-dots" d="M-14.8 140.3 L-52.0 -21.0" stroke-width="3.0" stroke-dasharray="0.1 6.0"/><path class="bp-route-halo" d="M81.2 51.2 L-52.0 -21.0" stroke-width="4.5" stroke-dasharray="0.1 6.0"/><path class="bp-route-dots" d="M81.2 51.2 L-52.0 -21.0" stroke-width="3.0" stroke-dasharray="0.1 6.0"/><path class="bp-route-halo" d="M-52.0 -21.0 L-24.0 -21.0 L4.0 -21.0 L31.0 -21.0" stroke-width="4.9" stroke-dasharray="0.1 6.0"/><path class="bp-route-dots" d="M-52.0 -21.0 L-24.0 -21.0 L4.0 -21.0 L31.0 -21.0" stroke-width="3.2" stroke-dasharray="0.1 6.0"/><g class="bp-pin" transform="translate(-52.0 -21.0)"><circle r="12.0"/><text y="4.3" font-size="12.6" text-anchor="middle">1</text></g><g class="bp-pin" transform="translate(-24.0 -21.0)"><circle r="12.0"/><text y="4.3" font-size="12.6" text-anchor="middle">2</text></g><g class="bp-pin" transform="translate(4.0 -21.0)"><circle r="12.0"/><text y="4.3" font-size="12.6" text-anchor="middle">3</text></g><g class="bp-pin" transform="translate(31.0 -21.0)"><circle r="12.0"/><text y="4.3" font-size="12.6" text-anchor="middle">4</text></g></g><g class="bp-arrivals"><line class="bp-arr-ldr" x1="-14.8" y1="140.3" x2="95.2" y2="178.3" stroke="#5cc8ff" stroke-width="1.0"/><circle cx="-14.8" cy="140.3" r="3.6" fill="#5cc8ff" stroke="#061c3d" stroke-width="1.0"/><g class="bp-arr-badge" transform="translate(95.2 178.3)"><rect x="-55.7" y="-6.4" width="111.4" height="12.8" fill="#061c3d" fill-opacity="0.94" stroke="#5cc8ff" stroke-width="0.9"/><rect x="-55.7" y="-6.4" width="3.0" height="12.8" fill="#5cc8ff"/><text x="1.5" y="2.3" font-size="6.4" fill="#f7f4ec" font-family="Inter,sans-serif" font-weight="800" text-anchor="middle">Airport Rd · Taxi / KRT Bus</text></g><line class="bp-arr-ldr" x1="81.2" y1="51.2" x2="196.2" y2="-8.8" stroke="#5cc8ff" stroke-width="1.0"/><circle cx="81.2" cy="51.2" r="3.6" fill="#5cc8ff" stroke="#061c3d" stroke-width="1.0"/><g class="bp-arr-badge" transform="translate(196.2 -8.8)"><rect x="-53.9" y="-6.4" width="107.8" height="12.8" fill="#061c3d" fill-opacity="0.94" stroke="#5cc8ff" stroke-width="0.9"/><rect x="-53.9" y="-6.4" width="3.0" height="12.8" fill="#5cc8ff"/><text x="1.5" y="2.3" font-size="6.4" fill="#f7f4ec" font-family="Inter,sans-serif" font-weight="800" text-anchor="middle">Terminal Curbside Drop-off</text></g></g><g class="bp-compass" transform="translate(-309.4 -158.9) rotate(0.0)"><circle r="10.2" fill="rgba(6,28,61,.78)" stroke="#e8c468" stroke-width="0.8"/><polygon points="0,-7.2 2.8,4.7 0,1.9 -2.8,4.7" fill="#e8c468"/><text y="-11.9" font-size="5.1" fill="#f7f4ec" font-family="Inter,sans-serif" font-weight="800" text-anchor="middle">N</text></g></svg><button type="button" class="bp-chip k-term" data-target="terminals-CRW" style="left:22.0%;top:22.0%">Terminal Yeager</button><button type="button" class="bp-chip k-term" data-target="relief-CRW" style="left:78.0%;top:22.0%">Pet Relief (Vérifier)</button><button type="button" class="bp-chip k-cargo" data-target="cargo-CRW" style="left:22.0%;top:80.0%">Rampe Sud / Fret</button><button type="button" class="bp-chip k-bcp" data-target="authorities-CRW" style="left:78.0%;top:80.0%">Douanes CBP</button></div><div class="crw-below"><div class="bp-legend" aria-label="Map legend"><span><i class="bp-sw sw-road"></i>Accès routier (voiture / taxi / bus)</span><span><i class="bp-sw sw-route"></i>Parcours passager 1 → 4</span><span><i class="bp-sw sw-term"></i>Terminaux</span><span><i class="bp-sw sw-cargo"></i>Fret</span><span><i class="bp-sw sw-bcp"></i>Douanes / Contrôle (CBP/CDC)</span></div><div class="bp-steps" role="group" aria-label="Passenger journey steps"><button type="button" class="bp-step" aria-pressed="true" data-desc="1 · Arrivée : Accès au 100 Airport Rd par Eagle Mountain Rd / Airport Rd (à quelques minutes du centre de Charleston) ; vérifiez la signalétique de l'aire extérieure avant d'entrer.">1 · Arrivée</button><button type="button" class="bp-step" aria-pressed="false" data-desc="2 · Terminal : Enregistrement dans le Terminal principal compact (American, Breeze, Delta et United) ; gardez votre animal en sac/cage.">2 · Enregistrement</button><button type="button" class="bp-step" aria-pressed="false" data-desc="3 · Contrôle : Passez le poste central TSA (CRW est réputé pour ses files de contrôle courtes).">3 · Contrôles</button><button type="button" class="bp-step" aria-pressed="false" data-desc="4 · Embarquement : Rejoignez les Concourses A, B ou C — confirmez l'emplacement exact de l'aire de détente après sécurité auprès du personnel sur place.">4 · Embarquement</button></div><div class="bp-step-box" aria-live="polite">1 · Arrivée : Accès au 100 Airport Rd par Eagle Mountain Rd / Airport Rd (à quelques minutes du centre de Charleston) ; vérifiez la signalétique de l'aire extérieure avant d'entrer.</div><div class="bp-meta-row"><span>Hors échelle — Vérifiez la signalétique officielle sur place</span><span>Géométries : © contributeurs OpenStreetMap (Overpass) · Vérifié 2026-12-26 KST</span></div></div></section>
+<section class="airport-panel crw-pearl crw-th-green" id="relief-CRW" aria-labelledby="relief-h-CRW"><h2 id="relief-h-CRW">Zones de soulagement animaux (avant & après sécurité)</h2><div class="airport-zone"><strong>Avant sécurité (côté public) — Extérieur du terminal (Vérifier sur place)</strong><p>Le site officiel yeagerairport.com ne publie pas l'emplacement détaillé des zones de détente ; vérifiez la signalétique extérieure devant le terminal à votre arrivée (vérifié le 26/12/2026).</p></div><div class="airport-zone"><strong>Après sécurité (zone réservée) — Aire Service Animal Relief Area (Vérifier sur place)</strong><p>Confirmez l'emplacement exact de l'aire Service Animal Relief Area après sécurité auprès du personnel CRW/TSA sur place avant de passer le contrôle (vérifié le 26/12/2026).</p></div><p class="airport-meta"><a href="https://yeagerairport.com/" rel="noopener noreferrer" target="_blank"><span translate="no">West Virginia International Yeager Airport — Official Website</span> ↗</a></p></section>
+<section class="airport-panel crw-pearl crw-th-navy" id="terminals-CRW" aria-labelledby="terminals-h-CRW"><h2 id="terminals-h-CRW">Terminaux & parcours passager</h2><p>West Virginia International Yeager Airport (CRW) domine Charleston et dessert le sud de la Virginie-Occidentale avec des vols directs American, Breeze, Delta et United (yeagerairport.com, vérifié le 26/12/2026). Le parking jouxte directement le Terminal principal compact.</p><p class="airport-meta"><a href="https://yeagerairport.com/" rel="noopener noreferrer" target="_blank"><span translate="no">West Virginia International Yeager Airport — Official Website</span> ↗</a></p></section>
+<section class="airport-panel crw-pearl crw-th-navy" id="airlines-CRW" aria-labelledby="airlines-h-CRW"><h2 id="airlines-h-CRW">Compagnies avec fiche PetPolicyCheck</h2><p>Compagnies desservant cet aéroport disposant d'une fiche PetPolicyCheck dédiée :</p><ul class="airport-airlines"><li><a href="/fr/airlines/american.html"><span translate="no">American Airlines</span></a></li><li><a href="/airlines/breeze.html"><span translate="no">Breeze Airways</span></a></li><li><a href="/fr/airlines/delta.html"><span translate="no">Delta Air Lines</span></a></li><li><a href="/fr/airlines/united.html"><span translate="no">United Airlines</span></a></li></ul></section>
+<section class="airport-panel crw-pearl crw-th-brick" id="vet-CRW"><h2>Vétérinaire d'urgence 24/7 hors aéroport</h2><p><strong translate="no">Kanawha Valley Veterinary Emergency Hospital</strong></p><p><span translate="no">5304 MacCorkle Ave SW, South Charleston, WV 25309</span><br><span translate="no">+1 (304) 768-2911</span></p><p>Hôpital vétérinaire d'urgence hors aéroport (soir/nuit & week-end) — Lun–Ven 18h00–07h30 ; week-ends ouvert 24h/24 du sam au lun 07h30 (vérifié sur kvanimaler.com ; appelez avant)</p><p class="airport-meta"><a href="https://kvanimaler.com/" rel="noopener noreferrer" target="_blank"><span translate="no">Kanawha Valley Veterinary Emergency Hospital</span> ↗</a></p><p class="airport-meta"><a class="vet-pawpartout-cta" href="https://pawpartout.com/vet-24-7/#find" rel="noopener noreferrer" target="_blank">Trouver un vétérinaire d'urgence 24/7 aux États-Unis sur Pawpartout → ↗</a></p><p class="airport-note">Clinique d'urgence située hors de l'aéroport (non classée par distance). Les soins d'urgence sont distincts de la certification vétérinaire officielle d'import/export.</p></section>
+<section class="airport-panel crw-pearl crw-th-amber" id="cargo-CRW" aria-labelledby="cargo-h-CRW"><h2 id="cargo-h-CRW">Fret & animaux vivants (cargo)</h2><p>Le fret commercial et l'assistance aviation générale (Capital Jet Center) opèrent sur la plateforme. L'acceptation d'animaux vivants et les restrictions de température dépendent de la compagnie — confirmez auprès du transporteur et <em>vérifiez sur place</em>.</p><p class="airport-meta"><a href="https://yeagerairport.com/" rel="noopener noreferrer" target="_blank"><span translate="no">West Virginia International Yeager Airport — Official Website</span> ↗</a></p></section>
+<section class="airport-panel crw-pearl crw-th-brick" id="authorities-CRW" aria-labelledby="authorities-h-CRW"><h2 id="authorities-h-CRW">Autorités vétérinaires & douanes officielles</h2><p><strong>CDC (Chiens) :</strong> CRW n'est <strong>pas</strong> une installation CDC-registered Animal Care Facility (vérifié sur cdc.gov le 26/12/2026). Tout chien entrant aux États-Unis doit respecter le CDC Dog Import Form, la puce ISO, l'âge et la rage. <strong>USDA APHIS :</strong> Exportation internationale avec certificat USDA et visa APHIS. <strong>U.S. CBP :</strong> Vérifiez sur place les horaires douaniers CBP si besoin.</p><p class="airport-meta"><a href="https://www.cdc.gov/importation/dogs/index.html" rel="noopener noreferrer" target="_blank"><span translate="no">CDC — Bringing a Dog into the U.S.</span> ↗</a> · <a href="https://www.cdc.gov/importation/dogs/approved-care-facilities.html" rel="noopener noreferrer" target="_blank"><span translate="no">CDC — Approved Animal Care Facilities</span> ↗</a> · <a href="https://www.aphis.usda.gov/pet-travel" rel="noopener noreferrer" target="_blank"><span translate="no">USDA APHIS — Pet Travel</span> ↗</a></p></section>
+<section class="airport-panel crw-pearl crw-th-green" id="transport-CRW" aria-labelledby="transport-h-CRW"><h2 id="transport-h-CRW">Transports en commun & accès aéroport</h2><p><strong>Route, Taxis & VTC :</strong> Situé au 100 Airport Rd, Charleston, WV 25311, près du carrefour I-64 / I-77 / I-79. Taxis, Uber, Lyft et locations de voitures devant le terminal. <strong>Bus public :</strong> KRT (Kanawha Valley Regional Transportation Authority) dessert Charleston — vérifiez sur place les horaires aéroport et règles de cage.</p><p class="airport-meta"><a href="https://yeagerairport.com/" rel="noopener noreferrer" target="_blank"><span translate="no">West Virginia International Yeager Airport — Official Website</span> ↗</a></p></section>
+<section class="airport-panel crw-pearl crw-th-green" id="hotels-CRW"><h2>Hôtels acceptant les animaux</h2><p>Consultez nos guides d'hôtels acceptant les animaux sur PetPolicyCheck avant de réserver votre nuit avant ou après le vol :</p><p><a href="/fr/hotels/">Voir les guides hôtels pet-friendly PetPolicyCheck →</a></p></section>
+</div>
+<p class="airport-disclaimer">Les installations aéroportuaires, règles fédérales/d'État et horaires peuvent évoluer sans préavis. Vérifiez toujours les exigences en vigueur auprès de votre compagnie, de l'USDA APHIS, du CDC et du CBP avant le départ.</p>
+<p class="airport-meta">Sources officielles vérifiées le : 2026-12-26 (KST)</p>
+</main><footer class="foot foot-compact">
+<div class="wrap cols">
+<div class="fbrand"><p class="wm">PetPolicyCheck</p><p data-i18n="site.foot.rules">Les règles des compagnies aériennes pour les animaux changent souvent. Vérifiez toujours auprès de la compagnie et de l’autorité officielle du pays de destination avant de réserver. Les informations présentées ici ne constituent pas un avis juridique ni vétérinaire.</p><p class="soc"><a aria-label="Facebook" href="https://www.facebook.com/profile.php?id=61596615981846" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 24 24" width="20"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.03H7.9v-2.9h2.54V9.83c0-2.5 1.49-3.89 3.78-3.89 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.77-1.63 1.56v1.88h2.78l-.44 2.9h-2.34V22c4.78-.75 8.44-4.91 8.44-9.93z"></path></svg></a><a aria-label="X" href="https://x.com/PetPolicyCheck" rel="noopener" target="_blank"><svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 24 24" width="20"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.725-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"></path></svg></a><a aria-label="Instagram" href="https://www.instagram.com/petpolicycheck/" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 24 24" width="20"><path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2m-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6m9.65 1.5a1.25 1.25 0 0 1 1.25 1.25A1.25 1.25 0 0 1 17.25 8 1.25 1.25 0 0 1 16 6.75a1.25 1.25 0 0 1 1.25-1.25M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3z"></path></svg></a><a aria-label="YouTube" href="https://www.youtube.com/@pawpartouttm" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="currentColor" height="20" viewbox="0 0 24 24" width="20"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"></path></svg></a></p></div>
+<div><h4><a data-i18n="site.foot.vet_info" href="/fr/vet-info/">Infos vétérinaires</a></h4><ul><li><a data-i18n="site.foot.vet_prep" href="/fr/vet-prep/">Préparation vétérinaire</a></li><li><a data-i18n="site.nav.health" href="/fr/countries/usa.html#federal">Certificat sanitaire</a></li><li><a data-i18n="home.tools.titer" href="/fr/titer-calculator/">Compte à rebours du titrage antirabique</a></li><li><a data-i18n="site.foot.vets" href="/fr/partner-vets/">Vétérinaires partenaires</a></li><li><a data-i18n="site.foot.clinics_usa" href="/fr/clinics/usa.html">Cliniques aux États-Unis</a></li></ul></div>
+<div><h4 data-i18n="site.foot.explore">Explorer</h4><ul><li><a data-i18n="site.nav.map" href="/fr/?view=map">Carte du monde</a></li><li><a data-i18n="site.foot.airlines" href="/fr/airlines/">Règles des compagnies</a></li><li><a data-i18n="site.nav.compare" href="/fr/airlines/compare/">Comparer</a></li><li><a data-i18n="site.nav.guides" href="/fr/#gear">Guides</a></li><li><a data-i18n="site.nav.updates" href="/fr/updates.html">Mises à jour</a></li><li><a href="/fr/routes/">Itinéraires</a></li><li><a data-i18n="site.foot.k9" href="/fr/k9/">K9</a></li><li><a data-i18n="site.foot.service_dogs_veterans" href="/fr/veterans/">Chiens d’assistance et anciens combattants</a></li><li><a href="/adoptions/" data-i18n="site.foot.adoptions">Adoptions</a></li><li><a href="/news/" data-i18n="site.foot.news">News</a></li><li><a href="/fr/crate-calculator/#have-carrier">Compatibilité du sac de transport</a></li>
+<li><a href="/fr/planner/">Planificateur de voyage</a></li><li><a href="/fr/airport/">Guides aéroportuaires pour voyager avec un animal</a></li></ul></div>
+<div><h4 data-i18n="site.foot.shop">Boutique et communauté</h4><ul><li><a data-i18n="site.nav.products" href="/fr/products/">Produits</a></li><li><a data-i18n="nav.forum" href="/fr/forum/">Forum</a></li><li><a data-i18n="site.foot.stories" href="/fr/forum/pet-travel-stories/">Récits</a></li><li><a data-i18n="site.foot.pro" href="/fr/pro/">B2B Pet Desk</a></li></ul></div>
+<div><h4 data-i18n="site.foot.aboutcol">À propos</h4><ul><li><a data-i18n="site.foot.about" href="/fr/about.html">À propos et mentions légales</a></li><li><a data-i18n="site.foot.terms" href="/fr/terms.html">Conditions</a></li><li><a data-i18n="site.foot.refund" href="/fr/refund-policy.html">Politique de remboursement</a></li><li><a data-i18n="site.foot.privacy" href="/fr/privacy.html">Confidentialité</a></li><li><a data-i18n="site.foot.contact" href="/fr/contact.html">Contact</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">Notre blog de voyage</a></li></ul></div>
+</div>
+<div class="wrap"><p class="disc"><span data-i18n="site.foot.aff">En tant que Partenaire Amazon, nous réalisons un bénéfice sur les achats remplissant les conditions requises.</span> © 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/fr/terms.html">Terms</a>.</p></div>
+</footer><script defer="" src="/assets/site-search.js?v=20261207name1"></script>
+<script defer="" src="/assets/ppc-header.js?v=20261226pr1"></script>
+<script defer src="/assets/js/ppc-cookie.js?v=20261219p11"></script>
+<script src="/assets/js/ppc-metro.js?v=20261226pr1" defer></script>
+<script src="/assets/js/pcc2-airport-map.js?v=20261223zoom1" defer></script>
+<script id="crw-pcc20-js">
+(function(){
+  var NS='http://www.w3.org/2000/svg';
+  function shape(w,h,i,c,nty,nh,nd){
+    var x0=i,y0=i,x1=w-i,y1=h-i,cc=Math.max(2,c);
+    return 'M'+(x0+cc)+' '+y0+' L'+(x1-cc)+' '+y0+' L'+x1+' '+(y0+cc)+
+      ' L'+x1+' '+(nty-nh)+' L'+(x1-nd)+' '+nty+' L'+x1+' '+(nty+nh)+
+      ' L'+x1+' '+(y1-cc)+' L'+(x1-cc)+' '+y1+' L'+(x0+cc)+' '+y1+' L'+x0+' '+(y1-cc)+
+      ' L'+x0+' '+(nty+nh)+' L'+(x0+nd)+' '+nty+' L'+x0+' '+(nty-nh)+
+      ' L'+x0+' '+(y0+cc)+' Z';
+  }
+  function draw(p){
+    var s=p.querySelector(':scope > svg.crw-frame');
+    if(!s){s=document.createElementNS(NS,'svg');s.setAttribute('class','crw-frame');s.setAttribute('aria-hidden','true');s.setAttribute('focusable','false');p.insertBefore(s,p.firstChild);}
+    var w=p.offsetWidth,h=p.offsetHeight; if(!w||!h) return;
+    var cs=getComputedStyle(p);
+    var c=parseFloat(cs.getPropertyValue('--c'))||22, ny=parseFloat(cs.getPropertyValue('--ny'))||40, nty=parseFloat(cs.getPropertyValue('--nty'))||100, nh=parseFloat(cs.getPropertyValue('--nh'))||13, nd=parseFloat(cs.getPropertyValue('--nd'))||15;
+    var small=w<600; var ow=small?3:4, gw=small?2.2:3;
+    var o1=ow/2+1, gap=small?4:5; var o2=o1+ow/2+gap+gw/2;
+    s.setAttribute('viewBox','0 0 '+w+' '+h);
+    var mk=function(cls,d){var e=document.createElementNS(NS,'path');e.setAttribute('class',cls);e.setAttribute('d',d);return e;};
+    while(s.firstChild) s.removeChild(s.firstChild);
+    s.appendChild(mk('fo',shape(w,h,o1,c,nty,nh,nd)));
+    s.appendChild(mk('fi',shape(w,h,o2,c,nty,nh,nd)));
+    var dl=document.createElementNS(NS,'line');dl.setAttribute('class','fd');
+    dl.setAttribute('x1',o2+nd+6);dl.setAttribute('x2',w-o2-nd-6);dl.setAttribute('y1',ny);dl.setAttribute('y2',ny);
+    s.appendChild(dl);
+  }
+  function all(){document.querySelectorAll('main.crw20 .airport-panel').forEach(draw);}
+  function init(){
+    all();
+    if(window.ResizeObserver){var ro=new ResizeObserver(function(es){es.forEach(function(e){draw(e.target);});});document.querySelectorAll('main.crw20 .airport-panel').forEach(function(p){ro.observe(p);});}
+    else window.addEventListener('resize',all);
+    if(document.fonts&&document.fonts.ready) document.fonts.ready.then(all);
+    var info=document.getElementById('crw-info');
+    var chips=Array.prototype.slice.call(document.querySelectorAll('main.crw20 [data-term]')).filter(function(e){return e.tagName!=='path'&&e.tagName!=='g';});
+    function select(k){
+      chips.forEach(function(b){b.setAttribute('aria-pressed', b.getAttribute('data-term')===k ? 'true':'false');});
+      document.querySelectorAll('main.crw20 .bp-term').forEach(function(pth){
+        var t=pth.getAttribute('data-term');
+        pth.classList.toggle('is-active', !!k && t===k);
+      });
+      var sky=document.querySelector('main.crw20 .bp-sky');
+      if(sky) sky.classList.toggle('is-active', k==='cargo');
+      var harc=document.querySelector('main.crw20 .bp-harc');
+      if(harc) harc.classList.toggle('is-active', k==='harc');
+      if(!info) return;
+      var src=document.getElementById('crw-info-'+k);
+      info.innerHTML = src ? src.innerHTML : info.getAttribute('data-default');
+    }
+    chips.forEach(function(b){b.addEventListener('click',function(){var k=b.getAttribute('data-term');select(b.getAttribute('aria-pressed')==='true'?null:k);});});
+    document.querySelectorAll('main.crw20 svg.crw-bp .bp-term').forEach(function(pth){pth.addEventListener('click',function(){select(pth.getAttribute('data-term'));});});
+    var sky=document.querySelector('main.crw20 svg.crw-bp .bp-sky');
+    if(sky) sky.addEventListener('click',function(){select('cargo');});
+    var harc=document.querySelector('main.crw20 svg.crw-bp .bp-harc');
+    if(harc) harc.addEventListener('click',function(){select('harc');});
+    document.querySelectorAll('main.crw20 .crw-pin-relief').forEach(function(b){b.addEventListener('click',function(){select('relief');});});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+})();
+
+(function(){
+  var m = document.querySelector('main.crw20');
+  if (!m) return;
+  m.querySelectorAll('button.bp-chip[data-target]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var el = document.getElementById(b.getAttribute('data-target'));
+      if (el) el.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  var box = m.querySelector('.bp-step-box');
+  var steps = m.querySelectorAll('button.bp-step');
+  steps.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      steps.forEach(function(x){ x.setAttribute('aria-pressed', x===btn ? 'true' : 'false'); });
+      if (box) box.textContent = btn.getAttribute('data-desc') || '';
+    });
+  });
+})();
+
+</script>
+</body></html>
