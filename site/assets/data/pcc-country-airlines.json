@@ -4377,6 +4377,104 @@
           "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets (Verified 2026-12-26)"
         ]
       }
+    ],
+    "MA": [
+      {
+        "airline": "royal-air-maroc",
+        "pcc_page": "/airlines/royal-air-maroc.html",
+        "sources": [
+          "https://www.royalairmaroc.com/int-en/information/travel-with-animals (verified 2026-12-26)"
+        ],
+        "note_morocco": "Cabin dogs, cats, birds <= 8 kg incl. container, 55 x 40 x 20 cm; hold in secure container; fees not stated; PCC guide 404"
+      },
+      {
+        "airline": "united",
+        "pcc_page": "/airlines/united.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/united.html (verified 2026-12-26)"
+        ],
+        "note_morocco": "No pets to/from/through Morocco"
+      },
+      {
+        "airline": "delta",
+        "pcc_page": "/airlines/delta.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/delta.html (verified 2026-12-26)"
+        ],
+        "note_morocco": "Morocco not listed among destinations without in-cabin pets"
+      },
+      {
+        "airline": "air-france",
+        "pcc_page": "/airlines/air-france.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/air-france.html (verified 2026-12-26)"
+        ],
+        "note_morocco": "Cabin <= 8 kg; hold for larger pets"
+      },
+      {
+        "airline": "klm",
+        "pcc_page": "/airlines/klm.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/klm.html (verified 2026-12-26)"
+        ],
+        "note_morocco": "Cabin <= 8 kg; hold <= 75 kg"
+      },
+      {
+        "airline": "iberia",
+        "pcc_page": "/airlines/iberia.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/iberia.html (verified 2026-12-26)"
+        ],
+        "note_morocco": "Cabin <= 8 kg incl. carrier; hold except snub-nosed and dangerous breeds"
+      },
+      {
+        "airline": "lufthansa",
+        "pcc_page": "/airlines/lufthansa.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/lufthansa.html (verified 2026-12-26)"
+        ],
+        "note_morocco": "Cabin <= 8 kg; hold for larger pets"
+      },
+      {
+        "airline": "british-airways",
+        "pcc_page": "/airlines/british-airways.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/british-airways.html (verified 2026-12-26)"
+        ],
+        "note_morocco": "No cabin pets; cargo only"
+      },
+      {
+        "airline": "transavia",
+        "pcc_page": "/airlines/transavia.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/transavia.html (verified 2026-12-26)"
+        ],
+        "note_morocco": "HV: no pets to/from Morocco; TO: Morocco not listed as excluded"
+      },
+      {
+        "airline": "turkish",
+        "pcc_page": "/airlines/turkish.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/turkish.html (verified 2026-12-26)"
+        ],
+        "note_morocco": "Cabin <= 8 kg; hold <= 50 kg"
+      },
+      {
+        "airline": "qatar-airways",
+        "pcc_page": "/airlines/qatar-airways.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/qatar-airways.html (verified 2026-12-26)"
+        ],
+        "note_morocco": "No cabin pets; AVIH <= 75 kg"
+      },
+      {
+        "airline": "emirates",
+        "pcc_page": "/airlines/emirates.html",
+        "sources": [
+          "https://petpolicycheck.com/airlines/emirates.html (verified 2026-12-26)"
+        ],
+        "note_morocco": "No cabin pets; AVIH on eligible routes"
+      }
     ]
   }
 }

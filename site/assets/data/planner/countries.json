@@ -4659,5 +4659,37 @@
     "verified_date": "2026-12-26",
     "verification_status": "verified_official",
     "verification_as_stated": "Official rules verified live on nda.gov.za, gov.za, aphis.usda.gov and cdc.gov on 2026-12-26."
+  },
+  {
+    "id": "MA",
+    "name": "Morocco",
+    "page_url": "/countries/morocco.html",
+    "scope_as_stated": "Dogs and cats travelling from the United States to Morocco need the ONSSA health certificate for imports from the USA (I.Dog.Cat.USA.Dec.2017), issued by a USDA-accredited veterinarian and endorsed by USDA APHIS. The certificate is valid for 3 days after APHIS endorsement, the endorsement must be in original ink with an embossed seal, and the issuing veterinarian completes a final examination on the addendum within 24 hours of departure. The animal must carry a permanent identification mark (tattoo or microchip) placed before the rabies vaccination and be vaccinated against rabies with an inactivated vaccine. No rabies antibody titer and no ONSSA import permit are published as entry requirements for pet dogs and cats from the USA. On arrival, an ONSSA veterinarian inspects the animal and customs collect a 10 dirham inspection fee per animal. Importing pit bull type dogs (Staffordshire Bull Terrier, American Staffordshire Bull Terrier), Mastiff (boerboel) and Tosa is prohibited. For the return, Morocco (including Western Sahara) is on the CDC list of high-risk countries for dog rabies, so dogs follow one of the two CDC tracks.",
+    "requirements_keys": [
+      "microchip",
+      "rabies_vaccine",
+      "import_permit",
+      "quarantine",
+      "health_certificate",
+      "banned_breeds",
+      "return_rules"
+    ],
+    "requirements_from_pcc_fees_rules": "pcc_fees_rules_destinations_MA",
+    "region": "Africa",
+    "rabies_status": "high_risk_cdc",
+    "quarantine": "none published",
+    "titer_entry": false,
+    "titer_return_us": "foreign_vaccinated_dogs_only",
+    "permit_required": false,
+    "min_prep_days_entry": 5,
+    "currency": "MAD",
+    "official_source_urls": [
+      "https://www.onssa.gov.ma/controle-a-limportation-et-a-lexportation/controle-a-limportation/importation-des-animaux-vivants/chiens-et-chats/",
+      "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-morocco",
+      "https://www.cdc.gov/importation/dogs/high-risk-countries.html"
+    ],
+    "verified_date": "2026-12-26",
+    "verification_status": "verified_official",
+    "verification_as_stated": "Official rules verified on ONSSA, consulat.ma, USDA APHIS and CDC sources on 2026-12-26."
   }
 ]

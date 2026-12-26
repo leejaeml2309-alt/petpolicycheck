@@ -14,7 +14,7 @@
     "site/assets/js/australia-map-geo.js",
     "site/assets/js/philippines-map-geo.js"
   ],
-  "count": 253,
+  "count": 256,
   "airports": [
     {
       "iata": "AUH",
@@ -1786,6 +1786,27 @@
       "city": "Durban",
       "name": "King Shaka International Airport",
       "source": "site/countries/south-africa.html"
+    },
+    {
+      "iata": "RAK",
+      "country": "MA",
+      "city": "Marrakech",
+      "name": "Marrakech Menara Airport",
+      "source": "site/countries/morocco.html"
+    },
+    {
+      "iata": "TNG",
+      "country": "MA",
+      "city": "Tangier",
+      "name": "Tangier Ibn Battouta Airport",
+      "source": "site/countries/morocco.html"
+    },
+    {
+      "iata": "AGA",
+      "country": "MA",
+      "city": "Agadir",
+      "name": "Agadir Al Massira Airport",
+      "source": "site/countries/morocco.html"
     }
   ]
 }
