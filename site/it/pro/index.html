@@ -133,11 +133,11 @@ m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script>
 <main class="wrap pe" id="main">
-<section class="pe-hero"><p class="pe-line8-badge">Linea 8 · Pro e Partner</p><h1 data-i18n-key="pro.h1" translate="no">Pet Desk Pro</h1><p class="pe-lede" data-i18n-key="pro.lede">Per agenzie di viaggio per animali e trasportatori di animali.</p><p class="pe-qa" data-i18n-key="pro.hero.benefit">Prepari in pochi minuti il fascicolo di viaggio per l’animale di un cliente, con regole e tariffe ufficiali, ciascuna con la sua fonte.</p><p class="pe-sub" data-i18n-key="pro.hero.sub">Lei conferma ogni passaggio con l’autorità ufficiale e con la compagnia aerea.</p><div class="pe-ctas"><a class="pe-btn pri" href="#plans">Vedi i piani — da $49/mo</a><a class="pe-btn ghost" href="/it/pro/desk/" data-i18n-key="pro.cta.desk">Apra il Pet Desk</a></div></section>
+<section class="pe-hero"><p class="pe-line8-badge">Linea 8 · Pro e Partner</p><h1 data-i18n-key="pro.h1" translate="no">Pet Desk Pro</h1><p class="pe-lede" data-i18n-key="pro.lede">Per agenzie di viaggio per animali e trasportatori di animali.</p><p class="pe-qa" data-i18n-key="pro.hero.benefit">Prepari in pochi minuti il fascicolo di viaggio per l’animale di un cliente, con regole e tariffe ufficiali, ciascuna con la sua fonte.</p><p class="pe-sub" data-i18n-key="pro.hero.sub">Lei conferma ogni passaggio con l’autorità ufficiale e con la compagnia aerea.</p><div class="pe-ctas"><a class="pe-btn pri" href="#plans">Vedi i piani — da $49/mo</a><a class="pe-btn ghost" href="/it/pro/desk/" data-i18n-key="pro.cta.desk">Apra il Pet Desk</a></div><ul class="pcc-pro-stats" aria-label="Copertura in tempo reale PetPolicyCheck"><li><strong>32</strong><span>paesi</span></li><li><strong>100</strong><span>compagnie</span></li><li><strong>97</strong><span>aeroporti</span></li></ul></section>
 <section class="pe-offers" id="plans" aria-label="Pet Desk Pro Plans">
 <div class="pe-bill" role="group" aria-label="Billing period"><button type="button" data-bill="mo" aria-pressed="true">Mensile</button><button type="button" data-bill="yr" aria-pressed="false">Annuale</button></div>
 <div class="pe-grid pe-grid-two">
-<article class="pe-card pe-card--solo" id="solo" aria-labelledby="solo-h">
+<article class="pe-card pe-card--solo pcc-pro-panel" id="solo" aria-labelledby="solo-h">
   <div>
     <p class="pe-card__ribbon">Solo · 1 postazione</p>
     <h2 id="solo-h" translate="no">Solo</h2>
@@ -150,7 +150,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p class="pe-access">Pagamento sicuro su Gumroad · Rimborso entro 14 giorni · Disdici quando vuoi.</p>
   </div>
 </article>
-<article class="pe-card pe-card--agency" id="enterprise" aria-labelledby="enterprise-h">
+<article class="pe-card pe-card--agency pcc-pro-panel" id="enterprise" aria-labelledby="enterprise-h">
   <div>
     <p class="pe-card__ribbon">Linea 8 · Agenzie e Team</p>
     <h2 id="enterprise-h" translate="no">Agency · Team</h2>

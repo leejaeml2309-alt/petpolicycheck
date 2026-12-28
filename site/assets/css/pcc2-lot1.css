@@ -1176,3 +1176,179 @@ body.pcc2-mil main#main.wrap {
 }
 .pcc2-positioning span[translate="no"] { white-space: nowrap; }
 @media (max-width: 600px) { .pcc2-positioning { font-size: .88rem; padding: 9px 12px; margin-bottom: 14px; } }
+
+/* ==========================================================================
+   LOT 1B (2026-12-29): Civil 3D Wheel filled metro-color gates (desktop + mobile)
+   + Military 3D Khaki 4-Branch Wheel (12 stations in 4 halls of 3) on /hub/
+   ========================================================================== */
+body.pcc2-hub .pcc2-concourse--c .pcc2-concourse__gate--filled .pcc2-concourse__bay {
+  background: var(--gate-c) !important;
+  border: 2.5px solid #061c3d !important;
+  box-shadow: 0 0 0 2px #f5dc96, 0 4px 12px rgba(0, 0, 0, 0.35) !important;
+  width: 58px !important;
+  height: 58px !important;
+}
+body.pcc2-hub .pcc2-concourse--c .pcc2-concourse__gate--filled .pcc2-concourse__bayin {
+  background: var(--gate-c) !important;
+}
+body.pcc2-hub .pcc2-concourse--c .pcc2-concourse__gate--filled .pcc2-concourse__ring {
+  background: var(--gate-c) !important;
+  border: 1.5px solid rgba(255, 255, 255, 0.7) !important;
+  width: 44px !important;
+  height: 44px !important;
+}
+body.pcc2-hub .pcc2-concourse--c .pcc2-concourse__gate--filled .pcc2-concourse__ring svg {
+  stroke: var(--gate-fg, #061c3d) !important;
+}
+body.pcc2-hub .pcc2-concourse--c .pcc2-concourse__gate--filled .pcc2-concourse__code {
+  background: #061c3d !important;
+  color: #f5dc96 !important;
+  border: 1.5px solid #ffffff !important;
+  font-weight: 800 !important;
+}
+
+/* Military 3D Khaki 4-Branch Hub section on /hub/ */
+body.pcc2-hub .pcc2-mil-hub-sec {
+  max-width: 1180px;
+  margin: 28px auto 34px;
+  padding: 26px 20px 28px;
+  background: linear-gradient(180deg, rgba(14, 30, 56, 0.92), rgba(7, 22, 46, 0.96));
+  border: 2px solid #9e9b64;
+  box-shadow: 0 0 0 2px rgba(232, 196, 104, 0.45), 0 14px 32px rgba(0, 0, 0, 0.35);
+}
+body.pcc2-hub .pcc2-mil-hub-head {
+  text-align: center;
+  margin-bottom: 18px;
+}
+body.pcc2-hub .pcc2-mil-hub-head h2 {
+  margin: 0 0 8px;
+  color: #f5dc96;
+  font-family: 'Marcellus', Georgia, serif;
+  font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+}
+body.pcc2-hub .pcc2-mil-hub-head p {
+  margin: 0 auto;
+  max-width: 68ch;
+  color: #dce4f4;
+  font-size: 0.95rem;
+}
+body.pcc2-hub .pcc2-mil-hub-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 24px;
+  align-items: center;
+}
+body.pcc2-hub .pcc2-cal-rosace.pcc2-cal-rosace--mil-3d {
+  width: 100% !important;
+  max-width: 480px !important;
+  margin: 0 auto !important;
+  overflow: hidden !important;
+}
+body.pcc2-hub .pcc2-cal-rosace.pcc2-cal-rosace--mil-3d svg.pcc2-cal-svg {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: auto !important;
+  display: block !important;
+}
+body.pcc2-hub .pcc2-mil-halls {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+body.pcc2-hub .pcc2-mil-hall {
+  background: #f7f4ec;
+  border: 2px solid #8a8f5e;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  padding: 13px 14px;
+  color: #061c3d;
+}
+body.pcc2-hub .pcc2-mil-hall__head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1.5px solid #d7cfa9;
+}
+body.pcc2-hub .pcc2-mil-hall__code {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 28px;
+  padding: 0 7px;
+  background: #4e5932;
+  color: #f5dc96;
+  border: 1.5px solid #061c3d;
+  font-weight: 800;
+  font-size: 0.8rem;
+}
+body.pcc2-hub .pcc2-mil-hall__head h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.25;
+}
+body.pcc2-hub .pcc2-mil-hall__head h3 a {
+  color: #061c3d;
+  text-decoration: none;
+  font-weight: 800;
+}
+body.pcc2-hub .pcc2-mil-hall__head h3 a:hover {
+  text-decoration: underline;
+}
+body.pcc2-hub .pcc2-mil-hall__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+body.pcc2-hub .pcc2-mil-hall__list a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  background: #ebe6d5;
+  border: 1px solid #c9bfa1;
+  color: #061c3d;
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+body.pcc2-hub .pcc2-mil-hall__list a:hover {
+  background: #d9b765;
+  border-color: #061c3d;
+}
+body.pcc2-hub .pcc2-mil-hall__dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #061c3d;
+  color: #f5dc96;
+  font-size: 0.72rem;
+  font-weight: 800;
+  flex: 0 0 auto;
+}
+body.pcc2-hub .pcc2-mil-hall__arr {
+  margin-left: auto;
+  color: #061c3d;
+  font-weight: 800;
+}
+@media (max-width: 960px) {
+  body.pcc2-hub .pcc2-mil-hub-layout {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 600px) {
+  body.pcc2-hub .pcc2-mil-hub-sec {
+    padding: 18px 12px 20px;
+    margin: 20px 10px 26px;
+  }
+  body.pcc2-hub .pcc2-mil-halls {
+    grid-template-columns: 1fr;
+  }
+}
