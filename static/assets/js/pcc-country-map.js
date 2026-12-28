@@ -328,8 +328,8 @@
 
   /* 2026-12-26 (Marc): Portugal-model right panel with clickable gold airport cards linking directly to /airport/XXX/
      and clean "Sheet coming soon" cards for airports without a live sheet yet. */
-  var AP_GUIDES = 'AKL AMS ATH ATL AUH AUS BCN BKK BNA BRU BTV CDG DEL DEN DFW DTW DUB DXB EWR FCO FRA GRU HND HNL IAH ICN IST JFK KIX LAX LHR LIS MAD MCO MEL MEX MIA MNL MUC MXP NRT ORD PDX SAN SEA SFO SIN SYD VCE VIE YUL YVR YYZ ZRH BOS IAD PHX LAS MSP ANC CLT PHL SLC BWI MSY CLE STL IND MKE BDL CHS SDF ABQ OKC OMA BOI PVD DSM BHM PWM LIT BZN ICT MHT JAN FSD FAR JAC CRW ILG'.split(' ');
-  var AP_GUIDES_KO = 'AKL ATH AUH BRU DEL DUB DXB GRU HNL IST LHR MEL MEX MNL MUC MXP VCE VIE BOS IAD PHX LAS MSP ANC CLT PHL SLC BWI MSY CLE STL IND MKE BDL CHS SDF ABQ OKC OMA BOI PVD DSM BHM PWM LIT BZN ICT MHT JAN FSD FAR JAC CRW ILG'.split(' ');
+  var AP_GUIDES = 'ABQ AKL AMS ANC ATH ATL AUH AUS BCN BDL BHM BKK BNA BOG BOI BOS BRU BTV BWI BZN CDG CHS CLE CLT CMN CPT CRW DEL DEN DFW DSM DTW DUB DXB EWR FAR FCO FRA FSD GRU HKG HND HNL IAD IAH ICN ICT ILG IND IST JAC JAN JFK JNB KIX LAS LAX LHR LIS LIT MAD MCO MEL MEX MHT MIA MKE MNL MSP MSY MUC MXP NRT OKC OMA ORD PDX PHL PHX PVD PWM SAN SDF SEA SFO SIN SJO SLC STL SYD TPE VCE VIE YUL YVR YYZ ZRH'.split(' ');
+  var AP_GUIDES_KO = 'ABQ AKL AMS ANC ATH ATL AUH AUS BCN BDL BHM BKK BNA BOG BOI BOS BRU BTV BWI BZN CDG CHS CLE CLT CMN CPT CRW DEL DEN DFW DSM DTW DUB DXB EWR FAR FCO FRA FSD GRU HKG HND HNL IAD IAH ICN ICT ILG IND IST JAC JAN JFK JNB KIX LAS LAX LHR LIS LIT MAD MCO MEL MEX MHT MIA MKE MNL MSP MSY MUC MXP NRT OKC OMA ORD PDX PHL PHX PVD PWM SAN SDF SEA SFO SIN SJO SLC STL SYD TPE VCE VIE YUL YVR YYZ ZRH'.split(' ');
   function apHasGuide(code) { return AP_GUIDES.indexOf(code) >= 0; }
   function apGuideHref(code) {
     var lang = C.lang || 'en';
@@ -338,28 +338,60 @@
     return '/airport/' + code + '/';
   }
 
+  var AP_ALL_CTA = {
+    en: 'All 97 airport guides →',
+    fr: 'Voir les 97 fiches aéroports →',
+    de: 'Alle 97 Flughafen-Guides →',
+    es: 'Ver las 97 guías de aeropuertos →',
+    it: 'Tutte le 97 guide aeroporti →',
+    ja: '全97空港ガイドを見る →',
+    ko: '전체 97개 공항 가이드 →'
+  };
+  var AP_SOON_MORE = {
+    en: 'Additional airport sheets coming soon:',
+    fr: 'Autres fiches aéroports bientôt disponibles :',
+    de: 'Weitere Flughafen-Guides folgen in Kürze:',
+    es: 'Otras fichas de aeropuertos próximamente:',
+    it: 'Altre schede aeroporti in arrivo:',
+    ja: 'その他の空港ガイドは順次公開予定：',
+    ko: '추가 공항 가이드 순차 공개 예정:'
+  };
+  function apIndexHref() {
+    var lang = C.lang || 'en';
+    return ['fr', 'es', 'it', 'de', 'ja', 'ko'].indexOf(lang) >= 0 ? '/' + lang + '/airport/' : '/airport/';
+  }
+
   function renderAirportsCards(list, selectedApCode) {
     if (!list || !list.length) return '';
-    return '<div class="pcc2-ap-list">' + list.map(function (ap) {
+    var lang = C.lang || 'en';
+    var active = [], paused = [];
+    for (var i = 0; i < list.length; i++) {
+      if (apHasGuide(list[i].code || '')) active.push(list[i]);
+      else paused.push(list[i]);
+    }
+    var html = '<div class="pcc2-ap-list">';
+    html += active.map(function (ap) {
       var code = ap.code || '';
       var name = ap.name || apCity(ap) || code;
       var city = apCity(ap);
       var sub = city && name.toLowerCase().indexOf(city.toLowerCase()) < 0 ? city : (ap.role || city || '');
-      var live = apHasGuide(code);
       var selCls = code === selectedApCode ? ' is-focused' : '';
-      if (live) {
-        return '<a class="pcc2-ap-item is-active' + selCls + '" href="' + esc(apGuideHref(code)) + '">' +
-          '<span class="pcc2-ap-code">' + esc(code) + '</span>' +
-          '<span class="pcc2-ap-meta"><strong>' + esc(name) + '</strong>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' +
-          '<span class="pcc2-ap-arr" aria-hidden="true">→</span>' +
-        '</a>';
-      }
-      return '<div class="pcc2-ap-item is-paused' + selCls + '" aria-disabled="true">' +
+      return '<a class="pcc2-ap-item is-active' + selCls + '" href="' + esc(apGuideHref(code)) + '">' +
         '<span class="pcc2-ap-code">' + esc(code) + '</span>' +
         '<span class="pcc2-ap-meta"><strong>' + esc(name) + '</strong>' + (sub ? '<small>' + esc(sub) + '</small>' : '') + '</span>' +
-        '<span class="pcc2-ap-badge">' + esc(P2.soon) + '</span>' +
+        '<span class="pcc2-ap-arr" aria-hidden="true">→</span>' +
+      '</a>';
+    }).join('');
+    if (paused.length) {
+      var codes = paused.map(function (ap) { return ap.code || ap.name || ''; }).filter(Boolean);
+      html += '<div class="pcc2-ap-soon-compact">' +
+        '<p class="pcc2-ap-soon-compact__txt"><strong>' + esc(AP_SOON_MORE[lang] || AP_SOON_MORE.en) + '</strong> ' +
+        '<span class="pcc2-ap-soon-compact__codes" translate="no">' + esc(codes.join(' · ')) + '</span></p>' +
+        '<a class="pcc2-ap-soon-compact__btn" href="' + esc(apIndexHref()) + '">' + esc(AP_ALL_CTA[lang] || AP_ALL_CTA.en) + '</a>' +
       '</div>';
-    }).join('') + '</div>';
+    }
+    html += '</div>';
+    return html;
   }
 
   function airportsBlockHtml(z, s) {

@@ -656,7 +656,7 @@
       var a = it.a, fit = it.fit;
       var v = verdictHtml(a, fit);
       var svg = drawSvg(a, fit, scale);
-      return '<article class="cmp-col' + (i === state.tab ? " is-active" : "") + '" data-slug="' + esc(a.slug) + '">' +
+      return '<article class="cmp-col' + (i === state.tab ? " is-active" : "") + '" data-slug="' + esc(a.slug) + '" data-strictness="' + esc(a.strictness || "standard") + '">' +
         '<div class="cmp-col__hd"><h2>' + esc(a.short) + "</h2>" +
         '<span class="cmp-pill ' + pillClass(a.cabin) + '">' + esc(pillLabel(a)) + "</span>" +
         '<button type="button" class="cmp-col__x" data-remove="' + esc(a.slug) + '" aria-label="' + esc(t("compare.ui.remove") + " " + a.short) + '">×</button></div>' +

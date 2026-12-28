@@ -357,3 +357,50 @@
 #country-map.pcm-root { display: block !important; }
 #country-map .pcc2-rmap-panel h2,
 #country-map .pcc2-rmap-portal h2 { color: #061c3d !important; }
+
+/* LOT 1B (2026-12-29): Compact "Sheet coming soon" summary card on all 32 *-map.html */
+.pcc2-ap-soon-compact,
+#pcm-panel .pcc2-ap-soon-compact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 12px;
+  margin-top: 2px;
+  background: #efe9d8;
+  border: 1px dashed #9e9378;
+  color: #1f2e46;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+.pcc2-ap-soon-compact__txt,
+#pcm-panel .pcc2-ap-soon-compact__txt {
+  margin: 0 !important;
+  flex: 1 1 180px;
+  color: #1f2e46 !important;
+  font-size: 0.82rem !important;
+}
+.pcc2-ap-soon-compact__codes {
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #061c3d;
+}
+.pcc2-ap-soon-compact__btn,
+#pcm-panel .pcc2-ap-soon-compact__btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 10px;
+  background: #061c3d !important;
+  color: #f7f4ec !important;
+  border: 1px solid #e8c468;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+.pcc2-ap-soon-compact__btn:hover,
+#pcm-panel .pcc2-ap-soon-compact__btn:hover {
+  background: #0f3468 !important;
+  color: #f5dc96 !important;
+}
