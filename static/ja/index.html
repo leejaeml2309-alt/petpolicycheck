@@ -350,6 +350,7 @@ html.map-view #world-map{width:100%;height:100%}
 })();
 </script>
 <!-- End Meta Pixel Code -->
+<link rel="stylesheet" href="/assets/css/pcc-lot1a.css?v=20261229a">
 </head>
 <body class="v-c pcc2-home">
 <main id="main">
@@ -412,7 +413,43 @@ html.map-view #world-map{width:100%;height:100%}
 
         <p class="pcc2-positioning" role="note"><span translate="no">PetPolicyCheck</span>は、ペットとの旅行に関する規則と計画ツールを提供する独立したプラットフォームであり、ペット輸送代理店ではありません。<span translate="no">IPATA</span>のペット輸送業者や獣医師の業務を補完することを目的としています。</p>
 
-    <nav class="pcc2-qs" id="top-questions" aria-labelledby="pcc2-qs-h">
+    <section class="pcc-timeline" data-pcc-timeline aria-label="出発日別ペット旅行スケジュール">
+  <div class="pcc-timeline__head">
+    <div>
+      <h2 class="pcc-timeline__title">出発日から逆算するペット旅行ガイド</h2>
+      <p class="pcc-timeline__sub">出発までの残り日数で絞り込み、必要なツールへすぐ移動できます。</p>
+    </div>
+    <a class="pcc-timeline__tp" data-pro-hide href="/ja/trip-passes/"><span translate="no">Trip Pass</span> を見る · $14.99 →</a>
+  </div>
+  <div class="pcc-timeline__pills" role="group" aria-label="出発日別ペット旅行スケジュール"><button type="button" class="pcc-timeline__pill is-active" data-filter="all" aria-pressed="true">全ステップ</button><button type="button" class="pcc-timeline__pill" data-filter="d120" aria-pressed="false">出発120日前</button><button type="button" class="pcc-timeline__pill" data-filter="d30" aria-pressed="false">出発30日前</button><button type="button" class="pcc-timeline__pill" data-filter="d10" aria-pressed="false">出発10日前</button><button type="button" class="pcc-timeline__pill" data-filter="d0" aria-pressed="false">出発当日</button></div>
+  <div class="pcc-timeline__grid">
+<a class="pcc-timeline__step" data-step="d120" href="/ja/passport/">
+    <span class="pcc-timeline__badge">出発120日前</span>
+    <span class="pcc-timeline__stitle">マイクロチップ・狂犬病・抗体検査</span>
+    <span class="pcc-timeline__sdesc"><span translate="no">ISO</span> チップ、狂犬病ワクチン接種時期、血清抗体検査の要否を確認します。</span>
+    <span class="pcc-timeline__slink">パスポート確認 →</span>
+  </a>
+<a class="pcc-timeline__step" data-step="d30" href="/ja/planner/">
+    <span class="pcc-timeline__badge">出発30日前</span>
+    <span class="pcc-timeline__stitle">航空会社・キャリー・費用計算</span>
+    <span class="pcc-timeline__sdesc"><span translate="no">PETC</span> / <span translate="no">AVIH</span> 枠の予約、座席下サイズ適合、総予算を計算します。</span>
+    <span class="pcc-timeline__slink">プランナーを開く →</span>
+  </a>
+<a class="pcc-timeline__step" data-step="d10" href="/ja/trip-passes/">
+    <span class="pcc-timeline__badge">出発10日前</span>
+    <span class="pcc-timeline__stitle">健康証明書・公的裏書</span>
+    <span class="pcc-timeline__sdesc">指定期限内に動物病院の診察と政府機関の公式裏書を取得します。</span>
+    <span class="pcc-timeline__slink">35路線の <span translate="no">Trip Pass</span> →</span>
+  </a>
+<a class="pcc-timeline__step" data-step="d0" href="/ja/airport/">
+    <span class="pcc-timeline__badge">出発当日</span>
+    <span class="pcc-timeline__stitle">チェックイン・空港ペットエリア</span>
+    <span class="pcc-timeline__sdesc">空港内のペット用トイレ、検疫窓口、24時間対応動物病院を確認します。</span>
+    <span class="pcc-timeline__slink">97空港ガイド →</span>
+  </a>
+  </div>
+</section>
+<nav class="pcc2-qs" id="top-questions" aria-labelledby="pcc2-qs-h">
       <div class="pcc2-qs__head">
         <h2 id="pcc2-qs-h">Googleでよく検索されるペット旅行の質問</h2>
         <span>航空会社・各国政府の公式ページで確認済みの回答</span>
@@ -440,4 +477,5 @@ html.map-view #world-map{width:100%;height:100%}
 </div><div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/ja/terms.html">Terms</a>.</p></div></footer>
 <script src="/assets/site-search.js?v=20261207name1" defer></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261219p11"></script>
+<script src="/assets/js/pcc-lot1a.js?v=20261229a" defer></script>
 </body></html>
