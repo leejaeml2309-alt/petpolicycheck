@@ -37,9 +37,9 @@
       ["Rides & taxis", "/taxi/"], ["Trains", "/countries/usa.html#train"], ["Hotels", "/hotels/"],
       ["Hotel pet rules", "/hotel-pets/"], ["Groomers", "/grooming/"] ] },
     { id: "community", n: "7", name: "Community", c: "#9dc2a0", st: [
-      ["Forum", "/forum/"], ["Stories", "/forum/pet-travel-stories/"], ["Field reports", "/field-guides/"], ["News", "/news/"],
-      ["Adoptions", "/adoptions/"], ["Why adopt", "/adoptions/why-adopt/"], ["Adoption guide", "/adoptions/guide/"],
-      ["US adoption rules", "/adoptions/usa/"] ] },
+      ["Forum", "https://pawpartout.com/forum/"], ["Stories", "https://pawpartout.com/forum/pet-travel-stories/"], ["Field reports", "/field-guides/"], ["News", "/news/"],
+      ["Adoptions", "https://pawpartout.com/adoptions/"], ["Why adopt", "https://pawpartout.com/adoptions/why-adopt/"], ["Adoption guide", "https://pawpartout.com/adoptions/guide/"],
+      ["US adoption rules", "https://pawpartout.com/adoptions/usa/"] ] },
     { id: "pro", n: "8", name: "Pro & partners", c: "#8b9ce2", st: [
       ["Pet Desk", "/pro/"], ["Trip Passes", "/trip-passes/"],
       ["Partner contact", "/pro/partner/"], ["Free widgets", "/widgets/"] ] },
@@ -67,6 +67,7 @@
   function headerName(L) { return (L.id === "faq") ? T("Before flying") : badgeName(L); }
   function locUrl(u) {
     if (!LANG) return u;
+    if (u.indexOf("https://pawpartout.com/") === 0) return "https://pawpartout.com/" + LANG + u.slice(22);
     var p = u.split("#")[0].split("?")[0];
     return LOCAVAIL[LANG] && LOCAVAIL[LANG][p] ? "/" + LANG + u : u;
   }
