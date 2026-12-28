@@ -1523,3 +1523,39 @@ html body.pcc2-planner .cc-hero p {
     min-height: 36px !important;
   }
 }
+
+/* LOT 1B (2026-12-29): /pro/ live coverage stats (32 / 100 / 97) & global .pcc-pro-panel */
+.pcc-pro-stats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px 18px;
+  list-style: none;
+  margin: 18px auto 0;
+  padding: 0;
+}
+.pcc-pro-stats li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 8px 16px;
+  background: rgba(6, 28, 61, 0.88);
+  border: 1.5px solid #e8c468;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.55);
+  color: #f7f4ec;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+.pcc-pro-stats li strong {
+  color: #f5dc96;
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1;
+}
+.pcc-pro-panel {
+  position: relative;
+  background: #f7f4ec !important;
+  color: #061c3d !important;
+  border: 2px solid #8b9ce2 !important;
+  box-shadow: 0 0 0 2px #e8c468, 0 12px 28px rgba(0, 0, 0, 0.28) !important;
+}

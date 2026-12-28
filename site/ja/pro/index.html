@@ -140,11 +140,11 @@ m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script>
 <main class="wrap pe" id="main">
-<section class="pe-hero"><p class="pe-line8-badge">8号線 · Pro & パートナー</p><h1 data-i18n-key="pro.h1" translate="no">Pet Desk Pro</h1><p class="pe-lede" data-i18n-key="pro.lede">ペット渡航の代理店とペット輸送業者向けです。</p><p class="pe-qa" data-i18n-key="pro.hero.benefit">公式の規則と料金を出典付きで確認し、お客様のペット渡航ファイルを数分で準備できます。</p><p class="pe-sub" data-i18n-key="pro.hero.sub">各手順は、公的機関と航空会社でご確認ください。</p><div class="pe-ctas"><a class="pe-btn pri" href="#plans">料金プランを見る — $49/mo〜</a><a class="pe-btn ghost" href="/ja/pro/desk/" data-i18n-key="pro.cta.desk">Pet Deskを開く</a></div></section>
+<section class="pe-hero"><p class="pe-line8-badge">8号線 · Pro & パートナー</p><h1 data-i18n-key="pro.h1" translate="no">Pet Desk Pro</h1><p class="pe-lede" data-i18n-key="pro.lede">ペット渡航の代理店とペット輸送業者向けです。</p><p class="pe-qa" data-i18n-key="pro.hero.benefit">公式の規則と料金を出典付きで確認し、お客様のペット渡航ファイルを数分で準備できます。</p><p class="pe-sub" data-i18n-key="pro.hero.sub">各手順は、公的機関と航空会社でご確認ください。</p><div class="pe-ctas"><a class="pe-btn pri" href="#plans">料金プランを見る — $49/mo〜</a><a class="pe-btn ghost" href="/ja/pro/desk/" data-i18n-key="pro.cta.desk">Pet Deskを開く</a></div><ul class="pcc-pro-stats" aria-label="PetPolicyCheck 収録データ"><li><strong>32</strong><span>か国</span></li><li><strong>100</strong><span>航空会社</span></li><li><strong>97</strong><span>空港</span></li></ul></section>
 <section class="pe-offers" id="plans" aria-label="Pet Desk Pro Plans">
 <div class="pe-bill" role="group" aria-label="Billing period"><button type="button" data-bill="mo" aria-pressed="true">月払い</button><button type="button" data-bill="yr" aria-pressed="false">年払い</button></div>
 <div class="pe-grid pe-grid-two">
-<article class="pe-card pe-card--solo" id="solo" aria-labelledby="solo-h">
+<article class="pe-card pe-card--solo pcc-pro-panel" id="solo" aria-labelledby="solo-h">
   <div>
     <p class="pe-card__ribbon">Solo · 1アカウント</p>
     <h2 id="solo-h" translate="no">Solo</h2>
@@ -157,7 +157,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
     <p class="pe-access">Gumroad で即時決済 · 14日間返金保証 · いつでも解約可能。</p>
   </div>
 </article>
-<article class="pe-card pe-card--agency" id="enterprise" aria-labelledby="enterprise-h">
+<article class="pe-card pe-card--agency pcc-pro-panel" id="enterprise" aria-labelledby="enterprise-h">
   <div>
     <p class="pe-card__ribbon">8号線 · エージェンシー＆チーム</p>
     <h2 id="enterprise-h" translate="no">Agency · Team</h2>

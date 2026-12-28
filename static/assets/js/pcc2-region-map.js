@@ -36,26 +36,56 @@
       .replace(/"/g, "&quot;");
   }
 
+  var AP_ALL_CTA = {
+    en: "All 97 airport guides →",
+    fr: "Voir les 97 fiches aéroports →",
+    de: "Alle 97 Flughafen-Guides →",
+    es: "Ver las 97 guías de aeropuertos →",
+    it: "Tutte le 97 guide aeroporti →",
+    ja: "全97空港ガイドを見る →",
+    ko: "전체 97개 공항 가이드 →"
+  };
+  var AP_SOON_MORE = {
+    en: "Additional airport sheets coming soon:",
+    fr: "Autres fiches aéroports bientôt disponibles :",
+    de: "Weitere Flughafen-Guides folgen in Kürze:",
+    es: "Otras fichas de aeropuertos próximamente:",
+    it: "Altre schede aeroporti in arrivo:",
+    ja: "その他の空港ガイドは順次公開予定：",
+    ko: "추가 공항 가이드 순차 공개 예정:"
+  };
+  function detectLang() {
+    var m = (location.pathname || "").match(/^\/(fr|de|es|it|ja|ko)(?=\/)/);
+    return m ? m[1] : "en";
+  }
+
   function renderAirportsList(airports) {
     if (!airports || !airports.length) return "";
-    var html = '<div class="pcc2-ap-list">';
+    var lang = detectLang();
+    var apIdx = lang === "en" ? "/airport/" : "/" + lang + "/airport/";
+    var active = [], paused = [];
     airports.forEach(function (ap) {
-      if (ap.hasSheet) {
-        html +=
-          '<a class="pcc2-ap-item is-active" href="' + esc(ap.href || ("/airport/" + ap.code + "/")) + '">' +
-            '<span class="pcc2-ap-code">' + esc(ap.code) + '</span>' +
-            '<span class="pcc2-ap-meta"><strong>' + esc(ap.name) + '</strong><small>' + esc(ap.role) + '</small></span>' +
-            '<span class="pcc2-ap-arr" aria-hidden="true">→</span>' +
-          '</a>';
-      } else {
-        html +=
-          '<div class="pcc2-ap-item is-paused" aria-disabled="true">' +
-            '<span class="pcc2-ap-code">' + esc(ap.code) + '</span>' +
-            '<span class="pcc2-ap-meta"><strong>' + esc(ap.name) + '</strong><small>' + esc(ap.role) + '</small></span>' +
-            '<span class="pcc2-ap-badge">' + esc(cfg.i18n.airportPaused) + '</span>' +
-          '</div>';
-      }
+      if (ap.hasSheet) active.push(ap);
+      else paused.push(ap);
     });
+    var html = '<div class="pcc2-ap-list">';
+    active.forEach(function (ap) {
+      html +=
+        '<a class="pcc2-ap-item is-active" href="' + esc(ap.href || (apIdx + ap.code + "/")) + '">' +
+          '<span class="pcc2-ap-code">' + esc(ap.code) + '</span>' +
+          '<span class="pcc2-ap-meta"><strong>' + esc(ap.name) + '</strong><small>' + esc(ap.role) + '</small></span>' +
+          '<span class="pcc2-ap-arr" aria-hidden="true">→</span>' +
+        '</a>';
+    });
+    if (paused.length) {
+      var codes = paused.map(function (ap) { return ap.code || ap.name || ""; }).filter(Boolean);
+      html +=
+        '<div class="pcc2-ap-soon-compact">' +
+          '<p class="pcc2-ap-soon-compact__txt"><strong>' + esc(AP_SOON_MORE[lang] || AP_SOON_MORE.en) + '</strong> ' +
+          '<span class="pcc2-ap-soon-compact__codes" translate="no">' + esc(codes.join(" · ")) + '</span></p>' +
+          '<a class="pcc2-ap-soon-compact__btn" href="' + esc(apIdx) + '">' + esc(AP_ALL_CTA[lang] || AP_ALL_CTA.en) + '</a>' +
+        '</div>';
+    }
     html += '</div>';
     return html;
   }

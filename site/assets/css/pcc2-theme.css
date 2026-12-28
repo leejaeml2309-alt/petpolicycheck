@@ -5066,3 +5066,107 @@ body.pcc2-theme #map-switch a.msw-tab.accent-ma i, body.pcc2-theme nav.map-switc
 .pcc2-us-all-note a.pcc2-us-all-link:hover {
   color: #9e6f14;
 }
+
+/* ==========================================================================
+   LOT 1B (2026-12-29): WCAG AA/AAA Contrast Fix — /airport/* & STATION 1/2/3
+   Fixes dark-on-dark in Nearest 24 h vet (.v2-vetbox), JFK blueprint steps/head,
+   .airport-tag badges, .v2-li small / .pm-ln, .jfk-src summary, and .tp-sign
+   (STATION 1 / STATION 2 / STATION 3) across all 97 airport pages & 7 languages.
+   ========================================================================== */
+html body.pcc2-theme.pcc2-l3 main#main aside.v2-vetbox,
+html body.pcc2-theme main#main aside.v2-vetbox {
+  background: #f7f4ec !important;
+  background-color: #f7f4ec !important;
+  border: 2px solid #e8c468 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme main#main aside.v2-vetbox h3,
+html body.pcc2-theme main#main aside.v2-vetbox p,
+html body.pcc2-theme main#main aside.v2-vetbox strong,
+html body.pcc2-theme main#main aside.v2-vetbox li {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body.pcc2-theme main#main aside.v2-vetbox .v2-vetico {
+  background: #962f24 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme main#main aside.v2-vetbox a.btn,
+html body.pcc2-theme main#main aside.v2-vetbox a.btn.ghost {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  border: 1.5px solid #061c3d !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme main#main aside.v2-vetbox a.btn:hover,
+html body.pcc2-theme main#main aside.v2-vetbox a.btn.ghost:hover {
+  background: #0f3468 !important;
+  color: #f5dc96 !important;
+  -webkit-text-fill-color: #f5dc96 !important;
+}
+
+/* Airport list subtext & pin numbers on light cards */
+html body.pcc2-theme.pcc2-l3 main#main .v2-li small {
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .pm-ln {
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+}
+
+/* .airport-tag (Before security / After security) — crisp white on velvet green */
+html body.pcc2-theme.pcc2-l3 main#main span.airport-tag,
+html body.pcc2-theme main#main .airport-panel span.airport-tag {
+  background: #165b49 !important;
+  background-color: #165b49 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* JFK blueprint header & step labels on dark navy #061c3d */
+html body.pcc2-theme.pcc2-l3 main#main #jfk-blueprint .jfk-bp-head h2,
+html body.pcc2-theme.pcc2-l3 main#main #jfk-blueprint .jfk-bp-steps,
+html body.pcc2-theme.pcc2-l3 main#main #jfk-blueprint .jfk-bp-steps li {
+  color: #f6efd8 !important;
+  -webkit-text-fill-color: #f6efd8 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main #jfk-blueprint .jfk-bp-steps li .n {
+  background: #c81e6a !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main .jfk-src summary {
+  color: #0a356e !important;
+  -webkit-text-fill-color: #0a356e !important;
+}
+
+/* STATION 1 / STATION 2 / STATION 3 badges (.tp-sign) on dark badge background */
+html body.pcc2-theme main#main .tp-sign,
+html body.pcc2-theme main#main .hall-grid .tp-gate .tp-sign {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+
+html body.pcc2-theme.pcc2-l3 main#main.airport-main span.airport-tag,
+html body.pcc2-theme.pcc2-l3 main#main.airport-main .airport-panel span.airport-tag,
+html body.pcc2-theme.pcc2-l3 main#main.airport-main .airport-zone span.airport-tag {
+  background: #165b49 !important;
+  background-color: #165b49 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main.airport-main aside.v2-vetbox .v2-vethead span.v2-vetico {
+  background: #962f24 !important;
+  background-color: #962f24 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main.airport-main b.pm-ln,
+html body.pcc2-theme.pcc2-l3 main#main.airport-main .pm-ln {
+  color: #7c2218 !important;
+  -webkit-text-fill-color: #7c2218 !important;
+}
