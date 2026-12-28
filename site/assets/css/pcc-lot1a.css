@@ -1,0 +1,412 @@
+/* PCC Lot 1A — Scoped styles for 30s Country Summary, Accordions, Homepage Dated Journey & Cabin Refusal Risks (2026-12-29) */
+
+/* === 1. Country Guide: 30-Second Visual Summary === */
+.pcc-ux30 {
+  margin: 18px 0 22px;
+  padding: 20px 22px 18px;
+  border-radius: 14px;
+  background: linear-gradient(160deg, #081c36 0%, #0e2a4f 100%);
+  border: 1px solid rgba(232, 196, 104, 0.35);
+  color: #f4f7fb;
+  box-shadow: 0 10px 26px rgba(6, 20, 42, 0.16);
+}
+.pcc-ux30__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 14px;
+}
+.pcc-ux30__eyebrow {
+  margin: 0;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #e8c468;
+}
+.pcc-ux30__title {
+  margin: 2px 0 0;
+  font-family: var(--disp, "Marcellus", Georgia, serif);
+  font-size: 1.24rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #ffffff;
+}
+.pcc-ux30__note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: #b7c8df;
+}
+.pcc-ux30__grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pcc-ux30__tile {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 3px solid #5cc8ff;
+  border-radius: 10px;
+  padding: 11px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.pcc-ux30__tile[data-tone="info"] { border-top-color: #5cc8ff; }
+.pcc-ux30__tile[data-tone="teal"] { border-top-color: #34d399; }
+.pcc-ux30__tile[data-tone="warn"] { border-top-color: #f59e0b; }
+.pcc-ux30__tile[data-tone="alert"] { border-top-color: #f87171; }
+.pcc-ux30__tile[data-tone="ok"] { border-top-color: #4ade80; }
+.pcc-ux30__tile[data-tone="gold"] { border-top-color: #e8c468; }
+
+.pcc-ux30__k {
+  font-size: 0.71rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #b9cde6;
+}
+.pcc-ux30__v {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #ffffff;
+  overflow-wrap: anywhere;
+}
+.pcc-ux30__d {
+  font-size: 0.76rem;
+  line-height: 1.38;
+  color: #d2dfef;
+  overflow-wrap: anywhere;
+}
+.pcc-ux30__cta {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+}
+.pcc-ux30__cta-copy {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: #e6eef8;
+}
+.pcc-ux30__cta-copy strong {
+  color: #f7dc8e;
+}
+.pcc-ux30__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: #e8c468;
+  color: #081c36 !important;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  white-space: nowrap;
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+.pcc-ux30__btn:hover,
+.pcc-ux30__btn:focus-visible {
+  background: #f5d682;
+  transform: translateY(-1px);
+}
+@media (max-width: 1060px) {
+  .pcc-ux30__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .pcc-ux30 { padding: 15px 14px 14px; }
+  .pcc-ux30__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .pcc-ux30__tile:last-child { grid-column: 1 / -1; }
+  .pcc-ux30__btn { width: 100%; justify-content: center; }
+}
+
+/* === 2. Country Guide: Native Legal/Secondary Accordions === */
+details.pcc-acc {
+  border: 1px solid var(--line, #d7dfe9);
+  border-radius: 12px;
+  background: var(--paper, #ffffff);
+  overflow: hidden;
+}
+details.pcc-acc > summary.pcc-acc__sum {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  background: rgba(8, 28, 54, 0.035);
+  transition: background-color 0.14s ease;
+}
+details.pcc-acc > summary.pcc-acc__sum::-webkit-details-marker {
+  display: none;
+}
+details.pcc-acc > summary.pcc-acc__sum:hover {
+  background: rgba(8, 28, 54, 0.065);
+}
+details.pcc-acc > summary.pcc-acc__sum h2 {
+  margin: 0 !important;
+  font-size: 1.08rem;
+  line-height: 1.3;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.pcc-acc__chev {
+  flex: 0 0 auto;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #081c36;
+  color: #e8c468;
+  font-size: 0.9rem;
+  font-weight: 700;
+  transition: transform 0.18s ease;
+}
+details.pcc-acc[open] > summary.pcc-acc__sum .pcc-acc__chev {
+  transform: rotate(180deg);
+}
+.pcc-acc__body {
+  padding: 14px 18px 16px;
+  border-top: 1px solid var(--line, #d7dfe9);
+}
+.pcc-acc__body > :first-child { margin-top: 0; }
+.pcc-acc__body > :last-child { margin-bottom: 0; }
+@media (max-width: 600px) {
+  details.pcc-acc > summary.pcc-acc__sum { padding: 12px 14px; }
+  .pcc-acc__body { padding: 12px 14px 14px; }
+}
+
+/* === 3. Homepage: Dated Filtered Journey (D-120 -> Travel Day) === */
+.pcc-timeline {
+  margin: 18px 0 22px;
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: rgba(7, 22, 44, 0.72);
+  border: 1px solid rgba(232, 196, 104, 0.34);
+  color: #f4f7fb;
+}
+.pcc-timeline__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  margin-bottom: 12px;
+}
+.pcc-timeline__title {
+  margin: 0;
+  font-family: var(--disp, "Marcellus", Georgia, serif);
+  font-size: 1.16rem;
+  font-weight: 400;
+  color: #ffffff;
+}
+.pcc-timeline__sub {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
+  color: #bfd0e6;
+}
+.pcc-timeline__pills {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  gap: 8px;
+  padding-bottom: 4px;
+  margin-bottom: 12px;
+}
+.pcc-timeline__pill {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  cursor: pointer;
+  border: 1px solid rgba(232, 196, 104, 0.4);
+  background: rgba(255, 255, 255, 0.06);
+  color: #eef4fb;
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+.pcc-timeline__pill.is-active,
+.pcc-timeline__pill:hover {
+  background: #e8c468;
+  color: #081c36;
+  border-color: #e8c468;
+}
+.pcc-timeline__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.pcc-timeline__step {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px 13px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  text-decoration: none !important;
+  color: #f4f7fb !important;
+  transition: border-color 0.15s ease, transform 0.15s ease, background-color 0.15s ease;
+}
+.pcc-timeline__step:hover,
+.pcc-timeline__step.is-hl {
+  border-color: #e8c468;
+  background: rgba(232, 196, 104, 0.13);
+  transform: translateY(-1px);
+}
+.pcc-timeline__step.is-dim {
+  opacity: 0.48;
+}
+.pcc-timeline__badge {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  background: #e8c468;
+  color: #081c36;
+}
+.pcc-timeline__step[data-step="d30"] .pcc-timeline__badge { background: #5cc8ff; }
+.pcc-timeline__step[data-step="d10"] .pcc-timeline__badge { background: #fbbf24; }
+.pcc-timeline__step[data-step="d0"] .pcc-timeline__badge { background: #4ade80; }
+.pcc-timeline__stitle {
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.28;
+  color: #ffffff;
+}
+.pcc-timeline__sdesc {
+  font-size: 0.78rem;
+  line-height: 1.38;
+  color: #cbd9ec;
+}
+.pcc-timeline__slink {
+  margin-top: auto;
+  padding-top: 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #f3d27a;
+}
+.pcc-timeline__tp {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: #e8c468;
+  color: #081c36 !important;
+  font-size: 0.83rem;
+  font-weight: 700;
+  text-decoration: none !important;
+  white-space: nowrap;
+}
+.pcc-timeline__tp:hover {
+  background: #f5d682;
+}
+@media (max-width: 960px) {
+  .pcc-timeline__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .pcc-timeline { padding: 14px 13px; }
+  .pcc-timeline__grid { grid-template-columns: 1fr; }
+  .pcc-timeline__tp { width: 100%; justify-content: center; }
+}
+
+/* === 4. Compare & Fit (/crate-calculator/): Real Cabin Refusal Risks === */
+.pcc-cabin-risks {
+  margin: 26px 0;
+  padding: 22px 24px;
+  border-radius: 14px;
+  background: #fdfaf2;
+  border: 1px solid #e5d5ad;
+  border-left: 5px solid #c98a18;
+  color: #162438;
+}
+.pcc-cabin-risks__eyebrow {
+  margin: 0 0 4px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #9a6209;
+}
+.pcc-cabin-risks__h2 {
+  margin: 0 0 8px;
+  font-family: var(--disp, "Marcellus", Georgia, serif);
+  font-size: 1.32rem;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #081c36;
+}
+.pcc-cabin-risks__lead {
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #2c3e55;
+}
+.pcc-cabin-risks__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 14px;
+}
+.pcc-cabin-risks__card {
+  background: #ffffff;
+  border: 1px solid #e5e9f0;
+  border-top: 3px solid #081c36;
+  border-radius: 10px;
+  padding: 14px 15px;
+}
+.pcc-cabin-risks__card[data-kind="gate"] { border-top-color: #d97706; }
+.pcc-cabin-risks__card[data-kind="space"] { border-top-color: #dc2626; }
+.pcc-cabin-risks__card[data-kind="tips"] { border-top-color: #059669; }
+.pcc-cabin-risks__card[data-kind="rj"] { border-top-color: #2563eb; }
+.pcc-cabin-risks__card h3 {
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  font-weight: 700;
+  color: #081c36;
+  line-height: 1.3;
+}
+.pcc-cabin-risks__card ul {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 0.87rem;
+  line-height: 1.48;
+  color: #26384d;
+}
+.pcc-cabin-risks__card li { margin-bottom: 5px; }
+.pcc-cabin-risks__card li:last-child { margin-bottom: 0; }
+.pcc-cabin-risks__card p {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.48;
+  color: #26384d;
+}
+.pcc-strictness-slot {
+  display: none;
+}
+@media (max-width: 760px) {
+  .pcc-cabin-risks { padding: 16px 14px; }
+  .pcc-cabin-risks__grid { grid-template-columns: 1fr; }
+}
