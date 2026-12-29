@@ -260,14 +260,14 @@
       },
       "titer_test": {
         "required": null,
-        "as_stated": "Cats ≥3 months: vet certificate (EN/FR) showing current rabies vaccination, OR 6-month residence in a rabies-free country, OR RNATT. <3 months: no restrictions.",
+        "as_stated": "Cats 3 months or older: a veterinary certificate (English or French) showing a current rabies vaccination. From a country recognised as free of rabies, the alternative is a veterinary certificate stating that the cat has been in the exporting country since birth or for at least 6 months immediately before shipment to Canada, plus documentation from the competent government authority stating that rabies has not occurred in the country of origin for at least 6 months immediately before shipment. The rabies antibody test (RNATT) is not a general alternative: it applies only to a documented medical exemption, with a written request that includes an Application for Permit to Import. Under 3 months: proof of the cat's age is required. Rabies certificate validity: the duration of immunity written on the certificate; otherwise it is considered valid for 1 year from the date of vaccination. For a departure from the United States, USDA APHIS says the certificate must prove vaccination within 3 years of importation into Canada.",
         "standard": null,
         "applies_to": "Cats",
         "timings": [],
         "entries": [
           {
             "species": "cats",
-            "as_stated": "Cats ≥3 months: vet certificate (EN/FR) showing current rabies vaccination, OR 6-month residence in a rabies-free country, OR RNATT. <3 months: no restrictions.",
+            "as_stated": "Cats 3 months or older: a veterinary certificate (English or French) showing a current rabies vaccination. From a country recognised as free of rabies, the alternative is a veterinary certificate stating that the cat has been in the exporting country since birth or for at least 6 months immediately before shipment to Canada, plus documentation from the competent government authority stating that rabies has not occurred in the country of origin for at least 6 months immediately before shipment. The rabies antibody test (RNATT) is not a general alternative: it applies only to a documented medical exemption, with a written request that includes an Application for Permit to Import. Under 3 months: proof of the cat's age is required. Rabies certificate validity: the duration of immunity written on the certificate; otherwise it is considered valid for 1 year from the date of vaccination. For a departure from the United States, USDA APHIS says the certificate must prove vaccination within 3 years of importation into Canada.",
             "applies_to": "Cats",
             "timings": []
           }
@@ -385,7 +385,7 @@
       {
         "section": "Cats",
         "topic": "Rabies",
-        "as_stated": "Cats ≥3 months: vet certificate (EN/FR) showing current rabies vaccination, OR 6-month residence in a rabies-free country, OR RNATT. <3 months: no restrictions."
+        "as_stated": "Cats 3 months or older: a veterinary certificate (English or French) showing a current rabies vaccination. From a country recognised as free of rabies, the alternative is a veterinary certificate stating that the cat has been in the exporting country since birth or for at least 6 months immediately before shipment to Canada, plus documentation from the competent government authority stating that rabies has not occurred in the country of origin for at least 6 months immediately before shipment. The rabies antibody test (RNATT) is not a general alternative: it applies only to a documented medical exemption, with a written request that includes an Application for Permit to Import. Under 3 months: proof of the cat's age is required. Rabies certificate validity: the duration of immunity written on the certificate; otherwise it is considered valid for 1 year from the date of vaccination. For a departure from the United States, USDA APHIS says the certificate must prove vaccination within 3 years of importation into Canada."
       },
       {
         "section": "Cats",
@@ -3242,7 +3242,7 @@
       },
       "titer_test": {
         "required": null,
-        "as_stated": "Exempt for the 52 MOCCAE low-risk countries (including Australia, UK, Japan, South Korea, Singapore, Spain excl. Ceuta/Melilla, Portugal, Netherlands, Belgium, Austria, Sweden, Switzerland, Ireland, New Zealand, etc.). Mandatory for high-risk countries (including USA, Canada, France, Germany, Italy): RNATT >= 0.5 IU/ml from an accredited laboratory approved by the exporting country's competent authority, sampled >= 21 days after primary/lapsed rabies shot (or immediately after valid booster), valid 365 days if vaccination remains continuous.",
+        "as_stated": "Exempt for the 51 MOCCAE low-risk countries (including Australia, UK, Japan, South Korea, Singapore, Spain excl. Ceuta/Melilla, Portugal, Netherlands, Belgium, Austria, Sweden, Switzerland, Ireland, New Zealand, etc.). Mandatory for high-risk countries (including USA, Canada, France, Germany, Italy): RNATT >= 0.5 IU/ml from an accredited laboratory approved by the exporting country's competent authority, sampled >= 21 days after primary/lapsed rabies shot (or immediately after valid booster), valid 365 days if vaccination remains continuous.",
         "standard": null,
         "applies_to": "Dogs and cats from high-risk countries",
         "timings": [
@@ -3341,7 +3341,7 @@
     "cases": [
       {
         "id": "low_risk_origin",
-        "label": "Arrival from a MOCCAE low-risk country (52 listed countries)",
+        "label": "Arrival from a MOCCAE low-risk country (51 listed countries)",
         "summary": "Min age 12 weeks, microchip, rabies + core vaccines, parasite treatment <=14 days, MOCCAE import permit (AED 200), no RNATT required."
       },
       {
@@ -3354,7 +3354,7 @@
       "MOCCAE electronic import permit mandatory before travel: AED 200/pet, valid 90 days, issued in 1 working day; max 2 pets/person/year.",
       "Arrival release permit fee: AED 500 per dog, AED 250 per cat.",
       "Permanent microchip + valid rabies & core vaccines + internal/external parasite treatment within 14 days prior to shipment.",
-      "RNATT >= 0.5 IU/ml mandatory from high-risk countries (exempt for MOCCAE's 52 low-risk countries).",
+      "RNATT >= 0.5 IU/ml mandatory from high-risk countries (exempt for MOCCAE's 51 low-risk countries).",
       "16 dog breeds banned from import (except certified service/emotional support/medical dogs); Bengal & Serval cats need 5th-generation pedigree.",
       "Transport per IATA Live Animals Regulations; all flights terminating in Dubai (DXB) on Emirates require manifested cargo via Emirates SkyCargo."
     ],
@@ -4564,7 +4564,7 @@
     "id": "CR",
     "name": "Costa Rica",
     "page_url": "/countries/costa-rica.html",
-    "scope_as_stated": "Costa Rica (SENASA) asks for an official health certificate: from the United States, a certificate issued by a USDA-accredited veterinarian and endorsed by USDA APHIS, which accepts digital endorsement through VEHCS. Dogs and cats are examined within 2 weeks of departure and treated against internal and external parasites within 15 days before export; dogs and cats over 3 months need a valid rabies vaccine. A pet travelling with its owner in the cabin or as checked baggage needs no prior import permit, and SENASA publishes no quarantine and no rabies antibody test for entry from the United States. For the return, Costa Rica is not on the CDC high-risk list, but USDA APHIS lists Costa Rica as affected by screwworm, so every dog needs a screwworm certificate issued within 5 days before shipment.",
+    "scope_as_stated": "Costa Rica (SENASA) asks for an official health certificate: from the United States, a certificate issued by a USDA-accredited veterinarian and endorsed by USDA APHIS, which accepts digital endorsement through VEHCS. Dogs and cats are examined within 2 weeks of departure and treated against internal and external parasites within 15 days before export; The SENASA instruction says treatment within the 15 days prior to exportation. A SENASA news item says treatment within the 15 days before arrival in Costa Rica. Our advice, not an official rule: treat within the 15 days before arrival. dogs and cats over 3 months need a valid rabies vaccine. A pet travelling with its owner in the cabin or as checked baggage needs no prior import permit, and SENASA publishes no quarantine and no rabies antibody test for entry from the United States. For the return, Costa Rica is not on the CDC high-risk list, but USDA APHIS lists Costa Rica as affected by screwworm, so every dog needs a screwworm certificate issued within 5 days before shipment.",
     "requirements_keys": [
       "microchip",
       "rabies_vaccine",

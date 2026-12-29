@@ -434,9 +434,9 @@
     "CA": {
       "name": "Canada (CFIA)",
       "wait": 0,
-      "note": "Personal dogs: rabies certificate. Cats 3 months or older: rabies certificate, or RNATT, or 6-month residence in a rabies-free country.",
+      "note": "Personal dogs: rabies certificate. Cats 3 months or older: a veterinary certificate (English or French) showing a current rabies vaccination. From a country recognised as free of rabies, the alternative is a veterinary certificate stating that the cat has been in the exporting country since birth or for at least 6 months immediately before shipment to Canada, plus documentation from the competent government authority stating that rabies has not occurred in the country of origin for at least 6 months immediately before shipment. The rabies antibody test (RNATT) is not a general alternative: it applies only to a documented medical exemption, with a written request that includes an Application for Permit to Import. Under 3 months: proof of the cat's age is required. Rabies certificate validity: the duration of immunity written on the certificate; otherwise it is considered valid for 1 year from the date of vaccination. For a departure from the United States, USDA APHIS says the certificate must prove vaccination within 3 years of importation into Canada.",
       "titer_required": {
-        "value": "dogs: no; cats: optional alternative to a rabies certificate",
+        "value": "dogs: no; cats: RNATT only for a documented medical exemption with a permit application, not a general alternative",
         "verified": true,
         "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets",
         "checked": "2026-11-06"
