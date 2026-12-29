@@ -1360,13 +1360,29 @@ window.PCC_TEXT_I18N = {
     "ja": "8か月以上の個人所有の犬には不要です。8か月未満の無同伴の犬：72時間以内の獣医発行の健康証明書。",
     "ko": "생후 8개월 이상 개인 반려견 불필요; 생후 8개월 미만 비동반 반려견: 72시간 이내 수의사 건강증명서 필요."
   },
-  "Not required now; required for SPSIC applications from 1 January 2027": {
-    "fr": "Non exigé actuellement ; exigé pour les demandes de SPSIC à partir du 1er janvier 2027",
-    "de": "Derzeit nicht erforderlich; ab dem 1. Januar 2027 für SPSIC-Anträge erforderlich",
-    "es": "No es obligatorio ahora; será obligatorio para las solicitudes de SPSIC a partir del 1 de enero de 2027",
-    "it": "Non richiesto ora; richiesto per le domande di SPSIC a partire dal 1° gennaio 2027",
-    "ja": "現在は不要。2027年1月1日以降のSPSIC申請に必要",
-    "ko": "현재 불필요; 2027년 1월 1일부터 SPSIC 신청 시 필수"
+  "No titer to enter the Philippines until 31 December 2026. For SPSIC applications from 1 January 2027: RNATT (FAVN or RFFIT) ≥ 0.5 IU/ml required, whatever the country of origin. Implant the microchip before the titer; draw blood at least 30 days after the initial rabies vaccination; pet at least 18 weeks old at application. Exception: an SPSIC approved on or before 31 December 2026 remains usable within its 60-day validity without a titer.": {
+    "fr": "Aucun titrage exigé pour entrer aux Philippines jusqu’au 31 décembre 2026. Pour les demandes de SPSIC à partir du 1er janvier 2027 : RNATT (FAVN ou RFFIT) ≥ 0,5 UI/ml exigé, quel que soit le pays d’origine. Puce implantée avant le titrage ; prise de sang au moins 30 jours après la première vaccination antirabique ; animal âgé d’au moins 18 semaines à la demande. Exception : un SPSIC approuvé au plus tard le 31 décembre 2026 reste utilisable pendant sa validité de 60 jours sans titrage.",
+    "de": "Bis 31. Dezember 2026 ist für die Einreise auf die Philippinen kein Antikörpertiter erforderlich. Für SPSIC-Anträge ab 1. Januar 2027: RNATT (FAVN oder RFFIT) ≥ 0,5 IE/ml erforderlich, unabhängig vom Herkunftsland. Mikrochip vor dem Titertest einsetzen; Blutentnahme mindestens 30 Tage nach der ersten Tollwutimpfung; Tier bei Antragstellung mindestens 18 Wochen alt. Ausnahme: Ein bis spätestens 31. Dezember 2026 genehmigtes SPSIC bleibt innerhalb seiner 60-tägigen Gültigkeit ohne Titertest nutzbar.",
+    "es": "No se exige titulación para entrar en Filipinas hasta el 31 de diciembre de 2026. Para solicitudes de SPSIC desde el 1 de enero de 2027: RNATT (FAVN o RFFIT) ≥ 0,5 UI/ml obligatorio, cualquiera que sea el país de origen. Implante el microchip antes de la titulación; extracción de sangre al menos 30 días después de la primera vacuna antirrábica; animal de al menos 18 semanas al solicitar. Excepción: un SPSIC aprobado el 31 de diciembre de 2026 o antes sigue siendo válido durante sus 60 días de vigencia sin titulación.",
+    "it": "Nessuna titolazione richiesta per entrare nelle Filippine fino al 31 dicembre 2026. Per le domande SPSIC dal 1° gennaio 2027: RNATT (FAVN o RFFIT) ≥ 0,5 UI/ml obbligatorio, qualunque sia il paese di origine. Microchip impiantato prima della titolazione; prelievo almeno 30 giorni dopo la prima vaccinazione antirabbica; animale di almeno 18 settimane al momento della domanda. Eccezione: un SPSIC approvato entro il 31 dicembre 2026 resta utilizzabile per i suoi 60 giorni di validità senza titolazione.",
+    "ja": "2026年12月31日まで、フィリピン入国に抗体価検査は不要です。2027年1月1日以降の SPSIC 申請では、出発国にかかわらず RNATT（FAVNまたはRFFIT）0.5 IU/ml以上が必要です。抗体価検査前にマイクロチップを装着し、初回狂犬病予防接種から少なくとも30日後に採血してください。申請時に生後18週以上である必要があります。例外：2026年12月31日までに承認された SPSIC は、60日間の有効期限内であれば抗体価検査なしで使用できます。",
+    "ko": "2026년 12월 31일까지 필리핀 입국 시 항체가 검사가 필요하지 않습니다. 2027년 1월 1일부터 SPSIC 신청 시 출발 국가와 관계없이 RNATT (FAVN 또는 RFFIT) 0.5 IU/ml 이상이 필요합니다. 항체가 검사 전에 마이크로칩을 삽입하고, 1차 광견병 예방접종 후 최소 30일이 지나 채혈해야 하며, 신청 시 생후 18주 이상이어야 합니다. 예외: 2026년 12월 31일까지 승인된 SPSIC는 60일 유효기간 내에 항체가 검사 없이 사용할 수 있습니다."
+  },
+  "No titer to enter through 31 December 2026. From 1 January 2027, SPSIC applications require an RNATT (FAVN or RFFIT) ≥ 0.5 IU/ml, whatever the country of origin: microchip before the titer, blood drawn at least 30 days after the initial rabies vaccination, pet at least 18 weeks old at application. Exception: an SPSIC approved on or before 31 December 2026 remains usable within its 60-day validity without a titer.": {
+    "fr": "Aucun titrage exigé pour entrer jusqu’au 31 décembre 2026. À partir du 1er janvier 2027, les demandes de SPSIC exigent un RNATT (FAVN ou RFFIT) ≥ 0,5 UI/ml, quel que soit le pays d’origine : puce avant le titrage, prise de sang au moins 30 jours après la première vaccination antirabique, animal âgé d’au moins 18 semaines à la demande. Exception : un SPSIC approuvé au plus tard le 31 décembre 2026 reste utilisable pendant sa validité de 60 jours sans titrage.",
+    "de": "Bis einschließlich 31. Dezember 2026 kein Titertest für die Einreise erforderlich. Ab 1. Januar 2027 erfordern SPSIC-Anträge einen RNATT (FAVN oder RFFIT) ≥ 0,5 IE/ml, unabhängig vom Herkunftsland: Mikrochip vor dem Titertest, Blutentnahme mindestens 30 Tage nach der ersten Tollwutimpfung, Tier bei Antragstellung mindestens 18 Wochen alt. Ausnahme: Ein bis spätestens 31. Dezember 2026 genehmigtes SPSIC bleibt innerhalb seiner 60-tägigen Gültigkeit ohne Titertest nutzbar.",
+    "es": "No se exige titulación para entrar hasta el 31 de diciembre de 2026 inclusive. Desde el 1 de enero de 2027, las solicitudes de SPSIC requieren un RNATT (FAVN o RFFIT) ≥ 0,5 UI/ml, cualquiera que sea el país de origen: microchip antes de la titulación, extracción de sangre al menos 30 días después de la primera vacuna antirrábica y animal de al menos 18 semanas al solicitar. Excepción: un SPSIC aprobado el 31 de diciembre de 2026 o antes sigue siendo válido durante sus 60 días de vigencia sin titulación.",
+    "it": "Nessuna titolazione richiesta per entrare fino al 31 dicembre 2026 incluso. Dal 1° gennaio 2027, le domande SPSIC richiedono un RNATT (FAVN o RFFIT) ≥ 0,5 UI/ml, qualunque sia il paese di origine: microchip prima della titolazione, prelievo almeno 30 giorni dopo la prima vaccinazione antirabbica, animale di almeno 18 settimane al momento della domanda. Eccezione: un SPSIC approvato entro il 31 dicembre 2026 resta utilizzabile per i suoi 60 giorni di validità senza titolazione.",
+    "ja": "2026年12月31日まで、入国時の抗体価検査は不要です。 2027年1月1日以降の SPSIC 申請では、出発国にかかわらず RNATT（FAVNまたはRFFIT）0.5 IU/ml 以上が必要です。検査前にマイクロチップを装着し、初回狂犬病予防接種から少なくとも30日後に採血し、申請時に生後18週以上である必要があります。 例外：2026年12月31日までに承認された SPSIC は、60日間の有効期限内であれば抗体価検査なしで使用できます。",
+    "ko": "2026년 12월 31일까지 입국 시 항체가 검사가 필요하지 않습니다. 2027년 1월 1일부터 SPSIC 신청 시 출발 국가와 관계없이 RNATT (FAVN 또는 RFFIT) 0.5 IU/ml 이상이 필요합니다. 검사 전에 마이크로칩을 삽입하고, 1차 광견병 예방접종 후 최소 30일이 지나 채혈해야 하며, 신청 시 생후 18주 이상이어야 합니다. 예외: 2026년 12월 31일까지 승인된 SPSIC는 60일 유효기간 내에 항체가 검사 없이 사용할 수 있습니다."
+  },
+  "Titer required for SPSIC applications from 1 January 2027: RNATT (FAVN or RFFIT) ≥ 0.5 IU/ml, whatever the country of origin. Microchip before the titer; blood drawn at least 30 days after the initial rabies vaccination; pet at least 18 weeks old at application. Exception: an SPSIC approved on or before 31 December 2026 remains usable within its 60-day validity without a titer.": {
+    "fr": "Titrage exigé pour les demandes de SPSIC à partir du 1er janvier 2027 : RNATT (FAVN ou RFFIT) ≥ 0,5 UI/ml, quel que soit le pays d’origine. Puce avant le titrage ; prise de sang au moins 30 jours après la première vaccination antirabique ; animal âgé d’au moins 18 semaines à la demande. Exception : un SPSIC approuvé au plus tard le 31 décembre 2026 reste utilisable pendant sa validité de 60 jours sans titrage.",
+    "de": "Titertest erforderlich für SPSIC-Anträge ab 1. Januar 2027: RNATT (FAVN oder RFFIT) ≥ 0,5 IE/ml, unabhängig vom Herkunftsland. Mikrochip vor dem Titertest; Blutentnahme mindestens 30 Tage nach der ersten Tollwutimpfung; Tier bei Antragstellung mindestens 18 Wochen alt. Ausnahme: Ein bis spätestens 31. Dezember 2026 genehmigtes SPSIC bleibt innerhalb seiner 60-tägigen Gültigkeit ohne Titertest nutzbar.",
+    "es": "Titulación obligatoria para solicitudes de SPSIC desde el 1 de enero de 2027: RNATT (FAVN o RFFIT) ≥ 0,5 UI/ml, cualquiera que sea el país de origen. Microchip antes de la titulación; extracción de sangre al menos 30 días después de la primera vacuna antirrábica; animal de al menos 18 semanas al solicitar. Excepción: un SPSIC aprobado el 31 de diciembre de 2026 o antes sigue siendo válido durante sus 60 días de vigencia sin titulación.",
+    "it": "Titolazione obbligatoria per le domande SPSIC dal 1° gennaio 2027: RNATT (FAVN o RFFIT) ≥ 0,5 UI/ml, qualunque sia il paese di origine. Microchip prima della titolazione; prelievo almeno 30 giorni dopo la prima vaccinazione antirabbica; animale di almeno 18 settimane al momento della domanda. Eccezione: un SPSIC approvato entro il 31 dicembre 2026 resta utilizzabile per i suoi 60 giorni di validità senza titolazione.",
+    "ja": "2027年1月1日以降の SPSIC 申請では抗体価検査が必要です。出発国にかかわらず RNATT（FAVNまたはRFFIT）0.5 IU/ml 以上。検査前にマイクロチップを装着し、初回狂犬病予防接種から少なくとも30日後に採血し、申請時に生後18週以上である必要があります。 例外：2026年12月31日までに承認された SPSIC は、60日間の有効期限内であれば抗体価検査なしで使用できます。",
+    "ko": "2027년 1월 1일부터 SPSIC 신청 시 항체가 검사가 필요합니다. 출발 국가와 관계없이 RNATT (FAVN 또는 RFFIT) 0.5 IU/ml 이상이어야 합니다. 검사 전에 마이크로칩을 삽입하고, 1차 광견병 예방접종 후 최소 30일이 지나 채혈해야 하며, 신청 시 생후 18주 이상이어야 합니다. 예외: 2026년 12월 31일까지 승인된 SPSIC는 60일 유효기간 내에 항체가 검사 없이 사용할 수 있습니다."
   },
   "Not required.": {
     "fr": "Non exigé.",
@@ -1600,13 +1616,13 @@ window.PCC_TEXT_I18N = {
     "ja": "あらゆる年齢の犬および猫に必要です。ISO 11784/11785。その他のマイクロチップについては、輸入者がリーダーを持参する必要があります。",
     "ko": "전 연령 반려견·반려묘 필수; ISO 11784/11785 규격. 비표준 칩은 수입자가 직접 판독기를 지참해야 합니다."
   },
-  "Required. From 1 January 2027: ISO-compatible microchip implanted before the RNATT blood draw.": {
-    "fr": "Obligatoire. À partir du 1er janvier 2027 : puce compatible ISO implantée avant la prise de sang RNATT.",
-    "de": "Erforderlich. Ab dem 1. Januar 2027: ISO-kompatibler Mikrochip, der vor der RNATT-Blutentnahme implantiert wurde.",
-    "es": "Obligatorio. A partir del 1 de enero de 2027: microchip compatible con ISO implantado antes de la extracción de sangre para el RNATT.",
-    "it": "Obbligatorio. Dal 1° gennaio 2027: microchip compatibile ISO impiantato prima del prelievo ematico per il test RNATT.",
-    "ja": "必須。2027年1月1日以降：RNATT採血前にISO適合のマイクロチップを埋め込むこと。",
-    "ko": "필수. 2027년 1월 1일부터: RNATT 채혈 전 ISO 호환 마이크로칩 이식 필수."
+  "Required. From 1 January 2027: microchip implanted before the RNATT blood draw.": {
+    "fr": "Obligatoire. À partir du 1er janvier 2027 : puce implantée avant la prise de sang RNATT.",
+    "de": "Erforderlich. Ab dem 1. Januar 2027: Mikrochip, der vor der RNATT-Blutentnahme implantiert wurde.",
+    "es": "Obligatorio. A partir del 1 de enero de 2027: microchip implantado antes de la extracción de sangre para el RNATT.",
+    "it": "Obbligatorio. Dal 1° gennaio 2027: microchip impiantato prima del prelievo ematico per il test RNATT.",
+    "ja": "必須。2027年1月1日以降：RNATT 採血前にマイクロチップを埋め込むこと。",
+    "ko": "필수. 2027년 1월 1일부터: RNATT 채혈 전에 마이크로칩 이식 필수."
   },
   "Requirements depend on the countries the dog has been in during the 6 months before entry": {
     "fr": "Les exigences dépendent des pays où le chien a séjourné au cours des 6 mois avant l’entrée",

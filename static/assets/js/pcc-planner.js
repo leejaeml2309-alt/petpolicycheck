@@ -462,6 +462,16 @@
     }
     return h + '</td></tr>';
   }
+  function phPlannerEntry(entry) {
+    if (!entry || !entry.titer_test || !entry.titer_test.value || typeof entry.titer_test.value !== 'object') return entry;
+    var phDate = /^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(st.date || '') ? st.date : iso(today());
+    var phAfter = phDate >= '2027-01-01';
+    var phValue = Object.assign({}, entry.titer_test.value, {
+      required: phAfter,
+      condition: phAfter ? "Titer required for SPSIC applications from 1 January 2027: RNATT (FAVN or RFFIT) ≥ 0.5 IU/ml, whatever the country of origin. Microchip before the titer; blood drawn at least 30 days after the initial rabies vaccination; pet at least 18 weeks old at application. Exception: an SPSIC approved on or before 31 December 2026 remains usable within its 60-day validity without a titer." : "No titer to enter through 31 December 2026. From 1 January 2027, SPSIC applications require an RNATT (FAVN or RFFIT) ≥ 0.5 IU/ml, whatever the country of origin: microchip before the titer, blood drawn at least 30 days after the initial rabies vaccination, pet at least 18 weeks old at application. Exception: an SPSIC approved on or before 31 December 2026 remains usable within its 60-day validity without a titer."
+    });
+    return Object.assign({}, entry, { titer_test: Object.assign({}, entry.titer_test, { value: phValue }) });
+  }
   function rulesTable(obj, prefix, sources) {
     var keys = Object.keys(obj || {});
     keys.sort(function (a, b) { var ia = RULE_ORDER.indexOf(a), ib = RULE_ORDER.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
@@ -497,7 +507,7 @@
     var h;
     if (entry) {
       h = '<p class="pl2-rh">' + esc(t('x.entry', { country: dn, pet: t(st.species) })) + (D.authority ? ' <small>' + esc(D.authority) + '</small>' : '') + '</p>' +
-        '<p class="pl2-rnote">' + esc(t('x.entrynote')) + '</p>' + rulesTable(entry, 'f.', D.sources);
+        '<p class="pl2-rnote">' + esc(t('x.entrynote')) + '</p>' + rulesTable(st.to === 'PH' ? phPlannerEntry(entry) : entry, 'f.', D.sources);
       if (D.note) h += '<p class="pl2-rnote">' + esc(typeof D.note === 'string' ? D.note : '') + '</p>';
     } else {
       h = '<div class="pl2-unv"><p class="pl2-alert is-info pl2-unv-msg"><b>' + esc(t('u.title')) + '</b> ' + esc(t('u.text', { from: st.from, country: dn })) + '</p></div>';
@@ -754,7 +764,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     var D = R.destinations && R.destinations[st.to];
     var entry = D && D.entry && D.entry[st.species];
     if (entry) {
-      h += '<p class="pl2-rh" data-part="entry">' + esc(t('x.entry', { country: destName(st.to), pet: t(st.species) })) + (D.authority ? ' <small>' + esc(D.authority) + '</small>' : '') + '</p>' + rulesTable(entry, 'f.', D.sources);
+      h += '<p class="pl2-rh" data-part="entry">' + esc(t('x.entry', { country: destName(st.to), pet: t(st.species) })) + (D.authority ? ' <small>' + esc(D.authority) + '</small>' : '') + '</p>' + rulesTable(st.to === 'PH' ? phPlannerEntry(entry) : entry, 'f.', D.sources);
     }
     var oc = originCountry(st.from), X = oc && R.origin_export && R.origin_export[oc];
     if (X && X.rules) h += '<p class="pl2-rh" data-part="exit">' + esc(t('x.exit', { from: st.from })) + (X.authority ? ' <small>' + esc(X.authority) + '</small>' : '') + '</p>' + rulesTable(X.rules, 'f.', X.sources);
@@ -1388,7 +1398,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       var D15 = R.destinations && R.destinations[st.to], E15 = D15 && D15.entry && D15.entry[st.species];
       var oc15 = originCountry(st.from), X15 = oc15 && R.origin_export && R.origin_export[oc15];
       var hp = '<div class="pl2-plan p15-plan-country" id="pl2-plan">';
-      if (E15) hp += '<p class="pl2-rh" data-part="entry">' + esc(t('x.entry', { country: destName(st.to), pet: t(st.species) })) + (D15.authority ? ' <small>' + esc(D15.authority) + '</small>' : '') + '</p>' + rulesTable(E15, 'f.', D15.sources);
+      if (E15) hp += '<p class="pl2-rh" data-part="entry">' + esc(t('x.entry', { country: destName(st.to), pet: t(st.species) })) + (D15.authority ? ' <small>' + esc(D15.authority) + '</small>' : '') + '</p>' + rulesTable(st.to === 'PH' ? phPlannerEntry(E15) : E15, 'f.', D15.sources);
       if (X15 && X15.rules) hp += '<p class="pl2-rh" data-part="exit">' + esc(t('x.exit', { from: st.from })) + (X15.authority ? ' <small>' + esc(X15.authority) + '</small>' : '') + '</p>' + rulesTable(X15.rules, 'f.', X15.sources);
       h += hp + '</div>';
     }
@@ -1495,7 +1505,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   }
   function getJSON(u) { return fetch(u, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
   function getOpt(u) { return getJSON(u).catch(function () { return null; }); }
-  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261226ma1'), getJSON('/airlines/data/compare-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-airports.json?v=20261226ma1'), getOpt('/assets/data/pcc-countries.json?v=20261226ma1'), getOpt('/assets/data/pcc-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-country-airlines.json?v=20261226ma1'), loadDirect(), getOpt('/assets/data/pcc-departure-countries.json?v=20261226a100'), getOpt('/assets/data/pcc-airport-operators.json?v=20261215p20'), getOpt('/assets/data/cabin-class.json?v=20261226a100'), getOpt('/assets/data/airline-zones.json?v=20261226a100'), getOpt('/assets/data/pcc-fx-rates.json?v=20261217c3')]).then(function (x) {
+  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261229ph1'), getJSON('/airlines/data/compare-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-airports.json?v=20261226ma1'), getOpt('/assets/data/pcc-countries.json?v=20261226ma1'), getOpt('/assets/data/pcc-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-country-airlines.json?v=20261226ma1'), loadDirect(), getOpt('/assets/data/pcc-departure-countries.json?v=20261226a100'), getOpt('/assets/data/pcc-airport-operators.json?v=20261215p20'), getOpt('/assets/data/cabin-class.json?v=20261226a100'), getOpt('/assets/data/airline-zones.json?v=20261226a100'), getOpt('/assets/data/pcc-fx-rates.json?v=20261217c3')]).then(function (x) {
     CAX = x[5]; DRX = x[6]; DPX = x[7]; CLX = x[9]; ZNX = x[10]; OPX = x[8]; if (window.PCCAirlineFilter.setZones) window.PCCAirlineFilter.setZones(ZNX);
     R = x[0]; APX = x[2]; CTX = x[3]; ALX = x[4];
     if (window.PCCCompare && window.PCCCompare.setFx) window.PCCCompare.setFx(x[x.length - 1]);

@@ -2183,8 +2183,8 @@
     "requirements": {
       "microchip": {
         "required": true,
-        "as_stated": "Identify the dog or cat with a microchip (ISO-compatible microchip implanted before the RNATT blood draw from 1 January 2027).",
-        "standard": "ISO-compatible microchip",
+        "as_stated": "Identify the dog or cat with a microchip (implanted before the RNATT blood draw from 1 January 2027).",
+        "standard": "Microchip",
         "applies_to": null,
         "timings": [],
         "entries": []
@@ -2233,7 +2233,7 @@
       },
       "titer_test": {
         "required": null,
-        "as_stated": "Not required before 1 January 2027. From 1 January 2027: RNATT (FAVN or RFFIT only) >= 0.5 IU/ml required, blood drawn at least 30 days after primary/late rabies vaccination; remains valid for life if later rabies boosters are kept on time.",
+        "as_stated": "No titer to enter the Philippines until 31 December 2026. For SPSIC applications from 1 January 2027: RNATT (FAVN or RFFIT) ≥ 0.5 IU/ml required, whatever the country of origin. Implant the microchip before the titer; draw blood at least 30 days after the initial rabies vaccination; pet at least 18 weeks old at application. Exception: an SPSIC approved on or before 31 December 2026 remains usable within its 60-day validity without a titer. A satisfactory result remains valid for life if later rabies boosters are kept on time.",
         "standard": null,
         "applies_to": "Dogs and cats",
         "timings": [],
@@ -2320,18 +2320,18 @@
       {
         "id": "current_rules",
         "label": "Arrival before 1 January 2027",
-        "summary": "Microchip, rabies + core vaccines >=14 days before SPSIC application, min age 4 months, no RNATT, SPSIC via InterCommerce (~11 working days)."
+        "summary": "Microchip, rabies + core vaccines >=14 days before SPSIC application, min age 4 months, no RNATT until 31 December 2026, SPSIC via InterCommerce (~11 working days)."
       },
       {
         "id": "rules_2027",
         "label": "Arrival from 1 January 2027",
-        "summary": "ISO microchip before RNATT blood draw, rabies at >=12 weeks, wait >=30 days then RNATT >=0.5 IU/ml (FAVN/RFFIT), min age 18 weeks at SPSIC application, IVHC within 10 days of export."
+        "summary": "Microchip before RNATT blood draw, rabies at >=12 weeks, wait >=30 days then RNATT >=0.5 IU/ml (FAVN/RFFIT) whatever the country of origin, min age 18 weeks at SPSIC application, IVHC within 10 days of export. Exception: an SPSIC approved on or before 31 December 2026 remains usable within its 60-day validity without a titer."
       }
     ],
     "official_rules_as_stated": [
       "Approved BAI SPSIC required before travel via InterCommerce (~11 working days processing).",
-      "Current rules: microchip, rabies + core vaccines >=14 days before application, min age 4 months, no RNATT, max 3 animals/year.",
-      "From 1 January 2027: ISO microchip, rabies >=12 weeks, RNATT >=0.5 IU/ml (FAVN/RFFIT) >=30 days after primary shot, IVHC within 10 days of export.",
+      "Current rules: microchip, rabies + core vaccines >=14 days before application, min age 4 months, no RNATT until 31 December 2026, max 3 animals/year.",
+      "From 1 January 2027: microchip before RNATT, rabies >=12 weeks, RNATT >=0.5 IU/ml (FAVN/RFFIT) >=30 days after primary shot, whatever the country of origin, IVHC within 10 days of export. Exception: an SPSIC approved on or before 31 December 2026 remains usable within its 60-day validity without a titer.",
       "Entry airports: MNL (Ninoy Aquino), CEB (Mactan-Cebu), CRK (Clark)."
     ],
     "official_source_urls": [

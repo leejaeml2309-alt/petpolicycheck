@@ -3457,7 +3457,7 @@
       "entry": {
         "dog": {
           "microchip": {
-            "value": "Required. From 1 January 2027: ISO-compatible microchip implanted before the RNATT blood draw.",
+            "value": "Required. From 1 January 2027: microchip implanted before the RNATT blood draw.",
             "verified": true,
             "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
             "checked": "2026-11-28",
@@ -3473,7 +3473,7 @@
           "titer_test": {
             "value": {
               "required": "conditional",
-              "condition": "Not required now; required for SPSIC applications from 1 January 2027",
+              "condition": "No titer to enter the Philippines until 31 December 2026. For SPSIC applications from 1 January 2027: RNATT (FAVN or RFFIT) ≥ 0.5 IU/ml required, whatever the country of origin. Implant the microchip before the titer; draw blood at least 30 days after the initial rabies vaccination; pet at least 18 weeks old at application. Exception: an SPSIC approved on or before 31 December 2026 remains usable within its 60-day validity without a titer.",
               "threshold_iu_ml": 0.5,
               "test": "FAVN or RFFIT",
               "sample_min_days_after_first_vaccination": 30
@@ -3549,7 +3549,7 @@
         },
         "cat": {
           "microchip": {
-            "value": "Required. From 1 January 2027: ISO-compatible microchip implanted before the RNATT blood draw.",
+            "value": "Required. From 1 January 2027: microchip implanted before the RNATT blood draw.",
             "verified": true,
             "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
             "checked": "2026-11-28",
@@ -3565,7 +3565,7 @@
           "titer_test": {
             "value": {
               "required": "conditional",
-              "condition": "Not required now; required for SPSIC applications from 1 January 2027",
+              "condition": "No titer to enter the Philippines until 31 December 2026. For SPSIC applications from 1 January 2027: RNATT (FAVN or RFFIT) ≥ 0.5 IU/ml required, whatever the country of origin. Implant the microchip before the titer; draw blood at least 30 days after the initial rabies vaccination; pet at least 18 weeks old at application. Exception: an SPSIC approved on or before 31 December 2026 remains usable within its 60-day validity without a titer.",
               "threshold_iu_ml": 0.5,
               "test": "FAVN or RFFIT",
               "sample_min_days_after_first_vaccination": 30

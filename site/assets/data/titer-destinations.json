@@ -669,12 +669,12 @@
     "PH": {
       "name": "Philippines (BAI)",
       "wait": 0,
-      "note": "RNATT not required now; required for SPSIC applications from 1 January 2027: ≥0.5 IU/ml (FAVN or RFFIT), blood draw at least 30 days after a first vaccination.",
+      "note": "No titer to enter the Philippines until 31 December 2026. For SPSIC applications from 1 January 2027: RNATT (FAVN or RFFIT) ≥ 0.5 IU/ml required, whatever the country of origin. Implant the microchip before the titer; draw blood at least 30 days after the initial rabies vaccination; pet at least 18 weeks old at application. Exception: an SPSIC approved on or before 31 December 2026 remains usable within its 60-day validity without a titer.",
       "titer_required": {
-        "value": "conditional: from 1 January 2027",
+        "value": "No titer to enter the Philippines until 31 December 2026. For SPSIC applications from 1 January 2027: RNATT (FAVN or RFFIT) ≥ 0.5 IU/ml required, whatever the country of origin. Implant the microchip before the titer; draw blood at least 30 days after the initial rabies vaccination; pet at least 18 weeks old at application. Exception: an SPSIC approved on or before 31 December 2026 remains usable within its 60-day validity without a titer.",
         "verified": true,
         "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
-        "checked": "2026-11-28"
+        "checked": "2026-12-29"
       },
       "threshold_iu_ml": {
         "value": 0.5,
