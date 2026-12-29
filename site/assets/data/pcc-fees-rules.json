@@ -3481,16 +3481,16 @@
             "label": "Official rule"
           },
           "import_permit": {
-            "value": "Approved SPSIC from BAI before travel (DA Trade System). Processing: 11 working days. Animal at least 4 months old at application. Maximum 3 animals per importer per year, or the same 3 animals more than once, identified by microchip. SPSIC valid 60 days, one shipment (BAI MC 38).",
+            "value": "Approved SPSIC from BAI before travel (DA Trade System). Processing: 11 working days. Animal at least 4 months old at application. Maximum 3 animals per importer per year, or the same 3 animals more than once, identified by microchip.",
             "verified": true,
             "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
             "checked": "2026-12-30",
             "label": "Official rule"
           },
           "health_certificate": {
-            "value": "Official veterinary health certificate at the port of entry; IVHC issued within 10 calendar days before importation (BAI MC 38). US origin: USDA-accredited vet issues it and APHIS endorses it.",
+            "value": "Official veterinary health certificate at the port of entry (IVHC). US origin: USDA-accredited vet issues it and APHIS endorses it.",
             "verified": true,
-            "source": "https://www.bai.gov.ph/Issuances/DownloadFile?Id=LI000730",
+            "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
             "checked": "2026-12-30",
             "label": "Official rule"
           },
@@ -3542,6 +3542,14 @@
             "source": null,
             "checked": "2026-12-15",
             "note": "Not confirmed on an official source during this pass."
+          },
+          "validity_advice": {
+            "value": "Check the validity dates on your approved SPSIC. Our precaution, not a confirmed current rule: travel within 60 days of approval and have the health certificate issued within 10 days before arrival. Confirm both with BAI.",
+            "verified": false,
+            "status": "advice",
+            "source": null,
+            "checked": "2026-12-30",
+            "label": "Precautionary advice, not a confirmed current rule"
           }
         },
         "cat": {
@@ -3570,16 +3578,16 @@
             "label": "Official rule"
           },
           "import_permit": {
-            "value": "Approved SPSIC from BAI before travel (DA Trade System). Processing: 11 working days. Animal at least 4 months old at application. Maximum 3 animals per importer per year, or the same 3 animals more than once, identified by microchip. SPSIC valid 60 days, one shipment (BAI MC 38).",
+            "value": "Approved SPSIC from BAI before travel (DA Trade System). Processing: 11 working days. Animal at least 4 months old at application. Maximum 3 animals per importer per year, or the same 3 animals more than once, identified by microchip.",
             "verified": true,
             "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
             "checked": "2026-12-30",
             "label": "Official rule"
           },
           "health_certificate": {
-            "value": "Official veterinary health certificate at the port of entry; IVHC issued within 10 calendar days before importation (BAI MC 38). US origin: USDA-accredited vet issues it and APHIS endorses it.",
+            "value": "Official veterinary health certificate at the port of entry (IVHC). US origin: USDA-accredited vet issues it and APHIS endorses it.",
             "verified": true,
-            "source": "https://www.bai.gov.ph/Issuances/DownloadFile?Id=LI000730",
+            "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
             "checked": "2026-12-30",
             "label": "Official rule"
           },
@@ -3631,6 +3639,14 @@
             "source": null,
             "checked": "2026-12-15",
             "note": "Not confirmed on an official source during this pass."
+          },
+          "validity_advice": {
+            "value": "Check the validity dates on your approved SPSIC. Our precaution, not a confirmed current rule: travel within 60 days of approval and have the health certificate issued within 10 days before arrival. Confirm both with BAI.",
+            "verified": false,
+            "status": "advice",
+            "source": null,
+            "checked": "2026-12-30",
+            "label": "Precautionary advice, not a confirmed current rule"
           }
         }
       },

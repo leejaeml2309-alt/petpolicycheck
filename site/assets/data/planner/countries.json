@@ -2235,18 +2235,12 @@
       },
       "health_certificate": {
         "required": true,
-        "as_stated": "Official veterinary health certificate at the port of entry; IVHC issued within 10 calendar days before importation (BAI MC 38). US origin: USDA-accredited vet issues it and APHIS endorses it.",
+        "as_stated": "Official veterinary health certificate at the port of entry (IVHC). US origin: USDA-accredited vet issues it and APHIS endorses it. Check the validity dates on your approved SPSIC. Our precaution, not a confirmed current rule: travel within 60 days of approval and have the health certificate issued within 10 days before arrival. Confirm both with BAI.",
         "standard": null,
         "applies_to": null,
-        "timings": [
-          {
-            "value": 10,
-            "unit": "days",
-            "as_stated": "within 10 calendar days before importation",
-            "context": "IVHC issuance window under BAI MC 38, Annex A Rev No. 1 (July 2026)."
-          }
-        ],
-        "entries": []
+        "timings": [],
+        "entries": [],
+        "verified": false
       },
       "endorsement": {
         "required": true,
@@ -2258,7 +2252,7 @@
       },
       "import_permit": {
         "required": true,
-        "as_stated": "Approved SPSIC from BAI before travel (DA Trade System). Processing: 11 working days. Animal at least 4 months old at application. Maximum 3 animals per importer per year, or the same 3 animals more than once, identified by microchip. SPSIC valid 60 days, one shipment (BAI MC 38).",
+        "as_stated": "Approved SPSIC from BAI before travel (DA Trade System). Processing: 11 working days. Animal at least 4 months old at application. Maximum 3 animals per importer per year, or the same 3 animals more than once, identified by microchip. Check the validity dates on your approved SPSIC. Our precaution, not a confirmed current rule: travel within 60 days of approval and have the health certificate issued within 10 days before arrival. Confirm both with BAI.",
         "standard": null,
         "applies_to": null,
         "timings": [
@@ -2267,15 +2261,10 @@
             "unit": "working_days",
             "as_stated": "11 working days",
             "context": "BAI SPSIC processing lead time."
-          },
-          {
-            "value": 60,
-            "unit": "days",
-            "as_stated": "60 days",
-            "context": "SPSIC validity period."
           }
         ],
-        "entries": []
+        "entries": [],
+        "verified": false
       },
       "quarantine": {
         "required": null,
@@ -2333,13 +2322,18 @@
       "https://www.bai.gov.ph/Stakeholders/PetImport",
       "https://www.facebook.com/BAI.VQS.R12/posts/-public-advisorythe-implementation-of-bai-memorandum-circular-no-60-series-of-20/1046441075148091/",
       "https://www.bai.gov.ph/Stakeholders/NewPetImport",
-      "https://www.bai.gov.ph/Issuances/DownloadFile?Id=LI000730",
       "https://www.intercommerce.com.ph/registrationbai.asp",
       "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-philippines"
     ],
     "verified_date": "2026-12-30",
     "verification_status": "verified",
-    "verification_as_stated": "Checked 30 December 2026 against BAI (Department of Agriculture) and USDA APHIS. The BAI page on MC 60 still shows 1 January 2027."
+    "verification_as_stated": "Checked 30 December 2026 against BAI (Department of Agriculture) and USDA APHIS. The BAI page on MC 60 still shows 1 January 2027.",
+    "precautionary_advice": {
+      "value": "Check the validity dates on your approved SPSIC. Our precaution, not a confirmed current rule: travel within 60 days of approval and have the health certificate issued within 10 days before arrival. Confirm both with BAI.",
+      "verified": false,
+      "status": "advice",
+      "label": "Precautionary advice, not a confirmed current rule"
+    }
   },
   {
     "id": "south-korea",

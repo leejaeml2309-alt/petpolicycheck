@@ -421,7 +421,7 @@
   /* ---------- not verified ---------- */
 
   /* ---------- entry / exit rules from R.destinations and R.origin_export (15/12/2026 data) ---------- */
-  var RULE_ORDER = ['microchip', 'rabies_vaccine', 'rabies_wait', 'titer_test', 'health_certificate', 'endorsement', 'import_permit', 'quarantine', 'parasite_treatment', 'banned_breeds', 'cabin_into', 'key_deadlines'];
+  var RULE_ORDER = ['microchip', 'rabies_vaccine', 'rabies_wait', 'titer_test', 'health_certificate', 'endorsement', 'import_permit', 'quarantine', 'parasite_treatment', 'banned_breeds', 'cabin_into', 'key_deadlines', 'validity_advice'];
   function fmtDate(s) { var m = /^(\d{4}-\d{2}-\d{2})(?:[ T].*)?$/.exec(String(s || '')); var d = m ? parseD(m[1]) : null; return d ? fmtD(d) : esc(s || ''); }
   function valText(v) {
     if (v == null) return '';
@@ -462,12 +462,24 @@
     }
     return h + '</td></tr>';
   }
+  function ruleOrAdvice(obj, prefix, sources, k) {
+    var f = obj[k];
+    if (k === 'validity_advice' && f && f.value) {
+      return '<tr data-rule="validity_advice"><th scope="row">' + esc(tAdvice('label')) + '</th><td>' +
+        esc(f.value) + '<span class="pl2-v is-chk pl2-rv">' + esc(t('x.unverified')) + '</span></td></tr>';
+    }
+    return ruleRow(t(prefix + k), f, sources, k);
+  }
+  function tAdvice() {
+    var labels = {"en": "Permit validity and health certificate timing", "fr": "Validité du permis et date du certificat sanitaire", "es": "Validez del permiso y fecha del certificado sanitario", "de": "Gültigkeit der Genehmigung und Datum des Gesundheitszeugnisses", "it": "Validità del permesso e data del certificato sanitario", "ja": "許可証の有効期限と健康証明書の発行時期", "ko": "허가증 유효 기간 및 건강증명서 발급 시기"};
+    return labels[LANG] || labels.en;
+  }
   function rulesTable(obj, prefix, sources) {
     var keys = Object.keys(obj || {});
     keys.sort(function (a, b) { var ia = RULE_ORDER.indexOf(a), ib = RULE_ORDER.indexOf(b); return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib); });
     return '<table class="pl2-tbl pl2-rules"><tbody>' + keys.map(function (k) {
       var lab = t(prefix + k); if (lab === prefix + k) lab = k.replace(/_/g, ' ');
-      return ruleRow(lab, obj[k], sources, k);
+      return ruleOrAdvice(obj, prefix, sources, k);
     }).join('') + '</tbody></table>';
   }
   function originCountry(f) {
@@ -1495,7 +1507,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   }
   function getJSON(u) { return fetch(u, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
   function getOpt(u) { return getJSON(u).catch(function () { return null; }); }
-  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261230ph3'), getJSON('/airlines/data/compare-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-airports.json?v=20261226ma1'), getOpt('/assets/data/pcc-countries.json?v=20261226ma1'), getOpt('/assets/data/pcc-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-country-airlines.json?v=20261226ma1'), loadDirect(), getOpt('/assets/data/pcc-departure-countries.json?v=20261226a100'), getOpt('/assets/data/pcc-airport-operators.json?v=20261215p20'), getOpt('/assets/data/cabin-class.json?v=20261226a100'), getOpt('/assets/data/airline-zones.json?v=20261226a100'), getOpt('/assets/data/pcc-fx-rates.json?v=20261217c3')]).then(function (x) {
+  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261230ph4'), getJSON('/airlines/data/compare-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-airports.json?v=20261226ma1'), getOpt('/assets/data/pcc-countries.json?v=20261226ma1'), getOpt('/assets/data/pcc-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-country-airlines.json?v=20261226ma1'), loadDirect(), getOpt('/assets/data/pcc-departure-countries.json?v=20261226a100'), getOpt('/assets/data/pcc-airport-operators.json?v=20261215p20'), getOpt('/assets/data/cabin-class.json?v=20261226a100'), getOpt('/assets/data/airline-zones.json?v=20261226a100'), getOpt('/assets/data/pcc-fx-rates.json?v=20261217c3')]).then(function (x) {
     CAX = x[5]; DRX = x[6]; DPX = x[7]; CLX = x[9]; ZNX = x[10]; OPX = x[8]; if (window.PCCAirlineFilter.setZones) window.PCCAirlineFilter.setZones(ZNX);
     R = x[0]; APX = x[2]; CTX = x[3]; ALX = x[4];
     if (window.PCCCompare && window.PCCCompare.setFx) window.PCCCompare.setFx(x[x.length - 1]);
