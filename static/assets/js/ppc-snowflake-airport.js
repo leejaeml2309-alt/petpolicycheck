@@ -69,6 +69,8 @@
       svg.setAttribute("data-active-layout", k);
       planes.forEach(function (a) {
         var p = a.querySelector("g[data-row]"), t = a.querySelector(".sf-lab");
+        var pad = a.querySelector(".sf-pad[data-pad]");
+        if (pad) pad.setAttribute("r", pad.getAttribute("data-pad").split(" ")[["row", "col", "tiny"].indexOf(k)]);
         if (p) p.setAttribute("transform", p.getAttribute("data-" + k));
         if (t) {
           var v = t.getAttribute("data-" + k).split(" ");
