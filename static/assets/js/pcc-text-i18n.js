@@ -1832,13 +1832,13 @@ window.PCC_TEXT_I18N = {
     "ja": "90日未満：狂犬病ワクチンの接種または抗体検査は不要ですが、マイクロチップと政府発行の証明書は引き続き必要です",
     "ko": "생후 90일 미만: 광견병 예방접종 및 항체가 검사 불필요, 단 마이크로칩 및 정부 증명서는 필수"
   },
-  "Unlisted origin: sample 30+ days after vaccination, then 3 months wait": {
-    "fr": "Origine non listée : prélèvement 30 jours ou plus après la vaccination, puis 3 mois d’attente",
-    "de": "Nicht aufgeführter Herkunftsort: Probenahme 30 Tage nach der Impfung, dann 3 Monate Wartezeit",
-    "es": "Origen no incluido en la lista: tomar una muestra más de 30 días después de la vacunación y, a continuación, esperar 3 meses",
-    "it": "Provenienza non in elenco: prelievo del campione oltre 30 giorni dopo la vaccinazione, quindi 3 mesi di attesa",
-    "ja": "リストにない出発地：ワクチン接種後30日以上経過した時点でサンプルを採取し、その後3か月間待機",
-    "ko": "미지정국 출발: 예방접종 후 30일 이상 경과하여 채혈, 이후 3개월 대기"
+  "Unlisted origin: sample 30+ days after vaccination, not less than 90 days before the date of issue of the animal health certificate": {
+    "fr": "Origine non listée : prélèvement 30 jours ou plus après la vaccination, au moins 90 jours avant la date de délivrance du certificat sanitaire",
+    "de": "Nicht aufgeführter Herkunftsort: Probenahme 30 Tage nach der Impfung, mindestens 90 Tage vor dem Ausstellungsdatum der Tiergesundheitsbescheinigung",
+    "es": "Origen no incluido en la lista: tomar una muestra más de 30 días después de la vacunación al menos 90 días antes de la fecha de expedición del certificado zoosanitario",
+    "it": "Provenienza non in elenco: prelievo del campione oltre 30 giorni dopo la vaccinazione, almeno 90 giorni prima della data di rilascio del certificato sanitario",
+    "ja": "リストにない出発地：ワクチン接種後30日以上経過した時点でサンプルを採取し、動物衛生証明書の発行日の少なくとも90日前までに採血",
+    "ko": "미지정국 출발: 예방접종 후 30일 이상 경과하여 채혈, 동물건강증명서 발급일로부터 최소 90일 전에 채혈"
   },
   "Vaccinated against rabies more than one month but within 12 months before embarkation; dogs more than 3 months old at vaccination.": {
     "fr": "Vacciné contre la rage plus d’un mois mais moins de 12 mois avant l’embarquement ; chiens de plus de 3 mois lors de la vaccination.",

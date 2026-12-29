@@ -60,9 +60,9 @@
 <link href="/style.css?v=20261201hc" rel="stylesheet"/>
 <link href="/assets/css/ppc-i18n.css?v=20261113nav1" rel="stylesheet"/>
 <script defer="" src="/assets/i18n/ui.js?v=20261124ja1"></script>
-<script defer="" src="/assets/i18n/titer-calculator-ui.js?v=20261215t1"></script>
+<script defer="" src="/assets/i18n/titer-calculator-ui.js?v=20261229r2"></script>
 <script src="/assets/js/pcc-status.js?v=20261215t2" defer></script>
-<script src="/assets/js/pcc-titer-dest.js?v=20261215t5" defer></script>
+<script src="/assets/js/pcc-titer-dest.js?v=20261229r2" defer></script>
 <script defer="" src="/assets/js/ppc-i18n.js?v=20261202es1"></script>
 <script defer="" src="/assets/js/pastilles.js?v=20261206ko1"></script>
 <style>
@@ -143,6 +143,9 @@ input,select,textarea{width:100%;max-width:420px;padding:8px 10px;border-radius:
 <p class="ptiter-help" data-i18n="titer.form.help.test" data-i18n-html>Il giorno in cui è stato prelevato il campione di sangue.</p></div>
 <div><label for="fly" data-i18n="titer.form.label.fly" data-i18n-html>Data del volo</label><input type="date" id="fly">
 <p class="ptiter-help" data-i18n="titer.form.help.fly" data-i18n-html>Il giorno in cui prevede di volare.</p></div>
+<div id="issue-wrap" hidden><label for="issue" data-i18n="titer.form.label.issue" data-i18n-html>Health certificate issue date</label><input type="date" id="issue">
+<p class="ptiter-help" data-i18n="titer.form.help.issue" data-i18n-html>For an EU destination, the 90 days are counted up to the date the animal health certificate is issued.</p></div>
+
 </div>
 <p class="ptiter-actions">
 <button class="btn" data-i18n="titer.btn.go" data-i18n-html="" id="go" type="button">Crea il calendario</button>
@@ -166,7 +169,7 @@ input,select,textarea{width:100%;max-width:420px;padding:8px 10px;border-radius:
 (function(){
 const T=(k,en)=>window.PPC_T?window.PPC_T(k,en):en;
 const DEST={
-  KR:{name:'South Korea (APQA)',wait:0,note:'ISO microchip BEFORE rabies vaccine. FAVN/RNATT when required by APQA pathway. Health/quarantine docs per APQA.'},
+  KR:{name:'South Korea (APQA)',wait:0,note:'FAVN/RNATT when required by APQA pathway. Health/quarantine docs per APQA.'},
   JP:{name:'Japan (MAFF / AQS)',wait:180,note:'ISO microchip before rabies. FAVN ≥0.5 IU/ml. Many origins need ~{days} days after the qualifying blood draw before entry.'},
   EU:{name:'EU / France / Germany',wait:21,note:'Microchip + rabies vaccine; typically {days}-day wait after primary rabies for first entry. EU health certificate timing (often ≤10 days).'},
   GB:{name:'United Kingdom',wait:21,note:'Microchip + rabies; AHC timing. Tapeworm treatment window for dogs 24–120h before entry when applicable.'},
@@ -216,7 +219,7 @@ function run(){
     }
   }
   const D=isCond?{name:C0.name,wait:0,note:C0.note}:isNew?{name:XD.calc(dest).name,wait:XD.calc(dest).wait,note:XD.calc(dest).note}:DEST[dest]; const wait=D.wait;
-  const condReq=isCond && C0.titerRequired;
+  const chTiter=dest==='CH'; const condReq=(isCond && C0.titerRequired) || chTiter;
   const destLine=(isNew?XD.label(dest):T('titer.dest.'+dest,D.name))+' · '+T('titer.pet.'+pet.toLowerCase(),pet);
   const note=String((isNew||(isCond&&D.note))?D.note:T('titer.note.'+dest,D.note)).replace(/\{days\}/g,String(isCond?21:wait)).replace(/\{wait\}/g,String(isCond?21:wait));
   const disc=T('titer.out.disclaimer','Planning aid only — official pages prevail. Waiting periods and entry rules vary by destination; confirm them on the destination’s official site before you book.');
@@ -230,18 +233,20 @@ function run(){
     const vax=subDays(blood, 30);
     const chip=subDays(vax, 1);
     const entry=condReq? XD.entryAfterSample(blood) : addDays(blood, wait);
+    const euIssue=condReq && dest!=='GB' && dest!=='CH';
     const cert=subDays(entry, 10);
     const n=daysBetween(new Date(), entry);
     countLbl=T('titer.form.label.remaining','Days remaining');
     countNum=n<0?'0':String(n);
-    const earliest=T('titer.out.earliest','Earliest entry');
+    const earliest=euIssue? T('titer.out.earliest_issue','Earliest certificate issue date') : (dest==='CH' && condReq ? T('titer.out.earliest_import','Earliest import (90 days before importation)') : T('titer.out.earliest','Earliest entry'));
     entryHtml='<p class="ptiter-entry">'+earliest+': <time datetime="'+fmt(entry)+'">'+fmt(entry)+'</time></p>';
+    if(condReq && ['FR','ES','PT','NL','IE','GR','AT','BE'].indexOf(dest)>=0){ const p90=addDays(blood,90); const p3=XD.addMonths(blood,3); const prudent=p3>p90?p3:p90; entryHtml+='<p class="ptiter-note" id="prudent-date">'+T('titer.out.prudent','Prudent travel date — safety margin we suggest, not an official rule')+': <time datetime="'+fmt(prudent)+'">'+fmt(prudent)+'</time></p>'; } if(euIssue){ const issue=parseDay('issue'); if(issue){ const gap=daysBetween(blood, issue); const ok=gap>=90; entryHtml+='<p class="ptiter-note" id="issue-check">'+(ok? T('titer.out.issue_ok','The certificate issue date is at least 90 days after the blood sample.') : T('titer.out.issue_short','The certificate issue date is less than 90 days after the blood sample.'))+'</p>'; } else { entryHtml+='<p class="ptiter-note" id="issue-check">'+T('titer.out.issue_missing','Enter the health certificate issue date to check the 90 days. The flight date is not the issue date.')+'</p>'; } }
     const step4=(wait||condReq)? fmt(entry): (fmt(cert)+' → '+fmt(entry));
     items=[
       {title:sChip, dateStr:fmt(chip), dateObj:chip},
       {title:sVax, dateStr:fmt(vax), dateObj:vax},
       {title:sBlood, dateStr:fmt(blood), dateObj:blood},
-      {title:(isCond&&condReq)?XD.tx('step_sample_wait'):sWait, dateStr:step4, dateObj:entry}
+      {title:(isCond&&condReq)?(dest==='GB'?XD.tx('step_sample_wait_gb'):XD.tx('step_sample_wait_eu')):sWait, dateStr:step4, dateObj:entry}
     ];
     if(isCond&&C0.twoSteps){ const v21=addDays(vax,21); items.splice(2,0,{title:XD.tx('step_vax21'), dateStr:fmt(v21), dateObj:v21}); }
     refDate=entry;
@@ -262,7 +267,7 @@ function run(){
       {title:sChip, dateStr:fmt(chip), dateObj:chip},
       {title:sVax, dateStr:fmt(vax), dateObj:vax},
       {title:sBlood, dateStr:fmt(blood), dateObj:blood},
-      {title:(isCond&&condReq)?XD.tx('step_sample_wait'):sWait, dateStr:step4, dateObj:(wait||condReq)? waitEnd: cert}
+      {title:(isCond&&condReq)?(dest==='GB'?XD.tx('step_sample_wait_gb'):XD.tx('step_sample_wait_eu')):sWait, dateStr:step4, dateObj:(wait||condReq)? waitEnd: cert}
     ];
     if(isCond&&C0.twoSteps){ const v21=addDays(vax,21); items.splice(2,0,{title:XD.tx('step_vax21'), dateStr:fmt(v21), dateObj:v21}); }
     refDate=fly;
@@ -446,6 +451,11 @@ function boot(){
   const XD=window.PPCTiterDest;
   if(q.get('dest')&&(DEST[q.get('dest')]||(XD&&XD.has(q.get('dest'))))) $('dest').value=q.get('dest');
   if(XD&&XD.buildOrigin) XD.buildOrigin();
+  function syncIssue(){ const w=$('issue-wrap'); if(!w) return; const d=$('dest').value; const eu=['FR','DE','IT','ES','EU','PT','NL','IE','GR','AT','BE'].indexOf(d)>=0; w.hidden=!eu; }
+  syncIssue();
+  if($('dest')) $('dest').addEventListener('change', syncIssue);
+  if($('issue')) ['input','change'].forEach(ev=>$('issue').addEventListener(ev, ()=>{ if($('fly').value||$('test').value||$('issue').value) run(); }));
+  if(q.get('issue') && $('issue')) $('issue').value=q.get('issue');
   if(q.get('fly')) $('fly').value=q.get('fly');
   if(q.get('test')) $('test').value=q.get('test');
   if(q.get('pet')) $('pet').value=q.get('pet');

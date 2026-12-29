@@ -1361,7 +1361,7 @@
               "Rabies vaccine at 12 weeks or older",
               "At least 21 days after primary vaccination",
               "Certificate valid 10 days until entry checks",
-              "Unlisted origin: sample 30+ days after vaccination, then 3 months wait"
+              "Unlisted origin: sample 30+ days after vaccination, not less than 90 days before the date of issue of the animal health certificate"
             ],
             "verified": true,
             "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
@@ -1454,7 +1454,7 @@
               "Rabies vaccine at 12 weeks or older",
               "At least 21 days after primary vaccination",
               "Certificate valid 10 days until entry checks",
-              "Unlisted origin: sample 30+ days after vaccination, then 3 months wait"
+              "Unlisted origin: sample 30+ days after vaccination, not less than 90 days before the date of issue of the animal health certificate"
             ],
             "verified": true,
             "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
@@ -1528,20 +1528,18 @@
             "label": "Official rule"
           },
           "quarantine": {
-            "value": null,
-            "verified": false,
-            "status": "non vérifié",
-            "source": null,
-            "checked": "2026-12-15",
-            "note": "No routine quarantine stated; measures for non-compliant animals are decided by the authorities."
+            "value": "No routine quarantine for animals that meet the entry requirements. If the requirements are not met, the official veterinarian at the point of entry may, at the owner's cost, send the animal back, place it in quarantine for several months, or in some cases order euthanasia.",
+            "verified": true,
+            "source": "https://www.zoll.de/DE/Privatpersonen/Reisen/Reisen-nach-Deutschland-aus-einem-nicht-eu-Staat/Einschraenkungen/Tiere-und-Pflanzen/Schutz-Tierseuchen/Regelungen-Heimtiere/regelungen-heimtiere.html",
+            "checked": "2026-12-29",
+            "label": "Official rule"
           },
           "parasite_treatment": {
-            "value": null,
-            "verified": false,
-            "status": "non vérifié",
-            "source": null,
-            "checked": "2026-12-15",
-            "note": "Not recorded as an entry requirement in this pass."
+            "value": "No tapeworm treatment is required to enter Germany. The BMLEH requires tapeworm treatment for dogs when the destination is free of Echinococcus multilocularis (Finland, Ireland, Malta, Norway and Northern Ireland).",
+            "verified": true,
+            "source": "https://www.bmleh.de/DE/themen/tiere/haus-und-zootiere/reisen-hunde-katzen-frettchen.html",
+            "checked": "2026-12-29",
+            "label": "Official rule"
           },
           "banned_breeds": {
             "value": "HundVerbrEinfG: Pitbull-Terrier, American Staffordshire-Terrier, Staffordshire-Bullterrier, Bullterrier and their crosses may not be imported or brought into Germany; visitors staying up to four weeks may qualify for the HundVerbrEinfVO exception with papers. Länder may ban further breeds.",
@@ -1555,7 +1553,7 @@
               "Rabies vaccine at 12 weeks or older",
               "At least 21 days after primary vaccination",
               "Certificate valid 10 days until entry checks",
-              "Unlisted origin: sample 30+ days after vaccination, then 3 months wait"
+              "Unlisted origin: sample 30+ days after vaccination, not less than 90 days before the date of issue of the animal health certificate"
             ],
             "verified": true,
             "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
@@ -1621,20 +1619,18 @@
             "label": "Official rule"
           },
           "quarantine": {
-            "value": null,
-            "verified": false,
-            "status": "non vérifié",
-            "source": null,
-            "checked": "2026-12-15",
-            "note": "No routine quarantine stated; measures for non-compliant animals are decided by the authorities."
+            "value": "No routine quarantine for animals that meet the entry requirements. If the requirements are not met, the official veterinarian at the point of entry may, at the owner's cost, send the animal back, place it in quarantine for several months, or in some cases order euthanasia.",
+            "verified": true,
+            "source": "https://www.zoll.de/DE/Privatpersonen/Reisen/Reisen-nach-Deutschland-aus-einem-nicht-eu-Staat/Einschraenkungen/Tiere-und-Pflanzen/Schutz-Tierseuchen/Regelungen-Heimtiere/regelungen-heimtiere.html",
+            "checked": "2026-12-29",
+            "label": "Official rule"
           },
           "parasite_treatment": {
-            "value": null,
-            "verified": false,
-            "status": "non vérifié",
-            "source": null,
-            "checked": "2026-12-15",
-            "note": "Not recorded as an entry requirement in this pass."
+            "value": "No tapeworm treatment is required to enter Germany. The BMLEH states the tapeworm treatment for destinations free of Echinococcus multilocularis for dogs.",
+            "verified": true,
+            "source": "https://www.bmleh.de/DE/themen/tiere/haus-und-zootiere/reisen-hunde-katzen-frettchen.html",
+            "checked": "2026-12-29",
+            "label": "Official rule"
           },
           "banned_breeds": {
             "value": "No German federal breed-style import ban for cats on the pages reviewed.",
@@ -1648,7 +1644,7 @@
               "Rabies vaccine at 12 weeks or older",
               "At least 21 days after primary vaccination",
               "Certificate valid 10 days until entry checks",
-              "Unlisted origin: sample 30+ days after vaccination, then 3 months wait"
+              "Unlisted origin: sample 30+ days after vaccination, not less than 90 days before the date of issue of the animal health certificate"
             ],
             "verified": true,
             "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
@@ -1749,7 +1745,7 @@
               "Rabies vaccine at 12 weeks or older",
               "At least 21 days after primary vaccination",
               "Certificate valid 10 days until entry checks",
-              "Unlisted origin: sample 30+ days after vaccination, then 3 months wait"
+              "Unlisted origin: sample 30+ days after vaccination, not less than 90 days before the date of issue of the animal health certificate"
             ],
             "verified": true,
             "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
@@ -1842,7 +1838,7 @@
               "Rabies vaccine at 12 weeks or older",
               "At least 21 days after primary vaccination",
               "Certificate valid 10 days until entry checks",
-              "Unlisted origin: sample 30+ days after vaccination, then 3 months wait"
+              "Unlisted origin: sample 30+ days after vaccination, not less than 90 days before the date of issue of the animal health certificate"
             ],
             "verified": true,
             "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
@@ -1943,7 +1939,7 @@
               "Rabies vaccine at 12 weeks or older",
               "At least 21 days after primary vaccination",
               "Certificate valid 10 days until entry checks",
-              "Unlisted origin: sample 30+ days after vaccination, then 3 months wait"
+              "Unlisted origin: sample 30+ days after vaccination, not less than 90 days before the date of issue of the animal health certificate"
             ],
             "verified": true,
             "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
@@ -2037,7 +2033,7 @@
               "Rabies vaccine at 12 weeks or older",
               "At least 21 days after primary vaccination",
               "Certificate valid 10 days until entry checks",
-              "Unlisted origin: sample 30+ days after vaccination, then 3 months wait"
+              "Unlisted origin: sample 30+ days after vaccination, not less than 90 days before the date of issue of the animal health certificate"
             ],
             "verified": true,
             "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/bringing-pet-eu-non-eu-country_en",
@@ -2234,8 +2230,7 @@
           "key_deadlines": {
             "value": [
               "21 days after primary rabies vaccination",
-              "Enter within 10 days of certificate issue / APHIS endorsement",
-              "Tapeworm 24 h to 5 days before arrival"
+              "Enter within 10 days of certificate issue / APHIS endorsement"
             ],
             "verified": true,
             "source": "https://www.gov.uk/bring-pet-to-great-britain",
@@ -4124,12 +4119,12 @@
               },
               "wait_after_blood_draw_days": 90,
               "wait_note": {
-                "en": "DGAV: the animal may travel only 90 days after the sample date (the earlier rule was 3 months). The Commission and Implementing Regulation (EU) 2026/705: sample taken not less than 90 days before the date of issue of the animal health certificate.",
-                "fr": "DGAV : l’animal ne peut voyager que 90 jours après la date du prélèvement (l’ancienne règle était de 3 mois). Commission et règlement d’exécution (UE) 2026/705 : prélèvement effectué au moins 90 jours avant la date de délivrance du certificat sanitaire.",
+                "en": "DGAV: the sample must be taken not less than 90 days before the date of issue of the animal health certificate (the earlier rule was 3 months). The Commission and Implementing Regulation (EU) 2026/705: sample taken not less than 90 days before the date of issue of the animal health certificate.",
+                "fr": "DGAV : le prélèvement doit être effectué au moins 90 jours avant la date de délivrance du certificat sanitaire (l’ancienne règle était de 3 mois). Commission et règlement d’exécution (UE) 2026/705 : prélèvement effectué au moins 90 jours avant la date de délivrance du certificat sanitaire.",
                 "de": "DGAV: Das Tier darf erst 90 Tage nach dem Datum der Probenahme reisen (frühere Regel: 3 Monate). Kommission und Durchführungsverordnung (EU) 2026/705: Probe mindestens 90 Tage vor dem Ausstellungsdatum der Tiergesundheitsbescheinigung entnommen.",
-                "es": "DGAV: el animal solo puede viajar 90 días después de la fecha de la muestra (la regla anterior era de 3 meses). Comisión y Reglamento de Ejecución (UE) 2026/705: muestra tomada al menos 90 días antes de la fecha de expedición del certificado zoosanitario.",
-                "it": "DGAV: l’animale può viaggiare solo 90 giorni dopo la data del prelievo (la regola precedente era di 3 mesi). Commissione e regolamento di esecuzione (UE) 2026/705: prelievo effettuato almeno 90 giorni prima della data di rilascio del certificato sanitario.",
-                "ja": "DGAV：動物は採血日から90日後以降にのみ渡航可能（以前のルールは3か月）。欧州委員会および実施規則(EU) 2026/705：動物健康証明書の発行日の少なくとも90日前に採血。"
+                "es": "DGAV: la muestra debe tomarse al menos 90 días antes de la fecha de expedición del certificado zoosanitario (la regla anterior era de 3 meses). Comisión y Reglamento de Ejecución (UE) 2026/705: muestra tomada al menos 90 días antes de la fecha de expedición del certificado zoosanitario.",
+                "it": "DGAV: il prelievo deve essere effettuato almeno 90 giorni prima della data di rilascio del certificato sanitario (la regola precedente era di 3 mesi). Commissione e regolamento di esecuzione (UE) 2026/705: prelievo effettuato almeno 90 giorni prima della data di rilascio del certificato sanitario.",
+                "ja": "DGAV：採血は動物衛生証明書の発行日の少なくとも90日前までに行う必要があります（以前のルールは3か月）。欧州委員会および実施規則(EU) 2026/705：動物健康証明書の発行日の少なくとも90日前に採血。"
               },
               "listed_no_titer": [
                 "US",
@@ -4238,42 +4233,42 @@
                 "At least 21 days after primary vaccination",
                 "Arrival notice to DGAV at the latest 48 hours before arrival",
                 "Certificate valid 10 days until entry checks",
-                "Unlisted origin: sample 30+ days after vaccination, travel only 90 days after the sample"
+                "Unlisted origin: sample 30+ days after vaccination, not less than 90 days before the date of issue of the animal health certificate"
               ],
               "fr": [
                 "Vaccin antirabique à 12 semaines ou plus",
                 "Au moins 21 jours après la primovaccination",
                 "Avis d’arrivée à la DGAV au plus tard 48 heures avant l’arrivée",
                 "Certificat valable 10 jours jusqu’aux contrôles d’entrée",
-                "Origine non listée : prélèvement 30 jours ou plus après la vaccination, voyage seulement 90 jours après le prélèvement"
+                "Origine non listée : prélèvement 30 jours ou plus après la vaccination, prélèvement au moins 90 jours avant la date de délivrance du certificat sanitaire"
               ],
               "de": [
                 "Tollwutimpfung ab 12 Wochen",
                 "Mindestens 21 Tage nach der Erstimpfung",
                 "Ankunftsmeldung an die DGAV spätestens 48 Stunden vor der Ankunft",
                 "Bescheinigung 10 Tage gültig bis zu den Einreisekontrollen",
-                "Nicht gelistete Herkunft: Probe frühestens 30 Tage nach der Impfung, Reise erst 90 Tage nach der Probe"
+                "Nicht gelistete Herkunft: Probe frühestens 30 Tage nach der Impfung, Probe mindestens 90 Tage vor dem Ausstellungsdatum der Tiergesundheitsbescheinigung"
               ],
               "es": [
                 "Vacuna antirrábica a partir de las 12 semanas",
                 "Al menos 21 días después de la primovacunación",
                 "Aviso de llegada a la DGAV como máximo 48 horas antes de la llegada",
                 "Certificado válido 10 días hasta los controles de entrada",
-                "Origen no listado: muestra 30 días o más después de la vacunación, viaje solo 90 días después de la muestra"
+                "Origen no listado: muestra 30 días o más después de la vacunación, muestra tomada al menos 90 días antes de la fecha de expedición del certificado zoosanitario"
               ],
               "it": [
                 "Vaccino antirabbico a partire da 12 settimane",
                 "Almeno 21 giorni dopo la prima vaccinazione",
                 "Avviso di arrivo alla DGAV al più tardi 48 ore prima dell’arrivo",
                 "Certificato valido 10 giorni fino ai controlli di ingresso",
-                "Origine non elencata: prelievo almeno 30 giorni dopo la vaccinazione, viaggio solo 90 giorni dopo il prelievo"
+                "Origine non elencata: prelievo almeno 30 giorni dopo la vaccinazione, prelievo effettuato almeno 90 giorni prima della data di rilascio del certificato sanitario"
               ],
               "ja": [
                 "生後12週以降の狂犬病ワクチン",
                 "初回接種から少なくとも21日",
                 "到着の遅くとも48時間前までにDGAVへ到着通知",
                 "証明書は入国検査まで10日間有効",
-                "リスト外の出発地：接種から30日以降に採血、採血から90日後以降にのみ渡航"
+                "リスト外の出発地：接種から30日以降に採血、動物衛生証明書の発行日の少なくとも90日前までに採血"
               ]
             },
             "verified": true,
@@ -4348,12 +4343,12 @@
               },
               "wait_after_blood_draw_days": 90,
               "wait_note": {
-                "en": "DGAV: the animal may travel only 90 days after the sample date (the earlier rule was 3 months). The Commission and Implementing Regulation (EU) 2026/705: sample taken not less than 90 days before the date of issue of the animal health certificate.",
-                "fr": "DGAV : l’animal ne peut voyager que 90 jours après la date du prélèvement (l’ancienne règle était de 3 mois). Commission et règlement d’exécution (UE) 2026/705 : prélèvement effectué au moins 90 jours avant la date de délivrance du certificat sanitaire.",
+                "en": "DGAV: the sample must be taken not less than 90 days before the date of issue of the animal health certificate (the earlier rule was 3 months). The Commission and Implementing Regulation (EU) 2026/705: sample taken not less than 90 days before the date of issue of the animal health certificate.",
+                "fr": "DGAV : le prélèvement doit être effectué au moins 90 jours avant la date de délivrance du certificat sanitaire (l’ancienne règle était de 3 mois). Commission et règlement d’exécution (UE) 2026/705 : prélèvement effectué au moins 90 jours avant la date de délivrance du certificat sanitaire.",
                 "de": "DGAV: Das Tier darf erst 90 Tage nach dem Datum der Probenahme reisen (frühere Regel: 3 Monate). Kommission und Durchführungsverordnung (EU) 2026/705: Probe mindestens 90 Tage vor dem Ausstellungsdatum der Tiergesundheitsbescheinigung entnommen.",
-                "es": "DGAV: el animal solo puede viajar 90 días después de la fecha de la muestra (la regla anterior era de 3 meses). Comisión y Reglamento de Ejecución (UE) 2026/705: muestra tomada al menos 90 días antes de la fecha de expedición del certificado zoosanitario.",
-                "it": "DGAV: l’animale può viaggiare solo 90 giorni dopo la data del prelievo (la regola precedente era di 3 mesi). Commissione e regolamento di esecuzione (UE) 2026/705: prelievo effettuato almeno 90 giorni prima della data di rilascio del certificato sanitario.",
-                "ja": "DGAV：動物は採血日から90日後以降にのみ渡航可能（以前のルールは3か月）。欧州委員会および実施規則(EU) 2026/705：動物健康証明書の発行日の少なくとも90日前に採血。"
+                "es": "DGAV: la muestra debe tomarse al menos 90 días antes de la fecha de expedición del certificado zoosanitario (la regla anterior era de 3 meses). Comisión y Reglamento de Ejecución (UE) 2026/705: muestra tomada al menos 90 días antes de la fecha de expedición del certificado zoosanitario.",
+                "it": "DGAV: il prelievo deve essere effettuato almeno 90 giorni prima della data di rilascio del certificato sanitario (la regola precedente era di 3 mesi). Commissione e regolamento di esecuzione (UE) 2026/705: prelievo effettuato almeno 90 giorni prima della data di rilascio del certificato sanitario.",
+                "ja": "DGAV：採血は動物衛生証明書の発行日の少なくとも90日前までに行う必要があります（以前のルールは3か月）。欧州委員会および実施規則(EU) 2026/705：動物健康証明書の発行日の少なくとも90日前に採血。"
               },
               "listed_no_titer": [
                 "US",
@@ -4462,42 +4457,42 @@
                 "At least 21 days after primary vaccination",
                 "Arrival notice to DGAV at the latest 48 hours before arrival",
                 "Certificate valid 10 days until entry checks",
-                "Unlisted origin: sample 30+ days after vaccination, travel only 90 days after the sample"
+                "Unlisted origin: sample 30+ days after vaccination, not less than 90 days before the date of issue of the animal health certificate"
               ],
               "fr": [
                 "Vaccin antirabique à 12 semaines ou plus",
                 "Au moins 21 jours après la primovaccination",
                 "Avis d’arrivée à la DGAV au plus tard 48 heures avant l’arrivée",
                 "Certificat valable 10 jours jusqu’aux contrôles d’entrée",
-                "Origine non listée : prélèvement 30 jours ou plus après la vaccination, voyage seulement 90 jours après le prélèvement"
+                "Origine non listée : prélèvement 30 jours ou plus après la vaccination, prélèvement au moins 90 jours avant la date de délivrance du certificat sanitaire"
               ],
               "de": [
                 "Tollwutimpfung ab 12 Wochen",
                 "Mindestens 21 Tage nach der Erstimpfung",
                 "Ankunftsmeldung an die DGAV spätestens 48 Stunden vor der Ankunft",
                 "Bescheinigung 10 Tage gültig bis zu den Einreisekontrollen",
-                "Nicht gelistete Herkunft: Probe frühestens 30 Tage nach der Impfung, Reise erst 90 Tage nach der Probe"
+                "Nicht gelistete Herkunft: Probe frühestens 30 Tage nach der Impfung, Probe mindestens 90 Tage vor dem Ausstellungsdatum der Tiergesundheitsbescheinigung"
               ],
               "es": [
                 "Vacuna antirrábica a partir de las 12 semanas",
                 "Al menos 21 días después de la primovacunación",
                 "Aviso de llegada a la DGAV como máximo 48 horas antes de la llegada",
                 "Certificado válido 10 días hasta los controles de entrada",
-                "Origen no listado: muestra 30 días o más después de la vacunación, viaje solo 90 días después de la muestra"
+                "Origen no listado: muestra 30 días o más después de la vacunación, muestra tomada al menos 90 días antes de la fecha de expedición del certificado zoosanitario"
               ],
               "it": [
                 "Vaccino antirabbico a partire da 12 settimane",
                 "Almeno 21 giorni dopo la prima vaccinazione",
                 "Avviso di arrivo alla DGAV al più tardi 48 ore prima dell’arrivo",
                 "Certificato valido 10 giorni fino ai controlli di ingresso",
-                "Origine non elencata: prelievo almeno 30 giorni dopo la vaccinazione, viaggio solo 90 giorni dopo il prelievo"
+                "Origine non elencata: prelievo almeno 30 giorni dopo la vaccinazione, prelievo effettuato almeno 90 giorni prima della data di rilascio del certificato sanitario"
               ],
               "ja": [
                 "生後12週以降の狂犬病ワクチン",
                 "初回接種から少なくとも21日",
                 "到着の遅くとも48時間前までにDGAVへ到着通知",
                 "証明書は入国検査まで10日間有効",
-                "リスト外の出発地：接種から30日以降に採血、採血から90日後以降にのみ渡航"
+                "リスト外の出発地：接種から30日以降に採血、動物衛生証明書の発行日の少なくとも90日前までに採血"
               ]
             },
             "verified": true,
@@ -5091,12 +5086,12 @@
           },
           "rabies_wait": {
             "value": {
-              "en": "From the EU or a listed third country: entry from 21 days after the primary rabies vaccination (not needed if the previous vaccination was still valid). From an unlisted country such as South Korea: at least 90 days after the blood sample.",
-              "fr": "Depuis l'UE ou un pays tiers listé : entrée à partir de 21 jours après la primo-vaccination antirabique (inutile si la vaccination précédente était encore valide). Depuis un pays non listé comme la Corée du Sud : au moins 90 jours après le prélèvement.",
-              "de": "Aus der EU oder einem gelisteten Drittland: Einreise ab 21 Tagen nach der ersten Tollwutimpfung (nicht nötig, wenn die vorherige Impfung noch gültig war). Aus einem nicht gelisteten Land wie Südkorea: mindestens 90 Tage nach der Blutentnahme.",
-              "es": "Desde la UE o un tercer país incluido en la lista: entrada a partir de 21 días después de la primovacunación antirrábica (no necesario si la vacuna anterior seguía siendo válida). Desde un país no incluido como Corea del Sur: al menos 90 días después de la muestra.",
-              "it": "Dall'UE o da un paese terzo elencato: ingresso a partire da 21 giorni dopo la prima vaccinazione antirabbica (non necessario se la vaccinazione precedente era ancora valida). Da un paese non elencato come la Corea del Sud: almeno 90 giorni dal prelievo.",
-              "ja": "EUまたはリスト掲載のEU域外国から：初回狂犬病ワクチン接種から21日後以降に入国（前回のワクチンが有効だった場合は不要）。韓国などリスト外の国から：採血から少なくとも90日後。"
+              "en": "From the EU or a listed third country: entry from 21 days after the primary rabies vaccination (not needed if the previous vaccination was still valid). From an unlisted country such as South Korea: blood sample not less than 90 days before the date of issue of the animal health certificate.",
+              "fr": "Depuis l'UE ou un pays tiers listé : entrée à partir de 21 jours après la primo-vaccination antirabique (inutile si la vaccination précédente était encore valide). Depuis un pays non listé comme la Corée du Sud : prélèvement au moins 90 jours avant la date de délivrance du certificat sanitaire.",
+              "de": "Aus der EU oder einem gelisteten Drittland: Einreise ab 21 Tagen nach der ersten Tollwutimpfung (nicht nötig, wenn die vorherige Impfung noch gültig war). Aus einem nicht gelisteten Land wie Südkorea: Blutprobe mindestens 90 Tage vor dem Ausstellungsdatum der Tiergesundheitsbescheinigung.",
+              "es": "Desde la UE o un tercer país incluido en la lista: entrada a partir de 21 días después de la primovacunación antirrábica (no necesario si la vacuna anterior seguía siendo válida). Desde un país no incluido como Corea del Sur: muestra tomada al menos 90 días antes de la fecha de expedición del certificado zoosanitario.",
+              "it": "Dall'UE o da un paese terzo elencato: ingresso a partire da 21 giorni dopo la prima vaccinazione antirabbica (non necessario se la vaccinazione precedente era ancora valida). Da un paese non elencato come la Corea del Sud: prelievo effettuato almeno 90 giorni prima della data di rilascio del certificato sanitario.",
+              "ja": "EUまたはリスト掲載のEU域外国から：初回狂犬病ワクチン接種から21日後以降に入国（前回のワクチンが有効だった場合は不要）。韓国などリスト外の国から：動物衛生証明書の発行の少なくとも90日前までに採血。"
             },
             "verified": true,
             "source": "https://www.nvwa.nl/onderwerpen/dier/op-reis-met-mijn-huisdier/dier-mee-uit-land-buiten-eu/hond-of-kat",
@@ -5204,12 +5199,12 @@
           },
           "key_deadlines": {
             "value": {
-              "en": "Rabies vaccination from 12 weeks, valid after 21 days; minimum age 15 weeks to enter the Netherlands; certificate valid 10 days for entry and 6 months for further movement in the EU; owner travels within 5 days of the pet; titer from unlisted countries: sample at least 30 days after vaccination, then 90 days before travel; dog staying 3 months or more: registration within 2 weeks of arrival.",
-              "fr": "Vaccination antirabique dès 12 semaines, valide après 21 jours ; âge minimum de 15 semaines pour entrer aux Pays-Bas ; certificat valable 10 jours pour l'entrée et 6 mois pour la suite du voyage dans l'UE ; le propriétaire voyage dans les 5 jours autour de l'animal ; titrage depuis les pays non listés : prélèvement au moins 30 jours après la vaccination, puis 90 jours avant le voyage ; chien restant 3 mois ou plus : enregistrement dans les 2 semaines suivant l'arrivée.",
-              "de": "Tollwutimpfung ab 12 Wochen, nach 21 Tagen gültig; Mindestalter 15 Wochen für die Einreise in die Niederlande; Bescheinigung 10 Tage für die Einreise und 6 Monate für die Weiterreise in der EU gültig; Halterin oder Halter reist innerhalb von 5 Tagen um das Tier; Titer aus nicht gelisteten Ländern: Blutentnahme mindestens 30 Tage nach der Impfung, dann 90 Tage vor der Reise; Hund mit Aufenthalt von 3 Monaten oder mehr: Registrierung innerhalb von 2 Wochen nach Ankunft.",
-              "es": "Vacuna antirrábica a partir de las 12 semanas, válida tras 21 días; edad mínima de 15 semanas para entrar en los Países Bajos; certificado válido 10 días para la entrada y 6 meses para continuar el viaje en la UE; el propietario viaja en los 5 días en torno a la mascota; titulación desde países no incluidos: muestra al menos 30 días después de la vacuna, luego 90 días antes del viaje; perro que permanece 3 meses o más: registro en las 2 semanas siguientes a la llegada.",
-              "it": "Vaccinazione antirabbica a partire da 12 settimane, valida dopo 21 giorni; età minima di 15 settimane per entrare nei Paesi Bassi; certificato valido 10 giorni per l'ingresso e 6 mesi per proseguire il viaggio nell'UE; il proprietario viaggia entro 5 giorni dall'animale; titolazione dai paesi non elencati: prelievo almeno 30 giorni dopo la vaccinazione, poi 90 giorni prima del viaggio; cane che resta 3 mesi o più: registrazione entro 2 settimane dall'arrivo.",
-              "ja": "狂犬病ワクチンは生後12週から接種でき、21日後に有効。オランダ入国の最低年齢は生後15週。証明書は入国には10日間、EU域内での移動には6か月間有効。飼い主はペットの前後5日以内に移動。リスト外の国からの抗体検査：接種から少なくとも30日後に採血し、その後90日待って渡航。3か月以上滞在する犬：到着後2週間以内に登録。"
+              "en": "Rabies vaccination from 12 weeks, valid after 21 days; minimum age 15 weeks to enter the Netherlands; certificate valid 10 days for entry and 6 months for further movement in the EU; owner travels within 5 days of the pet; titer from unlisted countries: sample at least 30 days after vaccination and not less than 90 days before the date of issue of the animal health certificate; dog staying 3 months or more: registration within 2 weeks of arrival.",
+              "fr": "Vaccination antirabique dès 12 semaines, valide après 21 jours ; âge minimum de 15 semaines pour entrer aux Pays-Bas ; certificat valable 10 jours pour l'entrée et 6 mois pour la suite du voyage dans l'UE ; le propriétaire voyage dans les 5 jours autour de l'animal ; titrage depuis les pays non listés : prélèvement au moins 30 jours après la vaccination, au moins 90 jours avant la date de délivrance du certificat sanitaire ; chien restant 3 mois ou plus : enregistrement dans les 2 semaines suivant l'arrivée.",
+              "de": "Tollwutimpfung ab 12 Wochen, nach 21 Tagen gültig; Mindestalter 15 Wochen für die Einreise in die Niederlande; Bescheinigung 10 Tage für die Einreise und 6 Monate für die Weiterreise in der EU gültig; Halterin oder Halter reist innerhalb von 5 Tagen um das Tier; Titer aus nicht gelisteten Ländern: Blutentnahme mindestens 30 Tage nach der Impfung, mindestens 90 Tage vor dem Ausstellungsdatum der Tiergesundheitsbescheinigung; Hund mit Aufenthalt von 3 Monaten oder mehr: Registrierung innerhalb von 2 Wochen nach Ankunft.",
+              "es": "Vacuna antirrábica a partir de las 12 semanas, válida tras 21 días; edad mínima de 15 semanas para entrar en los Países Bajos; certificado válido 10 días para la entrada y 6 meses para continuar el viaje en la UE; el propietario viaja en los 5 días en torno a la mascota; titulación desde países no incluidos: muestra al menos 30 días después de la vacuna, al menos 90 días antes de la fecha de expedición del certificado zoosanitario; perro que permanece 3 meses o más: registro en las 2 semanas siguientes a la llegada.",
+              "it": "Vaccinazione antirabbica a partire da 12 settimane, valida dopo 21 giorni; età minima di 15 settimane per entrare nei Paesi Bassi; certificato valido 10 giorni per l'ingresso e 6 mesi per proseguire il viaggio nell'UE; il proprietario viaggia entro 5 giorni dall'animale; titolazione dai paesi non elencati: prelievo almeno 30 giorni dopo la vaccinazione, almeno 90 giorni prima della data di rilascio del certificato sanitario; cane che resta 3 mesi o più: registrazione entro 2 settimane dall'arrivo.",
+              "ja": "狂犬病ワクチンは生後12週から接種でき、21日後に有効。オランダ入国の最低年齢は生後15週。証明書は入国には10日間、EU域内での移動には6か月間有効。飼い主はペットの前後5日以内に移動。リスト外の国からの抗体検査：接種から少なくとも30日後に採血し、動物衛生証明書の発行日の少なくとも90日前までに採血。3か月以上滞在する犬：到着後2週間以内に登録。"
             },
             "verified": true,
             "source": "https://english.nvwa.nl/topics/animal-health/travelling-to-the-netherlands-with-your-dog-or-cat/travelling-from-third-countries-to-the-netherlands",
@@ -5248,12 +5243,12 @@
           },
           "rabies_wait": {
             "value": {
-              "en": "From the EU or a listed third country: entry from 21 days after the primary rabies vaccination (not needed if the previous vaccination was still valid). From an unlisted country such as South Korea: at least 90 days after the blood sample.",
-              "fr": "Depuis l'UE ou un pays tiers listé : entrée à partir de 21 jours après la primo-vaccination antirabique (inutile si la vaccination précédente était encore valide). Depuis un pays non listé comme la Corée du Sud : au moins 90 jours après le prélèvement.",
-              "de": "Aus der EU oder einem gelisteten Drittland: Einreise ab 21 Tagen nach der ersten Tollwutimpfung (nicht nötig, wenn die vorherige Impfung noch gültig war). Aus einem nicht gelisteten Land wie Südkorea: mindestens 90 Tage nach der Blutentnahme.",
-              "es": "Desde la UE o un tercer país incluido en la lista: entrada a partir de 21 días después de la primovacunación antirrábica (no necesario si la vacuna anterior seguía siendo válida). Desde un país no incluido como Corea del Sur: al menos 90 días después de la muestra.",
-              "it": "Dall'UE o da un paese terzo elencato: ingresso a partire da 21 giorni dopo la prima vaccinazione antirabbica (non necessario se la vaccinazione precedente era ancora valida). Da un paese non elencato come la Corea del Sud: almeno 90 giorni dal prelievo.",
-              "ja": "EUまたはリスト掲載のEU域外国から：初回狂犬病ワクチン接種から21日後以降に入国（前回のワクチンが有効だった場合は不要）。韓国などリスト外の国から：採血から少なくとも90日後。"
+              "en": "From the EU or a listed third country: entry from 21 days after the primary rabies vaccination (not needed if the previous vaccination was still valid). From an unlisted country such as South Korea: blood sample not less than 90 days before the date of issue of the animal health certificate.",
+              "fr": "Depuis l'UE ou un pays tiers listé : entrée à partir de 21 jours après la primo-vaccination antirabique (inutile si la vaccination précédente était encore valide). Depuis un pays non listé comme la Corée du Sud : prélèvement au moins 90 jours avant la date de délivrance du certificat sanitaire.",
+              "de": "Aus der EU oder einem gelisteten Drittland: Einreise ab 21 Tagen nach der ersten Tollwutimpfung (nicht nötig, wenn die vorherige Impfung noch gültig war). Aus einem nicht gelisteten Land wie Südkorea: Blutprobe mindestens 90 Tage vor dem Ausstellungsdatum der Tiergesundheitsbescheinigung.",
+              "es": "Desde la UE o un tercer país incluido en la lista: entrada a partir de 21 días después de la primovacunación antirrábica (no necesario si la vacuna anterior seguía siendo válida). Desde un país no incluido como Corea del Sur: muestra tomada al menos 90 días antes de la fecha de expedición del certificado zoosanitario.",
+              "it": "Dall'UE o da un paese terzo elencato: ingresso a partire da 21 giorni dopo la prima vaccinazione antirabbica (non necessario se la vaccinazione precedente era ancora valida). Da un paese non elencato come la Corea del Sud: prelievo effettuato almeno 90 giorni prima della data di rilascio del certificato sanitario.",
+              "ja": "EUまたはリスト掲載のEU域外国から：初回狂犬病ワクチン接種から21日後以降に入国（前回のワクチンが有効だった場合は不要）。韓国などリスト外の国から：動物衛生証明書の発行の少なくとも90日前までに採血。"
             },
             "verified": true,
             "source": "https://www.nvwa.nl/onderwerpen/dier/op-reis-met-mijn-huisdier/dier-mee-uit-land-buiten-eu/hond-of-kat",
@@ -5361,12 +5356,12 @@
           },
           "key_deadlines": {
             "value": {
-              "en": "Rabies vaccination from 12 weeks, valid after 21 days; minimum age 15 weeks to enter the Netherlands; certificate valid 10 days for entry and 6 months for further movement in the EU; owner travels within 5 days of the pet; titer from unlisted countries: sample at least 30 days after vaccination, then 90 days before travel; dog staying 3 months or more: registration within 2 weeks of arrival.",
-              "fr": "Vaccination antirabique dès 12 semaines, valide après 21 jours ; âge minimum de 15 semaines pour entrer aux Pays-Bas ; certificat valable 10 jours pour l'entrée et 6 mois pour la suite du voyage dans l'UE ; le propriétaire voyage dans les 5 jours autour de l'animal ; titrage depuis les pays non listés : prélèvement au moins 30 jours après la vaccination, puis 90 jours avant le voyage ; chien restant 3 mois ou plus : enregistrement dans les 2 semaines suivant l'arrivée.",
-              "de": "Tollwutimpfung ab 12 Wochen, nach 21 Tagen gültig; Mindestalter 15 Wochen für die Einreise in die Niederlande; Bescheinigung 10 Tage für die Einreise und 6 Monate für die Weiterreise in der EU gültig; Halterin oder Halter reist innerhalb von 5 Tagen um das Tier; Titer aus nicht gelisteten Ländern: Blutentnahme mindestens 30 Tage nach der Impfung, dann 90 Tage vor der Reise; Hund mit Aufenthalt von 3 Monaten oder mehr: Registrierung innerhalb von 2 Wochen nach Ankunft.",
-              "es": "Vacuna antirrábica a partir de las 12 semanas, válida tras 21 días; edad mínima de 15 semanas para entrar en los Países Bajos; certificado válido 10 días para la entrada y 6 meses para continuar el viaje en la UE; el propietario viaja en los 5 días en torno a la mascota; titulación desde países no incluidos: muestra al menos 30 días después de la vacuna, luego 90 días antes del viaje; perro que permanece 3 meses o más: registro en las 2 semanas siguientes a la llegada.",
-              "it": "Vaccinazione antirabbica a partire da 12 settimane, valida dopo 21 giorni; età minima di 15 settimane per entrare nei Paesi Bassi; certificato valido 10 giorni per l'ingresso e 6 mesi per proseguire il viaggio nell'UE; il proprietario viaggia entro 5 giorni dall'animale; titolazione dai paesi non elencati: prelievo almeno 30 giorni dopo la vaccinazione, poi 90 giorni prima del viaggio; cane che resta 3 mesi o più: registrazione entro 2 settimane dall'arrivo.",
-              "ja": "狂犬病ワクチンは生後12週から接種でき、21日後に有効。オランダ入国の最低年齢は生後15週。証明書は入国には10日間、EU域内での移動には6か月間有効。飼い主はペットの前後5日以内に移動。リスト外の国からの抗体検査：接種から少なくとも30日後に採血し、その後90日待って渡航。3か月以上滞在する犬：到着後2週間以内に登録。"
+              "en": "Rabies vaccination from 12 weeks, valid after 21 days; minimum age 15 weeks to enter the Netherlands; certificate valid 10 days for entry and 6 months for further movement in the EU; owner travels within 5 days of the pet; titer from unlisted countries: sample at least 30 days after vaccination and not less than 90 days before the date of issue of the animal health certificate; dog staying 3 months or more: registration within 2 weeks of arrival.",
+              "fr": "Vaccination antirabique dès 12 semaines, valide après 21 jours ; âge minimum de 15 semaines pour entrer aux Pays-Bas ; certificat valable 10 jours pour l'entrée et 6 mois pour la suite du voyage dans l'UE ; le propriétaire voyage dans les 5 jours autour de l'animal ; titrage depuis les pays non listés : prélèvement au moins 30 jours après la vaccination, au moins 90 jours avant la date de délivrance du certificat sanitaire ; chien restant 3 mois ou plus : enregistrement dans les 2 semaines suivant l'arrivée.",
+              "de": "Tollwutimpfung ab 12 Wochen, nach 21 Tagen gültig; Mindestalter 15 Wochen für die Einreise in die Niederlande; Bescheinigung 10 Tage für die Einreise und 6 Monate für die Weiterreise in der EU gültig; Halterin oder Halter reist innerhalb von 5 Tagen um das Tier; Titer aus nicht gelisteten Ländern: Blutentnahme mindestens 30 Tage nach der Impfung, mindestens 90 Tage vor dem Ausstellungsdatum der Tiergesundheitsbescheinigung; Hund mit Aufenthalt von 3 Monaten oder mehr: Registrierung innerhalb von 2 Wochen nach Ankunft.",
+              "es": "Vacuna antirrábica a partir de las 12 semanas, válida tras 21 días; edad mínima de 15 semanas para entrar en los Países Bajos; certificado válido 10 días para la entrada y 6 meses para continuar el viaje en la UE; el propietario viaja en los 5 días en torno a la mascota; titulación desde países no incluidos: muestra al menos 30 días después de la vacuna, al menos 90 días antes de la fecha de expedición del certificado zoosanitario; perro que permanece 3 meses o más: registro en las 2 semanas siguientes a la llegada.",
+              "it": "Vaccinazione antirabbica a partire da 12 settimane, valida dopo 21 giorni; età minima di 15 settimane per entrare nei Paesi Bassi; certificato valido 10 giorni per l'ingresso e 6 mesi per proseguire il viaggio nell'UE; il proprietario viaggia entro 5 giorni dall'animale; titolazione dai paesi non elencati: prelievo almeno 30 giorni dopo la vaccinazione, almeno 90 giorni prima della data di rilascio del certificato sanitario; cane che resta 3 mesi o più: registrazione entro 2 settimane dall'arrivo.",
+              "ja": "狂犬病ワクチンは生後12週から接種でき、21日後に有効。オランダ入国の最低年齢は生後15週。証明書は入国には10日間、EU域内での移動には6か月間有効。飼い主はペットの前後5日以内に移動。リスト外の国からの抗体検査：接種から少なくとも30日後に採血し、動物衛生証明書の発行日の少なくとも90日前までに採血。3か月以上滞在する犬：到着後2週間以内に登録。"
             },
             "verified": true,
             "source": "https://english.nvwa.nl/topics/animal-health/travelling-to-the-netherlands-with-your-dog-or-cat/travelling-from-third-countries-to-the-netherlands",
@@ -5585,12 +5580,12 @@
           },
           "key_deadlines": {
             "value": {
-              "en": "Rabies vaccination from 12 weeks, valid after at least 21 days; minimum age in practice 15 weeks; dogs: tapeworm treatment 24 to 120 hours before arrival; non-EU arrivals: written advance notice at least 24 hours before the scheduled arrival; health certificate endorsed within 10 days of arrival and valid 6 months for further travel in the EU; owner travels within 5 days of the pet; unlisted countries such as South Korea: blood sample at least 30 days after vaccination, then 3 months.",
-              "fr": "Vaccination antirabique dès 12 semaines, valide après au moins 21 jours ; âge minimum en pratique 15 semaines ; chiens : traitement contre le ténia 24 à 120 heures avant l’arrivée ; arrivées hors UE : préavis écrit au moins 24 heures avant l’heure d’arrivée prévue ; certificat sanitaire visé dans les 10 jours avant l’arrivée et valide 6 mois pour circuler dans l’UE ; propriétaire voyageant dans les 5 jours autour du voyage de l’animal ; pays non listés comme la Corée du Sud : prise de sang au moins 30 jours après la vaccination, puis 3 mois.",
-              "de": "Tollwutimpfung ab 12 Wochen, gültig nach mindestens 21 Tagen; Mindestalter in der Praxis 15 Wochen; Hunde: Bandwurmbehandlung 24 bis 120 Stunden vor der Ankunft; Einreise aus Nicht-EU-Ländern: schriftliche Voranmeldung spätestens 24 Stunden vor der geplanten Ankunft; Gesundheitsbescheinigung innerhalb von 10 Tagen vor der Ankunft bestätigt und 6 Monate für weitere Reisen in der EU gültig; Halter reist innerhalb von 5 Tagen vor oder nach dem Tier; nicht gelistete Länder wie Südkorea: Blutprobe mindestens 30 Tage nach der Impfung, dann 3 Monate.",
-              "es": "Vacuna antirrábica a partir de las 12 semanas, válida tras al menos 21 días; edad mínima en la práctica 15 semanas; perros: tratamiento contra la tenia de 24 a 120 horas antes de la llegada; llegadas desde fuera de la UE: preaviso por escrito al menos 24 horas antes de la hora prevista de llegada; certificado zoosanitario refrendado dentro de los 10 días anteriores a la llegada y válido 6 meses para viajar por la UE; el propietario viaja dentro de los 5 días alrededor del viaje de la mascota; países no incluidos como Corea del Sur: muestra de sangre al menos 30 días después de la vacuna, luego 3 meses.",
-              "it": "Vaccinazione antirabbica a partire da 12 settimane, valida dopo almeno 21 giorni; età minima in pratica 15 settimane; cani: trattamento contro la tenia da 24 a 120 ore prima dell’arrivo; arrivi da fuori UE: preavviso scritto almeno 24 ore prima dell’orario previsto di arrivo; certificato sanitario vidimato entro i 10 giorni precedenti l’arrivo e valido 6 mesi per viaggiare nell’UE; il proprietario viaggia entro 5 giorni dal viaggio dell’animale; paesi non elencati come la Corea del Sud: prelievo almeno 30 giorni dopo la vaccinazione, poi 3 mesi.",
-              "ja": "狂犬病ワクチンは生後12週から接種し、少なくとも21日後に有効。実際の最低月齢は15週。犬：到着24〜120時間前の条虫駆除。EU域外からの到着：到着予定時刻の少なくとも24時間前までの書面による事前通知。衛生証明書は到着前10日以内に承認され、EU内の移動には6か月有効。飼い主はペットの移動の前後5日以内に渡航。韓国などリスト外の国：接種の少なくとも30日後に採血し、その後3か月。"
+              "en": "Rabies vaccination from 12 weeks, valid after at least 21 days; minimum age in practice 15 weeks; dogs: tapeworm treatment 24 to 120 hours before arrival; non-EU arrivals: written advance notice at least 24 hours before the scheduled arrival; health certificate endorsed within 10 days of arrival and valid 6 months for further travel in the EU; owner travels within 5 days of the pet; unlisted countries such as South Korea: blood sample at least 30 days after vaccination and not less than 90 days before the date of issue of the animal health certificate.",
+              "fr": "Vaccination antirabique dès 12 semaines, valide après au moins 21 jours ; âge minimum en pratique 15 semaines ; chiens : traitement contre le ténia 24 à 120 heures avant l’arrivée ; arrivées hors UE : préavis écrit au moins 24 heures avant l’heure d’arrivée prévue ; certificat sanitaire visé dans les 10 jours avant l’arrivée et valide 6 mois pour circuler dans l’UE ; propriétaire voyageant dans les 5 jours autour du voyage de l’animal ; pays non listés comme la Corée du Sud : prise de sang au moins 30 jours après la vaccination, au moins 90 jours avant la date de délivrance du certificat sanitaire.",
+              "de": "Tollwutimpfung ab 12 Wochen, gültig nach mindestens 21 Tagen; Mindestalter in der Praxis 15 Wochen; Hunde: Bandwurmbehandlung 24 bis 120 Stunden vor der Ankunft; Einreise aus Nicht-EU-Ländern: schriftliche Voranmeldung spätestens 24 Stunden vor der geplanten Ankunft; Gesundheitsbescheinigung innerhalb von 10 Tagen vor der Ankunft bestätigt und 6 Monate für weitere Reisen in der EU gültig; Halter reist innerhalb von 5 Tagen vor oder nach dem Tier; nicht gelistete Länder wie Südkorea: Blutprobe mindestens 30 Tage nach der Impfung, mindestens 90 Tage vor dem Ausstellungsdatum der Tiergesundheitsbescheinigung.",
+              "es": "Vacuna antirrábica a partir de las 12 semanas, válida tras al menos 21 días; edad mínima en la práctica 15 semanas; perros: tratamiento contra la tenia de 24 a 120 horas antes de la llegada; llegadas desde fuera de la UE: preaviso por escrito al menos 24 horas antes de la hora prevista de llegada; certificado zoosanitario refrendado dentro de los 10 días anteriores a la llegada y válido 6 meses para viajar por la UE; el propietario viaja dentro de los 5 días alrededor del viaje de la mascota; países no incluidos como Corea del Sur: muestra de sangre al menos 30 días después de la vacuna, al menos 90 días antes de la fecha de expedición del certificado zoosanitario.",
+              "it": "Vaccinazione antirabbica a partire da 12 settimane, valida dopo almeno 21 giorni; età minima in pratica 15 settimane; cani: trattamento contro la tenia da 24 a 120 ore prima dell’arrivo; arrivi da fuori UE: preavviso scritto almeno 24 ore prima dell’orario previsto di arrivo; certificato sanitario vidimato entro i 10 giorni precedenti l’arrivo e valido 6 mesi per viaggiare nell’UE; il proprietario viaggia entro 5 giorni dal viaggio dell’animale; paesi non elencati come la Corea del Sud: prelievo almeno 30 giorni dopo la vaccinazione, almeno 90 giorni prima della data di rilascio del certificato sanitario.",
+              "ja": "狂犬病ワクチンは生後12週から接種し、少なくとも21日後に有効。実際の最低月齢は15週。犬：到着24〜120時間前の条虫駆除。EU域外からの到着：到着予定時刻の少なくとも24時間前までの書面による事前通知。衛生証明書は到着前10日以内に承認され、EU内の移動には6か月有効。飼い主はペットの移動の前後5日以内に渡航。韓国などリスト外の国：接種の少なくとも30日後に採血し、動物衛生証明書の発行日の少なくとも90日前までに採血。"
             },
             "verified": true,
             "source": "https://www.pettravel.gov.ie/pets/dogscatsferrets/outsideeu?country=United%20States%20of%20America",
@@ -5744,12 +5739,12 @@
           },
           "key_deadlines": {
             "value": {
-              "en": "Rabies vaccination from 12 weeks, valid after at least 21 days; minimum age in practice 15 weeks; dogs: tapeworm treatment 24 to 120 hours before arrival; non-EU arrivals: written advance notice at least 24 hours before the scheduled arrival; health certificate endorsed within 10 days of arrival and valid 6 months for further travel in the EU; owner travels within 5 days of the pet; unlisted countries such as South Korea: blood sample at least 30 days after vaccination, then 3 months.",
-              "fr": "Vaccination antirabique dès 12 semaines, valide après au moins 21 jours ; âge minimum en pratique 15 semaines ; chiens : traitement contre le ténia 24 à 120 heures avant l’arrivée ; arrivées hors UE : préavis écrit au moins 24 heures avant l’heure d’arrivée prévue ; certificat sanitaire visé dans les 10 jours avant l’arrivée et valide 6 mois pour circuler dans l’UE ; propriétaire voyageant dans les 5 jours autour du voyage de l’animal ; pays non listés comme la Corée du Sud : prise de sang au moins 30 jours après la vaccination, puis 3 mois.",
-              "de": "Tollwutimpfung ab 12 Wochen, gültig nach mindestens 21 Tagen; Mindestalter in der Praxis 15 Wochen; Hunde: Bandwurmbehandlung 24 bis 120 Stunden vor der Ankunft; Einreise aus Nicht-EU-Ländern: schriftliche Voranmeldung spätestens 24 Stunden vor der geplanten Ankunft; Gesundheitsbescheinigung innerhalb von 10 Tagen vor der Ankunft bestätigt und 6 Monate für weitere Reisen in der EU gültig; Halter reist innerhalb von 5 Tagen vor oder nach dem Tier; nicht gelistete Länder wie Südkorea: Blutprobe mindestens 30 Tage nach der Impfung, dann 3 Monate.",
-              "es": "Vacuna antirrábica a partir de las 12 semanas, válida tras al menos 21 días; edad mínima en la práctica 15 semanas; perros: tratamiento contra la tenia de 24 a 120 horas antes de la llegada; llegadas desde fuera de la UE: preaviso por escrito al menos 24 horas antes de la hora prevista de llegada; certificado zoosanitario refrendado dentro de los 10 días anteriores a la llegada y válido 6 meses para viajar por la UE; el propietario viaja dentro de los 5 días alrededor del viaje de la mascota; países no incluidos como Corea del Sur: muestra de sangre al menos 30 días después de la vacuna, luego 3 meses.",
-              "it": "Vaccinazione antirabbica a partire da 12 settimane, valida dopo almeno 21 giorni; età minima in pratica 15 settimane; cani: trattamento contro la tenia da 24 a 120 ore prima dell’arrivo; arrivi da fuori UE: preavviso scritto almeno 24 ore prima dell’orario previsto di arrivo; certificato sanitario vidimato entro i 10 giorni precedenti l’arrivo e valido 6 mesi per viaggiare nell’UE; il proprietario viaggia entro 5 giorni dal viaggio dell’animale; paesi non elencati come la Corea del Sud: prelievo almeno 30 giorni dopo la vaccinazione, poi 3 mesi.",
-              "ja": "狂犬病ワクチンは生後12週から接種し、少なくとも21日後に有効。実際の最低月齢は15週。犬：到着24〜120時間前の条虫駆除。EU域外からの到着：到着予定時刻の少なくとも24時間前までの書面による事前通知。衛生証明書は到着前10日以内に承認され、EU内の移動には6か月有効。飼い主はペットの移動の前後5日以内に渡航。韓国などリスト外の国：接種の少なくとも30日後に採血し、その後3か月。"
+              "en": "Rabies vaccination from 12 weeks, valid after at least 21 days; minimum age in practice 15 weeks; dogs: tapeworm treatment 24 to 120 hours before arrival; non-EU arrivals: written advance notice at least 24 hours before the scheduled arrival; health certificate endorsed within 10 days of arrival and valid 6 months for further travel in the EU; owner travels within 5 days of the pet; unlisted countries such as South Korea: blood sample at least 30 days after vaccination and not less than 90 days before the date of issue of the animal health certificate.",
+              "fr": "Vaccination antirabique dès 12 semaines, valide après au moins 21 jours ; âge minimum en pratique 15 semaines ; chiens : traitement contre le ténia 24 à 120 heures avant l’arrivée ; arrivées hors UE : préavis écrit au moins 24 heures avant l’heure d’arrivée prévue ; certificat sanitaire visé dans les 10 jours avant l’arrivée et valide 6 mois pour circuler dans l’UE ; propriétaire voyageant dans les 5 jours autour du voyage de l’animal ; pays non listés comme la Corée du Sud : prise de sang au moins 30 jours après la vaccination, au moins 90 jours avant la date de délivrance du certificat sanitaire.",
+              "de": "Tollwutimpfung ab 12 Wochen, gültig nach mindestens 21 Tagen; Mindestalter in der Praxis 15 Wochen; Hunde: Bandwurmbehandlung 24 bis 120 Stunden vor der Ankunft; Einreise aus Nicht-EU-Ländern: schriftliche Voranmeldung spätestens 24 Stunden vor der geplanten Ankunft; Gesundheitsbescheinigung innerhalb von 10 Tagen vor der Ankunft bestätigt und 6 Monate für weitere Reisen in der EU gültig; Halter reist innerhalb von 5 Tagen vor oder nach dem Tier; nicht gelistete Länder wie Südkorea: Blutprobe mindestens 30 Tage nach der Impfung, mindestens 90 Tage vor dem Ausstellungsdatum der Tiergesundheitsbescheinigung.",
+              "es": "Vacuna antirrábica a partir de las 12 semanas, válida tras al menos 21 días; edad mínima en la práctica 15 semanas; perros: tratamiento contra la tenia de 24 a 120 horas antes de la llegada; llegadas desde fuera de la UE: preaviso por escrito al menos 24 horas antes de la hora prevista de llegada; certificado zoosanitario refrendado dentro de los 10 días anteriores a la llegada y válido 6 meses para viajar por la UE; el propietario viaja dentro de los 5 días alrededor del viaje de la mascota; países no incluidos como Corea del Sur: muestra de sangre al menos 30 días después de la vacuna, al menos 90 días antes de la fecha de expedición del certificado zoosanitario.",
+              "it": "Vaccinazione antirabbica a partire da 12 settimane, valida dopo almeno 21 giorni; età minima in pratica 15 settimane; cani: trattamento contro la tenia da 24 a 120 ore prima dell’arrivo; arrivi da fuori UE: preavviso scritto almeno 24 ore prima dell’orario previsto di arrivo; certificato sanitario vidimato entro i 10 giorni precedenti l’arrivo e valido 6 mesi per viaggiare nell’UE; il proprietario viaggia entro 5 giorni dal viaggio dell’animale; paesi non elencati come la Corea del Sud: prelievo almeno 30 giorni dopo la vaccinazione, almeno 90 giorni prima della data di rilascio del certificato sanitario.",
+              "ja": "狂犬病ワクチンは生後12週から接種し、少なくとも21日後に有効。実際の最低月齢は15週。犬：到着24〜120時間前の条虫駆除。EU域外からの到着：到着予定時刻の少なくとも24時間前までの書面による事前通知。衛生証明書は到着前10日以内に承認され、EU内の移動には6か月有効。飼い主はペットの移動の前後5日以内に渡航。韓国などリスト外の国：接種の少なくとも30日後に採血し、動物衛生証明書の発行日の少なくとも90日前までに採血。"
             },
             "verified": true,
             "source": "https://www.pettravel.gov.ie/pets/dogscatsferrets/outsideeu?country=United%20States%20of%20America",
@@ -6202,12 +6197,12 @@
           },
           "rabies_wait": {
             "value": {
-              "en": "From the EU or a listed third country: entry from 21 days after the primary rabies vaccination. From an unlisted country such as South Korea: blood sample at least 3 months (90 days) before the pet leaves the non-EU country.",
-              "fr": "Depuis l'UE ou un pays tiers listé : entrée à partir de 21 jours après la primovaccination antirabique. Depuis un pays non listé comme la Corée du Sud : prélèvement sanguin au moins 3 mois (90 jours) avant que l'animal quitte le pays hors UE.",
-              "de": "Aus der EU oder einem gelisteten Drittstaat: Einreise ab 21 Tagen nach der Tollwut-Grundimmunisierung. Aus einem nicht gelisteten Land wie Südkorea: Blutprobe mindestens 3 Monate (90 Tage) vor der Verbringung aus dem Drittstaat.",
-              "es": "Desde la UE o un tercer país incluido: entrada a partir de 21 días después de la primovacunación antirrábica. Desde un país no incluido como Corea del Sur: muestra de sangre al menos 3 meses (90 días) antes de que la mascota salga del país no perteneciente a la UE.",
+              "en": "From the EU or a listed third country: entry from 21 days after the primary rabies vaccination. From an unlisted country such as South Korea: blood sample not less than 90 days before the date of issue of the animal health certificate.",
+              "fr": "Depuis l'UE ou un pays tiers listé : entrée à partir de 21 jours après la primovaccination antirabique. Depuis un pays non listé comme la Corée du Sud : prélèvement sanguin au moins 90 jours avant la date de délivrance du certificat sanitaire.",
+              "de": "Aus der EU oder einem gelisteten Drittstaat: Einreise ab 21 Tagen nach der Tollwut-Grundimmunisierung. Aus einem nicht gelisteten Land wie Südkorea: Blutprobe mindestens 90 Tage vor dem Ausstellungsdatum der Tiergesundheitsbescheinigung.",
+              "es": "Desde la UE o un tercer país incluido: entrada a partir de 21 días después de la primovacunación antirrábica. Desde un país no incluido como Corea del Sur: muestra de sangre al menos 90 días antes de la fecha de expedición del certificado zoosanitario.",
               "it": "Dall'UE o da un paese terzo elencato: ingresso a partire da 21 giorni dopo la vaccinazione antirabbica primaria. Da un paese non elencato come la Corea del Sud: campione di sangue almeno 3 mesi (90 giorni) prima che l'animale lasci il paese extra UE.",
-              "ja": "EUまたはリスト掲載の第三国から：狂犬病の初回接種から21日後以降に入国可能。韓国などリスト外の国から：ペットがEU域外国を出発する少なくとも3か月（90日）前までに採血。"
+              "ja": "EUまたはリスト掲載の第三国から：狂犬病の初回接種から21日後以降に入国可能。韓国などリスト外の国から：動物衛生証明書の発行日の少なくとも90日前までに採血。"
             },
             "verified": true,
             "source": "https://www.bavg.gv.at/einfuhr-import/lebende-tiere/reiseverkehr",
@@ -6315,12 +6310,12 @@
           },
           "key_deadlines": {
             "value": {
-              "en": "Rabies vaccination valid 21 days after the primary vaccination; from unlisted countries such as South Korea, blood sample at least 30 days after vaccination and at least 3 months (90 days) before departure; certificate not older than 10 days at EU entry, then up to 6 months for further EU travel; minimum age 16 weeks, 7 months from unlisted countries; owner travels within 5 days of the pet.",
-              "fr": "Vaccination antirabique valide 21 jours après la primovaccination ; depuis un pays non listé comme la Corée du Sud, prélèvement au moins 30 jours après la vaccination et au moins 3 mois (90 jours) avant le départ ; certificat de 10 jours au plus à l'entrée dans l'UE, puis jusqu'à 6 mois pour la suite du voyage dans l'UE ; âge minimum 16 semaines, 7 mois depuis un pays non listé ; le propriétaire voyage dans les 5 jours autour du voyage de l'animal.",
-              "de": "Tollwutimpfung 21 Tage nach der Grundimmunisierung gültig; aus nicht gelisteten Ländern wie Südkorea Blutprobe frühestens 30 Tage nach der Impfung und mindestens 3 Monate (90 Tage) vor der Abreise; Bescheinigung bei der Einreise in die EU höchstens 10 Tage alt, danach bis zu 6 Monate für die Weiterreise in der EU; Mindestalter 16 Wochen, 7 Monate aus nicht gelisteten Ländern; der Tierhalter reist innerhalb von 5 Tagen vor oder nach dem Tier.",
-              "es": "Vacuna antirrábica válida 21 días después de la primovacunación; desde países no incluidos como Corea del Sur, muestra al menos 30 días después de la vacuna y al menos 3 meses (90 días) antes de la salida; certificado de como máximo 10 días a la entrada en la UE, luego hasta 6 meses para continuar en la UE; edad mínima 16 semanas, 7 meses desde países no incluidos; el propietario viaja dentro de los 5 días alrededor del viaje de la mascota.",
-              "it": "Vaccinazione antirabbica valida 21 giorni dopo la vaccinazione primaria; da paesi non elencati come la Corea del Sud, prelievo almeno 30 giorni dopo la vaccinazione e almeno 3 mesi (90 giorni) prima della partenza; certificato di massimo 10 giorni all'ingresso nell'UE, poi fino a 6 mesi per proseguire nell'UE; età minima 16 settimane, 7 mesi da paesi non elencati; il proprietario viaggia entro 5 giorni dal viaggio dell'animale.",
-              "ja": "狂犬病ワクチンは初回接種から21日後に有効。韓国などリスト外の国からは、接種から少なくとも30日後、出発の少なくとも3か月（90日）前までに採血。EU入国時の証明書は発行から10日以内、その後のEU域内移動は最長6か月。最低月齢は生後16週、リスト外の国からは生後7か月。飼い主は動物の移動の前後5日以内に渡航。"
+              "en": "Rabies vaccination valid 21 days after the primary vaccination; from unlisted countries such as South Korea, blood sample at least 30 days after vaccination and not less than 90 days before the date of issue of the animal health certificate; certificate not older than 10 days at EU entry, then up to 6 months for further EU travel; minimum age 15 weeks from a listed country, 7 months when the titer is required; owner travels within 5 days of the pet.",
+              "fr": "Vaccination antirabique valide 21 jours après la primovaccination ; depuis un pays non listé comme la Corée du Sud, prélèvement au moins 30 jours après la vaccination et au moins 90 jours avant la date de délivrance du certificat sanitaire ; certificat de 10 jours au plus à l'entrée dans l'UE, puis jusqu'à 6 mois pour la suite du voyage dans l'UE ; âge minimum 15 semaines depuis un pays listé, 7 mois lorsque le titrage est exigé ; le propriétaire voyage dans les 5 jours autour du voyage de l'animal.",
+              "de": "Tollwutimpfung 21 Tage nach der Grundimmunisierung gültig; aus nicht gelisteten Ländern wie Südkorea Blutprobe frühestens 30 Tage nach der Impfung und mindestens 90 Tage vor dem Ausstellungsdatum der Tiergesundheitsbescheinigung; Bescheinigung bei der Einreise in die EU höchstens 10 Tage alt, danach bis zu 6 Monate für die Weiterreise in der EU; Mindestalter 15 Wochen aus einem gelisteten Land, 7 Monate wenn die Titerbestimmung erforderlich ist; der Tierhalter reist innerhalb von 5 Tagen vor oder nach dem Tier.",
+              "es": "Vacuna antirrábica válida 21 días después de la primovacunación; desde países no incluidos como Corea del Sur, muestra al menos 30 días después de la vacuna y al menos 90 días antes de la fecha de expedición del certificado zoosanitario; certificado de como máximo 10 días a la entrada en la UE, luego hasta 6 meses para continuar en la UE; edad mínima 15 semanas desde un país incluido en la lista, 7 meses cuando se exige la titulación; el propietario viaja dentro de los 5 días alrededor del viaje de la mascota.",
+              "it": "Vaccinazione antirabbica valida 21 giorni dopo la vaccinazione primaria; da paesi non elencati come la Corea del Sud, prelievo almeno 30 giorni dopo la vaccinazione e almeno 90 giorni prima della data di rilascio del certificato sanitario; certificato di massimo 10 giorni all'ingresso nell'UE, poi fino a 6 mesi per proseguire nell'UE; età minima 15 settimane da un paese elencato, 7 mesi quando è richiesta la titolazione; il proprietario viaggia entro 5 giorni dal viaggio dell'animale.",
+              "ja": "狂犬病ワクチンは初回接種から21日後に有効。韓国などリスト外の国からは、接種から少なくとも30日後、動物衛生証明書の発行日の少なくとも90日前までに採血。EU入国時の証明書は発行から10日以内、その後のEU域内移動は最長6か月。最低月齢はリスト国からなら生後15週、抗体検査が必要な場合は生後7か月。飼い主は動物の移動の前後5日以内に渡航。"
             },
             "verified": true,
             "source": "https://www.bavg.gv.at/einfuhr-import/lebende-tiere/reiseverkehr",
@@ -6359,12 +6354,12 @@
           },
           "rabies_wait": {
             "value": {
-              "en": "From the EU or a listed third country: entry from 21 days after the primary rabies vaccination. From an unlisted country such as South Korea: blood sample at least 3 months (90 days) before the pet leaves the non-EU country.",
-              "fr": "Depuis l'UE ou un pays tiers listé : entrée à partir de 21 jours après la primovaccination antirabique. Depuis un pays non listé comme la Corée du Sud : prélèvement sanguin au moins 3 mois (90 jours) avant que l'animal quitte le pays hors UE.",
-              "de": "Aus der EU oder einem gelisteten Drittstaat: Einreise ab 21 Tagen nach der Tollwut-Grundimmunisierung. Aus einem nicht gelisteten Land wie Südkorea: Blutprobe mindestens 3 Monate (90 Tage) vor der Verbringung aus dem Drittstaat.",
-              "es": "Desde la UE o un tercer país incluido: entrada a partir de 21 días después de la primovacunación antirrábica. Desde un país no incluido como Corea del Sur: muestra de sangre al menos 3 meses (90 días) antes de que la mascota salga del país no perteneciente a la UE.",
+              "en": "From the EU or a listed third country: entry from 21 days after the primary rabies vaccination. From an unlisted country such as South Korea: blood sample not less than 90 days before the date of issue of the animal health certificate.",
+              "fr": "Depuis l'UE ou un pays tiers listé : entrée à partir de 21 jours après la primovaccination antirabique. Depuis un pays non listé comme la Corée du Sud : prélèvement sanguin au moins 90 jours avant la date de délivrance du certificat sanitaire.",
+              "de": "Aus der EU oder einem gelisteten Drittstaat: Einreise ab 21 Tagen nach der Tollwut-Grundimmunisierung. Aus einem nicht gelisteten Land wie Südkorea: Blutprobe mindestens 90 Tage vor dem Ausstellungsdatum der Tiergesundheitsbescheinigung.",
+              "es": "Desde la UE o un tercer país incluido: entrada a partir de 21 días después de la primovacunación antirrábica. Desde un país no incluido como Corea del Sur: muestra de sangre al menos 90 días antes de la fecha de expedición del certificado zoosanitario.",
               "it": "Dall'UE o da un paese terzo elencato: ingresso a partire da 21 giorni dopo la vaccinazione antirabbica primaria. Da un paese non elencato come la Corea del Sud: campione di sangue almeno 3 mesi (90 giorni) prima che l'animale lasci il paese extra UE.",
-              "ja": "EUまたはリスト掲載の第三国から：狂犬病の初回接種から21日後以降に入国可能。韓国などリスト外の国から：ペットがEU域外国を出発する少なくとも3か月（90日）前までに採血。"
+              "ja": "EUまたはリスト掲載の第三国から：狂犬病の初回接種から21日後以降に入国可能。韓国などリスト外の国から：動物衛生証明書の発行日の少なくとも90日前までに採血。"
             },
             "verified": true,
             "source": "https://www.bavg.gv.at/einfuhr-import/lebende-tiere/reiseverkehr",
@@ -6471,12 +6466,12 @@
           },
           "key_deadlines": {
             "value": {
-              "en": "Rabies vaccination valid 21 days after the primary vaccination; from unlisted countries such as South Korea, blood sample at least 30 days after vaccination and at least 3 months (90 days) before departure; certificate not older than 10 days at EU entry, then up to 6 months for further EU travel; minimum age 16 weeks, 7 months from unlisted countries; owner travels within 5 days of the pet.",
-              "fr": "Vaccination antirabique valide 21 jours après la primovaccination ; depuis un pays non listé comme la Corée du Sud, prélèvement au moins 30 jours après la vaccination et au moins 3 mois (90 jours) avant le départ ; certificat de 10 jours au plus à l'entrée dans l'UE, puis jusqu'à 6 mois pour la suite du voyage dans l'UE ; âge minimum 16 semaines, 7 mois depuis un pays non listé ; le propriétaire voyage dans les 5 jours autour du voyage de l'animal.",
-              "de": "Tollwutimpfung 21 Tage nach der Grundimmunisierung gültig; aus nicht gelisteten Ländern wie Südkorea Blutprobe frühestens 30 Tage nach der Impfung und mindestens 3 Monate (90 Tage) vor der Abreise; Bescheinigung bei der Einreise in die EU höchstens 10 Tage alt, danach bis zu 6 Monate für die Weiterreise in der EU; Mindestalter 16 Wochen, 7 Monate aus nicht gelisteten Ländern; der Tierhalter reist innerhalb von 5 Tagen vor oder nach dem Tier.",
-              "es": "Vacuna antirrábica válida 21 días después de la primovacunación; desde países no incluidos como Corea del Sur, muestra al menos 30 días después de la vacuna y al menos 3 meses (90 días) antes de la salida; certificado de como máximo 10 días a la entrada en la UE, luego hasta 6 meses para continuar en la UE; edad mínima 16 semanas, 7 meses desde países no incluidos; el propietario viaja dentro de los 5 días alrededor del viaje de la mascota.",
-              "it": "Vaccinazione antirabbica valida 21 giorni dopo la vaccinazione primaria; da paesi non elencati come la Corea del Sud, prelievo almeno 30 giorni dopo la vaccinazione e almeno 3 mesi (90 giorni) prima della partenza; certificato di massimo 10 giorni all'ingresso nell'UE, poi fino a 6 mesi per proseguire nell'UE; età minima 16 settimane, 7 mesi da paesi non elencati; il proprietario viaggia entro 5 giorni dal viaggio dell'animale.",
-              "ja": "狂犬病ワクチンは初回接種から21日後に有効。韓国などリスト外の国からは、接種から少なくとも30日後、出発の少なくとも3か月（90日）前までに採血。EU入国時の証明書は発行から10日以内、その後のEU域内移動は最長6か月。最低月齢は生後16週、リスト外の国からは生後7か月。飼い主は動物の移動の前後5日以内に渡航。"
+              "en": "Rabies vaccination valid 21 days after the primary vaccination; from unlisted countries such as South Korea, blood sample at least 30 days after vaccination and not less than 90 days before the date of issue of the animal health certificate; certificate not older than 10 days at EU entry, then up to 6 months for further EU travel; minimum age 15 weeks from a listed country, 7 months when the titer is required; owner travels within 5 days of the pet.",
+              "fr": "Vaccination antirabique valide 21 jours après la primovaccination ; depuis un pays non listé comme la Corée du Sud, prélèvement au moins 30 jours après la vaccination et au moins 90 jours avant la date de délivrance du certificat sanitaire ; certificat de 10 jours au plus à l'entrée dans l'UE, puis jusqu'à 6 mois pour la suite du voyage dans l'UE ; âge minimum 15 semaines depuis un pays listé, 7 mois lorsque le titrage est exigé ; le propriétaire voyage dans les 5 jours autour du voyage de l'animal.",
+              "de": "Tollwutimpfung 21 Tage nach der Grundimmunisierung gültig; aus nicht gelisteten Ländern wie Südkorea Blutprobe frühestens 30 Tage nach der Impfung und mindestens 90 Tage vor dem Ausstellungsdatum der Tiergesundheitsbescheinigung; Bescheinigung bei der Einreise in die EU höchstens 10 Tage alt, danach bis zu 6 Monate für die Weiterreise in der EU; Mindestalter 15 Wochen aus einem gelisteten Land, 7 Monate wenn die Titerbestimmung erforderlich ist; der Tierhalter reist innerhalb von 5 Tagen vor oder nach dem Tier.",
+              "es": "Vacuna antirrábica válida 21 días después de la primovacunación; desde países no incluidos como Corea del Sur, muestra al menos 30 días después de la vacuna y al menos 90 días antes de la fecha de expedición del certificado zoosanitario; certificado de como máximo 10 días a la entrada en la UE, luego hasta 6 meses para continuar en la UE; edad mínima 15 semanas desde un país incluido en la lista, 7 meses cuando se exige la titulación; el propietario viaja dentro de los 5 días alrededor del viaje de la mascota.",
+              "it": "Vaccinazione antirabbica valida 21 giorni dopo la vaccinazione primaria; da paesi non elencati come la Corea del Sud, prelievo almeno 30 giorni dopo la vaccinazione e almeno 90 giorni prima della data di rilascio del certificato sanitario; certificato di massimo 10 giorni all'ingresso nell'UE, poi fino a 6 mesi per proseguire nell'UE; età minima 15 settimane da un paese elencato, 7 mesi quando è richiesta la titolazione; il proprietario viaggia entro 5 giorni dal viaggio dell'animale.",
+              "ja": "狂犬病ワクチンは初回接種から21日後に有効。韓国などリスト外の国からは、接種から少なくとも30日後、動物衛生証明書の発行日の少なくとも90日前までに採血。EU入国時の証明書は発行から10日以内、その後のEU域内移動は最長6か月。最低月齢はリスト国からなら生後15週、抗体検査が必要な場合は生後7か月。飼い主は動物の移動の前後5日以内に渡航。"
             },
             "verified": true,
             "source": "https://www.bavg.gv.at/einfuhr-import/lebende-tiere/reiseverkehr",
@@ -6635,12 +6630,12 @@
           },
           "key_deadlines": {
             "value": {
-              "en": "Rabies vaccination from 12 weeks, valid after 21 days; minimum age 15 weeks to enter Belgium; certificate issued at most 10 days before arrival and valid 6 months for further movement in the EU; owner travels within 5 days of the pet; titer from unlisted countries: sample at least 30 days after vaccination, travel only 90 days after the sample; stay over 6 months: DogID/CatID registration within 8 days of arrival.",
-              "fr": "Vaccination antirabique dès 12 semaines, valide après 21 jours ; âge minimum 15 semaines pour entrer en Belgique ; certificat établi au plus tard 10 jours avant l'arrivée et valable 6 mois pour la suite du voyage dans l'UE ; le propriétaire voyage dans les 5 jours autour de l'animal ; titrage depuis les pays non listés : prélèvement au moins 30 jours après la vaccination, voyage seulement 90 jours après le prélèvement ; séjour de plus de 6 mois : enregistrement DogID/CatID dans les 8 jours suivant l'arrivée.",
-              "de": "Tollwutimpfung ab 12 Wochen, nach 21 Tagen gültig; Mindestalter 15 Wochen für die Einreise nach Belgien; Bescheinigung höchstens 10 Tage vor der Ankunft ausgestellt und 6 Monate für weitere Reisen in der EU gültig; der Halter reist innerhalb von 5 Tagen vor oder nach dem Tier; Titer aus nicht gelisteten Ländern: Blutprobe frühestens 30 Tage nach der Impfung, Reise erst 90 Tage nach der Blutentnahme; Aufenthalt über 6 Monate: Registrierung bei DogID/CatID innerhalb von 8 Tagen nach der Ankunft.",
-              "es": "Vacuna antirrábica desde las 12 semanas, válida a los 21 días; edad mínima de 15 semanas para entrar en Bélgica; certificado expedido como máximo 10 días antes de la llegada y válido 6 meses para viajes posteriores en la UE; el propietario viaja en los 5 días anteriores o posteriores a la mascota; titulación desde países no incluidos: muestra al menos 30 días después de la vacuna, viaje solo 90 días después de la muestra; estancia de más de 6 meses: registro en DogID/CatID en los 8 días siguientes a la llegada.",
-              "it": "Vaccinazione antirabbica dalle 12 settimane, valida dopo 21 giorni; età minima 15 settimane per entrare in Belgio; certificato rilasciato al massimo 10 giorni prima dell'arrivo e valido 6 mesi per i successivi spostamenti nell'UE; il proprietario viaggia entro 5 giorni prima o dopo l'animale; titolazione dai paesi non elencati: prelievo almeno 30 giorni dopo la vaccinazione, viaggio solo 90 giorni dopo il prelievo; soggiorno oltre 6 mesi: registrazione DogID/CatID entro 8 giorni dall'arrivo.",
-              "ja": "狂犬病ワクチンは生後12週から接種でき、21日後に有効。ベルギー入国の最低年齢は15週。証明書は到着の遅くとも10日前までに発行され、EU域内の移動には6か月間有効。飼い主はペットの前後5日以内に旅行。リストにない国からの抗体検査：接種から少なくとも30日後に採血し、採血から90日後以降にのみ渡航可能。6か月を超える滞在：到着後8日以内にDogID/CatIDへ登録。"
+              "en": "Rabies vaccination from 12 weeks, valid after 21 days; minimum age 15 weeks to enter Belgium; certificate issued at most 10 days before arrival and valid 6 months for further movement in the EU; owner travels within 5 days of the pet; titer from unlisted countries: sample at least 30 days after vaccination, sample not less than 90 days before the date of issue of the animal health certificate; stay over 6 months: DogID/CatID registration within 8 days of arrival.",
+              "fr": "Vaccination antirabique dès 12 semaines, valide après 21 jours ; âge minimum 15 semaines pour entrer en Belgique ; certificat établi au plus tard 10 jours avant l'arrivée et valable 6 mois pour la suite du voyage dans l'UE ; le propriétaire voyage dans les 5 jours autour de l'animal ; titrage depuis les pays non listés : prélèvement au moins 30 jours après la vaccination, prélèvement au moins 90 jours avant la date de délivrance du certificat sanitaire ; séjour de plus de 6 mois : enregistrement DogID/CatID dans les 8 jours suivant l'arrivée.",
+              "de": "Tollwutimpfung ab 12 Wochen, nach 21 Tagen gültig; Mindestalter 15 Wochen für die Einreise nach Belgien; Bescheinigung höchstens 10 Tage vor der Ankunft ausgestellt und 6 Monate für weitere Reisen in der EU gültig; der Halter reist innerhalb von 5 Tagen vor oder nach dem Tier; Titer aus nicht gelisteten Ländern: Blutprobe frühestens 30 Tage nach der Impfung, Blutprobe mindestens 90 Tage vor dem Ausstellungsdatum der Tiergesundheitsbescheinigung; Aufenthalt über 6 Monate: Registrierung bei DogID/CatID innerhalb von 8 Tagen nach der Ankunft.",
+              "es": "Vacuna antirrábica desde las 12 semanas, válida a los 21 días; edad mínima de 15 semanas para entrar en Bélgica; certificado expedido como máximo 10 días antes de la llegada y válido 6 meses para viajes posteriores en la UE; el propietario viaja en los 5 días anteriores o posteriores a la mascota; titulación desde países no incluidos: muestra al menos 30 días después de la vacuna, muestra tomada al menos 90 días antes de la fecha de expedición del certificado zoosanitario; estancia de más de 6 meses: registro en DogID/CatID en los 8 días siguientes a la llegada.",
+              "it": "Vaccinazione antirabbica dalle 12 settimane, valida dopo 21 giorni; età minima 15 settimane per entrare in Belgio; certificato rilasciato al massimo 10 giorni prima dell'arrivo e valido 6 mesi per i successivi spostamenti nell'UE; il proprietario viaggia entro 5 giorni prima o dopo l'animale; titolazione dai paesi non elencati: prelievo almeno 30 giorni dopo la vaccinazione, prelievo effettuato almeno 90 giorni prima della data di rilascio del certificato sanitario; soggiorno oltre 6 mesi: registrazione DogID/CatID entro 8 giorni dall'arrivo.",
+              "ja": "狂犬病ワクチンは生後12週から接種でき、21日後に有効。ベルギー入国の最低年齢は15週。証明書は到着の遅くとも10日前までに発行され、EU域内の移動には6か月間有効。飼い主はペットの前後5日以内に旅行。リストにない国からの抗体検査：接種から少なくとも30日後に採血し、動物衛生証明書の発行日の少なくとも90日前までに採血可能。6か月を超える滞在：到着後8日以内にDogID/CatIDへ登録。"
             },
             "verified": true,
             "source": "https://favv-afsca.be/fr/themes/animaux/animaux-de-compagnie/chiens-chats-et-furets/en-voyage-avec-des-animaux-de-compagnie/revenir-en-belgique",
@@ -6791,12 +6786,12 @@
           },
           "key_deadlines": {
             "value": {
-              "en": "Rabies vaccination from 12 weeks, valid after 21 days; minimum age 15 weeks to enter Belgium; certificate issued at most 10 days before arrival and valid 6 months for further movement in the EU; owner travels within 5 days of the pet; titer from unlisted countries: sample at least 30 days after vaccination, travel only 90 days after the sample; stay over 6 months: DogID/CatID registration within 8 days of arrival.",
-              "fr": "Vaccination antirabique dès 12 semaines, valide après 21 jours ; âge minimum 15 semaines pour entrer en Belgique ; certificat établi au plus tard 10 jours avant l'arrivée et valable 6 mois pour la suite du voyage dans l'UE ; le propriétaire voyage dans les 5 jours autour de l'animal ; titrage depuis les pays non listés : prélèvement au moins 30 jours après la vaccination, voyage seulement 90 jours après le prélèvement ; séjour de plus de 6 mois : enregistrement DogID/CatID dans les 8 jours suivant l'arrivée.",
-              "de": "Tollwutimpfung ab 12 Wochen, nach 21 Tagen gültig; Mindestalter 15 Wochen für die Einreise nach Belgien; Bescheinigung höchstens 10 Tage vor der Ankunft ausgestellt und 6 Monate für weitere Reisen in der EU gültig; der Halter reist innerhalb von 5 Tagen vor oder nach dem Tier; Titer aus nicht gelisteten Ländern: Blutprobe frühestens 30 Tage nach der Impfung, Reise erst 90 Tage nach der Blutentnahme; Aufenthalt über 6 Monate: Registrierung bei DogID/CatID innerhalb von 8 Tagen nach der Ankunft.",
-              "es": "Vacuna antirrábica desde las 12 semanas, válida a los 21 días; edad mínima de 15 semanas para entrar en Bélgica; certificado expedido como máximo 10 días antes de la llegada y válido 6 meses para viajes posteriores en la UE; el propietario viaja en los 5 días anteriores o posteriores a la mascota; titulación desde países no incluidos: muestra al menos 30 días después de la vacuna, viaje solo 90 días después de la muestra; estancia de más de 6 meses: registro en DogID/CatID en los 8 días siguientes a la llegada.",
-              "it": "Vaccinazione antirabbica dalle 12 settimane, valida dopo 21 giorni; età minima 15 settimane per entrare in Belgio; certificato rilasciato al massimo 10 giorni prima dell'arrivo e valido 6 mesi per i successivi spostamenti nell'UE; il proprietario viaggia entro 5 giorni prima o dopo l'animale; titolazione dai paesi non elencati: prelievo almeno 30 giorni dopo la vaccinazione, viaggio solo 90 giorni dopo il prelievo; soggiorno oltre 6 mesi: registrazione DogID/CatID entro 8 giorni dall'arrivo.",
-              "ja": "狂犬病ワクチンは生後12週から接種でき、21日後に有効。ベルギー入国の最低年齢は15週。証明書は到着の遅くとも10日前までに発行され、EU域内の移動には6か月間有効。飼い主はペットの前後5日以内に旅行。リストにない国からの抗体検査：接種から少なくとも30日後に採血し、採血から90日後以降にのみ渡航可能。6か月を超える滞在：到着後8日以内にDogID/CatIDへ登録。"
+              "en": "Rabies vaccination from 12 weeks, valid after 21 days; minimum age 15 weeks to enter Belgium; certificate issued at most 10 days before arrival and valid 6 months for further movement in the EU; owner travels within 5 days of the pet; titer from unlisted countries: sample at least 30 days after vaccination, sample not less than 90 days before the date of issue of the animal health certificate; stay over 6 months: DogID/CatID registration within 8 days of arrival.",
+              "fr": "Vaccination antirabique dès 12 semaines, valide après 21 jours ; âge minimum 15 semaines pour entrer en Belgique ; certificat établi au plus tard 10 jours avant l'arrivée et valable 6 mois pour la suite du voyage dans l'UE ; le propriétaire voyage dans les 5 jours autour de l'animal ; titrage depuis les pays non listés : prélèvement au moins 30 jours après la vaccination, prélèvement au moins 90 jours avant la date de délivrance du certificat sanitaire ; séjour de plus de 6 mois : enregistrement DogID/CatID dans les 8 jours suivant l'arrivée.",
+              "de": "Tollwutimpfung ab 12 Wochen, nach 21 Tagen gültig; Mindestalter 15 Wochen für die Einreise nach Belgien; Bescheinigung höchstens 10 Tage vor der Ankunft ausgestellt und 6 Monate für weitere Reisen in der EU gültig; der Halter reist innerhalb von 5 Tagen vor oder nach dem Tier; Titer aus nicht gelisteten Ländern: Blutprobe frühestens 30 Tage nach der Impfung, Blutprobe mindestens 90 Tage vor dem Ausstellungsdatum der Tiergesundheitsbescheinigung; Aufenthalt über 6 Monate: Registrierung bei DogID/CatID innerhalb von 8 Tagen nach der Ankunft.",
+              "es": "Vacuna antirrábica desde las 12 semanas, válida a los 21 días; edad mínima de 15 semanas para entrar en Bélgica; certificado expedido como máximo 10 días antes de la llegada y válido 6 meses para viajes posteriores en la UE; el propietario viaja en los 5 días anteriores o posteriores a la mascota; titulación desde países no incluidos: muestra al menos 30 días después de la vacuna, muestra tomada al menos 90 días antes de la fecha de expedición del certificado zoosanitario; estancia de más de 6 meses: registro en DogID/CatID en los 8 días siguientes a la llegada.",
+              "it": "Vaccinazione antirabbica dalle 12 settimane, valida dopo 21 giorni; età minima 15 settimane per entrare in Belgio; certificato rilasciato al massimo 10 giorni prima dell'arrivo e valido 6 mesi per i successivi spostamenti nell'UE; il proprietario viaggia entro 5 giorni prima o dopo l'animale; titolazione dai paesi non elencati: prelievo almeno 30 giorni dopo la vaccinazione, prelievo effettuato almeno 90 giorni prima della data di rilascio del certificato sanitario; soggiorno oltre 6 mesi: registrazione DogID/CatID entro 8 giorni dall'arrivo.",
+              "ja": "狂犬病ワクチンは生後12週から接種でき、21日後に有効。ベルギー入国の最低年齢は15週。証明書は到着の遅くとも10日前までに発行され、EU域内の移動には6か月間有効。飼い主はペットの前後5日以内に旅行。リストにない国からの抗体検査：接種から少なくとも30日後に採血し、動物衛生証明書の発行日の少なくとも90日前までに採血可能。6か月を超える滞在：到着後8日以内にDogID/CatIDへ登録。"
             },
             "verified": true,
             "source": "https://favv-afsca.be/fr/themes/animaux/animaux-de-compagnie/chiens-chats-et-furets/en-voyage-avec-des-animaux-de-compagnie/revenir-en-belgique",
