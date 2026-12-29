@@ -415,12 +415,12 @@
   "it": "RNATT non richiesto attualmente; richiesto per le domande SPSIC dal 1° gennaio 2027: ≥0,5 UI/ml (FAVN o RFFIT), prelievo di sangue almeno 30 giorni dopo una prima vaccinazione.",
   "ja": "現在RNATTは不要です。2027年1月1日以降のSPSIC申請では必要：≥0.5 IU/ml（FAVNまたはRFFIT）、初回ワクチン接種から少なくとも30日後に採血。"
  },
- "Dogs: no titer required. Cats 3 months or older: a titer is only an optional alternative; for the medical-exemption route CFIA requires an RNATT (FAVN) of at least 0.5 IU/ml, taken within the 6 months before entry and at least 30 days after any previous rabies vaccination.": {
-  "fr": "Chiens : aucun titrage exigé. Chats de 3 mois ou plus : le titrage n’est qu’une alternative facultative ; pour la voie de l’exemption médicale, l’ACIA exige un RNATT (FAVN) d’au moins 0,5 UI/ml, réalisé dans les 6 mois précédant l’entrée et au moins 30 jours après toute vaccination antirabique antérieure.",
-  "es": "Perros: no se exige prueba de anticuerpos. Gatos de 3 meses o más: la prueba de anticuerpos es solo una alternativa opcional; para la vía de exención médica, la CFIA exige un RNATT (FAVN) de al menos 0,5 UI/ml, realizado en los 6 meses anteriores a la entrada y al menos 30 días después de cualquier vacunación antirrábica previa.",
-  "de": "Hunde: kein Antikörpertest erforderlich. Katzen ab 3 Monaten: Ein Antikörpertest ist nur eine freiwillige Alternative; für den Weg der medizinischen Ausnahme verlangt die CFIA einen RNATT (FAVN) von mindestens 0,5 IE/ml, durchgeführt innerhalb der 6 Monate vor der Einreise und mindestens 30 Tage nach einer früheren Tollwutimpfung.",
-  "it": "Cani: nessun test anticorpale richiesto. Gatti di 3 mesi o più: il test anticorpale è solo un’alternativa facoltativa; per la via dell’esenzione medica, la CFIA richiede un RNATT (FAVN) di almeno 0,5 UI/ml, effettuato nei 6 mesi precedenti l’ingresso e almeno 30 giorni dopo qualsiasi precedente vaccinazione antirabbica.",
-  "ja": "犬：抗体検査は不要です。生後3か月以上の猫：抗体検査は任意の代替手段にすぎません。医療上の免除の手続きでは、CFIAは0.5 IU/ml以上のRNATT（FAVN）を求め、入国前6か月以内かつ以前の狂犬病ワクチン接種から少なくとも30日後に実施する必要があります。"
+ "Dogs: no titer required. Cats 3 months or older: a titer is not a general alternative; for the medical-exemption route CFIA requires an RNATT (FAVN) of at least 0.5 IU/ml, taken within the 6 months before entry and at least 30 days after any previous rabies vaccination.": {
+   "fr": "Chiens : aucun titrage exigé. Chats de 3 mois ou plus : le titrage n’est pas une alternative générale ; pour la voie de l’exemption médicale, l’ACIA exige un RNATT (FAVN) d’au moins 0,5 UI/ml, réalisé dans les 6 mois précédant l’entrée et au moins 30 jours après toute vaccination antirabique antérieure.",
+   "es": "Perros: no se exige prueba de anticuerpos. Gatos de 3 meses o más: la prueba de anticuerpos no es una alternativa general; para la vía de exención médica, la CFIA exige un RNATT (FAVN) de al menos 0,5 UI/ml, realizado en los 6 meses anteriores a la entrada y al menos 30 días después de cualquier vacunación antirrábica previa.",
+   "de": "Hunde: kein Antikörpertest erforderlich. Katzen ab 3 Monaten: Ein Antikörpertest ist keine allgemeine Alternative; für den Weg der medizinischen Ausnahme verlangt die CFIA einen RNATT (FAVN) von mindestens 0,5 IE/ml, durchgeführt innerhalb der 6 Monate vor der Einreise und mindestens 30 Tage nach einer früheren Tollwutimpfung.",
+   "it": "Cani: nessun test anticorpale richiesto. Gatti di 3 mesi o più: il test anticorpale non è un’alternativa generale; per la via dell’esenzione medica, la CFIA richiede un RNATT (FAVN) di almeno 0,5 UI/ml, effettuato nei 6 mesi precedenti l’ingresso e almeno 30 giorni dopo qualsiasi precedente vaccinazione antirabbica.",
+   "ja": "犬：抗体検査は不要です。生後3か月以上の猫：抗体検査は一般的な代替ではありません。医療上の免除の手続きでは、CFIAは0.5 IU/ml以上のRNATT（FAVN）を求め、入国前6か月以内かつ以前の狂犬病ワクチン接種から少なくとも30日後に実施する必要があります。"
  },
  "conditional: Group 3 origins": {
   "fr": "conditionnel : origines du groupe 3",
@@ -471,12 +471,12 @@
   "it": "condizionale: solo dai Paesi terzi non elencati nell’allegato I/II del regolamento (EU) 2026/636; non richiesto da Stati Uniti, Canada, Messico e Gran Bretagna",
   "ja": "条件付き：規則(EU) 2026/636の附属書I/IIに掲載されていない第三国からのみ。米国、カナダ、メキシコ、英国からは不要"
  },
- "dogs: no; cats: optional alternative to a rabies certificate": {
-  "fr": "chiens : non ; chats : alternative facultative au certificat antirabique",
-  "es": "perros: no; gatos: alternativa opcional al certificado antirrábico",
-  "de": "Hunde: nein; Katzen: freiwillige Alternative zur Tollwutimpfbescheinigung",
-  "it": "cani: no; gatti: alternativa facoltativa al certificato antirabbico",
-  "ja": "犬：不要。猫：狂犬病予防接種証明書の任意の代替手段"
+ "dogs: no; cats: RNATT only for a documented medical exemption with a permit application, not a general alternative": {
+   "fr": "chiens : non ; chats : RNATT seulement pour une dérogation médicale documentée, avec une demande de permis ; pas une alternative générale",
+   "es": "perros: no; gatos: RNATT solo para una exención médica documentada, con una solicitud de permiso; no es una alternativa general",
+   "de": "Hunde: nein; Katzen: RNATT nur bei einer dokumentierten medizinischen Ausnahme mit Genehmigungsantrag; keine allgemeine Alternative",
+   "it": "cani: no; gatti: RNATT solo per una deroga medica documentata, con richiesta di permesso; non è un'alternativa generale",
+   "ja": "犬：不要。猫：RNATTは、許可申請を伴う文書化された医学的理由による免除の場合に限り使用。一般的な代替ではありません"
  },
  "2 years from blood sampling": {
   "fr": "2 ans à compter du prélèvement sanguin",
@@ -533,7 +533,14 @@
   "de": "Im Ausland geimpfte Hunde aus Hochrisikoländern: Blutentnahme mindestens 28 Tage vor der Einreise in die USA (und mindestens 30 Tage nach der ersten gültigen Tollwutimpfung). Hunde aus Niedrigrisikoländern: kein Antikörpertest erforderlich.",
   "it": "Cani vaccinati all’estero provenienti da Paesi ad alto rischio: prelievo di sangue almeno 28 giorni prima dell’ingresso negli Stati Uniti (e almeno 30 giorni dopo il primo vaccino antirabbico valido). Cani provenienti da Paesi a basso rischio: nessun test anticorpale richiesto.",
   "ja": "高リスク国から来る、外国でワクチン接種を受けた犬：米国入国の少なくとも28日前（かつ最初の有効な狂犬病ワクチン接種から少なくとも30日後）に採血。低リスク国から来る犬：抗体検査は不要。"
- }
+ },
+  "3 calendar months from the date the blood sample was taken, only when a titer is required": {
+    "fr": "3 mois calendaires à compter de la date du prélèvement sanguin, seulement lorsqu’un titrage est exigé",
+    "es": "3 meses naturales desde la fecha de la extracción de sangre, solo cuando se exige una prueba de anticuerpos",
+    "de": "3 Kalendermonate ab dem Datum der Blutentnahme, nur wenn ein Antikörpertest erforderlich ist",
+    "it": "3 mesi di calendario dalla data del prelievo di sangue, solo quando è richiesto un test anticorpale",
+    "ja": "抗体検査が必要な場合のみ、採血日から3暦月"
+  }
 };
   function trValue(v) {
     if (typeof v !== 'string') return v;

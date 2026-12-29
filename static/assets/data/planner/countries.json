@@ -1797,7 +1797,7 @@
       },
       "waiting_period": {
         "required": null,
-        "as_stated": "Notify AQS at the expected port of entry at least 40 days before arrival, online through NACCS (or by e-mail if you cannot use NACCS). | Import is only through designated airports and seaports. | In principle, a notification submitted less than 40 days before arrival is not accepted.",
+        "as_stated": "Notify AQS at the expected port of entry at least 40 days before arrival. While NACCS is suspended, use the prescribed forms and submit them in writing to the AQS office responsible for the airport or seaport you plan to use. | Import is only through designated airports and seaports. | In principle, a notification submitted less than 40 days before arrival is not accepted.",
         "standard": null,
         "applies_to": null,
         "timings": [
@@ -1805,7 +1805,7 @@
             "value": 40,
             "unit": "days",
             "as_stated": "40 days",
-            "context": "Notify AQS at the expected port of entry at least 40 days before arrival, online through NACCS (or by e-mail if you cannot use NACCS)."
+            "context": "Notify AQS at the expected port of entry at least 40 days before arrival. While NACCS is suspended, use the prescribed forms and submit them in writing to the AQS office responsible for the airport or seaport you plan to use."
           },
           {
             "value": 40,
@@ -1862,7 +1862,7 @@
       },
       "endorsement": {
         "required": null,
-        "as_stated": "AQS recommends government-endorsed certificates on recommended Form AC, issued by the government authorities of the exporting country.",
+        "as_stated": "A certificate issued by the government authorities of the exporting country is mandatory. Form AC is recommended.",
         "standard": null,
         "applies_to": null,
         "timings": [],
@@ -1924,12 +1924,12 @@
       {
         "section": "Entry rules (AQS)",
         "topic": null,
-        "as_stated": "Notify AQS at the expected port of entry at least 40 days before arrival, online through NACCS (or by e-mail if you cannot use NACCS). Import is only through designated airports and seaports. In principle, a notification submitted less than 40 days before arrival is not accepted."
+        "as_stated": "Notify AQS at the expected port of entry at least 40 days before arrival. While NACCS is suspended, use the prescribed forms and submit them in writing to the AQS office responsible for the airport or seaport you plan to use. Import is only through designated airports and seaports. In principle, a notification submitted less than 40 days before arrival is not accepted."
       },
       {
         "section": "Entry rules (AQS)",
         "topic": null,
-        "as_stated": "Within 10 days before boarding, the animal must have a clinical inspection by a veterinarian, who must also check the microchip number. AQS recommends government-endorsed certificates on recommended Form AC, issued by the government authorities of the exporting country."
+        "as_stated": "Within 10 days before boarding, the animal must have a clinical inspection by a veterinarian, who must also check the microchip number. A certificate issued by the government authorities of the exporting country is mandatory. Form AC is recommended."
       },
       {
         "section": "Entry rules (AQS)",
@@ -2359,7 +2359,7 @@
       },
       "rabies_vaccine": {
         "required": null,
-        "as_stated": "Cats and dogs younger than 90 days, or originating from rabies-free countries, do not require prior rabies vaccination, but they must be microchipped. | APQA points to a separate list of areas designated as rabies-free (that list can change); check the current list before you travel. | This guide does not name individual countries on that list.",
+        "as_stated": "Cats and dogs younger than 90 days, or originating from rabies-free countries, do not require prior rabies vaccination, but they must be microchipped. | APQA points to a separate list of areas designated as rabies-free (that list can change); check the current list before you travel. | The South Korea country guide lists the 59 rabies-free countries and regions in Annex 9 of APQA notice no. 2026-52, in force from 27 November 2026; a country is automatically removed if a rabies outbreak is notified to WOAH.",
         "standard": null,
         "applies_to": "Dogs and cats",
         "timings": [
@@ -2373,7 +2373,7 @@
         "entries": [
           {
             "species": "dogs_and_cats",
-            "as_stated": "Cats and dogs younger than 90 days, or originating from rabies-free countries, do not require prior rabies vaccination, but they must be microchipped. | APQA points to a separate list of areas designated as rabies-free (that list can change); check the current list before you travel. | This guide does not name individual countries on that list.",
+            "as_stated": "Cats and dogs younger than 90 days, or originating from rabies-free countries, do not require prior rabies vaccination, but they must be microchipped. | APQA points to a separate list of areas designated as rabies-free (that list can change); check the current list before you travel. | The South Korea country guide lists the 59 rabies-free countries and regions in Annex 9 of APQA notice no. 2026-52, in force from 27 November 2026; a country is automatically removed if a rabies outbreak is notified to WOAH.",
             "applies_to": "Dogs and cats",
             "timings": [
               {
@@ -2505,7 +2505,7 @@
       {
         "section": "Entry rules (APQA)",
         "topic": null,
-        "as_stated": "Cats and dogs younger than 90 days, or originating from rabies-free countries, do not require prior rabies vaccination, but they must be microchipped. The owner must submit a health certificate issued by the government of the exporting country that states the microchip number and the date of birth. APQA points to a separate list of areas designated as rabies-free (that list can change); check the current list before you travel. This guide does not name individual countries on that list."
+        "as_stated": "Cats and dogs younger than 90 days, or originating from rabies-free countries, do not require prior rabies vaccination, but they must be microchipped. The owner must submit a health certificate issued by the government of the exporting country that states the microchip number and the date of birth. APQA points to a separate list of areas designated as rabies-free (that list can change); check the current list before you travel. The South Korea country guide lists the 59 rabies-free countries and regions in Annex 9 of APQA notice no. 2026-52, in force from 27 November 2026; a country is automatically removed if a rabies outbreak is notified to WOAH."
       },
       {
         "section": "Entry rules (APQA)",

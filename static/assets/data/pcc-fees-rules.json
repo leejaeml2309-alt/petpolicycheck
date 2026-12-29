@@ -1119,21 +1119,21 @@
             "label": "Official rule"
           },
           "health_certificate": {
-            "value": "Clinical inspection by a veterinarian, with microchip check, within 10 days before boarding; AQS recommends government-endorsed certificates on recommended Form AC.",
+            "value": "Clinical inspection by a veterinarian, with microchip check, within 10 days before boarding. A certificate issued by the government authorities of the exporting country is mandatory. Form AC is recommended.",
             "verified": true,
             "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
             "checked": "2026-11-14",
             "label": "Official rule"
           },
           "endorsement": {
-            "value": "Recommended: government-endorsed certificate issued by the authorities of the exporting country (Form AC).",
+            "value": "A certificate issued by the government authorities of the exporting country is mandatory. Form AC is recommended.",
             "verified": true,
             "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
             "checked": "2026-11-14",
             "label": "Official rule"
           },
           "import_permit": {
-            "value": "No import permit; advance notification to AQS at the port of entry at least 40 days before arrival (NACCS or e-mail). Notification under 40 days is in principle not accepted.",
+            "value": "No import permit; advance notification to AQS at the port of entry at least 40 days before arrival. While NACCS is suspended, use the prescribed forms and submit them in writing to the AQS office responsible for the airport or seaport you plan to use. Notification under 40 days is in principle not accepted.",
             "verified": true,
             "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
             "checked": "2026-11-14",
@@ -1213,21 +1213,21 @@
             "label": "Official rule"
           },
           "health_certificate": {
-            "value": "Clinical inspection by a veterinarian, with microchip check, within 10 days before boarding; AQS recommends government-endorsed certificates on recommended Form AC.",
+            "value": "Clinical inspection by a veterinarian, with microchip check, within 10 days before boarding. A certificate issued by the government authorities of the exporting country is mandatory. Form AC is recommended.",
             "verified": true,
             "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
             "checked": "2026-11-14",
             "label": "Official rule"
           },
           "endorsement": {
-            "value": "Recommended: government-endorsed certificate issued by the authorities of the exporting country (Form AC).",
+            "value": "A certificate issued by the government authorities of the exporting country is mandatory. Form AC is recommended.",
             "verified": true,
             "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
             "checked": "2026-11-14",
             "label": "Official rule"
           },
           "import_permit": {
-            "value": "No import permit; advance notification to AQS at the port of entry at least 40 days before arrival (NACCS or e-mail). Notification under 40 days is in principle not accepted.",
+            "value": "No import permit; advance notification to AQS at the port of entry at least 40 days before arrival. While NACCS is suspended, use the prescribed forms and submit them in writing to the AQS office responsible for the airport or seaport you plan to use. Notification under 40 days is in principle not accepted.",
             "verified": true,
             "source": "https://www.maff.go.jp/aqs/english/animal/dog/import-other.html",
             "checked": "2026-11-14",
@@ -2373,7 +2373,7 @@
           "titer_test": {
             "value": {
               "required": "conditional",
-              "condition": "Only as an alternative to a rabies certificate for cats 3 months or older"
+              "condition": "Only for a documented medical exemption, with a written permit application; not a general alternative to a rabies certificate"
             },
             "verified": true,
             "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets",
@@ -9907,7 +9907,7 @@
           "label": "Official rule"
         },
         "application_deadline": {
-          "value": "Apply for export inspection at least 14 days before the export date (NACCS recommended, or e-mail).",
+          "value": "Apply for export inspection at least 14 days before the export date. While NACCS is suspended, use the prescribed forms and submit them in writing to the AQS office responsible for the airport or seaport you plan to use.",
           "verified": true,
           "source": "https://www.maff.go.jp/aqs/english/animal/dog/export.html",
           "checked": "2026-12-15",

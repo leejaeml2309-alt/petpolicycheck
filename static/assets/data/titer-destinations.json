@@ -351,7 +351,7 @@
         "checked": "2026-11-10"
       },
       "wait_after_sample_days": {
-        "value": 90,
+        "value": "3 calendar months from the date the blood sample was taken, only when a titer is required",
         "verified": "3 months from sample date, only when required",
         "source": "https://www.gov.uk/bring-pet-to-great-britain/rabies-blood-tests",
         "checked": "2026-11-10"
@@ -442,7 +442,7 @@
         "checked": "2026-11-06"
       },
       "threshold_iu_ml": {
-        "value": "Dogs: no titer required. Cats 3 months or older: a titer is only an optional alternative; for the medical-exemption route CFIA requires an RNATT (FAVN) of at least 0.5 IU/ml, taken within the 6 months before entry and at least 30 days after any previous rabies vaccination.",
+        "value": "Dogs: no titer required. Cats 3 months or older: a titer is not a general alternative; for the medical-exemption route CFIA requires an RNATT (FAVN) of at least 0.5 IU/ml, taken within the 6 months before entry and at least 30 days after any previous rabies vaccination.",
         "verified": true,
         "source": "https://inspection.canada.ca/en/node/7059",
         "checked": "2026-12-15 09:39 KST"
