@@ -1158,6 +1158,20 @@ body.pcc2-theme table tbody tr:nth-child(even) td {
   background: #f1ecdf !important;
 }
 
+/* Stacked comparison tables: keep each label in normal flow above its value. */
+@media (max-width: 720px) {
+  body.pcc2-theme table.cmp > tbody > tr > td:not(:first-child)[data-l]:not([data-l=""])::before {
+    display: block;
+    position: static;
+    inset: auto;
+    width: auto;
+    max-width: 100%;
+    margin: 0 0 3px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+}
+
 /* ==========================================================================
    9. INTERACTIVE COUNTRY MAPS (*-map.html) — ATLAS FRAME + PRESERVED SVG
    ========================================================================== */
@@ -1600,6 +1614,24 @@ body.pcc2-theme main#main section table tbody td {
 }
 body.pcc2-theme main#main section table tbody tr:nth-child(even) td {
   background: #f1ecdf !important;
+}
+
+/* Table text fill must not override the foreground of status tags. */
+body.pcc2-theme main#main section table tbody td :is(span.flag, a.flag) {
+  color: var(--warn-t, #f0d58c) !important;
+  -webkit-text-fill-color: var(--warn-t, #f0d58c) !important;
+}
+body.pcc2-theme main#main section table.usa-t tbody td a.flag:hover {
+  color: #0b1719 !important;
+  -webkit-text-fill-color: #0b1719 !important;
+}
+body.pcc2-theme main#main.pj9 section table tbody td :is(span.flag, a.flag) {
+  color: var(--pj9-acc-t) !important;
+  -webkit-text-fill-color: var(--pj9-acc-t) !important;
+}
+body.pcc2-theme main#main.pj8-ins section table tbody td :is(span.flag, a.flag) {
+  color: var(--pj8-acc-t) !important;
+  -webkit-text-fill-color: var(--pj8-acc-t) !important;
 }
 body.pcc2-theme main#main section table tbody th {
   background: var(--pcc2-cream) !important;
