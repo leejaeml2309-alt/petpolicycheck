@@ -5281,3 +5281,57 @@ html body.pcc2-theme.pcc2-mil main#main > section#military-hub#military-hub.pcc2
  html body.pcc2-theme.pcc2-mil main#main > section#military-hub#military-hub.pcc2-mil-hub-sec { padding:22px 14px 20px !important; }
  html body.pcc2-theme.pcc2-mil main#main > section#military-hub#military-hub.pcc2-mil-hub-sec .pcc2-mil-hall { padding:16px 14px !important; }
 }
+
+/* 2026-12-29 (Marc): High-contrast Soft-sided carrier checkbox pill on /crate-calculator/#have-carrier (all 7 langs) */
+html body.pcc2-theme main#main .fit-page label.chk,
+html body.pcc2-theme.pcc2-l3 main#main section.fit-card label.chk {
+  background: #071330 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-weight: 700 !important;
+}
+html body.pcc2-theme main#main .fit-page label.chk span,
+html body.pcc2-theme.pcc2-l3 main#main section.fit-card label.chk span {
+  background: transparent !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-weight: 700 !important;
+}
+html body.pcc2-theme.pcc2-l3 main#main section.fit-card label.chk:has(input:checked) {
+  background: #0d2b5c !important;
+  border: 1.5px solid #e8c468 !important;
+  box-shadow: 0 0 0 1px rgba(232, 196, 104, 0.55) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+html body main#main #have-carrier label.chk[for="fSoft"],
+html body main#main #have-carrier label.chk[for="fSoft"] > span,
+html body main#main .fit-page label.chk[for="fSoft"],
+html body main#main .fit-page label.chk[for="fSoft"] > span {
+  background: #0d2b5c !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-weight: 700 !important;
+}
+html body main#main #have-carrier label.chk[for="fSoft"] > span,
+html body main#main .fit-page label.chk[for="fSoft"] > span {
+  background: transparent !important;
+}
+
+html body main#main #cc-pane-have label.chk,
+html body main#main #cc-pane-have label.chk[for="fSoft"],
+html body main#main #cc-pane-have label.chk span,
+html body main#main #cc-pane-have label.chk[for="fSoft"] > span {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-weight: 700 !important;
+}
+html body main#main #cc-pane-have label.chk[for="fSoft"] {
+  background: #0d2b5c !important;
+  border: 1.5px solid #e8c468 !important;
+  box-shadow: 0 0 0 1px rgba(232, 196, 104, 0.55) !important;
+}
+html body main#main #cc-pane-have label.chk[for="fSoft"] > span {
+  background: transparent !important;
+}

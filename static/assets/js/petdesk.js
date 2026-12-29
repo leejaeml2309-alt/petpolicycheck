@@ -22,7 +22,7 @@ function clear(){S.token=S.key=S.acc=null;S.seat=false;try{localStorage.removeIt
 /* logout / session lost: leave Pro mode right away (class ppc-pro, bar, banner) */
 function proOff(){try{var h=document.documentElement;h.classList.remove('ppc-pro','ppc-pro-wait');['ppc-pro-bar','ppc-pro-banner'].forEach(function(id){var e=document.getElementById(id);if(e)e.remove();});h.style.removeProperty('--pp-ban');}catch(e){}}
 /* lot Pro 16/12/2026: last known plan for the sitewide Pro mode (ppc-cookie.js loader); cosmetic only, the server still checks access */
-function cachePlan(a){try{if(a)localStorage.setItem('pd_plan',JSON.stringify({plan:a.plan||'',at:Date.now(),u:a.usage_tracking===true?1:0}));}catch(e){}}
+function cachePlan(a){try{if(a){localStorage.setItem('pd_plan',JSON.stringify({plan:a.plan||'',at:Date.now(),u:a.usage_tracking===true?1:0,agency_name:a.agency_name||''}));if(a.agency_name){var b=JSON.parse(localStorage.getItem('pcc_pro_brand')||'{}');b.name=a.agency_name;localStorage.setItem('pcc_pro_brand',JSON.stringify(b));}}}catch(e){}}
 /* first Desk login: Pro mode applied immediately (banner/bar loaded if the loader did not run in Pro mode) */
 function proSync(a){try{var h=document.documentElement;if(a&&a.plan==='pro'){h.classList.add('ppc-pro');if(!document.getElementById('ppc-pro-bar')&&!document.querySelector('script[src*="ppc-pro.js"]')){var sc=document.createElement('script');sc.src='/assets/js/ppc-pro.js?v=20261219p11';sc.async=true;(document.head||h).appendChild(sc);}}else if(a){proOff();}}catch(e){}}
 function call(action,body){
@@ -299,7 +299,7 @@ function renderLogo(){
   if(!$('#pd-logo-img'))return;
   call('logo-get').then(function(j){
     var img=$('#pd-logo-img'),has=!!(j&&j.logo_data_url);
-    if(has)img.src=j.logo_data_url;img.hidden=!has;$('#pd-logo-none').hidden=has;$('#pd-logo-remove').hidden=!has||!OWNER();
+    if(has){img.src=j.logo_data_url;try{var b=JSON.parse(localStorage.getItem('pcc_pro_brand')||'{}');b.logo=j.logo_data_url;localStorage.setItem('pcc_pro_brand',JSON.stringify(b));}catch(e){}}img.hidden=!has;$('#pd-logo-none').hidden=has;$('#pd-logo-remove').hidden=!has||!OWNER();
   });
 }
 function doLogo(ev){

@@ -208,3 +208,54 @@ html.theme-forum body.pcc2-theme.pcc2-l7 div#ppc-lsw.ppc-lsw > a[aria-current="t
 html.theme-forum body.pcc2-theme.pcc2-l7 :is(a.skip,.ppc-search__box,.soc > a,.lbadge,.ppc-al__st::before) {
  border-radius:0 !important; clip-path:polygon(5px 0,calc(100% - 5px) 0,100% 5px,100% calc(100% - 5px),calc(100% - 5px) 100%,5px 100%,0 calc(100% - 5px),0 5px) !important;
 }
+
+/* 2026-12-29 (Marc, ask-3bgenl): Pet Travel Stories (.scard) PCC 2.0 beveled Line 7 cards + WCAG AAA contrast (7 langs) */
+html body.pcc2-theme.pcc2-l7 main#main .scard {
+  position: relative !important; isolation: isolate !important; box-sizing: border-box !important;
+  background: #e8c468 !important; border: 0 !important; border-radius: 0 !important;
+  box-shadow: none !important; outline: 0; padding: 20px 22px !important; margin: 0 0 14px !important;
+  color: #f4f7fb !important; -webkit-text-fill-color: #f4f7fb !important;
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px) !important;
+}
+html body.pcc2-theme.pcc2-l7 main#main .scard::before {
+  content: "" !important; display: block !important; position: absolute !important; inset: 2px !important;
+  background: #f7f4ec !important; border: 0 !important; border-radius: 0 !important;
+  pointer-events: none !important; z-index: -2 !important;
+  clip-path: polygon(11px 0, calc(100% - 11px) 0, 100% 11px, 100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%, 0 calc(100% - 11px), 0 11px) !important;
+}
+html body.pcc2-theme.pcc2-l7 main#main .scard::after {
+  content: "" !important; display: block !important; position: absolute !important; inset: 4px !important;
+  background: #061c3d !important; border: 1px solid rgba(232, 196, 104, 0.65) !important; box-sizing: border-box !important;
+  border-radius: 0 !important; pointer-events: none !important; z-index: -1 !important;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px) !important;
+}
+html body.pcc2-theme.pcc2-l7 main#main .scard h2.sh,
+html body.pcc2-theme.pcc2-l7 main#main .scard h2.sh span {
+  color: #f5dc96 !important; -webkit-text-fill-color: #f5dc96 !important; font-weight: 800 !important;
+}
+html body.pcc2-theme.pcc2-l7 main#main .scard p.sx,
+html body.pcc2-theme.pcc2-l7 main#main .scard p.sx span {
+  color: #f4f7fb !important; -webkit-text-fill-color: #f4f7fb !important; line-height: 1.55;
+}
+html body.pcc2-theme.pcc2-l7 main#main .scard blockquote.squote {
+  background: #04132b !important; border-left: 3px solid #e8c468 !important; padding: 10px 14px !important; margin: 12px 0 !important;
+}
+html body.pcc2-theme.pcc2-l7 main#main .scard blockquote.squote p {
+  color: #fff8e7 !important; -webkit-text-fill-color: #fff8e7 !important; font-style: italic !important;
+}
+html body.pcc2-theme.pcc2-l7 main#main .scard blockquote.squote footer,
+html body.pcc2-theme.pcc2-l7 main#main .scard blockquote.squote footer span {
+  color: #d6e2f3 !important; -webkit-text-fill-color: #d6e2f3 !important;
+}
+html body.pcc2-theme.pcc2-l7 main#main .scard p.fmeta,
+html body.pcc2-theme.pcc2-l7 main#main .scard p.fmeta span,
+html body.pcc2-theme.pcc2-l7 main#main .scard p.fmeta time {
+  color: #d6e2f3 !important; -webkit-text-fill-color: #d6e2f3 !important;
+}
+html body.pcc2-theme.pcc2-l7 main#main .scard p.slink,
+html body.pcc2-theme.pcc2-l7 main#main .scard p.slink a {
+  color: #f5dc96 !important; -webkit-text-fill-color: #f5dc96 !important; font-weight: 700 !important; text-decoration: underline !important;
+}
+@media (max-width: 640px) {
+  html body.pcc2-theme.pcc2-l7 main#main .scard { padding: 16px 15px !important; }
+}

@@ -13,7 +13,16 @@
 
   var INCH = 2.54;
   var LB = 0.45359237;
-  var MAX = 3;
+  function getMax() {
+    try {
+      if (window.PCCProStations && window.PCCProStations.isActive()) return 5;
+      if (document.documentElement.classList.contains("ppc-pro") || document.documentElement.classList.contains("ppc-pro-stations")) return 5;
+      var s = JSON.parse(localStorage.getItem("petdesk") || "null"), p = JSON.parse(localStorage.getItem("pd_plan") || "null");
+      var pl = p && String(p.plan || "").toLowerCase();
+      if (s && s.token && (pl === "pro" || pl === "solo" || pl === "agency" || pl === "team") && (!p.at || Date.now() - (+p.at || 0) < 14 * 864e5)) return 5;
+    } catch (e) {}
+    return 3;
+  }
   var PRESETS = {
     small:  { cm: [40, 25, 20], in: [16, 10, 8] },
     medium: { cm: [45, 28, 23], in: [18, 11, 9] },
@@ -337,7 +346,7 @@
   function readUrl() {
     var p = new URLSearchParams(location.search);
     if (p.get("a")) {
-      var slugs = p.get("a").split(",").map(function (s) { return s.trim(); }).filter(function (s) { return BY[s]; }).slice(0, MAX);
+      var slugs = p.get("a").split(",").map(function (s) { return s.trim(); }).filter(function (s) { return BY[s]; }).slice(0, getMax());
       if (slugs.length) state.selected = slugs;
     }
     if (p.get("u") === "in" || p.get("u") === "cm") state.unit = p.get("u");
@@ -413,8 +422,8 @@
   }
   /* airlines in data order: chosen ones first, then "cabin possible", then "to check" (max 3) */
   function matchSelection(chosen) {
-    var out = (chosen || []).filter(function (s) { return BY[s]; }).slice(0, MAX);
-    ["ok", "chk"].forEach(function (g) { A.forEach(function (a) { if (out.length < MAX && out.indexOf(a.slug) < 0 && groupOf(a) === g) out.push(a.slug); }); });
+    var out = (chosen || []).filter(function (s) { return BY[s]; }).slice(0, getMax());
+    ["ok", "chk"].forEach(function (g) { A.forEach(function (a) { if (out.length < getMax() && out.indexOf(a.slug) < 0 && groupOf(a) === g) out.push(a.slug); }); });
     if (!out.length) out = ["delta", "air-france"].filter(function (s) { return BY[s]; });
     return out;
   }
@@ -695,7 +704,7 @@
       if (state.selected.length === 1) return; // keep at least 1
       state.selected.splice(i, 1);
     } else {
-      if (state.selected.length >= MAX) {
+      if (state.selected.length >= getMax()) {
         var dropped = state.selected.shift();
         toast(t("compare.ui.max3", { name: BY[dropped].short }));
       }
@@ -784,6 +793,15 @@
       renderPicker();
     });
   }
+
+  window.PPCComparePro = {
+    getMax: getMax,
+    getSelected: function () { return state.selected.slice(); },
+    setSelected: function (slugs) {
+      var clean = (slugs || []).filter(function (s) { return BY[s]; }).slice(0, getMax());
+      if (clean.length) { state.selected = clean; dirty = true; render(); }
+    }
+  };
 
   function init() {
     readUrl();

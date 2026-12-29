@@ -110,7 +110,7 @@
   var d=document,h=d.documentElement;
   try{
     var s=JSON.parse(localStorage.getItem('petdesk')||'null'),p=JSON.parse(localStorage.getItem('pd_plan')||'null');
-    if(!s||!s.token||!p||p.plan!=='pro'||!(Date.now()-(+p.at||0)<14*864e5))return;
+    var _pl=p&&String(p.plan||'').toLowerCase();if(!s||!s.token||!p||(_pl!=='pro'&&_pl!=='solo'&&_pl!=='agency'&&_pl!=='team')||!(Date.now()-(+p.at||0)<14*864e5))return;
   }catch(e){return;}
   h.classList.add('ppc-pro','ppc-pro-wait'); /* same class as the synchronous head snippet (ppc-pro-head), which already hid promos/Amazon before first paint */
   var st=d.createElement('style');st.id='ppc-pro-hide'; /* fallback for a page without the head snippet */
@@ -135,3 +135,6 @@
   sc.onerror=function(){h.classList.remove('ppc-pro-wait');var x=d.querySelectorAll('#ppc-pro-bar.is-wait,#ppc-pro-banner.is-wait');for(var i=0;i<x.length;i++)x[i].remove();};
   (d.head||h).appendChild(sc);
 })();
+
+/* Line 8 Pro Stations loader (2026-12-29): lights up /hub/ & metro Line 8 + unlocks 6 Pro stations when active, shows compact non-intrusive teaser when logged out. */
+(function(){var d=document;if(d.querySelector('script[src*="pcc-pro-stations.js"]'))return;var sc=d.createElement('script');sc.src='/assets/js/pcc-pro-stations.js?v=20261229l8v2';sc.async=true;(d.head||d.documentElement).appendChild(sc);})();
