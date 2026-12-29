@@ -80,7 +80,7 @@
   if (!D.querySelector('link[href*="pcc-pro-stations.css"]')) {
     var lk = D.createElement('link');
     lk.rel = 'stylesheet';
-    lk.href = '/assets/css/pcc-pro-stations.css?v=20261229l8v2';
+    lk.href = '/assets/css/pcc-pro-stations.css?v=20261229l8v3';
     (D.head || H).appendChild(lk);
   }
 
@@ -637,12 +637,16 @@
     return '<span class="pcc-pro-brand-chip">' + img + '<span>' + esc(name) + '</span></span>';
   }
 
-  function openBrandedPrint(title, bodyHtml) {
+  function openBrandedPrint(title, bodyHtml, plannerExport) {
     var b = getBrand();
     var agency = b.name || tr('defaultAgency');
     var logoHtml = b.logo ? '<img src="' + esc(b.logo) + '" alt="" style="height:40px;max-width:140px;object-fit:contain;">' : '';
     var todayStr = new Date().toISOString().slice(0, 10);
     var html = '<!doctype html><html><head><meta charset="utf-8"><title>' + esc(title) + '</title>' +
+      (plannerExport ? '<meta name="viewport" content="width=device-width,initial-scale=1"><style>' +
+      'a{color:#123b8c;text-decoration:underline;overflow-wrap:anywhere}.pcc-pro-transit-meta{margin-top:5px;font-size:.9em;color:#334155}.pcc-pro-transit-item+ .pcc-pro-transit-item{margin-top:10px}' +
+      '@media screen and (max-width:640px){body{margin:12px;overflow-wrap:anywhere}.hdr{flex-wrap:wrap;gap:8px}ul{padding-left:20px}table,tbody,tr,td{display:block;width:100%;box-sizing:border-box}thead{display:none}tr{margin-bottom:12px}td:before{content:attr(data-label);display:block;font-weight:700;margin-bottom:3px}}' +
+      '</style>' : '') +
       '<style>' +
       'body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#061c3d;margin:28px;line-height:1.45}' +
       '.hdr{display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #404fa9;padding-bottom:12px;margin-bottom:18px}' +
@@ -706,23 +710,344 @@
     }
   }
 
-  /* === Real verified transit hubs for Planner Pro === */
+  /* === Planner Pro transit hubs: sourced rules checked on 29 December 2026; MAD and ZRH not yet verified === */
   var TRANSIT_HUBS = [
-    { iata: 'CDG', city: 'Paris', country: 'France', guide: '/countries/france.html', airport: '/airport/CDG/', rule: 'EU airside transit (<24h) requires ISO microchip + valid rabies vaccine; entering landside requires full EU health certificate & Annex IV.' },
-    { iata: 'FRA', city: 'Frankfurt', country: 'Germany', guide: '/countries/germany.html', airport: '/airport/FRA/', rule: 'Frankfurt Animal Lounge handles AVIH/cargo transits; single-ticket airside PETC transfer avoids German import customs.' },
-    { iata: 'AMS', city: 'Amsterdam', country: 'Netherlands', guide: '/countries/netherlands.html', airport: '/airport/AMS/', rule: 'Schiphol Animal Hotel handles hold/cargo connections; same-PNR airside transit required to avoid full EU border clearance.' },
-    { iata: 'LHR', city: 'London Heathrow', country: 'United Kingdom', guide: '/countries/uk.html', airport: '/airport/LHR/', rule: 'UK strictly prohibits inbound PETC cabin arrivals (even for transit on separate tickets); cargo/HARC transit permit required.' },
-    { iata: 'IST', city: 'Istanbul', country: 'Turkey', guide: '/countries/turkey.html', airport: '/airport/IST/', rule: 'Turkish Airlines single-PNR airside transit does not require Turkish import titer; separate tickets trigger full Turkish entry rules.' },
-    { iata: 'DXB', city: 'Dubai', country: 'UAE', guide: '/countries/uae.html', airport: '/airport/DXB/', rule: 'UAE requires MOCCAE transit permit for cargo/AVIH connections; pets cannot arrive in cabin into DXB.' },
-    { iata: 'ICN', city: 'Seoul Incheon', country: 'South Korea', guide: '/countries/south-korea.html', airport: '/airport/ICN/', rule: 'Single-PNR airside transit bypasses Korean FAVN titer; leaving airside triggers APQA quarantine inspection.' },
-    { iata: 'NRT', city: 'Tokyo Narita', country: 'Japan', guide: '/countries/japan.html', airport: '/airport/NRT/', rule: 'Airside same-day transit only; leaving secure zone triggers Japan 180-day FAVN quarantine protocol.' },
-    { iata: 'SIN', city: 'Singapore Changi', country: 'Singapore', guide: '/countries/singapore.html', airport: '/airport/SIN/', rule: 'AVS transhipment licence required for all live animal transits through Changi.' },
-    { iata: 'YYZ', city: 'Toronto Pearson', country: 'Canada', guide: '/countries/canada.html', airport: '/airport/YYZ/', rule: 'Connecting to US via YYZ passes US CBP Preclearance; CDC Dog Import Form applies before boarding.' },
-    { iata: 'JFK', city: 'New York JFK', country: 'USA', guide: '/countries/usa.html', airport: '/airport/JFK/', rule: 'All international arrivals clear US CBP & CDC (no sterile airside transit in USA); CDC Dog Import Form mandatory.' },
-    { iata: 'MAD', city: 'Madrid Barajas', country: 'Spain', guide: '/countries/spain.html', airport: '/airport/MAD/', rule: 'EU Schengen entry point: non-EU arrivals connecting to Schengen clear EU pet customs at MAD.' },
-    { iata: 'ZRH', city: 'Zurich', country: 'Switzerland', guide: '/countries/switzerland.html', airport: '/airport/ZRH/', rule: 'Follows EU/CH pet entry standard; same-ticket airside non-Schengen transfer stays airside.' },
-    { iata: 'LIS', city: 'Lisbon', country: 'Portugal', guide: '/countries/portugal.html', airport: '/airport/LIS/', rule: 'DGAV Traveller Entry Point notice required 48h prior if clearing customs in Lisbon.' }
+    { iata: 'CDG', city: 'Paris', country: 'France', guide: '/countries/france.html', airport: '/airport/CDG/',rule: "If your dog or cat stays in the international transit area and does not enter EU territory, the European Commission says no specific EU pet entry rules apply. If it leaves that area, even by accident, full EU entry rules and an animal health certificate apply. At CDG, KLM says pets on its connections are not transferred automatically and must be collected and checked in again, which can mean entering France. Check with your airline whether the pet stays airside.", sources: [["@ec", "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/faqs_en"], ["KLM", "https://www.klm.com/information/pets/reservation"]] },
+    { iata: 'FRA', city: 'Frankfurt', country: 'Germany', guide: '/countries/germany.html', airport: '/airport/FRA/',rule: "Pets in the hold are cared for at Frankfurt; for connections over 3 hours they go to the Animal Lounge (Lufthansa Cargo), and the airport says this longer care is only possible if the pet meets EU entry requirements. A private pet travelling between two non-EU countries does not have to meet EU entry rules only if it stays in the international transit area. A single ticket does not by itself guarantee this.", sources: [["Frankfurt Airport", "https://www.frankfurt-airport.com/en/faqs/faq-overview/faqs-pets.html"], ["@ec", "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/faqs_en"]] },
+    { iata: 'AMS', city: 'Amsterdam', country: 'Netherlands', guide: '/countries/netherlands.html', airport: '/airport/AMS/',rule: "For a dog or cat travelling from one non-EU country to another via the Netherlands, the NVWA says EU import requirements apply unless the pet stays in the international transit area, and a pet travelling as cargo that waits in an airport shed must meet EU import requirements and is inspected. A single booking is not the legal test. On KLM, a hold pet with a Schiphol connection of 3 hours or more must be booked through KLM Cargo.", sources: [["NVWA", "https://english.nvwa.nl/topics/travelling-to-the-netherlands-with-your-dog-or-cat/travelling-with-your-pet-from-a-country-outside-the-eu-via-the-netherlands"], ["KLM", "https://www.klm.com/information/pets/reservation"]] },
+    { iata: 'LHR', city: 'London Heathrow', country: 'United Kingdom', guide: '/countries/uk.html', airport: '/airport/LHR/',rule: "Pets entering Great Britain by plane must travel as cargo, except on a private charter or as a recognised assistance dog. At Heathrow they must be booked as manifest cargo. A stopover without going through customs can avoid quarantine if the pet arrives and leaves within 48 hours and stays in a holding facility. A transit licence is described when arrival and departure are at different ports or airports.", sources: [["GOV.UK · @ukEntry", "https://www.gov.uk/bring-pet-to-great-britain/travel-routes-pets"], ["GOV.UK · @ukTransit", "https://www.gov.uk/guidance/put-your-pet-in-rabies-quarantine"], ["Heathrow Animal Reception Centre", "https://www.cityoflondon.gov.uk/services/animal-health-welfare/heathrow-animal-reception-centre/importing-your-dog-cat-or-ferret"]] },
+    { iata: 'IST', city: 'Istanbul', country: 'Turkey', guide: '/countries/turkey.html', airport: '/airport/IST/',rule: "The Istanbul Airport veterinary border inspection post says transit passengers continuing to another country do not have to meet Turkey's pet entry conditions, including the rabies antibody test, provided the pet does not enter Turkey. The destination country's rules still apply. The exemption is not limited to Turkish Airlines or to a single booking. If the pet has to be collected and checked in again, it may be treated as entering Turkey.", sources: [["Istanbul Airport Veterinary Border Control Point", "https://vskn.tarimorman.gov.tr/ataturk/Sayfalar/Detay.aspx?TermStoreId=368e785b-af33-487d-a98d-c11d5495130b&TermSetId=b7a9fd8b-b66d-4d36-8231-6d9cd8020324&TermId=649fe6ef-fb45-4790-872c-c558dba89f43&UrlSuffix=16/Kedi-Kopek-Gelincik-Seyahati"]] },
+    { iata: 'DXB', city: 'Dubai', country: 'UAE', guide: '/countries/uae.html', airport: '/airport/DXB/',rule: "For air transit at the same UAE airport, MOCCAE says a transit permit is not required, but the animals must be kept isolated from other animals. A prior transit permit is required when cats or dogs pass through UAE territory as a transit consignment. Emirates and flydubai do not carry pets in the cabin, except falcons in limited cases; this is an airline rule, not a confirmed UAE ban on every cabin arrival at DXB.", sources: [["MOCCAE", "https://moccae.gov.ae/en/services/import-permit-pets"], ["Emirates", "https://www.emirates.com/us/english/before-you-fly/baggage/unusual-baggage-and-special-allowances"], ["flydubai", "https://www.flydubai.com/en/flying-with-us/baggage/special-baggage"]] },
+    { iata: 'ICN', city: 'Seoul Incheon', country: 'South Korea', guide: '/countries/south-korea.html', airport: '/airport/ICN/',rule: "We could not find an official APQA statement that a single-booking airside transit at Incheon avoids the Korean rabies antibody test. Do not rely on that. If the pet enters Korea, APQA import rules apply, including a microchip and, except for pets under 90 days or from listed rabies-free regions, a rabies antibody test. Confirm any transit arrangement with APQA and the airline before booking.", sources: [["APQA · @icnImport", "https://www.apqa.go.kr/livestock/qua/livestock_newdog_hygiene_inf.jsp"], ["APQA · FAQ", "https://www.apqa.go.kr/livestock/qua/livestock_faq.jsp"]] },
+    { iata: 'NRT', city: 'Tokyo Narita', country: 'Japan', guide: '/countries/japan.html', airport: '/airport/NRT/',rule: "Japan's Animal Quarantine Service allows transhipment of dogs, cats and rabbits only if the animal stays in the restricted area of the same airport. Dogs and rabbits also need a government health certificate and advance notice through the airline. A change of airline, airport or transport mode, for example from cabin to cargo, may mean Japanese entry rules apply. Those rules can include a 180-day wait after the rabies antibody test for pets from non-designated regions, but leaving the secure zone does not automatically mean 180 days of quarantine.", sources: [["Animal Quarantine Service", "https://www.maff.go.jp/aqs/english/animal/transfer.html"]] },
+    { iata: 'SIN', city: 'Singapore Changi', country: 'Singapore', guide: '/countries/singapore.html', airport: '/airport/SIN/',rule: "AVS says a transhipment licence is needed for dogs and cats, including assistance dogs, transiting Singapore. Apply before arrival and check the current fee and processing time. Other species have separate rules.", sources: [["AVS", "https://avs.nparks.gov.sg/pets/importing-exporting-a-pet/transhipment/dogs-and-cats/"]] },
+    { iata: 'YYZ', city: 'Toronto Pearson', country: 'Canada', guide: '/countries/canada.html', airport: '/airport/YYZ/',rule: "Toronto Pearson has US preclearance. If a dog continues from YYZ to the United States, CDC treats preclearance ports as US ports of entry, and airlines must check the CDC Dog Import Form receipt before boarding. Dogs that have been in a high-risk country in the past 6 months need additional documents. This does not apply to cats, and it does not apply if the onward flight is not to the United States.", sources: [["CBP", "https://www.cbp.gov/travel/preclearance"], ["CDC", "https://www.cdc.gov/importation/dogs/faqs.html"]] },
+    { iata: 'JFK', city: 'New York JFK', country: 'USA', guide: '/countries/usa.html', airport: '/airport/JFK/',rule: "A dog with a layover in the United States does not have to meet CDC import requirements only if it travels as cargo or checked baggage, does not go through US customs, stays with the airline, and continues to another country. Cabin dogs, and dogs that change airlines, often have to clear customs and then must meet CDC rules, including the CDC Dog Import Form. These CDC rules are for dogs, not cats.", sources: [["CDC", "https://www.cdc.gov/importation/dogs/layovers.html"]] },
+    { iata: 'MAD', city: 'Madrid Barajas', country: 'Spain', guide: '/countries/spain.html', airport: '/airport/MAD/',rule: "Transit rule not yet verified, check with the airline and the official authority" },
+    { iata: 'ZRH', city: 'Zurich', country: 'Switzerland', guide: '/countries/switzerland.html', airport: '/airport/ZRH/',rule: "Transit rule not yet verified, check with the airline and the official authority" },
+    { iata: 'LIS', city: 'Lisbon', country: 'Portugal', guide: '/countries/portugal.html', airport: '/airport/LIS/',rule: "DGAV Traveller Entry Point notice required 48h prior if clearing customs in Lisbon.", sources: [["DGAV", "https://www.dgav.pt/vaiviajar/conteudo/conteudo-animais-de-companhia/entrar-em-portugal-a-partir-de-um-pais-fora-da-ue-inclui-o-reino-unido-exceto-a-irlanda-do-norte/caes-e-gatos/aviso-de-chegada-como-fazer/"]] },
   ];
+
+  var TRANSIT_TRANSLATIONS = {
+    "fr": {
+      "CDG": "Si votre chien ou votre chat reste dans la zone de transit international et n’entre pas sur le territoire de l’UE, la Commission européenne indique qu’aucune règle spécifique de l’UE relative à l’entrée des animaux de compagnie ne s’applique. S’il quitte cette zone, même par inadvertance, l’ensemble des règles d’entrée dans l’UE s’applique et un certificat sanitaire animal est requis. À CDG, KLM indique que les animaux en correspondance sur ses vols ne sont pas transférés automatiquement et doivent être récupérés puis réenregistrés, ce qui peut impliquer d’entrer en France. Vérifiez auprès de votre compagnie aérienne si l’animal reste en zone côté piste.",
+      "FRA": "Les animaux voyageant en soute sont pris en charge à Francfort ; pour les correspondances de plus de 3 heures, ils sont conduits à l’Animal Lounge (Lufthansa Cargo), et l’aéroport indique que cette prise en charge prolongée n’est possible que si l’animal remplit les conditions d’entrée dans l’UE. Un animal de compagnie privé voyageant entre deux pays hors UE n’a pas à remplir les règles d’entrée dans l’UE uniquement s’il reste dans la zone de transit international. Un billet unique ne le garantit pas à lui seul.",
+      "AMS": "Pour un chien ou un chat voyageant d’un pays hors UE vers un autre via les Pays-Bas, la NVWA indique que les exigences d’importation de l’UE s’appliquent, sauf si l’animal reste dans la zone de transit international ; un animal voyageant en fret qui attend dans un entrepôt de l’aéroport doit remplir les exigences d’importation de l’UE et est inspecté. Une réservation unique ne constitue pas le critère juridique. Avec KLM, un animal en soute ayant une correspondance de 3 heures ou plus à Schiphol doit être réservé via KLM Cargo.",
+      "LHR": "Les animaux entrant en Grande-Bretagne par avion doivent voyager en fret, sauf à bord d’un avion privé affrété ou s’il s’agit d’un chien d’assistance reconnu. À Heathrow, ils doivent être réservés comme fret manifeste. Une escale sans passage en douane peut éviter la quarantaine si l’animal arrive et repart dans un délai de 48 heures et reste dans des locaux d’hébergement adaptés. Une licence de transit est décrite lorsque l’arrivée et le départ ont lieu dans des ports ou aéroports différents.",
+      "IST": "Le poste d’inspection vétérinaire frontalier de l’aéroport d’Istanbul indique que les passagers en transit qui poursuivent leur voyage vers un autre pays n’ont pas à remplir les conditions d’entrée des animaux en Turquie, y compris le test des anticorps antirabiques, à condition que l’animal n’entre pas en Turquie. Les règles du pays de destination restent applicables. L’exemption ne se limite pas à Turkish Airlines ni à une réservation unique. Si l’animal doit être récupéré puis réenregistré, il peut être considéré comme entrant en Turquie.",
+      "DXB": "Pour un transit aérien dans le même aéroport des Émirats arabes unis, le MOCCAE indique qu’aucun permis de transit n’est requis, mais que les animaux doivent être maintenus isolés des autres animaux. Un permis de transit préalable est requis lorsque des chats ou des chiens traversent le territoire des Émirats arabes unis en tant qu’envoi en transit. Emirates et flydubai ne transportent pas d’animaux en cabine, à l’exception des faucons dans certains cas limités ; il s’agit d’une règle de compagnie aérienne, et non d’une interdiction confirmée des Émirats arabes unis visant toute arrivée en cabine à DXB.",
+      "ICN": "Nous n’avons trouvé aucune déclaration officielle de l’APQA selon laquelle un transit côté piste à Incheon avec une réservation unique dispense du test coréen des anticorps antirabiques. Ne vous fiez pas à cela. Si l’animal entre en Corée, les règles d’importation de l’APQA s’appliquent, notamment une puce électronique et, sauf pour les animaux de moins de 90 jours ou provenant de régions répertoriées comme indemnes de rage, un test des anticorps antirabiques. Confirmez toute organisation du transit auprès de l’APQA et de la compagnie aérienne avant de réserver.",
+      "NRT": "Le service de quarantaine animale du Japon n’autorise le transbordement des chiens, des chats et des lapins que si l’animal reste dans la zone réglementée du même aéroport. Les chiens et les lapins ont également besoin d’un certificat sanitaire gouvernemental et d’une notification préalable par l’intermédiaire de la compagnie aérienne. Un changement de compagnie aérienne, d’aéroport ou de mode de transport, par exemple de la cabine vers le fret, peut signifier que les règles d’entrée au Japon s’appliquent. Ces règles peuvent inclure un délai d’attente de 180 jours après le test des anticorps antirabiques pour les animaux provenant de régions non désignées, mais quitter la zone sécurisée ne signifie pas automatiquement 180 jours de quarantaine.",
+      "SIN": "L’AVS indique qu’une licence de transbordement est nécessaire pour les chiens et les chats, y compris les chiens d’assistance, en transit à Singapour. Faites la demande avant l’arrivée et vérifiez les frais et le délai de traitement actuels. Les autres espèces sont soumises à des règles distinctes.",
+      "YYZ": "Toronto Pearson dispose du prédédouanement américain. Si un chien poursuit son voyage depuis YYZ vers les États-Unis, le CDC considère les points de prédédouanement comme des points d’entrée aux États-Unis, et les compagnies aériennes doivent vérifier le récépissé du CDC Dog Import Form avant l’embarquement. Les chiens qui se sont trouvés dans un pays à haut risque au cours des 6 derniers mois ont besoin de documents supplémentaires. Cela ne s’applique pas aux chats, et ne s’applique pas non plus si le vol suivant ne se rend pas aux États-Unis.",
+      "JFK": "Un chien en escale aux États-Unis n’a pas à remplir les exigences d’importation du CDC uniquement s’il voyage en fret ou comme bagage enregistré, ne passe pas par la douane américaine, reste avec la compagnie aérienne et poursuit son voyage vers un autre pays. Les chiens en cabine et les chiens qui changent de compagnie aérienne doivent souvent passer la douane et doivent alors respecter les règles du CDC, y compris le CDC Dog Import Form. Ces règles du CDC concernent les chiens, pas les chats.",
+      "LIS": "Un avis au point d’entrée des voyageurs de la DGAV est requis 48 h à l’avance en cas de passage en douane à Lisbonne.",
+      "MAD": "Règle de transit pas encore vérifiée, vérifiez auprès de la compagnie aérienne et de l’autorité officielle",
+      "ZRH": "Règle de transit pas encore vérifiée, vérifiez auprès de la compagnie aérienne et de l’autorité officielle"
+    },
+    "es": {
+      "CDG": "Si tu perro o gato permanece en la zona de tránsito internacional y no entra en el territorio de la UE, la Comisión Europea indica que no se aplican normas específicas de la UE para la entrada de mascotas. Si sale de esa zona, incluso por accidente, se aplican todas las normas de entrada en la UE y se requiere un certificado sanitario animal. En CDG, KLM indica que las mascotas en sus vuelos de conexión no se transfieren automáticamente y deben recogerse y facturarse de nuevo, lo que puede implicar entrar en Francia. Consulta con tu aerolínea si la mascota permanece en la zona de tránsito.",
+      "FRA": "En Fráncfort se atiende a las mascotas que viajan en la bodega; en conexiones de más de 3 horas van al Animal Lounge (Lufthansa Cargo), y el aeropuerto indica que esta atención prolongada solo es posible si la mascota cumple los requisitos de entrada en la UE. Una mascota privada que viaja entre dos países no pertenecientes a la UE no tiene que cumplir las normas de entrada en la UE únicamente si permanece en la zona de tránsito internacional. Un billete único no lo garantiza por sí solo.",
+      "AMS": "Para un perro o gato que viaja de un país no perteneciente a la UE a otro a través de los Países Bajos, la NVWA indica que se aplican los requisitos de importación de la UE, a menos que la mascota permanezca en la zona de tránsito internacional, y una mascota que viaja como carga y espera en un almacén del aeropuerto debe cumplir los requisitos de importación de la UE y es inspeccionada. Una reserva única no es el criterio legal. En KLM, una mascota en bodega con una conexión de 3 horas o más en Schiphol debe reservarse a través de KLM Cargo.",
+      "LHR": "Las mascotas que entran en Gran Bretaña en avión deben viajar como carga, salvo en un vuelo chárter privado o si se trata de un perro de asistencia reconocido. En Heathrow deben reservarse como carga en manifiesto. Una escala sin pasar por la aduana puede evitar la cuarentena si la mascota llega y sale en un plazo de 48 horas y permanece en unas instalaciones de retención. Se describe una licencia de tránsito cuando la llegada y la salida se realizan en puertos o aeropuertos diferentes.",
+      "IST": "El puesto de inspección veterinaria fronteriza del aeropuerto de Estambul indica que los pasajeros en tránsito que continúan hacia otro país no tienen que cumplir las condiciones de entrada de mascotas en Turquía, incluida la prueba de anticuerpos contra la rabia, siempre que la mascota no entre en Turquía. Las normas del país de destino siguen aplicándose. La exención no se limita a Turkish Airlines ni a una reserva única. Si hay que recoger a la mascota y facturarla de nuevo, puede considerarse que entra en Turquía.",
+      "DXB": "Para el tránsito aéreo en el mismo aeropuerto de los EAU, el MOCCAE indica que no se requiere un permiso de tránsito, pero los animales deben mantenerse aislados de otros animales. Se requiere un permiso de tránsito previo cuando los gatos o perros atraviesan el territorio de los EAU como un envío en tránsito. Emirates y flydubai no transportan mascotas en cabina, salvo halcones en casos limitados; esta es una norma de la aerolínea, no una prohibición confirmada de los EAU para todas las llegadas en cabina a DXB.",
+      "ICN": "No hemos podido encontrar una declaración oficial de la APQA que indique que un tránsito en la zona de embarque de Incheon con una sola reserva exime de la prueba coreana de anticuerpos contra la rabia. No confíes en ello. Si la mascota entra en Corea, se aplican las normas de importación de la APQA, incluido un microchip y, salvo para mascotas de menos de 90 días o procedentes de regiones incluidas en la lista de zonas libres de rabia, una prueba de anticuerpos contra la rabia. Confirma cualquier acuerdo de tránsito con la APQA y la aerolínea antes de reservar.",
+      "NRT": "El Servicio de Cuarentena Animal de Japón permite el transbordo de perros, gatos y conejos únicamente si el animal permanece en la zona restringida del mismo aeropuerto. Los perros y los conejos también necesitan un certificado sanitario gubernamental y un aviso previo a través de la aerolínea. Un cambio de aerolínea, de aeropuerto o de modo de transporte, por ejemplo de cabina a carga, puede significar que se apliquen las normas de entrada en Japón. Esas normas pueden incluir una espera de 180 días después de la prueba de anticuerpos contra la rabia para mascotas procedentes de regiones no designadas, pero salir de la zona de seguridad no significa automáticamente 180 días de cuarentena.",
+      "SIN": "La AVS indica que se necesita una licencia de transbordo para los perros y gatos, incluidos los perros de asistencia, que transitan por Singapur. Solicítala antes de la llegada y consulta la tarifa y el plazo de tramitación actuales. Otras especies tienen normas distintas.",
+      "YYZ": "Toronto Pearson dispone de inspección previa de EE. UU. Si un perro continúa desde YYZ hacia Estados Unidos, los CDC consideran los puntos de inspección previa como puntos de entrada en EE. UU., y las aerolíneas deben comprobar el recibo del CDC Dog Import Form antes del embarque. Los perros que han estado en un país de alto riesgo en los últimos 6 meses necesitan documentos adicionales. Esto no se aplica a los gatos, ni se aplica si el vuelo siguiente no tiene como destino Estados Unidos.",
+      "JFK": "Un perro con una escala en Estados Unidos no tiene que cumplir los requisitos de importación de los CDC únicamente si viaja como carga o equipaje facturado, no pasa por la aduana de EE. UU., permanece con la aerolínea y continúa hacia otro país. Los perros en cabina y los perros que cambian de aerolínea a menudo tienen que pasar por la aduana y entonces deben cumplir las normas de los CDC, incluido el CDC Dog Import Form. Estas normas de los CDC son para perros, no para gatos.",
+      "LIS": "Se requiere un aviso al punto de entrada de viajeros de la DGAV con 48 h de antelación si se pasa por la aduana en Lisboa.",
+      "MAD": "Norma de tránsito aún no verificada, consulta con la aerolínea y la autoridad oficial",
+      "ZRH": "Norma de tránsito aún no verificada, consulta con la aerolínea y la autoridad oficial"
+    },
+    "de": {
+      "CDG": "Wenn Ihr Hund oder Ihre Katze im internationalen Transitbereich bleibt und nicht in das Gebiet der EU einreist, gelten laut der Europäischen Kommission keine besonderen EU-Einreiseregeln für Haustiere. Wenn das Tier diesen Bereich verlässt, auch versehentlich, gelten die vollständigen EU-Einreiseregeln und eine Tiergesundheitsbescheinigung ist erforderlich. In CDG werden Haustiere bei Anschlüssen von KLM nach Angaben von KLM nicht automatisch umgeladen und müssen abgeholt und erneut eingecheckt werden, was eine Einreise nach Frankreich bedeuten kann. Fragen Sie bei Ihrer Fluggesellschaft nach, ob das Tier im Transitbereich bleibt.",
+      "FRA": "Tiere im Frachtraum werden in Frankfurt betreut; bei Anschlüssen von mehr als 3 Stunden kommen sie in die Animal Lounge (Lufthansa Cargo), und laut Flughafen ist diese längere Betreuung nur möglich, wenn das Tier die EU-Einreisevoraussetzungen erfüllt. Ein privat reisendes Haustier, das zwischen zwei Nicht-EU-Ländern befördert wird, muss die EU-Einreiseregeln nur dann nicht erfüllen, wenn es im internationalen Transitbereich bleibt. Ein einzelnes Ticket allein garantiert dies nicht.",
+      "AMS": "Für einen Hund oder eine Katze, die über die Niederlande von einem Nicht-EU-Land in ein anderes reisen, gelten laut NVWA die EU-Einfuhrvorschriften, es sei denn, das Tier bleibt im internationalen Transitbereich; ein Tier, das als Fracht reist und in einer Lagerhalle des Flughafens wartet, muss die EU-Einfuhrvorschriften erfüllen und wird kontrolliert. Eine einzige Buchung ist nicht das rechtliche Kriterium. Bei KLM muss ein Tier im Frachtraum bei einem Anschluss von 3 Stunden oder mehr in Schiphol über KLM Cargo gebucht werden.",
+      "LHR": "Haustiere, die per Flugzeug nach Großbritannien einreisen, müssen als Fracht reisen, außer bei einem privaten Charterflug oder als anerkannter Assistenzhund. In Heathrow müssen sie als Manifestfracht gebucht werden. Ein Zwischenstopp ohne Durchlaufen des Zolls kann eine Quarantäne vermeiden, wenn das Tier innerhalb von 48 Stunden ankommt und wieder abreist und in einer Verwahreinrichtung bleibt. Eine Transitgenehmigung wird beschrieben, wenn Ankunft und Abreise an unterschiedlichen Häfen oder Flughäfen erfolgen.",
+      "IST": "Die Veterinärgrenzkontrollstelle des Flughafens Istanbul gibt an, dass Transitpassagiere, die in ein anderes Land weiterreisen, die türkischen Einreisebedingungen für Haustiere einschließlich des Tollwut-Antikörpertests nicht erfüllen müssen, sofern das Tier nicht in die Türkei einreist. Die Regeln des Ziellandes gelten weiterhin. Die Ausnahme gilt nicht nur für Turkish Airlines oder für eine einzige Buchung. Muss das Tier abgeholt und erneut eingecheckt werden, kann dies als Einreise in die Türkei behandelt werden.",
+      "DXB": "Beim Lufttransit am selben Flughafen der VAE ist laut MOCCAE keine Transitgenehmigung erforderlich, die Tiere müssen jedoch von anderen Tieren isoliert gehalten werden. Eine vorherige Transitgenehmigung ist erforderlich, wenn Katzen oder Hunde als Transitsendung durch das Gebiet der VAE befördert werden. Emirates und flydubai befördern keine Haustiere in der Kabine, mit Ausnahme von Falken in begrenzten Fällen; dies ist eine Regel der Fluggesellschaften und kein bestätigtes Verbot der VAE für jede Ankunft in der Kabine in DXB.",
+      "ICN": "Wir konnten keine offizielle Aussage der APQA finden, wonach ein Transit im Sicherheitsbereich von Incheon mit einer einzigen Buchung den koreanischen Tollwut-Antikörpertest überflüssig macht. Verlassen Sie sich nicht darauf. Wenn das Tier nach Korea einreist, gelten die Einfuhrregeln der APQA, einschließlich eines Mikrochips und, außer bei Tieren unter 90 Tagen oder aus aufgeführten tollwutfreien Regionen, eines Tollwut-Antikörpertests. Bestätigen Sie jede Transitvereinbarung vor der Buchung mit der APQA und der Fluggesellschaft.",
+      "NRT": "Der japanische Tierquarantänedienst erlaubt das Umladen von Hunden, Katzen und Kaninchen nur, wenn das Tier im gesperrten Bereich desselben Flughafens bleibt. Hunde und Kaninchen benötigen außerdem eine amtliche Gesundheitsbescheinigung und eine vorherige Anmeldung über die Fluggesellschaft. Ein Wechsel der Fluggesellschaft, des Flughafens oder der Beförderungsart, beispielsweise von der Kabine zur Fracht, kann bedeuten, dass die japanischen Einreiseregeln gelten. Diese Regeln können für Tiere aus nicht benannten Regionen eine Wartezeit von 180 Tagen nach dem Tollwut-Antikörpertest umfassen, aber das Verlassen des Sicherheitsbereichs bedeutet nicht automatisch 180 Tage Quarantäne.",
+      "SIN": "Laut AVS ist für Hunde und Katzen, einschließlich Assistenzhunden, im Transit durch Singapur eine Umladegenehmigung erforderlich. Beantragen Sie sie vor der Ankunft und prüfen Sie die aktuellen Gebühren und Bearbeitungszeiten. Für andere Tierarten gelten eigene Regeln.",
+      "YYZ": "Toronto Pearson verfügt über eine US-Vorabfertigung. Fliegt ein Hund von YYZ weiter in die Vereinigten Staaten, behandelt die CDC die Orte der Vorabfertigung als US-Einreisehäfen, und die Fluggesellschaften müssen vor dem Einsteigen die Bestätigung des CDC Dog Import Form prüfen. Hunde, die in den letzten 6 Monaten in einem Hochrisikoland waren, benötigen zusätzliche Dokumente. Dies gilt nicht für Katzen und gilt nicht, wenn der Weiterflug nicht in die Vereinigten Staaten geht.",
+      "JFK": "Ein Hund mit Zwischenstopp in den Vereinigten Staaten muss die Einfuhrvorschriften der CDC nur dann nicht erfüllen, wenn er als Fracht oder aufgegebenes Gepäck reist, nicht durch den US-Zoll geht, bei der Fluggesellschaft bleibt und in ein anderes Land weiterreist. Hunde in der Kabine und Hunde, die die Fluggesellschaft wechseln, müssen häufig durch den Zoll und müssen dann die CDC-Regeln erfüllen, einschließlich des CDC Dog Import Form. Diese CDC-Regeln gelten für Hunde, nicht für Katzen.",
+      "LIS": "Bei Zollabfertigung in Lissabon ist 48 Stunden vorher eine Mitteilung an die Reisenden-Eingangsstelle der DGAV erforderlich.",
+      "MAD": "Transitregel noch nicht überprüft, erkundigen Sie sich bei der Fluggesellschaft und der zuständigen Behörde",
+      "ZRH": "Transitregel noch nicht überprüft, erkundigen Sie sich bei der Fluggesellschaft und der zuständigen Behörde"
+    },
+    "it": {
+      "CDG": "Se il tuo cane o gatto rimane nell’area di transito internazionale e non entra nel territorio dell’UE, la Commissione europea indica che non si applicano regole specifiche dell’UE per l’ingresso degli animali domestici. Se lascia tale area, anche accidentalmente, si applicano tutte le regole di ingresso nell’UE ed è necessario un certificato sanitario animale. A CDG, KLM indica che gli animali in coincidenza sui suoi voli non vengono trasferiti automaticamente e devono essere ritirati e registrati di nuovo, il che può comportare l’ingresso in Francia. Verifica con la tua compagnia aerea se l’animale rimane nell’area di transito.",
+      "FRA": "Gli animali in stiva ricevono assistenza a Francoforte; per le coincidenze superiori a 3 ore vengono portati all’Animal Lounge (Lufthansa Cargo), e l’aeroporto indica che questa assistenza prolungata è possibile solo se l’animale soddisfa i requisiti di ingresso nell’UE. Un animale domestico privato che viaggia tra due paesi extra UE non deve soddisfare le regole di ingresso nell’UE solo se rimane nell’area di transito internazionale. Un biglietto unico non lo garantisce di per sé.",
+      "AMS": "Per un cane o un gatto che viaggia da un paese extra UE a un altro passando per i Paesi Bassi, la NVWA indica che si applicano i requisiti di importazione dell’UE, a meno che l’animale non rimanga nell’area di transito internazionale, e un animale che viaggia come carico e attende in un magazzino dell’aeroporto deve soddisfare i requisiti di importazione dell’UE e viene ispezionato. Una prenotazione unica non è il criterio giuridico. Con KLM, un animale in stiva con una coincidenza di 3 ore o più a Schiphol deve essere prenotato tramite KLM Cargo.",
+      "LHR": "Gli animali che entrano in Gran Bretagna in aereo devono viaggiare come carico, salvo su un volo charter privato o se si tratta di un cane da assistenza riconosciuto. A Heathrow devono essere prenotati come carico manifesto. Uno scalo senza passare dalla dogana può evitare la quarantena se l’animale arriva e riparte entro 48 ore e rimane in una struttura di custodia. Una licenza di transito è descritta quando l’arrivo e la partenza avvengono in porti o aeroporti diversi.",
+      "IST": "Il posto d’ispezione veterinaria frontaliera dell’aeroporto di Istanbul indica che i passeggeri in transito diretti verso un altro paese non devono soddisfare le condizioni di ingresso degli animali in Turchia, compreso il test degli anticorpi antirabbici, a condizione che l’animale non entri in Turchia. Restano applicabili le regole del paese di destinazione. L’esenzione non è limitata a Turkish Airlines né a una prenotazione unica. Se l’animale deve essere ritirato e registrato di nuovo, può essere considerato come entrato in Turchia.",
+      "DXB": "Per il transito aereo nello stesso aeroporto degli Emirati Arabi Uniti, il MOCCAE indica che non è necessario un permesso di transito, ma gli animali devono essere tenuti isolati dagli altri animali. È necessario un permesso di transito preventivo quando gatti o cani attraversano il territorio degli Emirati Arabi Uniti come spedizione in transito. Emirates e flydubai non trasportano animali in cabina, ad eccezione dei falchi in casi limitati; si tratta di una regola della compagnia aerea, non di un divieto confermato degli Emirati Arabi Uniti per ogni arrivo in cabina a DXB.",
+      "ICN": "Non abbiamo trovato alcuna dichiarazione ufficiale dell’APQA secondo cui un transito nell’area di imbarco di Incheon con una sola prenotazione esenti dal test coreano degli anticorpi antirabbici. Non fare affidamento su questo. Se l’animale entra in Corea, si applicano le regole di importazione dell’APQA, tra cui un microchip e, salvo per gli animali di età inferiore a 90 giorni o provenienti da regioni elencate come indenni dalla rabbia, un test degli anticorpi antirabbici. Conferma qualsiasi modalità di transito con l’APQA e la compagnia aerea prima di prenotare.",
+      "NRT": "Il Servizio di quarantena animale del Giappone consente il trasbordo di cani, gatti e conigli solo se l’animale rimane nell’area riservata dello stesso aeroporto. Cani e conigli necessitano inoltre di un certificato sanitario governativo e di una notifica preventiva tramite la compagnia aerea. Un cambio di compagnia aerea, di aeroporto o di modalità di trasporto, ad esempio dalla cabina al carico, può comportare l’applicazione delle regole di ingresso in Giappone. Tali regole possono includere un’attesa di 180 giorni dopo il test degli anticorpi antirabbici per gli animali provenienti da regioni non designate, ma lasciare la zona di sicurezza non significa automaticamente 180 giorni di quarantena.",
+      "SIN": "L’AVS indica che è necessaria una licenza di trasbordo per cani e gatti, compresi i cani da assistenza, in transito a Singapore. Presenta la domanda prima dell’arrivo e verifica la tariffa e i tempi di elaborazione attuali. Per le altre specie valgono regole separate.",
+      "YYZ": "Toronto Pearson dispone dei controlli preliminari statunitensi. Se un cane prosegue da YYZ verso gli Stati Uniti, il CDC considera i punti di precontrollo come punti di ingresso negli Stati Uniti, e le compagnie aeree devono verificare la ricevuta del CDC Dog Import Form prima dell’imbarco. I cani che sono stati in un paese ad alto rischio negli ultimi 6 mesi necessitano di documenti aggiuntivi. Questo non si applica ai gatti e non si applica se il volo successivo non è diretto negli Stati Uniti.",
+      "JFK": "Un cane in scalo negli Stati Uniti non deve soddisfare i requisiti di importazione del CDC solo se viaggia come carico o bagaglio registrato, non passa dalla dogana statunitense, rimane con la compagnia aerea e prosegue verso un altro paese. I cani in cabina e i cani che cambiano compagnia aerea devono spesso passare dalla dogana e devono quindi rispettare le regole del CDC, compreso il CDC Dog Import Form. Queste regole del CDC riguardano i cani, non i gatti.",
+      "LIS": "È richiesta una comunicazione al punto di ingresso dei viaggiatori della DGAV 48 ore prima se si passa dalla dogana a Lisbona.",
+      "MAD": "Regola di transito non ancora verificata, verifica con la compagnia aerea e l’autorità ufficiale",
+      "ZRH": "Regola di transito non ancora verificata, verifica con la compagnia aerea e l’autorità ufficiale"
+    },
+    "ja": {
+      "CDG": "犬や猫が国際乗り継ぎエリア内にとどまり、EU域内に入らない場合、欧州委員会によれば、EUのペットに関する特定の入国規則は適用されません。誤って離れた場合でも、そのエリアを出るとEUのすべての入国規則が適用され、動物衛生証明書が必要になります。 CDG では、 KLM によれば、 KLM の乗り継ぎ便を利用するペットは自動的に引き継がれず、引き取って再度チェックインする必要があり、フランスへの入国を伴う場合があります。ペットが制限エリア内にとどまるかどうか、利用する航空会社に確認してください。",
+      "FRA": "フランクフルトでは貨物室で輸送されるペットの世話が行われます。3時間を超える乗り継ぎの場合は Animal Lounge （ Lufthansa Cargo ）に移動しますが、空港によれば、この長時間の世話はペットがEUの入国要件を満たす場合にのみ可能です。EU域外の国同士を移動する個人のペットがEUの入国規則を満たさなくてよいのは、国際乗り継ぎエリア内にとどまる場合に限られます。1枚の航空券であることだけでは、その保証にはなりません。",
+      "AMS": "EU域外の国からオランダを経由して別のEU域外の国へ移動する犬や猫について、 NVWA は、ペットが国際乗り継ぎエリア内にとどまる場合を除きEUの輸入要件が適用され、貨物として輸送され空港の倉庫で待機するペットはEUの輸入要件を満たす必要があり検査を受けると述べています。1件の予約であることは法的な判断基準ではありません。 KLM では、スキポール空港での乗り継ぎが3時間以上の場合、貨物室で輸送するペットは KLM Cargo を通じて予約する必要があります。",
+      "LHR": "飛行機でグレートブリテンに入国するペットは、プライベートチャーター便の場合または認定された補助犬の場合を除き、貨物として輸送される必要があります。ヒースロー空港では、マニフェスト貨物として予約する必要があります。ペットが48時間以内に到着して出発し、収容施設にとどまる場合、税関を通らない乗り継ぎでは検疫を回避できることがあります。到着と出発が異なる港または空港である場合については、乗り継ぎ許可証が説明されています。",
+      "IST": "イスタンブール空港の動物検疫国境検査所によれば、別の国へ向かう乗り継ぎの乗客は、ペットがトルコに入国しない限り、狂犬病抗体検査を含むトルコのペット入国条件を満たす必要はありません。目的地の国の規則は引き続き適用されます。この免除は Turkish Airlines または1件の予約に限定されません。ペットを引き取って再度チェックインする必要がある場合、トルコに入国したものとして扱われる可能性があります。",
+      "DXB": "アラブ首長国連邦の同じ空港内での航空乗り継ぎについて、 MOCCAE は、乗り継ぎ許可は不要だが、動物は他の動物から隔離しておかなければならないと述べています。猫や犬が通過貨物としてアラブ首長国連邦の領域を通過する場合は、事前の乗り継ぎ許可が必要です。 Emirates と flydubai は、限定的な場合のハヤブサを除き、客室でペットを輸送しません。これは航空会社の規則であり、 DXB へのすべての客室内到着を禁止する、確認されたアラブ首長国連邦の禁止事項ではありません。",
+      "ICN": "仁川での1件の予約による制限エリア内の乗り継ぎで韓国の狂犬病抗体検査が免除されるという、 APQA の公式な声明は見つかりませんでした。これに頼らないでください。ペットが韓国に入国する場合は APQA の輸入規則が適用され、マイクロチップと、生後90日未満のペットまたは指定された狂犬病清浄地域からのペットを除き、狂犬病抗体検査が必要です。予約前に、乗り継ぎの手配について APQA と航空会社に確認してください。",
+      "NRT": "日本の動物検疫所は、動物が同じ空港の制限区域内にとどまる場合にのみ、犬、猫、うさぎの積み替えを認めています。犬とうさぎには、政府発行の衛生証明書と、航空会社を通じた事前の届け出も必要です。航空会社、空港、または輸送方法の変更（例：客室から貨物への変更）により、日本の入国規則が適用される場合があります。これらの規則には、指定地域以外から来るペットについて、狂犬病抗体検査後の180日間の待機期間が含まれることがありますが、制限区域を出たからといって、自動的に180日間の検疫になるわけではありません。",
+      "SIN": "AVS によれば、補助犬を含め、シンガポールを乗り継ぐ犬と猫には積み替え許可が必要です。到着前に申請し、現在の手数料と処理時間を確認してください。その他の動物には別の規則があります。",
+      "YYZ": "トロント・ピアソン空港には米国の出国前審査施設があります。犬が YYZ から米国へ向かう場合、 CDC は出国前審査を行う場所を米国の入国港として扱っており、航空会社は搭乗前に CDC Dog Import Form の受領証を確認する必要があります。過去6か月以内に高リスク国にいた犬には追加の書類が必要です。これは猫には適用されず、次の便が米国行きでない場合にも適用されません。",
+      "JFK": "米国で乗り継ぐ犬が CDC の輸入要件を満たさなくてよいのは、貨物または預け入れ手荷物として輸送され、米国の税関を通らず、航空会社の管理下にとどまり、別の国へ向かう場合に限られます。客室の犬や航空会社を変更する犬は、多くの場合、税関を通る必要があり、その場合は CDC Dog Import Form を含む CDC の規則を満たさなければなりません。これらの CDC の規則は犬が対象であり、猫は対象ではありません。",
+      "LIS": "リスボンで通関する場合、48時間前までに DGAV の旅行者入国地点への通知が必要です。",
+      "MAD": "乗り継ぎ規則はまだ確認されていません。航空会社と公式機関に確認してください",
+      "ZRH": "乗り継ぎ規則はまだ確認されていません。航空会社と公式機関に確認してください"
+    },
+    "ko": {
+      "CDG": "반려견이나 반려묘가 국제 환승 구역에 머물며 EU 영토에 들어가지 않는 경우, 유럽연합 집행위원회에 따르면 EU의 특정 반려동물 입국 규정이 적용되지 않습니다. 실수로 벗어난 경우라도 해당 구역을 벗어나면 EU의 모든 입국 규정이 적용되며 동물 건강 증명서가 필요합니다. CDG 에 대해 KLM 은 자사 연결편의 반려동물이 자동으로 환승 처리되지 않으므로 반려동물을 찾아 다시 체크인해야 한다고 밝히고 있으며, 이 경우 프랑스에 입국하게 될 수 있습니다. 반려동물이 출국 심사 후 구역에 머무르는지 항공사에 확인하십시오.",
+      "FRA": "프랑크푸르트에서는 화물칸으로 운송되는 반려동물을 돌봅니다. 3시간을 초과하는 연결편의 경우 Animal Lounge (Lufthansa Cargo)로 이동하며, 공항에 따르면 이러한 장시간 돌봄은 반려동물이 EU 입국 요건을 충족하는 경우에만 가능합니다. EU 비회원국 두 곳 사이를 이동하는 개인 반려동물은 국제 환승 구역에 머무르는 경우에만 EU 입국 규정을 충족하지 않아도 됩니다. 단일 항공권만으로는 이것이 보장되지 않습니다.",
+      "AMS": "EU 비회원국에서 네덜란드를 경유하여 다른 EU 비회원국으로 이동하는 개 또는 고양이에 대해 NVWA 는 반려동물이 국제 환승 구역에 머무르지 않는 한 EU 수입 요건이 적용되며, 화물로 운송되어 공항 창고에서 대기하는 반려동물은 EU 수입 요건을 충족해야 하고 검사를 받는다고 밝히고 있습니다. 단일 예약은 법적 판단 기준이 아닙니다. KLM 에서는 스키폴 공항의 환승 시간이 3시간 이상인 경우 화물칸으로 운송되는 반려동물을 KLM Cargo 를 통해 예약해야 합니다.",
+      "LHR": "비행기로 그레이트브리튼에 입국하는 반려동물은 개인 전세기를 이용하거나 인정된 보조견인 경우를 제외하고 화물로 운송되어야 합니다. 히드로 공항에서는 항공화물 운송장에 기재된 화물로 예약해야 합니다. 반려동물이 48시간 이내에 도착하고 출발하며 보관 시설에 머무르는 경우, 세관을 통과하지 않는 경유로 검역을 피할 수 있습니다. 도착지와 출발지가 서로 다른 항구 또는 공항인 경우에는 환승 허가가 설명되어 있습니다.",
+      "IST": "이스탄불 공항의 국경 수의 검역소에 따르면, 다른 나라로 계속 이동하는 환승 승객은 반려동물이 튀르키예에 입국하지 않는 한 광견병 항체 검사를 포함한 튀르키예의 반려동물 입국 조건을 충족하지 않아도 됩니다. 목적지 국가의 규정은 계속 적용됩니다. 이 면제는 Turkish Airlines 또는 단일 예약에만 한정되지 않습니다. 반려동물을 찾아 다시 체크인해야 하는 경우 튀르키예에 입국하는 것으로 처리될 수 있습니다.",
+      "DXB": "아랍에미리트의 같은 공항 내 항공 환승에 대해 MOCCAE 는 환승 허가가 필요하지 않지만 동물은 다른 동물과 격리되어야 한다고 밝히고 있습니다. 고양이나 개가 환적 화물로서 아랍에미리트 영토를 통과하는 경우에는 사전 환승 허가가 필요합니다. Emirates 와 flydubai 는 제한적인 경우의 매를 제외하고 기내에서 반려동물을 운송하지 않습니다. 이는 항공사의 규정이며, DXB 에 기내로 도착하는 모든 경우에 대한 아랍에미리트의 확인된 금지 조치는 아닙니다.",
+      "ICN": "인천에서 단일 예약으로 출국 심사 후 구역 내에서 환승하면 한국의 광견병 항체 검사가 면제된다는 APQA 의 공식 입장은 찾을 수 없었습니다. 이에 의존하지 마십시오. 반려동물이 한국에 입국하는 경우 APQA 수입 규정이 적용되며, 마이크로칩과 함께 생후 90일 미만이거나 광견병 청정 지역으로 등재된 곳에서 오는 반려동물을 제외하고 광견병 항체 검사가 필요합니다. 예약 전에 APQA 와 항공사에 환승 절차를 확인하십시오.",
+      "NRT": "일본 동물검역소는 동물이 같은 공항의 제한 구역에 머무르는 경우에만 개, 고양이, 토끼의 환적을 허용합니다. 개와 토끼는 정부 발행 건강 증명서와 항공사를 통한 사전 신고도 필요합니다. 항공사, 공항 또는 운송 방식의 변경(예: 기내에서 화물로 변경)이 있으면 일본의 입국 규정이 적용될 수 있습니다. 이러한 규정에는 비지정 지역에서 오는 반려동물에 대해 광견병 항체 검사 후 180일의 대기 기간이 포함될 수 있지만, 보안 구역을 벗어난다고 해서 자동으로 180일간 검역을 받는 것은 아닙니다.",
+      "SIN": "AVS 에 따르면 보조견을 포함하여 싱가포르를 경유하는 개와 고양이에게는 환적 허가가 필요합니다. 도착 전에 신청하고 현재 수수료와 처리 기간을 확인하십시오. 다른 동물 종에는 별도의 규정이 적용됩니다.",
+      "YYZ": "토론토 피어슨 공항에는 미국 사전 입국 심사 시설이 있습니다. 개가 YYZ 에서 미국으로 계속 이동하는 경우 CDC 는 사전 입국 심사 장소를 미국 입국항으로 취급하며, 항공사는 탑승 전에 CDC Dog Import Form 영수증을 확인해야 합니다. 지난 6개월 동안 고위험 국가에 있었던 개에게는 추가 서류가 필요합니다. 이는 고양이에게 적용되지 않으며, 다음 항공편이 미국행이 아닌 경우에도 적용되지 않습니다.",
+      "JFK": "미국에서 경유하는 개는 화물 또는 위탁 수하물로 운송되고, 미국 세관을 통과하지 않으며, 항공사의 관리하에 머물고, 다른 나라로 계속 이동하는 경우에만 CDC 수입 요건을 충족하지 않아도 됩니다. 기내에 있는 개와 항공사를 변경하는 개는 종종 세관을 통과해야 하며, 그 경우 CDC Dog Import Form 을 포함한 CDC 규정을 충족해야 합니다. 이러한 CDC 규정은 개에게 적용되며 고양이에게는 적용되지 않습니다.",
+      "LIS": "리스본에서 통관하는 경우 48시간 전에 DGAV 여행자 입국 지점에 통보해야 합니다.",
+      "MAD": "환승 규정이 아직 확인되지 않았습니다. 항공사와 공식 기관에 확인하십시오",
+      "ZRH": "환승 규정이 아직 확인되지 않았습니다. 항공사와 공식 기관에 확인하십시오"
+    }
+  };
+  var TRANSIT_UI = {
+    "en": {
+      "source": "Official source",
+      "sources": "Sources",
+      "checked": "Checked on 29 December 2026",
+      "noCost": "Estimate not calculated",
+      "ec": "European Commission",
+      "ukEntry": "Travel routes",
+      "ukTransit": "Transit and quarantine",
+      "icnImport": "Import requirements",
+      "direct": "Direct flight · standard destination entry",
+      "transitAt": "Transit at",
+      "euEntry": "EU entry at",
+      "s1direct": "Direct flight"
+    },
+    "fr": {
+      "source": "Source officielle",
+      "sources": "Sources",
+      "checked": "Vérifié le 29 décembre 2026",
+      "noCost": "Estimation non calculée",
+      "ec": "Commission européenne",
+      "ukEntry": "Itinéraires de voyage",
+      "ukTransit": "Transit et quarantaine",
+      "icnImport": "Exigences d’importation",
+      "direct": "Vol direct · entrée standard dans le pays de destination",
+      "transitAt": "Transit à",
+      "euEntry": "Entrée dans l’UE à",
+      "s1direct": "Vol direct"
+    },
+    "es": {
+      "source": "Fuente oficial",
+      "sources": "Fuentes",
+      "checked": "Verificado el 29 de diciembre de 2026",
+      "noCost": "Estimación no calculada",
+      "ec": "Comisión Europea",
+      "ukEntry": "Rutas de viaje",
+      "ukTransit": "Tránsito y cuarentena",
+      "icnImport": "Requisitos de importación",
+      "direct": "Vuelo directo · entrada estándar en el destino",
+      "transitAt": "Tránsito en",
+      "euEntry": "Entrada en la UE por",
+      "s1direct": "Vuelo directo"
+    },
+    "de": {
+      "source": "Offizielle Quelle",
+      "sources": "Quellen",
+      "checked": "Geprüft am 29. Dezember 2026",
+      "noCost": "Schätzung nicht berechnet",
+      "ec": "Europäische Kommission",
+      "ukEntry": "Reiserouten",
+      "ukTransit": "Transit und Quarantäne",
+      "icnImport": "Einfuhrbestimmungen",
+      "direct": "Direktflug · reguläre Einreise ins Zielland",
+      "transitAt": "Transit in",
+      "euEntry": "EU-Einreise in",
+      "s1direct": "Direktflug"
+    },
+    "it": {
+      "source": "Fonte ufficiale",
+      "sources": "Fonti",
+      "checked": "Verificato il 29 dicembre 2026",
+      "noCost": "Stima non calcolata",
+      "ec": "Commissione europea",
+      "ukEntry": "Itinerari di viaggio",
+      "ukTransit": "Transito e quarantena",
+      "icnImport": "Requisiti di importazione",
+      "direct": "Volo diretto · ingresso standard nel paese di destinazione",
+      "transitAt": "Transito a",
+      "euEntry": "Ingresso nell’UE a",
+      "s1direct": "Volo diretto"
+    },
+    "ja": {
+      "source": "公式情報源",
+      "sources": "情報源",
+      "checked": "確認日：2026年12月29日",
+      "noCost": "見積もり未計算",
+      "ec": "欧州委員会",
+      "ukEntry": "移動経路",
+      "ukTransit": "乗り継ぎと検疫",
+      "icnImport": "輸入要件",
+      "direct": "直行便 · 目的地の通常の入国規則",
+      "transitAt": "乗り継ぎ：",
+      "euEntry": "EU入国：",
+      "s1direct": "直行便"
+    },
+    "ko": {
+      "source": "공식 출처",
+      "sources": "출처",
+      "checked": "확인일: 2026년 12월 29일",
+      "noCost": "예상 비용 미계산",
+      "ec": "유럽연합 집행위원회",
+      "ukEntry": "이동 경로",
+      "ukTransit": "환승 및 검역",
+      "icnImport": "수입 요건",
+      "direct": "직항 · 목적지 기본 입국 규정",
+      "transitAt": "환승:",
+      "euEntry": "EU 입국:",
+      "s1direct": "직항"
+    }
+  };
+
+  function tu(k) { return (TRANSIT_UI[LANG] || TRANSIT_UI.en)[k]; }
+
+  function findTransitHub(code) {
+    return TRANSIT_HUBS.find(function (h) { return h.iata === code; });
+  }
+
+  function transitRule(h) {
+    return (TRANSIT_TRANSLATIONS[LANG] && TRANSIT_TRANSLATIONS[LANG][h.iata]) || h.rule;
+  }
+
+  function transitTextHtml(text) {
+    var str = String(text == null ? '' : text);
+    var re = /\b(?:CDC Dog Import Form|KLM Cargo|Lufthansa Cargo|Animal Lounge|Turkish Airlines|Emirates|flydubai|KLM|CDC|MOCCAE|NVWA|APQA|AVS|DGAV|CBP|CDG|FRA|AMS|LHR|IST|DXB|ICN|NRT|SIN|YYZ|JFK|MAD|ZRH|LIS|PNR|PETC|IPATA|USDA|IFE)\b/g;
+    return esc(str).replace(re, '<span translate="no">$&</span>');
+  }
+
+  function transitNo(text) { return '<span translate="no">' + esc(text) + '</span>'; }
+
+  function transitMetaHtml(h) {
+    if (!h.sources || !h.sources.length) return '';
+    var links = h.sources.map(function (src) {
+      var label = src[0].split(' · ').map(function (part) {
+        if (part.charAt(0) === '@') return esc(tu(part.slice(1)));
+        return transitNo(part);
+      }).join(' · ');
+      return '<a href="' + esc(src[1]) + '" target="_blank" rel="noopener noreferrer">' + label + '</a>';
+    }).join(' · ');
+    return '<div class="pcc-pro-transit-meta">' + esc(h.sources.length > 1 ? tu('sources') : tu('source')) + ': ' + links +
+      ' · <time datetime="2026-12-29">' + esc(tu('checked')) + '</time></div>';
+  }
+
+  /* Fingerprints let saved scenarios be migrated without retaining the superseded text. */
+  var LEGACY_TRANSIT = {"1sxim1l-u503ov":["CDG","",0],"qx2vpt-2angr9":["CDG","",1],"6ie5j6-qf3a3g":["CDG","",0],"fr3dqi-1x9haw6":["CDG","",1],"1nyoayc-16ogqd4":["FRA","",0],"9p641n-1lmleon":["FRA","",1],"1c646ib-50hua3":["FRA","",0],"ye19g2-1llcb7o":["FRA","",1],"pprz3c-n3y7wi":["AMS","",0],"awhrcj-1by6don":["AMS","",1],"tfgisf-165k8gl":["AMS","",0],"1k51dcm-1hs7x80":["AMS","",1],"14e8oji-1tj5hyk":["LHR","",0],"2yps4k-wm0n0g":["LHR","",1],"779uzs-ykp0fm":["LHR","",0],"nyctqa-2v4fa6":["LHR","",1],"1yx02zq-1d8ub8i":["IST","",0],"1e7ksr6-151x3ee":["IST","",1],"1yryadh-1tiey01":["IST","",0],"18a3mr5-1y9zkxh":["IST","",1],"m5w55i-1y0da4g":["DXB","",0],"5jydvc-1rtzrtw":["DXB","",1],"2zifoa-jdudt6":["DXB","",0],"1uwld6c-ezfz4e":["DXB","",1],"1vhgbz7-9bl5nb":["ICN","",0],"yfzmft-1xi1w95":["ICN","",1],"2r8m39-niugg5":["ICN","",0],"1juntiv-1j97hjv":["ICN","",1],"1tfnowo-vu2jg":["NRT","",0],"uo5zhk-1nqq2b2":["NRT","",1],"xasg8h-lrb8sv":["NRT","",0],"1tc2syp-4r7av1":["NRT","",1],"7qgwm9-1g54tud":["SIN","",0],"tsr1sr-13zpi3":["SIN","",1],"ulqbhj-r9pfx3":["SIN","",0],"a2qvox-1nxfxi1":["SIN","",1],"1hph5x6-ftrrwi":["YYZ","",0],"1t5ppe2-1eqagjm":["YYZ","",1],"g5a6h2-nxzkro":["YYZ","",0],"u40vpy-1dbx1us":["YYZ","",1],"1srtkrm-119877c":["JFK","",0],"5ugzup-v02i1x":["JFK","",1],"1hk4gee-smfxaw":["JFK","",0],"2bu41-ww1i9x":["JFK","",1],"k361nn-1rs74jt":["MAD","",0],"qnrpf9-1pr3jmj":["MAD","",1],"1hheevj-bpm19":["MAD","",0],"1lvid4t-nemlen":["MAD","",1],"1i9fqwr-wh6s0r":["ZRH","",0],"iv4r6b-10l95lt":["ZRH","",1],"w5nylo-cdde42":["ZRH","",0],"u3whs4-nubbig":["ZRH","",1],"1nrwz7-t6o9zh":["LIS","",0],"1t1q0rv-oj1by9":["LIS","",1],"787fm5-15t8rex":["LIS","",0],"3xx8lh-1xgrxtx":["LIS","",1],"1d78o4b-1eflqt3":["IST","CDG",0],"ukcnod-68xt3l":["IST","",1]};
+  var LEGACY_TRANSIT_COSTS = {"1j5zf9q-9vb2to":1,"1gvs522-av51dw":1,"1m2vujm-rflbae":1};
+  var LEGACY_RULE_LENGTHS = [138, 133, 125, 122, 118, 113, 107, 100, 99, 97, 92, 90, 83, 78, 71, 22];
+
+  function legacyTransitKey(value) {
+    var str = String(value == null ? '' : value);
+    var a = 2166136261, b = 5381;
+    for (var i = 0; i < str.length; i++) {
+      var c = str.charCodeAt(i);
+      a = Math.imul(a ^ c, 16777619);
+      b = Math.imul(b, 33) ^ c;
+    }
+    return (a >>> 0).toString(36) + '-' + (b >>> 0).toString(36);
+  }
+
+  function isLegacyTransitCost(value) {
+    return typeof value === 'string' && !!LEGACY_TRANSIT_COSTS[legacyTransitKey(value.trim())];
+  }
+
+  function legacyRuleAt(text) {
+    var hits = [];
+    LEGACY_RULE_LENGTHS.forEach(function (len) {
+      for (var i = 0; i + len <= text.length; i++) {
+        var m = LEGACY_TRANSIT[legacyTransitKey(text.substr(i, len))];
+        if (m && m[2]) hits.push({ start: i, end: i + len, hub: m[0], eu: m[1] });
+      }
+    });
+    return hits;
+  }
+
+  function migrateTransitScenario(input) {
+    if (!input || typeof input !== 'object') return input;
+    var out = input;
+    function change(k, v) {
+      if (out === input) out = Object.assign({}, input);
+      out[k] = v;
+    }
+    if (isLegacyTransitCost(input.cost)) change('cost', '');
+    if (typeof input.transit === 'string') {
+      var text = input.transit;
+      var whole = LEGACY_TRANSIT[legacyTransitKey(text)];
+      var parts = text.split(' | ');
+      var parsed = parts.map(function (p) { return LEGACY_TRANSIT[legacyTransitKey(p)]; });
+      if (whole) {
+        change('transitHubs', [whole[0]]);
+        if (whole[1]) change('transitEnd', whole[1]);
+        change('transit', '');
+      } else if (parsed.length && parsed.every(Boolean)) {
+        change('transitHubs', parsed.map(function (p) { return p[0]; }));
+        change('transit', '');
+      } else {
+        var hits = legacyRuleAt(text).sort(function (a, b) { return a.start - b.start || b.end - a.end; });
+        if (hits.length) {
+          var result = '', pos = 0;
+          hits.forEach(function (hit) {
+            if (hit.start < pos) return;
+            var h = findTransitHub(hit.hub);
+            result += text.slice(pos, hit.start) + h.rule;
+            pos = hit.end;
+          });
+          change('transit', result + text.slice(pos));
+          var kept = Array.isArray(input.transitReferences) ? input.transitReferences.slice() : [];
+          hits.forEach(function (hit) { if (kept.indexOf(hit.hub) < 0) kept.push(hit.hub); });
+          change('transitReferences', kept);
+        }
+      }
+    }
+    return out;
+  }
+
+  function scenarioCostHtml(sc) {
+    return esc(sc.cost || tu('noCost'));
+  }
+
+  function scenarioTransitHtml(sc) {
+    if (Array.isArray(sc.transitHubs)) {
+      if (!sc.transitHubs.length) return esc(tu('direct'));
+      return sc.transitHubs.map(function (code) {
+        var h = findTransitHub(code);
+        if (!h) return esc(code);
+        return '<div class="pcc-pro-transit-item"><strong>' + transitNo(h.iata) + ':</strong> ' +
+          '<span class="pcc-pro-transit-rule">' + transitTextHtml(transitRule(h)) + '</span>' + transitMetaHtml(h) + '</div>';
+      }).join('') + (sc.transitEnd ? '<div>' + esc(tu('euEntry')) + ' ' + transitNo(sc.transitEnd) + '</div>' : '');
+    }
+    return esc(sc.transit) + (Array.isArray(sc.transitReferences) ? sc.transitReferences.map(function (code) {
+      var h = findTransitHub(code);
+      return h ? '<div>' + transitNo(code) + transitMetaHtml(h) + '</div>' : '';
+    }).join('') : '');
+  }
 
   /* Keep every Pro panel below the page H1 and the main free tool/content. */
   function placeBelowFreeContent(panel, kind) {
@@ -780,9 +1105,15 @@
     try { scenarios = JSON.parse(localStorage.getItem('pcc_pro_pl_scenarios') || '[]') || []; } catch (e) { scenarios = []; }
     if (!scenarios.length) {
       scenarios = [
-        { id: 's1', route: 'JFK → CDG (Direct)', legs: 1, cost: '$650–$1,150', transit: 'Direct flight · EU entry at CDG' },
-        { id: 's2', route: 'JFK → IST → CDG', legs: 2, cost: '$580–$1,020', transit: 'IST airside single-PNR · EU entry at CDG' }
+        { id: 's1', route: 'JFK → CDG (Direct)', legs: 1, cost: '', transit: 'Direct flight · EU entry at CDG' },
+        { id: 's2', route: 'JFK → IST → CDG', legs: 2, cost: '', transit: '', transitHubs: ['IST'], transitEnd: 'CDG' }
       ];
+    } else if (Array.isArray(scenarios)) {
+      var migratedScenarios = scenarios.map(migrateTransitScenario);
+      if (migratedScenarios.some(function (sc, i) { return sc !== scenarios[i]; })) {
+        scenarios = migratedScenarios;
+        try { localStorage.setItem('pcc_pro_pl_scenarios', JSON.stringify(scenarios)); } catch (e) {}
+      }
     }
 
     var sec = D.createElement('section');
@@ -828,7 +1159,8 @@
       var from = (fEl && fEl.value) ? fEl.value : 'JFK';
       var to = (aEl && aEl.value) ? aEl.value : 'CDG';
       var costNode = D.querySelector('.pl2-total strong, .pl2-budget-total, [data-pl2-total]');
-      var cost = costNode ? costNode.textContent.trim() : '$620–$1,180';
+      var cost = costNode ? costNode.textContent.trim() : '';
+      if (isLegacyTransitCost(cost)) cost = '';
       return { from: from, to: to, cost: cost };
     }
 
@@ -845,8 +1177,9 @@
           return '<div class="pcc-pro-leg">' +
             '<div class="pcc-pro-leg__info">' +
               '<strong>Stop ' + (idx + 1) + ': <span translate="no">' + esc(l.iata) + '</span> — ' + esc(l.city) + ' (' + esc(l.country) + ')</strong><br>' +
-              '<span>' + esc(l.rule) + '</span> ' +
-              '<a href="' + esc(PFX + l.guide) + '">Country guide</a> · <a href="' + esc(PFX + l.airport) + '">Airport guide</a>' +
+              '<div class="pcc-pro-transit-rule">' + transitTextHtml(transitRule(l)) + '</div>' +
+              transitMetaHtml(l) + '<div class="pcc-pro-transit-guides">' +
+              '<a href="' + esc(PFX + l.guide) + '">Country guide</a> · <a href="' + esc(PFX + l.airport) + '">Airport guide</a></div>' +
             '</div>' +
             '<button type="button" class="pcc-pro-btn pcc-pro-btn--ghost pcc-pro-btn--sm" data-rm-leg="' + idx + '">' + esc(tr('plRemove')) + '</button>' +
           '</div>';
@@ -863,10 +1196,10 @@
       var tb = D.getElementById('pcc-pro-pl-scens');
       tb.innerHTML = scenarios.map(function (s, idx) {
         return '<tr>' +
-          '<td><strong translate="no">' + esc(s.route) + '</strong></td>' +
-          '<td>' + esc(s.legs) + '</td>' +
-          '<td>' + esc(s.cost) + '</td>' +
-          '<td>' + esc(s.transit) + '</td>' +
+          '<td data-label="' + esc(tr('plColRoute')) + '"><strong translate="no">' + esc(s.route) + '</strong></td>' +
+          '<td data-label="' + esc(tr('plColLegs')) + '">' + esc(s.legs) + '</td>' +
+          '<td data-label="' + esc(tr('plColCost')) + '">' + scenarioCostHtml(s) + '</td>' +
+          '<td data-label="' + esc(tr('plColTransit')) + '">' + scenarioTransitHtml(s) + '</td>' +
           '<td><button type="button" class="pcc-pro-btn pcc-pro-btn--ghost pcc-pro-btn--sm" data-rm-sc="' + idx + '">×</button></td>' +
         '</tr>';
       }).join('');
@@ -891,8 +1224,7 @@
     D.getElementById('pcc-pro-pl-save').addEventListener('click', function () {
       var cur = currentFromTo();
       var route = [cur.from].concat(legs.map(function (l) { return l.iata; })).concat([cur.to]).join(' → ');
-      var transit = legs.length ? legs.map(function (l) { return l.iata + ': ' + l.rule.slice(0, 70) + '…'; }).join(' | ') : 'Direct flight · standard destination entry';
-      scenarios.unshift({ id: String(Date.now()), route: route, legs: legs.length + 1, cost: cur.cost, transit: transit });
+      scenarios.unshift({ id: String(Date.now()), route: route, legs: legs.length + 1, cost: cur.cost, transit: legs.length ? '' : 'Direct flight · standard destination entry', transitHubs: legs.map(function (l) { return l.iata; }) });
       scenarios = scenarios.slice(0, 3);
       try { localStorage.setItem('pcc_pro_pl_scenarios', JSON.stringify(scenarios)); } catch (e) {}
       renderScenarios();
@@ -907,12 +1239,12 @@
     D.getElementById('pcc-pro-pl-pdf').addEventListener('click', function () {
       var cur = currentFromTo();
       var legsHtml = legs.length
-        ? '<ul>' + legs.map(function (l, i) { return '<li><strong>Stop ' + (i + 1) + ' (' + esc(l.iata) + ' — ' + esc(l.city) + '):</strong> ' + esc(l.rule) + '</li>'; }).join('') + '</ul>'
+        ? '<ul>' + legs.map(function (l, i) { return '<li style="margin-bottom:12px"><strong>Stop ' + (i + 1) + ' (' + transitNo(l.iata) + ' — ' + esc(l.city) + '):</strong> <span class="pcc-pro-transit-rule">' + transitTextHtml(transitRule(l)) + '</span>' + transitMetaHtml(l) + '</li>'; }).join('') + '</ul>'
         : '<p>Direct itinerary: ' + esc(cur.from) + ' → ' + esc(cur.to) + '</p>';
       var scenHtml = '<table><thead><tr><th>' + esc(tr('plColRoute')) + '</th><th>' + esc(tr('plColLegs')) + '</th><th>' + esc(tr('plColCost')) + '</th><th>' + esc(tr('plColTransit')) + '</th></tr></thead><tbody>' +
-        scenarios.map(function (s) { return '<tr><td>' + esc(s.route) + '</td><td>' + esc(s.legs) + '</td><td>' + esc(s.cost) + '</td><td>' + esc(s.transit) + '</td></tr>'; }).join('') +
+        scenarios.map(migrateTransitScenario).map(function (s) { return '<tr><td data-label="' + esc(tr('plColRoute')) + '">' + esc(s.route) + '</td><td data-label="' + esc(tr('plColLegs')) + '">' + esc(s.legs) + '</td><td data-label="' + esc(tr('plColCost')) + '">' + scenarioCostHtml(s) + '</td><td data-label="' + esc(tr('plColTransit')) + '">' + scenarioTransitHtml(s) + '</td></tr>'; }).join('') +
         '</tbody></table>';
-      openBrandedPrint('Multi-Stop Pet Travel Plan', '<div class="box"><strong>Active Route:</strong> ' + esc(cur.from) + ' → ' + esc(cur.to) + '</div><h3>Transit Pet Rules</h3>' + legsHtml + '<h3>Route Scenario Comparison</h3>' + scenHtml);
+      openBrandedPrint('Multi-Stop Pet Travel Plan', '<div class="box"><strong>Active Route:</strong> ' + esc(cur.from) + ' → ' + esc(cur.to) + '</div><h3>Transit Pet Rules</h3>' + legsHtml + '<h3>Route Scenario Comparison</h3>' + scenHtml, true);
     });
 
     renderLegs();

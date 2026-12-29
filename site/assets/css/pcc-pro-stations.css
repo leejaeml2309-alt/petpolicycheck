@@ -912,3 +912,40 @@ html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pc
    justify-self: end;
  }
 }
+
+/* Planner Pro transit rules, sources and saved scenarios */
+#pcc-pro-planner .pcc-pro-leg__info {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  overflow-wrap: anywhere;
+}
+#pcc-pro-planner .pcc-pro-transit-rule { margin-top: 4px; line-height: 1.5; }
+#pcc-pro-planner .pcc-pro-transit-meta,
+#pcc-pro-planner .pcc-pro-transit-guides { margin-top: 6px; line-height: 1.5; }
+#pcc-pro-planner .pcc-pro-transit-meta {
+  font-size: .95em;
+  color: #334155 !important;
+  -webkit-text-fill-color: #334155 !important;
+}
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station#pcc-pro-planner :is(.pcc-pro-transit-meta, .pcc-pro-transit-guides) a { text-decoration: underline; }
+#pcc-pro-planner .pcc-pro-transit-item + .pcc-pro-transit-item { margin-top: 10px; }
+@media (min-width: 901px) {
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station#pcc-pro-planner table.pcc-pro-tbl { table-layout: fixed; }
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station#pcc-pro-planner table.pcc-pro-tbl th:nth-child(1) { width: 17%; }
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station#pcc-pro-planner table.pcc-pro-tbl th:nth-child(2) { width: 8%; }
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station#pcc-pro-planner table.pcc-pro-tbl th:nth-child(3) { width: 13%; }
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station#pcc-pro-planner table.pcc-pro-tbl th:nth-child(5) { width: 5%; }
+}
+@media (max-width: 900px) {
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station#pcc-pro-planner table.pcc-pro-tbl,
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station#pcc-pro-planner table.pcc-pro-tbl tbody { display: block; width: 100%; }
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station#pcc-pro-planner table.pcc-pro-tbl thead { display: none; }
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station#pcc-pro-planner table.pcc-pro-tbl tr { display: block; margin-bottom: 12px; border: 1px solid #8b9ce2; }
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station#pcc-pro-planner table.pcc-pro-tbl td { display: block; box-sizing: border-box; width: 100%; }
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station#pcc-pro-planner table.pcc-pro-tbl td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-weight: 700;
+    margin-bottom: 2px;
+  }
+}
