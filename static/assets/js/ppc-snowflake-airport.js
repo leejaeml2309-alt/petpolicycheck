@@ -30,7 +30,7 @@
     var cw = W * st.s, ch = H * st.s;
     st.tx = cw <= st.vw ? (st.vw - cw) / 2 : Math.min(0, Math.max(st.vw - cw, st.tx));
     if (topExtra > 0) {
-      var baseH = st.vh - topExtra;
+      var baseH = st.vh - topExtra - (st.bottomExtra || 0);
       st.ty = ch <= baseH + .01 ? topExtra + (baseH - ch) / 2 : Math.min(topExtra, Math.max(st.vh - ch, st.ty));
     } else {
       st.ty = ch <= st.vh ? (st.vh - ch) / 2 : Math.min(0, Math.max(st.vh - ch, st.ty));
@@ -54,14 +54,69 @@
   /* 2026-12-11 (Marc): three regional stars. since 2026-12-24 (triangle follow-up) both layouts are the same compact triangle: A top-left, E top-right, P bottom-centre; the builder
      writes both layouts (data-row / data-col on the svg, data-row-t / data-col-t on each star). */
   var stars = [].slice.call(svg.querySelectorAll(".sf-star"));
+  var activeLayout = "row";
   function arrange(mob) {
-    var k = mob ? "col" : "row", d = (svg.getAttribute("data-" + k) || "").split(" ");
+    var k = mob ? (window.innerWidth <= 350 && svg.hasAttribute("data-tiny") ? "tiny" : "col") : "row", d = (svg.getAttribute("data-" + k) || "").split(" ");
     if (!stars.length || d.length < 2) return;
+    activeLayout = k;
     W = +d[0]; H = +d[1];
     svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H);
     stars.forEach(function (g) { g.setAttribute("transform", g.getAttribute("data-" + k + "-t")); });
+    if (svg.hasAttribute("data-fonts")) {
+      var f = svg.getAttribute("data-fonts").split(" ")[["row", "col", "tiny"].indexOf(k)].split(",");
+      svg.style.setProperty("--sf-name-size", f[0] + "px");
+      svg.style.setProperty("--sf-gate-size", f[1] + "px");
+      svg.setAttribute("data-active-layout", k);
+      planes.forEach(function (a) {
+        var p = a.querySelector("g[data-row]"), t = a.querySelector(".sf-lab");
+        var pad = a.querySelector(".sf-pad[data-pad]");
+        if (pad) pad.setAttribute("r", pad.getAttribute("data-pad").split(" ")[["row", "col", "tiny"].indexOf(k)]);
+        if (p) p.setAttribute("transform", p.getAttribute("data-" + k));
+        if (t) {
+          var v = t.getAttribute("data-" + k).split(" ");
+          t.setAttribute("x", v[0]); t.setAttribute("y", v[1]); t.setAttribute("text-anchor", v[2]);
+        }
+      });
+    }
   }
-
+  /* Stacked layout: reserve only the space the next title needs, in screen pixels. */
+  function compactStack(vw) {
+    if (!svg.hasAttribute("data-tiny") || !zoneList) return;
+    var k = activeLayout, scale = vw / W;
+    var fs = window.innerWidth <= 620 ? 14 : 16;
+    var cursor = 30;
+    ["A", "E", "P"].forEach(function (c, i) {
+      var g = stars.filter(function (x) { return x.getAttribute("data-c") === c; })[0];
+      var b = g.getAttribute("data-" + k + "-b").split(" ").map(Number);
+      var m = /translate\(\s*([-\d.]+)[ ,]+([-\d.]+)\s*\)/.exec(g.getAttribute("data-" + k + "-t"));
+      var z = zoneList.querySelector('.sf-zones__t[data-c="' + c + '"]');
+      if (i > 0) {
+        var parent = z.parentNode;
+        var saved = z.getAttribute("style");
+        var added = false;
+        if (!zoneList.classList.contains("sf-zones--map")) {
+          vp.appendChild(zoneList); zoneList.classList.add("sf-zones--map"); added = true;
+        }
+        z.style.fontSize = fs + "px";
+        z.style.width = "max-content";
+        var natural = z.getBoundingClientRect().width;
+        z.style.width = Math.ceil(Math.min(natural + 1, vw - 8)) + "px";
+        var th = Math.max(z.getBoundingClientRect().height, fs * 1.3 * 1.25 + 2);
+        if (saved === null) z.removeAttribute("style"); else z.setAttribute("style", saved);
+        if (added) {
+          zoneList.classList.remove("sf-zones--map");
+          zoneHome.insertBefore(zoneList, zoneWrap);
+        }
+        cursor += (th + 6 + 12) / scale;
+      }
+      var y = cursor - b[1];
+      g.setAttribute("transform", "translate(" + m[1] + " " + y.toFixed(2) + ")");
+      cursor = y + b[3];
+    });
+    H = cursor + 30;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("height", H);
+  }
   /* 29 Dec 2026: HTML zone titles directly above their own star. The map itself keeps its original scale;
      extra height is added above it only to give the two upper titles room. */
   var zoneList = document.querySelector(".sf-zones");
@@ -126,6 +181,8 @@
     var mid = st.tx + (byC.A.x + byC.E.x) / 2 * scale;
 
     function limits(c) {
+      /* stacked column layout on narrow screens: each title is centred over its own star */
+      if (window.innerWidth <= 820) return [4, st.vw - 4];
       if (c === "A") return [4, mid - 5];
       if (c === "E") return [mid + 5, st.vw - 4];
       return [4, st.vw - 4];
@@ -174,16 +231,60 @@
     }
     var apex = {};
     Object.keys(byC).forEach(function (c) {
-      var g = byC[c].g, ring = g.querySelector(".sf-ring");
+      var g = byC[c].g;
       var top = -758;
-      if (ring && ring.points.length) {
-        top = Infinity;
-        [].forEach.call(ring.points, function (p) { top = Math.min(top, p.y); });
-      }
+      try {
+        var bb = g.getBBox();
+        if (bb && isFinite(bb.y)) top = bb.y;
+      } catch (e) {}
+      var stored = g.getAttribute("data-" + activeLayout + "-b");
+      if (stored) top = +stored.split(" ")[1];
       apex[c] = byC[c].y + top;
     });
 
+    if (window.innerWidth <= 820 && svg.hasAttribute("data-tiny")) {
+      // Fixed, centred titles directly above their own stacked star.
+      function stackWidth(z) {
+        var w = z._natural;
+        setWidth(z, Math.min(w + 1, st.vw - 8));
+      }
+      titles.forEach(stackWidth);
+      var cursor = 30;
+      ["A", "E", "P"].forEach(function (c, i) {
+        var star = byC[c];
+        var bb = star.g.getAttribute("data-" + activeLayout + "-b").split(" ").map(Number);
+        var z = titles.filter(function (t) { return t.getAttribute("data-c") === c; })[0];
+        if (i > 0) cursor += (z.getBoundingClientRect().height + 6 + 14) / scale;
+        star.y = cursor - bb[1];
+        star.g.setAttribute("transform", "translate(" + star.x + " " + star.y.toFixed(2) + ")");
+        apex[c] = cursor;
+        cursor = star.y + bb[3];
+      });
+      H = cursor + 30;
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      svg.setAttribute("height", H);
+      stage.style.height = H + "px";
+      var first = titles.filter(function (t) { return t.getAttribute("data-c") === "A"; })[0];
+      var stackExtra = Math.max(1, Math.ceil(first.getBoundingClientRect().height + 14 - 30 * scale));
+      topExtra = stackExtra;
+      st.vh = Math.ceil(H * scale) + stackExtra;
+      vp.style.height = st.vh + "px";
+      st.tx = 0; st.ty = 0; apply();
+      titles.forEach(function (z) {
+        var c = z.getAttribute("data-c"), star = byC[c];
+        var w = z.getBoundingClientRect().width, h = z.getBoundingClientRect().height;
+        var left = Math.max(4, Math.min(st.vw - 4 - w, st.tx + star.x * scale - w / 2));
+        zoneAnchors.push({
+          el: z, x: star.x, y: apex[c],
+          dx: left - (st.tx + star.x * scale),
+          dy: -h - 6
+        });
+      });
+      moveZones();
+      return;
+    }
     var extra = 0;
+    st.bottomExtra = svg.hasAttribute("data-tiny") && window.innerWidth > 820 ? 24 : 0;
     ["A", "E"].forEach(function (c) {
       var z = titles.filter(function (t) { return t.getAttribute("data-c") === c; })[0];
       var h = z.getBoundingClientRect().height;
@@ -192,7 +293,7 @@
     });
     extra = Math.max(1, extra);
     topExtra = extra;
-    st.vh = baseH + extra;
+    st.vh = baseH + extra + st.bottomExtra;
     vp.style.height = st.vh + "px";
     st.tx = 0; st.ty = 0; apply();
 
@@ -351,14 +452,19 @@
   }
   function layout() {
     resetZones();
+    st.bottomExtra = 0;
     var vw = vp.clientWidth || 1000, mob = window.innerWidth <= 820, vh;
     arrange(mob);
+    if (mob) compactStack(vw);
     stage.style.width = W + "px"; stage.style.height = H + "px";
     /* WDDE-210 follow-up (Marc 24/12/2026): triangle of 3 stars, landscape viewBox. The viewport stays
        compact on desktop (at most 680 px, and within the window) so all 3 stars are fitted in one frame
        on load; zoom / pan / 1:1 fit then let the visitor read the labels. Mobile keeps the map aspect. */
     if (mob) {
       vh = Math.round(vw * H / W);
+    } else if (svg.hasAttribute("data-tiny")) {
+      /* Use the full map width so airline names remain readable on desktop and landscape tablets. */
+      vh = Math.max(560, Math.round(vw * H / W));
     } else {
       /* fixed compact height (560-680 px): the map starts below the hero, so sizing to the window's
          remaining space would shrink it to the 420 px floor and make the labels tiny. */
