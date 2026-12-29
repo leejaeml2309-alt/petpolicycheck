@@ -8,7 +8,8 @@
   var PAGE = app.getAttribute('data-page');
   var me = document.currentScript && document.currentScript.src;
   var BASE = me ? new URL('.', me).href : new URL('./', location.href).href; // .../forum/
-  var COLS = 'id,lang,topic,title,body,transport,weather,season,carrier,species,breed,weight,airline_slug,operator,route_from,route_to,trip_date,created_at,status,mod_reason,author_id,author:profiles(display_name)';
+  var SITE_KEY = (C && C.site_key) || 'pcc';
+  var COLS = 'id,site,lang,topic,title,body,transport,weather,season,carrier,species,breed,weight,airline_slug,operator,route_from,route_to,trip_date,created_at,status,mod_reason,author_id,author:profiles(display_name,pro_role,pro_company,pro_categories,pro_status,pro_verified)';
   var PAGE_SIZE = 20;
   var params = new URLSearchParams(location.search);
   var $ = function (id) { return document.getElementById(id); };
@@ -238,12 +239,345 @@
     if (accountOnAuth) accountOnAuth(event, s);
   });
 
+
+  /* ---------------------------------------------------------------- Verified Pro Badges (pcc) */
+  var PRO_I18N = {
+    en: {
+      btn: 'Request a verified Pro badge',
+      title: 'Request a Verified Pro Badge',
+      note: 'Reserved for accredited professionals. Every request is manually verified by our team before approval.',
+      role: 'Professional role',
+      company: 'Company / Clinic / Organization',
+      credential: 'Accreditation # (IPATA, vet license, business reg. # or official website)',
+      cats: 'Relevant forum categories',
+      submit: 'Submit for manual review',
+      cancel: 'Close',
+      signin_req: 'Please sign in first to submit a Verified Pro badge request.',
+      saved: 'Request submitted (status: pending). Our team will review your credentials manually.',
+      pending_note: 'Your Verified Pro badge request is currently pending manual review.',
+      approved_note: 'Your account carries an approved Verified Pro badge.',
+      health_disclaimer: 'General information — does not replace a veterinary consultation.',
+      roles: {
+        transporter: 'Verified Pet Transporter',
+        vet: 'Verified Veterinarian',
+        trainer: 'Verified Trainer',
+        shelter: 'Verified Shelter / Rescue',
+        nutrition: 'Verified Nutrition & Care',
+        outdoor: 'Verified Outdoor Pro'
+      }
+    },
+    fr: {
+      btn: 'Demander un badge Pro vérifié',
+      title: 'Demander un badge Pro vérifié',
+      note: 'Réservé aux professionnels accrédités ou déclarés. Chaque demande est vérifiée manuellement par notre équipe avant validation.',
+      role: 'Statut professionnel',
+      company: 'Entreprise / Clinique / Association',
+      credential: 'N° d’accréditation (IPATA, ordre vétérinaire, SIRET/SIREN ou site officiel)',
+      cats: 'Catégories du forum concernées',
+      submit: 'Envoyer pour vérification manuelle',
+      cancel: 'Fermer',
+      signin_req: 'Connectez-vous d’abord pour envoyer une demande de badge Pro vérifié.',
+      saved: 'Demande enregistrée (statut : en attente). Notre équipe vérifiera manuellement vos justificatifs.',
+      pending_note: 'Votre demande de badge Pro vérifié est actuellement en cours de vérification manuelle.',
+      approved_note: 'Votre compte dispose d’un badge Pro vérifié approuvé.',
+      health_disclaimer: 'Information générale — ne remplace pas une consultation vétérinaire.',
+      roles: {
+        transporter: 'Transporteur animalier vérifié',
+        vet: 'Vétérinaire vérifié',
+        trainer: 'Éducateur / Comportementaliste vérifié',
+        shelter: 'Refuge / Association vérifié',
+        nutrition: 'Pro Nutrition & Soins vérifié',
+        outdoor: 'Pro Camping & Sorties vérifié'
+      }
+    },
+    es: {
+      btn: 'Solicitar insignia Pro verificada',
+      title: 'Solicitar insignia Pro verificada',
+      note: 'Reservado a profesionales acreditados. Cada solicitud se revisa manualmente antes de su aprobación.',
+      role: 'Rol profesional',
+      company: 'Empresa / Clínica / Organización',
+      credential: 'N.º de acreditación (IPATA, colegiado veterinario, registro o web oficial)',
+      cats: 'Categorías del foro',
+      submit: 'Enviar para revisión manual',
+      cancel: 'Cerrar',
+      signin_req: 'Inicia sesión primero para solicitar una insignia Pro verificada.',
+      saved: 'Solicitud enviada (estado: pendiente). Nuestro equipo revisará tus credenciales manualmente.',
+      pending_note: 'Tu solicitud de insignia Pro verificada está pendiente de revisión manual.',
+      approved_note: 'Tu cuenta tiene una insignia Pro verificada aprobada.',
+      health_disclaimer: 'Información general — no sustituye una consulta veterinaria.',
+      roles: {
+        transporter: 'Transportista verificado',
+        vet: 'Veterinario verificado',
+        trainer: 'Educador canino/felino verificado',
+        shelter: 'Refugio / Protectora verificada',
+        nutrition: 'Nutrición y cuidados verificado',
+        outdoor: 'Pro Camping y salidas verificado'
+      }
+    },
+    it: {
+      btn: 'Richiedi badge Pro verificato',
+      title: 'Richiedi badge Pro verificato',
+      note: 'Riservato a professionisti accreditati. Ogni richiesta viene verificata manualmente dal nostro team prima dell’approvazione.',
+      role: 'Ruolo professionale',
+      company: 'Azienda / Clinica / Associazione',
+      credential: 'N. accreditamento (IPATA, albo veterinari, P.IVA o sito ufficiale)',
+      cats: 'Categorie del forum',
+      submit: 'Invia per verifica manuale',
+      cancel: 'Chiudi',
+      signin_req: 'Accedi prima per inviare una richiesta di badge Pro verificato.',
+      saved: 'Richiesta inviata (stato: in attesa). Il nostro team verificherà manualmente le credenziali.',
+      pending_note: 'La tua richiesta di badge Pro verificato è in attesa di verifica manuale.',
+      approved_note: 'Il tuo account dispone di un badge Pro verificato approvato.',
+      health_disclaimer: 'Informazione generale — non sostituisce una visita veterinaria.',
+      roles: {
+        transporter: 'Trasportatore verificato',
+        vet: 'Veterinario verificato',
+        trainer: 'Educatore cinofilo/felino verificato',
+        shelter: 'Rifugio / Associazione verificata',
+        nutrition: 'Nutrizione e cura verificato',
+        outdoor: 'Pro Outdoor & Camping verificato'
+      }
+    },
+    de: {
+      btn: 'Verifiziertes Pro-Abzeichen anfragen',
+      title: 'Verifiziertes Pro-Abzeichen anfragen',
+      note: 'Nur für akkreditierte Fachkräfte. Jede Anfrage wird vor der Freigabe manuell von unserem Team geprüft.',
+      role: 'Berufsrolle',
+      company: 'Unternehmen / Praxis / Organisation',
+      credential: 'Nachweis-Nr. (IPATA, Tierarztzulassung, Handelsregister oder offizielle Website)',
+      cats: 'Relevante Forum-Kategorien',
+      submit: 'Zur manuellen Prüfung senden',
+      cancel: 'Schließen',
+      signin_req: 'Bitte melde dich zuerst an, um ein verifiziertes Pro-Abzeichen anzufragen.',
+      saved: 'Anfrage gesendet (Status: ausstehend). Unser Team prüft deine Angaben manuell.',
+      pending_note: 'Deine Anfrage für ein verifiziertes Pro-Abzeichen wird derzeit manuell geprüft.',
+      approved_note: 'Dein Konto verfügt über ein bestätigtes Pro-Abzeichen.',
+      health_disclaimer: 'Allgemeine Information — ersetzt keine tierärztliche Beratung.',
+      roles: {
+        transporter: 'Geprüfter Tiertransporteur',
+        vet: 'Geprüfte/r Tierärztin/Tierarzt',
+        trainer: 'Geprüfte/r Trainer/in',
+        shelter: 'Geprüftes Tierheim / Verein',
+        nutrition: 'Geprüfte Ernährung & Pflege',
+        outdoor: 'Geprüfter Outdoor-Profi'
+      }
+    },
+    ja: {
+      btn: '認証プロバッジを申請',
+      title: '認証プロバッジの申請',
+      note: '認定済みの専門家・事業者向けです。すべての申請は承認前に運営チームが手動で審査します。',
+      role: '専門区分',
+      company: '会社名 / 動物病院 / 団体名',
+      credential: '認定番号（IPATA、獣医師免許、法人番号、公式サイトURLなど）',
+      cats: '対象カテゴリー',
+      submit: '手動審査を申請する',
+      cancel: '閉じる',
+      signin_req: '認証プロバッジを申請するには先にログインしてください。',
+      saved: '申請を受け付けました（審査中）。運営チームが手動で確認いたします。',
+      pending_note: '認証プロバッジの申請は現在手動審査中です。',
+      approved_note: 'このアカウントには認証プロバッジが付与されています。',
+      health_disclaimer: '一般的な情報であり、獣医師の診察に代わるものではありません。',
+      roles: {
+        transporter: '認証ペット輸送プロ',
+        vet: '認証獣医師',
+        trainer: '認証トレーナー',
+        shelter: '認証保護団体',
+        nutrition: '認証栄養・ケア専門家',
+        outdoor: '認証アウトドアプロ'
+      }
+    },
+    ko: {
+      btn: '인증 프로 배지 신청',
+      title: '인증 프로 배지 신청',
+      note: '공인 전문가 및 등록 사업자 전용입니다. 모든 신청은 승인 전 운영팀의 수동 심사를 거칩니다.',
+      role: '전문 분야',
+      company: '회사 / 동물병원 / 단체명',
+      credential: '인증 번호 (IPATA, 수의사 면허, 사업자등록번호 또는 공식 웹사이트)',
+      cats: '관련 포럼 카테고리',
+      submit: '수동 심사 신청',
+      cancel: '닫기',
+      signin_req: '인증 프로 배지를 신청하려면 먼저 로그인하세요.',
+      saved: '신청이 접수되었습니다 (상태: 심사 대기). 운영팀이 수동으로 확인합니다.',
+      pending_note: '인증 프로 배지 신청이 현재 수동 심사 대기 중입니다.',
+      approved_note: '계정에 승인된 인증 프로 배지가 표시됩니다.',
+      health_disclaimer: '일반 정보이며 수의사의 진료를 대신하지 않습니다.',
+      roles: {
+        transporter: '인증 반려동물 운송 전문가',
+        vet: '인증 수의사',
+        trainer: '인증 훈련사/행동전문가',
+        shelter: '인증 보호소/구조단체',
+        nutrition: '인증 영양·케어 전문가',
+        outdoor: '인증 캠핑·아웃도어 전문가'
+      }
+    }
+  };
+  function pt(k) {
+    var d = PRO_I18N[L] || PRO_I18N.en;
+    return (d && d[k]) || PRO_I18N.en[k] || k;
+  }
+  function proRoleLabel(role) {
+    var d = PRO_I18N[L] || PRO_I18N.en;
+    return (d && d.roles && d.roles[role]) || (PRO_I18N.en.roles && PRO_I18N.en.roles[role]) || role;
+  }
+  var PRO_ALLOWED_ROLES = SITE_KEY === 'pcc'
+    ? ['transporter', 'vet']
+    : ['vet', 'trainer', 'shelter', 'nutrition', 'outdoor'];
+  var PRO_ROLE_DEFAULT_CATS = {
+    transporter: ['flights', 'road_trip_camping'],
+    vet: ['flights', 'health_seniors'],
+    trainer: ['training_behavior'],
+    shelter: ['adoption'],
+    nutrition: ['life_with_pet', 'health_seniors'],
+    outdoor: ['road_trip_camping']
+  };
+  var PRO_SITE_CATS = SITE_KEY === 'pcc'
+    ? ['flights', 'road_trip_camping']
+    : ['life_with_pet', 'health_seniors', 'training_behavior', 'road_trip_camping', 'adoption'];
+
+  function proBadge(item, postTopic) {
+    var a = item && item.author;
+    if (!a || a.pro_verified !== true || a.pro_status !== 'approved' || !a.pro_role) return null;
+    if (PRO_ALLOWED_ROLES.indexOf(a.pro_role) < 0) return null;
+    if (SITE_KEY === 'pwp' && postTopic) {
+      var cats = Array.isArray(a.pro_categories) && a.pro_categories.length ? a.pro_categories : (PRO_ROLE_DEFAULT_CATS[a.pro_role] || []);
+      if (cats.indexOf(postTopic) < 0) return null;
+    }
+    var lbl = proRoleLabel(a.pro_role);
+    var co = (a.pro_company || '').trim();
+    return h('span', {
+      'class': 'f-pro-badge f-pro-badge--' + SITE_KEY + ' f-pro-badge--' + a.pro_role,
+      title: co ? (lbl + ' · ' + co) : lbl
+    },
+      h('span', { 'class': 'f-pro-badge__chk', 'aria-hidden': 'true', text: '✓' }),
+      h('span', { 'class': 'f-pro-badge__lbl', text: lbl }),
+      co ? h('span', { 'class': 'f-pro-badge__co', text: ' · ' + co }) : null
+    );
+  }
+
+  function injectProStyles() {
+    if (document.getElementById('f-pro-styles')) return;
+    var isPwp = SITE_KEY === 'pwp';
+    var css = isPwp
+      ? '.f-pro-badge{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:0.74rem;font-weight:700;line-height:1.3;background:rgba(16,66,52,0.92);color:#f4e3b2;border:1px solid #d4af63;vertical-align:middle;white-space:nowrap}' +
+        '.f-pro-badge__chk{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:#d4af63;color:#06152c;font-size:0.65rem;font-weight:900}' +
+        '.f-pro-badge__co{opacity:0.88;font-weight:600}' +
+        '.f-health-disclaimer{margin:8px 0 4px;padding:6px 10px;border-left:2px solid #d4af63;background:rgba(212,175,99,0.08);color:#c6d2e4;font-size:0.79rem;font-style:italic;border-radius:0 6px 6px 0}' +
+        '.f-pro-req-btn{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:999px;border:1px solid rgba(212,175,99,0.55);background:rgba(8,28,58,0.85);color:#ecd086;font-size:0.8rem;font-weight:600;cursor:pointer;text-decoration:none;transition:background .15s,border-color .15s}' +
+        '.f-pro-req-btn:hover{background:rgba(212,175,99,0.16);border-color:#ecd086}' +
+        '.f-pro-modal-bg{position:fixed;inset:0;z-index:9999;background:rgba(4,13,29,0.78);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(4px)}' +
+        '.f-pro-modal{width:100%;max-width:480px;max-height:90vh;overflow:auto;background:#081c3a;color:#f4ebd9;border:1.5px solid #d4af63;border-radius:12px;padding:22px 22px 18px;box-shadow:0 20px 50px rgba(0,0,0,0.55)}' +
+        '.f-pro-modal h3{margin:0 0 8px;color:#ecd086;font-family:"Marcellus",Georgia,serif;font-size:1.25rem}' +
+        '.f-pro-modal p.f-pro-note{margin:0 0 14px;color:#c5d3e8;font-size:0.86rem;line-height:1.45}' +
+        '.f-pro-modal label{display:block;font-size:0.82rem;font-weight:600;color:#ecd086;margin:10px 0 4px}' +
+        '.f-pro-modal input[type=text],.f-pro-modal select{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:6px;border:1px solid rgba(212,175,99,0.45);background:#051226;color:#f4ebd9;font-size:0.9rem}' +
+        '.f-pro-cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}' +
+        '.f-pro-cats label{display:inline-flex;align-items:center;gap:5px;margin:0;padding:4px 9px;border-radius:999px;border:1px solid rgba(212,175,99,0.35);background:#051226;color:#d4dce8;font-weight:500;cursor:pointer}' +
+        '.f-pro-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}' +
+        '.f-pro-actions button{padding:8px 15px;border-radius:999px;font-weight:700;font-size:0.86rem;cursor:pointer;border:1px solid #d4af63}' +
+        '.f-pro-actions .f-pro-submit{background:#d4af63;color:#06152c}' +
+        '.f-pro-actions .f-pro-cancel{background:transparent;color:#ecd086}'
+      : '.f-pro-badge{display:inline-flex;align-items:center;gap:4px;margin-left:6px;padding:2px 8px;border-radius:999px;font-size:0.74rem;font-weight:700;line-height:1.3;background:#24357a;color:#f7e4a8;border:1.5px solid #e8c468;vertical-align:middle;white-space:nowrap}' +
+        '.f-pro-badge__chk{display:inline-flex;align-items:center;justify-content:center;width:14px;height:14px;border-radius:50%;background:#e8c468;color:#061c3d;font-size:0.65rem;font-weight:900}' +
+        '.f-pro-badge__co{opacity:0.9;font-weight:600}' +
+        '.f-pro-req-btn{display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:999px;border:1.5px solid #404fa9;background:#f4f6ff;color:#1d2b6f;font-size:0.8rem;font-weight:700;cursor:pointer;text-decoration:none;transition:background .15s}' +
+        '.f-pro-req-btn:hover{background:#404fa9;color:#ffffff}' +
+        '.f-pro-modal-bg{position:fixed;inset:0;z-index:9999;background:rgba(6,28,61,0.72);display:flex;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(3px)}' +
+        '.f-pro-modal{width:100%;max-width:480px;max-height:90vh;overflow:auto;background:#061c3d;color:#f4ebd9;border:2px solid #e8c468;border-radius:8px;padding:22px 22px 18px;box-shadow:0 20px 50px rgba(0,0,0,0.5)}' +
+        '.f-pro-modal h3{margin:0 0 8px;color:#f0cb72;font-family:"Marcellus",Georgia,serif;font-size:1.25rem}' +
+        '.f-pro-modal p.f-pro-note{margin:0 0 14px;color:#dce6f5;font-size:0.86rem;line-height:1.45}' +
+        '.f-pro-modal label{display:block;font-size:0.82rem;font-weight:700;color:#f0cb72;margin:10px 0 4px}' +
+        '.f-pro-modal input[type=text],.f-pro-modal select{width:100%;box-sizing:border-box;padding:8px 10px;border-radius:4px;border:1px solid rgba(232,196,104,0.5);background:#0c2854;color:#ffffff;font-size:0.9rem}' +
+        '.f-pro-cats{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}' +
+        '.f-pro-cats label{display:inline-flex;align-items:center;gap:5px;margin:0;padding:4px 9px;border-radius:999px;border:1px solid rgba(232,196,104,0.4);background:#0c2854;color:#dce6f5;font-weight:600;cursor:pointer}' +
+        '.f-pro-actions{display:flex;gap:10px;justify-content:flex-end;margin-top:16px}' +
+        '.f-pro-actions button{padding:8px 15px;border-radius:4px;font-weight:700;font-size:0.86rem;cursor:pointer;border:1.5px solid #e8c468}' +
+        '.f-pro-actions .f-pro-submit{background:#e8c468;color:#061c3d}' +
+        '.f-pro-actions .f-pro-cancel{background:transparent;color:#f0cb72}';
+    var st = document.createElement('style');
+    st.id = 'f-pro-styles';
+    st.textContent = css;
+    document.head.appendChild(st);
+  }
+
+  function openProModal() {
+    injectProStyles();
+    var existing = document.getElementById('f-pro-modal-bg');
+    if (existing) existing.remove();
+    var statusEl = h('p', { 'class': 'f-pro-note', style: 'display:none;font-weight:700' });
+    var roleSel = h('select', { name: 'pro_role', required: true },
+      PRO_ALLOWED_ROLES.map(function (r) { return h('option', { value: r, text: proRoleLabel(r) }); })
+    );
+    var compInp = h('input', { type: 'text', name: 'pro_company', maxlength: '100', required: true, placeholder: 'e.g. IPATA Pet Movers / Clinique Vétérinaire' });
+    var credInp = h('input', { type: 'text', name: 'pro_credential', maxlength: '200', required: true, placeholder: 'IPATA #, License #, SIRET / Website' });
+    var catWrap = h('div', { 'class': 'f-pro-cats' },
+      PRO_SITE_CATS.map(function (c) {
+        var cb = h('input', { type: 'checkbox', name: 'pro_cats', value: c, checked: true });
+        return h('label', {}, cb, ' ', cat('topic', c));
+      })
+    );
+    var submitBtn = h('button', { type: 'submit', 'class': 'f-pro-submit', text: pt('submit') });
+    var closeBtn = h('button', { type: 'button', 'class': 'f-pro-cancel', text: pt('cancel'), onclick: function () { bg.remove(); } });
+    var form = h('form', {},
+      h('label', { text: pt('role') }), roleSel,
+      h('label', { text: pt('company') }), compInp,
+      h('label', { text: pt('credential') }), credInp,
+      h('label', { text: pt('cats') }), catWrap,
+      statusEl,
+      h('div', { 'class': 'f-pro-actions' }, closeBtn, submitBtn)
+    );
+    if (!user()) {
+      submitBtn.disabled = true;
+      statusEl.style.display = 'block';
+      statusEl.textContent = '';
+      statusEl.appendChild(document.createTextNode(pt('signin_req') + ' '));
+      statusEl.appendChild(h('a', { href: signinHref(), text: t('f.signin') }));
+    }
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (!user()) return;
+      var checked = [];
+      form.querySelectorAll('input[name="pro_cats"]:checked').forEach(function (el) { checked.push(el.value); });
+      submitBtn.disabled = true;
+      sb.from('profiles').update({
+        pro_role: roleSel.value,
+        pro_company: compInp.value.trim(),
+        pro_credential: credInp.value.trim(),
+        pro_categories: checked.length ? checked : PRO_SITE_CATS,
+        pro_status: 'pending'
+      }).eq('id', user().id).then(function (r) {
+        submitBtn.disabled = false;
+        statusEl.style.display = 'block';
+        statusEl.textContent = r.error ? errText(r.error) : pt('saved');
+      });
+    });
+    var modal = h('div', { 'class': 'f-pro-modal', role: 'dialog', 'aria-modal': 'true', 'aria-label': pt('title') },
+      h('h3', { text: pt('title') }),
+      h('p', { 'class': 'f-pro-note', text: pt('note') }),
+      form
+    );
+    var bg = h('div', { id: 'f-pro-modal-bg', 'class': 'f-pro-modal-bg', onclick: function (ev) { if (ev.target === bg) bg.remove(); } }, modal);
+    document.body.appendChild(bg);
+  }
+
+  function mountProTrigger() {
+    injectProStyles();
+    var nav = document.querySelector('.fnav');
+    if (nav && !nav.querySelector('.f-pro-req-btn')) {
+      nav.appendChild(h('button', { type: 'button', 'class': 'f-pro-req-btn', onclick: openProModal },
+        h('span', { 'aria-hidden': 'true', text: '✓' }), ' ', pt('btn')
+      ));
+    }
+  }
+  window.__pccOpenProModal = openProModal;
+
+  mountProTrigger();
+
   /* ---------------------------------------------------------------- index */
   function card(p) {
     var route = [p.route_from, p.route_to].filter(Boolean).join(' → ');
     return h('li', { 'class': 'fcard', lang: p.lang || 'en' },
       h('a', { href: postHref(p), text: p.title }), tags(p),
-      h('span', { 'class': 'small fmeta' }, author(p) + ' · ', h('time', { datetime: (p.created_at || '').slice(0, 10), text: fdate(p.created_at) }),
+      h('span', { 'class': 'small fmeta' }, author(p), proBadge(p, p.topic), ' · ', h('time', { datetime: (p.created_at || '').slice(0, 10), text: fdate(p.created_at) }),
         p.operator ? ' · ' + p.operator : '', route ? ' · ' + route : ''),
       h('span', { 'class': 'fex', text: excerpt(p.body, 220) }));
   }
@@ -267,7 +601,7 @@
     var form = $('ffilters'), list = $('flist'), more = $('fmore'), status = $('fstatus'), offset = 0, last = [];
     FILTERS.forEach(function (k) { if (form.elements[k] && params.get(k)) form.elements[k].value = params.get(k); });
     function query() {
-      var q = sb.from('posts').select(COLS).eq('status', 'published').order('created_at', { ascending: false });
+      var q = sb.from('posts').select(COLS).eq('site', SITE_KEY).eq('status', 'published').order('created_at', { ascending: false });
       FILTERS.forEach(function (k) {
         var v = form.elements[k] && form.elements[k].value.trim();
         if (!v) return;
@@ -343,13 +677,13 @@
     return h('article', { 'class': 'fpost', lang: p.lang || 'en' },
       p.status !== 'published' ? h('p', { 'class': 'warn' }, statusBadge(p.status), ' ', whyText(p) || t('f.pending_post')) : null,
       h('h1', { text: p.title }),
-      h('p', { 'class': 'small fmeta' }, author(p) + ' · ', h('time', { datetime: (p.created_at || '').slice(0, 10), text: fdate(p.created_at) })),
+      h('p', { 'class': 'small fmeta' }, author(p), proBadge(p, p.topic), ' · ', h('time', { datetime: (p.created_at || '').slice(0, 10), text: fdate(p.created_at) })),
       tags(p), metaP, h('div', { 'class': 'fbody' }, paras(p.body)), actions);
   }
   function commentLi(c, post) {
     var mine = user() && user().id === c.author_id;
     var li = h('li', { id: 'c-' + c.id },
-      h('p', { 'class': 'small fmeta' }, author(c) + ' · ', h('time', { datetime: (c.created_at || '').slice(0, 10), text: fdate(c.created_at) }),
+      h('p', { 'class': 'small fmeta' }, author(c), proBadge(c, post && post.topic), ' · ', h('time', { datetime: (c.created_at || '').slice(0, 10), text: fdate(c.created_at) }),
         c.status !== 'published' ? [' ', statusBadge(c.status)] : null),
       paras(c.body),
       c.status !== 'published' && whyText(c) ? h('p', { 'class': 'small', text: whyText(c) }) : null,
@@ -363,8 +697,8 @@
     if (!app.getAttribute('data-post-id') && C.static && C.static[id]) { location.replace(BASE + C.static[id]); return; }
     function draw() {
       Promise.all([
-        sb.from('posts').select(COLS).eq('id', id).maybeSingle(),
-        sb.from('comments').select('id,post_id,body,status,mod_reason,created_at,author_id,author:profiles(display_name)').eq('post_id', id).order('created_at', { ascending: true })
+        sb.from('posts').select(COLS).eq('id', id).eq('site', SITE_KEY).maybeSingle(),
+        sb.from('comments').select('id,post_id,body,status,mod_reason,created_at,author_id,author:profiles(display_name,pro_role,pro_company,pro_categories,pro_status,pro_verified)').eq('post_id', id).order('created_at', { ascending: true })
       ]).then(function (res) {
         if (res[0].error && !res[0].data) { return; } // network problem: keep the static copy
         var p = res[0].data;
@@ -400,7 +734,7 @@
       var body = ta.value.trim();
       if (body.length < 2 || body.length > 3000) { msg(err, t('f.err.comment_len')); return; }
       var btn = form.querySelector('button'); btn.disabled = true;
-      sb.from('comments').insert({ post_id: p.id, body: body }).select('id,post_id,body,status,mod_reason,created_at,author_id,author:profiles(display_name)').single().then(function (r) {
+      sb.from('comments').insert({ post_id: p.id, body: body }).select('id,post_id,body,status,mod_reason,created_at,author_id,author:profiles(display_name,pro_role,pro_company,pro_categories,pro_status,pro_verified)').single().then(function (r) {
         btn.disabled = false;
         if (r.error) { msg(err, errText(r.error)); return; }
         ta.value = '';
@@ -436,7 +770,7 @@
       ev.preventDefault();
       msg(err, '');
       var v = function (k) { var x = el[k] && el[k].value.trim(); return x ? x : null; };
-      var row = { lang: v('lang') || L, topic: v('topic'), title: v('title') || '', body: v('body') || '', transport: v('transport'), species: v('species'),
+      var row = { site: SITE_KEY, lang: v('lang') || L, topic: v('topic'), title: v('title') || '', body: v('body') || '', transport: v('transport'), species: v('species'),
         breed: v('breed'), weight: v('weight'), carrier: v('carrier'), weather: v('weather'), season: v('season'),
         airline_slug: v('airline_slug'), operator: v('operator'), route_from: v('route_from'), route_to: v('route_to'),
         trip_date: v('trip_month') && v('trip_year') ? v('trip_year') + '-' + v('trip_month') + '-01' : null };
@@ -587,7 +921,7 @@
       $('acc-email').textContent = user().email || '';
       sb.from('profiles').select('display_name').eq('id', user().id).maybeSingle().then(function (r) { if (r.data) $('acc-name').value = r.data.display_name; });
       sb.rpc('is_admin').then(function (r) { show($('acc-admin'), r.data === true); });
-      sb.from('posts').select('id,title,status,mod_reason,created_at').eq('author_id', user().id).order('created_at', { ascending: false }).then(function (r) { mineList($('acc-posts'), r.data || [], 'post'); });
+      sb.from('posts').select('id,title,status,mod_reason,created_at').eq('author_id', user().id).eq('site', SITE_KEY).order('created_at', { ascending: false }).then(function (r) { mineList($('acc-posts'), r.data || [], 'post'); });
       sb.from('comments').select('id,post_id,body,status,mod_reason,created_at').eq('author_id', user().id).order('created_at', { ascending: false }).limit(100).then(function (r) { mineList($('acc-comments'), r.data || [], 'comment'); });
     }
     $('f-signin').addEventListener('submit', function (ev) {
@@ -726,8 +1060,8 @@
       list.textContent = t('f.loading');
       var need = 'status.in.(pending,flagged),report_count.gt.0';
       Promise.all([
-        sb.from('posts').select(COLS + ',report_count').or(need).order('created_at', { ascending: true }).limit(200),
-        sb.from('comments').select('id,post_id,body,status,mod_reason,created_at,report_count,author:profiles(display_name),post:posts(title)').or(need).order('created_at', { ascending: true }).limit(200)
+        sb.from('posts').select(COLS + ',report_count').eq('site', SITE_KEY).or(need).order('created_at', { ascending: true }).limit(200),
+        sb.from('comments').select('id,post_id,body,status,mod_reason,created_at,report_count,author:profiles(display_name,pro_role,pro_company,pro_categories,pro_status,pro_verified),post:posts(title)').or(need).order('created_at', { ascending: true }).limit(200)
       ]).then(function (res) {
         var posts = res[0].data || [], comments = res[1].data || [];
         var ids = posts.map(function (p) { return p.id; }).concat(comments.map(function (c) { return c.id; }));

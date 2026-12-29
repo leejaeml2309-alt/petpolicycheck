@@ -1389,30 +1389,41 @@ body.pcc2-hub .pcc2-concourse--c .pcc2-concourse__gate--filled[data-gate="8"] { 
 body.pcc2-hub .pcc2-concourse--c .pcc2-concourse__gate--filled .pcc2-concourse__lbl { color: #ffffff !important; font-weight: 800 !important; }
 
 
-/* 2026-12-29 GATE M /military/: the 3D khaki 4-branch wheel + 4 station cards live here only */
+/* 2026-12-29 GATE M /military/: the 3D khaki 4-branch wheel + 4 station cards live here only — deep navy harmony */
 body.pcc2-mil .pcc2-mil-hub-sec {
   max-width: 1180px;
   margin: 28px auto 34px;
-  padding: 26px 20px 28px;
-  background: linear-gradient(180deg, rgba(14, 30, 56, 0.92), rgba(7, 22, 46, 0.96));
-  border: 2px solid #9e9b64;
-  box-shadow: 0 0 0 2px rgba(232, 196, 104, 0.45), 0 14px 32px rgba(0, 0, 0, 0.35);
+  padding: 28px 22px 30px;
+  background: #061c3d !important;
+  border: 1px solid rgba(232, 196, 104, 0.48) !important;
+  box-shadow: 0 0 0 1px rgba(232, 196, 104, 0.18), 0 16px 36px rgba(0, 0, 0, 0.38) !important;
+  border-radius: 6px;
+}
+body.pcc2-mil .pcc2-mil-hub-sec::before,
+body.pcc2-mil .pcc2-mil-hub-sec::after {
+  display: none !important;
+  content: none !important;
 }
 body.pcc2-mil .pcc2-mil-hub-head {
   text-align: center;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
-body.pcc2-mil .pcc2-mil-hub-head h2 {
+body.pcc2-mil .pcc2-mil-hub-head h2,
+body.pcc2-mil .pcc2-mil-hub-head h2 *,
+body.pcc2-mil #pcc2-mil-hub-h2,
+body.pcc2-mil #pcc2-mil-hub-h2 * {
   margin: 0 0 8px;
-  color: #f5dc96;
+  color: #f0cb72 !important;
   font-family: 'Marcellus', Georgia, serif;
-  font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+  font-size: clamp(1.38rem, 2.5vw, 1.98rem);
+  letter-spacing: 0.01em;
 }
 body.pcc2-mil .pcc2-mil-hub-head p {
   margin: 0 auto;
   max-width: 68ch;
-  color: #dce4f4;
-  font-size: 0.95rem;
+  color: #dce6f5 !important;
+  font-size: 0.96rem;
+  line-height: 1.5;
 }
 body.pcc2-mil .pcc2-mil-hub-layout {
   display: grid;
@@ -1425,6 +1436,7 @@ body.pcc2-mil .pcc2-cal-rosace.pcc2-cal-rosace--mil-3d {
   max-width: 480px !important;
   margin: 0 auto !important;
   overflow: hidden !important;
+  background: transparent !important;
 }
 body.pcc2-mil .pcc2-cal-rosace.pcc2-cal-rosace--mil-3d svg.pcc2-cal-svg {
   width: 100% !important;
@@ -1438,9 +1450,10 @@ body.pcc2-mil .pcc2-mil-halls {
   gap: 14px;
 }
 body.pcc2-mil .pcc2-mil-hall {
-  background: #f7f4ec;
-  border: 2px solid #8a8f5e;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  background: #f7f4ec !important;
+  border: 1.5px solid #9a9660 !important;
+  border-radius: 4px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
   padding: 13px 14px;
   color: #061c3d;
 }
@@ -1462,6 +1475,7 @@ body.pcc2-mil .pcc2-mil-hall__code {
   background: #4e5932;
   color: #f5dc96;
   border: 1.5px solid #061c3d;
+  border-radius: 3px;
   font-weight: 800;
   font-size: 0.8rem;
 }
@@ -1471,12 +1485,13 @@ body.pcc2-mil .pcc2-mil-hall__head h3 {
   line-height: 1.25;
 }
 body.pcc2-mil .pcc2-mil-hall__head h3 a {
-  color: #061c3d;
-  text-decoration: none;
+  color: #061c3d !important;
+  text-decoration: none !important;
   font-weight: 800;
 }
 body.pcc2-mil .pcc2-mil-hall__head h3 a:hover {
-  text-decoration: underline;
+  color: #4e5932 !important;
+  text-decoration: none !important;
 }
 body.pcc2-mil .pcc2-mil-hall__list {
   list-style: none;
@@ -1486,38 +1501,48 @@ body.pcc2-mil .pcc2-mil-hall__list {
   flex-direction: column;
   gap: 6px;
 }
+body.pcc2-mil .pcc2-mil-hall__list a,
+body.pcc2-mil .pcc2-mil-hall__list a * {
+  text-decoration: none !important;
+  text-decoration-line: none !important;
+  border-bottom: 0 !important;
+}
 body.pcc2-mil .pcc2-mil-hall__list a {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 8px;
+  padding: 7px 9px;
   background: #ebe6d5;
   border: 1px solid #c9bfa1;
-  color: #061c3d;
-  text-decoration: none;
+  border-radius: 3px;
+  color: #061c3d !important;
+  text-decoration: none !important;
   font-size: 0.85rem;
   font-weight: 700;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 body.pcc2-mil .pcc2-mil-hall__list a:hover {
-  background: #d9b765;
+  background: #e2cb88;
   border-color: #061c3d;
+  text-decoration: none !important;
 }
 body.pcc2-mil .pcc2-mil-hall__dot {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 20px;
-  height: 20px;
+  width: 21px;
+  height: 21px;
   border-radius: 50%;
-  background: #061c3d;
-  color: #f5dc96;
-  font-size: 0.72rem;
+  background: #061c3d !important;
+  color: #ffffff !important;
+  font-size: 0.74rem;
   font-weight: 800;
+  line-height: 1;
   flex: 0 0 auto;
 }
 body.pcc2-mil .pcc2-mil-hall__arr {
   margin-left: auto;
-  color: #061c3d;
+  color: #061c3d !important;
   font-weight: 800;
 }
 @media (max-width: 960px) {
@@ -1525,23 +1550,12 @@ body.pcc2-mil .pcc2-mil-hall__arr {
     grid-template-columns: 1fr;
   }
 }
-@media (max-width: 600px) {
+@media (max-width: 640px) {
   body.pcc2-mil .pcc2-mil-hub-sec {
-    padding: 18px 12px 20px;
-    margin: 20px 10px 26px;
+    padding: 20px 14px 22px;
+    margin: 18px 10px 24px;
   }
   body.pcc2-mil .pcc2-mil-halls {
     grid-template-columns: 1fr;
   }
 }
-
-
-body.pcc2-mil svg.pcc2-cal-svg .pcc-gate-core[fill="#6b7449"] { fill: #515837 !important; fill-opacity: 1 !important; }
-body.pcc2-mil svg.pcc2-cal-svg .pcc-mil-lbl { fill: #ffffff !important; font-weight: 800 !important; }
-
-
-/* Military 3D wheel center labels used the civil hub SVG stylesheet; restore those fills on GATE M */
-body.pcc2-mil .pcc2-cal-rosace--mil-3d .pcc-center-title { fill: #ffffff !important; font-family: Georgia, 'Times New Roman', serif; font-weight: 700; text-anchor: middle; }
-body.pcc2-mil .pcc2-cal-rosace--mil-3d .pcc-center-kicker { fill: #f5dc96 !important; font-weight: 700; text-anchor: middle; }
-body.pcc2-mil .pcc2-cal-rosace--mil-3d .pcc-center-cta { fill: #e8c468 !important; font-weight: 600; text-anchor: middle; }
-body.pcc2-mil .pcc2-cal-rosace--mil-3d .pcc-code { font-weight: 800; text-anchor: middle; }

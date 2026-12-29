@@ -446,7 +446,7 @@ body.pcc2-theme .card.panel,
 body.pcc2-theme .pcm-panel,
 body.pcc2-theme .portal.pcm-list,
 body.pcc2-theme .ppc-next,
-body.pcc2-theme main#main > section[id]:not(.tqa-hero):not(.pcg-hero):not(.pcm-hero),
+body.pcc2-theme main#main > section[id]:not(.tqa-hero):not(.pcg-hero):not(.pcm-hero):not(.pcc2-mil-hub-sec),
 body.pcc2-theme main#main > .ppc-sec-panel,
 body.pcc2-theme .cc-grid > article.ppc-ticket,
 body.pcc2-theme .cc-hotels > article.ppc-ticket,
@@ -493,7 +493,7 @@ body.pcc2-theme .card.panel::before,
 body.pcc2-theme .pcm-panel::before,
 body.pcc2-theme .portal.pcm-list::before,
 body.pcc2-theme .ppc-next::before,
-body.pcc2-theme main#main > section[id]:not(.tqa-hero):not(.pcg-hero):not(.pcm-hero)::before,
+body.pcc2-theme main#main > section[id]:not(.tqa-hero):not(.pcg-hero):not(.pcm-hero):not(.pcc2-mil-hub-sec)::before,
 body.pcc2-theme main#main > .ppc-sec-panel::before,
 body.pcc2-theme .cc-grid > article.ppc-ticket::before,
 body.pcc2-theme .cc-hotels > article.ppc-ticket::before,
@@ -532,7 +532,7 @@ body.pcc2-theme .card.panel::after,
 body.pcc2-theme .pcm-panel::after,
 body.pcc2-theme .portal.pcm-list::after,
 body.pcc2-theme .ppc-next::after,
-body.pcc2-theme main#main > section[id]:not(.tqa-hero):not(.pcg-hero):not(.pcm-hero)::after,
+body.pcc2-theme main#main > section[id]:not(.tqa-hero):not(.pcg-hero):not(.pcm-hero):not(.pcc2-mil-hub-sec)::after,
 body.pcc2-theme main#main > .ppc-sec-panel::after,
 body.pcc2-theme .cc-grid > article.ppc-ticket::after,
 body.pcc2-theme .cc-hotels > article.ppc-ticket::after,
@@ -572,7 +572,7 @@ body.pcc2-theme .card.panel > *,
 body.pcc2-theme .pcm-panel > *,
 body.pcc2-theme .portal.pcm-list > *,
 body.pcc2-theme .ppc-next > *,
-body.pcc2-theme main#main > section[id]:not(.tqa-hero):not(.pcg-hero):not(.pcm-hero) > *,
+body.pcc2-theme main#main > section[id]:not(.tqa-hero):not(.pcg-hero):not(.pcm-hero):not(.pcc2-mil-hub-sec) > *,
 body.pcc2-theme main#main > .ppc-sec-panel > *,
 body.pcc2-theme .cc-grid > article.ppc-ticket > *,
 body.pcc2-theme .cc-hotels > article.ppc-ticket > *,
@@ -605,7 +605,7 @@ body.pcc2-theme .card.panel,
 body.pcc2-theme .pcm-panel,
 body.pcc2-theme .portal.pcm-list,
 body.pcc2-theme .ppc-next,
-body.pcc2-theme main#main > section[id]:not(.tqa-hero):not(.pcg-hero):not(.pcm-hero),
+body.pcc2-theme main#main > section[id]:not(.tqa-hero):not(.pcg-hero):not(.pcm-hero):not(.pcc2-mil-hub-sec),
 body.pcc2-theme .cc-grid > article.ppc-ticket,
 body.pcc2-theme .cc-hotels > article.ppc-ticket {
   color: var(--pcc2-navy) !important;
@@ -1337,7 +1337,7 @@ body.pcc2-mil footer.foot .disc {
   body.pcc2-theme .pcm-panel,
   body.pcc2-theme .pcm-strip,
   body.pcc2-theme .portal.pcm-list,
-  body.pcc2-theme main#main > section[id]:not(.tqa-hero):not(.pcg-hero):not(.pcm-hero) {
+  body.pcc2-theme main#main > section[id]:not(.tqa-hero):not(.pcg-hero):not(.pcm-hero):not(.pcc2-mil-hub-sec) {
     padding: 18px 14px !important;
   }
   body.pcc2-theme .pcg-search,
@@ -5169,4 +5169,44 @@ html body.pcc2-theme.pcc2-l3 main#main.airport-main b.pm-ln,
 html body.pcc2-theme.pcc2-l3 main#main.airport-main .pm-ln {
   color: #7c2218 !important;
   -webkit-text-fill-color: #7c2218 !important;
+}
+
+/* 2026-12-29 Military Terminal Hub navy harmony overrides */
+html.pp-skin body.pcc2-theme.pcc2-mil main#main > section#military-hub.pcc2-mil-hub-sec {
+  background: #061c3d !important;
+  background-color: #061c3d !important;
+  border: 1px solid rgba(232, 196, 104, 0.48) !important;
+  box-shadow: 0 0 0 1px rgba(232, 196, 104, 0.18), 0 16px 36px rgba(0, 0, 0, 0.38) !important;
+  color: #dce6f5 !important;
+}
+html.pp-skin body.pcc2-theme.pcc2-mil main#main > section#military-hub.pcc2-mil-hub-sec::before,
+html.pp-skin body.pcc2-theme.pcc2-mil main#main > section#military-hub.pcc2-mil-hub-sec::after {
+  display: none !important;
+  content: none !important;
+}
+html.pp-skin body.pcc2-theme.pcc2-mil main#main > section#military-hub.pcc2-mil-hub-sec .pcc2-mil-hub-head h2,
+html.pp-skin body.pcc2-theme.pcc2-mil main#main > section#military-hub.pcc2-mil-hub-sec .pcc2-mil-hub-head h2 *,
+html.pp-skin body.pcc2-theme.pcc2-mil main#main > section#military-hub.pcc2-mil-hub-sec #pcc2-mil-hub-h2,
+html.pp-skin body.pcc2-theme.pcc2-mil main#main > section#military-hub.pcc2-mil-hub-sec #pcc2-mil-hub-h2 * {
+  color: #f0cb72 !important;
+  -webkit-text-fill-color: #f0cb72 !important;
+}
+html.pp-skin body.pcc2-theme.pcc2-mil main#main > section#military-hub.pcc2-mil-hub-sec .pcc2-mil-hub-head p,
+html.pp-skin body.pcc2-theme.pcc2-mil main#main > section#military-hub.pcc2-mil-hub-sec .pcc2-mil-hub-head p * {
+  color: #dce6f5 !important;
+  -webkit-text-fill-color: #dce6f5 !important;
+}
+html.pp-skin body.pcc2-theme.pcc2-mil main#main > section#military-hub.pcc2-mil-hub-sec .pcc2-mil-hall h3 a,
+html.pp-skin body.pcc2-theme.pcc2-mil main#main > section#military-hub.pcc2-mil-hub-sec .pcc2-mil-hall__list a,
+html.pp-skin body.pcc2-theme.pcc2-mil main#main > section#military-hub.pcc2-mil-hub-sec .pcc2-mil-hall a,
+html.pp-skin body.pcc2-theme.pcc2-mil main#main > section#military-hub.pcc2-mil-hub-sec .pcc2-mil-hall a * {
+  text-decoration: none !important;
+  text-decoration-line: none !important;
+  border-bottom: 0 !important;
+}
+html.pp-skin body.pcc2-theme.pcc2-mil main#main > section#military-hub.pcc2-mil-hub-sec .pcc2-mil-hall__list a .pcc2-mil-hall__dot,
+html.pp-skin body.pcc2-theme.pcc2-mil main#main > section#military-hub.pcc2-mil-hub-sec .pcc2-mil-hall__dot {
+  background: #061c3d !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
 }
