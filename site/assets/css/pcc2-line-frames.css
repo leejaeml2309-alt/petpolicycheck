@@ -1,0 +1,29 @@
+/* pcc2-line-frames 20261229lf1 — reusable "line colour" frames for PCC 2.0.
+   A frame takes the exact metro-line colour of its section. Per-line custom properties:
+     --pcc2-lf-bg       frame background = official line colour
+     --pcc2-lf-fg       text on that background (white or very dark navy, whichever contrasts best)
+     --pcc2-lf-outline  bevel outline (PCC 2.0 gold)
+     --pcc2-lf-rule     separators inside the frame
+   Apply with .pcc2-lineframe + .pcc2-lineframe--l1 … --l8 / --lm.
+   29 Dec 2026: only Line 3 (/airlines/ index, 7 languages) uses it. Other lines are defined for later reuse
+   but no other page loads this file yet. /military/ and /hub/ are not concerned. */
+.pcc2-lineframe--l1 { --pcc2-lf-bg: #d9b765; --pcc2-lf-fg: #061c3d; --pcc2-lf-outline: #e8c468; --pcc2-lf-rule: rgba(6, 28, 61, .38); }
+.pcc2-lineframe--l2 { --pcc2-lf-bg: #a7b1d3; --pcc2-lf-fg: #061c3d; --pcc2-lf-outline: #e8c468; --pcc2-lf-rule: rgba(6, 28, 61, .38); }
+.pcc2-lineframe--l3 { --pcc2-lf-bg: #98c6cc; --pcc2-lf-fg: #061c3d; --pcc2-lf-outline: #e8c468; --pcc2-lf-rule: rgba(6, 28, 61, .38); }
+.pcc2-lineframe--l4 { --pcc2-lf-bg: #dfa572; --pcc2-lf-fg: #061c3d; --pcc2-lf-outline: #e8c468; --pcc2-lf-rule: rgba(6, 28, 61, .38); }
+.pcc2-lineframe--l5 { --pcc2-lf-bg: #3e8e8a; --pcc2-lf-fg: #ffffff; --pcc2-lf-outline: #e8c468; --pcc2-lf-rule: rgba(255, 255, 255, .45); }
+.pcc2-lineframe--l6 { --pcc2-lf-bg: #d3a0b1; --pcc2-lf-fg: #061c3d; --pcc2-lf-outline: #e8c468; --pcc2-lf-rule: rgba(6, 28, 61, .38); }
+.pcc2-lineframe--l7 { --pcc2-lf-bg: #9dc2a0; --pcc2-lf-fg: #061c3d; --pcc2-lf-outline: #e8c468; --pcc2-lf-rule: rgba(6, 28, 61, .38); }
+.pcc2-lineframe--l8 { --pcc2-lf-bg: #8b9ce2; --pcc2-lf-fg: #061c3d; --pcc2-lf-outline: #e8c468; --pcc2-lf-rule: rgba(6, 28, 61, .38); }
+.pcc2-lineframe--lm { --pcc2-lf-bg: #0a2e5c; --pcc2-lf-fg: #ffffff; --pcc2-lf-outline: #e8c468; --pcc2-lf-rule: rgba(255, 255, 255, .45); }
+
+html body.pcc2-theme.pcc2-l3 main#main .pcc2-lineframe.pcc2-lineframe--l3,
+html body main#main .pcc2-lineframe.pcc2-lineframe--l3 {
+  background: var(--pcc2-lf-bg) !important;
+  background-color: var(--pcc2-lf-bg) !important;
+  color: var(--pcc2-lf-fg) !important;
+  border: 2px solid var(--pcc2-lf-outline) !important;
+  border-radius: 0 !important;
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px) !important;
+  box-shadow: 0 8px 24px rgba(4, 19, 43, .26) !important;
+}
