@@ -59,16 +59,50 @@ STATUS = sorted([
     'Lignes \u00e9ligibles', 'Rutas elegibles', 'Rotte idonee', '\u5bfe\u8c61\u8def\u7dda', 'consultar con la aerol\u00ednea', '\ud56d\uacf5\uc0ac \ud655\uc778',
 ], key=len, reverse=True)
 
+YES_WORDS = ['Yes', 'yes', 'Oui', 'oui', 'Sí', 'sí', 'Si', 'Sì', 'sì', 'Ja', 'ja', '可', '可能', '가능', 'Accepted', 'allowed', 'Allowed', 'Permitted', '許可']
+NO_WORDS = ['Not permitted', 'Not allowed', 'not permitted', 'No', 'no', 'Non', 'non', 'Nein', 'nein', '不可', '不允许', '불가', 'Interdit', 'Prohibido', 'Verboten', 'Vietato']
+
+# Whole no-colon entries that explicitly refuse cabin pets. Prefix/suffix split keeps the original order.
+NO_COLON = {
+    'No cabin pets': ('No', '', 'cabin pets'),
+    "Pas d’animaux en cabine": ('Pas d’animaux', '', 'en cabine'),
+    "Pas d'animaux en cabine": ("Pas d'animaux", '', 'en cabine'),
+    'Sin mascotas en cabina': ('Sin mascotas', '', 'en cabina'),
+    'Keine Kabinentiere': ('Keine', '', 'Kabinentiere'),
+    'Nessun animale in cabina': ('Nessun animale', '', 'in cabina'),
+    '機内不可': ('不可', '機内', ''),
+    '기내 불가': ('불가', '기내', ''),
+}
+
+def status_chip(word, polarity):
+    return '<b class="sf-pol__st sf-pol__st--' + polarity + '">' + word + '</b>'
+
+def semantic_status(rest):
+    """Return (polarity, raw status token) or (None, None).
+    A clear Yes/No may be followed only by one parenthetical condition; only the status word is coloured.
+    Scoped values such as 'No on international flights' remain neutral."""
+    plain = html.unescape(rest).replace('\u00a0', ' ').strip()
+    for polarity, words in (('no', NO_WORDS), ('yes', YES_WORDS)):
+        for w in sorted(words, key=len, reverse=True):
+            if not plain.startswith(w):
+                continue
+            tail = plain[len(w):]
+            stripped = tail.lstrip()
+            if stripped == '' or re.fullmatch(r'(?:\([^()]*\)|（[^（）]*）)', stripped):
+                return polarity, w
+    return None, None
+
 def bold_status(rest):
-    plain = html.unescape(rest).replace('\u00a0', ' ')
     lead = len(rest) - len(rest.lstrip())
     body = rest[lead:]
-    pbody = plain[len(plain) - len(plain.lstrip()):]
+    pbody = html.unescape(body).replace('\u00a0', ' ')
+    polarity, word = semantic_status(body)
+    if polarity and body.startswith(word):
+        return rest[:lead] + status_chip(body[:len(word)], polarity) + body[len(word):]
     for s in STATUS:
         if pbody.startswith(s):
             after = pbody[len(s):len(s) + 1]
             if after == '' or after in ' (\uff08/,:;.\u2014':
-                # map length back: entities may differ in length; operate on raw only if no entity inside status
                 if html.unescape(body[:len(s)]) == s:
                     return rest[:lead] + '<b class="sf-pol__st">' + body[:len(s)] + '</b>' + body[len(s):]
     return rest
@@ -80,19 +114,49 @@ ICONS = {
 }
 ICONS['holdcargo'] = ICONS['hold'].replace('sf-pol__ic', 'sf-pol__ic') + ICONS['cargo']
 
+def combined_label(lab):
+    m = re.fullmatch(r'(.*?)(\s*(?:/|／|&amp;|&|・)\s*)(.+)', lab, re.S)
+    if not m:
+        raise ValueError('Cannot split combined label: ' + lab)
+    left, sep, right = m.groups()
+    # Preserve separator whitespace; the visible separator sits between the two coloured segments.
+    m2 = re.fullmatch(r'(\s*)(.*?)(\s*)', sep, re.S)
+    return ('<span class="sf-pol__lab sf-pol__lab--split">'
+            '<span class="sf-pol__part sf-pol__part--hold">' + ICONS['hold'] + '<span class="sf-pol__k">' + left + '</span></span>'
+            '<span class="sf-pol__sep">' + sep + '</span>'
+            '<span class="sf-pol__part sf-pol__part--cargo">' + ICONS['cargo'] + '<span class="sf-pol__k">' + right + '</span></span>'
+            '</span>')
+
+def plain_label(kind, lab):
+    return '<span class="sf-pol__lab">' + ICONS[kind] + '<span class="sf-pol__k">' + lab + '</span></span>'
+
 def render_seg(seg):
     kind = classify(seg)
     if kind == 'note':
         return '<span class="sf-pol__row sf-pol__row--note">' + seg.strip() + '</span>', kind
     raw = seg.strip()
     m = re.match(r'([^:\uff1a]{1,40}[:\uff1a])(.*)', raw, re.S)
-    icon = ICONS[kind]
     if m:
         lab, rest = m.group(1), m.group(2)
         sp = rest[:len(rest) - len(rest.lstrip())]
-        inner = '<span class="sf-pol__lab">' + icon + '<span class="sf-pol__k">' + lab + '</span></span>' + sp + bold_status(rest.lstrip())
+        label = combined_label(lab) if kind == 'holdcargo' else plain_label(kind, lab)
+        inner = label + sp + bold_status(rest.lstrip())
+    elif html.unescape(raw) in NO_COLON:
+        word, before, after = NO_COLON[html.unescape(raw)]
+        if before:
+            at = raw.index(word, len(before))
+            inner = plain_label(kind, raw[:len(before)]) + raw[len(before):at] + status_chip(raw[at:], 'no')
+        elif after:
+            # Keep the category in front? No: preserve the reading order of the original sentence.
+            at = raw.index(after)
+            inner = status_chip(raw[:len(word)], 'no') + raw[len(word):at] + plain_label(kind, raw[at:])
+        else:
+            # German "Keine Kabinentiere": the adjective belongs to the refusal as a whole.
+            # Keep the category label and mark only the negative word inside it.
+            first, remainder = raw.split(' ', 1)
+            inner = plain_label(kind, status_chip(first, 'no') + ' ' + remainder)
     else:
-        inner = '<span class="sf-pol__lab">' + icon + '<span class="sf-pol__k">' + raw + '</span></span>'
+        inner = combined_label(raw) if kind == 'holdcargo' else plain_label(kind, raw)
     return '<span class="sf-pol__row sf-pol__row--' + kind + '">' + inner + '</span>', kind
 
 LI = re.compile(r'<li>(<a href="[^"]+">.*?</a>) <span>([^<]*)</span></li>', re.S)
@@ -111,7 +175,7 @@ def process(path, report):
             r, k = render_seg(sg)
             rows.append(r)
             report.append((path, k, html.unescape(sg.strip())))
-        return '<li class="sf-air">' + a + ' <span class="sf-pol">' + ' '.join(rows) + '</span></li>'
+        return '<li class="sf-air pcc2-card pcc2-lineframe-card pcc2-lineframe-v2"><span class="pcc2-lf__fill" aria-hidden="true"></span>' + a.replace('<a ', '<a class="pcc2-lf-title" ', 1) + ' <span class="sf-pol">' + ' '.join(rows) + '</span></li>'
     nb, n = LI.subn(rep, block)
     s = s[:m.start(1)] + nb + s[m.end(1):]
     open(path, 'w', encoding='utf-8').write(s)

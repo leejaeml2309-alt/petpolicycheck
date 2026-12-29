@@ -51,9 +51,13 @@ for l in LANGS:
             bad += 1; print('DIFF', lang, x['href'], repr(norm(x['body'])), repr(norm(y['body'])))
         for k in y['kinds']: kinds[k] = kinds.get(k, 0) + 1
     # stars block and summary unchanged
-    for sel in [r'<p class="sf-dir__b">.*?</ul>', r'<summary>.*?</summary>']:
-        if re.search(sel, before, re.S).group(0) != re.search(sel, after, re.S).group(0):
-            print('DIFF block', lang, sel); bad += 1
+    sel = r'<p class="sf-dir__b">.*?</ul>'
+    if re.search(sel, before, re.S).group(0) != re.search(sel, after, re.S).group(0):
+        print('DIFF block', lang, sel); bad += 1
+    # The summary opening tag gained presentation classes; its content must remain identical.
+    sel = r'<summary(?:\s[^>]*)?>(.*?)</summary>'
+    if re.search(sel, before, re.S).group(1) != re.search(sel, after, re.S).group(1):
+        print('DIFF block', lang, sel); bad += 1
     print(f'{lang}: {len(a)} airlines compared')
 print('TOTAL compared', total, 'differences', bad)
 print('rows by kind', kinds)

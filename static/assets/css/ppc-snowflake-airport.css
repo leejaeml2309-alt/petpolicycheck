@@ -236,8 +236,7 @@ html body main#main .sf-dir .sf-dir__l > li.sf-air {
   margin: 0;
   padding: 9px 11px 10px;
   background: rgba(6, 28, 61, .07);
-  border: 1.5px solid rgba(6, 28, 61, .6);
-  border-left: 5px solid #061c3d;
+  border: 0;
   min-width: 0;
 }
 html body main#main .sf-dir .sf-dir__l > li.sf-air > a {
@@ -269,10 +268,10 @@ html body main#main .sf-dir .sf-pol__lab {
   max-width: 100%;
 }
 html body main#main .sf-dir .sf-pol__k { color: #ffffff; }
-html body main#main .sf-dir .sf-pol__row--cabin .sf-pol__lab { background: #165b49; }
-html body main#main .sf-dir .sf-pol__row--hold .sf-pol__lab { background: #962f24; }
-html body main#main .sf-dir .sf-pol__row--cargo .sf-pol__lab { background: #0a2e5c; }
-html body main#main .sf-dir .sf-pol__row--holdcargo .sf-pol__lab { background: linear-gradient(90deg, #962f24 0 50%, #0a2e5c 50% 100%); }
+html body main#main .sf-dir .sf-pol__row--cabin .sf-pol__lab { background: #6b46c1; }
+html body main#main .sf-dir .sf-pol__row--hold .sf-pol__lab { background: #061c3d; }
+html body main#main .sf-dir .sf-pol__row--cargo .sf-pol__lab { background: #d9b765; }
+html body main#main .sf-dir .sf-pol__row--holdcargo .sf-pol__lab { background: #061c3d; }
 html body main#main .sf-dir .sf-pol__ic { width: 13px; height: 13px; flex: 0 0 auto; fill: none; stroke: #ffffff; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 html body main#main .sf-dir .sf-pol__row--cabin .sf-pol__ic path:first-child { fill: #ffffff; stroke: #ffffff; }
 html body main#main .sf-dir .sf-pol__row--note {
@@ -312,3 +311,156 @@ html body main#main .sf-zones + .sf-mapwrap .sf-vp { border-top: 0; }
   html body main#main .sf-zones__t { font-size: 1rem; }
 }
 .sf-svg--stars .sf-conc { opacity: 0; }
+
+/* ===== 29 Dec 2026 v2: neutral category colours, semantic status chips, separate combined labels ===== */
+html body main#main .sf-dir .sf-pol__lab.sf-pol__lab {
+  --lab: #061c3d;
+  --lab-fg: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 1px 8px 1px 6px;
+  margin: 0 5px 0 0;
+  font-weight: 800;
+  font-size: .8rem;
+  line-height: 1.4;
+  color: var(--lab-fg);
+  border: 0;
+  border-radius: 0;
+  background: #e8c468 !important;
+  position: relative;
+  isolation: isolate;
+  vertical-align: middle;
+  max-width: 100%;
+  box-sizing: border-box;
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% calc(100% - 5px), calc(100% - 5px) 100%, 5px 100%, 0 calc(100% - 5px), 0 5px);
+}
+html body main#main .sf-dir .sf-pol__lab.sf-pol__lab::before {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--lab);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.22), inset 0 -1px 0 rgba(0,0,0,.22);
+  clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+}
+html body main#main .sf-dir .sf-pol__row--cabin .sf-pol__lab { --lab: #6b46c1; }
+html body main#main .sf-dir .sf-pol__row--hold .sf-pol__lab { --lab: #061c3d; }
+html body main#main .sf-dir .sf-pol__row--cargo .sf-pol__lab { --lab: #d9b765; --lab-fg: #061c3d; }
+html body main#main .sf-dir .sf-pol__lab .sf-pol__k,
+html body main#main .sf-dir .sf-pol__lab .sf-pol__part { color: var(--lab-fg) !important; -webkit-text-fill-color: var(--lab-fg) !important; }
+html body main#main .sf-dir .sf-pol__lab .sf-pol__ic { stroke: var(--lab-fg); }
+
+html body main#main .sf-dir .sf-pol__row--holdcargo .sf-pol__lab.sf-pol__lab--split {
+  padding: 1.5px;
+  gap: 0;
+  align-items: stretch;
+}
+html body main#main .sf-dir .sf-pol__row--holdcargo .sf-pol__lab::before {
+  clip-path: inherit;
+}
+html body main#main .sf-dir .sf-pol__lab--split .sf-pol__part {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 1px 6px;
+  min-width: 0;
+  white-space: nowrap;
+}
+html body main#main .sf-dir .sf-pol__row--holdcargo .sf-pol__part--hold { --lab-fg: #ffffff; background: #061c3d; }
+html body main#main .sf-dir .sf-pol__row--holdcargo .sf-pol__part--cargo { --lab-fg: #061c3d; background: #d9b765; }
+html body main#main .sf-dir .sf-pol__lab--split .sf-pol__sep {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  background: #f3d78a;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border-right: 1px solid #061c3d;
+  white-space: pre;
+  font-weight: 800;
+}
+
+/* Status chips: smaller, bevelled on two opposite corners, outlined in navy; no icon. */
+html body main#main .sf-dir .sf-pol__st.sf-pol__st--yes,
+html body main#main .sf-dir .sf-pol__st.sf-pol__st--no {
+  display: inline-block;
+  padding: 0 7px;
+  margin: 0 2px;
+  font-size: .82rem;
+  line-height: 1.45;
+  font-weight: 800;
+  vertical-align: middle;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 6px) 0, 100% 6px, 100% 100%, 6px 100%, 0 calc(100% - 6px));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.25), inset 0 -2px 0 rgba(0,0,0,.2);
+  white-space: nowrap;
+}
+html body main#main .sf-dir .sf-pol__st.sf-pol__st--yes { background: #165b49 !important; }
+html body main#main .sf-dir .sf-pol__st.sf-pol__st--no { background: #962f24 !important; }
+html body main#main .sf-dir .sf-pol__st:has(+ .sf-pol__lab) { margin: 0 5px 0 0; }
+
+/* Zone titles over the map: constant screen size, following their star */
+html body main#main .sf-zones__t .sf-zones__l {
+  font-size: 1.3em;
+  font-weight: 900;
+  color: inherit;
+  -webkit-text-fill-color: inherit;
+}
+html body main#main #sf-vp > .sf-zones.sf-zones--map {
+  position: absolute;
+  inset: 0;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+html body main#main #sf-vp > .sf-zones.sf-zones--map .sf-zones__t {
+  position: absolute;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 1px 6px;
+  line-height: 1.25;
+  letter-spacing: .01em;
+  text-wrap: balance;
+  overflow-wrap: normal;
+  word-break: normal;
+  white-space: normal;
+  background: rgba(8, 20, 38, .94);
+  pointer-events: none;
+}
+html body main#main .sf-svg--stars .sf-hall-c {
+  fill: var(--sc) !important;
+  stroke: var(--sc) !important;
+  stroke-width: 1;
+  opacity: 1;
+}
+html body main#main .sf-svg--stars .sf-hall-i,
+html body main#main .sf-svg--stars .sf-hall-n { display: none; }
+html body main#main .sf-svg--stars .sf-hall-k {
+  fill: #061c3d !important;
+  font-family: Inter, system-ui, sans-serif;
+  font-weight: 900;
+  text-anchor: middle;
+  dominant-baseline: central;
+  stroke: none;
+}
+html body main#main .sf-svg--stars .sf-ring2 { stroke: var(--sc); opacity: .65; }
+
+@media (max-width: 620px) {
+  html body main#main .sf-dir .sf-pol__lab.sf-pol__lab {
+    clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px);
+    padding: 1px 7px 1px 5px;
+  }
+  html body main#main .sf-dir .sf-pol__row--holdcargo .sf-pol__lab.sf-pol__lab--split { padding: 1.5px; }
+  html body main#main .sf-dir .sf-pol__lab--split .sf-pol__part { padding: 1px 4px; }
+  html body main#main .sf-dir .sf-pol__lab--split .sf-pol__sep { padding: 0 3px; }
+}

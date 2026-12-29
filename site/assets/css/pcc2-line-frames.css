@@ -1,4 +1,4 @@
-/* pcc2-line-frames 20261229lf1 — reusable "line colour" frames for PCC 2.0.
+/* pcc2-line-frames 20261229lf2 — reusable "line colour" frames for PCC 2.0.
    A frame takes the exact metro-line colour of its section. Per-line custom properties:
      --pcc2-lf-bg       frame background = official line colour
      --pcc2-lf-fg       text on that background (white or very dark navy, whichever contrasts best)
@@ -17,13 +17,454 @@
 .pcc2-lineframe--l8 { --pcc2-lf-bg: #8b9ce2; --pcc2-lf-fg: #061c3d; --pcc2-lf-outline: #e8c468; --pcc2-lf-rule: rgba(6, 28, 61, .38); }
 .pcc2-lineframe--lm { --pcc2-lf-bg: #0a2e5c; --pcc2-lf-fg: #ffffff; --pcc2-lf-outline: #e8c468; --pcc2-lf-rule: rgba(255, 255, 255, .45); }
 
-html body.pcc2-theme.pcc2-l3 main#main .pcc2-lineframe.pcc2-lineframe--l3,
-html body main#main .pcc2-lineframe.pcc2-lineframe--l3 {
-  background: var(--pcc2-lf-bg) !important;
-  background-color: var(--pcc2-lf-bg) !important;
-  color: var(--pcc2-lf-fg) !important;
-  border: 2px solid var(--pcc2-lf-outline) !important;
+
+/* 29 Dec 2026 v2 — reuses the layered PCC 2.0 frames:
+   .pcc2-frame / .pcc2-card (pcc2-lot1.css), .pcc2-panel (pcc2-theme.css)
+   and the Planner Pro title band (.pcc-pro-station__hd, pcc-pro-stations.css).
+   Rules are carried here, scoped to this page family, so all 7 languages render identically.
+   Layers are complete octagons, therefore both gold borders remain continuous on the diagonals.
+   Set --pcc2-lf-bg through a .pcc2-lineframe--lN modifier; nested cards inherit it. */
+html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2 {
+  --lf-cut: 12px;
+  --lf-a: 3px;
+  --lf-b: 5px;
+  --lf-c: 7px;
+  --lf-fill: var(--pcc2-lf-bg);
+  --pcc2-lf-deep: color-mix(in srgb, var(--pcc2-lf-bg) 38%, #061c3d);
+  --pcc2-lf-band-a: color-mix(in srgb, var(--pcc2-lf-bg) 20%, #04132b);
+  --pcc2-lf-band-b: color-mix(in srgb, var(--pcc2-lf-bg) 32%, #061c3d);
+  --lf-gold: var(--pcc2-gold, #e8c468);
+  position: relative !important;
+  isolation: isolate !important;
+  box-sizing: border-box !important;
+  background: linear-gradient(135deg, #f4da8e 0%, #d9b765 45%, #e8c468 75%, #c9a34d 100%) !important;
+  color: var(--pcc2-lf-fg, #061c3d) !important;
+  border: 0 !important;
   border-radius: 0 !important;
-  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px) !important;
-  box-shadow: 0 8px 24px rgba(4, 19, 43, .26) !important;
+  clip-path: polygon(var(--lf-cut) 0, calc(100% - var(--lf-cut)) 0, 100% var(--lf-cut), 100% calc(100% - var(--lf-cut)), calc(100% - var(--lf-cut)) 100%, var(--lf-cut) 100%, 0 calc(100% - var(--lf-cut)), 0 var(--lf-cut)) !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 3px 2px rgba(4, 19, 43, .30));
+}
+html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2::before,
+html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2::after,
+html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2 > .pcc2-lf__fill {
+  content: "" !important;
+  display: block !important;
+  position: absolute !important;
+  pointer-events: none !important;
+  border: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+}
+html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2::before {
+  inset: var(--lf-a) !important;
+  z-index: -3 !important;
+  background: var(--pcc2-lf-band-a, #061c3d) !important;
+  clip-path: polygon(calc(var(--lf-cut) - var(--lf-a) * .5858) 0, calc(100% - calc(var(--lf-cut) - var(--lf-a) * .5858)) 0, 100% calc(var(--lf-cut) - var(--lf-a) * .5858), 100% calc(100% - calc(var(--lf-cut) - var(--lf-a) * .5858)), calc(100% - calc(var(--lf-cut) - var(--lf-a) * .5858)) 100%, calc(var(--lf-cut) - var(--lf-a) * .5858) 100%, 0 calc(100% - calc(var(--lf-cut) - var(--lf-a) * .5858)), 0 calc(var(--lf-cut) - var(--lf-a) * .5858)) !important;
+}
+html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2::after {
+  inset: var(--lf-b) !important;
+  z-index: -2 !important;
+  background: linear-gradient(135deg, #f4da8e, #e8c468 50%, #d9b765) !important;
+  clip-path: polygon(calc(var(--lf-cut) - var(--lf-b) * .5858) 0, calc(100% - calc(var(--lf-cut) - var(--lf-b) * .5858)) 0, 100% calc(var(--lf-cut) - var(--lf-b) * .5858), 100% calc(100% - calc(var(--lf-cut) - var(--lf-b) * .5858)), calc(100% - calc(var(--lf-cut) - var(--lf-b) * .5858)) 100%, calc(var(--lf-cut) - var(--lf-b) * .5858) 100%, 0 calc(100% - calc(var(--lf-cut) - var(--lf-b) * .5858)), 0 calc(var(--lf-cut) - var(--lf-b) * .5858)) !important;
+}
+html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2 > .pcc2-lf__fill {
+  inset: var(--lf-c) !important;
+  z-index: -1 !important;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,.16) 0, rgba(255,255,255,0) 18px, rgba(255,255,255,0) calc(100% - 16px), rgba(4,19,43,.10) 100%),
+    var(--lf-fill) !important;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 3px rgba(4,19,43,.18) !important;
+  clip-path: polygon(calc(var(--lf-cut) - var(--lf-c) * .5858) 0, calc(100% - calc(var(--lf-cut) - var(--lf-c) * .5858)) 0, 100% calc(var(--lf-cut) - var(--lf-c) * .5858), 100% calc(100% - calc(var(--lf-cut) - var(--lf-c) * .5858)), calc(100% - calc(var(--lf-cut) - var(--lf-c) * .5858)) 100%, calc(var(--lf-cut) - var(--lf-c) * .5858) 100%, 0 calc(100% - calc(var(--lf-cut) - var(--lf-c) * .5858)), 0 calc(var(--lf-cut) - var(--lf-c) * .5858)) !important;
+}
+html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2 > :not(.pcc2-lf__fill) {
+  position: relative;
+  z-index: 2;
+}
+
+/* Title band: same construction as Planner Pro (.pcc-pro-station__hd) */
+html body main#main .pcc2-lf-title.pcc2-lf-title.pcc2-lf-title,
+html body main#main .sf-dir.pcc2-lineframe .sf-dir__l > li.sf-air > a.pcc2-lf-title.pcc2-lf-title,
+html body main#main .sf-dir.pcc2-lineframe > summary.pcc2-lf-title.pcc2-lf-title {
+  display: flex !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box !important;
+  margin: 0 0 12px !important;
+  padding: 11px 14px !important;
+  background: linear-gradient(135deg, var(--pcc2-lf-band-a) 0%, color-mix(in srgb, var(--pcc2-lf-band-a), var(--pcc2-lf-band-b)) 55%, var(--pcc2-lf-band-b) 100%) !important;
+  border: 0 !important;
+  border-bottom: 3px solid #e8c468 !important;
+  box-shadow: inset 0 -6px 0 -5px rgba(255,243,190,.65), 0 2px 3px rgba(4,19,43,.22) !important;
+  border-radius: 0 !important;
+  clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% 100%, 0 100%, 0 9px) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-weight: 800 !important;
+  text-align: left;
+}
+
+/* Outer frames */
+html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.sf-dir {
+  --lf-fill: var(--pcc2-lf-deep);
+  padding: 10px 14px 14px !important;
+  margin: 18px 0 0 !important;
+}
+html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.sf-tools {
+  padding: 10px 10px 14px !important;
+  margin: 0 0 10px !important;
+}
+html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.airport-disclaimer {
+  display: block !important;
+  padding: 18px 20px !important;
+  margin: 16px auto 0 !important;
+}
+html body main#main .sf-dir.pcc2-lineframe-v2 > summary.pcc2-lf-title.pcc2-lf-title {
+  cursor: pointer;
+  list-style: none;
+  font-size: 1.15rem !important;
+  line-height: 1.3;
+  margin-bottom: 0 !important;
+}
+html body main#main .sf-dir.pcc2-lineframe-v2[open] > summary.pcc2-lf-title.pcc2-lf-title { margin-bottom: 14px !important; }
+html body main#main .sf-dir.pcc2-lineframe-v2 > summary.pcc2-lf-title::-webkit-details-marker { display: none; }
+html body main#main .sf-dir.pcc2-lineframe-v2 > summary.pcc2-lf-title::after {
+  content: "";
+  flex: 0 0 auto;
+  width: 8px; height: 8px;
+  border-right: 2px solid #e8c468;
+  border-bottom: 2px solid #e8c468;
+  transform: rotate(45deg) translate(-2px,-2px);
+}
+html body main#main .sf-dir.pcc2-lineframe-v2[open] > summary.pcc2-lf-title::after {
+  transform: rotate(225deg) translate(-2px,-2px);
+}
+html body main#main .sf-dir.pcc2-lineframe-v2 > summary:focus-visible {
+  outline: 3px solid #ffffff !important;
+  outline-offset: -5px !important;
+}
+
+/* Directory text directly on the deeper outer frame */
+html body main#main .sf-dir.pcc2-lineframe-v2 .sf-dir__b,
+html body main#main .sf-dir.pcc2-lineframe-v2 .sf-dir__br,
+html body main#main .sf-dir.pcc2-lineframe-v2 .sf-dir__br li,
+html body main#main .sf-dir.pcc2-lineframe-v2 .sf-dir__br b {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body main#main .sf-dir.pcc2-lineframe-v2 .sf-dir__b { margin: 18px 0 6px; font-size: 1rem; font-weight: 800; }
+html body main#main .sf-dir.pcc2-lineframe-v2 .sf-dir__br > li { margin-bottom: 8px; }
+
+/* Search: the existing localised label becomes the visible title band */
+html body main#main .sf-tools.pcc2-lineframe-v2 .pcc2-lf-title.sf-search-title.sf-search-title {
+  flex: 0 0 100%;
+  width: 100%;
+  order: -1;
+  font-size: 1.05rem;
+  line-height: 1.3;
+  margin-bottom: 3px !important;
+  cursor: pointer;
+}
+html body main#main .sf-tools.pcc2-lineframe-v2 .sf-find {
+  order: 0;
+}
+
+/* Airline cards */
+html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.sf-air {
+  --lf-cut: 12px;
+  --lf-fill: var(--pcc2-lf-bg);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin: 0 !important;
+  padding: 7px 7px 13px !important;
+  break-inside: avoid;
+}
+html body main#main .sf-dir.pcc2-lineframe-v2 .sf-dir__l > li.sf-air > a.pcc2-lf-title.pcc2-lf-title {
+  font: 800 1.05rem/1.3 Inter, system-ui, sans-serif !important;
+  padding: 8px 11px !important;
+  margin: 0 0 10px !important;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+html body main#main .sf-dir.pcc2-lineframe-v2 .sf-dir__l > li.sf-air > a.pcc2-lf-title.pcc2-lf-title:hover {
+  text-decoration: underline;
+  text-decoration-color: #e8c468;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+html body main#main .sf-dir.pcc2-lineframe-v2 .sf-dir__l > li.sf-air > a.pcc2-lf-title.pcc2-lf-title:focus-visible {
+  outline: 3px solid #ffffff !important;
+  outline-offset: -5px !important;
+  text-decoration: underline;
+}
+html body main#main .sf-dir .sf-dir__l > li.sf-air > .sf-pol {
+  padding: 0 5px;
+  gap: 6px;
+  line-height: 1.55;
+}
+
+/* Search field and zoom buttons */
+html body main#main .sf-tools.pcc2-lineframe-v2 .sf-find input#airline-filter {
+  border: 2px solid #061c3d !important;
+  box-shadow: inset 0 0 0 2px #e8c468 !important;
+  height: 40px !important;
+}
+html body main#main .sf-tools.pcc2-lineframe-v2 .sf-find input#airline-filter:focus,
+html body main#main .sf-tools.pcc2-lineframe-v2 .sf-find input#airline-filter:focus-visible {
+  outline: 3px solid #061c3d !important;
+  outline-offset: -3px !important;
+  box-shadow: inset 0 0 0 4px #e8c468 !important;
+}
+html body main#main .sf-tools.pcc2-lineframe-v2 .sf-zb {
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+  border: 2px solid #e8c468 !important;
+}
+html body main#main .sf-tools.pcc2-lineframe-v2 .sf-zb:focus-visible { outline-offset: -5px !important; outline-color: #ffffff !important; }
+
+@media (max-width: 620px) {
+  html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2 {
+    --lf-cut: 8px;
+    --lf-a: 2px;
+    --lf-b: 3px;
+    --lf-c: 4.5px;
+  }
+  html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.sf-dir { padding: 7px 8px 9px !important; }
+  html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.sf-tools { padding: 7px 7px 10px !important; }
+  html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.airport-disclaimer { padding: 13px 12px !important; }
+  html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.sf-air { --lf-cut: 7px; padding: 4.5px 4.5px 10px !important; }
+  html body main#main .pcc2-lf-title.pcc2-lf-title.pcc2-lf-title,
+  html body main#main .sf-dir.pcc2-lineframe > summary.pcc2-lf-title.pcc2-lf-title {
+    padding: 8px 9px !important;
+    border-bottom-width: 2px !important;
+    clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 0 100%, 0 5px) !important;
+  }
+  html body main#main .sf-dir.pcc2-lineframe-v2 .sf-dir__l > li.sf-air > a.pcc2-lf-title.pcc2-lf-title {
+    padding: 7px 8px !important;
+    border-bottom-width: 2px !important;
+    clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 0 100%, 0 5px) !important;
+  }
+}
+
+/* Mobile legend: two readable columns instead of four narrow ones */
+@media (max-width: 620px) {
+  html body main#main .sf-tools.pcc2-lineframe-v2 .sf-legend {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px 10px;
+    padding: 2px 3px 0;
+    font-size: .76rem;
+    line-height: 1.3;
+  }
+  html body main#main .sf-tools.pcc2-lineframe-v2 .sf-legend i { flex: 0 0 auto; }
+}
+
+
+/* Flush title bands, as in Planner Pro (.pcc-pro-station > .pcc-pro-station__hd).
+   --lf-side is the horizontal content padding; the title extends back to the inner gold border. */
+html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.sf-dir { --lf-side: 14px; padding-top: var(--lf-c) !important; }
+html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.sf-tools { --lf-side: 10px; padding-top: var(--lf-c) !important; }
+html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.sf-air { --lf-side: 7px; padding-top: var(--lf-c) !important; }
+
+html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.sf-dir > summary.pcc2-lf-title,
+html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.sf-dir .sf-dir__l > li.sf-air > a.pcc2-lf-title,
+html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.sf-tools > label.sf-search-title.pcc2-lf-title {
+  --lf-extend: calc(var(--lf-side) - var(--lf-c));
+  margin-top: 0 !important;
+  margin-left: calc(-1 * var(--lf-extend)) !important;
+  margin-right: calc(-1 * var(--lf-extend)) !important;
+  width: auto !important;
+  max-width: none !important;
+  text-shadow: none;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%, 0 8px) !important;
+}
+html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.sf-dir > summary.pcc2-lf-title { padding: 14px 20px 12px !important; font-size: 1.25rem !important; }
+html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.sf-tools > label.sf-search-title.pcc2-lf-title {
+  flex: 0 0 calc(100% + 2 * var(--lf-extend));
+  width: calc(100% + 2 * var(--lf-extend)) !important;
+}
+html body main#main .pcc2-lf-title * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+
+/* Footer note: override the English theme's ivory disclaimer */
+html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.airport-disclaimer {
+  background: linear-gradient(135deg, #f4da8e 0%, #d9b765 45%, #e8c468 75%, #c9a34d 100%) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  clip-path: polygon(var(--lf-cut) 0, calc(100% - var(--lf-cut)) 0, 100% var(--lf-cut), 100% calc(100% - var(--lf-cut)), calc(100% - var(--lf-cut)) 100%, var(--lf-cut) 100%, 0 calc(100% - var(--lf-cut)), 0 var(--lf-cut)) !important;
+}
+
+/* Title band of a nested card reads its own card variables through inheritance. */
+html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.sf-air { filter: none !important; }
+html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.sf-air > .pcc2-lf__fill {
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.45), inset 0 -3px 4px rgba(4,19,43,.22) !important;
+}
+
+/* Legend: same layered octagons as the cards. */
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend {
+  --lg-cut: 10px;
+  --lg-a: 2px;
+  --lg-b: 3.5px;
+  --lg-c: 5px;
+  position: relative;
+  isolation: isolate;
+  box-sizing: border-box;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  margin: 0;
+  padding: 10px 14px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: linear-gradient(135deg, #f4da8e 0%, #d9b765 45%, #e8c468 75%, #c9a34d 100%) !important;
+  clip-path: polygon(var(--lg-cut) 0, calc(100% - var(--lg-cut)) 0, 100% var(--lg-cut), 100% calc(100% - var(--lg-cut)), calc(100% - var(--lg-cut)) 100%, var(--lg-cut) 100%, 0 calc(100% - var(--lg-cut)), 0 var(--lg-cut)) !important;
+}
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend::before,
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend::after {
+  content: "" !important;
+  display: block;
+  position: absolute;
+  pointer-events: none;
+}
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend::before {
+  inset: var(--lg-a);
+  z-index: -2;
+  background: var(--pcc2-lf-band-a);
+  clip-path: polygon(calc(var(--lg-cut) - var(--lg-a) * .5858) 0, calc(100% - calc(var(--lg-cut) - var(--lg-a) * .5858)) 0, 100% calc(var(--lg-cut) - var(--lg-a) * .5858), 100% calc(100% - calc(var(--lg-cut) - var(--lg-a) * .5858)), calc(100% - calc(var(--lg-cut) - var(--lg-a) * .5858)) 100%, calc(var(--lg-cut) - var(--lg-a) * .5858) 100%, 0 calc(100% - calc(var(--lg-cut) - var(--lg-a) * .5858)), 0 calc(var(--lg-cut) - var(--lg-a) * .5858));
+}
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend::after {
+  inset: var(--lg-b);
+  z-index: -1;
+  background: linear-gradient(135deg, #f4da8e, #e8c468 50%, #d9b765);
+  clip-path: polygon(calc(var(--lg-cut) - var(--lg-b) * .5858) 0, calc(100% - calc(var(--lg-cut) - var(--lg-b) * .5858)) 0, 100% calc(var(--lg-cut) - var(--lg-b) * .5858), 100% calc(100% - calc(var(--lg-cut) - var(--lg-b) * .5858)), calc(100% - calc(var(--lg-cut) - var(--lg-b) * .5858)) 100%, calc(var(--lg-cut) - var(--lg-b) * .5858) 100%, 0 calc(100% - calc(var(--lg-cut) - var(--lg-b) * .5858)), 0 calc(var(--lg-cut) - var(--lg-b) * .5858));
+}
+
+@media (max-width: 620px) {
+ html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.sf-dir { --lf-side: 8px; }
+ html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.sf-tools { --lf-side: 7px; }
+ html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.sf-air { --lf-side: 4.5px; --lf-cut: 8px; }
+ html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.sf-dir > summary.pcc2-lf-title,
+ html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.sf-dir .sf-dir__l > li.sf-air > a.pcc2-lf-title,
+ html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.sf-tools > label.sf-search-title.pcc2-lf-title {
+   clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 5px, 100% 100%, 0 100%, 0 5px) !important;
+ }
+ html body main#main .pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.pcc2-lineframe-v2.sf-dir > summary.pcc2-lf-title { padding: 11px 13px 10px !important; font-size: 1.12rem !important; }
+ html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend {
+   --lg-cut: 7px;
+   --lg-a: 1.5px;
+   --lg-b: 2.5px;
+   --lg-c: 3.5px;
+   flex: 1 1 100%;
+   padding: 9px 11px !important;
+   gap: 6px 10px !important;
+ }
+}
+@media (min-width: 621px) and (max-width: 1200px) {
+ html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend { flex: 1 1 100%; }
+}
+
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend > li.pcc2-lf__fill.pcc2-lf__fill {
+  display: block !important;
+  position: absolute !important;
+  inset: var(--lg-c);
+  z-index: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0) 18px, rgba(4,19,43,.08)), var(--lf-fill) !important;
+  clip-path: polygon(calc(var(--lg-cut) - var(--lg-c) * .5858) 0, calc(100% - calc(var(--lg-cut) - var(--lg-c) * .5858)) 0, 100% calc(var(--lg-cut) - var(--lg-c) * .5858), 100% calc(100% - calc(var(--lg-cut) - var(--lg-c) * .5858)), calc(100% - calc(var(--lg-cut) - var(--lg-c) * .5858)) 100%, calc(var(--lg-cut) - var(--lg-c) * .5858) 100%, 0 calc(100% - calc(var(--lg-cut) - var(--lg-c) * .5858)), 0 calc(var(--lg-cut) - var(--lg-c) * .5858));
+}
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend > li:not(.pcc2-lf__fill) {
+  position: relative;
+  z-index: 1;
+}
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend i {
+  border-radius: 0 !important;
+  clip-path: polygon(3px 0, calc(100% - 3px) 0, 100% 3px, 100% calc(100% - 3px), calc(100% - 3px) 100%, 3px 100%, 0 calc(100% - 3px), 0 3px);
+}
+
+/* Search field: wrapper carries the double gold frame; the white input is the inner layer. */
+html body main#main .sf-tools.pcc2-lineframe-v2 label.sf-find.sf-find {
+  --sf-cut: 8px;
+  --sf-a: 2px;
+  --sf-b: 3.5px;
+  --sf-c: 5px;
+  position: relative;
+  isolation: isolate;
+  display: block;
+  box-sizing: border-box;
+  margin: 0;
+  padding: var(--sf-c) !important;
+  border: 0;
+  border-radius: 0;
+  background: linear-gradient(135deg, #f4da8e 0%, #d9b765 45%, #e8c468 75%, #c9a34d 100%);
+  clip-path: polygon(var(--sf-cut) 0, calc(100% - var(--sf-cut)) 0, 100% var(--sf-cut), 100% calc(100% - var(--sf-cut)), calc(100% - var(--sf-cut)) 100%, var(--sf-cut) 100%, 0 calc(100% - var(--sf-cut)), 0 var(--sf-cut));
+}
+html body main#main .sf-tools.pcc2-lineframe-v2 label.sf-find.sf-find::before,
+html body main#main .sf-tools.pcc2-lineframe-v2 label.sf-find.sf-find::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+html body main#main .sf-tools.pcc2-lineframe-v2 label.sf-find.sf-find::before {
+  inset: var(--sf-a);
+  z-index: -2;
+  background: var(--pcc2-lf-band-a);
+  clip-path: polygon(calc(var(--sf-cut) - var(--sf-a) * .5858) 0, calc(100% - calc(var(--sf-cut) - var(--sf-a) * .5858)) 0, 100% calc(var(--sf-cut) - var(--sf-a) * .5858), 100% calc(100% - calc(var(--sf-cut) - var(--sf-a) * .5858)), calc(100% - calc(var(--sf-cut) - var(--sf-a) * .5858)) 100%, calc(var(--sf-cut) - var(--sf-a) * .5858) 100%, 0 calc(100% - calc(var(--sf-cut) - var(--sf-a) * .5858)), 0 calc(var(--sf-cut) - var(--sf-a) * .5858));
+}
+html body main#main .sf-tools.pcc2-lineframe-v2 label.sf-find.sf-find::after {
+  inset: var(--sf-b);
+  z-index: -1;
+  background: linear-gradient(135deg, #f4da8e, #e8c468 50%, #d9b765);
+  clip-path: polygon(calc(var(--sf-cut) - var(--sf-b) * .5858) 0, calc(100% - calc(var(--sf-cut) - var(--sf-b) * .5858)) 0, 100% calc(var(--sf-cut) - var(--sf-b) * .5858), 100% calc(100% - calc(var(--sf-cut) - var(--sf-b) * .5858)), calc(100% - calc(var(--sf-cut) - var(--sf-b) * .5858)) 100%, calc(var(--sf-cut) - var(--sf-b) * .5858) 100%, 0 calc(100% - calc(var(--sf-cut) - var(--sf-b) * .5858)), 0 calc(var(--sf-cut) - var(--sf-b) * .5858));
+}
+html body main#main .sf-tools.pcc2-lineframe-v2.pcc2-lineframe-v2 .sf-find input#airline-filter {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  margin: 0;
+  height: 36px !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: inset 0 1px 2px rgba(4,19,43,.16) !important;
+  clip-path: polygon(calc(var(--sf-cut) - var(--sf-c) * .5858) 0, calc(100% - calc(var(--sf-cut) - var(--sf-c) * .5858)) 0, 100% calc(var(--sf-cut) - var(--sf-c) * .5858), 100% calc(100% - calc(var(--sf-cut) - var(--sf-c) * .5858)), calc(100% - calc(var(--sf-cut) - var(--sf-c) * .5858)) 100%, calc(var(--sf-cut) - var(--sf-c) * .5858) 100%, 0 calc(100% - calc(var(--sf-cut) - var(--sf-c) * .5858)), 0 calc(var(--sf-cut) - var(--sf-c) * .5858)) !important;
+}
+html body main#main .sf-tools.pcc2-lineframe-v2.pcc2-lineframe-v2 .sf-find input#airline-filter:focus,
+html body main#main .sf-tools.pcc2-lineframe-v2.pcc2-lineframe-v2 .sf-find input#airline-filter:focus-visible {
+  outline: 2px solid #061c3d !important;
+  outline-offset: -3px !important;
+  box-shadow: none !important;
+}
+@media (max-width: 620px) {
+ html body main#main .sf-tools.pcc2-lineframe-v2 label.sf-find.sf-find {
+   --sf-cut: 6px; --sf-a: 1.5px; --sf-b: 2.5px; --sf-c: 3.5px;
+ }
+}
+
+/* Keep the "check airline" legend marker visible on the Line 3 background. */
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend i.k-tbc {
+  box-sizing: border-box;
+  border: 2px dashed #061c3d !important;
+  background: transparent !important;
+}
+
+/* Keep the entire keyboard focus ring inside the bevelled title corners. */
+html body main#main .sf-dir.pcc2-lineframe-v2.pcc2-lineframe-v2 .sf-dir__l > li.sf-air > a.pcc2-lf-title.pcc2-lf-title:focus-visible,
+html body main#main .sf-dir.pcc2-lineframe-v2.pcc2-lineframe-v2 > summary.pcc2-lf-title.pcc2-lf-title:focus-visible {
+  outline: 2px solid #ffffff !important;
+  outline-offset: -7px !important;
+  text-decoration: underline !important;
+  text-decoration-color: #ffffff !important;
+  text-underline-offset: 3px;
+}
+@media (max-width: 620px) {
+ html body main#main .sf-dir.pcc2-lineframe-v2.pcc2-lineframe-v2 .sf-dir__l > li.sf-air > a.pcc2-lf-title.pcc2-lf-title:focus-visible,
+ html body main#main .sf-dir.pcc2-lineframe-v2.pcc2-lineframe-v2 > summary.pcc2-lf-title.pcc2-lf-title:focus-visible {
+   outline-offset: -6px !important;
+ }
 }
