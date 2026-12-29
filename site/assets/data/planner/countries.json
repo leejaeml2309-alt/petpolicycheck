@@ -2233,7 +2233,7 @@
       },
       "titer_test": {
         "required": null,
-        "as_stated": "No titer to enter the Philippines until 31 December 2026. For SPSIC applications from 1 January 2027: RNATT (FAVN or RFFIT) ≥ 0.5 IU/ml required, whatever the country of origin. Implant the microchip before the titer; draw blood at least 30 days after the initial rabies vaccination; pet at least 18 weeks old at application. Exception: an SPSIC approved on or before 31 December 2026 remains usable within its 60-day validity without a titer. A satisfactory result remains valid for life if later rabies boosters are kept on time.",
+        "as_stated": "No titer to enter the Philippines until 31 December 2026. For SPSIC applications from 1 January 2027: RNATT (FAVN or RFFIT) ≥ 0.5 IU/ml required, whatever the country of origin. Implant the microchip before the titer; draw blood at least 30 days after the initial rabies vaccination; pet at least 18 weeks old at application. Exception: an SPSIC approved on or before 31 December 2026 remains usable within its 60-day validity without a titer. Our precaution (not an official rule): if you applied for an SPSIC before 1 January 2027 and it had not yet been approved on 31 December 2026, plan for a titer as a precaution. A microchip is required. Our advice: use an ISO microchip; BAI does not specify the type. A satisfactory result remains valid for life if later rabies boosters are kept on time.",
         "standard": null,
         "applies_to": "Dogs and cats",
         "timings": [],
@@ -2325,13 +2325,13 @@
       {
         "id": "rules_2027",
         "label": "Arrival from 1 January 2027",
-        "summary": "Microchip before RNATT blood draw, rabies at >=12 weeks, wait >=30 days then RNATT >=0.5 IU/ml (FAVN/RFFIT) whatever the country of origin, min age 18 weeks at SPSIC application, IVHC within 10 days of export. Exception: an SPSIC approved on or before 31 December 2026 remains usable within its 60-day validity without a titer."
+        "summary": "Microchip before RNATT blood draw, rabies at >=12 weeks, wait >=30 days then RNATT >=0.5 IU/ml (FAVN/RFFIT) whatever the country of origin, min age 18 weeks at SPSIC application, IVHC within 10 days of export. Exception: an SPSIC approved on or before 31 December 2026 remains usable within its 60-day validity without a titer. Our precaution (not an official rule): if you applied for an SPSIC before 1 January 2027 and it had not yet been approved on 31 December 2026, plan for a titer as a precaution. A microchip is required. Our advice: use an ISO microchip; BAI does not specify the type."
       }
     ],
     "official_rules_as_stated": [
       "Approved BAI SPSIC required before travel via InterCommerce (~11 working days processing).",
       "Current rules: microchip, rabies + core vaccines >=14 days before application, min age 4 months, no RNATT until 31 December 2026, max 3 animals/year.",
-      "From 1 January 2027: microchip before RNATT, rabies >=12 weeks, RNATT >=0.5 IU/ml (FAVN/RFFIT) >=30 days after primary shot, whatever the country of origin, IVHC within 10 days of export. Exception: an SPSIC approved on or before 31 December 2026 remains usable within its 60-day validity without a titer.",
+      "From 1 January 2027: microchip before RNATT, rabies >=12 weeks, RNATT >=0.5 IU/ml (FAVN/RFFIT) >=30 days after primary shot, whatever the country of origin, IVHC within 10 days of export. Exception: an SPSIC approved on or before 31 December 2026 remains usable within its 60-day validity without a titer. Our precaution (not an official rule): if you applied for an SPSIC before 1 January 2027 and it had not yet been approved on 31 December 2026, plan for a titer as a precaution. A microchip is required. Our advice: use an ISO microchip; BAI does not specify the type.",
       "Entry airports: MNL (Ninoy Aquino), CEB (Mactan-Cebu), CRK (Clark)."
     ],
     "official_source_urls": [
@@ -2339,9 +2339,9 @@
       "https://www.intercommerce.com.ph/registrationbai.asp",
       "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-philippines"
     ],
-    "verified_date": "2026-11-28",
+    "verified_date": "2026-12-30",
     "verification_status": "verified",
-    "verification_as_stated": "Checked 28 November 2026 against BAI (Department of Agriculture) and USDA APHIS."
+    "verification_as_stated": "Rabies titer and microchip rules checked 30 December 2026 against BAI (Department of Agriculture); other rules checked 28 November 2026 against BAI and USDA APHIS."
   },
   {
     "id": "south-korea",

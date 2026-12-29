@@ -3460,7 +3460,7 @@
             "value": "Required. From 1 January 2027: microchip implanted before the RNATT blood draw.",
             "verified": true,
             "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
-            "checked": "2026-11-28",
+            "checked": "2026-12-30",
             "label": "Official rule"
           },
           "rabies_vaccine": {
@@ -3473,14 +3473,14 @@
           "titer_test": {
             "value": {
               "required": "conditional",
-              "condition": "No titer to enter the Philippines until 31 December 2026. For SPSIC applications from 1 January 2027: RNATT (FAVN or RFFIT) ≥ 0.5 IU/ml required, whatever the country of origin. Implant the microchip before the titer; draw blood at least 30 days after the initial rabies vaccination; pet at least 18 weeks old at application. Exception: an SPSIC approved on or before 31 December 2026 remains usable within its 60-day validity without a titer.",
+              "condition": "No titer to enter the Philippines until 31 December 2026. For SPSIC applications from 1 January 2027: RNATT (FAVN or RFFIT) ≥ 0.5 IU/ml required, whatever the country of origin. Implant the microchip before the titer; draw blood at least 30 days after the initial rabies vaccination; pet at least 18 weeks old at application. Exception: an SPSIC approved on or before 31 December 2026 remains usable within its 60-day validity without a titer. Our precaution (not an official rule): if you applied for an SPSIC before 1 January 2027 and it had not yet been approved on 31 December 2026, plan for a titer as a precaution. A microchip is required. Our advice: use an ISO microchip; BAI does not specify the type.",
               "threshold_iu_ml": 0.5,
               "test": "FAVN or RFFIT",
               "sample_min_days_after_first_vaccination": 30
             },
             "verified": true,
             "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
-            "checked": "2026-11-28",
+            "checked": "2026-12-30",
             "label": "Official rule"
           },
           "import_permit": {
@@ -3552,7 +3552,7 @@
             "value": "Required. From 1 January 2027: microchip implanted before the RNATT blood draw.",
             "verified": true,
             "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
-            "checked": "2026-11-28",
+            "checked": "2026-12-30",
             "label": "Official rule"
           },
           "rabies_vaccine": {
@@ -3565,14 +3565,14 @@
           "titer_test": {
             "value": {
               "required": "conditional",
-              "condition": "No titer to enter the Philippines until 31 December 2026. For SPSIC applications from 1 January 2027: RNATT (FAVN or RFFIT) ≥ 0.5 IU/ml required, whatever the country of origin. Implant the microchip before the titer; draw blood at least 30 days after the initial rabies vaccination; pet at least 18 weeks old at application. Exception: an SPSIC approved on or before 31 December 2026 remains usable within its 60-day validity without a titer.",
+              "condition": "No titer to enter the Philippines until 31 December 2026. For SPSIC applications from 1 January 2027: RNATT (FAVN or RFFIT) ≥ 0.5 IU/ml required, whatever the country of origin. Implant the microchip before the titer; draw blood at least 30 days after the initial rabies vaccination; pet at least 18 weeks old at application. Exception: an SPSIC approved on or before 31 December 2026 remains usable within its 60-day validity without a titer. Our precaution (not an official rule): if you applied for an SPSIC before 1 January 2027 and it had not yet been approved on 31 December 2026, plan for a titer as a precaution. A microchip is required. Our advice: use an ISO microchip; BAI does not specify the type.",
               "threshold_iu_ml": 0.5,
               "test": "FAVN or RFFIT",
               "sample_min_days_after_first_vaccination": 30
             },
             "verified": true,
             "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
-            "checked": "2026-11-28",
+            "checked": "2026-12-30",
             "label": "Official rule"
           },
           "import_permit": {
