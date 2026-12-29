@@ -949,3 +949,28 @@ html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station#pcc-pr
     margin-bottom: 2px;
   }
 }
+
+/* Keep every Planner Pro source link, including protected brand names, the same colour. */
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station#pcc-pro-planner .pcc-pro-transit-meta a,
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station#pcc-pro-planner .pcc-pro-transit-meta a:visited,
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station#pcc-pro-planner .pcc-pro-transit-meta a:hover,
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station#pcc-pro-planner .pcc-pro-transit-meta a:focus,
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station#pcc-pro-planner .pcc-pro-transit-meta a *,
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station#pcc-pro-planner .pcc-pro-transit-meta a:hover * {
+  color: #123b8c !important;
+  -webkit-text-fill-color: #123b8c !important;
+}
+
+/* Make source links easy to tap on smaller screens. */
+@media all {
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station#pcc-pro-planner :is(.pcc-pro-transit-meta, .pcc-pro-transit-guides) a {
+    display: inline-block;
+    box-sizing: border-box;
+    max-width: 100%;
+    min-height: 28px;
+    padding: 4px 2px;
+    line-height: 20px;
+    vertical-align: middle;
+    overflow-wrap: anywhere;
+  }
+}
