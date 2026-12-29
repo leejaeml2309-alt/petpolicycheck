@@ -25,7 +25,7 @@
       var p = JSON.parse(localStorage.getItem('pd_plan') || 'null');
       if (!s || !s.token || !p) return false;
       var plan = String(p.plan || '').toLowerCase();
-      var okPlan = (plan === 'pro' || plan === 'solo' || plan === 'agency' || plan === 'team');
+      var okPlan = (plan === 'pro' || plan === 'starter' || plan === 'solo' || plan === 'agency' || plan === 'team');
       var fresh = !p.at || (Date.now() - (+p.at || 0) < 14 * 864e5);
       return !!(okPlan && fresh);
     } catch (e) {

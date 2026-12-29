@@ -19,7 +19,7 @@
       if (document.documentElement.classList.contains("ppc-pro") || document.documentElement.classList.contains("ppc-pro-stations")) return 5;
       var s = JSON.parse(localStorage.getItem("petdesk") || "null"), p = JSON.parse(localStorage.getItem("pd_plan") || "null");
       var pl = p && String(p.plan || "").toLowerCase();
-      if (s && s.token && (pl === "pro" || pl === "solo" || pl === "agency" || pl === "team") && (!p.at || Date.now() - (+p.at || 0) < 14 * 864e5)) return 5;
+      if (s && s.token && (pl === "pro" || pl === "starter" || pl === "solo" || pl === "agency" || pl === "team") && (!p.at || Date.now() - (+p.at || 0) < 14 * 864e5)) return 5;
     } catch (e) {}
     return 3;
   }
