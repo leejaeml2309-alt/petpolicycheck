@@ -669,18 +669,18 @@
     "PH": {
       "name": "Philippines (BAI)",
       "wait": 0,
-      "note": "No titer to enter the Philippines until 31 December 2026. For SPSIC applications from 1 January 2027: RNATT (FAVN or RFFIT) ≥ 0.5 IU/ml required, whatever the country of origin. Implant the microchip before the titer; draw blood at least 30 days after the initial rabies vaccination; pet at least 18 weeks old at application. Exception: an SPSIC approved on or before 31 December 2026 remains usable within its 60-day validity without a titer. Our precaution (not an official rule): if you applied for an SPSIC before 1 January 2027 and it had not yet been approved on 31 December 2026, plan for a titer as a precaution. A microchip is required. Our advice: use an ISO microchip; BAI does not specify the type.",
+      "note": "The Philippines does not currently require a rabies titer test to enter. MC 60 (RNATT and Form 1), announced for 1 January 2027, was postponed by BAI on 26 November 2026 for further review; no new date has been announced. Check with BAI before applying for the SPSIC. A transit country or your return destination, such as the USA, may still require a separate titer test.",
       "titer_required": {
-        "value": "No titer to enter the Philippines until 31 December 2026. For SPSIC applications from 1 January 2027: RNATT (FAVN or RFFIT) ≥ 0.5 IU/ml required, whatever the country of origin. Implant the microchip before the titer; draw blood at least 30 days after the initial rabies vaccination; pet at least 18 weeks old at application. Exception: an SPSIC approved on or before 31 December 2026 remains usable within its 60-day validity without a titer. Our precaution (not an official rule): if you applied for an SPSIC before 1 January 2027 and it had not yet been approved on 31 December 2026, plan for a titer as a precaution. A microchip is required. Our advice: use an ISO microchip; BAI does not specify the type.",
+        "value": "The Philippines does not currently require a rabies titer test to enter. MC 60 (RNATT and Form 1), announced for 1 January 2027, was postponed by BAI on 26 November 2026 for further review; no new date has been announced. Check with BAI before applying for the SPSIC. A transit country or your return destination, such as the USA, may still require a separate titer test.",
         "verified": true,
-        "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
+        "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
         "checked": "2026-12-30"
       },
       "threshold_iu_ml": {
-        "value": 0.5,
+        "value": "Not required by the Philippines for entry.",
         "verified": true,
-        "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
-        "checked": "2026-11-28"
+        "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
+        "checked": "2026-12-30"
       },
       "wait_after_sample_days": {
         "value": null,
@@ -691,10 +691,10 @@
         "note": "No waiting period after the RNATT stated."
       },
       "validity": {
-        "value": "Satisfactory result valid for life if later rabies vaccinations are on time (2027 rules)",
+        "value": "Not required by the Philippines for entry.",
         "verified": true,
-        "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
-        "checked": "2026-11-28"
+        "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
+        "checked": "2026-12-30"
       },
       "approved_lab": {
         "value": null,
