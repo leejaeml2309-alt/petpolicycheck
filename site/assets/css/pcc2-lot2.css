@@ -1559,3 +1559,34 @@ html body.pcc2-planner .cc-hero p {
   border: 2px solid #8b9ce2 !important;
   box-shadow: 0 0 0 2px #e8c468, 0 12px 28px rgba(0, 0, 0, 0.28) !important;
 }
+
+/* 2026-12-29 /pro/ hero (Marc): clean vertical spacing between stats, FOR BUSINESS and LINE 8 badges
+   + rich saturated Line 8 royal indigo (#404fa9) on the LINE 8 pill and the suitcase icon square */
+html body.pcc2-pro main.pe .pe-hero > .pcc-pro-stats {
+  order: 0 !important;
+  margin: 18px auto 20px !important;
+}
+html body.pcc2-pro main.pe .pe-hero > .sec-eyebrow {
+  margin: 0 auto 18px !important;
+}
+html body.pcc2-pro main.pe .pe-hero > .pe-line8-badge {
+  margin: 0 auto 16px !important;
+  background: #404fa9 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-pro main.pe .pe-hero > .sec-eyebrow .pst,
+html body.pcc2-pro main.pe .pe-hero > .sec-eyebrow .pst.theme-b2b {
+  background: #404fa9 !important;
+  background-color: #404fa9 !important;
+  color: #f4d37e !important;
+}
+html body.pcc2-pro main.pe .pe-hero > .sec-eyebrow .pst svg,
+html body.pcc2-pro main.pe .pe-hero > .sec-eyebrow .pst svg * {
+  color: #f4d37e !important;
+  fill: currentColor;
+}
+@media (max-width: 600px) {
+  html body.pcc2-pro main.pe .pe-hero > .pcc-pro-stats { margin: 12px auto 18px !important; }
+  html body.pcc2-pro main.pe .pe-hero > .sec-eyebrow { margin: 0 auto 16px !important; }
+}
