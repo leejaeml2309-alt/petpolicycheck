@@ -1,3 +1,45 @@
+/* 29/12/2026 beta access guard (beta accounts only; other Pet Desk sessions are not touched).
+   Stations read localStorage once, when their async script runs. This deferred file runs before that, so:
+   - a beta access past its server end date (pd_plan.until) is cleared here, and the stations stay locked;
+   - a revoked beta code is detected by a read-only server check (beta-status, at most every 10 min per tab),
+     then the cached Pro state is cleared and the page reloads once if the stations had already opened.
+   Client files stored on this device (planner scenarios, pets, branding) are kept. */
+(function(){
+  var KEY='petdesk',PK='pd_plan';
+  function rd(k){try{return JSON.parse(localStorage.getItem(k)||'null');}catch(e){return null;}}
+  function lock(){
+    try{localStorage.removeItem(KEY);localStorage.removeItem(PK);}catch(e){}
+    try{var h=document.documentElement;h.classList.remove('ppc-pro','ppc-pro-wait','ppc-pro-stations');
+      ['ppc-pro-bar','ppc-pro-banner'].forEach(function(id){var e=document.getElementById(id);if(e)e.remove();});h.style.removeProperty('--pp-ban');}catch(e){}
+  }
+  function opened(){try{return document.documentElement.classList.contains('ppc-pro-stations')||document.documentElement.classList.contains('ppc-pro');}catch(e){return false;}}
+  function reloadOnce(){try{if(sessionStorage.getItem('pd_beta_reload')==='1')return;sessionStorage.setItem('pd_beta_reload','1');}catch(e){}
+    if(opened())location.reload();}
+  var p=rd(PK);if(!p||p.beta!==1)return;
+  var until=p.until?Date.parse(p.until):NaN;
+  if(!isNaN(until)&&Date.now()>=until){lock();return;}
+  if(!isNaN(until)){var ms=until-Date.now();if(ms<2147483647)setTimeout(function(){var q=rd(PK);if(q&&q.beta===1){lock();reloadOnce();}},ms+500);}
+  var s=rd(KEY),code=s&&s.key?String(s.key).replace(/\s+/g,'').toUpperCase():'';
+  if(!/^PDB-[A-Z2-7]{6}-[A-Z2-7]{6}-[A-Z2-7]{6}-[A-Z2-7]{6}$/.test(code))return; /* team seat device: end date only */
+  var last=0;try{last=+sessionStorage.getItem('pd_beta_chk')||0;}catch(e){}
+  if(Date.now()-last<10*60*1000)return;
+  var local=/^(127\.0\.0\.1|localhost)$/.test(location.hostname);
+  var url=(local?'/fn/petdesk/':'https://uouccgyeujtmbeeneuwq.supabase.co/functions/v1/petdesk/')+'beta-status';
+  var h={'content-type':'application/json'};
+  if(!local){var pk='sb_publishable_J3NaUoRdx7d5FBDfsFqGFQ__GY9uwYo';h.apikey=pk;h.authorization='Bearer '+pk;}
+  try{
+    fetch(url,{method:'POST',headers:h,body:JSON.stringify({beta_code:code})}).then(function(r){
+      return r.json().catch(function(){return {};}).then(function(j){
+        try{sessionStorage.setItem('pd_beta_chk',String(Date.now()));}catch(e){}
+        if(r.status===403&&(j.error==='ended'||j.error==='beta_revoked'||j.error==='beta_unknown')){lock();reloadOnce();return;}
+        if(r.status===200&&j.active===true){
+          var q=rd(PK);if(q&&q.beta===1){if(j.access_until)q.until=j.access_until;try{localStorage.setItem(PK,JSON.stringify(q));}catch(e){}}
+          try{sessionStorage.removeItem('pd_beta_reload');}catch(e){}
+        }
+      });
+    }).catch(function(){});
+  }catch(e){}
+})();
 /* Paw Passport - optional-cookies consent banner (Google Analytics audience measurement + Meta Pixel ad/conversion measurement).
    Shown on arrival until the visitor chooses Accept or Decline; the choice is remembered in localStorage on this device
    (ppc-cookie-consent = 'granted' | 'denied'). Google Analytics 4 (head snippet) loads on every page with Consent Mode v2 defaults by region

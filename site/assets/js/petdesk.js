@@ -22,7 +22,7 @@ function clear(){S.token=S.key=S.acc=null;S.seat=false;try{localStorage.removeIt
 /* logout / session lost: leave Pro mode right away (class ppc-pro, bar, banner) */
 function proOff(){try{var h=document.documentElement;h.classList.remove('ppc-pro','ppc-pro-wait');['ppc-pro-bar','ppc-pro-banner'].forEach(function(id){var e=document.getElementById(id);if(e)e.remove();});h.style.removeProperty('--pp-ban');}catch(e){}}
 /* lot Pro 16/12/2026: last known plan for the sitewide Pro mode (ppc-cookie.js loader); cosmetic only, the server still checks access */
-function cachePlan(a){try{if(a){localStorage.setItem('pd_plan',JSON.stringify({plan:a.plan||'',at:Date.now(),u:a.usage_tracking===true?1:0,agency_name:a.agency_name||''}));if(a.agency_name){var b=JSON.parse(localStorage.getItem('pcc_pro_brand')||'{}');b.name=a.agency_name;localStorage.setItem('pcc_pro_brand',JSON.stringify(b));}}}catch(e){}}
+function cachePlan(a){try{if(a){localStorage.setItem('pd_plan',JSON.stringify({plan:a.plan||'',at:Date.now(),u:a.usage_tracking===true?1:0,agency_name:a.agency_name||'',beta:a.beta===true?1:0,until:a.beta===true?(a.access_until||''):''}));/* 29/12/2026 beta: dated access, end date kept for the stations */if(a.agency_name){var b=JSON.parse(localStorage.getItem('pcc_pro_brand')||'{}');b.name=a.agency_name;localStorage.setItem('pcc_pro_brand',JSON.stringify(b));}}}catch(e){}}
 /* first Desk login: Pro mode applied immediately (banner/bar loaded if the loader did not run in Pro mode) */
 function proSync(a){try{var h=document.documentElement;if(a&&a.plan==='pro'){h.classList.add('ppc-pro');if(!document.getElementById('ppc-pro-bar')&&!document.querySelector('script[src*="ppc-pro.js"]')){var sc=document.createElement('script');sc.src='/assets/js/ppc-pro.js?v=20261219p11';sc.async=true;(document.head||h).appendChild(sc);}}else if(a){proOff();}}catch(e){}}
 function call(action,body){
@@ -33,6 +33,17 @@ function call(action,body){
   }).catch(function(){return {_status:0,error:'network'};});
 }
 function errMsg(e){return t('err_'+(e||'generic'));}
+/* 29/12/2026 beta access without card: messages for beta codes (PDB-...), 6 Desk languages */
+var BT={
+ en:{bad:'This beta code was not recognised. Copy it again from the invitation email.',revoked:'This beta access has been closed.',ended:'Your 30-day beta access has ended.',status:'Beta access: free until {date}.'},
+ fr:{bad:'Ce code bêta n’a pas été reconnu. Copiez-le à nouveau depuis l’email d’invitation.',revoked:'Cet accès bêta a été fermé.',ended:'Votre accès bêta de 30 jours est terminé.',status:'Accès bêta : gratuit jusqu’au {date}.'},
+ es:{bad:'No se ha reconocido este código beta. Cópielo de nuevo desde el correo de invitación.',revoked:'Este acceso beta se ha cerrado.',ended:'Su acceso beta de 30 días ha terminado.',status:'Acceso beta: gratis hasta el {date}.'},
+ de:{bad:'Dieser Beta-Code wurde nicht erkannt. Kopieren Sie ihn erneut aus der Einladungs-E-Mail.',revoked:'Dieser Beta-Zugang wurde geschlossen.',ended:'Ihr 30-tägiger Beta-Zugang ist beendet.',status:'Beta-Zugang: kostenlos bis {date}.'},
+ it:{bad:'Questo codice beta non è stato riconosciuto. Lo copi di nuovo dall’email di invito.',revoked:'Questo accesso beta è stato chiuso.',ended:'Il suo accesso beta di 30 giorni è terminato.',status:'Accesso beta: gratuito fino al {date}.'},
+ ja:{bad:'このベータコードは確認できませんでした。招待メールからもう一度コピーしてください。',revoked:'このベータアクセスは終了しました。',ended:'30日間のベータアクセスは終了しました。',status:'ベータアクセス：{date}まで無料です。'}
+};
+function bt(k,v){var s=(BT[L]||BT.en)[k]||BT.en[k];if(v)Object.keys(v).forEach(function(x){s=s.split('{'+x+'}').join(v[x]);});return s;}
+function isBetaCode(k){return /^PDB-/.test(String(k||'').replace(/\s+/g,'').toUpperCase());}
 window.PetDesk={acc:function(){return S.acc;},call:call,onAuthError:function(j){handleErr(j,$('#pd-issue-msg'));}}; /* read-only bridge for petdesk-crate.js; session stays in this file */
 
 
@@ -112,17 +123,20 @@ function showLogin(msg){
 function doLogin(ev){
   if(ev)ev.preventDefault();
   var k=$('#pd-key').value.trim().toUpperCase();
+  if(isBetaCode(k))k=k.replace(/\s+/g,'');
   var b=$('#pd-open');b.disabled=true;b.textContent=t('opening');
   var seat=/^PDS-/.test(k); /* Pro team seat key: the license key itself is never given to members */
   call(seat?'seat-login':'login',seat?{seat_key:k}:{license_key:k}).then(function(j){
     b.disabled=false;b.textContent=t('open');
     if(j._status===200&&j.token){S.token=j.token;S.key=seat?null:k;S.seat=seat;S.acc=j.account;save();render();}
+    else if(isBetaCode(k))showLogin(j.error==='beta_revoked'?bt('revoked'):j.error==='ended'?bt('ended'):(j.error==='gumroad_unavailable'||j.error==='network')?errMsg('gumroad'):bt('bad'));
     else showLogin(errMsg(j.error==='gumroad_unavailable'?'gumroad':j.error==='network'?'gumroad':j.error));
   });
 }
 
 /* ---------- desk ---------- */
 function statusLine(a){
+  if(a.beta===true)return '<span class="pd-badge '+(a.plan==='pro'?'pro':'trial')+'">'+esc(a.plan==='pro'?'Agency · Team':'Solo')+'</span> '+esc(bt('status',{date:fmtDate(a.access_until)}));
   if(a.plan==='pro'){
     if(a.status==='cancelling')return '<span class="pd-badge pro">'+esc(t('b_pro'))+'</span><span class="pd-badge warn">'+esc(t('b_cancel'))+'</span> '+esc(t('st_cancelling',{date:fmtDate(a.access_until)}));
     return '<span class="pd-badge pro">'+esc(t('b_pro'))+'</span><span class="pd-badge ok">'+esc(t('b_active'))+'</span> '+esc(t(a.recurrence==='yearly'?'st_pro_yr':'st_pro_mo'));
@@ -187,7 +201,7 @@ function doIssue(){
 function handleErr(j,m){
   if(j._status===401){var e=j.error==='session_replaced'?(PRO()?'session_replaced_pro':'session_replaced'):(j.error==='seat_revoked'||j.error==='owner_reverify')?j.error:'session';clear();showLogin(errMsg(e));return;}
   if(j._status===403&&(j.error==='owner_only'||j.error==='pro_only')){m.textContent=errMsg(j.error);m.hidden=false;return;}
-  if(j._status===403){clear();showLogin(errMsg(j.error));return;}
+  if(j._status===403){var bm=(j.error==='beta_revoked'||j.error==='ended')&&(isBetaCode(S.key)||(function(){try{return (JSON.parse(localStorage.getItem('pd_plan')||'null')||{}).beta===1;}catch(e){return false;}})());var msg=bm?(j.error==='beta_revoked'?bt('revoked'):bt('ended')):errMsg(j.error);clear();showLogin(msg);return;}
   m.textContent=errMsg(j.error==='quota_reached'?'quota':j.error);m.hidden=false;
 }
 function refresh(){call('me').then(function(j){if(j._status===200){S.acc=j.account;render();}else handleErr(j,$('#pd-issue-msg'));});}
@@ -360,7 +374,7 @@ function init(){
   load();
   buildEmailLogin();
   if(magicFromHash())return;
-  if(S.token){call('me').then(function(j){if(j._status===200){S.acc=j.account;render();}else{clear();showLogin(j._status===401&&j.error==='session_replaced'?errMsg('session_replaced'):'');}});}
+  if(S.token){call('me').then(function(j){if(j._status===200){S.acc=j.account;render();}else{var bp=null;try{bp=JSON.parse(localStorage.getItem('pd_plan')||'null');}catch(e){}var bmsg=bp&&bp.beta===1&&(j.error==='beta_revoked'||j.error==='ended')?(j.error==='beta_revoked'?bt('revoked'):bt('ended')):'';clear();showLogin(j._status===401&&j.error==='session_replaced'?errMsg('session_replaced'):bmsg);}});}
   else showLogin('');
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();

@@ -26,6 +26,8 @@ export type Account = {
   license_enc?: string | null; logo_path?: string | null; public_id?: string | null; alerts_seen_at?: string | null;
   // 19/12/2026 internal owner account (migration 20261219120000): never re-verified against Gumroad.
   is_internal?: boolean | null;
+  // 29/12/2026 beta access without Gumroad (migration 20261229130000): 30 days from the first login, server-side end date.
+  is_beta?: boolean | null; beta_label?: string | null; beta_activated_at?: string | null; beta_revoked_at?: string | null;
 };
 export type Seat = {
   id: string; account_id: string; label: string; key_hash: string; key_last4: string;
@@ -185,6 +187,21 @@ function randB32(n: number) { const r = crypto.getRandomValues(new Uint8Array(n)
 export const newVerifyId = () => randB32(20);                       // 100 bits
 export const newSeatKey = () => "PDS-" + [0, 1, 2, 3].map(() => randB32(6).toUpperCase()).join("-"); // 120 bits
 const SEAT_KEY_RE = /^PDS-[A-Z2-7]{6}-[A-Z2-7]{6}-[A-Z2-7]{6}-[A-Z2-7]{6}$/;
+// 29/12/2026 beta codes: PDB- prefix, 24 base32 chars = 120 bits (crypto random), stored only as sha256.
+export const BETA_CODE_RE = /^PDB-[A-Z2-7]{6}-[A-Z2-7]{6}-[A-Z2-7]{6}-[A-Z2-7]{6}$/;
+export const BETA_DAYS = 30;
+export const newBetaCode = () => "PDB-" + [0, 1, 2, 3].map(() => randB32(6).toUpperCase()).join("-");
+// Normalise what a pro may type or paste: spaces removed, upper case, unicode dashes turned into "-".
+export function normBetaCode(raw: unknown) {
+  return String(raw ?? "").replace(/[\s\u00a0]+/g, "").replace(/[\u2010-\u2015\u2212]/g, "-").toUpperCase().slice(0, 64);
+}
+type BetaState = { ok: true } | { ok: false; error: "beta_revoked" | "ended" };
+function betaState(a: Account, now: Date): BetaState {
+  if (a.beta_revoked_at) return { ok: false, error: "beta_revoked" };
+  if (a.status === "ended" || a.status === "refunded") return { ok: false, error: "ended" };
+  if (a.access_until && new Date(a.access_until).getTime() <= now.getTime()) return { ok: false, error: "ended" };
+  return { ok: true };
+}
 
 // A configured id may be Gumroad's product_id (e.g. "Qtlp1phQoytjW-w_I-h0Og==") or the short product
 // permalink/id Gumroad shows (e.g. "qwqzjq"); both are matched against product_id, permalink, product_permalink.
@@ -299,6 +316,9 @@ async function summary(store: Store, a: Account, now: Date, seat: Seat | null = 
     recurrence: a.recurrence ?? null, agency_name: a.agency_name ?? "", seats: a.seats,
     quota: { used, limit: pro ? null : QUOTA, period: period(now) }, watch, watch_max: pro ? null : WATCH_MAX, passports,
   };
+  // Beta: tell the browser this is a dated beta access so the stations can honour access_until locally.
+  if (a.is_beta === true) { out.beta = true; out.beta_activated_at = a.beta_activated_at ?? null; out.access_until = a.access_until ?? null; }
+
   if (pro) {
     const members = await store.listSeats(a.id);
     out.seats_used = 1 + members.length;
@@ -332,6 +352,7 @@ export async function handlePing(store: Store, cfg: Cfg, f: Record<string, strin
   if (lk) a = await store.getByHash(await sha256hex(lk));
   if (!a && f.subscription_id) a = await store.bySubscription(f.subscription_id);
   if (a && a.is_internal === true) return "ignored:internal"; // 19/12/2026 internal owner account is never changed by Gumroad events
+  if (a && a.is_beta === true) return "ignored:beta"; // 29/12/2026 beta accounts are never changed by Gumroad events
   const pidPlan = planOf(cfg, f.product_id, f.permalink, f.product_permalink);
   if (!a && !pidPlan) return "ignored:product";
   // 1) Re-read from Gumroad when we have (or can decrypt) the license key.
@@ -472,6 +493,20 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
     return json(200, { status: "ok", ...(await refreshSeen(cfg.seenCfg, cfg.seenStore, now)) }, origin, cfg);
   }
 
+  // 29/12/2026 beta status (no session, read-only, never rotates the session): lets the site close the Pro stations
+  // soon after Marc revokes a beta code, even if the 12 h session token has expired. Body: { beta_code }.
+  if (action === "beta-status") {
+    if (req.method !== "POST") return json(405, { error: "method" }, origin, cfg);
+    let bb: any = {}; try { bb = await req.json(); } catch { /* empty */ }
+    const code = normBetaCode(bb.beta_code);
+    if (!BETA_CODE_RE.test(code)) return json(403, { error: "beta_unknown", active: false }, origin, cfg);
+    const ba = await store.getByHash(await sha256hex(code));
+    if (!ba || ba.is_beta !== true) return json(403, { error: "beta_unknown", active: false }, origin, cfg);
+    const st = betaState(ba, now);
+    if (!st.ok) return json(403, { error: st.error, active: false, access_until: ba.access_until ?? null }, origin, cfg);
+    return json(200, { active: true, plan: ba.plan, access_until: ba.access_until ?? null }, origin, cfg);
+  }
+
   // Fail closed: never sign or read sessions with a weak or missing key.
   if (!secretOk(cfg)) return json(503, { error: "not_configured" }, origin, cfg);
 
@@ -506,6 +541,31 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
   }
 
   if (action === "login") {
+    // 29/12/2026 beta code (no Gumroad, no card): checked only against our own table.
+    const betaIn = normBetaCode(body.license_key);
+    if (betaIn.startsWith("PDB-")) {
+      if (!BETA_CODE_RE.test(betaIn)) return json(400, { error: "bad_key_format" }, origin, cfg);
+      let ba = await store.getByHash(await sha256hex(betaIn));
+      if (!ba || ba.is_beta !== true) return json(403, { error: "invalid" }, origin, cfg);
+      let st = betaState(ba, now);
+      if (!st.ok) {
+        if (st.error === "ended" && ba.status !== "ended" && ba.status !== "refunded") { await store.update(ba.id, { status: "ended" }); }
+        return json(403, { error: st.error, access_until: ba.access_until ?? null }, origin, cfg);
+      }
+      const nonce = crypto.randomUUID();
+      const patch: Partial<Account> = { session_nonce: nonce };
+      if (!ba.beta_activated_at) { // first login starts the 30 days
+        patch.beta_activated_at = now.toISOString();
+        patch.access_until = new Date(now.getTime() + BETA_DAYS * 86400e3).toISOString();
+        patch.status = "active";
+      }
+      await store.update(ba.id, patch);
+      ba = (await store.getById(ba.id))!;
+      st = betaState(ba, now);
+      if (!st.ok) return json(403, { error: st.error, access_until: ba.access_until ?? null }, origin, cfg);
+      const btok = await signToken(cfg.secret, { a: ba.id, n: nonce, exp });
+      return json(200, { token: btok, account: await summary(store, ba, now) }, origin, cfg);
+    }
     const key = clean(body.license_key, 64).toUpperCase();
     if (!/^[A-Z0-9]{8}-[A-Z0-9]{8}-[A-Z0-9]{8}-[A-Z0-9]{8}$/.test(key)) return json(400, { error: "bad_key_format" }, origin, cfg);
     let p: any; try { p = await gumroadVerify(cfg, key); } catch { return json(503, { error: "gumroad_unavailable" }, origin, cfg); }
@@ -542,6 +602,7 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
     let a = await store.getById(seat.account_id);
     if (!a || a.plan !== "pro") return json(403, { error: "seat_revoked_or_unknown" }, origin, cfg);
     const chk = await recheck(a, store, cfg, now, "", true); if (chk instanceof Response) return withCors(chk, origin, cfg); a = chk;
+    if (a.is_beta === true) { const st = betaState(a, now); if (!st.ok) return json(403, { error: st.error, access_until: a.access_until ?? null }, origin, cfg); }
     if (a.status === "ended" || a.status === "refunded") return json(403, { error: a.status, access_until: a.access_until ?? null }, origin, cfg);
     const nonce = crypto.randomUUID();
     await store.updateSeat(seat.id, { session_nonce: nonce, last_login_at: now.toISOString() });
@@ -560,6 +621,14 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
     if (seat.revoked_at) return json(401, { error: "seat_revoked" }, origin, cfg);
     if (seat.session_nonce !== tok.n) return json(401, { error: "session_replaced" }, origin, cfg);
   } else if (!a || a.session_nonce !== tok.n) return json(401, { error: "session_replaced" }, origin, cfg);
+  if (a.is_beta === true) {
+    const st = betaState(a, now);
+    if (!st.ok) {
+      if (st.error === "ended" && a.status !== "ended" && a.status !== "refunded") await store.update(a.id, { status: "ended" });
+      return json(403, { error: st.error, access_until: a.access_until ?? null }, origin, cfg);
+    }
+  }
+
   if (action === "logout") {
     if (seat) await store.updateSeat(seat.id, { session_nonce: null }); else await store.update(a.id, { session_nonce: null });
     return json(200, { ok: true }, origin, cfg);
@@ -787,6 +856,11 @@ function withCors(r: Response, origin: string | null, cfg: Cfg) {
 // Pro: the function opens its sealed copy, so team seats (who never see the key) keep working.
 async function recheck(a: Account, store: Store, cfg: Cfg, now: Date, bodyKey: string, seatLogin: boolean): Promise<Account | Response> {
   if (a.is_internal === true) return a; // 19/12/2026 internal owner: permanent access, no Gumroad recheck
+  if (a.is_beta === true) { // 29/12/2026 beta: never checked against Gumroad; end date and revocation are enforced here
+    const st = betaState(a, now);
+    if (!st.ok && st.error === "ended" && a.status !== "ended" && a.status !== "refunded") { await store.update(a.id, { status: "ended" }); return (await store.getById(a.id))!; }
+    return a;
+  }
   const stale = !a.last_verified_at || now.getTime() - new Date(a.last_verified_at).getTime() > (cfg.reverifyHours ?? 6) * 3600e3;
   const passedEnd = a.access_until && new Date(a.access_until).getTime() <= now.getTime();
   const trialOver = a.plan === "starter" && a.status === "trial" && a.sale_timestamp && decide({ sale_timestamp: a.sale_timestamp }, now).status !== "trial";
