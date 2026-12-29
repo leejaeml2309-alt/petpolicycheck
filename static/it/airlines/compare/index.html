@@ -112,7 +112,7 @@
 </script>
 <!-- End Meta Pixel Code -->
 <link rel="stylesheet" href="/assets/css/pcc2-theme.css?v=20261226hdr2">
-<link rel="stylesheet" href="/assets/css/pcc-lot1a.css?v=20261229a">
+<link rel="stylesheet" href="/assets/css/pcc-lot1a.css?v=20261229pcc2">
 </head>
 <body class="v-c pcc2-theme pcc2-l3">
 <a class="skip" data-i18n="site.skip" href="#main">Vai al contenuto</a>
@@ -129,24 +129,12 @@ m.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});
 m.addEventListener('focusout',function(e){var r=e.relatedTarget;if(m.classList.contains('open')&&r&&!m.contains(r)&&T.indexOf(r)<0)set(false)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init()})();</script><main class="wrap pj3" id="main">
 <link rel="stylesheet" href="/assets/css/airlines-comparator.css?v=20261201cmp10">
-<link rel="stylesheet" href="/assets/css/pcc2-lot1.css?v=20261225mob">
+<link rel="stylesheet" href="/assets/css/pcc2-lot1.css?v=20261229pcc2">
 <section class="wrap" id="ppc-compare">
 <p class="eyebrow" data-i18n="compare.eyebrow">Compagnie aeree · Comparatore</p>
 <h1 id="comparator-heading" data-i18n="compare.h1">Comparatore di tariffe e cabina delle compagnie</h1>
 <p class="sub cmp-lead" data-i18n="compare.ui.sub">Scegliete 2 o 3 compagnie, indicate le misure del trasportino e verificate se entra sotto il sedile — in scala.</p>
 <section class="tqa-card tqa-answer" aria-label="Risposta breve"><div class="tqa-direct"><p><span class="tqa-tag">Risposta breve</span> Questo comparatore gratuito permette di confrontare 2 o 3 di 70+ compagnie aeree fianco a fianco: tariffe in cabina, limiti di peso, dimensioni sotto il sedile e opzioni in stiva da fonti ufficiali.</p></div></section>
-<div class="cmp-selected" id="cmpSelected"></div>
-
-<div class="cmp-picker" id="cmpPicker" hidden>
-  <div class="cmp-filters">
-    <div class="cmp-search">
-      <label class="sr" for="fQ" data-i18n="compare.ui.search">Cerca compagnia</label>
-      <input type="search" id="fQ" autocomplete="off" spellcheck="false" placeholder="Cerca per nome" data-i18n-ph="compare.ui.search.ph" aria-label="Cerca compagnia" data-i18n-aria="compare.ui.search">
-    </div>
-    <div class="cmp-pills" id="cmpPills" role="group"></div>
-  </div>
-  <div class="cmp-planes" id="cmpPlanes"></div>
-</div>
 
 <div class="cmp-bar" id="cmpBar">
   <span class="cmp-bar__lbl" data-i18n="compare.ui.carrier">Misure del trasportino</span>
@@ -174,6 +162,19 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
       <button type="button" id="cWlb" data-i18n="compare.ui.lb">lb</button>
     </div>
   </div>
+</div>
+
+<div class="cmp-selected" id="cmpSelected"></div>
+
+<div class="cmp-picker" id="cmpPicker" hidden>
+  <div class="cmp-filters">
+    <div class="cmp-search">
+      <label class="sr" for="fQ" data-i18n="compare.ui.search">Cerca compagnia</label>
+      <input type="search" id="fQ" autocomplete="off" spellcheck="false" placeholder="Cerca per nome" data-i18n-ph="compare.ui.search.ph" aria-label="Cerca compagnia" data-i18n-aria="compare.ui.search">
+    </div>
+    <div class="cmp-pills" id="cmpPills" role="group"></div>
+  </div>
+  <div class="cmp-planes" id="cmpPlanes"></div>
 </div>
 
 <div class="cmp-tabs" id="cmpTabs"></div>
