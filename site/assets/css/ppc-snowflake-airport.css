@@ -173,7 +173,7 @@ html.sf-lock,html.sf-lock body{overflow:hidden}
 .sf-svg--stars .sf-conc{fill:var(--sc,#d9b765);font-size:15px;letter-spacing:1.8px}
 .sf-svg--stars .sf-gate{fill:var(--sc,#b9973f)}
 .sf-svg--stars .sf-jet{stroke:var(--sc,#5d79a6);opacity:.55}
-.sf-svg--stars .sf-lab{font-size:36.0px}.sf-svg--stars .sf-gate{font-size:25.2px}
+.sf-svg--stars .sf-lab{font-size:var(--sf-name-size,42.6px)}.sf-svg--stars .sf-gate{font-size:var(--sf-gate-size,31.524px)}
 /* WDDE-210 (2026-12-24): 67 live airlines, stacked stars, suspended-service marker (Virgin Atlantic). */
 .sf-legend .k-susp{background:#0c1b33;border:2px dashed #ff8a7a;box-sizing:border-box}
 .sf-plane.is-susp .sf-pad{stroke:#ff8a7a;stroke-width:2.4;stroke-dasharray:3.2 2.4}
@@ -434,7 +434,9 @@ html body main#main #sf-vp > .sf-zones.sf-zones--map .sf-zones__t {
   overflow-wrap: normal;
   word-break: normal;
   white-space: normal;
-  background: rgba(8, 20, 38, .94);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
   pointer-events: none;
 }
 html body main#main .sf-svg--stars .sf-hall-c {
