@@ -158,6 +158,29 @@ function render(){
     var th=$('#pd-tools-h');if(th)th.textContent=t('pro_tools');}
   $('#pd-who').textContent=pro?(OWNER()?t('who_owner',{email:a.email_masked||'—',last4:a.license_last4,used:a.seats_used,max:a.seats}):t('who_member',{label:a.seat_label||'',agency:a.agency_name||'—'}))
     :t('who',{email:a.email_masked||'—',last4:a.license_last4});
+  /* Beta accounts have no Gumroad subscription or license key. */
+  var betaLink=document.querySelector('.pd-statusbar a[href*="gumroad.com/library"]');
+  if(betaLink&&betaLink._beforeBeta){
+    var beforeBeta=betaLink._beforeBeta;
+    if(beforeBeta.hidden)betaLink.setAttribute('hidden','');else betaLink.removeAttribute('hidden');
+    if(beforeBeta.style===null)betaLink.removeAttribute('style');else betaLink.setAttribute('style',beforeBeta.style);
+    betaLink._beforeBeta=null;
+    if(pro)betaLink.hidden=!OWNER();
+  }
+  if(a.beta===true){
+    var betaSeats={
+      en:['1 seat','{n} seats'],fr:['1 poste','{n} postes'],es:['1 puesto','{n} puestos'],
+      de:['1 Platz','{n} Plätze'],it:['1 postazione','{n} postazioni'],ja:['1席','{n}席'],ko:['1좌석','{n}좌석']
+    };
+    var seatN=pro?Number(a.seats):1;
+    if(!seatN||seatN<1)seatN=1;
+    $('#pd-who').textContent=(betaSeats[L]||betaSeats[document.documentElement.lang]||betaSeats.en)[seatN===1?0:1].replace('{n}',String(seatN));
+    if(betaLink){
+      betaLink._beforeBeta={hidden:pro?false:betaLink.hasAttribute('hidden'),style:betaLink.getAttribute('style')};
+      betaLink.hidden=true;
+      betaLink.style.setProperty('display','none','important');
+    }
+  }
   $('#pd-agency').value=a.agency_name||'';$('#pd-agency').disabled=pro&&!OWNER();$('#pd-save-agency').hidden=pro&&!OWNER();
   var q=a.quota,bar=$('#pd-quota-bar');
   if(q.limit===null){$('#pd-quota').textContent=t('quota_pro',{used:q.used});bar.parentNode.hidden=true;if($('#pd-issue')){$('#pd-issue').disabled=false;$('#pd-quota-full').hidden=true;}}

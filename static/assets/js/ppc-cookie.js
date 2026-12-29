@@ -179,4 +179,4 @@
 })();
 
 /* Line 8 Pro Stations loader (2026-12-29): lights up /hub/ & metro Line 8 + unlocks 6 Pro stations when active, shows compact non-intrusive teaser when logged out. */
-(function(){var d=document;if(d.querySelector('script[src*="pcc-pro-stations.js"]'))return;var sc=d.createElement('script');sc.src='/assets/js/pcc-pro-stations.js?v=20261229pro1';sc.async=true;(d.head||d.documentElement).appendChild(sc);})();
+(function(){var d=document;if(d.querySelector('script[src*="pcc-pro-stations.js"]'))return;var sc=d.createElement('script');sc.src='/assets/js/pcc-pro-stations.js?v=20261229pro2';sc.async=true;(d.head||d.documentElement).appendChild(sc);})();
