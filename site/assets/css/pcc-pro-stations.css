@@ -974,3 +974,58 @@ html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station#pcc-pr
     overflow-wrap: anywhere;
   }
 }
+
+/* Country and airport lists: stack each detail under its heading on narrow screens. */
+@media (max-width: 700px) {
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-country,#pcc-pro-airport) .pcc-pro-tbl-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-country,#pcc-pro-airport) .pcc-pro-tbl-wrap table.pcc-pro-tbl,
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-country,#pcc-pro-airport) .pcc-pro-tbl-wrap table.pcc-pro-tbl tbody {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-country,#pcc-pro-airport) .pcc-pro-tbl-wrap table.pcc-pro-tbl thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-country,#pcc-pro-airport) .pcc-pro-tbl-wrap table.pcc-pro-tbl tbody tr {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #b6bde3;
+    border-bottom: 0;
+    background: #fff;
+  }
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-country,#pcc-pro-airport) .pcc-pro-tbl-wrap table.pcc-pro-tbl tbody tr:last-child {
+    border-bottom: 1px solid #b6bde3;
+  }
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-country,#pcc-pro-airport) .pcc-pro-tbl-wrap table.pcc-pro-tbl tbody td {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+    border: 0 !important;
+    padding: 10px 12px 4px;
+    overflow-wrap: break-word;
+    word-break: normal;
+    hyphens: manual;
+  }
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-country,#pcc-pro-airport) .pcc-pro-tbl-wrap table.pcc-pro-tbl tbody td + td {
+    padding-top: 0;
+    padding-bottom: 10px;
+  }
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station#pcc-pro-country .pcc-pro-tbl-wrap table.pcc-pro-tbl tbody td + td {
+    font-size: .86rem;
+    line-height: 1.5;
+  }
+}
