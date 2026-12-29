@@ -951,7 +951,7 @@ def render_map_page(mcfg: dict, lang: str) -> str:
     assert n == 1, f"Failed to replace <main> in {lang}/{slug}-map"
 
     out = re.sub(r'ppc-metro\.js\?v=[A-Za-z0-9._-]+', 'ppc-metro.js?v=20261224lota', out)
-    out = re.sub(r'pcc2-theme\.css\?v=[A-Za-z0-9._-]+', 'pcc2-theme.css?v=20261224hero3', out)
+    out = re.sub(r'pcc2-theme\.css\?v=[A-Za-z0-9._-]+', 'pcc2-theme.css?v=20261230tables1', out)
     return out
 
 
