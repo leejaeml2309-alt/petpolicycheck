@@ -598,3 +598,317 @@ html body main#main #cc-pane-have label.chk[for="fSoft"] {
 html body main#main #cc-pane-have label.chk[for="fSoft"] > span {
   background: transparent !important;
 }
+
+/* === 2026-12-29 v2: Line 8 full-width royal-indigo header banner === */
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0;
+  grid-column: 1 / -1;
+  margin: 28px auto 96px !important;
+  padding: 6px 22px 24px !important;
+  background: #f7f4ec !important;
+  border: 2px solid #404fa9 !important;
+  border-radius: 0 !important;
+  clip-path: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px) !important;
+  isolation: isolate !important;
+  text-align: left;
+}
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport)::before {
+  content: "" !important; display: block !important;
+  position: absolute !important; inset: 3px !important;
+  background: #e8c468 !important; border: 0 !important;
+  z-index: -2 !important; pointer-events: none !important;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px) !important;
+}
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport)::after {
+  content: "" !important; display: block !important;
+  position: absolute !important; inset: 5px !important;
+  background: #f7f4ec !important; border: 0 !important;
+  z-index: -1 !important; pointer-events: none !important;
+  clip-path: polygon(9px 0, calc(100% - 9px) 0, 100% 9px, 100% calc(100% - 9px), calc(100% - 9px) 100%, 9px 100%, 0 calc(100% - 9px), 0 9px) !important;
+}
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) > * { position: relative; z-index: 2; }
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) > div.pcc-pro-station__hd {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  margin: 0 -16px 18px !important;
+  padding: 20px 20px 18px !important;
+  background: linear-gradient(135deg, #243382 0%, #2f3e9e 55%, #404fa9 100%) !important;
+  border: 0 !important;
+  border-bottom: 3px solid #e8c468 !important;
+  box-shadow: inset 0 -6px 0 -5px rgba(255, 243, 190, 0.65) !important;
+  border-radius: 0 !important;
+  clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%, 0 8px) !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-station__hd .pcc-pro-station__title {
+  margin: 0 !important;
+  font-size: 1.25rem !important;
+  line-height: 1.3 !important;
+  font-weight: 800 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-shadow: none !important;
+  overflow-wrap: anywhere;
+}
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) :is(h1,h2,h3,h4,.pcc-pro-station__title)::before,
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) :is(h1,h2,h3,h4,.pcc-pro-station__title)::after {
+  content: none !important;
+  display: none !important;
+  background: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+}
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-station__hd span.pcc-pro-badge,
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-station__hd span.pcc-pro-badge.pcc-pro-badge--gold {
+  display: inline-flex !important;
+  padding: 5px 11px !important;
+  background: #081a38 !important;
+  color: #f5dc96 !important;
+  -webkit-text-fill-color: #f5dc96 !important;
+  border: 1.5px solid #e8c468 !important;
+  border-top: 1.5px solid #e8c468 !important;
+  border-bottom: 1.5px solid #e8c468 !important;
+  border-radius: 6px !important;
+  clip-path: none !important;
+  font-weight: 800 !important;
+  white-space: normal;
+}
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-station__hd span.pcc-pro-brand-chip {
+  display: inline-flex !important;
+  flex: 0 1 auto;
+  margin-left: auto;
+  padding: 6px 12px !important;
+  background: #081a38 !important;
+  color: #f5dc96 !important;
+  -webkit-text-fill-color: #f5dc96 !important;
+  border: 1.5px solid #e8c468 !important;
+  border-top: 1.5px solid #e8c468 !important;
+  border-bottom: 1.5px solid #e8c468 !important;
+  border-radius: 6px !important;
+  overflow-wrap: anywhere;
+}
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-station__hd span.pcc-pro-brand-chip span {
+  background: transparent !important;
+  color: #f5dc96 !important;
+  -webkit-text-fill-color: #f5dc96 !important;
+  font-weight: 700 !important;
+}
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-station__sub,
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-teaser__copy,
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-teaser__copy span {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  font-size: .92rem !important;
+  line-height: 1.5 !important;
+}
+
+/* Complete four-sided borders for every Pro button and tab */
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-btn,
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-btn.pcc-pro-btn--navy,
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-tab.is-active {
+  border: 1.5px solid #e8c468 !important;
+  border-top: 1.5px solid #e8c468 !important;
+  border-bottom: 1.5px solid #e8c468 !important;
+  border-left: 1.5px solid #e8c468 !important;
+  border-right: 1.5px solid #e8c468 !important;
+  border-radius: 6px !important;
+  clip-path: none !important;
+  box-shadow: 0 0 0 1px #243382 !important;
+  min-height: 36px;
+}
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-btn:not(.pcc-pro-btn--ghost):not(.pcc-pro-btn--navy) {
+  background: #404fa9 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-btn--ghost,
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-btn.pcc-pro-btn--ghost,
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-tab,
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) [data-rm-leg],
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) [data-rm-sc] {
+  background: #ffffff !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #2f3e9e !important;
+  border-top: 1.5px solid #2f3e9e !important;
+  border-bottom: 1.5px solid #2f3e9e !important;
+  border-left: 1.5px solid #2f3e9e !important;
+  border-right: 1.5px solid #2f3e9e !important;
+  border-radius: 6px !important;
+  clip-path: none !important;
+  box-shadow: none !important;
+  min-height: 32px;
+  min-width: 32px;
+}
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-tab.pcc-pro-tab.is-active {
+  background: #404fa9 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1.5px solid #243382 !important;
+  border-top: 1.5px solid #243382 !important;
+  border-bottom: 1.5px solid #243382 !important;
+  border-radius: 6px !important;
+}
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-btn--ghost:hover,
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-tab:not(.is-active):hover {
+  background: #e8ebfa !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport):is(section) :is(button,a,input,select):focus-visible {
+  outline: 3px solid #061c3d !important;
+  outline-offset: 2px;
+}
+
+/* High-contrast body fields and tables */
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-fld > span,
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-fld > label,
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) label.pcc-pro-chk,
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) label.pcc-pro-chk span {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  font-weight: 700 !important;
+}
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-fld > span { font-size: .8rem !important; }
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-fld input,
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-fld select {
+  background: #ffffff !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #2f3e9e !important;
+  border-top: 1.5px solid #2f3e9e !important;
+  border-bottom: 1.5px solid #2f3e9e !important;
+  border-radius: 6px !important;
+  min-height: 40px;
+  max-width: 100%;
+}
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-card {
+  border: 1.5px solid #8b9ce2 !important;
+  background: #ffffff !important;
+  border-radius: 6px !important;
+}
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-tbl-wrap table.pcc-pro-tbl th {
+  background: #243382 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  border: 1px solid #243382 !important;
+  white-space: normal;
+}
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-tbl-wrap table.pcc-pro-tbl td {
+  background: #ffffff !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1px solid #b6bde3 !important;
+  overflow-wrap: anywhere;
+}
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-tbl-wrap table.pcc-pro-tbl tr.is-chargeable td {
+  background: #fff0c2 !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  font-weight: 800 !important;
+}
+html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) a:not(.pcc-pro-btn) {
+  color: #123b8c !important;
+  -webkit-text-fill-color: #123b8c !important;
+  font-weight: 600;
+}
+
+@media (max-width: 900px) {
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+  }
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-tabs > * {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+}
+@media (max-width: 640px) {
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) { padding: 6px 14px 18px !important; }
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) > div.pcc-pro-station__hd {
+    margin: 0 -8px 14px !important;
+    padding: 16px 13px 14px !important;
+  }
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-station__hd .pcc-pro-station__title { font-size: 1.12rem !important; }
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-station__hd span.pcc-pro-brand-chip { margin-left: 0; }
+}
+
+/* Clearance above the fixed Pet Desk Pro bottom bar */
+@media screen {
+  html body:has(#ppc-pro-bar),
+  html.ppc-pro body:has(#ppc-pro-bar) {
+    padding-bottom: 96px !important;
+  }
+  html body:has(#ppc-pro-bar) {
+    scroll-padding-bottom: 96px;
+  }
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) {
+    margin-bottom: 96px !important;
+    scroll-margin-bottom: 96px;
+    scroll-margin-top: 120px;
+  }
+  html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) :is(button,a,input,select) { scroll-margin-bottom: 96px; }
+}
+
+/* Compare Pro: keep 4–5 airline cards readable instead of squeezing them into narrow columns.
+   The existing free 2–3 airline layout and mobile single-card tabs remain unchanged. */
+@media (min-width: 721px) {
+ html body main#main #ppc-compare #cmpBoard.cmp-board:has(> .cmp-col:nth-child(4)) {
+   grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+   max-width: 100%;
+ }
+}
+@media (min-width: 1000px) {
+ html body main#main #ppc-compare #cmpBoard.cmp-board:has(> .cmp-col:nth-child(5)) {
+   grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+ }
+}
+@media (min-width: 721px) {
+ html body main#main #ppc-compare #cmpBoard:has(> .cmp-col:nth-child(4)) > .cmp-col {
+   min-width: 0;
+   width: auto;
+   max-width: 100%;
+   box-sizing: border-box;
+ }
+ html body main#main #ppc-compare #cmpBoard:has(> .cmp-col:nth-child(4)) .cmp-col__hd {
+   flex-wrap: wrap;
+ }
+}
+@media (min-width: 901px) {
+ html body main#main section.pcc-pro-panel.pcc-pro-station > .pcc-pro-station__hd {
+   flex-wrap: nowrap;
+ }
+ html body main#main section.pcc-pro-panel.pcc-pro-station > .pcc-pro-station__hd > .pcc-pro-station__title-wrap {
+   flex: 1 1 auto;
+ }
+ html body main#main section.pcc-pro-panel.pcc-pro-station .pcc-pro-station__hd .pcc-pro-station__title {
+   overflow-wrap: normal;
+   flex: 1 1 280px;
+ }
+}
+
+@media (min-width: 901px) {
+ html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) > div.pcc-pro-station__hd {
+   display: grid !important;
+   grid-template-columns: minmax(0, 1fr) auto;
+   align-items: center;
+ }
+ html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) > div.pcc-pro-station__hd > .pcc-pro-station__title-wrap {
+   width: auto;
+   min-width: 0;
+   grid-column: 1;
+ }
+ html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) > div.pcc-pro-station__hd > :not(.pcc-pro-station__title-wrap) {
+   grid-column: 2;
+   justify-self: end;
+ }
+}

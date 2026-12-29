@@ -80,7 +80,7 @@
   if (!D.querySelector('link[href*="pcc-pro-stations.css"]')) {
     var lk = D.createElement('link');
     lk.rel = 'stylesheet';
-    lk.href = '/assets/css/pcc-pro-stations.css?v=20261229l8';
+    lk.href = '/assets/css/pcc-pro-stations.css?v=20261229l8v2';
     (D.head || H).appendChild(lk);
   }
 
@@ -675,12 +675,14 @@
     sec.className = 'pcc-pro-panel pcc-pro-station pcc-pro-teaser';
     sec.setAttribute('aria-label', tr(titleKey));
     sec.innerHTML =
-      '<div class="pcc-pro-teaser__row">' +
-        '<div class="pcc-pro-teaser__copy">' +
+      '<div class="pcc-pro-station__hd">' +
+        '<div class="pcc-pro-station__title-wrap">' +
           '<span class="pcc-pro-badge" translate="no">' + esc(tr('line8')) + '</span>' +
-          '<strong>' + esc(tr(titleKey)) + '</strong>' +
-          '<span>' + esc(tr(teaserKey)) + '</span>' +
+          '<strong class="pcc-pro-station__title">' + esc(tr(titleKey)) + '</strong>' +
         '</div>' +
+      '</div>' +
+      '<div class="pcc-pro-teaser__row">' +
+        '<div class="pcc-pro-teaser__copy"><span>' + esc(tr(teaserKey)) + '</span></div>' +
         '<a class="pcc-pro-btn" href="' + esc(PFX + '/pro/') + '">' + esc(tr('unlockCta')) + '</a>' +
       '</div>';
     return sec;
@@ -722,6 +724,45 @@
     { iata: 'LIS', city: 'Lisbon', country: 'Portugal', guide: '/countries/portugal.html', airport: '/airport/LIS/', rule: 'DGAV Traveller Entry Point notice required 48h prior if clearing customs in Lisbon.' }
   ];
 
+  /* Keep every Pro panel below the page H1 and the main free tool/content. */
+  function placeBelowFreeContent(panel, kind) {
+    var main = D.querySelector('main#main') || D.querySelector('main') || D.body;
+    function after(el) { if (el && el.parentNode) { el.parentNode.insertBefore(panel, el.nextSibling); return true; } return false; }
+    function before(el) { if (el && el.parentNode) { el.parentNode.insertBefore(panel, el); return true; } return false; }
+    if (kind === 'planner') {
+      var pl = D.getElementById('pl2-app');
+      if (pl && after(pl)) return;
+    } else if (kind === 'compare') {
+      var cmp = D.getElementById('ppc-compare') || D.getElementById('cmp-app');
+      if (cmp && after(cmp)) return;
+    } else if (kind === 'passport') {
+      var pp = D.getElementById('ppc-passport');
+      if (pp) { pp.appendChild(panel); return; }
+    } else if (kind === 'country') {
+      /* Below the hero, the 30-second summary and the main entry rules. */
+      var h1 = main.querySelector('h1');
+      var primary = main.querySelector('#federal') || main.querySelector('#quick-summary-30s');
+      while (primary && primary.parentNode !== main && primary.parentNode !== D.body) primary = primary.parentNode;
+      if (primary && primary.parentNode === main && (!h1 || (h1.compareDocumentPosition(primary) & 4) || primary.contains(h1))) {
+        after(primary); return;
+      }
+      var ticket = main.querySelector('.bp-ticket');
+      if (ticket && after(ticket)) return;
+    } else if (kind === 'airport') {
+      /* Below the airport map and the free terminal, relief-area and vet information. */
+      var disc = null;
+      for (var i = 0; i < main.children.length; i++) {
+        if (main.children[i].classList.contains('airport-disclaimer')) { disc = main.children[i]; break; }
+      }
+      if (disc && before(disc)) return;
+      var layouts = main.querySelectorAll('.airport-layout');
+      var last = layouts.length ? layouts[layouts.length - 1] : null;
+      while (last && last.parentNode !== main && last.parentNode !== D.body) last = last.parentNode;
+      if (last && after(last)) return;
+    }
+    main.appendChild(panel);
+  }
+
   /* === STATION 1: PLANNER PRO (/planner/) === */
   function initPlannerPro() {
     var root = D.getElementById('pl2-app') || D.querySelector('main#main');
@@ -730,7 +771,7 @@
     if (!ACTIVE) {
       var teaser = buildTeaser('plTitle', 'plTeaser');
       teaser.id = 'pcc-pro-planner';
-      root.parentNode.insertBefore(teaser, root);
+      placeBelowFreeContent(teaser, 'planner');
       return;
     }
 
@@ -779,7 +820,7 @@
         '</tr></thead><tbody id="pcc-pro-pl-scens"></tbody></table></div>' +
       '</div>';
 
-    root.parentNode.insertBefore(sec, root);
+    placeBelowFreeContent(sec, 'planner');
 
     function currentFromTo() {
       var fEl = D.getElementById('pl2-from');
@@ -886,7 +927,7 @@
     if (!ACTIVE) {
       var teaser = buildTeaser('cmpTitle', 'cmpTeaser');
       teaser.id = 'pcc-pro-compare';
-      target.parentNode.insertBefore(teaser, target);
+      placeBelowFreeContent(teaser, 'compare');
       return;
     }
 
@@ -926,7 +967,7 @@
       '</div>' +
       '<div id="pcc-pro-cmp-chips" class="pcc-pro-actions" style="margin-top:8px"></div>';
 
-    target.parentNode.insertBefore(sec, target);
+    placeBelowFreeContent(sec, 'compare');
 
     function parseMaxKg(a) {
       if (a.cabin_max_kg != null && !isNaN(+a.cabin_max_kg)) return +a.cabin_max_kg;
@@ -1117,7 +1158,7 @@
     if (!ACTIVE) {
       var teaser = buildTeaser('passTitle', 'passTeaser');
       teaser.id = 'pcc-pro-passport';
-      host.insertBefore(teaser, host.firstChild);
+      placeBelowFreeContent(teaser, 'passport');
       return;
     }
 
@@ -1170,7 +1211,7 @@
         '<button type="button" class="pcc-pro-btn pcc-pro-btn--navy" id="pcc-pro-pp-pdf">' + esc(tr('passExport')) + '</button>' +
       '</div>';
 
-    host.insertBefore(sec, host.firstChild);
+    placeBelowFreeContent(sec, 'passport');
 
     function persistPets() {
       try { localStorage.setItem('pcc_pro_pets', JSON.stringify(pets)); } catch (e) {}
@@ -1266,9 +1307,7 @@
     if (!ACTIVE) {
       var teaser = buildTeaser('cgTitle', 'cgTeaser');
       teaser.id = 'pcc-pro-country';
-      var firstSec = main.querySelector('section, article, .hero');
-      if (firstSec && firstSec.nextSibling) main.insertBefore(teaser, firstSec.nextSibling);
-      else main.insertBefore(teaser, main.firstChild);
+      placeBelowFreeContent(teaser, 'country');
       return;
     }
 
@@ -1321,9 +1360,7 @@
         '<span class="pcc-pro-status" id="pcc-pro-cg-msg"></span>' +
       '</div>';
 
-    var firstSec = main.querySelector('section, article, .hero');
-    if (firstSec && firstSec.nextSibling) main.insertBefore(sec, firstSec.nextSibling);
-    else main.insertBefore(sec, main.firstChild);
+    placeBelowFreeContent(sec, 'country');
 
     D.getElementById('pcc-pro-cg-copy').addEventListener('click', function () {
       var h1 = (D.querySelector('h1') && D.querySelector('h1').textContent.trim()) || D.title;
@@ -1343,9 +1380,7 @@
     if (!ACTIVE) {
       var teaser = buildTeaser('apTitle', 'apTeaser');
       teaser.id = 'pcc-pro-airport';
-      var hero = main.querySelector('.airport-hero, section');
-      if (hero && hero.nextSibling) main.insertBefore(teaser, hero.nextSibling);
-      else main.insertBefore(teaser, main.firstChild);
+      placeBelowFreeContent(teaser, 'airport');
       return;
     }
 
@@ -1399,9 +1434,7 @@
         '<span class="pcc-pro-status" id="pcc-pro-ap-msg"></span>' +
       '</div>';
 
-    var hero = main.querySelector('.airport-hero, section');
-    if (hero && hero.nextSibling) main.insertBefore(sec, hero.nextSibling);
-    else main.insertBefore(sec, main.firstChild);
+    placeBelowFreeContent(sec, 'airport');
 
     D.getElementById('pcc-pro-ap-copy').addEventListener('click', function () {
       var txt = (iata ? iata + ' Airport Pet Briefing\n' : '') + items.map(function (it) { return '- ' + it.title + ': ' + it.detail; }).join('\n');
