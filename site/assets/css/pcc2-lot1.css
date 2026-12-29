@@ -1559,3 +1559,51 @@ body.pcc2-mil .pcc2-mil-hall__arr {
     grid-template-columns: 1fr;
   }
 }
+
+/* /military/ 3D khaki wheel: readable, centered SVG labels without underlines */
+html body.pcc2-mil main#main #military-hub.pcc2-mil-hub-sec .pcc2-cal-rosace.pcc2-cal-rosace--mil-3d svg.pcc2-cal-svg text {
+  text-anchor: middle !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+}
+html body.pcc2-mil main#main #military-hub.pcc2-mil-hub-sec .pcc2-cal-rosace.pcc2-cal-rosace--mil-3d svg.pcc2-cal-svg a.pcc-rosace-link text.pcc-center-kicker {
+  fill: #e8c468 !important;
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+  font-weight: 800 !important;
+  text-anchor: middle !important;
+}
+html body.pcc2-mil main#main #military-hub.pcc2-mil-hub-sec .pcc2-cal-rosace.pcc2-cal-rosace--mil-3d svg.pcc2-cal-svg a.pcc-rosace-link text.pcc-center-title {
+  fill: #ffffff !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-weight: 800 !important;
+  text-anchor: middle !important;
+}
+html body.pcc2-mil main#main #military-hub.pcc2-mil-hub-sec .pcc2-cal-rosace.pcc2-cal-rosace--mil-3d svg.pcc2-cal-svg a.pcc-rosace-link text.pcc-center-cta {
+  fill: #e8d9b5 !important;
+  color: #e8d9b5 !important;
+  -webkit-text-fill-color: #e8d9b5 !important;
+  font-weight: 700 !important;
+  text-anchor: middle !important;
+}
+html body.pcc2-mil main#main #military-hub.pcc2-mil-hub-sec .pcc2-cal-rosace.pcc2-cal-rosace--mil-3d svg.pcc2-cal-svg a.pcc-rosace-link text.pcc-code {
+  fill: #f5dc96 !important;
+  color: #f5dc96 !important;
+  -webkit-text-fill-color: #f5dc96 !important;
+  font-weight: 800 !important;
+  text-anchor: middle !important;
+  dominant-baseline: central !important;
+  alignment-baseline: central !important;
+  /* Offset relative to each badge circle while preserving the group centering transform from JS. */
+  translate: 0 -8px !important;
+}
+html body.pcc2-mil main#main #military-hub.pcc2-mil-hub-sec .pcc2-cal-rosace.pcc2-cal-rosace--mil-3d svg.pcc2-cal-svg a,
+html body.pcc2-mil main#main #military-hub.pcc2-mil-hub-sec .pcc2-cal-rosace.pcc2-cal-rosace--mil-3d svg.pcc2-cal-svg a:hover,
+html body.pcc2-mil main#main #military-hub.pcc2-mil-hub-sec .pcc2-cal-rosace.pcc2-cal-rosace--mil-3d svg.pcc2-cal-svg a:focus,
+html body.pcc2-mil main#main #military-hub.pcc2-mil-hub-sec .pcc2-cal-rosace.pcc2-cal-rosace--mil-3d svg.pcc2-cal-svg a:active,
+html body.pcc2-mil main#main #military-hub.pcc2-mil-hub-sec .pcc2-cal-rosace.pcc2-cal-rosace--mil-3d svg.pcc2-cal-svg a:visited,
+html body.pcc2-mil main#main #military-hub.pcc2-mil-hub-sec .pcc2-cal-rosace.pcc2-cal-rosace--mil-3d svg.pcc2-cal-svg text,
+html body.pcc2-mil main#main #military-hub.pcc2-mil-hub-sec .pcc2-cal-rosace.pcc2-cal-rosace--mil-3d svg.pcc2-cal-svg a * {
+  text-decoration: none !important;
+  text-decoration-line: none !important;
+}
