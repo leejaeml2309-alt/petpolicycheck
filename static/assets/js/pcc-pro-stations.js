@@ -96,7 +96,7 @@
       exportPdf: 'Export Client PDF',
       copyBtn: 'Copy summary',
       copied: 'Copied ✓',
-      deskAlerts: 'Open Desk Rule Alerts →',
+      deskAlerts: 'Open the Pet Desk →',
       plTitle: 'Planner Pro — Multi-Stop Transit & Scenarios',
       plSub: 'Build multi-leg transit routes, review layover pet rules, compare 2–3 saved scenarios, and export a branded Client PDF.',
       plTeaser: 'Unlock multi-stop transit routing, layover pet rules, 2–3 scenario comparisons, and branded Client PDF exports.',
@@ -107,7 +107,7 @@
       plScenHead: 'Saved Route Scenarios (side-by-side)',
       plColRoute: 'Route',
       plColLegs: 'Legs',
-      plColCost: 'Est. Cost',
+      plColCost: 'Cost',
       plColTransit: 'Transit Constraints',
       plRemove: 'Remove',
       cmpTitle: 'Compare Pro — 5 Airlines & Advanced Filters',
@@ -116,11 +116,11 @@
       cmpCargo: 'Cargo / AVIH available',
       cmpBrachy: 'Brachycephalic policy',
       cmpBrachyAll: 'All policies',
-      cmpBrachyOk: 'Allowed (cabin or cargo)',
-      cmpBrachyNoBan: 'No full ban listed',
+      cmpBrachyOk: 'Snub-nosed accepted in cabin',
+      cmpBrachyNoBan: 'No full ban published (cabin or hold)',
       cmpWeight: 'Exact pet + carrier weight',
       cmpMatches: '{n} matching airlines',
-      cmpApply5: 'Compare top 5 matches',
+      cmpApply5: 'Compare 5 matches',
       fitTitle: 'Carrier Fit Pro — Cargo Volumetric Weight & IATA Sheet',
       fitSub: 'Calculate IATA cargo volumetric weight (L × W × H / 6000) vs. actual weight and export a branded IATA measurement sheet.',
       fitTeaser: 'Unlock IATA cargo volumetric weight (L × W × H / 6000) & chargeable weight calculator + exportable IATA measurement sheet.',
@@ -148,19 +148,71 @@
       passRabies: 'Rabies vaccine date',
       passTiter: 'FAVN titer date',
       passExport: 'Export Client-Ready PDF Dossier',
-      cgTitle: 'Country Guides Pro — Official Authorities & Rule-Change Alerts',
-      cgSub: 'Verified government authorities and border veterinary links extracted directly from this guide, plus live Desk rule-change alerts.',
-      cgTeaser: 'Unlock quick-access Official Authorities & Border Vet Contacts table + Rule-Change Alerts check.',
+      cgTitle: 'Country Guides Pro — Official Authorities & Links',
+      cgSub: 'Verified government authorities and border veterinary links extracted directly from this guide. This station does not send rule-change alerts; the button below opens your Pet Desk.',
+      cgTeaser: 'Unlock a quick-access table of the official authorities and border veterinary links listed on this guide.',
       cgAuthority: 'Official Authority / Resource',
       cgDomain: 'Verified Domain',
-      cgAlertBadge: 'Rule-Change Monitor active',
+      cgAlertBadge: 'Official links from this guide',
       cgLastCheck: 'Verified on this page',
-      apTitle: 'Airports Pro — Cargo / BIP / Vet Contacts & Corridor Alerts',
-      apSub: 'Verified airport vet, pet relief, cargo/BIP references extracted from this hub guide, plus Corridor Alerts.',
-      apTeaser: 'Unlock quick-access Airport Cargo / BIP / Vet Contacts briefing + Corridor Alerts.',
+      apTitle: 'Airports Pro — Cargo / BIP / Vet References',
+      apSub: 'Verified airport vet, pet relief and cargo/BIP references extracted from this hub guide. This station does not send alerts; the buttons below open your Pet Desk or the planner.',
+      apTeaser: 'Unlock a quick-access briefing of the airport cargo, BIP, pet relief and vet references listed on this page.',
       apSection: 'Hub Section / Contact',
       apDetail: 'Verified Details on Page',
-      apCorridor: 'Plan from this airport →'
+      apCorridor: 'Plan from this airport →',
+      plLegsN: '{n} legs',
+      plStopN: 'Stop {n}',
+      plCountryGuide: 'Country guide',
+      plAirportGuide: 'Airport guide',
+      plHubLabel: 'Transit hub',
+      plNoScen: 'No saved scenario.',
+      plDirectItin: 'Direct itinerary',
+      plExportTitle: 'Multi-Stop Pet Travel Plan',
+      plActiveRoute: 'Active Route',
+      plTransitRules: 'Transit Pet Rules',
+      plScenCompare: 'Route Scenario Comparison',
+      printDate: 'Date',
+      printPowered: 'Powered by',
+      printPrepared: 'Prepared with',
+      printVerify: 'Always verify final airline & official border requirements prior to departure.',
+      printBtn: 'Print / Save PDF',
+      cmpBadge: 'Up to 5 airlines',
+      cmpUnknown: '{n} not counted: information not published',
+      cmpUnknownLabel: 'Unknown (not published)',
+      cmpRankNote: 'Order used for “Compare 5”: airlines that accept pets in the cabin first, then the highest published cabin weight limit (pet + carrier) first; unpublished limits come after published ones, then alphabetical order. Only airlines matching the filters are included.',
+      cmpColAirline: 'Airline',
+      cmpColDims: 'Cabin dimensions',
+      cmpColWeight: 'Cabin weight limit',
+      cmpColFee: 'Cabin fee',
+      cmpColHold: 'Hold / cargo',
+      cmpColSnub: 'Snub-nosed (brachycephalic)',
+      cmpExportTitle: 'Airline Pet Policy Comparison ({n} airlines)',
+      fitScale: 'Scale weight (pet + crate)',
+      fitByVol: 'Billed by volumetric weight',
+      fitByActual: 'Billed by actual weight',
+      fitSelAirline: 'Selected airline',
+      fitChecklist: 'crate checklist',
+      fitChk1: 'Pet can stand upright without ears touching ceiling, turn around freely, and lie down naturally.',
+      fitChk2: 'Ventilation on 3 sides (domestic) / 4 sides (international); metal bolts & live-animal labels affixed.',
+      fitChk3: 'Water & food bowls clipped inside door, refillable from outside without opening crate.',
+      fitExportTitle: 'IATA Crate Measurement & Cargo Weight Sheet',
+      fitAirline: 'Airline',
+      passBrandHead: 'White-label agency header',
+      passDossierHead: 'Multi-pet dossier ({n})',
+      passDelPet: 'Delete this pet',
+      passDelConfirm: 'Delete {pet} from this dossier? This cannot be undone.',
+      passExportTitle: 'Client Pet Travel Passport Dossier',
+      passIncluded: 'Pets included ({n})',
+      passTimeline: 'Generated route timeline',
+      cgNoLinks: 'All verified official references are listed in the guide sections below.',
+      apBriefing: 'Airport pet briefing',
+      apNoRows: 'Verified relief areas and emergency veterinary references are detailed in the hub sections below.',
+      cmpSnubNote: 'Snub-nosed filter: “Snub-nosed accepted in cabin” keeps airlines whose published policy accepts snub-nosed pets in the cabin, even if they refuse them in the hold. With “Cargo / AVIH available” ticked, it keeps only airlines whose published policy accepts snub-nosed pets in the hold / cargo; airlines that refuse them there, accept them only with conditions, or do not publish it are not counted. “No full ban published” keeps airlines whose published policy does not ban snub-nosed pets everywhere (with the hold filter: does not refuse them in the hold). Unpublished policies are shown as unknown and never counted.',
+      plDupDest: '{code} is already the destination: this stop was not added.',
+      plDupOrigin: '{code} is already the departure airport: this stop was not added.',
+      plDupPrev: '{code} is already a stop on this route: it was not added again.',
+      plDupRemoved: 'A stop identical to the departure, the destination or the previous stop was removed.',
     },
     fr: {
       line8: 'Ligne 8 · Pro',
@@ -172,7 +224,7 @@
       exportPdf: 'Exporter PDF Client',
       copyBtn: 'Copier le résumé',
       copied: 'Copié ✓',
-      deskAlerts: 'Ouvrir les Alertes Desk →',
+      deskAlerts: 'Ouvrir le Pet Desk →',
       plTitle: 'Planner Pro — Escales Multi-Tronçons & Scénarios',
       plSub: 'Construisez un itinéraire avec escales, vérifiez les règles de transit, comparez 2–3 scénarios et exportez un PDF Client brandé.',
       plTeaser: 'Débloquez les itinéraires multi-escales, règles de transit, comparaison de 2–3 scénarios et l’export PDF Client brandé.',
@@ -183,7 +235,7 @@
       plScenHead: 'Scénarios enregistrés (côte à côte)',
       plColRoute: 'Itinéraire',
       plColLegs: 'Tronçons',
-      plColCost: 'Coût est.',
+      plColCost: 'Coût',
       plColTransit: 'Contraintes de transit',
       plRemove: 'Retirer',
       cmpTitle: 'Compare Pro — 5 Compagnies & Filtres Avancés',
@@ -192,11 +244,11 @@
       cmpCargo: 'Cargo / AVIH disponible',
       cmpBrachy: 'Politique brachycéphales',
       cmpBrachyAll: 'Toutes les politiques',
-      cmpBrachyOk: 'Autorisés (cabine ou cargo)',
-      cmpBrachyNoBan: 'Pas d’interdiction totale listée',
+      cmpBrachyOk: 'Brachycéphales acceptés en cabine',
+      cmpBrachyNoBan: 'Pas d’interdiction totale publiée (cabine ou soute)',
       cmpWeight: 'Poids exact animal + sac',
       cmpMatches: '{n} compagnies compatibles',
-      cmpApply5: 'Comparer le top 5',
+      cmpApply5: 'Comparer 5 résultats',
       fitTitle: 'Carrier Fit Pro — Poids Volumétrique Cargo & Fiche IATA',
       fitSub: 'Calculez le poids volumétrique cargo IATA (L × l × H / 6000) vs. poids réel et exportez une fiche de mesures IATA brandée.',
       fitTeaser: 'Débloquez le calcul de poids volumétrique cargo IATA (L × l × H / 6000) + fiche de mesures IATA exportable en PDF.',
@@ -224,19 +276,71 @@
       passRabies: 'Date vaccin rage',
       passTiter: 'Date titrage FAVN',
       passExport: 'Exporter le Dossier Client PDF',
-      cgTitle: 'Country Guides Pro — Autorités Officielles & Alertes Règles',
-      cgSub: 'Autorités gouvernementales et contacts vétérinaires officiels extraits de ce guide + suivi des changements de règles Desk.',
-      cgTeaser: 'Débloquez le tableau rapide Autorités Officielles & Vétérinaires frontaliers + Alertes changements de règles.',
+      cgTitle: 'Country Guides Pro — Autorités officielles et liens',
+      cgSub: 'Autorités gouvernementales et liens vétérinaires frontaliers vérifiés, extraits directement de ce guide. Cette station n’envoie pas d’alertes de changement de règles ; le bouton ci-dessous ouvre votre Pet Desk.',
+      cgTeaser: 'Débloquez un tableau d’accès rapide aux autorités officielles et aux liens vétérinaires frontaliers cités dans ce guide.',
       cgAuthority: 'Autorité officielle / Ressource',
       cgDomain: 'Domaine vérifié',
-      cgAlertBadge: 'Veille règles active',
+      cgAlertBadge: 'Liens officiels de ce guide',
       cgLastCheck: 'Vérifié sur cette page',
-      apTitle: 'Airports Pro — Contacts Cargo / PIF / Véto & Alertes Corridor',
-      apSub: 'Références véto, zones de soulagement et cargo/PIF extraites de cette fiche aéroport + Alertes Corridor.',
-      apTeaser: 'Débloquez le briefing rapide Cargo / PIF / Véto de l’aéroport + Alertes Corridor.',
+      apTitle: 'Airports Pro — Références cargo / PIF / vétérinaire',
+      apSub: 'Références vérifiées vétérinaire, aires de soulagement et cargo/PIF extraites de cette fiche aéroport. Cette station n’envoie pas d’alertes ; les boutons ci-dessous ouvrent votre Pet Desk ou le planificateur.',
+      apTeaser: 'Débloquez un briefing d’accès rapide aux références cargo, PIF, aires de soulagement et vétérinaire citées sur cette page.',
       apSection: 'Section / Contact Hub',
       apDetail: 'Détails vérifiés sur la page',
-      apCorridor: 'Planifier depuis cet aéroport →'
+      apCorridor: 'Planifier depuis cet aéroport →',
+      plLegsN: '{n} tronçons',
+      plStopN: 'Escale {n}',
+      plCountryGuide: 'Guide pays',
+      plAirportGuide: 'Guide aéroport',
+      plHubLabel: 'Aéroport d’escale',
+      plNoScen: 'Aucun scénario enregistré.',
+      plDirectItin: 'Itinéraire direct',
+      plExportTitle: 'Plan de voyage animal multi-escales',
+      plActiveRoute: 'Itinéraire actif',
+      plTransitRules: 'Règles animaux en transit',
+      plScenCompare: 'Comparaison des scénarios d’itinéraire',
+      printDate: 'Date',
+      printPowered: 'Propulsé par',
+      printPrepared: 'Préparé avec',
+      printVerify: 'Vérifiez toujours les exigences finales de la compagnie et des autorités frontalières avant le départ.',
+      printBtn: 'Imprimer / Enregistrer en PDF',
+      cmpBadge: 'Jusqu’à 5 compagnies',
+      cmpUnknown: '{n} non comptées : information non publiée',
+      cmpUnknownLabel: 'Inconnu (non publié)',
+      cmpRankNote: 'Ordre utilisé pour « Comparer 5 » : d’abord les compagnies qui acceptent les animaux en cabine, puis la limite de poids en cabine publiée la plus élevée (animal + sac) ; les limites non publiées viennent après les limites publiées, puis l’ordre alphabétique. Seules les compagnies correspondant aux filtres sont incluses.',
+      cmpColAirline: 'Compagnie',
+      cmpColDims: 'Dimensions cabine',
+      cmpColWeight: 'Limite de poids cabine',
+      cmpColFee: 'Frais cabine',
+      cmpColHold: 'Soute / fret',
+      cmpColSnub: 'Chiens et chats brachycéphales',
+      cmpExportTitle: 'Comparaison des règles animaux des compagnies ({n} compagnies)',
+      fitScale: 'Poids à la balance (animal + caisse)',
+      fitByVol: 'Facturé au poids volumétrique',
+      fitByActual: 'Facturé au poids réel',
+      fitSelAirline: 'Compagnie sélectionnée',
+      fitChecklist: 'check-list caisse',
+      fitChk1: 'L’animal peut se tenir debout sans que ses oreilles touchent le plafond, se retourner librement et se coucher naturellement.',
+      fitChk2: 'Ventilation sur 3 côtés (national) / 4 côtés (international) ; boulons métalliques et étiquettes « animal vivant » fixés.',
+      fitChk3: 'Gamelles d’eau et de nourriture fixées à l’intérieur de la porte, remplissables de l’extérieur sans ouvrir la caisse.',
+      fitExportTitle: 'Fiche de mesures de caisse IATA et poids cargo',
+      fitAirline: 'Compagnie',
+      passBrandHead: 'En-tête agence en marque blanche',
+      passDossierHead: 'Dossier multi-animaux ({n})',
+      passDelPet: 'Supprimer cet animal',
+      passDelConfirm: 'Supprimer {pet} de ce dossier ? Cette action est irréversible.',
+      passExportTitle: 'Dossier passeport de voyage animal du client',
+      passIncluded: 'Animaux inclus ({n})',
+      passTimeline: 'Chronologie de l’itinéraire générée',
+      cgNoLinks: 'Toutes les références officielles vérifiées figurent dans les sections du guide ci-dessous.',
+      apBriefing: 'Briefing animal de l’aéroport',
+      apNoRows: 'Les aires de soulagement et les références vétérinaires d’urgence vérifiées sont détaillées dans les sections de la fiche ci-dessous.',
+      cmpSnubNote: 'Filtre brachycéphales : « Brachycéphales acceptés en cabine » retient les compagnies dont la politique publiée accepte les animaux brachycéphales en cabine, même si elles les refusent en soute. Si « Cargo / AVIH disponible » est coché, il ne retient que les compagnies dont la politique publiée les accepte en soute / fret ; celles qui les y refusent, ne les acceptent qu’avec conditions ou ne le publient pas ne sont pas comptées. « Pas d’interdiction totale publiée » retient les compagnies dont la politique publiée n’interdit pas les brachycéphales partout (avec le filtre soute : ne les refuse pas en soute). Les politiques non publiées sont indiquées comme inconnues et jamais comptées.',
+      plDupDest: '{code} est déjà la destination : cette escale n’a pas été ajoutée.',
+      plDupOrigin: '{code} est déjà l’aéroport de départ : cette escale n’a pas été ajoutée.',
+      plDupPrev: '{code} est déjà une escale de cet itinéraire : elle n’a pas été ajoutée une seconde fois.',
+      plDupRemoved: 'Une escale identique au départ, à la destination ou à l’escale précédente a été retirée.',
     },
     es: {
       line8: 'Línea 8 · Pro',
@@ -248,7 +352,7 @@
       exportPdf: 'Exportar PDF Cliente',
       copyBtn: 'Copiar resumen',
       copied: 'Copiado ✓',
-      deskAlerts: 'Abrir Alertas Desk →',
+      deskAlerts: 'Abrir el Pet Desk →',
       plTitle: 'Planner Pro — Escalas Múltiples y Escenarios',
       plSub: 'Crea rutas con escalas, revisa reglas de tránsito, compara 2–3 escenarios y exporta un PDF Cliente con tu marca.',
       plTeaser: 'Desbloquea rutas con escalas, reglas de tránsito, comparación de 2–3 escenarios y exportación PDF Cliente.',
@@ -259,7 +363,7 @@
       plScenHead: 'Escenarios guardados (comparativa)',
       plColRoute: 'Ruta',
       plColLegs: 'Tramos',
-      plColCost: 'Coste est.',
+      plColCost: 'Coste',
       plColTransit: 'Restricciones de tránsito',
       plRemove: 'Quitar',
       cmpTitle: 'Compare Pro — 5 Aerolíneas y Filtros Avanzados',
@@ -268,11 +372,11 @@
       cmpCargo: 'Cargo / AVIH disponible',
       cmpBrachy: 'Política braquicéfalos',
       cmpBrachyAll: 'Todas las políticas',
-      cmpBrachyOk: 'Permitidos (cabina o carga)',
-      cmpBrachyNoBan: 'Sin prohibición total listada',
+      cmpBrachyOk: 'Braquicéfalas aceptadas en cabina',
+      cmpBrachyNoBan: 'Sin prohibición total publicada (cabina o bodega)',
       cmpWeight: 'Peso exacto mascota + transportín',
       cmpMatches: '{n} aerolíneas compatibles',
-      cmpApply5: 'Comparar top 5',
+      cmpApply5: 'Comparar 5 resultados',
       fitTitle: 'Carrier Fit Pro — Peso Volumétrico Cargo y Ficha IATA',
       fitSub: 'Calcula el peso volumétrico IATA (L × A × H / 6000) frente al peso real y exporta la ficha IATA con tu marca.',
       fitTeaser: 'Desbloquea el cálculo de peso volumétrico IATA (L × A × H / 6000) + ficha de medidas IATA en PDF.',
@@ -300,19 +404,71 @@
       passRabies: 'Fecha vacuna rabia',
       passTiter: 'Fecha titulación FAVN',
       passExport: 'Exportar Expediente PDF Cliente',
-      cgTitle: 'Country Guides Pro — Autoridades Oficiales y Alertas',
-      cgSub: 'Autoridades oficiales y enlaces veterinarios extraídos de esta guía + alertas de cambios normativos Desk.',
-      cgTeaser: 'Desbloquea el panel de Autoridades Oficiales y Contactos Veterinarios + Alertas de cambios.',
+      cgTitle: 'Country Guides Pro — Autoridades oficiales y enlaces',
+      cgSub: 'Autoridades gubernamentales y enlaces veterinarios de frontera verificados, extraídos directamente de esta guía. Esta estación no envía alertas de cambios normativos; el botón de abajo abre su Pet Desk.',
+      cgTeaser: 'Desbloquee una tabla de acceso rápido a las autoridades oficiales y los enlaces veterinarios de frontera citados en esta guía.',
       cgAuthority: 'Autoridad oficial / Recurso',
       cgDomain: 'Dominio verificado',
-      cgAlertBadge: 'Monitor de cambios activo',
+      cgAlertBadge: 'Enlaces oficiales de esta guía',
       cgLastCheck: 'Verificado en esta página',
-      apTitle: 'Airports Pro — Cargo / PIF / Veterinario y Alertas de Corredor',
-      apSub: 'Referencias verificadas de veterinario, áreas de alivio y cargo/PIF de este aeropuerto + Alertas de corredor.',
-      apTeaser: 'Desbloquea el panel rápido Cargo / PIF / Veterinario + Alertas de corredor.',
+      apTitle: 'Airports Pro — Referencias de carga / PIF / veterinario',
+      apSub: 'Referencias verificadas de veterinario, áreas de alivio y carga/PIF extraídas de esta ficha de aeropuerto. Esta estación no envía alertas; los botones de abajo abren su Pet Desk o el planificador.',
+      apTeaser: 'Desbloquee un informe de acceso rápido a las referencias de carga, PIF, áreas de alivio y veterinario citadas en esta página.',
       apSection: 'Sección / Contacto',
       apDetail: 'Detalles verificados',
-      apCorridor: 'Planificar desde este aeropuerto →'
+      apCorridor: 'Planificar desde este aeropuerto →',
+      plLegsN: '{n} tramos',
+      plStopN: 'Escala {n}',
+      plCountryGuide: 'Guía del país',
+      plAirportGuide: 'Guía del aeropuerto',
+      plHubLabel: 'Aeropuerto de escala',
+      plNoScen: 'Ningún escenario guardado.',
+      plDirectItin: 'Itinerario directo',
+      plExportTitle: 'Plan de viaje con mascota con varias escalas',
+      plActiveRoute: 'Ruta activa',
+      plTransitRules: 'Normas para mascotas en tránsito',
+      plScenCompare: 'Comparación de escenarios de ruta',
+      printDate: 'Fecha',
+      printPowered: 'Con tecnología de',
+      printPrepared: 'Preparado con',
+      printVerify: 'Verifique siempre los requisitos finales de la aerolínea y de las autoridades fronterizas antes de salir.',
+      printBtn: 'Imprimir / Guardar como PDF',
+      cmpBadge: 'Hasta 5 aerolíneas',
+      cmpUnknown: '{n} no contadas: información no publicada',
+      cmpUnknownLabel: 'Desconocido (no publicado)',
+      cmpRankNote: 'Orden usado para «Comparar 5»: primero las aerolíneas que aceptan mascotas en cabina, después el límite de peso en cabina publicado más alto (mascota + transportín); los límites no publicados van después de los publicados, y luego el orden alfabético. Solo se incluyen las aerolíneas que cumplen los filtros.',
+      cmpColAirline: 'Aerolínea',
+      cmpColDims: 'Dimensiones en cabina',
+      cmpColWeight: 'Límite de peso en cabina',
+      cmpColFee: 'Tarifa en cabina',
+      cmpColHold: 'Bodega / carga',
+      cmpColSnub: 'Razas braquicéfalas',
+      cmpExportTitle: 'Comparación de normas de mascotas por aerolínea ({n} aerolíneas)',
+      fitScale: 'Peso en báscula (mascota + transportín)',
+      fitByVol: 'Facturado por peso volumétrico',
+      fitByActual: 'Facturado por peso real',
+      fitSelAirline: 'Aerolínea seleccionada',
+      fitChecklist: 'lista de control del transportín',
+      fitChk1: 'La mascota puede estar de pie sin que sus orejas toquen el techo, darse la vuelta libremente y tumbarse con naturalidad.',
+      fitChk2: 'Ventilación en 3 lados (nacional) / 4 lados (internacional); pernos metálicos y etiquetas de animal vivo colocados.',
+      fitChk3: 'Bebedero y comedero fijados dentro de la puerta, rellenables desde fuera sin abrir el transportín.',
+      fitExportTitle: 'Ficha de medidas de transportín IATA y peso de carga',
+      fitAirline: 'Aerolínea',
+      passBrandHead: 'Encabezado de agencia con marca blanca',
+      passDossierHead: 'Expediente multimascota ({n})',
+      passDelPet: 'Eliminar esta mascota',
+      passDelConfirm: '¿Eliminar {pet} de este expediente? Esta acción no se puede deshacer.',
+      passExportTitle: 'Expediente de pasaporte de viaje con mascota del cliente',
+      passIncluded: 'Mascotas incluidas ({n})',
+      passTimeline: 'Cronología de la ruta generada',
+      cgNoLinks: 'Todas las referencias oficiales verificadas figuran en las secciones de la guía que aparecen a continuación.',
+      apBriefing: 'Informe de mascotas del aeropuerto',
+      apNoRows: 'Las áreas de alivio y las referencias veterinarias de urgencia verificadas se detallan en las secciones de la ficha que aparecen a continuación.',
+      cmpSnubNote: 'Filtro de razas braquicéfalas: «Braquicéfalas aceptadas en cabina» mantiene las aerolíneas cuya política publicada acepta mascotas braquicéfalas en cabina, aunque las rechacen en bodega. Si «Cargo / AVIH disponible» está marcado, solo mantiene las aerolíneas cuya política publicada las acepta en bodega / carga; las que las rechazan allí, solo las aceptan con condiciones o no lo publican no se cuentan. «Sin prohibición total publicada» mantiene las aerolíneas cuya política publicada no prohíbe las razas braquicéfalas en todas partes (con el filtro de bodega: no las rechaza en bodega). Las políticas no publicadas figuran como desconocidas y nunca se cuentan.',
+      plDupDest: '{code} ya es el destino: esta escala no se ha añadido.',
+      plDupOrigin: '{code} ya es el aeropuerto de salida: esta escala no se ha añadido.',
+      plDupPrev: '{code} ya es una escala de esta ruta: no se ha añadido otra vez.',
+      plDupRemoved: 'Se ha quitado una escala idéntica a la salida, al destino o a la escala anterior.',
     },
     it: {
       line8: 'Linea 8 · Pro',
@@ -324,7 +480,7 @@
       exportPdf: 'Esporta PDF Cliente',
       copyBtn: 'Copia riepilogo',
       copied: 'Copiato ✓',
-      deskAlerts: 'Apri Avvisi Desk →',
+      deskAlerts: 'Apri il Pet Desk →',
       plTitle: 'Planner Pro — Scali Multi-Tratta & Scenari',
       plSub: 'Crea rotte multi-scalo, verifica le regole di transito, confronta 2–3 scenari ed esporta un PDF Cliente brandizzato.',
       plTeaser: 'Sblocca rotte multi-scalo, regole di transito, confronto di 2–3 scenari ed export PDF Cliente.',
@@ -335,7 +491,7 @@
       plScenHead: 'Scenari salvati (confronto)',
       plColRoute: 'Rotta',
       plColLegs: 'Tratte',
-      plColCost: 'Costo stim.',
+      plColCost: 'Costo',
       plColTransit: 'Vincoli di transito',
       plRemove: 'Rimuovi',
       cmpTitle: 'Compare Pro — 5 Compagnie & Filtri Avanzati',
@@ -344,11 +500,11 @@
       cmpCargo: 'Cargo / AVIH disponibile',
       cmpBrachy: 'Politica brachicefali',
       cmpBrachyAll: 'Tutte le politiche',
-      cmpBrachyOk: 'Ammessi (cabina o cargo)',
-      cmpBrachyNoBan: 'Nessun divieto totale elencato',
+      cmpBrachyOk: 'Brachicefali ammessi in cabina',
+      cmpBrachyNoBan: 'Nessun divieto totale pubblicato (cabina o stiva)',
       cmpWeight: 'Peso esatto animale + trasportino',
       cmpMatches: '{n} compagnie compatibili',
-      cmpApply5: 'Confronta top 5',
+      cmpApply5: 'Confronta 5 risultati',
       fitTitle: 'Carrier Fit Pro — Peso Volumetrico Cargo & Scheda IATA',
       fitSub: 'Calcola il peso volumetrico IATA (L × P × H / 6000) vs. peso reale ed esporta la scheda IATA brandizzata.',
       fitTeaser: 'Sblocca il calcolo peso volumetrico IATA (L × P × H / 6000) + scheda misure IATA esportabile in PDF.',
@@ -376,19 +532,71 @@
       passRabies: 'Data vaccino rabbia',
       passTiter: 'Data titolazione FAVN',
       passExport: 'Esporta Dossier PDF Cliente',
-      cgTitle: 'Country Guides Pro — Autorità Ufficiali & Avvisi Regole',
-      cgSub: 'Autorità governative e link veterinari estratti da questa guida + avvisi Desk sui cambi normativi.',
-      cgTeaser: 'Sblocca il pannello Autorità Ufficiali e Contatti Veterinari + Avvisi cambi normativi.',
+      cgTitle: 'Country Guides Pro — Autorità ufficiali e link',
+      cgSub: 'Autorità governative e link veterinari di frontiera verificati, estratti direttamente da questa guida. Questa stazione non invia avvisi di modifica delle regole; il pulsante qui sotto apre il tuo Pet Desk.',
+      cgTeaser: 'Sblocca una tabella di accesso rapido alle autorità ufficiali e ai link veterinari di frontiera citati in questa guida.',
       cgAuthority: 'Autorità ufficiale / Risorsa',
       cgDomain: 'Dominio verificato',
-      cgAlertBadge: 'Monitor regole attivo',
+      cgAlertBadge: 'Link ufficiali di questa guida',
       cgLastCheck: 'Verificato su questa pagina',
-      apTitle: 'Airports Pro — Contatti Cargo / PIF / Vet & Avvisi Corridoio',
-      apSub: 'Riferimenti verificati vet, aree cani e cargo/PIF estratti da questa scheda aeroporto + Avvisi corridoio.',
-      apTeaser: 'Sblocca il pannello rapido Cargo / PIF / Vet + Avvisi corridoio.',
+      apTitle: 'Airports Pro — Riferimenti cargo / PIF / veterinario',
+      apSub: 'Riferimenti verificati su veterinario, aree di sollievo e cargo/PIF estratti da questa scheda aeroporto. Questa stazione non invia avvisi; i pulsanti qui sotto aprono il tuo Pet Desk o il pianificatore.',
+      apTeaser: 'Sblocca un briefing di accesso rapido ai riferimenti cargo, PIF, aree di sollievo e veterinario citati in questa pagina.',
       apSection: 'Sezione / Contatto',
       apDetail: 'Dettagli verificati',
-      apCorridor: 'Pianifica da questo aeroporto →'
+      apCorridor: 'Pianifica da questo aeroporto →',
+      plLegsN: '{n} tratte',
+      plStopN: 'Scalo {n}',
+      plCountryGuide: 'Guida del paese',
+      plAirportGuide: 'Guida aeroporto',
+      plHubLabel: 'Aeroporto di scalo',
+      plNoScen: 'Nessuno scenario salvato.',
+      plDirectItin: 'Itinerario diretto',
+      plExportTitle: 'Piano di viaggio con animale con più scali',
+      plActiveRoute: 'Rotta attiva',
+      plTransitRules: 'Regole per animali in transito',
+      plScenCompare: 'Confronto degli scenari di rotta',
+      printDate: 'Data',
+      printPowered: 'Offerto da',
+      printPrepared: 'Preparato con',
+      printVerify: 'Verifica sempre i requisiti finali della compagnia aerea e delle autorità di frontiera prima della partenza.',
+      printBtn: 'Stampa / Salva come PDF',
+      cmpBadge: 'Fino a 5 compagnie',
+      cmpUnknown: '{n} non conteggiate: informazione non pubblicata',
+      cmpUnknownLabel: 'Sconosciuto (non pubblicato)',
+      cmpRankNote: 'Ordine usato per «Confronta 5»: prima le compagnie che accettano animali in cabina, poi il limite di peso in cabina pubblicato più alto (animale + trasportino); i limiti non pubblicati vengono dopo quelli pubblicati, poi l’ordine alfabetico. Sono incluse solo le compagnie che rispettano i filtri.',
+      cmpColAirline: 'Compagnia',
+      cmpColDims: 'Dimensioni in cabina',
+      cmpColWeight: 'Limite di peso in cabina',
+      cmpColFee: 'Tariffa in cabina',
+      cmpColHold: 'Stiva / cargo',
+      cmpColSnub: 'Razze brachicefale',
+      cmpExportTitle: 'Confronto delle regole animali delle compagnie ({n} compagnie)',
+      fitScale: 'Peso sulla bilancia (animale + trasportino)',
+      fitByVol: 'Fatturato a peso volumetrico',
+      fitByActual: 'Fatturato a peso reale',
+      fitSelAirline: 'Compagnia selezionata',
+      fitChecklist: 'checklist trasportino',
+      fitChk1: 'L’animale può stare in piedi senza che le orecchie tocchino il soffitto, girarsi liberamente e sdraiarsi in modo naturale.',
+      fitChk2: 'Ventilazione su 3 lati (nazionale) / 4 lati (internazionale); bulloni metallici ed etichette «animale vivo» applicati.',
+      fitChk3: 'Ciotole per acqua e cibo fissate all’interno dello sportello, riempibili dall’esterno senza aprire il trasportino.',
+      fitExportTitle: 'Scheda misure trasportino IATA e peso cargo',
+      fitAirline: 'Compagnia',
+      passBrandHead: 'Intestazione agenzia white-label',
+      passDossierHead: 'Dossier multi-animale ({n})',
+      passDelPet: 'Elimina questo animale',
+      passDelConfirm: 'Eliminare {pet} da questo dossier? L’operazione non può essere annullata.',
+      passExportTitle: 'Dossier passaporto di viaggio per animali del cliente',
+      passIncluded: 'Animali inclusi ({n})',
+      passTimeline: 'Cronologia della rotta generata',
+      cgNoLinks: 'Tutti i riferimenti ufficiali verificati sono elencati nelle sezioni della guida qui sotto.',
+      apBriefing: 'Briefing animali dell’aeroporto',
+      apNoRows: 'Le aree di sollievo e i riferimenti veterinari di emergenza verificati sono descritti nelle sezioni della scheda qui sotto.',
+      cmpSnubNote: 'Filtro razze brachicefale: «Brachicefali ammessi in cabina» mantiene le compagnie la cui politica pubblicata accetta gli animali brachicefali in cabina, anche se li rifiuta in stiva. Se «Cargo / AVIH disponibile» è selezionato, mantiene solo le compagnie la cui politica pubblicata li accetta in stiva / cargo; quelle che li rifiutano lì, li accettano solo a condizioni o non lo pubblicano non vengono conteggiate. «Nessun divieto totale pubblicato» mantiene le compagnie la cui politica pubblicata non vieta i brachicefali ovunque (con il filtro stiva: non li rifiuta in stiva). Le politiche non pubblicate risultano sconosciute e non vengono mai conteggiate.',
+      plDupDest: '{code} è già la destinazione: questo scalo non è stato aggiunto.',
+      plDupOrigin: '{code} è già l’aeroporto di partenza: questo scalo non è stato aggiunto.',
+      plDupPrev: '{code} è già uno scalo di questa rotta: non è stato aggiunto di nuovo.',
+      plDupRemoved: 'È stato rimosso uno scalo identico alla partenza, alla destinazione o allo scalo precedente.',
     },
     de: {
       line8: 'Linie 8 · Pro',
@@ -400,7 +608,7 @@
       exportPdf: 'Kunden-PDF exportieren',
       copyBtn: 'Zusammenfassung kopieren',
       copied: 'Kopiert ✓',
-      deskAlerts: 'Desk-Regelwarnungen öffnen →',
+      deskAlerts: 'Pet Desk öffnen →',
       plTitle: 'Planner Pro — Multi-Stopp-Transit & Szenarien',
       plSub: 'Erstellen Sie Multi-Stopp-Routen, prüfen Sie Transitregeln, vergleichen Sie 2–3 Szenarien und exportieren Sie ein Kunden-PDF.',
       plTeaser: 'Schalten Sie Multi-Stopp-Routing, Transitregeln, 2–3 Szenariovergleiche und Kunden-PDF-Export frei.',
@@ -411,7 +619,7 @@
       plScenHead: 'Gespeicherte Szenarien (Vergleich)',
       plColRoute: 'Route',
       plColLegs: 'Abschnitte',
-      plColCost: 'Gesch. Kosten',
+      plColCost: 'Kosten',
       plColTransit: 'Transit-Auflagen',
       plRemove: 'Entfernen',
       cmpTitle: 'Compare Pro — 5 Airlines & Profi-Filter',
@@ -420,11 +628,11 @@
       cmpCargo: 'Cargo / AVIH verfügbar',
       cmpBrachy: 'Brachyzephalen-Regel',
       cmpBrachyAll: 'Alle Regeln',
-      cmpBrachyOk: 'Erlaubt (Kabine oder Cargo)',
-      cmpBrachyNoBan: 'Kein vollständiges Verbot',
+      cmpBrachyOk: 'Kurzköpfige in Kabine akzeptiert',
+      cmpBrachyNoBan: 'Kein vollständiges Verbot veröffentlicht (Kabine oder Frachtraum)',
       cmpWeight: 'Exaktes Gewicht Tier + Box',
       cmpMatches: '{n} passende Airlines',
-      cmpApply5: 'Top 5 vergleichen',
+      cmpApply5: '5 Treffer vergleichen',
       fitTitle: 'Carrier Fit Pro — Cargo-Volumengewicht & IATA-Blatt',
       fitSub: 'Berechnen Sie das IATA-Volumengewicht (L × B × H / 6000) vs. Realgewicht und exportieren Sie das IATA-Messblatt.',
       fitTeaser: 'Schalten Sie den IATA-Volumengewichtsrechner (L × B × H / 6000) + exportierbares IATA-Messblatt frei.',
@@ -452,19 +660,71 @@
       passRabies: 'Tollwutimpfung',
       passTiter: 'FAVN-Titer-Datum',
       passExport: 'Kunden-PDF-Dossier exportieren',
-      cgTitle: 'Country Guides Pro — Offizielle Behörden & Regel-Alerts',
-      cgSub: 'Verifizierte Behörden- und Grenztierarzt-Links direkt aus diesem Guide + Desk-Regeländerungs-Alerts.',
-      cgTeaser: 'Schalten Sie die Schnellübersicht Offizielle Behörden & Grenztierärzte + Regel-Alerts frei.',
+      cgTitle: 'Country Guides Pro — Offizielle Behörden und Links',
+      cgSub: 'Geprüfte Behörden- und Grenztierarzt-Links, direkt aus diesem Leitfaden übernommen. Diese Station sendet keine Regeländerungs-Benachrichtigungen; die Schaltfläche unten öffnet Ihr Pet Desk.',
+      cgTeaser: 'Schalten Sie eine Schnellübersicht der offiziellen Behörden und Grenztierarzt-Links dieses Leitfadens frei.',
       cgAuthority: 'Behörde / Quelle',
       cgDomain: 'Verifizierte Domain',
-      cgAlertBadge: 'Regel-Monitor aktiv',
+      cgAlertBadge: 'Offizielle Links aus diesem Leitfaden',
       cgLastCheck: 'Auf dieser Seite geprüft',
-      apTitle: 'Airports Pro — Cargo / Grenzkontrolle / Tierarzt & Korridor-Alerts',
-      apSub: 'Verifizierte Tierarzt-, Relief- und Cargo/BIP-Infos aus diesem Flughafen-Guide + Korridor-Alerts.',
-      apTeaser: 'Schalten Sie das Flughafen-Briefing Cargo / BIP / Tierarzt + Korridor-Alerts frei.',
+      apTitle: 'Airports Pro — Cargo- / Grenzkontroll- / Tierarzt-Angaben',
+      apSub: 'Geprüfte Angaben zu Tierarzt, Entspannungsbereichen und Cargo/Grenzkontrolle aus diesem Flughafen-Leitfaden. Diese Station sendet keine Benachrichtigungen; die Schaltflächen unten öffnen Ihr Pet Desk oder den Planer.',
+      apTeaser: 'Schalten Sie ein Schnell-Briefing zu den Cargo-, Grenzkontroll-, Entspannungsbereich- und Tierarzt-Angaben dieser Seite frei.',
       apSection: 'Bereich / Kontakt',
       apDetail: 'Verifizierte Angaben',
-      apCorridor: 'Ab diesem Flughafen planen →'
+      apCorridor: 'Ab diesem Flughafen planen →',
+      plLegsN: '{n} Abschnitte',
+      plStopN: 'Zwischenstopp {n}',
+      plCountryGuide: 'Länderleitfaden',
+      plAirportGuide: 'Flughafenleitfaden',
+      plHubLabel: 'Umsteigeflughafen',
+      plNoScen: 'Kein gespeichertes Szenario.',
+      plDirectItin: 'Direkte Reiseroute',
+      plExportTitle: 'Reiseplan für Tiere mit mehreren Zwischenstopps',
+      plActiveRoute: 'Aktive Route',
+      plTransitRules: 'Tierregeln beim Transit',
+      plScenCompare: 'Vergleich der Routenszenarien',
+      printDate: 'Datum',
+      printPowered: 'Bereitgestellt von',
+      printPrepared: 'Erstellt mit',
+      printVerify: 'Prüfen Sie vor der Abreise immer die endgültigen Anforderungen der Airline und der Grenzbehörden.',
+      printBtn: 'Drucken / Als PDF speichern',
+      cmpBadge: 'Bis zu 5 Airlines',
+      cmpUnknown: '{n} nicht gezählt: Angabe nicht veröffentlicht',
+      cmpUnknownLabel: 'Unbekannt (nicht veröffentlicht)',
+      cmpRankNote: 'Reihenfolge für „5 vergleichen“: zuerst Airlines, die Tiere in der Kabine befördern, dann das höchste veröffentlichte Kabinen-Gewichtslimit (Tier + Box); nicht veröffentlichte Limits folgen nach den veröffentlichten, danach alphabetisch. Berücksichtigt werden nur Airlines, die den Filtern entsprechen.',
+      cmpColAirline: 'Airline',
+      cmpColDims: 'Kabinenmaße',
+      cmpColWeight: 'Kabinen-Gewichtslimit',
+      cmpColFee: 'Kabinengebühr',
+      cmpColHold: 'Frachtraum / Cargo',
+      cmpColSnub: 'Kurzköpfige (brachyzephale) Rassen',
+      cmpExportTitle: 'Vergleich der Tierregeln der Airlines ({n} Airlines)',
+      fitScale: 'Waagengewicht (Tier + Box)',
+      fitByVol: 'Abrechnung nach Volumengewicht',
+      fitByActual: 'Abrechnung nach tatsächlichem Gewicht',
+      fitSelAirline: 'Ausgewählte Airline',
+      fitChecklist: 'Box-Checkliste',
+      fitChk1: 'Das Tier kann aufrecht stehen, ohne mit den Ohren die Decke zu berühren, sich frei drehen und sich natürlich hinlegen.',
+      fitChk2: 'Belüftung auf 3 Seiten (national) / 4 Seiten (international); Metallbolzen und Lebendtier-Aufkleber angebracht.',
+      fitChk3: 'Wasser- und Futternäpfe innen an der Tür befestigt, von außen nachfüllbar, ohne die Box zu öffnen.',
+      fitExportTitle: 'IATA-Boxmessblatt und Cargo-Gewicht',
+      fitAirline: 'Airline',
+      passBrandHead: 'White-Label-Agenturkopf',
+      passDossierHead: 'Mehr-Tier-Dossier ({n})',
+      passDelPet: 'Dieses Tier löschen',
+      passDelConfirm: '{pet} aus diesem Dossier löschen? Dies kann nicht rückgängig gemacht werden.',
+      passExportTitle: 'Reise-Heimtierausweis-Dossier des Kunden',
+      passIncluded: 'Enthaltene Tiere ({n})',
+      passTimeline: 'Erstellte Routen-Zeitleiste',
+      cgNoLinks: 'Alle geprüften offiziellen Quellen sind in den Leitfaden-Abschnitten unten aufgeführt.',
+      apBriefing: 'Tier-Briefing des Flughafens',
+      apNoRows: 'Geprüfte Entspannungsbereiche und Notfall-Tierarztangaben sind in den Abschnitten unten aufgeführt.',
+      cmpSnubNote: 'Filter für kurzköpfige Rassen: „Kurzköpfige in Kabine akzeptiert“ behält Airlines, deren veröffentlichte Regelung kurzköpfige Tiere in der Kabine akzeptiert, auch wenn sie sie im Frachtraum ablehnen. Ist „Cargo / AVIH verfügbar“ aktiviert, bleiben nur Airlines, deren veröffentlichte Regelung sie im Frachtraum / Cargo akzeptiert; Airlines, die sie dort ablehnen, nur mit Bedingungen akzeptieren oder dazu nichts veröffentlichen, werden nicht gezählt. „Kein vollständiges Verbot veröffentlicht“ behält Airlines, deren veröffentlichte Regelung kurzköpfige Tiere nicht überall verbietet (mit Frachtraum-Filter: sie im Frachtraum nicht ablehnt). Nicht veröffentlichte Regelungen gelten als unbekannt und werden nie gezählt.',
+      plDupDest: '{code} ist bereits das Ziel: Dieser Zwischenstopp wurde nicht hinzugefügt.',
+      plDupOrigin: '{code} ist bereits der Abflughafen: Dieser Zwischenstopp wurde nicht hinzugefügt.',
+      plDupPrev: '{code} ist bereits ein Zwischenstopp dieser Route: Er wurde nicht erneut hinzugefügt.',
+      plDupRemoved: 'Ein Zwischenstopp, der mit dem Abflug, dem Ziel oder dem vorherigen Stopp identisch ist, wurde entfernt.',
     },
     ja: {
       line8: 'ライン8 · Pro',
@@ -476,7 +736,7 @@
       exportPdf: 'クライアントPDF出力',
       copyBtn: '要約をコピー',
       copied: 'コピー済み ✓',
-      deskAlerts: 'Desk ルール通知を開く →',
+      deskAlerts: 'Pet Deskを開く →',
       plTitle: 'Planner Pro — 乗継ルート作成＆シナリオ比較',
       plSub: '乗継ハブを追加してトランジット規則を確認し、2〜3シナリオを比較して代理店ロゴ付きPDFを出力できます。',
       plTeaser: '乗継ルート作成、トランジット規則、2〜3シナリオ比較、代理店PDF出力を解除します。',
@@ -487,7 +747,7 @@
       plScenHead: '保存済みシナリオ比較',
       plColRoute: 'ルート',
       plColLegs: '区間数',
-      plColCost: '概算費用',
+      plColCost: '費用',
       plColTransit: '乗継条件',
       plRemove: '削除',
       cmpTitle: 'Compare Pro — 5社同時比較＆高度フィルター',
@@ -496,11 +756,11 @@
       cmpCargo: '貨物 / AVIH 対応',
       cmpBrachy: '短頭種規定',
       cmpBrachyAll: 'すべて',
-      cmpBrachyOk: '可（客室または貨物）',
-      cmpBrachyNoBan: '全面禁止なし',
+      cmpBrachyOk: '短頭種を客室で受け入れ',
+      cmpBrachyNoBan: '全面禁止の記載なし（客室または貨物室）',
       cmpWeight: 'ペット＋キャリー総重量',
       cmpMatches: '{n}社が該当',
-      cmpApply5: '上位5社を比較表へ',
+      cmpApply5: '該当5社を比較',
       fitTitle: 'Carrier Fit Pro — 貨物容積重量＆IATA計測シート',
       fitSub: 'IATA容積重量（L×W×H÷6000）と実重量を比較し、代理店ブランド付きIATA計測シートをPDF出力します。',
       fitTeaser: 'IATA貨物容積重量（L×W×H÷6000）計算とIATA計測シートPDF出力を解除します。',
@@ -528,19 +788,71 @@
       passRabies: '狂犬病ワクチン日',
       passTiter: 'FAVN抗体価検査日',
       passExport: 'クライアントPDFドシエ出力',
-      cgTitle: 'Country Guides Pro — 公式当局リンク＆規制変更通知',
-      cgSub: 'このガイド掲載の検証済み公的機関・検疫リンク一覧とDesk規制変更アラート。',
-      cgTeaser: '公的検疫当局クイック一覧と規制変更アラートを解除します。',
+      cgTitle: 'Country Guides Pro — 公式当局リンク一覧',
+      cgSub: 'このガイドに掲載されている確認済みの政府機関・検疫当局リンクの一覧です。このステーションは規制変更の通知を送信しません。下のボタンでPet Deskを開きます。',
+      cgTeaser: 'このガイドに掲載された公式当局・検疫当局リンクのクイック一覧を解除します。',
       cgAuthority: '公式機関・リソース',
       cgDomain: '検証済みドメイン',
-      cgAlertBadge: '規制監視アクティブ',
+      cgAlertBadge: 'このガイド掲載の公式リンク',
       cgLastCheck: 'ページ検証情報',
-      apTitle: 'Airports Pro — 貨物・検疫・動物病院＆路線アラート',
-      apSub: 'この空港ガイド掲載の緊急動物病院・リリーフエリア・貨物/BIP情報と路線アラート。',
-      apTeaser: '空港貨物・BIP・動物病院クイックブリーフィングと路線アラートを解除します。',
+      apTitle: 'Airports Pro — 貨物・検疫・動物病院の情報',
+      apSub: 'この空港ガイドに掲載されている確認済みの動物病院・リリーフエリア・貨物/検疫情報です。このステーションは通知を送信しません。下のボタンでPet Deskまたはプランナーを開きます。',
+      apTeaser: 'このページに掲載された貨物・検疫・リリーフエリア・動物病院情報のクイックブリーフィングを解除します。',
       apSection: '空港セクション・連絡先',
       apDetail: 'ページ掲載の確認済み情報',
-      apCorridor: 'この空港から計画 →'
+      apCorridor: 'この空港から計画 →',
+      plLegsN: '{n}区間',
+      plStopN: '乗り継ぎ{n}',
+      plCountryGuide: '国別ガイド',
+      plAirportGuide: '空港ガイド',
+      plHubLabel: '乗り継ぎ空港',
+      plNoScen: '保存されたシナリオはありません。',
+      plDirectItin: '直行旅程',
+      plExportTitle: '乗り継ぎありペット旅行プラン',
+      plActiveRoute: '現在のルート',
+      plTransitRules: '乗り継ぎ時のペット規則',
+      plScenCompare: 'ルートシナリオの比較',
+      printDate: '日付',
+      printPowered: '提供：',
+      printPrepared: '作成：',
+      printVerify: '出発前に、航空会社と国境当局の最終的な要件を必ずご確認ください。',
+      printBtn: '印刷 / PDFで保存',
+      cmpBadge: '最大5社',
+      cmpUnknown: '{n}社は未算入：情報未公開',
+      cmpUnknownLabel: '不明（未公開）',
+      cmpRankNote: '「5社を比較」の並び順：まず客室にペットを受け入れている航空会社、次に公開されている客室重量制限（ペット＋キャリー）が大きい順。未公開の制限は公開済みの後に並び、その後はアルファベット順です。フィルターに一致する航空会社のみが含まれます。',
+      cmpColAirline: '航空会社',
+      cmpColDims: '客室サイズ',
+      cmpColWeight: '客室重量制限',
+      cmpColFee: '客室料金',
+      cmpColHold: '貨物室 / 貨物',
+      cmpColSnub: '短頭種',
+      cmpExportTitle: '航空会社ペット規定の比較（{n}社）',
+      fitScale: '計量重量（ペット＋クレート）',
+      fitByVol: '容積重量で請求',
+      fitByActual: '実重量で請求',
+      fitSelAirline: '選択した航空会社',
+      fitChecklist: 'クレートチェックリスト',
+      fitChk1: 'ペットが耳を天井に付けずに立て、自由に向きを変え、自然に横になれること。',
+      fitChk2: '国内線は3面、国際線は4面の通気。金属ボルトと「生きた動物」ラベルを取り付けること。',
+      fitChk3: '水と餌の容器を扉の内側に固定し、クレートを開けずに外から補充できること。',
+      fitExportTitle: 'IATAクレート計測・貨物重量シート',
+      fitAirline: '航空会社',
+      passBrandHead: 'ホワイトラベルの代理店ヘッダー',
+      passDossierHead: '複数頭ドシエ（{n}）',
+      passDelPet: 'このペットを削除',
+      passDelConfirm: '{pet}をこのドシエから削除しますか？この操作は取り消せません。',
+      passExportTitle: 'クライアント用ペット旅行パスポートドシエ',
+      passIncluded: '含まれるペット（{n}）',
+      passTimeline: '生成されたルートのタイムライン',
+      cgNoLinks: '確認済みの公式情報はすべて下のガイド各セクションに記載されています。',
+      apBriefing: '空港ペットブリーフィング',
+      apNoRows: '確認済みのリリーフエリアと緊急動物病院の情報は、下の空港ページ各セクションに記載されています。',
+      cmpSnubNote: '短頭種フィルター：「短頭種を客室で受け入れ」は、貨物室で拒否していても、公開規定で短頭種を客室に受け入れている航空会社を残します。「貨物 / AVIH 対応」を選択した場合は、公開規定で短頭種を貨物室・貨物に受け入れている航空会社のみを残し、そこで拒否している、条件付きでのみ受け入れる、または公開していない航空会社は数えません。「全面禁止の記載なし」は、公開規定で短頭種を全面的に禁止していない航空会社を残します（貨物フィルター併用時は貨物室で拒否していない航空会社）。未公開の規定は「不明」とし、数えません。',
+      plDupDest: '{code}はすでに目的地のため、この乗り継ぎは追加されませんでした。',
+      plDupOrigin: '{code}はすでに出発空港のため、この乗り継ぎは追加されませんでした。',
+      plDupPrev: '{code}はすでにこのルートの乗り継ぎに含まれているため、再度追加されませんでした。',
+      plDupRemoved: '出発地・目的地・直前の乗り継ぎと同じ乗り継ぎを削除しました。',
     },
     ko: {
       line8: '8호선 · Pro',
@@ -552,7 +864,7 @@
       exportPdf: '클라이언트 PDF 내보내기',
       copyBtn: '요약 복사',
       copied: '복사됨 ✓',
-      deskAlerts: 'Desk 규정 알림 열기 →',
+      deskAlerts: 'Pet Desk 열기 →',
       plTitle: 'Planner Pro — 다구간 경유 및 시나리오 비교',
       plSub: '경유 공항을 추가해 환승 규정을 확인하고, 2–3개 시나리오를 비교하며 브랜드 클라이언트 PDF를 내보냅니다.',
       plTeaser: '다구간 경유 경로, 환승 반려동물 규정, 2–3개 시나리오 비교 및 브랜드 PDF 내보내기를 잠금 해제합니다.',
@@ -563,7 +875,7 @@
       plScenHead: '저장된 경로 시나리오 비교',
       plColRoute: '경로',
       plColLegs: '구간',
-      plColCost: '예상 비용',
+      plColCost: '비용',
       plColTransit: '환승 유의사항',
       plRemove: '삭제',
       cmpTitle: 'Compare Pro — 5개 항공사 비교 및 고급 필터',
@@ -572,11 +884,11 @@
       cmpCargo: '화물 / AVIH 가능',
       cmpBrachy: '단두종 규정',
       cmpBrachyAll: '전체 규정',
-      cmpBrachyOk: '허용 (기내 또는 화물)',
-      cmpBrachyNoBan: '전면 금지 없음',
+      cmpBrachyOk: '단두종 기내 허용',
+      cmpBrachyNoBan: '전면 금지 공지 없음 (기내 또는 화물칸)',
       cmpWeight: '정확한 반려동물 + 캐리어 무게',
       cmpMatches: '{n}개 항공사 일치',
-      cmpApply5: '상위 5개 비교표 적용',
+      cmpApply5: '일치 5개 비교',
       fitTitle: 'Carrier Fit Pro — 화물 부피중량 & IATA 측정표',
       fitSub: 'IATA 화물 부피중량(L×W×H÷6000)과 실중량을 계산하고 브랜드 IATA 측정표를 PDF로 내보냅니다.',
       fitTeaser: 'IATA 화물 부피중량(L×W×H÷6000) 계산기 및 IATA 측정표 PDF 내보내기를 잠금 해제합니다.',
@@ -604,21 +916,81 @@
       passRabies: '광견병 접종일',
       passTiter: 'FAVN 항체가 검사일',
       passExport: '클라이언트 PDF 서류철 내보내기',
-      cgTitle: 'Country Guides Pro — 공식 검역 당국 & 규정 변경 알림',
-      cgSub: '이 가이드에 수록된 검증된 정부·검역 기관 링크 요약과 Desk 규정 변경 알림.',
-      cgTeaser: '공식 검역 당국 및 국경 수의사 빠른 연락처 요약 + 규정 변경 알림을 잠금 해제합니다.',
+      cgTitle: 'Country Guides Pro — 공식 기관 및 링크',
+      cgSub: '이 가이드에 수록된 검증된 정부·검역 기관 링크 목록입니다. 이 스테이션은 규정 변경 알림을 보내지 않습니다. 아래 버튼은 Pet Desk를 엽니다.',
+      cgTeaser: '이 가이드에 수록된 공식 기관 및 국경 검역 링크 빠른 목록을 잠금 해제합니다.',
       cgAuthority: '공식 기관 / 리소스',
       cgDomain: '검증된 도메인',
-      cgAlertBadge: '규정 변경 모니터링 활성',
+      cgAlertBadge: '이 가이드의 공식 링크',
       cgLastCheck: '페이지 검증 정보',
-      apTitle: 'Airports Pro — 화물 / BIP / 수의사 브리핑 & 노선 알림',
-      apSub: '이 공항 가이드의 검증된 응급 수의사, 펫 릴리프, 화물/BIP 정보와 노선 알림.',
-      apTeaser: '공항 화물 / BIP / 수의사 빠른 브리핑 및 노선 알림을 잠금 해제합니다.',
+      apTitle: 'Airports Pro — 화물 / 검역 / 수의사 정보',
+      apSub: '이 공항 가이드에 수록된 검증된 수의사, 펫 릴리프, 화물/검역 정보입니다. 이 스테이션은 알림을 보내지 않습니다. 아래 버튼은 Pet Desk 또는 플래너를 엽니다.',
+      apTeaser: '이 페이지에 수록된 화물, 검역, 펫 릴리프, 수의사 정보의 빠른 브리핑을 잠금 해제합니다.',
       apSection: '공항 섹션 / 정보',
       apDetail: '페이지 검증 내용',
-      apCorridor: '이 공항에서 일정 계획 →'
+      apCorridor: '이 공항에서 일정 계획 →',
+      plLegsN: '{n}구간',
+      plStopN: '경유 {n}',
+      plCountryGuide: '국가 가이드',
+      plAirportGuide: '공항 가이드',
+      plHubLabel: '경유 공항',
+      plNoScen: '저장된 시나리오가 없습니다.',
+      plDirectItin: '직항 여정',
+      plExportTitle: '경유 포함 반려동물 여행 계획',
+      plActiveRoute: '현재 경로',
+      plTransitRules: '경유 시 반려동물 규정',
+      plScenCompare: '경로 시나리오 비교',
+      printDate: '날짜',
+      printPowered: '제공:',
+      printPrepared: '작성:',
+      printVerify: '출발 전에 항공사와 국경 당국의 최종 요건을 반드시 확인하세요.',
+      printBtn: '인쇄 / PDF로 저장',
+      cmpBadge: '최대 5개 항공사',
+      cmpUnknown: '{n}개 미포함: 정보 미공개',
+      cmpUnknownLabel: '알 수 없음 (미공개)',
+      cmpRankNote: '“5개 비교”의 정렬 기준: 기내에 반려동물을 허용하는 항공사 우선, 그다음 공개된 기내 무게 제한(반려동물 + 이동장)이 큰 순서입니다. 미공개 제한은 공개된 제한 뒤에 오고, 이후 알파벳순입니다. 필터에 맞는 항공사만 포함됩니다.',
+      cmpColAirline: '항공사',
+      cmpColDims: '기내 크기',
+      cmpColWeight: '기내 무게 제한',
+      cmpColFee: '기내 요금',
+      cmpColHold: '화물칸 / 화물',
+      cmpColSnub: '단두종',
+      cmpExportTitle: '항공사 반려동물 규정 비교 ({n}개 항공사)',
+      fitScale: '저울 무게 (반려동물 + 켄넬)',
+      fitByVol: '부피 중량으로 청구',
+      fitByActual: '실제 중량으로 청구',
+      fitSelAirline: '선택한 항공사',
+      fitChecklist: '켄넬 체크리스트',
+      fitChk1: '반려동물이 귀가 천장에 닿지 않고 설 수 있고, 자유롭게 몸을 돌리고, 자연스럽게 누울 수 있어야 합니다.',
+      fitChk2: '국내선은 3면, 국제선은 4면 환기; 금속 볼트와 살아있는 동물 라벨 부착.',
+      fitChk3: '물그릇과 사료 그릇을 문 안쪽에 고정하고, 켄넬을 열지 않고 밖에서 채울 수 있어야 합니다.',
+      fitExportTitle: 'IATA 켄넬 측정 및 화물 중량표',
+      fitAirline: '항공사',
+      passBrandHead: '화이트라벨 에이전시 헤더',
+      passDossierHead: '다두 서류철 ({n})',
+      passDelPet: '이 반려동물 삭제',
+      passDelConfirm: '{pet}을(를) 이 서류철에서 삭제할까요? 되돌릴 수 없습니다.',
+      passExportTitle: '고객용 반려동물 여행 여권 서류철',
+      passIncluded: '포함된 반려동물 ({n})',
+      passTimeline: '생성된 경로 타임라인',
+      cgNoLinks: '검증된 공식 참고 자료는 모두 아래 가이드 섹션에 나와 있습니다.',
+      apBriefing: '공항 반려동물 브리핑',
+      apNoRows: '검증된 펫 릴리프 구역과 응급 수의사 정보는 아래 공항 페이지 섹션에 나와 있습니다.',
+      cmpSnubNote: '단두종 필터: “단두종 기내 허용”은 화물칸에서 거부하더라도 공개 규정상 단두종을 기내에 허용하는 항공사를 남깁니다. “화물 / AVIH 가능”을 선택하면 공개 규정상 단두종을 화물칸·화물에 허용하는 항공사만 남기며, 그곳에서 거부하거나 조건부로만 허용하거나 공개하지 않은 항공사는 세지 않습니다. “전면 금지 공지 없음”은 공개 규정상 단두종을 전면 금지하지 않는 항공사를 남깁니다(화물 필터 병용 시 화물칸에서 거부하지 않는 항공사). 공개되지 않은 규정은 알 수 없음으로 표시하며 세지 않습니다.',
+      plDupDest: '{code}은(는) 이미 도착지이므로 이 경유지를 추가하지 않았습니다.',
+      plDupOrigin: '{code}은(는) 이미 출발 공항이므로 이 경유지를 추가하지 않았습니다.',
+      plDupPrev: '{code}은(는) 이미 이 경로의 경유지이므로 다시 추가하지 않았습니다.',
+      plDupRemoved: '출발지, 도착지 또는 이전 경유지와 같은 경유지를 제거했습니다.',
     }
   };
+
+  var HUB_PLACES = {"fr": {"Paris": "Paris", "France": "France", "Frankfurt": "Francfort", "Germany": "Allemagne", "Amsterdam": "Amsterdam", "Netherlands": "Pays-Bas", "London Heathrow": "Londres Heathrow", "United Kingdom": "Royaume-Uni", "Istanbul": "Istanbul", "Turkey": "Turquie", "Dubai": "Dubaï", "UAE": "EAU", "Seoul Incheon": "Séoul Incheon", "South Korea": "Corée du Sud", "Tokyo Narita": "Tokyo Narita", "Japan": "Japon", "Singapore Changi": "Singapour Changi", "Singapore": "Singapour", "Toronto Pearson": "Toronto Pearson", "Canada": "Canada", "New York JFK": "New York JFK", "USA": "USA", "Madrid Barajas": "Madrid Barajas", "Spain": "Espagne", "Zurich": "Zurich", "Switzerland": "Suisse", "Lisbon": "Lisbonne", "Portugal": "Portugal"}, "es": {"Paris": "París", "France": "Francia", "Frankfurt": "Fráncfort", "Germany": "Alemania", "Amsterdam": "Ámsterdam", "Netherlands": "Países Bajos", "London Heathrow": "Londres Heathrow", "United Kingdom": "Reino Unido", "Istanbul": "Estambul", "Turkey": "Turquía", "Dubai": "Dubái", "UAE": "EAU", "Seoul Incheon": "Seúl Incheon", "South Korea": "Corea del Sur", "Tokyo Narita": "Tokio Narita", "Japan": "Japón", "Singapore Changi": "Singapur Changi", "Singapore": "Singapur", "Toronto Pearson": "Toronto Pearson", "Canada": "Canadá", "New York JFK": "Nueva York JFK", "USA": "EE. UU.", "Madrid Barajas": "Madrid Barajas", "Spain": "España", "Zurich": "Zúrich", "Switzerland": "Suiza", "Lisbon": "Lisboa", "Portugal": "Portugal"}, "de": {"Paris": "Paris", "France": "Frankreich", "Frankfurt": "Frankfurt", "Germany": "Deutschland", "Amsterdam": "Amsterdam", "Netherlands": "Niederlande", "London Heathrow": "London Heathrow", "United Kingdom": "Vereinigtes Königreich", "Istanbul": "Istanbul", "Turkey": "Türkei", "Dubai": "Dubai", "UAE": "VAE", "Seoul Incheon": "Seoul Incheon", "South Korea": "Südkorea", "Tokyo Narita": "Tokio Narita", "Japan": "Japan", "Singapore Changi": "Singapur Changi", "Singapore": "Singapur", "Toronto Pearson": "Toronto Pearson", "Canada": "Kanada", "New York JFK": "New York JFK", "USA": "USA", "Madrid Barajas": "Madrid Barajas", "Spain": "Spanien", "Zurich": "Zürich", "Switzerland": "Schweiz", "Lisbon": "Lissabon", "Portugal": "Portugal"}, "it": {"Paris": "Parigi", "France": "Francia", "Frankfurt": "Francoforte", "Germany": "Germania", "Amsterdam": "Amsterdam", "Netherlands": "Paesi Bassi", "London Heathrow": "Londra Heathrow", "United Kingdom": "Regno Unito", "Istanbul": "Istanbul", "Turkey": "Turchia", "Dubai": "Dubai", "UAE": "EAU", "Seoul Incheon": "Seul Incheon", "South Korea": "Corea del Sud", "Tokyo Narita": "Tokyo Narita", "Japan": "Giappone", "Singapore Changi": "Singapore Changi", "Singapore": "Singapore", "Toronto Pearson": "Toronto Pearson", "Canada": "Canada", "New York JFK": "New York JFK", "USA": "USA", "Madrid Barajas": "Madrid Barajas", "Spain": "Spagna", "Zurich": "Zurigo", "Switzerland": "Svizzera", "Lisbon": "Lisbona", "Portugal": "Portogallo"}, "ja": {"Paris": "パリ", "France": "フランス", "Frankfurt": "フランクフルト", "Germany": "ドイツ", "Amsterdam": "アムステルダム", "Netherlands": "オランダ", "London Heathrow": "ロンドン・ヒースロー", "United Kingdom": "イギリス", "Istanbul": "イスタンブール", "Turkey": "トルコ", "Dubai": "ドバイ", "UAE": "UAE", "Seoul Incheon": "ソウル仁川", "South Korea": "韓国", "Tokyo Narita": "東京成田", "Japan": "日本", "Singapore Changi": "シンガポール・チャンギ", "Singapore": "シンガポール", "Toronto Pearson": "トロント・ピアソン", "Canada": "カナダ", "New York JFK": "ニューヨークJFK", "USA": "アメリカ", "Madrid Barajas": "マドリード・バラハス", "Spain": "スペイン", "Zurich": "チューリッヒ", "Switzerland": "スイス", "Lisbon": "リスボン", "Portugal": "ポルトガル"}, "ko": {"Paris": "파리", "France": "프랑스", "Frankfurt": "프랑크푸르트", "Germany": "독일", "Amsterdam": "암스테르담", "Netherlands": "네덜란드", "London Heathrow": "런던 히스로", "United Kingdom": "영국", "Istanbul": "이스탄불", "Turkey": "튀르키예", "Dubai": "두바이", "UAE": "UAE", "Seoul Incheon": "서울 인천", "South Korea": "대한민국", "Tokyo Narita": "도쿄 나리타", "Japan": "일본", "Singapore Changi": "싱가포르 창이", "Singapore": "싱가포르", "Toronto Pearson": "토론토 피어슨", "Canada": "캐나다", "New York JFK": "뉴욕 JFK", "USA": "미국", "Madrid Barajas": "마드리드 바라하스", "Spain": "스페인", "Zurich": "취리히", "Switzerland": "스위스", "Lisbon": "리스본", "Portugal": "포르투갈"}};
+  function hubPlace(h) {
+    var m = HUB_PLACES[LANG];
+    var city = (m && m[h.city]) || h.city;
+    var country = (m && m[h.country]) || h.country;
+    return esc(city) + ' (' + esc(country) + ')';
+  }
 
   function tr(k, vars) {
     var s = (I18N[LANG] && I18N[LANG][k]) || I18N.en[k] || k;
@@ -662,10 +1034,10 @@
       '@media print{body{margin:14mm}button{display:none!important}}' +
       '</style></head><body>' +
       '<div class="hdr"><div class="hdr-left">' + logoHtml + '<div><h1 class="hdr-title">' + esc(title) + '</h1><div style="font-size:13px;font-weight:700;color:#404fa9">' + esc(agency) + '</div></div></div>' +
-      '<div class="hdr-meta"><div>Date: ' + esc(todayStr) + '</div><div>Powered by <span translate="no">PetPolicyCheck</span> · <span translate="no">Pet Desk Pro</span></div></div></div>' +
+      '<div class="hdr-meta"><div>' + esc(tr('printDate')) + ': ' + esc(todayStr) + '</div><div>' + esc(tr('printPowered')) + ' <span translate="no">PetPolicyCheck</span> · <span translate="no">Pet Desk Pro</span></div></div></div>' +
       bodyHtml +
-      '<div class="foot">Prepared with <span translate="no">PetPolicyCheck</span> (<span translate="no">Pet Desk Pro</span> · Line 8). Always verify final airline &amp; official border requirements prior to departure.</div>' +
-      '<p style="margin-top:16px"><button onclick="window.print()" style="padding:8px 16px;background:#404fa9;color:#fff;border:1px solid #e8c468;font-weight:700;cursor:pointer">Print / Save PDF</button></p>' +
+      '<div class="foot">' + esc(tr('printPrepared')) + ' <span translate="no">PetPolicyCheck</span> (<span translate="no">Pet Desk Pro</span> · ' + esc(tr('line8').split(' · ')[0]) + '). ' + esc(tr('printVerify')) + '</div>' +
+      '<p style="margin-top:16px"><button onclick="window.print()" style="padding:8px 16px;background:#404fa9;color:#fff;border:1px solid #e8c468;font-weight:700;cursor:pointer">' + esc(tr('printBtn')) + '</button></p>' +
       '</body></html>';
     var w = window.open('', '_blank', 'width=960,height=780');
     if (w) {
@@ -1224,8 +1596,22 @@
     return out;
   }
 
+  /* The two built-in example scenarios of earlier revisions (ids s1 / s2 with their fixed routes). */
+  function isExampleScenario(sc) {
+    if (!sc || typeof sc !== 'object') return false;
+    var r = String(sc.route || '').trim();
+    return (sc.id === 's1' && /^JFK → CDG \(Direct\)$/.test(r)) || (sc.id === 's2' && r === 'JFK → IST → CDG');
+  }
+
+  /* Fixed cost ranges saved by earlier revisions are not an estimate for this trip: never show them. */
+  function isFixedRangeCost(v) {
+    return typeof v === 'string' && /^\s*(?:[$€£]|USD|EUR|CAD|GBP)?\s*\d[\d,. ]*\s*[–—-]\s*(?:[$€£]|USD|EUR|CAD|GBP)?\s*\d/.test(v);
+  }
+
   function scenarioCostHtml(sc) {
-    return esc(sc.cost || tu('noCost'));
+    var c = sc && sc.cost;
+    if (!c || isFixedRangeCost(c) || isLegacyTransitCost(c)) return esc(tu('noCost'));
+    return esc(c);
   }
 
   function scenarioTransitHtml(sc) {
@@ -1298,12 +1684,14 @@
     var legs = [];
     var scenarios = [];
     try { scenarios = JSON.parse(localStorage.getItem('pcc_pro_pl_scenarios') || '[]') || []; } catch (e) { scenarios = []; }
-    if (!scenarios.length) {
-      scenarios = [
-        { id: 's1', route: 'JFK → CDG (Direct)', legs: 1, cost: '', transit: 'Direct flight · EU entry at CDG' },
-        { id: 's2', route: 'JFK → IST → CDG', legs: 2, cost: '', transit: '', transitHubs: ['IST'], transitEnd: 'CDG' }
-      ];
-    } else if (Array.isArray(scenarios)) {
+    if (!Array.isArray(scenarios)) scenarios = [];
+    /* 29/12/2026: no built-in example scenarios (they came back after Clear + reload and leaked into client exports). */
+    var beforeExamples = scenarios.length;
+    scenarios = scenarios.filter(function (sc) { return !isExampleScenario(sc); });
+    if (scenarios.length !== beforeExamples) {
+      try { localStorage.setItem('pcc_pro_pl_scenarios', JSON.stringify(scenarios)); } catch (e) {}
+    }
+    if (scenarios.length) {
       var migratedScenarios = scenarios.map(migrateTransitScenario);
       if (migratedScenarios.some(function (sc, i) { return sc !== scenarios[i]; })) {
         scenarios = migratedScenarios;
@@ -1315,7 +1703,7 @@
     sec.id = 'pcc-pro-planner';
     sec.className = 'pcc-pro-panel pcc-pro-station';
     var opts = TRANSIT_HUBS.map(function (h) {
-      return '<option value="' + h.iata + '">' + h.iata + ' — ' + esc(h.city) + ' (' + esc(h.country) + ')</option>';
+      return '<option value="' + h.iata + '">' + h.iata + ' — ' + hubPlace(h) + '</option>';
     }).join('');
 
     sec.innerHTML =
@@ -1329,12 +1717,13 @@
       '<p class="pcc-pro-station__sub">' + esc(tr('plSub')) + '</p>' +
       '<div class="pcc-pro-actions" style="margin-top:10px">' +
         '<div class="pcc-pro-fld" style="flex:1 1 240px;max-width:340px">' +
-          '<select id="pcc-pro-pl-hub" aria-label="Transit hub">' + opts + '</select>' +
+          '<select id="pcc-pro-pl-hub" aria-label="' + esc(tr('plHubLabel')) + '">' + opts + '</select>' +
         '</div>' +
         '<button type="button" class="pcc-pro-btn" id="pcc-pro-pl-add">' + esc(tr('plAddLeg')) + '</button>' +
         '<button type="button" class="pcc-pro-btn pcc-pro-btn--navy" id="pcc-pro-pl-save">' + esc(tr('plSaveScen')) + '</button>' +
         '<button type="button" class="pcc-pro-btn pcc-pro-btn--ghost" id="pcc-pro-pl-pdf">' + esc(tr('exportPdf')) + '</button>' +
       '</div>' +
+      '<p class="pcc-pro-status" id="pcc-pro-pl-dupmsg" role="status" aria-live="polite" style="margin:6px 0 0"></p>' +
       '<div class="pcc-pro-legs" id="pcc-pro-pl-legs"></div>' +
       '<div class="pcc-pro-card" style="margin-top:12px">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
@@ -1359,22 +1748,54 @@
       return { from: from, to: to, cost: cost };
     }
 
+    /* 29/12/2026: drop stops equal to the origin, the destination or the previous stop (e.g. JFK → IST → CDG → CDG). */
+    function cleanLegs() {
+      var cur = currentFromTo();
+      var out = [], prev = String(cur.from || '').toUpperCase();
+      legs.forEach(function (l) {
+        var code = String(l.iata || '').toUpperCase();
+        if (code === prev || code === String(cur.to || '').toUpperCase() || code === String(cur.from || '').toUpperCase()) return;
+        out.push(l);
+        prev = code;
+      });
+      var changed = out.length !== legs.length;
+      legs = out;
+      return changed;
+    }
+
+    function setDupMsg(text) {
+      var m = D.getElementById('pcc-pro-pl-dupmsg');
+      if (m) m.textContent = text || '';
+    }
+
+    ['pl2-from', 'pl2-arr', 'pl2-to'].forEach(function (id) {
+      var el = D.getElementById(id);
+      if (el) el.addEventListener('change', function () {
+        setTimeout(function () {
+          var changed = cleanLegs();
+          renderLegs();
+          if (changed) setDupMsg(tr('plDupRemoved'));
+        }, 50);
+      });
+    });
+
     function renderLegs() {
       var box = D.getElementById('pcc-pro-pl-legs');
+      cleanLegs();
       if (!legs.length) {
         box.innerHTML = '<div class="pcc-pro-leg"><div class="pcc-pro-leg__info">' + esc(tr('plNoLegs')) + '</div></div>';
         return;
       }
       var cur = currentFromTo();
       var chain = [cur.from].concat(legs.map(function (l) { return l.iata; })).concat([cur.to]).join(' → ');
-      box.innerHTML = '<div class="pcc-pro-pill pcc-pro-pill--ok" style="align-self:flex-start">' + esc(chain) + ' (' + (legs.length + 1) + ' legs)</div>' +
+      box.innerHTML = '<div class="pcc-pro-pill pcc-pro-pill--ok" style="align-self:flex-start">' + esc(chain) + ' (' + esc(tr('plLegsN', { n: legs.length + 1 })) + ')</div>' +
         legs.map(function (l, idx) {
           return '<div class="pcc-pro-leg">' +
             '<div class="pcc-pro-leg__info">' +
-              '<strong>Stop ' + (idx + 1) + ': <span translate="no">' + esc(l.iata) + '</span> — ' + esc(l.city) + ' (' + esc(l.country) + ')</strong><br>' +
+              '<strong>' + esc(tr('plStopN', { n: idx + 1 })) + ': <span translate="no">' + esc(l.iata) + '</span> — ' + hubPlace(l) + '</strong><br>' +
               '<div class="pcc-pro-transit-rule">' + transitTextHtml(transitRule(l)) + '</div>' +
               transitMetaHtml(l) + '<div class="pcc-pro-transit-guides">' +
-              '<a href="' + esc(PFX + l.guide) + '">Country guide</a> · <a href="' + esc(PFX + l.airport) + '">Airport guide</a></div>' +
+              '<a href="' + esc(PFX + l.guide) + '">' + esc(tr('plCountryGuide')) + '</a> · <a href="' + esc(PFX + l.airport) + '">' + esc(tr('plAirportGuide')) + '</a></div>' +
             '</div>' +
             '<button type="button" class="pcc-pro-btn pcc-pro-btn--ghost pcc-pro-btn--sm" data-rm-leg="' + idx + '">' + esc(tr('plRemove')) + '</button>' +
           '</div>';
@@ -1389,6 +1810,10 @@
 
     function renderScenarios() {
       var tb = D.getElementById('pcc-pro-pl-scens');
+      if (!scenarios.length) {
+        tb.innerHTML = '<tr><td colspan="5" class="pcc-pro-empty">' + esc(tr('plNoScen')) + '</td></tr>';
+        return;
+      }
       tb.innerHTML = scenarios.map(function (s, idx) {
         return '<tr>' +
           '<td data-label="' + esc(tr('plColRoute')) + '"><strong translate="no">' + esc(s.route) + '</strong></td>' +
@@ -1410,13 +1835,23 @@
     D.getElementById('pcc-pro-pl-add').addEventListener('click', function () {
       var code = D.getElementById('pcc-pro-pl-hub').value;
       var hub = TRANSIT_HUBS.find(function (h) { return h.iata === code; });
-      if (hub && legs.length < 3) {
-        legs.push(hub);
-        renderLegs();
-      }
+      if (!hub) return;
+      var cur = currentFromTo();
+      var code = String(hub.iata).toUpperCase();
+      var prev = legs.length ? String(legs[legs.length - 1].iata).toUpperCase() : String(cur.from || '').toUpperCase();
+      if (code === String(cur.to || '').toUpperCase()) { setDupMsg(tr('plDupDest', { code: code })); return; }
+      if (code === String(cur.from || '').toUpperCase()) { setDupMsg(tr('plDupOrigin', { code: code })); return; }
+      if (code === prev) { setDupMsg(tr('plDupPrev', { code: code })); return; }
+      if (legs.some(function (l) { return String(l.iata).toUpperCase() === code; })) { setDupMsg(tr('plDupPrev', { code: code })); return; }
+      if (legs.length >= 3) { setDupMsg(''); return; }
+      setDupMsg('');
+      legs.push(hub);
+      renderLegs();
     });
 
     D.getElementById('pcc-pro-pl-save').addEventListener('click', function () {
+      cleanLegs();
+      renderLegs();
       var cur = currentFromTo();
       var route = [cur.from].concat(legs.map(function (l) { return l.iata; })).concat([cur.to]).join(' → ');
       scenarios.unshift({ id: String(Date.now()), route: route, legs: legs.length + 1, cost: cur.cost, transit: legs.length ? '' : 'Direct flight · standard destination entry', transitHubs: legs.map(function (l) { return l.iata; }) });
@@ -1432,14 +1867,21 @@
     });
 
     D.getElementById('pcc-pro-pl-pdf').addEventListener('click', function () {
+      cleanLegs();
+      renderLegs();
       var cur = currentFromTo();
       var legsHtml = legs.length
-        ? '<ul>' + legs.map(function (l, i) { return '<li style="margin-bottom:12px"><strong>Stop ' + (i + 1) + ' (' + transitNo(l.iata) + ' — ' + esc(l.city) + '):</strong> <span class="pcc-pro-transit-rule">' + transitTextHtml(transitRule(l)) + '</span>' + transitMetaHtml(l) + '</li>'; }).join('') + '</ul>'
-        : '<p>Direct itinerary: ' + esc(cur.from) + ' → ' + esc(cur.to) + '</p>';
-      var scenHtml = '<table><thead><tr><th>' + esc(tr('plColRoute')) + '</th><th>' + esc(tr('plColLegs')) + '</th><th>' + esc(tr('plColCost')) + '</th><th>' + esc(tr('plColTransit')) + '</th></tr></thead><tbody>' +
-        scenarios.map(migrateTransitScenario).map(function (s) { return '<tr><td data-label="' + esc(tr('plColRoute')) + '">' + esc(s.route) + '</td><td data-label="' + esc(tr('plColLegs')) + '">' + esc(s.legs) + '</td><td data-label="' + esc(tr('plColCost')) + '">' + scenarioCostHtml(s) + '</td><td data-label="' + esc(tr('plColTransit')) + '">' + scenarioTransitHtml(s) + '</td></tr>'; }).join('') +
-        '</tbody></table>';
-      openBrandedPrint('Multi-Stop Pet Travel Plan', '<div class="box"><strong>Active Route:</strong> ' + esc(cur.from) + ' → ' + esc(cur.to) + '</div><h3>Transit Pet Rules</h3>' + legsHtml + '<h3>Route Scenario Comparison</h3>' + scenHtml, true);
+        ? '<ul>' + legs.map(function (l, i) { return '<li style="margin-bottom:12px"><strong>' + esc(tr('plStopN', { n: i + 1 })) + ' (' + transitNo(l.iata) + ' — ' + hubPlace(l) + '):</strong> <span class="pcc-pro-transit-rule">' + transitTextHtml(transitRule(l)) + '</span>' + transitMetaHtml(l) + '</li>'; }).join('') + '</ul>'
+        : '<p>' + esc(tr('plDirectItin')) + ': <span translate="no">' + esc(cur.from) + ' → ' + esc(cur.to) + '</span></p>';
+      var exportScenarios = scenarios.filter(function (s) { return !isExampleScenario(s); }).map(migrateTransitScenario);
+      var scenHtml = exportScenarios.length
+        ? '<table><thead><tr><th>' + esc(tr('plColRoute')) + '</th><th>' + esc(tr('plColLegs')) + '</th><th>' + esc(tr('plColCost')) + '</th><th>' + esc(tr('plColTransit')) + '</th></tr></thead><tbody>' +
+        exportScenarios.map(function (s) { return '<tr><td data-label="' + esc(tr('plColRoute')) + '">' + esc(s.route) + '</td><td data-label="' + esc(tr('plColLegs')) + '">' + esc(s.legs) + '</td><td data-label="' + esc(tr('plColCost')) + '">' + scenarioCostHtml(s) + '</td><td data-label="' + esc(tr('plColTransit')) + '">' + scenarioTransitHtml(s) + '</td></tr>'; }).join('') +
+        '</tbody></table>'
+        : '<p>' + esc(tr('plNoScen')) + '</p>';
+      var activeRoute = [cur.from].concat(legs.map(function (l) { return l.iata; })).concat([cur.to]).join(' → ');
+      openBrandedPrint(tr('plExportTitle'), '<div class="box"><strong>' + esc(tr('plActiveRoute')) + ':</strong> <span translate="no">' + esc(activeRoute) + '</span>' +
+        (legs.length ? ' (' + esc(tr('plLegsN', { n: legs.length + 1 })) + ')' : '') + '</div><h3>' + esc(tr('plTransitRules')) + '</h3>' + legsHtml + '<h3>' + esc(tr('plScenCompare')) + '</h3>' + scenHtml, true);
     });
 
     renderLegs();
@@ -1465,7 +1907,7 @@
       '<div class="pcc-pro-station__hd">' +
         '<div class="pcc-pro-station__title-wrap">' +
           '<span class="pcc-pro-badge" translate="no">' + esc(tr('line8')) + '</span>' +
-          '<span class="pcc-pro-badge pcc-pro-badge--gold">4–5 Airlines Active</span>' +
+          '<span class="pcc-pro-badge pcc-pro-badge--gold">' + esc(tr('cmpBadge')) + '</span>' +
           '<h2 class="pcc-pro-station__title">' + esc(tr('cmpTitle')) + '</h2>' +
         '</div>' +
         brandChipHtml() +
@@ -1492,61 +1934,186 @@
         '<button type="button" class="pcc-pro-btn" id="pcc-pro-cmp-apply">' + esc(tr('cmpApply5')) + '</button>' +
         '<button type="button" class="pcc-pro-btn pcc-pro-btn--navy" id="pcc-pro-cmp-pdf">' + esc(tr('exportPdf')) + '</button>' +
       '</div>' +
+      '<p class="pcc-pro-station__note" id="pcc-pro-cmp-snubnote" style="margin:6px 0 0;font-size:.86em">' + esc(tr('cmpSnubNote')) + '</p>' +
+      '<p class="pcc-pro-station__note" id="pcc-pro-cmp-rank" style="margin:6px 0 0;font-size:.86em">' + esc(tr('cmpRankNote')) + '</p>' +
       '<div id="pcc-pro-cmp-chips" class="pcc-pro-actions" style="margin-top:8px"></div>';
 
     placeBelowFreeContent(sec, 'compare');
 
-    function parseMaxKg(a) {
-      if (a.cabin_max_kg != null && !isNaN(+a.cabin_max_kg)) return +a.cabin_max_kg;
-      var txt = String(a.cabin_weight || a.weight || '');
-      if (/no (?:published )?weight limit|no limit/i.test(txt)) return 99;
-      var mKg = txt.match(/(d+(?:.d+)?)s*kg/i);
-      if (mKg) return +mKg[1];
-      var mLb = txt.match(/(d+(?:.d+)?)s*lb/i);
-      if (mLb) return +mLb[1] * 0.453592;
-      return null;
+    /* 29/12/2026 Compare Pro filters read the real comparator fields:
+       snub_text (snub-nosed policy), weight_kg + weight_mode (cabin limit), hold_text / hold / cargo.
+       Classification is by airline slug so it does not depend on the page language.
+       Anything not published is "unknown" and is never counted as compatible. */
+    var SNUB_ALLOWED = ['air-india', 'philippine-airlines', 'united', 'volaris', 'norwegian', 'hawaiian', 'ita-airways', 'iberia', 'korean-air', 'latam', 'turkish', 'avianca', 'transavia', 'brussels-airlines', 'klm', 'lot', 'swiss', 'croatia-airlines'];
+    var SNUB_RESTRICTED = ['aer-lingus', 'air-canada', 'air-new-zealand', 'air-transat', 'alaska', 'american', 'delta', 'eva-air', 'lufthansa', 'qatar-airways', 'sas', 'thai-airways', 'viva-aerobus', 'westjet', 'etihad-airways', 'cathay-pacific', 'virgin-australia', 'copa', 'china-airlines', 'qantas', 'starlux', 'el-al', 'royal-air-maroc', 'egyptair', 'royal-jordanian', 'air-tahiti-nui', 'austrian', 'air-europa', 'cebu-pacific', 'bangkok-airways', 'tap-air-portugal'];
+    var SNUB_FULLBAN = ['jal', 'singapore-airlines', 'condor', 'vietnam-airlines', 'air-china', 'ethiopian-airlines', 'hong-kong-airlines', 'malaysia-airlines'];
+
+    /* Hold / cargo acceptance of snub-nosed pets, from snub_text (by slug, language independent):
+       'refused' = the text says snub-nosed pets are not accepted in the hold/cargo;
+       'conditional' = accepted in hold/cargo only with conditions, seasonally or via cargo under conditions;
+       'allowed' = published acceptance in the hold; 'unknown' = not settled by the data. */
+    var SNUB_HOLD_REFUSED = ['hawaiian', 'air-india', 'ita-airways', 'iberia', 'korean-air', 'latam', 'turkish', 'avianca', 'transavia', 'brussels-airlines', 'swiss', 'croatia-airlines', 'air-canada', 'alaska', 'american', 'delta', 'westjet', 'viva-aerobus', 'copa', 'el-al', 'royal-air-maroc', 'royal-jordanian', 'air-tahiti-nui', 'austrian', 'tap-air-portugal', 'bangkok-airways', 'cebu-pacific', 'jal', 'singapore-airlines', 'condor', 'vietnam-airlines', 'air-china', 'ethiopian-airlines', 'hong-kong-airlines', 'malaysia-airlines', 'thai-airways'];
+    var SNUB_HOLD_CONDITIONAL = ['klm', 'lot', 'aer-lingus', 'air-transat', 'sas', 'cathay-pacific', 'china-airlines', 'starlux', 'air-new-zealand', 'eva-air', 'qatar-airways', 'qantas', 'virgin-australia'];
+    var SNUB_HOLD_ALLOWED = ['volaris', 'norwegian'];
+    function snubHoldClass(a) {
+      var slug = String(a.slug || '');
+      if (SNUB_HOLD_REFUSED.indexOf(slug) >= 0) return 'refused';
+      if (SNUB_HOLD_CONDITIONAL.indexOf(slug) >= 0) return 'conditional';
+      if (SNUB_HOLD_ALLOWED.indexOf(slug) >= 0) return 'allowed';
+      var c = snubClass(a);
+      if (c === 'fullban') return 'refused';
+      if (c === 'na') return 'na';
+      return 'unknown';
     }
 
-    function hasCargo(a) {
-      var s = String(a.hold_cargo || a.cargo || a.hold || '').toLowerCase();
-      if (!s) return false;
-      if (/^(no|none|not allowed|not accepted|check with airline)/.test(s)) return false;
-      return /yes|cargo|hold|avih|checked|accepted|available|allowed/i.test(s);
+    function snubClass(a) {
+      var slug = String(a.slug || '');
+      if (SNUB_FULLBAN.indexOf(slug) >= 0) return 'fullban';
+      if (SNUB_ALLOWED.indexOf(slug) >= 0) return 'allowed';
+      if (SNUB_RESTRICTED.indexOf(slug) >= 0) return 'restricted';
+      var t = String(a.snub_text || '').trim().toLowerCase();
+      if (!t || /not_applicable|not applicable/.test(t)) return 'na';
+      return 'unknown';
     }
 
-    function brachyMatch(a, mode) {
-      if (mode === 'all') return true;
-      var s = String(a.brachycephalic || a.brachy || '').toLowerCase();
-      var fullBan = /not accepted|prohibited in cabin and hold|banned in cabin and cargo|no snub-nosed/.test(s);
-      if (mode === 'noban') return !fullBan;
-      if (mode === 'ok') return !fullBan && (/cabin|allowed|accepted|permitted|yes/.test(s) || !/restricted|banned|embargo/.test(s));
-      return true;
+    /* Cabin weight limit (pet + carrier) published by the airline. */
+    function cabinLimit(a) {
+      if (a.cabin === 'no') return { state: 'nocabin' };
+      if (a.cabin !== 'yes') return { state: 'unknown' };
+      var m = a.weight_mode;
+      if (m === 'nolimit') return { state: 'nolimit' };
+      if ((m === 'max' || m === 'kg' || m === 'exact') && a.weight_kg != null && !isNaN(+a.weight_kg)) return { state: 'max', kg: +a.weight_kg };
+      if (m === 'varies') {
+        var ks = (Array.isArray(a.weight_alts) ? a.weight_alts : []).map(function (x) { return +(x && x.kg); }).filter(function (x) { return !isNaN(x); });
+        if (a.weight_kg != null && !isNaN(+a.weight_kg)) ks.push(+a.weight_kg);
+        if (ks.length) return { state: 'max', kg: Math.min.apply(null, ks), varies: true };
+      }
+      return { state: 'unknown' };
+    }
+
+    function weightState(a, wKg) {
+      var lim = cabinLimit(a);
+      if (lim.state === 'nolimit') return 'ok';
+      if (lim.state === 'max') return wKg <= lim.kg + 1e-9 ? 'ok' : 'over';
+      return lim.state; /* nocabin | unknown */
+    }
+
+    function holdCargoState(a) {
+      var codes = [];
+      if (typeof a.hold === 'string') codes.push(a.hold);
+      if (typeof a.cargo === 'string') codes.push(a.cargo);
+      if (typeof a.hold_mode === 'string') codes.push(a.hold_mode);
+      if (codes.length) {
+        if (codes.indexOf('yes') >= 0 || codes.indexOf('cargo') >= 0) return 'yes';
+        if (codes.every(function (c) { return c === 'no'; })) return 'no';
+        return 'unknown';
+      }
+      var t = String(a.hold_text || '').trim();
+      if (!t || /^(to be confirmed|check with airline|not published|not_published)/i.test(t)) return 'unknown';
+      if (/^no\b/i.test(t)) return 'no';
+      if (/^(yes|checked|hold|mandatory|freight|cargo only|pets travel in the hold)/i.test(t) || /\b(hold|cargo|avih|baggage compartment)\b/i.test(t)) return 'yes';
+      return 'unknown';
+    }
+
+    function dimsText(a) {
+      var d = a.dims;
+      if (Array.isArray(d)) {
+        var parts = d.map(function (x) {
+          if (x && typeof x === 'object') return x.raw || ((x.l != null && x.w != null && x.h != null) ? (x.l + ' × ' + x.w + ' × ' + x.h + ' ' + (x.unit || 'cm')) : '');
+          return x == null ? '' : String(x);
+        }).filter(Boolean);
+        if (parts.length) return parts.join(' · ');
+      } else if (typeof d === 'string' && d.trim()) {
+        return d;
+      }
+      return a.size_text || '—';
+    }
+
+    function localRow(a) {
+      var pack = LANG !== 'en' && window['PPC_COMPARE_' + LANG.toUpperCase()];
+      var o = pack && pack[a.slug];
+      if (!o) return a;
+      var m = {}, k;
+      for (k in a) m[k] = a[k];
+      for (k in o) if (o[k] != null && o[k] !== '') m[k] = o[k];
+      return m;
+    }
+
+    /* Honest ordering for "Compare 5": airlines accepting pets in the cabin first, then those with
+       cabin acceptance to be confirmed, then no-cabin airlines; within each group, the highest
+       published cabin weight limit first (no stated limit counts as highest), unpublished limits
+       after published ones, then alphabetical by name. */
+    function rankKey(a) {
+      var cab = a.cabin === 'yes' ? 0 : (a.cabin === 'check' ? 1 : 2);
+      var lim = cabinLimit(a);
+      var w = lim.state === 'nolimit' ? 1e6 : (lim.state === 'max' ? lim.kg : -1);
+      return [cab, -w];
+    }
+    function rankCompare(list) {
+      return list.slice().sort(function (x, y) {
+        var kx = rankKey(x), ky = rankKey(y);
+        if (kx[0] !== ky[0]) return kx[0] - ky[0];
+        if (kx[1] !== ky[1]) return kx[1] - ky[1];
+        return String(x.name || x.slug).localeCompare(String(y.name || y.slug), 'en');
+      });
     }
 
     var lastMatches = [];
+    var lastUnknown = 0;
     function runFilter() {
       var data = (window.PPC_COMPARE && window.PPC_COMPARE.airlines) || [];
       var needCargo = D.getElementById('pcc-pro-cmp-cargo').checked;
       var brachy = D.getElementById('pcc-pro-cmp-brachy').value;
       var wRaw = parseFloat(D.getElementById('pcc-pro-cmp-w').value);
       var wu = D.getElementById('pcc-pro-cmp-wu').value;
-      var wKg = !isNaN(wRaw) && wRaw > 0 ? (wu === 'lb' ? wRaw * 0.453592 : wRaw) : null;
+      var wKg = !isNaN(wRaw) && wRaw > 0 ? (wu === 'lb' ? wRaw * 0.45359237 : wRaw) : null;
+      var unknown = 0;
 
-      lastMatches = data.filter(function (a) {
-        if (needCargo && !hasCargo(a)) return false;
-        if (!brachyMatch(a, brachy)) return false;
-        if (wKg != null) {
-          var max = parseMaxKg(a);
-          if (max != null && wKg > max) return false;
+      var matched = data.filter(function (a) {
+        var unk = false;
+        if (needCargo) {
+          var hc = holdCargoState(a);
+          if (hc === 'no') return false;
+          if (hc === 'unknown') unk = true;
         }
+        if (brachy !== 'all') {
+          var sc = snubClass(a);
+          if (needCargo) {
+            /* Combined with Hold / Cargo: the snub-nosed policy must be settled for the hold / cargo itself. */
+            var hc2 = snubHoldClass(a);
+            if (brachy === 'ok') {
+              if (hc2 === 'refused' || hc2 === 'conditional' || hc2 === 'na') return false;
+              if (hc2 === 'unknown') unk = true;
+            } else if (brachy === 'noban') {
+              if (hc2 === 'refused' || hc2 === 'na') return false;
+              if (hc2 === 'unknown') unk = true;
+            }
+          } else if (brachy === 'ok') {
+            if (sc === 'restricted' || sc === 'fullban' || sc === 'na') return false;
+            if (sc === 'unknown') unk = true;
+          } else if (brachy === 'noban') {
+            if (sc === 'fullban' || sc === 'na') return false;
+            if (sc === 'unknown') unk = true;
+          }
+        }
+        if (wKg != null) {
+          var ws = weightState(a, wKg);
+          if (ws === 'over' || ws === 'nocabin') return false;
+          if (ws === 'unknown') unk = true;
+        }
+        if (unk) { unknown++; return false; }
         return true;
       });
+      lastUnknown = unknown;
+      lastMatches = rankCompare(matched);
 
-      D.getElementById('pcc-pro-cmp-count').textContent = tr('cmpMatches', { n: lastMatches.length });
+      var txt = tr('cmpMatches', { n: lastMatches.length });
+      if (unknown) txt += ' · ' + tr('cmpUnknown', { n: unknown });
+      D.getElementById('pcc-pro-cmp-count').textContent = txt;
       var chips = D.getElementById('pcc-pro-cmp-chips');
       chips.innerHTML = lastMatches.slice(0, 8).map(function (a) {
         return '<span class="pcc-pro-pill" translate="no">' + esc(a.name || a.slug) + '</span>';
-      }).join('');
+      }).join('') + (lastMatches.length > 8 ? '<span class="pcc-pro-pill">+' + (lastMatches.length - 8) + '</span>' : '');
     }
 
     ['pcc-pro-cmp-cargo', 'pcc-pro-cmp-brachy', 'pcc-pro-cmp-w', 'pcc-pro-cmp-wu'].forEach(function (id) {
@@ -1572,17 +2139,30 @@
       data.forEach(function (a) { by[a.slug] = a; });
       var slugs = (window.PPCComparePro && window.PPCComparePro.getSelected) ? window.PPCComparePro.getSelected() : lastMatches.slice(0, 5).map(function (a) { return a.slug; });
       var rows = slugs.map(function (s) { return by[s]; }).filter(Boolean);
-      var tbl = '<table><thead><tr><th>Airline</th><th>Cabin Dims</th><th>Max Weight</th><th>Cabin Fee</th><th>Hold / Cargo (<span translate="no">AVIH</span>)</th><th>Brachycephalic</th></tr></thead><tbody>' +
-        rows.map(function (a) {
-          return '<tr><td><strong translate="no">' + esc(a.name) + '</strong></td>' +
-            '<td>' + esc(a.cabin_dims || a.dims || '—') + '</td>' +
-            '<td>' + esc(a.cabin_weight || a.weight || '—') + '</td>' +
-            '<td>' + esc(a.cabin_fee || a.fee || '—') + '</td>' +
-            '<td>' + esc(a.hold_cargo || a.cargo || '—') + '</td>' +
-            '<td>' + esc(a.brachycephalic || a.brachy || '—') + '</td></tr>';
+      function snubLabel(a) {
+        var c = snubClass(a);
+        var t = String(localRow(a).snub_text || '').trim();
+        if (c === 'unknown') return tr('cmpUnknownLabel') + (t ? ' — ' + t : '');
+        return t || tr('cmpUnknownLabel');
+      }
+      function weightLabel(a) {
+        var lim = cabinLimit(a);
+        var t = String(localRow(a).weight_text || '').trim();
+        if (lim.state === 'unknown') return tr('cmpUnknownLabel') + (t ? ' — ' + t : '');
+        return t || tr('cmpUnknownLabel');
+      }
+      var tbl = '<table><thead><tr><th>' + esc(tr('cmpColAirline')) + '</th><th>' + esc(tr('cmpColDims')) + '</th><th>' + esc(tr('cmpColWeight')) + '</th><th>' + esc(tr('cmpColFee')) + '</th><th>' + esc(tr('cmpColHold')) + ' (<span translate="no">AVIH</span>)</th><th>' + esc(tr('cmpColSnub')) + '</th></tr></thead><tbody>' +
+        rows.map(function (a0) {
+          var a = localRow(a0);
+          return '<tr><td><strong translate="no">' + esc(a0.name) + '</strong></td>' +
+            '<td>' + esc(dimsText(a0)) + '</td>' +
+            '<td>' + esc(weightLabel(a0)) + '</td>' +
+            '<td>' + esc(a.fee_text || '—') + '</td>' +
+            '<td>' + esc(a.hold_text || '—') + '</td>' +
+            '<td>' + esc(snubLabel(a0)) + '</td></tr>';
         }).join('') +
         '</tbody></table>';
-      openBrandedPrint('Airline Pet Policy Comparison (' + rows.length + ' Airlines)', tbl);
+      openBrandedPrint(tr('cmpExportTitle', { n: rows.length }), tbl);
     });
 
     setTimeout(runFilter, 250);
@@ -1649,9 +2229,9 @@
       var k2l = 2.20462;
       var inL = (L / 2.54).toFixed(1), inW = (W / 2.54).toFixed(1), inH = (Hh / 2.54).toFixed(1);
       D.getElementById('pcc-pro-v-body').innerHTML =
-        '<tr><td>' + esc(tr('fitActual')) + '</td><td>' + act.toFixed(1) + ' kg</td><td>' + (act * k2l).toFixed(1) + ' lb</td><td>Scale weight (pet + crate)</td></tr>' +
+        '<tr><td>' + esc(tr('fitActual')) + '</td><td>' + act.toFixed(1) + ' kg</td><td>' + (act * k2l).toFixed(1) + ' lb</td><td>' + esc(tr('fitScale')) + '</td></tr>' +
         '<tr><td>' + esc(tr('fitVol')) + '</td><td>' + volKg.toFixed(1) + ' kg</td><td>' + (volKg * k2l).toFixed(1) + ' lb</td><td>' + L.toFixed(1) + ' × ' + W.toFixed(1) + ' × ' + Hh.toFixed(1) + ' cm (' + inL + ' × ' + inW + ' × ' + inH + ' in) ÷ 6000</td></tr>' +
-        '<tr class="is-chargeable"><td>' + esc(tr('fitCharge')) + '</td><td>' + chgKg.toFixed(1) + ' kg</td><td>' + (chgKg * k2l).toFixed(1) + ' lb</td><td>' + (volKg > act ? 'Billed by volumetric weight (<span translate="no">IATA</span>)' : 'Billed by actual weight') + '</td></tr>';
+        '<tr class="is-chargeable"><td>' + esc(tr('fitCharge')) + '</td><td>' + chgKg.toFixed(1) + ' kg</td><td>' + (chgKg * k2l).toFixed(1) + ' lb</td><td>' + (volKg > act ? esc(tr('fitByVol')) + ' (<span translate="no">IATA</span>)' : esc(tr('fitByActual'))) + '</td></tr>';
     }
 
     ['pcc-pro-v-l', 'pcc-pro-v-w', 'pcc-pro-v-h', 'pcc-pro-v-kg'].forEach(function (id) {
@@ -1664,14 +2244,14 @@
 
     D.getElementById('pcc-pro-v-pdf').addEventListener('click', function () {
       var airSel = D.getElementById('fAir');
-      var airline = airSel && airSel.options[airSel.selectedIndex] ? airSel.options[airSel.selectedIndex].text : 'Selected Airline';
+      var airline = airSel && airSel.options[airSel.selectedIndex] ? airSel.options[airSel.selectedIndex].text : tr('fitSelAirline');
       var tbl = '<table><thead><tr><th>' + esc(tr('fitMetric')) + '</th><th>' + esc(tr('fitKg')) + '</th><th>' + esc(tr('fitLb')) + '</th><th>' + esc(tr('fitFormula')) + '</th></tr></thead><tbody>' +
         D.getElementById('pcc-pro-v-body').innerHTML + '</tbody></table>';
-      var checklist = '<div class="box"><strong><span translate="no">IATA</span> LAR Crate Checklist:</strong><ul>' +
-        '<li>Pet can stand upright without ears touching ceiling, turn around freely, and lie down naturally.</li>' +
-        '<li>Ventilation on 3 sides (domestic) / 4 sides (international); metal bolts &amp; live-animal labels affixed.</li>' +
-        '<li>Water &amp; food bowls clipped inside door, refillable from outside without opening crate.</li></ul></div>';
-      openBrandedPrint('IATA Crate Measurement & Cargo Weight Sheet', '<p><strong>Airline:</strong> ' + esc(airline) + '</p>' + tbl + checklist);
+      var checklist = '<div class="box"><strong><span translate="no">IATA</span> LAR ' + esc(tr('fitChecklist')) + ':</strong><ul>' +
+        '<li>' + esc(tr('fitChk1')) + '</li>' +
+        '<li>' + esc(tr('fitChk2')) + '</li>' +
+        '<li>' + esc(tr('fitChk3')) + '</li></ul></div>';
+      openBrandedPrint(tr('fitExportTitle'), '<p><strong>' + esc(tr('fitAirline')) + ':</strong> <span translate="no">' + esc(airline) + '</span></p>' + tbl + checklist);
     });
 
     calc();
@@ -1714,15 +2294,18 @@
       '<p class="pcc-pro-station__sub">' + esc(tr('passSub')) + '</p>' +
       '<div class="pcc-pro-grid pcc-pro-grid--2" style="margin-top:10px">' +
         '<div class="pcc-pro-card">' +
-          '<h3>White-Label Agency Header</h3>' +
+          '<h3>' + esc(tr('passBrandHead')) + '</h3>' +
           '<div class="pcc-pro-fld"><span>' + esc(tr('passAgencyName')) + '</span><input type="text" id="pcc-pro-pp-ag" value="' + esc(brand.name) + '" placeholder="e.g. Transcon Pet Movers"></div>' +
           '<div class="pcc-pro-fld" style="margin-top:8px"><span>' + esc(tr('passAgencyLogo')) + '</span><input type="file" id="pcc-pro-pp-logo" accept="image/png,image/jpeg,image/svg+xml"></div>' +
           '<div class="pcc-pro-actions"><button type="button" class="pcc-pro-btn pcc-pro-btn--sm" id="pcc-pro-pp-saveb">' + esc(tr('passSaveBrand')) + '</button><span class="pcc-pro-status" id="pcc-pro-pp-bmsg"></span></div>' +
         '</div>' +
         '<div class="pcc-pro-card">' +
           '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:8px">' +
-            '<h3 style="margin:0">Multi-Pet Dossier (' + pets.length + ')</h3>' +
-            '<button type="button" class="pcc-pro-btn pcc-pro-btn--sm" id="pcc-pro-pp-addpet">' + esc(tr('passAddPet')) + '</button>' +
+            '<h3 style="margin:0" id="pcc-pro-pp-count">' + esc(tr('passDossierHead', { n: pets.length })) + '</h3>' +
+            '<span style="display:flex;gap:6px;flex-wrap:wrap">' +
+              '<button type="button" class="pcc-pro-btn pcc-pro-btn--sm" id="pcc-pro-pp-addpet">' + esc(tr('passAddPet')) + '</button>' +
+              '<button type="button" class="pcc-pro-btn pcc-pro-btn--ghost pcc-pro-btn--sm" id="pcc-pro-pp-delpet">' + esc(tr('passDelPet')) + '</button>' +
+            '</span>' +
           '</div>' +
           '<div class="pcc-pro-tabs" id="pcc-pro-pp-tabs"></div>' +
           '<div class="pcc-pro-grid pcc-pro-grid--2">' +
@@ -1744,20 +2327,50 @@
       try { localStorage.setItem('pcc_pro_pets', JSON.stringify(pets)); } catch (e) {}
     }
 
+    function tabLabel(p, i) {
+      return tr('passPet') + ' #' + (i + 1) + (p.name ? ' · ' + p.name : '');
+    }
+
+    function syncPetChrome() {
+      var c = D.getElementById('pcc-pro-pp-count');
+      if (c) c.textContent = tr('passDossierHead', { n: pets.length });
+      var del = D.getElementById('pcc-pro-pp-delpet');
+      if (del) del.disabled = pets.length <= 1;
+    }
+
+    /* 29/12/2026: update existing tab buttons in place when the number of pets is unchanged.
+       Rebuilding them on every keystroke/change destroyed the button between mousedown and click,
+       so after renaming a pet the first tab stopped responding. */
     function renderPetTabs() {
       var tabs = D.getElementById('pcc-pro-pp-tabs');
-      tabs.innerHTML = pets.map(function (p, i) {
-        return '<button type="button" class="pcc-pro-tab' + (i === curIdx ? ' is-active' : '') + '" data-pet-i="' + i + '">' +
-          esc(tr('passPet')) + ' #' + (i + 1) + (p.name ? ' · ' + esc(p.name) : '') + '</button>';
-      }).join('');
-      tabs.querySelectorAll('[data-pet-i]').forEach(function (b) {
-        b.addEventListener('click', function () {
-          curIdx = +b.getAttribute('data-pet-i');
-          renderPetTabs();
-          fillPetFields();
+      var btns = tabs.querySelectorAll('[data-pet-i]');
+      if (btns.length !== pets.length) {
+        tabs.innerHTML = pets.map(function (p, i) {
+          return '<button type="button" class="pcc-pro-tab' + (i === curIdx ? ' is-active' : '') + '" data-pet-i="' + i + '">' +
+            esc(tabLabel(p, i)) + '</button>';
+        }).join('');
+      } else {
+        pets.forEach(function (p, i) {
+          var b = btns[i];
+          var lbl = tabLabel(p, i);
+          if (b.textContent !== lbl) b.textContent = lbl;
+          b.classList.toggle('is-active', i === curIdx);
+          b.setAttribute('aria-pressed', i === curIdx ? 'true' : 'false');
         });
-      });
+      }
+      syncPetChrome();
     }
+
+    D.getElementById('pcc-pro-pp-tabs').addEventListener('click', function (ev) {
+      var b = ev.target && ev.target.closest ? ev.target.closest('[data-pet-i]') : null;
+      if (!b) return;
+      var i = +b.getAttribute('data-pet-i');
+      if (isNaN(i) || i < 0 || i >= pets.length) return;
+      readPetFields();
+      curIdx = i;
+      renderPetTabs();
+      fillPetFields();
+    });
 
     function fillPetFields() {
       var p = pets[curIdx] || pets[0];
@@ -1783,6 +2396,19 @@
     ['pcc-pro-pet-name', 'pcc-pro-pet-sp', 'pcc-pro-pet-chip', 'pcc-pro-pet-rab', 'pcc-pro-pet-tit'].forEach(function (id) {
       D.getElementById(id).addEventListener('change', readPetFields);
       D.getElementById(id).addEventListener('input', readPetFields);
+    });
+
+    D.getElementById('pcc-pro-pp-delpet').addEventListener('click', function () {
+      if (pets.length <= 1) return;
+      readPetFields();
+      var p = pets[curIdx] || {};
+      var label = tr('passPet') + ' #' + (curIdx + 1) + (p.name ? ' · ' + p.name : '');
+      if (!window.confirm(tr('passDelConfirm', { pet: label }))) return;
+      pets.splice(curIdx, 1);
+      if (curIdx >= pets.length) curIdx = pets.length - 1;
+      persistPets();
+      renderPetTabs();
+      fillPetFields();
     });
 
     D.getElementById('pcc-pro-pp-addpet').addEventListener('click', function () {
@@ -1818,8 +2444,8 @@
           return '<tr><td>' + (i + 1) + '</td><td><strong>' + esc(p.name || '—') + '</strong></td><td>' + esc(p.species) + '</td><td translate="no">' + esc(p.chip || '—') + '</td><td>' + esc(p.rabies || '—') + '</td><td>' + esc(p.titer || '—') + '</td></tr>';
         }).join('') + '</tbody></table>';
       var out = D.querySelector('#out, .pass-out, #passport-out');
-      var extra = out && out.textContent.trim().length > 40 ? '<div class="box"><h3>Generated Route Timeline</h3>' + out.innerHTML + '</div>' : '';
-      openBrandedPrint('Client Pet Travel Passport Dossier', '<h3>Pets Included (' + pets.length + ')</h3>' + petTbl + extra);
+      var extra = out && out.textContent.trim().length > 40 ? '<div class="box"><h3>' + esc(tr('passTimeline')) + '</h3>' + out.innerHTML + '</div>' : '';
+      openBrandedPrint(tr('passExportTitle'), '<h3>' + esc(tr('passIncluded', { n: pets.length })) + '</h3>' + petTbl + extra);
     });
 
     renderPetTabs();
@@ -1863,7 +2489,7 @@
       ? authorities.map(function (it) {
           return '<tr><td><a href="' + esc(it.href) + '" target="_blank" rel="noopener">' + esc(it.label) + ' ↗</a></td><td translate="no">' + esc(it.host) + '</td></tr>';
         }).join('')
-      : '<tr><td colspan="2">All verified official references are listed in the guide sections below.</td></tr>';
+      : '<tr><td colspan="2">' + esc(tr('cgNoLinks')) + '</td></tr>';
 
     var sec = D.createElement('section');
     sec.id = 'pcc-pro-country';
@@ -1936,7 +2562,7 @@
       ? items.map(function (it) {
           return '<tr><td><strong>' + esc(it.title) + '</strong></td><td>' + esc(it.detail) + it.linkHtml + '</td></tr>';
         }).join('')
-      : '<tr><td colspan="2">Verified relief areas and emergency veterinary references are detailed in the hub sections below.</td></tr>';
+      : '<tr><td colspan="2">' + esc(tr('apNoRows')) + '</td></tr>';
 
     var sec = D.createElement('section');
     sec.id = 'pcc-pro-airport';
@@ -1964,7 +2590,7 @@
     placeBelowFreeContent(sec, 'airport');
 
     D.getElementById('pcc-pro-ap-copy').addEventListener('click', function () {
-      var txt = (iata ? iata + ' Airport Pet Briefing\n' : '') + items.map(function (it) { return '- ' + it.title + ': ' + it.detail; }).join('\n');
+      var txt = (iata ? iata + ' — ' + tr('apBriefing') + '\n' : '') + items.map(function (it) { return '- ' + it.title + ': ' + it.detail; }).join('\n');
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(txt).catch(function () {});
       }
