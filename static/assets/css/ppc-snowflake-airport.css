@@ -434,7 +434,9 @@ html body main#main #sf-vp > .sf-zones.sf-zones--map .sf-zones__t {
   overflow-wrap: normal;
   word-break: normal;
   white-space: normal;
-  background: rgba(8, 20, 38, .94);
+  background: transparent;
+  border: 0;
+  box-shadow: none;
   pointer-events: none;
 }
 html body main#main .sf-svg--stars .sf-hall-c {

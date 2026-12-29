@@ -126,6 +126,8 @@
     var mid = st.tx + (byC.A.x + byC.E.x) / 2 * scale;
 
     function limits(c) {
+      /* stacked column layout on narrow screens: each title is centred over its own star */
+      if (window.innerWidth <= 820) return [4, st.vw - 4];
       if (c === "A") return [4, mid - 5];
       if (c === "E") return [mid + 5, st.vw - 4];
       return [4, st.vw - 4];
@@ -174,12 +176,12 @@
     }
     var apex = {};
     Object.keys(byC).forEach(function (c) {
-      var g = byC[c].g, ring = g.querySelector(".sf-ring");
+      var g = byC[c].g;
       var top = -758;
-      if (ring && ring.points.length) {
-        top = Infinity;
-        [].forEach.call(ring.points, function (p) { top = Math.min(top, p.y); });
-      }
+      try {
+        var bb = g.getBBox();
+        if (bb && isFinite(bb.y)) top = bb.y;
+      } catch (e) {}
       apex[c] = byC[c].y + top;
     });
 
