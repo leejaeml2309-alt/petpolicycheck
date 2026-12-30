@@ -119,25 +119,47 @@ TITER_OLD = {
     "es": 'Entrada: no (regreso US: <span translate="no">RNATT</span>)',
     "ko": '입국 불필요 (미국 귀국 시 <span translate="no">RNATT</span>)',
 }
-TITER_NEW = {
+TITER_PREVIOUS = {
     "en": f'No {nt("CDC")} blood test for a US-vaccinated dog with the approved form; dogs vaccinated outside the US follow their own rules.',
     "es": f'El {nt("CDC")} no exige una prueba de sangre a los perros vacunados en EE. UU. con el formulario aprobado; los perros vacunados fuera de EE. UU. siguen sus propias normas.',
     "ko": f'승인된 서류가 있는 미국 접종견은 {nt("CDC")} 혈액검사가 필요하지 않습니다. 미국 밖에서 접종한 개는 해당 개에게 적용되는 별도의 규정을 따릅니다.',
 }
 
 
-def titer_tile(lang):
+TITER_ENTRY = {
+    ("en", "thailand"): "Entry: no rabies titer test listed in Thailand's official rules.",
+    ("en", "india"): f'Entry: no rabies titer test listed in the official rules we checked; a {nt("DGFT")} license may require tests.',
+    ("es", "thailand"): 'Entrada: las normas oficiales de Tailandia no mencionan ninguna prueba de titulación antirrábica.',
+    ("es", "india"): f'Entrada: las normas oficiales que hemos consultado no mencionan ninguna prueba de titulación antirrábica; una licencia de la {nt("DGFT")} puede exigir pruebas.',
+    ("ko", "thailand"): '태국 입국: 태국 공식 규정에는 광견병 항체가 검사가 명시되어 있지 않습니다.',
+}
+TITER_RETURN = {"en": "Returning to the US:", "es": "Regreso a EE. UU.:", "ko": "미국 귀국:"}
+
+
+def titer_text(lang, country):
+    back = TITER_PREVIOUS[lang]
+    if lang == "en":
+        back = "no" + back[len("No"):]
+    elif lang == "es":
+        back = "el" + back[len("El"):]
+    return f'{TITER_ENTRY[(lang, country)]} {TITER_RETURN[lang]} {back}'
+
+
+def titer_tile(lang, text):
     return (f'<li class="pcc-ux30__tile" data-tone="info" id="cdc-return-titer" '
             f'style="grid-column:1 / -1;order:1"><span class="pcc-ux30__k">{TITER_LABEL[lang]}</span>'
-            f'<span class="pcc-ux30__v">{TITER_NEW[lang]}</span></li>')
+            f'<span class="pcc-ux30__v">{text}</span></li>')
 
 
 def apply_titer(src, lang, country, generated=False):
     if (lang, country) not in TITER_PAGES:
         return src
-    new = titer_tile(lang)
+    new = titer_tile(lang, titer_text(lang, country))
     if src.count(new) == 1:
         return src
+    previous = titer_tile(lang, TITER_PREVIOUS[lang])
+    if src.count(previous) == 1:
+        return src.replace(previous, new)
     old = (f'<li class="pcc-ux30__tile" data-tone="warn"><span class="pcc-ux30__k">{TITER_LABEL[lang]}</span>'
            f'<span class="pcc-ux30__v">{TITER_OLD[lang]}</span></li>')
     if src.count(old) == 1:
