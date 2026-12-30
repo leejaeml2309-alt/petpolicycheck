@@ -9,7 +9,7 @@
      à l'intégration, il peut lire /assets/data/pcc-countries.json (champ pages) à la place. */
 (function () {
   'use strict';
-  var DATA_URL = '/assets/data/titer-destinations.json?v=20261226ma1';
+  var DATA_URL = '/assets/data/titer-destinations.json?v=20261230ph3';
   var LEGACY = ['JP', 'KR', 'EU', 'GB', 'US', 'CA', 'MX'];
   var LEGACY_CALC = {
     KR: { name: 'South Korea (APQA)', wait: 0 },
@@ -408,13 +408,8 @@
   "it": "Cani personali: certificato antirabbico. Gatti di 3 mesi o più: certificato veterinario (in inglese o francese) che attesti una vaccinazione antirabbica in corso di validità. Da un paese riconosciuto indenne da rabbia, l'alternativa è un certificato veterinario che dichiari che il gatto si trova nel paese esportatore dalla nascita o da almeno 6 mesi immediatamente prima della spedizione verso il Canada, accompagnato da documentazione dell'autorità governativa competente che dichiari che la rabbia non si è verificata nel paese di origine per almeno 6 mesi immediatamente prima della spedizione. Il test degli anticorpi antirabbici (RNATT) non è un'alternativa generale: vale solo per una deroga medica documentata, con una richiesta scritta che includa una domanda di permesso di importazione. Meno di 3 mesi: è richiesta una prova dell'età del gatto.",
   "ja": "個人の犬：狂犬病予防接種証明書。生後3か月以上の猫：有効な狂犬病ワクチン接種を示す獣医師の証明書（英語またはフランス語）。狂犬病清浄と認められた国からは、猫が出生時から、またはカナダへの出荷直前の少なくとも6か月間、輸出国にいたことを示す獣医師の証明書と、出荷直前の少なくとも6か月間、原産国で狂犬病が発生していないことを示す権限ある政府当局の文書が代わりになります。狂犬病抗体検査（RNATT）は一般的な代替ではありません。文書化された医学的理由による免除の場合に限り、輸入許可申請書を含む書面の申請が必要です。生後3か月未満：猫の月齢の証明が必要です。"
  },
- "RNATT not required now; required for SPSIC applications from 1 January 2027: ≥0.5 IU/ml (FAVN or RFFIT), blood draw at least 30 days after a first vaccination.": {
-  "fr": "RNATT non exigé actuellement ; exigé pour les demandes SPSIC à partir du 1er janvier 2027 : ≥0,5 UI/ml (FAVN ou RFFIT), prise de sang au moins 30 jours après une première vaccination.",
-  "es": "RNATT no exigido actualmente; exigido para las solicitudes SPSIC a partir del 1 de enero de 2027: ≥0,5 UI/ml (FAVN o RFFIT), extracción de sangre al menos 30 días después de una primera vacunación.",
-  "de": "RNATT derzeit nicht erforderlich; für SPSIC-Anträge ab dem 1. Januar 2027 erforderlich: ≥0,5 IE/ml (FAVN oder RFFIT), Blutentnahme frühestens 30 Tage nach einer ersten Impfung.",
-  "it": "RNATT non richiesto attualmente; richiesto per le domande SPSIC dal 1° gennaio 2027: ≥0,5 UI/ml (FAVN o RFFIT), prelievo di sangue almeno 30 giorni dopo una prima vaccinazione.",
-  "ja": "現在RNATTは不要です。2027年1月1日以降のSPSIC申請では必要：≥0.5 IU/ml（FAVNまたはRFFIT）、初回ワクチン接種から少なくとも30日後に採血。"
- },
+ "The Philippines does not currently require a rabies titer test to enter. MC 60 (RNATT and Form 1), announced for 1 January 2027, was postponed by BAI on 26 November 2026 for further review; no new date has been announced. Check with BAI before applying for the SPSIC. A transit country or your return destination, such as the USA, may still require a separate titer test.": {"fr": "Les Philippines n’exigent actuellement aucun titrage des anticorps antirabiques pour entrer sur leur territoire. La MC 60 (RNATT et Form 1), annoncée pour le 1er janvier 2027, a été reportée par le BAI le 26 novembre 2026 pour un examen complémentaire ; aucune nouvelle date n’a été annoncée. Vérifiez auprès du BAI avant de demander le SPSIC. Un pays de transit ou votre destination de retour, comme les États-Unis, peut exiger un titrage distinct.", "es": "Filipinas no exige actualmente una prueba de titulación de anticuerpos antirrábicos para entrar. La MC 60 (RNATT y Form 1), anunciada para el 1 de enero de 2027, fue aplazada por la BAI el 26 de noviembre de 2026 para seguir revisándola; no se ha anunciado una nueva fecha. Consulte con la BAI antes de solicitar el SPSIC. Un país de tránsito o su destino de regreso, como EE. UU., puede exigir una prueba de titulación independiente.", "de": "Die Philippinen verlangen derzeit für die Einreise keinen Tollwut-Antikörpertest. Die für den 1. Januar 2027 angekündigte MC 60 (RNATT und Form 1) wurde von der BAI am 26. November 2026 zur weiteren Prüfung verschoben; ein neuer Termin wurde nicht bekannt gegeben. Erkundigen Sie sich bei der BAI, bevor Sie die SPSIC beantragen. Ein Transitland oder das Zielland Ihrer Rückreise, etwa die USA, kann weiterhin einen separaten Antikörpertest verlangen.", "it": "Le Filippine attualmente non richiedono un test del titolo anticorpale antirabbico per entrare. La MC 60 (RNATT e Form 1), annunciata per il 1° gennaio 2027, è stata rinviata dal BAI il 26 novembre 2026 per un ulteriore esame; non è stata annunciata una nuova data. Verifica con il BAI prima di richiedere l’SPSIC. Un paese di transito o la destinazione del ritorno, come gli Stati Uniti, può comunque richiedere un test separato.", "ja": "フィリピンへの入国に、現在、狂犬病抗体価検査は必要ありません。 2027年1月1日に開始予定と発表された MC 60（RNATT と Form 1）は、2026年11月26日に BAI がさらなる検討のため延期しました。新たな開始日は発表されていません。SPSIC を申請する前に BAI に確認してください。 乗り継ぎ国や米国などの帰国先では、別途抗体価検査が必要になる場合があります。", "ko": "필리핀은 현재 입국 시 광견병 항체가 검사를 요구하지 않습니다. 2027년 1월 1일 시행으로 발표된 MC 60(RNATT 및 Form 1)은 2026년 11월 26일 BAI가 추가 검토를 위해 연기했습니다. 새로운 시행일은 발표되지 않았습니다. SPSIC를 신청하기 전에 BAI에 확인하세요. 경유 국가나 미국 등 돌아가는 목적지에서는 별도의 항체가 검사가 필요할 수 있습니다."},
+ "Not required by the Philippines for entry.": {"fr": "Non exigé par les Philippines pour l’entrée.", "es": "No exigido por Filipinas para la entrada.", "de": "Von den Philippinen für die Einreise nicht erforderlich.", "it": "Non richiesto dalle Filippine per l’ingresso.", "ja": "フィリピンへの入国には不要です。", "ko": "필리핀 입국에는 필요하지 않습니다."},
  "Dogs: no titer required. Cats 3 months or older: a titer is not a general alternative; for the medical-exemption route CFIA requires an RNATT (FAVN) of at least 0.5 IU/ml, taken within the 6 months before entry and at least 30 days after any previous rabies vaccination.": {
    "fr": "Chiens : aucun titrage exigé. Chats de 3 mois ou plus : le titrage n’est pas une alternative générale ; pour la voie de l’exemption médicale, l’ACIA exige un RNATT (FAVN) d’au moins 0,5 UI/ml, réalisé dans les 6 mois précédant l’entrée et au moins 30 jours après toute vaccination antirabique antérieure.",
    "es": "Perros: no se exige prueba de anticuerpos. Gatos de 3 meses o más: la prueba de anticuerpos no es una alternativa general; para la vía de exención médica, la CFIA exige un RNATT (FAVN) de al menos 0,5 UI/ml, realizado en los 6 meses anteriores a la entrada y al menos 30 días después de cualquier vacunación antirrábica previa.",
@@ -442,13 +437,6 @@
   "de": "bedingt: nur im Ausland geimpfte Hunde aus Hochrisikoländern; Katzen: keine bundesweite Anforderung",
   "it": "condizionale: solo cani vaccinati all’estero provenienti da Paesi ad alto rischio; gatti: nessun requisito federale",
   "ja": "条件付き：高リスク国から来る、外国でワクチン接種を受けた犬のみ。猫：連邦レベルの要件なし"
- },
- "conditional: from 1 January 2027": {
-  "fr": "conditionnel : à partir du 1er janvier 2027",
-  "es": "condicional: a partir del 1 de enero de 2027",
-  "de": "bedingt: ab dem 1. Januar 2027",
-  "it": "condizionale: dal 1° gennaio 2027",
-  "ja": "条件付き：2027年1月1日から"
  },
  "conditional: from non-designated regions (incl. US mainland)": {
   "fr": "conditionnel : depuis les régions non désignées (dont les États-Unis continentaux)",
@@ -519,13 +507,6 @@
   "de": "Die Probe muss zwischen 12 Monaten und 180 Tagen vor der Ausfuhr entnommen werden",
   "it": "Il campione deve essere prelevato tra 12 mesi e 180 giorni prima dell’esportazione",
   "ja": "検体は輸出前12か月から180日の間に採取する必要があります"
- },
- "Satisfactory result valid for life if later rabies vaccinations are on time (2027 rules)": {
-  "fr": "Résultat satisfaisant valable à vie si les vaccinations antirabiques ultérieures sont faites dans les délais (règles 2027)",
-  "es": "Resultado satisfactorio válido de por vida si las vacunaciones antirrábicas posteriores se realizan a tiempo (normas de 2027)",
-  "de": "Zufriedenstellendes Ergebnis lebenslang gültig, wenn spätere Tollwutimpfungen fristgerecht erfolgen (Regeln 2027)",
-  "it": "Risultato soddisfacente valido a vita se le successive vaccinazioni antirabbiche sono effettuate nei tempi previsti (regole 2027)",
-  "ja": "その後の狂犬病ワクチン接種が期限内に行われれば、良好な結果は生涯有効です（2027年の規則）"
  },
  "Foreign-vaccinated dogs from high-risk countries: blood sample drawn at least 28 days before entry to the U.S. (and at least 30 days after the first valid rabies vaccine). Dogs from low-risk countries: no titer required.": {
   "fr": "Chiens vaccinés à l’étranger venant de pays à haut risque : prise de sang au moins 28 jours avant l’entrée aux États-Unis (et au moins 30 jours après le premier vaccin antirabique valide). Chiens venant de pays à faible risque : aucun titrage exigé.",
@@ -685,6 +666,9 @@
     var host = url.replace(/^https?:\/\//, '').split('/')[0];
     return ' <a class="ptiter-src" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + esc(t('source')) + ' <span translate="no">' + esc(host) + '</span></a>';
   }
+  function phTiterStatus() {
+    return "The Philippines does not currently require a rabies titer test to enter. MC 60 (RNATT and Form 1), announced for 1 January 2027, was postponed by BAI on 26 November 2026 for further review; no new date has been announced. Check with BAI before applying for the SPSIC. A transit country or your return destination, such as the USA, may still require a separate titer test.";
+  }
   function renderFacts(code) {
     var box = document.getElementById('titer-facts');
     if (!box) return;
@@ -697,7 +681,14 @@
       var f = e[k], st = fieldState(f);
       h += '<div class="ptiter-fact" data-field="' + k + '" data-state="' + st + '"><dt>' + esc(t(k)) + '</dt><dd>';
       if (st === 'verified') {
-        h += '<span class="ptiter-fact-val">' + esc(valueText(f)) + '</span>';
+        if (code === 'PH' && k === 'titer_required') {
+          var phL = (document.documentElement.getAttribute('lang') || L).slice(0, 2).toLowerCase();
+          var phV = phTiterStatus();
+          var phText = phL === 'ko' ? TR[phV].ko : trValue(phV);
+          h += '<span class="ptiter-fact-val">' + esc(phText) + '</span>';
+        } else {
+          h += '<span class="ptiter-fact-val">' + esc(valueText(f)) + '</span>';
+        }
         h += srcLink(f.source);
         if (f.checked) h += ' <span class="ptiter-fact-chk">· ' + esc(t('checked')) + ' ' + esc(String(f.checked).replace(/ KST$/, '')) + '</span>';
       } else if (st === 'not_published') {

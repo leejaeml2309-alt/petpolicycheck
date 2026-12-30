@@ -23,12 +23,18 @@
 
   /* ---------- viewer ---------- */
   var st = { s: 1, tx: 0, ty: 0, fit: 1, vw: 0, vh: 0, max: 3 };
+  var topExtra = 0, zoneAnchors = [];
   var bOut = document.querySelector('.sf-zb[data-z="out"]'), bIn = document.querySelector('.sf-zb[data-z="in"]'), bFit = document.querySelector('.sf-zb[data-z="reset"]');
   function clamp() {
     st.s = Math.max(st.fit, Math.min(st.max, st.s));
     var cw = W * st.s, ch = H * st.s;
     st.tx = cw <= st.vw ? (st.vw - cw) / 2 : Math.min(0, Math.max(st.vw - cw, st.tx));
-    st.ty = ch <= st.vh ? (st.vh - ch) / 2 : Math.min(0, Math.max(st.vh - ch, st.ty));
+    if (topExtra > 0) {
+      var baseH = st.vh - topExtra - (st.bottomExtra || 0);
+      st.ty = ch <= baseH + .01 ? topExtra + (baseH - ch) / 2 : Math.min(topExtra, Math.max(st.vh - ch, st.ty));
+    } else {
+      st.ty = ch <= st.vh ? (st.vh - ch) / 2 : Math.min(0, Math.max(st.vh - ch, st.ty));
+    }
   }
   function apply() {
     clamp();
@@ -39,6 +45,7 @@
     if (bOut) bOut.disabled = !zoomed;
     if (bFit) bFit.disabled = !zoomed;
     if (bIn) bIn.disabled = st.s >= st.max - 1e-3;
+    if (zoneAnchors.length) moveZones();
   }
   function zoomAt(f, cx, cy) {
     var ns = Math.max(st.fit, Math.min(st.max, st.s * f)), k = ns / st.s;
@@ -47,22 +54,417 @@
   /* 2026-12-11 (Marc): three regional stars. since 2026-12-24 (triangle follow-up) both layouts are the same compact triangle: A top-left, E top-right, P bottom-centre; the builder
      writes both layouts (data-row / data-col on the svg, data-row-t / data-col-t on each star). */
   var stars = [].slice.call(svg.querySelectorAll(".sf-star"));
+  var activeLayout = "row";
   function arrange(mob) {
-    var k = mob ? "col" : "row", d = (svg.getAttribute("data-" + k) || "").split(" ");
+    var k = mob ? (window.innerWidth <= 350 && svg.hasAttribute("data-tiny") ? "tiny" : "col") : "row", d = (svg.getAttribute("data-" + k) || "").split(" ");
     if (!stars.length || d.length < 2) return;
+    activeLayout = k;
     W = +d[0]; H = +d[1];
     svg.setAttribute("viewBox", "0 0 " + W + " " + H); svg.setAttribute("width", W); svg.setAttribute("height", H);
     stars.forEach(function (g) { g.setAttribute("transform", g.getAttribute("data-" + k + "-t")); });
+    if (svg.hasAttribute("data-fonts")) {
+      var f = svg.getAttribute("data-fonts").split(" ")[["row", "col", "tiny"].indexOf(k)].split(",");
+      svg.style.setProperty("--sf-name-size", f[0] + "px");
+      svg.style.setProperty("--sf-gate-size", f[1] + "px");
+      svg.setAttribute("data-active-layout", k);
+      planes.forEach(function (a) {
+        var p = a.querySelector("g[data-row]"), t = a.querySelector(".sf-lab");
+        var pad = a.querySelector(".sf-pad[data-pad]");
+        if (pad) pad.setAttribute("r", pad.getAttribute("data-pad").split(" ")[["row", "col", "tiny"].indexOf(k)]);
+        if (p) p.setAttribute("transform", p.getAttribute("data-" + k));
+        if (t) {
+          var v = t.getAttribute("data-" + k).split(" ");
+          t.setAttribute("x", v[0]); t.setAttribute("y", v[1]); t.setAttribute("text-anchor", v[2]);
+        }
+      });
+    }
+  }
+  /* Stacked layout: reserve only the space the next title needs, in screen pixels. */
+  function compactStack(vw) {
+    if (!svg.hasAttribute("data-tiny") || !zoneList) return;
+    var k = activeLayout, scale = vw / W;
+    var fs = window.innerWidth <= 620 ? 14 : 16;
+    var cursor = 30;
+    ["A", "E", "P"].forEach(function (c, i) {
+      var g = stars.filter(function (x) { return x.getAttribute("data-c") === c; })[0];
+      var b = g.getAttribute("data-" + k + "-b").split(" ").map(Number);
+      var m = /translate\(\s*([-\d.]+)[ ,]+([-\d.]+)\s*\)/.exec(g.getAttribute("data-" + k + "-t"));
+      var z = zoneList.querySelector('.sf-zones__t[data-c="' + c + '"]');
+      if (i > 0) {
+        var parent = z.parentNode;
+        var saved = z.getAttribute("style");
+        var added = false;
+        if (!zoneList.classList.contains("sf-zones--map")) {
+          vp.appendChild(zoneList); zoneList.classList.add("sf-zones--map"); added = true;
+        }
+        z.style.fontSize = fs + "px";
+        z.style.width = "max-content";
+        var natural = z.getBoundingClientRect().width;
+        z.style.width = Math.ceil(Math.min(natural + 1, vw - 8)) + "px";
+        var th = Math.max(z.getBoundingClientRect().height, fs * 1.3 * 1.25 + 2);
+        if (saved === null) z.removeAttribute("style"); else z.setAttribute("style", saved);
+        if (added) {
+          zoneList.classList.remove("sf-zones--map");
+          zoneHome.insertBefore(zoneList, zoneWrap);
+        }
+        cursor += (th + 6 + 12) / scale;
+      }
+      var y = cursor - b[1];
+      g.setAttribute("transform", "translate(" + m[1] + " " + y.toFixed(2) + ")");
+      cursor = y + b[3];
+    });
+    H = cursor + 30;
+    svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+    svg.setAttribute("height", H);
+  }
+  /* 29 Dec 2026: HTML zone titles directly above their own star. The map itself keeps its original scale;
+     extra height is added above it only to give the two upper titles room. */
+  var zoneList = document.querySelector(".sf-zones");
+  var zoneWrap = zoneList && zoneList.parentNode ? zoneList.parentNode.querySelector(".sf-mapwrap") : null;
+  var zoneHome = zoneList ? zoneList.parentNode : null;
+
+  function moveZones() {
+    zoneAnchors.forEach(function (a) {
+      a.el.style.left = (st.tx + a.x * st.s + a.dx).toFixed(2) + "px";
+      a.el.style.top = (st.ty + a.y * st.s + a.dy).toFixed(2) + "px";
+    });
+  }
+  function resetZones() {
+    topExtra = 0; zoneAnchors = [];
+    if (!zoneList) return;
+    zoneList.classList.remove("sf-zones--map");
+    if (zoneList.parentNode !== zoneHome) zoneHome.insertBefore(zoneList, zoneWrap);
+    [].forEach.call(zoneList.children, function (z) {
+      z.style.left = ""; z.style.top = ""; z.style.width = ""; z.style.fontSize = "";
+    });
+  }
+  function sizeCentres() {
+    if (!stars.length) return;
+    var fs = Math.max(150, Math.ceil(14.5 / st.fit));
+    stars.forEach(function (g) {
+      var k = g.querySelector(".sf-hall-k");
+      if (k) k.style.fontSize = fs + "px";
+    });
+  }
+  function crosses(a, b, gap) {
+    gap = gap || 0;
+    return a[0] < b[2] + gap && a[2] > b[0] - gap && a[1] < b[3] + gap && a[3] > b[1] - gap;
+  }
+  function segmentCrosses(s, b) {
+    var t0 = 0, t1 = 1, x = s[0], y = s[1], dx = s[2] - x, dy = s[3] - y;
+    var p = [-dx, dx, -dy, dy], q = [x - b[0] + 2, b[2] + 2 - x, y - b[1] + 2, b[3] + 2 - y];
+    for (var i = 0; i < 4; i++) {
+      if (p[i] === 0) { if (q[i] < 0) return false; }
+      else {
+        var t = q[i] / p[i];
+        if (p[i] < 0) { if (t > t1) return false; if (t > t0) t0 = t; }
+        else { if (t < t0) return false; if (t < t1) t1 = t; }
+      }
+    }
+    return true;
+  }
+
+  function setupZones(baseH) {
+    if (!zoneList || !stars.length || !zoneWrap) return;
+    var small = window.innerWidth <= 620;
+    var titles = [].slice.call(zoneList.querySelectorAll(".sf-zones__t"));
+    var byC = {};
+    stars.forEach(function (g) {
+      var m = /translate\(\s*([-\d.]+)[ ,]+([-\d.]+)\s*\)/.exec(g.getAttribute("transform") || "");
+      if (m) byC[g.getAttribute("data-c")] = { g: g, x: +m[1], y: +m[2] };
+    });
+    vp.appendChild(zoneList);
+    zoneList.classList.add("sf-zones--map");
+    var fs = window.innerWidth >= 1200 ? 18 : (small ? 14 : 16);
+    var scale = st.fit;
+    var sep = (byC.E.x - byC.A.x) * scale;
+    var mid = st.tx + (byC.A.x + byC.E.x) / 2 * scale;
+
+    function limits(c) {
+      /* stacked column layout on narrow screens: each title is centred over its own star */
+      if (window.innerWidth <= 820) return [4, st.vw - 4];
+      if (c === "A") return [4, mid - 5];
+      if (c === "E") return [mid + 5, st.vw - 4];
+      return [4, st.vw - 4];
+    }
+    function setWidth(z, w) { z.style.width = Math.ceil(w) + "px"; }
+    function natural(z) {
+      z.style.width = "max-content";
+      var w = z.getBoundingClientRect().width;
+      return w;
+    }
+    // Keep each region letter attached to its separator when a long title wraps.
+    titles.forEach(function (z) {
+      [].forEach.call(z.childNodes, function (n) {
+        if (n.nodeType === 3) n.nodeValue = n.nodeValue.replace(/^\s*·\s*/, "\u00a0· ");
+      });
+    });
+    titles.forEach(function (z) {
+      var c = z.getAttribute("data-c"), lim = limits(c);
+      z.style.fontSize = fs + "px";
+      var w = natural(z), max = lim[1] - lim[0];
+      if (c === "P") max = Math.min(max, small ? Math.max(120, st.vw * .62) : Math.max(300, sep * .72));
+      // Wrap long upper titles so that they stay centred over their own star.
+      if (c === "A" || c === "E") {
+        var centre = st.tx + byC[c].x * scale;
+        var centred = 2 * Math.min(centre - lim[0], lim[1] - centre);
+        if (w > centred + 4) max = Math.min(max, Math.max(centred, Math.min(w, Math.ceil(w / 2) + fs * 3)));
+        // On narrow screens, keep a short title on one line rather than leaving its letter alone.
+        if (small && w <= lim[1] - lim[0] && w <= centred + 60) max = lim[1] - lim[0];
+      }
+      z._max = max;
+      z._natural = w;
+      if (w <= max) setWidth(z, w + 1);
+      else if (small) setWidth(z, max);
+      else {
+        // Balance a long title over two lines when possible.
+        var lines = Math.ceil(w / max);
+        setWidth(z, Math.min(max, w / lines + fs * 3));
+      }
+    });
+
+    // Find the highest visible point of each star, excluding the hidden original SVG title.
+    function point(e, x, y) {
+      var p = svg.createSVGPoint(); p.x = x; p.y = y;
+      var q = p.matrixTransform(e.getScreenCTM()), v = vp.getBoundingClientRect();
+      return [q.x - v.left - vp.clientLeft, q.y - v.top - vp.clientTop];
+    }
+    var apex = {};
+    Object.keys(byC).forEach(function (c) {
+      var g = byC[c].g;
+      var top = -758;
+      try {
+        var bb = g.getBBox();
+        if (bb && isFinite(bb.y)) top = bb.y;
+      } catch (e) {}
+      var stored = g.getAttribute("data-" + activeLayout + "-b");
+      if (stored) top = +stored.split(" ")[1];
+      apex[c] = byC[c].y + top;
+    });
+
+    if (window.innerWidth <= 820 && svg.hasAttribute("data-tiny")) {
+      // Fixed, centred titles directly above their own stacked star.
+      function stackWidth(z) {
+        var w = z._natural;
+        setWidth(z, Math.min(w + 1, st.vw - 8));
+      }
+      titles.forEach(stackWidth);
+      var cursor = 30;
+      ["A", "E", "P"].forEach(function (c, i) {
+        var star = byC[c];
+        var bb = star.g.getAttribute("data-" + activeLayout + "-b").split(" ").map(Number);
+        var z = titles.filter(function (t) { return t.getAttribute("data-c") === c; })[0];
+        if (i > 0) cursor += (z.getBoundingClientRect().height + 6 + 14) / scale;
+        star.y = cursor - bb[1];
+        star.g.setAttribute("transform", "translate(" + star.x + " " + star.y.toFixed(2) + ")");
+        apex[c] = cursor;
+        cursor = star.y + bb[3];
+      });
+      H = cursor + 30;
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      svg.setAttribute("height", H);
+      stage.style.height = H + "px";
+      var first = titles.filter(function (t) { return t.getAttribute("data-c") === "A"; })[0];
+      var stackExtra = Math.max(1, Math.ceil(first.getBoundingClientRect().height + 14 - 30 * scale));
+      topExtra = stackExtra;
+      st.vh = Math.ceil(H * scale) + stackExtra;
+      vp.style.height = st.vh + "px";
+      st.tx = 0; st.ty = 0; apply();
+      titles.forEach(function (z) {
+        var c = z.getAttribute("data-c"), star = byC[c];
+        var w = z.getBoundingClientRect().width, h = z.getBoundingClientRect().height;
+        var left = Math.max(4, Math.min(st.vw - 4 - w, st.tx + star.x * scale - w / 2));
+        zoneAnchors.push({
+          el: z, x: star.x, y: apex[c],
+          dx: left - (st.tx + star.x * scale),
+          dy: -h - 6
+        });
+      });
+      moveZones();
+      return;
+    }
+    var extra = 0;
+    st.bottomExtra = svg.hasAttribute("data-tiny") && window.innerWidth > 820 ? 24 : 0;
+    ["A", "E"].forEach(function (c) {
+      var z = titles.filter(function (t) { return t.getAttribute("data-c") === c; })[0];
+      var h = z.getBoundingClientRect().height;
+      var available = st.ty + apex[c] * scale;
+      extra = Math.max(extra, Math.ceil(h + 18 - available));
+    });
+    extra = Math.max(1, extra);
+    topExtra = extra;
+    st.vh = baseH + extra + st.bottomExtra;
+    vp.style.height = st.vh + "px";
+    st.tx = 0; st.ty = 0; apply();
+
+    var obstacles = [], segments = [];
+    function collect() {
+      obstacles = []; segments = [];
+      var v = vp.getBoundingClientRect(), ox = v.left + vp.clientLeft, oy = v.top + vp.clientTop;
+      svg.querySelectorAll(".sf-star .sf-lab,.sf-star .sf-pad,.sf-star .sf-ac,.sf-star .sf-cap,.sf-star .sf-hall-c,.sf-star .sf-hall").forEach(function (e) {
+        var r = e.getBoundingClientRect();
+        if (r.width || r.height) obstacles.push([r.left - ox, r.top - oy, r.right - ox, r.bottom - oy]);
+      });
+      svg.querySelectorAll(".sf-star .sf-spine,.sf-star .sf-arm").forEach(function (e) {
+        var a = point(e, +e.getAttribute("x1"), +e.getAttribute("y1"));
+        var b = point(e, +e.getAttribute("x2"), +e.getAttribute("y2"));
+        segments.push([a[0], a[1], b[0], b[1]]);
+      });
+      svg.querySelectorAll(".sf-star .sf-ring").forEach(function (e) {
+        var ps = [].map.call(e.points, function (p) { return point(e, p.x, p.y); });
+        ps.forEach(function (p, i) { var q = ps[(i + 1) % ps.length]; segments.push([p[0], p[1], q[0], q[1]]); });
+      });
+      var hint = zoneWrap.querySelector(".sf-hint") || vp.querySelector(".sf-hint");
+      if (hint && getComputedStyle(hint).position === "absolute") {
+        var hr = hint.getBoundingClientRect();
+        obstacles.push([hr.left - ox, hr.top - oy, hr.right - ox, hr.bottom - oy]);
+      }
+    }
+    collect();
+
+    var placed = [];
+    function find(z) {
+      var c = z.getAttribute("data-c"), star = byC[c], lim = limits(c);
+      var cx = st.tx + star.x * scale, top = st.ty + apex[c] * scale;
+      var widths = [];
+      var current = parseFloat(z.style.width);
+      widths.push(current);
+      if (z._natural > current + 2 || small) {
+        var keepLine = small && z._natural <= z._max;
+        [1, .85, .7, .55, .45].forEach(function (f) { widths.push(Math.ceil(Math.min(z._max, z._natural + 1) * f)); });
+      }
+      if (c === "P") {
+        widths.push(Math.ceil(Math.min(z._natural + 1, z._max)));
+      }
+      var best = null;
+      widths.forEach(function (w) {
+        if (w < Math.min(80, z._natural)) return;
+        setWidth(z, w);
+        // Do not split a word just to fit a narrower candidate.
+        if (z.scrollWidth > z.clientWidth + 1) return;
+        var h = z.offsetHeight, actualW = z.getBoundingClientRect().width;
+        var left = cx - actualW / 2;
+        left = Math.max(lim[0], Math.min(lim[1] - actualW, left));
+        var maxUp = top - h - 3;
+        for (var d = 5; d <= maxUp; d += 2) {
+          var y = top - h - d;
+          var b = [left, y, left + actualW, y + h];
+          var bad = false, i;
+          for (i = 0; i < obstacles.length && !bad; i++) if (crosses(b, obstacles[i], 2)) bad = true;
+          for (i = 0; i < placed.length && !bad; i++) if (crosses(b, placed[i], 4)) bad = true;
+          for (i = 0; i < segments.length && !bad; i++) if (segmentCrosses(segments[i], b)) bad = true;
+          if (!bad) {
+            // Prefer a title close to its star; penalise extra lines and horizontal displacement lightly.
+            var off = Math.abs(left + actualW / 2 - cx);
+            var score = d + Math.max(0, h - fs * 1.5) * .22 + off * .08;
+            if (keepLine && w > z._natural) score -= 8;
+            if (!best || score < best.score) best = { score: score, box: b, w: w, h: h, d: d };
+            break;
+          }
+        }
+      });
+      return best;
+    }
+
+    var ok = true;
+    function place(z) {
+      var c = z.getAttribute("data-c");
+      var best = find(z);
+      if (!best) { ok = false; z._found = null; return null; }
+      setWidth(z, best.w);
+      z._found = best;
+      placed.push(best.box);
+      return best;
+    }
+    titles.forEach(function (z) { if (z.getAttribute("data-c") !== "P") place(z); });
+
+    // If neighbouring labels occupy the space above P, move only the whole P star down.
+    // The map scale and the size of every star remain unchanged.
+    var pz = titles.filter(function (z) { return z.getAttribute("data-c") === "P"; })[0];
+    var originalH = H, originalPY = byC.P.y, originalPX = byC.P.x;
+    var originalPTransform = byC.P.g.getAttribute("transform");
+    var initialVH = st.vh;
+    function shiftPacific(px) {
+      var units = px / scale;
+      byC.P.y = originalPY + units;
+      apex.P = initialPTop + units;
+      byC.P.g.setAttribute("transform", px ? "translate(" + originalPX + " " + byC.P.y.toFixed(2) + ")" : originalPTransform);
+      H = originalH + units;
+      svg.setAttribute("viewBox", "0 0 " + W + " " + H);
+      svg.setAttribute("height", H);
+      stage.style.height = H + "px";
+      st.vh = initialVH + px;
+      vp.style.height = st.vh + "px";
+      st.tx = 0; st.ty = 0; apply();
+      collect();
+    }
+    var initialPTop = apex.P;
+    var pFirst = find(pz);
+    if (!pFirst || pFirst.d > 11) {
+      var savedWidth = pz.style.width;
+      var limitShift = small ? 100 : 160;
+      for (var shift = 6; shift <= limitShift; shift += 6) {
+        shiftPacific(shift);
+        var testWidth = Math.ceil(Math.min(pz._natural + 1, pz._max));
+        var candidateWidths = [testWidth, Math.ceil(testWidth * .55)];
+        var direct = false;
+        for (var ci = 0; ci < candidateWidths.length && !direct; ci++) {
+          pz.style.width = candidateWidths[ci] + "px";
+          var ph = pz.offsetHeight, pw = pz.getBoundingClientRect().width;
+          var pcx = st.tx + byC.P.x * scale;
+          var pb = [pcx - pw / 2, st.ty + apex.P * scale - ph - 5, pcx + pw / 2, st.ty + apex.P * scale - 5];
+          direct = !obstacles.some(function (o) { return crosses(pb, o, 2); }) &&
+                   !placed.some(function (o) { return crosses(pb, o, 4); }) &&
+                   !segments.some(function (sg) { return segmentCrosses(sg, pb); });
+        }
+        if (direct) break;
+      }
+      pz.style.width = savedWidth;
+      var after = find(pz);
+      if (!after || after.d > 11) {
+        shiftPacific(0);
+        pz.style.width = savedWidth;
+      }
+    }
+    titles.forEach(function (z) {
+      if (z.getAttribute("data-c") === "P") {
+        var bestP = place(z);
+        if (small && bestP && bestP.d > 14) ok = false;
+      }
+    });
+    if (!ok && small) {
+      shiftPacific(0);
+      resetZones();
+      st.vh = baseH; vp.style.height = baseH + "px";
+      st.tx = 0; st.ty = 0; apply();
+      return;
+    }
+    titles.forEach(function (z) {
+      var c = z.getAttribute("data-c"), star = byC[c], f = z._found;
+      if (!f) return;
+      zoneAnchors.push({
+        el: z, x: star.x, y: apex[c],
+        dx: f.box[0] - (st.tx + star.x * scale),
+        dy: f.box[1] - (st.ty + apex[c] * scale)
+      });
+    });
+    moveZones();
   }
   function layout() {
+    resetZones();
+    st.bottomExtra = 0;
     var vw = vp.clientWidth || 1000, mob = window.innerWidth <= 820, vh;
     arrange(mob);
+    if (mob) compactStack(vw);
     stage.style.width = W + "px"; stage.style.height = H + "px";
     /* WDDE-210 follow-up (Marc 24/12/2026): triangle of 3 stars, landscape viewBox. The viewport stays
        compact on desktop (at most 680 px, and within the window) so all 3 stars are fitted in one frame
        on load; zoom / pan / 1:1 fit then let the visitor read the labels. Mobile keeps the map aspect. */
     if (mob) {
       vh = Math.round(vw * H / W);
+    } else if (svg.hasAttribute("data-tiny")) {
+      /* Use the full map width so airline names remain readable on desktop and landscape tablets. */
+      vh = Math.max(560, Math.round(vw * H / W));
     } else {
       /* fixed compact height (560-680 px): the map starts below the hero, so sizing to the window's
          remaining space would shrink it to the 420 px floor and make the labels tiny. */
@@ -72,6 +474,8 @@
     st.vw = vw; st.vh = vh;
     st.fit = Math.min(vw / W, vh / H);
     st.max = st.fit * 3; st.s = st.fit; st.tx = 0; st.ty = 0; apply();
+    sizeCentres();
+    setupZones(vh);
   }
   [].forEach.call(document.querySelectorAll(".sf-zb"), function (b) {
     b.addEventListener("click", function () {

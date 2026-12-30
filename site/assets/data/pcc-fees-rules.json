@@ -3452,44 +3452,41 @@
       "entry": {
         "dog": {
           "microchip": {
-            "value": "Required. From 1 January 2027: ISO-compatible microchip implanted before the RNATT blood draw.",
+            "value": "Required: the SPSIC application needs the microchip number. BAI’s current page does not specify the type of microchip.",
             "verified": true,
-            "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
-            "checked": "2026-11-28",
+            "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
+            "checked": "2026-12-30",
             "label": "Official rule"
           },
           "rabies_vaccine": {
-            "value": "Now: required vaccinations including rabies at least 14 days before applying; animal at least 4 months old at application. From 1 January 2027: rabies vaccination at 12 weeks or older.",
+            "value": "Give the rabies vaccination at 12 weeks of age or older. If the dose was given before 12 weeks, the animal needs a booster before you apply. After a first rabies vaccination, wait 14 days before applying for the SPSIC. For a rabies booster, BAI states: “In cases of booster vaccination, the dogs or cats may be shipped immediately upon vaccination provided that vaccination was administered within 7 days of the validity of the vaccine. Otherwise, a 14-day waiting period shall be applied.”",
             "verified": true,
             "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
-            "checked": "2026-11-28",
+            "checked": "2026-12-30",
             "label": "Official rule"
           },
           "titer_test": {
             "value": {
-              "required": "conditional",
-              "condition": "Not required now; required for SPSIC applications from 1 January 2027",
-              "threshold_iu_ml": 0.5,
-              "test": "FAVN or RFFIT",
-              "sample_min_days_after_first_vaccination": 30
+              "required": false,
+              "condition": "The Philippines does not currently require a rabies titer test to enter. MC 60 (RNATT and Form 1), announced for 1 January 2027, was postponed by BAI on 26 November 2026 for further review; no new date has been announced. Check with BAI before applying for the SPSIC. A transit country or your return destination, such as the USA, may still require a separate titer test."
             },
             "verified": true,
-            "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
-            "checked": "2026-11-28",
+            "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
+            "checked": "2026-12-30",
             "label": "Official rule"
           },
           "import_permit": {
-            "value": "Approved SPSIC from BAI before travel (DA Trade System). Now 11 working days processing; from 2027 SPSIC valid 60 days, one shipment.",
+            "value": "Approved SPSIC from BAI before travel (DA Trade System). Processing: 11 working days. Animal at least 4 months old at application. Maximum 3 animals per importer per year, or the same 3 animals more than once, identified by microchip.",
             "verified": true,
             "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
-            "checked": "2026-11-28",
+            "checked": "2026-12-30",
             "label": "Official rule"
           },
           "health_certificate": {
-            "value": "Official veterinary health certificate at the port of entry; US origin: USDA-accredited vet issues it and APHIS endorses it. From 2027: IVHC within 10 days before export.",
+            "value": "Official veterinary health certificate at the port of entry (IVHC). US origin: USDA-accredited vet issues it and APHIS endorses it.",
             "verified": true,
-            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-philippines",
-            "checked": "2026-11-28",
+            "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
+            "checked": "2026-12-30",
             "label": "Official rule"
           },
           "endorsement": {
@@ -3502,11 +3499,11 @@
           "key_deadlines": {
             "value": [
               "SPSIC about 11 working days",
-              "New rules from 1 January 2027"
+              "MC 60 postponed by BAI; no new date. Check with BAI before applying."
             ],
             "verified": true,
-            "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
-            "checked": "2026-11-28",
+            "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
+            "checked": "2026-12-30",
             "label": "Official rule"
           },
           "rabies_wait": {
@@ -3540,48 +3537,53 @@
             "source": null,
             "checked": "2026-12-15",
             "note": "Not confirmed on an official source during this pass."
+          },
+          "validity_advice": {
+            "value": "Check the validity dates on your approved SPSIC. Our precaution, not a confirmed current rule: travel within 60 days of approval and have the health certificate issued within 10 days before arrival. Confirm both with BAI.",
+            "verified": false,
+            "status": "advice",
+            "source": null,
+            "checked": "2026-12-30",
+            "label": "Precautionary advice, not a confirmed current rule"
           }
         },
         "cat": {
           "microchip": {
-            "value": "Required. From 1 January 2027: ISO-compatible microchip implanted before the RNATT blood draw.",
+            "value": "Required: the SPSIC application needs the microchip number. BAI’s current page does not specify the type of microchip.",
             "verified": true,
-            "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
-            "checked": "2026-11-28",
+            "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
+            "checked": "2026-12-30",
             "label": "Official rule"
           },
           "rabies_vaccine": {
-            "value": "Now: required vaccinations including rabies at least 14 days before applying; animal at least 4 months old at application. From 1 January 2027: rabies vaccination at 12 weeks or older.",
+            "value": "Give the rabies vaccination at 12 weeks of age or older. If the dose was given before 12 weeks, the animal needs a booster before you apply. After a first rabies vaccination, wait 14 days before applying for the SPSIC. For a rabies booster, BAI states: “In cases of booster vaccination, the dogs or cats may be shipped immediately upon vaccination provided that vaccination was administered within 7 days of the validity of the vaccine. Otherwise, a 14-day waiting period shall be applied.”",
             "verified": true,
             "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
-            "checked": "2026-11-28",
+            "checked": "2026-12-30",
             "label": "Official rule"
           },
           "titer_test": {
             "value": {
-              "required": "conditional",
-              "condition": "Not required now; required for SPSIC applications from 1 January 2027",
-              "threshold_iu_ml": 0.5,
-              "test": "FAVN or RFFIT",
-              "sample_min_days_after_first_vaccination": 30
+              "required": false,
+              "condition": "The Philippines does not currently require a rabies titer test to enter. MC 60 (RNATT and Form 1), announced for 1 January 2027, was postponed by BAI on 26 November 2026 for further review; no new date has been announced. Check with BAI before applying for the SPSIC. A transit country or your return destination, such as the USA, may still require a separate titer test."
             },
             "verified": true,
-            "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
-            "checked": "2026-11-28",
+            "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
+            "checked": "2026-12-30",
             "label": "Official rule"
           },
           "import_permit": {
-            "value": "Approved SPSIC from BAI before travel (DA Trade System). Now 11 working days processing; from 2027 SPSIC valid 60 days, one shipment.",
+            "value": "Approved SPSIC from BAI before travel (DA Trade System). Processing: 11 working days. Animal at least 4 months old at application. Maximum 3 animals per importer per year, or the same 3 animals more than once, identified by microchip.",
             "verified": true,
             "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
-            "checked": "2026-11-28",
+            "checked": "2026-12-30",
             "label": "Official rule"
           },
           "health_certificate": {
-            "value": "Official veterinary health certificate at the port of entry; US origin: USDA-accredited vet issues it and APHIS endorses it. From 2027: IVHC within 10 days before export.",
+            "value": "Official veterinary health certificate at the port of entry (IVHC). US origin: USDA-accredited vet issues it and APHIS endorses it.",
             "verified": true,
-            "source": "https://www.aphis.usda.gov/pet-travel/us-to-another-country-export/pet-travel-us-philippines",
-            "checked": "2026-11-28",
+            "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
+            "checked": "2026-12-30",
             "label": "Official rule"
           },
           "endorsement": {
@@ -3594,11 +3596,11 @@
           "key_deadlines": {
             "value": [
               "SPSIC about 11 working days",
-              "New rules from 1 January 2027"
+              "MC 60 postponed by BAI; no new date. Check with BAI before applying."
             ],
             "verified": true,
-            "source": "https://www.bai.gov.ph/Stakeholders/NewPetImport",
-            "checked": "2026-11-28",
+            "source": "https://www.bai.gov.ph/Stakeholders/PetImport",
+            "checked": "2026-12-30",
             "label": "Official rule"
           },
           "rabies_wait": {
@@ -3632,6 +3634,14 @@
             "source": null,
             "checked": "2026-12-15",
             "note": "Not confirmed on an official source during this pass."
+          },
+          "validity_advice": {
+            "value": "Check the validity dates on your approved SPSIC. Our precaution, not a confirmed current rule: travel within 60 days of approval and have the health certificate issued within 10 days before arrival. Confirm both with BAI.",
+            "verified": false,
+            "status": "advice",
+            "source": null,
+            "checked": "2026-12-30",
+            "label": "Precautionary advice, not a confirmed current rule"
           }
         }
       },

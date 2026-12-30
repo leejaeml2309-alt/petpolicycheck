@@ -44,7 +44,7 @@ var SRC=[
  ['JP','MAFF AQS','https://www.maff.go.jp/aqs/english/animal/dog/import-other.html'],
  ['KR','APQA','https://www.apqa.go.kr/english/html/Animal_livestock/02AnimalLivestock_007-8.jsp'],
  ['AU','DAFF','https://www.agriculture.gov.au/biosecurity-trade/cats-dogs'],
- ['PH','BAI','https://www.bai.gov.ph/Stakeholders/NewPetImport'],
+ ['PH','BAI','https://www.bai.gov.ph/Stakeholders/PetImport'],
  ['IN','AQCS','https://aqcsindia.gov.in/Home/ImportPetUnderBaggage'],
  ['TH','DLD','http://aqs-suvarn-dld.go.th/wp/en/import-en/importation-of-pet-dog-and-cat/'],
  ['IT','Ministero della Salute','https://www.salute.gov.it/new/it/tema/animali-daffezione/viaggio-verso-litalia/'],
