@@ -466,3 +466,88 @@ html body main#main .sf-svg--stars .sf-ring2 { stroke: var(--sc); opacity: .65; 
   html body main#main .sf-dir .sf-pol__lab--split .sf-pol__part { padding: 1px 4px; }
   html body main#main .sf-dir .sf-pol__lab--split .sf-pol__sep { padding: 0 3px; }
 }
+
+/* 30 Dec 2026: airline legend uses the same plane icons as the map. */
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend {
+  color: #f5ecd6 !important;
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  min-width: 0;
+  max-width: 100%;
+  height: auto;
+  font-size: .84375rem;
+  line-height: 1.3;
+  text-shadow: none;
+}
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend > li.pcc2-lf__fill.pcc2-lf__fill {
+  background: #071426 !important;
+  box-shadow: none !important;
+}
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend > li:not(.pcc2-lf__fill) {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-size: 1em;
+  line-height: 1.3;
+  color: #f5ecd6 !important;
+  -webkit-text-fill-color: #f5ecd6 !important;
+  text-shadow: none !important;
+}
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend .sf-lg-icon {
+  display: block;
+  flex: 0 0 26px;
+  width: 26px;
+  height: 26px;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  pointer-events: none;
+}
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend .sf-lg-text { display: block; min-width: 0; }
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend .sf-lg-disc { fill: #0c1b33; stroke: #2a4772; stroke-width: 1.3; }
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend .sf-lg-plane { stroke: #081426; stroke-width: .7; stroke-linejoin: round; }
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend .sf-lg-icon--yes .sf-lg-plane { fill: #f0d78c; }
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend .sf-lg-icon--no .sf-lg-plane,
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend .sf-lg-icon--susp .sf-lg-plane { fill: #8fb6e0; }
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend .sf-lg-icon--tbc .sf-lg-plane { fill: #0c1b33; stroke: #c9d6ea; stroke-width: 1.8; stroke-dasharray: 2.6 .9; stroke-linecap: round; }
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend .sf-lg-icon--susp .sf-lg-disc { stroke: #ff8a7a; stroke-width: 2.4; stroke-dasharray: 3.2 2.4; }
+
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend[data-legend="grid"],
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend[data-legend="stack"] {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 5px 10px !important;
+  flex: 1 1 100%;
+  padding: 8px 11px !important;
+  font-size: .8125rem;
+  overflow: visible;
+}
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend[data-legend="stack"] { grid-template-columns: minmax(0, 1fr); }
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend[data-legend="grid"] > li:not(.pcc2-lf__fill),
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend[data-legend="stack"] > li:not(.pcc2-lf__fill) {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  width: 100%;
+  white-space: normal;
+  line-height: 1.2;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend[data-legend="grid"] .sf-lg-text,
+html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend[data-legend="stack"] .sf-lg-text {
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+@media (max-width: 900px) {
+ html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend[data-legend="grid"],
+ html body main#main .sf-tools.pcc2-lineframe-v2 ul.sf-legend.sf-legend[data-legend="stack"] { flex: 1 1 100%; }
+}
