@@ -90,6 +90,12 @@ def apply_box(src, lang, country, data=None):
         return src[:existing.start()] + box + src[existing.end():]
     # Directly after the page's title card and before the 30-second summary.
     anchors = list(re.finditer(r'^<section class="pcc-ux30" id="quick-summary-30s"[^>]*>', src, re.M))
+    if not anchors:
+        hero = re.search(r'<section class="bp-ticket"[^>]*>.*?</section>\n?', src, re.S)
+        if hero:
+            i = hero.end()
+            sep = "" if src[:i].endswith("\n") else "\n"
+            return src[:i] + sep + box + src[i:]
     if len(anchors) != 1:
         raise ValueError(f"Cannot locate insertion point in {relpath(lang, country)}")
     i = anchors[0].start()
@@ -110,6 +116,20 @@ def apply_to_page(src, lang, country, data=None):
         return apply_box(src, lang, country, data)
     if country == "turkey" and lang in TURKEY:
         return apply_turkey(src, lang)
+    return src
+
+
+def apply_to_generated(src, lang, country):
+    """Preserve CDC information when a country generator rebuilds a guide."""
+    if (lang, country) in BOX:
+        return apply_box(src, lang, country)
+    if country == "turkey" and lang in TURKEY:
+        old, new = TURKEY[lang]
+        if old in src or new in src:
+            return apply_turkey(src, lang)
+        if NAMES["F"] not in src:
+            # A newly generated Turkey guide may use different wording.
+            raise ValueError(f"Name the CDC certification in {relpath(lang, country)}")
     return src
 
 
