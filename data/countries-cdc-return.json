@@ -1,0 +1,233 @@
+{
+  "en": {
+    "title": "Before you leave the US",
+    "intro": "<strong>Dogs only.</strong> These rules apply if your dog received a rabies vaccine in the US and was in a country with a high risk of dog rabies, such as {country}, during the 6 months before returning to the US.",
+    "rows": [
+      [
+        "Before leaving the US",
+        "Get the {F} form, required by {C}, the US public health agency. A veterinarian accredited by {U}, the US Department of Agriculture, must complete it. {U} must approve it before your dog leaves the US. This is not the usual rabies vaccination certificate."
+      ],
+      [
+        "Microchip and vaccination",
+        "The microchip must be implanted before the rabies vaccine. For a first rabies vaccine, your dog must be at least 12 weeks old, and the form must be completed at least 28 days after vaccination. Your dog must be at least 6 months old when returning to the US."
+      ],
+      [
+        "Returning to the US",
+        "Bring the approved certification form and the receipt for the {D}, which you fill out online. You can reuse the certification form as long as your dog’s rabies vaccine is still valid."
+      ],
+      [
+        "Export certificate",
+        "An export health certificate approved by the {U} and issued after July 31, 2025, is not accepted instead. One issued on or before that date can replace the form only if it meets all the {C} conditions."
+      ],
+      [
+        "Without a valid document",
+        "If you have neither valid document, your dog must follow the rules for dogs vaccinated outside the US. Book a place at an animal care facility registered with the {C} and arrive at the airport linked to that facility; other requirements also apply."
+      ]
+    ],
+    "sources": "Official sources",
+    "link1": "{C}: returning to the US with a US-vaccinated dog",
+    "link2": "{C}: list of high-risk countries",
+    "countries": {
+      "philippines": "the Philippines",
+      "thailand": "Thailand",
+      "india": "India",
+      "uae": "the United Arab Emirates"
+    }
+  },
+  "fr": {
+    "title": "Avant de quitter les États-Unis",
+    "intro": "<strong>Uniquement pour les chiens.</strong> Ces règles s’appliquent si votre chien a été vacciné contre la rage aux États-Unis et a séjourné dans un pays à haut risque de rage canine, comme {country}, au cours des 6 mois précédant son retour aux États-Unis.",
+    "rows": [
+      [
+        "Avant de quitter les États-Unis",
+        "Obtenez le formulaire {F} du {C}, l’agence américaine de santé publique. Un vétérinaire agréé par le ministère américain de l’Agriculture ({U}) doit le remplir, et ce ministère doit l’approuver avant que votre chien quitte les États-Unis. Ce n’est pas le certificat de vaccination antirabique habituel."
+      ],
+      [
+        "Puce et vaccination",
+        "La puce électronique doit être posée avant la vaccination antirabique. Pour une première vaccination, votre chien doit avoir au moins 12 semaines et le formulaire doit être rempli au moins 28 jours après la vaccination. Votre chien doit avoir au moins 6 mois à son retour aux États-Unis."
+      ],
+      [
+        "Retour aux États-Unis",
+        "Présentez ce formulaire approuvé et le reçu du {D}, à remplir en ligne. Le formulaire de certification peut resservir tant que le vaccin antirabique de votre chien reste valide."
+      ],
+      [
+        "Certificat d’exportation",
+        "Un certificat sanitaire d’exportation approuvé par le ministère américain de l’Agriculture ({U}) et délivré après le 31 juillet 2025 n’est pas accepté à la place. S’il a été délivré au plus tard à cette date, il peut remplacer le formulaire uniquement s’il remplit toutes les conditions du {C}."
+      ],
+      [
+        "Sans document valide",
+        "Si vous n’avez aucun de ces deux documents valides, votre chien doit suivre les règles des chiens vaccinés hors des États-Unis. Réservez une place dans un centre de soins pour animaux agréé par le {C} et arrivez à l’aéroport associé à ce centre ; d’autres exigences s’appliquent aussi."
+      ]
+    ],
+    "sources": "Sources officielles",
+    "link1": "{C} : retour aux États-Unis avec un chien vacciné aux États-Unis",
+    "link2": "{C} : liste des pays à haut risque",
+    "countries": {
+      "uae": "les Émirats arabes unis"
+    }
+  },
+  "de": {
+    "title": "Bevor Sie die USA verlassen",
+    "intro": "<strong>Nur für Hunde.</strong> Diese Regeln gelten, wenn Ihr Hund in den USA gegen Tollwut geimpft wurde und in den 6 Monaten vor der Rückkehr in die USA in einem Land mit hohem Risiko für Hundtollwut war, zum Beispiel {country}.",
+    "rows": [
+      [
+        "Vor der Abreise aus den USA",
+        "Besorgen Sie das Formular {F} der US-Gesundheitsbehörde {C}. Eine vom US-Landwirtschaftsministerium {U} zugelassene Tierärztin oder ein zugelassener Tierarzt muss es ausfüllen. {U} muss es bestätigen, bevor Ihr Hund die USA verlässt. Es ist nicht die übliche Tollwutimpfbescheinigung."
+      ],
+      [
+        "Mikrochip und Impfung",
+        "Der Mikrochip muss vor der Tollwutimpfung eingesetzt werden. Bei der ersten Tollwutimpfung muss Ihr Hund mindestens 12 Wochen alt sein. Das Formular muss mindestens 28 Tage nach der Impfung ausgefüllt werden. Bei der Rückkehr in die USA muss Ihr Hund mindestens 6 Monate alt sein."
+      ],
+      [
+        "Rückkehr in die USA",
+        "Bringen Sie dieses bestätigte Formular und die Bestätigung des {D} mit, das Sie online ausfüllen. Sie können das Zertifizierungsformular erneut verwenden, solange die Tollwutimpfung Ihres Hundes gültig ist."
+      ],
+      [
+        "Ausfuhrzertifikat",
+        "Ein vom US-Landwirtschaftsministerium {U} bestätigtes Ausfuhr-Gesundheitszeugnis, das nach dem 31. Juli 2025 ausgestellt wurde, wird nicht als Ersatz akzeptiert. Ein Zeugnis, das am 31. Juli 2025 oder früher ausgestellt wurde, kann das Formular nur ersetzen, wenn es alle Bedingungen der {C} erfüllt."
+      ],
+      [
+        "Ohne gültiges Dokument",
+        "Wenn Sie keines der beiden Dokumente in gültiger Form haben, gelten für Ihren Hund die Regeln für außerhalb der USA geimpfte Hunde. Reservieren Sie einen Platz in einer bei der {C} registrierten Tierbetreuungseinrichtung und landen Sie am zugehörigen Flughafen; es gelten weitere Anforderungen."
+      ]
+    ],
+    "sources": "Offizielle Quellen",
+    "link1": "{C}: Rückkehr in die USA mit einem in den USA geimpften Hund",
+    "link2": "{C}: Liste der Hochrisikoländer",
+    "countries": {
+      "uae": "in den Vereinigten Arabischen Emiraten"
+    }
+  },
+  "es": {
+    "title": "Antes de salir de Estados Unidos",
+    "intro": "<strong>Solo para perros.</strong> Estas normas se aplican si su perro fue vacunado contra la rabia en Estados Unidos y estuvo en un país de alto riesgo de rabia canina, como {country}, durante los 6 meses anteriores a su regreso a Estados Unidos.",
+    "rows": [
+      [
+        "Antes de salir de Estados Unidos",
+        "Obtenga el formulario {F} del {C}, el organismo de salud pública de Estados Unidos. Debe completarlo un veterinario acreditado por el {U}, el Departamento de Agricultura de Estados Unidos, y el {U} debe aprobarlo antes de que su perro salga del país. No es el certificado habitual de vacunación antirrábica."
+      ],
+      [
+        "Microchip y vacunación",
+        "El microchip debe implantarse antes de la vacuna antirrábica. Si es la primera vacuna antirrábica, su perro debe tener al menos 12 semanas y el formulario debe completarse al menos 28 días después de la vacunación. Su perro debe tener al menos 6 meses al regresar a Estados Unidos."
+      ],
+      [
+        "Regreso a Estados Unidos",
+        "Lleve este formulario aprobado y el recibo del {D}, que se completa en línea. Puede volver a usar el formulario de certificación mientras la vacuna antirrábica de su perro siga siendo válida."
+      ],
+      [
+        "Certificado de exportación",
+        "No se acepta como sustituto un certificado sanitario de exportación aprobado por el {U} y emitido después del 31 de julio de 2025. Si se emitió en esa fecha o antes, solo puede sustituir al formulario si cumple todas las condiciones del {C}."
+      ],
+      [
+        "Sin un documento válido",
+        "Si no tiene ninguno de los dos documentos válidos, su perro debe seguir las normas para perros vacunados fuera de Estados Unidos. Reserve plaza en un centro de atención animal registrado ante el {C} y llegue al aeropuerto asociado a ese centro; también se aplican otros requisitos."
+      ]
+    ],
+    "sources": "Fuentes oficiales",
+    "link1": "{C}: regreso a Estados Unidos con un perro vacunado allí",
+    "link2": "{C}: lista de países de alto riesgo",
+    "countries": {
+      "philippines": "Filipinas",
+      "thailand": "Tailandia",
+      "india": "la India",
+      "uae": "los Emiratos Árabes Unidos"
+    }
+  },
+  "it": {
+    "title": "Prima di lasciare gli Stati Uniti",
+    "intro": "<strong>Solo per i cani.</strong> Queste regole si applicano se il cane è stato vaccinato contro la rabbia negli Stati Uniti ed è stato in un Paese ad alto rischio di rabbia canina, come {country}, nei 6 mesi precedenti il rientro negli Stati Uniti.",
+    "rows": [
+      [
+        "Prima di lasciare gli Stati Uniti",
+        "È necessario ottenere il modulo {F} del {C}, l’agenzia statunitense per la salute pubblica. Deve essere compilato da un veterinario accreditato dal Ministero dell’Agricoltura degli Stati Uniti ({U}) e approvato dallo stesso ministero prima che il cane lasci gli Stati Uniti. Non è il normale certificato di vaccinazione antirabbica."
+      ],
+      [
+        "Microchip e vaccinazione",
+        "Il microchip deve essere inserito prima della vaccinazione antirabbica. Per la prima vaccinazione, il cane deve avere almeno 12 settimane e il modulo deve essere compilato almeno 28 giorni dopo la vaccinazione. Al rientro negli Stati Uniti il cane deve avere almeno 6 mesi."
+      ],
+      [
+        "Rientro negli Stati Uniti",
+        "Occorre portare questo modulo approvato e la ricevuta del {D}, da compilare online. Il modulo di certificazione può essere riutilizzato finché la vaccinazione antirabbica del cane è valida."
+      ],
+      [
+        "Certificato di esportazione",
+        "Un certificato sanitario di esportazione approvato dal Ministero dell’Agricoltura degli Stati Uniti ({U}) e rilasciato dopo il 31 luglio 2025 non è accettato al suo posto. Se è stato rilasciato entro quella data, può sostituire il modulo solo se soddisfa tutte le condizioni del {C}."
+      ],
+      [
+        "Senza un documento valido",
+        "In assenza di entrambi i documenti validi, il cane deve seguire le regole per i cani vaccinati fuori dagli Stati Uniti. È necessario prenotare una struttura per animali registrata presso il {C} e arrivare all’aeroporto associato a quella struttura; si applicano anche altri requisiti."
+      ]
+    ],
+    "sources": "Fonti ufficiali",
+    "link1": "{C}: rientro negli Stati Uniti con un cane vaccinato negli Stati Uniti",
+    "link2": "{C}: elenco dei Paesi ad alto rischio",
+    "countries": {
+      "uae": "gli Emirati Arabi Uniti"
+    }
+  },
+  "ja": {
+    "title": "米国を出発する前に",
+    "intro": "<strong>犬のみが対象です。</strong>米国で狂犬病の予防接種を受け、米国に戻る前の6か月間に {country} などの犬の狂犬病の高リスク国にいた犬が対象です。",
+    "rows": [
+      [
+        "米国を出発する前",
+        "米国の公衆衛生機関である {C} の {F} を取得してください。米国農務省である {U} の認定を受けた獣医師が記入し、犬が米国を出発する前に {U} の承認を受ける必要があります。通常の狂犬病予防接種証明書とは別の書類です。"
+      ],
+      [
+        "マイクロチップと予防接種",
+        "マイクロチップは狂犬病の予防接種より前に装着する必要があります。初めての狂犬病予防接種は生後12週以上で行い、書類は接種から少なくとも28日後に作成する必要があります。米国に戻る時点で、犬は生後6か月以上でなければなりません。"
+      ],
+      [
+        "米国に戻るとき",
+        "承認済みのこの書類と、オンラインで入力する {D} の受領証を持参してください。認証書類は、犬の狂犬病予防接種が有効な間、繰り返し使用できます。"
+      ],
+      [
+        "輸出証明書",
+        "2025年7月31日より後に発行された {U} 承認の輸出用健康証明書は、この書類の代わりにはなりません。同日以前に発行されたものは、{C} のすべての条件を満たす場合に限り使用できます。"
+      ],
+      [
+        "有効な書類がない場合",
+        "どちらの有効な書類もない場合は、米国外で予防接種を受けた犬のルールに従う必要があります。{C} に登録された動物ケア施設を予約し、その施設に対応する空港に到着してください。ほかにも満たすべき条件があります。"
+      ]
+    ],
+    "sources": "公式情報源",
+    "link1": "{C}：米国で予防接種を受けた犬の米国への帰国",
+    "link2": "{C}：高リスク国の一覧",
+    "countries": {
+      "uae": "アラブ首長国連邦"
+    }
+  },
+  "ko": {
+    "title": "미국을 떠나기 전에",
+    "intro": "<strong>개에게만 해당됩니다.</strong> 미국에서 광견병 예방접종을 받은 개가 미국으로 돌아오기 전 6개월 이내에 {country} 등 개 광견병 고위험 국가에 있었다면 다음 규정이 적용됩니다.",
+    "rows": [
+      [
+        "미국 출발 전",
+        "미국 공중보건 기관인 {C} 의 {F} 서류를 받으세요. 미국 농무부 {U} 의 인증을 받은 수의사가 작성하고, 개가 미국을 떠나기 전에 {U} 의 승인을 받아야 합니다. 일반적인 광견병 예방접종 증명서와는 다른 서류입니다."
+      ],
+      [
+        "마이크로칩과 예방접종",
+        "광견병 예방접종 전에 마이크로칩을 삽입해야 합니다. 첫 광견병 예방접종은 생후 12주 이상에 받아야 하며, 서류는 접종 후 최소 28일이 지나야 작성할 수 있습니다. 미국으로 돌아올 때 개는 생후 6개월 이상이어야 합니다."
+      ],
+      [
+        "미국으로 돌아올 때",
+        "승인받은 이 서류와, 온라인으로 작성하는 {D} 의 접수 확인서를 지참하세요. 인증 서류는 개의 광견병 예방접종이 유효한 동안 다시 사용할 수 있습니다."
+      ],
+      [
+        "수출 증명서",
+        "2025년 7월 31일 이후에 발급된 {U} 승인 수출 건강증명서는 이 서류를 대신할 수 없습니다. 그날 또는 그 이전에 발급된 증명서는 {C} 의 모든 조건을 충족하는 경우에만 사용할 수 있습니다."
+      ],
+      [
+        "유효한 서류가 없는 경우",
+        "두 서류 중 유효한 서류가 하나도 없으면 미국 밖에서 예방접종을 받은 개에게 적용되는 규정을 따라야 합니다. {C} 에 등록된 동물 관리 시설을 예약하고 해당 시설과 연결된 공항으로 도착하세요. 추가 요건도 있습니다."
+      ]
+    ],
+    "sources": "공식 출처",
+    "link1": "{C}: 미국에서 예방접종을 받은 개의 미국 귀국",
+    "link2": "{C}: 고위험 국가 목록",
+    "countries": {
+      "uae": "아랍에미리트",
+      "thailand": "태국"
+    }
+  }
+}
