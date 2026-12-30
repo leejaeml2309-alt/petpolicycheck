@@ -111,9 +111,54 @@ def apply_turkey(src, lang):
     return src.replace(old, new)
 
 
+TITER_PAGES = [("en", "thailand"), ("es", "thailand"), ("ko", "thailand"),
+               ("en", "india"), ("es", "india")]
+TITER_LABEL = {"en": "Titer / Blood test", "es": "Titulación / Sangre", "ko": "항체가 / 혈액검사"}
+TITER_OLD = {
+    "en": 'None to enter (US return: <span translate="no">RNATT</span>)',
+    "es": 'Entrada: no (regreso US: <span translate="no">RNATT</span>)',
+    "ko": '입국 불필요 (미국 귀국 시 <span translate="no">RNATT</span>)',
+}
+TITER_NEW = {
+    "en": f'No {nt("CDC")} blood test for a US-vaccinated dog with the approved form; dogs vaccinated outside the US follow their own rules.',
+    "es": f'El {nt("CDC")} no exige una prueba de sangre a los perros vacunados en EE. UU. con el formulario aprobado; los perros vacunados fuera de EE. UU. siguen sus propias normas.',
+    "ko": f'승인된 서류가 있는 미국 접종견은 {nt("CDC")} 혈액검사가 필요하지 않습니다. 미국 밖에서 접종한 개는 해당 개에게 적용되는 별도의 규정을 따릅니다.',
+}
+
+
+def titer_tile(lang):
+    return (f'<li class="pcc-ux30__tile" data-tone="info" id="cdc-return-titer" '
+            f'style="grid-column:1 / -1;order:1"><span class="pcc-ux30__k">{TITER_LABEL[lang]}</span>'
+            f'<span class="pcc-ux30__v">{TITER_NEW[lang]}</span></li>')
+
+
+def apply_titer(src, lang, country, generated=False):
+    if (lang, country) not in TITER_PAGES:
+        return src
+    new = titer_tile(lang)
+    if src.count(new) == 1:
+        return src
+    old = (f'<li class="pcc-ux30__tile" data-tone="warn"><span class="pcc-ux30__k">{TITER_LABEL[lang]}</span>'
+           f'<span class="pcc-ux30__v">{TITER_OLD[lang]}</span></li>')
+    if src.count(old) == 1:
+        return src.replace(old, new)
+    if generated and 'id="quick-summary-30s"' not in src:
+        # Generated country guides do not include the 30-second summary.
+        box = re.search(rf'<section class="bp-section" id="{BOX_ID}"[^>]*>.*?</section>', src, re.S)
+        if not box:
+            raise ValueError(f"Cannot locate CDC box in {relpath(lang, country)}")
+        # Keep the approved box unchanged and place the clarification directly after it.
+        fallback = (
+            f'\n<section class="pcc-ux30" id="quick-summary-30s" aria-label="{TITER_LABEL[lang]}">'
+            f'<ul class="pcc-ux30__grid">{new}</ul></section>'
+        )
+        return src[:box.end()] + fallback + src[box.end():]
+    raise ValueError(f"Cannot locate titer summary in {relpath(lang, country)}")
+
+
 def apply_to_page(src, lang, country, data=None):
     if (lang, country) in BOX:
-        return apply_box(src, lang, country, data)
+        return apply_titer(apply_box(src, lang, country, data), lang, country)
     if country == "turkey" and lang in TURKEY:
         return apply_turkey(src, lang)
     return src
@@ -122,7 +167,7 @@ def apply_to_page(src, lang, country, data=None):
 def apply_to_generated(src, lang, country):
     """Preserve CDC information when a country generator rebuilds a guide."""
     if (lang, country) in BOX:
-        return apply_box(src, lang, country)
+        return apply_titer(apply_box(src, lang, country), lang, country, generated=True)
     if country == "turkey" and lang in TURKEY:
         old, new = TURKEY[lang]
         if old in src or new in src:
