@@ -779,7 +779,6 @@ html body.pcc2-home #main nav.pcc2-qs .pcc2-qs__grid > li > a:focus-visible::bef
   background: #ecdfbd !important;
 }
 html body.pcc2-home #main nav.pcc2-qs .pcc2-qs__grid > li > a:focus-visible {
-  inset: auto;
   outline: none;
   background: #fff8e8 !important;
 }
@@ -816,4 +815,12 @@ html body.pcc2-home #main nav.pcc2-qs .pcc2-qs__grid > li > a:focus-visible {
     font-size: 13.5px !important;
   }
   html body.pcc2-home #main nav.pcc2-qs .pcc2-qs__grid > li > a .arr { display: inline; }
+}
+
+/* Keep long guide labels inside their links on narrow screens. */
+html body.pcc2-home #main .mk-group li a > span:first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
