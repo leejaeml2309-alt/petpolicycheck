@@ -15,7 +15,7 @@
       },
       "rabies_vaccine": {
         "required": null,
-        "as_stated": "Approved countries are in three groups. | Group 2 (recognised by DAFF as rabies-free) includes Japan, Hawaii, Guam, Iceland and Singapore. | Group 3 (rabies present but well controlled) includes the United States except Hawaii and Guam, Canada, the United Kingdom, listed EU member states, and South Korea. | Animals from a non-approved origin must first reside 180 days in an approved country.",
+        "as_stated": "Group 1: New Zealand, Norfolk Island and the Cocos (Keeling) Islands (cats only from the Cocos (Keeling) Islands). Cats and dogs from New Zealand do not need an import permit and have no quarantine period if they meet the standard conditions. | Approved countries are in three groups. | Group 2 (recognised by DAFF as rabies-free) includes Japan, Hawaii, Guam, Iceland and Singapore. | Group 3 (rabies present but well controlled) includes the United States except Hawaii and Guam, Canada, the United Kingdom, listed EU member states, and South Korea. | Animals from a non-approved origin must first reside 180 days in an approved country.",
         "standard": null,
         "applies_to": null,
         "timings": [
@@ -1194,7 +1194,7 @@
       },
       "import_permit": {
         "required": true,
-        "as_stated": "Advance No Objection Certificate (NOC) required at least 7 days (SOP flowcharts: 7 working days) before departure via CBIC's ATITHI 2.0 portal. Processing charge: INR 1,000 paid through Bharatkosh. Airlines must not board the pet without a valid Advance NOC. Non-transfer-of-residence imports require a DGFT import license first.",
+        "as_stated": "Advance No Objection Certificate (NOC) required at least 7 days (SOP flowcharts: 7 working days) before departure via CBIC's ATITHI 2.0 portal. Processing charge: INR 1,000 paid through Bharatkosh. Airlines must not board the pet without a valid Advance NOC. Non-transfer-of-residence imports require a DGFT import license first. Our advice, not an official rule: submit the Advance NOC application at least 7 working days before embarkation.",
         "standard": null,
         "applies_to": null,
         "timings": [
@@ -1251,7 +1251,7 @@
       {
         "id": "transfer_of_residence",
         "label": "Transfer of residence (baggage rules, up to 2 pets after 2 years abroad)",
-        "summary": "Apply for Advance NOC on ATITHI 2.0 at least 7 days before departure (INR 1,000 via Bharatkosh)."
+        "summary": "Apply for Advance NOC on ATITHI 2.0 at least 7 days before departure (INR 1,000 via Bharatkosh). Our advice, not an official rule: at least 7 working days before embarkation."
       },
       {
         "id": "non_transfer_dgft",
@@ -3116,14 +3116,14 @@
       },
       "quarantine": {
         "required": null,
-        "as_stated": "Official texts differ between release on arrival and up to 30 days quarantine: confirm in writing with the arrival-airport AQS before departure.",
+        "as_stated": "According to Suvarnabhumi AQS (option C), the animal is released on the arrival date if the documents are complete. The undated DLD document “Requirements for the importation of dogs and cats into the Kingdom of Thailand” (point 8) says quarantine at approved premises for at least 30 days. Our advice, not an official rule: get written confirmation from the quarantine station at your arrival airport.",
         "standard": null,
         "applies_to": null,
         "timings": [
           {
             "value": 30,
             "unit": "days",
-            "as_stated": "release on arrival or up to 30 days",
+            "as_stated": "released on the arrival date if documents are complete (Suvarnabhumi AQS, option C); undated DLD text: quarantine of at least 30 days",
             "context": "Confirm in writing with arrival AQS."
           }
         ],
@@ -4397,7 +4397,7 @@
     "requirements_from_pcc_fees_rules": "pcc_fees_rules_destinations_NZ",
     "cases": [
       "Category 1 — Australia (incl. Norfolk Island & Cocos/Keeling): no import permit by air, no 10-day quarantine, no rabies vaccine/RNATT, 5 working days MPI notice",
-      "Category 2 — Rabies-free (Japan, Singapore, Hawaii, Iceland, Fiji, etc.): 6-month official pre-export ID check, MPI import permit (30 working days), govt-sealed crate, 10-day quarantine at AKL or CHC",
+      "Category 2 — Rabies-free (Japan, Singapore, Hawaii, Iceland, Fiji, etc.): 6-month official pre-export ID check, MPI import permit (30 working days), govt-sealed crate, 10-day quarantine at AKL or CHC Hawaii appears in both the Category 2 and Category 3 tables of Schedule 9 of MPI-STD-SAA (13 May 2026). Our advice, not an official rule: for a pet from Hawaii, follow Category 3 (rabies vaccination and titer test) until MPI clarifies this.",
       "Category 3 — Rabies absent or well-controlled (USA, Canada, UK, EU, South Korea, UAE, etc.): 6-month official pre-export ID check, rabies vaccine ≥6 months (primary), RNATT ≥0.5 IU/mL (3–12 months before shipment under 2026 IHS), dog disease panel, MPI import permit, 10-day quarantine at AKL or CHC",
       "Non-categorised countries: direct import prohibited"
     ],

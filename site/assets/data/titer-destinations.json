@@ -1059,7 +1059,7 @@
     "NZ": {
       "name": "New Zealand",
       "wait": "3 to 12 months before shipment (2026 IHS; primary rabies vaccine ≥6 months before shipment; 2021 IHS allowed 3–24 months until 1 April 2027)",
-      "note": "Required for Category 3 countries (USA, Canada, UK, EU, South Korea, UAE, etc.). Not required for Category 1 (Australia) or Category 2 rabies-free countries (Japan, Singapore, Hawaii, Iceland, Fiji) meeting residency rules.",
+      "note": "Required for Category 3 countries (USA, Canada, UK, EU, South Korea, UAE, etc.). Not required for Category 1 (Australia) or Category 2 rabies-free countries (Japan, Singapore, Hawaii, Iceland, Fiji) meeting residency rules. Hawaii appears in both the Category 2 and Category 3 tables of Schedule 9 of MPI-STD-SAA (13 May 2026). Our advice, not an official rule: for a pet from Hawaii, follow Category 3 (rabies vaccination and titer test) until MPI clarifies this.",
       "titer_required": true,
       "threshold_iu_ml": 0.5,
       "wait_after_sample_days": 90,
@@ -1136,8 +1136,8 @@
     "HK": {
       "name": "Hong Kong (AFCD)",
       "titer_required": false,
-      "note": "No from Group I and Group II (incl. continental U.S. and Hawaii); Yes from Group IIIA (RNATT >= 0.5 IU/mL). Hong Kong is excluded from the CDC high-risk entry \"China (excluding Hong Kong, Macau, and Taiwan)\".",
-      "required_for_entry": "No from Group I and Group II (incl. continental U.S. and Hawaii); Yes from Group IIIA (RNATT >= 0.5 IU/mL)",
+      "note": "No from Group I (incl. Hawaii) and Group II (incl. continental U.S.); Yes from Group IIIA (RNATT >= 0.5 IU/mL). Hong Kong is excluded from the CDC high-risk entry \"China (excluding Hong Kong, Macau, and Taiwan)\".",
+      "required_for_entry": "No from Group I (incl. Hawaii) and Group II (incl. continental U.S.); Yes from Group IIIA (RNATT >= 0.5 IU/mL)",
       "required_for_us_return_foreign_vaccinated": false,
       "slug": "hong-kong",
       "page": "/countries/hong-kong.html",
