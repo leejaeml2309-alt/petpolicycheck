@@ -377,6 +377,12 @@ def generate_page(cfg: dict, lang: str, full_json: dict) -> str:
         out = out.replace("</head>", ld_tag + "\n</head>", 1)
 
     new_main = render_main(cfg, lang, data)
+    if cfg["slug"] in ("philippines", "thailand", "india", "uae", "turkey"):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("apply_cdc_return", WT / "tools" / "apply_cdc_return.py")
+        cdc_return = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cdc_return)
+        new_main = cdc_return.apply_to_generated(new_main, lang, cfg["slug"])
     out, n = re.subn(r"<main\b[^>]*>.*?</main>", lambda _: new_main, out, count=1, flags=re.S)
     assert n == 1, f"Failed to replace <main> in {lang}/{slug}"
 
