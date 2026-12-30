@@ -469,14 +469,13 @@ FB_SOC = (
 )
 
 def site_footer(cfg, root, fi, path="", ads=True, sponsor="auto"):
-    """Compact shared footer (brand + Explore / Shop / About), then on ads=True pages a large AdSense band
+    """Compact shared footer (brand + Shop / About), then on ads=True pages a large AdSense band
     (site_footer_ad). sponsor: auto | frame | ph | off.
     auto: ads=True gets the sidebar_or_footer row (three 300×250 cells; empty → dashed Advertise here) above the live site-footer units;
     ads=False keeps the small Advertise link (map, coming soon).
     frame: the dashed box only (checklist; no live header and no site-footer unit).
     off: nothing (forum account / admin / new-post).
     The homepage has its own footer in static/home-c.html and keeps home_footer_ad (9881497431)."""
-    h = home_url(root)
     li = lambda href, key, label: f'<li><a href="{href}"{ti(key, fi)}>{label}</a></li>'
     forum = li(f"{root}forum/", "nav.forum", "Forum") + li(f"{root}forum/pet-travel-stories/", "site.foot.stories", "Stories")
     if not SHOW_ADS:
@@ -496,8 +495,6 @@ def site_footer(cfg, root, fi, path="", ads=True, sponsor="auto"):
     return f"""<footer class="foot foot-compact">
 <div class="wrap cols">
 <div class="fbrand"><p class="wm">{e(cfg['site_name'])}</p><p{ti("site.foot.rules", fi)}>Airline pet rules change often. Always confirm with the airline and the destination's official authority before you book. Information here is not legal or veterinary advice.</p>{FB_SOC}</div>
-<div><h4><a href="{root}vet-info/"{ti("site.foot.vet_info", fi)}>Vet info</a></h4><ul>{li(root + "vet-prep/", "site.foot.vet_prep", "Vet prep")}{li(root + "countries/usa.html#federal", "site.nav.health", "Health certificate")}<li><a href="{root}titer-calculator/"{ti("home.tools.titer", fi)}>Titer countdown</a></li>{li(root + "partner-vets/", "site.foot.vets", "Partner vets")}</ul></div>
-<div><h4{ti("site.foot.explore", fi)}>Explore</h4><ul>{li(h + "?view=map", "site.nav.map", "World map")}{li(root + "airlines/", "site.foot.airlines", "Airline policies")}{li(root + "airlines/compare/", "site.nav.compare", "Compare")}{li(h + "#gear", "site.nav.guides", "Guides")}{li(root + "updates.html", "site.nav.updates", "Updates")}<li><a href="{root}routes/">Routes</a></li>{li(root + "k9/", "site.foot.k9", "K9")}{li(root + "veterans/", "site.foot.service_dogs_veterans", "Service dogs &amp; Veterans")}{li(root + "adoptions/", "site.foot.adoptions", "Adoptions")}{li(root + "news/", "site.foot.news", "News")}<li><a href="{root}fit/">Carrier fit</a></li><li><a href="{root}airport/">Airport pet travel guides</a></li></ul></div>
 <div><h4{ti("site.foot.shop", fi)}>Shop &amp; community</h4><ul>{li(root + "products/", "site.nav.products", "Products")}{forum}{li(root + "pro/", "site.foot.pro", "B2B Pet Desk")}{li(root + "clinics/usa.html", "site.foot.clinics_usa", "US clinics")}</ul></div>
 <div><h4{ti("site.foot.aboutcol", fi)}>About</h4><ul>{li(root + "about.html", "site.foot.about", "About &amp; disclaimer")}{li(root + "terms.html", "site.foot.terms", "Terms")}{li(root + "refund-policy.html", "site.foot.refund", "Refund policy")}{li(root + "privacy.html", "site.foot.privacy", "Privacy")}{li(root + "contact.html", "site.foot.contact", "Contact")}</ul></div>
 </div>
