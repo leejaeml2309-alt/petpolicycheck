@@ -525,3 +525,185 @@ html:root body.pcc2-theme.pcc2-l1 [data-l1-clip-relative],
 html:root body.pcc2-worldmap [data-l1-clip-relative] {
   position: relative !important;
 }
+
+
+/* ---------- 17. Marc 31 Dec 12:23 KST: dark buttons and small dark panels become light,
+   so the single navy #0b2447 text is readable. No cream text on dark fills.
+   Buttons not tied to a line: sand #f6efe1 + navy text + 2px navy border.
+   Buttons tied to a line: that line colour + navy text + 2px navy border.
+   Legend chips: sand #f6efe1 + navy text (the chip was a dark badge, not the map colour).
+   Marc 31 Dec 12:24 KST: brick red #962f24 stays; its container becomes sand if contrast < 4.5.
+   Text sitting directly on the night-blue page background stays light. ---------- */
+
+/* buttons not tied to a line */
+html:root body.pcc2-theme.pcc2-l1 main#main a.pcc2-ap-soon-compact__btn,
+html:root body.pcc2-theme.pcc2-l1 main#main #pcm-panel .pcc2-ap-soon-compact__btn,
+html:root body.pcc2-theme.pcc2-l1 main#main .zoom button,
+html:root body.pcc2-theme.pcc2-l1 main#main button#zin,
+html:root body.pcc2-theme.pcc2-l1 main#main button#zout,
+html:root body.pcc2-theme.pcc2-l1 main#main button#zreset,
+html:root body.pcc2-theme.pcc2-l1 main#main .book-cities a,
+html:root body.pcc2-theme.pcc2-l1 main#main .book-cities li a,
+html:root body.pcc2-theme.pcc2-l1 main#main a.all {
+  background: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main a.pcc2-ap-soon-compact__btn *,
+html:root body.pcc2-theme.pcc2-l1 main#main .book-cities a *,
+html:root body.pcc2-theme.pcc2-l1 main#main a.all * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* Line 1 country switcher tabs */
+html:root body.pcc2-theme.pcc2-l1 main#main a.msw-tab,
+html:root body.pcc2-theme.pcc2-l1 main#main a.msw-tab.is-current {
+  background: #b8902a !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main a.msw-tab *,
+html:root body.pcc2-theme.pcc2-l1 main#main a.msw-tab.is-current * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* Line 3 airline buttons */
+html:root body.pcc2-theme.pcc2-l1 main#main a.ppc-ticket__cta,
+html:root body.pcc2-worldmap a.planefab {
+  background: #98c6cc !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main a.ppc-ticket__cta *,
+html:root body.pcc2-worldmap a.planefab * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* Line 5 route chips and next-step cards */
+html:root body.pcc2-theme.pcc2-l1 main#main a.ppc-rel__chip,
+html:root body.pcc2-theme.pcc2-l1 main#main .ppc-next a.ppc-next__card[href*="/routes/"],
+html:root body.pcc2-theme.pcc2-l1 main#main .ppc-next a.ppc-next__card[href*="/planner/"],
+html:root body.pcc2-theme.pcc2-l1 main#main .ppc-next a.ppc-next__card[href*="/hub/"] {
+  background: #4b9a96 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main a.ppc-rel__chip *,
+html:root body.pcc2-theme.pcc2-l1 main#main .ppc-next a.ppc-next__card[href*="/routes/"] > span,
+html:root body.pcc2-theme.pcc2-l1 main#main .ppc-next a.ppc-next__card[href*="/planner/"] > span,
+html:root body.pcc2-theme.pcc2-l1 main#main .ppc-next a.ppc-next__card[href*="/hub/"] > span {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* Line 8 Pro button */
+html:root body.pcc2-theme.pcc2-l1 main#main a.pcc-pro-btn,
+html:root body.pcc2-theme.pcc2-l1 a.ppc-pro-banner__cta {
+  background: #8b9ce2 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+}
+
+/* small dark panels, chips, badges, legend keys */
+html:root body.pcc2-theme.pcc2-l1 main#main span.pcc-acc__chev,
+html:root body.pcc2-theme.pcc2-l1 main#main span.pcc2-ap-code,
+html:root body.pcc2-theme.pcc2-l1 main#main .lbl-legend span > i,
+html:root body.pcc2-theme.pcc2-l1 main#main .lbl-legend span > b,
+html:root body.pcc2-theme.pcc2-l1 main#main .card.mapcard .lbl-legend i,
+html:root body.pcc2-theme.pcc2-l1 main#main .card.mapcard .lbl-legend b,
+html:root body.pcc2-theme.pcc2-l1 main#main .legend .lg-ap,
+html:root body.pcc2-theme.pcc2-l1 main#main p.bp-eyebrow,
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-eyebrow,
+html:root body.pcc2-theme.pcc2-l1 main#main span.pcc-pro-badge,
+html:root body.pcc2-theme.pcc2-l1 main#main span.badge-off,
+html:root body.pcc2-theme.pcc2-l1 main#main a.flag,
+html:root body.pcc2-theme.pcc2-l1 main#main span.flag,
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-badge,
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-badge.bp-badge--warn,
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-badge.bp-badge--no,
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-badge.bp-badge--check,
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-badge.bp-badge--info {
+  background: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border-color: #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main p.bp-eyebrow *,
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-eyebrow *,
+html:root body.pcc2-theme.pcc2-l1 main#main span.pcc-pro-badge *,
+html:root body.pcc2-theme.pcc2-l1 main#main span.badge-off *,
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-badge *,
+html:root body.pcc2-theme.pcc2-l1 main#main a.flag *,
+html:root body.pcc2-theme.pcc2-l1 main#main span.flag * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* eyebrow on the gold hero: cream text failed on #d9b765; navy passes */
+html:root body.pcc2-theme.pcc2-l1 main#main p.tqa-eyebrow,
+html:root body.pcc2-theme.pcc2-l1 main#main p.tqa-eyebrow * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* links that stayed the older blue #0b3c78 on gold */
+html:root body.pcc2-theme.pcc2-l1 main#main a {
+  /* only recolour links whose computed colour is the old blue; done below by class where known */
+}
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-section a:not(.bp-cta-btn):not(.pcm-btn):not(.plink):not(.pcc-pro-btn):not(.ppc-pro-banner__cta):not(.msw-tab):not(.pcc2-ap-soon-compact__btn):not(.ppc-ticket__cta):not(.ppc-rel__chip):not(.ppc-next__card):not(.flag):not(.all),
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-section a:not(.bp-cta-btn):not(.pcm-btn):not(.plink):not(.ppc-next__card) * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* light text left on sand nested blocks */
+html:root body.pcc2-theme.pcc2-l1 main#main details.lt span.lt__src,
+html:root body.pcc2-theme.pcc2-l1 main#main details.lt span.lt__title,
+html:root body.pcc2-theme.pcc2-l1 main#main details.lt span.lt__key,
+html:root body.pcc2-theme.pcc2-l1 main#main details.lt summary,
+html:root body.pcc2-theme.pcc2-l1 main#main details.lt summary * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* text directly on the night-blue page background keeps a light colour */
+html:root body.pcc2-theme.pcc2-l1 main#main > nav.crumbs,
+html:root body.pcc2-theme.pcc2-l1 main#main > nav.crumbs *,
+html:root body.pcc2-theme.pcc2-l1 main#main > aside.ppc-ref-notice,
+html:root body.pcc2-theme.pcc2-l1 main#main > aside.ppc-ref-notice *,
+html:root body.pcc2-theme.pcc2-l1 main#main > nav.ppc-rel > span.ppc-rel__lbl {
+  color: #edf2fa !important;
+  -webkit-text-fill-color: #edf2fa !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main > nav.crumbs a,
+html:root body.pcc2-theme.pcc2-l1 main#main > aside.ppc-ref-notice a {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+
+/* Pro banner outside main: cream text on cream panel */
+html:root body.pcc2-theme.pcc2-l1 aside.ppc-pro-banner,
+html:root body.pcc2-theme.pcc2-l1 aside.ppc-pro-banner *:not(a.ppc-pro-banner__cta):not(a.pcc-pro-btn) {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* search placeholder */
+html:root body.pcc2-theme.pcc2-l1 main#main input#pcg-q::placeholder {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  opacity: 1 !important;
+}

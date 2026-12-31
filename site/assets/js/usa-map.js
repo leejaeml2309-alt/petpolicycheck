@@ -20,7 +20,7 @@ function mountLabelLegend(){
   const opt=applyLblAttr();
   const lang = ((document.documentElement.lang||'') + ' ' + (document.documentElement.getAttribute('data-lang')||'')).toLowerCase();
   let loc='en';
-  try{ loc = (localStorage.getItem('ppc_lang')||loc); }catch(_){}
+  /* URL tree decides the map language */
   if(/^\/ja(\/|$)/.test(location.pathname) || /\bja\b/.test(lang)) loc='ja';
   else if(/^\/de(\/|$)/.test(location.pathname) || /\bde\b/.test(lang)) loc='de';
   else if(/\bit\b/.test(lang) || loc==='it') loc='it';
@@ -532,7 +532,7 @@ function selectAirport(code){
 function usaUiLang(){
   const lang=((document.documentElement.lang||'')+' '+(document.documentElement.getAttribute('data-lang')||'')+' '+(document.documentElement.getAttribute('data-ppc-locale')||'')).toLowerCase();
   let loc='en';
-  try{ loc=localStorage.getItem('ppc_lang')||loc; }catch(_){}
+  /* URL tree decides the map language */
   if(/^\/ja(?:\/|$)/.test(location.pathname) || /\bja\b/.test(lang)) return 'ja';
   if(/^\/de(?:\/|$)/.test(location.pathname) || /\bde\b/.test(lang)) return 'de';
   if(/\/it(?:\/|$)/.test(location.pathname) || /\bit\b/.test(lang) || loc==='it') return 'it';

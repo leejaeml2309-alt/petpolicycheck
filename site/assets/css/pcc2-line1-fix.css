@@ -1,0 +1,283 @@
+/* Line 1 fix, loaded last (pcc-pro-stations.css is injected after the charter).
+   Marc 12:23: dark buttons and small dark panels become light so navy #0b2447 is readable.
+   Buttons not tied to a line: sand #f6efe1, navy text, 2px navy border.
+   Marc 12:24: brick red #962f24 stays; its container becomes sand if needed. */
+
+html:root body.pcc2-theme.pcc2-l1 main#main span.pcc-pro-badge,
+html:root body.pcc2-theme.pcc2-l1 main#main span.pcc-pro-badge[translate="no"],
+html:root body.pcc2-theme.pcc2-l1 main#main section.pcc-pro-panel span.pcc-pro-badge {
+  background: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 1px solid #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main a.pcc-pro-btn,
+html:root body.pcc2-theme.pcc2-l1 main#main a.pcc-pro-btn * {
+  background: #8b9ce2 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main a.pcc-pro-btn {
+  border: 2px solid #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main a.ppc-pro-banner__cta,
+html:root body.pcc2-theme.pcc2-l1 aside.ppc-pro-banner a.ppc-pro-banner__cta {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+}
+
+html:root body.pcc2-theme.pcc2-l1 main#main details.lt > summary span.lt__src,
+html:root body.pcc2-theme.pcc2-l1 main#main details.lt > summary span.lt__title,
+html:root body.pcc2-theme.pcc2-l1 main#main details.lt > summary span.lt__key,
+html:root body.pcc2-theme.pcc2-l1 main#main section[id] details.lt > summary span.lt__src,
+html:root body.pcc2-theme.pcc2-l1 main#main section[id] details.lt > summary span.lt__title,
+html:root body.pcc2-theme.pcc2-l1 main#main section[id] details.lt > summary span.lt__key,
+html:root body.pcc2-theme.pcc2-l1 main#main section[id] div.lt-grid details.lt > summary span.lt__src,
+html:root body.pcc2-theme.pcc2-l1 main#main section[id] div.lt-grid details.lt > summary span.lt__title,
+html:root body.pcc2-theme.pcc2-l1 main#main section[id] div.lt-grid details.lt > summary span.lt__key {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+html:root body.pcc2-theme.pcc2-l1 main#main .book-cities a,
+html:root body.pcc2-theme.pcc2-l1 main#main .book-cities li a,
+html:root body.pcc2-theme.pcc2-l1 main#main a.all,
+html:root body.pcc2-theme.pcc2-l1 main#main .book-cities a *,
+html:root body.pcc2-theme.pcc2-l1 main#main a.all * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+html:root body.pcc2-theme.pcc2-l1 main#main .ccm__zoom button,
+html:root body.pcc2-theme.pcc2-l1 main#main .ccm__zoom button:disabled,
+html:root body.pcc2-theme.pcc2-l1 main#main button[data-f] {
+  background: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+  opacity: 1 !important;
+}
+
+html:root body.pcc2-theme.pcc2-l1 main#main span.plink__arrow,
+html:root body.pcc2-theme.pcc2-l1 main#main a.plink span.plink__arrow {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+
+/* Beat higher-specificity legacy rules */
+html:root body.pcc2-theme.pcc2-l1 main#main .book-g ul.book-cities li a,
+html:root body.pcc2-theme.pcc2-l1 main#main section#book .book-g .book-cities a,
+html:root body.pcc2-theme.pcc2-l1 main#main section .book-cities li a,
+html:root body.pcc2-theme.pcc2-l1 main#main .book-cities a.all {
+  background: #f6efe1 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station span.pcc-pro-badge,
+html:root body.pcc2-theme.pcc2-l1 main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station .pcc-pro-station__hd span.pcc-pro-badge,
+html:root body.pcc2-theme.pcc2-l1 main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station .pcc-pro-station__hd span.pcc-pro-badge.pcc-pro-badge--gold {
+  background: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border-color: #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station .pcc-pro-btn,
+html:root body.pcc2-theme.pcc2-l1 main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station .pcc-pro-btn.pcc-pro-btn--navy,
+html:root body.pcc2-theme.pcc2-l1 main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station .pcc-pro-btn:not(.pcc-pro-btn--ghost):not(.pcc-pro-btn--navy) {
+  background: #8b9ce2 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 aside.ppc-pro-banner a.ppc-pro-banner__cta,
+html:root body.pcc2-theme.pcc2-l1 main#main a.ppc-pro-banner__cta {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+html:root body.pcc2-theme.pcc2-l1 main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-station__hd span.pcc-pro-badge,
+html:root body.pcc2-theme.pcc2-l1 main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) span.pcc-pro-badge {
+  background: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-btn,
+html:root body.pcc2-theme.pcc2-l1 main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-planner,#pcc-pro-compare,#pcc-pro-fit,#pcc-pro-passport,#pcc-pro-country,#pcc-pro-airport) .pcc-pro-btn:not(.pcc-pro-btn--ghost):not(.pcc-pro-btn--navy) {
+  background: #8b9ce2 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 aside.ppc-pro-banner a.ppc-pro-banner__cta.ppc-pro-banner__cta,
+html:root body.pcc2-theme.pcc2-l1 a.ppc-pro-banner__cta.ppc-pro-banner__cta {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main section[id] aside.ppc-pro-banner a.ppc-pro-banner__cta,
+html:root body.pcc2-theme.pcc2-l1 main#main section[id] a.ppc-pro-banner__cta {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* USA airport code badges: light sand + navy */
+html:root body.pcc2-theme.pcc2-l1 main#main span.pcc2-ap-code,
+html:root body.pcc2-theme.pcc2-l1 main#main a.pcc2-ap-item span.pcc2-ap-code {
+  background: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* arrows inside line buttons: single navy */
+html:root body.pcc2-theme.pcc2-l1 main#main a.plink span.plink__arrow,
+html:root body.pcc2-theme.pcc2-l1 main#main a.plink.plink--route span.plink__arrow,
+html:root body.pcc2-theme.pcc2-l1 main#main .plink-row a.plink.plink--route span.plink__arrow,
+html:root body.pcc2-theme.pcc2-l1 main#main .plink-row a.plink span.plink__arrow {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* comparator buttons on Line 3 fill */
+html:root body.pcc2-theme.pcc2-l1 main#main a[href*="/airlines/compare"] {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* Hawaii source links on gold */
+html:root body.pcc2-theme.pcc2-l1 main#main section[id] a[href^="http"] {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main > p.cc-auth a[href^="http"],
+html:root body.pcc2-theme.pcc2-l1 main#main p.cc-auth a {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+
+/* Philippines sources on the night-blue page background */
+html:root body.pcc2-theme.pcc2-l1 main#main p.ph-current-sources,
+html:root body.pcc2-theme.pcc2-l1 main#main p.ph-current-sources * {
+  color: #edf2fa !important;
+  -webkit-text-fill-color: #edf2fa !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main p.ph-current-sources a {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+
+html:root body.pcc2-theme.pcc2-l1 main#main #pcm-panel .pcc2-ap-item .pcc2-ap-code,
+html:root body.pcc2-theme.pcc2-l1 main#main #usa-map #pcm-panel .pcc2-ap-item.is-active .pcc2-ap-code,
+html:root body.pcc2-theme.pcc2-l1 main#main #usa-map #pcm-panel .pcc2-ap-item.is-paused .pcc2-ap-code,
+html:root body.pcc2-theme.pcc2-l1 main#main #country-map #pcm-panel .pcc2-ap-item.is-active .pcc2-ap-code,
+html:root body.pcc2-theme.pcc2-l1 main#main #country-map #pcm-panel .pcc2-ap-item.is-paused .pcc2-ap-code {
+  background: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+html:root body.pcc2-theme.pcc2-l1 main#main a[href*="/airlines/compare"],
+html:root body.pcc2-theme.pcc2-l1 main#main a[href*="/airlines/compare"] * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+html:root body.pcc2-theme.pcc2-l1 main#main .usa-quick a,
+html:root body.pcc2-theme.pcc2-l1 main#main .usa-quick a *,
+html:root body.pcc2-theme.pcc2-l1 main#main li a[href^="http"] {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+html:root body.pcc2-theme.pcc2-l1 main#main .plink-row a.plink span.plink__arrow,
+html:root body.pcc2-theme.pcc2-l1 main#main aside.plink-callout .plink-row a.plink span.plink__arrow {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* Philippines guide: sources sit on the gold block */
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-section p.ph-current-sources,
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-section p.ph-current-sources * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main .pcm-root p.ph-current-sources,
+html:root body.pcc2-theme.pcc2-l1 main#main .pcm-root p.ph-current-sources * {
+  color: #edf2fa !important;
+  -webkit-text-fill-color: #edf2fa !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main .pcm-root p.ph-current-sources a {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main > aside.ppc-ref-notice a[href*="/airlines/compare"],
+html:root body.pcc2-theme.pcc2-l1 main#main aside.ppc-ref-notice span.ppc-ref-links a[href*="/airlines/compare"] {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main span.plink__arrow,
+html:root body.pcc2-theme.pcc2-l1 main#main a.plink span.plink__arrow {
+  opacity: 1 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main li a[href*="hawaii"],
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-section li a {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main p a:not([class]),
+html:root body.pcc2-theme.pcc2-l1 main#main li a:not([class]) {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main > p.lead a,
+html:root body.pcc2-theme.pcc2-l1 main#main > p.cc-auth a,
+html:root body.pcc2-theme.pcc2-l1 main#main > nav.bp-crumbs a,
+html:root body.pcc2-theme.pcc2-l1 main#main > nav.crumbs a {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main section[id] p a:not([class]),
+html:root body.pcc2-theme.pcc2-l1 main#main section[id] li a:not([class]),
+html:root body.pcc2-theme.pcc2-l1 main#main section#steps p a {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+
+/* Marc 31 Dec 12:24 KST: important info keeps brick red #962f24.
+   Links inside .warn / .usa-warn were forced to navy by the late link rules; restore brick.
+   Ban badges (.bp-badge--no) and warning badges (.bp-badge--warn): sand fill, brick red text. */
+html:root body.pcc2-theme.pcc2-l1 main#main .warn a,
+html:root body.pcc2-theme.pcc2-l1 main#main .warn a *,
+html:root body.pcc2-theme.pcc2-l1 main#main .usa-warn a,
+html:root body.pcc2-theme.pcc2-l1 main#main .usa-warn a *,
+html:root body.pcc2-theme.pcc2-l1 main#main .warn,
+html:root body.pcc2-theme.pcc2-l1 main#main .warn *:not(.badge-off):not(.badge-off *),
+html:root body.pcc2-theme.pcc2-l1 main#main .usa-warn,
+html:root body.pcc2-theme.pcc2-l1 main#main .usa-warn *:not(.badge-off):not(.badge-off *) {
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main span.bp-badge.bp-badge--no,
+html:root body.pcc2-theme.pcc2-l1 main#main span.bp-badge.bp-badge--no *,
+html:root body.pcc2-theme.pcc2-l1 main#main span.bp-badge.bp-badge--warn,
+html:root body.pcc2-theme.pcc2-l1 main#main span.bp-badge.bp-badge--warn * {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+  border-color: #962f24 !important;
+}

@@ -227,7 +227,23 @@
    if(timer)clearTimeout(timer);
    timer=setTimeout(()=>{timer=null;run();},80);
  }
+
+ function keepFixLast(){
+   const head=document.head||document.documentElement;
+   let lk=document.getElementById('pcc2-line1-fix');
+   if(!lk){
+     lk=document.createElement('link');
+     lk.id='pcc2-line1-fix';
+     lk.rel='stylesheet';
+     lk.href='/assets/css/pcc2-line1-fix.css?v=20261231l1fix2';
+   }
+   if(head.lastElementChild!==lk) head.appendChild(lk);
+ }
+
  function init(){
+   keepFixLast();
+   const ho=new MutationObserver(keepFixLast);
+   ho.observe(document.head||document.documentElement,{childList:true});
    run();
    window.addEventListener('load',schedule);
    window.addEventListener('resize',schedule);
