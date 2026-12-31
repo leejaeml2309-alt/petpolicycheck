@@ -68,6 +68,9 @@
     var c = parseFloat(q.get('carrier')); if (c >= 0 && c < 30) st.carrier = c;
     var m = (q.get('mode') || '').toLowerCase(); if (m === 'cargo') m = 'hold'; if (m === 'cabin' || m === 'hold') st.mode = m;
     if (parseD(q.get('date'))) st.date = q.get('date');
+    /* 01/01/2027: URL with ?date= but no ?retdate= kept the default return (today + 37 days), which can fall BEFORE the departure
+       (e.g. date=2027-03-05 -> return 2027-02-07). Without an explicit return date, keep a round trip of 7 days after departure. */
+    if (parseD(q.get('date')) && !/^\d{4}-\d{2}-\d{2}$/.test(rd) && st.retdate && st.date && st.retdate <= st.date) st.retdate = iso(addD(parseD(st.date), 7));
     if (parseD(q.get('titer'))) st.titer = q.get('titer');
     var n = parseInt(q.get('nights'), 10); if (n > 0 && n < 61) st.nights = n;
     var cl = (q.get('class') || '').toLowerCase(); if (cl === 'economie' || cl === 'économie' || cl === 'eco') cl = 'economy'; if (cl === 'premiere' || cl === 'première') cl = 'first';
@@ -997,6 +1000,70 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     var calc = document.getElementById('pcc2-calc'); if (calc) calc.click(); else render();
     var nb = document.querySelector('.pl2-asel[data-airline="' + st.airline + '"]'); if (nb) nb.focus();
   });
+  /* 01/01/2027 (Marc, bug JFK -> CDG Air France « sans tarif ») : the Travelpayouts prices_for_dates cache answers per
+     airport/city code pair. For JFK -> CDG the exact airport pair (and the city pair NYC -> PAR) holds almost no cached
+     round trip, while the mixed pairs JFK -> PAR and NYC -> CDG hold the exact-date fares (AF 756 $, UA 727 $ ...).
+     The public function is not changed (no deploy): the planner asks the same seen-fare action for the mixed pairs and
+     merges. Per airline: an exact-date fare always wins over a « closest cached dates » fare; among exact fares, a fare
+     on the searched airports (JFK -> CDG) wins over a fare from/to a neighbouring airport of the same city (EWR, ORY),
+     then the lowest price. Links always open the Aviasales search of the searched airports on the user's exact dates. */
+  var FARE_CITY = { JFK: 'NYC', EWR: 'NYC', LGA: 'NYC', CDG: 'PAR', ORY: 'PAR', BVA: 'PAR' };
+  var FARE_CITY_AIRPORTS = { NYC: ['JFK', 'EWR', 'LGA'], PAR: ['CDG', 'ORY', 'BVA'] };
+  var SUSP_LBL = { en: 'Pet transport suspended (assistance dogs only)', fr: 'Transport d’animaux suspendu (chiens d’assistance uniquement)', de: 'Tiertransport ausgesetzt (nur Assistenzhunde)', es: 'Transporte de animales suspendido (solo perros de asistencia)', it: 'Trasporto di animali sospeso (solo cani di assistenza)', ja: 'ペット輸送停止中（補助犬のみ）', ko: '동물 운송 중단 (보조견만 가능)' };
+  function fareAltPairs() {
+    var from = st.from, dest = st.arr || '', out = [];
+    if (!/^[A-Z]{3}$/.test(from) || !/^[A-Z]{3}$/.test(dest)) return out;
+    var cf = FARE_CITY[from], cd = FARE_CITY[dest];
+    if (cd && cd !== dest) out.push([from, cd]);
+    if (cf && cf !== from) out.push([cf, dest]);
+    if (cf && cd && cf !== from && cd !== dest) out.push([cf, cd]);
+    return out;
+  }
+  function fareSeenDM(s) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? m[3] + '/' + m[2] : ''; }
+  function fareMerge(base, alts, pairs) {
+    var from = st.from, dest = st.arr || '';
+    var okBase = base && (base.status === 'ok' || base.status === 'none');
+    var good = alts.filter(function (a) { return a && (a.status === 'ok' || a.status === 'none'); });
+    if (!okBase && !good.length) return base;
+    var searchUrl = (okBase && base.search_url) || (good[0] && good[0].search_url) || '';
+    var cands = {};
+    function add(j, pair) {
+      var per = (j && j.per_airline) || {};
+      Object.keys(per).forEach(function (slug) {
+        var f = per[slug]; if (!f || !(f.price > 0)) return;
+        (cands[slug] = cands[slug] || []).push({ f: f, pair: pair });
+      });
+    }
+    if (okBase) add(base, [from, dest]);
+    good.forEach(function (a, i) { add(a, a._pair); });
+    function sameAirport(f) {
+      var o = String(f.origin_airport || from).toUpperCase(), d = String(f.destination_airport || dest).toUpperCase();
+      return (o === from || o === (FARE_CITY[from] || from)) && (d === dest || d === (FARE_CITY[dest] || dest));
+    }
+    function better(a, b) { /* a better than b ? */
+      var ea = !!a.f.exact_dates, eb = !!b.f.exact_dates;
+      if (ea !== eb) return ea;
+      if (ea) { var sa = sameAirport(a.f), sb = sameAirport(b.f); if (sa !== sb) return sa; }
+      return a.f.price < b.f.price;
+    }
+    var per = {}, basePair = [from, dest];
+    Object.keys(cands).forEach(function (slug) {
+      var best = cands[slug][0];
+      cands[slug].forEach(function (c) { if (c !== best && better(c, best)) best = c; });
+      var f = {}, k; for (k in best.f) f[k] = best.f[k];
+      f.url = searchUrl || f.url;
+      f.nearby_airport = !sameAirport(f);
+      f.seen_dm = fareSeenDM(f.collected_at);
+      per[slug] = f;
+    });
+    var out = {}; if (base) for (var kb in base) out[kb] = base[kb];
+    out.status = Object.keys(per).length ? 'ok' : (okBase ? base.status : 'none');
+    out.per_airline = per;
+    out.search_url = searchUrl;
+    if (out.status === 'ok' && !(out.fare && out.fare.price > 0)) out.fare = per[Object.keys(per)[0]];
+    out.alt_pairs = pairs.map(function (p) { return p.join('-'); });
+    return out;
+  }
   function seenLoad(list) {
     list = fareList(list);
     var key = fareKey(list);
@@ -1011,10 +1078,42 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       SEEN_TRIED[key] = 1; delete SEEN_FLY[key];
       if (st.fareKey === key) cmpRerender();   /* same path as « Calculer mon plan » (gate pcc-gen2col.js) */
     };
-    fetch(SEEN_API, { method: 'POST', headers: hd, body: JSON.stringify({ from: st.from, dest_airport: st.arr || '', to: st.to, depart_date: st.date || '', return_date: st.retdate || '', airlines: list, cls: st.cls, per_airline: true }) })
-      .then(function (r) { return r.json().catch(function () { return { status: 'busy' }; }); })
-      .then(done).catch(function () { done({ status: 'busy' }); });
+    var body = function (from, dest) { return JSON.stringify({ from: from, dest_airport: dest, to: st.to, depart_date: st.date || '', return_date: st.retdate || '', airlines: [], cls: st.cls, per_airline: true }); };
+    var call = function (from, dest) {
+      return fetch(SEEN_API, { method: 'POST', headers: hd, body: body(from, dest) })
+        .then(function (r) { return r.json().catch(function () { return { status: 'busy' }; }); })
+        .catch(function () { return { status: 'busy' }; });
+    };
+    var pairs = st.date ? fareAltPairs() : [];
+    Promise.all([call(st.from, st.arr || '')].concat(pairs.map(function (p) { return call(p[0], p[1]).then(function (j) { if (j) j._pair = p; return j; }); })))
+      .then(function (rs) { done(pairs.length ? fareMerge(rs[0], rs.slice(1), pairs) : rs[0]); })
+      .catch(function () { done({ status: 'busy' }); });
   }
+  /* 01/01/2027 (Marc, 06:36): live round-trip fares (Ignav) through the petdesk Edge Function, action live-fare. PREPARED, NOT ACTIVE:
+     the public page only calls it when window.PCC_LIVE_FARES_ON === true (or ?live=1 on localhost for previews). Until the function is deployed
+     with IGNAV_API_KEY, the planner keeps the cached Aviasales display. Any non-ok answer (unconfigured, busy, error, 404) = cached display. */
+  window.PCC_PLANNER_LIVE = window.PCC_PLANNER_LIVE || {};
+  var LIVE_API = SEEN_LOCAL ? '/fn/petdesk/live-fare' : 'https://uouccgyeujtmbeeneuwq.supabase.co/functions/v1/petdesk/live-fare';
+  var LIVE_TRIED = {}, LIVE_FLY = {};
+  function liveOn() { try { return window.PCC_LIVE_FARES_ON === true || (SEEN_LOCAL && /[?&]live=1/.test(location.search)); } catch (e) { return false; } }
+  function liveKey() { return st.from + '>' + (st.arr || '') + '|' + (st.date || '') + '|' + (st.retdate || '') + '|' + st.cls; }
+  function liveHM(iso) { var d = new Date(iso); if (isNaN(d.getTime())) return ''; var p2 = function (n) { return (n < 10 ? '0' : '') + n; }; return p2(d.getHours()) + ':' + p2(d.getMinutes()); }
+  function liveLoad() {
+    if (!liveOn() || st.cls !== 'economy' || !st.date || !st.retdate || !/^[A-Z]{3}$/.test(st.from) || !/^[A-Z]{3}$/.test(st.arr || '')) return;
+    var key = liveKey();
+    if (window.PCC_PLANNER_LIVE[key] || LIVE_TRIED[key] || LIVE_FLY[key]) return;
+    LIVE_FLY[key] = 1;
+    var hd = { 'content-type': 'application/json' }; if (!SEEN_LOCAL) { hd.apikey = SEEN_PUB; hd.authorization = 'Bearer ' + SEEN_PUB; }
+    fetch(LIVE_API, { method: 'POST', headers: hd, body: JSON.stringify({ from: st.from, dest_airport: st.arr, depart_date: st.date, return_date: st.retdate, cls: st.cls, adults: 1 }) })
+      .then(function (r) { return r.json().catch(function () { return { status: 'error' }; }); })
+      .catch(function () { return { status: 'error' }; })
+      .then(function (j) {
+        LIVE_TRIED[key] = 1; delete LIVE_FLY[key];
+        if (j && (j.status === 'ok' || j.status === 'none')) { j._hm = liveHM(j.checked_at); window.PCC_PLANNER_LIVE[key] = j; if (liveKey() === key) cmpRerender(); }
+      });
+  }
+  function liveRes() { if (!liveOn()) return null; var j = window.PCC_PLANNER_LIVE[liveKey()]; return j && j.status === 'ok' ? j : null; }
+  function liveHM2(t) { var m = /T(\d{2}:\d{2})/.exec(String(t || '')); return m ? m[1] : ''; }
   var SEEN_FLY = {}, SEEN_BUSY = {};
   function classNote(sel) {
     var box = $('pl2-bud').parentNode;
@@ -1033,6 +1132,8 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   function fareList(list) { return (list || []).filter(function (x) { return x && x !== 'virgin-atlantic'; }).slice(0, 40); }
   function fareKey(list) { return st.from + '>' + (st.arr || st.to) + '|' + (st.date || '') + '|' + (st.retdate || '') + '|' + st.cls + '|' + list.slice().sort().join(','); }
   function fareOf(res, slug) {
+    var LV0 = liveRes();
+    if (LV0 && LV0.per_airline && LV0.per_airline[slug] && LV0.per_airline[slug].price > 0) { var l0 = LV0.per_airline[slug]; return { price: l0.price, exact_dates: true, live: true }; }
     if (!res || res.status !== 'ok') return null;
     if (res.per_airline) return res.per_airline[slug] || null;
     return res.fare && res.fare.airline_slug === slug ? res.fare : null;   /* live function without per_airline: only the cheapest airline */
@@ -1125,6 +1226,30 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
         });
       }
     }
+    /* 01/01/2027 (Marc / Manager): an airline that has a PCC airline page, accepts this pet in cabin or hold, and has a
+       cached Aviasales fare on the searched route is shown even when our route lists do not document it from this airport
+       (e.g. TAP Air Portugal, cheapest on JFK -> CDG). It stays « liaison non confirmée » unless a confirmed direct exists.
+       Suspended pet services (Virgin Atlantic) and airlines that ceased operations are never added. */
+    var fareSlugs = {};
+    if (res && res.per_airline) Object.keys(res.per_airline).forEach(function (k0) { fareSlugs[k0] = 1; });
+    var LV1 = liveRes(); if (LV1 && LV1.per_airline) Object.keys(LV1.per_airline).forEach(function (k0) { fareSlugs[k0] = 1; });
+    if (Object.keys(fareSlugs).length) {
+      Object.keys(fareSlugs).forEach(function (slug) {
+        if (!slug || slug === 'virgin-atlantic' || pool.indexOf(slug) > -1 || !AIR[slug]) return;
+        var fx = fareOf(res, slug); if (!fx || !(fx.price > 0)) return;
+        if (/ceased operations/i.test(String(AIR[slug].cabin_text || ''))) return;
+        var c = classifyPair(slug);
+        if (c.bucket === 'hidden' || c.bucket === 'unavailable') return;
+        var ca = classAccept(slug);
+        var cabinOk = c.cabin !== 'no' && !(ca && ca.state === 'no');
+        var holdOk = c.hold === 'yes' || (st.mode === 'hold' && c.hold === 'cargo');
+        if (!cabinOk && !holdOk) return;
+        if (c.over && !c.over.tip) return;
+        if (cargoDest) return;
+        CL[slug] = c;
+        pool.push(slug);
+      });
+    }
     var fullPool = pool.slice();
     /* 24/12/2026 (Marc permanent rule, ask-yodbbu): strict 5-tier ranking order:
        0 = confirmed direct (isDirect) WITH Aviasales price
@@ -1154,6 +1279,31 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     if (st.airExplicit && st.airline && pool.indexOf(st.airline) > -1 && pick.indexOf(st.airline) < 0) pick[0] = st.airline;
     for (var i = 0; i < n; i++) { var p = pick[i]; out[i] = p && pool.indexOf(p) > -1 && out.indexOf(p) < 0 ? p : null; }
     for (var j = 0; j < n; j++) if (!out[j]) { for (var k = 0; k < ord.length; k++) if (out.indexOf(ord[k]) < 0) { out[j] = ord[k]; break; } }
+    /* 01/01/2027 (Marc): airlines with an observed fare on the searched route but not listed as serving the destination country
+       (e.g. TAP Air Portugal, cheapest on JFK -> CDG) ranked after destination-country airlines without any fare, so they never
+       reached the 4 visible rows. Each cheapest such airline (exact dates first) takes the place of the lowest-ranked visible
+       airline that is not a confirmed direct flight. Confirmed direct flights are never removed. */
+    (function () {
+      if (st.colPick && st.colPick.length) return;
+      var px = function (x) { var f = fareOf(res, x); return f && f.price > 0 ? f.price : null; };
+      var shown = out.filter(Boolean);
+      var bestShown = Math.min.apply(null, shown.map(function (x) { var p = px(x); return p == null ? Infinity : p; }).concat([Infinity]));
+      var cand = pool.filter(function (x) {
+        var f = fareOf(res, x);
+        return f && f.price > 0 && f.exact_dates !== false && shown.indexOf(x) < 0 && f.price < bestShown && dset.indexOf(x) < 0 && !destSet[x];
+      }).sort(function (a, b) { return px(a) - px(b); });
+      var inserted = [];
+      cand.slice(0, 1).forEach(function (x) {
+        var worst = -1, worstP = -1;
+        for (var i = 0; i < out.length; i++) {
+          var y = out[i];
+          if (!y || dset.indexOf(y) > -1 || inserted.indexOf(y) > -1) continue;
+          var py = px(y); if (py == null) py = Infinity;
+          if (py > worstP) { worstP = py; worst = i; }
+        }
+        if (worst > -1 && worstP > px(x)) { out[worst] = x; inserted.push(x); }
+      });
+    })();
     var p15OffRoute = !pool.length && rawPool.length > 0 && !cargoDest && rawPool.some(function (x) { return !p15Keep(x, dset, res, destSet); });
     return { cols: out.filter(Boolean), pool: pool, CL: CL, fullPool: fullPool, priced: priced, faresReady: faresReady, dropped: dropped, cargoDest: cargoDest, raw: rawPool.length, p15OffRoute: p15OffRoute };
   }
@@ -1215,9 +1365,18 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       ticket = { kind: 'busy', cls: st.cls, url: fallbackUrl };
     } else if (f && f.price > 0) {
       var fd = f.departure_at ? (seenDate(f.departure_at) + (f.return_at ? ' → ' + seenDate(f.return_at) : '')) : '';
-      ticket = { kind: 'ok', cls: st.cls, price: f.price, flightDate: fd, seenDate: seenDate(f.collected_at), exactDates: !!f.exact_dates, source: 'Aviasales', url: f.url || fallbackUrl };
+      ticket = { kind: 'ok', cls: st.cls, price: f.price, flightDate: fd, seenDate: seenDate(f.collected_at), exactDates: !!f.exact_dates, source: 'Aviasales', url: f.url || fallbackUrl, seenDM: f.seen_dm || fareSeenDM(f.collected_at), nearbyAirport: !!f.nearby_airport, fareAirports: (f.origin_airport || '') + ' → ' + (f.destination_airport || '') };
     } else {
       ticket = { kind: 'none', cls: st.cls, url: fallbackUrl };
+    }
+    var LV = liveRes(), lf = LV && LV.per_airline ? LV.per_airline[slug] : null;
+    if (lf && lf.price > 0 && st.cls === 'economy') {
+      var lo = lf.outbound || {}, li = lf.inbound || null;
+      var tt = function (a, b) { var x = liveHM2(a), y = liveHM2(b); return x && y ? x + ' → ' + y : ''; };
+      ticket = { kind: 'ok', live: true, cls: st.cls, price: lf.price, currency: lf.currency || 'USD', checkedHM: LV._hm || '', exactDates: true, source: 'Ignav',
+        url: fallbackUrl, outTimes: tt(lo.depart_local, lo.arrive_local), inTimes: li ? tt(li.depart_local, li.arrive_local) : '' };
+      var stops = Math.max(lo.stops || 0, li ? (li.stops || 0) : 0);
+      head.liveRoute = { nonstop: stops === 0, stops: stops, via: (lo.via || []).concat(li && li.via ? li.via : []).filter(function (v, i, arr) { return arr.indexOf(v) === i; }) };
     }
     /* (2) Round-trip pet fee (1 dog or 1 cat, always x2) */
     var L0 = PF.lines[0] || {}, fee;
@@ -1418,14 +1577,20 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       $('pl2-airlines').querySelectorAll('tr.is-sel').forEach(function (x) { x.classList.remove('is-sel'); });
       $('pl2-airlines').querySelectorAll('.pl2-asel[aria-pressed="true"]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
       bud.innerHTML = '<p class="pcmp-loading" role="status">' + esc(window.PCCCompare.labels(LANG).tk_loading) + '</p>';
-      seenLoad(fl);
-    } else if (sel) bud.innerHTML = compareHtml(PK.cols, PK.pool, PK.CL, P, fres);
+      seenLoad(fl); liveLoad();
+    } else if (sel) { liveLoad(); bud.innerHTML = compareHtml(PK.cols, PK.pool, PK.CL, P, fres); }
     else bud.innerHTML = safeBlockHtml(PK, fres) || zeroBlockHtml() || ('<p class="pl2-unv-short"><span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span> ' + esc(beforeFilter ? t('f.none_mode') : t('k.no_airlines', { country: destName(st.to) })) + '</p>');
     /* p14 (Marc, 19/12/2026): Aviasales returned 0 cached fares but compatible airlines exist -> keep the comparison table
        (up to 3 compatible airlines, existing eligibility / non-ticket-fee ranking) with a banner + Total note to add the Aviasales ticket price */
     if (sel && PK.pool.length && PK.faresReady && !PK.priced.length) {
       st.p14NoFare = true;
       try { bud.innerHTML = compareHtml(PK.cols.slice(0, CMP_N), PK.pool, PK.CL, P, fres); } finally { st.p14NoFare = false; }
+    }
+    /* 01/01/2027 (Marc / Manager): Virgin Atlantic has a PCC airline page but its pet transport is suspended: always shown,
+       with that status, under the comparison (never as a bookable pet option, never with a price). */
+    if (bud && window.PCCAirlineFilter.unavailable && window.PCCAirlineFilter.unavailable('virgin-atlantic', ZNX) && bud.innerHTML.indexOf('data-airline-suspended') < 0) {
+      var vaPage = (PFX || '') + '/airlines/virgin-atlantic.html';
+      bud.innerHTML += '<p class="pl2-suspended" data-airline-suspended="virgin-atlantic" role="note"><b><a href="' + esc(vaPage) + '"><span translate="no">Virgin Atlantic</span></a></b> · <span class="pl2-suspended-st">' + esc(SUSP_LBL[LANG] || SUSP_LBL.en) + '</span></p>';
     }
     if (!CUR) {
       $('pl2-timeline').innerHTML = '<p class="pl2-unv-short"><span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span> ' + esc(t('u.nobudget')) + '</p>';
@@ -1482,9 +1647,9 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   }
   /* lot5: every direct-routes*.json listed in direct-routes-index.json (a browser cannot list a folder); fallback pcc-direct-routes.json */
   function loadDirect() {
-    return getOpt('/assets/data/direct-routes-index.json?v=20261224dxb1').then(function (idx) {
+    return getOpt('/assets/data/direct-routes-index.json?v=20270101af1').then(function (idx) {
       var files = idx && Array.isArray(idx.files) ? idx.files : [];
-      if (!files.length) return getOpt('/assets/data/pcc-direct-routes.json?v=20261224dxb1');
+      if (!files.length) return getOpt('/assets/data/pcc-direct-routes.json?v=20270101af1');
       return Promise.all(files.map(function (f) { return getOpt('/assets/data/' + f + '?v=20261224dxb1'); })).then(function (parts) {
         var m = {}, any = false;
         parts.forEach(function (d) {
@@ -1501,7 +1666,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
             });
           });
         });
-        return any ? m : getOpt('/assets/data/pcc-direct-routes.json?v=20261224dxb1');
+        return any ? m : getOpt('/assets/data/pcc-direct-routes.json?v=20270101af1');
       });
     });
   }

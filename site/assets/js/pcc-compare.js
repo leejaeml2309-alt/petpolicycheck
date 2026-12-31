@@ -70,6 +70,11 @@
       cta_av: 'Check exact dates on Aviasales', cta_gf: 'View on Google Flights',
       newtab: 'opens in new tab',
       tk_none: 'No price found for this airline on these dates',
+      tk_live: 'See live price',
+      est_exact: 'estimate of {d}, exact dates',
+      est_approx: 'estimate of {d}, nearby dates',
+      nearby_ap: 'nearby airport',
+      lv_from: "From {p}", lv_checked: "checked at {t}", lv_nonstop: "Direct flight", lv_stop1: "1 stop", lv_stops: "{n} stops", lv_via: "via {v}", lv_out: "Outbound", lv_in: "Return",
       tk_noclass: 'No price available in {cls} on Aviasales (Economy only)',
       tk_unconf: 'Real-time Pro pricing pending API key activation',
       tk_loading: 'Loading round-trip fares…',
@@ -124,6 +129,11 @@
       cta_av: 'Voir sur Aviasales (dates exactes)', cta_gf: 'Voir sur Google Flights',
       newtab: 'nouvel onglet',
       tk_none: 'Aucun prix constaté pour cette compagnie sur ces dates',
+      tk_live: 'Voir le prix en direct',
+      est_exact: 'estimation du {d}, dates exactes',
+      est_approx: 'estimation du {d}, dates proches',
+      nearby_ap: 'aéroport voisin',
+      lv_from: "À partir de {p}", lv_checked: "relevé à {t}", lv_nonstop: "Vol direct", lv_stop1: "1 escale", lv_stops: "{n} escales", lv_via: "via {v}", lv_out: "Aller", lv_in: "Retour",
       tk_noclass: 'Pas de prix constaté en classe {cls} sur Aviasales (Économie uniquement)',
       tk_unconf: 'Tarifs temps réel Pro en attente d’activation de la clé API',
       tk_loading: 'Recherche des billets aller-retour…',
@@ -178,6 +188,11 @@
       cta_av: 'Ver en Aviasales (fechas exactas)', cta_gf: 'Ver en Google Flights',
       newtab: 'nueva pestaña',
       tk_none: 'Sin precio reciente para esta aerolínea en estas fechas',
+      tk_live: 'Ver el precio en directo',
+      est_exact: 'estimación del {d}, fechas exactas',
+      est_approx: 'estimación del {d}, fechas cercanas',
+      nearby_ap: 'aeropuerto cercano',
+      lv_from: "Desde {p}", lv_checked: "consultado a las {t}", lv_nonstop: "Vuelo directo", lv_stop1: "1 escala", lv_stops: "{n} escalas", lv_via: "vía {v}", lv_out: "Ida", lv_in: "Vuelta",
       tk_noclass: 'Sin precio en clase {cls} en Aviasales (solo Turista)',
       tk_unconf: 'Precios Pro en tiempo real pendientes de activar la clave API',
       tk_loading: 'Buscando billetes ida y vuelta…',
@@ -232,6 +247,11 @@
       cta_av: 'Auf Aviasales prüfen (exakte Daten)', cta_gf: 'Auf Google Flights ansehen',
       newtab: 'neuer Tab',
       tk_none: 'Kein Preis für diese Airline an diesen Daten gefunden',
+      tk_live: 'Live-Preis ansehen',
+      est_exact: 'Schätzung vom {d}, genaue Daten',
+      est_approx: 'Schätzung vom {d}, nahe Daten',
+      nearby_ap: 'naher Flughafen',
+      lv_from: "Ab {p}", lv_checked: "abgefragt um {t}", lv_nonstop: "Direktflug", lv_stop1: "1 Zwischenstopp", lv_stops: "{n} Zwischenstopps", lv_via: "über {v}", lv_out: "Hinflug", lv_in: "Rückflug",
       tk_noclass: 'Kein Preis in Klasse {cls} auf Aviasales (nur Economy)',
       tk_unconf: 'Pro-Echtzeitpreise warten auf API-Schlüssel-Aktivierung',
       tk_loading: 'Hin- und Rückflugpreise werden geladen…',
@@ -286,6 +306,11 @@
       cta_av: 'Vedi su Aviasales (date esatte)', cta_gf: 'Vedi su Google Flights',
       newtab: 'nuova scheda',
       tk_none: 'Nessun prezzo trovato per questa compagnia in queste date',
+      tk_live: 'Vedi il prezzo in tempo reale',
+      est_exact: 'stima del {d}, date esatte',
+      est_approx: 'stima del {d}, date vicine',
+      nearby_ap: 'aeroporto vicino',
+      lv_from: "A partire da {p}", lv_checked: "rilevato alle {t}", lv_nonstop: "Volo diretto", lv_stop1: "1 scalo", lv_stops: "{n} scali", lv_via: "via {v}", lv_out: "Andata", lv_in: "Ritorno",
       tk_noclass: 'Nessun prezzo in classe {cls} su Aviasales (solo Economy)',
       tk_unconf: 'Tariffe Pro in tempo reale in attesa di attivazione chiave API',
       tk_loading: 'Ricerca biglietti A/R…',
@@ -340,6 +365,11 @@
       cta_av: 'Aviasalesで指定日程を確認', cta_gf: 'Google Flightsで見る',
       newtab: '新しいタブ',
       tk_none: 'この日程での該当航空会社価格なし',
+      tk_live: '最新価格を見る',
+      est_exact: '{d}時点の推定・指定日程',
+      est_approx: '{d}時点の推定・近い日程',
+      nearby_ap: '近隣空港',
+      lv_from: "{p}から", lv_checked: "{t}時点", lv_nonstop: "直行便", lv_stop1: "1回乗り継ぎ", lv_stops: "{n}回乗り継ぎ", lv_via: "{v}経由", lv_out: "往路", lv_in: "復路",
       tk_noclass: 'Aviasalesでは{cls}クラスの価格未取得（エコノミーのみ）',
       tk_unconf: 'Proリアルタイム料金はAPIキー設定後に有効化',
       tk_loading: '往復航空券を検索中…',
@@ -446,6 +476,11 @@
       "cta_gf": "Google Flights에서 보기",
       "newtab": "새 탭에서 열림",
       "tk_none": "해당 날짜에 이 항공사의 요금을 찾지 못했습니다",
+      "tk_live": "실시간 가격 보기",
+      "est_exact": "{d} 기준 추정, 선택한 날짜",
+      "est_approx": "{d} 기준 추정, 가까운 날짜",
+      "nearby_ap": "인근 공항",
+      "lv_from": "{p}부터", "lv_checked": "{t} 기준 조회", "lv_nonstop": "직항", "lv_stop1": "1회 경유", "lv_stops": "{n}회 경유", "lv_via": "{v} 경유", "lv_out": "가는 편", "lv_in": "오는 편",
       "tk_noclass": "Aviasales에서는 {cls} 요금을 제공하지 않습니다(이코노미석 전용)",
       "tk_unconf": "실시간 Pro 요금은 API 키 활성화 대기 중입니다",
       "tk_loading": "왕복 요금을 불러오는 중입니다…",
@@ -818,7 +853,8 @@
     var T = lab(M.lang), h = c.head || {};
     var nameHtml = '<span translate="no">' + esc(c.name) + (h.iata ? ' (' + esc(h.iata) + ')' : '') + '</span>';
     var title = h.url ? '<a class="pcmp-name" href="' + esc(h.url) + '">' + nameHtml + '</a>' : '<span class="pcmp-name">' + nameHtml + '</span>';
-    var route = h.direct ? b('ok', T.direct) : imp(T.unconf);
+    /* 01/01/2027 (Marc, Ignav live search): real nonstop / stops from the live itinerary replace « route not confirmed » */
+    var route = h.liveRoute ? (h.liveRoute.nonstop ? b('ok', T.lv_nonstop || T.direct) : b('ok', fill(h.liveRoute.stops === 1 ? (T.lv_stop1 || '1 stop') : (T.lv_stops || '{n} stops'), { n: h.liveRoute.stops }) + (h.liveRoute.via && h.liveRoute.via.length && T.lv_via ? ' ' + fill(T.lv_via, { v: h.liveRoute.via.join(', ') }) : ''))) : (h.direct ? b('ok', T.direct) : imp(T.unconf));
     var over = h.overWeight ? '<div class="pcmp-crit-hl pcmp-crit-sm">' + esc(h.overReason || T.over_s) + '</div>' : '';
     var sel = ''; /* p13 */
     return '<div class="pcmp-head">' + sel + '<div class="pcmp-title">' + title + '</div><div class="pcmp-tags">' + route + '</div>' + over + '</div>';
@@ -835,9 +871,30 @@
     if (k.kind === 'no_class') return '<div class="pcmp-tk">' + clsPill + '<p class="pcmp-na is-warn">' + esc(fill(T.tk_noclass, { cls: T[clsKey] || k.cls || '' })) + '</p>' + ctaHtml + '</div>';
     if (k.kind === 'unconfigured') return '<div class="pcmp-tk">' + clsPill + '<p class="pcmp-na">' + esc(T.tk_unconf) + '</p>' + ctaHtml + '</div>';
     if (k.kind === 'busy') return '<div class="pcmp-tk">' + clsPill + '<p class="pcmp-na">' + esc(T.tk_busy) + '</p>' + ctaHtml + '</div>';
-    if (k.kind !== 'ok' || !k.price) return '<div class="pcmp-tk">' + clsPill + '<p class="pcmp-na">' + esc(T.tk_none) + '</p>' + ctaHtml + '</div>';
-
-    var dateBadge = k.exactDates ? b('ok', T.exact_b) : imp(T.approx_b);
+    if (k.kind !== 'ok' || !k.price) {
+      /* 01/01/2027 (Marc): desktop ticket cell, same honest fallback as the row layout */
+      var liveUrlD = k.url || (!M.pro && M.dep && M.arr ? aviasalesUrl(M.dep, M.arr, M.date, M.retdate) : '');
+      if (!M.pro && T.tk_live && k.kind !== 'unconfigured' && k.kind !== 'busy' && liveUrlD) return '<div class="pcmp-tk">' + clsPill + '<a class="pcmp-cta pcmp-cta2 pcmp-live" href="' + esc(liveUrlD) + '" target="_blank" rel="noopener sponsored" title="' + esc(T.newtab) + '">' + esc(T.tk_live) + ' ↗</a></div>';
+      return '<div class="pcmp-tk">' + clsPill + '<p class="pcmp-na">' + esc(T.tk_none) + '</p>' + ctaHtml + '</div>';
+    }
+    if (k.live && !M.pro) {
+      var prD = k.currency && k.currency !== 'USD' ? (Math.round(k.price) + ' ' + k.currency) : M.money(k.price);
+      var partsD = String(T.lv_from || 'From {p}').split('{p}');
+      var preD = (partsD[0] || '').trim() || (partsD[1] || '').trim();
+      var tmD = [];
+      if (k.outTimes && T.lv_out) tmD.push(esc(T.lv_out) + ' ' + esc(k.outTimes));
+      if (k.inTimes && T.lv_in) tmD.push(esc(T.lv_in) + ' ' + esc(k.inTimes));
+      return '<div class="pcmp-tk pcmp-lv">' + clsPill + '<b class="pcmp-price">' + esc(prD) + '</b> ' + (preD ? b('ok', preD) : '') +
+        (k.checkedHM && T.lv_checked ? '<span class="pcmp-tk-d pcmp-lv-ck">' + esc(fill(T.lv_checked, { t: k.checkedHM })) + '</span>' : '') +
+        (tmD.length ? '<span class="pcmp-tk-d pcmp-lv-tm">' + tmD.join(' · ') + '</span>' : '') + '</div>';
+    }
+    /* 01/01/2027 (Marc): cached prices as dated estimates, desktop cell */
+    var dateBadge;
+    if (!M.pro && T.est_exact && k.seenDM) {
+      var labD = fill(k.exactDates ? T.est_exact : T.est_approx, { d: k.seenDM });
+      if (k.nearbyAirport && T.nearby_ap) labD += ' · ' + T.nearby_ap + (k.fareAirports ? ' ' + k.fareAirports : '');
+      dateBadge = k.exactDates ? b('ok', labD) : imp(labD);
+    } else dateBadge = k.exactDates ? b('ok', T.exact_b) : imp(T.approx_b);
     var datesLine = k.flightDate ? '<span class="pcmp-tk-d">' + esc(fill(T.flight, { d: k.flightDate })) + '</span>' : '';
     var seenLine = k.seenDate ? '<span class="pcmp-tk-d">' + esc(fill(T.seen, { d: k.seenDate })) + '</span>' : '';
     var srcLine = '<span class="pcmp-tk-s">' + esc(T.taxes) + ' · <span translate="no">' + esc(k.source || (M.pro ? 'Google Flights' : 'Aviasales')) + '</span> · ' + esc(M.pro ? T.live_b : T.seen_b) + '</span>';
@@ -926,7 +983,8 @@
     var T = lab(M.lang), h = c.head || {};
     var nameHtml = '<span translate="no">' + esc(c.name) + (h.iata ? ' (' + esc(h.iata) + ')' : '') + '</span>';
     var title = h.url ? '<a class="pcmp-name" href="' + esc(h.url) + '">' + nameHtml + '</a>' : '<span class="pcmp-name">' + nameHtml + '</span>';
-    var route = h.direct ? b('ok', T.direct) : imp(T.unconf);
+    /* 01/01/2027 (Marc, Ignav live search): real nonstop / stops from the live itinerary replace « route not confirmed » */
+    var route = h.liveRoute ? (h.liveRoute.nonstop ? b('ok', T.lv_nonstop || T.direct) : b('ok', fill(h.liveRoute.stops === 1 ? (T.lv_stop1 || '1 stop') : (T.lv_stops || '{n} stops'), { n: h.liveRoute.stops }) + (h.liveRoute.via && h.liveRoute.via.length && T.lv_via ? ' ' + fill(T.lv_via, { v: h.liveRoute.via.join(', ') }) : ''))) : (h.direct ? b('ok', T.direct) : imp(T.unconf));
     var sel = ''; /* p13 (Marc, 19/12/2026): no airline selector, plain airline name / link */
     return '<div class="pcmp-air">' + '<div class="pcmp-title">' + title + '</div><div class="pcmp-tags">' + route + '</div>' + sel + '</div>';
   }
@@ -961,9 +1019,33 @@
     var clsPill = '<span class="pcmp-cls-pill">' + esc(T[clsKey] || k.cls || 'Economy') + '</span>';
     if (k.kind === 'loading') return '<div class="pcmp-tk2">' + clsPill + '<span class="pcmp-na">' + esc(T.tk_loading) + '</span></div>';
     if (k.kind === 'no_class') return '<div class="pcmp-tk2">' + clsPill + '<span class="pcmp-na is-warn">' + esc(fill(T.tk_noclass, { cls: T[clsKey] || k.cls || '' })) + '</span></div>';
-    if (k.kind !== 'ok' || !k.price) return '<div class="pcmp-tk2">' + clsPill + '<span class="pcmp-na">' + esc(k.kind === 'unconfigured' ? T.tk_unconf : k.kind === 'busy' ? T.tk_busy : T.tk_none) + '</span></div>';
+    if (k.kind !== 'ok' || !k.price) {
+      /* 01/01/2027 (Marc): public planner never says no price found; no cached price -> live-price link to the Aviasales search (exact dates, marker) */
+      var liveUrl = k.url || (!M.pro && M.dep && M.arr ? aviasalesUrl(M.dep, M.arr, M.date, M.retdate) : '');
+      if (!M.pro && T.tk_live && k.kind !== 'unconfigured' && k.kind !== 'busy' && liveUrl) return '<div class="pcmp-tk2">' + clsPill + '<a class="pcmp-cta pcmp-cta2 pcmp-live" href="' + esc(liveUrl) + '" target="_blank" rel="noopener sponsored" title="' + esc(T.newtab) + '">' + esc(T.tk_live) + ' ↗</a></div>';
+      return '<div class="pcmp-tk2">' + clsPill + '<span class="pcmp-na">' + esc(k.kind === 'unconfigured' ? T.tk_unconf : k.kind === 'busy' ? T.tk_busy : T.tk_none) + '</span></div>';
+    }
+    /* 01/01/2027 (Marc, Ignav): live price on the exact dates, labelled « à partir de », with the check time « relevé à HH:MM » */
+    if (k.live && !M.pro) {
+      var pr = k.currency && k.currency !== 'USD' ? (Math.round(k.price) + ' ' + k.currency) : M.money(k.price);
+      var parts = String(T.lv_from || 'From {p}').split('{p}');
+      var pre = (parts[0] || '').trim() || (parts[1] || '').trim();
+      var lb = pre ? b('ok', pre) : '';
+      var ck = k.checkedHM && T.lv_checked ? ' <span class="pcmp-lv-ck">' + esc(fill(T.lv_checked, { t: k.checkedHM })) + '</span>' : '';
+      var tm = [];
+      if (k.outTimes && T.lv_out) tm.push(esc(T.lv_out) + ' ' + esc(k.outTimes));
+      if (k.inTimes && T.lv_in) tm.push(esc(T.lv_in) + ' ' + esc(k.inTimes));
+      return '<div class="pcmp-tk2 pcmp-lv" title="' + esc(tip) + '">' + clsPill + '<b class="pcmp-price">' + esc(pr) + '</b> ' + lb + ck + (tm.length ? '<small class="pcmp-lv-tm">' + tm.join(' · ') + '</small>' : '') + '</div>';
+    }
     var tip = [k.flightDate ? fill(T.flight, { d: k.flightDate }) : '', k.seenDate ? fill(T.seen, { d: k.seenDate }) : '', T.taxes + ' · ' + (k.source || (M.pro ? 'Google Flights' : 'Aviasales')) + ' · ' + (M.pro ? T.live_b : T.seen_b)].filter(Boolean).join(' · ');
-    return '<div class="pcmp-tk2" title="' + esc(tip) + '">' + clsPill + '<b class="pcmp-price">' + esc(M.money(k.price)) + '</b> ' + (k.exactDates ? b('ok', T.exact_b) : imp(T.approx_b)) + '</div>';
+    /* 01/01/2027 (Marc): public planner shows cached prices as dated estimates (estimate of DD/MM, exact or nearby dates) */
+    var badge;
+    if (!M.pro && T.est_exact && k.seenDM) {
+      var lab2 = fill(k.exactDates ? T.est_exact : T.est_approx, { d: k.seenDM });
+      if (k.nearbyAirport && T.nearby_ap) lab2 += ' · ' + T.nearby_ap + (k.fareAirports ? ' ' + k.fareAirports : '');
+      badge = k.exactDates ? b('ok', lab2) : imp(lab2);
+    } else badge = k.exactDates ? b('ok', T.exact_b) : imp(T.approx_b);
+    return '<div class="pcmp-tk2" title="' + esc(tip) + '">' + clsPill + '<b class="pcmp-price">' + esc(M.money(k.price)) + '</b> ' + badge + '</div>';
   }
   function feeCell2(M, c) { return feeCell(M, c); }
   function feesCell(M, c, x) {
