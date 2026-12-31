@@ -514,4 +514,9 @@ html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main sect
   padding: 4px 10px;
   border-radius: 6px;
 }
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main #faq.tqa-card details.tqa-more > summary {
+  border: 2px solid #0b2447 !important;
+  border-radius: 6px;
+  background: #5a9eaa !important;
+}
 }

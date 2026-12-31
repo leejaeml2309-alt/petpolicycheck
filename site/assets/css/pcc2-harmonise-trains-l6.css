@@ -1,0 +1,42 @@
+/* Trains station on the USA guide: the train block takes Line 6 rose. */
+@media screen {
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train),
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) ::after {
+  background: #dd7698 !important; background-color: #dd7698 !important; background-image: none !important; border-radius: 12px;
+}
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) ::after {
+  background: #dd7698 !important; background-color: #dd7698 !important; background-image: none !important;
+}
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) aside.ppc-pro-banner,
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) aside.ppc-pro-banner::after,
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) aside.ppc-pro-banner::before,
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) aside.ppc-pro-banner .ppc-pro-banner__inner,
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) .usa-train,
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) .usa-train::after,
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) .usa-train::before,
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) .usa-train * {
+  background: #dd7698 !important; background-color: #dd7698 !important; background-image: none !important;
+}
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train),
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) * {
+  color: #0b2447 !important; -webkit-text-fill-color: #0b2447 !important; opacity: 1;
+}
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) aside.ppc-pro-banner,
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) .usa-train {
+  border-color: #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) aside.ppc-pro-banner::before {
+  background: #e8c468 !important; background-color: #e8c468 !important;
+}
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) a.ppc-pro-banner__cta,
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) a.ppc-pro-banner__cta * {
+  color: #0b2447 !important; -webkit-text-fill-color: #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) a.ppc-pro-banner__cta {
+  background: #8b9ce2 !important; background-color: #8b9ce2 !important; border: 2px solid #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) .warn,
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) .usa-warn {
+  background: #f6efe1 !important; color: #962f24 !important; -webkit-text-fill-color: #962f24 !important; padding: 6px 10px; border-radius: 6px;
+}
+}
