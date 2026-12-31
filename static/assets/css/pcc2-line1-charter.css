@@ -443,3 +443,85 @@ html:root body.pcc2-theme.pcc2-l1 main#main span.k * {
   color: var(--l1-ink) !important;
   -webkit-text-fill-color: var(--l1-ink) !important;
 }
+
+/* ---------- 16. Visible button borders and destination colours ---------- */
+html:root body.pcc2-theme.pcc2-l1 main#main #pcm-panel .pcc2-mp-actions a.bp-cta-btn:not([href*="/planner/"]) {
+  background: var(--l1-gold) !important;
+  color: var(--l1-ink) !important;
+  -webkit-text-fill-color: var(--l1-ink) !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main #pcm-panel .pcc2-mp-actions a.bp-cta-btn:not([href*="/planner/"]) * {
+  color: var(--l1-ink) !important;
+  -webkit-text-fill-color: var(--l1-ink) !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main a.plink--route[href$="-map.html"] {
+  background: var(--l1-gold) !important;
+  color: var(--l1-ink) !important;
+  -webkit-text-fill-color: var(--l1-ink) !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main a.tqa-btn[href*="/titer-calculator/"] {
+  background: var(--l1-line-2) !important;
+  color: var(--l1-ink) !important;
+  -webkit-text-fill-color: var(--l1-ink) !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main a.bp-cta-btn[href*="/planner/"],
+html:root body.pcc2-theme.pcc2-l1 main#main #pcm-panel .pcc2-mp-actions a.bp-cta-btn[href*="/planner/"],
+html:root body.pcc2-theme.pcc2-l1 main#main a.plink--route {
+  background: var(--l1-line-5) !important;
+  color: var(--l1-ink) !important;
+  -webkit-text-fill-color: var(--l1-ink) !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main a.plink--route[href$="-map.html"] {
+  background: var(--l1-gold) !important;
+  color: var(--l1-ink) !important;
+  -webkit-text-fill-color: var(--l1-ink) !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main a.plink--route * {
+  color: var(--l1-ink) !important;
+  -webkit-text-fill-color: var(--l1-ink) !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main #pcm-panel .pcc2-mp-actions a.bp-cta-btn:not([href*="/planner/"]) *,
+html:root body.pcc2-theme.pcc2-l1 main#main #pcm-panel .pcc2-mp-actions a.bp-cta-btn[href*="/planner/"] * {
+  color: var(--l1-ink) !important;
+  -webkit-text-fill-color: var(--l1-ink) !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main [data-l1-border="navy"][data-l1-border],
+html:root body.pcc2-worldmap [data-l1-border="navy"][data-l1-border],
+html:root body.pcc2-theme.pcc2-l1 main#main #pcm-panel .pcc2-mp-actions a[data-l1-border="navy"] {
+  border: 2px solid var(--l1-ink) !important;
+  padding-top: var(--l1-pad-top) !important;
+  padding-right: var(--l1-pad-right) !important;
+  padding-bottom: var(--l1-pad-bottom) !important;
+  padding-left: var(--l1-pad-left) !important;
+}
+html:root body.pcc2-theme.pcc2-l1 [data-l1-border="gold"][data-l1-border],
+html:root body.pcc2-theme.pcc2-l1 main#main [data-l1-border="gold"][data-l1-border],
+html:root body.pcc2-worldmap [data-l1-border="gold"][data-l1-border] {
+  border: 2px solid var(--l1-frame) !important;
+  padding-top: var(--l1-pad-top) !important;
+  padding-right: var(--l1-pad-right) !important;
+  padding-bottom: var(--l1-pad-bottom) !important;
+  padding-left: var(--l1-pad-left) !important;
+}
+html:root body.pcc2-theme.pcc2-l1 [data-l1-border="inset-gold"][data-l1-border] {
+  box-shadow: inset 0 0 0 2px var(--l1-frame) !important;
+}
+html:root body.pcc2-theme.pcc2-l1 [data-l1-border="inset-navy"][data-l1-border],
+html:root body.pcc2-worldmap [data-l1-border="inset-navy"][data-l1-border] {
+  box-shadow: inset 0 0 0 2px var(--l1-ink) !important;
+}
+html:root body.pcc2-worldmap [data-l1-border="inset-gold"][data-l1-border] {
+  box-shadow: inset 0 0 0 2px var(--l1-frame) !important;
+}
+
+/* Remaining route buttons: use the single charter navy for their text */
+html:root body.pcc2-theme.pcc2-l1 main#main aside.plink-callout .plink-row a.plink.plink--route,
+html:root body.pcc2-theme.pcc2-l1 main#main aside.plink-callout .plink-row a.plink.plink--route * {
+  color: var(--l1-ink) !important;
+  -webkit-text-fill-color: var(--l1-ink) !important;
+}
+
+html:root body.pcc2-theme.pcc2-l1 [data-l1-clip-relative],
+html:root body.pcc2-worldmap [data-l1-clip-relative] {
+  position: relative !important;
+}
