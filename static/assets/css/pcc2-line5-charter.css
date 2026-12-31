@@ -1804,3 +1804,25 @@ html:root body.pcc2-theme.pcc2-l5 main#main#main > h3 a * {
 html:root body.pcc2-theme.pcc2-l5 main#main#main section.g-hero p.g-eyebrow {
   opacity: 1 !important;
 }
+
+/* ---------- Line 5 corrections, round 7: Korean route pills (translate=no spans kept a dark fill) ---------- */
+html:root body.pcc2-theme.pcc2-l5 main#main#main.pj4-routes section.pj4-card .pj4-pills a,
+html:root body.pcc2-theme.pcc2-l5 main#main#main.pj4-routes section.pj4-card .pj4-pills a *,
+html:root body.pcc2-theme.pcc2-l5 main#main#main.pj4-routes section.pj4-card .pj4-pills a span[translate="no"],
+html:root body.pcc2-theme.pcc2-l5 main#main#main.pj4-routes section.pj4-card .pj4-ovs a,
+html:root body.pcc2-theme.pcc2-l5 main#main#main.pj4-routes section.pj4-card .pj4-ovs a *,
+html:root body.pcc2-theme.pcc2-l5 main#main#main.pj4-routes section.pj4-card .pj4-ovs a span[translate="no"] {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l5 main#main#main.pj4-routes section.pj4-card .pj4-pills a,
+html:root body.pcc2-theme.pcc2-l5 main#main#main.pj4-routes section.pj4-card .pj4-ovs a {
+  border: 2px solid #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l5 main#main#main table th span[translate="no"],
+html:root body.pcc2-theme.pcc2-l5 main#main#main table td span[translate="no"] {
+  background: transparent !important;
+  background-color: transparent !important;
+}
