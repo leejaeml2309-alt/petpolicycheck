@@ -1297,7 +1297,7 @@
       "crate": [],
       "size_hold": [],
       "weight_hold": [],
-      "breed": "Check with airline",
+      "breed": "No published breed restrictions. Only small dogs and cats are accepted; no large dogs are accommodated.",
       "seasonal": "",
       "season_notes": [],
       "route": "Check with airline",
@@ -1308,6 +1308,11 @@
         "checked": "Checked Nov 9, 2026",
         "season": []
       }
+    },
+    "fees_breeds_verification": {
+      "checked": "2027-01-01",
+      "fees_source": "https://www.jetblue.com/traveling-together/traveling-with-pets",
+      "breeds_source": "https://www.jetblue.com/help/traveling-with-pets"
     }
   },
   {

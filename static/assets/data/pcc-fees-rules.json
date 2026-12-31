@@ -405,6 +405,14 @@
       "hold": "no",
       "hold_max_kg": 0,
       "hold_usd": null
+    },
+    "jetblue": {
+      "cabin_usd": [
+        150,
+        150
+      ],
+      "hold": "no",
+      "hold_usd": null
     }
   },
   "origins": {
@@ -10016,13 +10024,13 @@
       "name": "Delta Air Lines"
     },
     "jetblue": {
-      "verified": false,
-      "status": "non vérifié",
-      "fee_as_stated": null,
-      "source": "https://www.jetblue.com/help/traveling-with-pets",
-      "checked": "2026-10-22",
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "Cabin: $150 USD each way",
+      "source": "https://www.jetblue.com/traveling-together/traveling-with-pets",
+      "checked": "2027-01-01",
       "name": "JetBlue",
-      "note": "Check with airline"
+      "note": "The pet fee is $150 (one hundred and fifty US dollars) each way."
     },
     "southwest": {
       "verified": true,
