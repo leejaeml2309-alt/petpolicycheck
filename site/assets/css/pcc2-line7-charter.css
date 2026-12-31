@@ -2534,7 +2534,7 @@ html:root:root:root body.pcc2-theme.pcc2-l7 main#main div.sec-eyebrow span.pst {
 /* ---------- Line 7 corrections, round 7 ---------- */
 /* Related-guide link on news articles: line-7 green, navy text, 2px navy border */
 html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.news-article nav.news-related a:not(.news-means a):not(.news-source a),
-html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.news-article nav.news-related a span:not(.news-means *):not(.news-source *) {
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.news-article nav.news-related a span:not(.news-means *):not(.news-source *):not(.news-date *):not(.news-badge):not(.news-badge *) {
   color: #0b2447 !important;
   -webkit-text-fill-color: #0b2447 !important;
 }
