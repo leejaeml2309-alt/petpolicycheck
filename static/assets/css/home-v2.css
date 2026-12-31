@@ -824,3 +824,76 @@ html body.pcc2-home #main .mk-group li a > span:first-child {
   overflow-wrap: anywhere;
   hyphens: auto;
 }
+
+/* 31 Dec: shared soft frame gold; each tile uses its destination's metro line.
+   Saturated palette from 29 Dec (pcc2-lot1.css); Line 1 darkened for white text. */
+html body.pcc2-home #main .pcc2-frame.pcc2-qs,
+html body.pcc2-home #main .pcc2-frame.mk-guides {
+  --pcc2-fill: #f0d99e;
+  color: #071631;
+}
+html body.pcc2-home #main .pcc2-qs .pcc2-qs__head h2,
+html body.pcc2-home #main .pcc2-qs .pcc2-qs__head > span,
+html body.pcc2-home #main .mk-guides .mk-guides-head h2,
+html body.pcc2-home #main .mk-guides .mk-guides-head p {
+  color: #071631 !important;
+}
+html body.pcc2-home #main .mk-guides .mk-group h3 {
+  color: #071631 !important;
+  background: transparent;
+}
+html body.pcc2-home #main a[data-metro-line="1"] { --home-line: #7d6000; }
+html body.pcc2-home #main a[data-metro-line="2"] { --home-line: #3a539b; }
+html body.pcc2-home #main a[data-metro-line="3"] { --home-line: #165d6a; }
+html body.pcc2-home #main a[data-metro-line="4"] { --home-line: #81441c; }
+html body.pcc2-home #main a[data-metro-line="5"] { --home-line: #196256; }
+
+html body.pcc2-home #main nav.pcc2-qs .pcc2-qs__grid > li > a[data-metro-line] {
+  background: var(--home-line) !important;
+  box-shadow: none;
+}
+html body.pcc2-home #main nav.pcc2-qs .pcc2-qs__grid > li > a[data-metro-line]::before,
+html body.pcc2-home #main nav.pcc2-qs .pcc2-qs__grid > li > a[data-metro-line]:hover::before,
+html body.pcc2-home #main nav.pcc2-qs .pcc2-qs__grid > li > a[data-metro-line]:focus-visible::before {
+  background: var(--home-line) !important;
+  inset: 0;
+}
+html body.pcc2-home #main nav.pcc2-qs .pcc2-qs__grid > li > a[data-metro-line]:focus-visible::before { inset: 3px; }
+html body.pcc2-home #main nav.pcc2-qs .pcc2-qs__grid > li > a[data-metro-line]:focus-visible { background: #ffffff !important; }
+
+html body.pcc2-home #main .mk-guides .mk-group ul { gap: 8px; }
+html body.pcc2-home #main .mk-guides .mk-group ul > li { height: auto; align-self: stretch; }
+html body.pcc2-home #main .mk-guides .mk-group ul > li > a[data-metro-line],
+html body.pcc2-home #main .mk-guides .mk-group ul > li:nth-last-child(-n+2) > a[data-metro-line] {
+  height: 100%;
+  min-height: 42px;
+  padding: 7px 10px;
+  background: var(--home-line) !important;
+  border: 1px solid transparent !important;
+  clip-path: polygon(6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px), 0 6px);
+}
+html body.pcc2-home #main nav.pcc2-qs .pcc2-qs__grid > li > a[data-metro-line],
+html body.pcc2-home #main nav.pcc2-qs .pcc2-qs__grid > li > a[data-metro-line] *,
+html body.pcc2-home #main .mk-guides .mk-group ul > li > a[data-metro-line],
+html body.pcc2-home #main .mk-guides .mk-group ul > li > a[data-metro-line] * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html body.pcc2-home #main nav.pcc2-qs .pcc2-qs__grid > li > a[data-metro-line]:hover,
+html body.pcc2-home #main .mk-guides .mk-group ul > li > a[data-metro-line]:hover {
+  filter: brightness(0.88);
+  text-decoration: underline;
+}
+html body.pcc2-home #main .mk-guides .mk-group ul > li > a[data-metro-line]:focus-visible {
+  border-color: #ffffff !important;
+  filter: brightness(0.88);
+}
+@media (max-width: 767px) {
+  html body.pcc2-home #main .mk-guides .mk-group ul { gap: 6px; }
+  html body.pcc2-home #main .mk-guides .mk-group ul > li > a[data-metro-line],
+  html body.pcc2-home #main .mk-guides .mk-group ul > li:nth-last-child(-n+2) > a[data-metro-line] {
+    min-height: 46px;
+    padding: 6px 8px;
+    gap: 4px;
+  }
+}
