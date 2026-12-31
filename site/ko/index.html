@@ -351,7 +351,7 @@ html.map-view #world-map{width:100%;height:100%}
 </script>
 <!-- End Meta Pixel Code -->
 <link rel="stylesheet" href="/assets/css/pcc-lot1a.css?v=20261229pcc2">
-<link rel="stylesheet" href="/assets/css/home-v2.css?v=20261231d">
+<link rel="stylesheet" href="/assets/css/home-v2.css?v=20261231e">
 </head>
 <body class="v-c pcc2-home">
 <main id="main">
@@ -394,7 +394,7 @@ html.map-view #world-map{width:100%;height:100%}
         <h2 id="pcc2-qs-h">가장 많이 찾는 반려동물 여행 질문 12</h2>
         <span>항공사 및 정부 공식 출처의 핵심 답변</span>
       </div>
-      <ul class="pcc2-qs__grid">
+      <ul class="pcc2-qs__grid" id="mk-qs-list">
         <li><a href="/ko/how-to-fly-with-a-pet/#short-answer" data-metro-line="4"><span>반려견이 저와 함께 기내에 탈 수 있나요?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
         <li><a href="/ko/pet-travel-cost/#glance-title" data-metro-line="4"><span>반려견과 비행기를 타면 비용이 얼마나 드나요?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
         <li><a href="/products/under-seat-carrier-size-by-airline.html#carrier-sizes" data-metro-line="4"><span>기내 반입 반려동물 이동장 크기 기준은?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
@@ -408,6 +408,9 @@ html.map-view #world-map{width:100%;height:100%}
         <li><a href="/ko/dog-over-8kg/#s2" data-metro-line="4"><span>위탁 수하물이나 화물로 반려견을 태울 수 있는 항공사는?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
         <li><a href="/airlines/alaska.html#fb-alaska-hawaiian-unified" data-metro-line="3"><span><span translate="no">Alaska Airlines</span> 의 기내 반려동물 규정은?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
       </ul>
+      <button type="button" class="pcc2-oct-btn pcc2-oct-btn--green mk-qs-more" aria-expanded="false" aria-controls="mk-qs-list">
+        <span class="mk-qs-more__show">질문 12개 모두 보기</span><span class="mk-qs-more__hide">질문 접기</span><span class="mk-qs-more__arr" aria-hidden="true">&#8595;</span>
+      </button>
     </nav>
 
     <section class="pcc2-frame mk-guides" aria-labelledby="mk-guides-h">
@@ -417,8 +420,9 @@ html.map-view #world-map{width:100%;height:100%}
       </div>
       <div class="mk-groups">
         <div class="mk-group mk-airlines">
-          <h3>항공사 규정</h3>
-          <ul>
+          <details class="mk-guide-details" open>
+            <summary class="mk-guide-summary"><h3>항공사 규정</h3><span class="mk-guide-summary__icon" aria-hidden="true"></span></summary>
+            <ul>
             <li><a href="/ko/airlines/delta.html" data-metro-line="3"><span translate="no">Delta</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
             <li><a href="/ko/airlines/united.html" data-metro-line="3"><span translate="no">United Airlines</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
             <li><a href="/airlines/american.html" data-metro-line="3"><span translate="no">American Airlines</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
@@ -432,10 +436,12 @@ html.map-view #world-map{width:100%;height:100%}
             <li><a href="/ko/airlines/ana.html" data-metro-line="3"><span translate="no">ANA</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
             <li><a href="/ko/airlines/emirates.html" data-metro-line="3"><span translate="no">Emirates</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
           </ul>
+          </details>
         </div>
         <div class="mk-group mk-countries">
-          <h3>국가별 입국 규정</h3>
-          <ul>
+          <details class="mk-guide-details" open>
+            <summary class="mk-guide-summary"><h3>국가별 입국 규정</h3><span class="mk-guide-summary__icon" aria-hidden="true"></span></summary>
+            <ul>
             <li><a href="/ko/countries/usa.html" data-metro-line="1"><span>미국</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
             <li><a href="/ko/countries/france.html" data-metro-line="1"><span>프랑스</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
             <li><a href="/ko/countries/japan.html" data-metro-line="1"><span>일본</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
@@ -447,10 +453,12 @@ html.map-view #world-map{width:100%;height:100%}
             <li><a href="/countries/germany.html" data-metro-line="1"><span>독일</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
             <li><a href="/countries/spain.html" data-metro-line="1"><span>스페인</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
           </ul>
+          </details>
         </div>
         <div class="mk-group mk-routes">
-          <h3>주요 노선</h3>
-          <ul>
+          <details class="mk-guide-details" open>
+            <summary class="mk-guide-summary"><h3>주요 노선</h3><span class="mk-guide-summary__icon" aria-hidden="true"></span></summary>
+            <ul>
             <li><a href="/routes/usa-france.html" data-metro-line="5"><span>미국 → 프랑스</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
             <li><a href="/routes/usa-to-japan.html" data-metro-line="5"><span>미국 → 일본</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
             <li><a href="/routes/usa-uk.html" data-metro-line="5"><span>미국 → 영국</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
@@ -460,10 +468,12 @@ html.map-view #world-map{width:100%;height:100%}
             <li><a href="/routes/france-to-usa-air-france.html" data-metro-line="5"><span>프랑스 → 미국 (Air France)</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
             <li><a href="/routes/japan-to-usa-united.html" data-metro-line="5"><span>일본 → 미국 (United)</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
           </ul>
+          </details>
         </div>
         <div class="mk-group mk-tools">
-          <h3>여행 도구</h3>
-          <ul>
+          <details class="mk-guide-details" open>
+            <summary class="mk-guide-summary"><h3>여행 도구</h3><span class="mk-guide-summary__icon" aria-hidden="true"></span></summary>
+            <ul>
             <li><a href="/ko/planner/" data-metro-line="5"><span>여행 비용 플래너</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
             <li><a href="/ko/passport/" data-metro-line="2"><span>여권·예방접종 확인</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
             <li><a href="/pet-travel-checklist/" data-metro-line="5"><span>여행 체크리스트</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
@@ -471,15 +481,57 @@ html.map-view #world-map{width:100%;height:100%}
             <li><a href="/ko/airport/" data-metro-line="3"><span>공항 가이드</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
             <li><a href="/ko/crate-calculator/" data-metro-line="3"><span>케이지 크기 계산기</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
           </ul>
+          </details>
         </div>
       </div>
     </section>
+    <script>
+    (function () {
+      var mobile = window.matchMedia('(max-width: 767px)');
+      var groups = Array.prototype.slice.call(document.querySelectorAll('.mk-guide-details'));
+      var nav = document.getElementById('top-questions');
+      var button = nav.querySelector('.mk-qs-more');
+      function sync() {
+        groups.forEach(function (g, i) {
+          var group = g.parentElement;
+          var summary = g.querySelector('summary');
+          g.open = !mobile.matches || i === 0;
+          // Restore the original layout structure on tablet and desktop.
+          if (!mobile.matches && summary.firstElementChild && summary.firstElementChild.tagName === 'H3') {
+            group.insertBefore(summary.firstElementChild, g);
+            group.insertBefore(g.querySelector('ul'), g);
+            g.hidden = true;
+            g.style.display = 'none';
+          } else if (mobile.matches && g.hidden) {
+            summary.insertBefore(group.querySelector(':scope > h3'), summary.firstElementChild);
+            g.appendChild(group.querySelector(':scope > ul'));
+            g.hidden = false;
+            g.style.removeProperty('display');
+          }
+        });
+      }
+      sync();
+      if (mobile.addEventListener) mobile.addEventListener('change', sync);
+      else mobile.addListener(sync);
+      groups.forEach(function (g) {
+        g.querySelector('summary').addEventListener('click', function (e) {
+          if (!mobile.matches) e.preventDefault();
+        });
+      });
+      button.addEventListener('click', function () {
+        var expanded = !nav.classList.contains('mk-qs-expanded');
+        nav.classList.toggle('mk-qs-expanded', expanded);
+        button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      });
+      nav.classList.add('mk-qs-ready');
+    })();
+    </script>
 
     <div class="pcc2-pro-entry-wrap">
       <a class="pcc2-pro-entry" href="/ko/pro/">
         <span class="pcc2-pro-entry__left">
           <span class="pcc2-pro-entry__badge">8호선 · B2B</span>
-          <span class="pcc2-pro-entry__text">Pet Desk Pro — 반려동물 운송업체·여행사·동물병원 전용</span>
+          <span class="pcc2-pro-entry__text">Pet Desk Pro — 반려동물 운송업체·여행사·동물병원 <span class="pcc2-pro-entry__end">전용</span></span>
         </span>
         <span class="pcc2-pro-entry__arr" aria-hidden="true">&rarr;</span>
       </a>

@@ -897,3 +897,116 @@ html body.pcc2-home #main .mk-guides .mk-group ul > li > a[data-metro-line]:focu
     gap: 4px;
   }
 }
+
+/* Mobile compact homepage: six questions first, four collapsible guide groups.
+   All links remain in the HTML. Tablet and desktop retain the original layout. */
+html body.pcc2-home #main .mk-qs-more,
+html body.pcc2-home #main .mk-guide-summary__icon { display: none; }
+
+@media screen and (min-width: 768px) {
+  html body.pcc2-home #main .mk-guides .mk-guide-details,
+  html body.pcc2-home #main .mk-guides .mk-guide-summary {
+    display: contents;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  html body.pcc2-home #main .pcc2-qs.mk-qs-ready:not(.mk-qs-expanded) .pcc2-qs__grid > li:nth-child(n+7) {
+    display: none !important;
+  }
+  html body.pcc2-home #main .pcc2-qs.mk-qs-ready .mk-qs-more {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 46px;
+    margin: 10px 0 0;
+    padding: 8px 12px;
+    box-sizing: border-box;
+    border-radius: 0;
+    background: var(--pcc2-green, #196256);
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff;
+    font: 700 14px/1.25 Inter, system-ui, sans-serif;
+    text-align: center;
+    cursor: pointer;
+  }
+  html body.pcc2-home #main .mk-qs-more *,
+  html body.pcc2-home #main .mk-guide-summary,
+  html body.pcc2-home #main .mk-guide-summary * ,
+  html body.pcc2-home #main .mk-guide-summary__icon::before {
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+  html body.pcc2-home #main .mk-qs-more__hide,
+  html body.pcc2-home #main .pcc2-qs.mk-qs-expanded .mk-qs-more__show { display: none; }
+  html body.pcc2-home #main .pcc2-qs.mk-qs-expanded .mk-qs-more__hide { display: inline; }
+  html body.pcc2-home #main .pcc2-qs.mk-qs-expanded .mk-qs-more__arr { display: inline-block; transform: rotate(180deg); }
+
+  html body.pcc2-home #main .mk-guides .mk-guide-details {
+    display: block;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+    border: 0;
+    background: transparent;
+  }
+  html body.pcc2-home #main .mk-guides .mk-group .mk-guide-summary {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr) 24px;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    margin: 0;
+    padding: 6px 8px;
+    box-sizing: border-box;
+    border: 2px solid var(--pcc2-gold, #e8c468);
+    border-radius: 0;
+    box-shadow: 0 0 0 1.5px #ffffff;
+    background: #061c3d;
+    clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px);
+    list-style: none;
+    text-align: center;
+    cursor: pointer;
+  }
+  html body.pcc2-home #main .mk-guides .mk-group .mk-guide-summary::-webkit-details-marker { display: none; }
+  html body.pcc2-home #main .mk-guides .mk-group .mk-guide-summary::marker { content: ""; }
+  html body.pcc2-home #main .mk-guides .mk-group .mk-guide-summary h3 {
+    grid-column: 2;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+  }
+  html body.pcc2-home #main .mk-guides .mk-group .mk-guide-summary__icon {
+    display: block;
+    grid-column: 3;
+    font: 700 18px/1 Inter, system-ui, sans-serif;
+  }
+  html body.pcc2-home #main .mk-guides .mk-group .mk-guide-summary__icon::before { content: "\2193"; }
+  html body.pcc2-home #main .mk-guides .mk-group .mk-guide-details[open] > .mk-guide-summary .mk-guide-summary__icon::before { content: "\2191"; }
+  html body.pcc2-home #main .mk-guides .mk-group .mk-guide-details[open] > ul { margin-top: 8px; }
+  html body.pcc2-home #main .mk-qs-more:hover,
+  html body.pcc2-home #main .mk-guides .mk-group .mk-guide-summary:hover { filter: brightness(1.15); }
+  html body.pcc2-home #main .mk-qs-more:focus-visible,
+  html body.pcc2-home #main .mk-guides .mk-group .mk-guide-summary:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: -6px;
+  }
+
+  /* Keep Pet Desk Pro's arrow attached to the last word. */
+  html body.pcc2-home #main .pcc2-pro-entry > .pcc2-pro-entry__arr { display: none; }
+  html body.pcc2-home #main .pcc2-pro-entry__end { white-space: nowrap; }
+  html body.pcc2-home #main .pcc2-pro-entry__end::after {
+    content: "\00a0\2192";
+    white-space: nowrap;
+    color: #061c3d;
+  }
+}
+
+@media print {
+  html body.pcc2-home #main .pcc2-qs .pcc2-qs__grid > li { display: flex !important; }
+  html body.pcc2-home #main .mk-qs-more { display: none !important; }
+}

@@ -351,7 +351,7 @@ html.map-view #world-map{width:100%;height:100%}
 </script>
 <!-- End Meta Pixel Code -->
 <link rel="stylesheet" href="/assets/css/pcc-lot1a.css?v=20261229pcc2">
-<link rel="stylesheet" href="/assets/css/home-v2.css?v=20261231d">
+<link rel="stylesheet" href="/assets/css/home-v2.css?v=20261231e">
 </head>
 <body class="v-c pcc2-home">
 <main id="main">
@@ -394,7 +394,7 @@ html.map-view #world-map{width:100%;height:100%}
         <h2 id="pcc2-qs-h">よく検索される12の質問</h2>
         <span>航空会社・政府機関の公式情報に基づく直接回答</span>
       </div>
-      <ul class="pcc2-qs__grid">
+      <ul class="pcc2-qs__grid" id="mk-qs-list">
         <li><a href="/ja/how-to-fly-with-a-pet/#short-answer" data-metro-line="4"><span>犬は一緒に機内へ持ち込めますか？</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
         <li><a href="/ja/pet-travel-cost/#glance-title" data-metro-line="4"><span>犬と飛行機に乗る費用はいくらですか？</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
         <li><a href="/ja/products/under-seat-carrier-size-by-airline.html#carrier-sizes" data-metro-line="4"><span>機内持ち込みできるペットキャリーのサイズは？</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
@@ -408,6 +408,9 @@ html.map-view #world-map{width:100%;height:100%}
         <li><a href="/ja/dog-over-8kg/#s2" data-metro-line="4"><span>受託手荷物や貨物室で犬を運べる航空会社は？</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
         <li><a href="/ja/airlines/alaska.html#fb-alaska-hawaiian-unified" data-metro-line="3"><span><span translate="no">Alaska Airlines</span> の機内ペット規定は？</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
       </ul>
+      <button type="button" class="pcc2-oct-btn pcc2-oct-btn--green mk-qs-more" aria-expanded="false" aria-controls="mk-qs-list">
+        <span class="mk-qs-more__show">12件の質問をすべて表示</span><span class="mk-qs-more__hide">質問を一部だけ表示</span><span class="mk-qs-more__arr" aria-hidden="true">&#8595;</span>
+      </button>
     </nav>
 
     <section class="pcc2-frame mk-guides" aria-labelledby="mk-guides-h">
@@ -417,8 +420,9 @@ html.map-view #world-map{width:100%;height:100%}
       </div>
       <div class="mk-groups">
         <div class="mk-group mk-airlines">
-          <h3>航空会社の規定</h3>
-          <ul>
+          <details class="mk-guide-details" open>
+            <summary class="mk-guide-summary"><h3>航空会社の規定</h3><span class="mk-guide-summary__icon" aria-hidden="true"></span></summary>
+            <ul>
             <li><a href="/ja/airlines/delta.html" data-metro-line="3"><span translate="no">Delta</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
             <li><a href="/ja/airlines/united.html" data-metro-line="3"><span translate="no">United Airlines</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
             <li><a href="/ja/airlines/american.html" data-metro-line="3"><span translate="no">American Airlines</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
@@ -432,10 +436,12 @@ html.map-view #world-map{width:100%;height:100%}
             <li><a href="/ja/airlines/ana.html" data-metro-line="3"><span translate="no">ANA</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
             <li><a href="/ja/airlines/emirates.html" data-metro-line="3"><span translate="no">Emirates</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
           </ul>
+          </details>
         </div>
         <div class="mk-group mk-countries">
-          <h3>国別の入国ルール</h3>
-          <ul>
+          <details class="mk-guide-details" open>
+            <summary class="mk-guide-summary"><h3>国別の入国ルール</h3><span class="mk-guide-summary__icon" aria-hidden="true"></span></summary>
+            <ul>
             <li><a href="/ja/countries/usa.html" data-metro-line="1"><span>米国</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
             <li><a href="/ja/countries/france.html" data-metro-line="1"><span>フランス</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
             <li><a href="/ja/countries/japan.html" data-metro-line="1"><span>日本</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
@@ -447,10 +453,12 @@ html.map-view #world-map{width:100%;height:100%}
             <li><a href="/ja/countries/germany.html" data-metro-line="1"><span>ドイツ</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
             <li><a href="/ja/countries/spain.html" data-metro-line="1"><span>スペイン</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
           </ul>
+          </details>
         </div>
         <div class="mk-group mk-routes">
-          <h3>主要ルート</h3>
-          <ul>
+          <details class="mk-guide-details" open>
+            <summary class="mk-guide-summary"><h3>主要ルート</h3><span class="mk-guide-summary__icon" aria-hidden="true"></span></summary>
+            <ul>
             <li><a href="/ja/routes/usa-france.html" data-metro-line="5"><span>米国 → フランス</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
             <li><a href="/ja/routes/usa-to-japan.html" data-metro-line="5"><span>米国 → 日本</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
             <li><a href="/ja/routes/usa-uk.html" data-metro-line="5"><span>米国 → 英国</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
@@ -460,10 +468,12 @@ html.map-view #world-map{width:100%;height:100%}
             <li><a href="/ja/routes/france-to-usa-air-france.html" data-metro-line="5"><span>フランス → 米国 (Air France)</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
             <li><a href="/ja/routes/japan-to-usa-united.html" data-metro-line="5"><span>日本 → 米国 (United)</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
           </ul>
+          </details>
         </div>
         <div class="mk-group mk-tools">
-          <h3>旅行ツール</h3>
-          <ul>
+          <details class="mk-guide-details" open>
+            <summary class="mk-guide-summary"><h3>旅行ツール</h3><span class="mk-guide-summary__icon" aria-hidden="true"></span></summary>
+            <ul>
             <li><a href="/ja/planner/" data-metro-line="5"><span>旅行費用プランナー</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
             <li><a href="/ja/passport/" data-metro-line="2"><span>パスポート確認</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
             <li><a href="/ja/pet-travel-checklist/" data-metro-line="5"><span>持ち物チェックリスト</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
@@ -471,15 +481,57 @@ html.map-view #world-map{width:100%;height:100%}
             <li><a href="/ja/airport/" data-metro-line="3"><span>空港ガイド</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
             <li><a href="/ja/crate-calculator/" data-metro-line="3"><span>クレート計算機</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
           </ul>
+          </details>
         </div>
       </div>
     </section>
+    <script>
+    (function () {
+      var mobile = window.matchMedia('(max-width: 767px)');
+      var groups = Array.prototype.slice.call(document.querySelectorAll('.mk-guide-details'));
+      var nav = document.getElementById('top-questions');
+      var button = nav.querySelector('.mk-qs-more');
+      function sync() {
+        groups.forEach(function (g, i) {
+          var group = g.parentElement;
+          var summary = g.querySelector('summary');
+          g.open = !mobile.matches || i === 0;
+          // Restore the original layout structure on tablet and desktop.
+          if (!mobile.matches && summary.firstElementChild && summary.firstElementChild.tagName === 'H3') {
+            group.insertBefore(summary.firstElementChild, g);
+            group.insertBefore(g.querySelector('ul'), g);
+            g.hidden = true;
+            g.style.display = 'none';
+          } else if (mobile.matches && g.hidden) {
+            summary.insertBefore(group.querySelector(':scope > h3'), summary.firstElementChild);
+            g.appendChild(group.querySelector(':scope > ul'));
+            g.hidden = false;
+            g.style.removeProperty('display');
+          }
+        });
+      }
+      sync();
+      if (mobile.addEventListener) mobile.addEventListener('change', sync);
+      else mobile.addListener(sync);
+      groups.forEach(function (g) {
+        g.querySelector('summary').addEventListener('click', function (e) {
+          if (!mobile.matches) e.preventDefault();
+        });
+      });
+      button.addEventListener('click', function () {
+        var expanded = !nav.classList.contains('mk-qs-expanded');
+        nav.classList.toggle('mk-qs-expanded', expanded);
+        button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      });
+      nav.classList.add('mk-qs-ready');
+    })();
+    </script>
 
     <div class="pcc2-pro-entry-wrap">
       <a class="pcc2-pro-entry" href="/ja/pro/">
         <span class="pcc2-pro-entry__left">
           <span class="pcc2-pro-entry__badge">8号線 · B2B</span>
-          <span class="pcc2-pro-entry__text">Pet Desk Pro — ペット輸送業者・旅行会社・動物病院向け</span>
+          <span class="pcc2-pro-entry__text">Pet Desk Pro — ペット輸送業者・旅行会社・動物病<span class="pcc2-pro-entry__end">院向け</span></span>
         </span>
         <span class="pcc2-pro-entry__arr" aria-hidden="true">&rarr;</span>
       </a>
