@@ -762,6 +762,91 @@
     p.addEventListener("click", function (e) { e.preventDefault(); openModal(p.getAttribute("data-slug"), p); });
   });
 
+  /* Legend: show all four states without scrolling.
+     One line when everything fits, otherwise two columns, or one column if a label needs more than two lines. */
+  (function () {
+    var legend = document.querySelector(".sf-tools ul.sf-legend");
+    if (!legend) return;
+    var items = [].slice.call(legend.querySelectorAll(":scope > li:not(.pcc2-lf__fill)"));
+    function lines(item) {
+      var t = item.querySelector(".sf-lg-text");
+      if (!t) return 1;
+      var range = document.createRange();
+      range.selectNodeContents(t);
+      var tops = [];
+      [].forEach.call(range.getClientRects(), function (r) {
+        if (!r.width) return;
+        if (!tops.some(function (y) { return Math.abs(y - r.top) < 3; })) tops.push(r.top);
+      });
+      return tops.length;
+    }
+    function naturalWidth(item) {
+      var icon = item.querySelector(".sf-lg-icon"), t = item.querySelector(".sf-lg-text");
+      if (!icon || !t) return item.getBoundingClientRect().width;
+      var range = document.createRange();
+      range.selectNodeContents(t);
+      var old = t.style.whiteSpace;
+      t.style.whiteSpace = "nowrap";
+      var w = range.getBoundingClientRect().width;
+      t.style.whiteSpace = old;
+      return icon.getBoundingClientRect().width + w;
+    }
+    function updateLegend() {
+      legend.removeAttribute("data-legend");
+      legend.style.removeProperty("grid-template-columns");
+      var cs = getComputedStyle(legend);
+      var available = legend.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var widths = items.map(naturalWidth);
+      var needed = widths.reduce(function (sum, w) { return sum + w + parseFloat(cs.columnGap || 0); }, -parseFloat(cs.columnGap || 0));
+      var itemGap = parseFloat(getComputedStyle(items[0]).columnGap) || 0;
+      needed += itemGap * items.length;
+      // The legend shares its row with the zoom buttons on wide screens.
+      var zoom = legend.parentElement.querySelector(".sf-zoom");
+      if (window.innerWidth > 1200 && zoom) {
+        var parent = legend.parentElement, pcs = getComputedStyle(parent);
+        var room = parent.clientWidth - parseFloat(pcs.paddingLeft) - parseFloat(pcs.paddingRight)
+          - zoom.getBoundingClientRect().width - (parseFloat(pcs.columnGap) || 0)
+          - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        available = Math.max(available, room);
+      }
+      if (needed <= available + .5) return;
+
+      legend.setAttribute("data-legend", "grid");
+      cs = getComputedStyle(legend);
+      available = legend.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var gap = parseFloat(cs.columnGap) || 0;
+      if (items.some(function (it) { return lines(it) > 2; })) {
+        // Give the columns proportional widths when equal columns would force extra wrapping.
+        var left = Math.max(widths[0], widths[2] || 0) + 6;
+        var right = Math.max(widths[1] || 0, widths[3] || 0) + 6;
+        var free = available - gap;
+        var first = Math.min(left, Math.max(free - right, free * left / (left + right)));
+        legend.style.setProperty("grid-template-columns", first.toFixed(2) + "px minmax(0, 1fr)", "important");
+        if (items.some(function (it) { return lines(it) > 2; })) {
+          legend.style.removeProperty("grid-template-columns");
+          legend.setAttribute("data-legend", "stack");
+        }
+      }
+    }
+    var queued = false;
+    function schedule() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function () { queued = false; updateLegend(); });
+    }
+    window.addEventListener("resize", schedule);
+    window.addEventListener("load", updateLegend);
+    if (window.ResizeObserver) {
+      var lastWidth = 0;
+      new ResizeObserver(function () {
+        var w = legend.parentElement.getBoundingClientRect().width;
+        if (Math.abs(w - lastWidth) > .5) { lastWidth = w; schedule(); }
+      }).observe(legend.parentElement);
+    }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateLegend);
+    updateLegend();
+  })();
+
   function boot() {
     layout(); filter();
     var h = (location.hash || "").slice(1);

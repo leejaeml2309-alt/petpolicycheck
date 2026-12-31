@@ -1096,3 +1096,111 @@ footer .pawpartout-credit a:focus-visible .pawpartout-name,
     opacity:1;
   }
 }
+
+/* Compact shared footer (2026-12-30) */
+@media screen {
+ html:root body footer.foot.foot {
+  margin-top: 24px !important;
+  padding-top: 14px !important;
+  padding-bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important;
+ }
+ html:root body footer.foot.foot > .cols {
+  display: flex !important;
+  flex-flow: row wrap;
+  align-items: flex-start !important;
+  gap: 10px 32px !important;
+ }
+ html:root body footer.foot.foot > .cols > div {
+  flex: 1 1 0;
+  min-width: 0;
+  margin-top: 0;
+  margin-bottom: 0;
+ }
+ html:root body footer.foot.foot > .cols > .fbrand {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 6px 12px;
+  flex: 1.25 1 0;
+ }
+ html:root body footer.foot.foot .fbrand .wm {
+  flex: 0 0 auto;
+  margin: 0 !important;
+ }
+ html:root body footer.foot.foot .fbrand .soc {
+  order: 1;
+  flex: 0 0 auto;
+  margin: 0 !important;
+  gap: 8px;
+ }
+ html:root body footer.foot.foot .fbrand > p:not(.wm):not(.soc) {
+  order: 2;
+  flex: 0 0 100%;
+  margin: 0 !important;
+  line-height: 1.45;
+ }
+ html:root body footer.foot.foot > .cols h4 {
+  margin: 0 0 4px !important;
+ }
+ html:root body footer.foot.foot > .cols ul {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 4px 18px;
+  margin: 0 !important;
+  padding: 0 !important;
+ }
+ html:root body footer.foot.foot > .cols li {
+  margin: 0 !important;
+  max-width: 100%;
+  line-height: 1.4;
+ }
+ html:root body footer.foot.foot > .cols li a {
+  overflow-wrap: anywhere;
+ }
+ html:root body footer.foot.foot .disc {
+  margin: 10px 0 0 !important;
+  padding-top: 9px !important;
+  line-height: 1.45;
+ }
+ html:root body footer.foot.foot > .wrap:first-child:last-child .disc {
+  margin-top: 0 !important;
+ }
+}
+
+/* Three or more visible groups on portrait tablets: brand above the link groups. */
+@media screen and (min-width: 681px) and (max-width: 1020px) {
+ html:root body footer.foot.foot > .cols {
+  gap: 10px 24px !important;
+ }
+ html:root body footer.foot.foot > .cols > .fbrand:has(~ div:not([hidden]) ~ div:not([hidden])) {
+  flex: 0 0 100%;
+ }
+}
+
+@media screen and (max-width: 680px) {
+ html:root body footer.foot.foot > .cols {
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch !important;
+  gap: 10px !important;
+ }
+ html:root body footer.foot.foot > .cols > div,
+ html:root body footer.foot.foot > .cols > .fbrand {
+  flex: 0 0 auto;
+  width: 100%;
+ }
+}
+
+@media screen and (max-width: 1020px) {
+ html:root body footer.foot.foot > .cols ul {
+  gap: 2px 16px;
+ }
+ html:root body footer.foot.foot > .cols li a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  min-width: 24px;
+  padding: 2px 0;
+ }
+}

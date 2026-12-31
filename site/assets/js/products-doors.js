@@ -171,7 +171,7 @@
     var brand = document.querySelector("header a.brand");
     if (brand) brand.setAttribute("aria-label", "PetPolicyCheck — 홈");
     var prod = document.querySelector("header a[data-i18n='site.nav.products']");
-    if (prod) prod.setAttribute("aria-label", "제품 — 반려동물을 위한 크리스마스 선물");
+    if (prod) prod.setAttribute("aria-label", "용품 — 반려동물을 위한 크리스마스 선물");
   }
 
   function removeShelfEyebrow() {
@@ -393,7 +393,7 @@
   function loadI18n() {
     var lang = langFromURL();
     /* English is already in the markup; still load so later edits to the JSON apply. */
-    fetch("/data/products-doors.json?v=20261202lug3")
+    fetch("/data/products-doors.json?v=20261229ko6a")
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (data) {
         if (!data) return;

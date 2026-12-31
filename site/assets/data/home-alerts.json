@@ -1,0 +1,19 @@
+{
+  "maxEntries": 2,
+  "entries": [
+    {
+      "id": "cdc-us-return-2026",
+      "date": "2026-12-31",
+      "link": "/cdc-dog-import-form/",
+      "text": {
+        "en": "New CDC rule for dogs returning to the US",
+        "fr": "Nouvelle règle CDC pour les chiens rentrant aux États-Unis",
+        "de": "Neue CDC-Regel für Hunde auf dem Rückweg in die USA",
+        "es": "Nueva norma del CDC para perros que regresan a EE. UU.",
+        "it": "Nuova regola CDC per i cani che rientrano negli USA",
+        "ja": "米国へ戻る犬の新しいCDC規則",
+        "ko": "미국으로 돌아가는 개를 위한 새 CDC 규정"
+      }
+    }
+  ]
+}
