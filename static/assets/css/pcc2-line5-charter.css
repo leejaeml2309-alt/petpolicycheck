@@ -1826,3 +1826,34 @@ html:root body.pcc2-theme.pcc2-l5 main#main#main table td span[translate="no"] {
   background: transparent !important;
   background-color: transparent !important;
 }
+
+/* ---------- Line 5 corrections, round 8: visual check fixes ---------- */
+html:root:root body.pcc2-theme.pcc2-l5 main#main#main.pj4 section.pj4-card p.pj4-tagrow span.pj4-tag:not(.x):not(.y):not(.z):not(.zz),
+html:root:root body.pcc2-theme.pcc2-l5 main#main#main.pj4 span.pj4-tag:not(.x):not(.y):not(.z):not(.zz) {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+}
+html:root:root body.pcc2-theme.pcc2-l5 main#main#main a.pj4-btn:not(.alt):not(.x):not(.y),
+html:root:root body.pcc2-theme.pcc2-l5 main#main#main a.ppc-te-cta {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+  box-sizing: border-box;
+}
+html:root:root body.pcc2-theme.pcc2-l5 main#main#main .pj4-chips button[data-f][aria-pressed="true"] {
+  border: 3px solid #0b2447 !important;
+  font-weight: 800 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+  box-shadow: inset 0 -4px 0 #2aa7a1 !important;
+}
+html:root body.pcc2-theme.pcc2-l5 main#main#main nav.ppc-rel {
+  margin-top: 16px !important;
+}
