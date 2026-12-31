@@ -2515,17 +2515,10 @@ html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.news-article div.n
 }
 
 /* ---------- Line 7 corrections, round 6 ---------- */
-/* KO stories: the page footer is nested in a story quote by the source markup; keep its light text */
-html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard blockquote.squote footer.foot,
-html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard blockquote.squote footer.foot *,
-html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard blockquote.squote footer.foot a {
-  color: #c9d3e3 !important;
-  -webkit-text-fill-color: #c9d3e3 !important;
-}
-html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard blockquote.squote footer.foot,
-html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard blockquote.squote footer.foot div,
-html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard blockquote.squote footer.foot p {
-  background: transparent !important;
+/* KO stories: a duplicate of the page footer is nested inside the first story quote
+   by the source markup (also on main). Hide that duplicate; the real footer stays. */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard blockquote.squote footer.foot {
+  display: none !important;
 }
 /* News eyebrow icon tile */
 html:root:root:root body.pcc2-theme.pcc2-l7 main#main div.sec-eyebrow span.pst,
@@ -2536,4 +2529,20 @@ html:root:root:root body.pcc2-theme.pcc2-l7 main#main div.sec-eyebrow span.pst *
 html:root:root:root body.pcc2-theme.pcc2-l7 main#main div.sec-eyebrow span.pst {
   background: #f6efe1 !important;
   background-color: #f6efe1 !important;
+}
+
+/* ---------- Line 7 corrections, round 7 ---------- */
+/* Related-guide link on news articles: line-7 green, navy text, 2px navy border */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main nav.news-related a,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main nav.news-related a span {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main nav.news-related a {
+  background: #49ab51 !important;
+  background-color: #49ab51 !important;
+  border: 2px solid #0b2447 !important;
+  border-radius: 8px;
+  padding: 4px 10px;
+  display: inline-block;
 }
