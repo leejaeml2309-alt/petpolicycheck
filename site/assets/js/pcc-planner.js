@@ -1147,7 +1147,13 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   function fareOf(res, slug) {
     var LV0 = liveRes();
     if (LV0 && LV0.per_airline && LV0.per_airline[slug] && LV0.per_airline[slug].price > 0) { var l0 = LV0.per_airline[slug]; return { price: l0.price, exact_dates: true, live: true }; }
-    if (LV0) return null; /* Ignav answered but did not return this airline: no cached price, « Voir le prix en direct » */
+    if (LV0) {
+      /* 01/01/2027 07:52 (Marc): when Ignav did not return this airline, a cached Aviasales price for the exact dates is still a real price.
+         Estimates for other dates are not used here: « Voir le prix en direct ». */
+      if (!res || res.status !== 'ok') return null;
+      var cf = res.per_airline ? res.per_airline[slug] : (res.fare && res.fare.airline_slug === slug ? res.fare : null);
+      return cf && cf.price > 0 && cf.exact_dates === true ? cf : null;
+    }
     if (!res || res.status !== 'ok') return null;
     if (res.per_airline) return res.per_airline[slug] || null;
     return res.fare && res.fare.airline_slug === slug ? res.fare : null;   /* live function without per_airline: only the cheapest airline */
@@ -1279,23 +1285,23 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
        3 = documented destination-country airline (servesDest) WITHOUT Aviasales price
        4 = other eligible airlines (collapsed = 5); over-weight rows +6 so they stay last. */
     function rank(x) {
-      var f0 = fareOf(res, x), hasFare = !!(f0 && f0.price > 0);
+      var f = fareOf(res, x);
+      /* 01/01/2027 07:52 (Marc, ask-ymyn65): real price = Ignav price or cached price for the exact dates.
+         All airlines with a real price come before airlines without one. Dated estimates for other dates are not real prices. */
+      var real = !!(f && f.price > 0 && (f.live === true || f.exact_dates === true) && st.cls === 'economy');
       var isDirect = dset.indexOf(x) > -1 || liveDirect(x);
       var servesDest = !!destSet[x];
-      var tier = isDirect ? (hasFare ? 0 : 1)
-        : servesDest ? (hasFare ? 2 : 3)
+      var tier = isDirect ? (real ? 0 : 1)
+        : servesDest ? (real ? 2 : 3)
         : (CL[x].bucket === 'collapsed' ? 5 : 4);
       if (CL[x].over) tier += 6;
-      var f = fareOf(res, x);
-      /* within the same tier, an airline with an Ignav price ranks before an airline without a price */
-      if (liveRes()) return [tier, f && f.live && f.price > 0 ? 0 : 1, CL[x].bucket === 'collapsed' ? 1 : 0, (f ? f.price : 0) + offLo(x), airlineName(x)];
-      return [tier, CL[x].bucket === 'collapsed' ? 1 : 0, f ? 0 : 1, (f ? f.price : 0) + offLo(x), airlineName(x)];
+      return [real ? 0 : 1, tier, real ? 0 : 1, CL[x].bucket === 'collapsed' ? 1 : 0, (real ? f.price : 0) + offLo(x), airlineName(x)];
     }
     var R2 = {}; pool.forEach(function (x) { R2[x] = rank(x); });
     var ord = pool.slice().sort(function (a, b) {
       var A = R2[a], B = R2[b];
-      for (var i = 0; i < 4; i++) if (A[i] !== B[i]) return A[i] - B[i];
-      return String(A[4]).localeCompare(String(B[4]));
+      for (var i = 0; i < 5; i++) if (A[i] !== B[i]) return A[i] - B[i];
+      return String(A[5]).localeCompare(String(B[5]));
     });
     var n = Math.min(CMP_N, pool.length), out = [];
     var pick = (st.colPick || []).slice(0, CMP_N);
@@ -1368,7 +1374,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       ticket = { kind: 'none', cls: st.cls, url: fallbackUrl };
     }
     var LV = liveRes(), lf = LV && LV.per_airline ? LV.per_airline[slug] : null;
-    if (LV && !(lf && lf.price > 0) && st.cls === 'economy') ticket = { kind: 'none', cls: st.cls, url: fallbackUrl };
+    if (LV && !(lf && lf.price > 0) && st.cls === 'economy' && !(ticket.kind === 'ok' && ticket.price > 0 && ticket.exactDates)) ticket = { kind: 'none', cls: st.cls, url: fallbackUrl };
     if (lf && lf.price > 0 && st.cls === 'economy') {
       var lo = lf.outbound || {}, li = lf.inbound || null;
       var tt = function (a, b) { var x = liveHM2(a), y = liveHM2(b); return x && y ? x + ' → ' + y : ''; };
@@ -1667,7 +1673,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   }
   function getJSON(u) { return fetch(u, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
   function getOpt(u) { return getJSON(u).catch(function () { return null; }); }
-  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261230ph4'), getJSON('/airlines/data/compare-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-airports.json?v=20261226ma1'), getOpt('/assets/data/pcc-countries.json?v=20261226ma1'), getOpt('/assets/data/pcc-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-country-airlines.json?v=20261226ma1'), loadDirect(), getOpt('/assets/data/pcc-departure-countries.json?v=20261226a100'), getOpt('/assets/data/pcc-airport-operators.json?v=20261215p20'), getOpt('/assets/data/cabin-class.json?v=20261226a100'), getOpt('/assets/data/airline-zones.json?v=20261226a100'), getOpt('/assets/data/pcc-fx-rates.json?v=20261217c3')]).then(function (x) {
+  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261230ph4'), getJSON('/airlines/data/compare-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-airports.json?v=20261226ma1'), getOpt('/assets/data/pcc-countries.json?v=20261226ma1'), getOpt('/assets/data/pcc-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-country-airlines.json?v=20270101tap1'), loadDirect(), getOpt('/assets/data/pcc-departure-countries.json?v=20261226a100'), getOpt('/assets/data/pcc-airport-operators.json?v=20261215p20'), getOpt('/assets/data/cabin-class.json?v=20261226a100'), getOpt('/assets/data/airline-zones.json?v=20261226a100'), getOpt('/assets/data/pcc-fx-rates.json?v=20261217c3')]).then(function (x) {
     CAX = x[5]; DRX = x[6]; DPX = x[7]; CLX = x[9]; ZNX = x[10]; OPX = x[8]; if (window.PCCAirlineFilter.setZones) window.PCCAirlineFilter.setZones(ZNX);
     R = x[0]; APX = x[2]; CTX = x[3]; ALX = x[4];
     if (window.PCCCompare && window.PCCCompare.setFx) window.PCCCompare.setFx(x[x.length - 1]);

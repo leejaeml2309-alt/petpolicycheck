@@ -99,6 +99,24 @@ def main():
                       ('air-canada', 'https://www.aircanada.com/en-ca/flights-from-montreal-to-punta-cana (Montreal YUL - Punta Cana PUJ; read 2026-12-16)'),
                       ('iberia', 'https://www.iberia.com/es/vuelos-baratos/Madrid-Santo-Domingo/ (Madrid MAD - Santo Domingo SDQ; read 2026-12-16)')]:
         MANUAL.setdefault('DO', []).append((slug, src))
+    # 01/01/2027 (Marc): TAP Air Portugal destinations listed on https://www.flytap.com/en-us/destinations
+    TAP = {
+        'AT': 'https://www.flytap.com/en_us/flights-to-austria (Vienna; read 2027-01-01)',
+        'BE': 'https://www.flytap.com/en_us/flights-to-belgium (Brussels; read 2027-01-01)',
+        'BR': 'https://www.flytap.com/en_us/flights-to-brazil (Belo Horizonte, Belém, Brasília, Curitiba, Florianópolis, Fortaleza, Maceio, Manaus, Natal, Porto Alegre, Recife, Rio de Janeiro, Salvador, São Luis, São Paulo; read 2027-01-01)',
+        'CA': 'https://www.flytap.com/en_us/flights-to-canada (Montreal, Toronto; read 2027-01-01)',
+        'FR': 'https://www.flytap.com/en_us/flights-to-france (Lyon, Marseille, Nice, Paris, Toulouse; Paris Orly ORY; read 2027-01-01)',
+        'DE': 'https://www.flytap.com/en_us/flights-to-germany (Berlin, Düsseldorf, Frankfurt, Hamburg, Munich; read 2027-01-01)',
+        'GR': 'https://www.flytap.com/en_us/flights-to-greece (Athens; read 2027-01-01)',
+        'IE': 'https://www.flytap.com/en_us/flights-to-ireland (Dublin; read 2027-01-01)',
+        'IT': 'https://www.flytap.com/en_us/flights-to-italy (Bologna, Florence, Milan, Naples, Rome, Venice; read 2027-01-01)',
+        'MA': 'https://www.flytap.com/en_us/flights-to-morocco (Casablanca, Marrakech; read 2027-01-01)',
+        'ES': 'https://www.flytap.com/en_us/flights-to-spain (Barcelona, Bilbao, Gran Canaria, Ibiza, Madrid, Menorca, Málaga, Palma de Mallorca, Seville, Tenerife, Valencia; read 2027-01-01)',
+        'GB': 'https://www.flytap.com/en_us/flights-to-united-kingdom (London, Manchester; read 2027-01-01)',
+        'US': 'https://www.flytap.com/en_us/flights-to-united-states (Boston, Chicago, Los Angeles, Miami, New York, Orlando, San Francisco, Washington; read 2027-01-01)',
+    }
+    for cc, src in TAP.items():
+        MANUAL.setdefault(cc, []).append(('tap-air-portugal', src))
     for cc, lst in MANUAL.items():
         for slug, src in lst:
             add(cc, slug, src)
