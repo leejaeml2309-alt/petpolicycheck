@@ -220,7 +220,16 @@ function buildMap(){
     const menu = document.createElement('ul');
     menu.className = 'state-picker-menu';
     menu.setAttribute('role', 'listbox');
-    const head = koLang() ? (({CA:'주 및 준주', MX:'주', UK:'지역', FR:'지역', DE:'주', IT:'지역', ES:'자치지방', JP:'도도부현', KR:'도 및 광역시', PH:'지역', AU:'주 및 준주'}[DATA && DATA.country]) || '지역') : (({CA:'Provinces & territories', MX:'States', UK:'Regions', FR:'Regions', DE:'Länder', IT:'Regions', ES:'Communities', JP:'Prefectures', KR:'Provinces & cities'}[DATA && DATA.country]) || 'Regions');
+    const HEADS = {
+      en: {CA:'Provinces & territories', MX:'States', UK:'Regions', FR:'Regions', DE:'Länder', IT:'Regions', ES:'Communities', JP:'Prefectures', KR:'Provinces & cities', PH:'Regions', AU:'States & territories'},
+      fr: {CA:'Provinces, territoires', MX:'États', UK:'Régions', FR:'Régions', DE:'Länder', IT:'Régions', ES:'Communautés autonomes', JP:'Préfectures', KR:'Régions'},
+      es: {CA:'Provincias + territorios', MX:'Estados', UK:'Regiones', FR:'Regiones', DE:'Länder', IT:'Regiones', ES:'Comunidades autónomas', JP:'Prefecturas', KR:'Regiones'},
+      de: {CA:'Provinzen & Territorien', MX:'Bundesstaaten', UK:'Regionen', FR:'Regionen', DE:'Länder', IT:'Regionen', ES:'Autonome Gemeinschaften', JP:'Präfekturen', KR:'Verwaltungseinheiten'},
+      it: {CA:'Province e territori', MX:'Stati', UK:'Regioni', FR:'Regioni', DE:'Länder', IT:'Regioni', ES:'Comunità autonome', JP:'Prefetture', KR:'Regioni'},
+      ja: {CA:'州・準州', MX:'州', UK:'地域', FR:'地域', DE:'州', IT:'地域', ES:'自治州', JP:'都道府県', KR:'行政区域'},
+      ko: {CA:'주 및 준주', MX:'주', UK:'지역', FR:'지역', DE:'주', IT:'지역', ES:'자치지방', JP:'도도부현', KR:'도 및 광역시', PH:'지역', AU:'주 및 준주'}
+    };
+    const head = ((HEADS[mapLang()] || HEADS.en)[DATA && DATA.country]) || ((HEADS[mapLang()] || HEADS.en).UK);
     menu.innerHTML = '<li class="sp-head" aria-hidden="true">' + head + '</li>' +
       ABBRS.map(a => `<li role="option" data-a="${a}" aria-selected="false"><span class="sp-name">${esc(GEO[a].name)}</span><span class="sp-code">${a}</span></li>`).join('');
     wrap.append(btn, menu);
@@ -346,14 +355,14 @@ function mapLang(){
   if(path==='/es'||path.indexOf('/es/')===0) return 'es';
   if(path==='/it'||path.indexOf('/it/')===0) return 'it';
   const blob=((document.documentElement.lang||'')+' '+(document.documentElement.getAttribute('data-lang')||'')+' '+(document.documentElement.getAttribute('data-ppc-locale')||'')).toLowerCase();
+  /* Page language follows the URL tree, not a stored ?lang= preference. */
   let stored='';
-  try{ stored=(localStorage.getItem('ppc_lang')||'').toLowerCase(); }catch(_){}
   if(/\bja\b/.test(blob)) return 'ja';
   if(/\bko\b/.test(blob)) return 'ko';
-  if(/\bde\b/.test(blob) || stored==='de') return 'de';
-  if(/\bfr\b/.test(blob) || stored==='fr') return 'fr';
-  if(/\bit\b/.test(blob) || stored==='it') return 'it';
-  if(/\bes\b/.test(blob) || stored==='es') return 'es';
+  if(/\bde\b/.test(blob) || false) return 'de';
+  if(/\bfr\b/.test(blob) || false) return 'fr';
+  if(/\bit\b/.test(blob) || false) return 'it';
+  if(/\bes\b/.test(blob) || false) return 'es';
   return 'en';
 }
 function mapChoosePlaceholder(){

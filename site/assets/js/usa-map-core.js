@@ -326,7 +326,7 @@ function transconUiLang(){
  const raw=((document.documentElement.lang||'')+' '+(document.documentElement.getAttribute('data-lang')||'')).toLowerCase();
  const lm=raw.match(/\b(es|fr|de|it|ja|ko)\b/);
  if(lm) return lm[1];
- try{ const stored=localStorage.getItem('ppc_lang')||''; if(/^(es|fr|de|it|ja|ko)$/.test(stored)) return stored; }catch(_){}
+ /* URL tree decides the map language */
  return 'en';
 }
 /* Partner pet-mover pages for SFO, LAX and JFK only. URLs checked 12 Nov 2026 (KST). No EWR link. */
