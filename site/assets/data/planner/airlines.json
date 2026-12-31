@@ -1642,7 +1642,7 @@
     "cabin_max_weight": {
       "kg": null,
       "lb": null,
-      "as_stated": "Check with airline",
+      "as_stated": "No published weight limit: only the carrier size counts",
       "scope": null,
       "notes": null,
       "conditions": [],
@@ -1650,7 +1650,7 @@
     },
     "carrier_dimensions_as_stated": "17 x 12.5 x 8.5 in (43.18 x 31.75 x 21.59 cm); soft- or hard-sided",
     "hold_limits_as_stated": null,
-    "weight_as_stated": "Check with airline",
+    "weight_as_stated": "No published weight limit: only the carrier size counts",
     "fees": [
       {
         "amount": 150,
@@ -1687,6 +1687,10 @@
       "checked": "2027-01-01",
       "fees_source": "https://www.jetblue.com/traveling-together/traveling-with-pets",
       "breeds_source": "https://www.jetblue.com/help/traveling-with-pets"
+    },
+    "weight_verification": {
+      "source": "https://www.jetblue.com/traveling-together/traveling-with-pets",
+      "checked": "2027-01-01"
     }
   },
   {

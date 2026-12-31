@@ -169,7 +169,7 @@
     var src = '<p class="src"><span class="fit-badge">' + esc(t('fit.checked', { d: a.last_verified || '—' })) + '</span><br>'
       + (a.official_policy_url ? '<a href="' + esc(a.official_policy_url) + '" target="_blank" rel="noopener">' + esc(t('fit.source')) + ' ↗</a>' : '')
       + (a.ppc_guide_url ? ' · <a href="' + esc(a.ppc_guide_url) + '">PetPolicyCheck</a>' : '') + '</p>';
-    var weight = a.max_weight_cabin_lb_kg ? '<p class="fit-note">' + esc(t('fit.weight')) + ': ' + esc(a.max_weight_cabin_lb_kg) + '</p>' : '';
+    var weight = a.max_weight_cabin_lb_kg ? '<p class="fit-note">' + esc(t('fit.weight')) + ': ' + esc((function(v,l){var t={"en": "No published weight limit: only the carrier size counts", "fr": "Aucune limite de poids publiée : seule la taille du sac compte", "es": "No hay límite de peso publicado: solo cuenta el tamaño de la transportadora", "de": "Keine Gewichtsgrenze veröffentlicht: Nur die Größe der Transporttasche zählt", "it": "Nessun limite di peso pubblicato: conta solo la dimensione del trasportino", "ja": "重量制限は公開されていません：キャリーのサイズのみが基準です", "ko": "공개된 무게 제한 없음: 이동장 크기만 기준입니다"};if(v!==t.en)return v;l=String(l||document.documentElement.lang||"en").slice(0,2).toLowerCase();return t[l]||v;})(a.max_weight_cabin_lb_kg)) + '</p>' : '';
     var details = '';
     var notes = raw ? '<p class="fit-note" style="border:0;padding:0;margin-bottom:0">' + esc(t('fit.notes')) + ':</p><ul class="raw">' + raw + '</ul>' : '';
 

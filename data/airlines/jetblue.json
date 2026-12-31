@@ -12,7 +12,7 @@
   "in_cabin_allowed": true,
   "species": "Small dogs and cats only",
   "max_carrier_dimensions": "17 x 12.5 x 8.5 in (43.18 x 31.75 x 21.59 cm); soft- or hard-sided",
-  "max_combined_weight": null,
+  "max_combined_weight": "No published weight limit: only the carrier size counts",
   "fees": [
     {
       "route": "Routes where JetBlue accepts pets",
@@ -37,5 +37,9 @@
     "checked": "2027-01-01",
     "fees_source": "https://www.jetblue.com/traveling-together/traveling-with-pets",
     "breeds_source": "https://www.jetblue.com/help/traveling-with-pets"
+  },
+  "weight_verification": {
+    "source": "https://www.jetblue.com/traveling-together/traveling-with-pets",
+    "checked": "2027-01-01"
   }
 }
