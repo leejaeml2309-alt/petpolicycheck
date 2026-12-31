@@ -1,0 +1,3270 @@
+{
+  "_about": "PetPolicyCheck official assistance & service dog policy dataset for all 100 airlines with published PCC guides. Verified against official airline pages and US DOT 14 CFR Part 382 where applicable.",
+  "version": "2027-01-01",
+  "checked_date": "2027-01-01",
+  "count": 100,
+  "summary": {
+    "verified": 96,
+    "non_verifie": 4,
+    "accepting_service_dogs": 95,
+    "not_accepting_or_ceased": 1,
+    "refusing_esa": 45,
+    "limited_esa": 4,
+    "esa_not_published": 51,
+    "us_dot_applies": 32
+  },
+  "airlines": [
+    {
+      "slug": "ana",
+      "name": "ANA (All Nippon Airways)",
+      "iata": "NH",
+      "region": "top-world",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "Japan: Animal Quarantine Service advance notice & rabies titer"
+      ],
+      "source_url": "https://www.ana.co.jp/en/se/travel-information/customers-with-disabilities/assistance-dogs",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "aer-lingus",
+      "name": "Aer Lingus",
+      "iata": "EI",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": false,
+      "esa_note": "Not accepted as service animals; must travel under standard pet policy and fees where pets are allowed.",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form (US flights)",
+        "US DOT Relief Attestation Form (US flights 8h+)",
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 1,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "not_accepted",
+      "trainee_dogs_note": "Service dogs in training are not accepted as service animals.",
+      "country_restrictions": [
+        "Japan: Animal Quarantine Service advance notice & rabies titer",
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://www.aerlingus.com/media/pdfs/Aer-Lingus-Accessibility-Plan-2026.pdf",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "aeromexico",
+      "name": "Aeromexico",
+      "iata": "AM",
+      "region": "canmex",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": "limited",
+      "esa_note": "Accepted on select Latin America / domestic routes with medical certificate; not accepted on US flights.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "24 hours before departure",
+      "advance_notice_hours": 24,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required"
+      ],
+      "source_url": "https://www.aeromexico.com/en-gb/travel-information/special-services-europa",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "air-canada",
+      "name": "Air Canada",
+      "iata": "AC",
+      "region": "canmex",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Advance special-assistance declaration with airline"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "Hawaii / Guam: strict rabies-free entry & quarantine rules"
+      ],
+      "source_url": "https://www.aircanada.com/ca/en/aco/home/plan/accessibility/service-emotional-support-dogs.html",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "air-france",
+      "name": "Air France",
+      "iata": "AF",
+      "region": "top-world",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": false,
+      "esa_note": "Not accepted as service animals; must travel under standard pet policy and fees where pets are allowed.",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form (US flights)",
+        "US DOT Relief Attestation Form (US flights 8h+)",
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "not_accepted",
+      "trainee_dogs_note": "Service dogs in training are not accepted as service animals.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required",
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://wwws.airfrance.us/information/passagers/acheter-billet-avion-pmr-autres-handicaps",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "air-india",
+      "name": "Air India",
+      "iata": "AI",
+      "region": "top-world",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.airindia.com/in/en/frequently-asked-questions/health-and-medical-assistance.html",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "air-new-zealand",
+      "name": "Air New Zealand",
+      "iata": "NZ",
+      "region": "top-world",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "Advance notification required (confirm exact deadline with airline)",
+      "advance_notice_hours": null,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "Australia: strict DAFF biosecurity permit & quarantine rules",
+        "New Zealand: MPI import permit & biosecurity clearance required"
+      ],
+      "source_url": "https://www.airnewzealand.com/en-au/travel-info/accessibility-and-assistance/accessible-travel/flying-with-service-dog",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "air-premia",
+      "name": "Air Premia",
+      "iata": "YP",
+      "region": "asia",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": false,
+      "esa_note": "Not accepted on US flights (US DOT 14 CFR Part 382); standard pet rules apply where permitted.",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form (US flights)",
+        "US DOT Relief Attestation Form (US flights 8h+)",
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://www.airpremia.com/a/en/support/need/help",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "air-transat",
+      "name": "Air Transat",
+      "iata": "TS",
+      "region": "canmex",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "24 hours before departure",
+      "advance_notice_hours": 24,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required",
+        "Ireland: approved routes & advance arrival notification required",
+        "Japan: Animal Quarantine Service advance notice & rabies titer"
+      ],
+      "source_url": "https://www.airtransat.com/en-GB/Travel-information/Special-services/Pets-and-service-dogs",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "alaska",
+      "name": "Alaska Airlines (and Hawaiian Airlines)",
+      "iata": "AS",
+      "region": "top-usa",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": false,
+      "esa_note": "ESAs are not accepted as service animals (must travel as standard pets under pet rules and fees).",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form",
+        "US DOT Service Animal Relief Attestation Form (flights 8h+)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "not_accepted",
+      "trainee_dogs_note": "Not required under US DOT 14 CFR Part 382; most US carriers do not accept dogs in training as service animals.",
+      "country_restrictions": [
+        "Hawaii / Guam: strict rabies-free entry & quarantine rules",
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://news.alaskaair.com/newsroom/alaska-airlines-announces-revisions-to-its-service-animal-policy/embed/",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "american",
+      "name": "American Airlines",
+      "iata": "AA",
+      "region": "top-usa",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": false,
+      "esa_note": "ESAs are not accepted as service animals (must travel as standard pets under pet rules and fees).",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form",
+        "US DOT Service Animal Relief Attestation Form (flights 8h+)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "not_accepted",
+      "trainee_dogs_note": "Service dogs in training are not accepted as service animals.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required",
+        "Ireland: approved routes & advance arrival notification required",
+        "Australia: strict DAFF biosecurity permit & quarantine rules",
+        "New Zealand: MPI import permit & biosecurity clearance required",
+        "Japan: Animal Quarantine Service advance notice & rabies titer",
+        "Hawaii / Guam: strict rabies-free entry & quarantine rules",
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://www.aa.com/i18n/travel-info/special-assistance/service-animals.jsp",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "asiana",
+      "name": "Asiana Airlines",
+      "iata": "OZ",
+      "region": "asia",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": "us_flights_only",
+      "accepts_esa": false,
+      "esa_note": "Not accepted on US flights (US DOT 14 CFR Part 382); standard pet rules apply where permitted.",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form (US flights)",
+        "US DOT Relief Attestation Form (US flights 8h+)",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "Japan: Animal Quarantine Service advance notice & rabies titer",
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://flyasiana.com/C/TW/ZH/contents/traveling-with-pets",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "avelo",
+      "name": "Avelo Airlines",
+      "iata": "XP",
+      "region": "more-usa",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": false,
+      "esa_note": "ESAs are not accepted as service animals (must travel as standard pets under pet rules and fees).",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form",
+        "US DOT Service Animal Relief Attestation Form (flights 8h+)"
+      ],
+      "advance_notice": "48 hours before departure (or at the gate if booked within 48h, per US DOT)",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "limited",
+      "trainee_dogs_note": "Accepted under specific conditions (e.g. accompanied by a certified trainer from an accredited school; verify route eligibility).",
+      "country_restrictions": [
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://www.aveloair.com/help/service-animal",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "breeze",
+      "name": "Breeze Airways",
+      "iata": "MX",
+      "region": "more-usa",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": false,
+      "esa_note": "ESAs are not accepted as service animals (must travel as standard pets under pet rules and fees).",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form",
+        "US DOT Service Animal Relief Attestation Form (flights 8h+)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "not_accepted",
+      "trainee_dogs_note": "Not required under US DOT 14 CFR Part 382; most US carriers do not accept dogs in training as service animals.",
+      "country_restrictions": [
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://www.flybreeze.com/assets/pdfs/contractofcarriage.pdf",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "british-airways",
+      "name": "British Airways",
+      "iata": "BA",
+      "region": "top-world",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required"
+      ],
+      "source_url": "https://www.britishairways.com/en-us/information/disability-assistance/travelling-with-your-assistance-dog",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "delta",
+      "name": "Delta Air Lines",
+      "iata": "DL",
+      "region": "top-usa",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": false,
+      "esa_note": "ESAs are not accepted as service animals (must travel as standard pets under pet rules and fees).",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form",
+        "US DOT Service Animal Relief Attestation Form (flights 8h+)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "not_accepted",
+      "trainee_dogs_note": "Service dogs in training are not accepted as service animals.",
+      "country_restrictions": [
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://www.delta.com/us/en/accessible-travel-services/service-animals",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "eva-air",
+      "name": "EVA Air",
+      "iata": "BR",
+      "region": "asia",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": false,
+      "esa_note": "Not accepted as service animals; must travel under standard pet policy and fees where pets are allowed.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Advance special-assistance declaration with airline"
+      ],
+      "advance_notice": "Advance notification required (confirm exact deadline with airline)",
+      "advance_notice_hours": null,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "Japan: Animal Quarantine Service advance notice & rabies titer"
+      ],
+      "source_url": "https://www.evaair.com/en-us/about-eva-air/about-us/accessibility-plan/accessibility-plan-hrc/",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "emirates",
+      "name": "Emirates",
+      "iata": "EK",
+      "region": "top-world",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "Japan: Animal Quarantine Service advance notice & rabies titer",
+        "UAE / Dubai: MOCCAE import permit & veterinary clearance"
+      ],
+      "source_url": "https://www.emirates.com/us/english/before-you-fly/health/accessible-travel/",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "finnair",
+      "name": "Finnair",
+      "iata": "AY",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.finnair.com/en/frequently-asked-questions/animals/how-do-i-travel-with-an-assistance-or-service-dog--1890254",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "frontier",
+      "name": "Frontier Airlines",
+      "iata": "F9",
+      "region": "more-usa",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": false,
+      "esa_note": "ESAs are not accepted as service animals (must travel as standard pets under pet rules and fees).",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form",
+        "US DOT Service Animal Relief Attestation Form (flights 8h+)"
+      ],
+      "advance_notice": "48 hours before departure (or at the gate if booked within 48h, per US DOT)",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "not_accepted",
+      "trainee_dogs_note": "Not required under US DOT 14 CFR Part 382; most US carriers do not accept dogs in training as service animals.",
+      "country_restrictions": [
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://faq.flyfrontier.com/help/may-i-bring-a-service-animal-or-an-emotional-support-animal-with-me-on-the-plane",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "hawaiian",
+      "name": "Hawaiian Airlines",
+      "iata": "HA",
+      "region": "more-usa",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": false,
+      "esa_note": "ESAs are not accepted as service animals (must travel as standard pets under pet rules and fees).",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form",
+        "US DOT Service Animal Relief Attestation Form (flights 8h+)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "not_accepted",
+      "trainee_dogs_note": "Not required under US DOT 14 CFR Part 382; most US carriers do not accept dogs in training as service animals.",
+      "country_restrictions": [
+        "Japan: Animal Quarantine Service advance notice & rabies titer",
+        "Hawaii / Guam: strict rabies-free entry & quarantine rules",
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://www.alaskaair.com/content/travel-info/accessible-services/specialservices-support-animals",
+      "checked_date": "2027-01-01",
+      "notes": "Operates under Alaska Air Group / US DOT 14 CFR Part 382 service animal policy. Hawaii state rabies-free quarantine entry rules apply strictly."
+    },
+    {
+      "slug": "ita-airways",
+      "name": "ITA Airways",
+      "iata": "AZ",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": false,
+      "esa_note": "Not accepted as service animals; must travel under standard pet policy and fees where pets are allowed.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required"
+      ],
+      "source_url": "https://www.ita-airways.com/do/en/book-and-prepare/other-requests/travelling-with-pets/assistance-dogs",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "iberia",
+      "name": "Iberia",
+      "iata": "IB",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": "us_flights_only",
+      "accepts_esa": false,
+      "esa_note": "Not accepted as service animals; must travel under standard pet policy and fees where pets are allowed.",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form (US flights)",
+        "US DOT Relief Attestation Form (US flights 8h+)",
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required",
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://www.iberia.com/es/en/assistance-dog/",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "jal",
+      "name": "Japan Airlines (JAL)",
+      "iata": "JL",
+      "region": "top-world",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": false,
+      "esa_note": "Not accepted as service animals; must travel under standard pet policy and fees where pets are allowed.",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form (US flights)",
+        "US DOT Relief Attestation Form (US flights 8h+)",
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "48 hours before departure (US flights; confirm for non-US routes)",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "Japan: Animal Quarantine Service advance notice & rabies titer",
+        "Hawaii / Guam: strict rabies-free entry & quarantine rules",
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://www.jal.co.jp/en/jalpri/pre-application/dog.html",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "jeju-air",
+      "name": "Jeju Air",
+      "iata": "7C",
+      "region": "asia",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.jejuair.net/en/terms/page/carriageTemrs.do",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "jetblue",
+      "name": "JetBlue",
+      "iata": "B6",
+      "region": "top-usa",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": false,
+      "esa_note": "ESAs are not accepted as service animals (must travel as standard pets under pet rules and fees).",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form",
+        "US DOT Service Animal Relief Attestation Form (flights 8h+)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "not_accepted",
+      "trainee_dogs_note": "Not required under US DOT 14 CFR Part 382; most US carriers do not accept dogs in training as service animals.",
+      "country_restrictions": [
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://www.jetblue.com/traveling-together/traveling-with-pets",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "korean-air",
+      "name": "Korean Air",
+      "iata": "KE",
+      "region": "top-world",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.koreanair.com/contents/plan-your-travel/special-assistance/disability-assistance/service-animal",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "latam",
+      "name": "LATAM Airlines",
+      "iata": "LA",
+      "region": "top-world",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "Advance notification required (confirm exact deadline with airline)",
+      "advance_notice_hours": null,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.latamairlines.com/us/en/experience/prepare-your-trip/well-being/assistance-animals/service-animal",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "lufthansa",
+      "name": "Lufthansa",
+      "iata": "LH",
+      "region": "top-world",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": "us_flights_only",
+      "accepts_esa": false,
+      "esa_note": "Not accepted as service animals; must travel under standard pet policy and fees where pets are allowed.",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form (US flights)",
+        "US DOT Relief Attestation Form (US flights 8h+)",
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://www.lufthansa.com/bh/en/assistenzhunde",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "peach",
+      "name": "Peach Aviation",
+      "iata": "MM",
+      "region": "asia",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Advance special-assistance declaration with airline"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://cs.flypeach.com/hc/en-sg/articles/4659163046558-Can-I-get-aboard-with-my-pets",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "pegasus-airlines",
+      "name": "Pegasus Airlines",
+      "iata": "PC",
+      "region": "europe",
+      "status": "non_verifie",
+      "accepts_service_dogs": null,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Non vérifié — à confirmer auprès de la compagnie.",
+      "us_dot_applies": true,
+      "forms_required": [],
+      "advance_notice": "À vérifier auprès de la compagnie",
+      "advance_notice_hours": null,
+      "documents_required": [],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Non vérifié — à confirmer auprès de la compagnie.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required",
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://www.flypgs.com/en/generalrule/pdf",
+      "checked_date": "2027-01-01",
+      "unverified_reason": "Conditions générales sans politique détaillée confirmée pour les chiens d'assistance sur flypgs.com."
+    },
+    {
+      "slug": "philippine-airlines",
+      "name": "Philippine Airlines",
+      "iata": "PR",
+      "region": "top-world",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": "us_flights_only",
+      "accepts_esa": false,
+      "esa_note": "Not accepted on US flights (US DOT 14 CFR Part 382); standard pet rules apply where permitted.",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form (US flights)",
+        "US DOT Relief Attestation Form (US flights 8h+)",
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "48 hours before departure (US flights; confirm for non-US routes)",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://www.philippineairlines.com/jp/ja/about-us/legal-notices/passengers-with-disability-bill-of-rights.html",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "porter",
+      "name": "Porter Airlines",
+      "iata": "PD",
+      "region": "canmex",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": false,
+      "esa_note": "ESAs not accepted on US flights (US DOT 14 CFR Part 382); confirm Canadian domestic rules with Porter.",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form (US flights)",
+        "US DOT Relief Attestation Form (US flights 8h+)",
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "not_accepted",
+      "trainee_dogs_note": "Service dogs in training are not accepted as service animals.",
+      "country_restrictions": [
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://www.flyporter.com/en/travel-information/disability-assistance/service-animals",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "qantas",
+      "name": "Qantas",
+      "iata": "QF",
+      "region": "top-world",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required",
+        "Australia: strict DAFF biosecurity permit & quarantine rules"
+      ],
+      "source_url": "https://www.qantas.com/en-au/travel-information/specific-needs-assistance/service-dogs",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "qatar-airways",
+      "name": "Qatar Airways",
+      "iata": "QR",
+      "region": "top-world",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "Australia: strict DAFF biosecurity permit & quarantine rules"
+      ],
+      "source_url": "https://www.qatarairways.com/en/services-special/disability-and-medical.html",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "sas",
+      "name": "SAS",
+      "iata": "SK",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": false,
+      "esa_note": "Not accepted as service animals; must travel under standard pet policy and fees where pets are allowed.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "not_accepted",
+      "trainee_dogs_note": "Service dogs in training are not accepted as service animals.",
+      "country_restrictions": [],
+      "source_url": "https://www.flysas.com/cn-zh/travel-info/assistance/service-dogs",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "singapore-airlines",
+      "name": "Singapore Airlines",
+      "iata": "SQ",
+      "region": "top-world",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "Advance notification required (confirm exact deadline with airline)",
+      "advance_notice_hours": null,
+      "documents_required": [
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "Australia: strict DAFF biosecurity permit & quarantine rules"
+      ],
+      "source_url": "https://www.singaporeair.com/en_UK/jp/travel-info/special-assistance/assistance-dogs/",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "southwest",
+      "name": "Southwest Airlines",
+      "iata": "WN",
+      "region": "top-usa",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": false,
+      "esa_note": "ESAs are not accepted as service animals (must travel as standard pets under pet rules and fees).",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form",
+        "US DOT Service Animal Relief Attestation Form (flights 8h+)"
+      ],
+      "advance_notice": "24 hours before departure",
+      "advance_notice_hours": 24,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "not_accepted",
+      "trainee_dogs_note": "Service dogs in training are not accepted as service animals.",
+      "country_restrictions": [
+        "Hawaii / Guam: strict rabies-free entry & quarantine rules",
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://support.southwest.com/helpcenter/s/article/traveling-with-a-trained-service-dog",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "sun-country",
+      "name": "Sun Country Airlines",
+      "iata": "SY",
+      "region": "more-usa",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": false,
+      "esa_note": "ESAs are not accepted as service animals (must travel as standard pets under pet rules and fees).",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form",
+        "US DOT Service Animal Relief Attestation Form (flights 8h+)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "not_accepted",
+      "trainee_dogs_note": "Not required under US DOT 14 CFR Part 382; most US carriers do not accept dogs in training as service animals.",
+      "country_restrictions": [
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://assets.ctfassets.net/ecaxsf5u3xse/37rxua7DcxdyiAPFyVNN2s/3acbe37181e66fe3744f98ef1d3853c2/Service_Animal_Policy.pdf",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "thai-airways",
+      "name": "Thai Airways",
+      "iata": "TG",
+      "region": "top-world",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": false,
+      "esa_note": "Not accepted as service animals; must travel under standard pet policy and fees where pets are allowed.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "not_accepted",
+      "trainee_dogs_note": "Service dogs in training are not accepted as service animals.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required",
+        "Japan: Animal Quarantine Service advance notice & rabies titer"
+      ],
+      "source_url": "https://www.thaiairways.com/en-th/content/special-assistance/travel-with-pets/pets-in-cabin/",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "tway",
+      "name": "Trinity Airways (formerly T’way Air)",
+      "iata": "TW",
+      "region": "asia",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": false,
+      "esa_note": "Not accepted as service animals; must travel under standard pet policy and fees where pets are allowed.",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form (US flights)",
+        "US DOT Relief Attestation Form (US flights 8h+)"
+      ],
+      "advance_notice": "48 hours before departure (US flights; confirm for non-US routes)",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://m.twayair.com/app/board/regulation/DOM_TRANSIT_CLAUSE",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "turkish",
+      "name": "Turkish Airlines",
+      "iata": "TK",
+      "region": "top-world",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required"
+      ],
+      "source_url": "https://www.turkishairlines.com/en-ie/any-questions/traveling-with-pets/service-animals/",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "united",
+      "name": "United Airlines",
+      "iata": "UA",
+      "region": "top-usa",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": false,
+      "esa_note": "ESAs are not accepted as service animals (must travel as standard pets under pet rules and fees).",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form",
+        "US DOT Service Animal Relief Attestation Form (flights 8h+)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "not_accepted",
+      "trainee_dogs_note": "Not required under US DOT 14 CFR Part 382; most US carriers do not accept dogs in training as service animals.",
+      "country_restrictions": [
+        "Hawaii / Guam: strict rabies-free entry & quarantine rules",
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months",
+        "UAE / Dubai: MOCCAE import permit & veterinary clearance"
+      ],
+      "source_url": "https://www.united.com/en/us/fly/travel/accessibility-and-assistance/service-animals.html",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "viva-aerobus",
+      "name": "Viva Aerobus",
+      "iata": "VB",
+      "region": "canmex",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Advance special-assistance declaration with airline"
+      ],
+      "advance_notice": "5 days (120h) before departure",
+      "advance_notice_hours": 120,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.vivaaerobus.com/en-us/info/get-ready-to-fly/travel-with-animals/service",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "volaris",
+      "name": "Volaris",
+      "iata": "Y4",
+      "region": "latam",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": "limited",
+      "esa_note": "Accepted on select Latin America / domestic routes with medical certificate; not accepted on US flights.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "Advance notification required (confirm exact deadline with airline)",
+      "advance_notice_hours": null,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "Japan: Animal Quarantine Service advance notice & rabies titer"
+      ],
+      "source_url": "https://cms.volaris.com/en/travel-info/special-services/service-animals/",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "westjet",
+      "name": "WestJet",
+      "iata": "WS",
+      "region": "canmex",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required",
+        "Ireland: approved routes & advance arrival notification required",
+        "Hawaii / Guam: strict rabies-free entry & quarantine rules"
+      ],
+      "source_url": "https://www.westjet.com/en-es/special-needs/service-dogs",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "zipair",
+      "name": "ZIPAIR",
+      "iata": "ZG",
+      "region": "asia",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.zipair.net/en/faq/special/petsAllowed5",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "etihad-airways",
+      "name": "Etihad Airways",
+      "iata": "EY",
+      "region": "top-world",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.etihad.com/en/fly-etihad/special-assistance",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "vueling",
+      "name": "Vueling",
+      "iata": "VY",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required",
+        "Ireland: approved routes & advance arrival notification required"
+      ],
+      "source_url": "https://help.vueling.com/hc/en-gb/articles/19798812263697-Assistance-or-Service-Animal-Guide-Dog",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "cathay-pacific",
+      "name": "Cathay Pacific",
+      "iata": "CX",
+      "region": "top-world",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.cathaypacific.com/cx/en_CA/prepare-trip/help-for-passengers/disability-and-mobility-assistance/assistance-dogs.html",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "virgin-australia",
+      "name": "Virgin Australia",
+      "iata": "VA",
+      "region": "oceania",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": false,
+      "esa_note": "Not accepted as service animals; must travel under standard pet policy and fees where pets are allowed.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "10 days (240h) before departure",
+      "advance_notice_hours": 240,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "Australia: strict DAFF biosecurity permit & quarantine rules",
+        "New Zealand: MPI import permit & biosecurity clearance required"
+      ],
+      "source_url": "https://www.virginaustralia.com/cn/en/travel-info/specific-travel/specific-needs-assistance/travelling-with-an-assistance-animal/",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "gol",
+      "name": "GOL Linhas Aéreas",
+      "iata": "G3",
+      "region": "americas",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": false,
+      "esa_note": "Not accepted as service animals; must travel under standard pet policy and fees where pets are allowed.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "72 hours before departure",
+      "advance_notice_hours": 72,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.voegol.com.br/information/special-assistance/medical-certificates-and-other-forms",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "avianca",
+      "name": "Avianca",
+      "iata": "AV",
+      "region": "americas",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": "limited",
+      "esa_note": "Accepted on select Latin America / domestic routes with medical certificate; not accepted on US flights.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "24 hours before departure",
+      "advance_notice_hours": 24,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://ayuda.avianca.com/hc/en-us/articles/13090609640091-What-should-I-do-if-I-need-special-assistance-for-my-trip",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "copa",
+      "name": "Copa Airlines",
+      "iata": "CM",
+      "region": "americas",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "Advance notification required (confirm exact deadline with airline)",
+      "advance_notice_hours": null,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.copaair.com/en-us/travel-information/special-assistance/types-of-assistance-for-passengers-with-special-services/",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "china-airlines",
+      "name": "China Airlines",
+      "iata": "CI",
+      "region": "top-world",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "Advance notification required (confirm exact deadline with airline)",
+      "advance_notice_hours": null,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.china-airlines.com/la/en/fly/prepare-for-the-fly/special-assistance/index",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "virgin-atlantic",
+      "name": "Virgin Atlantic",
+      "iata": "VS",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "72 hours before departure",
+      "advance_notice_hours": 72,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required"
+      ],
+      "source_url": "https://www.virginatlantic.com/en-ZA/help/articles/what-training-is-required-for-my-assistance-or-guide-dog----b8966b72-95eb-4529-8c5c-756763c8d55f",
+      "checked_date": "2027-01-01",
+      "notes": "Ordinary pet transport is suspended, EXCEPT trained assistance/service dogs (ADI/IGDF accredited, or US DOT 14 CFR Part 382 on US flights). UK Animal Reception Centre pre-clearance required on arrivals into the UK."
+    },
+    {
+      "slug": "transavia",
+      "name": "Transavia (HV / TO)",
+      "iata": "HV",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.transavia.com/help/en-eu/medical-services-assistance/flying-with-assistance-dog/animal-passport-vaccinations",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "aegean",
+      "name": "Aegean Airlines",
+      "iata": "A3",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://en.aegeanair.com/accessible-travel/",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "air-europa",
+      "name": "Air Europa",
+      "iata": "UX",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": "us_flights_only",
+      "accepts_esa": false,
+      "esa_note": "Not accepted on US flights (US DOT 14 CFR Part 382); standard pet rules apply where permitted.",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form (US flights)",
+        "US DOT Relief Attestation Form (US flights 8h+)",
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required",
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://www.aireuropa.com/us/en/aea/travel-information/passengers/special-needs/service-animals-and-emotional-support-animals.html",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "austrian",
+      "name": "Austrian Airlines",
+      "iata": "OS",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": "us_flights_only",
+      "accepts_esa": false,
+      "esa_note": "Not accepted on US flights (US DOT 14 CFR Part 382); standard pet rules apply where permitted.",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form (US flights)",
+        "US DOT Relief Attestation Form (US flights 8h+)",
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://www.austrian.com/ir/en/accessible-travel",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "brussels-airlines",
+      "name": "Brussels Airlines",
+      "iata": "SN",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": "us_flights_only",
+      "accepts_esa": false,
+      "esa_note": "Not accepted as service animals; must travel under standard pet policy and fees where pets are allowed.",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form (US flights)",
+        "US DOT Relief Attestation Form (US flights 8h+)",
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://www.brusselsairlines.com/ru/en/special-care/pets/service-dogs",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "condor",
+      "name": "Condor",
+      "iata": "DE",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.condor.com/en-us/information-services/special-needs/accessible-travel/service-dog/",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "eurowings",
+      "name": "Eurowings",
+      "iata": "EW",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.eurowings.com/en/faq/health-accessibility/assistance.html",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "klm",
+      "name": "KLM Royal Dutch Airlines",
+      "iata": "KL",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": false,
+      "esa_note": "Not accepted as service animals; must travel under standard pet policy and fees where pets are allowed.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "not_accepted",
+      "trainee_dogs_note": "Service dogs in training are not accepted as service animals.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required"
+      ],
+      "source_url": "https://www.klm.com/information/pets",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "lot",
+      "name": "LOT Polish Airlines",
+      "iata": "LO",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": false,
+      "esa_note": "Not accepted as service animals; must travel under standard pet policy and fees where pets are allowed.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required",
+        "UAE / Dubai: MOCCAE import permit & veterinary clearance"
+      ],
+      "source_url": "https://www.lot.com/pl/en/journey/special-services/traveling-with-pets/guide-dog-and-esan",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "spirit",
+      "name": "Spirit Airlines",
+      "iata": "NK",
+      "region": "more-usa",
+      "status": "verified",
+      "accepts_service_dogs": false,
+      "accepts_psychiatric_service_dogs": false,
+      "accepts_esa": false,
+      "esa_note": "Spirit Airlines ceased operations on 2 May 2026 (kept for reference only).",
+      "us_dot_applies": true,
+      "forms_required": [],
+      "advance_notice": "Not applicable (ceased operations 2 May 2026)",
+      "advance_notice_hours": null,
+      "documents_required": [],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Not applicable (ceased operations)",
+      "trainee_dogs": "not_accepted",
+      "trainee_dogs_note": "Airline ceased operations on 2 May 2026.",
+      "country_restrictions": [
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://petpolicycheck.com/airlines/spirit.html",
+      "checked_date": "2027-01-01",
+      "ceased_operations": true
+    },
+    {
+      "slug": "swiss",
+      "name": "SWISS International Air Lines",
+      "iata": "LX",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": "us_flights_only",
+      "accepts_esa": false,
+      "esa_note": "Not accepted on US flights (US DOT 14 CFR Part 382); standard pet rules apply where permitted.",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form (US flights)",
+        "US DOT Relief Attestation Form (US flights 8h+)",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required",
+        "Ireland: approved routes & advance arrival notification required",
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months",
+        "UAE / Dubai: MOCCAE import permit & veterinary clearance"
+      ],
+      "source_url": "https://www.swiss.com/mt/en/prepare/special-care/animals-travelling",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "tap-air-portugal",
+      "name": "TAP Air Portugal",
+      "iata": "TP",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": false,
+      "esa_note": "Not accepted as service animals; must travel under standard pet policy and fees where pets are allowed.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "limited",
+      "trainee_dogs_note": "Accepted under specific conditions (e.g. accompanied by a certified trainer from an accredited school; verify route eligibility).",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required"
+      ],
+      "source_url": "https://www.flytap.com/en-us/information/traveling-with-animals/service-animals",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "starlux",
+      "name": "STARLUX Airlines",
+      "iata": "JX",
+      "region": "asia",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": "us_flights_only",
+      "accepts_esa": false,
+      "esa_note": "Not accepted as service animals; must travel under standard pet policy and fees where pets are allowed.",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form (US flights)",
+        "US DOT Relief Attestation Form (US flights 8h+)",
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure (US flights; confirm for non-US routes)",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://www.starlux-airlines.com/en-JP/booking/animal/service-animals",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "icelandair",
+      "name": "Icelandair",
+      "iata": "FI",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.icelandair.com/en-gb/support/special-assistance/",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "el-al",
+      "name": "EL AL Israel Airlines",
+      "iata": "LY",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": false,
+      "esa_note": "Not accepted on US flights (US DOT 14 CFR Part 382); standard pet rules apply where permitted.",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form (US flights)",
+        "US DOT Relief Attestation Form (US flights 8h+)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required",
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://www.elal.com/media/5hojj30x/service-animal-air-transportation-form.pdf",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "vietnam-airlines",
+      "name": "Vietnam Airlines",
+      "iata": "VN",
+      "region": "asia",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.vietnamairlines.com/cz/en/buy-tickets-other-products/special-services/passengers-with-disabilities",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "air-china",
+      "name": "Air China",
+      "iata": "CA",
+      "region": "asia",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "7 days (168h) before departure",
+      "advance_notice_hours": 168,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://m.airchina.com.cn/c/invoke/specialAssistance@pgzhcn%3FcomeFrom=xlxx",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "royal-air-maroc",
+      "name": "Royal Air Maroc",
+      "iata": "AT",
+      "region": "africa",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Advance special-assistance declaration with airline"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required",
+        "Japan: Animal Quarantine Service advance notice & rabies titer",
+        "UAE / Dubai: MOCCAE import permit & veterinary clearance"
+      ],
+      "source_url": "https://www.royalairmaroc.com/cm-en/information/travel-with-animals",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "ethiopian-airlines",
+      "name": "Ethiopian Airlines",
+      "iata": "ET",
+      "region": "africa",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": false,
+      "esa_note": "Not accepted as service animals; must travel under standard pet policy and fees where pets are allowed.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "Advance notification required (confirm exact deadline with airline)",
+      "advance_notice_hours": null,
+      "documents_required": [
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "UAE / Dubai: MOCCAE import permit & veterinary clearance"
+      ],
+      "source_url": "https://www.ethiopianairlines.com/CD/en/information/essential-information/optional-service-charges",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "south-african-airways",
+      "name": "South African Airways",
+      "iata": "SA",
+      "region": "africa",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": "us_flights_only",
+      "accepts_esa": false,
+      "esa_note": "Not accepted on US flights (US DOT 14 CFR Part 382); standard pet rules apply where permitted.",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form (US flights)",
+        "US DOT Relief Attestation Form (US flights 8h+)",
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "48 hours before departure (US flights; confirm for non-US routes)",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://voyager.flysaa.com/documents/d/south-african-airways/travelling-with-disabilities",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "egyptair",
+      "name": "EGYPTAIR",
+      "iata": "MS",
+      "region": "africa",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.egyptair.com/en/fly/special-services/Pages/special-needs.aspx",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "kenya-airways",
+      "name": "Kenya Airways",
+      "iata": "KQ",
+      "region": "africa",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": false,
+      "esa_note": "Not accepted as service animals; must travel under standard pet policy and fees where pets are allowed.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "Advance notification required (confirm exact deadline with airline)",
+      "advance_notice_hours": null,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.kenya-airways.com/en/plan/baggage-information/pet-carriage/",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "hong-kong-airlines",
+      "name": "Hong Kong Airlines",
+      "iata": "HX",
+      "region": "asia",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "72 hours before departure",
+      "advance_notice_hours": 72,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "Japan: Animal Quarantine Service advance notice & rabies titer"
+      ],
+      "source_url": "https://www.hongkongairlines.com/static/pdf/DBS_TC_EN_v3.pdf?language_id=1",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "wingo",
+      "name": "Wingo",
+      "iata": "P5",
+      "region": "latam",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "Advance notification required (confirm exact deadline with airline)",
+      "advance_notice_hours": null,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.wingo.com/en/help-center/policies/pets-policy",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "jetsmart",
+      "name": "JetSMART",
+      "iata": "JA",
+      "region": "latam",
+      "status": "non_verifie",
+      "accepts_service_dogs": null,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Non vérifié — à confirmer auprès de la compagnie.",
+      "us_dot_applies": false,
+      "forms_required": [],
+      "advance_notice": "À vérifier auprès de la compagnie",
+      "advance_notice_hours": null,
+      "documents_required": [],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Non vérifié — à confirmer auprès de la compagnie.",
+      "country_restrictions": [],
+      "source_url": "https://jetsmart.com/us/en/PreguntasFrecuentes",
+      "checked_date": "2027-01-01",
+      "unverified_reason": "Aucune page officielle dédiée aux chiens d'assistance n'a pu être confirmée sur jetsmart.com (FAQ générale sans règles détaillées chiens d'assistance)."
+    },
+    {
+      "slug": "ryanair",
+      "name": "Ryanair",
+      "iata": "FR",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": false,
+      "esa_note": "Not accepted as service animals; must travel under standard pet policy and fees where pets are allowed.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "Advance notification required (confirm exact deadline with airline)",
+      "advance_notice_hours": null,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required",
+        "Ireland: approved routes & advance arrival notification required"
+      ],
+      "source_url": "https://help.ryanair.com/hc/en-ba/articles/12893299928081-Specific-Guidelines-for-the-entry-of-Guide-Assistance-Dog-into-the-UK-Republic-of-Ireland",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "easyjet",
+      "name": "easyJet",
+      "iata": "U2",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required",
+        "Ireland: approved routes & advance arrival notification required"
+      ],
+      "source_url": "https://www.easyjet.com/en/help/boarding-and-flying/special-assistance",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "norwegian",
+      "name": "Norwegian",
+      "iata": "DY",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required",
+        "Ireland: approved routes & advance arrival notification required"
+      ],
+      "source_url": "https://www.norwegian.com/us/travel-info/special-needs-assistance/service-dogs/",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "wizz-air",
+      "name": "Wizz Air",
+      "iata": "W6",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": false,
+      "esa_note": "Not accepted as service animals; must travel under standard pet policy and fees where pets are allowed.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.wizzair.com/en-GB/information-and-services/travel-information/special-assistance",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "airbaltic",
+      "name": "airBaltic",
+      "iata": "BT",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": false,
+      "esa_note": "Not accepted as service animals; must travel under standard pet policy and fees where pets are allowed.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.airbaltic.com/en/assisted-travel/assistance-dogs",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "saudia",
+      "name": "Saudia",
+      "iata": "SV",
+      "region": "middle-east",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "Advance notification required (confirm exact deadline with airline)",
+      "advance_notice_hours": null,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.saudia.com/pages/help/useful-links/legal-and-terms-and-conditions/general-conditions-of-carriage?sc_lang=ar",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "oman-air",
+      "name": "Oman Air",
+      "iata": "WY",
+      "region": "middle-east",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "Advance notification required (confirm exact deadline with airline)",
+      "advance_notice_hours": null,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.omanair.com/de/conditions-carriage",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "royal-jordanian",
+      "name": "Royal Jordanian",
+      "iata": "RJ",
+      "region": "middle-east",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.rj.com/fr/info-and-tips/special-services/flying-with-pets",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "azul",
+      "name": "Azul Brazilian Airlines",
+      "iata": "AD",
+      "region": "latam",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": true,
+      "accepts_esa": "limited",
+      "esa_note": "Not accepted on US flights (US DOT); accepted on select non-US/domestic routes with medical documentation.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.voeazul.com.br/us/en/your-trip/special-assistance",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "garuda-indonesia",
+      "name": "Garuda Indonesia",
+      "iata": "GA",
+      "region": "asia",
+      "status": "non_verifie",
+      "accepts_service_dogs": null,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Non vérifié — à confirmer auprès de la compagnie.",
+      "us_dot_applies": true,
+      "forms_required": [],
+      "advance_notice": "À vérifier auprès de la compagnie",
+      "advance_notice_hours": null,
+      "documents_required": [],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Non vérifié — à confirmer auprès de la compagnie.",
+      "country_restrictions": [
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://www.garuda-indonesia.com/static/en/destination/perth.html?loc=au&lang=en",
+      "checked_date": "2027-01-01",
+      "unverified_reason": "Aucune page officielle dédiée aux chiens d'assistance n'a pu être confirmée sur garuda-indonesia.com."
+    },
+    {
+      "slug": "malaysia-airlines",
+      "name": "Malaysia Airlines",
+      "iata": "MH",
+      "region": "asia",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.malaysiaairlines.com/us/en/legal/us-customer-service-plan.html",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "scoot",
+      "name": "Scoot",
+      "iata": "TR",
+      "region": "asia",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": false,
+      "esa_note": "Not accepted as service animals; must travel under standard pet policy and fees where pets are allowed.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://help.flyscoot.com/s/article/What-are-the-requirements-for-bringing-service-dogs-on-board?language=en_US",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "fiji-airways",
+      "name": "Fiji Airways",
+      "iata": "FJ",
+      "region": "oceania",
+      "status": "non_verifie",
+      "accepts_service_dogs": null,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Non vérifié — à confirmer auprès de la compagnie.",
+      "us_dot_applies": false,
+      "forms_required": [],
+      "advance_notice": "À vérifier auprès de la compagnie",
+      "advance_notice_hours": null,
+      "documents_required": [],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Non vérifié — à confirmer auprès de la compagnie.",
+      "country_restrictions": [],
+      "source_url": "https://www.fijiairways.com/en-us/cdc-dog-importation-requirements",
+      "checked_date": "2027-01-01",
+      "unverified_reason": "Page officielle chiens d'assistance non confirmée sur fijiairways.com (seule la page CDC d'importation USA est indexée ; règles chiens d'assistance à confirmer directement)."
+    },
+    {
+      "slug": "air-tahiti-nui",
+      "name": "Air Tahiti Nui",
+      "iata": "TN",
+      "region": "oceania",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": "us_flights_only",
+      "accepts_esa": false,
+      "esa_note": "Not accepted on US flights (US DOT 14 CFR Part 382); standard pet rules apply where permitted.",
+      "us_dot_applies": true,
+      "forms_required": [
+        "US DOT Service Animal Air Transportation Form (US flights)",
+        "US DOT Relief Attestation Form (US flights 8h+)",
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "US DOT forms (US flights)",
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "USA entry (international): CDC Dog Import Form & minimum age 6 months"
+      ],
+      "source_url": "https://www.airtahitinui.com/en/transporting-pets-and-animals",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "indigo",
+      "name": "IndiGo",
+      "iata": "6E",
+      "region": "asia",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required"
+      ],
+      "source_url": "https://www.goindigo.in/information/special-and-disability-assistance.html",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "cebu-pacific",
+      "name": "Cebu Pacific",
+      "iata": "5J",
+      "region": "asia",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "Advance notification required (confirm exact deadline with airline)",
+      "advance_notice_hours": null,
+      "documents_required": [
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "Australia: strict DAFF biosecurity permit & quarantine rules"
+      ],
+      "source_url": "https://help.cebupacificair.com/article/traveling-with-service-and-emotional-support-animals-121965",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "bangkok-airways",
+      "name": "Bangkok Airways",
+      "iata": "PG",
+      "region": "asia",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form",
+        "Recognized training organization certificate (e.g. ADI / IGDF)"
+      ],
+      "advance_notice": "24 hours before departure",
+      "advance_notice_hours": 24,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 1,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [],
+      "source_url": "https://www.bangkokair.com/disability-and-accessibility-travel",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "croatia-airlines",
+      "name": "Croatia Airlines",
+      "iata": "OU",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "24 hours before departure",
+      "advance_notice_hours": 24,
+      "documents_required": [
+        "Proof of accredited training (ADI / IGDF or national body)",
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": 2,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required",
+        "Ireland: approved routes & advance arrival notification required"
+      ],
+      "source_url": "https://www.croatiaairlines.com/Baggage/Animals",
+      "checked_date": "2027-01-01"
+    },
+    {
+      "slug": "air-serbia",
+      "name": "Air Serbia",
+      "iata": "JU",
+      "region": "europe",
+      "status": "verified",
+      "accepts_service_dogs": true,
+      "accepts_psychiatric_service_dogs": null,
+      "accepts_esa": null,
+      "esa_note": "Not explicitly published on official page — confirm with airline.",
+      "us_dot_applies": false,
+      "forms_required": [
+        "Airline special assistance / service dog request form"
+      ],
+      "advance_notice": "48 hours before departure",
+      "advance_notice_hours": 48,
+      "documents_required": [
+        "Vaccination, microchip & destination import/health documents (international flights)"
+      ],
+      "max_dogs": null,
+      "seating_and_size": "Cabin floor space at the passenger's feet (or on lap if small enough); must not occupy a passenger seat, block aisles/emergency exits, or protrude into an adjacent passenger's foot space.",
+      "restraint_required": "Harness, leash, or tether required at all times in the airport and cabin.",
+      "fees": "Free ($0) in cabin",
+      "trainee_dogs": "non_verifie",
+      "trainee_dogs_note": "Not explicitly confirmed on official page — confirm with airline.",
+      "country_restrictions": [
+        "UK: approved routes & Animal Reception Centre (ARC) pre-clearance required"
+      ],
+      "source_url": "https://www.airserbia.com/en/info-and-help/travel-guidelines/special-care/disability-assistance/travel-to-and-from-the-us",
+      "checked_date": "2027-01-01"
+    }
+  ]
+}

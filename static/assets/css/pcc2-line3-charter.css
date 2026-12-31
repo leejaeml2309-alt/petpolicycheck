@@ -2326,3 +2326,27 @@ html:root:root body.pcc2-theme.pcc2-l3 main#main#main#main#main .ppc-src__flag s
   background-color: #f6efe1 !important;
   background-image: none !important;
 }
+
+/* === Assistance & Service Dogs block (#service-dogs) — PCC Line 3 colour charter === */
+.pcc-sd-section{margin:1.5rem 0;padding:1.15rem 1.25rem;background:#5a9eaa!important;color:#0b2447!important;border:2px solid #0b2447;border-radius:12px}
+.pcc-sd-section *{color:#0b2447}
+.pcc-sd-head{margin-bottom:.75rem}
+.pcc-sd-eye{margin:0 0 .25rem;font-size:.82rem;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#0b2447!important}
+.pcc-sd-section h2{margin:0 0 .45rem;font-size:1.3rem;line-height:1.25;color:#0b2447!important}
+.pcc-sd-chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.35rem}
+.pcc-sd-chip{display:inline-block;padding:.2rem .6rem;background:#f6efe1!important;color:#0b2447!important;border:1.5px solid #0b2447;border-radius:999px;font-size:.8rem;font-weight:700}
+.pcc-sd-alert{margin:.65rem 0;padding:.7rem .9rem;background:#f6efe1!important;color:#962f24!important;border:1.5px solid #962f24;border-left:5px solid #962f24;border-radius:8px;font-size:.93rem;line-height:1.45}
+.pcc-sd-alert strong{color:#962f24!important}
+.pcc-sd-note{margin:.6rem 0;padding:.65rem .85rem;background:#f6efe1!important;color:#0b2447!important;border:1px solid #0b2447;border-radius:8px;font-size:.9rem;line-height:1.45}
+.pcc-sd-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;background:#f6efe1!important;border:1.5px solid #0b2447;border-radius:10px}
+.pcc-sd-tbl{width:100%;border-collapse:collapse;background:#f6efe1!important;color:#0b2447!important;font-size:.92rem;line-height:1.45}
+.pcc-sd-tbl thead th{background:#ece2cc!important;color:#0b2447!important;text-align:left;padding:.6rem .8rem;border-bottom:2px solid #0b2447;font-weight:800}
+.pcc-sd-tbl tbody th{width:28%;min-width:140px;text-align:left;vertical-align:top;padding:.58rem .8rem;background:#f6efe1!important;color:#0b2447!important;border-bottom:1px solid rgba(11,36,71,.22);font-weight:700}
+.pcc-sd-tbl tbody td{vertical-align:top;padding:.58rem .8rem;background:#f6efe1!important;color:#0b2447!important;border-bottom:1px solid rgba(11,36,71,.22)}
+.pcc-sd-tbl tbody tr:last-child th,.pcc-sd-tbl tbody tr:last-child td{border-bottom:none}
+.pcc-sd-tbl a{color:#0b2447!important;font-weight:700;text-decoration:underline}
+.pcc-sd-section .pcc-sd-imp,.pcc-sd-section .pcc-sd-imp li,.pcc-sd-section .pcc-sd-imp span{color:#962f24!important;font-weight:700}
+.pcc-sd-list{margin:0;padding-left:1.15rem}
+.pcc-sd-list li{margin:.15rem 0}
+@media (max-width:640px){.pcc-sd-section{padding:.9rem .85rem}.pcc-sd-tbl tbody th{width:38%;min-width:110px;padding:.5rem .55rem}.pcc-sd-tbl tbody td{padding:.5rem .55rem}}
+

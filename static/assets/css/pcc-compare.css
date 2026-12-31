@@ -668,3 +668,12 @@ html body #pl2-app .pcmp-rt .pcmp-td-cta a.pcmp-cta{display:inline-block;max-wid
   html body #pl2-app .pcmp-rt .pcmp-mode-exact{white-space:normal}
 }
 html body #pl2-app .pcmp-cards .pcmp-card-b a.pcmp-cta{max-width:100%;box-sizing:border-box;white-space:normal}
+
+/* === Assistance dog mode layout & PCC colour charter fixes === */
+.pl2-f:has(#pl2-mode){grid-column:1 / -1}
+#pl2-mode{display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+#pl2-mode button{flex:1 0 auto;white-space:nowrap;padding:.38rem .55rem;font-size:.82rem}
+html body .pcmp-mode .pcmp-mode-exact,html body .pcmp-mode-exact{background:#f6efe1!important;color:#0b2447!important;-webkit-text-fill-color:#0b2447!important;border:1.5px solid #0b2447!important;font-weight:800!important}
+.pcmp-mode{max-width:100%}
+.pcmp-mode span,.pcmp-mb{white-space:normal!important;word-break:break-word!important;max-width:100%!important;box-sizing:border-box}
+html body .pcmp-mc{display:inline-block!important;padding:.25rem .45rem!important;border-radius:6px!important;background:#f6efe1!important;color:#962f24!important;border:1px solid #962f24!important;border-left:3px solid #962f24!important;line-height:1.35!important}

@@ -18,7 +18,141 @@
   var DESTS = ['FR', 'GB', 'JP', 'DE', 'PT', 'CH', 'NL', 'IE', 'GR', 'AT', 'BE', 'SG', 'NZ', 'BR', 'TR'];
   var BADTO = '';
   var TIERS = ['eco', 'comfort', 'premium'];
-  var R = null, AIR = {};
+  var R = null, AIR = {}, SDX = {};
+  var SD_I18N = {
+    en: {
+      banner: 'Assistance dog mode: cabin weight, carrier size and pet fees ($0) do not apply for trained service dogs.',
+      accepted: 'Trained service dog accepted in cabin ($0)',
+      notice: 'Notice: ',
+      forms: 'Forms: ',
+      to_verify: 'To be confirmed with the airline',
+      free: 'Free ($0)',
+      guide_link: 'Service dog rules →',
+      uk: 'UK arrival: approved routes & Animal Reception Centre (ARC) pre-clearance required.',
+      ie: 'Ireland arrival: approved routes & advance arrival notification required.',
+      au: 'Australia arrival: strict DAFF biosecurity permit & quarantine rules.',
+      nz: 'New Zealand arrival: MPI import permit & biosecurity clearance required.',
+      jp: 'Japan arrival: Animal Quarantine Service advance notice & rabies titer.',
+      us: 'US international arrival: US DOT forms + CDC Dog Import Form (min. age 6 months).',
+      ae: 'UAE arrival: MOCCAE import permit & veterinary clearance required.'
+    },
+    fr: {
+      banner: 'Mode chien d’assistance : pas de limite de poids cabine, pas de sac de transport et frais animal = 0 $ pour les chiens d’assistance dressés.',
+      accepted: 'Chien d’assistance dressé accepté en cabine (0 $)',
+      notice: 'Délai : ',
+      forms: 'Formulaires : ',
+      to_verify: 'À vérifier auprès de la compagnie',
+      free: 'Gratuit (0 $)',
+      guide_link: 'Règles chien d’assistance →',
+      uk: 'Arrivée Royaume-Uni : liaisons agréées et pré-accord Animal Reception Centre (ARC) obligatoires.',
+      ie: 'Arrivée Irlande : liaisons agréées et notification préalable obligatoires.',
+      au: 'Arrivée Australie : permis de biosécurité DAFF et quarantaine stricts.',
+      nz: 'Arrivée Nouvelle-Zélande : permis d’importation MPI et contrôle biosécurité obligatoires.',
+      jp: 'Arrivée Japon : notification Animal Quarantine Service et titrage antirabique.',
+      us: 'Arrivée États-Unis (vol int.) : formulaires US DOT + CDC Dog Import Form (âge min. 6 mois).',
+      ae: 'Arrivée Émirats : permis d’importation MOCCAE et contrôle vétérinaire obligatoires.'
+    },
+    es: {
+      banner: 'Modo perro de asistencia: sin límite de peso en cabina, sin transportín y tarifa $0 para perros de asistencia entrenados.',
+      accepted: 'Perro de asistencia entrenado aceptado en cabina ($0)',
+      notice: 'Aviso: ',
+      forms: 'Formularios: ',
+      to_verify: 'Confirmar con la aerolínea',
+      free: 'Gratis ($0)',
+      guide_link: 'Reglas perro de asistencia →',
+      uk: 'Llegada Reino Unido: rutas aprobadas y preautorización Animal Reception Centre (ARC).',
+      ie: 'Llegada Irlanda: rutas aprobadas y notificación previa obligatoria.',
+      au: 'Llegada Australia: permiso DAFF y cuarentena estricta.',
+      nz: 'Llegada Nueva Zelanda: permiso MPI y control de bioseguridad.',
+      jp: 'Llegada Japón: aviso Animal Quarantine Service y titulación antirrábica.',
+      us: 'Llegada EE. UU. (int.): formularios US DOT + CDC Dog Import Form (edad mín. 6 meses).',
+      ae: 'Llegada EAU: permiso MOCCAE y control veterinario.'
+    },
+    de: {
+      banner: 'Assistenzhund-Modus: kein Kabinen-Gewichtslimit, keine Transporttasche und 0 $ Haustiergebühr für ausgebildete Assistenzhunde.',
+      accepted: 'Ausgebildeter Assistenzhund in der Kabine akzeptiert (0 $)',
+      notice: 'Frist: ',
+      forms: 'Formulare: ',
+      to_verify: 'Bei der Airline prüfen',
+      free: 'Kostenlos (0 $)',
+      guide_link: 'Assistenzhund-Regeln →',
+      uk: 'Einreise UK: zugelassene Routen & ARC-Vorabgenehmigung erforderlich.',
+      ie: 'Einreise Irland: zugelassene Routen & Voranmeldung erforderlich.',
+      au: 'Einreise Australien: strenge DAFF-Biosecurity- & Quarantäneregeln.',
+      nz: 'Einreise Neuseeland: MPI-Einfuhrgenehmigung erforderlich.',
+      jp: 'Einreise Japan: Animal Quarantine Service Voranmeldung & Tollwuttiter.',
+      us: 'Einreise USA (int.): US DOT-Formulare + CDC Dog Import Form (Mindestalter 6 Monate).',
+      ae: 'Einreise VAE: MOCCAE-Einfuhrgenehmigung erforderlich.'
+    },
+    it: {
+      banner: 'Modalità cane da assistenza: nessun limite di peso in cabina, nessun trasportino e tariffa 0 $ per cani da assistenza addestrati.',
+      accepted: 'Cane da assistenza addestrato accettato in cabina (0 $)',
+      notice: 'Preavviso: ',
+      forms: 'Moduli: ',
+      to_verify: 'Da verificare con la compagnia',
+      free: 'Gratuito (0 $)',
+      guide_link: 'Regole cane da assistenza →',
+      uk: 'Arrivo Regno Unito: rotte approvate e pre-autorizzazione Animal Reception Centre (ARC).',
+      ie: 'Arrivo Irlanda: rotte approvate e notifica anticipata obbligatoria.',
+      au: 'Arrivo Australia: permesso DAFF e quarantena rigorosa.',
+      nz: 'Arrivo Nuova Zelanda: permesso MPI e controllo biosicurezza.',
+      jp: 'Arrivo Giappone: notifica Animal Quarantine Service e titolazione antirabbica.',
+      us: 'Arrivo USA (int.): moduli US DOT + CDC Dog Import Form (età min. 6 mesi).',
+      ae: 'Arrivo EAU: permesso MOCCAE e controllo veterinario.'
+    },
+    ja: {
+      banner: '補助犬モード：訓練済み補助犬は客室重量制限・キャリー制限なし、ペット料金無料（$0）です。',
+      accepted: '訓練済み補助犬の客室同伴可（無料）',
+      notice: '事前申請: ',
+      forms: '必要書類: ',
+      to_verify: '航空会社へ要確認',
+      free: '無料 ($0)',
+      guide_link: '補助犬規定 →',
+      uk: '英国到着：承認路線・Animal Reception Centre (ARC) 事前承認が必要。',
+      ie: 'アイルランド到着：承認路線・事前通知が必要。',
+      au: 'オーストラリア到着：DAFF検疫許可・厳格な検疫規定あり。',
+      nz: 'ニュージーランド到着：MPI輸入許可が必要。',
+      jp: '日本到着：動物検疫所への事前届出・狂犬病抗体検査が必要。',
+      us: '米国到着（国際線）：US DOTフォーム＋CDC Dog Import Form（生後6か月以上）。',
+      ae: 'UAE到着：MOCCAE輸入許可が必要。'
+    },
+    ko: {
+      banner: '보조견 모드: 훈련된 보조견은 기내 중량·이동장 제한이 없으며 반려동물 요금이 무료($0)입니다.',
+      accepted: '훈련된 보조견 기내 동반 가능 (무료)',
+      notice: '사전 신청: ',
+      forms: '필수 양식: ',
+      to_verify: '항공사 확인 필요',
+      free: '무료 ($0)',
+      guide_link: '보조견 규정 →',
+      uk: '영국 입국: 승인 노선 및 Animal Reception Centre (ARC) 사전 승인 필수.',
+      ie: '아일랜드 입국: 승인 노선 및 사전 도착 통보 필수.',
+      au: '호주 입국: DAFF 검역 허가 및 엄격한 검역 규정 적용.',
+      nz: '뉴질랜드 입국: MPI 수입 허가 및 검역 심사 필수.',
+      jp: '일본 입국: 동물검역소 사전 신고 및 광견병 항체가 검사 필수.',
+      us: '미국 입국(국제선): US DOT 양식 + CDC Dog Import Form (생후 6개월 이상).',
+      ae: 'UAE 입국: MOCCAE 수입 허가 및 수의 검역 필수.'
+    }
+  };
+  function sdT() { return SD_I18N[LANG] || SD_I18N.en; }
+  function sdCountryWarn(code) {
+    var L = sdT(), m = { GB: L.uk, UK: L.uk, IE: L.ie, AU: L.au, NZ: L.nz, JP: L.jp, US: L.us, HI: L.us, AE: L.ae };
+    return m[code] || '';
+  }
+  function syncServiceUi() {
+    var isSd = st.mode === 'service';
+    if (isSd) st.species = 'dog';
+    var wEl = $('pl2-w'), cwEl = $('pl2-cw'), spEl = $('pl2-sp'), totEl = $('pl2-total');
+    if (wEl && wEl.closest) { var wl = wEl.closest('label'); if (wl) wl.hidden = isSd; }
+    if (cwEl && cwEl.closest) { var cwl = cwEl.closest('label'); if (cwl) cwl.hidden = isSd; }
+    if (spEl && spEl.parentNode) spEl.parentNode.style.opacity = isSd ? '.55' : '';
+    if (totEl) {
+      if (isSd) {
+        var cw = sdCountryWarn(st.to);
+        totEl.innerHTML = '<span style="display:inline-block;padding:.35rem .65rem;background:#f6efe1;color:#0b2447;border:1.5px solid #0b2447;border-radius:8px;font-weight:700">' + esc(sdT().banner) + '</span>' +
+          (cw ? '<br><span style="display:inline-block;margin-top:.35rem;padding:.35rem .65rem;background:#f6efe1;color:#962f24;border:1.5px solid #962f24;border-left:4px solid #962f24;border-radius:8px;font-weight:700">' + esc(cw) + '</span>' : '');
+      }
+    }
+  }
   var APX = null, CTX = null, ALX = null; /* + generated airlines index */ /* generated airport / country indexes (null if unavailable) */
   var CUR = null;           /* resolved verified data of the current combination, null = not verified */
   var DEP = {}, DST = {};   /* departure / destination entries offered in the lists */
@@ -66,7 +200,7 @@
     var sp = (q.get('species') || q.get('pet') || '').toLowerCase(); if (sp === 'dog' || sp === 'cat') st.species = sp;
     var w = parseFloat(q.get('weight')); if (w > 0 && w < 100) st.weight = w;
     var c = parseFloat(q.get('carrier')); if (c >= 0 && c < 30) st.carrier = c;
-    var m = (q.get('mode') || '').toLowerCase(); if (m === 'cargo') m = 'hold'; if (m === 'cabin' || m === 'hold') st.mode = m;
+    var m = (q.get('mode') || '').toLowerCase(); if (m === 'cargo') m = 'hold'; if (m === 'assistance' || m === 'service-dog') m = 'service'; if (m === 'cabin' || m === 'hold' || m === 'service') st.mode = m;
     if (parseD(q.get('date'))) st.date = q.get('date');
     if (parseD(q.get('titer'))) st.titer = q.get('titer');
     var n = parseInt(q.get('nights'), 10); if (n > 0 && n < 61) st.nights = n;
@@ -1030,14 +1164,14 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
      budget and the seen-fare block. 3 columns here; default = cheapest (seen ticket + known official fees), confirmed direct flights first;
      each column has its own airline menu. ?cols=a,b,c keeps the choice, ?airline= still sets column 1. */
   var CMP_N = 4; /* 23/12/2026 (Marc via Manager, ask-ryoma3): public Planner shows 4 results (was 3) */
-  function fareList(list) { return (list || []).filter(function (x) { return x && x !== 'virgin-atlantic'; }).slice(0, 40); }
+  function fareList(list) { return (list || []).filter(function (x) { if (!x || x === 'spirit') return false; if (x === 'virgin-atlantic') return st.mode === 'service' && SDX[x] && SDX[x].accepts_service_dogs === true; return true; }).slice(0, 40); }
   function fareKey(list) { return st.from + '>' + (st.arr || st.to) + '|' + (st.date || '') + '|' + (st.retdate || '') + '|' + st.cls + '|' + list.slice().sort().join(','); }
   function fareOf(res, slug) {
     if (!res || res.status !== 'ok') return null;
     if (res.per_airline) return res.per_airline[slug] || null;
     return res.fare && res.fare.airline_slug === slug ? res.fare : null;   /* live function without per_airline: only the cheapest airline */
   }
-  function offLo(slug) { var PF = pairFees(slug); return PF.offTot[0] + (PF.offKnown ? 0 : 5000); }
+  function offLo(slug) { if (st.mode === 'service') { var sd = SDX[slug]; return sd && sd.status === 'verified' && sd.accepts_service_dogs === true ? 0 : 5000; } var PF = pairFees(slug); return PF.offTot[0] + (PF.offKnown ? 0 : 5000); }
   /* p15 (Marc, 19/12/2026): 100% reliability - an unconfirmed airline with NO observed fare on the requested route is kept only if our verified
      departure data documents it from the departure country toward the destination country (specific destination, or home carrier "*" of the departure country).
      A connection-hub catch-all (Turkish "*" = via IST) without confirmed route and without observed fare is never shown. */
@@ -1088,11 +1222,28 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     /* 19/12/2026 p6 (Marc via Manager, ask-defcil): cabin OR hold only. Hold = accompanied checked baggage (hold === 'yes');
        'cargo' (manifested cargo only, e.g. British Airways, American for the public) is NOT hold. Virgin Atlantic excluded.
        Weight above the limit with no alternative mode = not accepted for this pet. Destination imposing manifested cargo (GB, AU...) = no compatible airline. */
-    var rawPool = P.direct.concat(P.unconfirmed, collapsed).filter(function (x) { return x && x !== 'virgin-atlantic'; });
+    var allRaw = P.direct.concat(P.unconfirmed, collapsed);
+    if (st.mode === 'service') {
+      var paAll = pairAirlines();
+      paAll.direct.concat(paAll.unconfirmed).forEach(function (x) { if (x && allRaw.indexOf(x) < 0) allRaw.push(x); });
+    }
+    var rawPool = allRaw.filter(function (x) {
+      if (!x || x === 'spirit') return false;
+      if (x === 'virgin-atlantic') return st.mode === 'service' && SDX[x] && SDX[x].accepts_service_dogs === true;
+      return true;
+    });
     var pool = [], dropped = { profile: 0, cargo: 0 };
-    var cargoDest = window.PCCCompare.cargoCountry(st.to, R.routes && R.routes[st.to]);
+    var cargoDest = st.mode === 'service' ? false : window.PCCCompare.cargoCountry(st.to, R.routes && R.routes[st.to]);
     rawPool.forEach(function (x) {
       var c = classifyPair(x);
+      if (st.mode === 'service') {
+        var sd = SDX[x];
+        if (!sd || sd.accepts_service_dogs === false || sd.ceased_operations) { dropped.profile++; return; }
+        if (sd.accepts_service_dogs !== true && sd.status !== 'non_verifie') { dropped.profile++; return; }
+        CL[x] = { bucket: 'main', cabin: 'yes', hold: c.hold, over: null, serviceUnverified: sd.status === 'non_verifie' };
+        pool.push(x);
+        return;
+      }
       var ca = classAccept(x);
       var cabinOk = c.cabin !== 'no' && !(ca && ca.state === 'no');
       var holdOk = c.hold === 'yes';
@@ -1196,13 +1347,14 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     var ca = classAccept(slug);
     var pg = airlinePage(slug);
     var overReason = c.over ? (t(st.mode === 'hold' ? 'f.hold_over' : 'f.cabin_over', { max: kg(c.over.limit), total: kg(c.over.total), pet: kg(st.weight) }) + (c.over.tip ? ' · ' + t(c.over.tip === 'hold' ? 'f.tip_hold' : 'f.tip_cabin') : '')) : '';
+    var sdRec = st.mode === 'service' ? SDX[slug] : null;
     var head = {
-      iata: a && a.iata ? a.iata : '',
+      iata: (a && a.iata) || (sdRec && sdRec.iata) || '',
       direct: dset.indexOf(slug) > -1,
-      url: pg || '',
-      overWeight: !!c.over,
-      overReason: overReason,
-      weight: a && a.weight_text ? a.weight_text : ''
+      url: pg ? (st.mode === 'service' ? pg + '#service-dogs' : pg) : '',
+      overWeight: st.mode === 'service' ? false : !!c.over,
+      overReason: st.mode === 'service' ? '' : overReason,
+      weight: st.mode === 'service' ? '' : (a && a.weight_text ? a.weight_text : '')
     };
     /* (1) Round-trip flight ticket (1 adult, chosen class) */
     var f = fareOf(res, slug), ticket;
@@ -1247,6 +1399,26 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     /* p14: exact transport mode for this pet on this airline */
     var p14Cabin = c.cabin !== 'no' && !(ca && ca.state === 'no'), p14Hold = c.hold === 'yes' || (st.mode === 'hold' && c.hold === 'cargo');
     var modeExact = p14Cabin && p14Hold ? 'both' : p14Hold ? 'hold' : 'cabin';
+    if (st.mode === 'service') {
+      var Lsd = sdT();
+      var isUnv = !sdRec || sdRec.status === 'non_verifie' || sdRec.accepts_service_dogs !== true;
+      fee = isUnv
+        ? { state: 'unverified', text: Lsd.to_verify }
+        : { state: 'verified', usd: [0, 0], rt: true, text: Lsd.free };
+      allowed = [];
+      critical = [];
+      if (isUnv) {
+        critical.push(Lsd.to_verify);
+      } else {
+        allowed.push(Lsd.accepted);
+        if (sdRec.advance_notice) allowed.push(Lsd.notice + sdRec.advance_notice);
+        if (sdRec.forms_required && sdRec.forms_required.length) allowed.push(Lsd.forms + sdRec.forms_required.slice(0, 2).join(' · '));
+      }
+      var cwDest = sdCountryWarn(st.to);
+      if (cwDest) critical.push(cwDest);
+      cabin = { allowed: allowed, critical: critical };
+      modeExact = 'service';
+    }
     /* (4) Estimated vet fees (excluded from official subtotal) */
     var vet = [], oc = originCountry(st.from), FD = R.field || {}, rt = R.routes && R.routes[st.to];
     if (oc === 'US' && FD.clinic_health_certificate_usd) {
@@ -1341,6 +1513,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     return '';
   }
   function renderPair() {
+    syncServiceUi();
     var P = pairAirlines();
     var all = P.direct.concat(P.unconfirmed);
     var rows = all.map(fitPair);
@@ -1507,10 +1680,11 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   }
   function getJSON(u) { return fetch(u, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
   function getOpt(u) { return getJSON(u).catch(function () { return null; }); }
-  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261230ph4'), getJSON('/airlines/data/compare-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-airports.json?v=20261226ma1'), getOpt('/assets/data/pcc-countries.json?v=20261226ma1'), getOpt('/assets/data/pcc-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-country-airlines.json?v=20261226ma1'), loadDirect(), getOpt('/assets/data/pcc-departure-countries.json?v=20261226a100'), getOpt('/assets/data/pcc-airport-operators.json?v=20261215p20'), getOpt('/assets/data/cabin-class.json?v=20261226a100'), getOpt('/assets/data/airline-zones.json?v=20261226a100'), getOpt('/assets/data/pcc-fx-rates.json?v=20261217c3')]).then(function (x) {
+  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261230ph4'), getJSON('/airlines/data/compare-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-airports.json?v=20261226ma1'), getOpt('/assets/data/pcc-countries.json?v=20261226ma1'), getOpt('/assets/data/pcc-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-country-airlines.json?v=20261226ma1'), loadDirect(), getOpt('/assets/data/pcc-departure-countries.json?v=20261226a100'), getOpt('/assets/data/pcc-airport-operators.json?v=20261215p20'), getOpt('/assets/data/cabin-class.json?v=20261226a100'), getOpt('/assets/data/airline-zones.json?v=20261226a100'), getOpt('/assets/data/pcc-fx-rates.json?v=20261217c3'), getOpt('/assets/data/pcc-service-dogs.json?v=20270101sd1')]).then(function (x) {
+    if (x[x.length - 1] && Array.isArray(x[x.length - 1].airlines)) x[x.length - 1].airlines.forEach(function (s) { SDX[s.slug] = s; });
     CAX = x[5]; DRX = x[6]; DPX = x[7]; CLX = x[9]; ZNX = x[10]; OPX = x[8]; if (window.PCCAirlineFilter.setZones) window.PCCAirlineFilter.setZones(ZNX);
     R = x[0]; APX = x[2]; CTX = x[3]; ALX = x[4];
-    if (window.PCCCompare && window.PCCCompare.setFx) window.PCCCompare.setFx(x[x.length - 1]);
+    if (window.PCCCompare && window.PCCCompare.setFx) window.PCCCompare.setFx(x[x.length - 2]);
     (x[1].airlines || []).forEach(function (a) { AIR[a.slug] = a; });
     init();
   }).catch(function () {
