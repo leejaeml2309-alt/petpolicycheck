@@ -1383,3 +1383,118 @@ html:root body.pcc2-theme.pcc2-l4 main#main#main#main#main#main #ppc-passport fo
   color: #0b2447 !important;
   -webkit-text-fill-color: #0b2447 !important;
 }
+
+/* ---------- Line 4 corrections after first scan ---------- */
+/* Under-seat carrier table and forum promo: large blocks -> Line 4 colour */
+html:root body.pcc2-theme.pcc2-l4 main#main .ppc-us-wrap::after,
+html:root body.pcc2-theme.pcc2-l4 main#main aside.reco::after,
+html:root body.pcc2-theme.pcc2-l4 main#main .pfc-more::after {
+  background: #d98236 !important;
+}
+html:root body.pcc2-theme.pcc2-l4 main#main .ppc-us-wrap,
+html:root body.pcc2-theme.pcc2-l4 main#main aside.reco {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+/* Sources lists: rows limited to 72ch left an orange strip; make the list one sand nested block */
+html:root body.pcc2-theme.pcc2-l4 main#main :is(section.sources, section.ppc-src) :is(ul, ol) {
+  background: #f6efe1 !important;
+  padding: 8px 12px 8px 34px !important;
+}
+html:root body.pcc2-theme.pcc2-l4 main#main :is(section.sources, section.ppc-src) li {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+/* Product category sub-navigation: dark chips -> sand + navy + navy border */
+html:root body.pcc2-theme.pcc2-l4 main#main nav.ppc-prod-subnav a,
+html:root body.pcc2-theme.pcc2-l4 main#main nav.ppc-prod-subnav a.ppc-sub-gifts {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+}
+/* Verified box in the products hero: dark -> sand + navy */
+html:root body.pcc2-theme.pcc2-l4 main#main section.pj7-hero p.verified,
+html:root body.pcc2-theme.pcc2-l4 main#main p.verified {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l4 main#main p.verified *,
+html:root body.pcc2-theme.pcc2-l4 main#main p.verified a {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+/* Status chips in the carrier table: dark -> sand + navy */
+html:root body.pcc2-theme.pcc2-l4 main#main span.st,
+html:root body.pcc2-theme.pcc2-l4 main#main span.st.st-ok,
+html:root body.pcc2-theme.pcc2-l4 main#main span.st.st-chk {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 1px solid #0b2447 !important;
+}
+/* Airline links shown as Line 3 pills: navy text (gold text failed) */
+html:root body.pcc2-theme.pcc2-l4 main#main table a,
+html:root body.pcc2-theme.pcc2-l4 main#main table a *,
+html:root body.pcc2-theme.pcc2-l4 main#main a[href*="/airlines/"],
+html:root body.pcc2-theme.pcc2-l4 main#main a[href*="/airlines/"] * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+/* Red "IATA crate calculator" button -> Line 3 colour, navy text, navy border */
+html:root body.pcc2-theme.pcc2-l4 main#main a.pj6-btn,
+html:root body.pcc2-theme.pcc2-l4 main#main a.pj6-btn * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l4 main#main a.pj6-btn {
+  border: 2px solid #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l4 main#main a.pj6-btn[href*="crate"] {
+  background: #98c6cc !important;
+  background-color: #98c6cc !important;
+}
+/* Next-step cards: dark card -> light Line 5 fill, navy text */
+html:root body.pcc2-theme.pcc2-l4 main#main .ppc-next__card,
+html:root body.pcc2-theme.pcc2-l4 main#main a.ppc-next__card {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  border: 2px solid #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l4 main#main .ppc-next__card *,
+html:root body.pcc2-theme.pcc2-l4 main#main a.ppc-next__card * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* ---------- Line 4 corrections, round 2 ---------- */
+/* Breadcrumb pills and airline links in notes: gold fill text -> navy */
+html:root body.pcc2-theme.pcc2-l4 main#main#main p.crumbs a,
+html:root body.pcc2-theme.pcc2-l4 main#main#main p.crumbs a *,
+html:root body.pcc2-theme.pcc2-l4 main#main#main p a[href*="/airlines/"],
+html:root body.pcc2-theme.pcc2-l4 main#main#main p a[href*="/airlines/"] *,
+html:root body.pcc2-theme.pcc2-l4 main#main#main li a[href*="/airlines/"] {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+/* "Verified on ..." pill in the hero became sand: navy text */
+html:root body.pcc2-theme.pcc2-l4 main#main#main p.sub.verified,
+html:root body.pcc2-theme.pcc2-l4 main#main#main p.sub.verified * {
+  background-color: #f6efe1 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l4 main#main#main p.sub.verified {
+  background: #f6efe1 !important;
+}
+/* Breadcrumb links without a pill (home, English relative links) sit on the night background: gold */
+html:root body.pcc2-theme.pcc2-l4 main#main#main#main p.crumbs a:not([href*="/airlines/"]) {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
