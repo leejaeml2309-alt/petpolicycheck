@@ -2019,3 +2019,78 @@ html:root:root body.pcc2-theme.pcc2-l6 main#main .gdir > h2 {
   color: #f7f4ec !important;
   -webkit-text-fill-color: #f7f4ec !important;
 }
+
+/* ---------- Line 6 corrections, round 3 ---------- */
+/* City guide links not turned into tickets (ES, DE, FR, IT, JA, KO): dark cards -> Line 6 rose */
+html:root:root body.pcc2-theme.pcc2-l6 main#main .ht-cities > a {
+  background: #dd7698 !important;
+  background-color: #dd7698 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+}
+html:root:root body.pcc2-theme.pcc2-l6 main#main .ht-cities > a * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+/* Taxi summaries: navy border so the rose accordion stands out from the rose block */
+html:root:root body.pcc2-theme.pcc2-l6 main#main details.pt-sec {
+  border: 2px solid #0b2447 !important;
+}
+/* Grooming filter labels, status and legend sit directly on the night-blue background: keep light */
+html:root:root body.pcc2-theme.pcc2-l6 main#main .gdir-bar label,
+html:root:root body.pcc2-theme.pcc2-l6 main#main .gdir-bar label.gdir-q,
+html:root:root body.pcc2-theme.pcc2-l6 main#main p.gdir-status,
+html:root:root body.pcc2-theme.pcc2-l6 main#main p.glegend,
+html:root:root body.pcc2-theme.pcc2-l6 main#main .gdir > span,
+html:root:root body.pcc2-theme.pcc2-l6 main#main .gpartner,
+html:root:root body.pcc2-theme.pcc2-l6 main#main .gpartner * {
+  color: #edf2fa !important;
+  -webkit-text-fill-color: #edf2fa !important;
+}
+html:root:root body.pcc2-theme.pcc2-l6 main#main .gdir-bar input::placeholder {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  opacity: 1 !important;
+}
+/* Notes that became sand keep navy text (and their bold parts) */
+html:root:root body.pcc2-theme.pcc2-l6 main#main p.note,
+html:root:root body.pcc2-theme.pcc2-l6 main#main p.note * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* ---------- Line 6 corrections, round 4 ---------- */
+/* Hotel addresses on rose cards: #2b3053 reached only 4.31:1 -> navy, full opacity */
+html:root:root body.pcc2-theme.pcc2-l6 main#main p.ht-addr,
+html:root:root body.pcc2-theme.pcc2-l6 main#main p.ht-addr * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  opacity: 1 !important;
+}
+/* "Jump to a city" label on the rose quick-answer block -> navy */
+html:root:root body.pcc2-theme.pcc2-l6 main#main nav.pph-chips > span,
+html:root:root body.pcc2-theme.pcc2-l6 main#main nav.pph-chips > span * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+/* Dates in paragraphs sitting directly on the night-blue background stay light */
+html:root:root body.pcc2-theme.pcc2-l6 main#main > p:not(.note):not(.warn) > time {
+  color: #edf2fa !important;
+  -webkit-text-fill-color: #edf2fa !important;
+}
+/* Taxi accordions: nested in the rose "Full rules" block -> sand summaries with navy border */
+html:root:root body.pcc2-theme.pcc2-l6 main#main details.pt-sec > summary {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  border: 2px solid #0b2447 !important;
+  border-radius: 14px;
+}
+html:root:root body.pcc2-theme.pcc2-l6 main#main details.pt-sec[open] > summary {
+  border-radius: 14px 14px 0 0;
+}
+html:root:root body.pcc2-theme.pcc2-l6 main#main details.pt-sec {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+}
