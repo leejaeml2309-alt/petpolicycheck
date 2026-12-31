@@ -2080,3 +2080,249 @@ html:root body.pcc2-theme.pcc2-l3 main#main .ppc-ticket .ppc-ticket__body p a:no
   background: transparent !important;
   background-color: transparent !important;
 }
+
+/* ---------- Restore important information: brick red #962f24 on sand (Marc 12:24) ---------- */
+html:root:root body.pcc2-theme.pcc2-l3 main#main#main#main#main :is(
+  .bp-mark--warn,
+  .bp-badge--no,
+  .bp-badge--warn,
+  .badge.b-no,
+  .sf-pol__st--no,
+  .ppc-src__flag,
+  .tqa-warn li,
+  .cmp-cv.is-no,
+  .cmp-cv.is-bad,
+  .cmp-pill.no,
+  .cmp-verdict.bad,
+  .pcmp-b.is-bad,
+  .pcmp-mb.is-no,
+  .pcmp-mc.is-no,
+  .pcc-strict__score[data-level="high"],
+  .cmp-strict[data-level="high"],
+  .fit-no,
+  .jp-tl-warn,
+  #ppc-compare .cmp-uk b,
+  .fit-nomatch,
+  .pcc2-red,
+  .badge--no,
+  .is-banned,
+  .warn,
+  .usa-warn
+),
+html:root:root body.pcc2-theme.pcc2-l3 article.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet :is(
+  .bp-mark--warn,
+  .bp-badge--no,
+  .bp-badge--warn,
+  .badge.b-no,
+  .sf-pol__st--no,
+  .ppc-src__flag,
+  .tqa-warn li,
+  .cmp-cv.is-no,
+  .cmp-cv.is-bad,
+  .cmp-pill.no,
+  .cmp-verdict.bad,
+  .pcmp-b.is-bad,
+  .pcmp-mb.is-no,
+  .pcmp-mc.is-no,
+  .pcc-strict__score[data-level="high"],
+  .cmp-strict[data-level="high"],
+  .fit-no,
+  .jp-tl-warn,
+  #ppc-compare .cmp-uk b,
+  .fit-nomatch,
+  .pcc2-red,
+  .badge--no,
+  .is-banned,
+  .warn,
+  .usa-warn
+) {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+}
+html:root:root body.pcc2-theme.pcc2-l3 main#main#main#main#main :is(
+  .bp-mark--warn,
+  .bp-badge--no,
+  .bp-badge--warn,
+  .badge.b-no,
+  .sf-pol__st--no,
+  .ppc-src__flag,
+  .tqa-warn li,
+  .cmp-cv.is-no,
+  .cmp-cv.is-bad,
+  .cmp-pill.no,
+  .cmp-verdict.bad,
+  .pcmp-b.is-bad,
+  .pcmp-mb.is-no,
+  .pcmp-mc.is-no,
+  .pcc-strict__score[data-level="high"],
+  .cmp-strict[data-level="high"],
+  .fit-no,
+  .jp-tl-warn,
+  #ppc-compare .cmp-uk b,
+  .fit-nomatch,
+  .pcc2-red,
+  .badge--no,
+  .is-banned,
+  .warn,
+  .usa-warn
+) *:not(svg, svg *),
+html:root:root body.pcc2-theme.pcc2-l3 article.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet :is(
+  .bp-mark--warn,
+  .bp-badge--no,
+  .bp-badge--warn,
+  .badge.b-no,
+  .sf-pol__st--no,
+  .ppc-src__flag,
+  .tqa-warn li,
+  .cmp-cv.is-no,
+  .cmp-cv.is-bad,
+  .cmp-pill.no,
+  .cmp-verdict.bad,
+  .pcmp-b.is-bad,
+  .pcmp-mb.is-no,
+  .pcmp-mc.is-no,
+  .pcc-strict__score[data-level="high"],
+  .cmp-strict[data-level="high"],
+  .fit-no,
+  .jp-tl-warn,
+  #ppc-compare .cmp-uk b,
+  .fit-nomatch,
+  .pcc2-red,
+  .badge--no,
+  .is-banned,
+  .warn,
+  .usa-warn
+) *:not(svg, svg *) {
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+}
+html:root:root body.pcc2-theme.pcc2-l3 main#main#main#main#main :is(
+  .bp-mark--warn,
+  .bp-badge--no,
+  .bp-badge--warn,
+  .badge.b-no,
+  .sf-pol__st--no,
+  .ppc-src__flag,
+  .tqa-warn li,
+  .cmp-cv.is-no,
+  .cmp-cv.is-bad,
+  .cmp-pill.no,
+  .cmp-verdict.bad,
+  .pcmp-b.is-bad,
+  .pcmp-mb.is-no,
+  .pcmp-mc.is-no,
+  .pcc-strict__score[data-level="high"],
+  .cmp-strict[data-level="high"],
+  .fit-no,
+  .jp-tl-warn,
+  #ppc-compare .cmp-uk b,
+  .fit-nomatch,
+  .pcc2-red,
+  .badge--no,
+  .is-banned,
+  .warn,
+  .usa-warn
+) svg,
+html:root:root body.pcc2-theme.pcc2-l3 main#main#main#main#main :is(
+  .bp-mark--warn,
+  .bp-badge--no,
+  .bp-badge--warn,
+  .badge.b-no,
+  .sf-pol__st--no,
+  .ppc-src__flag,
+  .tqa-warn li,
+  .cmp-cv.is-no,
+  .cmp-cv.is-bad,
+  .cmp-pill.no,
+  .cmp-verdict.bad,
+  .pcmp-b.is-bad,
+  .pcmp-mb.is-no,
+  .pcmp-mc.is-no,
+  .pcc-strict__score[data-level="high"],
+  .cmp-strict[data-level="high"],
+  .fit-no,
+  .jp-tl-warn,
+  #ppc-compare .cmp-uk b,
+  .fit-nomatch,
+  .pcc2-red,
+  .badge--no,
+  .is-banned,
+  .warn,
+  .usa-warn
+) svg *,
+html:root:root body.pcc2-theme.pcc2-l3 article.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet :is(
+  .bp-mark--warn,
+  .bp-badge--no,
+  .bp-badge--warn,
+  .badge.b-no,
+  .sf-pol__st--no,
+  .ppc-src__flag,
+  .tqa-warn li,
+  .cmp-cv.is-no,
+  .cmp-cv.is-bad,
+  .cmp-pill.no,
+  .cmp-verdict.bad,
+  .pcmp-b.is-bad,
+  .pcmp-mb.is-no,
+  .pcmp-mc.is-no,
+  .pcc-strict__score[data-level="high"],
+  .cmp-strict[data-level="high"],
+  .fit-no,
+  .jp-tl-warn,
+  #ppc-compare .cmp-uk b,
+  .fit-nomatch,
+  .pcc2-red,
+  .badge--no,
+  .is-banned,
+  .warn,
+  .usa-warn
+) svg,
+html:root:root body.pcc2-theme.pcc2-l3 article.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet :is(
+  .bp-mark--warn,
+  .bp-badge--no,
+  .bp-badge--warn,
+  .badge.b-no,
+  .sf-pol__st--no,
+  .ppc-src__flag,
+  .tqa-warn li,
+  .cmp-cv.is-no,
+  .cmp-cv.is-bad,
+  .cmp-pill.no,
+  .cmp-verdict.bad,
+  .pcmp-b.is-bad,
+  .pcmp-mb.is-no,
+  .pcmp-mc.is-no,
+  .pcc-strict__score[data-level="high"],
+  .cmp-strict[data-level="high"],
+  .fit-no,
+  .jp-tl-warn,
+  #ppc-compare .cmp-uk b,
+  .fit-nomatch,
+  .pcc2-red,
+  .badge--no,
+  .is-banned,
+  .warn,
+  .usa-warn
+) svg * {
+  color: #962f24 !important;
+}
+html:root:root body.pcc2-theme.pcc2-l3 main#main#main#main#main :is(.bp-mark--warn, .tqa-warn li, .cmp-verdict.bad),
+html:root:root body.pcc2-theme.pcc2-l3 article.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet :is(.bp-mark--warn, .tqa-warn li, .cmp-verdict.bad) {
+  border-left-color: #962f24 !important;
+}
+html:root:root body.pcc2-theme.pcc2-l3 main#main#main#main#main :is(.ppc-src__flag, .cmp-cv.is-no, .cmp-cv.is-bad, .cmp-pill.no, .pcmp-b.is-bad, .pcmp-mb.is-no, .pcmp-mc.is-no, .jp-tl-warn, #ppc-compare .cmp-chip.is-no, #ppc-compare .cmp-plane.is-on.is-no),
+html:root:root body.pcc2-theme.pcc2-l3 article.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet :is(.ppc-src__flag, .cmp-cv.is-no, .cmp-cv.is-bad, .cmp-pill.no, .pcmp-b.is-bad, .pcmp-mb.is-no, .pcmp-mc.is-no, .jp-tl-warn, #ppc-compare .cmp-chip.is-no, #ppc-compare .cmp-plane.is-on.is-no) {
+  border-color: #962f24 !important;
+}
+html:root:root body.pcc2-theme.pcc2-l3 main#main#main#main#main #ppc-compare .cmp-plane.is-no .cmp-plane__dot,
+html:root:root body.pcc2-theme.pcc2-l3 article.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet.sheet #ppc-compare .cmp-plane.is-no .cmp-plane__dot {
+  background-color: #962f24 !important;
+}
+html:root:root body.pcc2-theme.pcc2-l3 main#main#main#main#main .ppc-src__flag strong {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+}
