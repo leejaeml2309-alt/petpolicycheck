@@ -1053,6 +1053,11 @@
   function nfBtn(M, c, cls) {
     var T = lab(M.lang), url = liveUrl(M, c);
     if (!url) return '';
+    if (!M.pro && c.name && c.ticket && Object.prototype.hasOwnProperty.call(c.ticket, 'bookingUrl')) {
+      if (c.ticket.bookingExact && c.ticket.bookingUrl) url = c.ticket.bookingUrl;
+      return '<a class="pcmp-cta pcmp-cta2 pcmp-nf-cta pcmp-book' + (cls || '') + '" data-booking="' + (c.ticket.bookingExact ? 'ticket' : 'search') + '" href="' + esc(url) + '" target="_blank" rel="noopener sponsored" title="' +
+        esc(bookingLabel(M, c, true) + ' · Aviasales · ' + T.newtab) + '">' + bookingLabel(M, c, false) + ' ↗</a>';
+    }
     return '<a class="pcmp-cta pcmp-cta2 pcmp-nf-cta' + (cls || '') + '" href="' + esc(url) + '" target="_blank" rel="noopener sponsored" title="' + esc(T.nf_cta + ' · ' + T.newtab) + '">' + esc(T.nf_cta) + ' ↗</a>';
   }
   function feesSum(M, x) {
@@ -1179,9 +1184,15 @@
       ((x.offUnk || x.estUnk) && v ? '<small class="pcmp-unk">' + esc(T.unv) + '</small>' : '') +
       '<small class="pcmp-sub">' + esc(x.tk ? T.tot_all : T.tot_notk) + '</small></div>';
   }
+  var BOOK_LBL = {"en": "Book with {a}", "fr": "Réserver chez {a}", "de": "Bei {a} buchen", "es": "Reservar con {a}", "it": "Prenota con {a}", "ja": "{a}で予約", "ko": "{a}에서 예약"};
+  function bookingLabel(M, c, plain) {
+    var parts = String(BOOK_LBL[M.lang] || BOOK_LBL.en).split('{a}');
+    if (plain) return parts.join(c.name || '');
+    return esc(parts[0]) + '<span translate="no">' + esc(c.name || '') + '</span>' + esc(parts.slice(1).join('{a}'));
+  }
   function ctaCell(M, c) {
     var T = lab(M.lang), k = c.ticket || {};
-    var url = M.pro ? '' : (k.url || '');
+    var url = M.pro ? '' : (k.bookingExact && k.bookingUrl ? k.bookingUrl : (k.url || ''));
     if (!url) {
       /* fallback: route search link built from the form (affiliate Aviasales on the public planner, Google Flights on the Desk) */
       var g = function (id) { var e = document.getElementById(id); return e ? String(e.value || '') : ''; };
@@ -1191,6 +1202,10 @@
     }
     if (!url) return '';
     if (M.nofare && !M.pro) return nfBtn(M, c, '');
+    if (!M.pro && c.name && Object.prototype.hasOwnProperty.call(k, 'bookingUrl')) {
+      return '<a class="pcmp-cta pcmp-cta2 pcmp-book" data-booking="' + (k.bookingExact ? 'ticket' : 'search') + '" href="' + esc(url) + '" target="_blank" rel="noopener sponsored" title="' +
+        esc(bookingLabel(M, c, true) + ' · Aviasales · ' + T.newtab) + '">' + bookingLabel(M, c, false) + ' ↗</a>';
+    }
     var lbl = M.pro ? T.cta_gf_s : T.cta_av_s;
     return '<a class="pcmp-cta pcmp-cta2" href="' + esc(url) + '" target="_blank" rel="noopener sponsored" title="' + esc((M.pro ? T.cta_gf : T.cta_av) + ' · ' + T.newtab) + '">' + esc(lbl) + ' ↗</a>';
   }
