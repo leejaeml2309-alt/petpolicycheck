@@ -2533,12 +2533,12 @@ html:root:root:root body.pcc2-theme.pcc2-l7 main#main div.sec-eyebrow span.pst {
 
 /* ---------- Line 7 corrections, round 7 ---------- */
 /* Related-guide link on news articles: line-7 green, navy text, 2px navy border */
-html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.news-article nav.news-related a,
-html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.news-article nav.news-related a span {
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.news-article nav.news-related a:not(.news-means a):not(.news-source a),
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.news-article nav.news-related a span:not(.news-means *):not(.news-source *) {
   color: #0b2447 !important;
   -webkit-text-fill-color: #0b2447 !important;
 }
-html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.news-article nav.news-related a {
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.news-article nav.news-related a:not(.news-means a):not(.news-source a) {
   background: #49ab51 !important;
   background-color: #49ab51 !important;
   border: 2px solid #0b2447 !important;
