@@ -99,7 +99,7 @@ function boot(){
  var PAST_FR={map:'Carte du monde',flight:'Avion',hotel:'Hôtel',grooming:'Toilettage',ground:'Trajets',shop:'Produits',law:'Lois',forum:'Forum',vet:'Vétérinaire',k9:'K9',service:'Chiens d’assistance',veterans:'Vétérans',adoptions:'Adoptions',news:'Actualités',b2b:'Pour les pros',Compare:'Comparer',Guides:'Guides',Updates:'Mises à jour',About:'À propos'};
  var PAST_DE={map:'Weltkarte',flight:'Fluggesellschaften',hotel:'Hotel',grooming:'Pflege',ground:'Fahrten',shop:'Produkte',law:'Gesetze',forum:'Forum',vet:'Tierarzt',k9:'K9',service:'Assistenzhunde',veterans:'Veteranen',adoptions:'Adoptionen',news:'Nachrichten',b2b:'Für Unternehmen',Compare:'Vergleich',Guides:'Leitfäden',Updates:'Neuigkeiten',About:'Über uns'};
  var PAST_JA={map:'世界地図',flight:'航空会社',hotel:'ホテル',grooming:'グルーミング',ground:'移動',shop:'製品',law:'法規',forum:'フォーラム',vet:'獣医',k9:'K9',service:'補助犬',veterans:'退役軍人',adoptions:'譲渡',news:'ニュース',b2b:'法人向け',Compare:'比較',Guides:'ガイド',Updates:'更新情報',About:'概要'};
- var PAST_KO={map:'세계 지도',flight:'항공사',hotel:'호텔',grooming:'그루밍',ground:'이동',shop:'제품',law:'규정',forum:'포럼',vet:'수의 정보',k9:'K9',service:'보조견',veterans:'베테랑',adoptions:'입양',news:'뉴스',b2b:'비즈니스',Compare:'비교',Guides:'가이드',Updates:'업데이트',About:'소개'};
+ var PAST_KO={map:'세계 지도',flight:'항공사',hotel:'호텔',grooming:'그루밍',ground:'이동',shop:'제품',law:'규정',forum:'포럼',vet:'수의 정보',k9:'K9',service:'보조견',veterans:'재향군인',adoptions:'입양',news:'뉴스',b2b:'비즈니스',Compare:'비교',Guides:'가이드',Updates:'업데이트',About:'소개'};
  /* PAST_DE and PAST_JA must be defined before locPack (otherwise DE/JA menus fall back to English). */
  var locPack=ppcLangRoot==='/it'?PAST_IT:(ppcLangRoot==='/es'?PAST_ES:(ppcLangRoot==='/fr'?PAST_FR:(ppcLangRoot==='/de'?PAST_DE:(ppcLangRoot==='/ja'?PAST_JA:(ppcLangRoot==='/ko'?PAST_KO:null)))));
  var plab=function(en,key){return locPack&&locPack[key||en]?locPack[key||en]:en;};
@@ -112,7 +112,7 @@ function boot(){
  var CAT={map:['World map','Mappa del mondo','Mapa mundial','Carte du monde','Weltkarte','世界地図','세계 지도'],law:['Laws','Norme','Leyes','Lois','Gesetze','法規','규정'],vet:['Vet','Veterinario','Veterinario','Vétérinaire','Tierarzt','獣医','수의 정보'],
    flight:['Plane','Aereo','Avión','Avion','Flug','フライト','항공사'],hotel:['Hotel','Hotel','Hotel','Hôtel','Hotel','ホテル','호텔'],grooming:['Grooming','Toelettatura','Peluquería','Toilettage','Pflege','グルーミング','그루밍'],
    shop:['Products','Prodotti','Productos','Produits','Produkte','製品','제품'],ground:['Rides','Trasferimenti','Traslados','Trajets','Fahrten','移動','이동'],forum:['Forum','Forum','Foro','Forum','Forum','フォーラム','포럼'],
-   k9:['K9','K9','K9','K9','K9','K9','K9'],service:['Service dogs','Cani di servizio','Perros de servicio','Chiens d’assistance','Assistenzhunde','補助犬','보조견'],veterans:['Veterans','Veterani','Veteranos','Vétérans','Veteranen','退役軍人','베테랑'],
+   k9:['K9','K9','K9','K9','K9','K9','K9'],service:['Service dogs','Cani di servizio','Perros de servicio','Chiens d’assistance','Assistenzhunde','補助犬','보조견'],veterans:['Veterans','Veterani','Veteranos','Vétérans','Veteranen','退役軍人','재향군인','베테랑'],
    adoptions:['Adoptions','Adozioni','Adopciones','Adoptions','Adoptionen','譲渡','입양'],
    news:['News','Notizie','Noticias','Actualités','Nachrichten','ニュース','뉴스'],
    b2b:['For Business','Per le aziende','Para empresas','Pour les pros','Für Unternehmen','法人向け','비즈니스']};
