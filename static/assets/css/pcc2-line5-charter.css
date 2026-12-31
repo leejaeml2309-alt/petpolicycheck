@@ -1857,3 +1857,28 @@ html:root:root body.pcc2-theme.pcc2-l5 main#main#main .pj4-chips button[data-f][
 html:root body.pcc2-theme.pcc2-l5 main#main#main nav.ppc-rel {
   margin-top: 16px !important;
 }
+
+/* ---------- Line 5 corrections, round 9: remaining indistinguishable controls ---------- */
+html:root:root body.pcc2-theme.pcc2-l5 main#main#main details.g-size > summary,
+html:root:root body.pcc2-theme.pcc2-l5 main#main#main:not(.pj9) div.faq > details > summary {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 1px solid #0b2447 !important;
+  padding: 6px 10px;
+  box-sizing: border-box;
+}
+html:root:root body.pcc2-theme.pcc2-l5 main#main#main aside.plink-callout .plink-row a.plink--route[href="usa-mexico.html"] {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+  box-sizing: border-box;
+}
+html:root:root body.pcc2-theme.pcc2-l5 main#main#main section.tp-pro a {
+  border: 2px solid #0b2447 !important;
+  box-sizing: border-box;
+}
