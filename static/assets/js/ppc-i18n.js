@@ -212,7 +212,8 @@
       if (!copy) return;
       var link = p.querySelector('a[href*="terms"]');
       var termsHref = (link && link.getAttribute('href')) || fallbackHref || '/terms.html';
-      /* 20261202es1: on /es/ pages keep the (English) Terms link pointing at the /es/ Terms page */
+      /* 20261231ko: /ko/ pages are fully translated too (same rule). */
+    /* 20261202es1: on /es/ pages keep the (English) Terms link pointing at the /es/ Terms page */
       if (/^\/es\//.test(location.pathname) && /^\/terms\.html/.test(termsHref)) termsHref = '/es' + termsHref;
       var affHtml = aff ? '<span data-i18n="site.foot.aff">' + aff + '</span> ' : '';
       var termsHtml = '<a href="' + termsHref + '">Terms</a>';
@@ -248,7 +249,7 @@
     var existing = document.getElementById('ppc-ref-notice');
     /* /ja/ pages are fully translated: the 'stays in reference English' notice would be wrong there. */
     /* 20261202es1: /es/ pages are now fully translated too — same rule as /ja/. */
-    if (L === 'en' || L === 'it' || ppcPathLocale() === 'ja' || ppcPathLocale() === 'es' || !isLongForm()) {
+    if (L === 'en' || L === 'it' || ppcPathLocale() === 'ja' || ppcPathLocale() === 'es' || ppcPathLocale() === 'ko' || !isLongForm()) {
       if (existing) existing.remove();
       return;
     }
