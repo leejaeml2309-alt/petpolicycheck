@@ -1,0 +1,13 @@
+/* Trains station on the USA guide: only the Amtrak list box takes Line 6 rose. */
+@media screen {
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) > div.usa-train,
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) > div.usa-train::after {
+  background-color: #dd7698 !important;
+  background-image: none !important;
+}
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) > div.usa-train,
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) > div.usa-train *:not(svg):not(svg *) {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+}

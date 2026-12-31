@@ -1,0 +1,236 @@
+/* Harmonised line-colour backgrounds, approved 19:07 rule. */
+@media screen {
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-prod-subnav,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-rel,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main div.ppc-us-wrap,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main aside.reco,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.ppc-src,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.ppc-next,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main div.pj7-cta {
+  background: #d98236 !important;
+  background-color: #d98236 !important;
+  background-image: none !important;
+  border-radius: 12px;
+  border: 2px solid #e8c468 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-prod-subnav::after,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-rel::after,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main div.ppc-us-wrap::after,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main aside.reco::after,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.ppc-src::after,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.ppc-next::after,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main div.pj7-cta::after {
+  background: #d98236 !important;
+  background-color: #d98236 !important;
+  background-image: none !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-prod-subnav,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-rel,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main div.ppc-us-wrap,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main aside.reco,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.ppc-src,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.ppc-next,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main div.pj7-cta,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-prod-subnav *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-rel *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main div.ppc-us-wrap *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main aside.reco *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.ppc-src *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.ppc-next *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main div.pj7-cta *:not(svg):not(svg *) {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main div.pj7-cta {
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.ppc-src ol,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.ppc-src li,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.ppc-src li * {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-prod-subnav :is(table,thead,tbody,tfoot,tr,th,td),
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-rel :is(table,thead,tbody,tfoot,tr,th,td),
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main div.ppc-us-wrap :is(table,thead,tbody,tfoot,tr,th,td),
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main aside.reco :is(table,thead,tbody,tfoot,tr,th,td),
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.ppc-src :is(table,thead,tbody,tfoot,tr,th,td),
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.ppc-next :is(table,thead,tbody,tfoot,tr,th,td),
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main div.pj7-cta :is(table,thead,tbody,tfoot,tr,th,td) {
+  background: #d98236 !important;
+  background-color: #d98236 !important;
+  background-image: none !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-prod-subnav :is(th,td),
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-rel :is(th,td),
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main div.ppc-us-wrap :is(th,td),
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main aside.reco :is(th,td),
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.ppc-src :is(th,td),
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.ppc-next :is(th,td),
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main div.pj7-cta :is(th,td) {
+  border-bottom: 1px solid rgba(11,36,71,.6) !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-prod-subnav thead th,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-rel thead th,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main div.ppc-us-wrap thead th,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main aside.reco thead th,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.ppc-src thead th,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.ppc-next thead th,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main div.pj7-cta thead th {
+  border-bottom: 2px solid #0b2447 !important;
+  font-weight: 800 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main p.pj7-eyebrow {
+  background: #d98236 !important;
+  background-color: #d98236 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main .ppc-src__flag,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main .warn {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+  padding: 8px 10px !important;
+  border-radius: 6px;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main .ppc-src__flag *,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main .warn * {
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-prod-subnav a,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main div.pj7-cta a,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-rel a.ppc-rel__chip,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main a.ppc-next__card {
+  background: #d98236 !important;
+  background-color: #d98236 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+  box-sizing: border-box !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-prod-subnav a *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main div.pj7-cta a *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-rel a.ppc-rel__chip *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main a.ppc-next__card *:not(svg):not(svg *) {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-prod-subnav a svg,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main div.pj7-cta a svg,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-rel a.ppc-rel__chip svg,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main a.ppc-next__card svg {
+  fill: currentColor !important;
+  color: #0b2447 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-prod-subnav a[aria-current=page],
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-prod-subnav a.is-on {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+  font-weight: 800 !important;
+  box-shadow: inset 0 -3px 0 #0b2447 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main input:not([type=checkbox]):not([type=radio]):not([type=hidden]),
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main select,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main textarea {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+  border-radius: 6px !important;
+  box-sizing: border-box;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main ::placeholder {
+  color: #3d4f68 !important;
+  -webkit-text-fill-color: #3d4f68 !important;
+  opacity: 1 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main input:focus,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main select:focus,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main textarea:focus {
+  outline: 3px solid #0b2447 !important;
+  outline-offset: 2px;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main option {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main :is(nav.ppc-prod-subnav,nav.ppc-rel,div.pj7-cta,section.ppc-next) a[href*="/airlines/"] {
+  background: #98c6cc !important;
+  background-color: #98c6cc !important;
+  background-image: none !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main a.ppc-next__card {
+  height: 100% !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main :has(> a.ppc-next__card) {
+  align-items: stretch !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main div.ppc-us-wrap table a {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  background: transparent !important;
+  text-decoration: underline !important;
+}
+}
+
+/* Remaining first-level verification note and navigation spacing. */
+@media screen {
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.pj7-hero p.verified,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.pj7-hero p.verified:not([data-none]) {
+ background: #d98236 !important; background-color: #d98236 !important; background-image: none !important;
+ color: #0b2447 !important; -webkit-text-fill-color: #0b2447 !important;
+ border-radius: 12px !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.pj7-hero p.verified *:not(svg):not(svg *) {
+ color: #0b2447 !important; -webkit-text-fill-color: #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-rel {
+ padding: 12px 16px !important; gap: 8px !important; align-items: center !important; justify-content: center !important;
+ box-sizing: border-box !important; min-height: 56px !important; height: auto !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-prod-subnav {
+ padding: 12px 16px !important;
+}
+}
