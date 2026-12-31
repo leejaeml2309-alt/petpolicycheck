@@ -1514,3 +1514,293 @@ html:root body.pcc2-theme.pcc2-l5 main#main .tqa-cta a {
   border: 2px solid #0b2447 !important;
   outline: none !important;
 }
+
+/* ---------- Line 5 corrections, round 1 ---------- */
+/* Large blocks that stayed cream or dark -> Line 5 teal #2aa7a1 */
+html:root body.pcc2-theme.pcc2-l5 main#main section.pj4-card::after,
+html:root body.pcc2-theme.pcc2-l5 main#main div.ppc-cat-header::after,
+html:root body.pcc2-theme.pcc2-l5 main#main p.ppc-glance::after,
+html:root body.pcc2-theme.pcc2-l5 main#main p.ppc-fit-summary::after,
+html:root body.pcc2-theme.pcc2-l5 main#main p.ppc-amazon-sizes::after,
+html:root body.pcc2-theme.pcc2-l5 main#main nav.ppc-rel::after,
+html:root body.pcc2-theme.pcc2-l5 main#main .ck-hero::after,
+html:root body.pcc2-theme.pcc2-l5 main#main details.tqa-more::after {
+  background: #2aa7a1 !important;
+}
+html:root body.pcc2-theme.pcc2-l5 main#main div.checklist,
+html:root body.pcc2-theme.pcc2-l5 main#main article.ht-card,
+html:root body.pcc2-theme.pcc2-l5 main#main section.tp-pro,
+html:root body.pcc2-theme.pcc2-l5 main#main p.g-disc {
+  background: #2aa7a1 !important;
+  background-color: #2aa7a1 !important;
+  background-image: none !important;
+}
+
+/* Nested cards: sand #f6efe1 */
+html:root body.pcc2-theme.pcc2-l5 main#main a.pj4-door.ppc-door::after {
+  background: #f6efe1 !important;
+}
+html:root body.pcc2-theme.pcc2-l5 main#main article.g-card,
+html:root body.pcc2-theme.pcc2-l5 main#main li.g-seller,
+html:root body.pcc2-theme.pcc2-l5 main#main p.g-tip,
+html:root body.pcc2-theme.pcc2-l5 main#main article.tp-card {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+}
+
+/* Text inside recoloured panels: navy */
+html:root body.pcc2-theme.pcc2-l5 main#main p.ppc-glance,
+html:root body.pcc2-theme.pcc2-l5 main#main p.ppc-glance *,
+html:root body.pcc2-theme.pcc2-l5 main#main p.ppc-fit-summary,
+html:root body.pcc2-theme.pcc2-l5 main#main p.ppc-fit-summary *,
+html:root body.pcc2-theme.pcc2-l5 main#main p.ppc-amazon-sizes,
+html:root body.pcc2-theme.pcc2-l5 main#main p.ppc-amazon-sizes *,
+html:root body.pcc2-theme.pcc2-l5 main#main nav.ppc-rel .ppc-rel__lbl,
+html:root body.pcc2-theme.pcc2-l5 main#main .ppc-ticket__title,
+html:root body.pcc2-theme.pcc2-l5 main#main .ppc-ticket__title *,
+html:root body.pcc2-theme.pcc2-l5 main#main .ppc-door-desc,
+html:root body.pcc2-theme.pcc2-l5 main#main .ppc-door-desc *,
+html:root body.pcc2-theme.pcc2-l5 main#main .ppc-door-count,
+html:root body.pcc2-theme.pcc2-l5 main#main .ppc-subcat-count,
+html:root body.pcc2-theme.pcc2-l5 main#main .ppc-cat-header h1,
+html:root body.pcc2-theme.pcc2-l5 main#main .ppc-cat-header h1 *,
+html:root body.pcc2-theme.pcc2-l5 main#main .pj7-bridge-k,
+html:root body.pcc2-theme.pcc2-l5 main#main .pj7-bridge-a,
+html:root body.pcc2-theme.pcc2-l5 main#main .pj7-bridge-v,
+html:root body.pcc2-theme.pcc2-l5 main#main p.tp-kicker,
+html:root body.pcc2-theme.pcc2-l5 main#main article.g-card,
+html:root body.pcc2-theme.pcc2-l5 main#main article.g-card *,
+html:root body.pcc2-theme.pcc2-l5 main#main div.checklist,
+html:root body.pcc2-theme.pcc2-l5 main#main div.checklist *,
+html:root body.pcc2-theme.pcc2-l5 main#main article.ht-card,
+html:root body.pcc2-theme.pcc2-l5 main#main article.ht-card *,
+html:root body.pcc2-theme.pcc2-l5 main#main section.tp-pro,
+html:root body.pcc2-theme.pcc2-l5 main#main section.tp-pro * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* Line eyebrow badges: official teal #3e8e8a -> Line 5 teal so navy passes */
+html:root body.pcc2-theme.pcc2-l5 main#main p.pj7-eyebrow,
+html:root body.pcc2-theme.pcc2-l5 main#main p.pj4-eyebrow,
+html:root body.pcc2-theme.pcc2-l5 main#main p.tp-eyebrow,
+html:root body.pcc2-theme.pcc2-l5 main#main p.tqa-eyebrow,
+html:root body.pcc2-theme.pcc2-l5 main#main span.tqa-tag,
+html:root body.pcc2-theme.pcc2-l5 main#main .pj7-eyebrow,
+html:root body.pcc2-theme.pcc2-l5 main#main div.sec-eyebrow {
+  background: #2aa7a1 !important;
+  background-color: #2aa7a1 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l5 main#main p.pj7-eyebrow *,
+html:root body.pcc2-theme.pcc2-l5 main#main p.pj4-eyebrow *,
+html:root body.pcc2-theme.pcc2-l5 main#main p.tp-eyebrow * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* Dark buttons and chips -> light, navy text, 2px navy border */
+html:root body.pcc2-theme.pcc2-l5 main#main div.pj4-pills a,
+html:root body.pcc2-theme.pcc2-l5 main#main .pj4-ovs a,
+html:root body.pcc2-theme.pcc2-l5 main#main a.pj4-btn.alt,
+html:root body.pcc2-theme.pcc2-l5 main#main span.pj4-tag,
+html:root body.pcc2-theme.pcc2-l5 main#main a.tp-cta,
+html:root body.pcc2-theme.pcc2-l5 main#main span.pj4-door-cta,
+html:root body.pcc2-theme.pcc2-l5 main#main span.ppc-ticket__cta,
+html:root body.pcc2-theme.pcc2-l5 main#main button.tp-carousel-btn,
+html:root body.pcc2-theme.pcc2-l5 main#main span.tp-sign {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l5 main#main button.tp-carousel-btn::before {
+  background: #f6efe1 !important;
+}
+html:root body.pcc2-theme.pcc2-l5 main#main div.pj4-pills a *,
+html:root body.pcc2-theme.pcc2-l5 main#main .pj4-ovs a *,
+html:root body.pcc2-theme.pcc2-l5 main#main a.pj4-btn.alt *,
+html:root body.pcc2-theme.pcc2-l5 main#main a.tp-cta *,
+html:root body.pcc2-theme.pcc2-l5 main#main span.pj4-door-cta *,
+html:root body.pcc2-theme.pcc2-l5 main#main span.ppc-ticket__cta *,
+html:root body.pcc2-theme.pcc2-l5 main#main span.ppc-ticket__cta span,
+html:root body.pcc2-theme.pcc2-l5 main#main span.ppc-ticket__arrow {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l5 main#main span.ppc-ticket__cta,
+html:root body.pcc2-theme.pcc2-l5 main#main span.ppc-ticket__cta span,
+html:root body.pcc2-theme.pcc2-l5 main#main span.ppc-ticket__arrow {
+  background: #2aa7a1 !important;
+  background-color: #2aa7a1 !important;
+}
+
+/* Fit status chips: sand fill; "no" keeps brick red text */
+html:root body.pcc2-theme.pcc2-l5 main#main span.fit-ok,
+html:root body.pcc2-theme.pcc2-l5 main#main span.fit-mid,
+html:root body.pcc2-theme.pcc2-l5 main#main span.fit-no {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 1px solid #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l5 main#main span.fit-no {
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+  border-color: #962f24 !important;
+}
+
+/* ---------- Line 5 corrections, round 2 ---------- */
+/* Dark gradient route sections and link blocks -> Line 5 teal */
+html:root body.pcc2-theme.pcc2-l5 main#main section.pj5-sec,
+html:root body.pcc2-theme.pcc2-l5 main#main div.ppc-links {
+  background: #2aa7a1 !important;
+  background-color: #2aa7a1 !important;
+  background-image: none !important;
+}
+html:root body.pcc2-theme.pcc2-l5 main#main section.pj5-sec,
+html:root body.pcc2-theme.pcc2-l5 main#main section.pj5-sec *,
+html:root body.pcc2-theme.pcc2-l5 main#main div.ppc-links,
+html:root body.pcc2-theme.pcc2-l5 main#main div.ppc-links *,
+html:root body.pcc2-theme.pcc2-l5 main#main p.ht-sub,
+html:root body.pcc2-theme.pcc2-l5 main#main div.sec-eyebrow span,
+html:root body.pcc2-theme.pcc2-l5 main#main div.sec-eyebrow *,
+html:root body.pcc2-theme.pcc2-l5 main#main nav.ppc-rel span.ppc-rel__lbl,
+html:root body.pcc2-theme.pcc2-l5 main#main p.ppc-amazon-sizes a,
+html:root body.pcc2-theme.pcc2-l5 main#main p.ppc-amazon-sizes a *,
+html:root body.pcc2-theme.pcc2-l5 main#main button.tp-carousel-btn,
+html:root body.pcc2-theme.pcc2-l5 main#main button.tp-carousel-btn *,
+html:root body.pcc2-theme.pcc2-l5 main#main button.tp-carousel-btn span {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+/* Text sitting directly on the night-blue page background stays light */
+html:root body.pcc2-theme.pcc2-l5 main#main section.pj4-hero p.pj4-sub,
+html:root body.pcc2-theme.pcc2-l5 main#main section.pj4-hero p.pj4-sub *,
+html:root body.pcc2-theme.pcc2-l5 main#main section.tp-hero p.tp-sub,
+html:root body.pcc2-theme.pcc2-l5 main#main section.tp-hero p.tp-sub *,
+html:root body.pcc2-theme.pcc2-l5 main#main h2.tp-carousel-title,
+html:root body.pcc2-theme.pcc2-l5 main#main section.wrap > p.eyebrow,
+html:root body.pcc2-theme.pcc2-l5 main#main section.wrap h2,
+html:root body.pcc2-theme.pcc2-l5 main#main section.wrap p.disc,
+html:root body.pcc2-theme.pcc2-l5 main#main section.wrap p.disc *,
+html:root body.pcc2-theme.pcc2-l5 main#main section.wrap > p > a {
+  color: #edf2fa !important;
+  -webkit-text-fill-color: #edf2fa !important;
+}
+html:root body.pcc2-theme.pcc2-l5 main#main section.wrap > p > a {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+
+/* ---------- Line 5 corrections, round 3 ---------- */
+html:root body.pcc2-theme.pcc2-l5 main#main#main article.ht-card p.ht-sub,
+html:root body.pcc2-theme.pcc2-l5 main#main#main article.ht-card p.ht-sub *,
+html:root body.pcc2-theme.pcc2-l5 main#main#main button.tp-carousel-btn.tp-carousel-btn span,
+html:root body.pcc2-theme.pcc2-l5 main#main#main div.tp-carousel-nav button.tp-carousel-btn span,
+html:root body.pcc2-theme.pcc2-l5 main#main#main section.wrap div.card h2,
+html:root body.pcc2-theme.pcc2-l5 main#main#main section.wrap div.card h2 *,
+html:root body.pcc2-theme.pcc2-l5 main#main#main a.btn,
+html:root body.pcc2-theme.pcc2-l5 main#main#main a.btn.ghost,
+html:root body.pcc2-theme.pcc2-l5 main#main#main a.btn *,
+html:root body.pcc2-theme.pcc2-l5 main#main#main p.g-disc,
+html:root body.pcc2-theme.pcc2-l5 main#main#main p.g-disc *,
+html:root body.pcc2-theme.pcc2-l5 main#main#main p.g-disc strong {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l5 main#main#main a.btn,
+html:root body.pcc2-theme.pcc2-l5 main#main#main a.btn.ghost {
+  border: 2px solid #0b2447 !important;
+}
+
+/* ---------- Line 5 corrections, round 4: opacity ---------- */
+html:root body.pcc2-theme.pcc2-l5 main#main#main article.ht-card p.ht-sub {
+  opacity: 1 !important;
+}
+html:root body.pcc2-theme.pcc2-l5 main#main#main button.tp-carousel-btn:disabled,
+html:root body.pcc2-theme.pcc2-l5 main#main#main button.tp-carousel-btn:disabled span {
+  opacity: 1 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+/* Planning tools hero link sits on the night background */
+html:root body.pcc2-theme.pcc2-l5 main#main#main header.tp-hero p.sub a,
+html:root body.pcc2-theme.pcc2-l5 main#main#main header.tp-hero p.sub {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+
+
+/* ---------- Line 5 corrections, round 5 ---------- */
+/* Route lists and link headings directly on the night-blue background stay light */
+html:root body.pcc2-theme.pcc2-l5 main#main#main > ol,
+html:root body.pcc2-theme.pcc2-l5 main#main#main > ol *,
+html:root body.pcc2-theme.pcc2-l5 main#main#main > h2,
+html:root body.pcc2-theme.pcc2-l5 main#main#main > h3,
+html:root body.pcc2-theme.pcc2-l5 main#main#main > div:not([class]) > h3,
+html:root body.pcc2-theme.pcc2-l5 main#main#main > div:not([class]) > a {
+  color: #edf2fa !important;
+  -webkit-text-fill-color: #edf2fa !important;
+}
+html:root body.pcc2-theme.pcc2-l5 main#main#main > ol a,
+html:root body.pcc2-theme.pcc2-l5 main#main#main > div:not([class]) > a {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+/* Hotel card footer dates: full opacity */
+html:root body.pcc2-theme.pcc2-l5 main#main#main article.ht-card p.ht-foot,
+html:root body.pcc2-theme.pcc2-l5 main#main#main article.ht-card p.ht-foot *,
+html:root body.pcc2-theme.pcc2-l5 main#main#main article.ht-card .small,
+html:root body.pcc2-theme.pcc2-l5 main#main#main article.ht-card time {
+  opacity: 1 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+/* Product comparison tables: header row sand, navy text */
+html:root body.pcc2-theme.pcc2-l5 main#main#main table.cmp thead th,
+html:root body.pcc2-theme.pcc2-l5 main#main#main table.cmp thead td,
+html:root body.pcc2-theme.pcc2-l5 main#main#main table.facts th,
+html:root body.pcc2-theme.pcc2-l5 main#main#main table.facts td {
+  background: #efe4c8 !important;
+  background-color: #efe4c8 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root body.pcc2-theme.pcc2-l5 main#main#main table.cmp td a,
+html:root body.pcc2-theme.pcc2-l5 main#main#main table.cmp td a * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+/* Hero date line on the dark hero stays light */
+html:root body.pcc2-theme.pcc2-l5 main#main#main section.tqa-hero p.tqa-sub,
+html:root body.pcc2-theme.pcc2-l5 main#main#main section.tqa-hero p.tqa-sub *,
+html:root body.pcc2-theme.pcc2-l5 main#main#main section.tqa-hero time {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+/* Gifts hero: orange panel, navy text */
+html:root body.pcc2-theme.pcc2-l5 main#main#main section.g-hero,
+html:root body.pcc2-theme.pcc2-l5 main#main#main section.g-hero *,
+html:root body.pcc2-theme.pcc2-l5 main#main#main section.g-hero h1#g-title,
+html:root body.pcc2-theme.pcc2-l5 main#main#main section.g-hero p.g-eyebrow {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* ---------- Line 5 corrections, round 6 ---------- */
+html:root body.pcc2-theme.pcc2-l5 main#main#main > div:not([class]) li a,
+html:root body.pcc2-theme.pcc2-l5 main#main#main > div:not([class]) li a *,
+html:root body.pcc2-theme.pcc2-l5 main#main#main > h3 a,
+html:root body.pcc2-theme.pcc2-l5 main#main#main > h3 a * {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+html:root body.pcc2-theme.pcc2-l5 main#main#main section.g-hero p.g-eyebrow {
+  opacity: 1 !important;
+}
