@@ -1057,6 +1057,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       var best = cands[slug][0];
       cands[slug].forEach(function (c) { if (c !== best && better(c, best)) best = c; });
       var f = {}, k; for (k in best.f) f[k] = best.f[k];
+      f.aviasales_original_url = best.f.url || '';
       f.url = searchUrl || f.url;
       f.nearby_airport = !sameAirport(f);
       f.seen_dm = fareSeenDM(f.collected_at);
@@ -1450,6 +1451,36 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   }
   function moneyFmt(v) { return usd(v); }
   var FEE_RX = /\b(USD|AUD|EUR|JPY|KRW|PHP|INR|THB|CAD|MXN|NZD|GBP|fee|fees)\b|[$€£¥₩]/i;
+  /* 01/01/2027 08:15 (Marc): booking always goes through Aviasales with our affiliate marker. */
+  function cachedAviasalesTicket(f) {
+    if (!f || !(f.price > 0) || f.exact_dates !== true || st.cls !== 'economy') return '';
+    if (st.date && f.departure_at && String(f.departure_at).slice(0, 10) !== st.date) return '';
+    if (st.retdate && f.return_at && String(f.return_at).slice(0, 10) !== st.retdate) return '';
+    function target(value, explicit) {
+      if (typeof value !== 'string' || !value) return '';
+      try {
+        var raw = value.trim();
+        if (/[\\\u0000-\u001f]/.test(raw)) return '';
+        var u;
+        if (raw.charAt(0) === '/' && raw.charAt(1) !== '/') u = new URL('https://www.aviasales.com' + raw);
+        else {
+          u = new URL(raw);
+          if (u.protocol === 'https:' && u.hostname === 'tp.media' && u.pathname === '/r') u = new URL(u.searchParams.get('u') || '');
+        }
+        if (u.protocol !== 'https:' || (u.hostname !== 'www.aviasales.com' && u.hostname !== 'aviasales.com') || u.username || u.password) return '';
+        if (!explicit) {
+          /* The current public backend returns a general search in url; only detailed links identify a ticket. */
+          var generic = /^\/search\/[A-Z]{3}(?:\d{4})?[A-Z]{3}(?:\d{4})?\d*\/?$/i.test(u.pathname);
+          if (generic && !u.hash && !(u.search && /[?&](?:t|ticket|flight|flight_number)=/i.test(u.search))) return '';
+          if (!generic && u.pathname.indexOf('/search/') !== 0 && u.pathname.indexOf('/booking') !== 0) return '';
+        }
+        return 'https://www.aviasales.com' + u.pathname + u.search + u.hash;
+      } catch (e) { return ''; }
+    }
+    var dest = target(f.link, true) || target(f.aviasales_original_url || f.url, false);
+    return dest ? 'https://tp.media/r?marker=793434&p=4114&u=' + encodeURIComponent(dest) + '&campaign_id=100&trs=588802' : '';
+  }
+
   function colModel(slug, res, CL) {
     var T = window.PCCCompare.labels(LANG), c = CL[slug] || classifyPair(slug), a = AIR[slug], PF = pairFees(slug), ZF = zfee(slug);
     var dset = pairAirlines().direct;
@@ -1489,6 +1520,22 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
         url: fallbackUrl, outTimes: tt(lo.depart_local, lo.arrive_local), inTimes: li ? tt(li.depart_local, li.arrive_local) : '' };
       var stops = Math.max(lo.stops || 0, li ? (li.stops || 0) : 0);
       head.liveRoute = { nonstop: stops === 0, stops: stops, via: (lo.via || []).concat(li && li.via ? li.via : []).filter(function (v, i, arr) { return arr.indexOf(v) === i; }) };
+    }
+    /* Use only the cached Aviasales fare for this airline; never take a booking link from Ignav. */
+    var bookingFare = res && res.status === 'ok' ? (res.per_airline ? res.per_airline[slug] : (res.fare && res.fare.airline_slug === slug ? res.fare : null)) : null;
+    var bookingExact = cachedAviasalesTicket(bookingFare);
+    if (bookingExact && ticket.live && bookingFare) {
+      var shown = confirmedFareRoute(slug, res);
+      var liveOut = lf && lf.outbound || {};
+      if (bookingFare.origin_airport && liveOut.from && bookingFare.origin_airport !== liveOut.from) bookingExact = '';
+      if (bookingFare.destination_airport && liveOut.to && bookingFare.destination_airport !== liveOut.to) bookingExact = '';
+      if (shown && typeof bookingFare.transfers === 'number' && shown.stops != null && liveOut.stops != null && bookingFare.transfers !== liveOut.stops) bookingExact = '';
+      if (shown && typeof bookingFare.transfers === 'number' && shown.nonstop !== (bookingFare.transfers === 0)) bookingExact = '';
+    }
+    if (st.cls === 'economy' && ticket) {
+      var generalBooking = fallbackUrl || (window.PCCCompare.aviasalesUrl ? window.PCCCompare.aviasalesUrl(st.from, st.arr || '', st.date, st.retdate) : (ticket.url || ''));
+      ticket.bookingUrl = bookingExact || generalBooking;
+      ticket.bookingExact = !!bookingExact;
     }
     var confirmed = confirmedFareRoute(slug, res);
     if (confirmed) {
