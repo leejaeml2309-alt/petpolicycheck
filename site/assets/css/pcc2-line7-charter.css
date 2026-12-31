@@ -2159,7 +2159,7 @@ html:root:root:root body.pcc2-theme.pcc2-l7 main#main section.pj3-hero h1 {
 }
 /* News article: text sitting directly on the night-blue page background stays light */
 html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.news-article,
-html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.news-article :is(p,li,h2,h3,span,strong,em,time,div):not(.news-means *):not(.news-source *):not(.news-date *),
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.news-article :is(p,li,h2,h3,span,strong,em,time,div):not(.news-means *):not(.news-source *):not(.news-date *):not(.news-badge):not(.news-badge *),
 html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.news-article a:not(.news-means a):not(.news-source a),
 html:root:root:root body.pcc2-theme.pcc2-l7 main#main p.news-back,
 html:root:root:root body.pcc2-theme.pcc2-l7 main#main p.news-back a {
@@ -2433,4 +2433,107 @@ html:root:root:root body.pcc2-theme.pcc2-l7 main#main .warn,
 html:root:root:root body.pcc2-theme.pcc2-l7 main#main .warn * {
   color: #962f24 !important;
   -webkit-text-fill-color: #962f24 !important;
+}
+
+/* ---------- Line 7 corrections, round 4 ---------- */
+/* Field guide dark chips -> sand + navy */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery span.chip,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery span.chip.off,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery span.kindtag {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 1.5px solid #0b2447 !important;
+}
+
+/* ---------- Line 7 corrections, round 5 ---------- */
+/* Video time labels and play buttons sit on the dark video illustration: keep light */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery .v916 span.tm,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery .v916 .pbar,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery .v916 .pbar * {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+/* Forum eyebrow pill: sand + navy */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main p.pj3-eyebrow,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main p.pj3-eyebrow * {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+/* Search placeholder */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main input::placeholder,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery input::placeholder {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  opacity: .8 !important;
+}
+/* News article category badges: sand + navy */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.news-article span.news-badge,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.news-article span.news-badge * {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 1.5px solid #0b2447 !important;
+}
+/* Topic chips on the night background -> sand + navy */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main a.ftopic {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+}
+/* Footer inside main (KO stories): keep its light text */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main footer.foot,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main footer.foot * {
+  color: #c9d3e3 !important;
+  -webkit-text-fill-color: #c9d3e3 !important;
+}
+/* Post page loading text on the night background stays light */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main div#fpost-static > p.small,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main div#forum p.small {
+  color: #edf2fa !important;
+  -webkit-text-fill-color: #edf2fa !important;
+}
+/* News update box: first-level block -> Line 7 green, navy text */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main div.news-means {
+  background: #49ab51 !important;
+  background-color: #49ab51 !important;
+  background-image: none !important;
+  border-radius: 14px;
+  padding: 18px 22px;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main div.news-means,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.news-article div.news-means :is(p,li,h2,h3,span,strong,em,time,div,a) {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* ---------- Line 7 corrections, round 6 ---------- */
+/* KO stories: the page footer is nested in a story quote by the source markup; keep its light text */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard blockquote.squote footer.foot,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard blockquote.squote footer.foot *,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard blockquote.squote footer.foot a {
+  color: #c9d3e3 !important;
+  -webkit-text-fill-color: #c9d3e3 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard blockquote.squote footer.foot,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard blockquote.squote footer.foot div,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard blockquote.squote footer.foot p {
+  background: transparent !important;
+}
+/* News eyebrow icon tile */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main div.sec-eyebrow span.pst,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main div.sec-eyebrow span.pst * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main div.sec-eyebrow span.pst {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
 }
