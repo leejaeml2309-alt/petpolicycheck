@@ -730,6 +730,13 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     }
     return '<span class="pl2-v ' + BADGE[r.v] + '">' + esc(t('v.' + r.v)) + '</span>';
   }
+  function plannerFeeSource(slug, z) {
+    if (!z || !z.source) {
+      if (slug === 'turkish') return 'https://www.turkishairlines.com/en-int/any-questions/traveling-with-pets/fees-for-carrying-pets/';
+      return '';
+    }
+    return /^https?:\/\//.test(z.source) ? z.source : '';
+  }
   function airlineTable(slugs, sel, info, isDirect, syncRoutes) {
     if (!slugs.length) return '';
     /* PCC 2.0 Lot 2: sort verified/accepted airlines strictly ahead of unverified/To verify rows */
@@ -768,7 +775,9 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
         (metaBits.length ? '<div class="pl2-air-meta">' + metaBits.join('') + '</div>' : '') + '</div></td>' +
         '<td data-l="' + esc(t('col.verdict')) + '">' + verdictHtml(slug, r) + '</td>' +
         '<td data-l="' + col3Head + '">' + (hc ? holdCell : cabinRule) + '</td>' +
-        '<td data-l="' + esc(t('col.fee')) + '">' + esc(fee) + '</td></tr>';
+        '<td data-l="' + esc(t('col.fee')) + '">' + esc(fee) +
+        ((slug === 'turkish' || feeDisplay(zf).multiCurrency) && plannerFeeSource(slug, zf) ? '<a class="pl2-fee-source" href="' + esc(plannerFeeSource(slug, zf)) + '" target="_blank" rel="noopener">' + esc(t('x.source')) + '</a>' : '') +
+        '</td></tr>';
     });
     return h + '</tbody></table>';
   }
@@ -779,7 +788,47 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     var c = filterCtx(slug); c.mode = st.mode;
     return window.PCCAirlineFilter.zoneFee(slug, c, ZNX);
   }
+  /* Display one documented currency; preserve original data for existing budget totals. */
+  var FEE_EURO = {};
+  'AT BE BG HR CY EE FI FR DE GR IE IT LV LT LU MT NL PT SK SI ES AD MC SM VA ME XK'.split(' ').forEach(function (c) { FEE_EURO[c] = 1; });
+  function feeDisplay(z) {
+    if (!z) return z;
+    var parts = String(z.currency || '').split(/\s*[\/,|]\s*/).filter(Boolean);
+    if (parts.length < 2 || !parts.every(function (x) { return /^[A-Z]{3}$/.test(x); })) return z;
+    var country = originCountry(st.from) || '';
+    if (country === 'HI') country = 'US';
+    var local = FEE_EURO[country] ? 'EUR' : (({ US: 'USD', PR: 'USD', VI: 'USD', CA: 'CAD', GB: 'GBP', CH: 'CHF', JP: 'JPY', KR: 'KRW', TR: 'TRY', AU: 'AUD', NZ: 'NZD', SG: 'SGD', BR: 'BRL', MX: 'MXN' })[country] || '');
+    var documented = {};
+    var proportional = {};
+    var re = /(\d+(?:\.\d+)?)\s*([A-Z]{3})\b/g, m, q = String(z.official_quote || '');
+    while ((m = re.exec(q))) if (parts.indexOf(m[2]) > -1) proportional[m[2]] = Number(m[1]);
+    var qs = Object.keys(proportional);
+    var distinct = qs.some(function (k) { return proportional[k] !== proportional[qs[0]]; });
+    parts.forEach(function (c) {
+      if (z.currency_amounts && typeof z.currency_amounts[c] === 'number') {
+        var n = z.currency_amounts[c], mult = z.businessRule ? 1 : (z.classMultiplier || 1);
+        documented[c] = { amount: Math.round(n * mult * 100) / 100, min: null, max: null, base: n, baseMin: null, baseMax: null };
+      } else if (distinct) {
+        if (proportional[c] != null && z.amount != null) {
+          var n2 = proportional[c], m2 = z.businessRule ? 1 : (z.classMultiplier || 1);
+          documented[c] = { amount: Math.round(n2 * m2 * 100) / 100, min: null, max: null, base: n2, baseMin: null, baseMax: null };
+        }
+      } else if (z.amount != null || (z.min != null && z.max != null)) {
+        documented[c] = { amount: z.amount, min: z.min, max: z.max, base: z.base_amount, baseMin: z.base_min, baseMax: z.base_max };
+      }
+    });
+    var available = parts.filter(function (c) { return !!documented[c]; });
+    if (!available.length) return z;
+    /* Air France: euros from Europe, CAD from Canada, USD from the US and other countries. */
+    if (z.airline_id === 'air-france' && country) {
+      var europe = FEE_EURO[country] || ['GB','CH','IS','LI','NO','PL','SE','DK','CZ','HU','RO','RS','BA','AL','MK','UA','MT'].indexOf(country) > -1;
+      local = europe ? 'EUR' : country === 'CA' ? 'CAD' : 'USD';
+    }
+    var chosen = documented[local] ? local : available[0], v = documented[chosen];
+    return Object.assign({}, z, { currency: chosen, multiCurrency: true, amount: v.amount, min: v.min, max: v.max, base_amount: v.base, base_min: v.baseMin, base_max: v.baseMax });
+  }
   function zfeeText(z) {
+    z = feeDisplay(z);
     var cur = z.currency ? ' ' + z.currency : '';
     var pre = z.from ? t('f.from_amount') + ' ' : '';
     var suf = '';
@@ -798,7 +847,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   function zfeeExtra(z) {
     var h = '';
     if (z.businessRule) h += ' <small class="pl2-rmeta">' + esc(t('f.tk_bus_rule')) + '</small>';
-    else if (z.classMultiplier) h += ' <small class="pl2-rmeta">' + esc(t('f.class_mult', { cls: t('cls2.' + st.cls), pct: Math.round((z.classMultiplier - 1) * 100) })) + (z.base_amount != null ? ' (' + esc(String(z.base_amount) + (z.currency ? ' ' + z.currency : '')) + ')' : '') + (z.classNote ? ' · <span lang="en">' + esc(z.classNote) + '</span>' : '') + '</small>';
+    else if (z.classMultiplier) h += ' <small class="pl2-rmeta">' + esc(t('f.class_mult', { cls: t('cls2.' + st.cls), pct: Math.round((z.classMultiplier - 1) * 100) })) + (z.base_amount != null ? ' (' + esc(String(feeDisplay(z).base_amount) + (feeDisplay(z).currency ? ' ' + feeDisplay(z).currency : '')) + ')' : '') + (z.classNote ? ' · <span lang="en">' + esc(z.classNote) + '</span>' : '') + '</small>';
     if (z.state === 'verified' && z.public_note) h += ' <small class="pl2-rmeta" lang="en">' + esc(z.public_note) + (z.calculator ? ' <a href="' + esc(z.calculator) + '" target="_blank" rel="noopener">' + esc(t('f.calculator')) + '</a>' : '') + '</small>';
     return h;
   }
@@ -1620,6 +1669,30 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     else if (L0.v) fee = { state: 'verified', usd: L0.v, rt: true, note: ZF.classMultiplier ? t('f.class_mult', { cls: t('cls2.' + st.cls), pct: Math.round((ZF.classMultiplier - 1) * 100) }) : '' };
     else if (L0.text) fee = { state: 'verified', text: L0.text, rt: true };
     else fee = { state: L0.txt === 'NP' ? 'not_published' : 'unverified', text: L0.txt === 'NP' ? T.np : T.nv };
+    /* Public planner cards show the same one-way pet fee as the airline catalogue. */
+    if (ZF && ZF.state === 'verified' && zfeeText(ZF) && (slug === 'turkish' || feeDisplay(ZF).multiCurrency)) {
+      var DZ = feeDisplay(ZF), rtLabels = { en: 'Round trip', fr: 'Aller-retour', de: 'Hin- und Rückflug', es: 'Ida y vuelta', it: 'Andata e ritorno', ja: '往復', ko: '왕복' };
+      var twice = Object.assign({}, DZ);
+      if (typeof DZ.amount === 'number') twice.amount = Math.round(DZ.amount * 200) / 100;
+      if (typeof DZ.min === 'number') twice.min = Math.round(DZ.min * 200) / 100;
+      if (typeof DZ.max === 'number') twice.max = Math.round(DZ.max * 200) / 100;
+      var round = '';
+      if (DZ.businessRule && DZ.calc_amount != null) {
+        twice.amount = Math.round(DZ.calc_amount * 200) / 100;
+      }
+      round = zfeeText(twice);
+      fee.plannerDisplay = {
+        oneWay: t('fee.each', { fee: zfeeText(ZF) }),
+        roundTrip: (rtLabels[LANG] || rtLabels.en) + ' : ' + round
+      };
+    }
+    if (slug === 'turkish' && ZF && ZF.state === 'not_published' && window.PCCStatus) {
+      fee.text = window.PCCStatus.label('airline', LANG);
+    }
+    if (slug === 'turkish' || (ZF && feeDisplay(ZF).multiCurrency)) {
+      var feeSource = plannerFeeSource(slug, ZF);
+      if (feeSource) { fee.src = feeSource; fee.showSource = true; }
+    }
     /* (3) Cabin conditions: ONLY what is allowed + RED highlighter critical clauses */
     var allowed = [], critical = [];
     if (ca && ca.state === 'yes') {
