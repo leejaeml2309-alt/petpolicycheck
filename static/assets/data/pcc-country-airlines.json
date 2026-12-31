@@ -429,6 +429,12 @@
         "sources": [
           "https://www.fijiairways.com/en-us/faqs-flight-reservations-and-loyalty (Verified 2026-12-26)"
         ]
+      },
+      {
+        "airline": "tap-air-portugal",
+        "sources": [
+          "https://www.flytap.com/en_us/flights-to-canada (Montreal, Toronto; read 2027-01-01)"
+        ]
       }
     ],
     "DE": [
@@ -626,6 +632,12 @@
         "sources": [
           "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets (Verified 2026-12-26)"
         ]
+      },
+      {
+        "airline": "tap-air-portugal",
+        "sources": [
+          "https://www.flytap.com/en_us/flights-to-germany (Berlin, Düsseldorf, Frankfurt, Hamburg, Munich; read 2027-01-01)"
+        ]
       }
     ],
     "DO": [
@@ -821,6 +833,12 @@
         "airline": "air-serbia",
         "sources": [
           "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "tap-air-portugal",
+        "sources": [
+          "https://www.flytap.com/en_us/flights-to-spain (Barcelona, Bilbao, Gran Canaria, Ibiza, Madrid, Menorca, Málaga, Palma de Mallorca, Seville, Tenerife, Valencia; read 2027-01-01)"
         ]
       }
     ],
@@ -1052,6 +1070,12 @@
         "sources": [
           "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets (Verified 2026-12-26)"
         ]
+      },
+      {
+        "airline": "tap-air-portugal",
+        "sources": [
+          "https://www.flytap.com/en_us/flights-to-france (Lyon, Marseille, Nice, Paris, Toulouse; Paris Orly ORY; read 2027-01-01)"
+        ]
       }
     ],
     "GB": [
@@ -1252,6 +1276,12 @@
         "airline": "air-serbia",
         "sources": [
           "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "tap-air-portugal",
+        "sources": [
+          "https://www.flytap.com/en_us/flights-to-united-kingdom (London, Manchester; read 2027-01-01)"
         ]
       }
     ],
@@ -1534,6 +1564,12 @@
         "airline": "air-serbia",
         "sources": [
           "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "tap-air-portugal",
+        "sources": [
+          "https://www.flytap.com/en_us/flights-to-italy (Bologna, Florence, Milan, Naples, Rome, Venice; read 2027-01-01)"
         ]
       }
     ],
@@ -2404,6 +2440,12 @@
         "sources": [
           "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets (Verified 2026-12-26)"
         ]
+      },
+      {
+        "airline": "tap-air-portugal",
+        "sources": [
+          "https://www.flytap.com/en_us/flights-to-united-states (Boston, Chicago, Los Angeles, Miami, New York, Orlando, San Francisco, Washington; read 2027-01-01)"
+        ]
       }
     ],
     "PT": [
@@ -2946,6 +2988,12 @@
         "sources": [
           "https://www.croatiaairlines.com/Baggage/Animals (Verified 2026-12-26)"
         ]
+      },
+      {
+        "airline": "tap-air-portugal",
+        "sources": [
+          "https://www.flytap.com/en_us/flights-to-ireland (Dublin; read 2027-01-01)"
+        ]
       }
     ],
     "GR": [
@@ -3155,6 +3203,12 @@
         "sources": [
           "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets (Verified 2026-12-26)"
         ]
+      },
+      {
+        "airline": "tap-air-portugal",
+        "sources": [
+          "https://www.flytap.com/en_us/flights-to-greece (Athens; read 2027-01-01)"
+        ]
       }
     ],
     "AT": [
@@ -3328,6 +3382,12 @@
         "sources": [
           "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets (Verified 2026-12-26)"
         ]
+      },
+      {
+        "airline": "tap-air-portugal",
+        "sources": [
+          "https://www.flytap.com/en_us/flights-to-austria (Vienna; read 2027-01-01)"
+        ]
       }
     ],
     "BE": [
@@ -3488,6 +3548,12 @@
         "airline": "air-serbia",
         "sources": [
           "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "tap-air-portugal",
+        "sources": [
+          "https://www.flytap.com/en_us/flights-to-belgium (Brussels; read 2027-01-01)"
         ]
       }
     ],
@@ -3822,6 +3888,12 @@
         "airline": "azul",
         "sources": [
           "https://www.voeazul.com.br/br/pt/sua-viagem/pet-na-cabine (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "tap-air-portugal",
+        "sources": [
+          "https://www.flytap.com/en_us/flights-to-brazil (Belo Horizonte, Belém, Brasília, Curitiba, Florianópolis, Fortaleza, Maceio, Manaus, Natal, Porto Alegre, Recife, Rio de Janeiro, Salvador, São Luis, São Paulo; read 2027-01-01)"
         ]
       }
     ],
@@ -4474,6 +4546,12 @@
           "https://petpolicycheck.com/airlines/emirates.html (verified 2026-12-26)"
         ],
         "note_morocco": "No cabin pets; AVIH on eligible routes"
+      },
+      {
+        "airline": "tap-air-portugal",
+        "sources": [
+          "https://www.flytap.com/en_us/flights-to-morocco (Casablanca, Marrakech; read 2027-01-01)"
+        ]
       }
     ]
   }

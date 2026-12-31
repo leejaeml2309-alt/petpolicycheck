@@ -854,10 +854,64 @@
     var nameHtml = '<span translate="no">' + esc(c.name) + (h.iata ? ' (' + esc(h.iata) + ')' : '') + '</span>';
     var title = h.url ? '<a class="pcmp-name" href="' + esc(h.url) + '">' + nameHtml + '</a>' : '<span class="pcmp-name">' + nameHtml + '</span>';
     /* 01/01/2027 (Marc, Ignav live search): real nonstop / stops from the live itinerary replace « route not confirmed » */
-    var route = h.liveRoute ? (h.liveRoute.nonstop ? b('ok', T.lv_nonstop || T.direct) : b('ok', fill(h.liveRoute.stops === 1 ? (T.lv_stop1 || '1 stop') : (T.lv_stops || '{n} stops'), { n: h.liveRoute.stops }) + (h.liveRoute.via && h.liveRoute.via.length && T.lv_via ? ' ' + fill(T.lv_via, { v: h.liveRoute.via.join(', ') }) : ''))) : (h.direct ? b('ok', T.direct) : imp(T.unconf));
+    var route = (!M.pro && h.confirmedFare && h.liveRoute ? confirmedFareLabel(M, h) : !M.pro && h.nearbyDirect ? b('ok', nearbyDirectLabel(M, h.nearbyDirect)) : h.liveRoute ? (h.liveRoute.nonstop ? b('ok', T.lv_nonstop || T.direct) : b('ok', fill(h.liveRoute.stops === 1 ? (T.lv_stop1 || '1 stop') : (T.lv_stops || '{n} stops'), { n: h.liveRoute.stops }) + (h.liveRoute.via && h.liveRoute.via.length && T.lv_via ? ' ' + fill(T.lv_via, { v: h.liveRoute.via.join(', ') }) : ''))) : (h.direct ? b('ok', T.direct) : imp(T.unconf)));
     var over = h.overWeight ? '<div class="pcmp-crit-hl pcmp-crit-sm">' + esc(h.overReason || T.over_s) + '</div>' : '';
     var sel = ''; /* p13 */
     return '<div class="pcmp-head">' + sel + '<div class="pcmp-title">' + title + '</div><div class="pcmp-tags">' + route + '</div>' + over + '</div>';
+  }
+
+  /* 01/01/2027 08:01 (Marc): cached fare details as one discreet plain-text line. */
+  var CACHE_LBL = {
+    en: { exact: 'exact dates', approx: 'nearby dates', from: 'departure {a}', to: 'arrival {a}', seen: 'checked on {d}', direct: 'Direct flight ({a})' },
+    fr: { exact: 'dates exactes', approx: 'dates proches', from: 'départ {a}', to: 'arrivée {a}', seen: 'relevé le {d}', direct: 'Vol direct ({a})' },
+    de: { exact: 'genaue Daten', approx: 'nahe Daten', from: 'Abflug {a}', to: 'Ankunft {a}', seen: 'erfasst am {d}', direct: 'Direktflug ({a})' },
+    es: { exact: 'fechas exactas', approx: 'fechas cercanas', from: 'salida {a}', to: 'llegada {a}', seen: 'consultado el {d}', direct: 'Vuelo directo ({a})' },
+    it: { exact: 'date esatte', approx: 'date vicine', from: 'partenza {a}', to: 'arrivo {a}', seen: 'rilevato il {d}', direct: 'Volo diretto ({a})' },
+    ja: { exact: '指定日程', approx: '近い日程', from: '{a}発', to: '{a}着', seen: '{d}確認', direct: '直行便（{a}）' },
+    ko: { exact: '선택한 날짜', approx: '가까운 날짜', from: '{a} 출발', to: '{a} 도착', seen: '{d} 확인', direct: '직항 ({a})' }
+  };
+  function cacheNote(M, k) {
+    var L0 = CACHE_LBL[M.lang] || CACHE_LBL.en;
+    var p = [k.exactDates ? L0.exact : L0.approx];
+    if (k.nearbyAirport) {
+      if (k.nearbyFrom && k.fareFrom) p.push(fill(L0.from, { a: k.fareFrom }));
+      if (k.nearbyTo && k.fareTo) p.push(fill(L0.to, { a: k.fareTo }));
+      if (!k.nearbyFrom && !k.nearbyTo && k.fareAirports) p.push(k.fareAirports);
+    }
+    if (k.seenDM) p.push(fill(L0.seen, { d: k.seenDM }));
+    return '<span class="pcmp-cache-note">' + esc(p.join(' · ')) + '</span>';
+  }
+  function nearbyDirectLabel(M, n) {
+    var L0 = CACHE_LBL[M.lang] || CACHE_LBL.en, p = [];
+    if (n.from) p.push(fill(L0.from, { a: n.from }));
+    if (n.to) p.push(fill(L0.to, { a: n.to }));
+    return fill(L0.direct, { a: p.join(' · ') });
+  }
+  var CONNECTING_LBL = {"en": "Connecting flight", "fr": "Avec escale", "de": "Mit Zwischenstopp", "es": "Con escala", "it": "Con scalo", "ja": "乗り継ぎあり", "ko": "경유"};
+  function confirmedFareLabel(M, h) {
+    var T = lab(M.lang), r = h.liveRoute, L0 = CACHE_LBL[M.lang] || CACHE_LBL.en;
+    if (r.nonstop) return b('ok', h.nearbyDirect ? nearbyDirectLabel(M, h.nearbyDirect) : (T.lv_nonstop || T.direct));
+    var txt;
+    if (r.stops > 0 && (r.via && r.via.length || !(r.diffFrom || r.diffTo))) {
+      txt = fill(r.stops === 1 ? (T.lv_stop1 || '1 stop') : (T.lv_stops || '{n} stops'), { n: r.stops });
+      if (r.via && r.via.length && T.lv_via) txt += ' ' + fill(T.lv_via, { v: r.via.join(', ') });
+    } else if (r.stops > 0) {
+      txt = fill(r.stops === 1 ? (T.lv_stop1 || '1 stop') : (T.lv_stops || '{n} stops'), { n: r.stops });
+    } else {
+      txt = CONNECTING_LBL[M.lang] || CONNECTING_LBL.en;
+      var ap = [];
+      if (r.diffFrom && r.from) ap.push(fill(L0.from, { a: r.from }));
+      if (r.diffTo && r.to) ap.push(fill(L0.to, { a: r.to }));
+      if (ap.length) txt += ' · ' + ap.join(' · ');
+    }
+    return b('ok', txt);
+  }
+
+  function cardTimes(k, T) {
+    var tm = [];
+    if (k.outTimes && T.lv_out) tm.push(esc(T.lv_out) + ' ' + esc(k.outTimes));
+    if (k.inTimes && T.lv_in) tm.push(esc(T.lv_in) + ' ' + esc(k.inTimes));
+    return tm.length ? '<small class="pcmp-lv-tm">' + tm.join(' · ') + '</small>' : '';
   }
 
   function ticketCell(M, c) {
@@ -884,17 +938,14 @@
       var tmD = [];
       if (k.outTimes && T.lv_out) tmD.push(esc(T.lv_out) + ' ' + esc(k.outTimes));
       if (k.inTimes && T.lv_in) tmD.push(esc(T.lv_in) + ' ' + esc(k.inTimes));
-      return '<div class="pcmp-tk pcmp-lv">' + clsPill + '<b class="pcmp-price">' + esc(prD) + '</b> ' + (preD ? b('ok', preD) : '') +
+      return '<div class="pcmp-tk pcmp-lv">' + clsPill + '<b class="pcmp-price">' + esc(prD) + '</b> ' + (preD ? '<span class="pcmp-b pcmp-lv-from">' + esc(preD) + '</span>' : '') +
         (k.checkedHM && T.lv_checked ? '<span class="pcmp-tk-d pcmp-lv-ck">' + esc(fill(T.lv_checked, { t: k.checkedHM })) + '</span>' : '') +
         (tmD.length ? '<span class="pcmp-tk-d pcmp-lv-tm">' + tmD.join(' · ') + '</span>' : '') + '</div>';
     }
     /* 01/01/2027 (Marc): cached prices as dated estimates, desktop cell */
     var dateBadge;
-    if (!M.pro && T.est_exact && k.seenDM) {
-      var labD = fill(k.exactDates ? T.est_exact : T.est_approx, { d: k.seenDM });
-      if (k.nearbyAirport && T.nearby_ap) labD += ' · ' + T.nearby_ap + (k.fareAirports ? ' ' + k.fareAirports : '');
-      dateBadge = k.exactDates ? b('ok', labD) : imp(labD);
-    } else dateBadge = k.exactDates ? b('ok', T.exact_b) : imp(T.approx_b);
+    if (!M.pro) dateBadge = cacheNote(M, k);
+    else dateBadge = k.exactDates ? b('ok', T.exact_b) : imp(T.approx_b);
     var datesLine = k.flightDate ? '<span class="pcmp-tk-d">' + esc(fill(T.flight, { d: k.flightDate })) + '</span>' : '';
     var seenLine = k.seenDate ? '<span class="pcmp-tk-d">' + esc(fill(T.seen, { d: k.seenDate })) + '</span>' : '';
     var srcLine = '<span class="pcmp-tk-s">' + esc(T.taxes) + ' · <span translate="no">' + esc(k.source || (M.pro ? 'Google Flights' : 'Aviasales')) + '</span> · ' + esc(M.pro ? T.live_b : T.seen_b) + '</span>';
@@ -977,14 +1028,14 @@
     if (h.overWeight) crit.unshift('<span class="pcmp-mc">' + esc(h.overReason || T.over_s) + '</span>');
     /* p14: exact transport mode (Cabin + Hold / Cabin only / Hold only) on the 0-fare table */
     var ex = M.nofare && c.modeExact ? '<span class="pcmp-mode-exact">' + esc(T['m_' + c.modeExact] || '') + '</span>' : '';
-    return '<div class="pcmp-mode">' + ex + badges.join(' ') + (crit.length ? '<span class="pcmp-mcrit">' + crit.join(' · ') + '</span>' : '') + '</div>';
+    return '<div class="pcmp-mode">' + ex + badges.join(' ') + (crit.length ? '<span class="pcmp-mcrit">' + crit.join(M.pro ? ' · ' : ' ') + '</span>' : '') + '</div>';
   }
   function airCell(M, c, i) {
     var T = lab(M.lang), h = c.head || {};
     var nameHtml = '<span translate="no">' + esc(c.name) + (h.iata ? ' (' + esc(h.iata) + ')' : '') + '</span>';
     var title = h.url ? '<a class="pcmp-name" href="' + esc(h.url) + '">' + nameHtml + '</a>' : '<span class="pcmp-name">' + nameHtml + '</span>';
     /* 01/01/2027 (Marc, Ignav live search): real nonstop / stops from the live itinerary replace « route not confirmed » */
-    var route = h.liveRoute ? (h.liveRoute.nonstop ? b('ok', T.lv_nonstop || T.direct) : b('ok', fill(h.liveRoute.stops === 1 ? (T.lv_stop1 || '1 stop') : (T.lv_stops || '{n} stops'), { n: h.liveRoute.stops }) + (h.liveRoute.via && h.liveRoute.via.length && T.lv_via ? ' ' + fill(T.lv_via, { v: h.liveRoute.via.join(', ') }) : ''))) : (h.direct ? b('ok', T.direct) : imp(T.unconf));
+    var route = (!M.pro && h.confirmedFare && h.liveRoute ? confirmedFareLabel(M, h) : !M.pro && h.nearbyDirect ? b('ok', nearbyDirectLabel(M, h.nearbyDirect)) : h.liveRoute ? (h.liveRoute.nonstop ? b('ok', T.lv_nonstop || T.direct) : b('ok', fill(h.liveRoute.stops === 1 ? (T.lv_stop1 || '1 stop') : (T.lv_stops || '{n} stops'), { n: h.liveRoute.stops }) + (h.liveRoute.via && h.liveRoute.via.length && T.lv_via ? ' ' + fill(T.lv_via, { v: h.liveRoute.via.join(', ') }) : ''))) : (h.direct ? b('ok', T.direct) : imp(T.unconf)));
     var sel = ''; /* p13 (Marc, 19/12/2026): no airline selector, plain airline name / link */
     return '<div class="pcmp-air">' + '<div class="pcmp-title">' + title + '</div><div class="pcmp-tags">' + route + '</div>' + sel + '</div>';
   }
@@ -1002,6 +1053,11 @@
   function nfBtn(M, c, cls) {
     var T = lab(M.lang), url = liveUrl(M, c);
     if (!url) return '';
+    if (!M.pro && c.name && c.ticket && Object.prototype.hasOwnProperty.call(c.ticket, 'bookingUrl')) {
+      if (c.ticket.bookingExact && c.ticket.bookingUrl) url = c.ticket.bookingUrl;
+      return '<a class="pcmp-cta pcmp-cta2 pcmp-nf-cta pcmp-book' + (cls || '') + '" data-booking="' + (c.ticket.bookingExact ? 'ticket' : 'search') + '" href="' + esc(url) + '" target="_blank" rel="noopener sponsored" title="' +
+        esc(bookingLabel(M, c, true) + ' · Aviasales · ' + T.newtab) + '">' + '<span class="pcmp-book-label">' + bookingLabel(M, c, false) + '&nbsp;↗</span></a>';
+    }
     return '<a class="pcmp-cta pcmp-cta2 pcmp-nf-cta' + (cls || '') + '" href="' + esc(url) + '" target="_blank" rel="noopener sponsored" title="' + esc(T.nf_cta + ' · ' + T.newtab) + '">' + esc(T.nf_cta) + ' ↗</a>';
   }
   function feesSum(M, x) {
@@ -1030,7 +1086,7 @@
       var pr = k.currency && k.currency !== 'USD' ? (Math.round(k.price) + ' ' + k.currency) : M.money(k.price);
       var parts = String(T.lv_from || 'From {p}').split('{p}');
       var pre = (parts[0] || '').trim() || (parts[1] || '').trim();
-      var lb = pre ? b('ok', pre) : '';
+      var lb = pre ? '<span class="pcmp-b pcmp-lv-from">' + esc(pre) + '</span>' : '';
       var ck = k.checkedHM && T.lv_checked ? ' <span class="pcmp-lv-ck">' + esc(fill(T.lv_checked, { t: k.checkedHM })) + '</span>' : '';
       var tm = [];
       if (k.outTimes && T.lv_out) tm.push(esc(T.lv_out) + ' ' + esc(k.outTimes));
@@ -1040,23 +1096,77 @@
     var tip = [k.flightDate ? fill(T.flight, { d: k.flightDate }) : '', k.seenDate ? fill(T.seen, { d: k.seenDate }) : '', T.taxes + ' · ' + (k.source || (M.pro ? 'Google Flights' : 'Aviasales')) + ' · ' + (M.pro ? T.live_b : T.seen_b)].filter(Boolean).join(' · ');
     /* 01/01/2027 (Marc): public planner shows cached prices as dated estimates (estimate of DD/MM, exact or nearby dates) */
     var badge;
-    if (!M.pro && T.est_exact && k.seenDM) {
-      var lab2 = fill(k.exactDates ? T.est_exact : T.est_approx, { d: k.seenDM });
-      if (k.nearbyAirport && T.nearby_ap) lab2 += ' · ' + T.nearby_ap + (k.fareAirports ? ' ' + k.fareAirports : '');
-      badge = k.exactDates ? b('ok', lab2) : imp(lab2);
-    } else badge = k.exactDates ? b('ok', T.exact_b) : imp(T.approx_b);
+    if (!M.pro) badge = cacheNote(M, k);
+    else badge = k.exactDates ? b('ok', T.exact_b) : imp(T.approx_b);
+    if (!M.pro && k.exactDates) {
+      var fromParts = String(T.lv_from || 'From {p}').split('{p}');
+      var fromLabel = (fromParts[0] || '').trim() || (fromParts[1] || '').trim();
+      var cachedPrice = k.currency && k.currency !== 'USD' ? (Math.round(k.price) + ' ' + k.currency) : M.money(k.price);
+      return '<div class="pcmp-tk2 pcmp-lv pcmp-real-cache" title="' + esc(tip) + '">' + clsPill + '<b class="pcmp-price">' + esc(cachedPrice) + '</b> ' +
+        (fromLabel ? '<span class="pcmp-b pcmp-lv-from">' + esc(fromLabel) + '</span> ' : '') + badge + '</div>';
+    }
     return '<div class="pcmp-tk2" title="' + esc(tip) + '">' + clsPill + '<b class="pcmp-price">' + esc(M.money(k.price)) + '</b> ' + badge + '</div>';
   }
   function feeCell2(M, c) { return feeCell(M, c); }
+  /* 01/01/2027 07:38 (Marc): vet estimates depend only on the departure country; name that country in every language. */
+  var VET_LBL = {
+  "en": [
+    "Vet est. (departure: {c})",
+    "Vet cost for departure from {c}: not verified"
+  ],
+  "fr": [
+    "Véto estim. (départ {c})",
+    "Coût véto au départ {from} : non vérifié"
+  ],
+  "es": [
+    "Vet. estim. (salida: {c})",
+    "Costo veterinario con salida de {c}: no verificado"
+  ],
+  "de": [
+    "Tierarzt gesch. (Abflug: {c})",
+    "Tierarztkosten bei Abflug aus {c}: nicht verifiziert"
+  ],
+  "it": [
+    "Vet. stim. (partenza: {c})",
+    "Costo veterinario (partenza: {c}): non verificato"
+  ],
+  "ja": [
+    "動物病院（推定・{c}出発）",
+    "{c}出発の動物病院費用：未確認"
+  ],
+  "ko": [
+    "수의사 예상 ({c} 출발)",
+    "{c} 출발 수의사 비용: 미확인"
+  ]
+};
+  var FR_FROM = { FR:'de la France', US:'des États-Unis', CA:'du Canada', JP:'du Japon', KR:"de la Corée du Sud", GB:'du Royaume-Uni', UK:'du Royaume-Uni',
+    DE:"de l’Allemagne", ES:"de l’Espagne", IT:"de l’Italie", PT:'du Portugal', CH:'de la Suisse', NL:'des Pays-Bas', IE:"de l’Irlande",
+    GR:'de la Grèce', AT:"de l’Autriche", BE:'de la Belgique', AU:"de l’Australie", PH:'des Philippines', SG:'de Singapour',
+    NZ:'de la Nouvelle-Zélande', MX:'du Mexique', BR:'du Brésil', AE:'des Émirats arabes unis', TH:'de la Thaïlande', CN:'de la Chine',
+    IN:"de l’Inde", TR:'de la Turquie', MA:'du Maroc', ZA:"de l’Afrique du Sud", CO:'de la Colombie', AR:"de l’Argentine" };
+  function vetLbl(M) {
+    if (!M || M.pro || !M.vetByOrigin || !M.vetOrigin) return null;
+    var T = lab(M.lang), lg = L[M.lang] ? M.lang : 'en', v = VET_LBL[lg] || VET_LBL.en, c = M.vetOrigin, name = c === 'HI' ? (HI_VET[lg] || HI_VET.en) : c;
+    if (c !== 'HI') { try { if (window.Intl && Intl.DisplayNames) name = new Intl.DisplayNames([lg], { type: 'region' }).of(c) || c; } catch (e) {} }
+    var from = FR_FROM[c] || ('(départ : ' + name + ')');
+    var no = v[1];
+    if (lg === 'fr' && !FR_FROM[c]) no = 'Coût véto (départ : ' + '{c}' + ') : non vérifié';
+    return { yes: fill(v[0], { c: name }), no: fill(no, { c: name, from: from }), base: T.h_vet };
+  }
+  var HI_VET = { en:'Hawaii', fr:'Hawaï', es:'Hawái', de:'Hawaii', it:'Hawaii', ja:'ハワイ', ko:'하와이' };
+
   function feesCell(M, c, x) {
     var T = lab(M.lang);
+    var VL = vetLbl(M);
     var offStr = (x.off[0] > 0 || x.off[1] > 0) ? M.rng(x.off[0], x.off[1]) : (x.offAny && !x.offUnk ? T.free : T.nv);
     if (x.offX.length) offStr = (x.off[0] > 0 || x.off[1] > 0 ? offStr + ' + ' : '') + x.offX.join(' + ');
     var estStr = (x.est[0] > 0 || x.est[1] > 0) ? M.rng(x.est[0], x.est[1]) : T.nv;
     var tipA = (c.admin || []).map(function (a) { return a.label; }).join(' · ');
     var tipV = (c.vet || []).map(function (a) { return a.label; }).join(' · ');
     return '<div class="pcmp-fees2"><span class="pcmp-f2"' + (tipA ? ' title="' + esc(tipA) + '"' : '') + '><small>' + esc(T.h_off) + '</small> <b>' + esc(offStr) + '</b>' + (x.offUnk ? ' <span class="pcmp-unk">' + esc(T.unv) + '</span>' : '') + '</span>' +
-      '<span class="pcmp-f2"' + (tipV ? ' title="' + esc(tipV) + '"' : '') + '><small>' + esc(T.h_vet) + '</small> <b>' + esc(estStr) + '</b></span></div>';
+      (VL && !(x.est[0] > 0 || x.est[1] > 0)
+        ? '<span class="pcmp-f2 pcmp-vet-na"' + (tipV ? ' title="' + esc(tipV) + '"' : '') + '><b>' + esc(VL.no) + '</b></span></div>'
+        : '<span class="pcmp-f2"' + (tipV ? ' title="' + esc(tipV) + '"' : '') + '><small>' + esc(VL ? VL.yes : T.h_vet) + '</small> <b>' + esc(estStr) + '</b></span></div>');
   }
   function totCell(M, x) {
     var T = lab(M.lang);
@@ -1074,9 +1184,15 @@
       ((x.offUnk || x.estUnk) && v ? '<small class="pcmp-unk">' + esc(T.unv) + '</small>' : '') +
       '<small class="pcmp-sub">' + esc(x.tk ? T.tot_all : T.tot_notk) + '</small></div>';
   }
+  var BOOK_LBL = {"en": "Book with {a}", "fr": "Réserver chez {a}", "de": "Bei {a} buchen", "es": "Reservar con {a}", "it": "Prenota con {a}", "ja": "{a}で予約", "ko": "{a}에서 예약"};
+  function bookingLabel(M, c, plain) {
+    var parts = String(BOOK_LBL[M.lang] || BOOK_LBL.en).split('{a}');
+    if (plain) return parts.join(c.name || '');
+    return esc(parts[0]) + '<span translate="no">' + esc(c.name || '') + '</span>' + esc(parts.slice(1).join('{a}'));
+  }
   function ctaCell(M, c) {
     var T = lab(M.lang), k = c.ticket || {};
-    var url = M.pro ? '' : (k.url || '');
+    var url = M.pro ? '' : (k.bookingExact && k.bookingUrl ? k.bookingUrl : (k.url || ''));
     if (!url) {
       /* fallback: route search link built from the form (affiliate Aviasales on the public planner, Google Flights on the Desk) */
       var g = function (id) { var e = document.getElementById(id); return e ? String(e.value || '') : ''; };
@@ -1086,6 +1202,10 @@
     }
     if (!url) return '';
     if (M.nofare && !M.pro) return nfBtn(M, c, '');
+    if (!M.pro && c.name && Object.prototype.hasOwnProperty.call(k, 'bookingUrl')) {
+      return '<a class="pcmp-cta pcmp-cta2 pcmp-book" data-booking="' + (k.bookingExact ? 'ticket' : 'search') + '" href="' + esc(url) + '" target="_blank" rel="noopener sponsored" title="' +
+        esc(bookingLabel(M, c, true) + ' · Aviasales · ' + T.newtab) + '">' + '<span class="pcmp-book-label">' + bookingLabel(M, c, false) + '&nbsp;↗</span></a>';
+    }
     var lbl = M.pro ? T.cta_gf_s : T.cta_av_s;
     return '<a class="pcmp-cta pcmp-cta2" href="' + esc(url) + '" target="_blank" rel="noopener sponsored" title="' + esc((M.pro ? T.cta_gf : T.cta_av) + ' · ' + T.newtab) + '">' + esc(lbl) + ' ↗</a>';
   }
@@ -1115,7 +1235,9 @@
       h += '<article class="pcmp-card pcmp-c' + (i % 6 + 1) + '" data-slug="' + esc(c.slug) + '"><header class="pcmp-card-h">' + airCell(M, c, i) + '</header>' +
         '<div class="pcmp-card-mode">' + modeCell(M, c) + '</div>' +
         '<dl class="pcmp-card-g"><div><dt>' + esc(T.h_ticket) + '</dt><dd>' + tkCell(M, c) + '</dd></div><div><dt>' + esc(feeRowLabel) + '</dt><dd>' + feeCell2(M, c) + '</dd></div>' +
-        '<div class="pcmp-card-fees"><dt>' + esc(T.h_fees) + '</dt><dd>' + feesCell(M, c, tt[i]) + '</dd></div></dl>' +
+        (!M.pro && c.ticket && c.ticket.kind === "ok" && c.ticket.price > 0 && (c.ticket.live || c.ticket.exactDates) ? '<div class="pcmp-card-source pcmp-lv">' +
+          (c.ticket.live ? ((c.ticket.checkedHM && T.lv_checked ? '<span class="pcmp-lv-ck">' + esc(fill(T.lv_checked, { t: c.ticket.checkedHM })) + '</span>' : '') + cardTimes(c.ticket, T)) : cacheNote(M, c.ticket)) +
+          '</div>' : '') + '<div class="pcmp-card-fees"><dt>' + esc(T.h_fees) + '</dt><dd>' + feesCell(M, c, tt[i]) + '</dd></div></dl>' +
         '<div class="pcmp-card-b"><div class="pcmp-card-tot pcmp-tot-r"><small class="pcmp-card-tl">' + esc(T.total) + '</small>' + totCell(M, tt[i]) + '</div>' + ctaCell(M, c) + '</div></article>';
     });
     h += '</div>';
@@ -1144,7 +1266,8 @@
     // (3) Cabin conditions (only what is allowed + RED critical clauses)
     h += row('pcmp-r-cab', esc(T.r_cabin), C.map(function (c) { return cabinCell(M, c); }));
     // (4) Estimated vet fees
-    h += row('pcmp-r-vet', esc(T.r_vet) + ' ' + b('est', T.est), C.map(function (c) { return lines(M, c.vet, '', '', c.vetNa || T.est_na); }));
+    var VLc = vetLbl(M);
+    h += row('pcmp-r-vet', esc(VLc ? VLc.yes : T.r_vet) + ' ' + b('est', T.est), C.map(function (c) { return lines(M, c.vet, '', '', VLc ? VLc.no : (c.vetNa || T.est_na)); }));
     // (5) Official administrative fees
     h += row('pcmp-r-adm', esc(T.r_admin) + ' ' + b('off', T.off), C.map(function (c) { return lines(M, c.admin, '', '', T.none); }));
     // (6) Single boxed TOTAL at bottom of column
@@ -1238,7 +1361,8 @@
     var xs = x.offX.length ? ' + ' + x.offX.join(' + ') : '';
     var h = '<div class="pcmp-safe-fees"><p class="pcmp-safe-fees-h"><b>' + esc(T.fees_h) + '</b></p>';
     h += '<div class="pcmp-safe-cols"><div><p class="pcmp-safe-lbl">' + esc(T.r_admin) + ' ' + b('off', T.off) + '</p>' + lines(M, stub.admin, '', '', T.none) + '</div>';
-    h += '<div><p class="pcmp-safe-lbl">' + esc(T.r_vet) + ' ' + b('est', T.est) + '</p>' + lines(M, stub.vet, '', '', T.est_na) + '</div></div>';
+    var VLs = vetLbl(M);
+    h += '<div><p class="pcmp-safe-lbl">' + esc(VLs ? VLs.yes : T.r_vet) + ' ' + b('est', T.est) + '</p>' + lines(M, stub.vet, '', '', VLs ? VLs.no : T.est_na) + '</div></div>';
     /* p15: never display an invented $0 subtotal when no official/vet amount is known */
     var subTxt = (sub[0] > 0 || sub[1] > 0 || xs) ? M.rng(sub[0], sub[1]) : ((x.offAny && !x.offUnk) ? T.free : T.nv);
     h += '<div class="pcmp-tot total pcmp-safe-sub" data-cargo-sub="1"><span class="pcmp-safe-lbl">' + esc(T.fees_h) + '</span> <b class="pcmp-big">' + esc(subTxt) + esc(xs) + '</b>' +
@@ -1289,6 +1413,7 @@
   }
 
   w.PCCCompare = {
+    vetLabel: vetLbl,
     html: htmlRows, htmlCols: htmlCols, bind: bind, totals: totals, labels: lab,
     setFx: setFx, fxDate: fxDate, fxSrc: fxSrc, parseFee: parseFee, parseText: parseText,
     commitAirportCombos: function () { [].forEach.call(document.querySelectorAll('.pcmp-combo .pcmp-combo-in'), function (i) { if (i._pccCommit) { try { i._pccCommit(); } catch (e) {} } }); },
