@@ -854,10 +854,64 @@
     var nameHtml = '<span translate="no">' + esc(c.name) + (h.iata ? ' (' + esc(h.iata) + ')' : '') + '</span>';
     var title = h.url ? '<a class="pcmp-name" href="' + esc(h.url) + '">' + nameHtml + '</a>' : '<span class="pcmp-name">' + nameHtml + '</span>';
     /* 01/01/2027 (Marc, Ignav live search): real nonstop / stops from the live itinerary replace « route not confirmed » */
-    var route = h.liveRoute ? (h.liveRoute.nonstop ? b('ok', T.lv_nonstop || T.direct) : b('ok', fill(h.liveRoute.stops === 1 ? (T.lv_stop1 || '1 stop') : (T.lv_stops || '{n} stops'), { n: h.liveRoute.stops }) + (h.liveRoute.via && h.liveRoute.via.length && T.lv_via ? ' ' + fill(T.lv_via, { v: h.liveRoute.via.join(', ') }) : ''))) : (h.direct ? b('ok', T.direct) : imp(T.unconf));
+    var route = (!M.pro && h.confirmedFare && h.liveRoute ? confirmedFareLabel(M, h) : !M.pro && h.nearbyDirect ? b('ok', nearbyDirectLabel(M, h.nearbyDirect)) : h.liveRoute ? (h.liveRoute.nonstop ? b('ok', T.lv_nonstop || T.direct) : b('ok', fill(h.liveRoute.stops === 1 ? (T.lv_stop1 || '1 stop') : (T.lv_stops || '{n} stops'), { n: h.liveRoute.stops }) + (h.liveRoute.via && h.liveRoute.via.length && T.lv_via ? ' ' + fill(T.lv_via, { v: h.liveRoute.via.join(', ') }) : ''))) : (h.direct ? b('ok', T.direct) : imp(T.unconf)));
     var over = h.overWeight ? '<div class="pcmp-crit-hl pcmp-crit-sm">' + esc(h.overReason || T.over_s) + '</div>' : '';
     var sel = ''; /* p13 */
     return '<div class="pcmp-head">' + sel + '<div class="pcmp-title">' + title + '</div><div class="pcmp-tags">' + route + '</div>' + over + '</div>';
+  }
+
+  /* 01/01/2027 08:01 (Marc): cached fare details as one discreet plain-text line. */
+  var CACHE_LBL = {
+    en: { exact: 'exact dates', approx: 'nearby dates', from: 'departure {a}', to: 'arrival {a}', seen: 'checked on {d}', direct: 'Direct flight ({a})' },
+    fr: { exact: 'dates exactes', approx: 'dates proches', from: 'départ {a}', to: 'arrivée {a}', seen: 'relevé le {d}', direct: 'Vol direct ({a})' },
+    de: { exact: 'genaue Daten', approx: 'nahe Daten', from: 'Abflug {a}', to: 'Ankunft {a}', seen: 'erfasst am {d}', direct: 'Direktflug ({a})' },
+    es: { exact: 'fechas exactas', approx: 'fechas cercanas', from: 'salida {a}', to: 'llegada {a}', seen: 'consultado el {d}', direct: 'Vuelo directo ({a})' },
+    it: { exact: 'date esatte', approx: 'date vicine', from: 'partenza {a}', to: 'arrivo {a}', seen: 'rilevato il {d}', direct: 'Volo diretto ({a})' },
+    ja: { exact: '指定日程', approx: '近い日程', from: '{a}発', to: '{a}着', seen: '{d}確認', direct: '直行便（{a}）' },
+    ko: { exact: '선택한 날짜', approx: '가까운 날짜', from: '{a} 출발', to: '{a} 도착', seen: '{d} 확인', direct: '직항 ({a})' }
+  };
+  function cacheNote(M, k) {
+    var L0 = CACHE_LBL[M.lang] || CACHE_LBL.en;
+    var p = [k.exactDates ? L0.exact : L0.approx];
+    if (k.nearbyAirport) {
+      if (k.nearbyFrom && k.fareFrom) p.push(fill(L0.from, { a: k.fareFrom }));
+      if (k.nearbyTo && k.fareTo) p.push(fill(L0.to, { a: k.fareTo }));
+      if (!k.nearbyFrom && !k.nearbyTo && k.fareAirports) p.push(k.fareAirports);
+    }
+    if (k.seenDM) p.push(fill(L0.seen, { d: k.seenDM }));
+    return '<span class="pcmp-cache-note">' + esc(p.join(' · ')) + '</span>';
+  }
+  function nearbyDirectLabel(M, n) {
+    var L0 = CACHE_LBL[M.lang] || CACHE_LBL.en, p = [];
+    if (n.from) p.push(fill(L0.from, { a: n.from }));
+    if (n.to) p.push(fill(L0.to, { a: n.to }));
+    return fill(L0.direct, { a: p.join(' · ') });
+  }
+  var CONNECTING_LBL = {"en": "Connecting flight", "fr": "Avec escale", "de": "Mit Zwischenstopp", "es": "Con escala", "it": "Con scalo", "ja": "乗り継ぎあり", "ko": "경유"};
+  function confirmedFareLabel(M, h) {
+    var T = lab(M.lang), r = h.liveRoute, L0 = CACHE_LBL[M.lang] || CACHE_LBL.en;
+    if (r.nonstop) return b('ok', h.nearbyDirect ? nearbyDirectLabel(M, h.nearbyDirect) : (T.lv_nonstop || T.direct));
+    var txt;
+    if (r.stops > 0 && (r.via && r.via.length || !(r.diffFrom || r.diffTo))) {
+      txt = fill(r.stops === 1 ? (T.lv_stop1 || '1 stop') : (T.lv_stops || '{n} stops'), { n: r.stops });
+      if (r.via && r.via.length && T.lv_via) txt += ' ' + fill(T.lv_via, { v: r.via.join(', ') });
+    } else if (r.stops > 0) {
+      txt = fill(r.stops === 1 ? (T.lv_stop1 || '1 stop') : (T.lv_stops || '{n} stops'), { n: r.stops });
+    } else {
+      txt = CONNECTING_LBL[M.lang] || CONNECTING_LBL.en;
+      var ap = [];
+      if (r.diffFrom && r.from) ap.push(fill(L0.from, { a: r.from }));
+      if (r.diffTo && r.to) ap.push(fill(L0.to, { a: r.to }));
+      if (ap.length) txt += ' · ' + ap.join(' · ');
+    }
+    return b('ok', txt);
+  }
+
+  function cardTimes(k, T) {
+    var tm = [];
+    if (k.outTimes && T.lv_out) tm.push(esc(T.lv_out) + ' ' + esc(k.outTimes));
+    if (k.inTimes && T.lv_in) tm.push(esc(T.lv_in) + ' ' + esc(k.inTimes));
+    return tm.length ? '<small class="pcmp-lv-tm">' + tm.join(' · ') + '</small>' : '';
   }
 
   function ticketCell(M, c) {
@@ -890,11 +944,8 @@
     }
     /* 01/01/2027 (Marc): cached prices as dated estimates, desktop cell */
     var dateBadge;
-    if (!M.pro && T.est_exact && k.seenDM) {
-      var labD = fill(k.exactDates ? T.est_exact : T.est_approx, { d: k.seenDM });
-      if (k.nearbyAirport && T.nearby_ap) labD += ' · ' + T.nearby_ap + (k.fareAirports ? ' ' + k.fareAirports : '');
-      dateBadge = k.exactDates ? b('ok', labD) : imp(labD);
-    } else dateBadge = k.exactDates ? b('ok', T.exact_b) : imp(T.approx_b);
+    if (!M.pro) dateBadge = cacheNote(M, k);
+    else dateBadge = k.exactDates ? b('ok', T.exact_b) : imp(T.approx_b);
     var datesLine = k.flightDate ? '<span class="pcmp-tk-d">' + esc(fill(T.flight, { d: k.flightDate })) + '</span>' : '';
     var seenLine = k.seenDate ? '<span class="pcmp-tk-d">' + esc(fill(T.seen, { d: k.seenDate })) + '</span>' : '';
     var srcLine = '<span class="pcmp-tk-s">' + esc(T.taxes) + ' · <span translate="no">' + esc(k.source || (M.pro ? 'Google Flights' : 'Aviasales')) + '</span> · ' + esc(M.pro ? T.live_b : T.seen_b) + '</span>';
@@ -984,7 +1035,7 @@
     var nameHtml = '<span translate="no">' + esc(c.name) + (h.iata ? ' (' + esc(h.iata) + ')' : '') + '</span>';
     var title = h.url ? '<a class="pcmp-name" href="' + esc(h.url) + '">' + nameHtml + '</a>' : '<span class="pcmp-name">' + nameHtml + '</span>';
     /* 01/01/2027 (Marc, Ignav live search): real nonstop / stops from the live itinerary replace « route not confirmed » */
-    var route = h.liveRoute ? (h.liveRoute.nonstop ? b('ok', T.lv_nonstop || T.direct) : b('ok', fill(h.liveRoute.stops === 1 ? (T.lv_stop1 || '1 stop') : (T.lv_stops || '{n} stops'), { n: h.liveRoute.stops }) + (h.liveRoute.via && h.liveRoute.via.length && T.lv_via ? ' ' + fill(T.lv_via, { v: h.liveRoute.via.join(', ') }) : ''))) : (h.direct ? b('ok', T.direct) : imp(T.unconf));
+    var route = (!M.pro && h.confirmedFare && h.liveRoute ? confirmedFareLabel(M, h) : !M.pro && h.nearbyDirect ? b('ok', nearbyDirectLabel(M, h.nearbyDirect)) : h.liveRoute ? (h.liveRoute.nonstop ? b('ok', T.lv_nonstop || T.direct) : b('ok', fill(h.liveRoute.stops === 1 ? (T.lv_stop1 || '1 stop') : (T.lv_stops || '{n} stops'), { n: h.liveRoute.stops }) + (h.liveRoute.via && h.liveRoute.via.length && T.lv_via ? ' ' + fill(T.lv_via, { v: h.liveRoute.via.join(', ') }) : ''))) : (h.direct ? b('ok', T.direct) : imp(T.unconf)));
     var sel = ''; /* p13 (Marc, 19/12/2026): no airline selector, plain airline name / link */
     return '<div class="pcmp-air">' + '<div class="pcmp-title">' + title + '</div><div class="pcmp-tags">' + route + '</div>' + sel + '</div>';
   }
@@ -1040,11 +1091,15 @@
     var tip = [k.flightDate ? fill(T.flight, { d: k.flightDate }) : '', k.seenDate ? fill(T.seen, { d: k.seenDate }) : '', T.taxes + ' · ' + (k.source || (M.pro ? 'Google Flights' : 'Aviasales')) + ' · ' + (M.pro ? T.live_b : T.seen_b)].filter(Boolean).join(' · ');
     /* 01/01/2027 (Marc): public planner shows cached prices as dated estimates (estimate of DD/MM, exact or nearby dates) */
     var badge;
-    if (!M.pro && T.est_exact && k.seenDM) {
-      var lab2 = fill(k.exactDates ? T.est_exact : T.est_approx, { d: k.seenDM });
-      if (k.nearbyAirport && T.nearby_ap) lab2 += ' · ' + T.nearby_ap + (k.fareAirports ? ' ' + k.fareAirports : '');
-      badge = k.exactDates ? b('ok', lab2) : imp(lab2);
-    } else badge = k.exactDates ? b('ok', T.exact_b) : imp(T.approx_b);
+    if (!M.pro) badge = cacheNote(M, k);
+    else badge = k.exactDates ? b('ok', T.exact_b) : imp(T.approx_b);
+    if (!M.pro && k.exactDates) {
+      var fromParts = String(T.lv_from || 'From {p}').split('{p}');
+      var fromLabel = (fromParts[0] || '').trim() || (fromParts[1] || '').trim();
+      var cachedPrice = k.currency && k.currency !== 'USD' ? (Math.round(k.price) + ' ' + k.currency) : M.money(k.price);
+      return '<div class="pcmp-tk2 pcmp-lv pcmp-real-cache" title="' + esc(tip) + '">' + clsPill + '<b class="pcmp-price">' + esc(cachedPrice) + '</b> ' +
+        (fromLabel ? '<span class="pcmp-b pcmp-lv-from">' + esc(fromLabel) + '</span> ' : '') + badge + '</div>';
+    }
     return '<div class="pcmp-tk2" title="' + esc(tip) + '">' + clsPill + '<b class="pcmp-price">' + esc(M.money(k.price)) + '</b> ' + badge + '</div>';
   }
   function feeCell2(M, c) { return feeCell(M, c); }
@@ -1165,7 +1220,9 @@
       h += '<article class="pcmp-card pcmp-c' + (i % 6 + 1) + '" data-slug="' + esc(c.slug) + '"><header class="pcmp-card-h">' + airCell(M, c, i) + '</header>' +
         '<div class="pcmp-card-mode">' + modeCell(M, c) + '</div>' +
         '<dl class="pcmp-card-g"><div><dt>' + esc(T.h_ticket) + '</dt><dd>' + tkCell(M, c) + '</dd></div><div><dt>' + esc(feeRowLabel) + '</dt><dd>' + feeCell2(M, c) + '</dd></div>' +
-        '<div class="pcmp-card-fees"><dt>' + esc(T.h_fees) + '</dt><dd>' + feesCell(M, c, tt[i]) + '</dd></div></dl>' +
+        (!M.pro && c.ticket && c.ticket.kind === "ok" && c.ticket.price > 0 && (c.ticket.live || c.ticket.exactDates) ? '<div class="pcmp-card-source pcmp-lv">' +
+          (c.ticket.live ? ((c.ticket.checkedHM && T.lv_checked ? '<span class="pcmp-lv-ck">' + esc(fill(T.lv_checked, { t: c.ticket.checkedHM })) + '</span>' : '') + cardTimes(c.ticket, T)) : cacheNote(M, c.ticket)) +
+          '</div>' : '') + '<div class="pcmp-card-fees"><dt>' + esc(T.h_fees) + '</dt><dd>' + feesCell(M, c, tt[i]) + '</dd></div></dl>' +
         '<div class="pcmp-card-b"><div class="pcmp-card-tot pcmp-tot-r"><small class="pcmp-card-tl">' + esc(T.total) + '</small>' + totCell(M, tt[i]) + '</div>' + ctaCell(M, c) + '</div></article>';
     });
     h += '</div>';
