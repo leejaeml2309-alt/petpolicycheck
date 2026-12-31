@@ -2094,3 +2094,211 @@ html:root:root body.pcc2-theme.pcc2-l6 main#main details.pt-sec {
   background: #f6efe1 !important;
   background-color: #f6efe1 !important;
 }
+
+/* ---------- Line 6: Marc 31 Dec 19:07 KST, every first-level block is rose ---------- */
+/* Pet Desk promo and English / Korean grooming tickets: first-level blocks -> rose */
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > aside.ppc-pro-banner,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main article.gcard.ppc-ticket {
+  background: #dd7698 !important;
+  background-color: #dd7698 !important;
+  background-image: none !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > aside.ppc-pro-banner::after,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main article.gcard.ppc-ticket::after {
+  background: #dd7698 !important;
+  background-color: #dd7698 !important;
+  background-image: none !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > aside.ppc-pro-banner,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > aside.ppc-pro-banner > .ppc-pro-banner__inner,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > aside.ppc-pro-banner > .ppc-pro-banner__inner > p,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > aside.ppc-pro-banner .ppc-pro-banner__note,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main article.gcard.ppc-ticket .ppc-ticket__title a,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main article.gcard.ppc-ticket .ppc-ticket__main :is(p,span,div) {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  opacity: 1 !important;
+}
+
+/* Standalone notices and informational notes -> rose */
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > p.note {
+  background: #dd7698 !important;
+  background-color: #dd7698 !important;
+  background-image: none !important;
+  border-radius: 14px !important;
+  padding: 14px 20px !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > p.note,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > p.note * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  opacity: 1 !important;
+}
+
+/* Standalone hotel comparison tables: rose outer block, sand table inside */
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > div.tablewrap {
+  background: #dd7698 !important;
+  background-color: #dd7698 !important;
+  background-image: none !important;
+  box-sizing: border-box !important;
+  padding: 14px !important;
+  border-radius: 14px !important;
+}
+
+/* First-level warnings: rose outside, preserving the gold frame */
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > p.warn,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > p.usa-warn {
+  background: #dd7698 !important;
+  background-color: #dd7698 !important;
+  background-image: none !important;
+  position: relative !important;
+  isolation: isolate !important;
+  box-sizing: border-box !important;
+  padding: 28px 34px !important;
+  border-radius: 14px !important;
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > p.warn::before,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > p.usa-warn::before {
+  content: "" !important;
+  position: absolute !important;
+  inset: 3px !important;
+  width: auto !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+  background: transparent !important;
+  border: 2px solid #e8c468 !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+}
+
+/* Inner sand inset behind the warning heading and text (CSS only) */
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > p.warn::after,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > p.usa-warn::after {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  content: "" !important;
+  position: absolute !important;
+  inset: 14px !important;
+  width: auto !important;
+  height: auto !important;
+  box-sizing: border-box !important;
+  border: 1px solid color-mix(in srgb, #0b2447 22%, #f6efe1) !important;
+  border-radius: 10px !important;
+  clip-path: none !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > p.warn,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > p.usa-warn,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > p.warn *,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > p.usa-warn * {
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+  opacity: 1 !important;
+}
+
+/* Existing warning chips inside the rose quick-answer block: rounded sand insets */
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main ul.tqa-warn li {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+  padding: 6px 12px !important;
+  border-radius: 10px !important;
+}
+
+/* Buttons inside rose blocks: navy text and a 2px navy border */
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > aside.ppc-pro-banner :is(button, [role="button"], a.tqa-btn, a.btn, a.ppc-pro-banner__cta),
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > div.tablewrap :is(button, [role="button"], a.tqa-btn, a.btn, a.ppc-pro-banner__cta),
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > p.note :is(button, [role="button"], a.tqa-btn, a.btn, a.ppc-pro-banner__cta),
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > p.warn :is(button, [role="button"], a.tqa-btn, a.btn, a.ppc-pro-banner__cta),
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > section:not(.tqa-hero) :is(button, [role="button"], a.tqa-btn, a.btn, a.ppc-pro-banner__cta),
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > div.usa-quick :is(button, [role="button"], a.tqa-btn, a.btn, a.ppc-pro-banner__cta),
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main article.ht-card :is(button, [role="button"], a.tqa-btn, a.btn, a.ppc-pro-banner__cta),
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main article.gcard :is(button, [role="button"], a.tqa-btn, a.btn, a.ppc-pro-banner__cta),
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > section .actions a,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main .tqa-answer nav.pph-chips a,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main .pt-cities .pt-clist a,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main .pt-air a.pt-ap,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main .pt-qa a.pt-card {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  opacity: 1 !important;
+  border: 2px solid #0b2447 !important;
+  box-sizing: border-box !important;
+}
+
+/* Line 6 buttons inside rose blocks: light sand fill, distinct from the rose */
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > section .actions a,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main .tqa-answer nav.pph-chips a,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main .pt-cities .pt-clist a,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main .pt-air a.pt-ap,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main .pt-qa a.pt-card,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main .tqa-answer a.tqa-btn:not([href*="/planner/"]),
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > aside.ppc-pro-banner button,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > div.tablewrap button,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > p.note button,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > p.warn button,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > section:not(.tqa-hero) button,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > div.usa-quick button,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main article.ht-card button,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main article.gcard button {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > aside.ppc-pro-banner :is(button, [role="button"], a.tqa-btn, a.btn, a.ppc-pro-banner__cta) *,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > div.tablewrap :is(button, [role="button"], a.tqa-btn, a.btn, a.ppc-pro-banner__cta) *,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > p.note :is(button, [role="button"], a.tqa-btn, a.btn, a.ppc-pro-banner__cta) *,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > p.warn :is(button, [role="button"], a.tqa-btn, a.btn, a.ppc-pro-banner__cta) *,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > section:not(.tqa-hero) :is(button, [role="button"], a.tqa-btn, a.btn, a.ppc-pro-banner__cta) *,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > div.usa-quick :is(button, [role="button"], a.tqa-btn, a.btn, a.ppc-pro-banner__cta) *,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main article.ht-card :is(button, [role="button"], a.tqa-btn, a.btn, a.ppc-pro-banner__cta) *,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main article.gcard :is(button, [role="button"], a.tqa-btn, a.btn, a.ppc-pro-banner__cta) *,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > section .actions a *,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main .tqa-answer nav.pph-chips a *,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main .pt-cities .pt-clist a *,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main .pt-air a.pt-ap *,
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main .pt-qa a.pt-card * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  opacity: 1 !important;
+}
+
+/* Grooming ticket actions */
+html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main article.gcard.ppc-ticket .ppc-ticket__cta {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  opacity: 1 !important;
+  border: 2px solid #0b2447 !important;
+}
+
+@media (max-width: 600px) {
+  html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > p.warn,
+  html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > p.usa-warn {
+    padding: 22px 20px !important;
+  }
+  html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > p.warn::after,
+  html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > p.usa-warn::after {
+    inset: 11px !important;
+  }
+  html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > div.tablewrap {
+    padding: 10px !important;
+  }
+  html:root:root:root body.pcc2-theme.pcc2-l6 main#main#main > p.note {
+    padding: 12px 14px !important;
+  }
+}
