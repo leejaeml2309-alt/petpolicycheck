@@ -5,7 +5,8 @@
 // - Key sent only in the X-Api-Key header, server side. Never returned to the browser.
 // - 12 h shared cache (table public.petdesk_ignav_fares, migration 20270101000000). The check time (fetched_at) is returned
 //   so the planner can show "relevé à HH:MM".
-// - Only airlines with a PCC airline page are kept (IATA_SLUG). Virgin Atlantic (VS) is kept but flagged pet_suspended.
+// - Only airlines with a PCC airline page are returned publicly (IATA_SLUG). Other airlines are stored privately in uncovered
+//   for the weekly "airlines to cover" report. Virgin Atlantic (VS) is kept but flagged pet_suspended.
 // - Per airline: the cheapest itinerary; on equal price, the one with fewer stops.
 import { IATA_SLUG } from "./seen_fares.ts";
 
@@ -42,6 +43,14 @@ export type IgnavFare = {
   ignav_id: string;
 };
 
+export type IgnavUncovered = {
+  airline_iata: string;
+  airline_name: string;
+  outbound: IgnavLeg;
+  inbound: IgnavLeg | null;
+  itinerary_count: number;
+};
+
 export type IgnavEntry = {
   key: string;
   origin: string;
@@ -54,6 +63,7 @@ export type IgnavEntry = {
   status: "ok" | "error" | "empty";
   fares: IgnavFare[];
   suspended: IgnavFare[];
+  uncovered?: IgnavUncovered[] | null;
 };
 
 export interface IgnavStore {
@@ -133,6 +143,35 @@ export function ignavNormalize(data: any): { fares: IgnavFare[]; suspended: Igna
   return { fares: [...byIata.values()].sort(sort), suspended: [...susp.values()].sort(sort) };
 }
 
+// Server-side only: airlines without a PCC page, one record per airline. Never returned by live-fare.
+export function ignavUncovered(data: any): IgnavUncovered[] {
+  const byIata = new Map<string, IgnavUncovered>();
+  const prices = new Map<string, number>();
+  for (const it of Array.isArray(data?.itineraries) ? data.itineraries : []) {
+    const price = Number(it?.price?.amount);
+    if (!isFinite(price) || price <= 0) continue;
+    const out = ignavLeg(it?.outbound);
+    if (!out) continue;
+    const iata = ignavCarrier(it);
+    if (!iata || iata === "VS" || IATA_SLUG[iata]) continue;
+    const prev = byIata.get(iata);
+    const count = (prev?.itinerary_count || 0) + 1;
+    if (!prev || price < (prices.get(iata) ?? Infinity)) {
+      byIata.set(iata, {
+        airline_iata: iata,
+        airline_name: String(it?.outbound?.segments?.[0]?.marketing_carrier_name || iata),
+        outbound: out,
+        inbound: it?.inbound ? ignavLeg(it.inbound) : null,
+        itinerary_count: count,
+      });
+      prices.set(iata, price);
+    } else {
+      prev.itinerary_count = count;
+    }
+  }
+  return [...byIata.values()].sort((a, b) => a.airline_iata.localeCompare(b.airline_iata));
+}
+
 export async function getIgnavFares(
   apiKey: string | null,
   store: IgnavStore | null,
@@ -166,7 +205,7 @@ export async function getIgnavFares(
     const entry: IgnavEntry = {
       key, origin, destination: dest, depart_date: dep, return_date: ret, cabin_class: cls,
       fetched_at: now.toISOString(), observed_at: data?.observed_at ? String(data.observed_at) : null,
-      status: fares.length || suspended.length ? "ok" : "empty", fares, suspended,
+      status: fares.length || suspended.length ? "ok" : "empty", fares, suspended, uncovered: ignavUncovered(data),
     };
     try { if (store) await store.put(entry); } catch { /* cache write best-effort */ }
     return { entry, cached: false, upstream_status };
