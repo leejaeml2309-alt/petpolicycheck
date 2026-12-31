@@ -229,15 +229,15 @@
  }
 
  function keepFixLast(){
-   const head=document.head||document.documentElement;
+   const host=document.body||document.head||document.documentElement;
    let lk=document.getElementById('pcc2-line1-fix');
    if(!lk){
      lk=document.createElement('link');
      lk.id='pcc2-line1-fix';
      lk.rel='stylesheet';
-     lk.href='/assets/css/pcc2-line1-fix.css?v=20261231l1fix2';
+     lk.href='/assets/css/pcc2-line1-fix.css?v=20261231l1fix3';
    }
-   if(head.lastElementChild!==lk) head.appendChild(lk);
+   if(host.lastElementChild!==lk) host.appendChild(lk);
  }
 
  function init(){

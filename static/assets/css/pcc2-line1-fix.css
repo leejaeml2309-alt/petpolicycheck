@@ -281,3 +281,92 @@ html:root body.pcc2-theme.pcc2-l1 main#main span.bp-badge.bp-badge--warn * {
   -webkit-text-fill-color: #962f24 !important;
   border-color: #962f24 !important;
 }
+
+
+/* SVG map labels: navy fill so they stay readable on the light map paper #efeae0.
+   A cream halo keeps navy labels readable where they cross a dark region.
+   Map region colours are unchanged.
+   Dark airport pins and state icon badges become sand, with navy text. */
+html:root body.pcc2-theme.pcc2-l1.pcc2-map svg#map text,
+html:root body.pcc2-theme.pcc2-l1.pcc2-map svg#map tspan,
+html:root body.pcc2-theme.pcc2-l1.pcc2-map #country-map text,
+html:root body.pcc2-theme.pcc2-l1.pcc2-map #country-map tspan,
+html:root body.pcc2-theme.pcc2-l1 svg#map text,
+html:root body.pcc2-theme.pcc2-l1 svg#map tspan,
+html:root body.pcc2-theme.pcc2-l1 svg text,
+html:root body.pcc2-theme.pcc2-l1 svg tspan,
+html:root body.pcc2-theme.pcc2-l1 #country-map svg text,
+html:root body.pcc2-theme.pcc2-l1 #country-map svg tspan,
+html:root body.pcc2-theme.pcc2-l1 #country-map.map-lbl-sm svg text,
+html:root body.pcc2-theme.pcc2-l1 #country-map.map-lbl-sm svg tspan,
+html:root body.pcc2-theme.pcc2-l1 #usa-map svg text,
+html:root body.pcc2-theme.pcc2-l1 #map text,
+html:root body.pcc2-theme.pcc2-l1 #map tspan,
+html:root body.pcc2-worldmap svg text,
+html:root body.pcc2-worldmap svg tspan {
+  fill: #0b2447 !important;
+  stroke: #f7f4ec !important;
+  paint-order: stroke !important;
+  stroke-width: 1.7px !important;
+  stroke-linejoin: round !important;
+}
+html:root body.pcc2-theme.pcc2-l1 a.pcc2-ap-pin rect,
+html:root body.pcc2-theme.pcc2-l1 a.pcc2-ap-pin circle {
+  fill: #f6efe1 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 .portal button svg circle,
+html:root body.pcc2-theme.pcc2-l1 details button svg circle,
+html:root body.pcc2-theme.pcc2-l1 button[data-a] svg circle {
+  fill: #f6efe1 !important;
+}
+html:root body.pcc2-theme.pcc2-l1 a.pcc2-ap-pin text,
+html:root body.pcc2-theme.pcc2-l1 button[data-a] svg text {
+  fill: #0b2447 !important;
+  stroke: none !important;
+}
+
+/* standalone navy map labels */
+
+html:root body.pcc2-theme.pcc2-l1.pcc2-map svg#map text,
+html:root body.pcc2-theme.pcc2-l1.pcc2-map svg#map tspan {
+  fill: #0b2447 !important;
+  stroke: #f7f4ec !important;
+  paint-order: stroke !important;
+  stroke-width: 1.7px !important;
+}
+
+/* Beat compact-map label rules that use two ids (#country-map #g-lb). */
+html:root body.pcc2-theme.pcc2-l1 #country-map svg#map text,
+html:root body.pcc2-theme.pcc2-l1 #country-map svg#map tspan,
+html:root body.pcc2-theme.pcc2-l1 #country-map #g-lb text,
+html:root body.pcc2-theme.pcc2-l1 #country-map #g-lb tspan,
+html:root body.pcc2-theme.pcc2-l1 #country-map.map-lbl-sm #g-lb text,
+html:root body.pcc2-theme.pcc2-l1 #country-map.map-lbl-sm #g-lb tspan,
+html:root body.pcc2-theme.pcc2-l1 #country-map.map-lbl-sm svg#map #g-lb text,
+html:root body.pcc2-theme.pcc2-l1 #country-map.map-lbl-sm svg#map #g-lb tspan {
+  fill: #0b2447 !important;
+  stroke: #f7f4ec !important;
+  paint-order: stroke !important;
+  stroke-width: 1.7px !important;
+  stroke-linejoin: round !important;
+}
+
+html:root body.pcc2-theme.pcc2-l1 #usa-map svg#map text,
+html:root body.pcc2-theme.pcc2-l1 #usa-map svg#map tspan,
+html:root body.pcc2-theme.pcc2-l1 #usa-map #g-lb text.lbl,
+html:root body.pcc2-theme.pcc2-l1 #country-map svg#map #g-lb text,
+html:root body.pcc2-theme.pcc2-l1 #country-map svg#map #g-lb tspan {
+  fill: #0b2447 !important;
+  stroke: #f7f4ec !important;
+  stroke-width: 1.6px !important;
+  paint-order: stroke !important;
+}
+
+html:root body.pcc2-theme.pcc2-l1 #usa-map svg#map #g-lb text.lbl,
+html:root body.pcc2-theme.pcc2-l1 #usa-map svg#map #g-lb text,
+html:root body.pcc2-theme.pcc2-l1 #usa-map svg#map #g-lb tspan {
+  fill: #0b2447 !important;
+  stroke: #f7f4ec !important;
+  stroke-width: 1.4px !important;
+  paint-order: stroke !important;
+}
