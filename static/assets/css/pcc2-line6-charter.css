@@ -1888,3 +1888,134 @@ html:root:root body.pcc2-theme.pcc2-l6 main#main#main section.tp-pro a {
   border: 2px solid #0b2447 !important;
   box-sizing: border-box;
 }
+
+/* ---------- Line 6 corrections, round 1 ---------- */
+/* Hotel pet rules page (/hotel-pets/): dark sections -> Line 6 rose */
+html:root:root body.pcc2-theme.pcc2-l6 main#main > section {
+  background: #dd7698 !important;
+  background-color: #dd7698 !important;
+  background-image: none !important;
+}
+/* Taxi page: quick-answer cards and airport transfers -> Line 6 rose; accordion bodies rose with sand content */
+html:root:root body.pcc2-theme.pcc2-l6 main#main a.pt-card,
+html:root:root body.pcc2-theme.pcc2-l6 main#main section.pt-air,
+html:root:root body.pcc2-theme.pcc2-l6 main#main details.pt-sec {
+  background: #dd7698 !important;
+  background-color: #dd7698 !important;
+  background-image: none !important;
+}
+html:root:root body.pcc2-theme.pcc2-l6 main#main details.pt-sec > summary {
+  background: #dd7698 !important;
+  background-color: #dd7698 !important;
+}
+html:root:root body.pcc2-theme.pcc2-l6 main#main details.pt-sec > .pt-body {
+  background: #f6efe1 !important;
+  border-radius: 0 0 14px 14px;
+  padding-top: 12px;
+}
+html:root:root body.pcc2-theme.pcc2-l6 main#main details.pt-sec > summary::after {
+  background: #f6efe1 !important;
+  color: #0b2447 !important;
+  border-color: #0b2447 !important;
+}
+html:root:root body.pcc2-theme.pcc2-l6 main#main a.pt-card span.pt-pill {
+  background: #f6efe1 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+/* City guide tickets on /hotels/: dark ticket body -> Line 6 rose, navy text */
+html:root:root body.pcc2-theme.pcc2-l6 main#main .ht-cities a.ppc-ticket {
+  background: #dd7698 !important;
+  background-color: #dd7698 !important;
+  background-image: none !important;
+}
+html:root:root body.pcc2-theme.pcc2-l6 main#main .ht-cities a.ppc-ticket .ppc-ticket__main,
+html:root:root body.pcc2-theme.pcc2-l6 main#main .ht-cities a.ppc-ticket .ppc-ticket__head,
+html:root:root body.pcc2-theme.pcc2-l6 main#main .ht-cities a.ppc-ticket .ppc-ticket__body {
+  background: transparent !important;
+  background-image: none !important;
+}
+/* Dark chips, selects, inputs and badges -> sand + navy */
+html:root:root body.pcc2-theme.pcc2-l6 main#main nav.pph-chips a,
+html:root:root body.pcc2-theme.pcc2-l6 main#main .gdir-bar select,
+html:root:root body.pcc2-theme.pcc2-l6 main#main .gdir-bar input,
+html:root:root body.pcc2-theme.pcc2-l6 main#main span.gb,
+html:root:root body.pcc2-theme.pcc2-l6 main#main select#near-city,
+html:root:root body.pcc2-theme.pcc2-l6 main#main select,
+html:root:root body.pcc2-theme.pcc2-l6 main#main input[type=search],
+html:root:root body.pcc2-theme.pcc2-l6 main#main p.note {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 1.5px solid #0b2447 !important;
+}
+html:root:root body.pcc2-theme.pcc2-l6 main#main select option {
+  background: #f6efe1 !important;
+  color: #0b2447 !important;
+}
+html:root:root body.pcc2-theme.pcc2-l6 main#main p.note a {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  text-decoration: underline;
+}
+/* Warning chips (ul.tqa-warn) were dark red on main: keep them brick red on a light fill */
+html:root:root body.pcc2-theme.pcc2-l6 main#main ul.tqa-warn li,
+html:root:root body.pcc2-theme.pcc2-l6 main#main ul.tqa-warn li * {
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+}
+html:root:root body.pcc2-theme.pcc2-l6 main#main ul.tqa-warn li {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+}
+/* Line 6 buttons: Line 6 rose, navy text, 2px navy border */
+html:root:root body.pcc2-theme.pcc2-l6 main#main a.tqa-btn:not([href*="/planner/"]) {
+  background: #dd7698 !important;
+  background-color: #dd7698 !important;
+}
+html:root:root body.pcc2-theme.pcc2-l6 main#main .actions a,
+html:root:root body.pcc2-theme.pcc2-l6 main#main a[data-near] {
+  background: #dd7698 !important;
+  background-color: #dd7698 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+}
+
+/* ---------- Line 6 corrections, round 2 ---------- */
+/* Taxi quick answers: the section is a rose block, its cards are nested -> sand */
+html:root:root body.pcc2-theme.pcc2-l6 main#main section.pt-qa {
+  background: #dd7698 !important;
+  background-color: #dd7698 !important;
+  border-radius: 16px;
+  padding: 14px 16px 16px;
+}
+html:root:root body.pcc2-theme.pcc2-l6 main#main a.pt-card {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  border: 1.5px solid #0b2447 !important;
+}
+html:root:root body.pcc2-theme.pcc2-l6 main#main a.pt-card span.pt-pill {
+  background: #dd7698 !important;
+  border: 1.5px solid #0b2447 !important;
+}
+/* City / airport chips on the rose taxi blocks -> sand + navy border */
+html:root:root body.pcc2-theme.pcc2-l6 main#main .pt-clist a,
+html:root:root body.pcc2-theme.pcc2-l6 main#main a.pt-ap {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 1.5px solid #0b2447 !important;
+}
+/* List markers on rose blocks: navy instead of rose-on-rose */
+html:root:root body.pcc2-theme.pcc2-l6 main#main li::marker {
+  color: #0b2447 !important;
+}
+/* Headings sitting directly on the night-blue page background stay light */
+html:root:root body.pcc2-theme.pcc2-l6 main#main .gdir > h2 {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
