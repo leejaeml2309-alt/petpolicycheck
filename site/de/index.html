@@ -351,6 +351,7 @@ html.map-view #world-map{width:100%;height:100%}
 </script>
 <!-- End Meta Pixel Code -->
 <link rel="stylesheet" href="/assets/css/pcc-lot1a.css?v=20261229pcc2">
+<link rel="stylesheet" href="/assets/css/home-v2.css?v=20261231f">
 </head>
 <body class="v-c pcc2-home">
 <main id="main">
@@ -369,9 +370,172 @@ html.map-view #world-map{width:100%;height:100%}
     <header class="pcc2-p1-head">
       <p class="pcc2-p1-compass">Offiziell geprüfte Reiseregeln für Haustiere</p>
       <h1>Mit Hund oder Katze fliegen: Airline-Regeln, Einreisebestimmungen &amp; Reisekosten</h1>
-      <p>Wählen Sie Ihr Gate oder öffnen Sie direkt die meistgesuchten Airline-, Länder- und Hotelguides.</p>
+      <p>Frage stellen, 12 Top-Antworten und 36 offizielle Guides öffnen oder unten Ihr Boarding-Gate wählen.</p>
     </header>
 
+    <div class="mk-top">
+      <div class="mk-search" data-ppc-search="hero" data-lang="de" data-placeholder="Frage, Airline, Land oder Flughafen (z. B. Lufthansa Hund Kabine)"></div>
+      <div class="mk-actions">
+        <a class="pcc2-oct-btn pcc2-oct-btn--gold" href="/de/airlines/compare/">70+ Airlines vergleichen <span aria-hidden="true">&rarr;</span></a>
+        <a class="pcc2-oct-btn pcc2-oct-btn--green" href="/de/planner/">Reisekosten-Planer <span aria-hidden="true">&rarr;</span></a>
+      </div>
+    </div>
+
+    <div class="pcc2-alert-strip" role="region" aria-label="CDC-Hinweis" data-alerts-src="/assets/data/home-alerts.json">
+      <a class="pcc2-alert-strip__link" href="/de/cdc-dog-import-form/">
+        <span class="pcc2-alert-strip__badge">CDC-Hinweis</span>
+        <span class="pcc2-alert-strip__text">Neue CDC-Regel für Hunde auf dem Rückweg in die USA</span>
+        <span class="pcc2-alert-strip__arr" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+
+    <nav class="pcc2-frame pcc2-qs" id="top-questions" aria-labelledby="pcc2-qs-h">
+      <div class="pcc2-qs__head">
+        <h2 id="pcc2-qs-h">Die 12 meistgesuchten Fragen</h2>
+        <span>Direkte Antworten aus offiziellen Airline- und Behördenquellen</span>
+      </div>
+      <ul class="pcc2-qs__grid" id="mk-qs-list">
+        <li><a href="/de/how-to-fly-with-a-pet/#short-answer" data-metro-line="4"><span>Darf mein Hund mit mir in der Kabine fliegen?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/de/pet-travel-cost/#glance-title" data-metro-line="4"><span>Wie viel kostet es, mit einem Hund zu fliegen?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/de/products/under-seat-carrier-size-by-airline.html#carrier-sizes" data-metro-line="4"><span>Welche Größe darf die Transporttasche in der Kabine haben?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/de/dog-over-8kg/#s1" data-metro-line="4"><span>Welches Gewichtslimit gilt für Hunde in der Kabine?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/de/cdc-dog-import-form/#short-answer" data-metro-line="2"><span>Brauche ich das <span translate="no">CDC Dog Import Form</span> für meinen Hund?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/de/countries/usa.html#federal" data-metro-line="1"><span>Welche Einreiseregeln gelten für Hunde in die USA?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/de/hawaii/#steps" data-metro-line="1"><span>Welche Einreiseregeln gelten für Hunde nach Hawaii?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/de/hawaii/#airlines" data-metro-line="1"><span>Darf mein Hund in der Kabine nach Hawaii fliegen?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/de/airlines/delta.html#pet-facts" data-metro-line="3"><span>Wie hoch ist die Haustiergebühr bei <span translate="no">Delta</span>?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/de/airlines/united.html#pet-facts" data-metro-line="3"><span>Welche Kabinenregeln gelten für Haustiere bei <span translate="no">United</span>?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/de/dog-over-8kg/#s2" data-metro-line="4"><span>Welche Airlines nehmen Hunde im Frachtraum oder als Cargo mit?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+        <li><a href="/de/airlines/alaska.html#fb-alaska-hawaiian-unified" data-metro-line="3"><span>Welche Kabinenregeln hat <span translate="no">Alaska Airlines</span> für Haustiere?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
+      </ul>
+      <button type="button" class="pcc2-oct-btn pcc2-oct-btn--green mk-qs-more" aria-expanded="false" aria-controls="mk-qs-list">
+        <span class="mk-qs-more__show">Alle 12 Fragen anzeigen</span><span class="mk-qs-more__hide">Weniger Fragen anzeigen</span><span class="mk-qs-more__arr" aria-hidden="true">&#8595;</span>
+      </button>
+    </nav>
+
+    <section class="pcc2-frame mk-guides" aria-labelledby="mk-guides-h">
+      <div class="mk-guides-head">
+        <h2 id="mk-guides-h">Meistgesuchte Haustier-Reiseguides</h2>
+        <p>Offizielle Regeln und praktische Tools mit einem Klick.</p>
+      </div>
+      <div class="mk-groups">
+        <div class="mk-group mk-airlines">
+          <details class="mk-guide-details" open>
+            <summary class="mk-guide-summary"><h3>Airline-Regeln</h3><span class="mk-guide-summary__icon" aria-hidden="true"></span></summary>
+            <ul>
+            <li><a href="/de/airlines/delta.html" data-metro-line="3"><span translate="no">Delta</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/airlines/united.html" data-metro-line="3"><span translate="no">United Airlines</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/airlines/american.html" data-metro-line="3"><span translate="no">American Airlines</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/airlines/turkish.html" data-metro-line="3"><span translate="no">Turkish Airlines</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/airlines/alaska.html" data-metro-line="3"><span translate="no">Alaska Airlines</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/airlines/singapore-airlines.html" data-metro-line="3"><span translate="no">Singapore Airlines</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/airlines/jal.html" data-metro-line="3"><span translate="no">Japan Airlines</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/airlines/lufthansa.html" data-metro-line="3"><span translate="no">Lufthansa</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/airlines/air-france.html" data-metro-line="3"><span translate="no">Air France</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/airlines/british-airways.html" data-metro-line="3"><span translate="no">British Airways</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/airlines/ana.html" data-metro-line="3"><span translate="no">ANA</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/airlines/emirates.html" data-metro-line="3"><span translate="no">Emirates</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+          </ul>
+          </details>
+        </div>
+        <div class="mk-group mk-countries">
+          <details class="mk-guide-details" open>
+            <summary class="mk-guide-summary"><h3>Einreise nach Ländern</h3><span class="mk-guide-summary__icon" aria-hidden="true"></span></summary>
+            <ul>
+            <li><a href="/de/countries/usa.html" data-metro-line="1"><span>USA</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/countries/france.html" data-metro-line="1"><span>Frankreich</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/countries/japan.html" data-metro-line="1"><span>Japan</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/countries/canada.html" data-metro-line="1"><span>Kanada</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/countries/uk.html" data-metro-line="1"><span>Großbritannien</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/countries/south-korea.html" data-metro-line="1"><span>Südkorea</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/countries/mexico.html" data-metro-line="1"><span>Mexiko</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/countries/australia.html" data-metro-line="1"><span>Australien</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/countries/germany.html" data-metro-line="1"><span>Deutschland</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/countries/spain.html" data-metro-line="1"><span>Spanien</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+          </ul>
+          </details>
+        </div>
+        <div class="mk-group mk-routes">
+          <details class="mk-guide-details" open>
+            <summary class="mk-guide-summary"><h3>Beliebte Strecken</h3><span class="mk-guide-summary__icon" aria-hidden="true"></span></summary>
+            <ul>
+            <li><a href="/de/routes/usa-france.html" data-metro-line="5"><span>USA → Frankreich</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/routes/usa-to-japan.html" data-metro-line="5"><span>USA → Japan</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/routes/usa-uk.html" data-metro-line="5"><span>USA → UK</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/routes/usa-canada.html" data-metro-line="5"><span>USA → Kanada</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/routes/usa-mexico.html" data-metro-line="5"><span>USA → Mexiko</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/routes/usa-to-south-korea.html" data-metro-line="5"><span>USA → Südkorea</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/routes/france-to-usa-air-france.html" data-metro-line="5"><span>Frankreich → USA (Air France)</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/routes/japan-to-usa-united.html" data-metro-line="5"><span>Japan → USA (United)</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+          </ul>
+          </details>
+        </div>
+        <div class="mk-group mk-tools">
+          <details class="mk-guide-details" open>
+            <summary class="mk-guide-summary"><h3>Praktische Tools</h3><span class="mk-guide-summary__icon" aria-hidden="true"></span></summary>
+            <ul>
+            <li><a href="/de/planner/" data-metro-line="5"><span>Reisekosten-Planer</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/passport/" data-metro-line="2"><span>Heimtierausweis-Check</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/pet-travel-checklist/" data-metro-line="5"><span>Reise-Checkliste</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/airlines/compare/" data-metro-line="3"><span>Airline-Vergleich</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/airport/" data-metro-line="3"><span>Flughafen-Guides</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+            <li><a href="/de/crate-calculator/" data-metro-line="3"><span>Boxengrößen-Rechner</span><span class="mk-arrow" aria-hidden="true">&rarr;</span></a></li>
+          </ul>
+          </details>
+        </div>
+      </div>
+    </section>
+    <script>
+    (function () {
+      var mobile = window.matchMedia('(max-width: 767px)');
+      var groups = Array.prototype.slice.call(document.querySelectorAll('.mk-guide-details'));
+      var nav = document.getElementById('top-questions');
+      var button = nav.querySelector('.mk-qs-more');
+      function sync() {
+        groups.forEach(function (g, i) {
+          var group = g.parentElement;
+          var summary = g.querySelector('summary');
+          g.open = !mobile.matches || i === 0;
+          // Restore the original layout structure on tablet and desktop.
+          if (!mobile.matches && summary.firstElementChild && summary.firstElementChild.tagName === 'H3') {
+            group.insertBefore(summary.firstElementChild, g);
+            group.insertBefore(g.querySelector('ul'), g);
+            g.hidden = true;
+            g.style.display = 'none';
+          } else if (mobile.matches && g.hidden) {
+            summary.insertBefore(group.querySelector(':scope > h3'), summary.firstElementChild);
+            g.appendChild(group.querySelector(':scope > ul'));
+            g.hidden = false;
+            g.style.removeProperty('display');
+          }
+        });
+      }
+      sync();
+      if (mobile.addEventListener) mobile.addEventListener('change', sync);
+      else mobile.addListener(sync);
+      groups.forEach(function (g) {
+        g.querySelector('summary').addEventListener('click', function (e) {
+          if (!mobile.matches) e.preventDefault();
+        });
+      });
+      button.addEventListener('click', function () {
+        var expanded = !nav.classList.contains('mk-qs-expanded');
+        nav.classList.toggle('mk-qs-expanded', expanded);
+        button.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      });
+      nav.classList.add('mk-qs-ready');
+    })();
+    </script>
+
+    <div class="pcc2-pro-entry-wrap">
+      <a class="pcc2-pro-entry" href="/de/pro/">
+        <span class="pcc2-pro-entry__left">
+          <span class="pcc2-pro-entry__badge">Linie 8 · B2B</span>
+          <span class="pcc2-pro-entry__text">Pet Desk Pro — Für Tiertransport-Agenturen, Reisebüros & <span class="pcc2-pro-entry__end">Tierkliniken</span></span>
+        </span>
+        <span class="pcc2-pro-entry__arr" aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
     <div class="pcc2-p1-trio">
       <a class="pcc2-card pcc2-gate-card pcc2-gate-card--civil" href="/de/hub/">
         <span class="pcc2-gate-card__media"><img src="/assets/img/pcc2-hero-civil.jpg" width="960" height="540" loading="eager" decoding="async" alt="Family with Golden Retriever at Pet Airline Check-In"></span>
@@ -380,18 +544,6 @@ html.map-view #world-map{width:100%;height:100%}
         <p>Familien &amp; Reisende mit Hund oder Katze — öffnen Sie den 8-Gate-Hub und das 9-Linien-U-Bahn-Netz.</p>
         <span class="pcc2-gate-card__cta">Zum Zivil-Hub <span aria-hidden="true">&rarr;</span></span>
       </a>
-
-      <div class="pcc2-passport-col">
-        <picture>
-          <source media="(max-width:700px)" srcset="/assets/img/hero-passport-red-mobile.webp" width="750" height="600">
-          <img src="/assets/img/hero-passport-red-desktop.webp" width="1200" height="900" alt="Paw Passport with boarding pass, health certificate and hotel key" fetchpriority="high" decoding="async">
-        </picture>
-        <div class="pcc2-passport-btns">
-          <a class="pcc2-oct-btn pcc2-oct-btn--gold" href="/de/airlines/compare/">70+ Airlines vergleichen <span aria-hidden="true">&rarr;</span></a>
-          <a class="pcc2-oct-btn pcc2-oct-btn--green" href="/de/planner/">Reisekosten-Planer <span aria-hidden="true">&rarr;</span></a>
-        </div>
-      </div>
-
       <a class="pcc2-card pcc2-gate-card pcc2-gate-card--mil" href="/de/military-pcs/">
         <span class="pcc2-gate-card__media"><img src="/assets/img/pcc2-hero-military.jpg" width="960" height="540" loading="eager" decoding="async" alt="Handler with working K9 dog at Premier Air terminal"></span>
         <span class="pcc2-gate-card__ribbon">Gate M · Militär &amp; K9</span>
@@ -400,19 +552,6 @@ html.map-view #world-map{width:100%;height:100%}
         <span class="pcc2-gate-card__cta">Militär-Gate öffnen <span aria-hidden="true">&rarr;</span></span>
       </a>
     </div>
-
-        <div class="pcc2-pro-entry-wrap">
-      <a class="pcc2-pro-entry" href="/de/pro/">
-        <span class="pcc2-pro-entry__left">
-          <span class="pcc2-pro-entry__badge">Linie 8 · B2B</span>
-          <span class="pcc2-pro-entry__text">Pet Desk Pro — Für Tiertransport-Agenturen, Reisebüros & Tierkliniken</span>
-        </span>
-        <span class="pcc2-pro-entry__arr" aria-hidden="true">&rarr;</span>
-      </a>
-    </div>
-
-        <p class="pcc2-positioning" role="note"><span translate="no">PetPolicyCheck</span> ist eine unabhängige Plattform mit Regeln und Planungstools für Reisen mit Haustieren und keine Tiertransportagentur. Sie ergänzt die Arbeit von <span translate="no">IPATA</span>-Tiertransportprofis und Tierärzten.</p>
-
     <section class="pcc-timeline" data-pcc-timeline aria-label="Terminierter Reise-Zeitplan mit Haustier">
   <div class="pcc-timeline__head">
     <div>
@@ -449,22 +588,7 @@ html.map-view #world-map{width:100%;height:100%}
   </a>
   </div>
 </section>
-<nav class="pcc2-qs" id="top-questions" aria-labelledby="pcc2-qs-h">
-      <div class="pcc2-qs__head">
-        <h2 id="pcc2-qs-h">Meistgesuchte Fragen zum Fliegen mit Haustier</h2>
-        <span>Direkte Antworten aus offiziellen Airline- und Behördenquellen</span>
-      </div>
-      <ul class="pcc2-qs__grid">
-        <li class="is-red"><a href="/de/countries/usa.html"><span>Wie fliege ich mit Hund oder Katze in die USA?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
-        <li class="is-green"><a href="/de/airlines/air-canada.html"><span>Welche Haustierregeln gelten bei <span translate="no">Air Canada</span>?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
-        <li class="is-green"><a href="/de/airlines/lufthansa.html"><span>Darf mein Hund oder meine Katze bei <span translate="no">Lufthansa</span> in die Kabine?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
-        <li class="is-green"><a href="/de/airlines/emirates.html"><span>Wie funktioniert die Tierbeförderung bei <span translate="no">Emirates</span>?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
-        <li class="is-green"><a href="/de/airlines/delta.html"><span>Wie hoch sind Gebühren &amp; Taschenmaße bei <span translate="no">Delta</span>?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
-        <li class="is-green"><a href="/de/airlines/united.html"><span>Welche Kabinenregeln gelten für Haustiere bei <span translate="no">United</span>?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
-        <li class="is-copper"><a href="/de/hotels/pet-friendly-hotels-new-york.html"><span>Welche haustierfreundlichen Hotels gibt es in New York (NYC)?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
-        <li class="is-copper"><a href="/de/hotels/pet-friendly-hotels-miami.html"><span>Welche Hotels in Miami erlauben Hunde und Katzen?</span><span class="arr" aria-hidden="true">&rarr;</span></a></li>
-      </ul>
-    </nav>
+    <p class="pcc2-positioning" role="note"><span translate="no">PetPolicyCheck</span> ist eine unabhängige Plattform mit Regeln und Planungstools für Reisen mit Haustieren und keine Tiertransportagentur. Sie ergänzt die Arbeit von <span translate="no">IPATA</span>-Tiertransportprofis und Tierärzten.</p>
   </div>
 </section>
 </main>
@@ -473,7 +597,7 @@ html.map-view #world-map{width:100%;height:100%}
 <div><h4 data-i18n="site.foot.shop">Shop &amp; Community</h4><ul><li><a data-i18n="site.nav.products" href="/de/products/">Produkte</a></li><li><a data-i18n="nav.forum" href="/de/forum/">Forum</a></li><li><a data-i18n="site.foot.stories" href="/de/forum/pet-travel-stories/">Erfahrungsberichte</a></li><li><a data-i18n="site.foot.pro" href="/de/pro/">B2B Pet Desk</a></li></ul></div>
 <div><h4 data-i18n="site.foot.aboutcol">Über uns</h4><ul><li><a data-i18n="site.foot.about" href="/de/about.html">Über uns &amp; Hinweis</a></li><li><a data-i18n="site.foot.terms" href="/de/terms.html">AGB</a></li><li><a data-i18n="site.foot.refund" href="/de/refund-policy.html">Rückerstattung</a></li><li><a data-i18n="site.foot.privacy" href="/de/privacy.html">Datenschutz</a></li><li><a data-i18n="site.foot.contact" href="/de/contact.html">Kontakt</a></li><li><a href="https://ticketsntails.com/" rel="noopener" target="_blank" data-i18n="site.foot.travel_blog">Unser Reiseblog</a></li></ul></div>
 </div><div class="wrap"><p class="disc">© 2026 PetPolicyCheck · Paw Passport. All rights reserved. Content, data, design and images may not be copied or reproduced without written permission. See <a href="/de/terms.html">Terms</a>.</p></div></footer>
-<script src="/assets/site-search.js?v=20261207name1" defer></script>
+<script src="/assets/site-search.js?v=20261231q1" defer></script>
 <script defer src="/assets/js/ppc-cookie.js?v=20261219p11"></script>
 <script src="/assets/js/pcc-lot1a.js?v=20261229a" defer></script>
 </body></html>

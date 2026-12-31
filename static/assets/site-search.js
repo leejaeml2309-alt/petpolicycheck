@@ -339,16 +339,139 @@
     return changed ? out : qNorm;
   }
 
+
+  /* Question-aware search helpers (7 languages: EN, FR, DE, ES, IT, JA, KO) */
+  var Q_STOP = {
+    can:1,my:1,a:1,an:1,the:1,in:1,on:1,to:1,for:1,with:1,of:1,me:1,i:1,do:1,does:1,is:1,are:1,
+    how:1,much:1,what:1,which:1,where:1,when:1,rules:1,rule:1,policy:1,policies:1,
+    pet:1,pets:1,dog:1,dogs:1,cat:1,cats:1,animal:1,animals:1,fly:1,flying:1,flight:1,flights:1,
+    travel:1,traveling:1,travelling:1,bring:1,bringing:1,take:1,taking:1,allow:1,allowed:1,need:1,require:1,required:1,area:1,areas:1,zone:1,zones:1,
+    mon:1,ma:1,mes:1,un:1,une:1,le:1,la:1,les:1,en:1,dans:1,sur:1,pour:1,avec:1,de:1,du:1,des:1,
+    comment:1,combien:1,peut:1,peux:1,est:1,sont:1,quel:1,quelle:1,quelles:1,regles:1,regle:1,
+    chien:1,chiens:1,chat:1,chats:1,animaux:1,voyager:1,avion:1,prendre:1,emmener:1,autorise:1,
+    mein:1,meine:1,ein:1,eine:1,der:1,die:1,das:1,im:1,mit:1,fur:1,von:1,wie:1,viel:1,darf:1,kann:1,ist:1,sind:1,welche:1,
+    regeln:1,hund:1,hunde:1,katze:1,katzen:1,haustier:1,haustiere:1,fliegen:1,reisen:1,mitnehmen:1,erlaubt:1,
+    mi:1,mis:1,el:1,los:1,las:1,con:1,para:1,del:1,como:1,cuanto:1,puede:1,puedo:1,es:1,son:1,que:1,reglas:1,
+    perro:1,perros:1,gato:1,gatos:1,mascota:1,mascotas:1,volar:1,viajar:1,llevar:1,
+    il:1,lo:1,gli:1,per:1,di:1,come:1,quanto:1,puo:1,posso:1,sono:1,quali:1,regole:1,
+    cane:1,cani:1,gatto:1,gatti:1,volare:1,viaggiare:1,portare:1
+  };
+  var Q_TOPICS = {
+    cabin: ["cabin","incabin","in-cabin","petc","cabine","kabine","cabina","機内","기내"],
+    cargo: ["cargo","hold","avih","checked","soute","frachtraum","bodega","stiva","貨物","화물","위탁"],
+    crate: ["crate","carrier","kennel","cage","underseat","under-seat","size","sizes","dimensions","caisse","sac","taille","transportbox","masse","transportin","medidas","trasportino","dimensioni","クレート","キャリー","ケージ","케이지","이동장","크기"],
+    fees: ["fee","fees","cost","costs","price","budget","tarif","tarifs","prix","frais","gebuhr","gebuhren","kosten","preis","tarifa","costo","precio","tariffa","prezzo","料金","費用","요금","비용"],
+    titer: ["titer","titre","rnatt","favn","blood","serologie","titrage","antikorper","bluttest","titulacion","titolazione","抗体価","血液検査","항체가","혈액검사"],
+    cdc: ["cdc"],
+    relief: ["relief","toilet","pipi","lounge","릴리프","トイレ"],
+    vet: ["vet","vets","veterinarian","clinic","veterinaire","tierarzt","veterinario","動物病院","동물병원","수의사"],
+    ret: ["return","returning","retour","ruckkehr","regreso","rientro","帰国","귀국"],
+    rabies: ["rabies","rage","tollwut","rabia","rabbia","microchip","puce","quarantine","quarantaine","quarantane","cuarentena","quarantena","狂犬病","検疫","광견병","검역"]
+  };
+  var TOPIC_WORD = Object.create(null);
+  Object.keys(Q_TOPICS).forEach(function (k) {
+    Q_TOPICS[k].forEach(function (w) { TOPIC_WORD[w] = k; });
+  });
+  var KO_ALIASES = {
+    "델타":"delta","유나이티드":"united","아메리칸":"american","알래스카":"alaska","루프트한자":"lufthansa",
+    "에어프랑스":"air france","영국항공":"british airways","에미레이트":"emirates","터키항공":"turkish",
+    "싱가포르항공":"singapore airlines","일본항공":"jal","전일본공수":"ana",
+    "미국":"usa","프랑스":"france","일본":"japan","캐나다":"canada","영국":"uk","한국":"south korea",
+    "대한민국":"south korea","멕시코":"mexico","호주":"australia","독일":"germany","스페인":"spain",
+    "하와이":"hawaii","파리":"paris","도쿄":"tokyo","서울":"seoul","인천":"icn","기내":"cabin",
+    "화물":"cargo","위탁":"cargo","케이지":"crate","이동장":"crate","요금":"fees","비용":"fees",
+    "항체가":"titer","광견병":"rabies","검역":"quarantine","수의사":"vet","귀국":"return","릴리프":"relief"
+  };
+
+  function detectTopics(toks, raw) {
+    var out = Object.create(null);
+    toks.forEach(function (t) {
+      if (TOPIC_WORD[t]) out[TOPIC_WORD[t]] = 1;
+    });
+    Object.keys(Q_TOPICS).forEach(function (k) {
+      Q_TOPICS[k].forEach(function (w) {
+        if (/[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(w) && raw.indexOf(w) !== -1) out[k] = 1;
+      });
+    });
+    return out;
+  }
+
+  function applyKoAliases(q) {
+    if (!/[\uac00-\ud7af]/.test(q)) return q;
+    var s = q;
+    Object.keys(KO_ALIASES).forEach(function (k) {
+      if (s.indexOf(k) !== -1) s = s.split(k).join(" " + KO_ALIASES[k] + " ");
+    });
+    return s;
+  }
+
+  function anchorForResult(page, topics) {
+    var u = String(page.u || "");
+    if (u.indexOf("#") !== -1) return u;
+    if (/\/airlines\/(?:delta|united)\.html$/.test(u) && (topics.cabin || topics.cargo || topics.fees || topics.crate)) {
+      return u + "#pet-facts";
+    }
+    var airM = u.match(/\/airport\/([A-Z0-9]{3})\/?$/i);
+    if (airM) {
+      var code = airM[1].toUpperCase();
+      if (topics.relief) return u + "#relief-" + code;
+      if (topics.cargo) return u + "#cargo-" + code;
+      if (topics.vet) return u + "#vet-" + code;
+    }
+    if (/\/countries\/[a-z-]+\.html$/.test(u) && !/-map\.html$/.test(u)) {
+      if (u.indexOf("/usa.html") !== -1 && (topics.cdc || topics.rabies || topics.ret)) return u + "#federal";
+      if (topics.ret && u.indexOf("/usa.html") === -1) return u + "#return";
+      if (topics.vet) return u + "#vets";
+    }
+    if (/\/cdc-dog-import-form\/?$/.test(u)) return u + "#short-answer";
+    if (/\/pet-travel-cost\/?$/.test(u) && topics.fees) return u + "#glance-title";
+    if (/\/products\/under-seat-carrier-size-by-airline\.html$/.test(u) && topics.crate) return u + "#carrier-sizes";
+    if (/\/how-to-fly-with-a-pet\/?$/.test(u) && topics.cabin) return u + "#short-answer";
+    if (/\/dog-over-8kg\/?$/.test(u) && topics.cargo) return u + "#s2";
+    return u;
+  }
+
   function search(index, query) {
-    var qNorm = norm(query);
+    var raw = applyKoAliases(String(query || ""));
+    var qNorm = norm(raw);
     if (!qNorm) return [];
     qNorm = correct(index, qNorm);
-    var qToks = tokens(qNorm);
-    var expanded = expandQuery(qToks, index.synonyms || {});
+    var allToks = tokens(qNorm);
+    var topics = detectTopics(allToks, raw);
+    var nonStop = allToks.filter(function (t) { return !Q_STOP[t]; });
+    var workingToks = nonStop.length ? nonStop : allToks;
+    var entityToks = workingToks.filter(function (t) { return !TOPIC_WORD[t]; });
+    var hasTopics = Object.keys(topics).length > 0;
+    var scoreToks = (entityToks.length && hasTopics) ? entityToks : workingToks;
+    var scoreNorm = scoreToks.join(" ");
+    var expanded = expandQuery(scoreToks, index.synonyms || {});
     var scored = [];
     (index.pages || []).forEach(function (p) {
-      var r = scorePage(p, qToks, qNorm, expanded);
-      if (r.score > 0) scored.push({ page: p, score: r.score, exact: r.exact });
+      var r = scorePage(p, scoreToks, scoreNorm, expanded);
+      var sc = r.score;
+      var ex = r.exact;
+      var u = String(p.u || "");
+      if (sc > 0 && hasTopics) {
+        if ((topics.cabin || topics.cargo || topics.fees) && p.y === "Airlines") sc += 180;
+        if ((topics.titer || topics.rabies || topics.ret) && p.y === "Countries") sc += 180;
+        if ((topics.relief || topics.vet) && p.y === "Airports") sc += 220;
+        if (topics.cdc && u.indexOf("cdc-dog-import-form") !== -1) { sc += 1800; ex = 2; }
+        if (topics.crate && !entityToks.length && (u.indexOf("crate-calculator") !== -1 || u.indexOf("under-seat-carrier-size") !== -1)) { sc += 1400; ex = 2; }
+        if (topics.fees && !entityToks.length && (u.indexOf("pet-travel-cost") !== -1 || u.indexOf("/planner/") !== -1)) { sc += 1400; ex = 2; }
+        if (topics.titer && !entityToks.length && u.indexOf("/passport/") !== -1) { sc += 1200; ex = 2; }
+      } else if (sc === 0 && !entityToks.length && hasTopics) {
+        if (topics.cdc && u.indexOf("cdc-dog-import-form") !== -1) { sc = 1800; ex = 2; }
+        else if (topics.crate && (u.indexOf("crate-calculator") !== -1 || u.indexOf("under-seat-carrier-size") !== -1)) { sc = 1400; ex = 2; }
+        else if (topics.fees && (u.indexOf("pet-travel-cost") !== -1 || u.indexOf("/planner/") !== -1)) { sc = 1400; ex = 2; }
+        else if (topics.cabin && u.indexOf("how-to-fly-with-a-pet") !== -1) { sc = 1200; ex = 1; }
+        else if (topics.cargo && u.indexOf("dog-over-8kg") !== -1) { sc = 1200; ex = 1; }
+        else if (topics.titer && u.indexOf("/passport/") !== -1) { sc = 1200; ex = 1; }
+      }
+      if (sc > 0) {
+        var targetU = hasTopics ? anchorForResult(p, topics) : p.u;
+        var outPage = targetU !== p.u ? Object.assign({}, p, { u: targetU }) : p;
+        scored.push({ page: outPage, score: sc, exact: ex });
+      }
     });
     scored.sort(function (a, b) {
       if (b.exact !== a.exact) return b.exact - a.exact;
@@ -455,14 +578,15 @@
     var fromRoot = root && root.getAttribute("data-lang");
     var fromHtml = document.documentElement.getAttribute("data-ppc-locale") || document.documentElement.lang;
     var lang = (fromRoot || fromHtml || "en").split("-")[0].toLowerCase();
-    if (lang === "es" || lang === "en" || lang === "it" || lang === "fr" || lang === "de" || lang === "ja") return lang;
+    if (lang === "es" || lang === "en" || lang === "it" || lang === "fr" || lang === "de" || lang === "ja" || lang === "ko") return lang;
     return "en";
   }
 
   function loadIndex(base, lang) {
     var key = lang;
     if (cache[key]) return cache[key];
-    var url = base + "search-index." + lang + ".json";
+    var idxLang = lang === "ko" ? "en" : lang;
+    var url = base + "search-index." + idxLang + ".json";
     cache[key] = fetch(url, { credentials: "same-origin" })
       .then(function (r) {
         if (!r.ok) throw new Error("index " + r.status);
