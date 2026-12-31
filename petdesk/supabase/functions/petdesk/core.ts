@@ -8,6 +8,7 @@
 // passports with a public QR verify record (6 fields), unlimited airline rule-change alert subscriptions flagged
 // from the dated Updates log, and hooks for logo / export / partner badge. No free trial on Pro.
 
+import { getIgnavFares, IGNAV_SOURCE, IGNAV_TTL_H } from "./ignav_fares.ts";
 import { getSeen, getPublicRoundTripFares, publicAffiliateSearchUrl, listedFares, monthOf, refreshSeen, cityOf, seenAllowed, validRoute, DEST_AIRPORTS, SEEN_SOURCE, SLUG_IATA, type SeenStore } from "./seen_fares.ts";
 import { getSerpApiFares, serpPerAirline, SERP_SOURCE, type SerpStore } from "./serpapi_fares.ts";
 import type { PublicRtStore } from "./serpapi_fares_sb.ts";
@@ -464,6 +465,31 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
       currency: f.currency, departure_at: f.departure_at, transfers: f.transfers, origin_airport: f.origin_airport, destination_airport: f.destination_airport,
       collected_at: f.collected_at, url: f.url }, ...(per ? { per_airline: per } : {}) }, origin, cfg);
   }
+  // PUBLIC (no session, read-only, rate-limited): live round-trip fares from Ignav for the public planner.
+  // 01/01/2027 (Marc, 06:36). PREPARED, NOT DEPLOYED. Without IGNAV_API_KEY -> status "unconfigured" (planner keeps cached display).
+  if (action === "live-fare") {
+    let b: any = {}; try { b = await req.clone().json(); } catch { b = {}; }
+    const from = String(b.from || "").toUpperCase().slice(0, 3), destAp = String(b.dest_airport || "").toUpperCase().slice(0, 3);
+    const depDate = /^\d{4}-\d{2}-\d{2}$/.test(String(b.depart_date || "")) ? String(b.depart_date) : "";
+    const retDate = /^\d{4}-\d{2}-\d{2}$/.test(String(b.return_date || "")) ? String(b.return_date) : "";
+    const cls = ["economy", "premium_economy", "business", "first"].includes(b.cls) ? b.cls : "economy";
+    const adults = Math.min(9, Math.max(1, Math.round(Number(b.adults) || 1)));
+    if (!/^[A-Z]{3}$/.test(from) || !/^[A-Z]{3}$/.test(destAp) || from === destAp || !depDate || !retDate || retDate < depDate) return json(400, { error: "bad_route" }, origin, cfg);
+    const ip = (req.headers.get("x-forwarded-for") || req.headers.get("cf-connecting-ip") || "anon").split(",")[0].trim().slice(0, 64);
+    if (!seenAllowed("live:" + ip, now)) return json(200, { status: "busy", source: IGNAV_SOURCE }, origin, cfg);
+    const r = await getIgnavFares((cfg as any).ignavApiKey ?? null, (cfg as any).ignavStore ?? null, from, destAp, depDate, retDate, cls, adults, now);
+    if (r.unconfigured) return json(200, { status: "unconfigured", source: IGNAV_SOURCE }, origin, cfg);
+    const e = r.entry;
+    if (!e) return json(200, { status: "error", source: IGNAV_SOURCE }, origin, cfg);
+    const per: Record<string, unknown> = {};
+    for (const f of e.fares) if (f.airline_slug && !per[f.airline_slug]) per[f.airline_slug] = f;
+    return json(200, {
+      status: e.fares.length ? "ok" : "none", source: IGNAV_SOURCE, checked_at: e.fetched_at, observed_at: e.observed_at, cached: r.cached,
+      ttl_h: IGNAV_TTL_H, per_airline: per,
+      suspended: e.suspended.map((f) => ({ airline_slug: f.airline_slug, airline_iata: f.airline_iata, pet_suspended: true, price: f.price, currency: f.currency, nonstop: f.nonstop })),
+    }, origin, cfg);
+  }
+
   // CRON (pg_cron, once a day): refresh the seen-price cache. Caller checked against the Vault secret (x-petdesk-cron).
   if (action === "fares-refresh") {
     const ok = cfg.cronOk ? await cfg.cronOk(req.headers.get("x-petdesk-cron") || "") : false;

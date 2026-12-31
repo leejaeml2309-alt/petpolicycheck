@@ -1,0 +1,2747 @@
+[
+  {
+    "key": "CDG|ICN|2027-02-14|2027-02-21|economy|1",
+    "origin": "CDG",
+    "destination": "ICN",
+    "depart_date": "2027-02-14",
+    "return_date": "2027-02-21",
+    "cabin_class": "economy",
+    "fetched_at": "2026-12-31 22:16:06.604+00",
+    "observed_at": "2026-12-31 22:16:08.232853+00",
+    "status": "ok",
+    "fares": [
+      {
+        "price": 756,
+        "inbound": {
+          "to": "CDG",
+          "via": [
+            "HEL"
+          ],
+          "from": "ICN",
+          "stops": 1,
+          "flights": [
+            "AY42",
+            "AY1581"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "AY",
+            "AY"
+          ],
+          "arrive_local": "2027-02-22T22:40:00",
+          "depart_local": "2027-02-21T23:00:00",
+          "duration_minutes": 1900
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "7b731b624e4b24687fb28dc5e572b7be",
+        "outbound": {
+          "to": "ICN",
+          "via": [
+            "HEL"
+          ],
+          "from": "CDG",
+          "stops": 1,
+          "flights": [
+            "AY1578",
+            "AY41"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "AY",
+            "AY"
+          ],
+          "arrive_local": "2027-02-16T12:25:00",
+          "depart_local": "2027-02-14T19:00:00",
+          "duration_minutes": 2005
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "AY",
+        "airline_name": "Finnair",
+        "airline_slug": "finnair",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 855,
+        "inbound": {
+          "to": "CDG",
+          "via": [
+            "WAW"
+          ],
+          "from": "ICN",
+          "stops": 1,
+          "flights": [
+            "LO98",
+            "LO335"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "LO",
+            "LO"
+          ],
+          "arrive_local": "2027-02-21T18:45:00",
+          "depart_local": "2027-02-21T08:40:00",
+          "duration_minutes": 1085
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "854ad5742dc07eeea3c6e6deb44e5bb5",
+        "outbound": {
+          "to": "ICN",
+          "via": [
+            "WAW"
+          ],
+          "from": "CDG",
+          "stops": 1,
+          "flights": [
+            "LO332",
+            "LO99"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "LO",
+            "LO"
+          ],
+          "arrive_local": "2027-02-15T10:30:00",
+          "depart_local": "2027-02-14T10:50:00",
+          "duration_minutes": 940
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "LO",
+        "airline_name": "LOT Polish Airlines",
+        "airline_slug": "lot",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 929,
+        "inbound": {
+          "to": "CDG",
+          "via": [
+            "AUH"
+          ],
+          "from": "ICN",
+          "stops": 1,
+          "flights": [
+            "EY823",
+            "EY35"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "EY",
+            "EY"
+          ],
+          "arrive_local": "2027-02-22T13:15:00",
+          "depart_local": "2027-02-21T18:00:00",
+          "duration_minutes": 1635
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "41dc5284f1fde974c7bf0f8f581c9270",
+        "outbound": {
+          "to": "ICN",
+          "via": [
+            "AUH"
+          ],
+          "from": "CDG",
+          "stops": 1,
+          "flights": [
+            "EY32",
+            "EY826"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "EY",
+            "EY"
+          ],
+          "arrive_local": "2027-02-15T21:55:00",
+          "depart_local": "2027-02-14T09:55:00",
+          "duration_minutes": 1680
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "EY",
+        "airline_name": "Etihad Airways",
+        "airline_slug": "etihad-airways",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 986,
+        "inbound": {
+          "to": "CDG",
+          "via": [
+            "IST"
+          ],
+          "from": "ICN",
+          "stops": 1,
+          "flights": [
+            "TK91",
+            "TK1821"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "TK",
+            "TK"
+          ],
+          "arrive_local": "2027-02-21T09:35:00",
+          "depart_local": "2027-02-21T00:05:00",
+          "duration_minutes": 1050
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "42936b56eb3a8fb158876bbc8fff302b",
+        "outbound": {
+          "to": "ICN",
+          "via": [
+            "IST"
+          ],
+          "from": "CDG",
+          "stops": 1,
+          "flights": [
+            "TK1828",
+            "TK90"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "TK",
+            "TK"
+          ],
+          "arrive_local": "2027-02-15T18:20:00",
+          "depart_local": "2027-02-14T18:55:00",
+          "duration_minutes": 925
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "TK",
+        "airline_name": "Turkish Airlines",
+        "airline_slug": "turkish",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 1014,
+        "inbound": {
+          "to": "CDG",
+          "via": [
+            "KUL",
+            "MCT"
+          ],
+          "from": "ICN",
+          "stops": 2,
+          "flights": [
+            "WY5732",
+            "WY824",
+            "WY131"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "WY",
+            "WY",
+            "WY"
+          ],
+          "arrive_local": "2027-02-22T19:35:00",
+          "depart_local": "2027-02-21T11:05:00",
+          "duration_minutes": 2430
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "fbc5c89a26af91cc63fa6909c6fdaedb",
+        "outbound": {
+          "to": "ICN",
+          "via": [
+            "MCT",
+            "BKK"
+          ],
+          "from": "CDG",
+          "stops": 2,
+          "flights": [
+            "WY132",
+            "WY817",
+            "WY5918"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "WY",
+            "WY",
+            "WY"
+          ],
+          "arrive_local": "2027-02-16T15:25:00",
+          "depart_local": "2027-02-14T21:10:00",
+          "duration_minutes": 2055
+        },
+        "stops_max": 2,
+        "cabin_class": "economy",
+        "airline_iata": "WY",
+        "airline_name": "Oman Air",
+        "airline_slug": "oman-air",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 1075,
+        "inbound": {
+          "to": "CDG",
+          "via": [
+            "FRA",
+            "MUC"
+          ],
+          "from": "ICN",
+          "stops": 2,
+          "flights": [
+            "LH713",
+            "LH128",
+            "LH2226"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "LH",
+            "LH",
+            "LH"
+          ],
+          "arrive_local": "2027-02-22T08:25:00",
+          "depart_local": "2027-02-21T12:55:00",
+          "duration_minutes": 1650
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "e69008e237b4f48b283b0f96b9038d25",
+        "outbound": {
+          "to": "ICN",
+          "via": [
+            "FRA"
+          ],
+          "from": "CDG",
+          "stops": 1,
+          "flights": [
+            "LH1043",
+            "LH712"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "LH",
+            "LH"
+          ],
+          "arrive_local": "2027-02-15T11:00:00",
+          "depart_local": "2027-02-14T10:20:00",
+          "duration_minutes": 1000
+        },
+        "stops_max": 2,
+        "cabin_class": "economy",
+        "airline_iata": "LH",
+        "airline_name": "Lufthansa",
+        "airline_slug": "lufthansa",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 1301,
+        "inbound": {
+          "to": "CDG",
+          "via": [],
+          "from": "ICN",
+          "stops": 0,
+          "flights": [
+            "AF267"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "AF"
+          ],
+          "arrive_local": "2027-02-21T19:45:00",
+          "depart_local": "2027-02-21T13:20:00",
+          "duration_minutes": 865
+        },
+        "nonstop": true,
+        "currency": "USD",
+        "ignav_id": "3167d58b48decb29b3032672e9ee0489",
+        "outbound": {
+          "to": "ICN",
+          "via": [],
+          "from": "CDG",
+          "stops": 0,
+          "flights": [
+            "AF264"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "AF"
+          ],
+          "arrive_local": "2027-02-15T11:15:00",
+          "depart_local": "2027-02-14T15:05:00",
+          "duration_minutes": 730
+        },
+        "stops_max": 0,
+        "cabin_class": "economy",
+        "airline_iata": "AF",
+        "airline_name": "Air France",
+        "airline_slug": "air-france",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 1375,
+        "inbound": {
+          "to": "CDG",
+          "via": [],
+          "from": "ICN",
+          "stops": 0,
+          "flights": [
+            "KE901"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "KE"
+          ],
+          "arrive_local": "2027-02-21T18:35:00",
+          "depart_local": "2027-02-21T12:05:00",
+          "duration_minutes": 870
+        },
+        "nonstop": true,
+        "currency": "USD",
+        "ignav_id": "7b0b8291d06ef370d23dd3dd21d03b2f",
+        "outbound": {
+          "to": "ICN",
+          "via": [],
+          "from": "CDG",
+          "stops": 0,
+          "flights": [
+            "KE902"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "KE"
+          ],
+          "arrive_local": "2027-02-15T17:20:00",
+          "depart_local": "2027-02-14T21:00:00",
+          "duration_minutes": 740
+        },
+        "stops_max": 0,
+        "cabin_class": "economy",
+        "airline_iata": "KE",
+        "airline_name": "Korean Air",
+        "airline_slug": "korean-air",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 1386,
+        "inbound": {
+          "to": "CDG",
+          "via": [
+            "AMS"
+          ],
+          "from": "ICN",
+          "stops": 1,
+          "flights": [
+            "KL856",
+            "KL1401"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "KL",
+            "KL"
+          ],
+          "arrive_local": "2027-02-22T08:10:00",
+          "depart_local": "2027-02-21T23:05:00",
+          "duration_minutes": 1025
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "49fbd748753ed348087cf23f7f487084",
+        "outbound": {
+          "to": "ICN",
+          "via": [
+            "AMS"
+          ],
+          "from": "CDG",
+          "stops": 1,
+          "flights": [
+            "KL1408",
+            "KL201"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "KL",
+            "KL"
+          ],
+          "arrive_local": "2027-02-15T16:50:00",
+          "depart_local": "2027-02-14T14:30:00",
+          "duration_minutes": 1100
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "KL",
+        "airline_name": "KLM",
+        "airline_slug": "klm",
+        "price_status": "verified",
+        "pet_suspended": false
+      }
+    ],
+    "suspended": [],
+    "uncovered": null
+  },
+  {
+    "key": "ICN|LAX|2027-02-14|2027-02-21|economy|1",
+    "origin": "ICN",
+    "destination": "LAX",
+    "depart_date": "2027-02-14",
+    "return_date": "2027-02-21",
+    "cabin_class": "economy",
+    "fetched_at": "2026-12-31 22:15:34.941+00",
+    "observed_at": "2026-12-31 22:15:39.355247+00",
+    "status": "ok",
+    "fares": [
+      {
+        "price": 711,
+        "inbound": {
+          "to": "ICN",
+          "via": [],
+          "from": "LAX",
+          "stops": 0,
+          "flights": [
+            "YP102"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "YP"
+          ],
+          "arrive_local": "2027-02-22T16:20:00",
+          "depart_local": "2027-02-21T09:50:00",
+          "duration_minutes": 810
+        },
+        "nonstop": true,
+        "currency": "USD",
+        "ignav_id": "32290eb267fc7af92f63a3933cba99c0",
+        "outbound": {
+          "to": "LAX",
+          "via": [],
+          "from": "ICN",
+          "stops": 0,
+          "flights": [
+            "YP101"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "YP"
+          ],
+          "arrive_local": "2027-02-14T07:20:00",
+          "depart_local": "2027-02-14T13:20:00",
+          "duration_minutes": 660
+        },
+        "stops_max": 0,
+        "cabin_class": "economy",
+        "airline_iata": "YP",
+        "airline_name": "Air Premia",
+        "airline_slug": "air-premia",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 725,
+        "inbound": {
+          "to": "ICN",
+          "via": [
+            "SFO"
+          ],
+          "from": "LAX",
+          "stops": 1,
+          "flights": [
+            "UA2056",
+            "UA805"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "UA",
+            "UA"
+          ],
+          "arrive_local": "2027-02-23T05:40:00",
+          "depart_local": "2027-02-21T21:30:00",
+          "duration_minutes": 910
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "9ee7c4f3e1cad7482ac09f76fee17a71",
+        "outbound": {
+          "to": "LAX",
+          "via": [
+            "SFO"
+          ],
+          "from": "ICN",
+          "stops": 1,
+          "flights": [
+            "UA892",
+            "UA1345"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "UA",
+            "UA"
+          ],
+          "arrive_local": "2027-02-14T15:28:00",
+          "depart_local": "2027-02-14T18:00:00",
+          "duration_minutes": 868
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "UA",
+        "airline_name": "United Airlines",
+        "airline_slug": "united",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 836,
+        "inbound": {
+          "to": "ICN",
+          "via": [],
+          "from": "LAX",
+          "stops": 0,
+          "flights": [
+            "KE16"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "KE"
+          ],
+          "arrive_local": "2027-02-22T15:35:00",
+          "depart_local": "2027-02-21T09:00:00",
+          "duration_minutes": 815
+        },
+        "nonstop": true,
+        "currency": "USD",
+        "ignav_id": "5cba68356b2c9bd56400049db9b5c064",
+        "outbound": {
+          "to": "LAX",
+          "via": [],
+          "from": "ICN",
+          "stops": 0,
+          "flights": [
+            "KE15"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "KE"
+          ],
+          "arrive_local": "2027-02-14T06:40:00",
+          "depart_local": "2027-02-14T12:30:00",
+          "duration_minutes": 670
+        },
+        "stops_max": 0,
+        "cabin_class": "economy",
+        "airline_iata": "KE",
+        "airline_name": "Korean Air",
+        "airline_slug": "korean-air",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 917,
+        "inbound": {
+          "to": "ICN",
+          "via": [
+            "SEA"
+          ],
+          "from": "LAX",
+          "stops": 1,
+          "flights": [
+            "AS504",
+            "AS119"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "AS",
+            "AS"
+          ],
+          "arrive_local": "2027-02-22T17:35:00",
+          "depart_local": "2027-02-21T07:00:00",
+          "duration_minutes": 1055
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "263c1c1ba4761b3a109e5b6466604f27",
+        "outbound": {
+          "to": "LAX",
+          "via": [
+            "SEA"
+          ],
+          "from": "ICN",
+          "stops": 1,
+          "flights": [
+            "AS120",
+            "AS1300"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "AS",
+            "AS"
+          ],
+          "arrive_local": "2027-02-14T17:41:00",
+          "depart_local": "2027-02-14T20:00:00",
+          "duration_minutes": 881
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "AS",
+        "airline_name": "Alaska Airlines",
+        "airline_slug": "alaska",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 1457,
+        "inbound": {
+          "to": "ICN",
+          "via": [
+            "DOH"
+          ],
+          "from": "LAX",
+          "stops": 1,
+          "flights": [
+            "QR740",
+            "QR858"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "QR",
+            "QR"
+          ],
+          "arrive_local": "2027-02-23T17:15:00",
+          "depart_local": "2027-02-21T15:55:00",
+          "duration_minutes": 1940
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "e235ac1a692466eafa0088ce8de735dc",
+        "outbound": {
+          "to": "LAX",
+          "via": [
+            "DOH",
+            "DFW"
+          ],
+          "from": "ICN",
+          "stops": 2,
+          "flights": [
+            "QR859",
+            "QR729",
+            "QR8579"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "QR",
+            "QR",
+            "QR"
+          ],
+          "arrive_local": "2027-02-14T18:04:00",
+          "depart_local": "2027-02-14T00:20:00",
+          "duration_minutes": 2084
+        },
+        "stops_max": 2,
+        "cabin_class": "economy",
+        "airline_iata": "QR",
+        "airline_name": "Qatar Airways",
+        "airline_slug": "qatar-airways",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 2161,
+        "inbound": {
+          "to": "ICN",
+          "via": [
+            "NRT"
+          ],
+          "from": "LAX",
+          "stops": 1,
+          "flights": [
+            "JL61",
+            "JL5253"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "JL",
+            "JL"
+          ],
+          "arrive_local": "2027-02-22T23:35:00",
+          "depart_local": "2027-02-21T11:55:00",
+          "duration_minutes": 1120
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "5e7214af228c2c20d22f413daae5de46",
+        "outbound": {
+          "to": "LAX",
+          "via": [
+            "NRT"
+          ],
+          "from": "ICN",
+          "stops": 1,
+          "flights": [
+            "JL5202",
+            "JL62"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "JL",
+            "JL"
+          ],
+          "arrive_local": "2027-02-14T09:50:00",
+          "depart_local": "2027-02-14T09:55:00",
+          "duration_minutes": 1015
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "JL",
+        "airline_name": "Japan Airlines",
+        "airline_slug": "jal",
+        "price_status": "verified",
+        "pet_suspended": false
+      }
+    ],
+    "suspended": [],
+    "uncovered": null
+  },
+  {
+    "key": "JFK|CDG|2027-01-31|2027-02-07|economy|1",
+    "origin": "JFK",
+    "destination": "CDG",
+    "depart_date": "2027-01-31",
+    "return_date": "2027-02-07",
+    "cabin_class": "economy",
+    "fetched_at": "2026-12-31 22:15:16.069+00",
+    "observed_at": "2026-12-31 22:15:19.050555+00",
+    "status": "ok",
+    "fares": [
+      {
+        "price": 755,
+        "inbound": {
+          "to": "JFK",
+          "via": [],
+          "from": "CDG",
+          "stops": 0,
+          "flights": [
+            "AF2"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "AF"
+          ],
+          "arrive_local": "2027-02-07T10:55:00",
+          "depart_local": "2027-02-07T08:30:00",
+          "duration_minutes": 505
+        },
+        "nonstop": true,
+        "currency": "USD",
+        "ignav_id": "504adb20e2b1173e3936169c06f3deaf",
+        "outbound": {
+          "to": "CDG",
+          "via": [],
+          "from": "JFK",
+          "stops": 0,
+          "flights": [
+            "AF1"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "AF"
+          ],
+          "arrive_local": "2027-02-01T05:45:00",
+          "depart_local": "2027-01-31T16:30:00",
+          "duration_minutes": 435
+        },
+        "stops_max": 0,
+        "cabin_class": "economy",
+        "airline_iata": "AF",
+        "airline_name": "Air France",
+        "airline_slug": "air-france",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 755,
+        "inbound": {
+          "to": "JFK",
+          "via": [],
+          "from": "CDG",
+          "stops": 0,
+          "flights": [
+            "B61408"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "B6"
+          ],
+          "arrive_local": "2027-02-07T14:12:00",
+          "depart_local": "2027-02-07T11:20:00",
+          "duration_minutes": 532
+        },
+        "nonstop": true,
+        "currency": "USD",
+        "ignav_id": "9e0fd700b1c0f4e837933f4b04b7e97b",
+        "outbound": {
+          "to": "CDG",
+          "via": [],
+          "from": "JFK",
+          "stops": 0,
+          "flights": [
+            "B61407"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "B6"
+          ],
+          "arrive_local": "2027-02-01T11:35:00",
+          "depart_local": "2027-01-31T21:59:00",
+          "duration_minutes": 456
+        },
+        "stops_max": 0,
+        "cabin_class": "economy",
+        "airline_iata": "B6",
+        "airline_name": "JetBlue",
+        "airline_slug": "jetblue",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 755,
+        "inbound": {
+          "to": "JFK",
+          "via": [],
+          "from": "CDG",
+          "stops": 0,
+          "flights": [
+            "DL263"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "DL"
+          ],
+          "arrive_local": "2027-02-07T15:10:00",
+          "depart_local": "2027-02-07T12:30:00",
+          "duration_minutes": 520
+        },
+        "nonstop": true,
+        "currency": "USD",
+        "ignav_id": "9dd46ee5b069b588cf24a56a844b6dca",
+        "outbound": {
+          "to": "CDG",
+          "via": [],
+          "from": "JFK",
+          "stops": 0,
+          "flights": [
+            "DL262"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "DL"
+          ],
+          "arrive_local": "2027-02-01T08:30:00",
+          "depart_local": "2027-01-31T19:00:00",
+          "duration_minutes": 450
+        },
+        "stops_max": 0,
+        "cabin_class": "economy",
+        "airline_iata": "DL",
+        "airline_name": "Delta Air Lines",
+        "airline_slug": "delta",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 766,
+        "inbound": {
+          "to": "JFK",
+          "via": [
+            "ZRH"
+          ],
+          "from": "CDG",
+          "stops": 1,
+          "flights": [
+            "LX647",
+            "LX16"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "LX",
+            "LX"
+          ],
+          "arrive_local": "2027-02-07T13:15:00",
+          "depart_local": "2027-02-07T07:15:00",
+          "duration_minutes": 720
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "0729c4f526991e796a68e47e0af14150",
+        "outbound": {
+          "to": "CDG",
+          "via": [
+            "ZRH"
+          ],
+          "from": "JFK",
+          "stops": 1,
+          "flights": [
+            "LX17",
+            "LX632"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "LX",
+            "LX"
+          ],
+          "arrive_local": "2027-02-01T09:00:00",
+          "depart_local": "2027-01-31T16:25:00",
+          "duration_minutes": 635
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "LX",
+        "airline_name": "Swiss International Air Lines",
+        "airline_slug": "swiss",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 805,
+        "inbound": {
+          "to": "JFK",
+          "via": [],
+          "from": "CDG",
+          "stops": 0,
+          "flights": [
+            "AA43"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "AA"
+          ],
+          "arrive_local": "2027-02-07T13:55:00",
+          "depart_local": "2027-02-07T11:25:00",
+          "duration_minutes": 510
+        },
+        "nonstop": true,
+        "currency": "USD",
+        "ignav_id": "d45257933ae9af2bacc30d23fa98035b",
+        "outbound": {
+          "to": "CDG",
+          "via": [],
+          "from": "JFK",
+          "stops": 0,
+          "flights": [
+            "AA42"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "AA"
+          ],
+          "arrive_local": "2027-02-01T06:35:00",
+          "depart_local": "2027-01-31T17:25:00",
+          "duration_minutes": 430
+        },
+        "stops_max": 0,
+        "cabin_class": "economy",
+        "airline_iata": "AA",
+        "airline_name": "American Airlines",
+        "airline_slug": "american",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 840,
+        "inbound": {
+          "to": "JFK",
+          "via": [
+            "KEF"
+          ],
+          "from": "CDG",
+          "stops": 1,
+          "flights": [
+            "FI541",
+            "FI615"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "FI",
+            "FI"
+          ],
+          "arrive_local": "2027-02-08T18:00:00",
+          "depart_local": "2027-02-07T21:20:00",
+          "duration_minutes": 1600
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "4deeff90103be0727b9de0963d694268",
+        "outbound": {
+          "to": "CDG",
+          "via": [
+            "KEF"
+          ],
+          "from": "JFK",
+          "stops": 1,
+          "flights": [
+            "FI614",
+            "FI542"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "FI",
+            "FI"
+          ],
+          "arrive_local": "2027-02-01T12:00:00",
+          "depart_local": "2027-01-31T19:25:00",
+          "duration_minutes": 635
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "FI",
+        "airline_name": "Icelandair",
+        "airline_slug": "icelandair",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 2244,
+        "inbound": {
+          "to": "JFK",
+          "via": [
+            "MAD"
+          ],
+          "from": "CDG",
+          "stops": 1,
+          "flights": [
+            "UX2226",
+            "UX3391"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "UX",
+            "UX"
+          ],
+          "arrive_local": "2027-02-08T11:56:00",
+          "depart_local": "2027-02-07T13:10:00",
+          "duration_minutes": 1726
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "67ec5c732829eacb78f59ed6f6e4d00a",
+        "outbound": {
+          "to": "CDG",
+          "via": [
+            "MAD"
+          ],
+          "from": "JFK",
+          "stops": 1,
+          "flights": [
+            "UX3392",
+            "UX2227"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "UX",
+            "UX"
+          ],
+          "arrive_local": "2027-02-01T12:10:00",
+          "depart_local": "2027-01-31T18:15:00",
+          "duration_minutes": 715
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "UX",
+        "airline_name": "Air Europa",
+        "airline_slug": "air-europa",
+        "price_status": "verified",
+        "pet_suspended": false
+      }
+    ],
+    "suspended": [],
+    "uncovered": null
+  },
+  {
+    "key": "JFK|CPH|2027-02-14|2027-02-21|economy|1",
+    "origin": "JFK",
+    "destination": "CPH",
+    "depart_date": "2027-02-14",
+    "return_date": "2027-02-21",
+    "cabin_class": "economy",
+    "fetched_at": "2026-12-31 23:06:52.246+00",
+    "observed_at": "2026-12-31 23:06:54.631689+00",
+    "status": "ok",
+    "fares": [
+      {
+        "price": 795,
+        "inbound": {
+          "to": "JFK",
+          "via": [
+            "IST"
+          ],
+          "from": "CPH",
+          "stops": 1,
+          "flights": [
+            "TK1784",
+            "TK11"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "TK",
+            "TK"
+          ],
+          "arrive_local": "2027-02-21T22:25:00",
+          "depart_local": "2027-02-21T10:35:00",
+          "duration_minutes": 1070
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "5bfcb983ee60cefc073a8c90d9b219c6",
+        "outbound": {
+          "to": "CPH",
+          "via": [
+            "IST"
+          ],
+          "from": "JFK",
+          "stops": 1,
+          "flights": [
+            "TK4",
+            "TK1783"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "TK",
+            "TK"
+          ],
+          "arrive_local": "2027-02-15T09:40:00",
+          "depart_local": "2027-02-14T12:50:00",
+          "duration_minutes": 890
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "TK",
+        "airline_name": "Turkish Airlines",
+        "airline_slug": "turkish",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 822,
+        "inbound": {
+          "to": "JFK",
+          "via": [
+            "KEF"
+          ],
+          "from": "CPH",
+          "stops": 1,
+          "flights": [
+            "FI211",
+            "FI615"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "FI",
+            "FI"
+          ],
+          "arrive_local": "2027-02-22T18:00:00",
+          "depart_local": "2027-02-21T17:05:00",
+          "duration_minutes": 1855
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "130254495b7cbea0bfbb3fd9f8d97f55",
+        "outbound": {
+          "to": "CPH",
+          "via": [
+            "KEF"
+          ],
+          "from": "JFK",
+          "stops": 1,
+          "flights": [
+            "FI614",
+            "FI204"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "FI",
+            "FI"
+          ],
+          "arrive_local": "2027-02-15T11:45:00",
+          "depart_local": "2027-02-14T19:25:00",
+          "duration_minutes": 620
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "FI",
+        "airline_name": "Icelandair",
+        "airline_slug": "icelandair",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 914,
+        "inbound": {
+          "to": "JFK",
+          "via": [],
+          "from": "CPH",
+          "stops": 0,
+          "flights": [
+            "SK915"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "SK"
+          ],
+          "arrive_local": "2027-02-21T15:45:00",
+          "depart_local": "2027-02-21T12:55:00",
+          "duration_minutes": 530
+        },
+        "nonstop": true,
+        "currency": "USD",
+        "ignav_id": "44b280517bb22eede2714669300c49ac",
+        "outbound": {
+          "to": "CPH",
+          "via": [],
+          "from": "JFK",
+          "stops": 0,
+          "flights": [
+            "SK916"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "SK"
+          ],
+          "arrive_local": "2027-02-15T07:10:00",
+          "depart_local": "2027-02-14T17:35:00",
+          "duration_minutes": 455
+        },
+        "stops_max": 0,
+        "cabin_class": "economy",
+        "airline_iata": "SK",
+        "airline_name": "Scandinavian Airlines",
+        "airline_slug": "sas",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 923,
+        "inbound": {
+          "to": "JFK",
+          "via": [
+            "AMS"
+          ],
+          "from": "CPH",
+          "stops": 1,
+          "flights": [
+            "KL1266",
+            "KL6020"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "KL",
+            "KL"
+          ],
+          "arrive_local": "2027-02-21T11:23:00",
+          "depart_local": "2027-02-21T06:00:00",
+          "duration_minutes": 683
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "d96e46849d68178cef062a2a580d157f",
+        "outbound": {
+          "to": "CPH",
+          "via": [
+            "AMS"
+          ],
+          "from": "JFK",
+          "stops": 1,
+          "flights": [
+            "KL642",
+            "KL1267"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "KL",
+            "KL"
+          ],
+          "arrive_local": "2027-02-15T09:00:00",
+          "depart_local": "2027-02-14T17:00:00",
+          "duration_minutes": 600
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "KL",
+        "airline_name": "KLM",
+        "airline_slug": "klm",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 959,
+        "inbound": {
+          "to": "JFK",
+          "via": [
+            "LHR"
+          ],
+          "from": "CPH",
+          "stops": 1,
+          "flights": [
+            "BA813",
+            "BA183"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "BA",
+            "BA"
+          ],
+          "arrive_local": "2027-02-21T22:25:00",
+          "depart_local": "2027-02-21T15:20:00",
+          "duration_minutes": 785
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "72b6a9a06ee1598e016e17ebed0c6760",
+        "outbound": {
+          "to": "CPH",
+          "via": [
+            "LHR"
+          ],
+          "from": "JFK",
+          "stops": 1,
+          "flights": [
+            "BA114",
+            "BA812"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "BA",
+            "BA"
+          ],
+          "arrive_local": "2027-02-15T14:20:00",
+          "depart_local": "2027-02-14T21:50:00",
+          "duration_minutes": 630
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "BA",
+        "airline_name": "British Airways",
+        "airline_slug": "british-airways",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 988,
+        "inbound": {
+          "to": "JFK",
+          "via": [
+            "HEL"
+          ],
+          "from": "CPH",
+          "stops": 1,
+          "flights": [
+            "AY954",
+            "AY15"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "AY",
+            "AY"
+          ],
+          "arrive_local": "2027-02-21T19:05:00",
+          "depart_local": "2027-02-21T08:55:00",
+          "duration_minutes": 970
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "d615e0f54b3b1266f0274007b648a6f2",
+        "outbound": {
+          "to": "CPH",
+          "via": [
+            "HEL"
+          ],
+          "from": "JFK",
+          "stops": 1,
+          "flights": [
+            "AY16",
+            "AY959"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "AY",
+            "AY"
+          ],
+          "arrive_local": "2027-02-15T16:30:00",
+          "depart_local": "2027-02-14T22:45:00",
+          "duration_minutes": 705
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "AY",
+        "airline_name": "Finnair",
+        "airline_slug": "finnair",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 1308,
+        "inbound": {
+          "to": "JFK",
+          "via": [
+            "CAI"
+          ],
+          "from": "CPH",
+          "stops": 1,
+          "flights": [
+            "MS760",
+            "MS985"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "MS",
+            "MS"
+          ],
+          "arrive_local": "2027-02-22T10:15:00",
+          "depart_local": "2027-02-21T15:05:00",
+          "duration_minutes": 1510
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "fd8f3b242da50ab990f54c47bc4df59f",
+        "outbound": {
+          "to": "CPH",
+          "via": [
+            "CAI"
+          ],
+          "from": "JFK",
+          "stops": 1,
+          "flights": [
+            "MS986",
+            "MS759"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "MS",
+            "MS"
+          ],
+          "arrive_local": "2027-02-15T14:05:00",
+          "depart_local": "2027-02-14T12:45:00",
+          "duration_minutes": 1160
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "MS",
+        "airline_name": "EgyptAir",
+        "airline_slug": "egyptair",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 1335,
+        "inbound": {
+          "to": "JFK",
+          "via": [
+            "CDG"
+          ],
+          "from": "CPH",
+          "stops": 1,
+          "flights": [
+            "AF1751",
+            "AF6"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "AF",
+            "AF"
+          ],
+          "arrive_local": "2027-02-21T16:00:00",
+          "depart_local": "2027-02-21T10:05:00",
+          "duration_minutes": 715
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "32b824e473bf34fda766057b3fef8967",
+        "outbound": {
+          "to": "CPH",
+          "via": [
+            "CDG"
+          ],
+          "from": "JFK",
+          "stops": 1,
+          "flights": [
+            "AF1",
+            "AF1750"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "AF",
+            "AF"
+          ],
+          "arrive_local": "2027-02-15T09:10:00",
+          "depart_local": "2027-02-14T16:30:00",
+          "duration_minutes": 640
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "AF",
+        "airline_name": "Air France",
+        "airline_slug": "air-france",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 2849,
+        "inbound": {
+          "to": "JFK",
+          "via": [
+            "AMS"
+          ],
+          "from": "CPH",
+          "stops": 1,
+          "flights": [
+            "DL9497",
+            "DL47"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "DL",
+            "DL"
+          ],
+          "arrive_local": "2027-02-21T11:23:00",
+          "depart_local": "2027-02-21T06:00:00",
+          "duration_minutes": 683
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "89a937e3133db6bf73ea7c46d09a55f4",
+        "outbound": {
+          "to": "CPH",
+          "via": [
+            "CDG"
+          ],
+          "from": "JFK",
+          "stops": 1,
+          "flights": [
+            "DL8740",
+            "DL8424"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "DL",
+            "DL"
+          ],
+          "arrive_local": "2027-02-15T09:10:00",
+          "depart_local": "2027-02-14T16:30:00",
+          "duration_minutes": 640
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "DL",
+        "airline_name": "Delta Air Lines",
+        "airline_slug": "delta",
+        "price_status": "verified",
+        "pet_suspended": false
+      }
+    ],
+    "suspended": [],
+    "uncovered": []
+  },
+  {
+    "key": "JFK|LHR|2027-02-14|2027-02-21|economy|1",
+    "origin": "JFK",
+    "destination": "LHR",
+    "depart_date": "2027-02-14",
+    "return_date": "2027-02-21",
+    "cabin_class": "economy",
+    "fetched_at": "2026-12-31 22:15:55.984+00",
+    "observed_at": "2026-12-31 22:15:58.099153+00",
+    "status": "ok",
+    "fares": [
+      {
+        "price": 868,
+        "inbound": {
+          "to": "JFK",
+          "via": [],
+          "from": "LHR",
+          "stops": 0,
+          "flights": [
+            "BA1510"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "BA"
+          ],
+          "arrive_local": "2027-02-21T18:40:00",
+          "depart_local": "2027-02-21T15:35:00",
+          "duration_minutes": 485
+        },
+        "nonstop": true,
+        "currency": "USD",
+        "ignav_id": "8737fed33f60de590c509be1a3600907",
+        "outbound": {
+          "to": "LHR",
+          "via": [],
+          "from": "JFK",
+          "stops": 0,
+          "flights": [
+            "BA182"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "BA"
+          ],
+          "arrive_local": "2027-02-15T11:10:00",
+          "depart_local": "2027-02-14T23:20:00",
+          "duration_minutes": 410
+        },
+        "stops_max": 0,
+        "cabin_class": "economy",
+        "airline_iata": "BA",
+        "airline_name": "British Airways",
+        "airline_slug": "british-airways",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 868,
+        "inbound": {
+          "to": "JFK",
+          "via": [],
+          "from": "LHR",
+          "stops": 0,
+          "flights": [
+            "AY5483"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "AY"
+          ],
+          "arrive_local": "2027-02-21T22:25:00",
+          "depart_local": "2027-02-21T19:20:00",
+          "duration_minutes": 485
+        },
+        "nonstop": true,
+        "currency": "USD",
+        "ignav_id": "554dff63e6bb80acde2b998407eb7778",
+        "outbound": {
+          "to": "LHR",
+          "via": [],
+          "from": "JFK",
+          "stops": 0,
+          "flights": [
+            "AY3787"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "AY"
+          ],
+          "arrive_local": "2027-02-14T22:10:00",
+          "depart_local": "2027-02-14T10:10:00",
+          "duration_minutes": 420
+        },
+        "stops_max": 0,
+        "cabin_class": "economy",
+        "airline_iata": "AY",
+        "airline_name": "Finnair",
+        "airline_slug": "finnair",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 868,
+        "inbound": {
+          "to": "JFK",
+          "via": [],
+          "from": "LHR",
+          "stops": 0,
+          "flights": [
+            "AA103"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "AA"
+          ],
+          "arrive_local": "2027-02-21T13:15:00",
+          "depart_local": "2027-02-21T10:15:00",
+          "duration_minutes": 480
+        },
+        "nonstop": true,
+        "currency": "USD",
+        "ignav_id": "6d92ae9f2dcecac1a6a036ecd9cd37a5",
+        "outbound": {
+          "to": "LHR",
+          "via": [],
+          "from": "JFK",
+          "stops": 0,
+          "flights": [
+            "AA142"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "AA"
+          ],
+          "arrive_local": "2027-02-14T22:10:00",
+          "depart_local": "2027-02-14T10:10:00",
+          "duration_minutes": 420
+        },
+        "stops_max": 0,
+        "cabin_class": "economy",
+        "airline_iata": "AA",
+        "airline_name": "American Airlines",
+        "airline_slug": "american",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 868,
+        "inbound": {
+          "to": "JFK",
+          "via": [],
+          "from": "LHR",
+          "stops": 0,
+          "flights": [
+            "DL2"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "DL"
+          ],
+          "arrive_local": "2027-02-21T13:30:00",
+          "depart_local": "2027-02-21T10:10:00",
+          "duration_minutes": 500
+        },
+        "nonstop": true,
+        "currency": "USD",
+        "ignav_id": "322682cbec07182dd4cd0da19265f38d",
+        "outbound": {
+          "to": "LHR",
+          "via": [],
+          "from": "JFK",
+          "stops": 0,
+          "flights": [
+            "DL1"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "DL"
+          ],
+          "arrive_local": "2027-02-15T08:05:00",
+          "depart_local": "2027-02-14T20:00:00",
+          "duration_minutes": 425
+        },
+        "stops_max": 0,
+        "cabin_class": "economy",
+        "airline_iata": "DL",
+        "airline_name": "Delta Air Lines",
+        "airline_slug": "delta",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 1028,
+        "inbound": {
+          "to": "JFK",
+          "via": [],
+          "from": "LHR",
+          "stops": 0,
+          "flights": [
+            "B62220"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "B6"
+          ],
+          "arrive_local": "2027-02-21T11:09:00",
+          "depart_local": "2027-02-21T07:45:00",
+          "duration_minutes": 504
+        },
+        "nonstop": true,
+        "currency": "USD",
+        "ignav_id": "8341e6d4346f69d018565d01e53163bc",
+        "outbound": {
+          "to": "LHR",
+          "via": [],
+          "from": "JFK",
+          "stops": 0,
+          "flights": [
+            "B61107"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "B6"
+          ],
+          "arrive_local": "2027-02-14T20:55:00",
+          "depart_local": "2027-02-14T08:50:00",
+          "duration_minutes": 425
+        },
+        "stops_max": 0,
+        "cabin_class": "economy",
+        "airline_iata": "B6",
+        "airline_name": "JetBlue",
+        "airline_slug": "jetblue",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 1144,
+        "inbound": {
+          "to": "JFK",
+          "via": [
+            "FCO"
+          ],
+          "from": "LHR",
+          "stops": 1,
+          "flights": [
+            "AZ203",
+            "AZ610"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "AZ",
+            "AZ"
+          ],
+          "arrive_local": "2027-02-21T18:55:00",
+          "depart_local": "2027-02-21T10:30:00",
+          "duration_minutes": 805
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "f9eba91066f0ceff25bcb4143c93fe9a",
+        "outbound": {
+          "to": "LHR",
+          "via": [
+            "FCO"
+          ],
+          "from": "JFK",
+          "stops": 1,
+          "flights": [
+            "AZ609",
+            "AZ202"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "AZ",
+            "AZ"
+          ],
+          "arrive_local": "2027-02-15T09:40:00",
+          "depart_local": "2027-02-14T16:40:00",
+          "duration_minutes": 720
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "AZ",
+        "airline_name": "ITA Airways",
+        "airline_slug": "ita-airways",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 1342,
+        "inbound": {
+          "to": "JFK",
+          "via": [
+            "KEF"
+          ],
+          "from": "LHR",
+          "stops": 1,
+          "flights": [
+            "FI451",
+            "FI615"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "FI",
+            "FI"
+          ],
+          "arrive_local": "2027-02-21T18:00:00",
+          "depart_local": "2027-02-21T12:15:00",
+          "duration_minutes": 645
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "d54f827f72926fe5d39d6f18cb4ca24b",
+        "outbound": {
+          "to": "LHR",
+          "via": [
+            "KEF"
+          ],
+          "from": "JFK",
+          "stops": 1,
+          "flights": [
+            "FI614",
+            "FI450"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "FI",
+            "FI"
+          ],
+          "arrive_local": "2027-02-15T10:50:00",
+          "depart_local": "2027-02-14T19:25:00",
+          "duration_minutes": 625
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "FI",
+        "airline_name": "Icelandair",
+        "airline_slug": "icelandair",
+        "price_status": "verified",
+        "pet_suspended": false
+      }
+    ],
+    "suspended": [
+      {
+        "price": 868,
+        "inbound": {
+          "to": "JFK",
+          "via": [],
+          "from": "LHR",
+          "stops": 0,
+          "flights": [
+            "VS9"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "VS"
+          ],
+          "arrive_local": "2027-02-21T19:01:00",
+          "depart_local": "2027-02-21T15:50:00",
+          "duration_minutes": 491
+        },
+        "nonstop": true,
+        "currency": "USD",
+        "ignav_id": "c4ef30ed72863d5d6995e9796a559bba",
+        "outbound": {
+          "to": "LHR",
+          "via": [],
+          "from": "JFK",
+          "stops": 0,
+          "flights": [
+            "VS10"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "VS"
+          ],
+          "arrive_local": "2027-02-15T09:25:00",
+          "depart_local": "2027-02-14T21:25:00",
+          "duration_minutes": 420
+        },
+        "stops_max": 0,
+        "cabin_class": "economy",
+        "airline_iata": "VS",
+        "airline_name": "Virgin Atlantic",
+        "airline_slug": "virgin-atlantic",
+        "price_status": "verified",
+        "pet_suspended": true
+      }
+    ],
+    "uncovered": null
+  },
+  {
+    "key": "LAX|NRT|2027-02-14|2027-02-21|economy|1",
+    "origin": "LAX",
+    "destination": "NRT",
+    "depart_date": "2027-02-14",
+    "return_date": "2027-02-21",
+    "cabin_class": "economy",
+    "fetched_at": "2026-12-31 22:15:45.084+00",
+    "observed_at": "2026-12-31 22:15:48.060582+00",
+    "status": "ok",
+    "fares": [
+      {
+        "price": 947,
+        "inbound": {
+          "to": "LAX",
+          "via": [
+            "GUM",
+            "HNL"
+          ],
+          "from": "NRT",
+          "stops": 2,
+          "flights": [
+            "UA827",
+            "UA200",
+            "UA1169"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "UA",
+            "UA",
+            "UA"
+          ],
+          "arrive_local": "2027-02-22T06:11:00",
+          "depart_local": "2027-02-21T11:00:00",
+          "duration_minutes": 2171
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "f695c24fea06fa998050ad2d40bcdc81",
+        "outbound": {
+          "to": "NRT",
+          "via": [
+            "SFO"
+          ],
+          "from": "LAX",
+          "stops": 1,
+          "flights": [
+            "UA2786",
+            "UA837"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "UA",
+            "UA"
+          ],
+          "arrive_local": "2027-02-15T15:05:00",
+          "depart_local": "2027-02-14T07:25:00",
+          "duration_minutes": 880
+        },
+        "stops_max": 2,
+        "cabin_class": "economy",
+        "airline_iata": "UA",
+        "airline_name": "United Airlines",
+        "airline_slug": "united",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 1067,
+        "inbound": {
+          "to": "LAX",
+          "via": [
+            "HKG"
+          ],
+          "from": "NRT",
+          "stops": 1,
+          "flights": [
+            "CX505",
+            "CX880"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "CX",
+            "CX"
+          ],
+          "arrive_local": "2027-02-21T21:05:00",
+          "depart_local": "2027-02-21T18:10:00",
+          "duration_minutes": 1195
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "54b6923b714d6137f61bf76a94f262e5",
+        "outbound": {
+          "to": "NRT",
+          "via": [
+            "HKG"
+          ],
+          "from": "LAX",
+          "stops": 1,
+          "flights": [
+            "CX881",
+            "CX526"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "CX",
+            "CX"
+          ],
+          "arrive_local": "2027-02-16T13:10:00",
+          "depart_local": "2027-02-14T22:45:00",
+          "duration_minutes": 1285
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "CX",
+        "airline_name": "Cathay Pacific",
+        "airline_slug": "cathay-pacific",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 1110,
+        "inbound": {
+          "to": "LAX",
+          "via": [],
+          "from": "NRT",
+          "stops": 0,
+          "flights": [
+            "ZG24"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "ZG"
+          ],
+          "arrive_local": "2027-02-21T07:40:00",
+          "depart_local": "2027-02-21T14:45:00",
+          "duration_minutes": 595
+        },
+        "nonstop": true,
+        "currency": "USD",
+        "ignav_id": "7409ff410a5e8bbd52ec60515a59382d",
+        "outbound": {
+          "to": "NRT",
+          "via": [],
+          "from": "LAX",
+          "stops": 0,
+          "flights": [
+            "ZG23"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "ZG"
+          ],
+          "arrive_local": "2027-02-15T14:25:00",
+          "depart_local": "2027-02-14T09:40:00",
+          "duration_minutes": 705
+        },
+        "stops_max": 0,
+        "cabin_class": "economy",
+        "airline_iata": "ZG",
+        "airline_name": "ZIPAIR",
+        "airline_slug": "zipair",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 1233,
+        "inbound": {
+          "to": "LAX",
+          "via": [],
+          "from": "NRT",
+          "stops": 0,
+          "flights": [
+            "NH6"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "NH"
+          ],
+          "arrive_local": "2027-02-21T09:50:00",
+          "depart_local": "2027-02-21T17:00:00",
+          "duration_minutes": 590
+        },
+        "nonstop": true,
+        "currency": "USD",
+        "ignav_id": "649e6afae40840117ee9439027ae6abc",
+        "outbound": {
+          "to": "NRT",
+          "via": [],
+          "from": "LAX",
+          "stops": 0,
+          "flights": [
+            "NH5"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "NH"
+          ],
+          "arrive_local": "2027-02-15T16:30:00",
+          "depart_local": "2027-02-14T11:30:00",
+          "duration_minutes": 720
+        },
+        "stops_max": 0,
+        "cabin_class": "economy",
+        "airline_iata": "NH",
+        "airline_name": "All Nippon Airways",
+        "airline_slug": "ana",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 1332,
+        "inbound": {
+          "to": "LAX",
+          "via": [],
+          "from": "NRT",
+          "stops": 0,
+          "flights": [
+            "SQ12"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "SQ"
+          ],
+          "arrive_local": "2027-02-21T11:15:00",
+          "depart_local": "2027-02-21T18:15:00",
+          "duration_minutes": 600
+        },
+        "nonstop": true,
+        "currency": "USD",
+        "ignav_id": "ce3a86a24d8671412be64b717cfe2aee",
+        "outbound": {
+          "to": "NRT",
+          "via": [],
+          "from": "LAX",
+          "stops": 0,
+          "flights": [
+            "SQ11"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "SQ"
+          ],
+          "arrive_local": "2027-02-15T17:40:00",
+          "depart_local": "2027-02-14T12:45:00",
+          "duration_minutes": 715
+        },
+        "stops_max": 0,
+        "cabin_class": "economy",
+        "airline_iata": "SQ",
+        "airline_name": "Singapore Airlines",
+        "airline_slug": "singapore-airlines",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 1784,
+        "inbound": {
+          "to": "LAX",
+          "via": [
+            "ICN"
+          ],
+          "from": "NRT",
+          "stops": 1,
+          "flights": [
+            "KE718",
+            "KE15"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "KE",
+            "KE"
+          ],
+          "arrive_local": "2027-02-21T06:40:00",
+          "depart_local": "2027-02-21T08:30:00",
+          "duration_minutes": 910
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "20e14397f9658f323d18922cb73b2e36",
+        "outbound": {
+          "to": "NRT",
+          "via": [
+            "ICN"
+          ],
+          "from": "LAX",
+          "stops": 1,
+          "flights": [
+            "KE16",
+            "KE717"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "KE",
+            "KE"
+          ],
+          "arrive_local": "2027-02-15T20:20:00",
+          "depart_local": "2027-02-14T09:00:00",
+          "duration_minutes": 1100
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "KE",
+        "airline_name": "Korean Air",
+        "airline_slug": "korean-air",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 1836,
+        "inbound": {
+          "to": "LAX",
+          "via": [
+            "TPE"
+          ],
+          "from": "NRT",
+          "stops": 1,
+          "flights": [
+            "JX803",
+            "JX2"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "JX",
+            "JX"
+          ],
+          "arrive_local": "2027-02-21T19:05:00",
+          "depart_local": "2027-02-21T15:40:00",
+          "duration_minutes": 1225
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "c4385f50c195647e9211d7d4b5456b12",
+        "outbound": {
+          "to": "NRT",
+          "via": [
+            "TPE"
+          ],
+          "from": "LAX",
+          "stops": 1,
+          "flights": [
+            "JX1",
+            "JX800"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "JX",
+            "JX"
+          ],
+          "arrive_local": "2027-02-16T12:35:00",
+          "depart_local": "2027-02-14T22:50:00",
+          "duration_minutes": 1245
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "JX",
+        "airline_name": "STARLUX Airlines",
+        "airline_slug": "starlux",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 1863,
+        "inbound": {
+          "to": "LAX",
+          "via": [],
+          "from": "NRT",
+          "stops": 0,
+          "flights": [
+            "JL62"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "JL"
+          ],
+          "arrive_local": "2027-02-21T09:50:00",
+          "depart_local": "2027-02-21T17:00:00",
+          "duration_minutes": 590
+        },
+        "nonstop": true,
+        "currency": "USD",
+        "ignav_id": "26b725a6b79356cbe942c9fee2a0df32",
+        "outbound": {
+          "to": "NRT",
+          "via": [],
+          "from": "LAX",
+          "stops": 0,
+          "flights": [
+            "JL61"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "JL"
+          ],
+          "arrive_local": "2027-02-15T16:40:00",
+          "depart_local": "2027-02-14T11:55:00",
+          "duration_minutes": 705
+        },
+        "stops_max": 0,
+        "cabin_class": "economy",
+        "airline_iata": "JL",
+        "airline_name": "Japan Airlines",
+        "airline_slug": "jal",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 3925,
+        "inbound": {
+          "to": "LAX",
+          "via": [
+            "ZRH"
+          ],
+          "from": "NRT",
+          "stops": 1,
+          "flights": [
+            "LX161",
+            "LX40"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "LX",
+            "LX"
+          ],
+          "arrive_local": "2027-02-22T16:35:00",
+          "depart_local": "2027-02-21T12:10:00",
+          "duration_minutes": 2725
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "29f353b24ed7d9fb35e4f38028789b4d",
+        "outbound": {
+          "to": "NRT",
+          "via": [
+            "EWR",
+            "ZRH"
+          ],
+          "from": "LAX",
+          "stops": 2,
+          "flights": [
+            "LX3173",
+            "LX19",
+            "LX160"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "LX",
+            "LX",
+            "LX"
+          ],
+          "arrive_local": "2027-02-16T10:20:00",
+          "depart_local": "2027-02-14T11:15:00",
+          "duration_minutes": 1805
+        },
+        "stops_max": 2,
+        "cabin_class": "economy",
+        "airline_iata": "LX",
+        "airline_name": "Swiss International Air Lines",
+        "airline_slug": "swiss",
+        "price_status": "verified",
+        "pet_suspended": false
+      }
+    ],
+    "suspended": [],
+    "uncovered": null
+  },
+  {
+    "key": "MEX|LAX|2027-02-14|2027-02-21|economy|1",
+    "origin": "MEX",
+    "destination": "LAX",
+    "depart_date": "2027-02-14",
+    "return_date": "2027-02-21",
+    "cabin_class": "economy",
+    "fetched_at": "2026-12-31 22:16:13.935+00",
+    "observed_at": "2026-12-31 22:16:18.678457+00",
+    "status": "ok",
+    "fares": [
+      {
+        "price": 301,
+        "inbound": {
+          "to": "MEX",
+          "via": [],
+          "from": "LAX",
+          "stops": 0,
+          "flights": [
+            "Y4711"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "Y4"
+          ],
+          "arrive_local": "2027-02-21T06:15:00",
+          "depart_local": "2027-02-21T00:34:00",
+          "duration_minutes": 221
+        },
+        "nonstop": true,
+        "currency": "USD",
+        "ignav_id": "0bbd04dfed90bd99754df1865cf17339",
+        "outbound": {
+          "to": "LAX",
+          "via": [],
+          "from": "MEX",
+          "stops": 0,
+          "flights": [
+            "Y4712"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "Y4"
+          ],
+          "arrive_local": "2027-02-14T07:35:00",
+          "depart_local": "2027-02-14T05:30:00",
+          "duration_minutes": 245
+        },
+        "stops_max": 0,
+        "cabin_class": "economy",
+        "airline_iata": "Y4",
+        "airline_name": "Volaris",
+        "airline_slug": "volaris",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 365,
+        "inbound": {
+          "to": "MEX",
+          "via": [],
+          "from": "LAX",
+          "stops": 0,
+          "flights": [
+            "VB147"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "VB"
+          ],
+          "arrive_local": "2027-02-22T05:00:00",
+          "depart_local": "2027-02-21T23:25:00",
+          "duration_minutes": 215
+        },
+        "nonstop": false,
+        "currency": "USD",
+        "ignav_id": "0ac6e15beb7acf2f7ac1b956c1255ece",
+        "outbound": {
+          "to": "LAX",
+          "via": [
+            "MTY"
+          ],
+          "from": "MEX",
+          "stops": 1,
+          "flights": [
+            "VB1144",
+            "VB622"
+          ],
+          "nonstop": false,
+          "carriers": [
+            "VB",
+            "VB"
+          ],
+          "arrive_local": "2027-02-15T12:30:00",
+          "depart_local": "2027-02-14T22:55:00",
+          "duration_minutes": 935
+        },
+        "stops_max": 1,
+        "cabin_class": "economy",
+        "airline_iata": "VB",
+        "airline_name": "Viva",
+        "airline_slug": "viva-aerobus",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 428,
+        "inbound": {
+          "to": "MEX",
+          "via": [],
+          "from": "LAX",
+          "stops": 0,
+          "flights": [
+            "AM647"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "AM"
+          ],
+          "arrive_local": "2027-02-21T17:25:00",
+          "depart_local": "2027-02-21T11:45:00",
+          "duration_minutes": 220
+        },
+        "nonstop": true,
+        "currency": "USD",
+        "ignav_id": "6d52f8d62bd96c6c3b404e5c9c49fe0f",
+        "outbound": {
+          "to": "LAX",
+          "via": [],
+          "from": "MEX",
+          "stops": 0,
+          "flights": [
+            "AM646"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "AM"
+          ],
+          "arrive_local": "2027-02-14T09:45:00",
+          "depart_local": "2027-02-14T07:35:00",
+          "duration_minutes": 250
+        },
+        "stops_max": 0,
+        "cabin_class": "economy",
+        "airline_iata": "AM",
+        "airline_name": "AeroMexico",
+        "airline_slug": "aeromexico",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 446,
+        "inbound": {
+          "to": "MEX",
+          "via": [],
+          "from": "LAX",
+          "stops": 0,
+          "flights": [
+            "DL631"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "DL"
+          ],
+          "arrive_local": "2027-02-21T15:20:00",
+          "depart_local": "2027-02-21T09:39:00",
+          "duration_minutes": 221
+        },
+        "nonstop": true,
+        "currency": "USD",
+        "ignav_id": "48685e62199befa54c62d94f6473eca1",
+        "outbound": {
+          "to": "LAX",
+          "via": [],
+          "from": "MEX",
+          "stops": 0,
+          "flights": [
+            "DL7994"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "DL"
+          ],
+          "arrive_local": "2027-02-14T09:45:00",
+          "depart_local": "2027-02-14T07:35:00",
+          "duration_minutes": 250
+        },
+        "stops_max": 0,
+        "cabin_class": "economy",
+        "airline_iata": "DL",
+        "airline_name": "Delta Air Lines",
+        "airline_slug": "delta",
+        "price_status": "verified",
+        "pet_suspended": false
+      },
+      {
+        "price": 540,
+        "inbound": {
+          "to": "MEX",
+          "via": [],
+          "from": "LAX",
+          "stops": 0,
+          "flights": [
+            "AA2546"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "AA"
+          ],
+          "arrive_local": "2027-02-21T13:40:00",
+          "depart_local": "2027-02-21T08:00:00",
+          "duration_minutes": 220
+        },
+        "nonstop": true,
+        "currency": "USD",
+        "ignav_id": "60c586ce774377c0ed0109af8f845440",
+        "outbound": {
+          "to": "LAX",
+          "via": [],
+          "from": "MEX",
+          "stops": 0,
+          "flights": [
+            "AA2547"
+          ],
+          "nonstop": true,
+          "carriers": [
+            "AA"
+          ],
+          "arrive_local": "2027-02-14T19:27:00",
+          "depart_local": "2027-02-14T17:00:00",
+          "duration_minutes": 267
+        },
+        "stops_max": 0,
+        "cabin_class": "economy",
+        "airline_iata": "AA",
+        "airline_name": "American Airlines",
+        "airline_slug": "american",
+        "price_status": "verified",
+        "pet_suspended": false
+      }
+    ],
+    "suspended": [],
+    "uncovered": null
+  }
+]
