@@ -1642,7 +1642,7 @@
     "cabin_max_weight": {
       "kg": null,
       "lb": null,
-      "as_stated": "Check with airline",
+      "as_stated": "No published weight limit: only the carrier size counts",
       "scope": null,
       "notes": null,
       "conditions": [],
@@ -1650,22 +1650,48 @@
     },
     "carrier_dimensions_as_stated": "17 x 12.5 x 8.5 in (43.18 x 31.75 x 21.59 cm); soft- or hard-sided",
     "hold_limits_as_stated": null,
-    "weight_as_stated": "Check with airline",
-    "fees": [],
-    "fees_as_stated": "Check with airline",
+    "weight_as_stated": "No published weight limit: only the carrier size counts",
+    "fees": [
+      {
+        "amount": 150,
+        "amount_min": null,
+        "amount_max": null,
+        "currency": "USD",
+        "currency_as_stated": "$150 US dollars",
+        "currencies": [
+          "USD"
+        ],
+        "currency_symbol": "$",
+        "scope": "Cabin, each way",
+        "as_stated": "Cabin: $150 USD each way",
+        "source": "https://www.jetblue.com/traveling-together/traveling-with-pets",
+        "checked": "2027-01-01"
+      }
+    ],
+    "fees_as_stated": "Cabin: $150 USD each way",
     "restrictions": {
-      "brachycephalic_as_stated": "Check with airline",
-      "breeds_as_stated": "Check with airline",
+      "brachycephalic_as_stated": "No specific snub-nosed breed restriction published. Only small dogs and cats are accepted in the cabin.",
+      "breeds_as_stated": "No published breed restrictions. Only small dogs and cats are accepted; no large dogs are accommodated.",
       "routes_as_stated": "Check with airline",
       "cargo_only_as_stated": null
     },
     "service_animals_as_stated": "Different policies apply to service animals (see JetBlue Accessibility Assistance).",
     "official_source_urls": [
-      "https://www.jetblue.com/help/traveling-with-pets"
+      "https://www.jetblue.com/help/traveling-with-pets",
+      "https://www.jetblue.com/traveling-together/traveling-with-pets"
     ],
     "verified_date": "2026-10-22",
     "verification_status": "verified",
-    "verification_as_stated": "✓ Last verified Oct 22, 2026 against the official JetBlue pet policy page ."
+    "verification_as_stated": "✓ Last verified Oct 22, 2026 against the official JetBlue pet policy page .",
+    "fees_breeds_verification": {
+      "checked": "2027-01-01",
+      "fees_source": "https://www.jetblue.com/traveling-together/traveling-with-pets",
+      "breeds_source": "https://www.jetblue.com/help/traveling-with-pets"
+    },
+    "weight_verification": {
+      "source": "https://www.jetblue.com/traveling-together/traveling-with-pets",
+      "checked": "2027-01-01"
+    }
   },
   {
     "id": "korean-air",

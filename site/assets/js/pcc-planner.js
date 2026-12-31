@@ -811,7 +811,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     /* weight limits (verified comparator data) */
     var a = AIR[slug];
     h += '<tr><th scope="row">' + esc(t('k.weight')) + '</th><td>';
-    if (a && a.weight_text) h += esc(a.weight_text) + ' ' + statusHtml('verified', a.source_url, a.verified_iso);
+    if (a && a.weight_text) h += esc(a.weight_text) + ' ' + statusHtml('verified', a.weight_verification ? a.weight_verification.source : a.source_url, a.weight_verification ? a.weight_verification.checked : a.verified_iso);
     else h += statusHtml('unverified');
     h += '</td></tr>';
     /* cabin acceptance in the selected class */
@@ -1899,7 +1899,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   }
   function getJSON(u) { return fetch(u, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
   function getOpt(u) { return getJSON(u).catch(function () { return null; }); }
-  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261230ph4'), getJSON('/airlines/data/compare-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-airports.json?v=20261226ma1'), getOpt('/assets/data/pcc-countries.json?v=20261226ma1'), getOpt('/assets/data/pcc-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-country-airlines.json?v=igdc72dc0810'), Promise.all([loadDirect(), getOpt('/assets/data/pcc-ignav-routes.json?v=igc1df046c19'), getOpt('/assets/data/pcc-dest-aliases.json?v=20261216ds2')]).then(function (v) { IRX = v[1]; if (v[2] && Array.isArray(v[2].metros)) DIRECT_METROS = v[2].metros.map(function (m) { return m.airports || []; }).filter(function (a) { return a.length > 1; }); return v[0]; }), getOpt('/assets/data/pcc-departure-countries.json?v=20261226a100'), getOpt('/assets/data/pcc-airport-operators.json?v=20261215p20'), getOpt('/assets/data/cabin-class.json?v=20261226a100'), getOpt('/assets/data/airline-zones.json?v=20261226a100'), getOpt('/assets/data/pcc-fx-rates.json?v=20261217c3')]).then(function (x) {
+  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20270101jetblue3'), getJSON('/airlines/data/compare-airlines.json?v=20270101jetblue3'), getOpt('/assets/data/pcc-airports.json?v=20261226ma1'), getOpt('/assets/data/pcc-countries.json?v=20261226ma1'), getOpt('/assets/data/pcc-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-country-airlines.json?v=igdc72dc0810'), Promise.all([loadDirect(), getOpt('/assets/data/pcc-ignav-routes.json?v=igc1df046c19'), getOpt('/assets/data/pcc-dest-aliases.json?v=20261216ds2')]).then(function (v) { IRX = v[1]; if (v[2] && Array.isArray(v[2].metros)) DIRECT_METROS = v[2].metros.map(function (m) { return m.airports || []; }).filter(function (a) { return a.length > 1; }); return v[0]; }), getOpt('/assets/data/pcc-departure-countries.json?v=20261226a100'), getOpt('/assets/data/pcc-airport-operators.json?v=20261215p20'), getOpt('/assets/data/cabin-class.json?v=20261226a100'), getOpt('/assets/data/airline-zones.json?v=20270101jetblue3'), getOpt('/assets/data/pcc-fx-rates.json?v=20261217c3')]).then(function (x) {
     CAX = x[5]; DRX = x[6]; DPX = x[7]; CLX = x[9]; ZNX = x[10]; OPX = x[8]; if (window.PCCAirlineFilter.setZones) window.PCCAirlineFilter.setZones(ZNX);
     R = x[0]; APX = x[2]; CTX = x[3]; ALX = x[4];
     if (window.PCCCompare && window.PCCCompare.setFx) window.PCCCompare.setFx(x[x.length - 1]);

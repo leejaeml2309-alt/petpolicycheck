@@ -986,6 +986,14 @@
       "ja": "記載なし",
       "es": "no publicado",
       "it": "non pubblicato"
+    },
+    "No published weight limit: only the carrier size counts": {
+      "fr": "Aucune limite de poids publiée : seule la taille du sac compte",
+      "es": "No hay límite de peso publicado: solo cuenta el tamaño de la transportadora",
+      "de": "Keine Gewichtsgrenze veröffentlicht: Nur die Größe der Transporttasche zählt",
+      "it": "Nessun limite di peso pubblicato: conta solo la dimensione del trasportino",
+      "ja": "重量制限は公開されていません：キャリーのサイズのみが基準です",
+      "ko": "공개된 무게 제한 없음: 이동장 크기만 기준입니다"
     }
   },
   "phrases": {

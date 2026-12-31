@@ -1101,14 +1101,14 @@
         }
       ],
       "partial": {},
-      "weight_text": "Check with airline",
-      "weight_mode": "check",
+      "weight_text": "No published weight limit: only the carrier size counts",
+      "weight_mode": "nolimit",
       "weight_kg": null,
       "weight_lb": null,
       "weight_alts": [],
-      "fee_text": "Check with airline",
+      "fee_text": "Cabin: $150 USD each way",
       "hold_text": "No large dogs accommodated; pets travel in the cabin only.",
-      "snub_text": "Check with airline",
+      "snub_text": "No specific snub-nosed breed restriction published. Only small dogs and cats are accepted in the cabin.",
       "verified_iso": "2026-10-22",
       "verified_text": "Last verified Oct 22, 2026",
       "source_url": "https://www.jetblue.com/help/traveling-with-pets",
@@ -1119,6 +1119,15 @@
         "de": true,
         "it": true,
         "ja": true
+      },
+      "fees_breeds_verification": {
+        "checked": "2027-01-01",
+        "fees_source": "https://www.jetblue.com/traveling-together/traveling-with-pets",
+        "breeds_source": "https://www.jetblue.com/help/traveling-with-pets"
+      },
+      "weight_verification": {
+        "source": "https://www.jetblue.com/traveling-together/traveling-with-pets",
+        "checked": "2027-01-01"
       }
     },
     {

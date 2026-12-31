@@ -1,5 +1,13 @@
 /* pcc-text-i18n 15/12/2026 — display translations of English data strings (planner + Pet Desk). Source: desk-i18n.json where present, faithful translations otherwise. Presentation only. */
 window.PCC_TEXT_I18N = {
+  "No published weight limit: only the carrier size counts": {
+    "fr": "Aucune limite de poids publiée : seule la taille du sac compte",
+    "es": "No hay límite de peso publicado: solo cuenta el tamaño de la transportadora",
+    "de": "Keine Gewichtsgrenze veröffentlicht: Nur die Größe der Transporttasche zählt",
+    "it": "Nessun limite di peso pubblicato: conta solo la dimensione del trasportino",
+    "ja": "重量制限は公開されていません：キャリーのサイズのみが基準です",
+    "ko": "공개된 무게 제한 없음: 이동장 크기만 기준입니다"
+  },
   "17 x 12.5 x 8.5 in (43.18 x 31.75 x 21.59 cm); soft- or hard-sided": {
     "fr": "17 x 12,5 x 8,5 in (43,18 x 31,75 x 21,59 cm) ; souple ou rigide",
     "de": "43,18 x 31,75 x 21,59 cm (17 x 12,5 x 8,5 Zoll); weich- oder hartseitig",
