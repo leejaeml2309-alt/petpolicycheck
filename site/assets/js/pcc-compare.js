@@ -957,7 +957,10 @@
   function feeCell(M, c) {
     var T = lab(M.lang), f = c.fee || {};
     var body = '';
-    if (f.usd) {
+    if (!M.pro && f.plannerDisplay) {
+      body = '<b class="pcmp-price-sm">' + esc(f.plannerDisplay.oneWay) + '</b>' +
+        '<small class="pcmp-sub">' + esc(f.plannerDisplay.roundTrip) + '</small>';
+    } else if (f.usd) {
       var v = M.rng(f.usd[0], f.usd[1]);
       body = '<b class="pcmp-price-sm">' + esc(f.min ? fill(T.from_v, { v: v }) : v) + '</b>' +
         (f.orig ? '<small class="pcmp-sub pcmp-orig">(' + esc(f.orig) + ')</small>' : '') +
@@ -967,7 +970,7 @@
     } else {
       body = b('np', f.text || T.np);
     }
-    var src = f.src ? ' <a class="pcmp-src" href="' + esc(f.src) + '" target="_blank" rel="noopener">' + esc(M.srcLabel || T.src) + ' ↗</a>' : '';
+    var src = f.src ? ' <a class="pcmp-src' + (!M.pro && f.showSource ? ' pcmp-fee-source' : '') + '" href="' + esc(f.src) + '" target="_blank" rel="noopener">' + esc(M.srcLabel || T.src) + ' ↗</a>' : '';
     return '<div class="pcmp-fee">' + body + (f.note ? '<small class="pcmp-sub">' + esc(f.note) + '</small>' : '') + src + '</div>';
   }
 

@@ -250,6 +250,9 @@
         out.calc_amount = out.amount; out.amount = out.base_amount; out.businessRule = true;
       }
     }
+    out.official_quote = typeof hit.official_quote === 'string' ? hit.official_quote : '';
+    out.currency_amounts = hit.currency_amounts && typeof hit.currency_amounts === 'object' ? hit.currency_amounts : null;
+    out.airline_id = slug;
     out.public_note = typeof A.public_note === 'string' ? A.public_note : null;
     out.calculator = A.fee_calculator_url || null;
     return out;
