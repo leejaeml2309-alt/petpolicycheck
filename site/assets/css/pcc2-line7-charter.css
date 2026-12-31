@@ -2101,3 +2101,336 @@ html:root:root body.pcc2-theme.pcc2-l7 main#main details.pt-sec {
   background: #f6efe1 !important;
   background-color: #f6efe1 !important;
 }
+
+/* ---------- Line 7 corrections, round 1 ---------- */
+/* Forum panels painted dark by pcc2-forum-tickets.css ::after -> Line 7 green #49ab51 */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard::after,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main nav.fnav::after,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section.pj3-card::after,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main form.ffilters::after,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main details.pj3-more::after,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main .fcard::after,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main .fpost::after,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main .fclist > li::after,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section#rules-en::after,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section#ko::after,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section#acc-out::after,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section#acc-in::after,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section.news-means::after,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.panel.card::after {
+  background: #49ab51 !important;
+  background-color: #49ab51 !important;
+}
+/* Nested panels -> sand */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section.pj3-card ul.pj3-tiles li a::after,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main div.fauth::after,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main div.fauth form.fform::after,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main .fcomments::after,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main .fmine > li::after,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard blockquote.squote {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+}
+
+/* ---------- Line 7 corrections, round 2 ---------- */
+/* News list cards: nested in the green news hero -> sand, navy text */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main a.news-card {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main a.news-card :is(h2,p,span,div,time,strong) {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main a.news-card div.news-date {
+  background: #49ab51 !important;
+  background-color: #49ab51 !important;
+  border: 1.5px solid #0b2447 !important;
+}
+/* News hero title on green -> navy */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section.news-hero h1,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section.pj3-hero h1 {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+/* News article: text sitting directly on the night-blue page background stays light */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.news-article,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.news-article :is(p,li,h2,h3,span,strong,em,time,div):not(.news-means *):not(.news-source *):not(.news-date *),
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.news-article a:not(.news-means a):not(.news-source a),
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main p.news-back,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main p.news-back a {
+  color: #edf2fa !important;
+  -webkit-text-fill-color: #edf2fa !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.news-article header h1 {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+/* News article source box: first-level block -> Line 7 green, navy text */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main aside.news-source {
+  background: #49ab51 !important;
+  background-color: #49ab51 !important;
+  background-image: none !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main aside.news-source,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main aside.news-source * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.news-article div.news-date {
+  background: #f6efe1 !important;
+  border: 1.5px solid #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.news-article div.news-date * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section.news-means,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section.news-means * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* Forum: text on green panels -> navy */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard :is(h2,h3,p,span,div,time,small,footer,a):not(.ppc-ticket__stub):not(.ppc-ticket__stub *):not(blockquote.squote):not(blockquote.squote *),
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main nav.fnav,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main form.ffilters,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main form.ffilters :is(h2,label,span),
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main details.pj3-more,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main details.pj3-more *,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section#rules-en,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section#rules-en *,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section#ko,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section#ko * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard blockquote.squote,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard blockquote.squote * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard li::marker,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section#rules-en li::marker {
+  color: #0b2447 !important;
+}
+/* Nested tiles: navy text */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section.pj3-card ul.pj3-tiles li a,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section.pj3-card ul.pj3-tiles li a * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+/* Dark forum buttons and chips -> light, navy text, 2px navy border */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main nav.fnav a,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main nav.fnav button,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main form.ffilters select,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main form.ffilters button,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard span.ftag,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main .fbtn,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main a.fbtn,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main button.fbtn {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+}
+/* Current forum tab and line buttons -> Line 7 green */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main nav.fnav a[aria-current],
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main .fbtn:not(.alt),
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard a.ppc-ticket__cta {
+  background: #49ab51 !important;
+  background-color: #49ab51 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard a.ppc-ticket__cta * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main nav.fnav a[aria-current] *,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main nav.fnav button * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+/* Account inputs: dark -> sand */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main input,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main textarea,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main select {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 1.5px solid #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main div.fauth,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main div.fauth * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+/* Sign-in note on share page: first-level block -> green */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main div#nf-signin.note,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main p.note {
+  background: #49ab51 !important;
+  background-color: #49ab51 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main div#nf-signin.note * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* Field guides: large panels -> Line 7 green */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section.hero,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section#feat.panel.feat,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.panel.rulecard,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section.panel.scouts {
+  background: #49ab51 !important;
+  background-color: #49ab51 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section.hero :is(h1,p,div,small,span):not(.btn):not(.btn *),
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section.hero h1 span,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section#feat.panel.feat :is(h2,h3,p,div,span,a,b):not(.v916):not(.v916 *):not(button):not(button *),
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.panel.rulecard :is(h3,p,div,span,a,b):not(.o):not(.o *),
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section.panel.scouts :is(h2,h3,p,div,span,b):not(.hubt):not(.hubt *):not(.btn):not(.btn *) {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+/* Field guide nested blocks -> sand */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.panel.rulecard div.o,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section.panel.scouts div.hubt,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section#feat.panel.feat div.openslot {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  border: 1.5px solid #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main article.panel.rulecard div.o *,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section.panel.scouts div.hubt,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section.panel.scouts div.hubt *,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main section#feat.panel.feat div.openslot * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* ---------- Line 7 corrections, round 3 ---------- */
+/* Story text spans: no fill (only the topic chips are sand) */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard :is(p,h2,blockquote,footer,div) span:not(.ftag) {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main li.scard span.ftag {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 1.5px solid #0b2447 !important;
+}
+/* News category badges and filter chips */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main span.news-badge,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main button.news-chip {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 1.5px solid #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main button.news-chip.is-on {
+  background: #49ab51 !important;
+  background-color: #49ab51 !important;
+  border: 2px solid #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main button.news-chip.is-on {
+  box-shadow: inset 0 0 0 1px #0b2447 !important;
+}
+
+/* Field guides (main#v-gallery): large panels -> Line 7 green, nested -> sand */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery section.hero,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery section#feat.panel.feat,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery article.panel.rulecard,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery section.panel.scouts,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery article.panel.card::after {
+  background: #49ab51 !important;
+  background-color: #49ab51 !important;
+  background-image: none !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery section.hero :is(h1,p,div,small,span):not(a.btn):not(a.btn *),
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery section.hero h1 span,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery section#feat.panel.feat :is(h2,h3,p,div,span,a,b):not(.v916):not(.v916 *):not(button):not(button *),
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery article.panel.rulecard :is(h3,p,div,span,a,b):not(.o):not(.o *),
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery section.panel.scouts :is(h2,h3,p,div,span,b):not(.hubt):not(.hubt *):not(a.btn):not(a.btn *),
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery article.panel.card,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery article.panel.card :is(h3,p,div,span,b):not(.v916):not(.v916 *) {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery article.panel.rulecard div.o,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery section.panel.scouts div.hubt,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery section#feat.panel.feat div.openslot {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  border: 1.5px solid #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery article.panel.rulecard div.o,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery article.panel.rulecard div.o *,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery section.panel.scouts div.hubt,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery section.panel.scouts div.hubt *,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery section#feat.panel.feat div.openslot {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery button.fbtn,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery a.btn {
+  border: 2px solid #0b2447 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#v-gallery button.fbtn.on {
+  background: #49ab51 !important;
+  background-color: #49ab51 !important;
+}
+
+/* Marc 31 Dec 19:07: warning blocks -> line colour outside, brick text in a sand inset */
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main p.warn,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main .warn {
+  background: #49ab51 !important;
+  background-color: #49ab51 !important;
+  background-image: none !important;
+  position: relative !important;
+  isolation: isolate !important;
+  padding: 22px 30px !important;
+  border-radius: 14px !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main p.warn::after,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main .warn::after {
+  content: "" !important;
+  position: absolute !important;
+  inset: 8px !important;
+  width: auto !important;
+  height: auto !important;
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  border-radius: 9px !important;
+  clip-path: none !important;
+  z-index: -1 !important;
+  pointer-events: none !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main .warn,
+html:root:root:root body.pcc2-theme.pcc2-l7 main#main .warn * {
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+}
