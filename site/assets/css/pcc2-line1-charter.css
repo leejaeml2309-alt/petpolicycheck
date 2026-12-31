@@ -1,0 +1,445 @@
+/* ==========================================================================
+   pcc2-line1-charter.css — Line 1 (USA & world) colour charter
+   Marc, 29 Dec charter; 31 Dec 10:39 KST "on attaque la ligne 1 ...";
+   Marc's card decision 31 Dec 10:54 KST: medium gold #b8902a for the large
+   Line 1 blocks, ONE navy text colour #0b2447 everywhere (on gold, on sand,
+   on Line 1 buttons); no cream text on gold.
+   Scope: body.pcc2-l1 (country guides, country maps, /countries/ index, Hawaii)
+          body.pcc2-worldmap (/world-map/).
+   Never touches /hub/, /military/, the homepage or the metro map.
+   - Large top-level blocks: #b8902a. Nested blocks: sand #f6efe1.
+   - Text: navy #0b2447. Important info: sand box, brick red #962f24.
+   - Buttons: Line 1 -> #b8902a + navy; other lines -> that line's colour;
+     no line -> navy + cream text.
+   - Gold frame #e8c468 kept. Rubric titles centred.
+   ========================================================================== */
+
+body.pcc2-l1,
+body.pcc2-worldmap {
+  --l1-gold: #b8902a;
+  --l1-sand: #f6efe1;
+  --l1-ink: #0b2447;
+  --l1-cream: #f7f4ec;
+  --l1-red: #962f24;
+  --l1-frame: #e8c468;
+  /* official metro line colours (ppc-metro.js) */
+  --l1-line-2: #a7b1d3;
+  --l1-line-3: #98c6cc;
+  --l1-line-4: #dfa572;
+  --l1-line-5: #4b9a96; /* Line 5 #3e8e8a lightened slightly: navy on #3e8e8a = 4.01:1 */
+  --l1-line-6: #d3a0b1;
+  --l1-line-7: #9dc2a0;
+  --l1-line-8: #8b9ce2;
+  --l1-line-m: #0a2e5c;
+}
+
+/* ---------- 1. Large top-level blocks: medium gold fill ---------- */
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-ticket::after,
+html:root body.pcc2-theme.pcc2-l1 main#main section.pcc-ux30::after,
+html:root body.pcc2-theme.pcc2-l1 main#main section#quick-summary-30s.pcc-ux30::after,
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-section::after,
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-cta-box::after,
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-disclaimer::after,
+html:root body.pcc2-theme.pcc2-l1 main#main .usa-quick::after,
+html:root body.pcc2-theme.pcc2-l1 main#main .ck-cta::after,
+html:root body.pcc2-theme.pcc2-l1 main#main .ppc-te::after,
+html:root body.pcc2-theme.pcc2-l1 main#main > .ppc-pro-banner::after,
+html:root body.pcc2-theme.pcc2-l1 main#main .ppc-trip-pass::after,
+html:root body.pcc2-theme.pcc2-l1 main#main > .plink-callout::after,
+html:root body.pcc2-theme.pcc2-l1 main#main .pcm-strip::after,
+html:root body.pcc2-theme.pcc2-l1 main#main .card.mapcard::after,
+html:root body.pcc2-theme.pcc2-l1 main#main .card.panel::after,
+html:root body.pcc2-theme.pcc2-l1 main#main .pcm-panel::after,
+html:root body.pcc2-theme.pcc2-l1 main#main .portal.pcm-list::after,
+html:root body.pcc2-theme.pcc2-l1 main#main .ppc-next::after,
+html:root body.pcc2-theme.pcc2-l1 main#main .tqa-card::after,
+html:root body.pcc2-theme.pcc2-l1 main#main .gcard::after,
+html:root body.pcc2-theme.pcc2-l1 main#main .pcc2-panel::after,
+html:root body.pcc2-theme.pcc2-l1 main#main > aside.pcc-fb::after,
+html:root body.pcc2-theme.pcc2-l1 main#main > figure.ccm::after,
+html:root body.pcc2-theme.pcc2-l1 main#main > section[id]:not(.tqa-hero):not(.pcg-hero):not(.pcm-hero)::after,
+html:root body.pcc2-theme.pcc2-l1 main#main .pcc2-rmap-card::after,
+html:root body.pcc2-theme.pcc2-l1 main#main .pcc2-rmap-panel::after,
+html:root body.pcc2-theme.pcc2-l1 main#main .pcc2-rmap-portal::after {
+  background: var(--l1-gold) !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main .pcc2-rmap-card,
+html:root body.pcc2-theme.pcc2-l1 main#main .pcc2-rmap-panel,
+html:root body.pcc2-theme.pcc2-l1 main#main .pcc2-rmap-portal,
+html:root body.pcc2-theme.pcc2-l1 main#main > figure.ccm {
+  background: var(--l1-gold) !important;
+}
+
+/* ---------- 2. Warning boxes (important info): sand, never gold ---------- */
+html:root body.pcc2-theme.pcc2-l1 main#main .warn::after,
+html:root body.pcc2-theme.pcc2-l1 main#main .usa-warn::after {
+  background: var(--l1-sand) !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main .warn,
+html:root body.pcc2-theme.pcc2-l1 main#main .usa-warn {
+  background: var(--l1-sand) !important;
+}
+
+/* ---------- 3. Nested blocks: sand ---------- */
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-section .bp-section::after,
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-ticket .bp-section::after,
+html:root body.pcc2-theme.pcc2-l1 main#main article.ppc-ticket::after,
+html:root body.pcc2-theme.pcc2-l1 main#main aside.reco::after,
+html:root body.pcc2-theme.pcc2-l1 main#main aside.ppc-pro-banner::after,
+html:root body.pcc2-theme.pcc2-l1 main#main .pcm-strip .pcm-strip::after,
+html:root body.pcc2-theme.pcc2-l1 main#main .ccm__box::after,
+html:root body.pcc2-theme.pcc2-l1 main#main aside.ppc-trip-pass .ppc-trip-pass::after {
+  background: var(--l1-sand) !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main li.pcc-ux30__tile,
+html:root body.pcc2-theme.pcc2-l1 main#main details.pcc-acc,
+html:root body.pcc2-theme.pcc2-l1 main#main div.pcc-acc__body,
+html:root body.pcc2-theme.pcc2-l1 main#main li.ppc-te-card,
+html:root body.pcc2-theme.pcc2-l1 main#main li.pcg-cty,
+html:root body.pcc2-theme.pcc2-l1 main#main button.pcc2-reg-card,
+html:root body.pcc2-theme.pcc2-l1 main#main div.book-g,
+html:root body.pcc2-theme.pcc2-l1 main#main article.acard,
+html:root body.pcc2-theme.pcc2-l1 main#main div.ok,
+html:root body.pcc2-theme.pcc2-l1 main#main div.no,
+html:root body.pcc2-theme.pcc2-l1 main#main div.pcc-fb__official,
+html:root body.pcc2-theme.pcc2-l1 main#main dl.kv,
+html:root body.pcc2-theme.pcc2-l1 main#main .tablewrap,
+html:root body.pcc2-theme.pcc2-l1 main#main table.bp-tbl,
+html:root body.pcc2-theme.pcc2-l1 main#main table.pcc-fb__table,
+html:root body.pcc2-theme.pcc2-l1 main#main input#pcg-q,
+html:root body.pcc2-theme.pcc2-l1 main#main select#pick {
+  background: var(--l1-sand) !important;
+}
+/* table rows stay sand (readable grid on the gold block) */
+html:root body.pcc2-theme.pcc2-l1 main#main table tr,
+html:root body.pcc2-theme.pcc2-l1 main#main table td,
+html:root body.pcc2-theme.pcc2-l1 main#main table th {
+  background-color: var(--l1-sand) !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main table thead th {
+  background-color: #efe4c8 !important;
+}
+
+/* ---------- 4. One text colour: navy #0b2447 ---------- */
+html:root body.pcc2-theme.pcc2-l1 main#main,
+html:root body.pcc2-theme.pcc2-l1 main#main * {
+  color: var(--l1-ink) !important;
+}
+/* important info: brick red, on sand only */
+html:root body.pcc2-theme.pcc2-l1 main#main .warn,
+html:root body.pcc2-theme.pcc2-l1 main#main .warn *,
+html:root body.pcc2-theme.pcc2-l1 main#main .usa-warn,
+html:root body.pcc2-theme.pcc2-l1 main#main .usa-warn * {
+  color: var(--l1-red) !important;
+}
+
+/* ---------- 5. Text that sits on the night-blue page background keeps its light colour ---------- */
+html:root body.pcc2-theme.pcc2-l1 main#main > nav.bp-crumbs,
+html:root body.pcc2-theme.pcc2-l1 main#main > nav.bp-crumbs *,
+html:root body.pcc2-theme.pcc2-l1 main#main > p.lead,
+html:root body.pcc2-theme.pcc2-l1 main#main > p.lead *,
+html:root body.pcc2-theme.pcc2-l1 main#main > p.cc-auth,
+html:root body.pcc2-theme.pcc2-l1 main#main > p.cc-auth *,
+html:root body.pcc2-theme.pcc2-l1 main#main p.pcg-foot-note,
+html:root body.pcc2-theme.pcc2-l1 main#main p.pcg-foot-note * {
+  color: #edf2fa !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main > nav.bp-crumbs a,
+html:root body.pcc2-theme.pcc2-l1 main#main > p.lead a,
+html:root body.pcc2-theme.pcc2-l1 main#main > p.cc-auth a {
+  color: #e8c468 !important;
+}
+/* dark hero panels on map pages and index pages */
+html:root body.pcc2-theme.pcc2-l1 main#main .pcm-hero,
+html:root body.pcc2-theme.pcc2-l1 main#main .pcm-hero *,
+html:root body.pcc2-theme.pcc2-l1 main#main .tqa-hero,
+html:root body.pcc2-theme.pcc2-l1 main#main .tqa-hero *,
+html:root body.pcc2-theme.pcc2-l1 main#main .pcg-hero,
+html:root body.pcc2-theme.pcc2-l1 main#main .pcg-hero * {
+  color: #f7f4ec !important;
+}
+/* country switcher tabs on maps (dark navy pills) */
+html:root body.pcc2-theme.pcc2-l1 main#main a.msw-tab,
+html:root body.pcc2-theme.pcc2-l1 main#main a.msw-tab * {
+  color: #f7f4ec !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main a.msw-tab.is-current,
+html:root body.pcc2-theme.pcc2-l1 main#main a.msw-tab.is-current * {
+  color: var(--l1-ink) !important;
+}
+
+/* ---------- 6. Dark chips / badges keep light text ---------- */
+html:root body.pcc2-theme.pcc2-l1 main#main .flag,
+html:root body.pcc2-theme.pcc2-l1 main#main span.pcc-pro-badge,
+html:root body.pcc2-theme.pcc2-l1 main#main .book-cities a,
+html:root body.pcc2-theme.pcc2-l1 main#main .zoom button,
+html:root body.pcc2-theme.pcc2-l1 main#main button#zin,
+html:root body.pcc2-theme.pcc2-l1 main#main button#zout,
+html:root body.pcc2-theme.pcc2-l1 main#main button#zreset {
+  color: #f7f4ec !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main .flag { color: #f0d58c !important; }
+
+/* ---------- 7. Buttons ---------- */
+/* Line 1 targets: medium gold + navy text */
+html:root body.pcc2-theme.pcc2-l1 main#main a.bp-cta-btn,
+html:root body.pcc2-theme.pcc2-l1 main#main a.bp-cta-btn.alt,
+html:root body.pcc2-theme.pcc2-l1 main#main a.pcm-btn.alt,
+html:root body.pcc2-theme.pcc2-l1 main#main a.pcg-go,
+html:root body.pcc2-theme.pcc2-l1 main#main a.pcg-map,
+html:root body.pcc2-theme.pcc2-l1 main#main a.tqa-btn.alt {
+  background: var(--l1-gold) !important;
+  color: var(--l1-ink) !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main a.bp-cta-btn *,
+html:root body.pcc2-theme.pcc2-l1 main#main a.pcm-btn.alt *,
+html:root body.pcc2-theme.pcc2-l1 main#main a.pcg-go *,
+html:root body.pcc2-theme.pcc2-l1 main#main a.pcg-map * {
+  color: var(--l1-ink) !important;
+}
+/* Line 5 targets (routes, planner, checklist, trip passes): Line 5 colour, lightened so navy passes */
+html:root body.pcc2-theme.pcc2-l1 main#main a.pcg-rt,
+html:root body.pcc2-theme.pcc2-l1 main#main a.pcm-btn:not(.alt),
+html:root body.pcc2-theme.pcc2-l1 main#main a.tqa-btn:not(.alt),
+html:root body.pcc2-theme.pcc2-l1 main#main a.plink--route,
+html:root body.pcc2-theme.pcc2-l1 main#main a.ppc-trip-pass__cta,
+html:root body.pcc2-theme.pcc2-l1 main#main a.btn[href*="pet-travel-checklist"],
+html:root body.pcc2-theme.pcc2-l1 main#main a.pcc-ux30__btn[href*="trip-passes"],
+html:root body.pcc2-theme.pcc2-l1 main#main a[href="/planner/"].bp-cta-btn,
+html:root body.pcc2-theme.pcc2-l1 main#main a[href$="/planner/"] {
+  background: var(--l1-line-5) !important;
+  color: var(--l1-ink) !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main a.pcg-rt *,
+html:root body.pcc2-theme.pcc2-l1 main#main a.pcm-btn:not(.alt) *,
+html:root body.pcc2-theme.pcc2-l1 main#main a.ppc-trip-pass__cta * {
+  color: var(--l1-ink) !important;
+}
+/* Line 4 */
+html:root body.pcc2-theme.pcc2-l1 main#main a.plink--breeds { background: var(--l1-line-4) !important; color: var(--l1-ink) !important; }
+/* Line 8 Pro */
+html:root body.pcc2-theme.pcc2-l1 main#main a.ppc-pro-banner__cta,
+html:root body.pcc2-theme.pcc2-l1 main#main a.pcc-pro-btn {
+  background: var(--l1-line-8) !important; color: var(--l1-ink) !important;
+}
+/* Gumroad trip-pass purchase inside the 30-second summary */
+html:root body.pcc2-theme.pcc2-l1 main#main a.pcc-ux30__btn[href*="gumroad"] {
+  background: var(--l1-line-5) !important; color: var(--l1-ink) !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main a.pcc-ux30__btn { border-color: var(--l1-frame) !important; }
+
+/* ---------- 8. Rubric titles centred ---------- */
+html:root body.pcc2-theme.pcc2-l1 main#main h1,
+html:root body.pcc2-theme.pcc2-l1 main#main h2,
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-ticket h1 {
+  text-align: center !important;
+}
+
+/* ---------- 9. World map ---------- */
+html:root body.pcc2-worldmap .mapcard,
+html:root body.pcc2-worldmap .maphead,
+html:root body.pcc2-worldmap .mapfoot,
+html:root body.pcc2-worldmap .legend {
+  background: #b8902a !important;
+  color: #0b2447 !important;
+}
+html:root body.pcc2-worldmap .maphead h2,
+html:root body.pcc2-worldmap .maphead h2 span,
+html:root body.pcc2-worldmap .legend,
+html:root body.pcc2-worldmap .legend span,
+html:root body.pcc2-worldmap .mapfoot {
+  color: #0b2447 !important;
+}
+html:root body.pcc2-worldmap .mapfoot a { color: #0b2447 !important; text-decoration: underline; }
+html:root body.pcc2-worldmap .pick,
+html:root body.pcc2-worldmap .zoom button {
+  background: #f6efe1 !important;
+  color: #0b2447 !important;
+}
+html:root body.pcc2-worldmap .maphead h2 { text-align: center; }
+
+/* ---------- 10. Remaining fixes ---------- */
+/* Line 8 Pro station panel: large block -> medium gold */
+html:root body.pcc2-theme.pcc2-l1 main#main .pcc-pro-panel,
+html:root body.pcc2-theme.pcc2-l1 main#main .pcc-pro-panel::after {
+  background: var(--l1-gold) !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main .pcc-pro-station__title { color: var(--l1-ink) !important; }
+/* airline buttons (Line 3) */
+html:root body.pcc2-theme.pcc2-l1 main#main a[href*="/airlines/"]:not(.plink) {
+  background: var(--l1-line-3) !important;
+  color: var(--l1-ink) !important;
+}
+/* dark note strip -> sand */
+html:root body.pcc2-theme.pcc2-l1 main#main p.note.small {
+  background: var(--l1-sand) !important;
+  color: var(--l1-ink) !important;
+}
+/* Hawaii timeline steps: nested blocks -> sand + navy */
+html:root body.pcc2-theme.pcc2-l1 main#main ol.tqa-steps > li {
+  background: var(--l1-sand) !important;
+  color: var(--l1-ink) !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main ol.tqa-steps > li * { color: var(--l1-ink) !important; }
+html:root body.pcc2-theme.pcc2-l1 main#main ol.tqa-steps > li span.when {
+  background: #f9ebe8 !important;
+  color: var(--l1-red) !important;
+}
+
+/* ---------- 11. Text fill follows the charter colour (some rules set -webkit-text-fill-color) ---------- */
+html:root body.pcc2-theme.pcc2-l1 main#main,
+html:root body.pcc2-theme.pcc2-l1 main#main * {
+  -webkit-text-fill-color: currentColor !important;
+}
+html:root body.pcc2-worldmap .mapcard,
+html:root body.pcc2-worldmap .mapcard * {
+  -webkit-text-fill-color: currentColor !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main ol.tqa-steps > li,
+html:root body.pcc2-theme.pcc2-l1 main#main ol.tqa-steps > li *,
+html:root body.pcc2-theme.pcc2-l1 main#main a.btn,
+html:root body.pcc2-theme.pcc2-l1 main#main a.ppc-pro-banner__cta,
+html:root body.pcc2-theme.pcc2-l1 main#main a.pcm-btn,
+html:root body.pcc2-theme.pcc2-l1 main#main a.pcm-btn *,
+html:root body.pcc2-theme.pcc2-l1 main#main a[href*="/airlines/"] {
+  -webkit-text-fill-color: var(--l1-ink) !important;
+  color: var(--l1-ink) !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main ol.tqa-steps > li span.when,
+html:root body.pcc2-theme.pcc2-l1 main#main .warn,
+html:root body.pcc2-theme.pcc2-l1 main#main .warn *,
+html:root body.pcc2-theme.pcc2-l1 main#main .usa-warn,
+html:root body.pcc2-theme.pcc2-l1 main#main .usa-warn * {
+  -webkit-text-fill-color: var(--l1-red) !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main span.badge-off {
+  -webkit-text-fill-color: #f0d58c !important;
+  color: #f0d58c !important;
+}
+
+/* ---------- 12. Eyebrow pill and Line 8 Pro station ---------- */
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-eyebrow,
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-eyebrow * {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main section.pcc-pro-panel.pcc-pro-station,
+html:root body.pcc2-theme.pcc2-l1 main#main section.pcc-pro-panel.pcc-pro-station::after {
+  background: var(--l1-gold) !important;
+  background-image: none !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-country, #pcc-pro-planner, #pcc-pro-compare, #pcc-pro-fit, #pcc-pro-passport, #pcc-pro-airport),
+html:root body.pcc2-theme.pcc2-l1 main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station:is(#pcc-pro-country, #pcc-pro-planner, #pcc-pro-compare, #pcc-pro-fit, #pcc-pro-passport, #pcc-pro-airport)::after {
+  background: var(--l1-gold) !important;
+  background-image: none !important;
+}
+
+/* ---------- 13. translate="no" spans follow the charter colour of their parent ---------- */
+html:root body.pcc2-theme.pcc2-l1 main#main span[translate="no"],
+html:root body.pcc2-theme.pcc2-l1 main#main [translate="no"] {
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main span.pcc-pro-badge[translate="no"] {
+  color: #f5dc96 !important;
+  -webkit-text-fill-color: #f5dc96 !important;
+}
+
+/* ---------- 14. Dark legacy step cards / details become sand nested blocks ---------- */
+html:root body.pcc2-theme.pcc2-l1 main#main ol.cc-steps > li,
+html:root body.pcc2-theme.pcc2-l1 main#main details.lt,
+html:root body.pcc2-theme.pcc2-l1 main#main p.ppc-src__flag {
+  background: var(--l1-sand) !important;
+  background-image: none !important;
+  color: var(--l1-ink) !important;
+  -webkit-text-fill-color: var(--l1-ink) !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main ol.cc-steps > li,
+html:root body.pcc2-theme.pcc2-l1 main#main ol.cc-steps > li *,
+html:root body.pcc2-theme.pcc2-l1 main#main details.lt,
+html:root body.pcc2-theme.pcc2-l1 main#main details.lt *,
+html:root body.pcc2-theme.pcc2-l1 main#main p.ppc-src__flag,
+html:root body.pcc2-theme.pcc2-l1 main#main p.ppc-src__flag * {
+  color: var(--l1-ink) !important;
+  -webkit-text-fill-color: var(--l1-ink) !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main ol.cc-steps > li a,
+html:root body.pcc2-theme.pcc2-l1 main#main details.lt a {
+  text-decoration: underline;
+}
+/* spans that kept the old navy #061c3d: align to the single charter navy */
+html:root body.pcc2-theme.pcc2-l1 main#main section[id] span[translate="no"]:not(.badge-off):not(.tqa-tag):not(.bp-badge):not(.pcc-pro-badge),
+html:root body.pcc2-theme.pcc2-l1 main#main ol.cc-steps > li span[translate="no"],
+html:root body.pcc2-theme.pcc2-l1 main#main th span[translate="no"],
+html:root body.pcc2-theme.pcc2-l1 main#main td span[translate="no"] {
+  color: var(--l1-ink) !important;
+  -webkit-text-fill-color: var(--l1-ink) !important;
+}
+/* ...except spans sitting on the night-blue page background or inside dark badges */
+html:root body.pcc2-theme.pcc2-l1 main#main > p.lead span[translate="no"],
+html:root body.pcc2-theme.pcc2-l1 main#main > p.cc-auth span[translate="no"],
+html:root body.pcc2-theme.pcc2-l1 main#main > nav.bp-crumbs span[translate="no"] {
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-badge span[translate="no"],
+html:root body.pcc2-theme.pcc2-l1 main#main span.bp-badge[translate="no"],
+html:root body.pcc2-theme.pcc2-l1 main#main .flag span[translate="no"],
+html:root body.pcc2-theme.pcc2-l1 main#main span.flag[translate="no"] {
+  color: inherit !important;
+  -webkit-text-fill-color: inherit !important;
+}
+
+/* ---------- 15. Status badges keep light text; dark source rows become sand ---------- */
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-badge.bp-badge--warn,
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-badge.bp-badge--no,
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-badge.bp-badge--check,
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-badge.bp-badge--info,
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-badge.bp-badge--warn *,
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-badge.bp-badge--no *,
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-badge.bp-badge--check *,
+html:root body.pcc2-theme.pcc2-l1 main#main .bp-badge.bp-badge--info * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main ul.cc-src > li,
+html:root body.pcc2-theme.pcc2-l1 main#main #sources li {
+  background: var(--l1-sand) !important;
+  background-image: none !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main ul.cc-src > li,
+html:root body.pcc2-theme.pcc2-l1 main#main ul.cc-src > li *,
+html:root body.pcc2-theme.pcc2-l1 main#main #sources li,
+html:root body.pcc2-theme.pcc2-l1 main#main #sources li * {
+  color: var(--l1-ink) !important;
+  -webkit-text-fill-color: var(--l1-ink) !important;
+}
+/* disclaimer directly on the night-blue page background */
+html:root body.pcc2-theme.pcc2-l1 main#main > p.disc,
+html:root body.pcc2-theme.pcc2-l1 main#main > p.disc *,
+html:root body.pcc2-theme.pcc2-l1 main#main > p.small,
+html:root body.pcc2-theme.pcc2-l1 main#main > p.small * {
+  color: #edf2fa !important;
+  -webkit-text-fill-color: #edf2fa !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main > p.disc a,
+html:root body.pcc2-theme.pcc2-l1 main#main > p.small a {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+/* sources line under the Philippines map, directly on the night-blue background */
+html:root body.pcc2-theme.pcc2-l1 main#main p.ph-current-sources,
+html:root body.pcc2-theme.pcc2-l1 main#main p.ph-current-sources * {
+  color: #edf2fa !important;
+  -webkit-text-fill-color: #edf2fa !important;
+}
+html:root body.pcc2-theme.pcc2-l1 main#main p.ph-current-sources a {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+/* fact labels: one navy text colour (were gold) */
+html:root body.pcc2-theme.pcc2-l1 main#main span.k,
+html:root body.pcc2-theme.pcc2-l1 main#main span.k * {
+  color: var(--l1-ink) !important;
+  -webkit-text-fill-color: var(--l1-ink) !important;
+}
