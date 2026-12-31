@@ -218,7 +218,7 @@ html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main div.
 /* Remaining first-level verification note and navigation spacing. */
 @media screen {
 html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.pj7-hero p.verified,
-html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.pj7-hero p.verified::after:not([data-none]) {
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.pj7-hero p.verified:not([data-none]) {
  background: #d98236 !important; background-color: #d98236 !important; background-image: none !important;
  color: #0b2447 !important; -webkit-text-fill-color: #0b2447 !important;
  border-radius: 12px !important;
