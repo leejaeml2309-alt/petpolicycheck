@@ -957,7 +957,10 @@
   function feeCell(M, c) {
     var T = lab(M.lang), f = c.fee || {};
     var body = '';
-    if (f.usd) {
+    if (!M.pro && f.plannerDisplay) {
+      body = '<b class="pcmp-price-sm">' + esc(f.plannerDisplay.oneWay) + '</b>' +
+        '<small class="pcmp-sub">' + esc(f.plannerDisplay.roundTrip) + '</small>';
+    } else if (f.usd) {
       var v = M.rng(f.usd[0], f.usd[1]);
       body = '<b class="pcmp-price-sm">' + esc(f.min ? fill(T.from_v, { v: v }) : v) + '</b>' +
         (f.orig ? '<small class="pcmp-sub pcmp-orig">(' + esc(f.orig) + ')</small>' : '') +
@@ -967,7 +970,7 @@
     } else {
       body = b('np', f.text || T.np);
     }
-    var src = f.src ? ' <a class="pcmp-src" href="' + esc(f.src) + '" target="_blank" rel="noopener">' + esc(M.srcLabel || T.src) + ' ↗</a>' : '';
+    var src = f.src ? ' <a class="pcmp-src' + (!M.pro && f.showSource ? ' pcmp-fee-source' : '') + '" href="' + esc(f.src) + '" target="_blank" rel="noopener">' + esc(M.srcLabel || T.src) + ' ↗</a>' : '';
     return '<div class="pcmp-fee">' + body + (f.note ? '<small class="pcmp-sub">' + esc(f.note) + '</small>' : '') + src + '</div>';
   }
 
@@ -1056,7 +1059,7 @@
     if (!M.pro && c.name && c.ticket && Object.prototype.hasOwnProperty.call(c.ticket, 'bookingUrl')) {
       if (c.ticket.bookingExact && c.ticket.bookingUrl) url = c.ticket.bookingUrl;
       return '<a class="pcmp-cta pcmp-cta2 pcmp-nf-cta pcmp-book' + (cls || '') + '" data-booking="' + (c.ticket.bookingExact ? 'ticket' : 'search') + '" href="' + esc(url) + '" target="_blank" rel="noopener sponsored" title="' +
-        esc(bookingLabel(M, c, true) + ' · Aviasales · ' + T.newtab) + '">' + '<span class="pcmp-book-label">' + bookingLabel(M, c, false) + '&nbsp;↗</span></a>';
+        esc(bookingLabel(M, c, true) + ' · Aviasales · ' + T.newtab) + '">' + '<span class="pcmp-book-label">' + bookingLabel(M, c, false) + '&nbsp;↗</span> <span class="pcmp-book-via">' + bookingVia(M) + '</span></a>';
     }
     return '<a class="pcmp-cta pcmp-cta2 pcmp-nf-cta' + (cls || '') + '" href="' + esc(url) + '" target="_blank" rel="noopener sponsored" title="' + esc(T.nf_cta + ' · ' + T.newtab) + '">' + esc(T.nf_cta) + ' ↗</a>';
   }
@@ -1190,6 +1193,10 @@
     if (plain) return parts.join(c.name || '');
     return esc(parts[0]) + '<span translate="no">' + esc(c.name || '') + '</span>' + esc(parts.slice(1).join('{a}'));
   }
+  var BOOK_VIA = {"en": "via {a}", "fr": "via {a}", "de": "über {a}", "es": "vía {a}", "it": "tramite {a}", "ja": "{a}経由", "ko": "{a} 경유", "pt": "via {a}"};
+  function bookingVia(M) {
+    return esc(BOOK_VIA[M.lang] || BOOK_VIA.en).replace('{a}', '<span translate="no">Aviasales</span>');
+  }
   function ctaCell(M, c) {
     var T = lab(M.lang), k = c.ticket || {};
     var url = M.pro ? '' : (k.bookingExact && k.bookingUrl ? k.bookingUrl : (k.url || ''));
@@ -1204,7 +1211,7 @@
     if (M.nofare && !M.pro) return nfBtn(M, c, '');
     if (!M.pro && c.name && Object.prototype.hasOwnProperty.call(k, 'bookingUrl')) {
       return '<a class="pcmp-cta pcmp-cta2 pcmp-book" data-booking="' + (k.bookingExact ? 'ticket' : 'search') + '" href="' + esc(url) + '" target="_blank" rel="noopener sponsored" title="' +
-        esc(bookingLabel(M, c, true) + ' · Aviasales · ' + T.newtab) + '">' + '<span class="pcmp-book-label">' + bookingLabel(M, c, false) + '&nbsp;↗</span></a>';
+        esc(bookingLabel(M, c, true) + ' · Aviasales · ' + T.newtab) + '">' + '<span class="pcmp-book-label">' + bookingLabel(M, c, false) + '&nbsp;↗</span> <span class="pcmp-book-via">' + bookingVia(M) + '</span></a>';
     }
     var lbl = M.pro ? T.cta_gf_s : T.cta_av_s;
     return '<a class="pcmp-cta pcmp-cta2" href="' + esc(url) + '" target="_blank" rel="noopener sponsored" title="' + esc((M.pro ? T.cta_gf : T.cta_av) + ' · ' + T.newtab) + '">' + esc(lbl) + ' ↗</a>';
@@ -1411,6 +1418,42 @@
     o.cargoAdd = false;
     return h + feesBox(o, o.fees) + '</div>';
   }
+
+  /* Equal booking buttons, including long airline names; public planner only. */
+  (function () {
+    if (typeof document === 'undefined' || !window.MutationObserver) return;
+    var app = document.getElementById('pl2-app'), pending = false, lastWidth = 0;
+    if (!app) return;
+    function equalize() {
+      pending = false;
+      var buttons = [].slice.call(app.querySelectorAll('a.pcmp-book')).filter(function (b) { return b.getClientRects().length > 0; });
+      if (!buttons.length) return;
+      var all = [].slice.call(app.querySelectorAll('a.pcmp-book'));
+      all.forEach(function (b) { b.style.setProperty('--pcmp-book-h', 'auto'); });
+      var height = Math.ceil(Math.max.apply(null, buttons.map(function (b) { return b.getBoundingClientRect().height; })));
+      all.forEach(function (b) { b.style.setProperty('--pcmp-book-h', height + 'px'); });
+    }
+    function schedule() {
+      if (!pending) { pending = true; window.requestAnimationFrame(equalize); }
+    }
+    new MutationObserver(function (records) {
+      if (app.querySelector('a.pcmp-book') && records.some(function (r) {
+        return r.type === 'characterData' ? !!(r.target.parentElement && r.target.parentElement.closest('a.pcmp-book')) :
+          (r.target.nodeType === 1 && r.target.closest('a.pcmp-book')) ||
+          [].some.call(r.addedNodes, function (n) { return n.nodeType === 1 && (n.matches('a.pcmp-book') || n.querySelector('a.pcmp-book')); }) ||
+          [].some.call(r.removedNodes, function (n) { return n.nodeType === 1 && (n.matches('a.pcmp-book') || n.querySelector('a.pcmp-book')); });
+      })) schedule();
+    }).observe(app, { childList: true, subtree: true, characterData: true });
+    app.addEventListener('toggle', schedule, true);
+    window.addEventListener('resize', schedule);
+    window.addEventListener('load', schedule);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(schedule);
+    if (window.ResizeObserver) new ResizeObserver(function () {
+      var width = app.clientWidth;
+      if (width !== lastWidth) { lastWidth = width; schedule(); }
+    }).observe(app);
+    schedule();
+  })();
 
   w.PCCCompare = {
     vetLabel: vetLbl,

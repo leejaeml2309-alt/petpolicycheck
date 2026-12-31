@@ -946,3 +946,51 @@ html body #pl2-app#pl2-app#pl2-app a.pcmp-book:hover { background: #efe4cc !impo
 html body #pl2-app#pl2-app#pl2-app a.pcmp-book > .pcmp-book-label {
   display: inline !important; white-space: normal !important;
 }
+
+/* 01/01/2027 08:41 (Marc): Aviasales mention and equal booking buttons */
+html body #pl2-app#pl2-app#pl2-app a.pcmp-book {
+  display: flex !important; flex-direction: column !important;
+  align-items: center !important; justify-content: center !important;
+  gap: 2px; width: 100% !important; min-width: 0 !important; max-width: 100% !important;
+  height: var(--pcmp-book-h, auto) !important; min-height: 54px !important;
+  box-sizing: border-box !important; flex: 0 0 auto !important;
+  line-height: 1.25 !important; text-align: center !important;
+  background: #f6efe1 !important; background-color: #f6efe1 !important;
+  color: #0b2447 !important; -webkit-text-fill-color: #0b2447 !important;
+}
+html body #pl2-app#pl2-app#pl2-app a.pcmp-book:hover {
+  background: #efe4cc !important; background-color: #efe4cc !important;
+}
+html body #pl2-app#pl2-app#pl2-app a.pcmp-book > .pcmp-book-label {
+  display: block !important; width: 100%; white-space: normal !important;
+  color: #0b2447 !important; -webkit-text-fill-color: #0b2447 !important;
+  line-height: 1.25 !important;
+}
+html body #pl2-app#pl2-app#pl2-app a.pcmp-book .pcmp-book-label *,
+html body #pl2-app#pl2-app#pl2-app a.pcmp-book > .pcmp-book-via,
+html body #pl2-app#pl2-app#pl2-app a.pcmp-book > .pcmp-book-via * {
+  color: #0b2447 !important; -webkit-text-fill-color: #0b2447 !important; opacity: 1 !important;
+}
+html body #pl2-app#pl2-app#pl2-app a.pcmp-book > .pcmp-book-via {
+  display: block !important; font-size: .64rem !important; font-weight: 400 !important;
+  line-height: 1.2 !important; text-decoration: none !important; white-space: nowrap !important;
+}
+@media (max-width: 1023px) {
+  html body #pl2-app#pl2-app#pl2-app .pcmp-cards a.pcmp-book {
+    width: 260px !important; max-width: 100% !important;
+  }
+  html body #pl2-app#pl2-app#pl2-app .pcmp-cards a.pcmp-book > .pcmp-book-via {
+    font-size: .72rem !important;
+  }
+}
+@media (max-width: 600px) {
+  html body #pl2-app#pl2-app#pl2-app .pcmp-cards a.pcmp-book {
+    width: 100% !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  html body #pl2-app#pl2-app#pl2-app a.pcmp-book > .pcmp-book-label {
+    font-size: .72rem !important;
+  }
+}

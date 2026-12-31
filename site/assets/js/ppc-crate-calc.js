@@ -320,6 +320,10 @@
       dims: [[18 * IN, 11 * IN, 11 * IN]], dimTxt: 'Depends on aircraft under-seat space; Delta recommends a soft-sided kennel of max 18 x 11 x 11 in, which fits most aircraft',
       hold: 'no', holdKg: null, holdTxt: 'No checked pets for the general public. Delta Cargo ships pets only for active U.S. Military or U.S. State Department Foreign Service personnel with permanent change of station orders (until further notice).',
       brach: 'Brachycephalic (snub-nosed) dogs, cats and their mixes are not permitted in cargo (per Delta\u2019s Shipping Your Pet page).', src: 'https://www.delta.com/us/en/pet-travel/overview' },
+    'jetblue': { name: 'JetBlue', ver: '2027-01-01', cab: 1, kg: null, kgTxt: (function(){var w={"en": "No published weight limit: only the carrier size counts", "fr": "Aucune limite de poids publiée : seule la taille du sac compte", "es": "No hay límite de peso publicado: solo cuenta el tamaño de la transportadora", "de": "Keine Gewichtsgrenze veröffentlicht: Nur die Größe der Transporttasche zählt", "it": "Nessun limite di peso pubblicato: conta solo la dimensione del trasportino", "ja": "重量制限は公開されていません：キャリーのサイズのみが基準です", "ko": "공개된 무게 제한 없음: 이동장 크기만 기준입니다"};var l=(document.documentElement.lang||'en').slice(0,2);return w[l]||w.en;})(),
+      dims: [[17 * IN, 12.5 * IN, 8.5 * IN]], dimTxt: '17 × 12.5 × 8.5 in (43.18 × 31.75 × 21.59 cm)',
+      hold: 'no', holdKg: null, holdTxt: 'No: cabin only, no large dogs.',
+      brach: null, src: 'https://www.jetblue.com/traveling-together/traveling-with-pets' },
     'united': { name: 'United', ver: '2026-10-22', cab: 1, kg: null, kgTxt: 'No weight limit (United states there are no weight or breed limitations; pet must fit the carrier)',
       dims: [[17.5 * IN, 12 * IN, 9 * IN], [18 * IN, 11 * IN, 11 * IN]], dimTxt: 'Hard-sided: 9 x 17.5 x 12 in (22 x 44 x 30 cm); soft-sided: 11 x 18 x 11 in (27 x 45 x 27 cm); max 10 in tall on Boeing 737 MAX',
       hold: 'no', holdKg: null, holdTxt: 'PetSafe checked-pet program ended. Pets fly in cargo only with certain active-duty military or State Department employees.',
@@ -655,7 +659,7 @@
       if (v.kg === null) { ok = false; }
       else if (v.kg > a.kg) { ok = false; R.push(tpl(S.rWOver, { w: showKg(v.kg), lim: showKg(a.kg) })); }
       else R.push(tpl(S.rWOk, { w: showKg(v.kg), lim: showKg(a.kg) }));
-    } else R.push(tpl(S.rWNone, { air: a.name }));
+    } else R.push(a === AIR['jetblue'] ? a.kgTxt : tpl(S.rWNone, { air: a.name }));
     if (a.dims && a.dims.length && v.A !== null && v.C !== null && v.D !== null) {
       var fit = a.dims.some(function (d) { return v.A <= d[0] + 1e-9 && v.C <= d[1] + 1e-9 && v.D <= d[2] + 1e-9; });
       var big = a.dims.slice().sort(function (x, y) { return y[0] * y[1] * y[2] - x[0] * x[1] * x[2]; })[0];
@@ -751,7 +755,7 @@
       rows.push([S.dHold, a.holdTxt, 1]);
       if (a.brach) rows.push([S.dBrach, a.brach, 1]);
       det.innerHTML = '<h3>' + esc(tpl(S.dTitle, { air: a.name })) + '</h3><dl>' +
-        rows.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd lang="en">' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
+        rows.map(function (r) { return '<dt>' + esc(r[0]) + '</dt><dd lang="' + (st.air === 'jetblue' && r[0] === S.dCabinW ? esc((document.documentElement.lang || 'en').slice(0,2)) : 'en') + '">' + esc(r[1]) + '</dd>'; }).join('') + '</dl>' +
         '<p class="cc-det-foot">' + esc(S.dEn) + ' \u00b7 ' + esc(tpl(S.dVer, { d: a.ver })) + ' \u00b7 <a href="' + esc(a.src) + '" target="_blank" rel="noopener">' + esc(S.dSrc) + '</a> \u00b7 <a href="' + P.air + st.air + '.html">' + esc(tpl(S.dPage, { air: a.name })) + '</a></p>';
     }
 
