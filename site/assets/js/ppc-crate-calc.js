@@ -659,7 +659,7 @@
       if (v.kg === null) { ok = false; }
       else if (v.kg > a.kg) { ok = false; R.push(tpl(S.rWOver, { w: showKg(v.kg), lim: showKg(a.kg) })); }
       else R.push(tpl(S.rWOk, { w: showKg(v.kg), lim: showKg(a.kg) }));
-    } else R.push(tpl(S.rWNone, { air: a.name }));
+    } else R.push(a === AIR['jetblue'] ? a.kgTxt : tpl(S.rWNone, { air: a.name }));
     if (a.dims && a.dims.length && v.A !== null && v.C !== null && v.D !== null) {
       var fit = a.dims.some(function (d) { return v.A <= d[0] + 1e-9 && v.C <= d[1] + 1e-9 && v.D <= d[2] + 1e-9; });
       var big = a.dims.slice().sort(function (x, y) { return y[0] * y[1] * y[2] - x[0] * x[1] * x[2]; })[0];

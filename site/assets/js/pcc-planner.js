@@ -811,7 +811,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     /* weight limits (verified comparator data) */
     var a = AIR[slug];
     h += '<tr><th scope="row">' + esc(t('k.weight')) + '</th><td>';
-    if (a && a.weight_text) h += esc(a.weight_text) + ' ' + statusHtml('verified', a.source_url, a.verified_iso);
+    if (a && a.weight_text) h += esc(a.weight_text) + ' ' + statusHtml('verified', a.weight_verification ? a.weight_verification.source : a.source_url, a.weight_verification ? a.weight_verification.checked : a.verified_iso);
     else h += statusHtml('unverified');
     h += '</td></tr>';
     /* cabin acceptance in the selected class */
