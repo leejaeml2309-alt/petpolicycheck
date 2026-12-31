@@ -977,7 +977,7 @@
     if (h.overWeight) crit.unshift('<span class="pcmp-mc">' + esc(h.overReason || T.over_s) + '</span>');
     /* p14: exact transport mode (Cabin + Hold / Cabin only / Hold only) on the 0-fare table */
     var ex = M.nofare && c.modeExact ? '<span class="pcmp-mode-exact">' + esc(T['m_' + c.modeExact] || '') + '</span>' : '';
-    return '<div class="pcmp-mode">' + ex + badges.join(' ') + (crit.length ? '<span class="pcmp-mcrit">' + crit.join(' · ') + '</span>' : '') + '</div>';
+    return '<div class="pcmp-mode">' + ex + badges.join(' ') + (crit.length ? '<span class="pcmp-mcrit">' + crit.join(M.pro ? ' · ' : ' ') + '</span>' : '') + '</div>';
   }
   function airCell(M, c, i) {
     var T = lab(M.lang), h = c.head || {};
@@ -1048,15 +1048,65 @@
     return '<div class="pcmp-tk2" title="' + esc(tip) + '">' + clsPill + '<b class="pcmp-price">' + esc(M.money(k.price)) + '</b> ' + badge + '</div>';
   }
   function feeCell2(M, c) { return feeCell(M, c); }
+  /* 01/01/2027 07:38 (Marc): vet estimates depend only on the departure country; name that country in every language. */
+  var VET_LBL = {
+  "en": [
+    "Vet est. (departure: {c})",
+    "Vet cost for departure from {c}: not verified"
+  ],
+  "fr": [
+    "Véto estim. (départ {c})",
+    "Coût véto au départ {from} : non vérifié"
+  ],
+  "es": [
+    "Vet. estim. (salida: {c})",
+    "Costo veterinario con salida de {c}: no verificado"
+  ],
+  "de": [
+    "Tierarzt gesch. (Abflug: {c})",
+    "Tierarztkosten bei Abflug aus {c}: nicht verifiziert"
+  ],
+  "it": [
+    "Vet. stim. (partenza: {c})",
+    "Costo veterinario (partenza: {c}): non verificato"
+  ],
+  "ja": [
+    "動物病院（推定・{c}出発）",
+    "{c}出発の動物病院費用：未確認"
+  ],
+  "ko": [
+    "수의사 예상 ({c} 출발)",
+    "{c} 출발 수의사 비용: 미확인"
+  ]
+};
+  var FR_FROM = { FR:'de la France', US:'des États-Unis', CA:'du Canada', JP:'du Japon', KR:"de la Corée du Sud", GB:'du Royaume-Uni', UK:'du Royaume-Uni',
+    DE:"de l’Allemagne", ES:"de l’Espagne", IT:"de l’Italie", PT:'du Portugal', CH:'de la Suisse', NL:'des Pays-Bas', IE:"de l’Irlande",
+    GR:'de la Grèce', AT:"de l’Autriche", BE:'de la Belgique', AU:"de l’Australie", PH:'des Philippines', SG:'de Singapour',
+    NZ:'de la Nouvelle-Zélande', MX:'du Mexique', BR:'du Brésil', AE:'des Émirats arabes unis', TH:'de la Thaïlande', CN:'de la Chine',
+    IN:"de l’Inde", TR:'de la Turquie', MA:'du Maroc', ZA:"de l’Afrique du Sud", CO:'de la Colombie', AR:"de l’Argentine" };
+  function vetLbl(M) {
+    if (!M || M.pro || !M.vetByOrigin || !M.vetOrigin) return null;
+    var T = lab(M.lang), lg = L[M.lang] ? M.lang : 'en', v = VET_LBL[lg] || VET_LBL.en, c = M.vetOrigin, name = c === 'HI' ? (HI_VET[lg] || HI_VET.en) : c;
+    if (c !== 'HI') { try { if (window.Intl && Intl.DisplayNames) name = new Intl.DisplayNames([lg], { type: 'region' }).of(c) || c; } catch (e) {} }
+    var from = FR_FROM[c] || ('(départ : ' + name + ')');
+    var no = v[1];
+    if (lg === 'fr' && !FR_FROM[c]) no = 'Coût véto (départ : ' + '{c}' + ') : non vérifié';
+    return { yes: fill(v[0], { c: name }), no: fill(no, { c: name, from: from }), base: T.h_vet };
+  }
+  var HI_VET = { en:'Hawaii', fr:'Hawaï', es:'Hawái', de:'Hawaii', it:'Hawaii', ja:'ハワイ', ko:'하와이' };
+
   function feesCell(M, c, x) {
     var T = lab(M.lang);
+    var VL = vetLbl(M);
     var offStr = (x.off[0] > 0 || x.off[1] > 0) ? M.rng(x.off[0], x.off[1]) : (x.offAny && !x.offUnk ? T.free : T.nv);
     if (x.offX.length) offStr = (x.off[0] > 0 || x.off[1] > 0 ? offStr + ' + ' : '') + x.offX.join(' + ');
     var estStr = (x.est[0] > 0 || x.est[1] > 0) ? M.rng(x.est[0], x.est[1]) : T.nv;
     var tipA = (c.admin || []).map(function (a) { return a.label; }).join(' · ');
     var tipV = (c.vet || []).map(function (a) { return a.label; }).join(' · ');
     return '<div class="pcmp-fees2"><span class="pcmp-f2"' + (tipA ? ' title="' + esc(tipA) + '"' : '') + '><small>' + esc(T.h_off) + '</small> <b>' + esc(offStr) + '</b>' + (x.offUnk ? ' <span class="pcmp-unk">' + esc(T.unv) + '</span>' : '') + '</span>' +
-      '<span class="pcmp-f2"' + (tipV ? ' title="' + esc(tipV) + '"' : '') + '><small>' + esc(T.h_vet) + '</small> <b>' + esc(estStr) + '</b></span></div>';
+      (VL && !(x.est[0] > 0 || x.est[1] > 0)
+        ? '<span class="pcmp-f2 pcmp-vet-na"' + (tipV ? ' title="' + esc(tipV) + '"' : '') + '><b>' + esc(VL.no) + '</b></span></div>'
+        : '<span class="pcmp-f2"' + (tipV ? ' title="' + esc(tipV) + '"' : '') + '><small>' + esc(VL ? VL.yes : T.h_vet) + '</small> <b>' + esc(estStr) + '</b></span></div>');
   }
   function totCell(M, x) {
     var T = lab(M.lang);
@@ -1144,7 +1194,8 @@
     // (3) Cabin conditions (only what is allowed + RED critical clauses)
     h += row('pcmp-r-cab', esc(T.r_cabin), C.map(function (c) { return cabinCell(M, c); }));
     // (4) Estimated vet fees
-    h += row('pcmp-r-vet', esc(T.r_vet) + ' ' + b('est', T.est), C.map(function (c) { return lines(M, c.vet, '', '', c.vetNa || T.est_na); }));
+    var VLc = vetLbl(M);
+    h += row('pcmp-r-vet', esc(VLc ? VLc.yes : T.r_vet) + ' ' + b('est', T.est), C.map(function (c) { return lines(M, c.vet, '', '', VLc ? VLc.no : (c.vetNa || T.est_na)); }));
     // (5) Official administrative fees
     h += row('pcmp-r-adm', esc(T.r_admin) + ' ' + b('off', T.off), C.map(function (c) { return lines(M, c.admin, '', '', T.none); }));
     // (6) Single boxed TOTAL at bottom of column
@@ -1238,7 +1289,8 @@
     var xs = x.offX.length ? ' + ' + x.offX.join(' + ') : '';
     var h = '<div class="pcmp-safe-fees"><p class="pcmp-safe-fees-h"><b>' + esc(T.fees_h) + '</b></p>';
     h += '<div class="pcmp-safe-cols"><div><p class="pcmp-safe-lbl">' + esc(T.r_admin) + ' ' + b('off', T.off) + '</p>' + lines(M, stub.admin, '', '', T.none) + '</div>';
-    h += '<div><p class="pcmp-safe-lbl">' + esc(T.r_vet) + ' ' + b('est', T.est) + '</p>' + lines(M, stub.vet, '', '', T.est_na) + '</div></div>';
+    var VLs = vetLbl(M);
+    h += '<div><p class="pcmp-safe-lbl">' + esc(VLs ? VLs.yes : T.r_vet) + ' ' + b('est', T.est) + '</p>' + lines(M, stub.vet, '', '', VLs ? VLs.no : T.est_na) + '</div></div>';
     /* p15: never display an invented $0 subtotal when no official/vet amount is known */
     var subTxt = (sub[0] > 0 || sub[1] > 0 || xs) ? M.rng(sub[0], sub[1]) : ((x.offAny && !x.offUnk) ? T.free : T.nv);
     h += '<div class="pcmp-tot total pcmp-safe-sub" data-cargo-sub="1"><span class="pcmp-safe-lbl">' + esc(T.fees_h) + '</span> <b class="pcmp-big">' + esc(subTxt) + esc(xs) + '</b>' +
@@ -1289,6 +1341,7 @@
   }
 
   w.PCCCompare = {
+    vetLabel: vetLbl,
     html: htmlRows, htmlCols: htmlCols, bind: bind, totals: totals, labels: lab,
     setFx: setFx, fxDate: fxDate, fxSrc: fxSrc, parseFee: parseFee, parseText: parseText,
     commitAirportCombos: function () { [].forEach.call(document.querySelectorAll('.pcmp-combo .pcmp-combo-in'), function (i) { if (i._pccCommit) { try { i._pccCommit(); } catch (e) {} } }); },

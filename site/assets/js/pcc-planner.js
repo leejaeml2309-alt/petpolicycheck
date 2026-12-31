@@ -177,9 +177,15 @@
     var aph = route.needs_titer ? O.aphis_endorsement_1_2_tests_usd : O.aphis_endorsement_no_tests_usd;
     lines.push({ k: 'off', label: t(route.needs_titer ? 'b.aphis_t' : 'b.aphis'), v: function () { return [aph, aph]; } });
     if (st.species === 'dog') lines.push({ k: 'off', label: t('b.cdc'), v: function () { return [0, 0]; }, txt: t('b.free') });
-    // field-verified
-    lines.push({ k: 'fld', label: t('b.clinic'), v: function () { return F.clinic_health_certificate_usd; } });
-    if (route.needs_titer && !st.titer) lines.push({ k: 'fld', label: t('b.favn'), v: function () { return F.clinic_favn_titer_usd; } });
+    // field-verified: same departure-country rule as the comparison table
+    var voc = originCountry(st.from) || (org && org.country) || (LEGACY_FROM.indexOf(st.from) > -1 ? 'US' : null);
+    var vl = window.PCCCompare && window.PCCCompare.vetLabel ? window.PCCCompare.vetLabel({ lang: LANG, pro: false, vetByOrigin: true, vetOrigin: voc || '' }) : null;
+    var EVl = (E && E.vet && voc && E.vet[voc]) || null;
+    if (EVl) EVl.forEach(function (x) { lines.push({ k: 'fld', label: x.label + (vl ? ' · ' + vl.yes : ''), v: x.usd ? function () { return x.usd; } : null, txt: vl ? vl.no : '—' }); });
+    else if (voc === 'US') {
+      lines.push({ k: 'fld', label: t('b.clinic') + (vl ? ' · ' + vl.yes : ''), v: function () { return F.clinic_health_certificate_usd; } });
+      if (route.needs_titer && !st.titer) lines.push({ k: 'fld', label: t('b.favn') + (vl ? ' · ' + vl.yes : ''), v: function () { return F.clinic_favn_titer_usd; } });
+    } else lines.push({ k: 'fld', label: vl ? vl.no : t('b.clinic'), v: null, txt: '—' });
     if (route.rules === 'gb') lines.push({ k: 'fld', label: t('b.reloc'), v: function () { return F.relocator_us_europe_uk_usd; } });
     // estimates
     /* 16/12/2026 Aviasales: the in-house flight_rt range is never shown as a price anymore (recently seen prices: renderPair / seenLoad) */
@@ -1146,6 +1152,13 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     if (res.per_airline) return res.per_airline[slug] || null;
     return res.fare && res.fare.airline_slug === slug ? res.fare : null;   /* live function without per_airline: only the cheapest airline */
   }
+  /* 01/01/2027 07:38 (Marc): a real nonstop outbound returned by Ignav counts as direct, combined with our direct-routes data. */
+  function liveDirect(slug) {
+    var LV = liveRes(), f = LV && LV.per_airline ? LV.per_airline[slug] : null;
+    if (!f || !(f.price > 0) || st.cls !== 'economy') return false;
+    var o = f.outbound;
+    return !!(o && (o.stops === 0 || (o.stops == null && o.nonstop === true)));
+  }
   function offLo(slug) { var PF = pairFees(slug); return PF.offTot[0] + (PF.offKnown ? 0 : 5000); }
   /* p15 (Marc, 19/12/2026): 100% reliability - an unconfirmed airline with NO observed fare on the requested route is kept only if our verified
      departure data documents it from the departure country toward the destination country (specific destination, or home carrier "*" of the departure country).
@@ -1267,13 +1280,15 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
        4 = other eligible airlines (collapsed = 5); over-weight rows +6 so they stay last. */
     function rank(x) {
       var f0 = fareOf(res, x), hasFare = !!(f0 && f0.price > 0);
-      var isDirect = dset.indexOf(x) > -1;
+      var isDirect = dset.indexOf(x) > -1 || liveDirect(x);
       var servesDest = !!destSet[x];
       var tier = isDirect ? (hasFare ? 0 : 1)
         : servesDest ? (hasFare ? 2 : 3)
         : (CL[x].bucket === 'collapsed' ? 5 : 4);
       if (CL[x].over) tier += 6;
       var f = fareOf(res, x);
+      /* within the same tier, an airline with an Ignav price ranks before an airline without a price */
+      if (liveRes()) return [tier, f && f.live && f.price > 0 ? 0 : 1, CL[x].bucket === 'collapsed' ? 1 : 0, (f ? f.price : 0) + offLo(x), airlineName(x)];
       return [tier, CL[x].bucket === 'collapsed' ? 1 : 0, f ? 0 : 1, (f ? f.price : 0) + offLo(x), airlineName(x)];
     }
     var R2 = {}; pool.forEach(function (x) { R2[x] = rank(x); });
@@ -1316,7 +1331,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   function cmpOptions(pool, CL, P) {
     var dset = pairAirlines().direct, T = window.PCCCompare.labels(LANG);
     return pool.map(function (x) {
-      var g = CL[x].bucket === 'collapsed' ? 'check' : (dset.indexOf(x) > -1 ? 'direct' : 'unconf');
+      var g = CL[x].bucket === 'collapsed' ? 'check' : (dset.indexOf(x) > -1 || liveDirect(x) ? 'direct' : 'unconf');
       var nm = airlineName(x) + (CL[x].over ? ' (' + T.over_s + ')' : '');
       return { slug: x, name: airlineName(x), label: nm, group: g, suffix: CL[x].over ? T.over_s : '' };
     });
@@ -1426,7 +1441,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   function compareHtml(cols, pool, CL, P, res) {
     var T = window.PCCCompare.labels(LANG);
     return window.PCCCompare.html({
-      lang: LANG, pro: false, title: false, species: st.species, cls: st.cls,
+      lang: LANG, pro: false, title: false, species: st.species, cls: st.cls, vetOrigin: originCountry(st.from) || '', vetByOrigin: true,
       rng: rng, money: moneyFmt,
       cols: cols.map(function (s) { return colModel(s, res, CL); }),
       options: cmpOptions(pool, CL, P),
@@ -1463,7 +1478,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   }
   function safeBase(PK) {
     var dst = DST[st.to], cp = pageOf(dst);
-    return { lang: LANG, pro: false, rng: rng, money: moneyFmt, dep: st.from, arr: st.arr || st.to, date: st.date, retdate: st.retdate, cls: st.cls,
+    return { lang: LANG, pro: false, vetOrigin: originCountry(st.from) || '', vetByOrigin: true, rng: rng, money: moneyFmt, dep: st.from, arr: st.arr || st.to, date: st.date, retdate: st.retdate, cls: st.cls,
       country: destName(st.to), countryUrl: cp || '', fees: safeFees(PK), srcLabel: window.PCCCompare.labels(LANG).src };
   }
   function safeBlockHtml(PK, res) {
