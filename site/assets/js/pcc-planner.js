@@ -1165,6 +1165,68 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     var o = f.outbound;
     return !!(o && (o.stops === 0 || (o.stops == null && o.nonstop === true)));
   }
+  /* 01/01/2027 08:02 (Marc): a known nonstop between neighbouring airports of the same metro area counts as direct. */
+  var DIRECT_METROS = [["ICN","GMP"],["HND","NRT"],["LHR","LGW","STN","LTN","LCY"],["CDG","ORY","BVA"],["FCO","CIA"],["MXP","LIN","BGY"],["VCE","TSF"],["FRA","HHN"],["MNL","CRK"],["TFS","TFN"],["JFK","EWR","LGA"],["ORD","MDW"],["IAH","HOU"],["IAD","DCA"]];
+  var CITY_METRO = { NYC: 'JFK', PAR: 'CDG' };
+  function nearAirport(a, b) {
+    a = CITY_METRO[a] || a; b = CITY_METRO[b] || b;
+    if (!a || !b) return false;
+    return a === b || DIRECT_METROS.some(function (g) { return g.indexOf(a) > -1 && g.indexOf(b) > -1; });
+  }
+  function differentAirport(a, b) {
+    if (!a || !b || a === b) return false;
+    if (CITY_METRO[a] && nearAirport(a, b)) return false;
+    return true;
+  }
+  var fareCtx = null; /* last comparison's cached fares, for the airline selection menu */
+  function nearbyDirect(slug, res) {
+    var from = st.from, to = st.arr || '';
+    if (!from || !slug || slug === 'virgin-atlantic') return null;
+    function info(a, b) {
+      var df = differentAirport(a, from), dt = !!to && differentAirport(b, to);
+      return df || dt ? { from: df ? a : '', to: dt ? b : '' } : null;
+    }
+    var LV = liveRes(), lf = LV && LV.per_airline && LV.per_airline[slug];
+    if (lf && lf.price > 0 && st.cls === 'economy' && lf.outbound) {
+      var o = lf.outbound;
+      if ((o.stops === 0 || (o.stops == null && o.nonstop === true)) && nearAirport(o.from || from, from) && (!to || nearAirport(o.to || to, to)))
+        return info(o.from || from, o.to || to);
+    }
+    if (res === undefined) {
+      res = fareCtx && fareCtx.key === liveKey() ? fareCtx.res : null;
+    }
+    var cf = res && res.status === 'ok' ? (res.per_airline ? res.per_airline[slug] : (res.fare && res.fare.airline_slug === slug ? res.fare : null)) : null;
+    if (cf && st.cls === 'economy' && cf.exact_dates === true && nearAirport(cf.origin_airport, from) &&
+        (to ? nearAirport(cf.destination_airport, to) : !!(DEP[cf.destination_airport] && DEP[cf.destination_airport].country === st.to))) {
+      if (cf.transfers === 0 && !(lf && lf.price > 0)) return info(cf.origin_airport, cf.destination_airport);
+    }
+    if (!DRX) return null;
+    var deps = Object.keys(DRX).filter(function (d) { return d.charAt(0) !== '_' && nearAirport(d, from); });
+    deps.sort(function (a, b) { return (a === from ? 0 : 1) - (b === from ? 0 : 1); });
+    for (var i = 0; i < deps.length; i++) {
+      var d = DRX[deps[i]]; if (!d || typeof d !== 'object' || Array.isArray(d)) continue;
+      var keys = [st.to, to].filter(Boolean);
+      for (var j = 0; j < keys.length; j++) {
+        var arr = d[keys[j]]; if (!Array.isArray(arr)) continue;
+        for (var k = 0; k < arr.length; k++) {
+          var x = arr[k];
+          if (!x || x.airline !== slug || typeof x.source !== 'string' || !/^https?:\/\//.test(x.source)) continue;
+          var dest = x.dest_airport || (keys[j] === to ? to : '');
+          if (dest && (!to || nearAirport(dest, to))) {
+            var n = info(deps[i], dest);
+            if (n) {
+              /* Do not present a connecting displayed ticket as a nonstop. */
+              if (lf && lf.price > 0 && lf.outbound && lf.outbound.stops > 0) continue;
+              if (!(lf && lf.price > 0) && cf && cf.exact_dates === true && typeof cf.transfers === 'number' && cf.transfers > 0) continue;
+              return n;
+            }
+          }
+        }
+      }
+    }
+    return null;
+  }
+  function directNearbyLabel(slug, res) { return nearbyDirect(slug, res); }
   function offLo(slug) { var PF = pairFees(slug); return PF.offTot[0] + (PF.offKnown ? 0 : 5000); }
   /* p15 (Marc, 19/12/2026): 100% reliability - an unconfirmed airline with NO observed fare on the requested route is kept only if our verified
      departure data documents it from the departure country toward the destination country (specific destination, or home carrier "*" of the departure country).
@@ -1289,14 +1351,17 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       /* 01/01/2027 07:52 (Marc, ask-ymyn65): real price = Ignav price or cached price for the exact dates.
          All airlines with a real price come before airlines without one. Dated estimates for other dates are not real prices. */
       var real = !!(f && f.price > 0 && (f.live === true || f.exact_dates === true) && st.cls === 'economy');
-      var isDirect = dset.indexOf(x) > -1 || liveDirect(x);
+      var isDirect = dset.indexOf(x) > -1 || liveDirect(x) || !!nearbyDirect(x, res);
       var servesDest = !!destSet[x];
       var tier = isDirect ? (real ? 0 : 1)
         : servesDest ? (real ? 2 : 3)
         : (CL[x].bucket === 'collapsed' ? 5 : 4);
       if (CL[x].over) tier += 6;
-      return [real ? 0 : 1, tier, real ? 0 : 1, CL[x].bucket === 'collapsed' ? 1 : 0, (real ? f.price : 0) + offLo(x), airlineName(x)];
+      /* 01/01/2027 08:01 (Marc): priced airlines: direct first, then ticket price alone. Pet fees stay displayed. */
+      if (real) return [0, isDirect ? 0 : 1, 0, 0, f.price, airlineName(x)];
+      return [1, tier, 1, CL[x].bucket === 'collapsed' ? 1 : 0, 0, airlineName(x)];
     }
+    if (res) fareCtx = { key: liveKey(), res: res };
     var R2 = {}; pool.forEach(function (x) { R2[x] = rank(x); });
     var ord = pool.slice().sort(function (a, b) {
       var A = R2[a], B = R2[b];
@@ -1337,7 +1402,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   function cmpOptions(pool, CL, P) {
     var dset = pairAirlines().direct, T = window.PCCCompare.labels(LANG);
     return pool.map(function (x) {
-      var g = CL[x].bucket === 'collapsed' ? 'check' : (dset.indexOf(x) > -1 || liveDirect(x) ? 'direct' : 'unconf');
+      var g = CL[x].bucket === 'collapsed' ? 'check' : (dset.indexOf(x) > -1 || liveDirect(x) || nearbyDirect(x) ? 'direct' : 'unconf');
       var nm = airlineName(x) + (CL[x].over ? ' (' + T.over_s + ')' : '');
       return { slug: x, name: airlineName(x), label: nm, group: g, suffix: CL[x].over ? T.over_s : '' };
     });
@@ -1352,7 +1417,8 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     var overReason = c.over ? (t(st.mode === 'hold' ? 'f.hold_over' : 'f.cabin_over', { max: kg(c.over.limit), total: kg(c.over.total), pet: kg(st.weight) }) + (c.over.tip ? ' · ' + t(c.over.tip === 'hold' ? 'f.tip_hold' : 'f.tip_cabin') : '')) : '';
     var head = {
       iata: a && a.iata ? a.iata : '',
-      direct: dset.indexOf(slug) > -1,
+      direct: dset.indexOf(slug) > -1 || !!nearbyDirect(slug, res),
+      nearbyDirect: nearbyDirect(slug, res),
       url: pg || '',
       overWeight: !!c.over,
       overReason: overReason,
@@ -1369,7 +1435,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       ticket = { kind: 'busy', cls: st.cls, url: fallbackUrl };
     } else if (f && f.price > 0) {
       var fd = f.departure_at ? (seenDate(f.departure_at) + (f.return_at ? ' → ' + seenDate(f.return_at) : '')) : '';
-      ticket = { kind: 'ok', cls: st.cls, price: f.price, flightDate: fd, seenDate: seenDate(f.collected_at), exactDates: !!f.exact_dates, source: 'Aviasales', url: f.url || fallbackUrl, seenDM: f.seen_dm || fareSeenDM(f.collected_at), nearbyAirport: !!f.nearby_airport, fareAirports: (f.origin_airport || '') + ' → ' + (f.destination_airport || '') };
+      ticket = { kind: 'ok', cls: st.cls, price: f.price, flightDate: fd, seenDate: seenDate(f.collected_at), exactDates: !!f.exact_dates, source: 'Aviasales', url: f.url || fallbackUrl, seenDM: f.seen_dm || fareSeenDM(f.collected_at), fareFrom: f.origin_airport || '', fareTo: f.destination_airport || '', nearbyFrom: differentAirport(f.origin_airport || '', st.from), nearbyTo: differentAirport(f.destination_airport || '', st.arr || ''), nearbyAirport: !!f.nearby_airport, fareAirports: (f.origin_airport || '') + ' → ' + (f.destination_airport || '') };
     } else {
       ticket = { kind: 'none', cls: st.cls, url: fallbackUrl };
     }
@@ -1673,7 +1739,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   }
   function getJSON(u) { return fetch(u, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
   function getOpt(u) { return getJSON(u).catch(function () { return null; }); }
-  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261230ph4'), getJSON('/airlines/data/compare-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-airports.json?v=20261226ma1'), getOpt('/assets/data/pcc-countries.json?v=20261226ma1'), getOpt('/assets/data/pcc-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-country-airlines.json?v=20270101tap1'), loadDirect(), getOpt('/assets/data/pcc-departure-countries.json?v=20261226a100'), getOpt('/assets/data/pcc-airport-operators.json?v=20261215p20'), getOpt('/assets/data/cabin-class.json?v=20261226a100'), getOpt('/assets/data/airline-zones.json?v=20261226a100'), getOpt('/assets/data/pcc-fx-rates.json?v=20261217c3')]).then(function (x) {
+  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261230ph4'), getJSON('/airlines/data/compare-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-airports.json?v=20261226ma1'), getOpt('/assets/data/pcc-countries.json?v=20261226ma1'), getOpt('/assets/data/pcc-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-country-airlines.json?v=20270101tap1'), Promise.all([loadDirect(), getOpt('/assets/data/pcc-dest-aliases.json?v=20261216ds2')]).then(function (v) { if (v[1] && Array.isArray(v[1].metros)) DIRECT_METROS = v[1].metros.map(function (m) { return m.airports || []; }).filter(function (a) { return a.length > 1; }); return v[0]; }), getOpt('/assets/data/pcc-departure-countries.json?v=20261226a100'), getOpt('/assets/data/pcc-airport-operators.json?v=20261215p20'), getOpt('/assets/data/cabin-class.json?v=20261226a100'), getOpt('/assets/data/airline-zones.json?v=20261226a100'), getOpt('/assets/data/pcc-fx-rates.json?v=20261217c3')]).then(function (x) {
     CAX = x[5]; DRX = x[6]; DPX = x[7]; CLX = x[9]; ZNX = x[10]; OPX = x[8]; if (window.PCCAirlineFilter.setZones) window.PCCAirlineFilter.setZones(ZNX);
     R = x[0]; APX = x[2]; CTX = x[3]; ALX = x[4];
     if (window.PCCCompare && window.PCCCompare.setFx) window.PCCCompare.setFx(x[x.length - 1]);
