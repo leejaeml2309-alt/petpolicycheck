@@ -1498,3 +1498,11 @@ html:root body.pcc2-theme.pcc2-l4 main#main#main#main p.crumbs a:not([href*="/ai
   color: #e8c468 !important;
   -webkit-text-fill-color: #e8c468 !important;
 }
+
+/* ---------- Line 4 corrections, round 3: every button gets a 2px navy border ---------- */
+html:root body.pcc2-theme.pcc2-l4 main#main a.tqa-btn,
+html:root body.pcc2-theme.pcc2-l4 main#main a.tqa-btn.alt,
+html:root body.pcc2-theme.pcc2-l4 main#main .tqa-cta a {
+  border: 2px solid #0b2447 !important;
+  outline: none !important;
+}
