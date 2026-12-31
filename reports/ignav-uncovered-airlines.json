@@ -1,0 +1,29 @@
+{
+  "airlines": {},
+  "coverage": {
+    "CDG|ICN|2027-02-14|2027-02-21|economy|1": {
+      "fetched_at": "2026-12-31T22:16:06.604000+00:00",
+      "recorded": false
+    },
+    "ICN|LAX|2027-02-14|2027-02-21|economy|1": {
+      "fetched_at": "2026-12-31T22:15:34.941000+00:00",
+      "recorded": false
+    },
+    "JFK|CDG|2027-01-31|2027-02-07|economy|1": {
+      "fetched_at": "2026-12-31T22:15:16.069000+00:00",
+      "recorded": false
+    },
+    "JFK|LHR|2027-02-14|2027-02-21|economy|1": {
+      "fetched_at": "2026-12-31T22:15:55.984000+00:00",
+      "recorded": false
+    },
+    "LAX|NRT|2027-02-14|2027-02-21|economy|1": {
+      "fetched_at": "2026-12-31T22:15:45.084000+00:00",
+      "recorded": false
+    },
+    "MEX|LAX|2027-02-14|2027-02-21|economy|1": {
+      "fetched_at": "2026-12-31T22:16:13.935000+00:00",
+      "recorded": false
+    }
+  }
+}

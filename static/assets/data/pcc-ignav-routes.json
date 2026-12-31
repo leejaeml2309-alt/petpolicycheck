@@ -1,0 +1,568 @@
+{
+  "_about": "Routes confirmed by Ignav observations, direct or with stops. Updated by tools/sync_ignav_routes.py. Cumulative; dates in KST.",
+  "routes": [
+    {
+      "airline": "air-france",
+      "origin": "CDG",
+      "destination": "ICN",
+      "status": "direct",
+      "stops": 0,
+      "via": [],
+      "origin_country": "FR",
+      "destination_country": "KR",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:16:08.232853+00:00"
+    },
+    {
+      "airline": "etihad-airways",
+      "origin": "CDG",
+      "destination": "ICN",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "AUH"
+      ],
+      "origin_country": "FR",
+      "destination_country": "KR",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:16:08.232853+00:00"
+    },
+    {
+      "airline": "finnair",
+      "origin": "CDG",
+      "destination": "ICN",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "HEL"
+      ],
+      "origin_country": "FR",
+      "destination_country": "KR",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:16:08.232853+00:00"
+    },
+    {
+      "airline": "klm",
+      "origin": "CDG",
+      "destination": "ICN",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "AMS"
+      ],
+      "origin_country": "FR",
+      "destination_country": "KR",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:16:08.232853+00:00"
+    },
+    {
+      "airline": "korean-air",
+      "origin": "CDG",
+      "destination": "ICN",
+      "status": "direct",
+      "stops": 0,
+      "via": [],
+      "origin_country": "FR",
+      "destination_country": "KR",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:16:08.232853+00:00"
+    },
+    {
+      "airline": "lot",
+      "origin": "CDG",
+      "destination": "ICN",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "WAW"
+      ],
+      "origin_country": "FR",
+      "destination_country": "KR",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:16:08.232853+00:00"
+    },
+    {
+      "airline": "lufthansa",
+      "origin": "CDG",
+      "destination": "ICN",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "FRA"
+      ],
+      "origin_country": "FR",
+      "destination_country": "KR",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:16:08.232853+00:00"
+    },
+    {
+      "airline": "oman-air",
+      "origin": "CDG",
+      "destination": "ICN",
+      "status": "stops",
+      "stops": 2,
+      "via": [
+        "MCT",
+        "BKK"
+      ],
+      "origin_country": "FR",
+      "destination_country": "KR",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:16:08.232853+00:00"
+    },
+    {
+      "airline": "turkish",
+      "origin": "CDG",
+      "destination": "ICN",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "IST"
+      ],
+      "origin_country": "FR",
+      "destination_country": "KR",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:16:08.232853+00:00"
+    },
+    {
+      "airline": "air-premia",
+      "origin": "ICN",
+      "destination": "LAX",
+      "status": "direct",
+      "stops": 0,
+      "via": [],
+      "origin_country": "KR",
+      "destination_country": "US",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:39.355247+00:00"
+    },
+    {
+      "airline": "alaska",
+      "origin": "ICN",
+      "destination": "LAX",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "SEA"
+      ],
+      "origin_country": "KR",
+      "destination_country": "US",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:39.355247+00:00"
+    },
+    {
+      "airline": "jal",
+      "origin": "ICN",
+      "destination": "LAX",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "NRT"
+      ],
+      "origin_country": "KR",
+      "destination_country": "US",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:39.355247+00:00"
+    },
+    {
+      "airline": "korean-air",
+      "origin": "ICN",
+      "destination": "LAX",
+      "status": "direct",
+      "stops": 0,
+      "via": [],
+      "origin_country": "KR",
+      "destination_country": "US",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:39.355247+00:00"
+    },
+    {
+      "airline": "qatar-airways",
+      "origin": "ICN",
+      "destination": "LAX",
+      "status": "stops",
+      "stops": 2,
+      "via": [
+        "DOH",
+        "DFW"
+      ],
+      "origin_country": "KR",
+      "destination_country": "US",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:39.355247+00:00"
+    },
+    {
+      "airline": "united",
+      "origin": "ICN",
+      "destination": "LAX",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "SFO"
+      ],
+      "origin_country": "KR",
+      "destination_country": "US",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:39.355247+00:00"
+    },
+    {
+      "airline": "air-europa",
+      "origin": "JFK",
+      "destination": "CDG",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "MAD"
+      ],
+      "origin_country": "US",
+      "destination_country": "FR",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:19.050555+00:00"
+    },
+    {
+      "airline": "air-france",
+      "origin": "JFK",
+      "destination": "CDG",
+      "status": "direct",
+      "stops": 0,
+      "via": [],
+      "origin_country": "US",
+      "destination_country": "FR",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:19.050555+00:00"
+    },
+    {
+      "airline": "american",
+      "origin": "JFK",
+      "destination": "CDG",
+      "status": "direct",
+      "stops": 0,
+      "via": [],
+      "origin_country": "US",
+      "destination_country": "FR",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:19.050555+00:00"
+    },
+    {
+      "airline": "delta",
+      "origin": "JFK",
+      "destination": "CDG",
+      "status": "direct",
+      "stops": 0,
+      "via": [],
+      "origin_country": "US",
+      "destination_country": "FR",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:19.050555+00:00"
+    },
+    {
+      "airline": "icelandair",
+      "origin": "JFK",
+      "destination": "CDG",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "KEF"
+      ],
+      "origin_country": "US",
+      "destination_country": "FR",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:19.050555+00:00"
+    },
+    {
+      "airline": "jetblue",
+      "origin": "JFK",
+      "destination": "CDG",
+      "status": "direct",
+      "stops": 0,
+      "via": [],
+      "origin_country": "US",
+      "destination_country": "FR",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:19.050555+00:00"
+    },
+    {
+      "airline": "swiss",
+      "origin": "JFK",
+      "destination": "CDG",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "ZRH"
+      ],
+      "origin_country": "US",
+      "destination_country": "FR",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:19.050555+00:00"
+    },
+    {
+      "airline": "american",
+      "origin": "JFK",
+      "destination": "LHR",
+      "status": "direct",
+      "stops": 0,
+      "via": [],
+      "origin_country": "US",
+      "destination_country": "GB",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:58.099153+00:00"
+    },
+    {
+      "airline": "british-airways",
+      "origin": "JFK",
+      "destination": "LHR",
+      "status": "direct",
+      "stops": 0,
+      "via": [],
+      "origin_country": "US",
+      "destination_country": "GB",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:58.099153+00:00"
+    },
+    {
+      "airline": "delta",
+      "origin": "JFK",
+      "destination": "LHR",
+      "status": "direct",
+      "stops": 0,
+      "via": [],
+      "origin_country": "US",
+      "destination_country": "GB",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:58.099153+00:00"
+    },
+    {
+      "airline": "finnair",
+      "origin": "JFK",
+      "destination": "LHR",
+      "status": "direct",
+      "stops": 0,
+      "via": [],
+      "origin_country": "US",
+      "destination_country": "GB",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:58.099153+00:00"
+    },
+    {
+      "airline": "icelandair",
+      "origin": "JFK",
+      "destination": "LHR",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "KEF"
+      ],
+      "origin_country": "US",
+      "destination_country": "GB",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:58.099153+00:00"
+    },
+    {
+      "airline": "ita-airways",
+      "origin": "JFK",
+      "destination": "LHR",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "FCO"
+      ],
+      "origin_country": "US",
+      "destination_country": "GB",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:58.099153+00:00"
+    },
+    {
+      "airline": "jetblue",
+      "origin": "JFK",
+      "destination": "LHR",
+      "status": "direct",
+      "stops": 0,
+      "via": [],
+      "origin_country": "US",
+      "destination_country": "GB",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:58.099153+00:00"
+    },
+    {
+      "airline": "ana",
+      "origin": "LAX",
+      "destination": "NRT",
+      "status": "direct",
+      "stops": 0,
+      "via": [],
+      "origin_country": "US",
+      "destination_country": "JP",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:48.060582+00:00"
+    },
+    {
+      "airline": "cathay-pacific",
+      "origin": "LAX",
+      "destination": "NRT",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "HKG"
+      ],
+      "origin_country": "US",
+      "destination_country": "JP",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:48.060582+00:00"
+    },
+    {
+      "airline": "jal",
+      "origin": "LAX",
+      "destination": "NRT",
+      "status": "direct",
+      "stops": 0,
+      "via": [],
+      "origin_country": "US",
+      "destination_country": "JP",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:48.060582+00:00"
+    },
+    {
+      "airline": "korean-air",
+      "origin": "LAX",
+      "destination": "NRT",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "ICN"
+      ],
+      "origin_country": "US",
+      "destination_country": "JP",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:48.060582+00:00"
+    },
+    {
+      "airline": "singapore-airlines",
+      "origin": "LAX",
+      "destination": "NRT",
+      "status": "direct",
+      "stops": 0,
+      "via": [],
+      "origin_country": "US",
+      "destination_country": "JP",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:48.060582+00:00"
+    },
+    {
+      "airline": "starlux",
+      "origin": "LAX",
+      "destination": "NRT",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "TPE"
+      ],
+      "origin_country": "US",
+      "destination_country": "JP",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:48.060582+00:00"
+    },
+    {
+      "airline": "swiss",
+      "origin": "LAX",
+      "destination": "NRT",
+      "status": "stops",
+      "stops": 2,
+      "via": [
+        "EWR",
+        "ZRH"
+      ],
+      "origin_country": "US",
+      "destination_country": "JP",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:48.060582+00:00"
+    },
+    {
+      "airline": "united",
+      "origin": "LAX",
+      "destination": "NRT",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "SFO"
+      ],
+      "origin_country": "US",
+      "destination_country": "JP",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:48.060582+00:00"
+    },
+    {
+      "airline": "zipair",
+      "origin": "LAX",
+      "destination": "NRT",
+      "status": "direct",
+      "stops": 0,
+      "via": [],
+      "origin_country": "US",
+      "destination_country": "JP",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:15:48.060582+00:00"
+    },
+    {
+      "airline": "aeromexico",
+      "origin": "MEX",
+      "destination": "LAX",
+      "status": "direct",
+      "stops": 0,
+      "via": [],
+      "origin_country": "MX",
+      "destination_country": "US",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:16:18.678457+00:00"
+    },
+    {
+      "airline": "american",
+      "origin": "MEX",
+      "destination": "LAX",
+      "status": "direct",
+      "stops": 0,
+      "via": [],
+      "origin_country": "MX",
+      "destination_country": "US",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:16:18.678457+00:00"
+    },
+    {
+      "airline": "delta",
+      "origin": "MEX",
+      "destination": "LAX",
+      "status": "direct",
+      "stops": 0,
+      "via": [],
+      "origin_country": "MX",
+      "destination_country": "US",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:16:18.678457+00:00"
+    },
+    {
+      "airline": "viva-aerobus",
+      "origin": "MEX",
+      "destination": "LAX",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "MTY"
+      ],
+      "origin_country": "MX",
+      "destination_country": "US",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:16:18.678457+00:00"
+    },
+    {
+      "airline": "volaris",
+      "origin": "MEX",
+      "destination": "LAX",
+      "status": "direct",
+      "stops": 0,
+      "via": [],
+      "origin_country": "MX",
+      "destination_country": "US",
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T22:16:18.678457+00:00"
+    }
+  ]
+}

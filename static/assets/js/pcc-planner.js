@@ -586,6 +586,7 @@
   var OPX = null;   /* pcc-airport-operators.json */
 var DPX = null;   /* pcc-departure-countries.json: countries each airline is documented to fly from */
   var DRX = null;   /* pcc-direct-routes.json (PCC Manager lot5): confirmed direct routes, keyed FROM>TO */
+  var IRX = null;   /* pcc-ignav-routes.json: persisted Ignav routes, direct or with stops */
   var CLX = null;   /* cabin-class.json (PCC Manager lot6): per-airline, per-class cabin acceptance */
   var CLASSES = ['economy', 'business', 'first'];
   var TRIP_CLASS = { economy: 0, business: 1, first: 2 };  /* Travelpayouts trip_class mapped from ?class= */  /* only economy has an existing ticket estimate; business/first: non vérifié */
@@ -613,7 +614,50 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   }
   function pairAirlines() { var P = window.PCCAirlineFilter.pairGroups(st.from, st.to, { fees: R, countryAirlines: CAX, direct: DRX, depCountry: originCountry(st.from), departureCountries: DPX, operators: OPX, compare: { airlines: Object.keys(AIR).map(function (k) { return AIR[k]; }) } });
     if (p13Domestic()) { var cc = p13C(originCountry(st.from)), ok = function (x) { return p13DomesticOk(x, cc); }; P = { direct: P.direct.filter(ok), unconfirmed: P.unconfirmed.filter(ok), info: P.info, serves: P.serves, covered: P.covered }; }
+    /* 01/01/2027 (Marc): persisted Ignav observations confirm this exact route, even when no live fare is available. */
+    var saved = savedIgnavRoutes();
+    if (saved.length) {
+      P = Object.assign({}, P, { direct: P.direct.slice(), unconfirmed: P.unconfirmed.slice() });
+      saved.forEach(function (r) {
+        var x = r.airline;
+        if (p13Domestic() && !p13DomesticOk(x, p13C(originCountry(st.from)))) return;
+        var c = classifyPair(x);
+        if (c.bucket === 'hidden' || c.bucket === 'unavailable') return;
+        if (P.direct.indexOf(x) > -1) return;
+        P.unconfirmed = P.unconfirmed.filter(function (y) { return y !== x; });
+        (r.status === 'direct' ? P.direct : P.unconfirmed).push(x);
+      });
+    }
     return P; }
+  function hasPCCPage(slug) {
+    if (!slug || typeof slug !== 'string') return false;
+    if (!ALX || !ALX.airlines) return !!AIR[slug];
+    var canonical = CA_NAMES_IGN[slug] || slug;
+    return ALX.airlines.some(function (a) { return (a.slug === slug || a.slug === canonical) && a.has_page === true; });
+  }
+  var CA_NAMES_IGN = { tap: 'tap-air-portugal', 'LATAM Airlines': 'latam', 'GOL Linhas Aéreas': 'gol' };
+  function savedIgnavRoutes() {
+    if (!IRX || !Array.isArray(IRX.routes)) return [];
+    return IRX.routes.filter(function (r) {
+      if (!r || r.origin !== st.from || !r.airline || r.airline === 'virgin-atlantic' || !AIR[r.airline] || !hasPCCPage(r.airline)) return false;
+      if (st.arr) return r.destination === st.arr;
+      return r.destination_country === st.to;
+    });
+  }
+  function ignavRoute(slug) {
+    if (!slug || slug === 'virgin-atlantic' || !hasPCCPage(slug)) return null;
+    var LV = liveRes(), f = LV && LV.per_airline ? LV.per_airline[slug] : null;
+    if (f && f.price > 0 && st.cls === 'economy' && f.outbound) {
+      var o = f.outbound;
+      if (typeof o.stops === 'number' || typeof o.nonstop === 'boolean') {
+        var direct = o.stops === 0 || (o.stops == null && o.nonstop === true);
+        return { airline: slug, status: direct ? 'direct' : 'stops', stops: direct ? 0 : (o.stops || 1), via: o.via || [], live: true };
+      }
+    }
+    var saved = savedIgnavRoutes();
+    for (var i = 0; i < saved.length; i++) if (saved[i].airline === slug) return saved[i];
+    return null;
+  }
   function directFor(from, to) { return window.PCCAirlineFilter.directFor(DRX, from, to); }
   /* 15/12/2026 cible 2 point 3: Trinity Airways localised like the airline pages */
   var TW_LOC = {"fr": "Trinity Airways (anciennement T’way Air)", "de": "Trinity Airways (früher T’way Air)", "es": "Trinity Airways (antes T’way Air)", "it": "Trinity Airways (già T’way Air)", "ja": "Trinity Airways（旧T’way Air）"};
@@ -1263,6 +1307,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     if (Object.keys(fareSlugs).length) {
       Object.keys(fareSlugs).forEach(function (slug) {
         if (!slug || slug === 'virgin-atlantic' || pool.indexOf(slug) > -1 || !AIR[slug]) return;
+        if (LV1 && LV1.per_airline && LV1.per_airline[slug] && !hasPCCPage(slug)) return;
         var fx = fareOf(res, slug); if (!fx || !(fx.price > 0)) return;
         if (/ceased operations/i.test(String(AIR[slug].cabin_text || ''))) return;
         var c = classifyPair(slug);
@@ -1277,6 +1322,12 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
         pool.push(slug);
       });
     }
+    /* Airlines returned by Ignav without a PCC page are never displayed. */
+    var LVx = liveRes();
+    pool = pool.filter(function (x) {
+      if (LVx && LVx.per_airline && Object.prototype.hasOwnProperty.call(LVx.per_airline, x) && !hasPCCPage(x)) return false;
+      return true;
+    });
     var fullPool = pool.slice();
     /* 24/12/2026 (Marc permanent rule, ask-yodbbu): strict 5-tier ranking order:
        0 = confirmed direct (isDirect) WITH Aviasales price
@@ -1289,8 +1340,10 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       /* 01/01/2027 07:52 (Marc, ask-ymyn65): real price = Ignav price or cached price for the exact dates.
          All airlines with a real price come before airlines without one. Dated estimates for other dates are not real prices. */
       var real = !!(f && f.price > 0 && (f.live === true || f.exact_dates === true) && st.cls === 'economy');
-      var isDirect = dset.indexOf(x) > -1 || liveDirect(x);
-      var servesDest = !!destSet[x];
+      var igd = ignavRoute(x);
+      var isDirect = dset.indexOf(x) > -1 || liveDirect(x) || !!(igd && igd.status === 'direct');
+      var ig = ignavRoute(x);
+      var servesDest = !!destSet[x] || !!(ig && ig.status === 'stops');
       var tier = isDirect ? (real ? 0 : 1)
         : servesDest ? (real ? 2 : 3)
         : (CL[x].bucket === 'collapsed' ? 5 : 4);
@@ -1352,7 +1405,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     var overReason = c.over ? (t(st.mode === 'hold' ? 'f.hold_over' : 'f.cabin_over', { max: kg(c.over.limit), total: kg(c.over.total), pet: kg(st.weight) }) + (c.over.tip ? ' · ' + t(c.over.tip === 'hold' ? 'f.tip_hold' : 'f.tip_cabin') : '')) : '';
     var head = {
       iata: a && a.iata ? a.iata : '',
-      direct: dset.indexOf(slug) > -1,
+      direct: dset.indexOf(slug) > -1 || !!(ignavRoute(slug) && ignavRoute(slug).status === 'direct'),
       url: pg || '',
       overWeight: !!c.over,
       overReason: overReason,
@@ -1382,6 +1435,10 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
         url: fallbackUrl, outTimes: tt(lo.depart_local, lo.arrive_local), inTimes: li ? tt(li.depart_local, li.arrive_local) : '' };
       var stops = Math.max(lo.stops || 0, li ? (li.stops || 0) : 0);
       head.liveRoute = { nonstop: stops === 0, stops: stops, via: (lo.via || []).concat(li && li.via ? li.via : []).filter(function (v, i, arr) { return arr.indexOf(v) === i; }) };
+    }
+    if (!head.liveRoute && !head.direct) {
+      var savedRoute = ignavRoute(slug);
+      if (savedRoute && savedRoute.status === 'stops') head.liveRoute = { nonstop: false, stops: savedRoute.stops, via: savedRoute.via || [] };
     }
     /* (2) Round-trip pet fee (1 dog or 1 cat, always x2) */
     var L0 = PF.lines[0] || {}, fee;
@@ -1673,7 +1730,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   }
   function getJSON(u) { return fetch(u, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
   function getOpt(u) { return getJSON(u).catch(function () { return null; }); }
-  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261230ph4'), getJSON('/airlines/data/compare-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-airports.json?v=20261226ma1'), getOpt('/assets/data/pcc-countries.json?v=20261226ma1'), getOpt('/assets/data/pcc-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-country-airlines.json?v=20270101tap1'), loadDirect(), getOpt('/assets/data/pcc-departure-countries.json?v=20261226a100'), getOpt('/assets/data/pcc-airport-operators.json?v=20261215p20'), getOpt('/assets/data/cabin-class.json?v=20261226a100'), getOpt('/assets/data/airline-zones.json?v=20261226a100'), getOpt('/assets/data/pcc-fx-rates.json?v=20261217c3')]).then(function (x) {
+  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20261230ph4'), getJSON('/airlines/data/compare-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-airports.json?v=20261226ma1'), getOpt('/assets/data/pcc-countries.json?v=20261226ma1'), getOpt('/assets/data/pcc-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-country-airlines.json?v=igdc72dc0810'), Promise.all([loadDirect(), getOpt('/assets/data/pcc-ignav-routes.json?v=ig185e26f6d2')]).then(function (v) { IRX = v[1]; return v[0]; }), getOpt('/assets/data/pcc-departure-countries.json?v=20261226a100'), getOpt('/assets/data/pcc-airport-operators.json?v=20261215p20'), getOpt('/assets/data/cabin-class.json?v=20261226a100'), getOpt('/assets/data/airline-zones.json?v=20261226a100'), getOpt('/assets/data/pcc-fx-rates.json?v=20261217c3')]).then(function (x) {
     CAX = x[5]; DRX = x[6]; DPX = x[7]; CLX = x[9]; ZNX = x[10]; OPX = x[8]; if (window.PCCAirlineFilter.setZones) window.PCCAirlineFilter.setZones(ZNX);
     R = x[0]; APX = x[2]; CTX = x[3]; ALX = x[4];
     if (window.PCCCompare && window.PCCCompare.setFx) window.PCCCompare.setFx(x[x.length - 1]);

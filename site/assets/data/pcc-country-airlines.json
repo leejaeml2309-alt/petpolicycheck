@@ -856,7 +856,8 @@
           "/routes/france-to-usa-air-france.html",
           "/routes/uk-to-france-air-france.html",
           "/routes/usa-france.html",
-          "/routes/usa-to-france-air-france.html"
+          "/routes/usa-to-france-air-france.html",
+          "Ignav 2027-01-01 (JFK-CDG, direct)"
         ]
       },
       {
@@ -864,7 +865,8 @@
         "sources": [
           "pcc-fees-rules.json routes.FR",
           "/routes/usa-france.html",
-          "/routes/usa-to-france-american.html"
+          "/routes/usa-to-france-american.html",
+          "Ignav 2027-01-01 (JFK-CDG, direct)"
         ]
       },
       {
@@ -879,7 +881,8 @@
           "pcc-fees-rules.json routes.FR",
           "/routes/france-to-usa-delta.html",
           "/routes/usa-france.html",
-          "/routes/usa-to-france-delta.html"
+          "/routes/usa-to-france-delta.html",
+          "Ignav 2027-01-01 (JFK-CDG, direct)"
         ]
       },
       {
@@ -1076,6 +1079,30 @@
         "sources": [
           "https://www.flytap.com/en_us/flights-to-france (Lyon, Marseille, Nice, Paris, Toulouse; Paris Orly ORY; read 2027-01-01)"
         ]
+      },
+      {
+        "airline": "air-europa",
+        "sources": [
+          "Ignav 2027-01-01 (JFK-CDG, 1 stop via MAD)"
+        ]
+      },
+      {
+        "airline": "icelandair",
+        "sources": [
+          "Ignav 2027-01-01 (JFK-CDG, 1 stop via KEF)"
+        ]
+      },
+      {
+        "airline": "jetblue",
+        "sources": [
+          "Ignav 2027-01-01 (JFK-CDG, direct)"
+        ]
+      },
+      {
+        "airline": "swiss",
+        "sources": [
+          "Ignav 2027-01-01 (JFK-CDG, 1 stop via ZRH)"
+        ]
       }
     ],
     "GB": [
@@ -1089,7 +1116,8 @@
         "airline": "american",
         "sources": [
           "pcc-fees-rules.json routes.GB",
-          "/routes/usa-uk.html"
+          "/routes/usa-uk.html",
+          "Ignav 2027-01-01 (JFK-LHR, direct)"
         ]
       },
       {
@@ -1097,14 +1125,16 @@
         "sources": [
           "pcc-fees-rules.json routes.GB",
           "/routes/uk-to-france-british-airways.html",
-          "/routes/usa-uk.html"
+          "/routes/usa-uk.html",
+          "Ignav 2027-01-01 (JFK-LHR, direct)"
         ]
       },
       {
         "airline": "delta",
         "sources": [
           "pcc-fees-rules.json routes.GB",
-          "/routes/usa-uk.html"
+          "/routes/usa-uk.html",
+          "Ignav 2027-01-01 (JFK-LHR, direct)"
         ]
       },
       {
@@ -1282,6 +1312,30 @@
         "airline": "tap-air-portugal",
         "sources": [
           "https://www.flytap.com/en_us/flights-to-united-kingdom (London, Manchester; read 2027-01-01)"
+        ]
+      },
+      {
+        "airline": "finnair",
+        "sources": [
+          "Ignav 2027-01-01 (JFK-LHR, direct)"
+        ]
+      },
+      {
+        "airline": "icelandair",
+        "sources": [
+          "Ignav 2027-01-01 (JFK-LHR, 1 stop via KEF)"
+        ]
+      },
+      {
+        "airline": "ita-airways",
+        "sources": [
+          "Ignav 2027-01-01 (JFK-LHR, 1 stop via FCO)"
+        ]
+      },
+      {
+        "airline": "jetblue",
+        "sources": [
+          "Ignav 2027-01-01 (JFK-LHR, direct)"
         ]
       }
     ],
@@ -1593,7 +1647,8 @@
         "airline": "ana",
         "sources": [
           "pcc-fees-rules.json routes.JP",
-          "/routes/usa-to-japan.html"
+          "/routes/usa-to-japan.html",
+          "Ignav 2027-01-01 (LAX-NRT, direct)"
         ]
       },
       {
@@ -1609,7 +1664,8 @@
         "airline": "jal",
         "sources": [
           "pcc-fees-rules.json routes.JP",
-          "/routes/usa-to-japan.html"
+          "/routes/usa-to-japan.html",
+          "Ignav 2027-01-01 (LAX-NRT, direct)"
         ]
       },
       {
@@ -1617,7 +1673,8 @@
         "sources": [
           "pcc-fees-rules.json routes.JP",
           "/routes/usa-to-japan-korean-air.html",
-          "/routes/usa-to-japan.html"
+          "/routes/usa-to-japan.html",
+          "Ignav 2027-01-01 (LAX-NRT, 1 stop via ICN)"
         ]
       },
       {
@@ -1632,7 +1689,8 @@
           "pcc-fees-rules.json routes.JP",
           "/routes/japan-to-usa-united.html",
           "/routes/usa-to-japan-united.html",
-          "/routes/usa-to-japan.html"
+          "/routes/usa-to-japan.html",
+          "Ignav 2027-01-01 (LAX-NRT, 1 stop via SFO)"
         ]
       },
       {
@@ -1674,7 +1732,8 @@
       {
         "airline": "singapore-airlines",
         "sources": [
-          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (verified 2026-12-24)"
+          "https://www.singaporeair.com/en_UK/us/travel-info/special-assistance/travelling-with-pets/ (verified 2026-12-24)",
+          "Ignav 2027-01-01 (LAX-NRT, direct)"
         ]
       },
       {
@@ -1695,7 +1754,11 @@
       },
       {
         "airline": "cathay-pacific",
-        "source": "/airlines/cathay-pacific.html"
+        "source": "/airlines/cathay-pacific.html",
+        "sources": [
+          "/airlines/cathay-pacific.html",
+          "Ignav 2027-01-01 (LAX-NRT, 1 stop via HKG)"
+        ]
       },
       {
         "airline": "china-airlines",
@@ -1756,6 +1819,24 @@
         "sources": [
           "https://help.cebupacificair.com/article/traveling-with-service-and-emotional-support-animals-121965 (Verified 2026-12-26)"
         ]
+      },
+      {
+        "airline": "starlux",
+        "sources": [
+          "Ignav 2027-01-01 (LAX-NRT, 1 stop via TPE)"
+        ]
+      },
+      {
+        "airline": "swiss",
+        "sources": [
+          "Ignav 2027-01-01 (LAX-NRT, 2 stops via EWR, ZRH)"
+        ]
+      },
+      {
+        "airline": "zipair",
+        "sources": [
+          "Ignav 2027-01-01 (LAX-NRT, direct)"
+        ]
       }
     ],
     "KR": [
@@ -1778,13 +1859,15 @@
         "sources": [
           "/routes/south-korea-to-usa-korean-air.html",
           "/routes/usa-to-south-korea-korean-air.html",
-          "/routes/usa-to-south-korea.html"
+          "/routes/usa-to-south-korea.html",
+          "Ignav 2027-01-01 (CDG-ICN, direct)"
         ]
       },
       {
         "airline": "turkish",
         "sources": [
-          "https://www.turkishairlines.com/en-tr/flights/country/south-korea/ (Istanbul IST - Seoul ICN; read 2026-12-16)"
+          "https://www.turkishairlines.com/en-tr/flights/country/south-korea/ (Istanbul IST - Seoul ICN; read 2026-12-16)",
+          "Ignav 2027-01-01 (CDG-ICN, 1 stop via IST)"
         ]
       },
       {
@@ -1845,7 +1928,11 @@
       },
       {
         "airline": "etihad-airways",
-        "source": "/airlines/etihad-airways.html"
+        "source": "/airlines/etihad-airways.html",
+        "sources": [
+          "/airlines/etihad-airways.html",
+          "Ignav 2027-01-01 (CDG-ICN, 1 stop via AUH)"
+        ]
       },
       {
         "airline": "cathay-pacific",
@@ -1897,6 +1984,42 @@
         "airline": "cebu-pacific",
         "sources": [
           "https://help.cebupacificair.com/article/traveling-with-service-and-emotional-support-animals-121965 (Verified 2026-12-26)"
+        ]
+      },
+      {
+        "airline": "air-france",
+        "sources": [
+          "Ignav 2027-01-01 (CDG-ICN, direct)"
+        ]
+      },
+      {
+        "airline": "finnair",
+        "sources": [
+          "Ignav 2027-01-01 (CDG-ICN, 1 stop via HEL)"
+        ]
+      },
+      {
+        "airline": "klm",
+        "sources": [
+          "Ignav 2027-01-01 (CDG-ICN, 1 stop via AMS)"
+        ]
+      },
+      {
+        "airline": "lot",
+        "sources": [
+          "Ignav 2027-01-01 (CDG-ICN, 1 stop via WAW)"
+        ]
+      },
+      {
+        "airline": "lufthansa",
+        "sources": [
+          "Ignav 2027-01-01 (CDG-ICN, 1 stop via FRA)"
+        ]
+      },
+      {
+        "airline": "oman-air",
+        "sources": [
+          "Ignav 2027-01-01 (CDG-ICN, 2 stops via MCT, BKK)"
         ]
       }
     ],
@@ -2232,19 +2355,22 @@
       {
         "airline": "alaska",
         "sources": [
-          "/countries/usa.html"
+          "/countries/usa.html",
+          "Ignav 2027-01-01 (ICN-LAX, 1 stop via SEA)"
         ]
       },
       {
         "airline": "american",
         "sources": [
-          "/countries/usa.html"
+          "/countries/usa.html",
+          "Ignav 2027-01-01 (MEX-LAX, direct)"
         ]
       },
       {
         "airline": "delta",
         "sources": [
-          "/countries/usa.html"
+          "/countries/usa.html",
+          "Ignav 2027-01-01 (MEX-LAX, direct)"
         ]
       },
       {
@@ -2274,7 +2400,8 @@
       {
         "airline": "united",
         "sources": [
-          "/countries/usa.html"
+          "/countries/usa.html",
+          "Ignav 2027-01-01 (ICN-LAX, 1 stop via SFO)"
         ]
       },
       {
@@ -2292,7 +2419,8 @@
       {
         "airline": "qatar-airways",
         "sources": [
-          "https://www.qatarairways.com/en/baggage/animals.html (read 2026-12-22)"
+          "https://www.qatarairways.com/en/baggage/animals.html (read 2026-12-22)",
+          "Ignav 2027-01-01 (ICN-LAX, 2 stops via DOH, DFW)"
         ]
       },
       {
@@ -2445,6 +2573,42 @@
         "airline": "tap-air-portugal",
         "sources": [
           "https://www.flytap.com/en_us/flights-to-united-states (Boston, Chicago, Los Angeles, Miami, New York, Orlando, San Francisco, Washington; read 2027-01-01)"
+        ]
+      },
+      {
+        "airline": "air-premia",
+        "sources": [
+          "Ignav 2027-01-01 (ICN-LAX, direct)"
+        ]
+      },
+      {
+        "airline": "jal",
+        "sources": [
+          "Ignav 2027-01-01 (ICN-LAX, 1 stop via NRT)"
+        ]
+      },
+      {
+        "airline": "korean-air",
+        "sources": [
+          "Ignav 2027-01-01 (ICN-LAX, direct)"
+        ]
+      },
+      {
+        "airline": "aeromexico",
+        "sources": [
+          "Ignav 2027-01-01 (MEX-LAX, direct)"
+        ]
+      },
+      {
+        "airline": "viva-aerobus",
+        "sources": [
+          "Ignav 2027-01-01 (MEX-LAX, 1 stop via MTY)"
+        ]
+      },
+      {
+        "airline": "volaris",
+        "sources": [
+          "Ignav 2027-01-01 (MEX-LAX, direct)"
         ]
       }
     ],
