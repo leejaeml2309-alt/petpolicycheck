@@ -1377,3 +1377,9 @@ html:root body.pcc2-theme.pcc2-l2 main#main#main#main#main#main #ppc-passport fo
   color: #0b2447 !important;
   -webkit-text-fill-color: #0b2447 !important;
 }
+
+/* ---------- Publication groupée lignes 1 à 7 : boutons .tqa-btn visibles sur les blocs pervenche ---------- */
+html:root:root body.pcc2-theme.pcc2-l2 :is(main#main, article.sheet) a.tqa-btn,
+html:root:root body.pcc2-theme.pcc2-l2 :is(main#main, article.sheet) a.tqa-btn.alt {
+  border: 2px solid #0b2447 !important;
+}
