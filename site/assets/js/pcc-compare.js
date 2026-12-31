@@ -1056,7 +1056,7 @@
     if (!M.pro && c.name && c.ticket && Object.prototype.hasOwnProperty.call(c.ticket, 'bookingUrl')) {
       if (c.ticket.bookingExact && c.ticket.bookingUrl) url = c.ticket.bookingUrl;
       return '<a class="pcmp-cta pcmp-cta2 pcmp-nf-cta pcmp-book' + (cls || '') + '" data-booking="' + (c.ticket.bookingExact ? 'ticket' : 'search') + '" href="' + esc(url) + '" target="_blank" rel="noopener sponsored" title="' +
-        esc(bookingLabel(M, c, true) + ' · Aviasales · ' + T.newtab) + '">' + bookingLabel(M, c, false) + ' ↗</a>';
+        esc(bookingLabel(M, c, true) + ' · Aviasales · ' + T.newtab) + '">' + '<span class="pcmp-book-label">' + bookingLabel(M, c, false) + '&nbsp;↗</span></a>';
     }
     return '<a class="pcmp-cta pcmp-cta2 pcmp-nf-cta' + (cls || '') + '" href="' + esc(url) + '" target="_blank" rel="noopener sponsored" title="' + esc(T.nf_cta + ' · ' + T.newtab) + '">' + esc(T.nf_cta) + ' ↗</a>';
   }
@@ -1204,7 +1204,7 @@
     if (M.nofare && !M.pro) return nfBtn(M, c, '');
     if (!M.pro && c.name && Object.prototype.hasOwnProperty.call(k, 'bookingUrl')) {
       return '<a class="pcmp-cta pcmp-cta2 pcmp-book" data-booking="' + (k.bookingExact ? 'ticket' : 'search') + '" href="' + esc(url) + '" target="_blank" rel="noopener sponsored" title="' +
-        esc(bookingLabel(M, c, true) + ' · Aviasales · ' + T.newtab) + '">' + bookingLabel(M, c, false) + ' ↗</a>';
+        esc(bookingLabel(M, c, true) + ' · Aviasales · ' + T.newtab) + '">' + '<span class="pcmp-book-label">' + bookingLabel(M, c, false) + '&nbsp;↗</span></a>';
     }
     var lbl = M.pro ? T.cta_gf_s : T.cta_av_s;
     return '<a class="pcmp-cta pcmp-cta2" href="' + esc(url) + '" target="_blank" rel="noopener sponsored" title="' + esc((M.pro ? T.cta_gf : T.cta_av) + ' · ' + T.newtab) + '">' + esc(lbl) + ' ↗</a>';

@@ -679,7 +679,16 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     return window.PCCAirlineFilter.classEntry(st.cls, slug, CLX);
   }
   function filterCtx(slug) {
-    return { mode: st.mode, cls: st.cls, airline: AIR[slug], fee: (R.airline_fees || {})[slug] || {}, route: (R.routes && R.routes[st.to]) || {},
+    /* TAP explicitly records both cabin and hold transport. Cargo applies only to Lisbon–Luanda;
+       the mention of cargo on that route must not classify every TAP route as cargo only. */
+    var airline = AIR[slug];
+    if ((slug === 'tap-air-portugal' || slug === 'tap') && airline && airline.hold === 'yes' &&
+        /Lisbon[–-]Luanda pets always go as cargo\.\s*$/.test(String(airline.hold_text || ''))) {
+      airline = Object.assign({}, airline);
+      if (st.to === 'AO') airline.hold_text = 'Cargo only';
+      else airline.hold_text = 'Yes. ' + String(airline.hold_text).replace(/Lisbon[–-]Luanda pets always go as cargo\.\s*$/, '').trim();
+    }
+    return { mode: st.mode, cls: st.cls, airline: airline, fee: (R.airline_fees || {})[slug] || {}, route: (R.routes && R.routes[st.to]) || {},
       originCountry: originCountry(st.from), destCountry: st.to, totalKg: Math.round((st.weight + st.carrier) * 10) / 10, cabinClass: CLX, zones: ZNX, from: st.from, toIata: null };
   }
   function classifyPair(slug) { return window.PCCAirlineFilter.classify(slug, filterCtx(slug)); }
