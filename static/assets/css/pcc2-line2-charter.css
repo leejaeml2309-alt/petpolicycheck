@@ -1126,7 +1126,6 @@ html:root body.pcc2-theme.pcc2-l2 main#main a.pj5-btn.alt * {
 
 /* ---------- Line 2 corrections after body-last placement ---------- */
 /* Passport burgundy cards: beat passport.css #ppc-passport rules */
-html:root body.pcc2-theme.pcc2-l2 main#main #ppc-passport form#f,
 html:root body.pcc2-theme.pcc2-l2 main#main #ppc-passport .card,
 html:root body.pcc2-theme.pcc2-l2 main#main #ppc-passport .screen .card,
 html:root body.pcc2-theme.pcc2-l2 main#main #ppc-passport .pp-more {
@@ -1136,7 +1135,6 @@ html:root body.pcc2-theme.pcc2-l2 main#main #ppc-passport .pp-more {
   color: #0b2447 !important;
   -webkit-text-fill-color: #0b2447 !important;
 }
-html:root body.pcc2-theme.pcc2-l2 main#main #ppc-passport form#f,
 html:root body.pcc2-theme.pcc2-l2 main#main #ppc-passport form#f *:not(option):not(input):not(select):not(textarea),
 html:root body.pcc2-theme.pcc2-l2 main#main #ppc-passport .card,
 html:root body.pcc2-theme.pcc2-l2 main#main #ppc-passport .card *:not(.trap):not(.trap *):not(.when) {
@@ -1354,4 +1352,23 @@ html:root body.pcc2-theme.pcc2-l2 #ppc-metro button.ppc-al__cue--prev > span {
   background-image: none !important;
   color: #0b2447 !important;
   -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* ---------- Marc 31 Dec 16:23: Pet Travel Passport form keeps its original burgundy ---------- */
+html:root body.pcc2-theme.pcc2-l2 main#main#main#main#main #ppc-passport form#f {
+  background: #6b1426 !important;
+  background-color: #6b1426 !important;
+  background-image: none !important;
+  color: #fff8eb !important;
+  -webkit-text-fill-color: #fff8eb !important;
+}
+html:root body.pcc2-theme.pcc2-l2 main#main#main#main#main #ppc-passport form#f div,
+html:root body.pcc2-theme.pcc2-l2 main#main#main#main#main #ppc-passport form#f label,
+html:root body.pcc2-theme.pcc2-l2 main#main#main#main#main #ppc-passport form#f p,
+html:root body.pcc2-theme.pcc2-l2 main#main#main#main#main #ppc-passport form#f p *,
+html:root body.pcc2-theme.pcc2-l2 main#main#main#main#main #ppc-passport form#f small,
+html:root body.pcc2-theme.pcc2-l2 main#main#main#main#main #ppc-passport form#f > span,
+html:root body.pcc2-theme.pcc2-l2 main#main#main#main#main #ppc-passport form#f::before {
+  color: #fff8eb !important;
+  -webkit-text-fill-color: #fff8eb !important;
 }
