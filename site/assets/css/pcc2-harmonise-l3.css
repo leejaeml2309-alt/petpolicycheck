@@ -1,0 +1,517 @@
+/* Harmonised line-colour backgrounds, approved 19:07 rule. */
+@media screen {
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-card,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.tqa-card,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.pcc-cabin-risks,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-safe,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-detail,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-tblwrap,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-b2b,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main div.cc-tabs,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main div.pj5-tools,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main ul.changes > li,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.gcard {
+  background: #5a9eaa !important;
+  background-color: #5a9eaa !important;
+  background-image: none !important;
+  border-radius: 12px;
+  border: 2px solid #e8c468 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-card::after,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.tqa-card::after,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.pcc-cabin-risks::after,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-safe::after,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-detail::after,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-tblwrap::after,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-b2b::after,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have::after,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main div.cc-tabs::after,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main div.pj5-tools::after,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main ul.changes > li::after,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.gcard::after {
+  background: #5a9eaa !important;
+  background-color: #5a9eaa !important;
+  background-image: none !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-card,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.tqa-card,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.pcc-cabin-risks,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-safe,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-detail,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-tblwrap,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-b2b,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main div.cc-tabs,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main div.pj5-tools,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main ul.changes > li,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.gcard,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-card *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.tqa-card *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.pcc-cabin-risks *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-safe *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-detail *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-tblwrap *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-b2b *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main div.cc-tabs *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main div.pj5-tools *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main ul.changes > li *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.gcard *:not(svg):not(svg *) {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-tblwrap {
+  padding: 18px !important;
+  box-sizing: border-box;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-b2b {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+  display: block !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-species,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-seg,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-rec,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .crate-mesh-inner,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pcc-cabin-risks__card,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pcc-rj,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main #cabin-strictness,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pcc-rj__wrap,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-safe li,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-pcard,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main #faq details.tqa-more,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main #faq details.tqa-more summary,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main #faq details.tqa-more summary *,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pcc-strict__card,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pcc-strict__score,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have .fit-card,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have .fit-card::after,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have .pcc-pro-panel {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pcc-cabin-risks__card,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pcc-rj,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main #cabin-strictness,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pcc-strict__card,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-rec,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main #faq details.tqa-more {
+  border-color: #0b2447 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-pcard,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .crate-mesh-inner,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have .fit-card {
+  border: 1px solid #0b2447 !important;
+  border-radius: 8px;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main #faq details.tqa-more summary {
+  border: 0 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-card :is(table,thead,tbody,tfoot,tr,th,td),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.tqa-card :is(table,thead,tbody,tfoot,tr,th,td),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.pcc-cabin-risks :is(table,thead,tbody,tfoot,tr,th,td),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-safe :is(table,thead,tbody,tfoot,tr,th,td),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-detail :is(table,thead,tbody,tfoot,tr,th,td),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-tblwrap :is(table,thead,tbody,tfoot,tr,th,td),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-b2b :is(table,thead,tbody,tfoot,tr,th,td),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have :is(table,thead,tbody,tfoot,tr,th,td),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main div.cc-tabs :is(table,thead,tbody,tfoot,tr,th,td),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main div.pj5-tools :is(table,thead,tbody,tfoot,tr,th,td),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main ul.changes > li :is(table,thead,tbody,tfoot,tr,th,td),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.gcard :is(table,thead,tbody,tfoot,tr,th,td) {
+  background: #5a9eaa !important;
+  background-color: #5a9eaa !important;
+  background-image: none !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-card :is(th,td),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.tqa-card :is(th,td),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.pcc-cabin-risks :is(th,td),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-safe :is(th,td),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-detail :is(th,td),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-tblwrap :is(th,td),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-b2b :is(th,td),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have :is(th,td),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main div.cc-tabs :is(th,td),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main div.pj5-tools :is(th,td),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main ul.changes > li :is(th,td),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.gcard :is(th,td) {
+  border-bottom: 1px solid rgba(11,36,71,.6) !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-card thead th,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.tqa-card thead th,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.pcc-cabin-risks thead th,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-safe thead th,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-detail thead th,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-tblwrap thead th,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-b2b thead th,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have thead th,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main div.cc-tabs thead th,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main div.pj5-tools thead th,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main ul.changes > li thead th,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.gcard thead th {
+  border-bottom: 2px solid #0b2447 !important;
+  font-weight: 800 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main #cc-table tr.is-rec :is(th,td) {
+  background: #5a9eaa !important;
+  background-color: #5a9eaa !important;
+  background-image: none !important;
+  outline: 2px solid #0b2447;
+  outline-offset: -2px;
+  font-weight: 800 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-tile,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-badge,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .tqa-tag {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border-color: #0b2447 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-tabs > button,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-species > button,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-seg > button,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-chips > .cc-chip,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pcc-rj__f,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-cta,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-ghost,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main #cc-match,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-b2b > a,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have .btn,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have .pcc-pro-panel a,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have button,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have summary,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main details.pcc-strict__det > summary,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.pj5-hero a.pj5-btn,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pj5-chips > button,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.gcard .btn,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.gcard button {
+  background: #5a9eaa !important;
+  background-color: #5a9eaa !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+  box-sizing: border-box !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-tabs > button *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-species > button *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-seg > button *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-chips > .cc-chip *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pcc-rj__f *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-cta *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-ghost *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main #cc-match *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-b2b > a *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have .btn *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have .pcc-pro-panel a *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have button *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have summary *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main details.pcc-strict__det > summary *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.pj5-hero a.pj5-btn *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pj5-chips > button *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.gcard .btn *:not(svg):not(svg *),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.gcard button *:not(svg):not(svg *) {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-tabs > button svg,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-species > button svg,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-seg > button svg,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-chips > .cc-chip svg,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pcc-rj__f svg,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-cta svg,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-ghost svg,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main #cc-match svg,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-b2b > a svg,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have .btn svg,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have .pcc-pro-panel a svg,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have button svg,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have summary svg,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main details.pcc-strict__det > summary svg,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.pj5-hero a.pj5-btn svg,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pj5-chips > button svg,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.gcard .btn svg,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.gcard button svg {
+  fill: currentColor !important;
+  color: #0b2447 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-tabs > button.is-on,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-species > button.is-on,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-seg > button.is-on,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-chips > .cc-chip.is-on,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pcc-rj__f.is-on,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pj5-chips > button[aria-pressed=true] {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+  font-weight: 800 !important;
+  box-shadow: inset 0 -3px 0 #0b2447 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main input:not([type=checkbox]):not([type=radio]):not([type=hidden]),
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main select,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main textarea {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+  border-radius: 6px !important;
+  box-sizing: border-box;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main ::placeholder {
+  color: #3d4f68 !important;
+  -webkit-text-fill-color: #3d4f68 !important;
+  opacity: 1 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main input:focus,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main select:focus,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main textarea:focus {
+  outline: 3px solid #0b2447 !important;
+  outline-offset: 2px;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main option {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-tabs {
+  width: min(100%, 560px);
+  box-sizing: border-box;
+  gap: 8px;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-tabs > button,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-seg > button,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-ctas > * {
+  flex: 1 1 0 !important;
+  min-width: 0;
+  text-align: center;
+  justify-content: center;
+  white-space: normal;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-species,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-seg {
+  gap: 6px;
+  border: 0 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-chips {
+  display: grid !important;
+  grid-template-columns: repeat(3,minmax(0,1fr)) !important;
+  gap: 6px !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-chips > .cc-chip,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pcc-rj__f {
+  width: 100% !important;
+  min-height: 36px;
+  height: auto !important;
+  white-space: normal !important;
+  text-align: center;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main div:has(> .pcc-rj__f) {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit,minmax(120px,1fr)) !important;
+  gap: 6px !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-ctas {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 8px !important;
+  width: 100%;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-ctas > * {
+  width: 100% !important;
+  min-height: 42px;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-pgrid,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pcc-cabin-risks__grid,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main #cc-app,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .fit-grid {
+  align-items: stretch !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-pcard {
+  height: 100%;
+  box-sizing: border-box;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-pbtns {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 6px !important;
+  width: 100% !important;
+  margin-top: auto;
+  text-align: center;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .cc-pbtns > a {
+  width: 100% !important;
+  min-height: 38px;
+  height: auto !important;
+  white-space: normal !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .fit-actions {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit,minmax(150px,1fr)) !important;
+  gap: 8px !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .fit-actions > * {
+  width: 100% !important;
+  min-height: 40px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: normal !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have label.chk {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 1px solid #0b2447 !important;
+  border-radius: 6px;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.cc-have figure.fit-view {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid #0b2447 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.pj5-hero :has(> a.pj5-btn):not(main) {
+  display: grid !important;
+  grid-template-columns: repeat(2,minmax(0,240px)) !important;
+  justify-content: center;
+  gap: 10px !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.pj5-hero a.pj5-btn {
+  width: 100% !important;
+  min-height: 44px;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 0 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pj5-chips {
+  display: flex !important;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pj5-chips > button {
+  min-height: 38px !important;
+  height: 38px !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main ul.changes > li > time {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 1px solid #0b2447 !important;
+  border-radius: 5px;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main ul.changes > li::before {
+  background: #0b2447 !important;
+  background-color: #0b2447 !important;
+  background-image: none !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pcc-strict__score[data-level=high],
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pcc-strict__score[data-level=high] *,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main #cardBody p.privacy,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main #cardBody p.privacy *,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.gcard:not(.no-print):not(#card) > ul > li,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.gcard:not(.no-print):not(#card) > ul > li *,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .warn,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .warn * {
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pcc-strict__score[data-level=high],
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main #cardBody p.privacy,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .warn {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  padding: 6px 10px !important;
+  border-radius: 6px;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.gcard:not(.no-print):not(#card) > ul > li,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.gcard:not(.no-print):not(#card) > ul > li * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main section.gcard:not(.no-print):not(#card) > h2 {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+}
+}
