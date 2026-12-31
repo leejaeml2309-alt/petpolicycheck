@@ -942,3 +942,7 @@ html body #pl2-app#pl2-app#pl2-app a.pcmp-book {
   html body #pl2-app#pl2-app#pl2-app .pcmp-rows.is-pub .pcmp-rt:has(.pcmp-book) thead th:nth-child(7) { width: 17% !important; }
 }
 html body #pl2-app#pl2-app#pl2-app a.pcmp-book:hover { background: #efe4cc !important; }
+
+html body #pl2-app#pl2-app#pl2-app a.pcmp-book > .pcmp-book-label {
+  display: inline !important; white-space: normal !important;
+}
