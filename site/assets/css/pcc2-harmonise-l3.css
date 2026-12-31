@@ -520,3 +520,16 @@ html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main #faq
   background: #5a9eaa !important;
 }
 }
+
+/* Existing-carrier tab: result panel and Pro teaser header. */
+@media screen {
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main #fitRes,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main #fitRes::after,
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pcc-pro-station__hd {
+ background: #5a9eaa !important; background-color: #5a9eaa !important; background-image: none !important;
+ color: #0b2447 !important; -webkit-text-fill-color: #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l3.pcc-harmonise-l3 main#main#main .pcc-pro-station__hd *:not(svg):not(svg *) {
+ color: #0b2447 !important; -webkit-text-fill-color: #0b2447 !important;
+}
+}

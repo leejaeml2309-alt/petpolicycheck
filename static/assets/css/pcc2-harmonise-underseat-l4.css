@@ -214,3 +214,23 @@ html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main div.
   text-decoration: underline !important;
 }
 }
+
+/* Remaining first-level verification note and navigation spacing. */
+@media screen {
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.pj7-hero p.verified,
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.pj7-hero p.verified::after:not([data-none]) {
+ background: #d98236 !important; background-color: #d98236 !important; background-image: none !important;
+ color: #0b2447 !important; -webkit-text-fill-color: #0b2447 !important;
+ border-radius: 12px !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main section.pj7-hero p.verified *:not(svg):not(svg *) {
+ color: #0b2447 !important; -webkit-text-fill-color: #0b2447 !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-rel {
+ padding: 12px 16px !important; gap: 8px !important; align-items: center !important; justify-content: center !important;
+ box-sizing: border-box !important; min-height: 56px !important; height: auto !important;
+}
+html:root:root:root body.pcc2-theme.pcc2-l4.pcc-harmonise-l4 main#main#main nav.ppc-prod-subnav {
+ padding: 12px 16px !important;
+}
+}

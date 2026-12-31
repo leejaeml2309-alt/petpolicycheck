@@ -1,10 +1,10 @@
 /* Trains station on the USA guide: the train block takes Line 6 rose. */
 @media screen {
 html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train),
-html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) ::after {
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train)::after {
   background: #dd7698 !important; background-color: #dd7698 !important; background-image: none !important; border-radius: 12px;
 }
-html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) ::after {
+html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train)::after {
   background: #dd7698 !important; background-color: #dd7698 !important; background-image: none !important;
 }
 html:root:root:root body.pcc2-theme main#main#main section.bp-section:has(> h2#train) aside.ppc-pro-banner,
