@@ -15,7 +15,7 @@
       },
       "rabies_vaccine": {
         "required": null,
-        "as_stated": "Approved countries are in three groups. | Group 2 (recognised by DAFF as rabies-free) includes Japan, Hawaii, Guam, Iceland and Singapore. | Group 3 (rabies present but well controlled) includes the United States except Hawaii and Guam, Canada, the United Kingdom, listed EU member states, and South Korea. | Animals from a non-approved origin must first reside 180 days in an approved country.",
+        "as_stated": "Group 1: New Zealand, Norfolk Island and the Cocos (Keeling) Islands (cats only from the Cocos (Keeling) Islands). Cats and dogs from New Zealand do not need an import permit and have no quarantine period if they meet the standard conditions. | Approved countries are in three groups. | Group 2 (recognised by DAFF as rabies-free) includes Japan, Hawaii, Guam, Iceland and Singapore. | Group 3 (rabies present but well controlled) includes the United States except Hawaii and Guam, Canada, the United Kingdom, listed EU member states, and South Korea. | Animals from a non-approved origin must first reside 180 days in an approved country.",
         "standard": null,
         "applies_to": null,
         "timings": [
@@ -260,14 +260,14 @@
       },
       "titer_test": {
         "required": null,
-        "as_stated": "Cats ≥3 months: vet certificate (EN/FR) showing current rabies vaccination, OR 6-month residence in a rabies-free country, OR RNATT. <3 months: no restrictions.",
+        "as_stated": "Cats 3 months or older: a veterinary certificate (English or French) showing a current rabies vaccination. From a country recognised as free of rabies, the alternative is a veterinary certificate stating that the cat has been in the exporting country since birth or for at least 6 months immediately before shipment to Canada, plus documentation from the competent government authority stating that rabies has not occurred in the country of origin for at least 6 months immediately before shipment. The rabies antibody test (RNATT) is not a general alternative: it applies only to a documented medical exemption, with a written request that includes an Application for Permit to Import. Under 3 months: proof of the cat's age is required. Rabies certificate validity: the duration of immunity written on the certificate; otherwise it is considered valid for 1 year from the date of vaccination. For a departure from the United States, USDA APHIS says the certificate must prove vaccination within 3 years of importation into Canada.",
         "standard": null,
         "applies_to": "Cats",
         "timings": [],
         "entries": [
           {
             "species": "cats",
-            "as_stated": "Cats ≥3 months: vet certificate (EN/FR) showing current rabies vaccination, OR 6-month residence in a rabies-free country, OR RNATT. <3 months: no restrictions.",
+            "as_stated": "Cats 3 months or older: a veterinary certificate (English or French) showing a current rabies vaccination. From a country recognised as free of rabies, the alternative is a veterinary certificate stating that the cat has been in the exporting country since birth or for at least 6 months immediately before shipment to Canada, plus documentation from the competent government authority stating that rabies has not occurred in the country of origin for at least 6 months immediately before shipment. The rabies antibody test (RNATT) is not a general alternative: it applies only to a documented medical exemption, with a written request that includes an Application for Permit to Import. Under 3 months: proof of the cat's age is required. Rabies certificate validity: the duration of immunity written on the certificate; otherwise it is considered valid for 1 year from the date of vaccination. For a departure from the United States, USDA APHIS says the certificate must prove vaccination within 3 years of importation into Canada.",
             "applies_to": "Cats",
             "timings": []
           }
@@ -385,7 +385,7 @@
       {
         "section": "Cats",
         "topic": "Rabies",
-        "as_stated": "Cats ≥3 months: vet certificate (EN/FR) showing current rabies vaccination, OR 6-month residence in a rabies-free country, OR RNATT. <3 months: no restrictions."
+        "as_stated": "Cats 3 months or older: a veterinary certificate (English or French) showing a current rabies vaccination. From a country recognised as free of rabies, the alternative is a veterinary certificate stating that the cat has been in the exporting country since birth or for at least 6 months immediately before shipment to Canada, plus documentation from the competent government authority stating that rabies has not occurred in the country of origin for at least 6 months immediately before shipment. The rabies antibody test (RNATT) is not a general alternative: it applies only to a documented medical exemption, with a written request that includes an Application for Permit to Import. Under 3 months: proof of the cat's age is required. Rabies certificate validity: the duration of immunity written on the certificate; otherwise it is considered valid for 1 year from the date of vaccination. For a departure from the United States, USDA APHIS says the certificate must prove vaccination within 3 years of importation into Canada."
       },
       {
         "section": "Cats",
@@ -512,7 +512,7 @@
       },
       "titer_test": {
         "required": null,
-        "as_stated": "Required only from third countries that are not listed in Annex I or Annex II of Implementing Regulation (EU) 2026/636: sample at least 30 days after vaccination, result at least 0.5 IU/ml from an EU-designated lab, then wait 3 months from the sample date. | The United States, Canada, Mexico and Great Britain are listed (no titer). | South Korea does not appear on that Commission list. | Commission list | A dog imported from a third country may enter only if it has at least one adult tooth (Code rural L236-1). | Minimum practical age from a listed country is about 15 weeks (12 weeks + 21 days). | From a titer country the ministry FAQ example is about 198 days (12 weeks + 30 days + 3 months). | Ministry FAQ · F35788 | Same identification, rabies, listed/unlisted titer and certificate/passport rules as for dogs. | The United States is listed in Annex II of Implementing Regulation (EU) 2026/636 — no rabies titer.",
+        "as_stated": "Required only from third countries that are not listed in Annex I or Annex II of Implementing Regulation (EU) 2026/636: sample at least 30 days after vaccination, result at least 0.5 IU/ml from an EU-designated lab, and the sample must be taken not less than 90 days before the date of issue of the animal health certificate. | The United States, Canada, Mexico and Great Britain are listed (no titer). | South Korea does not appear on that Commission list. | Commission list | A dog imported from a third country may enter only if it has at least one adult tooth (Code rural L236-1). | Minimum practical age from a listed country is about 15 weeks (12 weeks + 21 days). | From a titer country the ministry FAQ example is about 198 days (12 weeks + 30 days + 3 months). | Ministry FAQ · F35788 | Same identification, rabies, listed/unlisted titer and certificate/passport rules as for dogs. | The United States is listed in Annex II of Implementing Regulation (EU) 2026/636 — no rabies titer.",
         "standard": null,
         "applies_to": null,
         "timings": [
@@ -526,7 +526,7 @@
             "value": 3,
             "unit": "months",
             "as_stated": "3 months",
-            "context": "ter vaccination, result at least 0.5 IU/ml from an EU-designated lab, then wait 3 months from the sample date."
+            "context": "ter vaccination, result at least 0.5 IU/ml from an EU-designated lab, and the sample must be taken not less than 90 days before the date of issue of the animal health certificate."
           },
           {
             "value": 21,
@@ -574,7 +574,7 @@
         "entries": [
           {
             "species": "dogs_and_cats",
-            "as_stated": "Required only from third countries that are not listed in Annex I or Annex II of Implementing Regulation (EU) 2026/636: sample at least 30 days after vaccination, result at least 0.5 IU/ml from an EU-designated lab, then wait 3 months from the sample date. | The United States, Canada, Mexico and Great Britain are listed (no titer). | South Korea does not appear on that Commission list. | Commission list | A dog imported from a third country may enter only if it has at least one adult tooth (Code rural L236-1). | Minimum practical age from a listed country is about 15 weeks (12 weeks + 21 days). | From a titer country the ministry FAQ example is about 198 days (12 weeks + 30 days + 3 months). | Ministry FAQ · F35788 | Same identification, rabies, listed/unlisted titer and certificate/passport rules as for dogs.",
+            "as_stated": "Required only from third countries that are not listed in Annex I or Annex II of Implementing Regulation (EU) 2026/636: sample at least 30 days after vaccination, result at least 0.5 IU/ml from an EU-designated lab, and the sample must be taken not less than 90 days before the date of issue of the animal health certificate. | The United States, Canada, Mexico and Great Britain are listed (no titer). | South Korea does not appear on that Commission list. | Commission list | A dog imported from a third country may enter only if it has at least one adult tooth (Code rural L236-1). | Minimum practical age from a listed country is about 15 weeks (12 weeks + 21 days). | From a titer country the ministry FAQ example is about 198 days (12 weeks + 30 days + 3 months). | Ministry FAQ · F35788 | Same identification, rabies, listed/unlisted titer and certificate/passport rules as for dogs.",
             "applies_to": "Dogs; Cats",
             "timings": [
               {
@@ -587,7 +587,7 @@
                 "value": 3,
                 "unit": "months",
                 "as_stated": "3 months",
-                "context": "ter vaccination, result at least 0.5 IU/ml from an EU-designated lab, then wait 3 months from the sample date."
+                "context": "ter vaccination, result at least 0.5 IU/ml from an EU-designated lab, and the sample must be taken not less than 90 days before the date of issue of the animal health certificate."
               },
               {
                 "value": 21,
@@ -752,7 +752,7 @@
       {
         "section": "Dogs",
         "topic": "Rabies blood test (titer)",
-        "as_stated": "Required only from third countries that are not listed in Annex I or Annex II of Implementing Regulation (EU) 2026/636: sample at least 30 days after vaccination, result at least 0.5 IU/ml from an EU-designated lab, then wait 3 months from the sample date. The United States, Canada, Mexico and Great Britain are listed (no titer). South Korea does not appear on that Commission list. Commission list"
+        "as_stated": "Required only from third countries that are not listed in Annex I or Annex II of Implementing Regulation (EU) 2026/636: sample at least 30 days after vaccination, result at least 0.5 IU/ml from an EU-designated lab, and the sample must be taken not less than 90 days before the date of issue of the animal health certificate. The United States, Canada, Mexico and Great Britain are listed (no titer). South Korea does not appear on that Commission list. Commission list"
       },
       {
         "section": "Dogs",
@@ -929,7 +929,7 @@
       },
       "titer_test": {
         "required": null,
-        "as_stated": "Dogs: Depends on the third country you are coming from. | Dogs: Not required from territories listed in Annex I or Annex II of Implementing Regulation (EU) 2026/636 (the United States, Canada, Mexico and Great Britain are listed). | Dogs: Required from unlisted countries, including South Korea: sample at least 30 days after vaccination, result at least 0.5 IU/ml at an EU-designated lab, then a 3-month wait from the sample date. | Dogs: Commission list | Dogs and cats: The same EU identification, rabies, listed/unlisted titer, certificate or passport, and declaration rules as for dogs. | The United States is listed in Annex II of Implementing Regulation (EU) 2026/636 — no rabies titer.",
+        "as_stated": "Dogs: Depends on the third country you are coming from. | Dogs: Not required from territories listed in Annex I or Annex II of Implementing Regulation (EU) 2026/636 (the United States, Canada, Mexico and Great Britain are listed). | Dogs: Required from unlisted countries, including South Korea: sample at least 30 days after vaccination, result at least 0.5 IU/ml at an EU-designated lab, and the sample must be taken not less than 90 days before the date of issue of the animal health certificate. | Dogs: Commission list | Dogs and cats: The same EU identification, rabies, listed/unlisted titer, certificate or passport, and declaration rules as for dogs. | The United States is listed in Annex II of Implementing Regulation (EU) 2026/636 — no rabies titer.",
         "standard": null,
         "applies_to": null,
         "timings": [
@@ -943,7 +943,7 @@
         "entries": [
           {
             "species": "dogs",
-            "as_stated": "Depends on the third country you are coming from. | Not required from territories listed in Annex I or Annex II of Implementing Regulation (EU) 2026/636 (the United States, Canada, Mexico and Great Britain are listed). | Required from unlisted countries, including South Korea: sample at least 30 days after vaccination, result at least 0.5 IU/ml at an EU-designated lab, then a 3-month wait from the sample date. | Commission list",
+            "as_stated": "Depends on the third country you are coming from. | Not required from territories listed in Annex I or Annex II of Implementing Regulation (EU) 2026/636 (the United States, Canada, Mexico and Great Britain are listed). | Required from unlisted countries, including South Korea: sample at least 30 days after vaccination, result at least 0.5 IU/ml at an EU-designated lab, and the sample must be taken not less than 90 days before the date of issue of the animal health certificate. | Commission list",
             "applies_to": "Dogs",
             "timings": [
               {
@@ -1052,7 +1052,7 @@
       {
         "section": "Dogs",
         "topic": "Rabies blood test (titer)",
-        "as_stated": "Depends on the third country you are coming from. Not required from territories listed in Annex I or Annex II of Implementing Regulation (EU) 2026/636 (the United States, Canada, Mexico and Great Britain are listed). Required from unlisted countries, including South Korea: sample at least 30 days after vaccination, result at least 0.5 IU/ml at an EU-designated lab, then a 3-month wait from the sample date. Commission list"
+        "as_stated": "Depends on the third country you are coming from. Not required from territories listed in Annex I or Annex II of Implementing Regulation (EU) 2026/636 (the United States, Canada, Mexico and Great Britain are listed). Required from unlisted countries, including South Korea: sample at least 30 days after vaccination, result at least 0.5 IU/ml at an EU-designated lab, and the sample must be taken not less than 90 days before the date of issue of the animal health certificate. Commission list"
       },
       {
         "section": "Dogs",
@@ -1194,7 +1194,7 @@
       },
       "import_permit": {
         "required": true,
-        "as_stated": "Advance No Objection Certificate (NOC) required at least 7 days (SOP flowcharts: 7 working days) before departure via CBIC's ATITHI 2.0 portal. Processing charge: INR 1,000 paid through Bharatkosh. Airlines must not board the pet without a valid Advance NOC. Non-transfer-of-residence imports require a DGFT import license first.",
+        "as_stated": "Advance No Objection Certificate (NOC) required at least 7 days (SOP flowcharts: 7 working days) before departure via CBIC's ATITHI 2.0 portal. Processing charge: INR 1,000 paid through Bharatkosh. Airlines must not board the pet without a valid Advance NOC. Non-transfer-of-residence imports require a DGFT import license first. Our advice, not an official rule: submit the Advance NOC application at least 7 working days before embarkation.",
         "standard": null,
         "applies_to": null,
         "timings": [
@@ -1251,7 +1251,7 @@
       {
         "id": "transfer_of_residence",
         "label": "Transfer of residence (baggage rules, up to 2 pets after 2 years abroad)",
-        "summary": "Apply for Advance NOC on ATITHI 2.0 at least 7 days before departure (INR 1,000 via Bharatkosh)."
+        "summary": "Apply for Advance NOC on ATITHI 2.0 at least 7 days before departure (INR 1,000 via Bharatkosh). Our advice, not an official rule: at least 7 working days before embarkation."
       },
       {
         "id": "non_transfer_dgft",
@@ -1390,7 +1390,7 @@
       },
       "titer_test": {
         "required": null,
-        "as_stated": "Dogs and cats: Required only when the pet comes from a territory or non-EU country that is not listed in Annex I or Annex II of Implementing Regulation (EU) 2026/636. | Dogs and cats: The blood sample is taken at least 30 days after the primary vaccination, the result must be at least 0.5 IU/ml from an EU-designated laboratory, and the animal may enter only after 3 months from the sample date. | Dogs and cats: The United States, Canada, Mexico, Great Britain and Japan are listed (no titer). | Dogs and cats: South Korea does not appear on that Commission list. | Dogs and cats: Commission listing (confirmed 10 November 2026) | Dogs and cats: Italy does not use the optional derogation that would let unvaccinated or not-yet-protected puppies enter. | Dogs and cats: The ministry prohibits entry of dogs, cats and ferrets younger than 12 weeks that have not been vaccinated against rabies, and of animals aged between 12 and 16 weeks that have been vaccinated but have not yet completed the 21-day validity wait. | Dogs and cats: The practical minimum age from a listed country is therefore about 15 weeks (12 weeks plus 21 days). | Dogs and cats: From an unlisted country the wait after the titer sample adds 3 months. | Dogs and cats: The same identification, rabies, listed/unlisted titer, certificate or passport, accompaniment and age rules apply to cats (and ferrets) as to dogs. | Cats: Ministry of Health · | The United States is listed in Annex II of Implementing Regulation (EU) 2026/636 — no rabies titer. | Canada is listed — no rabies titer. | Japan is listed — no rabies titer for entry to the EU. | The Republic of Korea (South Korea) does not appear in Annex I or Annex II on the Commission listing page last confirmed on 10 November 2026. | Pets coming from Korea need a rabies antibody titration (sample at least 30 days after vaccination, result at least 0.5 IU/ml at an EU-designated laboratory) and a 3-month wait from the sample date, plus the EU animal health certificate and declaration.",
+        "as_stated": "Dogs and cats: Required only when the pet comes from a territory or non-EU country that is not listed in Annex I or Annex II of Implementing Regulation (EU) 2026/636. | Dogs and cats: The blood sample is taken at least 30 days after the primary vaccination, the result must be at least 0.5 IU/ml from an EU-designated laboratory, and the sample must be taken not less than 90 days before the date of issue of the animal health certificate. | Dogs and cats: The United States, Canada, Mexico, Great Britain and Japan are listed (no titer). | Dogs and cats: South Korea does not appear on that Commission list. | Dogs and cats: Commission listing (confirmed 10 November 2026) | Dogs and cats: Italy does not use the optional derogation that would let unvaccinated or not-yet-protected puppies enter. | Dogs and cats: The ministry prohibits entry of dogs, cats and ferrets younger than 12 weeks that have not been vaccinated against rabies, and of animals aged between 12 and 16 weeks that have been vaccinated but have not yet completed the 21-day validity wait. | Dogs and cats: The practical minimum age from a listed country is therefore about 15 weeks (12 weeks plus 21 days). | Dogs and cats: From an unlisted country, the titer sample must be taken not less than 90 days before the date of issue of the animal health certificate. | Dogs and cats: The same identification, rabies, listed/unlisted titer, certificate or passport, accompaniment and age rules apply to cats (and ferrets) as to dogs. | Cats: Ministry of Health · | The United States is listed in Annex II of Implementing Regulation (EU) 2026/636 — no rabies titer. | Canada is listed — no rabies titer. | Japan is listed — no rabies titer for entry to the EU. | The Republic of Korea (South Korea) does not appear in Annex I or Annex II on the Commission listing page last confirmed on 10 November 2026. | Pets coming from Korea need a rabies antibody titration (sample at least 30 days after vaccination, result at least 0.5 IU/ml at an EU-designated laboratory) with a sample taken not less than 90 days before the date of issue of the animal health certificate, plus the EU animal health certificate and declaration.",
         "standard": null,
         "applies_to": null,
         "timings": [
@@ -1404,7 +1404,7 @@
             "value": 3,
             "unit": "months",
             "as_stated": "3 months",
-            "context": "0.5 IU/ml from an EU-designated laboratory, and the animal may enter only after 3 months from the sample date."
+            "context": "0.5 IU/ml from an EU-designated laboratory, and the sample must be taken not less than 90 days before the date of issue of the animal health certificate."
           },
           {
             "value": 21,
@@ -1428,7 +1428,7 @@
             "value": 3,
             "unit": "months",
             "as_stated": "3 months",
-            "context": "From an unlisted country the wait after the titer sample adds 3 months."
+            "context": "From an unlisted country, the titer sample must be taken not less than 90 days before the date of issue of the animal health certificate."
           },
           {
             "value": 30,
@@ -1440,7 +1440,7 @@
         "entries": [
           {
             "species": "dogs_and_cats",
-            "as_stated": "Required only when the pet comes from a territory or non-EU country that is not listed in Annex I or Annex II of Implementing Regulation (EU) 2026/636. | The blood sample is taken at least 30 days after the primary vaccination, the result must be at least 0.5 IU/ml from an EU-designated laboratory, and the animal may enter only after 3 months from the sample date. | The United States, Canada, Mexico, Great Britain and Japan are listed (no titer). | South Korea does not appear on that Commission list. | Commission listing (confirmed 10 November 2026) | Italy does not use the optional derogation that would let unvaccinated or not-yet-protected puppies enter. | The ministry prohibits entry of dogs, cats and ferrets younger than 12 weeks that have not been vaccinated against rabies, and of animals aged between 12 and 16 weeks that have been vaccinated but have not yet completed the 21-day validity wait. | The practical minimum age from a listed country is therefore about 15 weeks (12 weeks plus 21 days). | From an unlisted country the wait after the titer sample adds 3 months. | The same identification, rabies, listed/unlisted titer, certificate or passport, accompaniment and age rules apply to cats (and ferrets) as to dogs.",
+            "as_stated": "Required only when the pet comes from a territory or non-EU country that is not listed in Annex I or Annex II of Implementing Regulation (EU) 2026/636. | The blood sample is taken at least 30 days after the primary vaccination, the result must be at least 0.5 IU/ml from an EU-designated laboratory, and the sample must be taken not less than 90 days before the date of issue of the animal health certificate. | The United States, Canada, Mexico, Great Britain and Japan are listed (no titer). | South Korea does not appear on that Commission list. | Commission listing (confirmed 10 November 2026) | Italy does not use the optional derogation that would let unvaccinated or not-yet-protected puppies enter. | The ministry prohibits entry of dogs, cats and ferrets younger than 12 weeks that have not been vaccinated against rabies, and of animals aged between 12 and 16 weeks that have been vaccinated but have not yet completed the 21-day validity wait. | The practical minimum age from a listed country is therefore about 15 weeks (12 weeks plus 21 days). | From an unlisted country, the titer sample must be taken not less than 90 days before the date of issue of the animal health certificate. | The same identification, rabies, listed/unlisted titer, certificate or passport, accompaniment and age rules apply to cats (and ferrets) as to dogs.",
             "applies_to": "Dogs; Cats",
             "timings": [
               {
@@ -1453,7 +1453,7 @@
                 "value": 3,
                 "unit": "months",
                 "as_stated": "3 months",
-                "context": "0.5 IU/ml from an EU-designated laboratory, and the animal may enter only after 3 months from the sample date."
+                "context": "0.5 IU/ml from an EU-designated laboratory, and the sample must be taken not less than 90 days before the date of issue of the animal health certificate."
               },
               {
                 "value": 21,
@@ -1477,7 +1477,7 @@
                 "value": 3,
                 "unit": "months",
                 "as_stated": "3 months",
-                "context": "From an unlisted country the wait after the titer sample adds 3 months."
+                "context": "From an unlisted country, the titer sample must be taken not less than 90 days before the date of issue of the animal health certificate."
               }
             ]
           },
@@ -1489,7 +1489,7 @@
           },
           {
             "species": null,
-            "as_stated": "The United States is listed in Annex II of Implementing Regulation (EU) 2026/636 — no rabies titer. | Canada is listed — no rabies titer. | Japan is listed — no rabies titer for entry to the EU. | The Republic of Korea (South Korea) does not appear in Annex I or Annex II on the Commission listing page last confirmed on 10 November 2026. | Pets coming from Korea need a rabies antibody titration (sample at least 30 days after vaccination, result at least 0.5 IU/ml at an EU-designated laboratory) and a 3-month wait from the sample date, plus the EU animal health certificate and declaration.",
+            "as_stated": "The United States is listed in Annex II of Implementing Regulation (EU) 2026/636 — no rabies titer. | Canada is listed — no rabies titer. | Japan is listed — no rabies titer for entry to the EU. | The Republic of Korea (South Korea) does not appear in Annex I or Annex II on the Commission listing page last confirmed on 10 November 2026. | Pets coming from Korea need a rabies antibody titration (sample at least 30 days after vaccination, result at least 0.5 IU/ml at an EU-designated laboratory) with a sample taken not less than 90 days before the date of issue of the animal health certificate, plus the EU animal health certificate and declaration.",
             "applies_to": null,
             "timings": [
               {
@@ -1670,7 +1670,7 @@
       {
         "section": "Dogs",
         "topic": "Rabies titer",
-        "as_stated": "Required only when the pet comes from a territory or non-EU country that is not listed in Annex I or Annex II of Implementing Regulation (EU) 2026/636. The blood sample is taken at least 30 days after the primary vaccination, the result must be at least 0.5 IU/ml from an EU-designated laboratory, and the animal may enter only after 3 months from the sample date. The United States, Canada, Mexico, Great Britain and Japan are listed (no titer). South Korea does not appear on that Commission list. Commission listing (confirmed 10 November 2026)"
+        "as_stated": "Required only when the pet comes from a territory or non-EU country that is not listed in Annex I or Annex II of Implementing Regulation (EU) 2026/636. The blood sample is taken at least 30 days after the primary vaccination, the result must be at least 0.5 IU/ml from an EU-designated laboratory, and the sample must be taken not less than 90 days before the date of issue of the animal health certificate. The United States, Canada, Mexico, Great Britain and Japan are listed (no titer). South Korea does not appear on that Commission list. Commission listing (confirmed 10 November 2026)"
       },
       {
         "section": "Dogs",
@@ -1685,7 +1685,7 @@
       {
         "section": "Dogs",
         "topic": "Minimum age",
-        "as_stated": "Italy does not use the optional derogation that would let unvaccinated or not-yet-protected puppies enter. The ministry prohibits entry of dogs, cats and ferrets younger than 12 weeks that have not been vaccinated against rabies, and of animals aged between 12 and 16 weeks that have been vaccinated but have not yet completed the 21-day validity wait. The practical minimum age from a listed country is therefore about 15 weeks (12 weeks plus 21 days). From an unlisted country the wait after the titer sample adds 3 months."
+        "as_stated": "Italy does not use the optional derogation that would let unvaccinated or not-yet-protected puppies enter. The ministry prohibits entry of dogs, cats and ferrets younger than 12 weeks that have not been vaccinated against rabies, and of animals aged between 12 and 16 weeks that have been vaccinated but have not yet completed the 21-day validity wait. The practical minimum age from a listed country is therefore about 15 weeks (12 weeks plus 21 days). From an unlisted country, the titer sample must be taken not less than 90 days before the date of issue of the animal health certificate."
       },
       {
         "section": "Dogs",
@@ -1720,7 +1720,7 @@
       {
         "section": "From South Korea",
         "topic": null,
-        "as_stated": "The Republic of Korea (South Korea) does not appear in Annex I or Annex II on the Commission listing page last confirmed on 10 November 2026. Pets coming from Korea need a rabies antibody titration (sample at least 30 days after vaccination, result at least 0.5 IU/ml at an EU-designated laboratory) and a 3-month wait from the sample date, plus the EU animal health certificate and declaration."
+        "as_stated": "The Republic of Korea (South Korea) does not appear in Annex I or Annex II on the Commission listing page last confirmed on 10 November 2026. Pets coming from Korea need a rabies antibody titration (sample at least 30 days after vaccination, result at least 0.5 IU/ml at an EU-designated laboratory) with a sample taken not less than 90 days before the date of issue of the animal health certificate, plus the EU animal health certificate and declaration."
       },
       {
         "section": "From another EU country, or from an Annex I territory",
@@ -1797,7 +1797,7 @@
       },
       "waiting_period": {
         "required": null,
-        "as_stated": "Notify AQS at the expected port of entry at least 40 days before arrival, online through NACCS (or by e-mail if you cannot use NACCS). | Import is only through designated airports and seaports. | In principle, a notification submitted less than 40 days before arrival is not accepted.",
+        "as_stated": "Notify AQS at the expected port of entry at least 40 days before arrival. While NACCS is suspended, use the prescribed forms and submit them in writing to the AQS office responsible for the airport or seaport you plan to use. | Import is only through designated airports and seaports. | In principle, a notification submitted less than 40 days before arrival is not accepted.",
         "standard": null,
         "applies_to": null,
         "timings": [
@@ -1805,7 +1805,7 @@
             "value": 40,
             "unit": "days",
             "as_stated": "40 days",
-            "context": "Notify AQS at the expected port of entry at least 40 days before arrival, online through NACCS (or by e-mail if you cannot use NACCS)."
+            "context": "Notify AQS at the expected port of entry at least 40 days before arrival. While NACCS is suspended, use the prescribed forms and submit them in writing to the AQS office responsible for the airport or seaport you plan to use."
           },
           {
             "value": 40,
@@ -1862,7 +1862,7 @@
       },
       "endorsement": {
         "required": null,
-        "as_stated": "AQS recommends government-endorsed certificates on recommended Form AC, issued by the government authorities of the exporting country.",
+        "as_stated": "A certificate issued by the government authorities of the exporting country is mandatory. Form AC is recommended.",
         "standard": null,
         "applies_to": null,
         "timings": [],
@@ -1924,12 +1924,12 @@
       {
         "section": "Entry rules (AQS)",
         "topic": null,
-        "as_stated": "Notify AQS at the expected port of entry at least 40 days before arrival, online through NACCS (or by e-mail if you cannot use NACCS). Import is only through designated airports and seaports. In principle, a notification submitted less than 40 days before arrival is not accepted."
+        "as_stated": "Notify AQS at the expected port of entry at least 40 days before arrival. While NACCS is suspended, use the prescribed forms and submit them in writing to the AQS office responsible for the airport or seaport you plan to use. Import is only through designated airports and seaports. In principle, a notification submitted less than 40 days before arrival is not accepted."
       },
       {
         "section": "Entry rules (AQS)",
         "topic": null,
-        "as_stated": "Within 10 days before boarding, the animal must have a clinical inspection by a veterinarian, who must also check the microchip number. AQS recommends government-endorsed certificates on recommended Form AC, issued by the government authorities of the exporting country."
+        "as_stated": "Within 10 days before boarding, the animal must have a clinical inspection by a veterinarian, who must also check the microchip number. A certificate issued by the government authorities of the exporting country is mandatory. Form AC is recommended."
       },
       {
         "section": "Entry rules (AQS)",
@@ -2351,7 +2351,7 @@
       },
       "rabies_vaccine": {
         "required": null,
-        "as_stated": "Cats and dogs younger than 90 days, or originating from rabies-free countries, do not require prior rabies vaccination, but they must be microchipped. | APQA points to a separate list of areas designated as rabies-free (that list can change); check the current list before you travel. | This guide does not name individual countries on that list.",
+        "as_stated": "Cats and dogs younger than 90 days, or originating from rabies-free countries, do not require prior rabies vaccination, but they must be microchipped. | APQA points to a separate list of areas designated as rabies-free (that list can change); check the current list before you travel. | The South Korea country guide lists the 59 rabies-free countries and regions in Annex 9 of APQA notice no. 2026-52, in force from 27 November 2026; a country is automatically removed if a rabies outbreak is notified to WOAH.",
         "standard": null,
         "applies_to": "Dogs and cats",
         "timings": [
@@ -2365,7 +2365,7 @@
         "entries": [
           {
             "species": "dogs_and_cats",
-            "as_stated": "Cats and dogs younger than 90 days, or originating from rabies-free countries, do not require prior rabies vaccination, but they must be microchipped. | APQA points to a separate list of areas designated as rabies-free (that list can change); check the current list before you travel. | This guide does not name individual countries on that list.",
+            "as_stated": "Cats and dogs younger than 90 days, or originating from rabies-free countries, do not require prior rabies vaccination, but they must be microchipped. | APQA points to a separate list of areas designated as rabies-free (that list can change); check the current list before you travel. | The South Korea country guide lists the 59 rabies-free countries and regions in Annex 9 of APQA notice no. 2026-52, in force from 27 November 2026; a country is automatically removed if a rabies outbreak is notified to WOAH.",
             "applies_to": "Dogs and cats",
             "timings": [
               {
@@ -2497,7 +2497,7 @@
       {
         "section": "Entry rules (APQA)",
         "topic": null,
-        "as_stated": "Cats and dogs younger than 90 days, or originating from rabies-free countries, do not require prior rabies vaccination, but they must be microchipped. The owner must submit a health certificate issued by the government of the exporting country that states the microchip number and the date of birth. APQA points to a separate list of areas designated as rabies-free (that list can change); check the current list before you travel. This guide does not name individual countries on that list."
+        "as_stated": "Cats and dogs younger than 90 days, or originating from rabies-free countries, do not require prior rabies vaccination, but they must be microchipped. The owner must submit a health certificate issued by the government of the exporting country that states the microchip number and the date of birth. APQA points to a separate list of areas designated as rabies-free (that list can change); check the current list before you travel. The South Korea country guide lists the 59 rabies-free countries and regions in Annex 9 of APQA notice no. 2026-52, in force from 27 November 2026; a country is automatically removed if a rabies outbreak is notified to WOAH."
       },
       {
         "section": "Entry rules (APQA)",
@@ -2664,7 +2664,7 @@
       },
       "titer_test": {
         "required": null,
-        "as_stated": "Required when the pet comes from a territory or non-EU country that is not listed in Annex I or Annex II of Implementing Regulation (EU) 2026/636. | The blood sample is taken at least 30 days after the primary vaccination (MAPA notes that the 30-day wait applies to a primary vaccination; a correctly maintained booster schedule does not restart that wait). | The result must be at least 0.5 IU/ml from an authorised laboratory, and the animal may enter only after 90 days from the sample date. | MAPA states that the minimum age of an animal arriving from a rabies-risk (unlisted) country is therefore 7 months. | The United States, Canada, Mexico, Great Britain and Japan are listed (no titer). | South Korea does not appear on the Commission list. | If an EU-resident pet leaves the Union for an unlisted country and returns, the 90-day wait does not apply when the titer was completed, with a favourable result, before the pet left the EU, and is recorded in the EU pet passport. | MAPA · | The same identification, rabies, listed/unlisted titer, certificate or passport, accompaniment and age rules apply to cats (and ferrets) as to dogs. | The United States is listed in Annex II of Implementing Regulation (EU) 2026/636 — no rabies titer. | Commission listing · | Canada is listed — no rabies titer. | Commission listing · | Japan is listed — no rabies titer for entry to the EU. | The Republic of Korea (South Korea) does not appear in Annex I or Annex II on the Commission listing page last confirmed on 10 November 2026. | Pets coming from Korea need a rabies antibody titration (sample at least 30 days after a primary vaccination, result at least 0.5 IU/ml) and a 90-day wait from the sample date, plus the EU animal health certificate and declaration, presented at least in Spanish. | Commission listing ·",
+        "as_stated": "Required when the pet comes from a territory or non-EU country that is not listed in Annex I or Annex II of Implementing Regulation (EU) 2026/636. | The blood sample is taken at least 30 days after the primary vaccination (MAPA notes that the 30-day wait applies to a primary vaccination; a correctly maintained booster schedule does not restart that wait). | The result must be at least 0.5 IU/ml from an authorised laboratory, and the sample must be taken not less than 90 days before the date of issue of the animal health certificate. | MAPA states that the minimum age of an animal arriving from a rabies-risk (unlisted) country is therefore 7 months. | The United States, Canada, Mexico, Great Britain and Japan are listed (no titer). | South Korea does not appear on the Commission list. | If an EU-resident pet leaves the Union for an unlisted country and returns, the 90-day wait does not apply when the titer was completed, with a favourable result, before the pet left the EU, and is recorded in the EU pet passport. | MAPA · | The same identification, rabies, listed/unlisted titer, certificate or passport, accompaniment and age rules apply to cats (and ferrets) as to dogs. | The United States is listed in Annex II of Implementing Regulation (EU) 2026/636 — no rabies titer. | Commission listing · | Canada is listed — no rabies titer. | Commission listing · | Japan is listed — no rabies titer for entry to the EU. | The Republic of Korea (South Korea) does not appear in Annex I or Annex II on the Commission listing page last confirmed on 10 November 2026. | Pets coming from Korea need a rabies antibody titration (sample at least 30 days after a primary vaccination, result at least 0.5 IU/ml) with a sample taken not less than 90 days before the date of issue of the animal health certificate, plus the EU animal health certificate and declaration, presented at least in Spanish. | Commission listing ·",
         "standard": null,
         "applies_to": null,
         "timings": [
@@ -2684,7 +2684,7 @@
             "value": 90,
             "unit": "days",
             "as_stated": "90 days",
-            "context": "st 0.5 IU/ml from an authorised laboratory, and the animal may enter only after 90 days from the sample date."
+            "context": "st 0.5 IU/ml from an authorised laboratory, and the sample must be taken not less than 90 days before the date of issue of the animal health certificate."
           },
           {
             "value": 7,
@@ -2702,7 +2702,7 @@
             "value": 90,
             "unit": "days",
             "as_stated": "90-day",
-            "context": "at least 30 days after a primary vaccination, result at least 0.5 IU/ml) and a 90-day wait from the sample date, plus the EU animal health certificate and declaratio"
+            "context": "at least 30 days after a primary vaccination, result at least 0.5 IU/ml) with a sample taken not less than 90 days before the date of issue of the animal health certificate, plus the EU animal health certificate and declaratio"
           },
           {
             "value": 30,
@@ -2714,7 +2714,7 @@
         "entries": [
           {
             "species": "dogs_and_cats",
-            "as_stated": "Required when the pet comes from a territory or non-EU country that is not listed in Annex I or Annex II of Implementing Regulation (EU) 2026/636. | The blood sample is taken at least 30 days after the primary vaccination (MAPA notes that the 30-day wait applies to a primary vaccination; a correctly maintained booster schedule does not restart that wait). | The result must be at least 0.5 IU/ml from an authorised laboratory, and the animal may enter only after 90 days from the sample date. | MAPA states that the minimum age of an animal arriving from a rabies-risk (unlisted) country is therefore 7 months. | The United States, Canada, Mexico, Great Britain and Japan are listed (no titer). | South Korea does not appear on the Commission list. | If an EU-resident pet leaves the Union for an unlisted country and returns, the 90-day wait does not apply when the titer was completed, with a favourable result, before the pet left the EU, and is recorded in the EU pet passport. | MAPA · | The same identification, rabies, listed/unlisted titer, certificate or passport, accompaniment and age rules apply to cats (and ferrets) as to dogs.",
+            "as_stated": "Required when the pet comes from a territory or non-EU country that is not listed in Annex I or Annex II of Implementing Regulation (EU) 2026/636. | The blood sample is taken at least 30 days after the primary vaccination (MAPA notes that the 30-day wait applies to a primary vaccination; a correctly maintained booster schedule does not restart that wait). | The result must be at least 0.5 IU/ml from an authorised laboratory, and the sample must be taken not less than 90 days before the date of issue of the animal health certificate. | MAPA states that the minimum age of an animal arriving from a rabies-risk (unlisted) country is therefore 7 months. | The United States, Canada, Mexico, Great Britain and Japan are listed (no titer). | South Korea does not appear on the Commission list. | If an EU-resident pet leaves the Union for an unlisted country and returns, the 90-day wait does not apply when the titer was completed, with a favourable result, before the pet left the EU, and is recorded in the EU pet passport. | MAPA · | The same identification, rabies, listed/unlisted titer, certificate or passport, accompaniment and age rules apply to cats (and ferrets) as to dogs.",
             "applies_to": "Dogs; Cats",
             "timings": [
               {
@@ -2733,7 +2733,7 @@
                 "value": 90,
                 "unit": "days",
                 "as_stated": "90 days",
-                "context": "st 0.5 IU/ml from an authorised laboratory, and the animal may enter only after 90 days from the sample date."
+                "context": "st 0.5 IU/ml from an authorised laboratory, and the sample must be taken not less than 90 days before the date of issue of the animal health certificate."
               },
               {
                 "value": 7,
@@ -2751,14 +2751,14 @@
           },
           {
             "species": null,
-            "as_stated": "The United States is listed in Annex II of Implementing Regulation (EU) 2026/636 — no rabies titer. | Commission listing · | Canada is listed — no rabies titer. | Commission listing · | Japan is listed — no rabies titer for entry to the EU. | The Republic of Korea (South Korea) does not appear in Annex I or Annex II on the Commission listing page last confirmed on 10 November 2026. | Pets coming from Korea need a rabies antibody titration (sample at least 30 days after a primary vaccination, result at least 0.5 IU/ml) and a 90-day wait from the sample date, plus the EU animal health certificate and declaration, presented at least in Spanish. | Commission listing ·",
+            "as_stated": "The United States is listed in Annex II of Implementing Regulation (EU) 2026/636 — no rabies titer. | Commission listing · | Canada is listed — no rabies titer. | Commission listing · | Japan is listed — no rabies titer for entry to the EU. | The Republic of Korea (South Korea) does not appear in Annex I or Annex II on the Commission listing page last confirmed on 10 November 2026. | Pets coming from Korea need a rabies antibody titration (sample at least 30 days after a primary vaccination, result at least 0.5 IU/ml) with a sample taken not less than 90 days before the date of issue of the animal health certificate, plus the EU animal health certificate and declaration, presented at least in Spanish. | Commission listing ·",
             "applies_to": null,
             "timings": [
               {
                 "value": 90,
                 "unit": "days",
                 "as_stated": "90-day",
-                "context": "at least 30 days after a primary vaccination, result at least 0.5 IU/ml) and a 90-day wait from the sample date, plus the EU animal health certificate and declaratio"
+                "context": "at least 30 days after a primary vaccination, result at least 0.5 IU/ml) with a sample taken not less than 90 days before the date of issue of the animal health certificate, plus the EU animal health certificate and declaratio"
               },
               {
                 "value": 30,
@@ -2930,7 +2930,7 @@
       {
         "section": "Dogs",
         "topic": "Rabies titer",
-        "as_stated": "Required when the pet comes from a territory or non-EU country that is not listed in Annex I or Annex II of Implementing Regulation (EU) 2026/636. The blood sample is taken at least 30 days after the primary vaccination (MAPA notes that the 30-day wait applies to a primary vaccination; a correctly maintained booster schedule does not restart that wait). The result must be at least 0.5 IU/ml from an authorised laboratory, and the animal may enter only after 90 days from the sample date. MAPA states that the minimum age of an animal arriving from a rabies-risk (unlisted) country is therefore 7 months. The United States, Canada, Mexico, Great Britain and Japan are listed (no titer). South Korea does not appear on the Commission list. If an EU-resident pet leaves the Union for an unlisted country and returns, the 90-day wait does not apply when the titer was completed, with a favourable result, before the pet left the EU, and is recorded in the EU pet passport. MAPA ·"
+        "as_stated": "Required when the pet comes from a territory or non-EU country that is not listed in Annex I or Annex II of Implementing Regulation (EU) 2026/636. The blood sample is taken at least 30 days after the primary vaccination (MAPA notes that the 30-day wait applies to a primary vaccination; a correctly maintained booster schedule does not restart that wait). The result must be at least 0.5 IU/ml from an authorised laboratory, and the sample must be taken not less than 90 days before the date of issue of the animal health certificate. MAPA states that the minimum age of an animal arriving from a rabies-risk (unlisted) country is therefore 7 months. The United States, Canada, Mexico, Great Britain and Japan are listed (no titer). South Korea does not appear on the Commission list. If an EU-resident pet leaves the Union for an unlisted country and returns, the 90-day wait does not apply when the titer was completed, with a favourable result, before the pet left the EU, and is recorded in the EU pet passport. MAPA ·"
       },
       {
         "section": "Dogs",
@@ -2980,7 +2980,7 @@
       {
         "section": "From South Korea",
         "topic": null,
-        "as_stated": "The Republic of Korea (South Korea) does not appear in Annex I or Annex II on the Commission listing page last confirmed on 10 November 2026. Pets coming from Korea need a rabies antibody titration (sample at least 30 days after a primary vaccination, result at least 0.5 IU/ml) and a 90-day wait from the sample date, plus the EU animal health certificate and declaration, presented at least in Spanish. Commission listing ·"
+        "as_stated": "The Republic of Korea (South Korea) does not appear in Annex I or Annex II on the Commission listing page last confirmed on 10 November 2026. Pets coming from Korea need a rabies antibody titration (sample at least 30 days after a primary vaccination, result at least 0.5 IU/ml) with a sample taken not less than 90 days before the date of issue of the animal health certificate, plus the EU animal health certificate and declaration, presented at least in Spanish. Commission listing ·"
       },
       {
         "section": "From another EU country, or from an Annex I territory",
@@ -3116,14 +3116,14 @@
       },
       "quarantine": {
         "required": null,
-        "as_stated": "Official texts differ between release on arrival and up to 30 days quarantine: confirm in writing with the arrival-airport AQS before departure.",
+        "as_stated": "According to Suvarnabhumi AQS (option C), the animal is released on the arrival date if the documents are complete. The undated DLD document “Requirements for the importation of dogs and cats into the Kingdom of Thailand” (point 8) says quarantine at approved premises for at least 30 days. Our advice, not an official rule: get written confirmation from the quarantine station at your arrival airport.",
         "standard": null,
         "applies_to": null,
         "timings": [
           {
             "value": 30,
             "unit": "days",
-            "as_stated": "release on arrival or up to 30 days",
+            "as_stated": "released on the arrival date if documents are complete (Suvarnabhumi AQS, option C); undated DLD text: quarantine of at least 30 days",
             "context": "Confirm in writing with arrival AQS."
           }
         ],
@@ -3234,7 +3234,7 @@
       },
       "titer_test": {
         "required": null,
-        "as_stated": "Exempt for the 52 MOCCAE low-risk countries (including Australia, UK, Japan, South Korea, Singapore, Spain excl. Ceuta/Melilla, Portugal, Netherlands, Belgium, Austria, Sweden, Switzerland, Ireland, New Zealand, etc.). Mandatory for high-risk countries (including USA, Canada, France, Germany, Italy): RNATT >= 0.5 IU/ml from an accredited laboratory approved by the exporting country's competent authority, sampled >= 21 days after primary/lapsed rabies shot (or immediately after valid booster), valid 365 days if vaccination remains continuous.",
+        "as_stated": "Exempt for the 51 MOCCAE low-risk countries (including Australia, UK, Japan, South Korea, Singapore, Spain excl. Ceuta/Melilla, Portugal, Netherlands, Belgium, Austria, Sweden, Switzerland, Ireland, New Zealand, etc.). Mandatory for high-risk countries (including USA, Canada, France, Germany, Italy): RNATT >= 0.5 IU/ml from an accredited laboratory approved by the exporting country's competent authority, sampled >= 21 days after primary/lapsed rabies shot (or immediately after valid booster), valid 365 days if vaccination remains continuous.",
         "standard": null,
         "applies_to": "Dogs and cats from high-risk countries",
         "timings": [
@@ -3333,7 +3333,7 @@
     "cases": [
       {
         "id": "low_risk_origin",
-        "label": "Arrival from a MOCCAE low-risk country (52 listed countries)",
+        "label": "Arrival from a MOCCAE low-risk country (51 listed countries)",
         "summary": "Min age 12 weeks, microchip, rabies + core vaccines, parasite treatment <=14 days, MOCCAE import permit (AED 200), no RNATT required."
       },
       {
@@ -3346,7 +3346,7 @@
       "MOCCAE electronic import permit mandatory before travel: AED 200/pet, valid 90 days, issued in 1 working day; max 2 pets/person/year.",
       "Arrival release permit fee: AED 500 per dog, AED 250 per cat.",
       "Permanent microchip + valid rabies & core vaccines + internal/external parasite treatment within 14 days prior to shipment.",
-      "RNATT >= 0.5 IU/ml mandatory from high-risk countries (exempt for MOCCAE's 52 low-risk countries).",
+      "RNATT >= 0.5 IU/ml mandatory from high-risk countries (exempt for MOCCAE's 51 low-risk countries).",
       "16 dog breeds banned from import (except certified service/emotional support/medical dogs); Bengal & Serval cats need 5th-generation pedigree.",
       "Transport per IATA Live Animals Regulations; all flights terminating in Dubai (DXB) on Emirates require manifested cargo via Emirates SkyCargo."
     ],
@@ -4308,7 +4308,7 @@
     "id": "austria",
     "name": "Austria",
     "page_url": "https://petpolicycheck.com/countries/austria.html",
-    "scope_as_stated": "Austria applies the EU pet travel rules in force since 22 April 2026 (Regulations (EU) 2026/131, 2026/705 and 2026/636). Dogs and cats need a microchip, a valid rabies vaccination and an EU pet passport or EU animal health certificate; from unlisted countries such as South Korea a rabies titer test and a 3-month (90-day) wait apply; minimum age 16 weeks. Checked 24 December 2026 against bavg.gv.at and the European Commission.",
+    "scope_as_stated": "Austria applies the EU pet travel rules in force since 22 April 2026 (Regulations (EU) 2026/131, 2026/705 and 2026/636). Dogs and cats need a microchip, a valid rabies vaccination and an EU pet passport or EU animal health certificate; from unlisted countries such as South Korea a rabies titer test and a 3-month (90-day) wait apply; minimum age 15 weeks from a listed country, and 7 months when the titer is required. Checked 24 December 2026 against bavg.gv.at and the European Commission.",
     "requirements_keys": [
       "microchip",
       "rabies_vaccine",
@@ -4397,7 +4397,7 @@
     "requirements_from_pcc_fees_rules": "pcc_fees_rules_destinations_NZ",
     "cases": [
       "Category 1 — Australia (incl. Norfolk Island & Cocos/Keeling): no import permit by air, no 10-day quarantine, no rabies vaccine/RNATT, 5 working days MPI notice",
-      "Category 2 — Rabies-free (Japan, Singapore, Hawaii, Iceland, Fiji, etc.): 6-month official pre-export ID check, MPI import permit (30 working days), govt-sealed crate, 10-day quarantine at AKL or CHC",
+      "Category 2 — Rabies-free (Japan, Singapore, Hawaii, Iceland, Fiji, etc.): 6-month official pre-export ID check, MPI import permit (30 working days), govt-sealed crate, 10-day quarantine at AKL or CHC Hawaii appears in both the Category 2 and Category 3 tables of Schedule 9 of MPI-STD-SAA (13 May 2026). Our advice, not an official rule: for a pet from Hawaii, follow Category 3 (rabies vaccination and titer test) until MPI clarifies this.",
       "Category 3 — Rabies absent or well-controlled (USA, Canada, UK, EU, South Korea, UAE, etc.): 6-month official pre-export ID check, rabies vaccine ≥6 months (primary), RNATT ≥0.5 IU/mL (3–12 months before shipment under 2026 IHS), dog disease panel, MPI import permit, 10-day quarantine at AKL or CHC",
       "Non-categorised countries: direct import prohibited"
     ],
@@ -4556,7 +4556,7 @@
     "id": "CR",
     "name": "Costa Rica",
     "page_url": "/countries/costa-rica.html",
-    "scope_as_stated": "Costa Rica (SENASA) asks for an official health certificate: from the United States, a certificate issued by a USDA-accredited veterinarian and endorsed by USDA APHIS, which accepts digital endorsement through VEHCS. Dogs and cats are examined within 2 weeks of departure and treated against internal and external parasites within 15 days before export; dogs and cats over 3 months need a valid rabies vaccine. A pet travelling with its owner in the cabin or as checked baggage needs no prior import permit, and SENASA publishes no quarantine and no rabies antibody test for entry from the United States. For the return, Costa Rica is not on the CDC high-risk list, but USDA APHIS lists Costa Rica as affected by screwworm, so every dog needs a screwworm certificate issued within 5 days before shipment.",
+    "scope_as_stated": "Costa Rica (SENASA) asks for an official health certificate: from the United States, a certificate issued by a USDA-accredited veterinarian and endorsed by USDA APHIS, which accepts digital endorsement through VEHCS. Dogs and cats are examined within 2 weeks of departure and treated against internal and external parasites within 15 days before export; The SENASA instruction says treatment within the 15 days prior to exportation. A SENASA news item says treatment within the 15 days before arrival in Costa Rica. Our advice, not an official rule: treat within the 15 days before arrival. dogs and cats over 3 months need a valid rabies vaccine. A pet travelling with its owner in the cabin or as checked baggage needs no prior import permit, and SENASA publishes no quarantine and no rabies antibody test for entry from the United States. For the return, Costa Rica is not on the CDC high-risk list, but USDA APHIS lists Costa Rica as affected by screwworm, so every dog needs a screwworm certificate issued within 5 days before shipment.",
     "requirements_keys": [
       "microchip",
       "rabies_vaccine",

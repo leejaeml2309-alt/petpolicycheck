@@ -103,7 +103,7 @@
     "FR": {
       "name": "France (EU rules)",
       "wait": 0,
-      "note": "From a listed third country such as the United States, Canada, Mexico or Great Britain: no titer; wait at least 21 days after the primary rabies vaccination. From an unlisted country (e.g. South Korea): sample at least 30 days after vaccination, ≥0.5 IU/ml, then wait 3 months.",
+      "note": "From a listed third country such as the United States, Canada, Mexico or Great Britain: no titer; wait at least 21 days after the primary rabies vaccination. From an unlisted country (e.g. South Korea): sample at least 30 days after vaccination, ≥0.5 IU/ml, and the sample must be taken not less than 90 days before the date of issue of the animal health certificate. Service-Public (fiche F35788) says the rabies antibody test must be done at least 3 months before the date of arrival in France. Safety margin we suggest, not an official rule: plan so that the animal health certificate is not issued before the later of the blood-sample date plus 90 days and the blood-sample date plus 3 calendar months. Arrival cannot be before the certificate is issued.",
       "titer_required": {
         "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; not required from the US, Canada, Mexico, Great Britain",
         "verified": true,
@@ -118,7 +118,7 @@
       },
       "wait_after_sample_days": {
         "value": 90,
-        "verified": "3 months from the sample date, only when a titer is required",
+        "verified": "sample not less than 90 days before the date of issue of the animal health certificate, only when a titer is required",
         "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
         "checked": "2026-11-10"
       },
@@ -150,7 +150,7 @@
     "DE": {
       "name": "Germany (EU rules)",
       "wait": 0,
-      "note": "From a listed third country such as the United States, Canada, Mexico or Great Britain: no titer; wait at least 21 days after the primary rabies vaccination. From an unlisted country (e.g. South Korea): sample at least 30 days after vaccination, ≥0.5 IU/ml, then wait 3 months.",
+      "note": "From a listed third country such as the United States, Canada, Mexico or Great Britain: no titer; wait at least 21 days after the primary rabies vaccination. From an unlisted country (e.g. South Korea): sample at least 30 days after vaccination, ≥0.5 IU/ml, and the sample must be taken not less than 90 days before the date of issue of the animal health certificate.",
       "titer_required": {
         "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; not required from the US, Canada, Mexico, Great Britain",
         "verified": true,
@@ -165,7 +165,7 @@
       },
       "wait_after_sample_days": {
         "value": 90,
-        "verified": "3 months from the sample date, only when a titer is required",
+        "verified": "sample not less than 90 days before the date of issue of the animal health certificate, only when a titer is required",
         "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
         "checked": "2026-11-10"
       },
@@ -197,7 +197,7 @@
     "IT": {
       "name": "Italy (EU rules)",
       "wait": 0,
-      "note": "From a listed third country such as the United States, Canada, Mexico or Great Britain: no titer; wait at least 21 days after the primary rabies vaccination. From an unlisted country (e.g. South Korea): sample at least 30 days after vaccination, ≥0.5 IU/ml, then wait 3 months.",
+      "note": "From a listed third country such as the United States, Canada, Mexico or Great Britain: no titer; wait at least 21 days after the primary rabies vaccination. From an unlisted country (e.g. South Korea): sample at least 30 days after vaccination, ≥0.5 IU/ml, and the sample must be taken not less than 90 days before the date of issue of the animal health certificate.",
       "titer_required": {
         "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; not required from the US, Canada, Mexico, Great Britain",
         "verified": true,
@@ -212,7 +212,7 @@
       },
       "wait_after_sample_days": {
         "value": 90,
-        "verified": "3 months from the sample date, only when a titer is required",
+        "verified": "sample not less than 90 days before the date of issue of the animal health certificate, only when a titer is required",
         "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
         "checked": "2026-11-11"
       },
@@ -244,7 +244,7 @@
     "ES": {
       "name": "Spain (EU rules)",
       "wait": 0,
-      "note": "From a listed third country such as the United States, Canada, Mexico or Great Britain: no titer; wait at least 21 days after the primary rabies vaccination. From an unlisted country (e.g. South Korea): sample at least 30 days after vaccination, ≥0.5 IU/ml, then wait 3 months.",
+      "note": "From a listed third country such as the United States, Canada, Mexico or Great Britain: no titer; wait at least 21 days after the primary rabies vaccination. From an unlisted country (e.g. South Korea): sample at least 30 days after vaccination, ≥0.5 IU/ml, and the sample must be taken not less than 90 days before the date of issue of the animal health certificate. MAPA says entry is authorised only once 90 days have passed since the blood sample. Safety margin we suggest, not an official rule: plan so that the animal health certificate is not issued before the later of the blood-sample date plus 90 days and the blood-sample date plus 3 calendar months. Arrival cannot be before the certificate is issued.",
       "titer_required": {
         "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; not required from the US, Canada, Mexico, Great Britain",
         "verified": true,
@@ -259,7 +259,7 @@
       },
       "wait_after_sample_days": {
         "value": 90,
-        "verified": "3 months from the sample date, only when a titer is required",
+        "verified": "sample not less than 90 days before the date of issue of the animal health certificate, only when a titer is required",
         "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
         "checked": "2026-11-11"
       },
@@ -306,7 +306,7 @@
       },
       "wait_after_sample_days": {
         "value": 90,
-        "verified": "3 months from the sample date, only when a titer is required",
+        "verified": "sample not less than 90 days before the date of issue of the animal health certificate, only when a titer is required",
         "source": "https://food.ec.europa.eu/animals/live-animal-movements/dogs-cats-and-ferrets/listing-territories-and-non-eu-countries_en",
         "checked": "2026-11-10"
       },
@@ -351,7 +351,7 @@
         "checked": "2026-11-10"
       },
       "wait_after_sample_days": {
-        "value": 90,
+        "value": "3 calendar months from the date the blood sample was taken, only when a titer is required",
         "verified": "3 months from sample date, only when required",
         "source": "https://www.gov.uk/bring-pet-to-great-britain/rabies-blood-tests",
         "checked": "2026-11-10"
@@ -434,15 +434,15 @@
     "CA": {
       "name": "Canada (CFIA)",
       "wait": 0,
-      "note": "Personal dogs: rabies certificate. Cats 3 months or older: rabies certificate, or RNATT, or 6-month residence in a rabies-free country.",
+      "note": "Personal dogs: rabies certificate. Cats 3 months or older: a veterinary certificate (English or French) showing a current rabies vaccination. From a country recognised as free of rabies, the alternative is a veterinary certificate stating that the cat has been in the exporting country since birth or for at least 6 months immediately before shipment to Canada, plus documentation from the competent government authority stating that rabies has not occurred in the country of origin for at least 6 months immediately before shipment. The rabies antibody test (RNATT) is not a general alternative: it applies only to a documented medical exemption, with a written request that includes an Application for Permit to Import. Under 3 months: proof of the cat's age is required. Rabies certificate validity: the duration of immunity written on the certificate; otherwise it is considered valid for 1 year from the date of vaccination. For a departure from the United States, USDA APHIS says the certificate must prove vaccination within 3 years of importation into Canada.",
       "titer_required": {
-        "value": "dogs: no; cats: optional alternative to a rabies certificate",
+        "value": "dogs: no; cats: RNATT only for a documented medical exemption with a permit application, not a general alternative",
         "verified": true,
         "source": "https://inspection.canada.ca/en/importing-food-plants-animals/pets",
         "checked": "2026-11-06"
       },
       "threshold_iu_ml": {
-        "value": "Dogs: no titer required. Cats 3 months or older: a titer is only an optional alternative; for the medical-exemption route CFIA requires an RNATT (FAVN) of at least 0.5 IU/ml, taken within the 6 months before entry and at least 30 days after any previous rabies vaccination.",
+        "value": "Dogs: no titer required. Cats 3 months or older: a titer is not a general alternative; for the medical-exemption route CFIA requires an RNATT (FAVN) of at least 0.5 IU/ml, taken within the 6 months before entry and at least 30 days after any previous rabies vaccination.",
         "verified": true,
         "source": "https://inspection.canada.ca/en/node/7059",
         "checked": "2026-12-15 09:39 KST"
@@ -769,7 +769,7 @@
     "PT": {
       "name": "Portugal (EU rules)",
       "wait": 0,
-      "note": "From a listed third country such as the United States, Canada, Mexico or Great Britain: no titer; wait at least 21 days after the primary rabies vaccination. From an unlisted country (e.g. South Korea): sample at least 30 days after vaccination, ≥0.5 IU/ml, then travel only 90 days after the sample date (DGAV).",
+      "note": "From a listed third country such as the United States, Canada, Mexico or Great Britain: no titer; wait at least 21 days after the primary rabies vaccination. From an unlisted country (e.g. South Korea): sample at least 30 days after vaccination, ≥0.5 IU/ml, sample not less than 90 days before the date of issue of the animal health certificate. The DGAV says circulation can only take place 90 days after the blood sample, and its November 2026 prospectus says animals can only travel 90 days after the date of collection. Safety margin we suggest, not an official rule: plan so that the animal health certificate is not issued before the later of the blood-sample date plus 90 days and the blood-sample date plus 3 calendar months. Arrival cannot be before the certificate is issued.",
       "titer_required": {
         "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; not required from the US, Canada, Mexico, Great Britain",
         "verified": true,
@@ -808,7 +808,7 @@
     "CH": {
       "name": "Switzerland (EU-equivalent rules)",
       "wait": 0,
-      "note": "From the EU or a low-risk third country such as the United States, Canada, Great Britain or Japan: no titer. From a rabies-risk country such as South Korea: titer required, entry at least 3 months after the sample, and FSVO permit for direct flights.",
+      "note": "From the EU or a low-risk third country such as the United States, Canada, Great Britain or Japan: no titer. From a rabies-risk country such as South Korea: titer required, sample taken 90 days before importation, and FSVO permit for direct flights.",
       "titer_required": {
         "value": "conditional: only from rabies-risk countries not listed by the FSVO (South Korea is not listed)",
         "verified": true,
@@ -847,7 +847,7 @@
     "NL": {
       "name": "Netherlands (EU rules)",
       "wait": 0,
-      "note": "From the EU or a listed third country such as the United States, Canada, Great Britain or Japan: no titer; minimum age 15 weeks. From an unlisted country such as South Korea: titer required, travel at least 90 days after the sample, minimum age 7 months.",
+      "note": "From the EU or a listed third country such as the United States, Canada, Great Britain or Japan: no titer; minimum age 15 weeks. From an unlisted country such as South Korea: titer required, sample not less than 90 days before the date of issue of the animal health certificate, minimum age 7 months. The NVWA says the animal can travel to the EU from a country outside the EU only from 90 days after the blood sample. Safety margin we suggest, not an official rule: plan so that the animal health certificate is not issued before the later of the blood-sample date plus 90 days and the blood-sample date plus 3 calendar months. Arrival cannot be before the certificate is issued.",
       "titer_required": {
         "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; South Korea is not listed",
         "verified": true,
@@ -886,7 +886,7 @@
     "IE": {
       "name": "Ireland (EU rules)",
       "wait": 0,
-      "note": "From the EU or a listed third country such as the United States, Canada, Great Britain or Japan: no titer; minimum age in practice 15 weeks. From an unlisted country such as South Korea: titer required, travel 3 months after the sample. Dogs: tapeworm treatment 24 to 120 hours before arrival unless coming directly from Finland, Malta, Norway or Northern Ireland.",
+      "note": "From the EU or a listed third country such as the United States, Canada, Great Britain or Japan: no titer; minimum age in practice 15 weeks. From an unlisted country such as South Korea: titer required, sample not less than 90 days before the date of issue of the animal health certificate. Dogs: tapeworm treatment 24 to 120 hours before arrival unless coming directly from Finland, Malta, Norway or Northern Ireland. The DAFM says that, if the blood test is successful, the animal must wait three months from the date of the blood draw before it can travel to the EU, including Ireland. Safety margin we suggest, not an official rule: plan so that the animal health certificate is not issued before the later of the blood-sample date plus 90 days and the blood-sample date plus 3 calendar months. Arrival cannot be before the certificate is issued.",
       "titer_required": {
         "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; South Korea is not listed",
         "verified": true,
@@ -926,7 +926,7 @@
     "GR": {
       "name": "Greece (EU rules)",
       "wait": 0,
-      "note": "From the EU or a listed third country such as the United States, Canada, Great Britain or Japan: no titer; minimum age 15 weeks. From an unlisted country such as South Korea: titer required, sample not less than 90 days before the certificate is issued, minimum age 7 months.",
+      "note": "From the EU or a listed third country such as the United States, Canada, Great Britain or Japan: no titer; minimum age 15 weeks. From an unlisted country such as South Korea: titer required, sample not less than 90 days before the certificate is issued, minimum age 7 months. Greek ministerial circular 3382/100752 of 17 September 2015 counts at least 3 months before the date of the non-commercial movement. Safety margin we suggest, not an official rule: plan so that the animal health certificate is not issued before the later of the blood-sample date plus 90 days and the blood-sample date plus 3 calendar months. Arrival cannot be before the certificate is issued.",
       "titer_required": {
         "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; South Korea is not listed",
         "verified": true,
@@ -965,7 +965,7 @@
     "AT": {
       "name": "Austria (EU rules)",
       "wait": 0,
-      "note": "From the EU or a listed third country such as the United States, Canada, Great Britain or Japan: no titer; minimum age 16 weeks. From an unlisted country such as South Korea: titer required, blood sample at least 30 days after vaccination and at least 3 months (90 days) before departure, minimum age 7 months.",
+      "note": "From the EU or a listed third country such as the United States, Canada, Great Britain or Japan: no titer; minimum age 15 weeks from a listed country, and 7 months when the titer is required. From an unlisted country such as South Korea: titer required, blood sample at least 30 days after vaccination and not less than 90 days before the date of issue of the animal health certificate, minimum age 7 months. The BAVG says the blood sample must be taken at least three months before the animal is moved from the third country, and Austrian customs says at least three months before the start of the journey. Safety margin we suggest, not an official rule: plan so that the animal health certificate is not issued before the later of the blood-sample date plus 90 days and the blood-sample date plus 3 calendar months. Arrival cannot be before the certificate is issued.",
       "titer_required": {
         "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; South Korea is not listed",
         "verified": true,
@@ -1004,7 +1004,7 @@
     "BE": {
       "name": "Belgium (EU rules)",
       "wait": 0,
-      "note": "From the EU or a listed third country such as the United States, Canada, Great Britain or Japan: no titer; minimum age 15 weeks. From an unlisted country such as South Korea: titer required, travel at least 90 days after the sample, minimum age 7 months.",
+      "note": "From the EU or a listed third country such as the United States, Canada, Great Britain or Japan: no titer; minimum age 15 weeks. From an unlisted country such as South Korea: titer required, sample not less than 90 days before the date of issue of the animal health certificate, minimum age 7 months. The AFSCA says the pet can travel to Belgium only 90 days after a blood sample taken outside the EU, and the FPS Public Health says a period of three months is required before returning to Belgium. Safety margin we suggest, not an official rule: plan so that the animal health certificate is not issued before the later of the blood-sample date plus 90 days and the blood-sample date plus 3 calendar months. Arrival cannot be before the certificate is issued.",
       "titer_required": {
         "value": "conditional: only from third countries not listed in Annex I/II of (EU) 2026/636; South Korea is not listed",
         "verified": true,
@@ -1059,7 +1059,7 @@
     "NZ": {
       "name": "New Zealand",
       "wait": "3 to 12 months before shipment (2026 IHS; primary rabies vaccine ≥6 months before shipment; 2021 IHS allowed 3–24 months until 1 April 2027)",
-      "note": "Required for Category 3 countries (USA, Canada, UK, EU, South Korea, UAE, etc.). Not required for Category 1 (Australia) or Category 2 rabies-free countries (Japan, Singapore, Hawaii, Iceland, Fiji) meeting residency rules.",
+      "note": "Required for Category 3 countries (USA, Canada, UK, EU, South Korea, UAE, etc.). Not required for Category 1 (Australia) or Category 2 rabies-free countries (Japan, Singapore, Hawaii, Iceland, Fiji) meeting residency rules. Hawaii appears in both the Category 2 and Category 3 tables of Schedule 9 of MPI-STD-SAA (13 May 2026). Our advice, not an official rule: for a pet from Hawaii, follow Category 3 (rabies vaccination and titer test) until MPI clarifies this.",
       "titer_required": true,
       "threshold_iu_ml": 0.5,
       "wait_after_sample_days": 90,
@@ -1136,8 +1136,8 @@
     "HK": {
       "name": "Hong Kong (AFCD)",
       "titer_required": false,
-      "note": "No from Group I and Group II (incl. continental U.S. and Hawaii); Yes from Group IIIA (RNATT >= 0.5 IU/mL). Hong Kong is excluded from the CDC high-risk entry \"China (excluding Hong Kong, Macau, and Taiwan)\".",
-      "required_for_entry": "No from Group I and Group II (incl. continental U.S. and Hawaii); Yes from Group IIIA (RNATT >= 0.5 IU/mL)",
+      "note": "No from Group I (incl. Hawaii) and Group II (incl. continental U.S.); Yes from Group IIIA (RNATT >= 0.5 IU/mL). Hong Kong is excluded from the CDC high-risk entry \"China (excluding Hong Kong, Macau, and Taiwan)\".",
+      "required_for_entry": "No from Group I (incl. Hawaii) and Group II (incl. continental U.S.); Yes from Group IIIA (RNATT >= 0.5 IU/mL)",
       "required_for_us_return_foreign_vaccinated": false,
       "slug": "hong-kong",
       "page": "/countries/hong-kong.html",

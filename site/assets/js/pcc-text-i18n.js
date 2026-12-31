@@ -56,13 +56,13 @@ window.PCC_TEXT_I18N = {
     "ja": "3か月以上：有効な狂犬病予防接種証明書（免疫期間が明記されていない場合は、予防接種から1年間有効）",
     "ko": "생후 3개월 이상: 유효한 광견병 예방접종 증명서 (면역 지속 기간 미기재 시 접종일로부터 1년 유효)"
   },
-  "3 months or older: valid rabies vaccination certificate (if no duration of immunity is stated, valid 1 year from vaccination), or for cats from rabies-free countries a veterinary certificate of 6-month residence": {
-    "fr": "3 mois ou plus : certificat de vaccination antirabique valide (si aucune durée d’immunité n’est indiquée, valide 1 an à compter de la vaccination), ou pour les chats venant de pays indemnes de rage un certificat vétérinaire de résidence de 6 mois",
-    "de": "3 Monate oder älter: gültiger Tollwutimpfpass (falls keine Immunitätsdauer angegeben ist, 1 Jahr ab Impfung gültig) oder für Katzen aus tollwutfreien Ländern eine tierärztliche Bescheinigung über einen 6-monatigen Aufenthalt",
-    "es": "3 meses o más: certificado de vacunación antirrábica válido (si no se indica la duración de la inmunidad, válido durante 1 año a partir de la vacunación) o, en el caso de los gatos procedentes de países libres de rabia, un certificado veterinario de residencia de 6 meses.",
-    "it": "3 mesi o più: certificato di vaccinazione antirabbica valido (se non è indicata la durata dell'immunità, valido per 1 anno dalla vaccinazione) o, per i gatti provenienti da Paesi indenni da rabbia, certificato veterinario attestante 6 mesi di residenza",
-    "ja": "3か月以上：有効な狂犬病ワクチン接種証明書（免疫期間が明記されていない場合は、ワクチン接種から1年間有効）、または狂犬病のない国からの猫の場合は6か月間の居住を証明する獣医証明書",
-    "ko": "생후 3개월 이상: 유효한 광견병 예방접종 증명서 (면역 지속 기간 미기재 시 접종일로부터 1년 유효) 또는 광견병 청정국 출발 반려묘의 경우 6개월 거주 수의사 증명서"
+  "3 months or older: valid rabies vaccination certificate (if no duration of immunity is stated, valid 1 year from vaccination), or for cats from rabies-free countries a veterinary certificate stating that the cat has been in the exporting country since birth or for at least 6 months immediately before shipment, plus documentation from the competent government authority stating that rabies has not occurred in the country of origin for at least 6 months immediately before shipment": {
+    "fr": "3 mois ou plus : certificat de vaccination antirabique valide (si aucune durée d’immunité n’est indiquée, valide 1 an à compter de la vaccination), ou pour les chats venant de pays indemnes de rage un certificat vétérinaire indiquant que le chat se trouve dans le pays exportateur depuis sa naissance ou depuis au moins 6 mois immédiatement avant l’expédition, ainsi qu’un document de l’autorité gouvernementale compétente attestant qu’aucun cas de rage n’est survenu dans le pays d’origine pendant au moins les 6 mois précédant immédiatement l’expédition",
+    "de": "3 Monate oder älter: gültiger Tollwutimpfpass (falls keine Immunitätsdauer angegeben ist, 1 Jahr ab Impfung gültig) oder für Katzen aus tollwutfreien Ländern eine tierärztliche Bescheinigung, dass die Katze seit der Geburt oder mindestens 6 Monate unmittelbar vor dem Versand im Ausfuhrland war, sowie ein Dokument der zuständigen Regierungsbehörde, dass im Herkunftsland mindestens 6 Monate unmittelbar vor dem Versand keine Tollwut aufgetreten ist",
+    "es": "3 meses o más: certificado de vacunación antirrábica válido (si no se indica la duración de la inmunidad, válido durante 1 año a partir de la vacunación) o, en el caso de los gatos procedentes de países libres de rabia, un certificado veterinario que indique que el gato ha estado en el país exportador desde su nacimiento o durante al menos 6 meses inmediatamente antes del envío, junto con documentación de la autoridad gubernamental competente que indique que no se ha producido rabia en el país de origen durante al menos los 6 meses inmediatamente anteriores al envío.",
+    "it": "3 mesi o più: certificato di vaccinazione antirabbica valido (se non è indicata la durata dell'immunità, valido per 1 anno dalla vaccinazione) o, per i gatti provenienti da Paesi indenni da rabbia, un certificato veterinario che attesti che il gatto si trova nel Paese esportatore dalla nascita o da almeno 6 mesi immediatamente prima della spedizione, insieme a un documento dell’autorità governativa competente che attesti che nel Paese di origine non si sono verificati casi di rabbia per almeno 6 mesi immediatamente prima della spedizione",
+    "ja": "3か月以上：有効な狂犬病ワクチン接種証明書（免疫期間が明記されていない場合は、ワクチン接種から1年間有効）、または狂犬病のない国からの猫の場合は、猫が出生時から、または出荷直前の少なくとも6か月間輸出国にいたことを示す獣医師の証明書と、出荷直前の少なくとも6か月間、原産国で狂犬病が発生していないことを示す権限ある政府当局の文書",
+    "ko": "생후 3개월 이상: 유효한 광견병 예방접종 증명서 (면역 지속 기간 미기재 시 접종일로부터 1년 유효) 또는 광견병 청정국에서 출발하는 고양이의 경우, 고양이가 출생 때부터 또는 반출 직전 최소 6개월 동안 수출국에 있었다는 수의사 증명서와 반출 직전 최소 6개월 동안 원산국에서 광견병이 발생하지 않았다는 관할 정부 기관의 문서"
   },
   "44 × 30 × 19 cm; cats in rigid carriers": {
     "fr": "44 × 30 × 19 cm ; chats en caisses rigides",
@@ -136,13 +136,13 @@ window.PCC_TEXT_I18N = {
     "ja": "抗体検査結果は採血から24か月間有効です",
     "ko": "항체가 검사 결과는 채혈일로부터 24개월간 유효합니다"
   },
-  "Apply for export inspection at least 14 days before the export date (NACCS recommended, or e-mail).": {
-    "fr": "Demander l’inspection à l’export au moins 14 jours avant la date d’export (NACCS recommandé, ou e-mail).",
-    "de": "Beantragen Sie die Ausfuhrkontrolle mindestens 14 Tage vor dem Ausfuhrdatum (NACCS empfohlen oder per E-Mail).",
-    "es": "Solicite la inspección de exportación al menos 14 días antes de la fecha de exportación (se recomienda NACCS o correo electrónico).",
-    "it": "Presentare domanda di ispezione per l'esportazione almeno 14 giorni prima della data di esportazione (si consiglia NACCS o e-mail).",
-    "ja": "輸出日の少なくとも14日前までに輸出検査を申請してください（NACCS推奨、またはEメール）。",
-    "ko": "수출일 최소 14일 전 수출 검역 신청 (NACCS 권장 또는 이메일)."
+  "Apply for export inspection at least 14 days before the export date. While NACCS is suspended, use the prescribed forms and submit them in writing to the AQS office responsible for the airport or seaport you plan to use.": {
+    "fr": "Demander l’inspection à l’export au moins 14 jours avant la date d’export. Pendant la suspension de NACCS, utilisez les formulaires prescrits et remettez-les par écrit au bureau de l’AQS compétent pour l’aéroport ou le port prévu.",
+    "de": "Beantragen Sie die Ausfuhrkontrolle mindestens 14 Tage vor dem Ausfuhrdatum. Während der Aussetzung von NACCS verwenden Sie die vorgeschriebenen Formulare und reichen Sie diese schriftlich bei der für den geplanten Flughafen oder Hafen zuständigen AQS-Stelle ein.",
+    "es": "Solicite la inspección de exportación al menos 14 días antes de la fecha de exportación. Durante la suspensión de NACCS, utilice los formularios prescritos y preséntelos por escrito en la oficina de AQS competente para el aeropuerto o puerto previsto.",
+    "it": "Presentare domanda di ispezione per l'esportazione almeno 14 giorni prima della data di esportazione. Durante la sospensione di NACCS, utilizzare i moduli prescritti e presentarli per iscritto all’ufficio AQS competente per l’aeroporto o il porto previsto.",
+    "ja": "輸出日の少なくとも14日前までに輸出検査を申請してください。NACCSの停止中は、所定の様式を使用し、利用予定の空港または港を管轄する動物検疫所へ書面で提出してください。",
+    "ko": "수출일 최소 14일 전 수출 검역 신청. NACCS 중단 기간에는 지정된 양식을 사용하여 이용 예정인 공항이나 항만을 관할하는 AQS 사무소에 서면으로 제출하십시오."
   },
   "Appointment required for CFIA endorsement; book with as much notice as possible.": {
     "fr": "Rendez-vous requis pour le visa de l’ACIA ; réserver le plus tôt possible.",
@@ -385,13 +385,13 @@ window.PCC_TEXT_I18N = {
     "ja": "客室：柔らかい側面で、完全に閉じることができ、通気がよく、噛み破りや漏れがないこと。最大40 × 25 × 23 cm（長さ × 幅 × 高さ）。貨物室：IATA規則に準拠した脱走防止容器。最大サイズは航空機の機種によって異なります。",
     "ko": "기내: 완전히 닫히고 통풍이 잘되며 물림·누수 방지 기능이 있는 소프트 이동장, 최대 40 × 25 × 23 cm (길이×너비×높이). 위탁: IATA 규정을 충족하는 탈출 방지 용기, 최대 규격은 기종에 따라 다릅니다."
   },
-  "Cats 3 months or older: vet certificate (English or French) showing current rabies vaccination, OR 6-month residence in a rabies-free country, OR RNATT. Under 3 months: no restrictions.": {
-    "fr": "Chats de 3 mois ou plus : certificat vétérinaire (anglais ou français) attestant une vaccination antirabique en cours de validité, OU résidence de 6 mois dans un pays indemne de rage, OU RNATT. Moins de 3 mois : aucune restriction.",
-    "de": "Katzen ab 3 Monaten: Tierärztliches Gesundheitszeugnis (in englischer oder französischer Sprache) mit Nachweis einer aktuellen Tollwutimpfung ODER eines 6-monatigen Aufenthalts in einem tollwutfreien Land ODER eines RNATT. Unter 3 Monaten: keine Einschränkungen.",
-    "es": "Gatos de 3 meses o más: certificado veterinario (en inglés o francés) que acredite la vacunación antirrábica vigente, O 6 meses de residencia en un país libre de rabia, O RNATT. Menos de 3 meses: sin restricciones.",
-    "it": "Gatti di età pari o superiore a 3 mesi: certificato veterinario (in inglese o francese) attestante l'avvenuta vaccinazione antirabbica, OPPURE 6 mesi di residenza in un Paese indenne da rabbia, OPPURE RNATT. Meno di 3 mesi: nessuna restrizione.",
-    "ja": "3か月以上の猫：現在の狂犬病ワクチン接種を証明する獣医証明書（英語またはフランス語）、または狂犬病のない国での6か月の居住、またはRNATT。3か月未満：制限なし。",
-    "ko": "생후 3개월 이상 반려묘: 유효한 광견병 예방접종이 기재된 수의사 증명서(영어 또는 프랑스어) 또는 광견병 청정국 6개월 거주 증명 또는 RNATT. 생후 3개월 미만: 제한 없음."
+  "Cats 3 months or older: a veterinary certificate (English or French) showing a current rabies vaccination. From a country recognised as free of rabies, the alternative is a veterinary certificate stating that the cat has been in the exporting country since birth or for at least 6 months immediately before shipment to Canada, plus documentation from the competent government authority stating that rabies has not occurred in the country of origin for at least 6 months immediately before shipment. The rabies antibody test (RNATT) is not a general alternative: it applies only to a documented medical exemption, with a written request that includes an Application for Permit to Import. Under 3 months: proof of the cat's age is required. Rabies certificate validity: the duration of immunity written on the certificate; otherwise it is considered valid for 1 year from the date of vaccination. For a departure from the United States, USDA APHIS says the certificate must prove vaccination within 3 years of importation into Canada.": {
+    "fr": "Chats de 3 mois ou plus : certificat vétérinaire (en anglais ou en français) attestant une vaccination antirabique en cours de validité. Depuis un pays reconnu indemne de rage, l'alternative est un certificat vétérinaire indiquant que le chat se trouve dans le pays exportateur depuis sa naissance ou depuis au moins 6 mois immédiatement avant l'expédition vers le Canada, accompagné d'un document de l'autorité gouvernementale compétente attestant que la rage n'est pas survenue dans le pays d'origine pendant au moins les 6 mois immédiatement avant l'expédition. Le titrage des anticorps antirabiques (RNATT) n'est pas une alternative générale : il ne vaut que pour une dérogation médicale documentée, avec une demande écrite comprenant une demande de permis d'importation. Moins de 3 mois : une preuve de l'âge du chat est exigée. Validité du certificat antirabique : la durée d'immunité inscrite sur le certificat ; sinon, il est considéré comme valable 1 an à partir de la date de vaccination. Pour un départ des États-Unis, l'USDA APHIS indique que le certificat doit prouver une vaccination dans les 3 ans précédant l'importation au Canada.",
+    "de": "Katzen ab 3 Monaten: tierärztliche Bescheinigung (Englisch oder Französisch) über eine gültige Tollwutimpfung. Aus einem als tollwutfrei anerkannten Land ist die Alternative eine tierärztliche Bescheinigung, dass die Katze seit der Geburt oder mindestens 6 Monate unmittelbar vor dem Versand nach Kanada im Ausfuhrland war, plus ein Dokument der zuständigen Regierungsbehörde, dass im Herkunftsland mindestens 6 Monate unmittelbar vor dem Versand keine Tollwut aufgetreten ist. Der Tollwut-Antikörpertest (RNATT) ist keine allgemeine Alternative: Er gilt nur für eine dokumentierte medizinische Ausnahme, mit einem schriftlichen Antrag, der einen Antrag auf Einfuhrgenehmigung enthält. Unter 3 Monaten: Ein Altersnachweis der Katze ist erforderlich. Gültigkeit der Tollwutbescheinigung: die auf der Bescheinigung angegebene Immunitätsdauer; sonst gilt sie 1 Jahr ab dem Impfdatum. Bei Abreise aus den USA gibt USDA APHIS an, dass die Bescheinigung eine Impfung innerhalb von 3 Jahren vor der Einfuhr nach Kanada nachweisen muss.",
+    "es": "Gatos de 3 meses o más: certificado veterinario (en inglés o francés) que acredite una vacunación antirrábica vigente. Desde un país reconocido como libre de rabia, la alternativa es un certificado veterinario que indique que el gato ha estado en el país exportador desde su nacimiento o durante al menos 6 meses inmediatamente antes del envío a Canadá, junto con documentación de la autoridad gubernamental competente que indique que no se ha producido rabia en el país de origen durante al menos los 6 meses inmediatamente anteriores al envío. La prueba de anticuerpos antirrábicos (RNATT) no es una alternativa general: solo se aplica a una exención médica documentada, con una solicitud escrita que incluya una solicitud de permiso de importación. Menos de 3 meses: se exige una prueba de la edad del gato. Validez del certificado antirrábico: la duración de la inmunidad escrita en el certificado; si no, se considera válido durante 1 año desde la fecha de vacunación. Para una salida desde Estados Unidos, USDA APHIS indica que el certificado debe probar una vacunación dentro de los 3 años anteriores a la importación a Canadá.",
+    "it": "Gatti di 3 mesi o più: certificato veterinario (in inglese o francese) che attesti una vaccinazione antirabbica in corso di validità. Da un paese riconosciuto indenne da rabbia, l'alternativa è un certificato veterinario che dichiari che il gatto si trova nel paese esportatore dalla nascita o da almeno 6 mesi immediatamente prima della spedizione verso il Canada, accompagnato da documentazione dell'autorità governativa competente che dichiari che la rabbia non si è verificata nel paese di origine per almeno 6 mesi immediatamente prima della spedizione. Il test degli anticorpi antirabbici (RNATT) non è un'alternativa generale: vale solo per una deroga medica documentata, con una richiesta scritta che includa una domanda di permesso di importazione. Meno di 3 mesi: è richiesta una prova dell'età del gatto. Validità del certificato antirabbico: la durata dell'immunità scritta sul certificato; altrimenti è considerato valido per 1 anno dalla data di vaccinazione. Per una partenza dagli Stati Uniti, USDA APHIS indica che il certificato deve provare una vaccinazione entro i 3 anni precedenti l'importazione in Canada.",
+    "ja": "生後3か月以上の猫：有効な狂犬病ワクチン接種を示す獣医師の証明書（英語またはフランス語）。狂犬病清浄と認められた国からは、猫が出生時から、またはカナダへの出荷直前の少なくとも6か月間、輸出国にいたことを示す獣医師の証明書と、出荷直前の少なくとも6か月間、原産国で狂犬病が発生していないことを示す権限ある政府当局の文書が代わりになります。狂犬病抗体検査（RNATT）は一般的な代替ではありません。文書化された医学的理由による免除の場合に限り、輸入許可申請書を含む書面の申請が必要です。生後3か月未満：猫の月齢の証明が必要です。狂犬病証明書の有効期間：証明書に記載された免疫期間。記載がない場合は、接種日から1年間有効とみなされます。米国からの出発について、USDA APHISは、カナダへの輸入前3年以内の接種を証明する必要があるとしています。",
+    "ko": "생후 3개월 이상 반려묘: 유효한 광견병 예방접종을 나타내는 수의사 증명서(영어 또는 프랑스어). 광견병 청정국으로 인정된 국가에서는, 고양이가 출생 때부터 또는 캐나다로 보내기 직전 최소 6개월 동안 수출국에 있었다는 수의사 증명서와, 보내기 직전 최소 6개월 동안 원산국에서 광견병이 발생하지 않았다는 관할 정부 기관의 문서가 대안입니다. 광견병 항체 검사(RNATT)는 일반적인 대안이 아닙니다. 문서화된 의학적 사유로 인한 면제에만 해당하며, 수입허가 신청서를 포함한 서면 신청이 필요합니다. 생후 3개월 미만: 고양이 나이 증명이 필요합니다. 광견병 증명서 유효기간: 증명서에 적힌 면역 기간. 적혀 있지 않으면 접종일로부터 1년간 유효한 것으로 봅니다. 미국 출발의 경우 USDA APHIS는 캐나다 수입 전 3년 이내의 접종을 증명해야 한다고 밝힙니다."
   },
   "Cats from the US: no health certificate since 16 Dec 2019; inspection on arrival": {
     "fr": "Chats venant des États-Unis : pas de certificat sanitaire depuis le 16 déc. 2019 ; inspection à l’arrivée",
@@ -473,13 +473,13 @@ window.PCC_TEXT_I18N = {
     "ja": "チェック済み：短頭種の猫（バーミーズ、ペルシャ、ヒマラヤン、エキゾチックショートヘアなど）および短頭種の犬（ボクサー、ブルドッグ、パグ、シーズー、ピットブル、マスティフなど）。",
     "ko": "위탁 불가: 단두종 반려묘(예: 버미즈, 페르시안, 히말라얀, 엑조틱 숏헤어) 및 단두종 반려견(예: 복서, 불독, 퍼그, 시추, 핏불, 마스티프 등)."
   },
-  "Clinical inspection by a veterinarian, with microchip check, within 10 days before boarding; AQS recommends government-endorsed certificates on recommended Form AC.": {
-    "fr": "Inspection clinique par un vétérinaire, avec contrôle de la puce, dans les 10 jours avant l’embarquement ; l’AQS recommande des certificats visés par les autorités sur le formulaire AC recommandé.",
-    "de": "Klinische Untersuchung durch einen Tierarzt, einschließlich Überprüfung des Mikrochips, innerhalb von 10 Tagen vor dem Einsteigen; die AQS empfiehlt von der Regierung anerkannte Bescheinigungen auf dem empfohlenen Formular AC.",
-    "es": "Revisión clínica por parte de un veterinario, con comprobación del microchip, en los 10 días anteriores al embarque. La AQS recomienda certificados aprobados por el Gobierno en el formulario recomendado AC.",
-    "it": "Visita clinica da parte di un veterinario, con controllo del microchip, entro 10 giorni prima dell'imbarco; l'AQS raccomanda certificati approvati dal governo sul modulo AC consigliato.",
-    "ja": "搭乗の10日以内に獣医師による臨床検査（マイクロチップの確認を含む）。AQSは、推奨されるフォームACによる政府承認証明書を推奨しています。",
-    "ko": "탑승 전 10일 이내 수의사 임상 검사 및 마이크로칩 확인 실시; AQS는 권장 양식(Form AC)에 정부 배서를 받은 증명서를 권장합니다."
+  "Clinical inspection by a veterinarian, with microchip check, within 10 days before boarding. A certificate issued by the government authorities of the exporting country is mandatory. Form AC is recommended.": {
+    "fr": "Inspection clinique par un vétérinaire, avec contrôle de la puce, dans les 10 jours avant l’embarquement. Un certificat délivré par les autorités gouvernementales du pays exportateur est obligatoire. Le formulaire AC est recommandé.",
+    "de": "Klinische Untersuchung durch einen Tierarzt, einschließlich Überprüfung des Mikrochips, innerhalb von 10 Tagen vor dem Einsteigen. Eine von den Regierungsbehörden des Ausfuhrlandes ausgestellte Bescheinigung ist vorgeschrieben. Das Formular AC wird empfohlen.",
+    "es": "Revisión clínica por parte de un veterinario, con comprobación del microchip, en los 10 días anteriores al embarque. Es obligatorio un certificado expedido por las autoridades gubernamentales del país exportador. Se recomienda el formulario AC.",
+    "it": "Visita clinica da parte di un veterinario, con controllo del microchip, entro 10 giorni prima dell'imbarco. È obbligatorio un certificato rilasciato dalle autorità governative del paese esportatore. Si consiglia il modulo AC.",
+    "ja": "搭乗の10日以内に獣医師による臨床検査（マイクロチップの確認を含む）。輸出国の政府機関が発行する証明書が必須です。フォームACの使用が推奨されています。",
+    "ko": "탑승 전 10일 이내 수의사 임상 검사 및 마이크로칩 확인 실시. 수출국 정부 기관이 발행한 증명서가 필수입니다. Form AC 양식을 권장합니다."
   },
   "Clinical inspection within 10 days before boarding": {
     "fr": "Inspection clinique dans les 10 jours avant l’embarquement",
@@ -1145,13 +1145,13 @@ window.PCC_TEXT_I18N = {
     "ja": "非商業目的の移動に対する輸入許可はありません。",
     "ko": "비상업적 이동 시 수입 허가가 필요하지 않습니다."
   },
-  "No import permit; advance notification to AQS at the port of entry at least 40 days before arrival (NACCS or e-mail). Notification under 40 days is in principle not accepted.": {
-    "fr": "Aucun permis d’importation ; notification préalable à l’AQS du port d’entrée au moins 40 jours avant l’arrivée (NACCS ou e-mail). Une notification à moins de 40 jours n’est en principe pas acceptée.",
-    "de": "Keine Einfuhrgenehmigung; Vorabmitteilung an die AQS am Einfuhrhafen mindestens 40 Tage vor der Ankunft (NACCS oder E-Mail). Eine Mitteilung, die weniger als 40 Tage im Voraus erfolgt, wird grundsätzlich nicht akzeptiert.",
-    "es": "Sin permiso de importación; notificación previa a AQS en el puerto de entrada al menos 40 días antes de la llegada (NACCS o correo electrónico). En principio, no se aceptan notificaciones con menos de 40 días de antelación.",
-    "it": "Nessuna licenza di importazione; notifica preventiva all'AQS presso il porto di ingresso almeno 40 giorni prima dell'arrivo (NACCS o e-mail). In linea di principio, le notifiche effettuate con meno di 40 giorni di anticipo non sono accettate.",
-    "ja": "輸入許可証は不要です。到着の少なくとも40日前までに、AQSに到着港への事前通知（NACCSまたは電子メール）が必要です。原則として、40日未満の通知は受け付けられません。",
-    "ko": "수입 허가 불필요; 입국 최소 40일 전 입국항 AQS에 사전 신고 (NACCS 또는 이메일). 40일 미만 신고는 원칙적으로 접수되지 않습니다."
+  "No import permit; advance notification to AQS at the port of entry at least 40 days before arrival. While NACCS is suspended, use the prescribed forms and submit them in writing to the AQS office responsible for the airport or seaport you plan to use. Notification under 40 days is in principle not accepted.": {
+    "fr": "Aucun permis d’importation ; notification préalable à l’AQS du port d’entrée au moins 40 jours avant l’arrivée. Pendant la suspension de NACCS, utilisez les formulaires prescrits et remettez-les par écrit au bureau de l’AQS compétent pour l’aéroport ou le port prévu. Une notification à moins de 40 jours n’est en principe pas acceptée.",
+    "de": "Keine Einfuhrgenehmigung; Vorabmitteilung an die AQS am Einfuhrhafen mindestens 40 Tage vor der Ankunft. Während der Aussetzung von NACCS verwenden Sie die vorgeschriebenen Formulare und reichen Sie diese schriftlich bei der für den geplanten Flughafen oder Hafen zuständigen AQS-Stelle ein. Eine Mitteilung, die weniger als 40 Tage im Voraus erfolgt, wird grundsätzlich nicht akzeptiert.",
+    "es": "Sin permiso de importación; notificación previa a AQS en el puerto de entrada al menos 40 días antes de la llegada. Durante la suspensión de NACCS, utilice los formularios prescritos y preséntelos por escrito en la oficina de AQS competente para el aeropuerto o puerto previsto. En principio, no se aceptan notificaciones con menos de 40 días de antelación.",
+    "it": "Nessuna licenza di importazione; notifica preventiva all'AQS presso il porto di ingresso almeno 40 giorni prima dell'arrivo. Durante la sospensione di NACCS, utilizzare i moduli prescritti e presentarli per iscritto all’ufficio AQS competente per l’aeroporto o il porto previsto. In linea di principio, le notifiche effettuate con meno di 40 giorni di anticipo non sono accettate.",
+    "ja": "輸入許可証は不要です。到着の少なくとも40日前までに、到着港のAQSへの事前通知が必要です。NACCSの停止中は、所定の様式を使用し、利用予定の空港または港を管轄する動物検疫所へ書面で提出してください。原則として、40日未満の通知は受け付けられません。",
+    "ko": "수입 허가 불필요; 입국 최소 40일 전 입국항 AQS에 사전 신고. NACCS 중단 기간에는 지정된 양식을 사용하여 이용 예정인 공항이나 항만을 관할하는 AQS 사무소에 서면으로 제출하십시오. 40일 미만 신고는 원칙적으로 접수되지 않습니다."
   },
   "No large dogs accommodated; pets travel in the cabin only.": {
     "fr": "Pas de place pour les grands chiens ; les animaux voyagent en cabine uniquement.",
@@ -1393,13 +1393,13 @@ window.PCC_TEXT_I18N = {
     "ja": "公式文書の内容が異なります。有効な書類を所持している場合は到着時に釈放（スワンナプーム空港のAQS、大使館2025年）に対し、少なくとも30日間（日付の記載がないDLDの要件）。到着時のAQSに書面で確認してください。",
     "ko": "공식 문서 간 기준이 상이합니다: 유효 서류 구비 시 도착 당일 반출(수완나품 AQS, 2025년 대사관) vs 최소 30일(날짜 미기재 DLD 요건). 도착 공항 AQS에 서면으로 확인해 주십시오."
   },
-  "Only as an alternative to a rabies certificate for cats 3 months or older": {
-    "fr": "Seulement comme alternative à un certificat antirabique pour les chats de 3 mois ou plus",
-    "de": "Nur als Alternative zu einer Tollwutbescheinigung für Katzen ab 3 Monaten",
-    "es": "Solo como alternativa a un certificado de rabia para gatos de 3 meses o más",
-    "it": "Solo in alternativa a un certificato antirabbico per gatti di età pari o superiore a 3 mesi",
-    "ja": "生後3か月以上の猫の狂犬病証明書の代替としてのみ",
-    "ko": "생후 3개월 이상 반려묘의 광견병 증명서 대체 수단으로만 인정"
+  "Only for a documented medical exemption, with a written permit application; not a general alternative to a rabies certificate": {
+    "fr": "Seulement pour une dérogation médicale documentée, avec une demande écrite de permis ; pas une alternative générale à un certificat antirabique",
+    "es": "Solo para una exención médica documentada, con una solicitud escrita de permiso; no es una alternativa general a un certificado de rabia",
+    "de": "Nur bei einer dokumentierten medizinischen Ausnahme, mit einem schriftlichen Genehmigungsantrag; keine allgemeine Alternative zu einer Tollwutbescheinigung",
+    "it": "Solo per una deroga medica documentata, con una richiesta scritta di permesso; non è un'alternativa generale a un certificato antirabbico",
+    "ja": "文書化された医学的理由による免除の場合に限り、書面による許可申請とともに用いられます。狂犬病証明書の一般的な代替ではありません",
+    "ko": "문서화된 의학적 사유로 인한 면제의 경우에만 서면 허가 신청과 함께 인정되며, 광견병 증명서의 일반적인 대체 수단이 아닙니다"
   },
   "Only from countries not in the EU and not listed; USA, Canada and Mexico are listed (no titer); South Korea not on the listed table": {
     "fr": "Seulement depuis les pays hors UE et non listés ; les États-Unis, le Canada et le Mexique sont listés (pas de titrage) ; la Corée du Sud ne figure pas dans le tableau des pays listés",
@@ -1553,13 +1553,13 @@ window.PCC_TEXT_I18N = {
     "ja": "狂犬病ワクチンは84日齢以降に接種します。狂犬病ワクチンの接種からRNATTの血液サンプル採取までは3～4週間空けてください（定期的にワクチン接種を受けている犬の場合は、もっと短い期間で済む場合があります。獣医師にご確認ください）。狂犬病のステータスは、RNATTから輸出まで有効でなければなりません。",
     "ko": "생후 84일 이상 광견병 접종; 광견병 접종 후 3–4주 대기 후 RNATT 채혈(정기 접종 반려견은 단축 가능하므로 수의사와 확인); RNATT부터 수출 시까지 광견병 면역 유효 유지."
   },
-  "Recommended: government-endorsed certificate issued by the authorities of the exporting country (Form AC).": {
-    "fr": "Recommandé : certificat visé par les autorités du pays exportateur (formulaire AC).",
-    "de": "Empfohlen: Von der Regierung anerkanntes Zertifikat, das von den Behörden des Ausfuhrlandes ausgestellt wurde (Formular AC).",
-    "es": "Recomendado: certificado oficial expedido por las autoridades del país exportador (formulario AC).",
-    "it": "Raccomandato: certificato riconosciuto dal governo rilasciato dalle autorità del paese esportatore (modulo AC).",
-    "ja": "推奨：輸出国の当局が発行した政府承認証明書（ACフォーム）。",
-    "ko": "권장 사항: 수출국 당국이 발급·배서한 공식 증명서 (Form AC)."
+  "A certificate issued by the government authorities of the exporting country is mandatory. Form AC is recommended.": {
+    "fr": "Un certificat délivré par les autorités gouvernementales du pays exportateur est obligatoire. Le formulaire AC est recommandé.",
+    "de": "Eine von den Regierungsbehörden des Ausfuhrlandes ausgestellte Bescheinigung ist vorgeschrieben. Das Formular AC wird empfohlen.",
+    "es": "Es obligatorio un certificado expedido por las autoridades gubernamentales del país exportador. Se recomienda el formulario AC.",
+    "it": "È obbligatorio un certificato rilasciato dalle autorità governative del paese esportatore. Si consiglia il modulo AC.",
+    "ja": "輸出国の政府機関が発行する証明書が必須です。フォームACの使用が推奨されています。",
+    "ko": "수출국 정부 기관이 발행한 증명서가 필수입니다. Form AC 양식을 권장합니다."
   },
   "Required for dogs and cats of all ages; ISO 11784/11785. For any other chip the importer must bring a reader.": {
     "fr": "Obligatoire pour les chiens et chats de tout âge ; ISO 11784/11785. Pour toute autre puce, l’importateur doit apporter un lecteur.",
@@ -1793,13 +1793,13 @@ window.PCC_TEXT_I18N = {
     "ja": "90日未満：狂犬病ワクチンの接種または抗体検査は不要ですが、マイクロチップと政府発行の証明書は引き続き必要です",
     "ko": "생후 90일 미만: 광견병 예방접종 및 항체가 검사 불필요, 단 마이크로칩 및 정부 증명서는 필수"
   },
-  "Unlisted origin: sample 30+ days after vaccination, then 3 months wait": {
-    "fr": "Origine non listée : prélèvement 30 jours ou plus après la vaccination, puis 3 mois d’attente",
-    "de": "Nicht aufgeführter Herkunftsort: Probenahme 30 Tage nach der Impfung, dann 3 Monate Wartezeit",
-    "es": "Origen no incluido en la lista: tomar una muestra más de 30 días después de la vacunación y, a continuación, esperar 3 meses",
-    "it": "Provenienza non in elenco: prelievo del campione oltre 30 giorni dopo la vaccinazione, quindi 3 mesi di attesa",
-    "ja": "リストにない出発地：ワクチン接種後30日以上経過した時点でサンプルを採取し、その後3か月間待機",
-    "ko": "미지정국 출발: 예방접종 후 30일 이상 경과하여 채혈, 이후 3개월 대기"
+  "Unlisted origin: sample 30+ days after vaccination, not less than 90 days before the date of issue of the animal health certificate": {
+    "fr": "Origine non listée : prélèvement 30 jours ou plus après la vaccination, au moins 90 jours avant la date de délivrance du certificat sanitaire",
+    "de": "Nicht aufgeführter Herkunftsort: Probenahme 30 Tage nach der Impfung, mindestens 90 Tage vor dem Ausstellungsdatum der Tiergesundheitsbescheinigung",
+    "es": "Origen no incluido en la lista: tomar una muestra más de 30 días después de la vacunación al menos 90 días antes de la fecha de expedición del certificado zoosanitario",
+    "it": "Provenienza non in elenco: prelievo del campione oltre 30 giorni dopo la vaccinazione, almeno 90 giorni prima della data di rilascio del certificato sanitario",
+    "ja": "リストにない出発地：ワクチン接種後30日以上経過した時点でサンプルを採取し、動物衛生証明書の発行日の少なくとも90日前までに採血",
+    "ko": "미지정국 출발: 예방접종 후 30일 이상 경과하여 채혈, 동물건강증명서 발급일로부터 최소 90일 전에 채혈"
   },
   "Vaccinated against rabies more than one month but within 12 months before embarkation; dogs more than 3 months old at vaccination.": {
     "fr": "Vacciné contre la rage plus d’un mois mais moins de 12 mois avant l’embarquement ; chiens de plus de 3 mois lors de la vaccination.",
