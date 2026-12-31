@@ -677,3 +677,19 @@ html body #pl2-app .pcmp-cards .pcmp-card-b a.pcmp-cta{max-width:100%;box-sizing
 /* 01/01/2027 (Marc, Ignav live fares, prepared): « à partir de » + « relevé à HH:MM » + times */
 .pcmp-lv .pcmp-lv-ck, .pcmp-lv .pcmp-lv-tm { display: block; font-size: .78em; line-height: 1.3; margin-top: 2px; }
 .pcmp-lv .pcmp-lv-tm { white-space: normal; }
+
+/* 01/01/2027 Ignav activation: PCC colour charter — single navy #0b2447 text; « à partir de » = important info, brick red #962f24 on sand #f6efe1 */
+.pcmp-lv, .pcmp-lv .pcmp-price, .pcmp-lv .pcmp-lv-tm { color: #0b2447; }
+.pcmp-lv .pcmp-b, .pcmp-lv .pcmp-lv-from { background: #f6efe1; color: #962f24; border: 1px solid #e6d3b3; font-weight: 800; }
+.pcmp-lv .pcmp-lv-ck { color: #0b2447; font-weight: 600; }
+/* Virgin Atlantic suspended note: status = important info, brick red #962f24 on sand #f6efe1; name in navy */
+.pl2-suspended { margin: 8px 0 0; padding: 6px 10px; background: #f6efe1; border: 1px solid #e6d3b3; border-radius: 8px; color: #0b2447; }
+.pl2-suspended a, .pl2-suspended b { color: #0b2447; }
+.pl2-suspended .pl2-suspended-st { color: #962f24; font-weight: 800; }
+/* beat #pl2-app .pcc-sec span { color: var(--pcc-ink) } from pcc-layout.css */
+#pl2-app .pcc-sec .pcmp-lv, #pl2-app .pcc-sec .pcmp-lv .pcmp-price, #pl2-app .pcc-sec .pcmp-lv .pcmp-lv-tm, #pl2-app .pcc-sec .pcmp-lv .pcmp-lv-ck { color: #0b2447; }
+#pl2-app .pcc-sec .pcmp-lv .pcmp-lv-from { color: #962f24; background: #f6efe1; }
+#pl2-app .pcc-sec .pl2-suspended, #pl2-app .pcc-sec .pl2-suspended a, #pl2-app .pcc-sec .pl2-suspended b, #pl2-app .pcc-sec .pl2-suspended span:not(.pl2-suspended-st) { color: #0b2447; }
+#pl2-app .pcc-sec .pl2-suspended .pl2-suspended-st { color: #962f24; }
+/* 01/01/2027 Ignav activation: « Voir le prix en direct » button — light sand fill, navy #0b2447 text (no light text on dark) */
+#pl2-app .pcc-sec a.pcmp-cta2.pcmp-live, #pl2-app .pcc-sec a.pcmp-cta2.pcmp-live:hover { background: #f6efe1; color: #0b2447 !important; border: 1px solid #0b2447; -webkit-text-fill-color: #0b2447 !important; }

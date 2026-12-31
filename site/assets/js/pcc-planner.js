@@ -1095,6 +1095,8 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   window.PCC_PLANNER_LIVE = window.PCC_PLANNER_LIVE || {};
   var LIVE_API = SEEN_LOCAL ? '/fn/petdesk/live-fare' : 'https://uouccgyeujtmbeeneuwq.supabase.co/functions/v1/petdesk/live-fare';
   var LIVE_TRIED = {}, LIVE_FLY = {};
+  /* 01/01/2027 07:18 (Marc GO 07:12 via Manager): Ignav live fares ACTIVATED on the public planner. Set window.PCC_LIVE_FARES_ON = false to switch off. */
+  if (typeof window.PCC_LIVE_FARES_ON === 'undefined') window.PCC_LIVE_FARES_ON = true;
   function liveOn() { try { return window.PCC_LIVE_FARES_ON === true || (SEEN_LOCAL && /[?&]live=1/.test(location.search)); } catch (e) { return false; } }
   function liveKey() { return st.from + '>' + (st.arr || '') + '|' + (st.date || '') + '|' + (st.retdate || '') + '|' + st.cls; }
   function liveHM(iso) { var d = new Date(iso); if (isNaN(d.getTime())) return ''; var p2 = function (n) { return (n < 10 ? '0' : '') + n; }; return p2(d.getHours()) + ':' + p2(d.getMinutes()); }
@@ -1104,15 +1106,20 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     if (window.PCC_PLANNER_LIVE[key] || LIVE_TRIED[key] || LIVE_FLY[key]) return;
     LIVE_FLY[key] = 1;
     var hd = { 'content-type': 'application/json' }; if (!SEEN_LOCAL) { hd.apikey = SEEN_PUB; hd.authorization = 'Bearer ' + SEEN_PUB; }
-    fetch(LIVE_API, { method: 'POST', headers: hd, body: JSON.stringify({ from: st.from, dest_airport: st.arr, depart_date: st.date, return_date: st.retdate, cls: st.cls, adults: 1 }) })
+    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 20000) : null;
+    fetch(LIVE_API, { method: 'POST', headers: hd, body: JSON.stringify({ from: st.from, dest_airport: st.arr, depart_date: st.date, return_date: st.retdate, cls: st.cls, adults: 1 }), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.json().catch(function () { return { status: 'error' }; }); })
       .catch(function () { return { status: 'error' }; })
       .then(function (j) {
+        if (timer) clearTimeout(timer);
         LIVE_TRIED[key] = 1; delete LIVE_FLY[key];
-        if (j && (j.status === 'ok' || j.status === 'none')) { j._hm = liveHM(j.checked_at); window.PCC_PLANNER_LIVE[key] = j; if (liveKey() === key) cmpRerender(); }
+        /* error, busy, unconfigured, timeout: nothing stored -> cached Aviasales display stays */
+        if (j && (j.status === 'ok' || j.status === 'none')) { j._hm = liveHM(j.observed_at || j.checked_at); window.PCC_PLANNER_LIVE[key] = j; if (liveKey() === key) cmpRerender(); }
       });
   }
-  function liveRes() { if (!liveOn()) return null; var j = window.PCC_PLANNER_LIVE[liveKey()]; return j && j.status === 'ok' ? j : null; }
+  function liveRes() { if (!liveOn()) return null; var j = window.PCC_PLANNER_LIVE[liveKey()]; return j && (j.status === 'ok' || j.status === 'none') ? j : null; }
+  function liveAnswered() { return !!liveRes(); }
   function liveHM2(t) { var m = /T(\d{2}:\d{2})/.exec(String(t || '')); return m ? m[1] : ''; }
   var SEEN_FLY = {}, SEEN_BUSY = {};
   function classNote(sel) {
@@ -1134,6 +1141,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   function fareOf(res, slug) {
     var LV0 = liveRes();
     if (LV0 && LV0.per_airline && LV0.per_airline[slug] && LV0.per_airline[slug].price > 0) { var l0 = LV0.per_airline[slug]; return { price: l0.price, exact_dates: true, live: true }; }
+    if (LV0) return null; /* Ignav answered but did not return this airline: no cached price, « Voir le prix en direct » */
     if (!res || res.status !== 'ok') return null;
     if (res.per_airline) return res.per_airline[slug] || null;
     return res.fare && res.fare.airline_slug === slug ? res.fare : null;   /* live function without per_airline: only the cheapest airline */
@@ -1279,31 +1287,6 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     if (st.airExplicit && st.airline && pool.indexOf(st.airline) > -1 && pick.indexOf(st.airline) < 0) pick[0] = st.airline;
     for (var i = 0; i < n; i++) { var p = pick[i]; out[i] = p && pool.indexOf(p) > -1 && out.indexOf(p) < 0 ? p : null; }
     for (var j = 0; j < n; j++) if (!out[j]) { for (var k = 0; k < ord.length; k++) if (out.indexOf(ord[k]) < 0) { out[j] = ord[k]; break; } }
-    /* 01/01/2027 (Marc): airlines with an observed fare on the searched route but not listed as serving the destination country
-       (e.g. TAP Air Portugal, cheapest on JFK -> CDG) ranked after destination-country airlines without any fare, so they never
-       reached the 4 visible rows. Each cheapest such airline (exact dates first) takes the place of the lowest-ranked visible
-       airline that is not a confirmed direct flight. Confirmed direct flights are never removed. */
-    (function () {
-      if (st.colPick && st.colPick.length) return;
-      var px = function (x) { var f = fareOf(res, x); return f && f.price > 0 ? f.price : null; };
-      var shown = out.filter(Boolean);
-      var bestShown = Math.min.apply(null, shown.map(function (x) { var p = px(x); return p == null ? Infinity : p; }).concat([Infinity]));
-      var cand = pool.filter(function (x) {
-        var f = fareOf(res, x);
-        return f && f.price > 0 && f.exact_dates !== false && shown.indexOf(x) < 0 && f.price < bestShown && dset.indexOf(x) < 0 && !destSet[x];
-      }).sort(function (a, b) { return px(a) - px(b); });
-      var inserted = [];
-      cand.slice(0, 1).forEach(function (x) {
-        var worst = -1, worstP = -1;
-        for (var i = 0; i < out.length; i++) {
-          var y = out[i];
-          if (!y || dset.indexOf(y) > -1 || inserted.indexOf(y) > -1) continue;
-          var py = px(y); if (py == null) py = Infinity;
-          if (py > worstP) { worstP = py; worst = i; }
-        }
-        if (worst > -1 && worstP > px(x)) { out[worst] = x; inserted.push(x); }
-      });
-    })();
     var p15OffRoute = !pool.length && rawPool.length > 0 && !cargoDest && rawPool.some(function (x) { return !p15Keep(x, dset, res, destSet); });
     return { cols: out.filter(Boolean), pool: pool, CL: CL, fullPool: fullPool, priced: priced, faresReady: faresReady, dropped: dropped, cargoDest: cargoDest, raw: rawPool.length, p15OffRoute: p15OffRoute };
   }
@@ -1370,6 +1353,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       ticket = { kind: 'none', cls: st.cls, url: fallbackUrl };
     }
     var LV = liveRes(), lf = LV && LV.per_airline ? LV.per_airline[slug] : null;
+    if (LV && !(lf && lf.price > 0) && st.cls === 'economy') ticket = { kind: 'none', cls: st.cls, url: fallbackUrl };
     if (lf && lf.price > 0 && st.cls === 'economy') {
       var lo = lf.outbound || {}, li = lf.inbound || null;
       var tt = function (a, b) { var x = liveHM2(a), y = liveHM2(b); return x && y ? x + ' → ' + y : ''; };
@@ -1586,12 +1570,8 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       st.p14NoFare = true;
       try { bud.innerHTML = compareHtml(PK.cols.slice(0, CMP_N), PK.pool, PK.CL, P, fres); } finally { st.p14NoFare = false; }
     }
-    /* 01/01/2027 (Marc / Manager): Virgin Atlantic has a PCC airline page but its pet transport is suspended: always shown,
-       with that status, under the comparison (never as a bookable pet option, never with a price). */
-    if (bud && window.PCCAirlineFilter.unavailable && window.PCCAirlineFilter.unavailable('virgin-atlantic', ZNX) && bud.innerHTML.indexOf('data-airline-suspended') < 0) {
-      var vaPage = (PFX || '') + '/airlines/virgin-atlantic.html';
-      bud.innerHTML += '<p class="pl2-suspended" data-airline-suspended="virgin-atlantic" role="note"><b><a href="' + esc(vaPage) + '"><span translate="no">Virgin Atlantic</span></a></b> · <span class="pl2-suspended-st">' + esc(SUSP_LBL[LANG] || SUSP_LBL.en) + '</span></p>';
-    }
+    /* 01/01/2027 07:26 (Marc, voice): Virgin Atlantic must not be shown in the planner at all (no « suspendu » note).
+       It stays excluded from the comparison pool, the column choices and the fare requests (see pickCols / fareList). */
     if (!CUR) {
       $('pl2-timeline').innerHTML = '<p class="pl2-unv-short"><span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span> ' + esc(t('u.nobudget')) + '</p>';
     }

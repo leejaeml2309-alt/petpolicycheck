@@ -884,7 +884,7 @@
       var tmD = [];
       if (k.outTimes && T.lv_out) tmD.push(esc(T.lv_out) + ' ' + esc(k.outTimes));
       if (k.inTimes && T.lv_in) tmD.push(esc(T.lv_in) + ' ' + esc(k.inTimes));
-      return '<div class="pcmp-tk pcmp-lv">' + clsPill + '<b class="pcmp-price">' + esc(prD) + '</b> ' + (preD ? b('ok', preD) : '') +
+      return '<div class="pcmp-tk pcmp-lv">' + clsPill + '<b class="pcmp-price">' + esc(prD) + '</b> ' + (preD ? '<span class="pcmp-b pcmp-lv-from">' + esc(preD) + '</span>' : '') +
         (k.checkedHM && T.lv_checked ? '<span class="pcmp-tk-d pcmp-lv-ck">' + esc(fill(T.lv_checked, { t: k.checkedHM })) + '</span>' : '') +
         (tmD.length ? '<span class="pcmp-tk-d pcmp-lv-tm">' + tmD.join(' · ') + '</span>' : '') + '</div>';
     }
@@ -1030,7 +1030,7 @@
       var pr = k.currency && k.currency !== 'USD' ? (Math.round(k.price) + ' ' + k.currency) : M.money(k.price);
       var parts = String(T.lv_from || 'From {p}').split('{p}');
       var pre = (parts[0] || '').trim() || (parts[1] || '').trim();
-      var lb = pre ? b('ok', pre) : '';
+      var lb = pre ? '<span class="pcmp-b pcmp-lv-from">' + esc(pre) + '</span>' : '';
       var ck = k.checkedHM && T.lv_checked ? ' <span class="pcmp-lv-ck">' + esc(fill(T.lv_checked, { t: k.checkedHM })) + '</span>' : '';
       var tm = [];
       if (k.outTimes && T.lv_out) tm.push(esc(T.lv_out) + ' ' + esc(k.outTimes));
