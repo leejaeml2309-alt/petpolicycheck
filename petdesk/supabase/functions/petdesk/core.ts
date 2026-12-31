@@ -9,6 +9,7 @@
 // from the dated Updates log, and hooks for logo / export / partner badge. No free trial on Pro.
 
 import { getIgnavFares, IGNAV_SOURCE, IGNAV_TTL_H } from "./ignav_fares.ts";
+import { getProIgnavFlights, serpProRows, attachBooking, cachedAviasalesRows, sortProFlights } from "./pro_flights.ts";
 import { getSeen, getPublicRoundTripFares, publicAffiliateSearchUrl, listedFares, monthOf, refreshSeen, cityOf, seenAllowed, validRoute, DEST_AIRPORTS, SEEN_SOURCE, SLUG_IATA, type SeenStore } from "./seen_fares.ts";
 import { getSerpApiFares, serpPerAirline, SERP_SOURCE, type SerpStore } from "./serpapi_fares.ts";
 import type { PublicRtStore } from "./serpapi_fares_sb.ts";
@@ -609,12 +610,24 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
     if (!/^[A-Z]{3}$/.test(from) || !/^[A-Z]{3}$/.test(destAp) || from === destAp || !depDate || !retDate) {
       return json(400, { error: "bad_route_or_dates" }, origin, cfg);
     }
-    if (!cfg.serpStore) return json(200, { status: "off", source: SERP_SOURCE, per_airline: {} }, origin, cfg);
+    // 01/01/2027 (Marc, 08:26): Ignav first, every airline, no limit. SerpApi only when Ignav fails or returns nothing.
+    const general = publicAffiliateSearchUrl(cfg.seenCfg ?? null, from, destAp, depDate, retDate);
+    try {
+      const ig = await getProIgnavFlights((cfg as any).ignavApiKey ?? null, (cfg as any).ignavStore ?? null, cfg.publicRtStore ?? null, cfg.seenCfg ?? null, from, destAp, depDate, retDate, cls === "economy" ? "economy" : cls, now);
+      if (ig.rows.length) {
+        const per: Record<string, unknown> = {};
+        for (const f of ig.rows) if (f.airline_slug && !f.pet_suspended && !per[f.airline_slug]) per[f.airline_slug] = { ...f, exact_dates: true, url: f.booking_url };
+        return json(200, { status: "ok", source: IGNAV_SOURCE, fallback: false, cached: ig.cached, fetched_at: ig.entry?.fetched_at ?? null, observed_at: ig.entry?.observed_at ?? null, cls, search_url: general, per_airline: per, flights: ig.rows }, origin, cfg);
+      }
+    } catch { /* Ignav unavailable -> SerpApi fallback below */ }
+    if (!cfg.serpStore) return json(200, { status: "off", source: SERP_SOURCE, fallback: true, per_airline: {}, flights: [], search_url: general }, origin, cfg);
     const { entry, cached, unconfigured } = await getSerpApiFares(cfg.serpApiKey ?? null, cfg.serpStore, from, destAp, depDate, retDate, cls, now);
-    if (unconfigured) return json(200, { status: "unconfigured", source: SERP_SOURCE, cls, per_airline: {}, search_url: entry?.search_url || null }, origin, cfg);
+    if (unconfigured) return json(200, { status: "unconfigured", source: SERP_SOURCE, fallback: true, cls, per_airline: {}, flights: [], search_url: entry?.search_url || general }, origin, cfg);
     const per = serpPerAirline(entry, slugs);
-    const status = !entry ? "none" : entry.status === "error" ? "error" : Object.keys(per).length ? "ok" : "none";
-    return json(200, { status, source: SERP_SOURCE, cached, fetched_at: entry?.fetched_at ?? null, cls, search_url: entry?.search_url || null, per_airline: per }, origin, cfg);
+    const flights = serpProRows(entry, general);
+    attachBooking(cfg.seenCfg ?? null, flights, await cachedAviasalesRows(cfg.publicRtStore ?? null, from, destAp, depDate, retDate), general, depDate, retDate);
+    const status = !entry ? "none" : entry.status === "error" ? "error" : (Object.keys(per).length || flights.length) ? "ok" : "none";
+    return json(200, { status, source: SERP_SOURCE, fallback: true, cached, fetched_at: entry?.fetched_at ?? null, cls, search_url: general, per_airline: per, flights: sortProFlights(flights) }, origin, cfg);
   }
 
   // Enterprise: dated flight fares for one of the agency's passports (route read server-side, never from the browser).

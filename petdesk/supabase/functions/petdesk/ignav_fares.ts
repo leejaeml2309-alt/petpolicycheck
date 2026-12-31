@@ -49,6 +49,11 @@ export type IgnavUncovered = {
   outbound: IgnavLeg;
   inbound: IgnavLeg | null;
   itinerary_count: number;
+  // 01/01/2027 (Marc, 08:26) Pet Desk Pro shows every airline: price kept too (additive, the weekly report ignores it).
+  price?: number;
+  currency?: string;
+  nonstop?: boolean;
+  stops_max?: number;
 };
 
 export type IgnavEntry = {
@@ -163,11 +168,15 @@ export function ignavUncovered(data: any): IgnavUncovered[] {
         outbound: out,
         inbound: it?.inbound ? ignavLeg(it.inbound) : null,
         itinerary_count: count,
+        price: Math.round(price * 100) / 100, currency: up(it?.price?.currency || "USD"),
       });
       prices.set(iata, price);
     } else {
       prev.itinerary_count = count;
     }
+    const rec = byIata.get(iata)!;
+    rec.stops_max = Math.max(rec.outbound.stops, rec.inbound ? rec.inbound.stops : 0);
+    rec.nonstop = rec.stops_max === 0;
   }
   return [...byIata.values()].sort((a, b) => a.airline_iata.localeCompare(b.airline_iata));
 }

@@ -630,6 +630,12 @@ function renderResult(P,J,FJ){
   var noClsFare=S.cls!=='economy'&&!classFares(FJ).length,SEEN=!!(FJ&&FJ.provider==='on'&&FJ.seen);
   /* p15 (Marc, 19/12/2026): the automatic airline must not be an off-route catch-all excluded from the comparison (e.g. Turkish on HND -> ICN) */
   CMPX.FJ=FJ;
+  /* 01/01/2027 (Marc, 08:26): Pet Desk Pro flight list (Ignav first, every airline) rendered by pcc-desk-flights.js */
+  try{window.PCCDeskFlightCtx=function(){return {dep:S.dep,arr:S.arr,to:S.to,date:S.date,retdate:S.ret==='1'?(S.retdate||''):'',cls:S.cls,
+    policy:function(slug){var a=cmpAirline(slug);if(!a||!F)return null;var c=F.classify(slug,deskCtx(slug));if(!c)return null;
+      var ver=!(c.cabin==='unverified'&&(c.hold==='unverified'||!c.hold));return {verified:ver,allowed:c.cabin==='yes'||c.hold==='yes',cabin:c.cabin,hold:c.hold};}};};
+    window.PCCDeskFlightsData={pro:!!(FJ&&(Array.isArray(FJ.flights)||FJ.per_airline)),FJ:FJ,key:S.dep+'>'+S.arr+'|'+S.date+'|'+(S.retdate||'')+'|'+S.cls+'|'+S.mode+'|'+S.pet};
+    setTimeout(function(){try{document.dispatchEvent(new CustomEvent('pcc-desk-flights'));}catch(e){}},0);}catch(e){}
   try{var K15=cmpCols({R:{legs:[1,2]}});if(S.airline&&K15.pool.indexOf(S.airline)<0&&!p15Keep(S.airline,K15.G)){S.airline=K15.cols[0]||'';}}catch(e){}
   var M=model(),C=D.frame.countries,a=M.a,officialSum=0,unknown=0;
   var ck0=S.dep+'>'+S.to+'|'+S.mode+'|'+S.cls+'|'+S.pet;if(CMPX.key!==ck0){CMPX.key=ck0;CMPX.pick=[];}CMPX.M=M;CMPX.FJ=FJ;
@@ -697,7 +703,7 @@ function renderResult(P,J,FJ){
   var sl='<ul class="gen-srcs">'+srcs.map(function(s){return '<li>'+src(s[0],s[1])+'</li>';}).join('')+'</ul><p class="gen-note">'+esc(t('pr_src_note'))+'</p>';
   var CT=window.PCCCompare.labels(DL);
   $('#gen-out').innerHTML=hd+short+
-    ticket('gen-compare','#7eb8c4',CT.h,'<div id="gen-cmp-body">'+cmpHtml()+'</div>'+fold(CT.sources,sl,false))+
+    ticket('gen-compare','#7eb8c4',CT.h,'<div id="gen-flights" class="pdf-host"></div><div id="gen-cmp-body">'+cmpHtml()+'</div>'+fold(CT.sources,sl,false))+
     ticket('gen-itin','#8b9ce2',t('gen_itin_h'),it)+
     '<div class="gen-folds">'+
       '<details class="gen-foldline gen-fold-check"><summary><span class="gen-dot" aria-hidden="true"></span>'+esc(t('gen_check_h'))+' · '+esc(t('gen_check_sum',{n:M.steps.length}))+'</summary>'+ck+'</details>'+
