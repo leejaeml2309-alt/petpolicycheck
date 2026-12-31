@@ -6,6 +6,6 @@ Nombre = nombre de réponses Ignav distinctes (dates en heure de Séoul, KST).
 | Compagnie | Code IATA | Routes observées | Dernière observation | Nombre |
 |---|---|---|---|---:|
 
-Liste indisponible : aucune des données Ignav enregistrées ne contient encore les compagnies sans page PCC.
+Aucune compagnie à couvrir dans les données disponibles.
 
 Attention : 6 trajet(s) en cache ont été enregistrés par une version de petdesk qui filtrait les compagnies sans page PCC avant stockage. Cette liste peut donc être incomplète.

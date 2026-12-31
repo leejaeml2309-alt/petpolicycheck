@@ -7,6 +7,9 @@ Export: SELECT * FROM public.petdesk_ignav_fares;
 The export is a JSON array, or an object containing rows / data. No network access.
 Dates are KST (Asia/Seoul), from observed_at, falling back to fetched_at.
 Each distinct cached Ignav response counts once per airline; rerunning the same export changes nothing.
+Optional saved Ignav /api/airports responses: reports/ignav-airports.json or reports/ignav-airports/*.json.
+Routes to airports whose country is still unknown are recorded with destination_country null,
+excluded from country data, and listed in a warning.
 """
 import argparse, glob, hashlib, json, os, re, sys
 from datetime import datetime, timezone, timedelta
@@ -17,6 +20,7 @@ ROUTES = 'site/assets/data/pcc-ignav-routes.json'
 COUNTRY = 'site/assets/data/pcc-country-airlines.json'
 HISTORY = 'reports/ignav-uncovered-airlines.json'
 REPORT = 'reports/ignav-uncovered-airlines.md'
+IGNAV_AIRPORTS = ('reports/ignav-airports.json', 'reports/ignav-airports/*.json')
 ALIAS = {'tap': 'tap-air-portugal', 'LATAM Airlines': 'latam', 'GOL Linhas Aéreas': 'gol'}
 
 def path(rel, root=None):
@@ -110,6 +114,73 @@ def airports():
         m[code] = 'HI'
     return {k: ('GB' if v == 'UK' else v) for k, v in m.items()}
 
+def country_lookup():
+    """Accept ISO alpha-2 codes and country names available in the repository."""
+    names = {}
+    data = load('site/assets/data/pcc-countries.json', {})
+    for c in data.get('countries', []):
+        if isinstance(c, dict) and c.get('code'):
+            for n in (c.get('names') or {}).values():
+                if isinstance(n, str): names[n.casefold()] = c['code']
+    for cc, v in load('site/assets/data/pcc-dest-aliases.json', {}).get('countries', {}).items():
+        for n in v.get('names', []):
+            if isinstance(n, str): names.setdefault(n.casefold(), cc)
+    try:
+        import pycountry
+        for c in pycountry.countries:
+            names.setdefault(c.name.casefold(), c.alpha_2)
+            if getattr(c, 'official_name', None): names.setdefault(c.official_name.casefold(), c.alpha_2)
+            if getattr(c, 'common_name', None): names.setdefault(c.common_name.casefold(), c.alpha_2)
+    except ImportError:
+        pass
+
+    def resolve_country(code, value):
+        if code in ('HNL', 'OGG', 'KOA', 'LIH', 'ITO', 'JHM'):
+            return 'HI'
+        if not isinstance(value, str): return None
+        v = value.strip()
+        cc = v.upper() if re.fullmatch(r'[A-Za-z]{2}', v) else names.get(v.casefold())
+        return 'GB' if cc == 'UK' else cc
+    return resolve_country
+
+def add_stored_ignav_airports(m):
+    """Use only previously saved Ignav responses. Repository airport data keeps priority."""
+    files = []
+    for pattern in IGNAV_AIRPORTS:
+        files += sorted(glob.glob(path(pattern)))
+    if not files: return
+    resolve_country = country_lookup()
+    found = {}
+    for filename in files:
+        try:
+            with open(filename, encoding='utf-8') as f:
+                d = json.load(f)
+        except (OSError, ValueError) as e:
+            print('Warning: unreadable saved Ignav airport data ' + os.path.relpath(filename, ROOT) + ': ' + str(e), file=sys.stderr)
+            continue
+        if isinstance(d, dict):
+            d = d.get('airports', d.get('data', [d] if ('code' in d or 'iata' in d) else []))
+        if not isinstance(d, list):
+            print('Warning: unexpected saved Ignav airport data ' + os.path.relpath(filename, ROOT), file=sys.stderr)
+            continue
+        for a in d:
+            if isinstance(a, list):  # several saved responses concatenated
+                entries = a
+            else:
+                entries = [a]
+            for item in entries:
+                if not isinstance(item, dict): continue
+                code = str(item.get('code') or item.get('iata') or '').strip().upper()
+                if not re.fullmatch(r'[A-Z]{3}', code): continue
+                cc = resolve_country(code, item.get('country_code') or item.get('country'))
+                if cc: found.setdefault(code, set()).add(cc)
+    for code, countries in sorted(found.items()):
+        if m.get(code): continue
+        if len(countries) == 1:
+            m[code] = next(iter(countries))
+        else:
+            print('Warning: conflicting saved Ignav countries for airport ' + code, file=sys.stderr)
+
 def parse_time(v):
     if not v: raise ValueError('missing observation timestamp')
     s = str(v).strip().replace(' ', 'T', 1)
@@ -183,7 +254,8 @@ def merge_country(data, routes, pub=None):
     countries = data.setdefault('countries', {})
     added = []
     for r in routes:
-        slug, cc = r['airline'], r['destination_country']
+        slug, cc = r['airline'], r.get('destination_country')
+        if not cc: continue
         if slug == 'virgin-atlantic' or (pub is not None and slug not in pub): continue
         lst = countries.setdefault(cc, [])
         hit = next((e for e in lst if isinstance(e, dict) and ALIAS.get(e.get('airline') or e.get('id'), e.get('airline') or e.get('id')) == slug), None)
@@ -254,6 +326,7 @@ def main():
     pub = published()
     mapping = iata_map(pub)
     apmap = airports()
+    add_stored_ignav_airports(apmap)
     store = load(ROUTES, {'_about': 'Routes confirmed by Ignav observations, direct or with stops. Updated by tools/sync_ignav_routes.py. Cumulative; dates in KST.', 'routes': []})
     routes = {(r['airline'], r['origin'], r['destination']): r for r in store['routes']}
     hist = load(HISTORY, {'airlines': {}, 'coverage': {}})
@@ -261,9 +334,7 @@ def main():
 
     def put_route(slug, info, obs, date):
         if slug == 'virgin-atlantic': return
-        dc = apmap.get(info['destination'])
-        if not dc:
-            unknown.add(info['destination']); return
+        dc = apmap.get(info['destination']) or None
         r = dict(airline=slug, **info)
         r.update(origin_country=apmap.get(info['origin']), destination_country=dc, source='Ignav ' + date, observed_at=obs)
         k = (slug, r['origin'], r['destination'])
@@ -309,8 +380,21 @@ def main():
     for code in list(hist['airlines']):
         if code in mapping: del hist['airlines'][code]
 
-    if unknown:
-        raise SystemExit('Unknown destination airport(s), nothing written: ' + ', '.join(sorted(unknown)))
+    # Resolve previously recorded routes if airport data has become available since.
+    for r in routes.values():
+        origin = apmap.get(r.get('origin')) or r.get('origin_country') or None
+        dest = apmap.get(r.get('destination')) or r.get('destination_country') or None
+        if r.get('origin_country') != origin: r['origin_country'] = origin
+        if r.get('destination_country') != dest: r['destination_country'] = dest
+        for field, value in (('origin', origin), ('destination', dest)):
+            if not value and r.get(field): unknown.add(r[field])
+    for a in hist['airlines'].values():
+        for o in a['observations'].values():
+            leg = o.get('leg') or {}
+            for field in ('origin', 'destination'):
+                code = leg.get(field) or o.get(field)
+                if code and not apmap.get(code): unknown.add(code)
+
 
     store['routes'] = sorted(routes.values(), key=lambda r: (r['origin'], r['destination'], r['airline']))
     country = load(COUNTRY)
@@ -354,6 +438,10 @@ def main():
         html = read_stage(rel)
         html = re.sub(r'(/assets/js/pcc-planner\.js\?v=)[^\'"&]+', lambda m: m.group(1) + 'ig' + h, html)
         stage_data(rel, html)
+
+    if unknown:
+        print('Warning: unknown airport country, routes and uncovered airlines recorded; '
+              'country-data merge skipped for unknown destinations: ' + ', '.join(sorted(unknown)), file=sys.stderr)
 
     for cc in sorted({c for c, _ in added}):
         print(cc + ': ' + ', '.join(s for c, s in added if c == cc))

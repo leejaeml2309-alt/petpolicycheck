@@ -296,6 +296,130 @@
       "observed_at": "2026-12-31T22:15:19.050555+00:00"
     },
     {
+      "airline": "air-france",
+      "origin": "JFK",
+      "destination": "CPH",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "CDG"
+      ],
+      "origin_country": "US",
+      "destination_country": null,
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T23:06:54.631689+00:00"
+    },
+    {
+      "airline": "british-airways",
+      "origin": "JFK",
+      "destination": "CPH",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "LHR"
+      ],
+      "origin_country": "US",
+      "destination_country": null,
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T23:06:54.631689+00:00"
+    },
+    {
+      "airline": "delta",
+      "origin": "JFK",
+      "destination": "CPH",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "CDG"
+      ],
+      "origin_country": "US",
+      "destination_country": null,
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T23:06:54.631689+00:00"
+    },
+    {
+      "airline": "egyptair",
+      "origin": "JFK",
+      "destination": "CPH",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "CAI"
+      ],
+      "origin_country": "US",
+      "destination_country": null,
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T23:06:54.631689+00:00"
+    },
+    {
+      "airline": "finnair",
+      "origin": "JFK",
+      "destination": "CPH",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "HEL"
+      ],
+      "origin_country": "US",
+      "destination_country": null,
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T23:06:54.631689+00:00"
+    },
+    {
+      "airline": "icelandair",
+      "origin": "JFK",
+      "destination": "CPH",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "KEF"
+      ],
+      "origin_country": "US",
+      "destination_country": null,
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T23:06:54.631689+00:00"
+    },
+    {
+      "airline": "klm",
+      "origin": "JFK",
+      "destination": "CPH",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "AMS"
+      ],
+      "origin_country": "US",
+      "destination_country": null,
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T23:06:54.631689+00:00"
+    },
+    {
+      "airline": "sas",
+      "origin": "JFK",
+      "destination": "CPH",
+      "status": "direct",
+      "stops": 0,
+      "via": [],
+      "origin_country": "US",
+      "destination_country": null,
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T23:06:54.631689+00:00"
+    },
+    {
+      "airline": "turkish",
+      "origin": "JFK",
+      "destination": "CPH",
+      "status": "stops",
+      "stops": 1,
+      "via": [
+        "IST"
+      ],
+      "origin_country": "US",
+      "destination_country": null,
+      "source": "Ignav 2027-01-01",
+      "observed_at": "2026-12-31T23:06:54.631689+00:00"
+    },
+    {
       "airline": "american",
       "origin": "JFK",
       "destination": "LHR",
