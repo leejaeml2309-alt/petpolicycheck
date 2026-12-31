@@ -1010,3 +1010,20 @@ html body.pcc2-home #main .mk-guide-summary__icon { display: none; }
   html body.pcc2-home #main .pcc2-qs .pcc2-qs__grid > li { display: flex !important; }
   html body.pcc2-home #main .mk-qs-more { display: none !important; }
 }
+
+/* Portrait tablet: attach the Pet Desk Pro arrow to the last word in French, Spanish and Italian. */
+@media screen and (min-width: 768px) and (max-width: 1099px) {
+  html[lang^="fr"] body.pcc2-home #main .pcc2-pro-entry > .pcc2-pro-entry__arr,
+  html[lang^="es"] body.pcc2-home #main .pcc2-pro-entry > .pcc2-pro-entry__arr,
+  html[lang^="it"] body.pcc2-home #main .pcc2-pro-entry > .pcc2-pro-entry__arr { display: none; }
+  html[lang^="fr"] body.pcc2-home #main .pcc2-pro-entry__end,
+  html[lang^="es"] body.pcc2-home #main .pcc2-pro-entry__end,
+  html[lang^="it"] body.pcc2-home #main .pcc2-pro-entry__end { white-space: nowrap; }
+  html[lang^="fr"] body.pcc2-home #main .pcc2-pro-entry__end::after,
+  html[lang^="es"] body.pcc2-home #main .pcc2-pro-entry__end::after,
+  html[lang^="it"] body.pcc2-home #main .pcc2-pro-entry__end::after {
+    content: "\00a0\2192";
+    white-space: nowrap;
+    color: #061c3d;
+  }
+}
