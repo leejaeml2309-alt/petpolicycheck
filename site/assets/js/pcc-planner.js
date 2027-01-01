@@ -1509,6 +1509,43 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   function liveOn() { try { return window.PCC_LIVE_FARES_ON === true || (SEEN_LOCAL && /[?&]live=1/.test(location.search)); } catch (e) { return false; } }
   function liveKey() { return st.from + '>' + (st.arr || '') + '|' + (st.date || '') + '|' + (st.retdate || '') + '|' + st.cls; }
   function liveHM(iso) { var d = new Date(iso); if (isNaN(d.getTime())) return ''; var p2 = function (n) { return (n < 10 ? '0' : '') + n; }; return p2(d.getHours()) + ':' + p2(d.getMinutes()); }
+  /* 01/01/2027 (Marc 11:30, 12:26 & 14:06): do not show a provisional airline list while Ignav is still answering.
+     One PCC 2.0 waiting panel in 7 languages, then a single display with the real live prices. Fallback after 15 s (cold Ignav = 7-13 s). */
+  var LIVE_WAIT_MS = 15000, LIVE_WAIT_AT = {}, LIVE_WAIT_TIMER = {}, LIVE_FALLBACK = {};
+  var LIVE_WAIT_TXT = {
+    en: 'Searching for flights and prices…',
+    fr: 'Recherche des vols et des prix en cours…',
+    es: 'Buscando vuelos y precios…',
+    it: 'Ricerca di voli e prezzi in corso…',
+    de: 'Flüge und Preise werden gesucht…',
+    ja: 'フライトと料金を検索しています…',
+    ko: '항공편과 가격을 검색하는 중입니다…'
+  };
+  function liveExpected() {
+    return liveOn() && st.cls === 'economy' && !!st.date && !!st.retdate && /^[A-Z]{3}$/.test(st.from) && /^[A-Z]{3}$/.test(st.arr || '');
+  }
+  function liveWaiting(cargoDest) {
+    if (cargoDest || !liveExpected()) return false;
+    var key = liveKey();
+    if (window.PCC_PLANNER_LIVE[key] || LIVE_TRIED[key] || LIVE_FALLBACK[key]) return false;
+    if (!LIVE_WAIT_AT[key]) {
+      LIVE_WAIT_AT[key] = Date.now();
+      LIVE_WAIT_TIMER[key] = setTimeout(function () {
+        LIVE_FALLBACK[key] = 1;
+        if (liveKey() === key) cmpRerender(true);
+      }, LIVE_WAIT_MS);
+    }
+    return (Date.now() - LIVE_WAIT_AT[key]) < LIVE_WAIT_MS;
+  }
+  function liveWaitHtml() {
+    if (!document.getElementById('pl2-live-wait-css')) {
+      var stl = document.createElement('style');
+      stl.id = 'pl2-live-wait-css';
+      stl.textContent = '.pl2-live-wait{margin:12px 0;padding:22px 18px;border:2px solid #d9b765;border-radius:14px;background:#f6efe1;color:#0b2447;text-align:center}.pl2-live-wait p{margin:0;font-weight:800;font-size:1.05rem;color:#0b2447}.pl2-live-wait-spin{width:36px;height:36px;margin:0 auto 12px;border-radius:50%;border:4px solid rgba(11,36,71,.18);border-top-color:#0b2447;animation:pl2waitspin .8s linear infinite}@keyframes pl2waitspin{to{transform:rotate(360deg)}}@media (prefers-reduced-motion:reduce){.pl2-live-wait-spin{animation:none}}';
+      document.head.appendChild(stl);
+    }
+    return '<div class="pl2-live-wait" role="status" aria-live="polite"><div class="pl2-live-wait-spin" aria-hidden="true"></div><p>' + esc(LIVE_WAIT_TXT[LANG] || LIVE_WAIT_TXT.en) + '</p></div>';
+  }
   function liveLoad() {
     if (!liveOn() || st.cls !== 'economy' || !st.date || !st.retdate || !/^[A-Z]{3}$/.test(st.from) || !/^[A-Z]{3}$/.test(st.arr || '')) return;
     var key = liveKey();
@@ -1529,7 +1566,9 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
         if (timer) clearTimeout(timer);
         LIVE_TRIED[key] = 1; delete LIVE_FLY[key];
         /* error, busy, unconfigured, timeout: nothing stored -> cached Aviasales display stays */
-        if (j && (j.status === 'ok' || j.status === 'none')) { j._hm = liveHM(j.observed_at || j.checked_at); window.PCC_PLANNER_LIVE[key] = j; if (liveKey() === key) cmpRerender(true); }
+        if (j && (j.status === 'ok' || j.status === 'none')) { j._hm = liveHM(j.observed_at || j.checked_at); window.PCC_PLANNER_LIVE[key] = j; }
+        /* 01/01/2027 waiting screen: rerender even on error so the single display (or fallback) replaces the waiting panel without scrolling (PR #204). */
+        if (liveKey() === key) cmpRerender(true);
       });
   }
   /* 01/01/2027: the server returns the same merged metro-area fares as Pet Desk Pro (one shared merge function). */
@@ -2498,13 +2537,22 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     if (cp) links.push('<a class="cc-ghost" href="' + esc(cp) + '">' + esc(t('u.country', { country: destName(st.to) })) + '</a>');
     links.push('<a class="cc-ghost" href="' + esc(loc('/airlines/')) + '">' + esc(t('u.airlines')) + '</a>');
     h += '<p class="pl2-unv-links">' + links.join('') + '</p>';
-    $('pl2-airlines').innerHTML = h;
+    var holdLive = liveWaiting(PK.cargoDest);
+    if (holdLive) {
+      liveLoad();
+      $('pl2-airlines').innerHTML = liveWaitHtml();
+    } else {
+      $('pl2-airlines').innerHTML = h;
+    }
     classNote(sel);
     /* 16/12/2026 missing-prices fix: same reason as the airline list (none accepts in this mode/class vs no documented airline) */
     st.listed = selectable;
     var bud = $('pl2-budget');
     window.PCCCompare.bind(bud, cmpPick);
-    if (seenPending) {
+    if (holdLive) {
+      bud.innerHTML = '';
+      seenLoad(fl, true); liveLoad();
+    } else if (seenPending) {
       $('pl2-airlines').querySelectorAll('tr.is-sel').forEach(function (x) { x.classList.remove('is-sel'); });
       $('pl2-airlines').querySelectorAll('.pl2-asel[aria-pressed="true"]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
       bud.innerHTML = '<p class="pcmp-loading" role="status">' + esc(window.PCCCompare.labels(LANG).tk_loading) + '</p>';
@@ -2520,7 +2568,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     /* p14 (Marc, 19/12/2026): Aviasales returned 0 cached fares but compatible airlines exist -> keep the comparison table
        (up to 3 compatible airlines, existing eligibility / non-ticket-fee ranking) with a banner + Total note to add the Aviasales ticket price.
        01/01/2027: if Ignav confirmed 0 flights or 0 cabin-accepting operating airlines, show an honest route status instead of empty unpriced cards. */
-    if (sel && PK.pool.length && PK.faresReady && !PK.priced.length) {
+    if (!holdLive && sel && PK.pool.length && PK.faresReady && !PK.priced.length) {
       var rk1 = routeStatusKind(PK, fres);
       if (rk1) { bud.innerHTML = routeStatusHtml(rk1); }
       else {
