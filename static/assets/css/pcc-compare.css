@@ -1271,3 +1271,8 @@ html body input.pcmp-combo-in[inputmode="none"] {
   user-select: none;
   -webkit-touch-callout: none;
 }
+
+html body ul.pcmp-combo-list.pcmp-picker {
+  -webkit-clip-path: inset(0 round 12px);
+  clip-path: inset(0 round 12px);
+}

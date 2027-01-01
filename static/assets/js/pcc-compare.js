@@ -1003,15 +1003,15 @@
           pw = bounds.width - 16;
           ph = bounds.bottom - bounds.top - 16;
         } else {
-          pw = Math.min(760, bounds.width - 24);
+          pw = Math.min(960, bounds.width - 24);
           px = Math.max(bounds.left + 12, Math.min(ir.left, bounds.left + bounds.width - pw - 12));
           var down = bounds.bottom - ir.bottom - 16;
           var up = ir.top - safe - 16;
           if (down >= 360 || down >= up) {
             py = ir.bottom + 4;
-            ph = Math.min(1000, down);
+            ph = Math.min(2400, down);
           } else {
-            ph = Math.min(1000, up);
+            ph = Math.min(2400, up);
             py = ir.top - 4 - ph;
           }
           if (ph < 300) {
