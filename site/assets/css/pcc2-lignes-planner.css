@@ -51,29 +51,29 @@ html:root:root:root:root body.pcc2-planner main#main#main#main :is(
   table.pl2-tbl, .pl2-grp, details.pl2-collapsed, .pl2-sober-notice, .pl2-alert, .pl2-sync-warn, .pl2-unv,
   .pl2-tl > li, .pcc-rsec, .pl2-pass, .pcc-sum-grid > div,
   .pcc-pro-station__hd
-):not(:where(#pl2-budget *:not(table.pcmp-t thead th), #pl2-airlines *)) {
+):not(:where(#pl2-budget *, #pl2-airlines *)):not(:where(:is(section.cc-card.pl2-in *, .pcc2-calc .pcc2-calc-btn):not(:is(.p16-pro-badge, .pcc-pro-badge)))) {
   background: #f6efe1 !important;
   background-color: #f6efe1 !important;
   background-image: none !important;
 }
 /* Lignes et cellules des tableaux : sable (la ligne sélectionnée garde un repère doré) */
-html:root:root:root:root body.pcc2-planner main#main#main#main :is(table.pl2-tbl, table.pcmp-t) :is(thead, tbody, tr, th, td):not(:where(#pl2-budget *:not(table.pcmp-t thead th), #pl2-airlines *)) {
+html:root:root:root:root body.pcc2-planner main#main#main#main :is(table.pl2-tbl, table.pcmp-t) :is(thead, tbody, tr, th, td):not(:where(#pl2-budget *, #pl2-airlines *)) {
   background-color: #f6efe1 !important;
   background-image: none !important;
 }
-html:root:root:root:root body.pcc2-planner main#main#main#main table.pl2-tbl tr.is-sel > td:not(:where(#pl2-budget *:not(table.pcmp-t thead th), #pl2-airlines *)),
-html:root:root:root:root body.pcc2-planner main#main#main#main table.pl2-tbl tr.is-best > td:not(:where(#pl2-budget *:not(table.pcmp-t thead th), #pl2-airlines *)) {
+html:root:root:root:root body.pcc2-planner main#main#main#main table.pl2-tbl tr.is-sel > td:not(:where(#pl2-budget *, #pl2-airlines *)),
+html:root:root:root:root body.pcc2-planner main#main#main#main table.pl2-tbl tr.is-best > td:not(:where(#pl2-budget *, #pl2-airlines *)) {
   background-color: #f6efe1 !important;
 }
 html:root:root:root:root body.pcc2-planner main#main#main#main table.pl2-tbl tr.is-sel > td:first-child:not(:where(#pl2-budget *, #pl2-airlines *)) {
   box-shadow: inset 5px 0 0 #0b2447;
 }
 html:root:root:root:root body.pcc2-planner main#main#main#main :is(.p1-pair-group, .pl2-grid > .pl2-f, .pl2-grid > .pl2-span, .pcmp-wrap, .pcmp-card,
-  table.pl2-tbl, details.pl2-collapsed, .pl2-tl > li, .pcc-rsec, .pl2-pass):not(:where(#pl2-budget *, #pl2-airlines *)) {
+  table.pl2-tbl, details.pl2-collapsed, .pl2-tl > li, .pcc-rsec, .pl2-pass):not(:where(#pl2-budget *, #pl2-airlines *)):not(:where(:is(section.cc-card.pl2-in *, .pcc2-calc .pcc2-calc-btn):not(:is(.p16-pro-badge, .pcc-pro-badge)))) {
   border-color: rgba(11, 36, 71, 0.35) !important;
 }
 /* Titre « Compagnies pour cet animal » : bandeau sable */
-html:root:root:root:root body.pcc2-planner main#main#main#main .pl2-out h2 {
+html:root:root:root:root body.pcc2-planner main#main#main#main .pl2-out h2:not(:where(#pl2-res-h)) {
   background: #f6efe1 !important;
   background-color: #f6efe1 !important;
 }
@@ -84,14 +84,14 @@ html:root:root:root:root body.pcc2-planner main#main#main#main :is(
   .pcmp-b, .pcmp-mb, .pcmp-cls-pill, .pcmp-mc, .pcmp-cta, .pcmp-book, .pcmp-src, .plfee-source, .plfee-one, .plfee-round,
   .pl2-v, .pl2-sync-tag, .pl2-dir-tag, .pl2-best, .p16-pro-badge, .pcc-pro-badge, .pcc-pro-btn,
   .pcmp-big, .pcmp-price, input, select, textarea, .pcmp-combo-in
-):not(:where(#pl2-budget *:not(table.pcmp-t thead th), #pl2-airlines *)) {
+):not(:where(#pl2-budget *, #pl2-airlines *)):not(:where(:is(section.cc-card.pl2-in *, .pcc2-calc .pcc2-calc-btn):not(:is(.p16-pro-badge, .pcc-pro-badge)))) {
   background-image: none !important;
 }
 html:root:root:root:root body.pcc2-planner main#main#main#main :is(
   .cc-seg button, a.cc-ghost, .pcmp-b, .pcmp-mb, .pcmp-cls-pill, .pcmp-mc,
   .pl2-v, .pl2-sync-tag, .pl2-dir-tag, .pl2-best, .p16-pro-badge, .pcc-pro-badge,
   .plfee-source, .pcmp-src
-):not(:where(#pl2-budget *, #pl2-airlines *)) {
+):not(:where(#pl2-budget *, #pl2-airlines *)):not(:where(:is(section.cc-card.pl2-in *, .pcc2-calc .pcc2-calc-btn):not(:is(.p16-pro-badge, .pcc-pro-badge)))) {
   background-color: #f6efe1 !important;
   border-color: rgba(11, 36, 71, 0.45) !important;
 }
@@ -99,15 +99,15 @@ html:root:root:root:root body.pcc2-planner main#main#main#main :is(
 html:root:root:root:root body.pcc2-planner main#main#main#main .cc-seg button:is(.is-on, [aria-pressed="true"]) {
   font-weight: 700;
 }
-html:root:root:root:root body.pcc2-planner main#main#main#main .cc-seg button:is(.is-on, [aria-pressed="true"]):not(:where(#pl2-budget *, #pl2-airlines *)) {
+html:root:root:root:root body.pcc2-planner main#main#main#main .cc-seg button:is(.is-on, [aria-pressed="true"]):not(:where(#pl2-budget *, #pl2-airlines *)):not(:where(:is(section.cc-card.pl2-in *, .pcc2-calc .pcc2-calc-btn):not(:is(.p16-pro-badge, .pcc-pro-badge)))) {
   background-color: #ffffff !important;
   border: 2px solid #0b2447 !important;
 }
-html:root:root:root:root body.pcc2-planner main#main#main#main .cc-seg:not(:where(#pl2-budget *:not(table.pcmp-t thead th), #pl2-airlines *)) {
+html:root:root:root:root body.pcc2-planner main#main#main#main .cc-seg:not(:where(#pl2-budget *, #pl2-airlines *)):not(:where(:is(section.cc-card.pl2-in *, .pcc2-calc .pcc2-calc-btn):not(:is(.p16-pro-badge, .pcc-pro-badge)))) {
   background-color: #f6efe1 !important;
 }
 /* Boutons d'action : sable, contour bleu marine */
-html:root:root:root:root body.pcc2-planner main#main#main#main :is(a.cc-cta, a.pl2-red, a.cc-ghost, .pcmp-cta, .pcmp-book, .pcc2-calc-btn):not(:where(#pl2-budget *, #pl2-airlines *)) {
+html:root:root:root:root body.pcc2-planner main#main#main#main :is(a.cc-cta, a.pl2-red, a.cc-ghost, .pcmp-cta, .pcmp-book, .pcc2-calc-btn):not(:where(#pl2-budget *, #pl2-airlines *)):not(:where(:is(section.cc-card.pl2-in *, .pcc2-calc .pcc2-calc-btn):not(:is(.p16-pro-badge, .pcc-pro-badge)))) {
   background-color: #f6efe1 !important;
   border: 2px solid #0b2447 !important;
 }
@@ -124,7 +124,7 @@ html:root:root:root:root body.pcc2-planner main#main#main#main a.pl2-pass:not(:w
   border: 2px solid rgba(11, 36, 71, 0.45) !important;
 }
 /* Champs de saisie : blanc, texte bleu marine */
-html:root:root:root:root body.pcc2-planner main#main#main#main :is(input, select, textarea, .pcmp-combo-in):not(:where(#pl2-budget *, #pl2-airlines *)) {
+html:root:root:root:root body.pcc2-planner main#main#main#main :is(input, select, textarea, .pcmp-combo-in):not(:where(#pl2-budget *, #pl2-airlines *)):not(:where(:is(section.cc-card.pl2-in *, .pcc2-calc .pcc2-calc-btn):not(:is(.p16-pro-badge, .pcc-pro-badge)))) {
   background-color: #ffffff !important;
   border-color: rgba(11, 36, 71, 0.55) !important;
 }
@@ -142,12 +142,12 @@ html:root:root:root:root body.pcc2-planner main#main#main#main :is(.pcmp-crit-ba
   color: #962f24 !important;
   -webkit-text-fill-color: #962f24 !important;
 }
-html:root:root:root:root body.pcc2-planner main#main#main#main :is(.pcmp-crit-banner, .pcmp-sd-banner, .pcmp-sd-notice, .pl2-sync-warn, .pl2-alert):not(:where(#pl2-budget *:not(table.pcmp-t thead th), #pl2-airlines *)) {
+html:root:root:root:root body.pcc2-planner main#main#main#main :is(.pcmp-crit-banner, .pcmp-sd-banner, .pcmp-sd-notice, .pl2-sync-warn, .pl2-alert):not(:where(#pl2-budget *, #pl2-airlines *)):not(:where(:is(section.cc-card.pl2-in *, .pcc2-calc .pcc2-calc-btn):not(:is(.p16-pro-badge, .pcc-pro-badge)))) {
   background: #f6efe1 !important;
   background-color: #f6efe1 !important;
   background-image: none !important;
 }
-html:root:root:root:root body.pcc2-planner main#main#main#main .pcmp-crit-banner:not(:where(#pl2-budget *, #pl2-airlines *)) {
+html:root:root:root:root body.pcc2-planner main#main#main#main .pcmp-crit-banner:not(:where(#pl2-budget *, #pl2-airlines *)):not(:where(:is(section.cc-card.pl2-in *, .pcc2-calc .pcc2-calc-btn):not(:is(.p16-pro-badge, .pcc-pro-badge)))) {
   border: 2px solid #962f24 !important;
 }
 /* Noms de marque protégés (translate=no) dans une info importante : restent lisibles, rouge brique aussi */
@@ -164,18 +164,14 @@ html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app section.
   background-color: #2aa7a1 !important;
   border: 2px solid #e8c468 !important;
 }
-html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app section.pl2-out > h2#pl2-res-h {
-  background: #f6efe1 !important;
-  background-color: #f6efe1 !important;
-}
-html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app #pl2-airlines table.pl2-tbl:not(:where(#pl2-budget *:not(table.pcmp-t thead th), #pl2-airlines *)),
-html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app #pl2-airlines table.pl2-tbl tbody:not(:where(#pl2-budget *:not(table.pcmp-t thead th), #pl2-airlines *)),
-html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app #pl2-airlines table.pl2-tbl tr:not(:where(#pl2-budget *:not(table.pcmp-t thead th), #pl2-airlines *)),
-html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app #pl2-airlines table.pl2-tbl td:not(:where(#pl2-budget *:not(table.pcmp-t thead th), #pl2-airlines *)),
-html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app #pl2-airlines table.pl2-tbl th:not(:where(#pl2-budget *:not(table.pcmp-t thead th), #pl2-airlines *)),
-html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app #pl2-airlines details:not(:where(#pl2-budget *:not(table.pcmp-t thead th), #pl2-airlines *)),
-html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app #pl2-airlines p.pl2-grp:not(:where(#pl2-budget *:not(table.pcmp-t thead th), #pl2-airlines *)),
-html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app #pl2-budget table :is(thead, tbody, tr, th, td):not(:where(#pl2-budget *:not(table.pcmp-t thead th), #pl2-airlines *)) {
+html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app #pl2-airlines table.pl2-tbl:not(:where(#pl2-budget *, #pl2-airlines *)),
+html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app #pl2-airlines table.pl2-tbl tbody:not(:where(#pl2-budget *, #pl2-airlines *)),
+html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app #pl2-airlines table.pl2-tbl tr:not(:where(#pl2-budget *, #pl2-airlines *)),
+html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app #pl2-airlines table.pl2-tbl td:not(:where(#pl2-budget *, #pl2-airlines *)),
+html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app #pl2-airlines table.pl2-tbl th:not(:where(#pl2-budget *, #pl2-airlines *)),
+html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app #pl2-airlines details:not(:where(#pl2-budget *, #pl2-airlines *)),
+html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app #pl2-airlines p.pl2-grp:not(:where(#pl2-budget *, #pl2-airlines *)),
+html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app #pl2-budget table :is(thead, tbody, tr, th, td):not(:where(#pl2-budget *, #pl2-airlines *)) {
   background: #f6efe1 !important;
   background-color: #f6efe1 !important;
   background-image: none !important;
@@ -210,7 +206,7 @@ html:root:root:root:root body.pcc2-planner main#main#main#main :is(section.cc-ca
 html:root:root:root:root body.pcc2-planner main#main#main#main :is(section.cc-card, section.pcc-pro-panel) :is(
   .pcmp-crit-banner, .pcmp-sd-banner, .pcmp-sd-notice, .pl2-sync-warn, .pl2-alert.is-bad, .pl2-alert.is-warn,
   .pcmp-lv-from, .pcmp-mc.is-no, .plfee-unknown, mark.pcmp-imp-hl
-):not(:where(#pl2-budget *:not(table.pcmp-t thead th), #pl2-airlines *)) {
+):not(:where(#pl2-budget *, #pl2-airlines *)):not(:where(:is(section.cc-card.pl2-in *, .pcc2-calc .pcc2-calc-btn):not(:is(.p16-pro-badge, .pcc-pro-badge)))) {
   background: #f6efe1 !important;
   background-color: #f6efe1 !important;
   background-image: none !important;
@@ -281,12 +277,14 @@ html:root:root:root:root body.pcc2-planner main#main#main#main .cc-seg > button 
   line-height: 1.2 !important;
   letter-spacing: 0 !important;
   hyphens: manual !important;
-  background-color: #f6efe1 !important;
-  border: 1px solid rgba(11, 36, 71, 0.45) !important;
   color: #0b2447 !important;
   -webkit-text-fill-color: #0b2447 !important;
 }
-html:root:root:root:root body.pcc2-planner main#main#main#main .cc-seg > button:is(.is-on, [aria-pressed="true"]) {
+html:root:root:root:root body.pcc2-planner main#main#main#main .cc-seg > button:not(:where(:is(section.cc-card.pl2-in *, .pcc2-calc .pcc2-calc-btn):not(:is(.p16-pro-badge, .pcc-pro-badge)))) {
+  background-color: #f6efe1 !important;
+  border: 1px solid rgba(11, 36, 71, 0.45) !important;
+}
+html:root:root:root:root body.pcc2-planner main#main#main#main .cc-seg > button:is(.is-on, [aria-pressed="true"]):not(:where(:is(section.cc-card.pl2-in *, .pcc2-calc .pcc2-calc-btn):not(:is(.p16-pro-badge, .pcc-pro-badge)))) {
   background-color: #ffffff !important;
   border-color: #0b2447 !important;
   box-shadow: inset 0 0 0 1px #0b2447 !important;
@@ -377,5 +375,62 @@ html:root:root:root:root body.pcc2-planner main#main#main#main .cc-seg > button:
   html:root:root:root:root[lang^="de"] body.pcc2-planner main#main#main#main .cc-seg > button {
     font-size: 11.5px !important;
   }
+}
+
+/* ---------- 11. Générateur : teintes d’origine sur fond clair, panneaux de la ligne 5 conservés ---------- */
+/* Les teintes transparentes du formulaire étaient posées sur crème ;
+   elles sont ici rendues opaques pour garder le même aspect sur le bleu-vert de la ligne 5. */
+/* Animal et poids : ambre clair */
+html:root:root:root:root body.pcc2-planner main#main#main#main section.cc-card.pl2-in .pl2-grid > .pl2-f:has(> #pl2-sp),
+html:root:root:root:root body.pcc2-planner main#main#main#main section.cc-card.pl2-in .pl2-grid > label.pl2-f:has(#pl2-w),
+html:root:root:root:root body.pcc2-planner main#main#main#main section.cc-card.pl2-in .pl2-grid > label.pl2-f:has(#pl2-cw),
+html:root:root:root:root body.pcc2-planner main#main#main#main section.cc-card.pl2-in #pl2-titer-wrap {
+ background: #f4ebd7 !important;
+ background-color: #f4ebd7 !important;
+ background-image: none !important;
+}
+/* Mode de voyage et classe : lavande */
+html:root:root:root:root body.pcc2-planner main#main#main#main section.cc-card.pl2-in .pl2-grid > .pl2-f:has(> #pl2-mode),
+html:root:root:root:root body.pcc2-planner main#main#main#main section.cc-card.pl2-in .pl2-grid > .pl2-span:has(#pl2-bud) {
+ background: #e6e0ea !important;
+ background-color: #e6e0ea !important;
+ background-image: none !important;
+}
+/* Mentions du voyage : bleu-vert clair */
+html:root:root:root:root body.pcc2-planner main#main#main#main section.cc-card.pl2-in .p1-scope {
+ background: #dde6de !important;
+ background-color: #dde6de !important;
+ background-image: none !important;
+}
+/* Total animal + sac */
+html:root:root:root:root body.pcc2-planner main#main#main#main section.cc-card.pl2-in .pl2-total {
+ background: #e9e7e1 !important;
+ background-color: #e9e7e1 !important;
+ background-image: none !important;
+}
+/* Tous les choix actifs du formulaire : or de « Chien », texte bleu marine */
+html:root:root:root:root body.pcc2-planner main#main#main#main section.cc-card.pl2-in .cc-seg > button:is(.is-on, [aria-pressed="true"]) {
+ background-color: #e0a526 !important;
+ background-image: none !important;
+ border-color: #b7791f !important;
+ box-shadow: inset 0 0 0 1.5px #0b2447 !important;
+}
+/* Badges Pro du formulaire : lavande clair, texte bleu marine */
+html:root:root:root:root body.pcc2-planner main#main#main#main section.cc-card.pl2-in :is(.p16-pro-badge, .pcc-pro-badge) {
+ background: #cdd4f6 !important;
+ background-color: #cdd4f6 !important;
+ background-image: none !important;
+}
+/* En-tête du tableau Budget du voyage : lavande clair */
+html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-budget table.pcmp-t thead th {
+ background: #cdd4f6 !important;
+ background-color: #cdd4f6 !important;
+ background-image: none !important;
+}
+/* Titre Compagnies pour cet animal : lavande d’origine */
+html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-res-h {
+ background: #bcc5f3 !important;
+ background-color: #bcc5f3 !important;
+ background-image: none !important;
 }
 }
