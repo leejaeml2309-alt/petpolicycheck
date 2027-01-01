@@ -202,7 +202,7 @@ body.pcc2-planner .pl2-f > span {
 body.pcc2-planner .pl2-f select,
 body.pcc2-planner .pl2-f input[type="date"],
 body.pcc2-planner .pl2-f input[type="number"],
-body.pcc2-planner .pl2-f input[type="text"] {
+body.pcc2-planner .pl2-f input[type="text"], body.pcc2-planner .pl2-f input[type="search"].pcmp-combo-in {
   background: #ffffff !important;
   color: var(--pcc2-navy) !important;
   border: 1.5px solid rgba(6, 28, 61, 0.35) !important;
@@ -1341,7 +1341,7 @@ html body.pcc2-pro main.pe > .pe-legal {
   html body.pcc2-planner #main .pcc2-form .pl2-f select,
   html body.pcc2-planner #main .pcc2-form .pl2-f input[type="date"],
   html body.pcc2-planner #main .pcc2-form .pl2-f input[type="number"],
-  html body.pcc2-planner #main .pcc2-form .pl2-f input[type="text"] { min-height: 30px !important; height: 30px !important; padding-top: 2px !important; padding-bottom: 2px !important; }
+  html body.pcc2-planner #main .pcc2-form .pl2-f input[type="text"], html body.pcc2-planner #main .pcc2-form .pl2-f input[type="search"].pcmp-combo-in { min-height: 30px !important; height: 30px !important; padding-top: 2px !important; padding-bottom: 2px !important; }
   html body.pcc2-planner #main .pcc2-form .pl2-num input { min-height: 28px !important; height: 28px !important; }
   html body.pcc2-planner #main .pcc2-form .cc-seg button { min-height: 26px !important; padding-top: 2px !important; padding-bottom: 2px !important; }
   html body.pcc2-planner #main .pcc2-form .pl2-f { padding-top: 1px !important; padding-bottom: 2px !important; }
@@ -1381,7 +1381,7 @@ html body.pcc2-planner #main .pl2-passes .pl2-pass.is-on b::after { color: #f7e6
   html body.pcc2-planner #main .pcc2-form .pl2-f select,
   html body.pcc2-planner #main .pcc2-form .pl2-f input[type="date"],
   html body.pcc2-planner #main .pcc2-form .pl2-f input[type="number"],
-  html body.pcc2-planner #main .pcc2-form .pl2-f input[type="text"] { min-height: 27px !important; height: 27px !important; }
+  html body.pcc2-planner #main .pcc2-form .pl2-f input[type="text"], html body.pcc2-planner #main .pcc2-form .pl2-f input[type="search"].pcmp-combo-in { min-height: 27px !important; height: 27px !important; }
   html body.pcc2-planner #main .pcc2-form .pl2-num input { min-height: 26px !important; height: 26px !important; }
   html body.pcc2-planner #main .pcc2-form .cc-seg button { min-height: 24px !important; }
   html body.pcc2-planner #main .pcc2-form .pl2-f > span { line-height: 1.15 !important; }
@@ -1487,7 +1487,7 @@ html body.pcc2-planner .cc-hero p {
   html body.pcc2-planner #main .pcc2-form .pl2-f select,
   html body.pcc2-planner #main .pcc2-form .pl2-f input[type="date"],
   html body.pcc2-planner #main .pcc2-form .pl2-f input[type="number"],
-  html body.pcc2-planner #main .pcc2-form .pl2-f input[type="text"] {
+  html body.pcc2-planner #main .pcc2-form .pl2-f input[type="text"], html body.pcc2-planner #main .pcc2-form .pl2-f input[type="search"].pcmp-combo-in {
     min-height: 27px !important;
     height: 27px !important;
     padding-top: 1px !important;

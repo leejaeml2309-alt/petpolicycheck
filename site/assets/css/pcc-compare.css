@@ -46,6 +46,9 @@
   font-size: 0.92rem;
   font-weight: 600;
 }
+.pcmp-combo-in[type="search"] { -webkit-appearance: textfield; appearance: textfield; }
+.pcmp-combo-in[type="search"]::-webkit-search-cancel-button,
+.pcmp-combo-in[type="search"]::-webkit-search-decoration { -webkit-appearance: none; appearance: none; display: none; }
 .pcmp-combo-in:focus { outline: 2px solid #2563eb; outline-offset: 1px; border-color: #2563eb; }
 .pcmp-combo-native { position: absolute !important; width: 1px !important; height: 1px !important; opacity: 0 !important; pointer-events: none !important; overflow: hidden !important; }
 .pcmp-combo-list {
