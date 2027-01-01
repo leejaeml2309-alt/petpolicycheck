@@ -1089,13 +1089,13 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     return !!(o && d && us(o) && us(d));
   }
   var VET_NONE_TXT = {
-    en: { eu: 'None required: EU pet passport (travel within the EU)', us: 'No export certificate for US domestic travel', kr: 'No export certificate for domestic flights in South Korea' },
-    fr: { eu: 'Aucun requis : passeport européen de l’animal (voyage dans l’UE)', us: 'Aucun certificat d’export pour un vol intérieur aux USA', kr: 'Aucun certificat d’export pour un vol intérieur en Corée du Sud' },
-    es: { eu: 'No necesario: pasaporte europeo para animales (viaje dentro de la UE)', us: 'Sin certificado de exportación en vuelos nacionales de EE. UU.', kr: 'Sin certificado de exportación en vuelos nacionales de Corea del Sur' },
-    de: { eu: 'Nicht erforderlich: EU-Heimtierausweis (Reise innerhalb der EU)', us: 'Kein Ausfuhrzertifikat bei US-Inlandsflügen', kr: 'Kein Ausfuhrzertifikat bei Inlandsflügen in Südkorea' },
-    it: { eu: 'Non necessario: passaporto europeo per animali (viaggio nell’UE)', us: 'Nessun certificato di esportazione sui voli nazionali USA', kr: 'Nessun certificato di esportazione sui voli nazionali in Corea del Sud' },
-    ja: { eu: '不要：EUペットパスポート（EU域内の移動）', us: '米国内線では輸出用証明書は不要', kr: '韓国内線では輸出用証明書は不要' },
-    ko: { eu: '필요 없음: EU 반려동물 여권(EU 역내 이동)', us: '미국 국내선은 수출 증명서 불필요', kr: '한국 국내선은 수출 증명서 불필요' }
+    en: { eu: 'None required: EU pet passport (travel within the EU)', us: 'No export certificate for US domestic travel · Health certificate recommended (some airlines/states)', kr: 'No export certificate for domestic flights in South Korea' },
+    fr: { eu: 'Aucun requis : passeport européen de l’animal (voyage dans l’UE)', us: 'Aucun certificat d’export pour un vol intérieur aux USA · Certificat de santé recommandé (certaines compagnies/États)', kr: 'Aucun certificat d’export pour un vol intérieur en Corée du Sud' },
+    es: { eu: 'No necesario: pasaporte europeo para animales (viaje dentro de la UE)', us: 'Sin certificado de exportación en vuelos nacionales de EE. UU. · Certificado de salud recomendado (algunas aerolíneas/estados)', kr: 'Sin certificado de exportación en vuelos nacionales de Corea del Sur' },
+    de: { eu: 'Nicht erforderlich: EU-Heimtierausweis (Reise innerhalb der EU)', us: 'Kein Ausfuhrzertifikat bei US-Inlandsflügen · Gesundheitszeugnis empfohlen (einige Airlines/Bundesstaaten)', kr: 'Kein Ausfuhrzertifikat bei Inlandsflügen in Südkorea' },
+    it: { eu: 'Non necessario: passaporto europeo per animali (viaggio nell’UE)', us: 'Nessun certificato di esportazione sui voli nazionali USA · Certificato sanitario consigliato (alcune compagnie/Stati)', kr: 'Nessun certificato di esportazione sui voli nazionali in Corea del Sud' },
+    ja: { eu: '不要：EUペットパスポート（EU域内の移動）', us: '米国内線では輸出用証明書は不要・健康証明書推奨（一部航空会社・州）', kr: '韓国内線では輸出用証明書は不要' },
+    ko: { eu: '필요 없음: EU 반려동물 여권(EU 역내 이동)', us: '미국 국내선은 수출 증명서 불필요 · 건강증명서 권장(일부 항공사·주)', kr: '한국 국내선은 수출 증명서 불필요' }
   };
   function intraEuTrip() {
     var o = originCountry(st.from), d = st.to;
@@ -2283,6 +2283,21 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     if (EV.vet && EV.vet[oc]) vet = EV.vet[oc];
     var admin = [], T = window.PCCCompare.labels(LANG), X = oc && !krDomesticTrip() && R.origin_export && R.origin_export[oc], xf = X && X.rules && X.rules.fee;
     if (xf && xf.verified && xf.value) { var XC = window.PCCCompare.parseText(xf.value); if (XC) admin.push({ label: T.exp_fee.split('{auth}').join(X.authority || oc), usd: XC.usd, orig: XC.orig, src: xf.source }); else admin.push({ label: T.exp_fee.split('{auth}').join(X.authority || oc), text: String(xf.value).replace(/.$/, ''), addText: String(xf.value).replace(/ per case[.]?$/i, '').replace(/.$/, ''), src: xf.source }); }
+    var D = R.destinations && R.destinations[st.to], DOF = D && D.official_fees && D.official_fees[st.species];
+    if (Array.isArray(DOF)) DOF.forEach(function (f) {
+      if (!f || typeof f.usd !== 'number') return;
+      admin.push({ label: f.label + (f.amount != null && f.currency ? ' (' + f.amount + ' ' + f.currency + ')' : ''), usd: [f.usd, f.usd], src: f.source });
+    });
+    if (st.to === 'SG' && D && D.quarantine_fees && D.schedules) {
+      var s1 = (D.schedules.schedule_I && D.schedules.schedule_I.countries) || [];
+      var s2 = (D.schedules.schedule_II && D.schedules.schedule_II.countries) || [];
+      var qf = D.quarantine_fees;
+      if (oc && s1.indexOf(oc) === -1 && s2.indexOf(oc) === -1) {
+        admin.push({ label: 'AVS AQC 30-day quarantine (Schedule III, fan/aircon + S$75 transport)', usd: [qf.schedule_III_30d_min_usd, qf.schedule_III_30d_max_usd], orig: 'S$' + qf.schedule_III_30d_min_sgd + '–S$' + qf.schedule_III_30d_max_sgd, src: qf.source });
+      } else if (oc && s2.indexOf(oc) > -1) {
+        admin.push({ label: 'AVS quarantine (Schedule II)', text: '0 days if personal exemption met; else 10 days home quarantine (S$29/day)', src: qf.source });
+      }
+    }
     return { admin: admin, vet: vet };
   }
   function safeBase(PK) {
