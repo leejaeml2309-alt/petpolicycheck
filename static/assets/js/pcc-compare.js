@@ -633,6 +633,30 @@
 
     var activeIdx = -1;
     var items = [];
+    var touchPointer = false;
+    function isTouch() {
+      if (touchPointer) return true;
+      return !!((w.matchMedia && w.matchMedia('(pointer: coarse)').matches) ||
+        (w.navigator.maxTouchPoints > 0 && w.matchMedia && w.matchMedia('(hover: none)').matches));
+    }
+    function trackPointer(e) {
+      if (e.pointerType === 'touch' || e.pointerType === 'pen') touchPointer = true;
+      else if (e.pointerType === 'mouse') touchPointer = false;
+    }
+    function collapseSelection() {
+      if (document.activeElement === inp) {
+        var end = inp.value.length;
+        inp.setSelectionRange(end, end);
+      } else if (inp.selectionStart !== inp.selectionEnd) {
+        var last = inp.value.length;
+        inp.setSelectionRange(last, last);
+      }
+      var selection = w.getSelection && w.getSelection();
+      if (selection && !selection.isCollapsed && selection.rangeCount) {
+        var node = selection.anchorNode;
+        if (node && (node === inp || ul.contains(node))) selection.removeAllRanges();
+      }
+    }
     function syncFromSelect() {
       var opt = sel.options[sel.selectedIndex];
       inp.value = opt ? opt.textContent : '';
@@ -703,14 +727,25 @@
       ul.hidden = true;
       inp.setAttribute('aria-expanded', 'false');
     }
-    function pickValue(val) {
+    function pickValue(val, fromList) {
       if (!val) return;
       sel.value = val;
       syncFromSelect();
       closeList();
       sel.dispatchEvent(new Event('change', { bubbles: true }));
+      if (fromList && isTouch()) {
+        /* Finish the touch interaction without reopening the keyboard or a native text-selection menu. */
+        collapseSelection();
+        if (document.activeElement === inp) inp.blur();
+      }
     }
-    inp.addEventListener('focus', function () { inp.select(); renderList(''); });
+    inp.addEventListener('pointerdown', trackPointer);
+    ul.addEventListener('pointerdown', trackPointer);
+    inp.addEventListener('focus', function () {
+      if (isTouch()) collapseSelection();
+      else inp.select();
+      renderList('');
+    });
     inp.addEventListener('input', function () { renderList(inp.value); });
     inp.addEventListener('keydown', function (e) {
       if (ul.hidden && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { renderList(inp.value); return; }
@@ -721,7 +756,7 @@
         e.preventDefault();
         if (items.length) { activeIdx = (activeIdx - 1 + items.length) % items.length; highlight(); }
       } else if (e.key === 'Enter') {
-        if (!ul.hidden && activeIdx >= 0 && items[activeIdx]) { e.preventDefault(); pickValue(items[activeIdx].value); }
+        if (!ul.hidden && activeIdx >= 0 && items[activeIdx]) { e.preventDefault(); pickValue(items[activeIdx].value, true); }
       } else if (e.key === 'Escape') {
         syncFromSelect(); closeList();
       }
@@ -733,7 +768,11 @@
     }
     ul.addEventListener('mousedown', function (e) {
       var li = e.target.closest('li[role="option"]');
-      if (li) { e.preventDefault(); pickValue(li.getAttribute('data-v')); }
+      if (li) { e.preventDefault(); pickValue(li.getAttribute('data-v'), true); }
+    });
+    ul.addEventListener('selectstart', function (e) { e.preventDefault(); });
+    ul.addEventListener('dblclick', function (e) {
+      if (e.target.closest && e.target.closest('li')) e.preventDefault();
     });
     inp.addEventListener('blur', function () {
       setTimeout(function () {
