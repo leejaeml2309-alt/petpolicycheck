@@ -151,9 +151,44 @@ var SDG_I18N={
  ko:{accepted:'훈련된 보조견 기내 동반 가능 (무료)',notice:'사전 신청: ',forms:'필수 양식: ',to_verify:'항공사 확인 필요',free:'무료 ($0)'}
 };
 function sdGT(){return SDG_I18N[DL]||SDG_I18N.en;}
+/* 01/01/2027 fix: same destination warnings as the public planner in assistance-dog mode. */
+var SDG_COUNTRY={"en": {"uk": "UK arrival: approved routes & Animal Reception Centre (ARC) pre-clearance required.", "ie": "Ireland arrival: approved routes & advance arrival notification required.", "au": "Australia arrival: strict DAFF biosecurity permit & quarantine rules.", "nz": "New Zealand arrival: MPI import permit & biosecurity clearance required.", "jp": "Japan arrival: Animal Quarantine Service advance notice & rabies titer.", "us": "US international arrival: US DOT forms + CDC Dog Import Form (min. age 6 months).", "ae": "UAE arrival: MOCCAE import permit & veterinary clearance required."}, "fr": {"uk": "Arrivée Royaume-Uni : liaisons agréées et pré-accord Animal Reception Centre (ARC) obligatoires.", "ie": "Arrivée Irlande : liaisons agréées et notification préalable obligatoires.", "au": "Arrivée Australie : permis de biosécurité DAFF et quarantaine stricts.", "nz": "Arrivée Nouvelle-Zélande : permis d’importation MPI et contrôle biosécurité obligatoires.", "jp": "Arrivée Japon : notification Animal Quarantine Service et titrage antirabique.", "us": "Arrivée États-Unis (vol int.) : formulaires US DOT + CDC Dog Import Form (âge min. 6 mois).", "ae": "Arrivée Émirats : permis d’importation MOCCAE et contrôle vétérinaire obligatoires."}, "es": {"uk": "Llegada Reino Unido: rutas aprobadas y preautorización Animal Reception Centre (ARC).", "ie": "Llegada Irlanda: rutas aprobadas y notificación previa obligatoria.", "au": "Llegada Australia: permiso DAFF y cuarentena estricta.", "nz": "Llegada Nueva Zelanda: permiso MPI y control de bioseguridad.", "jp": "Llegada Japón: aviso Animal Quarantine Service y titulación antirrábica.", "us": "Llegada EE. UU. (int.): formularios US DOT + CDC Dog Import Form (edad mín. 6 meses).", "ae": "Llegada EAU: permiso MOCCAE y control veterinario."}, "de": {"uk": "Einreise UK: zugelassene Routen & ARC-Vorabgenehmigung erforderlich.", "ie": "Einreise Irland: zugelassene Routen & Voranmeldung erforderlich.", "au": "Einreise Australien: strenge DAFF-Biosecurity- & Quarantäneregeln.", "nz": "Einreise Neuseeland: MPI-Einfuhrgenehmigung erforderlich.", "jp": "Einreise Japan: Animal Quarantine Service Voranmeldung & Tollwuttiter.", "us": "Einreise USA (int.): US DOT-Formulare + CDC Dog Import Form (Mindestalter 6 Monate).", "ae": "Einreise VAE: MOCCAE-Einfuhrgenehmigung erforderlich."}, "it": {"uk": "Arrivo Regno Unito: rotte approvate e pre-autorizzazione Animal Reception Centre (ARC).", "ie": "Arrivo Irlanda: rotte approvate e notifica anticipata obbligatoria.", "au": "Arrivo Australia: permesso DAFF e quarantena rigorosa.", "nz": "Arrivo Nuova Zelanda: permesso MPI e controllo biosicurezza.", "jp": "Arrivo Giappone: notifica Animal Quarantine Service e titolazione antirabbica.", "us": "Arrivo USA (int.): moduli US DOT + CDC Dog Import Form (età min. 6 mesi).", "ae": "Arrivo EAU: permesso MOCCAE e controllo veterinario."}, "ja": {"uk": "英国到着：承認路線・Animal Reception Centre (ARC) 事前承認が必要。", "ie": "アイルランド到着：承認路線・事前通知が必要。", "au": "オーストラリア到着：DAFF検疫許可・厳格な検疫規定あり。", "nz": "ニュージーランド到着：MPI輸入許可が必要。", "jp": "日本到着：動物検疫所への事前届出・狂犬病抗体検査が必要。", "us": "米国到着（国際線）：US DOTフォーム＋CDC Dog Import Form（生後6か月以上）。", "ae": "UAE到着：MOCCAE輸入許可が必要。"}, "ko": {"uk": "영국 입국: 승인 노선 및 Animal Reception Centre (ARC) 사전 승인 필수.", "ie": "아일랜드 입국: 승인 노선 및 사전 도착 통보 필수.", "au": "호주 입국: DAFF 검역 허가 및 엄격한 검역 규정 적용.", "nz": "뉴질랜드 입국: MPI 수입 허가 및 검역 심사 필수.", "jp": "일본 입국: 동물검역소 사전 신고 및 광견병 항체가 검사 필수.", "us": "미국 입국(국제선): US DOT 양식 + CDC Dog Import Form (생후 6개월 이상).", "ae": "UAE 입국: MOCCAE 수입 허가 및 수의 검역 필수."}};
+function sdGCountryWarn(){
+ if(!sdSvc())return '';
+ var L=SDG_COUNTRY[DL]||SDG_COUNTRY.en;
+ return ({GB:L.uk,UK:L.uk,IE:L.ie,AU:L.au,NZ:L.nz,JP:L.jp,US:L.us,HI:L.us,AE:L.ae})[S.to]||'';
+}
+function sdGCountryHtml(){
+ var w=sdGCountryWarn();if(!w)return '';
+ var names=['Animal Reception Centre','US DOT','CDC Dog Import Form','CDC','Animal Quarantine Service'];
+ var h=esc(w);
+ h=h.replace(new RegExp(names.join('|'),'g'),function(x){return '<span translate="no">'+x+'</span>';});
+ return '<div class="pcmp-sd-banner gen-sd-country" role="note">'+h+'</div>';
+}
 function deskGroups(){
   var P=p13FilterDomestic(F.pairGroups(S.dep,S.to,{fees:FEES,countryAirlines:CAX,direct:DRX,depCountry:originCountryOf(S.dep),departureCountries:DPX,operators:OPX,compare:CMP}));
   var all=P.direct.concat(P.unconfirmed), CLS={};
+  if(sdSvc()){
+    /* Assistance dogs: use the route airlines and the assistance-dog data, not the ordinary pet cabin/hold and cargo filters. */
+    var direct=P.direct.slice(), unconfirmed=P.unconfirmed.slice();
+    all=all.slice();
+    if(sdVirginOk('virgin-atlantic')&&all.indexOf('virgin-atlantic')<0){
+      var vsA=DRX&&DRX[S.dep]&&DRX[S.dep][S.to];
+      var vsMatch=Array.isArray(vsA)?vsA.filter(function(x){return x&&x.airline==='virgin-atlantic'&&(!S.arr||!x.dest_airport||x.dest_airport===S.arr);}):[];
+      if(vsMatch.length&&(!p13Domestic()||p13DomesticOk('virgin-atlantic',p13ArrCountry()))){
+        direct.push('virgin-atlantic');all.push('virgin-atlantic');
+      }
+    }
+    var ok=function(x){return !!x&&x!=='spirit'&&(x!=='virgin-atlantic'||sdVirginOk(x))&&sdEligible(x);};
+    all.forEach(function(x){
+      var base=F.classify(x,deskCtx(x))||{};
+      if(ok(x)){
+        CLS[x]=Object.assign({},base,{bucket:'main',why:'',over:null,cabin:SDG[x].status==='non_verifie'||SDG[x].accepts_service_dogs!==true?'unverified':'yes',cls:null});
+      }else CLS[x]=Object.assign({},base,{bucket:'hidden',over:null});
+    });
+    return {raw:all.length,direct:direct.filter(ok),unconfirmed:unconfirmed.filter(ok),collapsed:[],
+      unavail:all.filter(function(x){return !ok(x);}),CLS:CLS,info:P.info,allDirect:direct,allRaw:all};
+  }
   all.forEach(function(x){CLS[x]=F.classify(x,deskCtx(x));});
   var unavail=all.filter(function(x){return CLS[x].bucket==='unavailable';});
   var collapsed=all.filter(function(x){return CLS[x].bucket==='collapsed';});
@@ -252,6 +287,12 @@ function airlineRow(slug,G,kind){
   if(c.cls&&S.mode==='cabin'){stt+=' · '+esc(t('gen_cls_'+{economy:'eco',business:'bus',first:'first'}[S.cls]))+': '+(c.cls.state==='yes'?'<span class="gen-ok">✓</span> ':c.cls.state==='no'?'<span class="gen-no">✕</span> ':'')+statusBadge(c.cls.state);}
   var over='';
   if(c.over){over='<span class="gen-over"><b>'+esc(t(mode==='hold'?'gen_hold_over':'gen_cabin_over',{max:c.over.limit,total:c.over.total,pet:S.weight}))+'</b>'+(c.over.tip?' · '+esc(t(c.over.tip==='hold'?'gen_tip_hold':'gen_tip_cabin')):'')+'</span>';}
+  if(mode==='service'){
+    var sdRow=SDG[slug],unvRow=!sdRow||sdRow.status==='non_verifie'||sdRow.accepts_service_dogs!==true;
+    return '<label class="gen-choice gen-air" data-airline="'+esc(slug)+'"><input type="radio" name="gen-airline" value="'+esc(slug)+'"'+(slug===S.airline?' checked':'')+'>'+
+      '<span class="gen-choice-main"><b>'+akHtml(airlineLabelRaw(slug))+'</b>'+(direct?' <em class="gen-chip">'+esc(t('gen_direct'))+'</em>':'')+(info&&info.seasonal?' <em class="gen-chip">'+esc(t('gen_seasonal'))+'</em>':'')+
+      '<span class="gen-choice-sub">'+(unvRow?'<span>'+esc(sdGT().to_verify)+'</span>':'<span class="gen-ok">✓ '+esc(sdGT().accepted)+'</span>')+'</span></span></label>';
+  }
   return '<label class="gen-choice gen-air'+(c.over?' over':'')+'" data-airline="'+esc(slug)+'"><input type="radio" name="gen-airline" value="'+esc(slug)+'"'+(slug===S.airline?' checked':'')+'>'+
     '<span class="gen-choice-main"><b>'+akHtml(airlineLabelRaw(slug))+'</b>'+(direct?' <em class="gen-chip">'+esc(t('gen_direct'))+'</em>':'')+(info&&info.seasonal?' <em class="gen-chip">'+esc(t('gen_seasonal'))+'</em>':'')+
     '<span class="gen-choice-sub">'+stt+' · '+feeCell(z)+'</span>'+over+'</span></label>';
@@ -369,15 +410,21 @@ function model(){
   if(S.pet==='dog'&&R.legs.some(function(l){return l.to==='US'&&l.from!=='US';}))fees.push({label:t(S.ret==='1'&&S.from==='US'?'gen_fee_cdc':'gen_fee_cdc_entry'),amount:O.cdc_dog_import_form_usd||0,src:SR.cdc,checked:FEES.verified&&FEES.verified.official_fees});
   /* status */
   var bad=[],cond=[];
+  if(sdSvc()){
+    var sdM=S.airline?SDG[S.airline]:null,sdSrc=(sdM&&sdM.source_url)||(a&&a.official_policy_url);
+    if(sdM&&SDG[S.airline]&&(!sdEligible(S.airline)||(S.airline==='virgin-atlantic'&&!sdVirginOk(S.airline))))bad.push({x:t('gen_why_airline',{airline:airlineLabel(S.airline),pet:t(S.pet==='cat'?'gen_pet_cat_l':'gen_pet_dog_l')}),s:sdSrc});
+    else if(!sdM||sdM.status==='non_verifie'||sdM.accepts_service_dogs!==true){if(S.airline)cond.push({x:sdGT().to_verify,s:sdSrc});}
+  }else {
   if(a){var c2=cabinOk(a,S.pet),h2=holdOf(a);
     if(!c2&&!(h2==='yes'||h2==='cargo'))bad.push({x:t('gen_why_airline',{airline:akText(a.name),pet:t(S.pet==='cat'?'gen_pet_cat_l':'gen_pet_dog_l')}),s:a.official_policy_url});
     else if(!c2)cond.push({x:t('gen_why_hold',{airline:akText(a.name)}),s:a.official_policy_url});
     if(routeBanned(a))bad.push({x:t('gen_why_ban',{airline:akText(a.name)}),s:a.official_policy_url});
     (R.airline&&R.airline.warn||[]).forEach(function(w){if(!/does not take|Route restriction/.test(w))cond.push({x:w,s:a.official_policy_url});});}
+  }
   var lead=S.date?days(S.date,now):null;
   if(S.to==='JP'&&lead!==null&&lead<180)bad.push({x:t('gen_why_jp',{n:lead}),s:(R.traps.filter(function(q){return q.source;})[0]||{}).source||(steps[0]||{}).source});
   R.traps.forEach(function(tr){tr.text=dxText(tr.text);});
-  R.traps.forEach(function(tr){(tr.level==='critical'&&tr.id==='gb_no_cabin'&&a&&cabinOk(a,S.pet)&&!(holdOf(a)==='yes'||holdOf(a)==='cargo')?bad:cond).push({x:tr.text,s:tr.source});});
+  R.traps.forEach(function(tr){if(sdSvc()&&tr.id==='gb_no_cabin')return;(tr.level==='critical'&&tr.id==='gb_no_cabin'&&a&&cabinOk(a,S.pet)&&!(holdOf(a)==='yes'||holdOf(a)==='cargo')?bad:cond).push({x:tr.text,s:tr.source});});
   var past=steps.filter(function(s){return s.date&&s.date<now;});
   if(past.length)cond.push({x:t('gen_why_past',{n:past.length}),s:past[0].source});
   var status=bad.length?'no':cond.length?'cond':'ok';
@@ -452,7 +499,7 @@ function clamp(text){return '<p class="gen-clamp">'+esc(text)+'</p>';}
 var TRIP_CLASS={economy:0,business:1,first:2};
 function classFares(FJ){var rows=(FJ&&FJ.provider==='on'?FJ.fares:[])||[];var want=TRIP_CLASS[S.cls];
   return rows.filter(function(f){if(f.trip_class==null)return S.cls==='economy';return Number(f.trip_class)===want;});}
-function overHtml(){if(!S.airline||!F)return '';var c=F.classify(S.airline,deskCtx(S.airline));if(!c||!c.over)return '';
+function overHtml(){if(sdSvc()||!S.airline||!F)return '';var c=F.classify(S.airline,deskCtx(S.airline));if(!c||!c.over)return '';
   var mode=S.mode;return '<p class="gen-line gen-over"><b>'+esc(t(mode==='hold'?'gen_hold_over':'gen_cabin_over',{max:c.over.limit,total:c.over.total,pet:S.weight}))+'</b>'+(c.over.tip?' · '+esc(t(c.over.tip==='hold'?'gen_tip_hold':'gen_tip_cabin')):'')+'</p>';}
 function classLabel(){return t({economy:'gen_cls_eco',business:'gen_cls_bus',first:'gen_cls_first'}[S.cls]||'gen_cls_eco');}
 /* 17/12/2026 (Marc via Manager): Pet Desk airline comparison in 6 vertical columns (pcc-compare.js), same rows as the planner; it replaces
@@ -587,6 +634,7 @@ function cmpModel(slug,M,G){
      fee=unv?{state:'unverified',text:Ls.to_verify}:{state:'verified',usd:[0,0],rt:true,text:Ls.free};
      allowed=[];critical=[];
      if(unv)critical.push(Ls.to_verify);else{allowed.push(Ls.accepted);if(sd.advance_notice)allowed.push(Ls.notice+sdGVal(sd.advance_notice));if(sd.forms_required&&sd.forms_required.length)allowed.push(Ls.forms+sd.forms_required.slice(0,2).map(sdGVal).join(' · '));}
+     if(sdGCountryWarn())critical.push(sdGCountryWarn());
      cabin={allowed:allowed,critical:critical};
      head.overWeight=false;head.overReason='';head.weight='';if(head.url)head.url=head.url.split('#')[0]+'#service-dogs';
      modeExact='service';
@@ -738,7 +786,7 @@ function renderResult(P,J,FJ){
     {cls:'gen-answer gen-featured gen-st-'+M.status});
   /* 2 itinerary */
   var it='<ul class="gen-legs">'+M.R.legs.map(function(l){return '<li><span class="gen-lbl">'+esc(t(l.n===1?'gen_leg_out':'gen_leg_back'))+'</span><b>'+esc(dxCname(l.from)+' → '+dxCname(l.to))+'</b> · '+esc(l.date?fdate(l.date):t('gen_no_date'))+'</li>';}).join('')+'</ul>'+
-    (a?'<p class="gen-line"><span class="gen-lbl">'+esc(t('gen_airline'))+'</span><b>'+akHtml(a.name)+'</b>'+' · <span class="gen-chip gen-cls">'+esc(classLabel())+'</span> · '+((S.mode==='hold'?(holdOf(a)==='yes'||holdOf(a)==='cargo'):cabinOk(a,S.pet))?'<span class="gen-ok">✓ '+esc(t(S.mode==='hold'?(holdOf(a)==='cargo'?'gen_air_cargo':'gen_air_hold'):'gen_air_cabin'))+'</span>':(S.mode==='hold'&&holdOf(a)!=='no')?statusBadge('unverified'):'<span class="gen-no">✕ '+esc(t(S.mode==='hold'?'gen_air_nohold':'gen_air_nocabin'))+'</span>')+'</p>'+
+    (a?'<p class="gen-line"><span class="gen-lbl">'+esc(t('gen_airline'))+'</span><b>'+akHtml(a.name)+'</b>'+' · <span class="gen-chip gen-cls">'+esc(classLabel())+'</span> · '+(sdSvc()?((SDG[S.airline]&&SDG[S.airline].accepts_service_dogs===true&&SDG[S.airline].status!=='non_verifie')?'<span class="gen-ok">✓ '+esc(sdGT().accepted)+'</span>':'<span>'+esc(sdGT().to_verify)+'</span>'):((S.mode==='hold'?(holdOf(a)==='yes'||holdOf(a)==='cargo'):cabinOk(a,S.pet))?'<span class="gen-ok">✓ '+esc(t(S.mode==='hold'?(holdOf(a)==='cargo'?'gen_air_cargo':'gen_air_hold'):'gen_air_cabin'))+'</span>':(S.mode==='hold'&&holdOf(a)!=='no')?statusBadge('unverified'):'<span class="gen-no">✕ '+esc(t(S.mode==='hold'?'gen_air_nohold':'gen_air_nocabin'))+'</span>'))+'</p>'+
     overHtml()+
       clamp(dxText((a.max_weight_cabin_lb_kg||'')+(a.underseat_soft_dims_in_cm?' · '+(ENGINE.formatDimList?ENGINE.formatDimList(a.underseat_soft_dims_in_cm,DL):a.underseat_soft_dims_in_cm.join(' / ')):'' )))+'<p class="gen-line">'+src(a.official_policy_url,t('gen_src_airline'))+(a.last_verified?' · '+esc(t('pr_src_checked',{date:a.last_verified})):'')+'</p>':'')+
     (entrySummary(S.to)?fold(t('gen_entry_h',{country:cname(S.to)}),clamp(entrySummary(S.to))+entryAuth(C[S.to].entry_authority).map(function(e){return '<p class="gen-line">'+src(e[1],dxAuth(e[0]))+'</p>';}).join('')):'');
@@ -757,7 +805,7 @@ function renderResult(P,J,FJ){
   M.fees.forEach(function(f){addS(f.src,f.label);});M.steps.forEach(function(s){addS(s.source,host(s.source).split('/')[0]);});entryAuth(C[S.to].entry_authority).forEach(function(e){addS(e[1],dxAuth(e[0]));});
   var sl='<ul class="gen-srcs">'+srcs.map(function(s){return '<li>'+src(s[0],s[1])+'</li>';}).join('')+'</ul><p class="gen-note">'+esc(t('pr_src_note'))+'</p>';
   var CT=window.PCCCompare.labels(DL);
-  $('#gen-out').innerHTML=hd+short+
+  $('#gen-out').innerHTML=hd+sdGCountryHtml()+short+
     ticket('gen-compare','#7eb8c4',CT.h,'<div id="gen-flights" class="pdf-host"></div><div id="gen-cmp-body">'+cmpHtml()+'</div>'+fold(CT.sources,sl,false))+
     ticket('gen-itin','#8b9ce2',t('gen_itin_h'),it)+
     '<div class="gen-folds">'+

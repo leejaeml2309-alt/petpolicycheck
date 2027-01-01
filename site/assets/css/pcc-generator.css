@@ -409,3 +409,34 @@ html body main.gen .gen-sum li,html body main.gen .gen-rows li,html body main.ge
 #gen-air-list .gen-unconf-grp[open]>summary::before{transform:rotate(90deg)}
 #gen-air-list .gen-unconf-grp .gen-conn-warn{margin:.5rem .7rem;text-align:center;font-weight:600}
 #gen-air-list .gen-unconf-grp>summary:focus-visible{outline:2px solid #d4af37;outline-offset:2px}
+
+/* 01/01/2027: assistance-dog destination warning and new client file button, PCC 2.0 charter. */
+html:root:root:root body main.gen.gen button#gen-new#gen-new,
+html:root:root:root body main.gen.gen button#gen-new#gen-new:hover,
+html:root:root:root body main.gen.gen button#gen-new#gen-new:focus-visible {
+  display: inline-flex !important;
+  align-items: center;
+  background: #f6efe1 !important;
+  background-image: none !important;
+  border: 1.5px solid #0b2447 !important;
+  border-radius: 8px !important;
+  padding: 8px 12px !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root:root:root body main.gen.gen #gen-out#gen-out div.pcmp-sd-banner.gen-sd-country,
+html:root:root:root body main.gen.gen #gen-out#gen-out div.pcmp-sd-banner.gen-sd-country * {
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+}
+html:root:root:root body main.gen.gen #gen-out#gen-out div.pcmp-sd-banner.gen-sd-country {
+  background: #f6efe1 !important;
+  background-image: none !important;
+  border: 1.5px solid #962f24 !important;
+  border-left: 5px solid #962f24 !important;
+  border-radius: 8px !important;
+  padding: 10px 12px !important;
+  margin: 0 0 14px !important;
+  font-weight: 700 !important;
+  line-height: 1.45;
+}
