@@ -43,7 +43,8 @@ CARD_JS = r"""() => {
     const avi = /Price shown live on Aviasales|live on Aviasales/i.test(t);
     return {name: t.slice(0, 48), ticket: tk, priced: !!price && !live && !avi, see_live: live, aviasales: avi};
   });
-  return {cards, route_status, text: b.innerText.replace(/\s+/g, ' ').slice(0, 300), loading: /Loading|Chargement|Searching for flights/i.test(b.innerText) && !cards.length};
+  const unk = document.querySelector('[data-pcc-unknown-airport]');
+  return {unknown_airport: unk ? unk.getAttribute('data-pcc-unknown-airport') : '', cards, route_status, text: b.innerText.replace(/\s+/g, ' ').slice(0, 300), loading: /Loading|Chargement|Searching for flights/i.test(b.innerText) && !cards.length};
 }"""
 
 def idx_countries(airports):
@@ -131,11 +132,15 @@ def run_search(ctx, base, f, t, dep, ret, timeout_s, ignav_threshold):
     res['first_price_s'] = round(first_price, 2) if first_price is not None else None
     res['cards'] = final['cards']
     res['route_status'] = final.get('route_status', '')
+    res['unknown_airport'] = final.get('unknown_airport', '')
     res['text'] = final.get('text', '')
     res['calls'] = [{k: (round(v, 2) if isinstance(v, float) else v) for k, v in c.items()} for c in calls]
     res['ignav_probable'] = sum(1 for c in calls if c['action'] == 'live-fare' and c['dur'] > ignav_threshold)
     pg.close()
     return res
+
+def pg_unknown(res):
+    return bool(res.get('unknown_airport'))
 
 def classify(res, idx):
     cards = res['cards']
@@ -147,11 +152,13 @@ def classify(res, idx):
         cause = 'page error'
     elif rs == 'no-cabin-on-route':
         cause = 'no card: no cabin airline on route'
+    elif rs == 'no-domestic-cabin-on-route':
+        cause = 'no card: no domestic cabin airline on route'
     elif rs == 'no-flights-on-route':
         cause = 'no card: no flights on route'
     elif n == 0:
         txt = res.get('text', '')
-        cause = 'no card: cargo country rule' if 'cargo' in txt.lower() else ('no card: ' + txt[:80] if txt else 'no card')
+        cause = 'no card: airport not in planner' if pg_unknown(res) else ('no card: cargo country rule' if 'cargo' in txt.lower() else ('no card: ' + txt[:80] if txt else 'no card'))
     elif p == 0:
         if not live:
             cause = 'live-fare not called'
@@ -171,7 +178,7 @@ def pct(vals, q):
 
 def summarize(rows, ignav):
     non_cargo = [r for r in rows if not r['cause'].startswith('no card: cargo')]
-    inelig_causes = {'no card: no cabin airline on route', 'no card: no flights on route'}
+    inelig_causes = {'no card: no cabin airline on route', 'no card: no flights on route', 'no card: no domestic cabin airline on route', 'no card: airport not in planner'}
     eligible = [r for r in non_cargo if r['cause'] not in inelig_causes]
     ok_nc = [r for r in non_cargo if r['priced'] >= 1]
     ok_el = [r for r in eligible if r['priced'] >= 1]
