@@ -8,7 +8,7 @@
 // - Booking: Aviasales only, with our affiliate marker. Exact-ticket link from the cached Aviasales round-trip fares
 //   (public.petdesk_public_rt_fares) when the SAME ticket exists (same airline, exact dates, same airports, same stops),
 //   otherwise the general Aviasales search of the route and dates. Cache reads only: never an upstream Aviasales call.
-// - Direct flights to/from neighbouring airports of the same metro area: existing Ignav and Aviasales caches only.
+// - All exact-date flights (direct and with stops) between the same metro areas: merged from existing Ignav and Aviasales caches only.
 import { getIgnavFares, ignavKey, IGNAV_TTL_H, IGNAV_SOURCE, type IgnavEntry, type IgnavFare, type IgnavLeg, type IgnavStore } from "./ignav_fares.ts";
 import { cityOf, publicAffiliateSearchUrl, IATA_SLUG } from "./seen_fares.ts";
 import { affiliateUrl, type FlightsCfg } from "./flights.ts";
@@ -181,11 +181,12 @@ export function serpProRows(entry: any, general: string): ProFlight[] {
   return sortProFlights(out);
 }
 
-// Direct flights from / to neighbouring airports of the same metro area (same groups as the public planner).
+// Metro areas: same groups as the public planner.
 // Cache reads only: no Ignav and no Aviasales upstream call.
 const PRO_METROS = [["ICN","GMP"],["HND","NRT"],["LHR","LGW","STN","LTN","LCY"],["CDG","ORY","BVA"],["FCO","CIA"],["MXP","LIN","BGY"],["VCE","TSF"],["FRA","HHN"],["MNL","CRK"],["TFS","TFN"],["JFK","EWR","LGA"],["ORD","MDW"],["IAH","HOU"],["IAD","DCA"]];
-function metroOf(a: string): string[] { return PRO_METROS.find((g) => g.includes(a)) || [a]; }
-function near(a: string, b: string): boolean { return !!a && !!b && metroOf(b).includes(a); }
+const CITY_AIRPORT: Record<string, string> = { NYC: "JFK", PAR: "CDG" };
+function metroOf(a: string): string[] { a = CITY_AIRPORT[a] || a; return PRO_METROS.find((g) => g.includes(a)) || [a]; }
+function near(a: string, b: string): boolean { return !!a && !!b && metroOf(b).includes(CITY_AIRPORT[a] || a); }
 
 // Aviasales ticket: airline (2) + for each direction [departure, arrival] (10 digits each, local time encoded as UTC),
 // duration (6 digits), airport sequence (3 letters each). Returns null when the format or the cached data disagree.
@@ -210,14 +211,38 @@ export function aviasalesTicketLegs(link: string, airline: string): IgnavLeg[] |
   } catch { return null; }
 }
 
+function sameLeg(a: IgnavLeg | null, b: IgnavLeg | null): boolean {
+  if (!a || !b) return a === b;
+  const time = (x: IgnavLeg) => String(x.depart_local || "").slice(0, 16);
+  const arrival = (x: IgnavLeg) => String(x.arrive_local || "").slice(0, 16);
+  const compatible = (x: unknown, y: unknown) => x === "" || y === "" || x == null || y == null || x === y;
+  return compatible(a.from, b.from) && compatible(a.to, b.to) && compatible(a.stops, b.stops)
+    && String(a.depart_local || "").slice(0, 10) === String(b.depart_local || "").slice(0, 10)
+    && (!time(a).includes("T") || !time(b).includes("T") || time(a) === time(b))
+    && (!arrival(a) || !arrival(b) || arrival(a) === arrival(b))
+    && (!a.via?.length || !b.via?.length || a.via.join(",") === b.via.join(","));
+}
+export function sameItinerary(a: ProFlight, b: ProFlight): boolean {
+  return a.airline_iata === b.airline_iata && sameLeg(a.outbound, b.outbound) && sameLeg(a.inbound, b.inbound);
+}
+
+function betterFare(a: ProFlight, b: ProFlight): boolean {
+  if (a.price !== b.price) return a.price < b.price;
+  if (a.nonstop !== b.nonstop) return a.nonstop;
+  const detail = (f: ProFlight) => (f.outbound?.arrive_local ? 2 : 0) + (f.booking_exact ? 1 : 0);
+  return detail(a) > detail(b);
+}
+
+// Merge primary fares with every exact-date cached fare (Ignav + Aviasales) between the same metro areas.
+// One row per airline, as in the public planner: same airline and itinerary -> lowest price; lowest price also wins
+// between itineraries. If the cheapest itinerary of an airline has stops, its cheapest direct itinerary is kept too.
+// Cache reads only: never an upstream call here.
 export async function addNearbyDirectFlights(
   store: IgnavStore | null, rtStore: PublicRtStore | null, c: FlightsCfg | null, rows: ProFlight[],
   origin: string, dest: string, dep: string, ret: string, cls: string, now: Date,
 ): Promise<ProFlight[]> {
-  if (!rows.length) return rows;
   try {
     const origins = metroOf(origin), dests = metroOf(dest);
-    if (origins.length < 2 && dests.length < 2) return rows;
     const pairs: [string, string][] = [];
     for (const o of origins) for (const d of dests) pairs.push([o, d]);
     const co = origin === "BVA" ? "PAR" : cityOf(origin), cd = dest === "BVA" ? "PAR" : cityOf(dest);
@@ -225,69 +250,101 @@ export async function addNearbyDirectFlights(
     for (const p of [[origin, cd], [co, dest], [co, cd]] as [string, string][]) {
       if (!avPairs.some((q) => q[0] === p[0] && q[1] === p[1])) avPairs.push(p);
     }
-    const candidates: ProFlight[] = [];
+    const candidates: ProFlight[] = rows.slice();
     const valid = (f: ProFlight) => {
       const o = f.outbound, i = f.inbound;
-      if (!o || !f.nonstop || !near(o.from, origin) || !near(o.to, dest)) return false;
-      if (o.from === origin && o.to === dest) return false;
+      if (!o || !near(o.from, origin) || !near(o.to, dest)) return false;
       if (o.depart_local.slice(0, 10) !== dep) return false;
-      if (i && (i.depart_local.slice(0, 10) !== ret || i.stops !== 0 || !near(i.from, dest) || !near(i.to, origin))) return false;
-      if (rows[0].currency && f.currency !== rows[0].currency) return false;
+      if (i) {
+        if (i.depart_local.slice(0, 10) !== ret) return false;
+        if (i.from && !near(i.from, dest)) return false;
+        if (i.to && !near(i.to, origin)) return false;
+      }
+      if (rows.length && rows[0].currency && f.currency !== rows[0].currency) return false;
       return true;
     };
-    const igEntries = await Promise.all(pairs.filter(([o, d]) => o !== origin || d !== dest).map(async ([o, d]) => {
-      try { return store ? await store.get(ignavKey(o, d, dep, ret, cls, 1)) : null; } catch { return null; }
-    }));
+
+    const [igEntries, avEntries] = await Promise.all([
+      Promise.all(pairs.filter(([o, d]) => !(store && o === origin && d === dest && rows.some((f) => f.source === IGNAV_SOURCE))).map(async ([o, d]) => {
+        try { return store ? await store.get(ignavKey(o, d, dep, ret, cls, 1)) : null; } catch { return null; }
+      })),
+      cls === "economy" && rtStore ? Promise.all(avPairs.map(async ([o, d]) => {
+        try { return await rtStore.get(o + "|" + d + "|" + dep + "|" + ret); } catch { return null; }
+      })) : Promise.resolve([]),
+    ]);
+    const av: any[] = [];
+    for (const e of avEntries) if (e && Array.isArray(e.fares)) av.push(...e.fares);
+
     for (const e of igEntries) {
       if (!e || e.status === "error") continue;
       const age = now.getTime() - Date.parse(e.fetched_at);
       if (!(age < IGNAV_TTL_H * 3600_000)) continue;
-      for (const f of ignavProRows(e)) if (f.inbound && valid(f)) candidates.push(f);
-    }
-    const av: any[] = [];
-    if (cls === "economy" && rtStore) {
-      const entries = await Promise.all(avPairs.map(async ([o, d]) => {
-        try { return await rtStore.get(o + "|" + d + "|" + dep + "|" + ret); } catch { return null; }
-      }));
-      for (const e of entries) if (e && Array.isArray(e.fares)) av.push(...e.fares);
-      for (const r of av) {
-        const iata = String(r?.airline_iata || "").toUpperCase(), price = Number(r?.price);
-        if (!iata || !(price > 0) || r.exact_dates !== true || r.transfers !== 0) continue;
-        if (String(r.departure_at || "").slice(0, 10) !== dep || String(r.return_at || "").slice(0, 10) !== ret) continue;
-        const from = String(r.origin_airport || "").toUpperCase(), to = String(r.destination_airport || "").toUpperCase();
-        const link = String(r.link || "");
-        const ticket = link ? aviasalesTicketLegs(link, iata) : null;
-        if (link) {
-          // A detailed ticket is required to confirm that the RETURN is nonstop too.
-          if (!ticket || ticket[0].from !== from || ticket[0].to !== to || ticket.some((l) => l.stops !== 0)) continue;
-        } else continue;
-        const slug = iata === "VS" ? "virgin-atlantic" : String(IATA_SLUG[iata] || "");
-        const f: ProFlight = {
-          airline_iata: iata, airline_slug: slug,
-          airline_name: String(r.airline_name || PET_AIRLINES[iata]?.name || iata),
-          pcc_page: !!slug, price, currency: String(r.currency || "USD").toUpperCase(),
-          nonstop: true, stops_max: 0, outbound: ticket![0], inbound: ticket![1],
-          departure_at: dep, return_at: ret, pet_suspended: iata === "VS",
-          booking_url: "", booking_exact: false, source: "Aviasales",
-        };
-        if (valid(f)) {
-          const exact = exactTicket(c, link, iata);
-          f.booking_url = exact || publicAffiliateSearchUrl(c, from, to, dep, ret);
-          f.booking_exact = !!exact;
-          candidates.push(f);
-        }
+      for (const f of ignavProRows(e)) {
+        if (!valid(f)) continue;
+        attachBooking(c, [f], av, publicAffiliateSearchUrl(c, f.outbound!.from, f.outbound!.to, dep, ret), dep, ret);
+        candidates.push(f);
       }
     }
-    const hasDirect = new Set(rows.filter((f) => f.nonstop).map((f) => f.airline_iata));
-    candidates.sort((a, b) => a.price - b.price || (a.source === "Aviasales" ? 1 : 0) - (b.source === "Aviasales" ? 1 : 0));
-    const added: ProFlight[] = [];
-    for (const f of candidates) {
-      if (hasDirect.has(f.airline_iata)) continue;
-      hasDirect.add(f.airline_iata);
-      f.nearby = true;
-      if (f.source !== "Aviasales") attachBooking(c, [f], av, publicAffiliateSearchUrl(c, f.outbound!.from, f.outbound!.to, dep, ret), dep, ret);
-      added.push(f);
+
+    for (const r of av) {
+      const iata = String(r?.airline_iata || "").toUpperCase(), price = Number(r?.price);
+      if (!iata || !isFinite(price) || !(price > 0) || r.exact_dates !== true) continue;
+      if (String(r.departure_at || "").slice(0, 10) !== dep || String(r.return_at || "").slice(0, 10) !== ret) continue;
+      const from = String(r.origin_airport || "").toUpperCase(), to = String(r.destination_airport || "").toUpperCase();
+      const link = String(r.link || "");
+      const ticket = link ? aviasalesTicketLegs(link, iata) : null;
+      if (ticket && (ticket[0].from !== from || ticket[0].to !== to || ticket[0].depart_local.slice(0, 10) !== dep || ticket[1].depart_local.slice(0, 10) !== ret)) continue;
+      const transfers = Number.isInteger(r.transfers) && r.transfers >= 0 ? Number(r.transfers) : null;
+      const outbound: IgnavLeg = ticket ? ticket[0] : {
+        stops: transfers as number, nonstop: transfers === 0, from, to, depart_local: dep, arrive_local: "",
+        duration_minutes: null, via: [], flights: [], carriers: [iata],
+      };
+      // Without a detailed ticket, the return airports and stops are not recorded: leave them unknown.
+      const inbound: IgnavLeg = ticket ? ticket[1] : {
+        stops: null as unknown as number, nonstop: false, from: "", to: "", depart_local: ret, arrive_local: "",
+        duration_minutes: null, via: [], flights: [], carriers: [],
+      };
+      const stops = Math.max(Number(outbound.stops) || 0, Number(inbound.stops) || 0);
+      const nonstop = ticket ? stops === 0 : transfers === 0;
+      const slug = iata === "VS" ? "virgin-atlantic" : String(IATA_SLUG[iata] || "");
+      const exact = link ? exactTicket(c, link, iata) : "";
+      const primaryName = rows.find((f) => f.airline_iata === iata)?.airline_name;
+      const f: ProFlight = {
+        airline_iata: iata, airline_slug: slug,
+        airline_name: String(r.airline_name || primaryName || PET_AIRLINES[iata]?.name || iata),
+        pcc_page: !!slug, price, currency: String(r.currency || "USD").toUpperCase(),
+        nonstop, stops_max: stops, outbound, inbound,
+        departure_at: dep, return_at: ret, pet_suspended: iata === "VS",
+        booking_url: exact || publicAffiliateSearchUrl(c, from, to, dep, ret),
+        booking_exact: !!exact, source: "Aviasales",
+      };
+      if (valid(f)) candidates.push(f);
     }
-    return added.length ? sortProFlights(rows.concat(added)) : rows;
+
+    const airlines = new Map<string, ProFlight[]>();
+    for (const f of candidates) {
+      const list = airlines.get(f.airline_iata);
+      if (list) list.push(f); else airlines.set(f.airline_iata, [f]);
+    }
+    const best = (list: ProFlight[]) => list.reduce((a, b) => betterFare(b, a) ? b : a);
+    const out: ProFlight[] = [];
+    for (const list of airlines.values()) {
+      const chosen = [best(list)];
+      if (!chosen[0].nonstop) {
+        const direct = list.filter((f) => f.nonstop);
+        if (direct.length) chosen.push(best(direct));
+      }
+      for (const f0 of chosen) {
+        const f = { ...f0 };
+        if (!f.booking_exact) {
+          const other = list.filter((x) => x !== f0 && x.booking_exact && sameItinerary(f0, x))
+            .sort((a, b) => Math.abs(a.price - f0.price) - Math.abs(b.price - f0.price))[0];
+          if (other) { f.booking_url = other.booking_url; f.booking_exact = true; }
+        }
+        if (f.outbound && (f.outbound.from !== origin || f.outbound.to !== dest) && !rows.includes(f0)) f.nearby = true;
+        out.push(f);
+      }
+    }
+    return sortProFlights(out);
   } catch { return rows; }
 }

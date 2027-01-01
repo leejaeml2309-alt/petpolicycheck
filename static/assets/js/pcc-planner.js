@@ -34,7 +34,7 @@
   function $(id) { return document.getElementById(id); }
   var nf1 = new Intl.NumberFormat(LOC, { maximumFractionDigits: 1 });
   var cur = new Intl.NumberFormat(LOC, { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 });
-  function usd(n) { return cur.format(Math.round(n)); }
+  function usd(n) { return window.PCCPriceFormat ? window.PCCPriceFormat(n, LANG, 'USD') : cur.format(Math.round(n)); }
   function rng(a, b) { return a === b ? usd(a) : usd(a) + '–' + usd(b); }
   function kg(n) { return nf1.format(Math.round(n * 10) / 10); }
   function lb(n) { return nf1.format(Math.round(n * 2.20462 * 10) / 10); }
