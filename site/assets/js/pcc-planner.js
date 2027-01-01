@@ -772,7 +772,39 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
         (r.status === 'direct' ? P.direct : P.unconfirmed).push(x);
       });
     }
+    /* 01/01/2027 price fix: « confirmed direct » was computed for the destination COUNTRY (directFor reads DRX[from][country]),
+       so on domestic routes every airline with any nonstop from this airport inside the country was « confirmed direct »
+       (SAN -> DTW: American via CLT, Delta via ATL, Breeze via CVG, Sun Country via MSP...). Keep only airlines whose documented
+       nonstop from this departure area lands at the chosen arrival airport (same metro area). */
+    if (st.arr && DRX && P.direct.length) {
+      var keepD = [], moveU = [];
+      P.direct.forEach(function (x) {
+        if (directToArrival(x)) keepD.push(x); else moveU.push(x);
+      });
+      if (moveU.length) P = Object.assign({}, P, { direct: keepD, unconfirmed: moveU.concat(P.unconfirmed.filter(function (y) { return moveU.indexOf(y) < 0; })) });
+    }
     return P; }
+  function directToArrival(slug) {
+    if (!DRX || !st.arr) return true;
+    var deps = Object.keys(DRX).filter(function (d) { return d.charAt(0) !== '_' && nearAirport(d, st.from); });
+    var documented = false;
+    for (var i = 0; i < deps.length; i++) {
+      var d = DRX[deps[i]]; if (!d || typeof d !== 'object' || Array.isArray(d)) continue;
+      var keys = Object.keys(d);
+      for (var j = 0; j < keys.length; j++) {
+        var arr = d[keys[j]]; if (!Array.isArray(arr)) continue;
+        for (var k = 0; k < arr.length; k++) {
+          var x = arr[k];
+          if (!x || x.airline !== slug || typeof x.source !== 'string' || !/^https?:\/\//.test(x.source)) continue;
+          if (!x.dest_airport) return true;
+          documented = true;
+          if (nearAirport(x.dest_airport, st.arr)) return true;
+        }
+      }
+    }
+    /* Not documented from this airport at all (e.g. saved Ignav observation for this exact route): keep its status. */
+    return !documented;
+  }
   function hasPCCPage(slug) {
     if (!slug || typeof slug !== 'string') return false;
     if (!ALX || !ALX.airlines) return !!AIR[slug];
@@ -1761,6 +1793,9 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       return true;
     });
     var fullPool = pool.slice();
+    /* 01/01/2027 price fix: airlines added from the fare caches (Ignav / Aviasales exact dates) above were not counted in
+       `priced`, so p14 hid real prices behind « Price shown live on Aviasales » (e.g. LHR -> JFK). Recount on the final pool. */
+    priced = pool.filter(function (x) { var f = fareOf(res, x); return !!(f && f.price > 0 && (f.live === true || f.exact_dates === true || !liveRes())); });
     /* 24/12/2026 (Marc permanent rule, ask-yodbbu): strict 5-tier ranking order:
        0 = confirmed direct (isDirect) WITH Aviasales price
        1 = confirmed direct (isDirect) WITHOUT Aviasales price (MUST rank BEFORE unconfirmed+priced!)
@@ -1779,7 +1814,10 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       /* 01/01/2027 08:10 (Marc): nonstops first, then connecting airlines.
          Within each group: real prices by ticket price, then unpriced airlines.
          Pet fees, weight warnings and verification status do not affect ranking. */
-      return [isDirect ? 0 : 1, real ? 0 : 1, real ? f.price : 0, real ? 0 : (servesDest ? 0 : 1), 0, airlineName(x)];
+      /* 01/01/2027 price fix (Marc 11:32-11:44): a card with a real price always comes before a card without one, so priced
+         connecting flights are no longer pushed out of the 4 cards by unpriced « confirmed direct » airlines (e.g. SAN -> DTW).
+         Among priced cards: nonstops first, then ticket price. Among unpriced cards: nonstops first. */
+      return [real ? 0 : 1, isDirect ? 0 : 1, real ? f.price : 0, real ? 0 : (servesDest ? 0 : 1), 0, airlineName(x)];
     }
     if (res) fareCtx = { key: liveKey(), res: res };
     var R2 = {}; pool.forEach(function (x) { R2[x] = rank(x); });
@@ -2304,9 +2342,14 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       $('pl2-airlines').querySelectorAll('tr.is-sel').forEach(function (x) { x.classList.remove('is-sel'); });
       $('pl2-airlines').querySelectorAll('.pl2-asel[aria-pressed="true"]').forEach(function (x) { x.setAttribute('aria-pressed', 'false'); });
       bud.innerHTML = '<p class="pcmp-loading" role="status">' + esc(window.PCCCompare.labels(LANG).tk_loading) + '</p>';
-      seenLoad(fl); liveLoad();
-    } else if (sel) { liveLoad(); bud.innerHTML = compareHtml(PK.cols, PK.pool, PK.CL, P, fres); }
-    else bud.innerHTML = safeBlockHtml(PK, fres) || zeroBlockHtml() || ('<p class="pl2-unv-short"><span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span> ' + esc(beforeFilter ? t('f.none_mode') : t('k.no_airlines', { country: destName(st.to) })) + '</p>');
+      seenLoad(fl); if (!PK.cargoDest) liveLoad();
+    } else if (sel) { if (!PK.cargoDest) liveLoad(); bud.innerHTML = compareHtml(PK.cols, PK.pool, PK.CL, P, fres); }
+    else {
+      /* 01/01/2027 0-results fix: even when static tables list 0 airlines for a non-cargo route, query live-fare
+         so Ignav can supply real operating airlines and prices instead of stopping at « 0 results ». */
+      if (!PK.cargoDest) liveLoad();
+      bud.innerHTML = safeBlockHtml(PK, fres) || zeroBlockHtml() || ('<p class="pl2-unv-short"><span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span> ' + esc(beforeFilter ? t('f.none_mode') : t('k.no_airlines', { country: destName(st.to) })) + '</p>');
+    }
     /* p14 (Marc, 19/12/2026): Aviasales returned 0 cached fares but compatible airlines exist -> keep the comparison table
        (up to 3 compatible airlines, existing eligibility / non-ticket-fee ranking) with a banner + Total note to add the Aviasales ticket price */
     if (sel && PK.pool.length && PK.faresReady && !PK.priced.length) {
