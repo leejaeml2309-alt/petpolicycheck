@@ -2350,3 +2350,18 @@ html:root:root body.pcc2-theme.pcc2-l3 main#main#main#main#main .ppc-src__flag s
 .pcc-sd-list li{margin:.15rem 0}
 @media (max-width:640px){.pcc-sd-section{padding:.9rem .85rem}.pcc-sd-tbl tbody th{width:38%;min-width:110px;padding:.5rem .55rem}.pcc-sd-tbl tbody td{padding:.5rem .55rem}}
 
+
+/* 01/01/2027 09:55 (Marc): charter — important info stays brick red #962f24 on the light sand fill, even against the global navy text rule */
+html:root body.pcc2-theme.pcc2-l3 main#main div.sp-ceased,
+html:root body.pcc2-theme.pcc2-l3 main#main div.sp-ceased strong.sp-ceased__t,
+html:root body.pcc2-theme.pcc2-l3 main#main div.sp-ceased span.sp-ceased__n,
+html:root body.pcc2-theme.pcc2-l3 main#main div.sp-ceased span.sp-ceased__src,
+html:root body.pcc2-theme.pcc2-l3 main#main div.sp-ceased span.sp-ceased__src a,
+html:root body.pcc2-theme.pcc2-l3 main#main div.sp-ceased .sp-ceased__t span,
+html:root body.pcc2-theme.pcc2-l3 main#main section.pcc-sd-section .pcc-sd-imp,
+html:root body.pcc2-theme.pcc2-l3 main#main section.pcc-sd-section .pcc-sd-imp *,
+html:root body.pcc2-theme.pcc2-l3 main#main section.pcc-sd-section .pcc-sd-alert,
+html:root body.pcc2-theme.pcc2-l3 main#main section.pcc-sd-section .pcc-sd-alert * {
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+}
