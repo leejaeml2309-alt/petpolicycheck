@@ -1078,9 +1078,49 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
 
   function feeDetail(slug) { return (R.airline_fees_detail || {})[slug] || null; }
   /* lot7 fee by zone (shared helper). Returns helper result. */
+  /* 01/01/2027 16:14 (Marc « Hamburg Paris avec un prix pareil », 16:15 « Uniquement KLM a ce prix a cause des frais de 70 à 500 »):
+     a global « all routes » range that mixes cabin, hold and intercontinental fees (KLM EUR 70-500) is never used as the pet fee
+     of a short-haul cabin search (both ends in Europe, or domestic). No route-specific cabin fee in our data -> fee not verified. */
+  var EUR_SHORT = { FR: 1, DE: 1, IT: 1, ES: 1, NL: 1, BE: 1, PT: 1, AT: 1, CH: 1, IE: 1, LU: 1, PL: 1, SE: 1, DK: 1, NO: 1, FI: 1, GR: 1, CZ: 1, HU: 1, GB: 1 };
+  var US_TERR = { PR: 1, GU: 1, VI: 1, AS: 1, MP: 1 };
+  function usDomesticTrip() {
+    var o = originCountry(st.from), d = (DEP[st.arr] && DEP[st.arr].country) || st.to;
+    var us = function (c) { return c === 'US' || c === 'HI' || !!US_TERR[c]; };
+    return !!(o && d && us(o) && us(d));
+  }
+  var VET_NONE_TXT = {
+    en: { eu: 'None required: EU pet passport (travel within the EU)', us: 'No export certificate for US domestic travel', kr: 'No export certificate for domestic flights in South Korea' },
+    fr: { eu: 'Aucun requis : passeport européen de l’animal (voyage dans l’UE)', us: 'Aucun certificat d’export pour un vol intérieur aux USA', kr: 'Aucun certificat d’export pour un vol intérieur en Corée du Sud' },
+    es: { eu: 'No necesario: pasaporte europeo para animales (viaje dentro de la UE)', us: 'Sin certificado de exportación en vuelos nacionales de EE. UU.', kr: 'Sin certificado de exportación en vuelos nacionales de Corea del Sur' },
+    de: { eu: 'Nicht erforderlich: EU-Heimtierausweis (Reise innerhalb der EU)', us: 'Kein Ausfuhrzertifikat bei US-Inlandsflügen', kr: 'Kein Ausfuhrzertifikat bei Inlandsflügen in Südkorea' },
+    it: { eu: 'Non necessario: passaporto europeo per animali (viaggio nell’UE)', us: 'Nessun certificato di esportazione sui voli nazionali USA', kr: 'Nessun certificato di esportazione sui voli nazionali in Corea del Sud' },
+    ja: { eu: '不要：EUペットパスポート（EU域内の移動）', us: '米国内線では輸出用証明書は不要', kr: '韓国内線では輸出用証明書は不要' },
+    ko: { eu: '필요 없음: EU 반려동물 여권(EU 역내 이동)', us: '미국 국내선은 수출 증명서 불필요', kr: '한국 국내선은 수출 증명서 불필요' }
+  };
+  function intraEuTrip() {
+    var o = originCountry(st.from), d = st.to;
+    return !!(o && d && EUR_SHORT[o] && EUR_SHORT[d] && o !== 'GB' && d !== 'GB');
+  }
+  /* Korean domestic flights: the APQA export quarantine fee (KRW 10,000) and international vet estimates do not apply. */
+  function krDomesticTrip() {
+    var o = originCountry(st.from), d = (DEP[st.arr] && DEP[st.arr].country) || st.to;
+    return o === 'KR' && d === 'KR';
+  }
+  function shortHaulRoute() {
+    var o = originCountry(st.from), d = st.to;
+    if (o === 'HI') o = 'US';
+    if (!o || !d) return false;
+    if (o === d) return true;
+    return !!(EUR_SHORT[o] && EUR_SHORT[d]);
+  }
   function zfee(slug) {
     var c = filterCtx(slug); c.mode = st.mode;
-    return window.PCCAirlineFilter.zoneFee(slug, c, ZNX);
+    var z = window.PCCAirlineFilter.zoneFee(slug, c, ZNX);
+    if (z && z.state === 'verified' && z.amount == null && z.min != null && z.max != null && z.max > z.min && st.mode !== 'hold' && shortHaulRoute()
+        && /all routes|range only/i.test(String(z.zone || ''))) {
+      return Object.assign({}, z, { state: 'unverified', amount: null, min: null, max: null, globalRangeDropped: true });
+    }
+    return z;
   }
   /* Display one documented currency; preserve original data for existing budget totals. */
   var FEE_EURO = {};
@@ -1608,7 +1648,20 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   var CMP_N = 4; /* 23/12/2026 (Marc via Manager, ask-ryoma3): public Planner shows 4 results (was 3) */
   function fareList(list) { return (list || []).filter(function (x) { if (!x || x === 'spirit') return false; if (x === 'virgin-atlantic') return st.mode === 'service' && SDX[x] && SDX[x].accepts_service_dogs === true; return true; }).slice(0, 40); }
   function fareKey(list) { return st.from + '>' + (st.arr || st.to) + '|' + (st.date || '') + '|' + (st.retdate || '') + '|' + st.cls + '|' + list.slice().sort().join(','); }
+  /* 01/01/2027 16:26 (Marc « en mixant des prix aller simple avec des frais aller-retour »): every ticket price shown is a ROUND-TRIP fare.
+     Guard: when a return date is searched, a fare flagged trip_type/one_way as one-way, or a cached fare without a return date, is never used. */
+  function rtFareOk(f) {
+    if (!f) return false;
+    var tt = String(f.trip_type || f.tripType || '').toLowerCase();
+    if (f.one_way === true || tt === 'one_way' || tt === 'oneway' || tt === 'one-way') return false;
+    if (st.retdate && f.live !== true && !f.inbound && !f.return_at) return false;
+    return true;
+  }
   function fareOf(res, slug) {
+    var f = fareOfAny(res, slug);
+    return f && rtFareOk(f) ? f : null;
+  }
+  function fareOfAny(res, slug) {
     var LV0 = liveRes();
     if (LV0 && LV0.per_airline && LV0.per_airline[slug] && LV0.per_airline[slug].price > 0) { var l0 = LV0.per_airline[slug]; return { price: l0.price, exact_dates: true, live: true }; }
     /* 01/01/2027 (Marc): Virgin Atlantic fares arrive as « pet suspended »; in assistance-dog mode its real Ignav fare counts. */
@@ -1887,6 +1940,22 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       var dcc = p13C(originCountry(st.from));
       pool = pool.filter(function (x) { return p13DomesticOk(x, dcc) || liveDirect(x); });
     }
+    /* 01/01/2027 16:17 (Marc « Air india pour un roma paris lol », Saudia on US -> MNL): an airline with no real fare
+       (no Ignav fare, no exact-dates cached fare) is kept only if it is a confirmed direct, or if it serves the destination
+       country (pcc-country-airlines.json) AND our departure data documents it from the departure country toward this
+       destination. Tier-5 unconfirmed airlines without a fare are removed. Applied only once a fare answer is known. */
+    (function () {
+      var LVk = liveRes();
+      var known = !!(LVk && (LVk.status === 'ok' || LVk.status === 'none')) || !!(res && (res.status === 'ok' || res.status === 'none'));
+      if (!known || st.cls !== 'economy') return;
+      pool = pool.filter(function (x) {
+        var f = fareOf(res, x);
+        if (f && f.price > 0 && (f.live === true || f.exact_dates === true)) return true;
+        if (dset.indexOf(x) > -1) return true;
+        /* 16:36 coherence rule: no « Unconfirmed route » card without a real price (e.g. Alaska on JFK -> LAX). */
+        return false;
+      });
+    })();
     var fullPool = pool.slice();
     /* 01/01/2027 price fix: airlines added from the fare caches (Ignav / Aviasales exact dates) above were not counted in
        `priced`, so p14 hid real prices behind « Price shown live on Aviasales » (e.g. LHR -> JFK). Recount on the final pool. */
@@ -2026,6 +2095,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     }
     var LV = liveRes(), lf = LV && LV.per_airline ? LV.per_airline[slug] : null;
     if (LV && !(lf && lf.price > 0) && st.cls === 'economy' && !(ticket.kind === 'ok' && ticket.price > 0 && ticket.exactDates)) ticket = { kind: 'none', cls: st.cls, url: fallbackUrl };
+    if (lf && lf.price > 0 && st.cls === 'economy' && st.retdate && !lf.inbound && !lf.return_at) { lf = null; ticket = { kind: 'none', cls: st.cls, url: fallbackUrl }; } /* 16:26: no one-way fare shown as round trip */
     if (lf && lf.price > 0 && st.cls === 'economy') {
       var lo = lf.outbound || {}, li = lf.inbound || null;
       var tt = function (a, b) { var x = liveHM2(a), y = liveHM2(b); return x && y ? x + ' → ' + y : ''; };
@@ -2137,7 +2207,9 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     }
     /* (4) Estimated vet fees (excluded from official subtotal) */
     var vet = [], oc = originCountry(st.from), FD = R.field || {}, rt = R.routes && R.routes[st.to];
-    if (oc === 'US' && FD.clinic_health_certificate_usd) {
+    /* 01/01/2027 16:21-16:23 (Marc): the USDA export clinic estimate ($325-550) applies to international trips leaving the US only.
+       US domestic (incl. Hawaii, Alaska, territories) and intra-EU trips with an EU pet passport: no export certificate -> no vet estimate. */
+    if (oc === 'US' && FD.clinic_health_certificate_usd && !usDomesticTrip()) {
       vet.push({ label: t('b.clinic'), usd: FD.clinic_health_certificate_usd });
       if (rt && rt.needs_titer && !st.titer && FD.clinic_favn_titer_usd) vet.push({ label: t('b.favn'), usd: FD.clinic_favn_titer_usd });
     }
@@ -2147,7 +2219,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     var admin = PF.lines.slice(1).map(function (l) { return { label: l.label, usd: l.v && (l.v[0] > 0 || l.v[1] > 0) ? l.v : null, free: !!l.free }; });
     var X = oc && R.origin_export && R.origin_export[oc];
     var xf = X && X.rules && X.rules.fee;
-    if (xf && xf.verified && xf.value) {
+    if (xf && xf.verified && xf.value && !krDomesticTrip()) {
       var XC = window.PCCCompare.parseText(xf.value);
       if (XC) admin.push({ label: T.exp_fee.split('{auth}').join(X.authority || oc), usd: XC.usd, orig: XC.orig, src: xf.source });
       else admin.push({ label: T.exp_fee.split('{auth}').join(X.authority || oc), text: String(xf.value).replace(/\.$/, ''), addText: String(xf.value).replace(/ per case\.?$/i, '').replace(/\.$/, ''), src: xf.source });
@@ -2159,7 +2231,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       if (!f || typeof f.usd !== 'number') return;
       admin.push({ label: f.label + (f.amount != null && f.currency ? ' (' + f.amount + ' ' + f.currency + ')' : ''), usd: [f.usd, f.usd], src: f.source });
     });
-    if (entry && !Array.isArray(DOF)) {
+    if (entry && !Array.isArray(DOF) && !krDomesticTrip()) {
       var pq = ['import_permit', 'quarantine'].map(function (k) { return entry[k] && entry[k].value; }).filter(Boolean).join(' ');
       if (pq && FEE_RX.test(pq)) {
         var cp = pageOf(DST[st.to]);
@@ -2175,6 +2247,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     return window.PCCCompare.html({
       serviceDog: st.mode === 'service',
       lang: LANG, pro: false, title: false, species: st.species, cls: st.cls, vetOrigin: originCountry(st.from) || '', vetByOrigin: true,
+      vetNone: intraEuTrip() ? (VET_NONE_TXT[LANG] || VET_NONE_TXT.en).eu : (usDomesticTrip() ? (VET_NONE_TXT[LANG] || VET_NONE_TXT.en).us : (krDomesticTrip() ? (VET_NONE_TXT[LANG] || VET_NONE_TXT.en).kr : '')),
       rng: rng, money: moneyFmt,
       cols: cols.map(function (s) { return colModel(s, res, CL); }),
       options: cmpOptions(pool, CL, P),
@@ -2206,9 +2279,9 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     var slug = (PK.fullPool && PK.fullPool[0]) || (st.listed && st.listed[0]) || null;
     if (slug) { var m = colModel(slug, null, PK.CL || {}); return { admin: m.admin, vet: m.vet }; }
     var vet = [], oc = originCountry(st.from), FD = R.field || {}, rt = R.routes && R.routes[st.to], EV = R.estimates || {};
-    if (oc === 'US' && FD.clinic_health_certificate_usd) { vet.push({ label: t('b.clinic'), usd: FD.clinic_health_certificate_usd }); if (rt && rt.needs_titer && !st.titer && FD.clinic_favn_titer_usd) vet.push({ label: t('b.favn'), usd: FD.clinic_favn_titer_usd }); }
+    if (oc === 'US' && FD.clinic_health_certificate_usd && !usDomesticTrip()) { vet.push({ label: t('b.clinic'), usd: FD.clinic_health_certificate_usd }); if (rt && rt.needs_titer && !st.titer && FD.clinic_favn_titer_usd) vet.push({ label: t('b.favn'), usd: FD.clinic_favn_titer_usd }); }
     if (EV.vet && EV.vet[oc]) vet = EV.vet[oc];
-    var admin = [], T = window.PCCCompare.labels(LANG), X = oc && R.origin_export && R.origin_export[oc], xf = X && X.rules && X.rules.fee;
+    var admin = [], T = window.PCCCompare.labels(LANG), X = oc && !krDomesticTrip() && R.origin_export && R.origin_export[oc], xf = X && X.rules && X.rules.fee;
     if (xf && xf.verified && xf.value) { var XC = window.PCCCompare.parseText(xf.value); if (XC) admin.push({ label: T.exp_fee.split('{auth}').join(X.authority || oc), usd: XC.usd, orig: XC.orig, src: xf.source }); else admin.push({ label: T.exp_fee.split('{auth}').join(X.authority || oc), text: String(xf.value).replace(/.$/, ''), addText: String(xf.value).replace(/ per case[.]?$/i, '').replace(/.$/, ''), src: xf.source }); }
     return { admin: admin, vet: vet };
   }

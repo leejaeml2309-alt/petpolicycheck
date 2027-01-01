@@ -219,8 +219,19 @@ def main():
     ap.add_argument('--exclude-file', default='')
     ap.add_argument('--no-anchors', action='store_true')
     ap.add_argument('--format', default='desktop', choices=['desktop', 'tablet', 'mobile'])
+    ap.add_argument('--coherence', action='store_true', help='run only the reference-route coherence check')
+    ap.add_argument('--no-coherence', action='store_true', help='skip the coherence check that --quick runs by default')
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
+    if a.coherence:
+        sys.path.insert(0, HERE)
+        from planner_coherence import run_coherence
+        with sync_playwright() as p:
+            b = p.chromium.launch(executable_path='/usr/bin/google-chrome', headless=True)
+            res, summ = run_coherence(b, a.base)
+            b.close()
+        json.dump({'results': res, 'summary': summ}, open(os.path.join(a.out, f'{a.label}-coherence.json'), 'w'), indent=1, ensure_ascii=False)
+        sys.exit(0 if summ['ok'] else 2)
     airports = json.load(open(os.path.join(ROOT, 'site/assets/data/pcc-airports.json')))['airports']
     # Restrict to selectable airports (those with a valid country in CONTINENT and not missing guide country)
     dests = set(json.load(open(os.path.join(ROOT, 'site/assets/data/pcc-fees-rules.json'))).get('routes', {}).keys())
@@ -266,6 +277,16 @@ def main():
     summ = summarize(rows, ignav)
     json.dump(summ, open(os.path.join(a.out, f'{a.label}-summary.json'), 'w'), indent=1, ensure_ascii=False)
     print('SUMMARY', json.dumps(summ, ensure_ascii=False))
+    if a.quick and not a.no_coherence:
+        sys.path.insert(0, HERE)
+        from planner_coherence import run_coherence
+        with sync_playwright() as p:
+            b = p.chromium.launch(executable_path='/usr/bin/google-chrome', headless=True)
+            res, csumm = run_coherence(b, a.base)
+            b.close()
+        json.dump({'results': res, 'summary': csumm}, open(os.path.join(a.out, f'{a.label}-coherence.json'), 'w'), indent=1, ensure_ascii=False)
+        if not csumm['ok']:
+            sys.exit(2)
 
 if __name__ == '__main__':
     main()

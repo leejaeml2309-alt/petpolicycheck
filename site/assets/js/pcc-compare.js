@@ -49,7 +49,7 @@
       g_direct: 'Confirmed direct flight', g_unconf: 'Route not confirmed', g_check: 'Pet acceptance to check',
       h: 'Airline comparison', col: 'Column {n}: change airline',
       r_head: 'Airline',
-      /* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): horizontal rows table headers */ h_mode: 'Cabin / hold', h_ticket: 'Round-trip ticket', h_fees: 'Official + vet fees', h_off: 'Official', h_vet: 'Vet est.', h_link: 'Link', cta_av_s: 'Aviasales', cta_gf_s: 'Google Flights',
+      /* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): horizontal rows table headers */ h_mode: 'Cabin / hold', h_ticket: 'Round-trip ticket', h_fees: 'Airline pet fee + formalities + vet', h_off: 'Airline pet fee (round trip)', h_form: 'Official formalities', h_vet: 'Vet est.', h_link: 'Link', cta_av_s: 'Aviasales', cta_gf_s: 'Google Flights',
       r_ticket: 'Round-trip flight ticket (1 adult)',
       r_fee_dog: "Pet fee · 1 dog",
       r_fee_cat: "Pet fee · 1 cat",
@@ -58,7 +58,7 @@
       r_admin: 'Official administrative fees',
       total: 'TOTAL',
       tot_sub: 'Official: {off} · Est.: {est}',
-      tot_all: '1 adult ticket + pet + official + vet est.',
+      tot_all: 'Round trip: return ticket + airline pet fee (both ways) + formalities + vet est.',
       tot_notk: 'excl. flight ticket (check live fare)',
       direct: 'Confirmed direct', unconf: 'Unconfirmed route: direct or connection, check',
       cabin_ok: 'Cabin allowed', hold_ok: 'Hold allowed', cargo: 'Cargo / partner only',
@@ -107,7 +107,7 @@
       micro: 'Puce électronique', rabies: 'Vaccin rage',
       g_direct: 'Vol direct confirmé', g_unconf: 'Liaison non confirmée', g_check: 'Acceptation à vérifier',
       h: 'Comparatif des compagnies', col: 'Colonne {n} : changer de compagnie',
-      /* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): horizontal rows table headers */ h_mode: 'Mode cabine / soute', h_ticket: 'Billet A/R', h_fees: 'Frais officiels / véto', h_off: 'Officiel', h_vet: 'Véto estim.', h_link: 'Lien', cta_av_s: 'Aviasales', cta_gf_s: 'Google Flights',
+      /* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): horizontal rows table headers */ h_mode: 'Mode cabine / soute', h_ticket: 'Billet A/R', h_fees: 'Frais compagnie (animal) + formalités + véto', h_off: 'Frais compagnie (animal), aller-retour', h_form: 'Formalités officielles', h_vet: 'Véto estim.', h_link: 'Lien', cta_av_s: 'Aviasales', cta_gf_s: 'Google Flights',
       r_head: 'Compagnie',
       r_ticket: 'Billet d’avion aller-retour (1 adulte)',
       r_fee_dog: "Supplément animal · 1 chien",
@@ -117,7 +117,7 @@
       r_admin: 'Frais administratifs officiels',
       total: 'TOTAL',
       tot_sub: 'Officiel : {off} · Estim. : {est}',
-      tot_all: 'billet 1 adulte + animal + officiel + véto',
+      tot_all: 'Aller-retour : billet A/R + frais animal (2 trajets) + formalités + véto estim.',
       tot_notk: 'hors billet d’avion (vérifier le tarif)',
       direct: 'Vol direct confirmé', unconf: 'Liaison non confirmée : direct ou escale, à vérifier',
       cabin_ok: 'Cabine autorisée', hold_ok: 'Soute autorisée', cargo: 'Fret / partenaire uniquement',
@@ -165,7 +165,7 @@
       perm_see: 'ver guía del país', perm_nv: 'importe no verificado', src: 'fuente oficial',
       micro: 'Microchip', rabies: 'Vacuna rabia',
       g_direct: 'Vuelo directo confirmado', g_unconf: 'Ruta no confirmada', g_check: 'Aceptación por verificar',
-      /* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): horizontal rows table headers */ h_mode: 'Cabina / bodega', h_ticket: 'Billete ida y vuelta', h_fees: 'Tasas oficiales / veterinario', h_off: 'Oficial', h_vet: 'Vet. estim.', h_link: 'Enlace', cta_av_s: 'Aviasales', cta_gf_s: 'Google Flights',
+      /* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): horizontal rows table headers */ h_mode: 'Cabina / bodega', h_ticket: 'Billete ida y vuelta', h_fees: 'Tarifa de la aerolínea (mascota) + trámites + vet.', h_off: 'Tarifa de la aerolínea (mascota), ida y vuelta', h_form: 'Trámites oficiales', h_vet: 'Vet. estim.', h_link: 'Enlace', cta_av_s: 'Aviasales', cta_gf_s: 'Google Flights',
       h: 'Comparativa de aerolíneas', col: 'Columna {n}: cambiar aerolínea',
       r_head: 'Aerolínea',
       r_ticket: 'Billete de avión ida y vuelta (1 adulto)',
@@ -176,7 +176,7 @@
       r_admin: 'Tasas administrativas oficiales',
       total: 'TOTAL',
       tot_sub: 'Oficial: {off} · Estim.: {est}',
-      tot_all: 'billete 1 adulto + mascota + oficial + vet.',
+      tot_all: 'Ida y vuelta: billete + tarifa mascota (2 trayectos) + trámites + vet. estim.',
       tot_notk: 'sin billete de avión (ver precio actual)',
       direct: 'Directo confirmado', unconf: 'Ruta no confirmada: directo o escala, verificar',
       cabin_ok: 'Cabina permitida', hold_ok: 'Bodega permitida', cargo: 'Solo carga / socio',
@@ -223,7 +223,7 @@
       exp_fee: 'Ausfuhrzertifikat ({auth})', perm_q: 'Einfuhrgenehmigung, Quarantäne, Zoll',
       perm_see: 'Länderseite ansehen', perm_nv: 'Betrag nicht geprüft', src: 'offizielle Quelle',
       micro: 'Mikrochip', rabies: 'Tollwutimpfung',
-      /* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): horizontal rows table headers */ h_mode: 'Kabine / Frachtraum', h_ticket: 'Hin- und Rückflug', h_fees: 'Behörden- / Tierarztkosten', h_off: 'Offiziell', h_vet: 'Tierarzt gesch.', h_link: 'Link', cta_av_s: 'Aviasales', cta_gf_s: 'Google Flights',
+      /* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): horizontal rows table headers */ h_mode: 'Kabine / Frachtraum', h_ticket: 'Hin- und Rückflug', h_fees: 'Airline-Gebühr (Tier) + Formalitäten + Tierarzt', h_off: 'Airline-Gebühr (Tier), Hin- und Rückflug', h_form: 'Behördliche Formalitäten', h_vet: 'Tierarzt gesch.', h_link: 'Link', cta_av_s: 'Aviasales', cta_gf_s: 'Google Flights',
       g_direct: 'Bestätigter Direktflug', g_unconf: 'Verbindung nicht bestätigt', g_check: 'Mitnahme prüfen',
       h: 'Airline-Vergleich', col: 'Spalte {n}: Airline wechseln',
       r_head: 'Airline',
@@ -235,7 +235,7 @@
       r_admin: 'Offizielle Behördengebühren',
       total: 'GESAMT',
       tot_sub: 'Offiziell: {off} · Schätz.: {est}',
-      tot_all: 'Ticket 1 Erw. + Tier + Behörden + Tierarzt',
+      tot_all: 'Hin- und Rückflug: Ticket + Tiergebühr (2 Strecken) + Formalitäten + Tierarzt',
       tot_notk: 'ohne Flugticket (Live-Preis prüfen)',
       direct: 'Direktflug bestätigt', unconf: 'Route unbestätigt: Direktflug oder Umstieg prüfen',
       cabin_ok: 'Kabine erlaubt', hold_ok: 'Frachtraum erlaubt', cargo: 'Nur Cargo / Partner',
@@ -281,7 +281,7 @@
       edit: 'Modifica scelte', over_s: 'Oltre il limite di peso',
       exp_fee: 'Visto certificato export ({auth})', perm_q: 'Permesso importazione, quarantena, dogana',
       perm_see: 'vedi scheda paese', perm_nv: 'importo non verificato', src: 'fonte ufficiale',
-      /* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): horizontal rows table headers */ h_mode: 'Cabina / stiva', h_ticket: 'Biglietto A/R', h_fees: 'Diritti ufficiali / veterinario', h_off: 'Ufficiali', h_vet: 'Vet. stim.', h_link: 'Link', cta_av_s: 'Aviasales', cta_gf_s: 'Google Flights',
+      /* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): horizontal rows table headers */ h_mode: 'Cabina / stiva', h_ticket: 'Biglietto A/R', h_fees: 'Tariffa compagnia (animale) + formalità + vet.', h_off: 'Tariffa compagnia (animale), andata e ritorno', h_form: 'Formalità ufficiali', h_vet: 'Vet. stim.', h_link: 'Link', cta_av_s: 'Aviasales', cta_gf_s: 'Google Flights',
       micro: 'Microchip', rabies: 'Vaccino rabbia',
       g_direct: 'Volo diretto confermato', g_unconf: 'Rotta non confermata', g_check: 'Accettazione da verificare',
       h: 'Confronto compagnie', col: 'Colonna {n}: cambia compagnia',
@@ -294,7 +294,7 @@
       r_admin: 'Diritti amministrativi ufficiali',
       total: 'TOTALE',
       tot_sub: 'Ufficiale: {off} · Stima: {est}',
-      tot_all: 'biglietto 1 adulto + animale + ufficiale + vet.',
+      tot_all: 'Andata e ritorno: biglietto + tariffa animale (2 tratte) + formalità + vet. stim.',
       tot_notk: 'biglietto aereo escluso (verificare)',
       direct: 'Diretto confermato', unconf: 'Rotta non confermata: diretto o scalo, verificare',
       cabin_ok: 'Cabina ammessa', hold_ok: 'Stiva ammessa', cargo: 'Solo cargo / partner',
@@ -339,7 +339,7 @@
       clinic: '診察・健康証明書', favn_clinic: '動物病院でのFAVN抗体検査（採血・検査・発送）',
       edit: '条件を変更', over_s: '重量制限超過',
       exp_fee: '輸出検疫・証明手数料（{auth}）', perm_q: '輸入許可・検疫・通関',
-      /* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): horizontal rows table headers */ h_mode: '機内持込／貨物室', h_ticket: '往復航空券', h_fees: '公的手数料／動物病院', h_off: '公的', h_vet: '動物病院（推定）', h_link: 'リンク', cta_av_s: 'Aviasales', cta_gf_s: 'Google Flights',
+      /* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): horizontal rows table headers */ h_mode: '機内持込／貨物室', h_ticket: '往復航空券', h_fees: '航空会社のペット料金＋手続き＋動物病院', h_off: '航空会社のペット料金（往復）', h_form: '公的手続き', h_vet: '動物病院（推定）', h_link: 'リンク', cta_av_s: 'Aviasales', cta_gf_s: 'Google Flights',
       perm_see: '国別ガイドを見る', perm_nv: '金額未確認', src: '公式情報',
       micro: 'マイクロチップ', rabies: '狂犬病ワクチン',
       g_direct: '確認済み直行便', g_unconf: '路線未確認', g_check: '受入要確認',
@@ -353,7 +353,7 @@
       r_admin: '公的手数料',
       total: '合計',
       tot_sub: '公的：{off}・目安：{est}',
-      tot_all: '大人1名航空券＋ペット＋公的＋動物病院目安',
+      tot_all: '往復：往復航空券＋ペット料金（往復分）＋手続き＋動物病院目安',
       tot_notk: '航空券別（最新料金を確認）',
       direct: '直行便確認済', unconf: '路線未確認：直行または乗継を要確認',
       cabin_ok: '機内持込可', hold_ok: '貨物室預入可', cargo: '貨物専用・提携のみ',
@@ -439,8 +439,8 @@
       "r_head": "항공사",
       "h_mode": "기내 / 화물칸",
       "h_ticket": "왕복 항공권",
-      "h_fees": "공식 + 수의사 비용",
-      "h_off": "공식",
+      "h_fees": "항공사 반려동물 요금 + 절차 + 수의사",
+      "h_off": "항공사 반려동물 요금(왕복)", "h_form": "공식 절차",
       "h_vet": "수의사 예상",
       "h_link": "링크",
       "cta_av_s": "Aviasales",
@@ -453,7 +453,7 @@
       "r_admin": "공식 행정 수수료",
       "total": "합계",
       "tot_sub": "공식: {off} · 예상: {est}",
-      "tot_all": "성인 1명 항공권 + 반려동물 + 공식 + 수의사 예상",
+      "tot_all": "왕복: 왕복 항공권 + 반려동물 요금(왕복) + 절차 + 수의사 예상",
       "tot_notk": "항공권 제외(실시간 요금 확인 필요)",
       "direct": "직항 확인됨",
       "unconf": "노선 미확인: 직항 또는 경유 여부 확인 필요",
@@ -2008,13 +2008,21 @@
   function feesCell(M, c, x) {
     var T = lab(M.lang);
     var VL = vetLbl(M);
-    var offStr = (x.off[0] > 0 || x.off[1] > 0) ? M.rng(x.off[0], x.off[1]) : (x.offAny && !x.offUnk ? T.free : T.nv);
-    if (x.offX.length) offStr = (x.off[0] > 0 || x.off[1] > 0 ? offStr + ' + ' : '') + x.offX.join(' + ');
+    /* 01/01/2027 16:22 (Marc « Et aux USA? » / « Official $300 »): separate the airline pet fee from real government formalities. */
+    var pf = c.fee || {}, petKnown = !!(pf.usd && (pf.usd[0] > 0 || pf.usd[1] > 0));
+    var adm = (c.admin || []).filter(function (a) { return a && (a.usd || a.free || a.addText || a.text || a.html); });
+    var admUsd = [0, 0], admAny = false;
+    adm.forEach(function (a) { if (a.usd) { admUsd[0] += a.usd[0]; admUsd[1] += a.usd[1]; admAny = true; } });
+    var offStr = petKnown ? M.rng(pf.usd[0], pf.usd[1]) : ((x.off[0] > 0 || x.off[1] > 0) && !admAny ? M.rng(x.off[0], x.off[1]) : (pf.state === 'not_published' ? (pf.text || T.np) : T.nv));
+    var formStr = admAny ? M.rng(admUsd[0], admUsd[1]) : '';
+    if (x.offX.length && !petKnown) offStr = (offStr === T.nv ? '' : offStr + ' ') + x.offX.join(' + ');
     var estStr = (x.est[0] > 0 || x.est[1] > 0) ? M.rng(x.est[0], x.est[1]) : T.nv;
     var tipA = (c.admin || []).map(function (a) { return a.label; }).join(' · ');
     var tipV = (c.vet || []).map(function (a) { return a.label; }).join(' · ');
-    return '<div class="pcmp-fees2"><span class="pcmp-f2"' + (tipA ? ' title="' + esc(tipA) + '"' : '') + '><small>' + esc(T.h_off) + '</small> <b>' + esc(offStr) + '</b>' + (x.offUnk ? ' <span class="pcmp-unk">' + esc(T.unv) + '</span>' : '') + '</span>' +
-      (VL && !(x.est[0] > 0 || x.est[1] > 0)
+    return '<div class="pcmp-fees2"><span class="pcmp-f2"' + (tipA ? ' title="' + esc(tipA) + '"' : '') + '><small>' + esc(T.h_off) + '</small> <b>' + esc(offStr) + '</b>' + (x.offUnk && !petKnown ? ' <span class="pcmp-unk">' + esc(T.unv) + '</span>' : '') + '</span>' +
+      (formStr ? '<span class="pcmp-f2 pcmp-form"' + (tipA ? ' title="' + esc(tipA) + '"' : '') + '><small>' + esc(T.h_form || '') + '</small> <b>' + esc(formStr) + '</b></span>' : '') +
+      (M.vetNone ? '<span class="pcmp-f2 pcmp-vet-none"><small>' + esc(T.h_vet) + '</small> <b>' + esc(M.vetNone) + '</b></span></div>'
+        : VL && !(x.est[0] > 0 || x.est[1] > 0)
         ? '<span class="pcmp-f2 pcmp-vet-na"' + (tipV ? ' title="' + esc(tipV) + '"' : '') + '><b>' + esc(VL.no) + '</b></span></div>'
         : '<span class="pcmp-f2"' + (tipV ? ' title="' + esc(tipV) + '"' : '') + '><small>' + esc(VL ? VL.yes : T.h_vet) + '</small> <b>' + esc(estStr) + '</b></span></div>');
   }
@@ -2067,6 +2075,8 @@
     var T = lab(M.lang), C = M.cols || [];
     if (!C.length) return '';
     var tt = C.map(totals);
+    /* 01/01/2027: when no vet estimate applies (intra-EU EU pet passport, US domestic), an empty vet list is not an unverified fee. */
+    if (M.vetNone) tt.forEach(function (x, i) { if (!(C[i].vet || []).length) x.estUnk = false; });
     var feeRowLabel = M.species === 'cat' ? T.r_fee_cat : T.r_fee_dog;
     var h = '';
     if (M.title !== false) h += '<h3 class="pcmp-h">' + esc(M.title || T.h) + '</h3>';
@@ -2107,6 +2117,8 @@
     var T = lab(M.lang), C = M.cols || [];
     if (!C.length) return '';
     var tt = C.map(totals);
+    /* 01/01/2027: when no vet estimate applies (intra-EU EU pet passport, US domestic), an empty vet list is not an unverified fee. */
+    if (M.vetNone) tt.forEach(function (x, i) { if (!(C[i].vet || []).length) x.estUnk = false; });
     var feeRowLabel = M.species === 'cat' ? T.r_fee_cat : T.r_fee_dog;
     var h = '';
     if (M.title !== false) h += '<h3 class="pcmp-h">' + esc(M.title || T.h) + '</h3>';
@@ -2211,6 +2223,7 @@
     var T = lab(M.lang), f = fees || {};
     var stub = { ticket: null, fee: null, admin: f.admin || [], vet: f.vet || [] };
     var x = totals(stub);
+    if (M.vetNone && !(stub.vet || []).length) x.estUnk = false;
     var offStr = (x.off[0] > 0 || x.off[1] > 0) ? M.rng(x.off[0], x.off[1]) : (x.offAny && !x.offUnk ? T.free : T.nv);
     var estStr = (x.est[0] > 0 || x.est[1] > 0) ? M.rng(x.est[0], x.est[1]) : T.nv;
     var sub = [x.off[0] + x.est[0], x.off[1] + x.est[1]];
