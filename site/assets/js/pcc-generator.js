@@ -115,7 +115,7 @@ function deskCtx(slug){
 /* same groups as the planner (shared PCCAirlineFilter.pairGroups), then same pet/class/zone filters (shared classify) */
 /* p13 (Marc, 19/12/2026): domestic route = departure and arrival in the same country. Only carriers of that country may appear
    (US domestic: US carriers only, never Air France or another foreign carrier). US list = Marc's list. */
-var P13_DOMESTIC={US:['alaska','american','avelo','breeze','delta','frontier','hawaiian','jetblue','southwest','sun-country','united','allegiant','spirit']};
+var P13_DOMESTIC={US:['alaska','american','avelo','breeze','delta','frontier','hawaiian','jetblue','southwest','sun-country','united','allegiant']};
 function p13ArrCountry(){var a=S.arr&&airportById(S.arr);return a&&a.country&&a.country!=='ZZ'?(a.country==='HI'?'US':a.country):S.to;}
 function p13DepCountry(){var c=originCountryOf(S.dep);return c==='HI'?'US':c;}
 function p13Domestic(){var dc=p13DepCountry(),ac=p13ArrCountry();return !!(dc&&ac&&dc===ac&&S.dep&&S.arr&&S.dep!==S.arr);}

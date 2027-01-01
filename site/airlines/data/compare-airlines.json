@@ -2,7 +2,7 @@
   "meta": {
     "dataset": "PetPolicyCheck airline comparator — Snowflake 35, verbatim from airline pages",
     "generated": "2026-12-24 (KST)",
-    "count": 100,
+    "count": 99,
     "note": "All prose fields are copied verbatim from the 35 verified /airlines/<slug>.html pages (or the page's Last verified line / airport-snowflake.json verified+source when the page has no verified paragraph). Numeric L×W×H and cabin weight are parsed from those verbatim strings only. Nothing is invented. If a field is not stated, the UI shows “Not listed — check airline”.",
     "branches": {
       "A": {
@@ -2756,41 +2756,6 @@
       }
     },
     {
-      "slug": "spirit",
-      "name": "Spirit Airlines",
-      "short": "Spirit",
-      "iata": "NK",
-      "branch": "F",
-      "region": "more-usa",
-      "cabin": "check",
-      "cabin_text": "Ceased operations on May 2, 2026 — all Spirit flights cancelled; pet policy kept for reference only and no longer applies",
-      "size_text": "Not published — Spirit Airlines ceased operations on May 2, 2026",
-      "size_mode": "check",
-      "dims": [],
-      "partial": {},
-      "weight_text": "Not published — Spirit Airlines ceased operations on May 2, 2026",
-      "weight_mode": "check",
-      "weight_kg": null,
-      "weight_lb": null,
-      "weight_alts": [],
-      "fee_text": "Not published — Spirit Airlines ceased operations on May 2, 2026",
-      "hold_text": "Not published — Spirit Airlines ceased operations on May 2, 2026",
-      "snub_text": "Not published — Spirit Airlines ceased operations on May 2, 2026",
-      "verified_iso": "2026-11-07",
-      "verified_text": "Checked 7 Nov 2026",
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1498710/000095010326006723/dp246246_ex9901.htm",
-      "guide": "/airlines/spirit.html",
-      "page": "/airlines/spirit.html",
-      "has_locale": {
-        "es": true,
-        "fr": true,
-        "de": true,
-        "it": true,
-        "ja": true,
-        "ko": false
-      }
-    },
-    {
       "slug": "swiss",
       "name": "SWISS International Air Lines",
       "short": "SWISS",
@@ -4254,5 +4219,5 @@
       "page": "/airlines/air-serbia.html"
     }
   ],
-  "count": 100
+  "count": 99
 }

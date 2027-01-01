@@ -728,7 +728,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
 
   /* shared with Pet Desk: PCCAirlineFilter.pairGroups (pcc-airline-filter.js) */
   /* p13 (Marc, 19/12/2026): domestic route (same country, two different airports): only carriers of that country (US domestic: US carriers only) */
-  var P13_DOMESTIC = { US: ['alaska', 'american', 'avelo', 'breeze', 'delta', 'frontier', 'hawaiian', 'jetblue', 'southwest', 'sun-country', 'united', 'allegiant', 'spirit'] };
+  var P13_DOMESTIC = { US: ['alaska', 'american', 'avelo', 'breeze', 'delta', 'frontier', 'hawaiian', 'jetblue', 'southwest', 'sun-country', 'united', 'allegiant'] };
   function p13C(c) { return c === 'HI' ? 'US' : c; }
   function p13Domestic() { var dc = p13C(originCountry(st.from)), ac = p13C((DEP[st.arr] && DEP[st.arr].country) || st.to); return !!(dc && ac && dc === ac && st.from && st.arr && st.from !== st.arr); }
   function p13DomesticOk(slug, cc) {
