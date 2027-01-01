@@ -5367,3 +5367,25 @@ html body main#main #cc-pane-have label.chk[for="fSoft"] {
 html body main#main #cc-pane-have label.chk[for="fSoft"] > span {
   background: transparent !important;
 }
+
+/* 01/01/2027 (Marc): Pet Desk Pro section headings — single navy #0b2447 on light backgrounds */
+@media screen {
+  html:root:root:root body.pcc2-theme main#main#main.gen #gen-wizard#gen-wizard .gen-panel.gen-panel :is(h2,h3,h4,legend),
+  html:root:root:root body.pcc2-theme main#main#main.gen #gen-wizard#gen-wizard .gen-panel.gen-panel :is(h2,h3,h4,legend) :is(span,b,strong,em),
+  html:root:root:root body.pcc2-theme main#main#main.gen #gen-wizard#gen-wizard .gen-panel.gen-panel :is(h2,h3,h4,legend)::after,
+  html:root:root:root body.pcc2-theme main#main#main.gen .pcc2-form.pcc2-form .gen-panel.gen-panel[data-step] :is(h2,h3,h4,legend),
+  html:root:root:root body.pcc2-theme main#main#main.gen .pcc2-form.pcc2-form .gen-panel.gen-panel[data-step] :is(h2,h3,h4,legend) :is(span,b,strong,em),
+  html:root:root:root body.pcc2-theme main#main#main.gen .pcc2-form.pcc2-form .gen-panel.gen-panel[data-step] :is(h2,h3,h4,legend)::after,
+  html:root:root:root body.pcc2-theme main#main#main.gen #pcc2-pro-fields#pcc2-pro-fields :is(h2,h3,h4,legend),
+  html:root:root:root body.pcc2-theme main#main#main.gen #pcc2-pro-fields#pcc2-pro-fields :is(h2,h3,h4,legend) :is(span,b,strong,em),
+  html:root:root:root body.pcc2-theme main#main#main.gen #pcc2-pro-fields#pcc2-pro-fields :is(h2,h3,h4,legend)::after,
+  html:root:root:root body.pcc2-theme main#main#main.gen #gen-out#gen-out :is(h2,h3,h4,legend),
+  html:root:root:root body.pcc2-theme main#main#main.gen #gen-out#gen-out :is(h2,h3,h4,legend) :is(span,b,strong,em),
+  html:root:root:root body.pcc2-theme main#main#main.gen #gen-out#gen-out :is(h2,h3,h4,legend)::after,
+  html:root:root:root body.pcc2-theme main#main#main.gen #gen-out#gen-out details > summary {
+    color: #0b2447 !important;
+    -webkit-text-fill-color: #0b2447 !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+  }
+}

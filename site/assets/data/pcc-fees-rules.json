@@ -10316,15 +10316,6 @@
       "checked": "2026-10-23",
       "name": "Hawaiian Airlines"
     },
-    "spirit": {
-      "verified": false,
-      "status": "non vérifié",
-      "fee_as_stated": null,
-      "source": "https://foundation.spirit.com/en-us/category/article/KA-01181",
-      "checked": "2026-11-07",
-      "name": "Spirit Airlines",
-      "note": "To be confirmed with the airline"
-    },
     "sun-country": {
       "verified": false,
       "status": "non vérifié",

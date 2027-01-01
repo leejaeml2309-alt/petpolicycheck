@@ -3836,48 +3836,6 @@
     "planner_entry_source": "tools/sync_planner_airlines.py from site/airlines/data/compare-airlines.json (airline page data)"
   },
   {
-    "id": "spirit",
-    "name": "Spirit Airlines",
-    "iata": "NK",
-    "iata_source": "site/airlines/data/compare-airlines.json",
-    "page_url": "https://petpolicycheck.com/airlines/spirit.html",
-    "cabin": null,
-    "hold": null,
-    "cargo": null,
-    "cabin_as_stated": "Ceased operations on May 2, 2026 — all Spirit flights cancelled; pet policy kept for reference only and no longer applies",
-    "hold_or_cargo_as_stated": "Not published — Spirit Airlines ceased operations on May 2, 2026",
-    "species_allowed": null,
-    "species_as_stated": null,
-    "cabin_max_weight": {
-      "kg": null,
-      "lb": null,
-      "as_stated": "Not published — Spirit Airlines ceased operations on May 2, 2026",
-      "scope": null,
-      "notes": null,
-      "conditions": [],
-      "weight_includes": null
-    },
-    "carrier_dimensions_as_stated": "Not published — Spirit Airlines ceased operations on May 2, 2026",
-    "hold_limits_as_stated": null,
-    "fees_as_stated": "Not published — Spirit Airlines ceased operations on May 2, 2026",
-    "official_source_urls": [
-      "https://www.sec.gov/Archives/edgar/data/1498710/000095010326006723/dp246246_ex9901.htm"
-    ],
-    "verified_date": "2026-11-07",
-    "verification_status": "verified",
-    "weight_as_stated": "Not published — Spirit Airlines ceased operations on May 2, 2026",
-    "fees": [],
-    "restrictions": {
-      "brachycephalic_as_stated": "Not published — Spirit Airlines ceased operations on May 2, 2026",
-      "breeds_as_stated": null,
-      "routes_as_stated": null,
-      "cargo_only_as_stated": null
-    },
-    "service_animals_as_stated": null,
-    "verification_as_stated": "Checked 7 Nov 2026",
-    "planner_entry_source": "tools/sync_planner_airlines.py from site/airlines/data/compare-airlines.json (airline page data)"
-  },
-  {
     "id": "swiss",
     "name": "SWISS International Air Lines",
     "iata": "LX",

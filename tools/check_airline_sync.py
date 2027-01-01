@@ -21,6 +21,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ALIAS = {"qatar": "qatar-airways", "tap": "tap-air-portugal"}
 # Virgin Atlantic is deliberately not mapped to fares (pet transport suspended): not a gap.
 ALLOWED_MISSING = {"petdesk seen_fares.ts SLUG_IATA": {"virgin-atlantic"}}
+# Spirit Airlines ceased operations on 2 May 2026: removed from every tool (Marc, 01/01/2027 09:21 KST);
+# its /airlines/spirit.html page stays online with the ceased-operations banner, so it is not a gap.
+CEASED = {"spirit"}
 
 def J(rel):
     with open(os.path.join(ROOT, rel), encoding="utf-8") as f:
@@ -56,7 +59,7 @@ def main() -> int:
     bad = 0
     print(f"Published PCC airline pages: {len(pub)}")
     for name, s in blocking.items():
-        miss = sorted(pub - norm(s) - ALLOWED_MISSING.get(name, set()))
+        miss = sorted(pub - norm(s) - ALLOWED_MISSING.get(name, set()) - CEASED)
         print(f"[{'MISSING' if miss else 'OK'}] {name}: {len(miss)} missing" + (f" -> {', '.join(miss)}" if miss else ""))
         bad += len(miss)
     for name, s in info.items():

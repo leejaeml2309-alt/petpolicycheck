@@ -35,7 +35,7 @@
   var L = {
     en: {
       /* p15 (Marc, 19/12/2026): 0 verified airline covers the route */ p15_add_t: 'Airline pet policies for this route are being added', p15_add_x: 'Our verified airline database does not yet cover the airlines operating this route. The official destination formalities and fees below remain valid for this trip.',
-      /* p14 (Marc, 19/12/2026): public planner, 0 cached Aviasales fares -> comparison table kept */ nf_banner: 'No cached Aviasales fare for this route. Add the ticket price you choose on Aviasales to the pet fee and the official / vet fees shown in the table.', nf_ticket: 'Ticket', nf_note: '+ ticket price chosen on Aviasales', nf_cta: 'Check on Aviasales', nf_tk: 'Price shown live on Aviasales', m_both: 'Cabin + Hold', m_cabin: 'Cabin only', m_hold: 'Hold only',
+      /* p14 (Marc, 19/12/2026): public planner, 0 cached Aviasales fares -> comparison table kept */ nf_banner: 'No cached Aviasales fare for this route. Add the ticket price you choose on Aviasales to the pet fee and the official / vet fees shown in the table.', nf_ticket: 'Ticket', nf_note: '+ ticket price chosen on Aviasales', nf_cta: 'Check on Aviasales', nf_tk: 'Price shown live on Aviasales', m_both: 'Cabin + Hold', m_cabin: 'Cabin only', m_hold: 'Hold only', m_service: 'Assistance dog · Cabin ($0)', sd_badge: 'Assistance dog', sd_check: 'Assistance dog: to be confirmed',
       /* 19/12/2026 p6 (Marc via Manager, ask-defcil): cargo safety net + no-price safety net */
       cargo_t: "Cargo freight required for this trip", cargo_country: "Entry rule of {country}: pets cannot arrive in the cabin or as accompanied checked baggage; they must travel as manifested cargo.", cargo_profile: "No airline accepts this pet in the cabin or in the hold on this route (for example weight above the airline limits, or a breed refused in the hold).", cargo_ipata: "Solution: manifested cargo freight booked through an IPATA-accredited pet shipper, on quote.", cargo_add: "+ cargo freight quote to add", fees_h: "Official administrative fees + estimated vet fees", fees_sub: "official administrative fees + vet estimate, excl. transport", np_t: "No cached round-trip fare right now", np_t_pub: "Compatible flights exist on this route", np_pub: "Compatible airlines on this route: {names}. Live round-trip fares for these airlines are available directly on Aviasales.", np_pro: "Compatible airlines on this route: {names}. No live round-trip fare is available for them right now.", cta_av_live: "Check live fares on Aviasales", cta_gf_live: "Check live fares on Google Flights",
       zero_title: '0 results for this route', zero_near: 'Other departure airports in the same country with compatible airlines for this arrival:', zero_fallback: 'Try a major international airport close to your location.',
@@ -94,7 +94,7 @@
     },
     fr: {
       /* p15 (Marc, 19/12/2026): 0 verified airline covers the route */ p15_add_t: 'Les conditions animalières des compagnies pour ce trajet sont en cours d’ajout', p15_add_x: 'Notre base vérifiée des compagnies ne couvre pas encore les compagnies qui exploitent ce trajet. Les formalités officielles de destination et les frais ci-dessous restent valables pour ce voyage.',
-      /* p14 (Marc, 19/12/2026): public planner, 0 cached Aviasales fares -> comparison table kept */ nf_banner: 'Aucun tarif Aviasales en cache pour ce trajet. Ajoutez le prix du billet choisi sur Aviasales aux frais animal et aux frais officiels / vétérinaires indiqués dans le tableau.', nf_ticket: 'Billet', nf_note: '+ prix du billet choisi sur Aviasales', nf_cta: 'Tarif sur Aviasales', nf_tk: 'Tarif affiché en direct sur Aviasales', m_both: 'Cabine + soute', m_cabin: 'Cabine uniquement', m_hold: 'Soute uniquement',
+      /* p14 (Marc, 19/12/2026): public planner, 0 cached Aviasales fares -> comparison table kept */ nf_banner: 'Aucun tarif Aviasales en cache pour ce trajet. Ajoutez le prix du billet choisi sur Aviasales aux frais animal et aux frais officiels / vétérinaires indiqués dans le tableau.', nf_ticket: 'Billet', nf_note: '+ prix du billet choisi sur Aviasales', nf_cta: 'Tarif sur Aviasales', nf_tk: 'Tarif affiché en direct sur Aviasales', m_both: 'Cabine + soute', m_cabin: 'Cabine uniquement', m_hold: 'Soute uniquement', m_service: 'Chien d’assistance · Cabine (0 $)', sd_badge: 'Chien d’assistance', sd_check: 'Chien d’assistance : à vérifier',
       /* 19/12/2026 p6 (Marc via Manager, ask-defcil): cargo safety net + no-price safety net */
       cargo_t: "Fret cargo obligatoire pour ce voyage", cargo_country: "Règle d’entrée de {country} : l’animal ne peut pas arriver en cabine ni en soute accompagnée ; il doit voyager en fret cargo manifesté.", cargo_profile: "Aucune compagnie n’accepte cet animal en cabine ni en soute sur ce trajet (par exemple poids supérieur aux limites des compagnies, ou race refusée en soute).", cargo_ipata: "Solution : fret cargo manifesté via un transitaire animalier agréé IPATA, sur devis.", cargo_add: "+ devis fret cargo à ajouter", fees_h: "Frais administratifs officiels + frais vétérinaires estimés", fees_sub: "frais administratifs officiels + estimation vétérinaire, hors transport", np_t: "Aucun tarif aller-retour en cache pour le moment", np_t_pub: "Des vols compatibles existent sur ce trajet", np_pub: "Compagnies compatibles sur ce trajet : {names}. Les tarifs aller-retour en direct de ces compagnies s’affichent directement sur Aviasales.", np_pro: "Compagnies compatibles sur ce trajet : {names}. Aucun tarif aller-retour en direct n’est disponible pour elles pour le moment.", cta_av_live: "Voir les tarifs en direct sur Aviasales", cta_gf_live: "Voir les tarifs en direct sur Google Flights",
       zero_title: '0 résultat pour ce trajet', zero_near: 'Autres aéroports de départ du même pays avec des compagnies compatibles pour cette arrivée :', zero_fallback: 'Essayez un grand aéroport international proche de votre localisation.',
@@ -153,7 +153,7 @@
     },
     es: {
       /* p15 (Marc, 19/12/2026): 0 verified airline covers the route */ p15_add_t: 'Las condiciones para mascotas de las aerolíneas de esta ruta se están añadiendo', p15_add_x: 'Nuestra base verificada de aerolíneas aún no cubre las aerolíneas que operan esta ruta. Los trámites oficiales de destino y las tasas indicadas abajo siguen siendo válidos para este viaje.',
-      /* p14 (Marc, 19/12/2026): public planner, 0 cached Aviasales fares -> comparison table kept */ nf_banner: 'No hay tarifa de Aviasales en caché para esta ruta. Sume el precio del billete que elija en Aviasales a la tarifa de la mascota y a las tasas oficiales / veterinarias indicadas en la tabla.', nf_ticket: 'Billete', nf_note: '+ precio del billete elegido en Aviasales', nf_cta: 'Tarifa en Aviasales', nf_tk: 'Precio en directo en Aviasales', m_both: 'Cabina + bodega', m_cabin: 'Solo cabina', m_hold: 'Solo bodega',
+      /* p14 (Marc, 19/12/2026): public planner, 0 cached Aviasales fares -> comparison table kept */ nf_banner: 'No hay tarifa de Aviasales en caché para esta ruta. Sume el precio del billete que elija en Aviasales a la tarifa de la mascota y a las tasas oficiales / veterinarias indicadas en la tabla.', nf_ticket: 'Billete', nf_note: '+ precio del billete elegido en Aviasales', nf_cta: 'Tarifa en Aviasales', nf_tk: 'Precio en directo en Aviasales', m_both: 'Cabina + bodega', m_cabin: 'Solo cabina', m_hold: 'Solo bodega', m_service: 'Perro de asistencia · Cabina ($0)', sd_badge: 'Perro de asistencia', sd_check: 'Perro de asistencia: por confirmar',
       /* 19/12/2026 p6 (Marc via Manager, ask-defcil): cargo safety net + no-price safety net */
       cargo_t: "Carga aérea obligatoria para este viaje", cargo_country: "Norma de entrada de {country}: la mascota no puede llegar en cabina ni como equipaje facturado acompañado; debe viajar como carga aérea manifestada.", cargo_profile: "Ninguna aerolínea acepta a esta mascota en cabina ni en bodega en esta ruta (por ejemplo, peso superior a los límites de las aerolíneas o raza rechazada en bodega).", cargo_ipata: "Solución: carga aérea manifestada a través de un transportista de mascotas acreditado por IPATA, con presupuesto.", cargo_add: "+ presupuesto de carga aérea a añadir", fees_h: "Tasas administrativas oficiales + gastos veterinarios estimados", fees_sub: "tasas administrativas oficiales + estimación veterinaria, sin transporte", np_t: "Ninguna tarifa de ida y vuelta en caché por ahora", np_t_pub: "Hay vuelos compatibles en esta ruta", np_pub: "Aerolíneas compatibles en esta ruta: {names}. Las tarifas de ida y vuelta en directo de estas aerolíneas se muestran directamente en Aviasales.", np_pro: "Aerolíneas compatibles en esta ruta: {names}. Por ahora no hay ninguna tarifa de ida y vuelta en directo para ellas.", cta_av_live: "Ver tarifas en directo en Aviasales", cta_gf_live: "Ver tarifas en directo en Google Flights",
       zero_title: '0 resultados para esta ruta', zero_near: 'Otros aeropuertos de salida del mismo país con aerolíneas compatibles para esta llegada:', zero_fallback: 'Pruebe con un gran aeropuerto internacional cercano a su ubicación.',
@@ -212,7 +212,7 @@
     },
     de: {
       /* p15 (Marc, 19/12/2026): 0 verified airline covers the route */ p15_add_t: 'Die Haustierbedingungen der Airlines für diese Strecke werden gerade ergänzt', p15_add_x: 'Unsere geprüfte Airline-Datenbank deckt die Airlines auf dieser Strecke noch nicht ab. Die offiziellen Einreiseformalitäten des Ziellandes und die unten genannten Kosten gelten weiterhin für diese Reise.',
-      /* p14 (Marc, 19/12/2026): public planner, 0 cached Aviasales fares -> comparison table kept */ nf_banner: 'Kein Aviasales-Preis im Cache für diese Strecke. Addieren Sie den auf Aviasales gewählten Ticketpreis zu der Tiergebühr und den Behörden- / Tierarztkosten in der Tabelle.', nf_ticket: 'Ticket', nf_note: '+ auf Aviasales gewählter Ticketpreis', nf_cta: 'Preis auf Aviasales', nf_tk: 'Live-Preis auf Aviasales', m_both: 'Kabine + Frachtraum', m_cabin: 'Nur Kabine', m_hold: 'Nur Frachtraum',
+      /* p14 (Marc, 19/12/2026): public planner, 0 cached Aviasales fares -> comparison table kept */ nf_banner: 'Kein Aviasales-Preis im Cache für diese Strecke. Addieren Sie den auf Aviasales gewählten Ticketpreis zu der Tiergebühr und den Behörden- / Tierarztkosten in der Tabelle.', nf_ticket: 'Ticket', nf_note: '+ auf Aviasales gewählter Ticketpreis', nf_cta: 'Preis auf Aviasales', nf_tk: 'Live-Preis auf Aviasales', m_both: 'Kabine + Frachtraum', m_cabin: 'Nur Kabine', m_hold: 'Nur Frachtraum', m_service: 'Assistenzhund · Kabine (0 $)', sd_badge: 'Assistenzhund', sd_check: 'Assistenzhund: zu prüfen',
       /* 19/12/2026 p6 (Marc via Manager, ask-defcil): cargo safety net + no-price safety net */
       cargo_t: "Luftfracht für diese Reise erforderlich", cargo_country: "Einreisebestimmungen von {country}: Das Tier kann weder in der Kabine noch als begleitetes aufgegebenes Gepäck einreisen; es muss als manifestierte Luftfracht reisen.", cargo_profile: "Keine Fluggesellschaft akzeptiert dieses Tier auf dieser Strecke in der Kabine oder im Frachtraum (z. B. Gewicht über den Grenzen der Fluggesellschaften oder im Frachtraum abgelehnte Rasse).", cargo_ipata: "Lösung: manifestierte Luftfracht über einen IPATA-zertifizierten Tierspediteur, auf Angebot.", cargo_add: "+ Luftfracht-Angebot hinzuzurechnen", fees_h: "Offizielle Verwaltungsgebühren + geschätzte Tierarztkosten", fees_sub: "offizielle Verwaltungsgebühren + geschätzte Tierarztkosten, ohne Transport", np_t: "Derzeit kein gespeicherter Hin- und Rückflugpreis", np_t_pub: "Für diese Strecke gibt es kompatible Flüge", np_pub: "Kompatible Fluggesellschaften auf dieser Strecke: {names}. Die Live-Preise für Hin- und Rückflug dieser Fluggesellschaften werden direkt bei Aviasales angezeigt.", np_pro: "Kompatible Fluggesellschaften auf dieser Strecke: {names}. Derzeit ist für sie kein Live-Preis für Hin- und Rückflug verfügbar.", cta_av_live: "Live-Preise auf Aviasales ansehen", cta_gf_live: "Live-Preise auf Google Flights ansehen",
       zero_title: '0 Ergebnisse für diese Strecke', zero_near: 'Andere Abflughäfen im selben Land mit passenden Airlines für diese Ankunft:', zero_fallback: 'Versuchen Sie einen großen internationalen Flughafen in der Nähe Ihres Standorts.',
@@ -271,7 +271,7 @@
     },
     it: {
       /* p15 (Marc, 19/12/2026): 0 verified airline covers the route */ p15_add_t: 'Le condizioni per gli animali delle compagnie su questa tratta sono in fase di inserimento', p15_add_x: 'Il nostro database verificato delle compagnie non copre ancora le compagnie che operano questa tratta. Le formalità ufficiali di destinazione e i costi indicati sotto restano validi per questo viaggio.',
-      /* p14 (Marc, 19/12/2026): public planner, 0 cached Aviasales fares -> comparison table kept */ nf_banner: 'Nessuna tariffa Aviasales in cache per questa tratta. Aggiunga il prezzo del biglietto scelto su Aviasales alla tariffa animale e ai diritti ufficiali / veterinari indicati nella tabella.', nf_ticket: 'Biglietto', nf_note: '+ prezzo del biglietto scelto su Aviasales', nf_cta: 'Tariffa su Aviasales', nf_tk: 'Prezzo in tempo reale su Aviasales', m_both: 'Cabina + stiva', m_cabin: 'Solo cabina', m_hold: 'Solo stiva',
+      /* p14 (Marc, 19/12/2026): public planner, 0 cached Aviasales fares -> comparison table kept */ nf_banner: 'Nessuna tariffa Aviasales in cache per questa tratta. Aggiunga il prezzo del biglietto scelto su Aviasales alla tariffa animale e ai diritti ufficiali / veterinari indicati nella tabella.', nf_ticket: 'Biglietto', nf_note: '+ prezzo del biglietto scelto su Aviasales', nf_cta: 'Tariffa su Aviasales', nf_tk: 'Prezzo in tempo reale su Aviasales', m_both: 'Cabina + stiva', m_cabin: 'Solo cabina', m_hold: 'Solo stiva', m_service: 'Cane da assistenza · Cabina (0 $)', sd_badge: 'Cane da assistenza', sd_check: 'Cane da assistenza: da verificare',
       /* 19/12/2026 p6 (Marc via Manager, ask-defcil): cargo safety net + no-price safety net */
       cargo_t: "Trasporto cargo obbligatorio per questo viaggio", cargo_country: "Regola d’ingresso di {country}: l’animale non può arrivare in cabina né come bagaglio registrato accompagnato; deve viaggiare come cargo manifestato.", cargo_profile: "Nessuna compagnia accetta questo animale in cabina o in stiva su questa tratta (ad esempio peso superiore ai limiti delle compagnie o razza rifiutata in stiva).", cargo_ipata: "Soluzione: cargo manifestato tramite uno spedizioniere di animali accreditato IPATA, su preventivo.", cargo_add: "+ preventivo trasporto cargo da aggiungere", fees_h: "Spese amministrative ufficiali + spese veterinarie stimate", fees_sub: "spese amministrative ufficiali + stima veterinaria, trasporto escluso", np_t: "Nessuna tariffa andata e ritorno in cache al momento", np_t_pub: "Esistono voli compatibili su questa tratta", np_pub: "Compagnie compatibili su questa tratta: {names}. Le tariffe andata e ritorno in tempo reale di queste compagnie sono disponibili direttamente su Aviasales.", np_pro: "Compagnie compatibili su questa tratta: {names}. Al momento non è disponibile alcuna tariffa andata e ritorno in tempo reale per loro.", cta_av_live: "Vedi le tariffe in tempo reale su Aviasales", cta_gf_live: "Vedi le tariffe in tempo reale su Google Flights",
       zero_title: '0 risultati per questa tratta', zero_near: 'Altri aeroporti di partenza dello stesso paese con compagnie compatibili per questo arrivo:', zero_fallback: 'Prova un grande aeroporto internazionale vicino alla tua posizione.',
@@ -330,7 +330,7 @@
     },
     ja: {
       /* p15 (Marc, 19/12/2026): 0 verified airline covers the route */ p15_add_t: 'この路線の航空会社のペット条件は現在追加中です', p15_add_x: '当サイトの確認済み航空会社データベースは、この路線を運航する航空会社をまだカバーしていません。下記の渡航先の公式手続きと費用は、この旅行にも有効です。',
-      /* p14 (Marc, 19/12/2026): public planner, 0 cached Aviasales fares -> comparison table kept */ nf_banner: 'この路線のAviasalesのキャッシュ料金はありません。Aviasalesで選んだ航空券の料金を、表に表示されているペット料金と公的手数料／動物病院費用に加算してください。', nf_ticket: '航空券', nf_note: '+ Aviasalesで選んだ航空券の料金', nf_cta: 'Aviasalesで料金を確認', nf_tk: 'Aviasalesで最新料金を確認', m_both: '機内持込＋貨物室', m_cabin: '機内持込のみ', m_hold: '貨物室のみ',
+      /* p14 (Marc, 19/12/2026): public planner, 0 cached Aviasales fares -> comparison table kept */ nf_banner: 'この路線のAviasalesのキャッシュ料金はありません。Aviasalesで選んだ航空券の料金を、表に表示されているペット料金と公的手数料／動物病院費用に加算してください。', nf_ticket: '航空券', nf_note: '+ Aviasalesで選んだ航空券の料金', nf_cta: 'Aviasalesで料金を確認', nf_tk: 'Aviasalesで最新料金を確認', m_both: '機内持込＋貨物室', m_cabin: '機内持込のみ', m_hold: '貨物室のみ', m_service: '補助犬 · 客室（無料）', sd_badge: '補助犬', sd_check: '補助犬：要確認',
       /* 19/12/2026 p6 (Marc via Manager, ask-defcil): cargo safety net + no-price safety net */
       cargo_t: "この渡航には貨物輸送が必要です", cargo_country: "{country}の入国規則：ペットは客室内でも同伴の受託手荷物としても到着できず、マニフェスト貨物として輸送する必要があります。", cargo_profile: "このルートでは、このペットを客室または貨物室で受け入れる航空会社がありません（例：航空会社の重量制限を超えている、貨物室で拒否される犬種など）。", cargo_ipata: "解決策：IPATA認定のペット輸送業者を通じたマニフェスト貨物輸送（見積もり制）。", cargo_add: "＋ 貨物輸送の見積もりを別途加算", fees_h: "公式の行政手数料 ＋ 推定獣医費用", fees_sub: "公式の行政手数料 ＋ 獣医費用の推定（輸送費を除く）", np_t: "現在、キャッシュされた往復運賃はありません", np_t_pub: "このルートには対応する便があります", np_pub: "このルートの対応航空会社：{names}。これらの航空会社の往復運賃（リアルタイム）はAviasalesで直接確認できます。", np_pro: "このルートの対応航空会社：{names}。現在、これらの航空会社のリアルタイム往復運賃はありません。", cta_av_live: "Aviasalesでリアルタイム運賃を見る", cta_gf_live: "Google フライトでリアルタイム運賃を見る",
       zero_title: 'このルートの検索結果は0件です', zero_near: '同じ国内で、この到着空港に対応する航空会社がある他の出発空港：', zero_fallback: 'お近くの主要な国際空港をお試しください。',
@@ -397,7 +397,7 @@
       "nf_tk": "Aviasales 실시간 요금 표시",
       "m_both": "기내 + 화물칸",
       "m_cabin": "기내 전용",
-      "m_hold": "화물칸 전용",
+      "m_hold": "화물칸 전용", "m_service": "보조견 · 기내 (무료)", "sd_badge": "보조견", "sd_check": "보조견: 확인 필요",
       "cargo_t": "이 여정에는 항공 화물(카고) 운송이 필요합니다",
       "cargo_country": "{country} 입국 규정상 반려동물은 기내 반입 또는 위탁 수하물로 입국할 수 없으며, 반드시 항공 화물(카고)로 운송해야 합니다.",
       "cargo_profile": "이 노선에서는 해당 반려동물을 기내 또는 위탁 수하물로 수락하는 항공사가 없습니다(예: 항공사 중량 제한 초과 또는 화물칸 탑승 제한 견종).",
@@ -993,6 +993,9 @@
     } else if (h.accText) {
       parts.push('<p class="pcmp-allow-one">' + b(h.accCls || 'ok', h.accText) + (h.weight ? ' <small class="pcmp-wt">' + esc(h.weight) + '</small>' : '') + '</p>');
     }
+    if (c.modeExact === 'service') {
+      parts = ['<div class="pcmp-mode pcmp-mode-service">' + (cb.allowed && cb.allowed.length ? '<span class="pcmp-mb">' + esc(cb.allowed[0]) + '</span>' : '') + sdBudgetDetail(M, c) + '</div>'];
+    }
     // Critical clauses in RED wide highlighter (e.g. "Pas de soute", "Uniquement en soute", United First seat restrictions)
     (cb.critical || []).forEach(function (cr) {
       if (!cr) return;
@@ -1022,11 +1025,211 @@
     if (MBK.check.some(function (w) { return x.indexOf(w) === 0; })) return ' is-check';
     return '';
   }
+  /* 01/01/2027 09:23 (Marc): every ticket card (public planner + Pet Desk Pro, all modes) shows an
+     « Assistance dog » badge next to Cabin / Hold when pcc-service-dogs.json says the airline accepts trained service dogs;
+     « Assistance dog: to be confirmed » when not verified. Nothing when refused or airline ceased. */
+  var SDX_C = null, SDTR_C = {};
+  /* 01/01/2027 (Marc): assistance-dog budget — notice and forms from the service-dog dataset */
+  var SD_BUDGET = {
+  "en": {
+    "scope": "1 person + 1 assistance dog · round-trip",
+    "generic": "Notify each airline in advance and provide its forms (see each ticket)",
+    "notify": "Notify the airline: ",
+    "unknown": "Notice period: check with the airline",
+    "forms": "Forms / documents: ",
+    "formsUnknown": "Forms: check with the airline",
+    "noTicket": "Check with the airline which notice period and forms apply."
+  },
+  "fr": {
+    "scope": "1 personne + 1 chien d’assistance · aller-retour",
+    "generic": "Prévenir chaque compagnie à l’avance et fournir ses formulaires (voir chaque billet)",
+    "notify": "Prévenir la compagnie : ",
+    "unknown": "Préavis : à vérifier auprès de la compagnie",
+    "forms": "Formulaires / documents : ",
+    "formsUnknown": "Formulaires : à vérifier auprès de la compagnie",
+    "noTicket": "Vérifier auprès de la compagnie le préavis et les formulaires applicables."
+  },
+  "es": {
+    "scope": "1 persona + 1 perro de asistencia · ida y vuelta",
+    "generic": "Avise con antelación a cada aerolínea y presente sus formularios (véase cada billete)",
+    "notify": "Avise a la aerolínea: ",
+    "unknown": "Aviso previo: confirmar con la aerolínea",
+    "forms": "Formularios / documentos: ",
+    "formsUnknown": "Formularios: confirmar con la aerolínea",
+    "noTicket": "Consulte con la aerolínea el aviso previo y los formularios aplicables."
+  },
+  "de": {
+    "scope": "1 Person + 1 Assistenzhund · Hin- und Rückflug",
+    "generic": "Jede Fluggesellschaft vorab informieren und ihre Formulare einreichen (siehe jeweiliges Ticket)",
+    "notify": "Fluggesellschaft informieren: ",
+    "unknown": "Anmeldefrist: bei der Fluggesellschaft zu prüfen",
+    "forms": "Formulare / Dokumente: ",
+    "formsUnknown": "Formulare: bei der Fluggesellschaft zu prüfen",
+    "noTicket": "Prüfen Sie bei der Fluggesellschaft, welche Anmeldefrist und Formulare gelten."
+  },
+  "it": {
+    "scope": "1 persona + 1 cane da assistenza · andata e ritorno",
+    "generic": "Avvisare in anticipo ogni compagnia e fornire i suoi moduli (vedi ogni biglietto)",
+    "notify": "Avvisare la compagnia: ",
+    "unknown": "Preavviso: da verificare con la compagnia",
+    "forms": "Moduli / documenti: ",
+    "formsUnknown": "Moduli: da verificare con la compagnia",
+    "noTicket": "Verificare con la compagnia il preavviso e i moduli applicabili."
+  },
+  "ja": {
+    "scope": "大人1名 + 補助犬1匹 · 往復",
+    "generic": "各航空会社に事前に連絡し、必要な書類を提出してください（各チケットを参照）",
+    "notify": "航空会社への連絡：",
+    "unknown": "事前通知：航空会社へ要確認",
+    "forms": "書類：",
+    "formsUnknown": "書類：航空会社へ要確認",
+    "noTicket": "適用される事前通知の期限と書類を航空会社に確認してください。"
+  },
+  "ko": {
+    "scope": "성인 1명 + 보조견 1마리 · 왕복 기준",
+    "generic": "각 항공사에 사전에 알리고 해당 서류를 제출하세요 (각 항공권 참조)",
+    "notify": "항공사에 알리기: ",
+    "unknown": "사전 통보: 항공사에 확인 필요",
+    "forms": "서류: ",
+    "formsUnknown": "서류: 항공사에 확인 필요",
+    "noTicket": "적용되는 사전 통보 기한과 서류는 항공사에 확인하세요."
+  }
+};
+  var SD_OFFICIAL = ['US DOT Service Animal Relief Attestation Form','US DOT Service Animal Air Transportation Form','US DOT Relief Attestation Form','CDC Dog Import Form'];
+  function sdBudgetL(lang) { lang = String(lang || 'en').slice(0, 2); return SD_BUDGET[lang] || SD_BUDGET.en; }
+  function sdIsService(M) {
+    return !!M && (M.serviceDog === true || (M.cols || []).some(function (c) { return c && c.modeExact === 'service'; }));
+  }
+  function sdScope(M) { return sdIsService(M) ? sdBudgetL(M.lang).scope : lab(M.lang).scope; }
+  function sdRich(v) {
+    return String(v || '').split(/(\[\[.*?\]\])/g).map(function (part) {
+      if (part.slice(0, 2) === '[[' && part.slice(-2) === ']]') return '<span translate="no">' + esc(part.slice(2, -2)) + '</span>';
+      return esc(part);
+    }).join('');
+  }
+  function sdBudgetDetail(M, c) {
+    var lang = String(M.lang || 'en').slice(0, 2), B = sdBudgetL(lang);
+    var own = Object.prototype.hasOwnProperty.call(c, 'sdRec');
+    var r = own ? c.sdRec : (SDX_C && SDX_C[c.slug]);
+    var tr = (own && c.sdTr) || SDTR_C || {};
+    function val(v) {
+      v = String(v);
+      if (lang === 'en') {
+        SD_OFFICIAL.forEach(function (name, i) { if (v.indexOf('[[') < 0 || v.indexOf('@SD') >= 0) v = v.split(name).join('@SD' + i + '@'); });
+        SD_OFFICIAL.forEach(function (name, i) { v = v.split('@SD' + i + '@').join('[[' + name + ']]'); });
+        return sdRich(v);
+      }
+      var z = tr[lang] && tr[lang][v];
+      if (z == null && SDTR_C[lang]) z = SDTR_C[lang][v];
+      return z != null ? sdRich(z) : null;
+    }
+    var known = r && r.status === 'verified' && r.accepts_service_dogs === true && !r.ceased_operations;
+    var n = known && r.advance_notice ? String(r.advance_notice) : '';
+    var unknown = !known || !n || n.indexOf('non_verifie') >= 0 || n.indexOf('À vérifier') >= 0 || n.indexOf('non vérifié') >= 0;
+    var nt = unknown ? null : val(n);
+    var notice;
+    if (nt == null) notice = esc(B.unknown);
+    else if (/^[0-9]/.test(n)) notice = esc(B.notify) + nt;
+    else notice = nt;
+    var forms = known && Array.isArray(r.forms_required) ? r.forms_required.filter(Boolean) : [];
+    var fh = forms.map(function (f) { var z = val(f); return z == null ? esc(B.formsUnknown) : '<span class="pcmp-sd-form">' + z + '</span>'; });
+    var tail = forms.length ? esc(B.forms) + fh.join(' · ') : esc(B.formsUnknown);
+    var pending = (!r && !own && !SDX_C) ? ' data-sd-pending="' + esc(c.slug || '') + '" data-sd-lang="' + esc(lang) + '"' : '';
+    return '<div class="pcmp-sd-notice"' + pending + ' data-sd-airline="' + esc(c.slug || '') + '">' + notice + ' + ' + tail + '</div>';
+  }
+  function sdBanner(M) {
+    var T = lab(M.lang);
+    if (!sdIsService(M)) return '<div class="pcmp-crit-banner" role="note">' + esc(T.crit_book) + '</div>';
+    var C = M.cols || [], B = sdBudgetL(M.lang);
+    var inner = C.length === 1 ? sdBudgetDetail(M, C[0]) : esc(C.length ? B.generic : B.noTicket);
+    return '<div class="pcmp-crit-banner pcmp-sd-banner" role="note">' + inner + '</div>';
+  }
+  /* Keep the identical ticket label at the top of the form consistent with the selected mode. */
+  function sdFormScope() {
+    var boxes = document.querySelectorAll('.p1-scope');
+    if (!boxes.length) return;
+    var gen = document.getElementById('gen-mode');
+    var sel = document.querySelector('#pl2-mode button[aria-pressed="true"]');
+    var service = gen && document.querySelector('main.gen') ? gen.value === 'service' : !!(sel && sel.getAttribute('data-v') === 'service');
+    [].forEach.call(boxes, function (e) {
+      var current = e.textContent;
+      if (service) {
+        var detected = Object.keys(SD_BUDGET).filter(function (k) { return (L[k] && L[k].scope === current) || SD_BUDGET[k].scope === current; })[0];
+        if (!detected) return;
+        var next = SD_BUDGET[detected].scope;
+        if (current !== next) { e.setAttribute('data-sd-original', current); e.textContent = next; }
+      } else if (e.getAttribute('data-sd-original') != null) {
+        var orig = e.getAttribute('data-sd-original');
+        if (Object.keys(SD_BUDGET).some(function (k) { return SD_BUDGET[k].scope === current; })) e.textContent = orig;
+        e.removeAttribute('data-sd-original');
+      }
+    });
+  }
+
+  function sdBadgeHtml(slug, lang) {
+    if (!SDX_C || !slug) return '';
+    var r = SDX_C[slug];
+    if (!r || r.ceased_operations) return '';
+    var T = lab(lang || 'en');
+    if (r.status === 'verified' && r.accepts_service_dogs === true)
+      return '<span class="pcmp-mb pcmp-sd-badge" data-sd="yes">' + esc(T.sd_badge || 'Assistance dog') + '</span>';
+    if (r.status !== 'verified')
+      return '<span class="pcmp-mb pcmp-sd-badge is-check" data-sd="check">' + esc(T.sd_check || 'Assistance dog: to be confirmed') + '</span>';
+    return '';
+  }
+  function sdCardLang(card) {
+    var host = card.closest('[data-lang]');
+    var l = host ? host.getAttribute('data-lang') : (document.documentElement.getAttribute('data-desk-lang') || (document.documentElement.lang || 'en'));
+    l = String(l || 'en').slice(0, 2).toLowerCase();
+    return l;
+  }
+  function sdDecorate() {
+    if (!SDX_C) return;
+    [].forEach.call(document.querySelectorAll('.pcmp-card[data-slug], tr.pcmp-arow[data-slug]'), function (card) {
+      var box = card.querySelector('.pcmp-card-mode .pcmp-mode, .pcmp-td-mode .pcmp-mode') || card.querySelector('.pcmp-card-mode, .pcmp-td-mode');
+      if (!box || box.querySelector('.pcmp-sd-badge')) return;
+      var h = sdBadgeHtml(card.getAttribute('data-slug'), sdCardLang(card));
+      if (!h) return;
+      var anchorEl = box.querySelector('.pcmp-mode-exact');
+      if (anchorEl && anchorEl.textContent.trim() && h.indexOf('data-sd="yes"') > -1 && anchorEl.textContent.indexOf(lab(sdCardLang(card)).sd_badge || 'Assistance dog') > -1) return; /* service mode already labels the card */
+      if (anchorEl) anchorEl.insertAdjacentHTML('afterend', ' ' + h); else box.insertAdjacentHTML('afterbegin', h + ' ');
+    });
+  }
+  try {
+    fetch('/assets/data/pcc-service-dogs.json?v=20270101sd3', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+      if (!j || !Array.isArray(j.airlines)) return;
+      SDTR_C = j.translations || {};
+      SDX_C = {}; j.airlines.forEach(function (a) { SDX_C[a.slug] = a; });
+      window.PCC_SERVICE_DOGS_MAP = SDX_C;
+      [].forEach.call(document.querySelectorAll('[data-sd-pending]'), function (e) {
+        e.outerHTML = sdBudgetDetail({lang:e.getAttribute('data-sd-lang')}, {slug:e.getAttribute('data-sd-pending')});
+      });
+      sdDecorate();
+      try { document.dispatchEvent(new CustomEvent('pcc-service-dogs-loaded')); } catch (e) {}
+    }).catch(function () {});
+  } catch (e) {}
+  document.addEventListener('change', function () { setTimeout(sdFormScope, 0); });
+  document.addEventListener('click', function () { setTimeout(sdFormScope, 0); });
+  if (window.MutationObserver) {
+    var sdObs = new MutationObserver(function () { sdDecorate(); sdFormScope(); });
+    var sdStart = function () { sdObs.observe(document.body, { childList: true, subtree: true }); sdDecorate(); sdFormScope(); };
+    if (document.body) sdStart(); else document.addEventListener('DOMContentLoaded', sdStart);
+  }
+
   function modeCell(M, c) {
     var T = lab(M.lang), cb = c.cabin || {}, h = c.head || {};
-    var badges = (cb.allowed || []).map(function (a) {
+    var sdDedicated = c.modeExact === 'service' && Object.prototype.hasOwnProperty.call(c, 'sdRec');
+    var allowedShown = sdDedicated ? (cb.allowed || []).slice(0, 1) : (cb.allowed || []);
+    var badges = allowedShown.map(function (a) {
       var txt = String(a), tip = txt, k = txt.indexOf(' (');
-      if (k > 0) txt = txt.slice(0, k);
+      if (k > 0 && c.modeExact !== 'service') txt = txt.slice(0, k);
+      if (c.modeExact === 'service') {
+        var official = ['US DOT Service Animal Relief Attestation Form','US DOT Service Animal Air Transportation Form','US DOT Relief Attestation Form','CDC Dog Import Form'];
+        var safe = esc(txt);
+        official.forEach(function(name){ safe = safe.split(esc(name)).join('@@SD' + official.indexOf(name) + '@@'); });
+        official.forEach(function(name,i){ safe = safe.split('@@SD' + i + '@@').join('<span translate="no">' + esc(name) + '</span>'); });
+        return '<span class="pcmp-mb pcmp-sd-detail' + mbKind(txt) + '" title="' + esc(tip) + '">' + safe + '</span>';
+      }
       return '<span class="pcmp-mb' + mbKind(txt) + '" title="' + esc(tip) + '">' + esc(txt) + '</span>';
     });
     if (!badges.length && h.accText) badges.push('<span class="pcmp-mb' + mbKind(String(h.accText)) + '">' + esc(h.accText) + '</span>');
@@ -1036,8 +1239,11 @@
     });
     if (h.overWeight) crit.unshift('<span class="pcmp-mc">' + esc(h.overReason || T.over_s) + '</span>');
     /* p14: exact transport mode (Cabin + Hold / Cabin only / Hold only) on the 0-fare table */
-    var ex = M.nofare && c.modeExact ? '<span class="pcmp-mode-exact">' + esc(T['m_' + c.modeExact] || '') + '</span>' : '';
-    return '<div class="pcmp-mode">' + ex + badges.join(' ') + (crit.length ? '<span class="pcmp-mcrit">' + crit.join(M.pro ? ' · ' : ' ') + '</span>' : '') + '</div>';
+    var ex = (M.nofare || c.modeExact === 'service') && c.modeExact ? '<span class="pcmp-mode-exact">' + esc(T['m_' + c.modeExact] || '') + '</span>' : '';
+    if (c.modeExact === 'service') {
+      return '<div class="pcmp-mode pcmp-mode-service">' + ex + badges.join(' ') + sdBudgetDetail(M, c) + (crit.length ? '<span class="pcmp-mcrit">' + crit.join(M.pro ? ' · ' : ' ') + '</span>' : '') + '</div>';
+    }
+    return '<div class="pcmp-mode' + (c.modeExact === 'service' ? ' pcmp-mode-service' : '') + '">' + ex + badges.join(' ') + (crit.length ? '<span class="pcmp-mcrit">' + crit.join(M.pro ? ' · ' : ' ') + '</span>' : '') + '</div>';
   }
   function airCell(M, c, i) {
     var T = lab(M.lang), h = c.head || {};
@@ -1229,17 +1435,19 @@
     var feeRowLabel = M.species === 'cat' ? T.r_fee_cat : T.r_fee_dog;
     var h = '';
     if (M.title !== false) h += '<h3 class="pcmp-h">' + esc(M.title || T.h) + '</h3>';
-    h += '<p class="pcmp-scope">' + esc(T.scope) + '</p>';
-    h += '<div class="pcmp-crit-banner" role="note">' + esc(T.crit_book) + '</div>';
+    h += '<p class="pcmp-scope">' + esc(sdScope(M)) + '</p>';
+    h += sdBanner(M);
     if (M.nofare && !M.pro) h += '<div class="pcmp-nf-banner" role="note">' + esc(T.nf_banner) + '</div>';
     var kind = M.pro ? ' is-pro' : ' is-pub';
-    h += '<div class="pcmp-wrap pcmp-rows' + kind + '"><table class="pcmp-t pcmp-rt" data-rows="' + C.length + '"><thead><tr>' +
+    var svcRows = C.some(function (c) { return c.modeExact === 'service'; });
+    h += '<div class="pcmp-wrap pcmp-rows' + kind + '"><table class="pcmp-t pcmp-rt' + (svcRows ? ' pcmp-rt-service' : '') + '" data-rows="' + C.length + '"><thead><tr>' +
       '<th scope="col">' + esc(T.r_head) + '</th><th scope="col">' + esc(T.h_mode) + '</th><th scope="col">' + esc(T.h_ticket) + '</th><th scope="col">' + esc(feeRowLabel) + '</th>' +
       '<th scope="col">' + esc(T.h_fees) + '</th><th scope="col">' + esc(T.total) + '</th><th scope="col"><span class="pcmp-sr">' + esc(T.h_link) + '</span></th></tr></thead><tbody>';
     C.forEach(function (c, i) {
+      function labAttr(v) { return svcRows ? ' data-sd-label="' + esc(v) + '"' : ''; }
       h += '<tr class="pcmp-arow pcmp-c' + (i % 6 + 1) + '" data-slug="' + esc(c.slug) + '"><th scope="row" class="pcmp-td-air">' + airCell(M, c, i) + '</th>' +
-        '<td class="pcmp-td-mode">' + modeCell(M, c) + '</td><td class="pcmp-td-tk">' + tkCell(M, c) + '</td><td class="pcmp-td-fee">' + feeCell2(M, c) + '</td>' +
-        '<td class="pcmp-td-fees">' + feesCell(M, c, tt[i]) + '</td><td class="pcmp-td-tot pcmp-tot-r">' + totCell(M, tt[i]) + '</td><td class="pcmp-td-cta">' + ctaCell(M, c) + '</td></tr>';
+        '<td class="pcmp-td-mode">' + modeCell(M, c) + '</td><td class="pcmp-td-tk"' + labAttr(T.h_ticket) + '>' + tkCell(M, c) + '</td><td class="pcmp-td-fee"' + labAttr(feeRowLabel) + '>' + feeCell2(M, c) + '</td>' +
+        '<td class="pcmp-td-fees"' + labAttr(T.h_fees) + '>' + feesCell(M, c, tt[i]) + '</td><td class="pcmp-td-tot pcmp-tot-r"' + labAttr(T.total) + '>' + totCell(M, tt[i]) + '</td><td class="pcmp-td-cta"' + (svcRows ? ' data-sd-label=""' : '') + '>' + ctaCell(M, c) + '</td></tr>';
     });
     h += '</tbody></table></div>';
     // mobile cards
@@ -1268,8 +1476,8 @@
     var h = '';
     if (M.title !== false) h += '<h3 class="pcmp-h">' + esc(M.title || T.h) + '</h3>';
     // Systematic RED warning banner
-    h += '<p class="pcmp-scope">' + esc(T.scope) + '</p>';
-    h += '<div class="pcmp-crit-banner" role="note">' + esc(T.crit_book) + '</div>';
+    h += '<p class="pcmp-scope">' + esc(sdScope(M)) + '</p>';
+    h += sdBanner(M);
     h += '<div class="pcmp-wrap' + (M.pro ? ' is-pro' : ' is-pub') + '"><table class="pcmp-t" data-cols="' + C.length + '">';
     h += '<thead><tr><th scope="col">' + esc(T.r_head) + '</th>' + C.map(function (c, i) { return '<th scope="col" class="pcmp-c pcmp-c' + (i % 6 + 1) + '">' + headCell(M, c, i) + '</th>'; }).join('') + '</tr></thead><tbody>';
     // (1) Round-trip flight ticket (1 adult)
@@ -1388,7 +1596,7 @@
   function cargoHtml(o) {
     var T = lab(o.lang);
     var reason = o.reason === 'country' ? fill(T.cargo_country, { country: o.country || '' }) : T.cargo_profile;
-    var h = '<div class="pcmp-safe pcmp-cargo" role="status" data-reason="' + esc(o.reason || 'profile') + '"><p class="pcmp-scope">' + esc(T.scope) + '</p>';
+    var h = '<div class="pcmp-safe pcmp-cargo" role="status" data-reason="' + esc(o.reason || 'profile') + '"><p class="pcmp-scope">' + esc(sdScope(o)) + '</p>' + (o.serviceDog === true ? sdBanner(o) : '');
     h += '<div class="pcmp-cargo-box"><p class="pcmp-cargo-t"><b>' + esc(T.cargo_t) + '</b> <span class="pcmp-zero-route" translate="no">' + esc(o.dep || '') + ' → ' + esc(o.arr || '') + '</span></p>';
     h += '<p class="pcmp-cargo-why">' + esc(reason) + '</p><p class="pcmp-cargo-sol"><b>' + esc(T.cargo_ipata) + '</b></p></div>';
     if (o.reason !== 'country' && o.zeroHtml) h += o.zeroHtml;
@@ -1404,7 +1612,7 @@
     var T = lab(o.lang);
     var names = (o.names || []).join(', ');
     var url = o.url || (o.pro ? googleFlightsUrl(o.dep, o.arr, o.date, o.retdate, o.cls) : aviasalesUrl(o.dep, o.arr, o.date, o.retdate));
-    var h = '<div class="pcmp-safe pcmp-noprice" role="status"><p class="pcmp-scope">' + esc(T.scope) + '</p>';
+    var h = '<div class="pcmp-safe pcmp-noprice" role="status"><p class="pcmp-scope">' + esc(sdScope(o)) + '</p>' + (o.serviceDog === true ? sdBanner(o) : '');
     h += '<div class="pcmp-noprice-box"><p class="pcmp-noprice-t"><b>' + esc(o.pro ? T.np_t : (T.np_t_pub || T.np_t)) + '</b> <span class="pcmp-zero-route" translate="no">' + esc(o.dep || '') + ' → ' + esc(o.arr || '') + '</span></p>';
     h += '<p class="pcmp-noprice-x">' + esc(fill(o.pro ? T.np_pro : T.np_pub, { names: names })) + '</p>';
     h += '<p class="pcmp-noprice-cta"><a class="pcmp-cta pcmp-cta-live" href="' + esc(url) + '" target="_blank" rel="noopener sponsored" title="' + esc(T.newtab) + '">' + esc(o.pro ? T.cta_gf_live : T.cta_av_live) + ' ↗</a></p></div>';
@@ -1417,7 +1625,7 @@
   function addingHtml(o) {
     var T = lab(o.lang);
     var url = o.pro ? googleFlightsUrl(o.dep, o.arr, o.date, o.retdate, o.cls) : aviasalesUrl(o.dep, o.arr, o.date, o.retdate);
-    var h = '<div class="pcmp-safe pcmp-adding" role="status" data-reason="adding"><p class="pcmp-scope">' + esc(T.scope) + '</p>';
+    var h = '<div class="pcmp-safe pcmp-adding" role="status" data-reason="adding"><p class="pcmp-scope">' + esc(sdScope(o)) + '</p>' + (o.serviceDog === true ? sdBanner(o) : '');
     h += '<div class="pcmp-adding-box"><p class="pcmp-adding-t"><b>' + esc(T.p15_add_t) + '</b> <span class="pcmp-zero-route" translate="no">' + esc(o.dep || '') + ' → ' + esc(o.arr || '') + '</span></p>';
     h += '<p class="pcmp-adding-x">' + esc(T.p15_add_x) + '</p>';
     h += '<p class="pcmp-adding-cta"><a class="pcmp-cta pcmp-cta2 pcmp-adding-btn" href="' + esc(url) + '" target="_blank" rel="noopener sponsored" title="' + esc(T.newtab) + '">' + esc(o.pro ? 'Google Flights' : 'Aviasales') + ' ↗</a></p></div>';

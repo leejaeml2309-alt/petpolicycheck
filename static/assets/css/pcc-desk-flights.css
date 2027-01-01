@@ -62,3 +62,6 @@ html body #gen-flights#gen-flights#gen-flights .pdf-row span.pdf-missing{display
 #gen-flights .pdf-incomplete .pdf-leg-t,#gen-flights .pdf-incomplete .pdf-leg-s{white-space:normal}
 #gen-flights .pdf-row{box-sizing:border-box}
 @media (max-width:600px){#gen-flights .pdf-leg.pdf-incomplete .pdf-leg-c{column-gap:5px}html body #gen-flights#gen-flights#gen-flights .pdf-row span.pdf-missing{font-size:.76rem;padding:0 2px}}
+/* 01/01/2027 (Marc): « Chien d'assistance » badge on every Pro flight row */
+html body #gen-flights .pdf-chip.pdf-sd-badge { background: #f6efe1 !important; border: 1.5px solid #0b2447; color: #0b2447 !important; -webkit-text-fill-color: #0b2447 !important; }
+html body #gen-flights .pdf-chip.pdf-sd-badge.pdf-sd-check { border-color: #962f24; color: #962f24 !important; -webkit-text-fill-color: #962f24 !important; }
