@@ -165,19 +165,27 @@
     'jeju-air': function (o, d) { if (o === d) return ['domestic']; var other = o === 'KR' ? d : o; if (other === 'JP') return ['international: japan, china']; if (other === 'TH' || other === 'PH') return ['international: southeast asia']; return null; },
     'tway': function (o, d) { if (o === d) return ['domestic']; var other = o === 'KR' ? d : o; if (other === 'JP') return ['international: japan/china short-haul']; if (other === 'TH' || other === 'PH') return ['international: southeast asia/guam/saipan']; return null; },
     'frontier': function (o, d) { return o === 'US' && d === 'US' ? ['flights within the u.s.'] : null; },
-    'sun-country': function () { return ['domestic flights where pets are accepted']; },
+    'sun-country': function () { return ['all routes', 'domestic flights where pets are accepted']; },
     'viva-aerobus': function () { return ['all routes']; },
     'volaris': function () { return ['all routes']; },
-    'westjet': function () { return ['all routes where pets are accepted']; },
+    'westjet': function (o, d) { return (NAM[o] && NAM[d]) ? ['flights within canada and the u.s.'] : ['flights outside of canada and the u.s.']; },
     'british-airways': function () { return ['all routes']; },
     'jal': function () { return ['all routes']; },
     'virgin-atlantic': function () { return ['all routes']; },
     'latam': function (o, d, c) {
-      if ((c.from === 'MIA' && c.toIata === 'PUJ') || (c.from === 'PUJ' && c.toIata === 'MIA')) return ['regional flights'];
+      var SA = { BR: 1, CL: 1, CO: 1, EC: 1, PE: 1, AR: 1, UY: 1, PY: 1, BO: 1, VE: 1 };
+      if (o === 'BR' && d === 'BR') return ['within brazil'];
+      if (o === 'CL' && d === 'CL') return ['within chile'];
+      if (o === 'CO' && d === 'CO') return ['within colombia'];
+      if (o === 'EC' && d === 'EC') return ['within ecuador'];
+      if (o === 'PE' && d === 'PE') return ['within peru'];
+      if ((SA[o] && (NAM[d] || EUR[d])) || (SA[d] && (NAM[o] || EUR[o]))) return ['long-haul flights'];
+      if ((SA[o] && SA[d]) || (c.from === 'MIA' && c.toIata === 'PUJ') || (c.from === 'PUJ' && c.toIata === 'MIA')) return ['regional flights'];
+      if ((SA[o] || SA[d]) && (AMER[o] || AMER[d])) return ['regional flights'];
       if (o === 'MX' || d === 'MX') return c.from === 'CUN' || c.toIata === 'CUN' ? ['regional flights'] : null;
-      return null; /* our countries never give a LATAM "within <South American country>" or long-haul pair that is certain */
+      return null;
     },
-    'lot': function () { return ['depending on the flight']; },
+    'lot': function () { return ['all routes', 'depending on the flight']; },
     'turkish': function (o, d) {
       if (o === 'TR' && d === 'TR') return ['turkey domestic', 'all international'];
       if (o === 'TR' && EUR[d]) return ['istanbul to europe', 'all international'];
@@ -194,7 +202,49 @@
       if (EUR[d] || d === 'PT') return ['flight zone 1'];
       return null;
     },
-    'tap': function (o, d) { if (o === d) return ['domestic flights (portugal)']; if (EUR[o] && EUR[d]) return ['europe, morocco, tunisia']; return ['intercontinental flights']; }
+    'tap': function (o, d) { if (o === d) return ['domestic flights (portugal)']; if (EUR[o] && EUR[d]) return ['europe, morocco, tunisia']; return ['intercontinental flights']; },
+    /* 02/01/2027: zone rules for 7 previously-verified airlines + 11 newly-verified + 8 explicit not_published */
+    'air-china': function () { return ['all']; },
+    'air-india': function (o, d) {
+      if (o === 'IN' && d === 'IN') return ['domestic india'];
+      if (o === 'IL' || d === 'IL') return ['israel'];
+      if (o === 'AE' || d === 'SG') return ['uae (departing uae) & singapore'];
+      return ['international (saarc'];
+    },
+    'avianca': function (o, d) { return (AMER[o] && AMER[d]) ? ['north/central america & caribbean'] : null; },
+    'el-al': function (o, d) { if (NAM[o] || NAM[d] || ASIA[o] || ASIA[d]) return ['north america / far east']; return ['europe / middle east']; },
+    'philippine-airlines': function (o, d) { return (o === 'PH' && d === 'PH') ? ['domestic philippines'] : null; },
+    'transavia': function (o, d) { return (EUR[o] || EUR[d]) ? ['europe'] : null; },
+    'vietnam-airlines': function (o, d) { return (AMER[o] || AMER[d] || o === 'AU' || d === 'AU' || o === 'RU' || d === 'RU') ? ['zone d'] : null; },
+    'airbaltic': function () { return ['all routes']; },
+    'croatia-airlines': function (o, d) { if (o === 'HR' && d === 'HR') return ['domestic flights']; if (EUR[o] && EUR[d]) return ['international flights (within europe)']; return ['international flights (outside europe)']; },
+    'norwegian': function () { return ['all routes (online)']; },
+    'gol': function (o, d) {
+      var SA = { BR: 1, CL: 1, CO: 1, EC: 1, PE: 1, AR: 1, UY: 1, PY: 1, BO: 1, VE: 1 };
+      if (o === 'BR' && d === 'BR') return ['domestic brazil'];
+      if (SA[o] && SA[d]) return ['south america'];
+      return ['other international'];
+    },
+    'wingo': function (o, d) { return (o === 'CO' && d === 'CO') ? ['domestic colombia'] : ['international']; },
+    'air-tahiti-nui': function (o, d) {
+      if ((o === 'FR' && d === 'US') || (o === 'US' && d === 'FR')) return ['paris – los angeles'];
+      if ((o === 'PF' && d === 'US') || (o === 'US' && d === 'PF')) return ['papeete – los angeles'];
+      if ((o === 'PF' && d === 'FR') || (o === 'FR' && d === 'PF')) return ['papeete – paris'];
+      return null;
+    },
+    'ethiopian-airlines': function (o, d) { if (o === 'ET' && d === 'ET') return ['domestic ethiopia']; if (o === 'US' || d === 'US') return ['addis ababa – us points']; return ['international (online points)']; },
+    'etihad-airways': function () { return ['all routes (economy)']; },
+    'royal-air-maroc': function (o, d) { if (o === 'MA' && d === 'MA') return ['domestic morocco']; if ((o === 'MA' || d === 'MA') && (EUR[o] || EUR[d] || o === 'DZ' || d === 'DZ' || o === 'TN' || d === 'TN')) return ['europe / maghreb']; return ['africa / north america']; },
+    'saudia': function (o, d) { return (o === 'US' || d === 'US' || o === 'CA' || d === 'CA') ? null : ['domestic and international']; },
+    'virgin-australia': function (o, d) { return (o === 'AU' && d === 'AU') ? ['domestic australia'] : null; },
+    'air-serbia': function () { return ['all routes']; },
+    'azul': function () { return ['all routes']; },
+    'egyptair': function () { return ['all routes']; },
+    'hong-kong-airlines': function () { return ['all routes']; },
+    'jetsmart': function () { return ['all routes']; },
+    'pegasus-airlines': function () { return ['all routes']; },
+    'royal-jordanian': function () { return ['all routes']; },
+    'vueling': function () { return ['all routes']; }
   };
   function zonesAirline(zones, slug) {
     var A = zones && (zones.airlines || zones);

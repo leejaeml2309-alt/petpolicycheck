@@ -433,4 +433,18 @@ html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-res-h {
  background-color: #bcc5f3 !important;
  background-image: none !important;
 }
+
+/* 02/01/2027 (Marc, capture Singapour JFK->SIN): bloc imbriqué frais officiels/vétérinaires + ligne clinique vétérinaire en sable #f6efe1 selon la charte PCC 2.0 */
+html:root:root:root:root body.pcc2-planner main#main#main#main .pcmp-safe-fees,
+html:root:root:root:root body.pcc2-planner main#main#main#main .pcmp-safe-fees .pcmp-l li {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+}
+html:root:root:root:root body.pcc2-planner main#main#main#main .pcmp-safe-fees .pcmp-l li {
+  border-radius: 8px;
+  padding: .35rem .5rem;
+}
+
 }

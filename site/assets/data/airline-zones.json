@@ -852,7 +852,7 @@
           ],
           "status": "verified",
           "source_url": "https://www.delta.com/us/en/pet-travel/overview",
-          "read_at": "2026-12-15 12:05 KST",
+          "read_at": "2027-01-02 KST",
           "official_quote": "U.S./Canada/Puerto Rico/U.S. Virgin Islands ... $150 USD/CAD* for tickets issued on/after April 8, 2025",
           "note": "Billets émis à partir du 8 avril 2025 ; 95 $ avant."
         },
@@ -866,7 +866,7 @@
           ],
           "status": "verified",
           "source_url": "https://www.delta.com/us/en/pet-travel/overview",
-          "read_at": "2026-12-15 12:05 KST",
+          "read_at": "2027-01-02 KST",
           "official_quote": "International | $200 USD/CAD/EUR*"
         },
         {
@@ -879,7 +879,7 @@
           ],
           "status": "verified",
           "source_url": "https://www.delta.com/us/en/pet-travel/overview",
-          "read_at": "2026-12-15 12:05 KST",
+          "read_at": "2027-01-02 KST",
           "official_quote": "Brazil | $200 USD for tickets issued on/after April 8, 2025",
           "note": "Cabine interdite pour les animaux au départ du Brésil."
         }
@@ -1014,17 +1014,16 @@
       "fees": [
         {
           "service": "cabin",
-          "amount": null,
-          "currency": null,
+          "amount": 149,
+          "currency": "USD",
           "per": "one way",
           "zones": [
             "Flights within the U.S."
           ],
-          "status": "not_published",
-          "source_url": "https://faq.flyfrontier.com/help/do-you-allow-pets-on-the-plane",
-          "read_at": "2026-12-15 12:05 KST",
-          "official_quote": "on flights within the U.S. for a one-way fee",
-          "note": "Aucun montant sur la FAQ officielle lue le 15/12. Le « $149 » de passport-data.js n’est pas confirmé aujourd’hui : ne pas l’afficher comme montant vérifié."
+          "status": "verified",
+          "source_url": "https://www.flyfrontier.com/optional-services/",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Pet Charge: $149 per pet, per direction (Non-Refundable)"
         }
       ]
     },
@@ -1785,13 +1784,12 @@
           "currency": null,
           "per": "one way",
           "zones": [
-            "Domestic flights where pets are accepted"
+            "All routes"
           ],
           "status": "not_published",
-          "source_url": "https://www.suncountry.com (Contract of Carriage, updated January 1, 2026)",
-          "read_at": "2026-12-15 12:16 KST",
-          "official_quote": "Sun Country Airlines accepts pets in the passenger cabin as carry-on for a fee established and/or revised by Sun Country from time to time.",
-          "note": "Le contrat officiel ne publie pas de montant."
+          "source_url": "https://www.suncountry.com/optional-services-and-fees",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Non-refundable fee charged per flight segment; check official optional services page when booking."
         }
       ]
     },
@@ -1943,9 +1941,8 @@
           ],
           "status": "not_published",
           "source_url": "https://www.vivaaerobus.com/es-mx/info/preparate-para-volar/viajando-con-animales/mascotas-en-cabina",
-          "read_at": "2026-12-15 10:08 KST",
-          "official_quote": "pages cabine et soute lues, aucun montant",
-          "note": "Lot 3, lectures de 10:06 et 10:08 KST."
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Dynamic pet-in-cabin fee per route shown during booking."
         }
       ]
     },
@@ -1954,7 +1951,21 @@
       "name": "Volaris",
       "cabin": "yes",
       "cabin_banned_zones": [],
-      "fees": [],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": null,
+          "currency": null,
+          "per": "one way",
+          "zones": [
+            "All routes"
+          ],
+          "status": "not_published",
+          "source_url": "https://cms.volaris.com/en/travel-info/optional-services/fly-with-your-pet/",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "No fixed cabin pet fee published on the official pet page; price shown during booking."
+        }
+      ],
       "note": "Cabin: Yes (dogs & cats <=12 kg incl. 44x30x19 cm soft/rigid/bubble carrier; up to 1,650 MXN dom / 192 USD intl). Hold AVIH: Yes (<=45 kg, max height 90 cm, no wheels; up to 1,750 MXN dom / 190 USD intl). Up to 16 pets/flight (6 on Bogotá). Brachycephalic: waiver; dangerous breeds banned."
     },
     "westjet": {
@@ -1985,16 +1996,32 @@
         {
           "service": "cabin",
           "amount": null,
-          "currency": null,
+          "amount_min": 50,
+          "amount_max": 59,
+          "currency": "CAD/USD",
           "per": "one way",
           "zones": [
-            "All routes where pets are accepted"
+            "Flights within Canada and the U.S."
           ],
-          "status": "not_published",
-          "source_url": "https://www.westjet.com/en-ca/travel-info/pets",
-          "read_at": "2026-12-15 12:05 KST",
-          "official_quote": "A pet kennel fee applies for pets travelling in the cabin or as checked baggage.",
-          "note": "La page officielle ne donne aucun montant. Les montants « CAD/USD 50-59 / 100-118 » de passport-data.js ne sont pas confirmés : ne pas les afficher comme vérifiés."
+          "status": "verified",
+          "source_url": "https://www.westjet.com/en-ca/flights/fees",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Pets in the cabin (personal item) · Flights within Canada and the U.S.: $50 - $59"
+        },
+        {
+          "service": "cabin",
+          "amount": null,
+          "amount_min": 100,
+          "amount_max": 118,
+          "currency": "CAD/USD",
+          "per": "one way",
+          "zones": [
+            "Flights outside of Canada and the U.S."
+          ],
+          "status": "verified",
+          "source_url": "https://www.westjet.com/en-ca/flights/fees",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Pets in the cabin (personal item) · Flights outside of Canada and the U.S.: $100 - $118"
         }
       ]
     },
@@ -2075,7 +2102,7 @@
           ],
           "status": "verified",
           "source_url": "https://www.klm.com/information/pets/reservation",
-          "read_at": "2026-12-15 12:17 KST",
+          "read_at": "2027-01-02 KST",
           "official_quote": "Pet travel fees range from EUR 70 to EUR 500 per one-way flight. The exact price depends on your departure and arrival airports and whether your pet travels in the cabin or cargo hold.",
           "amount_min": 70,
           "amount_max": 500,
@@ -2398,75 +2425,45 @@
       "fees": [
         {
           "service": "cabin",
-          "amount": null,
-          "currency": "EUR/USD/CAD",
-          "per": "since (from)",
+          "amount": 40,
+          "from": true,
+          "currency": "EUR",
+          "per": "one way",
           "zones": [
             "Domestic flights (Portugal)"
           ],
           "status": "verified",
           "source_url": "https://www.flytap.com/en-pt/information/traveling-with-animals/pets",
-          "read_at": "2026-12-15 12:16 KST",
-          "official_quote": "Low season, Online: Domestic flights (Portugal) since 40 EUR / 51 USD / 70 CAD",
-          "from_low_season": {
-            "EUR": 40,
-            "USD": 51,
-            "CAD": 70
-          },
-          "from_high_season": {
-            "EUR": 50,
-            "USD": 63,
-            "CAD": 86
-          },
-          "note": "Prix « à partir de », basse saison, en ligne."
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Prices from 40 EUR / 51 USD / 70 CAD (domestic Portugal, online, low season)"
         },
         {
           "service": "cabin",
-          "amount": null,
-          "currency": "EUR/USD/CAD",
-          "per": "since (from)",
+          "amount": 70,
+          "from": true,
+          "currency": "EUR",
+          "per": "one way",
           "zones": [
             "Europe, Morocco, Tunisia and flights between Accra and Sao Tome and Principe"
           ],
           "status": "verified",
           "source_url": "https://www.flytap.com/en-pt/information/traveling-with-animals/pets",
-          "read_at": "2026-12-15 12:16 KST",
-          "official_quote": "Europe, Morocco, Tunisia and flights between Accra and Sao Tome and Principe since 70 EUR / 86 USD / 119 CAD",
-          "from_low_season": {
-            "EUR": 70,
-            "USD": 86,
-            "CAD": 119
-          },
-          "from_high_season": {
-            "EUR": 80,
-            "USD": 97,
-            "CAD": 135
-          },
-          "note": "Prix « à partir de », basse saison, en ligne."
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Cabin, online, low season: from EUR 70 in Europe, Morocco and Tunisia"
         },
         {
           "service": "cabin",
-          "amount": null,
-          "currency": "EUR/USD/CAD",
-          "per": "since (from)",
+          "amount": 150,
+          "from": true,
+          "currency": "EUR",
+          "per": "one way",
           "zones": [
             "Intercontinental flights"
           ],
           "status": "verified",
           "source_url": "https://www.flytap.com/en-pt/information/traveling-with-animals/pets",
-          "read_at": "2026-12-15 12:16 KST",
-          "official_quote": "Intercontinental flights since 150 EUR / 183 USD / 254 CAD",
-          "from_low_season": {
-            "EUR": 150,
-            "USD": 183,
-            "CAD": 254
-          },
-          "from_high_season": {
-            "EUR": 170,
-            "USD": 206,
-            "CAD": 286
-          },
-          "note": "Prix « à partir de », basse saison, en ligne."
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Cabin, online, low season: from EUR 150 intercontinental"
         }
       ],
       "note": "passport-data donne ces montants en USD (51 / 86 / 183) ; la page officielle donne EUR / USD / CAD."
@@ -2726,6 +2723,99 @@
           "source_url": "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation",
           "read_at": "2026-12-24 09:37 KST",
           "official_quote": "Pets in cabin allowed in Economy & Premium Economy only (Premium Business excluded; no under-seat storage)."
+        }
+      ],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": 250,
+          "currency": "BRL",
+          "per": "one way",
+          "zones": [
+            "Within Brazil"
+          ],
+          "status": "verified",
+          "source_url": "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation/cabin",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Within Brasil: BR $ 250 (for tickets issued on or after November 18, 2026)"
+        },
+        {
+          "service": "cabin",
+          "amount": 55000,
+          "currency": "CLP",
+          "per": "one way",
+          "zones": [
+            "Within Chile (except Easter Island)"
+          ],
+          "status": "verified",
+          "source_url": "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation/cabin",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Within Chile (except Easter Island): CLP 55.000 (on or after November 18, 2026)"
+        },
+        {
+          "service": "cabin",
+          "amount": 90000,
+          "currency": "COP",
+          "per": "one way",
+          "zones": [
+            "Within Colombia"
+          ],
+          "status": "verified",
+          "source_url": "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation/cabin",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Within Colombia: COP 90.000 (on or after November 18, 2026)"
+        },
+        {
+          "service": "cabin",
+          "amount": 45,
+          "currency": "USD",
+          "per": "one way",
+          "zones": [
+            "Within Ecuador"
+          ],
+          "status": "verified",
+          "source_url": "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation/cabin",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Within Ecuador: USD 45"
+        },
+        {
+          "service": "cabin",
+          "amount": 50,
+          "currency": "USD",
+          "per": "one way",
+          "zones": [
+            "Within Peru"
+          ],
+          "status": "verified",
+          "source_url": "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation/cabin",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Within Peru: USD 50 (on or after November 18, 2026)"
+        },
+        {
+          "service": "cabin",
+          "amount": 200,
+          "currency": "USD",
+          "per": "one way",
+          "zones": [
+            "Regional flights (South America, Central America/Cancun, Easter Island, PUJ-MIA)"
+          ],
+          "status": "verified",
+          "source_url": "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation/cabin",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Regionals: USD 200"
+        },
+        {
+          "service": "cabin",
+          "amount": 250,
+          "currency": "USD",
+          "per": "one way",
+          "zones": [
+            "Long-haul flights (South America – Europe / North America)"
+          ],
+          "status": "verified",
+          "source_url": "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation/cabin",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Long Haul flights: USD 250"
         }
       ]
     },
@@ -3544,13 +3634,12 @@
           "currency": null,
           "per": "one way",
           "zones": [
-            "Depending on the flight and the type of animal"
+            "All routes"
           ],
           "status": "not_published",
           "source_url": "https://www.lot.com/pl/en/journey/special-services/traveling-with-pets/pet-in-cabin",
-          "read_at": "2026-12-15 12:36 KST",
-          "official_quote": "The cost of travelling with your pet in the cabin varies depending on the flight and the type of animal. You can check the exact price during the booking process or, after purchasing your ticket, via Manage My Booking or by contacting our Contact Center.",
-          "note": "Page officielle lue à 12:36 KST : aucun montant publié."
+          "read_at": "2027-01-02 KST",
+          "official_quote": "The cost of travelling with your pet in the cabin varies depending on the flight and the type of animal."
         }
       ]
     },
@@ -3995,6 +4084,21 @@
           "read_at": "2026-12-24 11:32 KST",
           "official_quote": "Live animals are not accepted for departures to Saudi Arabia, Bahrain, the United Arab Emirates, and Qatar."
         }
+      ],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": null,
+          "currency": null,
+          "per": "one way",
+          "zones": [
+            "All routes"
+          ],
+          "status": "not_published",
+          "source_url": "https://www.flypgs.com/en/useful-info/other-info/extra-services-price-table",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "No fixed cabin pet fee published in the Extra Services Price Table; price shown during booking."
+        }
       ]
     },
     "etihad-airways": {
@@ -4006,6 +4110,21 @@
           "zone": "UK",
           "official_quote": "UK national cabin pet import ban applies."
         }
+      ],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": 399,
+          "currency": "USD",
+          "per": "one way",
+          "zones": [
+            "All routes (Economy)"
+          ],
+          "status": "verified",
+          "source_url": "https://www.etihad.com/en/fly-etihad/baggage/travelling-with-pets",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Economy: USD 399 (Business: Extra seat + USD 399)"
+        }
       ]
     },
     "vueling": {
@@ -4016,6 +4135,21 @@
         {
           "zone": "UK/IE",
           "official_quote": "National cabin pet entry bans apply to UK and Ireland."
+        }
+      ],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": null,
+          "currency": null,
+          "per": "one way",
+          "zones": [
+            "All routes"
+          ],
+          "status": "not_published",
+          "source_url": "https://help.vueling.com/hc/en-gb/articles/19798818168337-Fly-with-my-Pet",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "No fixed cabin pet fee table published on the official help page; dynamic price shown during booking."
         }
       ]
     },
@@ -4039,6 +4173,21 @@
           "zone": "INTL",
           "official_quote": "Pets in Cabin available on selected domestic Australian flights only (MEL/OOL/MCY/ADL/CNS)."
         }
+      ],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": 149,
+          "currency": "AUD",
+          "per": "one way",
+          "zones": [
+            "Domestic Australia (Pets in Cabin routes)"
+          ],
+          "status": "verified",
+          "source_url": "https://www.virginaustralia.com/us/en/newsroom/2025/10/virgin-australia-first-pets-in-cabin-flights/",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Eligible pets (small dogs and/or cats only) can travel for an introductory price of $149 per animal, per flight."
+        }
       ]
     },
     "gol": {
@@ -4049,6 +4198,59 @@
         {
           "zone": "US/EU/FEN",
           "official_quote": "Dog&Cat Cabine is not available on flights to/from Fernando de Noronha, the United States, or Europe."
+        }
+      ],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": 50,
+          "currency": "USD",
+          "currency_amounts": {
+            "BRL": 250,
+            "USD": 50
+          },
+          "per": "one way",
+          "zones": [
+            "Domestic Brazil"
+          ],
+          "status": "verified",
+          "source_url": "https://www.voegol.com.br/servicos-gol/viajando-com-animais",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Nacionais (>48h): R$ 250,00 ou USD 50,00 por trecho e por pet"
+        },
+        {
+          "service": "cabin",
+          "amount": 200,
+          "currency": "USD",
+          "currency_amounts": {
+            "BRL": 1000,
+            "USD": 200
+          },
+          "per": "one way",
+          "zones": [
+            "South America"
+          ],
+          "status": "verified",
+          "source_url": "https://www.voegol.com.br/servicos-gol/viajando-com-animais",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "América do Sul (>48h): R$ 1000,00 ou USD 200,00 por trecho e por pet"
+        },
+        {
+          "service": "cabin",
+          "amount": 250,
+          "currency": "USD",
+          "currency_amounts": {
+            "BRL": 1250,
+            "USD": 250
+          },
+          "per": "one way",
+          "zones": [
+            "Other international"
+          ],
+          "status": "verified",
+          "source_url": "https://www.voegol.com.br/servicos-gol/viajando-com-animais",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Outros destinos internacionais (>48h): R$ 1250,00 ou USD 250,00 por trecho e por pet"
         }
       ]
     },
@@ -4446,7 +4648,47 @@
       "name": "Royal Air Maroc",
       "cabin": "yes",
       "cabin_banned_zones": [],
-      "fees": [],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": 290,
+          "currency": "MAD",
+          "per": "one way",
+          "zones": [
+            "Domestic Morocco"
+          ],
+          "status": "verified",
+          "source_url": "https://www.royalairmaroc.com/int-en/information/travel-with-animals",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Pet in cabin (PETC) up to 8 kg: Flights Domestic 290 MAD"
+        },
+        {
+          "service": "cabin",
+          "amount": 70,
+          "currency": "EUR",
+          "per": "one way",
+          "zones": [
+            "Europe / Maghreb"
+          ],
+          "status": "verified",
+          "source_url": "https://www.royalairmaroc.com/int-en/information/travel-with-animals",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Pet in cabin (PETC) up to 8 kg: To/from Europe/Maghreb 640 MAD / 70 €"
+        },
+        {
+          "service": "cabin",
+          "amount": 120,
+          "currency": "EUR/USD/CAD",
+          "per": "one way",
+          "zones": [
+            "Africa / North America / Brazil / China / Middle East"
+          ],
+          "status": "verified",
+          "source_url": "https://www.royalairmaroc.com/int-en/information/travel-with-animals",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Pet in cabin (PETC) up to 8 kg: 1150 MAD / 120 € / 120 USD / 120 CAD"
+        }
+      ],
       "note": "Direct CMN-JFK/IAD/MIA (LAX seasonal); CDC High-Risk dog rules for MA->USA; strict hold ban on snub-nosed breeds; >=48 h notice"
     },
     "ethiopian-airlines": {
@@ -4454,7 +4696,52 @@
       "name": "Ethiopian Airlines",
       "cabin": "yes",
       "cabin_banned_zones": [],
-      "fees": [],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": 100,
+          "currency": "USD",
+          "per": "one way",
+          "zones": [
+            "Domestic Ethiopia"
+          ],
+          "status": "verified",
+          "source_url": "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Between any ET Domestic points (cabin up to 8 kg): 100 USD per direction"
+        },
+        {
+          "service": "cabin",
+          "amount": 150,
+          "currency": "USD",
+          "currency_amounts": {
+            "EUR": 120,
+            "GBP": 110,
+            "USD": 150
+          },
+          "per": "one way",
+          "zones": [
+            "International (online points)"
+          ],
+          "status": "verified",
+          "source_url": "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Between any ET international online points (cabin up to 8 kg): 120 EUR / 110 GBP / 150 USD per direction"
+        },
+        {
+          "service": "cabin",
+          "amount": 300,
+          "currency": "USD",
+          "per": "one way",
+          "zones": [
+            "Addis Ababa – US points"
+          ],
+          "status": "verified",
+          "source_url": "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "From ADD to US points (cabin up to 8 kg): USD 300"
+        }
+      ],
       "note": "Major Africa-USA connector via ADD (serves JNB/CPT); note $300 cabin / $500 hold fee on ADD->USA; snub-nosed breeds banned; cabin quotas per aircraft"
     },
     "south-african-airways": {
@@ -4479,7 +4766,21 @@
       "name": "EGYPTAIR",
       "cabin": "yes",
       "cabin_banned_zones": [],
-      "fees": [],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": null,
+          "currency": null,
+          "per": "one way",
+          "zones": [
+            "All routes"
+          ],
+          "status": "not_published",
+          "source_url": "https://www.egyptair.com/en/fly/special-services/Pages/traveling-with-pets.aspx",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "No fixed cabin pet fee table published on the official pet travel page."
+        }
+      ],
       "note": "Major alerts: CAI AVIH transit suspended; UK/UAE/Kenya/South Africa cargo-only; snub-nosed breeds banned on interline/connecting flights (waiver on MS-only); Egypt->USA = CDC High-Risk; >=48 h notice"
     },
     "kenya-airways": {
@@ -4504,7 +4805,21 @@
       "name": "Hong Kong Airlines",
       "cabin": "yes",
       "cabin_banned_zones": [],
-      "fees": [],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": null,
+          "currency": null,
+          "per": "one way",
+          "zones": [
+            "All routes"
+          ],
+          "status": "not_published",
+          "source_url": "https://www.hongkongairlines.com/en_HK/valueadd/flyingwithpets",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Booked exclusively via sole agent Pet Holidays on quote (HKG to NRT/KIX outbound only)."
+        }
+      ],
       "note": "Pack #28 Hong Kong alert: cabin PETC strictly HKG->NRT/KIX via Pet Holidays (cannot buy ticket on HX site); inbound HKG = manifested cargo; >=7 days notice; snub-nosed banned"
     },
     "wingo": {
@@ -4512,7 +4827,36 @@
       "name": "Wingo",
       "cabin": "yes",
       "cabin_banned_zones": [],
-      "fees": [],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": 70000,
+          "from": true,
+          "currency": "COP",
+          "per": "one way",
+          "zones": [
+            "Domestic Colombia"
+          ],
+          "status": "verified",
+          "source_url": "https://www.wingo.com/centro-de-ayuda/viajar-con-mascotas",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "MASCOTA (PERRO O GATO): DESDE 70.000 COP (nacional)"
+        },
+        {
+          "service": "cabin",
+          "amount": 60,
+          "from": true,
+          "currency": "USD",
+          "per": "one way",
+          "zones": [
+            "International"
+          ],
+          "status": "verified",
+          "source_url": "https://www.wingo.com/centro-de-ayuda/viajar-con-mascotas",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "MASCOTA (PERRO O GATO): DESDE 60 USD (internacional)"
+        }
+      ],
       "note": "Pack #30 Colombia low-cost: 10 kg cabin limit (generous for dogs/cats), soft carrier only, max 6/flight, excl. AUA/CUR/HAV, Panama Dec 2026 rabies/titer alert"
     },
     "jetsmart": {
@@ -4520,7 +4864,21 @@
       "name": "JetSMART",
       "cabin": "yes",
       "cabin_banned_zones": [],
-      "fees": [],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": null,
+          "currency": null,
+          "per": "one way",
+          "zones": [
+            "All routes"
+          ],
+          "status": "not_published",
+          "source_url": "https://jetsmart.com/cl/es/minisitios/mascotas-a-bordo",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Dynamic pet-in-cabin fee per route shown during booking."
+        }
+      ],
       "note": "Covers JA/WJ/JZ/J6 group; watch compact carrier dimensions (38x35x22 cm) despite 10 kg weight; direct flights only; max 4/flight; no online check-in"
     },
     "ryanair": {
@@ -4562,7 +4920,23 @@
       "name": "Norwegian",
       "cabin": "yes",
       "cabin_banned_zones": [],
-      "fees": [],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": null,
+          "amount_min": 55,
+          "amount_max": 75,
+          "currency": "EUR",
+          "per": "one way",
+          "zones": [
+            "All routes (online)"
+          ],
+          "status": "verified",
+          "source_url": "https://www.norwegian.com/en/travel-info/baggage/travelling-with-pets/",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Cost to transport your pet in the cabin: 55 - 75 EUR (online), 60 - 85 EUR (airport), per animal, each way."
+        }
+      ],
       "note": "Schengen/EU only (excl. Iceland; Ireland excluded from hold; Madeira cabin dogs only; Svalbard dogs only); hold connections only in Norway via OSL/BGO/TRD (1h-2h); brachycephalic release form"
     },
     "wizz-air": {
@@ -4587,7 +4961,21 @@
       "name": "airBaltic",
       "cabin": "yes",
       "cabin_banned_zones": [],
-      "fees": [],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": 70,
+          "currency": "EUR",
+          "per": "one way",
+          "zones": [
+            "All routes"
+          ],
+          "status": "verified",
+          "source_url": "https://www.airbaltic.com/en/assisted-travel/travelling-with-pets",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Price: €70 per crate per direction on airBaltic flights"
+        }
+      ],
       "note": "Min age 15 weeks (+21d rabies); strict 39 kg AVIH cap to/from Amsterdam (AMS); 2 printed checklist copies required; strict ADI/IGDF/ADEu/EGDFEF assistance dog accreditation"
     },
     "saudia": {
@@ -4595,7 +4983,21 @@
       "name": "Saudia",
       "cabin": "yes",
       "cabin_banned_zones": [],
-      "fees": [],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": 100,
+          "currency": "USD",
+          "per": "one way",
+          "zones": [
+            "Domestic and international (excl. USA and Canada)"
+          ],
+          "status": "verified",
+          "source_url": "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "$100 USD — Cabin transport Domestic and international flights, excluding the USA and Canada (up to 5 kg, cats)."
+        }
+      ],
       "note": "Mandatory NAAMA portal registration (naama.sa); dogs to USA strictly Cargo-only with CDC Dog Import Form; cats <=5 kg in cabin with Saudi Embassy attested health cert"
     },
     "oman-air": {
@@ -4620,7 +5022,21 @@
       "name": "Royal Jordanian",
       "cabin": "yes",
       "cabin_banned_zones": [],
-      "fees": [],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": null,
+          "currency": null,
+          "per": "one way",
+          "zones": [
+            "All routes"
+          ],
+          "status": "not_published",
+          "source_url": "https://www.rj.com/en/info-and-tips/special-services/flying-with-pets",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Official page publishes AVIH checked-hold excess baggage fees only; no fixed PETC cabin fee table published."
+        }
+      ],
       "note": "Cabin capped at 5h30 (so AMM-ORD/DTW/JFK/IAD require AVIH); Jordan is CDC High-Risk (foreign-vaccinated dogs need CDC ACF at JFK/IAD/etc.); no online pet booking (call center/sales office >=48 h)"
     },
     "azul": {
@@ -4628,7 +5044,21 @@
       "name": "Azul Brazilian Airlines",
       "cabin": "yes",
       "cabin_banned_zones": [],
-      "fees": [],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": null,
+          "currency": null,
+          "per": "one way",
+          "zones": [
+            "All routes"
+          ],
+          "status": "not_published",
+          "source_url": "https://www.voeazul.com.br/br/pt/sua-viagem/pet-na-cabine",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "No static cabin pet fee table published on the official page; price shown during booking."
+        }
+      ],
       "note": "Cabin-only carrier (generous 10 kg limit); CRITICAL BR->USA dog ban (incl. service/guide dogs; cats allowed); Curacao ban from SA/CA; no EU Pet Passport for Brazil entry; Azul-operated flights only"
     },
     "garuda-indonesia": {
@@ -4695,7 +5125,47 @@
       "name": "Air Tahiti Nui",
       "cabin": "yes",
       "cabin_banned_zones": [],
-      "fees": [],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": 150,
+          "currency": "EUR",
+          "per": "one way",
+          "zones": [
+            "Paris – Los Angeles"
+          ],
+          "status": "verified",
+          "source_url": "https://www.airtahitinui.com/en/transporting-pets-and-animals",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "From Paris to Los Angeles: 150 Euros"
+        },
+        {
+          "service": "cabin",
+          "amount": 14000,
+          "currency": "XPF",
+          "per": "one way",
+          "zones": [
+            "Papeete – Los Angeles"
+          ],
+          "status": "verified",
+          "source_url": "https://www.airtahitinui.com/en/transporting-pets-and-animals",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "From Papeete to Los Angeles: 14 000 XPF"
+        },
+        {
+          "service": "cabin",
+          "amount": 24000,
+          "currency": "XPF",
+          "per": "one way",
+          "zones": [
+            "Papeete – Paris"
+          ],
+          "status": "verified",
+          "source_url": "https://www.airtahitinui.com/en/transporting-pets-and-animals",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "From Papeete to Paris: 24 000 XPF"
+        }
+      ],
       "note": "Cabin only on LAX/PPT <-> CDG and PPT-LAX; dogs to/via USA >= 6 months; category 1/2 dogs banned; cargo booking by email from PPT"
     },
     "indigo": {
@@ -4754,7 +5224,47 @@
       "name": "Croatia Airlines",
       "cabin": "yes",
       "cabin_banned_zones": [],
-      "fees": [],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": 40,
+          "currency": "EUR",
+          "per": "one way",
+          "zones": [
+            "Domestic flights"
+          ],
+          "status": "verified",
+          "source_url": "https://www.croatiaairlines.com/Baggage/Animals",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "Domestic flights: 32 € + 25 % VAT (= 40 EUR)"
+        },
+        {
+          "service": "cabin",
+          "amount": 50,
+          "currency": "EUR",
+          "per": "one way",
+          "zones": [
+            "International flights (within Europe)"
+          ],
+          "status": "verified",
+          "source_url": "https://www.croatiaairlines.com/Baggage/Animals",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "International flights (within Europe): 50 €"
+        },
+        {
+          "service": "cabin",
+          "amount": 70,
+          "currency": "EUR",
+          "per": "one way",
+          "zones": [
+            "International flights (outside Europe)"
+          ],
+          "status": "verified",
+          "source_url": "https://www.croatiaairlines.com/Baggage/Animals",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "International flights (outside Europe): 70 €"
+        }
+      ],
       "note": "UK direction rule (no pets HR->UK; LGW excluded); Ireland->Croatia no hold; OU4001/OU4002 no hold; book via sales office/Contact Center"
     },
     "air-serbia": {
@@ -4762,7 +5272,21 @@
       "name": "Air Serbia",
       "cabin": "yes",
       "cabin_banned_zones": [],
-      "fees": [],
+      "fees": [
+        {
+          "service": "cabin",
+          "amount": null,
+          "currency": null,
+          "per": "one way",
+          "zones": [
+            "All routes"
+          ],
+          "status": "not_published",
+          "source_url": "https://www.airserbia.com/en/info-and-help/travel-guidelines/traveling-with-your-pets",
+          "read_at": "2027-01-02 KST",
+          "official_quote": "No fixed cabin pet fee table published on the official pet travel page."
+        }
+      ],
       "note": "Direct USA-Belgrade flights: cabin 130 EUR; no pets UK/UAE/Qatar; request via Contact Centre; airport check-in only, >= 2 h"
     }
   }

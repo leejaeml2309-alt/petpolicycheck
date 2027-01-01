@@ -6908,7 +6908,42 @@
       "import_licence_validity_days": 90,
       "inspection_booking_min_days_before_arrival": 5,
       "capq_agent_mandatory_since": "2026-04-01",
-      "cdc_return_to_us_status": "dog-rabies-free / low-risk (not on CDC high-risk list; only online CDC Dog Import Form receipt required)"
+      "cdc_return_to_us_status": "dog-rabies-free / low-risk (not on CDC high-risk list; only online CDC Dog Import Form receipt required)",
+      "official_fees": {
+        "dog": [
+          {
+            "label": "AVS personal import licence (normal, 2 working days; express S$100)",
+            "amount": 50,
+            "currency": "SGD",
+            "usd": 38,
+            "source": "https://avs.nparks.gov.sg/pets/importing-exporting-a-pet/import/dogs-and-cats/",
+            "checked": "2027-01-02"
+          }
+        ],
+        "cat": [
+          {
+            "label": "AVS personal import licence (normal, 2 working days; express S$100)",
+            "amount": 50,
+            "currency": "SGD",
+            "usd": 38,
+            "source": "https://avs.nparks.gov.sg/pets/importing-exporting-a-pet/import/dogs-and-cats/",
+            "checked": "2027-01-02"
+          }
+        ]
+      },
+      "quarantine_fees": {
+        "effective_date": "2026-12-01",
+        "aqc_fan_sgd_per_day": 36,
+        "aqc_aircon_sgd_per_day": 44,
+        "aqc_transport_sgd": 75,
+        "home_quarantine_collar_sgd_per_day": 29,
+        "schedule_III_30d_min_sgd": 1155,
+        "schedule_III_30d_max_sgd": 1395,
+        "schedule_III_30d_min_usd": 887,
+        "schedule_III_30d_max_usd": 1071,
+        "source": "https://avs.nparks.gov.sg/about-us/our-centres/animal-quarantine-centre/",
+        "checked": "2027-01-02"
+      }
     },
     "NZ": {
       "name": "New Zealand",
@@ -10020,7 +10055,7 @@
       "status": "verified",
       "fee_as_stated": "U.S./Canada/Puerto Rico/U.S. Virgin Islands: $150 USD/CAD each way (tickets issued on/after Apr 8, 2025; $95 before) · International: $200 USD/CAD/EUR each way · Brazil: $200 USD each way (tickets issued on/after Apr 8, 2025; $75 before)",
       "source": "https://www.delta.com/us/en/pet-travel/overview",
-      "checked": "2026-10-22",
+      "checked": "2027-01-02",
       "name": "Delta Air Lines"
     },
     "jetblue": {
@@ -10274,13 +10309,12 @@
       "note": "To be confirmed with the airline"
     },
     "westjet": {
-      "verified": false,
-      "status": "non vérifié",
-      "fee_as_stated": null,
-      "source": "https://www.westjet.com/en-ca/travel-info/pets",
-      "checked": "2026-11-07",
-      "name": "WestJet",
-      "note": "To be confirmed with the airline"
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "Cabin: $50–$59 CAD/USD within Canada & U.S.; $100–$118 CAD/USD outside Canada & U.S., each way",
+      "source": "https://www.westjet.com/en-ca/flights/fees",
+      "checked": "2027-01-02",
+      "name": "WestJet"
     },
     "avelo": {
       "verified": true,
@@ -10300,13 +10334,12 @@
       "note": "An additional charge applies, as posted on the Breeze website. The official Contract of Carriage does not publish a dollar amount."
     },
     "frontier": {
-      "verified": false,
-      "status": "non vérifié",
-      "fee_as_stated": null,
-      "source": "https://faq.flyfrontier.com/help/do-you-allow-pets-on-the-plane",
-      "checked": "2026-11-07",
-      "name": "Frontier Airlines",
-      "note": "To be confirmed with the airline"
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "U.S. domestic flights: $149 USD per pet, per direction (non-refundable)",
+      "source": "https://www.flyfrontier.com/optional-services/",
+      "checked": "2027-01-02",
+      "name": "Frontier Airlines"
     },
     "hawaiian": {
       "verified": true,
@@ -10454,23 +10487,10 @@
     "latam": {
       "verified": true,
       "status": "verified",
-      "name": "LATAM Airlines",
-      "fees": [
-        {
-          "route": "Cabin PETC regional / long-haul US & Europe (eff. Nov 18, 2026)",
-          "amount": "USD 200 regional / USD 250 long-haul one way"
-        },
-        {
-          "route": "Hold AVIH 0–45 kg regional / long-haul US & Europe",
-          "amount": "USD 170 regional / USD 225 long-haul one way"
-        },
-        {
-          "route": "LATAM Cargo",
-          "amount": "not_published"
-        }
-      ],
-      "source": "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation",
-      "checked_at": "2026-12-24 09:37 KST"
+      "fee_as_stated": "Cabin (tickets on/after Nov 18, 2026): Brazil BRL 250 · Chile CLP 55,000 · Colombia COP 90,000 · Ecuador USD 45 · Peru USD 50 · Regional USD 200 · Long-haul USD 250 each way",
+      "source": "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation/cabin",
+      "checked": "2027-01-02",
+      "name": "LATAM Airlines"
     },
     "aer-lingus": {
       "verified": true,
@@ -10567,6 +10587,110 @@
       ],
       "source_url": "https://www.flypgs.com/en/useful-info/other-info/extra-services-price-table",
       "verified_date": "2026-12-24"
+    },
+    "klm": {
+      "verified": false,
+      "status": "not_published",
+      "fee_as_stated": "EUR 70 to EUR 500 global range (cabin or hold); no fixed intra-Europe cabin fee published — check before booking",
+      "source": "https://www.klm.com/information/pets/reservation",
+      "checked": "2027-01-02",
+      "name": "KLM Royal Dutch Airlines"
+    },
+    "tap": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "Cabin (online, low season): from EUR 40 within Portugal · from EUR 70 Europe/Morocco/Tunisia · from EUR 150 intercontinental, each way",
+      "source": "https://www.flytap.com/en-pt/information/traveling-with-animals/pets",
+      "checked": "2027-01-02",
+      "name": "TAP Air Portugal"
+    },
+    "airbaltic": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "Cabin: EUR 70 per crate per direction",
+      "source": "https://www.airbaltic.com/en/assisted-travel/travelling-with-pets",
+      "checked": "2027-01-02",
+      "name": "airBaltic"
+    },
+    "croatia-airlines": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "Cabin: EUR 40 domestic (EUR 32 + 25% VAT) · EUR 50 Europe · EUR 70 outside Europe, each way",
+      "source": "https://www.croatiaairlines.com/Baggage/Animals",
+      "checked": "2027-01-02",
+      "name": "Croatia Airlines"
+    },
+    "norwegian": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "Cabin: EUR 55–75 online (EUR 60–85 airport) per animal, each way",
+      "source": "https://www.norwegian.com/en/travel-info/baggage/travelling-with-pets/",
+      "checked": "2027-01-02",
+      "name": "Norwegian"
+    },
+    "gol": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "Cabin (>48h): Domestic BRL 250 / USD 50 · South America BRL 1,000 / USD 200 · Other international BRL 1,250 / USD 250 each way",
+      "source": "https://www.voegol.com.br/servicos-gol/viajando-com-animais",
+      "checked": "2027-01-02",
+      "name": "GOL Linhas Aéreas"
+    },
+    "wingo": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "Cabin: from COP 70,000 domestic Colombia · from USD 60 international, each way",
+      "source": "https://www.wingo.com/centro-de-ayuda/viajar-con-mascotas",
+      "checked": "2027-01-02",
+      "name": "Wingo"
+    },
+    "air-tahiti-nui": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "Cabin: Paris–Los Angeles EUR 150 · Papeete–Los Angeles XPF 14,000 · Papeete–Paris XPF 24,000 each way",
+      "source": "https://www.airtahitinui.com/en/transporting-pets-and-animals",
+      "checked": "2027-01-02",
+      "name": "Air Tahiti Nui"
+    },
+    "ethiopian-airlines": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "Cabin (≤8 kg): Domestic USD 100 · International EUR 120 / GBP 110 / USD 150 · ADD–US points USD 300 each way",
+      "source": "https://www.ethiopianairlines.com/us/information/special-needs/travelling-with-pets",
+      "checked": "2027-01-02",
+      "name": "Ethiopian Airlines"
+    },
+    "etihad-airways": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "Cabin: USD 399 Economy (Business: extra seat + USD 399) each way",
+      "source": "https://www.etihad.com/en/fly-etihad/baggage/travelling-with-pets",
+      "checked": "2027-01-02",
+      "name": "Etihad Airways"
+    },
+    "royal-air-maroc": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "Cabin (≤8 kg): Domestic MAD 290 · Europe/Maghreb MAD 640 / EUR 70 · Africa/North America/Brazil/China/Middle East MAD 1,150 / EUR 120 / USD 120 / CAD 120 each way",
+      "source": "https://www.royalairmaroc.com/int-en/information/travel-with-animals",
+      "checked": "2027-01-02",
+      "name": "Royal Air Maroc"
+    },
+    "saudia": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "Cabin (cats ≤5 kg, excl. USA & Canada): USD 100 each way",
+      "source": "https://www.saudia.com/en-US/book/flight-information/travelling-with-pets",
+      "checked": "2027-01-02",
+      "name": "Saudia"
+    },
+    "virgin-australia": {
+      "verified": true,
+      "status": "verified",
+      "fee_as_stated": "Cabin (select domestic routes): AUD 149 per animal, per flight",
+      "source": "https://www.virginaustralia.com/us/en/newsroom/2025/10/virgin-australia-first-pets-in-cabin-flights/",
+      "checked": "2027-01-02",
+      "name": "Virgin Australia"
     }
   }
 }
