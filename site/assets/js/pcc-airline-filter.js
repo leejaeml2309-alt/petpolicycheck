@@ -23,8 +23,15 @@
     if (a.slug === 'british-airways') return 'cargo';
     var h = String(a.hold_text || '').trim();
     if (!h) return 'unverified';
+    /* 01/01/2027: hold simply not described by the airline (Eurowings) = not verified, not « Cargo / partner only ». */
+    if (/not described|not specified|no information/i.test(h) && !/^yes\b/i.test(h)) return 'unverified';
     if (/^yes\b/i.test(h) || /travel in the hold/i.test(h)) return 'yes';
+    /* 01/01/2027 16:14-16:23 (Marc): KLM « Hold up to 75 kg … », SWISS « … go in the hold », Air India « Checked baggage (AVIH) »
+       do carry pets in the hold; a later mention of cargo (exceptions) must not turn the label into « Cargo / partner only ». */
+    if (/^(hold|checked baggage|checked hold)\b/i.test(h) || /\b(go|goes|travel|travels|carried)\s+in\s+the\s+(hold|baggage)/i.test(h)) return 'yes';
     if (/^no\b/i.test(h) || /does not (transport|allow|accept)/i.test(h) || /cabin only/i.test(h) || /not in (the )?(hold|baggage)/i.test(h)) return 'no';
+    /* American: checked hold for military / State Dept only, cargo for everyone else -> no accompanied hold for the public. */
+    if (a.slug === 'american' && /military|state department/i.test(h)) return 'no';
     if (/cargo/i.test(h) && !/military|state department/i.test(h.replace(/Others:[^.]*Cargo[^.]*\./i, ''))) return 'cargo';
     if (/Others:[^.]*Cargo/i.test(h)) return 'cargo';           /* American: checked hold military only, cargo PetEmbark for others */
     if (/military|state department/i.test(h)) return 'no';      /* Delta, United: hold/cargo for military / State Dept only */
@@ -95,6 +102,8 @@
   var AMER = { US: 1, HI: 1, CA: 1, MX: 1 };
   var NAM = { US: 1, CA: 1 };
   var ASIA = { JP: 1, KR: 1, PH: 1, TH: 1, IN: 1 };
+  var MEAF = { AE: 1, SA: 1, QA: 1, IL: 1, JO: 1, EG: 1, ZA: 1, MA: 1, KE: 1, OM: 1, BH: 1, KW: 1, NZ: 1 };
+  var KE_MED = { TH: 1, PH: 1, SG: 1, MY: 1, VN: 1, ID: 1, IN: 1, KH: 1, MM: 1, LA: 1 };
   function ends(o, d, A, B) { return (A[o] && B[d]) || (A[d] && B[o]); }
   function hiAirport(iata) { return ['HNL', 'OGG', 'KOA', 'LIH', 'ITO'].indexOf(iata) > -1; }
   function isHI(cc, iata) { return cc === 'HI' || hiAirport(iata); }
@@ -117,7 +126,11 @@
     'jetblue': function () { return ['routes where jetblue accepts pets']; },
     'porter': function () { return ['all routes where pets are accepted']; },
     'united': function () { return ['all routes where pets are allowed']; },
-    'korean-air': function (o, d) { var other = o === 'KR' ? d : (d === 'KR' ? o : null); if (other === 'JP') return ['short-haul']; if (other && (AMER[other] || EUR[other] || other === 'AU')) return ['long-haul']; if (other && ASIA[other]) return ['medium-haul']; return null; },
+    'korean-air': function (o, d) { var other = o === 'KR' ? d : (d === 'KR' ? o : null); if (other === 'JP') return ['short-haul']; if (other && (AMER[other] || EUR[other] || other === 'AU')) return ['long-haul']; if (other && ASIA[other]) return ['medium-haul'];
+      /* 01/01/2027 16:02 (Marc): connection via ICN between two non-Korean countries (e.g. US -> MNL): Korean Air charges by haul from Korea.
+         Americas / Europe / Middle East / Africa / Oceania on either end = long-haul (USD 300); Asia-Asia = medium-haul only if both ends are in that zone list. */
+      if (!other && o !== 'KR' && d !== 'KR') { if (AMER[o] || AMER[d] || EUR[o] || EUR[d] || o === 'AU' || d === 'AU' || MEAF[o] || MEAF[d]) return ['long-haul']; if (KE_MED[o] && KE_MED[d]) return ['medium-haul']; }
+      return null; },
     'lufthansa': function (o, d) { if (o === d) return ['domestic']; if (EUR[o] && EUR[d]) return ['europe']; if (ends(o, d, EUR, NAM) || ends(o, d, EUR, { AU: 1, JP: 1 }) || (EUR[o] || EUR[d])) return ['intercontinental long haul']; return null; },
     'southwest': function (o, d, c) { if (isHI(o, c.from) && isHI(d, c.toIata)) return ['between hawaiian islands']; if ((o === 'US' || o === 'HI') && (d === 'US' || d === 'HI')) return ['u.s. mainland']; return null; },
     'klm': function () { return ['all routes (range only)']; },
