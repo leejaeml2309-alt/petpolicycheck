@@ -2033,11 +2033,14 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
         admin.push({ label: T.perm_q, html: '<span class="pcmp-unk">' + esc(T.perm_nv) + '</span>' + (cp ? ' · <a href="' + esc(cp) + '">' + esc(T.perm_see) + '</a>' : '') });
       }
     }
-    return { slug: slug, name: airlineName(slug), head: head, ticket: ticket, fee: fee, cabin: cabin, vet: vet, admin: admin, modeExact: modeExact };
+    var cmpOut = { slug: slug, name: airlineName(slug), head: head, ticket: ticket, fee: fee, cabin: cabin, vet: vet, admin: admin, modeExact: modeExact };
+    if (st.mode === 'service') { cmpOut.sdRec = sdRec || null; cmpOut.sdTr = SDTR; }
+    return cmpOut;
   }
   function compareHtml(cols, pool, CL, P, res) {
     var T = window.PCCCompare.labels(LANG);
     return window.PCCCompare.html({
+      serviceDog: st.mode === 'service',
       lang: LANG, pro: false, title: false, species: st.species, cls: st.cls, vetOrigin: originCountry(st.from) || '', vetByOrigin: true,
       rng: rng, money: moneyFmt,
       cols: cols.map(function (s) { return colModel(s, res, CL); }),
@@ -2080,6 +2083,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   }
   function safeBlockHtml(PK, res) {
     var o = safeBase(PK);
+    if (st.mode === 'service') o.serviceDog = true;
     if (!PK.fullPool.length && PK.p15OffRoute) { return window.PCCCompare.addingHtml(o); }
     if (!PK.fullPool.length) {
       if (PK.cargoDest) { o.reason = 'country'; return window.PCCCompare.cargoHtml(o); }

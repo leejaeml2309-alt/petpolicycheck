@@ -993,6 +993,9 @@
     } else if (h.accText) {
       parts.push('<p class="pcmp-allow-one">' + b(h.accCls || 'ok', h.accText) + (h.weight ? ' <small class="pcmp-wt">' + esc(h.weight) + '</small>' : '') + '</p>');
     }
+    if (c.modeExact === 'service') {
+      parts = ['<div class="pcmp-mode pcmp-mode-service">' + (cb.allowed && cb.allowed.length ? '<span class="pcmp-mb">' + esc(cb.allowed[0]) + '</span>' : '') + sdBudgetDetail(M, c) + '</div>'];
+    }
     // Critical clauses in RED wide highlighter (e.g. "Pas de soute", "Uniquement en soute", United First seat restrictions)
     (cb.critical || []).forEach(function (cr) {
       if (!cr) return;
@@ -1025,7 +1028,144 @@
   /* 01/01/2027 09:23 (Marc): every ticket card (public planner + Pet Desk Pro, all modes) shows an
      « Assistance dog » badge next to Cabin / Hold when pcc-service-dogs.json says the airline accepts trained service dogs;
      « Assistance dog: to be confirmed » when not verified. Nothing when refused or airline ceased. */
-  var SDX_C = null;
+  var SDX_C = null, SDTR_C = {};
+  /* 01/01/2027 (Marc): assistance-dog budget — notice and forms from the service-dog dataset */
+  var SD_BUDGET = {
+  "en": {
+    "scope": "1 person + 1 assistance dog · round-trip",
+    "generic": "Notify each airline in advance and provide its forms (see each ticket)",
+    "notify": "Notify the airline: ",
+    "unknown": "Notice period: check with the airline",
+    "forms": "Forms / documents: ",
+    "formsUnknown": "Forms: check with the airline",
+    "noTicket": "Check with the airline which notice period and forms apply."
+  },
+  "fr": {
+    "scope": "1 personne + 1 chien d’assistance · aller-retour",
+    "generic": "Prévenir chaque compagnie à l’avance et fournir ses formulaires (voir chaque billet)",
+    "notify": "Prévenir la compagnie : ",
+    "unknown": "Préavis : à vérifier auprès de la compagnie",
+    "forms": "Formulaires / documents : ",
+    "formsUnknown": "Formulaires : à vérifier auprès de la compagnie",
+    "noTicket": "Vérifier auprès de la compagnie le préavis et les formulaires applicables."
+  },
+  "es": {
+    "scope": "1 persona + 1 perro de asistencia · ida y vuelta",
+    "generic": "Avise con antelación a cada aerolínea y presente sus formularios (véase cada billete)",
+    "notify": "Avise a la aerolínea: ",
+    "unknown": "Aviso previo: confirmar con la aerolínea",
+    "forms": "Formularios / documentos: ",
+    "formsUnknown": "Formularios: confirmar con la aerolínea",
+    "noTicket": "Consulte con la aerolínea el aviso previo y los formularios aplicables."
+  },
+  "de": {
+    "scope": "1 Person + 1 Assistenzhund · Hin- und Rückflug",
+    "generic": "Jede Fluggesellschaft vorab informieren und ihre Formulare einreichen (siehe jeweiliges Ticket)",
+    "notify": "Fluggesellschaft informieren: ",
+    "unknown": "Anmeldefrist: bei der Fluggesellschaft zu prüfen",
+    "forms": "Formulare / Dokumente: ",
+    "formsUnknown": "Formulare: bei der Fluggesellschaft zu prüfen",
+    "noTicket": "Prüfen Sie bei der Fluggesellschaft, welche Anmeldefrist und Formulare gelten."
+  },
+  "it": {
+    "scope": "1 persona + 1 cane da assistenza · andata e ritorno",
+    "generic": "Avvisare in anticipo ogni compagnia e fornire i suoi moduli (vedi ogni biglietto)",
+    "notify": "Avvisare la compagnia: ",
+    "unknown": "Preavviso: da verificare con la compagnia",
+    "forms": "Moduli / documenti: ",
+    "formsUnknown": "Moduli: da verificare con la compagnia",
+    "noTicket": "Verificare con la compagnia il preavviso e i moduli applicabili."
+  },
+  "ja": {
+    "scope": "大人1名 + 補助犬1匹 · 往復",
+    "generic": "各航空会社に事前に連絡し、必要な書類を提出してください（各チケットを参照）",
+    "notify": "航空会社への連絡：",
+    "unknown": "事前通知：航空会社へ要確認",
+    "forms": "書類：",
+    "formsUnknown": "書類：航空会社へ要確認",
+    "noTicket": "適用される事前通知の期限と書類を航空会社に確認してください。"
+  },
+  "ko": {
+    "scope": "성인 1명 + 보조견 1마리 · 왕복 기준",
+    "generic": "각 항공사에 사전에 알리고 해당 서류를 제출하세요 (각 항공권 참조)",
+    "notify": "항공사에 알리기: ",
+    "unknown": "사전 통보: 항공사에 확인 필요",
+    "forms": "서류: ",
+    "formsUnknown": "서류: 항공사에 확인 필요",
+    "noTicket": "적용되는 사전 통보 기한과 서류는 항공사에 확인하세요."
+  }
+};
+  var SD_OFFICIAL = ['US DOT Service Animal Relief Attestation Form','US DOT Service Animal Air Transportation Form','US DOT Relief Attestation Form','CDC Dog Import Form'];
+  function sdBudgetL(lang) { lang = String(lang || 'en').slice(0, 2); return SD_BUDGET[lang] || SD_BUDGET.en; }
+  function sdIsService(M) {
+    return !!M && (M.serviceDog === true || (M.cols || []).some(function (c) { return c && c.modeExact === 'service'; }));
+  }
+  function sdScope(M) { return sdIsService(M) ? sdBudgetL(M.lang).scope : lab(M.lang).scope; }
+  function sdRich(v) {
+    return String(v || '').split(/(\[\[.*?\]\])/g).map(function (part) {
+      if (part.slice(0, 2) === '[[' && part.slice(-2) === ']]') return '<span translate="no">' + esc(part.slice(2, -2)) + '</span>';
+      return esc(part);
+    }).join('');
+  }
+  function sdBudgetDetail(M, c) {
+    var lang = String(M.lang || 'en').slice(0, 2), B = sdBudgetL(lang);
+    var own = Object.prototype.hasOwnProperty.call(c, 'sdRec');
+    var r = own ? c.sdRec : (SDX_C && SDX_C[c.slug]);
+    var tr = (own && c.sdTr) || SDTR_C || {};
+    function val(v) {
+      v = String(v);
+      if (lang === 'en') {
+        SD_OFFICIAL.forEach(function (name, i) { if (v.indexOf('[[') < 0 || v.indexOf('@SD') >= 0) v = v.split(name).join('@SD' + i + '@'); });
+        SD_OFFICIAL.forEach(function (name, i) { v = v.split('@SD' + i + '@').join('[[' + name + ']]'); });
+        return sdRich(v);
+      }
+      var z = tr[lang] && tr[lang][v];
+      if (z == null && SDTR_C[lang]) z = SDTR_C[lang][v];
+      return z != null ? sdRich(z) : null;
+    }
+    var known = r && r.status === 'verified' && r.accepts_service_dogs === true && !r.ceased_operations;
+    var n = known && r.advance_notice ? String(r.advance_notice) : '';
+    var unknown = !known || !n || n.indexOf('non_verifie') >= 0 || n.indexOf('À vérifier') >= 0 || n.indexOf('non vérifié') >= 0;
+    var nt = unknown ? null : val(n);
+    var notice;
+    if (nt == null) notice = esc(B.unknown);
+    else if (/^[0-9]/.test(n)) notice = esc(B.notify) + nt;
+    else notice = nt;
+    var forms = known && Array.isArray(r.forms_required) ? r.forms_required.filter(Boolean) : [];
+    var fh = forms.map(function (f) { var z = val(f); return z == null ? esc(B.formsUnknown) : '<span class="pcmp-sd-form">' + z + '</span>'; });
+    var tail = forms.length ? esc(B.forms) + fh.join(' · ') : esc(B.formsUnknown);
+    var pending = (!r && !own && !SDX_C) ? ' data-sd-pending="' + esc(c.slug || '') + '" data-sd-lang="' + esc(lang) + '"' : '';
+    return '<div class="pcmp-sd-notice"' + pending + ' data-sd-airline="' + esc(c.slug || '') + '">' + notice + ' + ' + tail + '</div>';
+  }
+  function sdBanner(M) {
+    var T = lab(M.lang);
+    if (!sdIsService(M)) return '<div class="pcmp-crit-banner" role="note">' + esc(T.crit_book) + '</div>';
+    var C = M.cols || [], B = sdBudgetL(M.lang);
+    var inner = C.length === 1 ? sdBudgetDetail(M, C[0]) : esc(C.length ? B.generic : B.noTicket);
+    return '<div class="pcmp-crit-banner pcmp-sd-banner" role="note">' + inner + '</div>';
+  }
+  /* Keep the identical ticket label at the top of the form consistent with the selected mode. */
+  function sdFormScope() {
+    var boxes = document.querySelectorAll('.p1-scope');
+    if (!boxes.length) return;
+    var gen = document.getElementById('gen-mode');
+    var sel = document.querySelector('#pl2-mode button[aria-pressed="true"]');
+    var service = gen && document.querySelector('main.gen') ? gen.value === 'service' : !!(sel && sel.getAttribute('data-v') === 'service');
+    [].forEach.call(boxes, function (e) {
+      var current = e.textContent;
+      if (service) {
+        var detected = Object.keys(SD_BUDGET).filter(function (k) { return (L[k] && L[k].scope === current) || SD_BUDGET[k].scope === current; })[0];
+        if (!detected) return;
+        var next = SD_BUDGET[detected].scope;
+        if (current !== next) { e.setAttribute('data-sd-original', current); e.textContent = next; }
+      } else if (e.getAttribute('data-sd-original') != null) {
+        var orig = e.getAttribute('data-sd-original');
+        if (Object.keys(SD_BUDGET).some(function (k) { return SD_BUDGET[k].scope === current; })) e.textContent = orig;
+        e.removeAttribute('data-sd-original');
+      }
+    });
+  }
+
   function sdBadgeHtml(slug, lang) {
     if (!SDX_C || !slug) return '';
     var r = SDX_C[slug];
@@ -1058,21 +1198,29 @@
   try {
     fetch('/assets/data/pcc-service-dogs.json?v=20270101sd3', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !Array.isArray(j.airlines)) return;
+      SDTR_C = j.translations || {};
       SDX_C = {}; j.airlines.forEach(function (a) { SDX_C[a.slug] = a; });
       window.PCC_SERVICE_DOGS_MAP = SDX_C;
+      [].forEach.call(document.querySelectorAll('[data-sd-pending]'), function (e) {
+        e.outerHTML = sdBudgetDetail({lang:e.getAttribute('data-sd-lang')}, {slug:e.getAttribute('data-sd-pending')});
+      });
       sdDecorate();
       try { document.dispatchEvent(new CustomEvent('pcc-service-dogs-loaded')); } catch (e) {}
     }).catch(function () {});
   } catch (e) {}
+  document.addEventListener('change', function () { setTimeout(sdFormScope, 0); });
+  document.addEventListener('click', function () { setTimeout(sdFormScope, 0); });
   if (window.MutationObserver) {
-    var sdObs = new MutationObserver(function () { sdDecorate(); });
-    var sdStart = function () { sdObs.observe(document.body, { childList: true, subtree: true }); sdDecorate(); };
+    var sdObs = new MutationObserver(function () { sdDecorate(); sdFormScope(); });
+    var sdStart = function () { sdObs.observe(document.body, { childList: true, subtree: true }); sdDecorate(); sdFormScope(); };
     if (document.body) sdStart(); else document.addEventListener('DOMContentLoaded', sdStart);
   }
 
   function modeCell(M, c) {
     var T = lab(M.lang), cb = c.cabin || {}, h = c.head || {};
-    var badges = (cb.allowed || []).map(function (a) {
+    var sdDedicated = c.modeExact === 'service' && Object.prototype.hasOwnProperty.call(c, 'sdRec');
+    var allowedShown = sdDedicated ? (cb.allowed || []).slice(0, 1) : (cb.allowed || []);
+    var badges = allowedShown.map(function (a) {
       var txt = String(a), tip = txt, k = txt.indexOf(' (');
       if (k > 0 && c.modeExact !== 'service') txt = txt.slice(0, k);
       if (c.modeExact === 'service') {
@@ -1092,6 +1240,9 @@
     if (h.overWeight) crit.unshift('<span class="pcmp-mc">' + esc(h.overReason || T.over_s) + '</span>');
     /* p14: exact transport mode (Cabin + Hold / Cabin only / Hold only) on the 0-fare table */
     var ex = (M.nofare || c.modeExact === 'service') && c.modeExact ? '<span class="pcmp-mode-exact">' + esc(T['m_' + c.modeExact] || '') + '</span>' : '';
+    if (c.modeExact === 'service') {
+      return '<div class="pcmp-mode pcmp-mode-service">' + ex + badges.join(' ') + sdBudgetDetail(M, c) + (crit.length ? '<span class="pcmp-mcrit">' + crit.join(M.pro ? ' · ' : ' ') + '</span>' : '') + '</div>';
+    }
     return '<div class="pcmp-mode' + (c.modeExact === 'service' ? ' pcmp-mode-service' : '') + '">' + ex + badges.join(' ') + (crit.length ? '<span class="pcmp-mcrit">' + crit.join(M.pro ? ' · ' : ' ') + '</span>' : '') + '</div>';
   }
   function airCell(M, c, i) {
@@ -1284,8 +1435,8 @@
     var feeRowLabel = M.species === 'cat' ? T.r_fee_cat : T.r_fee_dog;
     var h = '';
     if (M.title !== false) h += '<h3 class="pcmp-h">' + esc(M.title || T.h) + '</h3>';
-    h += '<p class="pcmp-scope">' + esc(T.scope) + '</p>';
-    h += '<div class="pcmp-crit-banner" role="note">' + esc(T.crit_book) + '</div>';
+    h += '<p class="pcmp-scope">' + esc(sdScope(M)) + '</p>';
+    h += sdBanner(M);
     if (M.nofare && !M.pro) h += '<div class="pcmp-nf-banner" role="note">' + esc(T.nf_banner) + '</div>';
     var kind = M.pro ? ' is-pro' : ' is-pub';
     var svcRows = C.some(function (c) { return c.modeExact === 'service'; });
@@ -1325,8 +1476,8 @@
     var h = '';
     if (M.title !== false) h += '<h3 class="pcmp-h">' + esc(M.title || T.h) + '</h3>';
     // Systematic RED warning banner
-    h += '<p class="pcmp-scope">' + esc(T.scope) + '</p>';
-    h += '<div class="pcmp-crit-banner" role="note">' + esc(T.crit_book) + '</div>';
+    h += '<p class="pcmp-scope">' + esc(sdScope(M)) + '</p>';
+    h += sdBanner(M);
     h += '<div class="pcmp-wrap' + (M.pro ? ' is-pro' : ' is-pub') + '"><table class="pcmp-t" data-cols="' + C.length + '">';
     h += '<thead><tr><th scope="col">' + esc(T.r_head) + '</th>' + C.map(function (c, i) { return '<th scope="col" class="pcmp-c pcmp-c' + (i % 6 + 1) + '">' + headCell(M, c, i) + '</th>'; }).join('') + '</tr></thead><tbody>';
     // (1) Round-trip flight ticket (1 adult)
@@ -1445,7 +1596,7 @@
   function cargoHtml(o) {
     var T = lab(o.lang);
     var reason = o.reason === 'country' ? fill(T.cargo_country, { country: o.country || '' }) : T.cargo_profile;
-    var h = '<div class="pcmp-safe pcmp-cargo" role="status" data-reason="' + esc(o.reason || 'profile') + '"><p class="pcmp-scope">' + esc(T.scope) + '</p>';
+    var h = '<div class="pcmp-safe pcmp-cargo" role="status" data-reason="' + esc(o.reason || 'profile') + '"><p class="pcmp-scope">' + esc(sdScope(o)) + '</p>' + (o.serviceDog === true ? sdBanner(o) : '');
     h += '<div class="pcmp-cargo-box"><p class="pcmp-cargo-t"><b>' + esc(T.cargo_t) + '</b> <span class="pcmp-zero-route" translate="no">' + esc(o.dep || '') + ' → ' + esc(o.arr || '') + '</span></p>';
     h += '<p class="pcmp-cargo-why">' + esc(reason) + '</p><p class="pcmp-cargo-sol"><b>' + esc(T.cargo_ipata) + '</b></p></div>';
     if (o.reason !== 'country' && o.zeroHtml) h += o.zeroHtml;
@@ -1461,7 +1612,7 @@
     var T = lab(o.lang);
     var names = (o.names || []).join(', ');
     var url = o.url || (o.pro ? googleFlightsUrl(o.dep, o.arr, o.date, o.retdate, o.cls) : aviasalesUrl(o.dep, o.arr, o.date, o.retdate));
-    var h = '<div class="pcmp-safe pcmp-noprice" role="status"><p class="pcmp-scope">' + esc(T.scope) + '</p>';
+    var h = '<div class="pcmp-safe pcmp-noprice" role="status"><p class="pcmp-scope">' + esc(sdScope(o)) + '</p>' + (o.serviceDog === true ? sdBanner(o) : '');
     h += '<div class="pcmp-noprice-box"><p class="pcmp-noprice-t"><b>' + esc(o.pro ? T.np_t : (T.np_t_pub || T.np_t)) + '</b> <span class="pcmp-zero-route" translate="no">' + esc(o.dep || '') + ' → ' + esc(o.arr || '') + '</span></p>';
     h += '<p class="pcmp-noprice-x">' + esc(fill(o.pro ? T.np_pro : T.np_pub, { names: names })) + '</p>';
     h += '<p class="pcmp-noprice-cta"><a class="pcmp-cta pcmp-cta-live" href="' + esc(url) + '" target="_blank" rel="noopener sponsored" title="' + esc(T.newtab) + '">' + esc(o.pro ? T.cta_gf_live : T.cta_av_live) + ' ↗</a></p></div>';
@@ -1474,7 +1625,7 @@
   function addingHtml(o) {
     var T = lab(o.lang);
     var url = o.pro ? googleFlightsUrl(o.dep, o.arr, o.date, o.retdate, o.cls) : aviasalesUrl(o.dep, o.arr, o.date, o.retdate);
-    var h = '<div class="pcmp-safe pcmp-adding" role="status" data-reason="adding"><p class="pcmp-scope">' + esc(T.scope) + '</p>';
+    var h = '<div class="pcmp-safe pcmp-adding" role="status" data-reason="adding"><p class="pcmp-scope">' + esc(sdScope(o)) + '</p>' + (o.serviceDog === true ? sdBanner(o) : '');
     h += '<div class="pcmp-adding-box"><p class="pcmp-adding-t"><b>' + esc(T.p15_add_t) + '</b> <span class="pcmp-zero-route" translate="no">' + esc(o.dep || '') + ' → ' + esc(o.arr || '') + '</span></p>';
     h += '<p class="pcmp-adding-x">' + esc(T.p15_add_x) + '</p>';
     h += '<p class="pcmp-adding-cta"><a class="pcmp-cta pcmp-cta2 pcmp-adding-btn" href="' + esc(url) + '" target="_blank" rel="noopener sponsored" title="' + esc(T.newtab) + '">' + esc(o.pro ? 'Google Flights' : 'Aviasales') + ' ↗</a></p></div>';

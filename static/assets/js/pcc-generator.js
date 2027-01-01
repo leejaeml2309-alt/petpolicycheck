@@ -591,7 +591,7 @@ function cmpModel(slug,M,G){
      head.overWeight=false;head.overReason='';head.weight='';if(head.url)head.url=head.url.split('#')[0]+'#service-dogs';
      modeExact='service';
    }
-   return {slug:slug,name:airlineLabel(slug),head:head,ticket:tk,fee:fee,cabin:cabin,vet:vet,admin:admin,modeExact:modeExact};
+   var cmpOut={slug:slug,name:airlineLabel(slug),head:head,ticket:tk,fee:fee,cabin:cabin,vet:vet,admin:admin,modeExact:modeExact};if(sdSvc()){cmpOut.sdRec=SDG[slug]||null;cmpOut.sdTr=SDGTR;}return cmpOut;
  }
 /* 19/12/2026 p6 (Marc via Manager, ask-defcil) */
 function deskCountryUrl(){try{var c=CTXP&&(CTXP.countries||CTXP);if(Array.isArray(c)){var m=c.filter(function(y){return y.code===S.to;})[0];var pg=m&&m.pages&&(m.pages[DL]||m.pages.en);if(pg)return pg;}}catch(e){}
@@ -601,6 +601,7 @@ function deskSafeHtml(M,K){
   var slug=K.fullPool[0]||S.airline||null,fees={admin:[],vet:[]};
   try{var m=cmpModel(slug||'',M,K.G);fees={admin:m.admin,vet:m.vet};}catch(e){}
   var o={lang:DL,pro:true,rng:rng,money:money,dep:S.dep,arr:S.arr||S.to,date:S.date,retdate:S.ret==='1'?S.retdate:'',cls:S.cls,country:cname(S.to),countryUrl:deskCountryUrl(),fees:fees,srcLabel:window.PCCCompare.labels(DL).src};
+  if(sdSvc())o.serviceDog=true;
   if(!K.fullPool.length&&K.p15OffRoute){return window.PCCCompare.addingHtml(o);}
   if(!K.fullPool.length){
     if(K.cargoDest){o.reason='country';return window.PCCCompare.cargoHtml(o);}
@@ -616,7 +617,7 @@ function cmpHtml(){
   /* 19/12/2026 p6 (Marc via Manager, ask-defcil): safety nets instead of an empty / no-price table */
   if(!K.fullPool.length){CMPX.cols=[];return deskSafeHtml(M,K);} /* p13: eligible airlines without a fare are still listed */
   var opts=K.pool.map(function(x){var c=K.G.CLS[x]||{},g=c.bucket==='collapsed'?'check':(K.G.allDirect.indexOf(x)>-1?'direct':'unconf');return {slug:x,name:airlineLabel(x),label:airlineLabel(x)+(c.over?' ('+T.over_s+')':''),group:g,suffix:c.over?T.over_s:''};});
-  return window.PCCCompare.html({lang:DL,pro:true,title:false,species:S.pet,cls:S.cls,expanded:CMPX.expanded,moreCount:K.moreCount,
+  return window.PCCCompare.html({serviceDog:sdSvc(),lang:DL,pro:true,title:false,species:S.pet,cls:S.cls,expanded:CMPX.expanded,moreCount:K.moreCount,
     rng:function(a,b){return a===b?money(a):money(a)+'–'+money(b);},money:money,
     cols:(function(){ /* p13 (Marc, 19/12/2026): sorted by ascending total; airlines without a fare last */
     var ms=K.cols.map(function(s){return cmpModel(s,M,K.G);}),TT=window.PCCCompare.totals;

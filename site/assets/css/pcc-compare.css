@@ -1083,3 +1083,41 @@ html:root:root body main :is(#pl2-app, #gen-out) .pcmp-mode.pcmp-mode-service .p
    white-space:normal !important; overflow:visible !important; text-overflow:clip !important; max-width:100% !important;
  }
 }
+
+/* 01/01/2027: assistance-dog budget notices — brick red on sand */
+html:root:root body main#main :is(#pl2-app#pl2-app, #gen-out#gen-out) div.pcmp-crit-banner.pcmp-sd-banner,
+html:root:root body main#main :is(#pl2-app#pl2-app, #gen-out#gen-out) div.pcmp-mode div.pcmp-sd-notice,
+html:root:root body main div.pcmp-sd-banner, html:root:root body main div.pcmp-sd-notice {
+  background: #f6efe1 !important; background-image: none !important;
+  color: #962f24 !important; -webkit-text-fill-color: #962f24 !important;
+  border: 1px solid #962f24 !important; border-left: 4px solid #962f24 !important;
+  border-radius: 7px !important; box-shadow: none !important;
+  font-size: .8rem !important; font-weight: 700 !important; line-height: 1.45 !important;
+  white-space: normal !important; overflow-wrap: anywhere; box-sizing: border-box !important;
+  text-align: left !important; max-width: 100% !important;
+}
+html:root:root body main div.pcmp-sd-banner { margin: 0 0 10px !important; padding: 8px 10px !important; }
+html:root:root body main div.pcmp-mode div.pcmp-sd-notice, html:root:root body main#main :is(#pl2-app#pl2-app, #gen-out#gen-out) div.pcmp-mode div.pcmp-sd-notice {
+  display: block !important; flex: 1 0 100% !important; width: 100% !important;
+  margin: 3px 0 !important; padding: 7px 9px !important;
+}
+html:root:root body main div.pcmp-sd-banner div.pcmp-sd-notice {
+  border: 0 !important; padding: 0 !important; margin: 0 !important;
+}
+html:root:root body main#main :is(.pcmp-sd-banner, .pcmp-sd-notice) *,
+html:root:root body main#main div.pcmp-sd-banner,
+html:root:root body main#main div.pcmp-sd-notice,
+html:root:root body main#main div.pcmp-mode.pcmp-mode-service div.pcmp-sd-notice,
+html:root:root body main#main div.pcmp-mode.pcmp-mode-service div.pcmp-sd-notice span {
+  color: #962f24 !important; -webkit-text-fill-color: #962f24 !important;
+}
+/* Keep the longer assistance-dog label from overlapping the following form section */
+html:root body main#main#main.gen .pcc2-form#pcc2 .p1-scope[data-sd-original],
+html:root body main#main#main.gen #gen-wizard .p1-scope[data-sd-original],
+html:root body main#main#main.gen .p1-scope[data-sd-original] {
+ display:block !important; width:fit-content !important; max-width:100% !important;
+ height:auto !important; min-height:0 !important; white-space:normal !important;
+ box-sizing:border-box !important; padding:2px 8px !important;
+ font-size:11.5px !important; line-height:1.25 !important; margin:0 0 6px !important;
+ border-radius:12px !important;
+}
