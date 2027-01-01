@@ -704,6 +704,49 @@
     var activeIdx = -1;
     var items = [];
     function isTouch() { return airportLastTouch; }
+    var pickerText = {
+      en: ['Airport', 'Search / type', 'Close', 'Selected'],
+      fr: ['Aéroport', 'Rechercher / taper', 'Fermer', 'Sélectionné'],
+      es: ['Aeropuerto', 'Buscar / escribir', 'Cerrar', 'Seleccionado'],
+      de: ['Flughafen', 'Suchen / eingeben', 'Schließen', 'Ausgewählt'],
+      it: ['Aeroporto', 'Cerca / digita', 'Chiudi', 'Selezionato'],
+      ja: ['空港', '検索 / 入力', '閉じる', '選択中'],
+      ko: ['공항', '검색 / 입력', '닫기', '선택됨']
+    };
+    var PT = pickerText[String(lang || document.documentElement.lang || 'en').slice(0, 2)] || pickerText.en;
+    var typingMode = false;
+    var switchingMode = false;
+    function isPicker() { return isTouch() && !typingMode; }
+    function mobilePicker() { return (w.visualViewport ? w.visualViewport.width : w.innerWidth) <= 700; }
+    function setPickerMode(browse) {
+      if (browse) {
+        inp.readOnly = true;
+        inp.setAttribute('inputmode', 'none');
+        inp.setAttribute('autocomplete', 'off');
+      } else {
+        inp.readOnly = false;
+        inp.setAttribute('inputmode', 'search');
+      }
+    }
+    function preparePicker(e) {
+      var touch = e.type === 'touchstart' || e.pointerType === 'touch' || e.pointerType === 'pen';
+      if (touch) {
+        airportLastTouch = true;
+        if (!(typingMode && document.activeElement === inp)) {
+          if (document.activeElement !== inp || ul.hidden || isClosing()) {
+            typingMode = false;
+            setPickerMode(true);
+          }
+        }
+      } else if (e.pointerType === 'mouse') {
+        airportLastTouch = false;
+        typingMode = false;
+        setPickerMode(false);
+      }
+    }
+    inp.addEventListener('pointerdown', preparePicker, true);
+    inp.addEventListener('touchstart', preparePicker, { capture: true, passive: true });
+
     var clearTimer = null;
     function collapseSelection() {
       var end = inp.value.length;
@@ -757,7 +800,7 @@
       scored.forEach(function (x) { var key = x.grp || ''; if (!groups[key]) { groups[key] = []; gk.push(key); } groups[key].push(x); });
       var loc = lang || 'en';
       gk.sort(function (a, b) { return a.localeCompare(b, loc); });
-      if (!q && isTouch() && scored.length) {
+      if (!q && isTouch() && !isPicker() && scored.length) {
         var current = null;
         scored.forEach(function (x) { if (x.value === sel.value) current = x; });
         var nearby = [];
@@ -809,14 +852,63 @@
           var hd = '';
           if (it.gk && it.gk !== prevG) hd = '<li class="pcmp-combo-grp" role="presentation" data-grp="' + esc(it.cc || '') + '">' + esc(it.gk) + '</li>';
           prevG = it.gk;
+          if (isPicker()) {
+            var chosen = it.value === sel.value;
+            if (!q) {
+              return hd + '<li role="option" data-v="' + esc(it.value) + '" aria-selected="' + (chosen ? 'true' : 'false') + '" class="' + (chosen ? 'pcmp-picker-current' : '') + '">' + esc(it.text) + (chosen ? '<span class="pcmp-picker-check" aria-hidden="true">✓</span>' : '') + '</li>';
+            }
+          }
           return hd + '<li role="option" data-v="' + esc(it.value) + '" class="' + (idx === 0 ? 'is-act' : '') + '">' + esc(it.text) + '</li>';
         }).join('');
+      }
+      ul.classList.toggle('pcmp-touch-list', isTouch());
+      ul.classList.toggle('pcmp-picker', isPicker());
+      ul.classList.toggle('pcmp-picker-pro', document.body.classList.contains('pcc2-l8') || /\/pro\//.test(location.pathname));
+      if (isPicker()) {
+        var bar = document.createElement('li');
+        bar.className = 'pcmp-picker-bar';
+        bar.setAttribute('role', 'presentation');
+        var titleRow = document.createElement('div');
+        titleRow.className = 'pcmp-picker-title-row';
+        var title = document.createElement('div');
+        title.className = 'pcmp-picker-title';
+        var labEl = inp.getAttribute('aria-labelledby') && document.getElementById(inp.getAttribute('aria-labelledby'));
+        title.textContent = (labEl && labEl.textContent.trim()) || sel.getAttribute('aria-label') || PT[0];
+        var closeBtn = document.createElement('button');
+        closeBtn.type = 'button';
+        closeBtn.className = 'pcmp-picker-close';
+        closeBtn.textContent = PT[2];
+        titleRow.appendChild(title);
+        titleRow.appendChild(closeBtn);
+        var search = document.createElement('button');
+        search.type = 'button';
+        search.className = 'pcmp-picker-search';
+        search.textContent = PT[1];
+        bar.appendChild(titleRow);
+        bar.appendChild(search);
+        ul.insertBefore(bar, ul.firstChild);
+        if (sel.value) {
+          for (var ai = 0; ai < items.length; ai++) if (items[ai].value === sel.value) { activeIdx = ai; break; }
+        }
       }
       clearClosing();
       ul.hidden = false;
       ul.scrollTop = 0;
       inp.setAttribute('aria-expanded', 'true');
       placeList();
+      if (isPicker()) revealCurrent();
+    }
+    function revealCurrent() {
+      var current = ul.querySelector('li.pcmp-picker-current');
+      var bar = ul.querySelector('.pcmp-picker-bar');
+      if (!current) { ul.scrollTop = 0; return; }
+      var bh = bar ? bar.getBoundingClientRect().height : 0;
+      var group = current.previousElementSibling;
+      while (group && !group.classList.contains('pcmp-combo-grp')) group = group.previousElementSibling;
+      var gh = group ? group.getBoundingClientRect().height : 0;
+      var listTop = ul.getBoundingClientRect().top + ul.clientTop;
+      var offset = current.getBoundingClientRect().top - listTop + ul.scrollTop;
+      ul.scrollTop = Math.max(0, offset - bh - gh - 12);
     }
     /* p10 (Marc): the list lives on <body> with position:fixed so the scrollable form column / ticket never clips it */
     function touchBounds() {
@@ -850,6 +942,7 @@
     }
     function alignTouchField() {
       if (!isTouch() || document.activeElement !== inp || ul.hidden || isClosing()) return;
+      if (isPicker() && mobilePicker()) { placeList(); return; }
       aligning = true;
       try {
         var bounds = touchBounds();
@@ -892,6 +985,45 @@
     }
     function placeTouchList() {
       var bounds = touchBounds();
+      if (isPicker()) {
+        var ir = inp.getBoundingClientRect();
+        var pw, ph, px, py;
+        var safe = topSafe(bounds);
+        if (mobilePicker()) {
+          px = bounds.left + 8;
+          py = bounds.top + 8;
+          pw = bounds.width - 16;
+          ph = bounds.bottom - bounds.top - 16;
+        } else {
+          pw = Math.min(760, bounds.width - 24);
+          px = Math.max(bounds.left + 12, Math.min(ir.left, bounds.left + bounds.width - pw - 12));
+          var down = bounds.bottom - ir.bottom - 16;
+          var up = ir.top - safe - 16;
+          if (down >= 360 || down >= up) {
+            py = ir.bottom + 4;
+            ph = Math.min(1000, down);
+          } else {
+            ph = Math.min(1000, up);
+            py = ir.top - 4 - ph;
+          }
+          if (ph < 300) {
+            py = safe + 8;
+            ph = Math.max(0, bounds.bottom - py - 12);
+          }
+        }
+        ul.style.position = 'fixed'; ul.style.right = 'auto'; ul.style.bottom = 'auto';
+        ul.style.left = Math.round(px) + 'px'; ul.style.top = Math.round(py) + 'px';
+        ul.style.width = Math.round(pw) + 'px';
+        ul.style.setProperty('z-index', '2147483000', 'important');
+        ['box-sizing','min-height','max-height','height'].forEach(function (k) { ul.style.removeProperty(k); });
+        ul.style.setProperty('box-sizing', 'border-box', 'important');
+        ul.style.setProperty('height', Math.floor(ph) + 'px', 'important');
+        ul.style.setProperty('max-height', Math.floor(ph) + 'px', 'important');
+        ul.style.setProperty('min-height', '0', 'important');
+        var bar = ul.querySelector('.pcmp-picker-bar');
+        if (bar) ul.style.setProperty('--pcmp-picker-bar', Math.floor(bar.getBoundingClientRect().height) + 'px');
+        return;
+      }
       var r = inp.getBoundingClientRect();
       var vw = bounds.width;
       var wdt = Math.min(Math.max(r.width, 300), vw - 16);
@@ -920,6 +1052,8 @@
     function placeList() {
       if (ul.hidden) return;
       if (ul.parentNode !== document.body) document.body.appendChild(ul);
+      ul.style.removeProperty('height');
+      ul.style.removeProperty('z-index');
       if (isTouch() && (document.activeElement === inp || isClosing())) { placeTouchList(); return; }
       ul.style.removeProperty('box-sizing');
       ul.style.removeProperty('min-height');
@@ -985,6 +1119,14 @@
       if (touch) finishTouch();
     }
     inp.addEventListener('focus', function () {
+      if (isTouch()) {
+        if (!switchingMode) typingMode = false;
+        setPickerMode(!typingMode);
+      } else {
+        typingMode = false;
+        setPickerMode(false);
+      }
+      if (switchingMode) return;
       if (clearTimer) { clearTimeout(clearTimer); clearTimer = null; }
       /* Never select the whole airport automatically; manual selection and editing remain available. */
       if (isTouch()) collapseSelection();
@@ -1001,8 +1143,9 @@
       renderList('');
       if (isTouch()) scheduleAlign();
     });
-    inp.addEventListener('blur', function () { clearAlignTimers(); releaseAirportSpace(); });
+    inp.addEventListener('blur', function () { if (!switchingMode) { clearAlignTimers(); releaseAirportSpace(); } });
     inp.addEventListener('click', function () {
+      if (isPicker() && document.activeElement === inp && (ul.hidden || isClosing())) { renderList(''); scheduleAlign(); return; }
       if (document.activeElement === inp && (ul.hidden || isClosing())) renderList('');
     });
     inp.addEventListener('input', function () { renderList(inp.value); });
@@ -1025,21 +1168,90 @@
       for (var i = 0; i < lis.length; i++) lis[i].classList.toggle('is-act', i === activeIdx);
       if (lis[activeIdx] && lis[activeIdx].scrollIntoView) lis[activeIdx].scrollIntoView({ block: 'nearest' });
     }
+    var lastPickerScroll = 0;
+    ul.addEventListener('scroll', function () { lastPickerScroll = Date.now(); }, { passive: true });
+    function enableTyping() {
+      if (!isPicker() || ul.hidden || isClosing()) return;
+      airportLastTouch = true;
+      typingMode = true;
+      setPickerMode(false);
+      inp.value = '';
+      /* Refocus within the same user gesture so mobile browsers open the keyboard. */
+      switchingMode = true;
+      try {
+        if (document.activeElement === inp) inp.blur();
+        inp.focus({ preventScroll: true });
+      } finally {
+        switchingMode = false;
+      }
+      renderList('');
+      scheduleAlign();
+    }
+    var barGesture = null;
+    ul.addEventListener('pointerdown', function (e) {
+      if (e.target.closest && e.target.closest('.pcmp-picker-bar') && !isClosing()) {
+        if (e.pointerType !== 'touch' && e.cancelable) e.preventDefault();
+      }
+    });
+    ul.addEventListener('mousedown', function (e) {
+      if (e.target.closest && e.target.closest('.pcmp-picker-bar')) e.preventDefault();
+    });
+    ul.addEventListener('touchstart', function (e) {
+      var b = e.target.closest && e.target.closest('.pcmp-picker-search, .pcmp-picker-close');
+      barGesture = b && e.touches.length === 1 ? { x: e.touches[0].clientX, y: e.touches[0].clientY, button: b, moved: false } : null;
+    }, { passive: true });
+    ul.addEventListener('touchmove', function (e) {
+      if (!barGesture || !e.touches.length) return;
+      var t = e.touches[0];
+      if (Math.hypot(t.clientX - barGesture.x, t.clientY - barGesture.y) >= 9) barGesture.moved = true;
+    }, { passive: true });
+    ul.addEventListener('touchcancel', function () { barGesture = null; }, { passive: true });
+    function activateBar(b) {
+      if (!b || isClosing() || ul.hidden) return;
+      if (b.classList.contains('pcmp-picker-search')) enableTyping();
+      else {
+        syncFromSelect();
+        closeList();
+        inp.blur();
+      }
+    }
+    ul.addEventListener('touchend', function (e) {
+      var g = barGesture;
+      barGesture = null;
+      if (!g) return;
+      if (e.cancelable) e.preventDefault();
+      if (!g.moved) activateBar(g.button);
+    }, { passive: false });
+    ul.addEventListener('click', function (e) {
+      var b = e.target.closest && e.target.closest('.pcmp-picker-search, .pcmp-picker-close');
+      if (b) { e.preventDefault(); activateBar(b); }
+    });
+
     var touchTap = null;
+    var blockTouchClick = false;
     function optionOf(e) {
       return e.target && e.target.closest ? e.target.closest('li[role="option"]') : null;
     }
     function startTap(e, id, x, y) {
       var li = optionOf(e);
-      touchTap = li && !ul.hidden && !isClosing() ? { value: li.getAttribute('data-v'), id: id, x: x, y: y, scroll: ul.scrollTop, moved: false } : null;
+      blockTouchClick = true;
+      touchTap = li && !ul.hidden && !isClosing() ? {
+        value: li.getAttribute('data-v'), id: id, x: x, y: y, scroll: ul.scrollTop,
+        time: Date.now(), moved: isPicker() && Date.now() - lastPickerScroll < 100
+      } : null;
     }
     function moveTap(x, y) {
-      if (touchTap && (Math.abs(x - touchTap.x) > 10 || Math.abs(y - touchTap.y) > 10)) touchTap.moved = true;
+      if (touchTap && Math.hypot(x - touchTap.x, y - touchTap.y) >= 9) touchTap.moved = true;
     }
     function endTap(e) {
       var tap = touchTap;
       touchTap = null;
-      if (!tap || tap.moved || ul.scrollTop !== tap.scroll) return;
+      if (!tap) return;
+      if (tap.moved || ul.scrollTop !== tap.scroll || (isPicker() && Date.now() - tap.time > 700)) {
+        if (e.cancelable) e.preventDefault();
+        return;
+      }
+      blockTouchClick = false;
       airportLastTouch = true;
       if (e.cancelable) e.preventDefault();
       airportGuardUntil = Date.now() + 700;
@@ -1053,6 +1265,8 @@
         airportGuardUntil = Date.now() + 700;
         return;
       }
+      if (e.pointerType === 'mouse') blockTouchClick = false;
+      if (e.pointerType === 'touch') blockTouchClick = true;
       if (optionOf(e) && e.cancelable) e.preventDefault();
       if (e.pointerType === 'pen') startTap(e, e.pointerId, e.clientX, e.clientY);
     });
@@ -1074,10 +1288,11 @@
       if (isClosing() && e.cancelable) e.preventDefault();
       endTap(e);
     }, { passive: false });
-    ul.addEventListener('touchcancel', function () { touchTap = null; });
+    ul.addEventListener('touchcancel', function () { touchTap = null; blockTouchClick = true; });
     ul.addEventListener('mousedown', function (e) {
       var li = optionOf(e);
       if (isClosing()) { e.preventDefault(); return; }
+      if (li && airportLastTouch && blockTouchClick) { e.preventDefault(); return; }
       if (li) {
         e.preventDefault();
         if (e.button === 0 && !ul.hidden) pickValue(li.getAttribute('data-v'), true);
@@ -1086,6 +1301,7 @@
     ul.addEventListener('click', function (e) {
       var li = optionOf(e);
       if (isClosing()) { e.preventDefault(); e.stopPropagation(); return; }
+      if (li && airportLastTouch && blockTouchClick && e.detail !== 0) { e.preventDefault(); e.stopPropagation(); return; }
       if (li && !ul.hidden) { e.preventDefault(); pickValue(li.getAttribute('data-v'), true); }
     });
     ul.addEventListener('contextmenu', function (e) { if (isTouch()) e.preventDefault(); });
@@ -1096,6 +1312,8 @@
     var label = sel.closest ? sel.closest('label') : null;
     if (!label && sel.id) label = document.querySelector('label[for="' + sel.id + '"]');
     if (label) {
+      label.addEventListener('pointerdown', preparePicker, true);
+      label.addEventListener('touchstart', preparePicker, { capture: true, passive: true });
       label.classList.add('pcmp-combo-label');
       var labelText = label.querySelector(':scope > span');
       if (labelText) {
@@ -1116,6 +1334,7 @@
       });
     }
     inp.addEventListener('blur', function () {
+      if (switchingMode) return;
       setTimeout(function () {
         if (isTouch() && document.activeElement === inp) return; /* the user reopened this field */
         if (!ul.hidden && !isClosing() && items.length && inp.value.trim()) {
