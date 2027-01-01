@@ -74,10 +74,12 @@ export const PET_AIRLINES: Record<string, PetAirline> = {
   "cabin_dogs": true,
   "cabin_cats": true,
   "hold": false,
-  "cabin_fee": "$150 each way (fee page per secondary sources 2026; help page shows no amount: needs_review)",
+  "cabin_fee": "$150 USD each way",
   "hold_note": "No: cabin only, no large dogs.",
   "policy_url": "https://www.jetblue.com/help/traveling-with-pets",
-  "last_verified": "2026-10-22"
+  "last_verified": "2026-10-22",
+  "fee_source": "https://www.jetblue.com/traveling-together/traveling-with-pets",
+  "fee_checked": "2027-01-01"
  },
  "AC": {
   "id": "air-canada",

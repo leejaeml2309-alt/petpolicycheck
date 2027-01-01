@@ -89,6 +89,7 @@
   function policyText(a, field) {
     var raw = a && a[field];
     if (isCheck(raw)) return t("compare.ui.notlisted");
+    if (a.slug === "jetblue" && field === "weight_text") raw = (function(v,l){var t={"en": "No published weight limit: only the carrier size counts", "fr": "Aucune limite de poids publiée : seule la taille du sac compte", "es": "No hay límite de peso publicado: solo cuenta el tamaño de la transportadora", "de": "Keine Gewichtsgrenze veröffentlicht: Nur die Größe der Transporttasche zählt", "it": "Nessun limite di peso pubblicato: conta solo la dimensione del trasportino", "ja": "重量制限は公開されていません：キャリーのサイズのみが基準です", "ko": "공개된 무게 제한 없음: 이동장 크기만 기준입니다"};if(v!==t.en)return v;l=String(l||document.documentElement.lang||"en").slice(0,2).toLowerCase();return t[l]||v;})(raw, location.pathname.split("/")[1]);
     if (locale() === "es") {
       var pack = window.PPC_COMPARE_ES && window.PPC_COMPARE_ES[a.slug];
       if (pack && pack[field]) return pack[field];

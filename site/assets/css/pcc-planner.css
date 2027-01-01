@@ -175,3 +175,129 @@
 .pl2-full-f .pl2-v{display:inline-block;max-width:100%;white-space:normal;line-height:1.35}
 /* 16/12/2026 re-review PR #32: cheapest seen fare of the route, shown below the Budget complet when the user chose another airline */
 .pl2-full-low{margin:-8px 0 16px;padding:8px 12px;border:1px dashed #d4af37;border-radius:12px;text-align:center;font-size:.85rem;line-height:1.5;overflow-wrap:anywhere}
+
+/* 01/01/2027: synchronized airline catalogue — PCC colour charter */
+html body.pcc2-planner #main #pl2-app section.pl2-out:has(#pl2-airlines.pl2-synced){background:#dfe3fa!important;color:#0b2447!important;-webkit-text-fill-color:#0b2447!important;text-shadow:none!important}
+html body.pcc2-planner #main #pl2-app section.pl2-out:has(#pl2-airlines.pl2-synced) > h2#pl2-res-h{background:#bcc5f3!important;border-radius:8px;padding:.4rem .6rem;color:#0b2447!important;-webkit-text-fill-color:#0b2447!important;text-shadow:none!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced,
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced > :not(#pl2-plan),
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced > :not(#pl2-plan) *{color:#0b2447!important;-webkit-text-fill-color:#0b2447!important;text-shadow:none!important;opacity:1}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air,
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air tbody{background:#fff!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air tbody tr.pl2-arow{background:#fff!important;border-color:#9aa5d8!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air tbody tr.pl2-arow td{background:#fff!important;border-color:#c3c9e8!important;color:#0b2447!important;-webkit-text-fill-color:#0b2447!important;text-shadow:none!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air tbody tr.pl2-arow.is-sel{background:#fff8df!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air tbody tr.pl2-arow.is-sel td{background:#fff8df!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air thead th{background:#cdd4f6!important;border-bottom:2px dashed #5d6fc0!important;color:#0b2447!important;-webkit-text-fill-color:#0b2447!important;text-shadow:none!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air .pl2-asel,
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air .pl2-asel *,
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air .pl2-asel:hover,
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air .pl2-asel:hover *{color:#0b2447!important;-webkit-text-fill-color:#0b2447!important;text-shadow:none!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced p.pl2-grp.pl2-grp{background:#aee3bf!important;border:1px solid #4e9b70!important;text-align:center;padding:.4rem .6rem;margin:12px 0 4px;color:#0b2447!important;-webkit-text-fill-color:#0b2447!important;text-shadow:none!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced p.pl2-grp.pl2-grp.is-connecting{background:#c8dcfa!important;border-color:#7899ca!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced .pl2-air-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 6px;margin-top:4px}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air .pl2-fiche{margin-left:0;color:#0b2447!important;-webkit-text-fill-color:#0b2447!important;text-shadow:none!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air span.pl2-sync-tag{display:inline-block;max-width:100%;padding:.15rem .5rem;border-radius:8px;background:#ccebd7!important;font-size:.74rem;font-weight:700;line-height:1.35;white-space:normal;overflow-wrap:anywhere;color:#0b2447!important;-webkit-text-fill-color:#0b2447!important;text-shadow:none!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air span.pl2-sync-tag.is-stops{background:#dce8fa!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air .pl2-best{background:#f8e7ac!important;margin-left:0;color:#0b2447!important;-webkit-text-fill-color:#0b2447!important;text-shadow:none!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air .pl2-v.is-ok{background:#ccebd7!important;border-color:#4e9b70!important;color:#0b2447!important;-webkit-text-fill-color:#0b2447!important;text-shadow:none!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air .pl2-v.is-warn,
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air .pl2-v.is-chk{background:#f6efe1!important;border:1px solid #b8953d!important;color:#0b2447!important;-webkit-text-fill-color:#0b2447!important;text-shadow:none!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air .pl2-v.pl2-v.is-no,
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air .pl2-v.pl2-v.is-no *,
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air td .pl2-over.pl2-over,
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced > p.pl2-sync-warn.pl2-sync-warn{color:#962f24!important;-webkit-text-fill-color:#962f24!important;background:#f6efe1!important;border-color:#c99a8f!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced > p.pl2-sync-warn{margin:4px 0;padding:.4rem .6rem;border-radius:6px;text-align:center;font-size:.78rem;line-height:1.35}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced details.pl2-collapsed,
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced details#pl2-unconf,
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced details#pl2-collapsed{background:#eef0fc!important;border:1.5px solid #8b9ce2!important;border-radius:8px!important;color:#0b2447!important;-webkit-text-fill-color:#0b2447!important;text-shadow:none!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced details.pl2-collapsed > summary,
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced details.pl2-collapsed > summary .pl2-unconf-n{background:transparent!important;color:#0b2447!important;-webkit-text-fill-color:#0b2447!important;text-shadow:none!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced > .pl2-unv-links a{background:#fff!important;border:1px solid #8b9ce2!important;color:#0b2447!important;-webkit-text-fill-color:#0b2447!important;text-shadow:none!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced > .pl2-unv,
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced > .pl2-unv *{background:#f6efe1!important;color:#0b2447!important;-webkit-text-fill-color:#0b2447!important;text-shadow:none!important}
+
+html body.pcc2-planner #main #pl2-app section.cc-card.pcc-sec.pl2-out.pcc-sec-air:has(#pl2-airlines.pl2-synced)::after{background:#dfe3fa!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced > p.pl2-grp.pl2-grp{display:block!important;width:100%!important;box-sizing:border-box;text-align:center!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air td .pl2-air-cell > .pl2-air-meta{justify-content:center!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced#pl2-airlines#pl2-airlines table.pl2-tbl.pl2-air tr.pl2-arow td .pl2-v.is-no,html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced#pl2-airlines#pl2-airlines table.pl2-tbl.pl2-air tr.pl2-arow td .pl2-v.is-no *,html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced#pl2-airlines#pl2-airlines table.pl2-tbl.pl2-air tr.pl2-arow td .pl2-over,html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced#pl2-airlines#pl2-airlines > p.pl2-sync-warn{color:#962f24!important;-webkit-text-fill-color:#962f24!important;background:#f6efe1!important;border-color:#c99a8f!important}
+@media (min-width:681px) and (max-width:1000px){
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air tbody td{padding-left:5px!important;padding-right:5px!important;overflow-wrap:normal!important;word-break:normal!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air thead th:first-child{width:23%!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air thead th:nth-child(2){width:16%!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air thead th:nth-child(3){width:31%!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines.pl2-synced.pl2-synced table.pl2-tbl.pl2-air thead th:nth-child(4){width:30%!important}
+}
+
+/* Planner pet fees: visible official sources */
+html body.pcc2-planner #main #pl2-app #pl2-airlines #pl2-airlines a.pl2-fee-source,
+html body.pcc2-planner #main #pl2-app #pl2-airlines a.pl2-fee-source.pl2-fee-source{display:block;width:fit-content;max-width:100%;margin:4px auto 0;padding:2px 6px;border-radius:5px;background:#eef1f6!important;color:#0b2447!important;-webkit-text-fill-color:#0b2447!important;font-size:.7rem;font-weight:600;line-height:1.3;text-decoration:underline!important}
+html body.pcc2-planner #main #pl2-app #pl2-budget a.pcmp-src.pcmp-fee-source{display:inline-block!important;margin-top:3px;padding:1px 5px;border-radius:4px;background:#eef1f6!important;color:#0b2447!important;-webkit-text-fill-color:#0b2447!important;text-decoration:underline!important}
+@media (max-width:680px){
+html body.pcc2-planner #main #pl2-app #pl2-airlines#pl2-airlines table.pl2-tbl.pl2-air.pl2-pair tbody tr.pl2-arow td:nth-child(4){display:block!important;width:100%!important;text-align:left!important;overflow-wrap:normal!important;word-break:normal!important;font-size:.95rem!important}
+html body.pcc2-planner #main #pl2-app #pl2-airlines#pl2-airlines table.pl2-tbl.pl2-air.pl2-pair tbody tr.pl2-arow td:nth-child(4)::before{display:block!important;margin-bottom:4px}
+html body.pcc2-planner #main #pl2-app #pl2-airlines#pl2-airlines a.pl2-fee-source.pl2-fee-source{display:inline-block!important;margin:5px 0 0 auto;box-sizing:border-box}
+}
+
+/* 01/01/2027: unified pet supplement format on cards and in the airline catalogue. */
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee {
+ display:flex!important; flex-direction:column; align-items:flex-start; justify-content:flex-start;
+ gap:4px; width:100%; max-width:100%; min-width:0; margin:0; padding:0;
+ box-sizing:border-box; text-align:left!important; color:#0b2447!important;
+}
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-one,
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-round,
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-note,
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-source {
+ box-sizing:border-box!important; flex:0 0 auto!important; max-width:100%!important;
+ margin:0!important; font-family:inherit!important; text-align:left!important;
+ white-space:normal!important; overflow-wrap:break-word!important; word-break:normal!important;
+ hyphens:manual!important; letter-spacing:normal!important;
+ color:#0b2447!important; -webkit-text-fill-color:#0b2447!important; text-shadow:none!important;
+}
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-one {
+ display:block!important; padding:0!important; font-size:.95rem!important;
+ line-height:1.25!important; font-weight:800!important; background:transparent!important;
+}
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-one.plfee-unknown {
+ display:flex!important; align-items:center; padding:1px 4px!important; border-radius:4px;
+ font-size:.85rem!important; font-weight:700!important;
+ background:#f6efe1!important; color:#962f24!important; -webkit-text-fill-color:#962f24!important;
+}
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-round,
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-note {
+ display:block!important; padding:0!important; font-size:.76rem!important;
+ line-height:1.3!important; font-weight:500!important; background:transparent!important;
+}
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-source.plfee-source {
+ display:flex!important; align-items:center; width:fit-content!important;
+ margin:0!important; padding:2px 5px!important; border-radius:4px;
+ background:#eef1f6!important; font-size:.7rem!important; line-height:1.3!important;
+ font-weight:600!important; text-decoration:underline!important;
+}
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-source.plfee-none { text-decoration:none!important; }
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app #pl2-airlines td > .plfee.plfee { width:100%!important; }
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-cards.is-pub > .pcmp-card:has(.plfee) {
+ display:flex; flex-direction:column; box-sizing:border-box;
+}
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-cards.is-pub > .pcmp-card:has(.plfee) > .pcmp-card-b {
+ margin-top:auto!important;
+}
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-rows.is-pub tr.pcmp-arow:has(.plfee) > td,
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-rows.is-pub tr.pcmp-arow:has(.plfee) > th {
+ vertical-align:top!important;
+}
+@media (min-width:1024px) {
+ html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-wrap.is-pub .pcmp-t:has(.plfee) thead th:nth-child(1) { width:15%!important; min-width:0!important; }
+ html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-wrap.is-pub .pcmp-t:has(.plfee) tbody th[scope="row"] { min-width:0!important; }
+ html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-wrap.is-pub .pcmp-t:has(.plfee) thead th:nth-child(2) { width:12%!important; }
+ html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-wrap.is-pub .pcmp-t:has(.plfee) thead th:nth-child(3) { width:14%!important; }
+ html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-wrap.is-pub .pcmp-t:has(.plfee) thead th:nth-child(4) { width:17%!important; }
+ html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-wrap.is-pub .pcmp-t:has(.plfee) thead th:nth-child(5) { width:13%!important; }
+ html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-wrap.is-pub .pcmp-t:has(.plfee) thead th:nth-child(6) { width:12%!important; }
+ html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-wrap.is-pub .pcmp-t:has(.plfee) thead th:nth-child(7) { width:17%!important; }
+}
+
+/* Text slots use the full available width; warning badges keep their compact fill. */
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-one:not(.plfee-unknown),
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-round { width:100%; }

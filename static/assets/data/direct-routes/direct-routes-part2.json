@@ -816,6 +816,22 @@
         "checked_at": "2026-12-24 KST",
         "seasonal": false
       }
+    ],
+    "FR": [
+      {
+        "airline": "air-france",
+        "dest_airport": "CDG",
+        "source": "https://en.wikipedia.org/wiki/John_F._Kennedy_International_Airport",
+        "checked_at": "2027-01-01 06:40 KST",
+        "seasonal": false
+      },
+      {
+        "airline": "delta",
+        "dest_airport": "CDG",
+        "source": "https://en.wikipedia.org/wiki/John_F._Kennedy_International_Airport",
+        "checked_at": "2027-01-01 06:40 KST",
+        "seasonal": false
+      }
     ]
   },
   "ATL": {

@@ -1282,11 +1282,13 @@
       "pets_in_cabin": "Yes",
       "species": "Small dogs and cats only",
       "size": "17 x 12.5 x 8.5 in (43.18 x 31.75 x 21.59 cm); soft- or hard-sided",
-      "weight": "Check with airline",
+      "weight": "No published weight limit: only the carrier size counts",
       "size_cabin": [
         "17 x 12.5 x 8.5 in (43.18 x 31.75 x 21.59 cm); soft- or hard-sided"
       ],
-      "weight_cabin": [],
+      "weight_cabin": [
+        "No published weight limit: only the carrier size counts"
+      ],
       "carrier_type": [
         "soft- or hard-sided"
       ]
@@ -1297,7 +1299,7 @@
       "crate": [],
       "size_hold": [],
       "weight_hold": [],
-      "breed": "Check with airline",
+      "breed": "No published breed restrictions. Only small dogs and cats are accepted; no large dogs are accommodated.",
       "seasonal": "",
       "season_notes": [],
       "route": "Check with airline",
@@ -1308,6 +1310,15 @@
         "checked": "Checked Nov 9, 2026",
         "season": []
       }
+    },
+    "fees_breeds_verification": {
+      "checked": "2027-01-01",
+      "fees_source": "https://www.jetblue.com/traveling-together/traveling-with-pets",
+      "breeds_source": "https://www.jetblue.com/help/traveling-with-pets"
+    },
+    "weight_verification": {
+      "source": "https://www.jetblue.com/traveling-together/traveling-with-pets",
+      "checked": "2027-01-01"
     }
   },
   {

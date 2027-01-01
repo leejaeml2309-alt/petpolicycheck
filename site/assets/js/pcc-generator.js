@@ -630,6 +630,31 @@ function renderResult(P,J,FJ){
   var noClsFare=S.cls!=='economy'&&!classFares(FJ).length,SEEN=!!(FJ&&FJ.provider==='on'&&FJ.seen);
   /* p15 (Marc, 19/12/2026): the automatic airline must not be an off-route catch-all excluded from the comparison (e.g. Turkish on HND -> ICN) */
   CMPX.FJ=FJ;
+  /* 01/01/2027 (Marc, 08:26): Pet Desk Pro flight list (Ignav first, every airline) rendered by pcc-desk-flights.js */
+  try{window.PCCDeskFlightCtx=function(){return {dep:S.dep,arr:S.arr,to:S.to,date:S.date,retdate:S.ret==='1'?(S.retdate||''):'',cls:S.cls,
+    policy:function(slug){var a=cmpAirline(slug);if(!a||!F)return null;var x=deskCtx(slug);
+       /* Same route restrictions as the public planner on main (shared PCCAirlineFilter + pickCols). */
+       if((slug==='tap-air-portugal'||slug==='tap')&&a.hold==='yes'&&/Lisbon[–-]Luanda pets always go as cargo\.\s*$/.test(String(a.hold_text||''))){
+         a=Object.assign({},a);a.hold_text=S.to==='AO'?'Cargo only':'Yes. '+String(a.hold_text).replace(/Lisbon[–-]Luanda pets always go as cargo\.\s*$/,'').trim();
+         x=Object.assign({},x,{airline:a});}
+       var cc=F.classify(slug,Object.assign({},x,{mode:'cabin'})),ch=F.classify(slug,Object.assign({},x,{mode:'hold'}));
+       if(!cc||!ch)return null;
+       var cabin=cc.cabin,hold=ch.hold,zb=x.zones&&F.zoneBan?F.zoneBan(slug,x,x.zones):(cc.zoneBan||null);
+       var all=!!(zb&&zb.all)||cc.bucket==='unavailable'||ch.bucket==='unavailable'||slug==='virgin-atlantic'||slug==='zipair'||slug==='peach';
+       var classNo=false;
+       if(!x.cls||x.cls==='economy'){classNo=!!(x.route&&x.route.cabin_into===false)||a.cabin==='no';}
+       else{var ce=F.classEntry(x.cls,slug,x.cabinClass);classNo=!!ce&&(ce.state==='no'||ce.state==='nocabin');}
+       if((zb&&zb.cabin)||classNo||all)cabin='no';
+       if((zb&&zb.hold)||all)hold='no';
+       var cargoDest=window.PCCCompare&&window.PCCCompare.cargoCountry?window.PCCCompare.cargoCountry(S.to,x.route):['GB','UK','AU','NZ','SG','HK'].indexOf(String(S.to||'').toUpperCase())>-1||!!(x.route&&x.route.cabin_into===false&&x.route.cargo_only===true);
+       var refused=all||cargoDest||(cabin==='no'&&hold!=='yes');
+       if(refused)return {verified:true,allowed:false,refused:true,cabin:'no',hold:'no'};
+       var ver=!(cabin==='unverified'&&(hold==='unverified'||!hold));
+       return {verified:ver,allowed:cabin==='yes'||hold==='yes',refused:false,cabin:cabin,hold:hold};},
+     airlineName:function(slug){var a=slug&&cmpAirline(slug);return a?(a.name||''):'';},
+     shortName:function(slug){var a=slug&&cmpAirline(slug);return a?(a.short||a.name||''):'';}};};
+    window.PCCDeskFlightsData={pro:!!(FJ&&(Array.isArray(FJ.flights)||FJ.per_airline)),FJ:FJ,key:S.dep+'>'+S.arr+'|'+S.date+'|'+(S.retdate||'')+'|'+S.cls+'|'+S.mode+'|'+S.pet};
+    setTimeout(function(){try{document.dispatchEvent(new CustomEvent('pcc-desk-flights'));}catch(e){}},0);}catch(e){}
   try{var K15=cmpCols({R:{legs:[1,2]}});if(S.airline&&K15.pool.indexOf(S.airline)<0&&!p15Keep(S.airline,K15.G)){S.airline=K15.cols[0]||'';}}catch(e){}
   var M=model(),C=D.frame.countries,a=M.a,officialSum=0,unknown=0;
   var ck0=S.dep+'>'+S.to+'|'+S.mode+'|'+S.cls+'|'+S.pet;if(CMPX.key!==ck0){CMPX.key=ck0;CMPX.pick=[];}CMPX.M=M;CMPX.FJ=FJ;
@@ -697,7 +722,7 @@ function renderResult(P,J,FJ){
   var sl='<ul class="gen-srcs">'+srcs.map(function(s){return '<li>'+src(s[0],s[1])+'</li>';}).join('')+'</ul><p class="gen-note">'+esc(t('pr_src_note'))+'</p>';
   var CT=window.PCCCompare.labels(DL);
   $('#gen-out').innerHTML=hd+short+
-    ticket('gen-compare','#7eb8c4',CT.h,'<div id="gen-cmp-body">'+cmpHtml()+'</div>'+fold(CT.sources,sl,false))+
+    ticket('gen-compare','#7eb8c4',CT.h,'<div id="gen-flights" class="pdf-host"></div><div id="gen-cmp-body">'+cmpHtml()+'</div>'+fold(CT.sources,sl,false))+
     ticket('gen-itin','#8b9ce2',t('gen_itin_h'),it)+
     '<div class="gen-folds">'+
       '<details class="gen-foldline gen-fold-check"><summary><span class="gen-dot" aria-hidden="true"></span>'+esc(t('gen_check_h'))+' · '+esc(t('gen_check_sum',{n:M.steps.length}))+'</summary>'+ck+'</details>'+
@@ -838,9 +863,9 @@ function init(){
             lst.forEach(function(x){seen[x.airline+'>'+x.dest_airport]=1;});
             d[dep][c].forEach(function(x){if(x&&!seen[x.airline+'>'+x.dest_airport]){seen[x.airline+'>'+x.dest_airport]=1;lst.push(x);}});});});});
       return any?m:gj('assets/data/pcc-direct-routes.json');});});};
-  Promise.all([gj('assets/data/pcc-fees-rules.json?v=20261230ph4'),
-    gj('airlines/data/compare-airlines.json?v=20261222a5'),call('me'),gj('assets/data/pcc-airports.json?v=20261226ma1'),gj('assets/data/pcc-country-airlines.json?v=20261226ma1'),loadDirect(),gj('assets/data/pcc-departure-countries.json?v=20261222a5'),gj('assets/data/pcc-airport-operators.json'),
-    gj('assets/data/cabin-class.json?v=20261222a5'),gj('assets/data/airline-zones.json?v=20261222a5'),gj('assets/data/pcc-countries.json?v=20261226ma1'),gj('assets/data/desk-texts.json'),gj('assets/data/desk-i18n.json?v=20261223c4'),gj('assets/data/pcc-fx-rates.json?v=20261217c3')]).then(function(v){if(window.PCCCompare&&window.PCCCompare.setFx)window.PCCCompare.setFx(v[13]);
+  Promise.all([gj('assets/data/pcc-fees-rules.json?v=20270101jetblue3'),
+    gj('airlines/data/compare-airlines.json?v=20270101jetblue3'),call('me'),gj('assets/data/pcc-airports.json?v=20261226ma1'),gj('assets/data/pcc-country-airlines.json?v=20261226ma1'),loadDirect(),gj('assets/data/pcc-departure-countries.json?v=20261222a5'),gj('assets/data/pcc-airport-operators.json'),
+    gj('assets/data/cabin-class.json?v=20261222a5'),gj('assets/data/airline-zones.json?v=20270101jetblue3'),gj('assets/data/pcc-countries.json?v=20261226ma1'),gj('assets/data/desk-texts.json'),gj('assets/data/desk-i18n.json?v=20270101jetblue3'),gj('assets/data/pcc-fx-rates.json?v=20261217c3')]).then(function(v){if(window.PCCCompare&&window.PCCCompare.setFx)window.PCCCompare.setFx(v[13]);
     FEES=v[0]||{};CMP=v[1]||{airlines:[]};APX=v[3];CAX=v[4];DRX=v[5];DPX=v[6];OPX=v[7];CLX=v[8];ZNX=v[9];CTXP=v[10];TXT=v[11];DX=v[12];dxApplyLabels(); /* 15/12/2026: indices shifted back after pcc-airport-operators.json was added (5c72eedbf) - desk-i18n.json labels were never applied */
     if(F&&F.setZones)F.setZones(ZNX);
     var me=v[2];if(me._status!==200){if(me._status===401){try{localStorage.removeItem('pd_plan');document.documentElement.classList.remove('ppc-pro','ppc-pro-wait');['ppc-pro-bar','ppc-pro-banner'].forEach(function(id){var e=document.getElementById(id);if(e)e.remove();});}catch(e){}}$('#gen-login').hidden=false;$('#gen-wizard').hidden=true;$('.gen-steps').hidden=true;return;}
