@@ -336,6 +336,13 @@ export async function addNearbyDirectFlights(
       }
       for (const f0 of chosen) {
         const f = { ...f0 };
+        const missing = (l: IgnavLeg | null) => !l || !String(l.depart_local || "").includes("T") || !l.arrive_local
+          || !l.from || !l.to || l.stops == null || (l.stops > 0 && !(l.via || []).length);
+        if (missing(f.outbound) || (ret && missing(f.inbound))) {
+          const detailed = list.find((x) => x !== f0 && x.price === f0.price && sameItinerary(f0, x)
+            && !missing(x.outbound) && (!ret || !missing(x.inbound)));
+          if (detailed) { f.outbound = { ...detailed.outbound! }; f.inbound = detailed.inbound ? { ...detailed.inbound } : null; }
+        }
         if (!f.booking_exact) {
           const other = list.filter((x) => x !== f0 && x.booking_exact && sameItinerary(f0, x))
             .sort((a, b) => Math.abs(a.price - f0.price) - Math.abs(b.price - f0.price))[0];
@@ -347,4 +354,31 @@ export async function addNearbyDirectFlights(
     }
     return sortProFlights(out);
   } catch { return rows; }
+}
+
+// Public planner: one selected fare per airline, produced by exactly the same merge as Pet Desk Pro.
+export async function getPlannerMergedFares(
+  store: IgnavStore | null, rtStore: PublicRtStore | null, c: FlightsCfg | null, e: IgnavEntry | null,
+  origin: string, dest: string, dep: string, ret: string, cls: string, now: Date,
+): Promise<Record<string, ProFlight>> {
+  const rows = ignavProRows(e);
+  if (rows.length) attachBooking(c, rows, await cachedAviasalesRows(rtStore, origin, dest, dep, ret),
+    publicAffiliateSearchUrl(c, origin, dest, dep, ret), dep, ret);
+  const all = await addNearbyDirectFlights(store, rtStore, c, rows, origin, dest, dep, ret, cls, now);
+  const out: Record<string, ProFlight> = {};
+  const byIata = new Map<string, ProFlight>();
+  for (const f of all) {
+    if (!f.airline_slug || f.pet_suspended || !f.pcc_page) continue;
+    const prev = byIata.get(f.airline_iata);
+    if (!prev || betterFare(f, prev)) byIata.set(f.airline_iata, f);
+  }
+  // Keep the slug names already published by the original live response (e.g. Qatar aliases).
+  const original = new Map<string, IgnavFare>();
+  for (const f of e?.fares ?? []) if (f.airline_slug && !original.has(f.airline_iata)) original.set(f.airline_iata, f);
+  for (const [iata, f] of byIata) {
+    const o = original.get(iata);
+    const slug = o?.airline_slug || f.airline_slug;
+    out[slug] = { ...(o && f.source === IGNAV_SOURCE ? o as any : {}), ...f, airline_slug: slug };
+  }
+  return out;
 }

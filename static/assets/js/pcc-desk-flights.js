@@ -8,13 +8,13 @@
 'use strict';
 var DL=document.documentElement.getAttribute('data-desk-lang')||'en';
 var L={
- en:{depFrom:"departure {a}",arrAt:"arrival {a}",h:'Flights for your dates',book:'Book with {a}',more:'See the {n} others',less:'Show fewer flights',direct:'Nonstop only',pet:'Cabin / Hold allowed',unverified:'not verified',out:'Outbound',ret:'Return',nonstop:'Nonstop',stop:'{n} stop',stops:'{n} stops',via:'via {v}',cabin:'Cabin',hold:'Hold',none:'No flight matches these filters.',src:'Prices in {cur}, round trip, 1 adult. Source: {s}.',ignav:'Ignav',serp:'Google Flights (SerpApi), backup',checked:'checked {d}',filters:'Flight filters',list:'Flight list',count:'{n} flights',test:'TEST DATA: extra rows added only for this preview, not real fares'},
- fr:{depFrom:"départ {a}",arrAt:"arrivée {a}",h:'Vols à vos dates',book:'Réserver chez {a}',more:'Voir les {n} autres',less:'Afficher moins de vols',direct:'Direct uniquement',pet:'Cabine / Soute autorisée',unverified:'non vérifié',out:'Aller',ret:'Retour',nonstop:'Direct',stop:'{n} escale',stops:'{n} escales',via:'via {v}',cabin:'Cabine',hold:'Soute',none:'Aucun vol ne correspond à ces filtres.',src:'Prix en {cur}, aller-retour, 1 adulte. Source : {s}.',ignav:'Ignav',serp:'Google Flights (SerpApi), secours',checked:'relevé le {d}',filters:'Filtres des vols',list:'Liste des vols',count:'{n} vols',test:'DONNÉES DE TEST : lignes ajoutées uniquement pour cet aperçu, pas des tarifs réels'},
- es:{depFrom:"salida {a}",arrAt:"llegada {a}",h:'Vuelos en sus fechas',book:'Reservar con {a}',more:'Ver los otros {n}',less:'Mostrar menos vuelos',direct:'Solo directos',pet:'Cabina / Bodega permitida',unverified:'no verificado',out:'Ida',ret:'Vuelta',nonstop:'Directo',stop:'{n} escala',stops:'{n} escalas',via:'vía {v}',cabin:'Cabina',hold:'Bodega',none:'Ningún vuelo coincide con estos filtros.',src:'Precios en {cur}, ida y vuelta, 1 adulto. Fuente: {s}.',ignav:'Ignav',serp:'Google Flights (SerpApi), respaldo',checked:'consultado el {d}',filters:'Filtros de vuelos',list:'Lista de vuelos',count:'{n} vuelos'},
- de:{depFrom:"Abflug {a}",arrAt:"Ankunft {a}",h:'Flüge zu Ihren Daten',book:'Bei {a} buchen',more:'Die {n} weiteren anzeigen',less:'Weniger Flüge anzeigen',direct:'Nur Direktflüge',pet:'Kabine / Frachtraum erlaubt',unverified:'nicht geprüft',out:'Hinflug',ret:'Rückflug',nonstop:'Direkt',stop:'{n} Zwischenstopp',stops:'{n} Zwischenstopps',via:'über {v}',cabin:'Kabine',hold:'Frachtraum',none:'Kein Flug entspricht diesen Filtern.',src:'Preise in {cur}, Hin- und Rückflug, 1 Erwachsener. Quelle: {s}.',ignav:'Ignav',serp:'Google Flights (SerpApi), Ersatz',checked:'abgerufen am {d}',filters:'Flugfilter',list:'Flugliste',count:'{n} Flüge'},
- it:{depFrom:"partenza {a}",arrAt:"arrivo {a}",h:'Voli nelle sue date',book:'Prenota con {a}',more:'Vedi gli altri {n}',less:'Mostra meno voli',direct:'Solo diretti',pet:'Cabina / Stiva consentita',unverified:'non verificato',out:'Andata',ret:'Ritorno',nonstop:'Diretto',stop:'{n} scalo',stops:'{n} scali',via:'via {v}',cabin:'Cabina',hold:'Stiva',none:'Nessun volo corrisponde a questi filtri.',src:'Prezzi in {cur}, andata e ritorno, 1 adulto. Fonte: {s}.',ignav:'Ignav',serp:'Google Flights (SerpApi), riserva',checked:'rilevato il {d}',filters:'Filtri dei voli',list:'Elenco dei voli',count:'{n} voli'},
- ja:{depFrom:"{a}発",arrAt:"{a}着",h:'ご指定日のフライト',book:'{a}で予約',more:'他の{n}件を見る',less:'表示を減らす',direct:'直行便のみ',pet:'機内 / 貨物室 可',unverified:'未確認',out:'往路',ret:'復路',nonstop:'直行便',stop:'乗り継ぎ{n}回',stops:'乗り継ぎ{n}回',via:'{v}経由',cabin:'機内',hold:'貨物室',none:'この条件に合うフライトはありません。',src:'料金は{cur}、往復、大人1名。出典：{s}。',ignav:'Ignav',serp:'Google Flights（SerpApi）、予備',checked:'{d}時点',filters:'フライトの絞り込み',list:'フライト一覧',count:'{n}件'},
- ko:{depFrom:"{a} 출발",arrAt:"{a} 도착",h:'선택한 날짜의 항공편',book:'{a}에서 예약',more:'나머지 {n}개 보기',less:'접기',direct:'직항만',pet:'기내 / 화물칸 허용',unverified:'미확인',out:'가는 편',ret:'오는 편',nonstop:'직항',stop:'경유 {n}회',stops:'경유 {n}회',via:'{v} 경유',cabin:'기내',hold:'화물칸',none:'조건에 맞는 항공편이 없습니다.',src:'{cur} 기준 왕복 요금, 성인 1명. 출처: {s}.',ignav:'Ignav',serp:'Google Flights(SerpApi), 예비',checked:'{d} 조회',filters:'항공편 필터',list:'항공편 목록',count:'항공편 {n}개'}
+ en:{noTimes:'times not provided',depFrom:"departure {a}",arrAt:"arrival {a}",h:'Flights for your dates',book:'Book with {a}',more:'See the {n} others',less:'Show fewer flights',direct:'Nonstop only',pet:'Cabin / Hold allowed',unverified:'not verified',out:'Outbound',ret:'Return',nonstop:'Nonstop',stop:'{n} stop',stops:'{n} stops',via:'via {v}',cabin:'Cabin',hold:'Hold',none:'No flight matches these filters.',src:'Prices in {cur}, round trip, 1 adult. Source: {s}.',ignav:'Ignav',serp:'Google Flights (SerpApi), backup',checked:'checked {d}',filters:'Flight filters',list:'Flight list',count:'{n} flights',test:'TEST DATA: extra rows added only for this preview, not real fares'},
+ fr:{noTimes:'horaires non fournis',depFrom:"départ {a}",arrAt:"arrivée {a}",h:'Vols à vos dates',book:'Réserver chez {a}',more:'Voir les {n} autres',less:'Afficher moins de vols',direct:'Direct uniquement',pet:'Cabine / Soute autorisée',unverified:'non vérifié',out:'Aller',ret:'Retour',nonstop:'Direct',stop:'{n} escale',stops:'{n} escales',via:'via {v}',cabin:'Cabine',hold:'Soute',none:'Aucun vol ne correspond à ces filtres.',src:'Prix en {cur}, aller-retour, 1 adulte. Source : {s}.',ignav:'Ignav',serp:'Google Flights (SerpApi), secours',checked:'relevé le {d}',filters:'Filtres des vols',list:'Liste des vols',count:'{n} vols',test:'DONNÉES DE TEST : lignes ajoutées uniquement pour cet aperçu, pas des tarifs réels'},
+ es:{noTimes:'horarios no facilitados',depFrom:"salida {a}",arrAt:"llegada {a}",h:'Vuelos en sus fechas',book:'Reservar con {a}',more:'Ver los otros {n}',less:'Mostrar menos vuelos',direct:'Solo directos',pet:'Cabina / Bodega permitida',unverified:'no verificado',out:'Ida',ret:'Vuelta',nonstop:'Directo',stop:'{n} escala',stops:'{n} escalas',via:'vía {v}',cabin:'Cabina',hold:'Bodega',none:'Ningún vuelo coincide con estos filtros.',src:'Precios en {cur}, ida y vuelta, 1 adulto. Fuente: {s}.',ignav:'Ignav',serp:'Google Flights (SerpApi), respaldo',checked:'consultado el {d}',filters:'Filtros de vuelos',list:'Lista de vuelos',count:'{n} vuelos'},
+ de:{noTimes:'Flugzeiten nicht angegeben',depFrom:"Abflug {a}",arrAt:"Ankunft {a}",h:'Flüge zu Ihren Daten',book:'Bei {a} buchen',more:'Die {n} weiteren anzeigen',less:'Weniger Flüge anzeigen',direct:'Nur Direktflüge',pet:'Kabine / Frachtraum erlaubt',unverified:'nicht geprüft',out:'Hinflug',ret:'Rückflug',nonstop:'Direkt',stop:'{n} Zwischenstopp',stops:'{n} Zwischenstopps',via:'über {v}',cabin:'Kabine',hold:'Frachtraum',none:'Kein Flug entspricht diesen Filtern.',src:'Preise in {cur}, Hin- und Rückflug, 1 Erwachsener. Quelle: {s}.',ignav:'Ignav',serp:'Google Flights (SerpApi), Ersatz',checked:'abgerufen am {d}',filters:'Flugfilter',list:'Flugliste',count:'{n} Flüge'},
+ it:{noTimes:'orari non forniti',depFrom:"partenza {a}",arrAt:"arrivo {a}",h:'Voli nelle sue date',book:'Prenota con {a}',more:'Vedi gli altri {n}',less:'Mostra meno voli',direct:'Solo diretti',pet:'Cabina / Stiva consentita',unverified:'non verificato',out:'Andata',ret:'Ritorno',nonstop:'Diretto',stop:'{n} scalo',stops:'{n} scali',via:'via {v}',cabin:'Cabina',hold:'Stiva',none:'Nessun volo corrisponde a questi filtri.',src:'Prezzi in {cur}, andata e ritorno, 1 adulto. Fonte: {s}.',ignav:'Ignav',serp:'Google Flights (SerpApi), riserva',checked:'rilevato il {d}',filters:'Filtri dei voli',list:'Elenco dei voli',count:'{n} voli'},
+ ja:{noTimes:'時刻情報なし',depFrom:"{a}発",arrAt:"{a}着",h:'ご指定日のフライト',book:'{a}で予約',more:'他の{n}件を見る',less:'表示を減らす',direct:'直行便のみ',pet:'機内 / 貨物室 可',unverified:'未確認',out:'往路',ret:'復路',nonstop:'直行便',stop:'乗り継ぎ{n}回',stops:'乗り継ぎ{n}回',via:'{v}経由',cabin:'機内',hold:'貨物室',none:'この条件に合うフライトはありません。',src:'料金は{cur}、往復、大人1名。出典：{s}。',ignav:'Ignav',serp:'Google Flights（SerpApi）、予備',checked:'{d}時点',filters:'フライトの絞り込み',list:'フライト一覧',count:'{n}件'},
+ ko:{noTimes:'시간 정보 없음',depFrom:"{a} 출발",arrAt:"{a} 도착",h:'선택한 날짜의 항공편',book:'{a}에서 예약',more:'나머지 {n}개 보기',less:'접기',direct:'직항만',pet:'기내 / 화물칸 허용',unverified:'미확인',out:'가는 편',ret:'오는 편',nonstop:'직항',stop:'경유 {n}회',stops:'경유 {n}회',via:'{v} 경유',cabin:'기내',hold:'화물칸',none:'조건에 맞는 항공편이 없습니다.',src:'{cur} 기준 왕복 요금, 성인 1명. 출처: {s}.',ignav:'Ignav',serp:'Google Flights(SerpApi), 예비',checked:'{d} 조회',filters:'항공편 필터',list:'항공편 목록',count:'항공편 {n}개'}
 };
 var T=L[DL]||L.en;
 var LOC={en:'en-US',fr:'fr-FR',es:'es-ES',de:'de-DE',it:'it-IT',ja:'ja-JP',ko:'ko-KR'}[DL]||'en-US';
@@ -64,22 +64,26 @@ function policy(f){
 function stopsTxt(leg){
   if(!leg)return '';
   var n=typeof leg.stops==='number'?leg.stops:null;
-  if(n==null)return '';
+  if(n==null)return esc(t('noTimes'));
   if(n===0)return esc(t('nonstop'));
   var s=esc(t(n===1?'stop':'stops',{n:n}));
   var via=(leg.via||[]).filter(Boolean);
   if(via.length)s+=' · '+esc(t('via',{v:''})).replace(/\s+$/,'')+' '+via.map(function(v){return brand(v);}).join(', ');
+  else s+=' · '+esc(t('noTimes'));
   return s;
 }
 function legHtml(label,leg,airportsToo){
-  if(!leg)return '';
+  leg=leg||{};
+  var missing='<span class="pdf-missing">'+esc(t('noTimes'))+'</span>';
   var d1=hm(leg.depart_local),a1=hm(leg.arrive_local);
   var times=d1&&a1?(brand(d1)+' → '+brand(a1)+(String(leg.arrive_local).slice(0,10)>String(leg.depart_local).slice(0,10)?' <small>+'+Math.round((Date.parse(String(leg.arrive_local).slice(0,10)) - Date.parse(String(leg.depart_local).slice(0,10)))/86400000)+'</small>':'')):'';
   var route=(leg.from&&leg.to)?brand(leg.from)+' → '+brand(leg.to):'';
-  return '<div class="pdf-leg"><span class="pdf-leg-l">'+esc(label)+'</span><span class="pdf-leg-c">'+
+  var stopMissing=typeof leg.stops!=='number'||(leg.stops>0&&!(leg.via||[]).filter(Boolean).length);
+  var incomplete=!times||!(leg.from&&leg.to)||stopMissing;
+  return '<div class="pdf-leg'+(incomplete?' pdf-incomplete':'')+'"><span class="pdf-leg-l">'+esc(label)+'</span><span class="pdf-leg-c">'+
     '<span class="pdf-leg-d">'+esc(dm(leg.depart_local))+'</span>'+
-    (times?' <span class="pdf-leg-t">'+times+'</span>':'')+(route?' <span class="pdf-leg-r">'+route+'</span>':'')+
-    ' <span class="pdf-leg-s">'+stopsTxt(leg)+'</span></span></div>';
+    ' <span class="pdf-leg-t">'+(times||missing)+'</span>'+(route?' <span class="pdf-leg-r">'+route+'</span>':'')+
+    ' <span class="pdf-leg-s">'+(stopMissing?'<span class="pdf-missing">'+stopsTxt(leg)+'</span>':stopsTxt(leg))+'</span></span></div>';
 }
 function bookLabel(name){
   var parts=String(t('book')).split('{a}');
@@ -121,7 +125,7 @@ function rowHtml(f){
   var url=safeAviasales(f.booking_url)||generalSearch();
   var h='<li class="pdf-row" data-airline="'+esc(f.airline_iata)+'" data-nonstop="'+(f.nonstop?'1':'0')+'" data-booking="'+(f.booking_exact?'ticket':'search')+'">'+
     '<div class="pdf-air"><b class="pdf-name" translate="no">'+esc(name)+'</b>'+(f.airline_iata?' <span class="pdf-iata" translate="no">'+esc(f.airline_iata)+'</span>':'')+'<span class="pdf-chips">'+chips+'</span>'+nearbyHtml(f,c)+'</div>'+
-    '<div class="pdf-legs">'+legHtml(t('out'),f.outbound)+legHtml(t('ret'),f.inbound)+'</div>'+
+    '<div class="pdf-legs">'+legHtml(t('out'),f.outbound||{depart_local:f.departure_at||(c&&c.date)||''})+legHtml(t('ret'),f.inbound||{depart_local:f.return_at||(c&&c.retdate)||''})+'</div>'+
     '<div class="pdf-price"><b>'+esc(money(f.price,f.currency))+'</b></div>'+
     '<div class="pdf-book">'+(url?'<a class="pdf-cta" href="'+esc(url)+'" target="_blank" rel="noopener sponsored">'+'<span class="pdf-book-full">'+bookLabel(name)+'</span><span class="pdf-book-mobile">'+bookLabel(names.short)+'</span>'+'</a>':'')+'</div>'+
     '</li>';
@@ -164,6 +168,17 @@ function render(){
 /* Mobile: every booking button gets the same height. */
 function equalButtons(){
   var host=document.getElementById('gen-flights');if(!host)return;
+  /* Incomplete cards keep the height of comparable complete cards. */
+  var cards=[].slice.call(host.querySelectorAll('.pdf-row'));
+  cards.forEach(function(x){x.style.minHeight='';});
+  cards.filter(function(x){return x.querySelector('.pdf-incomplete');}).forEach(function(x){
+    var peers=cards.filter(function(y){return !y.querySelector('.pdf-incomplete')&&y.getAttribute('data-nonstop')===x.getAttribute('data-nonstop')&&!!y.querySelector('.pdf-nearby')===!!x.querySelector('.pdf-nearby');});
+    if(!peers.length)peers=cards.filter(function(y){return !y.querySelector('.pdf-incomplete')&&y.getAttribute('data-nonstop')===x.getAttribute('data-nonstop');});
+    if(!peers.length)return;
+    var hs=peers.map(function(y){return y.getBoundingClientRect().height;}).sort(function(a,b){return a-b;});
+    var h=hs[Math.floor(hs.length/2)];
+    if(h>x.getBoundingClientRect().height)x.style.minHeight=Math.ceil(h)+'px';
+  });
   var b=[].slice.call(host.querySelectorAll('.pdf-cta'));
   b.forEach(function(x){x.style.height='';});
   if(!b.length||!window.matchMedia||!window.matchMedia('(max-width:600px)').matches)return;

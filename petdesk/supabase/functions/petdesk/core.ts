@@ -9,7 +9,7 @@
 // from the dated Updates log, and hooks for logo / export / partner badge. No free trial on Pro.
 
 import { getIgnavFares, IGNAV_SOURCE, IGNAV_TTL_H } from "./ignav_fares.ts";
-import { getProIgnavFlights, addNearbyDirectFlights, serpProRows, attachBooking, cachedAviasalesRows, sortProFlights } from "./pro_flights.ts";
+import { getProIgnavFlights, getPlannerMergedFares, addNearbyDirectFlights, serpProRows, attachBooking, cachedAviasalesRows, sortProFlights } from "./pro_flights.ts";
 import { getSeen, getPublicRoundTripFares, publicAffiliateSearchUrl, listedFares, monthOf, refreshSeen, cityOf, seenAllowed, validRoute, DEST_AIRPORTS, SEEN_SOURCE, SLUG_IATA, type SeenStore } from "./seen_fares.ts";
 import { getSerpApiFares, serpPerAirline, SERP_SOURCE, type SerpStore } from "./serpapi_fares.ts";
 import type { PublicRtStore } from "./serpapi_fares_sb.ts";
@@ -479,12 +479,23 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
     const ip = (req.headers.get("x-forwarded-for") || req.headers.get("cf-connecting-ip") || "anon").split(",")[0].trim().slice(0, 64);
     if (!seenAllowed("live:" + ip, now)) return json(200, { status: "busy", source: IGNAV_SOURCE }, origin, cfg);
     const r = await getIgnavFares((cfg as any).ignavApiKey ?? null, (cfg as any).ignavStore ?? null, from, destAp, depDate, retDate, cls, adults, now);
-    if (r.unconfigured) return json(200, { status: "unconfigured", source: IGNAV_SOURCE }, origin, cfg);
+    // Opt-in shared merge with Pet Desk Pro. Older cached planner pages keep their previous response.
+    let merged: Record<string, unknown> | undefined;
+    if (b.merge === true && cls === "economy" && adults === 1) {
+      try {
+        merged = await getPlannerMergedFares((cfg as any).ignavStore ?? null, cfg.publicRtStore ?? null, cfg.seenCfg ?? null,
+          r.unconfigured ? null : r.entry, from, destAp, depDate, retDate, cls, now);
+      } catch { merged = undefined; }
+    }
+    const hasMerged = !!merged && Object.keys(merged).length > 0;
+    if (r.unconfigured && !hasMerged) return json(200, { status: "unconfigured", source: IGNAV_SOURCE }, origin, cfg);
+    if (!r.unconfigured && !r.entry && !hasMerged) return json(200, { status: "error", source: IGNAV_SOURCE }, origin, cfg);
+    if (r.unconfigured || !r.entry) return json(200, { status: "ok", source: "Aviasales", checked_at: now.toISOString(), per_airline: {}, suspended: [], merged }, origin, cfg);
     const e = r.entry;
-    if (!e) return json(200, { status: "error", source: IGNAV_SOURCE }, origin, cfg);
     const per: Record<string, unknown> = {};
     for (const f of e.fares) if (f.airline_slug && !per[f.airline_slug]) per[f.airline_slug] = f;
     return json(200, {
+      ...(merged ? { merged } : {}),
       status: e.fares.length ? "ok" : "none", source: IGNAV_SOURCE, checked_at: e.fetched_at, observed_at: e.observed_at, cached: r.cached,
       ttl_h: IGNAV_TTL_H, per_airline: per,
       suspended: e.suspended.map((f) => ({ airline_slug: f.airline_slug, airline_iata: f.airline_iata, pet_suspended: true, price: f.price, currency: f.currency, nonstop: f.nonstop })),

@@ -56,3 +56,9 @@
 
 /* Important information: brick red on sand, overriding the theme charter. */
 html body #gen-flights#gen-flights#gen-flights .pdf-row span.pdf-chip.pdf-unv,html body #gen-flights#gen-flights#gen-flights .pdf-row .pdf-price b,html body #gen-flights#gen-flights#gen-flights .pdf-none,html body #gen-flights#gen-flights#gen-flights .pdf-test{color:#962f24 !important;-webkit-text-fill-color:#962f24 !important;background:#f6efe1 !important;background-color:#f6efe1 !important}
+
+/* Missing flight details occupy the same slots as the times, airports and stops. */
+html body #gen-flights#gen-flights#gen-flights .pdf-row span.pdf-missing{display:inline;background:#f6efe1;color:#962f24 !important;-webkit-text-fill-color:#962f24 !important;border-radius:4px;padding:0 3px;font-weight:400;white-space:normal}
+#gen-flights .pdf-incomplete .pdf-leg-t,#gen-flights .pdf-incomplete .pdf-leg-s{white-space:normal}
+#gen-flights .pdf-row{box-sizing:border-box}
+@media (max-width:600px){#gen-flights .pdf-leg.pdf-incomplete .pdf-leg-c{column-gap:5px}html body #gen-flights#gen-flights#gen-flights .pdf-row span.pdf-missing{font-size:.76rem;padding:0 2px}}
