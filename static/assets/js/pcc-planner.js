@@ -17,6 +17,8 @@
   var PFX = LANG === 'en' ? '' : '/' + LANG;
   var DESTS = ['FR', 'GB', 'JP', 'DE', 'PT', 'CH', 'NL', 'IE', 'GR', 'AT', 'BE', 'SG', 'NZ', 'BR', 'TR'];
   var BADTO = '';
+  /* 01/01/2027: URL airport (from / arr) not offered in the planner lists -> never fall back silently to JFK / CDG. */
+  var BADAP = [];
   var TIERS = ['eco', 'comfort', 'premium'];
   var R = null, AIR = {}, SDX = {};
   var SD_I18N = {
@@ -200,8 +202,11 @@
   var st = { from: 'JFK', arr: 'CDG', to: 'FR', species: 'dog', weight: 6, carrier: 1.5, mode: 'cabin', date: _defDep, retdate: _defRet, titer: '', nights: 7, budget: 'all', cls: 'economy', airline: '' };
   function readQuery() {
     var q = new URLSearchParams(location.search);
+    BADAP = [];
     var f = (q.get('from') || '').toUpperCase(); if (f && (R.origins[f] || DEP[f])) st.from = f;
+    else if (f && /^[A-Z]{3}$/.test(f)) { BADAP.push(f); st.from = ''; }
     var arr = (q.get('arr') || '').toUpperCase(); if (arr && DEP[arr]) { st.arr = arr; st.to = DEP[arr].country || st.to; }
+    else if (arr && /^[A-Z]{3}$/.test(arr)) { BADAP.push(arr); st.arr = ''; }
     var to = (q.get('to') || '').toUpperCase(); if (to === 'UK') to = 'GB';
     if (to && !arr) { var mAp = Object.keys(DEP).find(function (k) { return DEP[k].country === to; }); if (mAp) { st.arr = mAp; st.to = to; } }
     var rd = q.get('retdate') || ''; if (/^\d{4}-\d{2}-\d{2}$/.test(rd)) st.retdate = rd;
@@ -384,6 +389,24 @@
     ['pl2-plan', 'pl2-budget', 'pl2-airlines'].forEach(function (id) { var e = $(id); if (e) { e.hidden = true; e.setAttribute('data-badto', '1'); } });
     var sel = $('pl2-to'); if (sel) sel.value = '';
   }
+  var BADAP_TXT = {
+    en: 'Airport {codes} is not available in the planner yet. Please choose another airport.',
+    fr: 'L’aéroport {codes} n’est pas encore disponible dans le planner. Choisissez un autre aéroport.',
+    es: 'El aeropuerto {codes} aún no está disponible en el planificador. Elija otro aeropuerto.',
+    it: 'L’aeroporto {codes} non è ancora disponibile nel planner. Scegli un altro aeroporto.',
+    de: 'Der Flughafen {codes} ist im Planer noch nicht verfügbar. Bitte wählen Sie einen anderen Flughafen.',
+    ja: '空港 {codes} はまだプランナーに登録されていません。別の空港を選択してください。',
+    ko: '공항 {codes}은(는) 아직 플래너에서 지원되지 않습니다. 다른 공항을 선택해 주세요.'
+  };
+  function showBadAp() {
+    var n = $('pl2-badto');
+    if (!n) { n = document.createElement('p'); n.id = 'pl2-badto'; n.className = 'pl2-badto'; n.setAttribute('role', 'alert'); var f = $('pl2-arr') || $('pl2-to'); if (f && f.parentNode && f.parentNode.parentNode) f.parentNode.parentNode.insertBefore(n, f.parentNode.nextSibling); }
+    n.textContent = (BADAP_TXT[LANG] || BADAP_TXT.en).split('{codes}').join(BADAP.join(', ')); n.hidden = false;
+    n.setAttribute('data-pcc-unknown-airport', BADAP.join(','));
+    ['pl2-plan', 'pl2-budget', 'pl2-airlines'].forEach(function (id) { var e = $(id); if (e) { e.hidden = true; e.setAttribute('data-badto', '1'); } });
+    if (BADAP.length && !$('pl2-from').value) $('pl2-from').value = '';
+    if ($('pl2-arr') && !st.arr) $('pl2-arr').value = '';
+  }
   function render() {
     if (!R) return;
     if (window.PCCGate && window.PCCGate.hold()) return; /* 16/12/2026: result only changes on « Calculer mon plan » (pcc-gen2col.js) */
@@ -393,6 +416,7 @@
     st.from = $('pl2-from').value;
     if ($('pl2-arr')) { st.arr = $('pl2-arr').value; st.to = (DEP[st.arr] && DEP[st.arr].country) || st.to; } else if ($('pl2-to')) { st.to = $('pl2-to').value; }
     if (BADTO) { showBadTo(); return; }
+    if (BADAP.length) { showBadAp(); return; }
     hideBadTo();
     st.date = ($('pl2-date') && $('pl2-date').value) || '';
     st.retdate = ($('pl2-retdate') && $('pl2-retdate').value) || '';
@@ -565,8 +589,9 @@
       ks.forEach(function (k) { fo += '<option value="' + k + '" data-country="' + esc(g) + '" data-country-name="' + esc(groupName(g)) + '">' + esc(depName(k)) + '</option>'; }); /* p13: country for the grouped dropdown */
       if (multi) fo += '</optgroup>';
     });
-    $('pl2-from').innerHTML = fo;
-    if ($('pl2-arr')) $('pl2-arr').innerHTML = fo;
+    var blank = BADAP.length ? '<option value=""></option>' : '';
+    $('pl2-from').innerHTML = blank + fo;
+    if ($('pl2-arr')) $('pl2-arr').innerHTML = blank + fo;
     if ($('pl2-to')) { var dk = Object.keys(DST).sort(function (a, b) { return col.compare(destName(a), destName(b)); }); $('pl2-to').innerHTML = dk.map(function (d) { return '<option value="' + d + '">' + esc(destLabel(d)) + '</option>'; }).join(''); }
   }
   function norm(s) { s = String(s || '').toLowerCase(); try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (e) {} return s; }
@@ -2217,6 +2242,8 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       nc_t: 'No airline operating {from} → {arr} accepts pets in the cabin',
       nc_p: 'The airlines flying this route on your dates only allow pets in checked hold or cargo. Switch to Hold / cargo mode or try a nearby major airport.',
       nc_btn: 'Switch to Hold / cargo',
+      nd_t: 'No domestic airline on {from} → {arr} accepts pets in the cabin',
+      nd_p: 'The only cabin fares found for these dates are connections on foreign airlines, which are not shown on domestic routes. Switch to Hold / cargo mode or try another date.',
       nf_t: 'No commercial flights found for {from} → {arr} on these dates',
       nf_p: 'No scheduled round-trip flights were returned for this airport pair. Try a nearby major hub or different dates.'
     },
@@ -2224,6 +2251,8 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       nc_t: 'Aucune compagnie opérant {from} → {arr} n’accepte les animaux en cabine',
       nc_p: 'Les compagnies desservant cette liaison à vos dates n’autorisent le transport qu’en soute ou en fret. Passez en mode Soute / fret ou essayez un grand aéroport voisin.',
       nc_btn: 'Passer en mode Soute / fret',
+      nd_t: 'Aucune compagnie nationale sur {from} → {arr} n’accepte les animaux en cabine',
+      nd_p: 'Les seuls tarifs cabine trouvés à ces dates sont des correspondances sur des compagnies étrangères, non affichées sur les vols intérieurs. Passez en mode Soute / fret ou essayez une autre date.',
       nf_t: 'Aucun vol commercial trouvé pour {from} → {arr} à ces dates',
       nf_p: 'Aucun aller-retour régulier n’a été trouvé sur cette liaison. Essayez un grand aéroport voisin ou d’autres dates.'
     },
@@ -2231,6 +2260,8 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       nc_t: 'Ninguna aerolínea que opera {from} → {arr} acepta mascotas en cabina',
       nc_p: 'Las aerolíneas en esta ruta solo permiten mascotas en bodega o carga. Cambie a modo Bodega / carga o pruebe un aeropuerto cercano.',
       nc_btn: 'Cambiar a Bodega / carga',
+      nd_t: 'Ninguna aerolínea nacional en {from} → {arr} acepta mascotas en cabina',
+      nd_p: 'Las únicas tarifas en cabina encontradas para estas fechas son conexiones en aerolíneas extranjeras, que no se muestran en rutas nacionales. Cambie a modo Bodega / carga o pruebe otra fecha.',
       nf_t: 'No se encontraron vuelos comerciales para {from} → {arr} en estas fechas',
       nf_p: 'No hay vuelos regulares de ida y vuelta en este par de aeropuertos. Pruebe un aeropuerto principal cercano u otras fechas.'
     },
@@ -2238,6 +2269,8 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       nc_t: 'Nessuna compagnia sulla rotta {from} → {arr} accetta animali in cabina',
       nc_p: 'Le compagnie su questa rotta consentono gli animali solo in stiva o cargo. Passa alla modalità Stiva / cargo o prova un aeroporto vicino.',
       nc_btn: 'Passa a Stiva / cargo',
+      nd_t: 'Nessuna compagnia nazionale sulla rotta {from} → {arr} accetta animali in cabina',
+      nd_p: 'Le uniche tariffe in cabina trovate per queste date sono coincidenze su compagnie straniere, non mostrate sulle rotte nazionali. Passa alla modalità Stiva / cargo o prova un’altra data.',
       nf_t: 'Nessun volo commerciale trovato per {from} → {arr} in queste date',
       nf_p: 'Non risultano voli di andata e ritorno su questa coppia di aeroporti. Prova un grande aeroporto vicino o altre date.'
     },
@@ -2245,6 +2278,8 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       nc_t: 'Keine Fluggesellschaft auf {from} → {arr} erlaubt Haustiere in der Kabine',
       nc_p: 'Die Fluggesellschaften auf dieser Strecke erlauben Haustiere nur im Frachtraum oder als Fracht. Wechseln Sie zu Frachtraum / Cargo oder wählen Sie einen nahen Flughafen.',
       nc_btn: 'Zu Frachtraum / Cargo wechseln',
+      nd_t: 'Keine inländische Fluggesellschaft auf {from} → {arr} erlaubt Haustiere in der Kabine',
+      nd_p: 'Die einzigen Kabinenpreise für diese Daten sind Umsteigeverbindungen ausländischer Fluggesellschaften, die auf Inlandsstrecken nicht angezeigt werden. Wechseln Sie zu Frachtraum / Cargo oder versuchen Sie ein anderes Datum.',
       nf_t: 'Keine Linienflüge für {from} → {arr} an diesen Daten gefunden',
       nf_p: 'Für diese Flughafenverbindung wurden keine Hin- und Rückflüge gefunden. Probieren Sie einen großen Nachbarflughafen oder andere Daten.'
     },
@@ -2252,6 +2287,8 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       nc_t: '{from} → {arr} を運航する航空会社で客室同伴（機内持込）可能な便はありません',
       nc_p: 'この路線を運航する航空会社は貨物室預入または航空貨物のみ対応しています。貨物室モードに切り替えるか、近隣の主要空港をお試しください。',
       nc_btn: '貨物室／貨物モードに切替',
+      nd_t: '{from} → {arr} の国内航空会社で客室同伴（機内持込）可能な会社はありません',
+      nd_p: 'この日程で見つかった客室同伴可能な運賃は外国航空会社の乗り継ぎ便のみで、国内線では表示されません。貨物室／貨物モードに切り替えるか、別の日程をお試しください。',
       nf_t: '指定日程で {from} → {arr} の定期便が見つかりませんでした',
       nf_p: 'この空港間での往復便が確認できませんでした。近隣の主要空港または別の日程をお試しください。'
     },
@@ -2259,6 +2296,8 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       nc_t: '{from} → {arr} 노선 운항사 중 기내 반입을 허용하는 항공사가 없습니다',
       nc_p: '이 노선을 운항하는 항공사는 위탁 수하물(화물칸) 또는 화물 운송만 허용합니다. 화물칸 모드로 전환하거나 인근 주요 공항을 선택해 보세요.',
       nc_btn: '화물칸 / 카고 모드로 전환',
+      nd_t: '{from} → {arr} 국내 항공사 중 기내 반입을 허용하는 항공사가 없습니다',
+      nd_p: '이 날짜에 확인된 기내 반입 가능 요금은 외국 항공사의 경유 일정뿐이며, 국내선에서는 표시되지 않습니다. 화물칸 / 카고 모드로 전환하거나 다른 날짜를 시도해 보세요.',
       nf_t: '선택하신 날짜에 {from} → {arr} 정기 항공편이 없습니다',
       nf_p: '이 공항 조합의 왕복 항공편이 확인되지 않았습니다. 인근 주요 공항이나 다른 날짜를 시도해 보세요.'
     }
@@ -2268,7 +2307,20 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     var LV = liveRes();
     if (!LV) return '';
     var lvOps = LV.per_airline ? Object.keys(LV.per_airline) : [];
-    if (LV.status === 'ok' && lvOps.length > 0 && st.mode === 'cabin') return 'no-cabin';
+    if (LV.status === 'ok' && lvOps.length > 0 && st.mode === 'cabin') {
+      /* 01/01/2027: domestic route where foreign connecting airlines returned by Ignav do have a cabin fare but are hidden
+         (no off-network pollution on domestic routes): say « no domestic airline », not « no airline ». */
+      if (p13Domestic()) {
+        var dcc3 = p13C(originCountry(st.from));
+        var foreignCabin = lvOps.some(function (x) {
+          var f = LV.per_airline[x]; if (!f || !(f.price > 0) || p13DomesticOk(x, dcc3) || !AIR[x]) return false;
+          var c = classifyPair(x); var ca = classAccept(x);
+          return c.cabin !== 'no' && !(ca && ca.state === 'no') && c.bucket !== 'hidden' && c.bucket !== 'unavailable';
+        });
+        if (foreignCabin) return 'no-domestic-cabin';
+      }
+      return 'no-cabin';
+    }
     if (LV.status === 'none' && (!fres || fres.status === 'none')) return 'no-flights';
     return '';
   }
@@ -2281,11 +2333,13 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     }
     var L = ROUTE_STATUS_TXT[LANG] || ROUTE_STATUS_TXT.en;
     var rep = function (s) { return s.split('{from}').join(st.from).split('{arr}').join(st.arr || st.to); };
-    var attr = kind === 'no-cabin' ? 'no-cabin-on-route' : 'no-flights-on-route';
+    var attr = kind === 'no-domestic-cabin' ? 'no-domestic-cabin-on-route' : (kind === 'no-cabin' ? 'no-cabin-on-route' : 'no-flights-on-route');
     var h = '<div class="pl2-rstat" role="status" data-pcc-route-status="' + attr + '">';
-    h += '<p class="pl2-rstat-t">' + esc(rep(kind === 'no-cabin' ? L.nc_t : L.nf_t)) + '</p>';
-    h += '<p class="pl2-rstat-p">' + esc(rep(kind === 'no-cabin' ? L.nc_p : L.nf_p)) + '</p>';
-    if (kind === 'no-cabin') h += '<button type="button" class="pl2-rstat-btn" data-pcc-switch-hold="1">' + esc(L.nc_btn) + '</button>';
+    var tt = kind === 'no-domestic-cabin' ? (L.nd_t || ROUTE_STATUS_TXT.en.nd_t) : (kind === 'no-cabin' ? L.nc_t : L.nf_t);
+    var pp = kind === 'no-domestic-cabin' ? (L.nd_p || ROUTE_STATUS_TXT.en.nd_p) : (kind === 'no-cabin' ? L.nc_p : L.nf_p);
+    h += '<p class="pl2-rstat-t">' + esc(rep(tt)) + '</p>';
+    h += '<p class="pl2-rstat-p">' + esc(rep(pp)) + '</p>';
+    if (kind === 'no-cabin' || kind === 'no-domestic-cabin') h += '<button type="button" class="pl2-rstat-btn" data-pcc-switch-hold="1">' + esc(L.nc_btn) + '</button>';
     h += '</div>';
     var zb = zeroBlockHtml();
     if (zb) h += zb;
@@ -2566,8 +2620,9 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     buildLists();
     readQuery();
     fillSelects();
-    $('pl2-from').value = st.from; if ($('pl2-arr')) $('pl2-arr').value = st.arr; if ($('pl2-to')) $('pl2-to').value = st.to; if ($('pl2-date') && !$('pl2-date').value) $('pl2-date').value = st.date; if ($('pl2-retdate') && !$('pl2-retdate').value) $('pl2-retdate').value = st.retdate;
-    ['pl2-from', 'pl2-arr', 'pl2-to'].forEach(function (id) { var el = $(id); if (el) el.addEventListener('change', function () { st.airline = ''; st.airExplicit = false; st.colPick = []; }); });
+    $('pl2-from').value = st.from; if ($('pl2-arr')) $('pl2-arr').value = st.arr;
+    if (BADAP.length) { if (!st.from) $('pl2-from').value = ''; if ($('pl2-arr') && !st.arr) $('pl2-arr').value = ''; } if ($('pl2-to')) $('pl2-to').value = st.to; if ($('pl2-date') && !$('pl2-date').value) $('pl2-date').value = st.date; if ($('pl2-retdate') && !$('pl2-retdate').value) $('pl2-retdate').value = st.retdate;
+    ['pl2-from', 'pl2-arr', 'pl2-to'].forEach(function (id) { var el = $(id); if (el) el.addEventListener('change', function () { st.airline = ''; st.airExplicit = false; st.colPick = []; if (BADAP.length && $('pl2-from').value && (!$('pl2-arr') || $('pl2-arr').value)) BADAP = []; }); });
     if ($('pl2-to')) $('pl2-to').addEventListener('change', function () { BADTO = ''; }); if ($('pl2-arr')) $('pl2-arr').addEventListener('change', function () { BADTO = ''; });
     /* 16/12/2026: destination search = exact / prefix match only, never a stale or first pick (pcc-dest-search.js) */
     if ($('pl2-to') && (CTX || Object.keys(DST).length > 4) && window.PCCDestSearch) window.PCCDestSearch.attach($('pl2-to'), { lang: LANG, inputClass: 'pl2-search', countries: CTX && CTX.countries, airports: APX && APX.airports, dataUrl: '/assets/data/pcc-dest-aliases.json?v=20261216ds2' });
