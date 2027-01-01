@@ -1006,3 +1006,80 @@ html body .pcmp-mc{display:inline-block!important;padding:.25rem .45rem!importan
 /* 01/01/2027 (Marc): « Chien d'assistance » badge on every ticket card, same pill as Cabin / Hold, navy text on sand */
 html body .pcmp-mode .pcmp-mb.pcmp-sd-badge, html body .pcmp-mb.pcmp-sd-badge { display: inline-block; padding: 1px 6px; border-radius: 999px; background: #f6efe1 !important; border: 1.5px solid #0b2447 !important; color: #0b2447 !important; -webkit-text-fill-color: #0b2447 !important; font-weight: 700; font-size: .7rem; white-space: normal !important; }
 html body .pcmp-mode .pcmp-mb.pcmp-sd-badge.is-check, html body .pcmp-mb.pcmp-sd-badge.is-check { background: #f6efe1 !important; border-color: #962f24 !important; color: #962f24 !important; -webkit-text-fill-color: #962f24 !important; }
+
+
+/* 01/01/2027: assistance-dog comparison — give the translated service rules the full row width */
+.pcmp-mode.pcmp-mode-service :is(.pcmp-mb, .pcmp-mc, .pcmp-mode-exact) {
+  border-radius: 7px !important; white-space: normal !important; max-width: 100%;
+}
+html:root:root body main :is(#pl2-app, #gen-out) .pcmp-mode.pcmp-mode-service .pcmp-mc {
+  border-radius: 7px !important; background: #f6efe1 !important;
+  color: #962f24 !important; -webkit-text-fill-color: #962f24 !important;
+}
+@media screen and (min-width: 1024px) {
+  html:root:root body main#main :is(#pl2-app#pl2-app#pl2-app, #gen-out#gen-out#gen-out) .pcmp-wrap.pcmp-rows table.pcmp-rt.pcmp-rt-service,
+  html:root:root body main#main :is(#pl2-app#pl2-app#pl2-app, #gen-out#gen-out#gen-out) .pcmp-wrap.pcmp-rows table.pcmp-rt.pcmp-rt-service > tbody {
+    display: block !important; width: 100% !important; min-width: 0 !important; max-width: 100% !important;
+  }
+  html:root:root body main#main :is(#pl2-app#pl2-app#pl2-app, #gen-out#gen-out#gen-out) .pcmp-wrap.pcmp-rows table.pcmp-rt.pcmp-rt-service > thead {
+    display: none !important;
+  }
+  html:root:root body main#main :is(#pl2-app#pl2-app#pl2-app, #gen-out#gen-out#gen-out) .pcmp-wrap.pcmp-rows table.pcmp-rt.pcmp-rt-service > tbody > tr.pcmp-arow {
+    display: grid !important;
+    grid-template-columns: 1.25fr 1.2fr .85fr 1.15fr .95fr 1.2fr;
+    align-items: stretch; gap: 6px; padding: 8px; margin: 0 0 8px;
+    background: var(--cct, #f6efe1) !important;
+    border: 1px solid color-mix(in srgb, var(--cc, #0b2447) 45%, #fff) !important;
+    border-left: 5px solid var(--cc, #0b2447) !important; border-radius: 10px;
+    box-sizing: border-box;
+  }
+  html:root:root body main#main :is(#pl2-app#pl2-app#pl2-app, #gen-out#gen-out#gen-out) .pcmp-wrap.pcmp-rows table.pcmp-rt.pcmp-rt-service > tbody > tr.pcmp-arow > * {
+    display: block !important; position: static !important; width: auto !important;
+    min-width: 0 !important; max-width: 100% !important; box-sizing: border-box !important;
+    padding: 6px !important; border: 0 !important; border-radius: 6px !important;
+    overflow-wrap: normal; white-space: normal;
+  }
+  html:root:root body main#main :is(#pl2-app#pl2-app#pl2-app, #gen-out#gen-out#gen-out) .pcmp-wrap.pcmp-rows table.pcmp-rt.pcmp-rt-service > tbody > tr.pcmp-arow > td.pcmp-td-mode {
+    grid-column: 1 / -1; grid-row: 1;
+    background: #f6efe1 !important; border: 1px solid #e6d3b3 !important;
+  }
+  html:root:root body main#main :is(#pl2-app#pl2-app#pl2-app, #gen-out#gen-out#gen-out) .pcmp-wrap.pcmp-rows .pcmp-rt-service td[data-sd-label]::before {
+    content: attr(data-sd-label); display: block; margin-bottom: 4px;
+    color: #0b2447; -webkit-text-fill-color: #0b2447;
+    font-size: .72rem; font-weight: 800; line-height: 1.3;
+  }
+  html:root:root body main#main :is(#pl2-app#pl2-app#pl2-app, #gen-out#gen-out#gen-out) .pcmp-wrap.pcmp-rows .pcmp-rt-service .pcmp-mode {
+    display: flex !important; flex-direction: row !important; flex-wrap: wrap !important;
+    align-items: center; gap: 6px; width: 100% !important; max-width: 100% !important;
+  }
+  html:root:root body main#main :is(#pl2-app#pl2-app#pl2-app, #gen-out#gen-out#gen-out) .pcmp-wrap.pcmp-rows .pcmp-rt-service .pcmp-mode :is(.pcmp-mb,.pcmp-mc,.pcmp-mode-exact) {
+    width: fit-content !important; max-width: 100% !important; border-radius: 7px !important;
+    font-size: .78rem !important; line-height: 1.4 !important;
+  }
+  html:root:root body main#main :is(#pl2-app#pl2-app#pl2-app, #gen-out#gen-out#gen-out) .pcmp-wrap.pcmp-rows .pcmp-rt-service .pcmp-cache-note {
+    position: static !important; width: auto !important; max-width: 100% !important;
+    white-space: normal !important; display: block;
+  }
+  html:root:root body main#main #gen-out#gen-out#gen-out#gen-out .pcmp-wrap.pcmp-rows.is-pro table.pcmp-rt.pcmp-rt-service > tbody > tr.pcmp-arow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media screen {
+  html:root:root body main#main :is(#pl2-app#pl2-app#pl2-app, #gen-out#gen-out#gen-out) :is(.pcmp-rt-service, .pcmp-cards:has(.pcmp-mode-service), .pcmp-card:has(.pcmp-mode-service)) a.pcmp-cta,
+  html:root:root body main#main :is(#pl2-app#pl2-app#pl2-app, #gen-out#gen-out#gen-out) :is(.pcmp-rt-service, .pcmp-cards:has(.pcmp-mode-service), .pcmp-card:has(.pcmp-mode-service)) a.pcmp-cta2 {
+    background: #f6efe1 !important; background-image: none !important;
+    color: #0b2447 !important; -webkit-text-fill-color: #0b2447 !important;
+    border: 1.5px solid #0b2447 !important; border-radius: 7px !important;
+    white-space: normal !important; text-align: center; box-sizing: border-box;
+  }
+  html:root:root body main#main :is(#pl2-app#pl2-app#pl2-app, #gen-out#gen-out#gen-out) :is(.pcmp-rt-service, .pcmp-card:has(.pcmp-mode-service)) :is(a.pcmp-cta, a.pcmp-cta2) * {
+    color: #0b2447 !important; -webkit-text-fill-color: #0b2447 !important;
+  }
+}
+@media screen and (min-width:1024px) {
+ html:root:root body main#main :is(#pl2-app#pl2-app#pl2-app, #gen-out#gen-out#gen-out) .pcmp-rt-service .pcmp-air :is(.pcmp-title,.pcmp-name,.pcmp-name *),
+ html:root:root body main#main :is(#pl2-app#pl2-app#pl2-app, #gen-out#gen-out#gen-out) .pcmp-rt-service .pcmp-air {
+   white-space:normal !important; overflow:visible !important; text-overflow:clip !important; max-width:100% !important;
+ }
+}

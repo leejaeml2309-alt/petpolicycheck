@@ -41,7 +41,9 @@
     var c = route.cloneNode(true), tn = [].slice.call(c.childNodes).filter(function (n) { return n.nodeType === 3 && n.nodeValue.indexOf(' · ') >= 0; }).pop();
     if (tn) {
       var parts = tn.nodeValue.split(' · ');
-      while (parts.length >= 2 && (/\d\s*kg\s*$/.test(parts[parts.length - 1].trim()) || MODES.indexOf(parts[parts.length - 1].trim()) >= 0)) parts.pop();
+      var svcBtn = d.querySelector('#pl2-mode button[aria-pressed="true"][data-v="service"]');
+      var svcLabel = svcBtn ? svcBtn.textContent.replace(/\s+/g, ' ').trim() : '';
+      while (parts.length >= 2 && (/\d\s*kg\s*$/.test(parts[parts.length - 1].trim()) || MODES.indexOf(parts[parts.length - 1].trim()) >= 0 || (svcLabel && parts[parts.length - 1].trim() === svcLabel))) parts.pop();
       tn.nodeValue = parts.join(' · ');
     }
     return c.innerHTML.replace(/\s+$/, '');
@@ -166,7 +168,8 @@
     var wkg = (d.getElementById('pl2-w') || {}).value || '';
     var h = '<h2 class="pcc-sec-h">' + esc(T.summary) + '</h2><dl class="pcc-sum-grid">';
     h += '<div><dt>' + esc(T.route) + '</dt><dd>' + (route ? routeHtml(route) : '') + '</dd></div>';
-    h += '<div><dt>' + esc(T.pet) + '</dt><dd>' + esc(txt(petBtn)) + (wkg ? ' · ' + esc(wkg) + ' kg' : '') + '</dd></div>';
+    var isService = !!(modeBtn && modeBtn.getAttribute('data-v') === 'service');
+    h += '<div><dt>' + esc(T.pet) + '</dt><dd>' + (isService ? esc(txt(modeBtn)) : esc(txt(petBtn)) + (wkg ? ' · ' + esc(wkg) + ' kg' : '')) + '</dd></div>';
     h += '<div><dt>' + esc(T.mode) + '</dt><dd>' + esc(txt(modeBtn)) + '</dd></div>';
     if (clsBtn && modeBtn && d.getElementById('pl2-mode').querySelector('button[aria-pressed="true"][data-v="cabin"]')) h += '<div><dt>' + esc(T.cls) + '</dt><dd>' + esc(txt(clsBtn)) + '</dd></div>';
     /* 17/12/2026 (Marc via Manager): the summary keeps the route only (no airline, no amount); the airline comparison right below carries every price */

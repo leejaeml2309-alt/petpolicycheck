@@ -134,6 +134,11 @@
     }
   };
   function sdT() { return SD_I18N[LANG] || SD_I18N.en; }
+  var SDTR = {};
+  function sdVal(v) {
+    var t0 = LANG !== 'en' && SDTR[LANG] && SDTR[LANG][v];
+    return (t0 || v || '').replace(/\[\[|\]\]/g, function () { return ''; });
+  }
   function sdCountryWarn(code) {
     var L = sdT(), m = { GB: L.uk, UK: L.uk, IE: L.ie, AU: L.au, NZ: L.nz, JP: L.jp, US: L.us, HI: L.us, AE: L.ae };
     return m[code] || '';
@@ -419,7 +424,7 @@
     var best = okRows.filter(function (r) { return r.fee; })[0] || okRows[0] || rows.filter(function (r) { return r.v === 'check' && r.fee; })[0] || rows.filter(function (r) { return r.v === 'check'; })[0] || null;
     if (best) rows = [best].concat(rows.filter(function (r) { return r !== best; }));
     var country = CUR.legacy ? t('c.' + st.to) : destName(st.to);
-    $('pl2-route').innerHTML = '<b>' + esc(st.from) + ' → ' + esc(arr.iata) + '</b> · ' + esc(country) + ' · ' + esc(t(st.species)) + ' ' + kg(st.weight) + ' kg · ' + esc(t('mode.' + st.mode));
+    $('pl2-route').innerHTML = '<b>' + esc(st.from) + ' → ' + esc(arr.iata) + '</b> · ' + esc(country) + ' · ' + (st.mode === 'service' ? esc(t('mode.service')) : esc(t(st.species)) + ' ' + kg(st.weight) + ' kg' + ' · ' + esc(t('mode.' + st.mode)));
 
     var h = '<table class="pl2-tbl pl2-air"><thead><tr><th>' + esc(t('col.airline')) + '</th><th>' + esc(t('col.verdict')) + '</th><th>' + esc(t('col.why')) + '</th><th>' + esc(plannerFeeLabel()) + '</th></tr></thead><tbody>';
     rows.forEach(function (r) {
@@ -648,7 +653,7 @@
     });
     var dn = destName(st.to), dep = DEP[st.from], dst = DST[st.to];
     var depCity = R.origins[st.from] ? R.origins[st.from].city : (dep && dep.city ? (dep.city[LANG] || dep.city.en) : '');
-    $('pl2-route').innerHTML = '<b translate="no">' + esc(st.from) + '</b>' + (depCity && depCity !== st.from ? ' · ' + esc(depCity) : '') + ' → ' + esc(dn) + ' · ' + esc(t(st.species)) + ' ' + kg(st.weight) + ' kg';
+    $('pl2-route').innerHTML = '<b translate="no">' + esc(st.from) + '</b>' + (depCity && depCity !== st.from ? ' · ' + esc(depCity) : '') + ' → ' + esc(dn) + ' · ' + (st.mode === 'service' ? esc(t('mode.service')) : esc(t(st.species)) + ' ' + kg(st.weight) + ' kg');
     var D = R.destinations && R.destinations[st.to];
     var entry = D && D.entry && D.entry[st.species];
     var links = [];
@@ -1989,8 +1994,8 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
         critical.push(Lsd.to_verify);
       } else {
         allowed.push(Lsd.accepted);
-        if (sdRec.advance_notice) allowed.push(Lsd.notice + sdRec.advance_notice);
-        if (sdRec.forms_required && sdRec.forms_required.length) allowed.push(Lsd.forms + sdRec.forms_required.slice(0, 2).join(' · '));
+        if (sdRec.advance_notice) allowed.push(Lsd.notice + sdVal(sdRec.advance_notice));
+        if (sdRec.forms_required && sdRec.forms_required.length) allowed.push(Lsd.forms + sdRec.forms_required.slice(0, 2).map(sdVal).join(' · '));
       }
       var cwDest = sdCountryWarn(st.to);
       if (cwDest) critical.push(cwDest);
@@ -2383,8 +2388,8 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   }
   function getJSON(u) { return fetch(u, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); }); }
   function getOpt(u) { return getJSON(u).catch(function () { return null; }); }
-  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20270101jetblue3'), getJSON('/airlines/data/compare-airlines.json?v=20270101jetblue3'), getOpt('/assets/data/pcc-airports.json?v=20261226ma1'), getOpt('/assets/data/pcc-countries.json?v=20261226ma1'), getOpt('/assets/data/pcc-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-country-airlines.json?v=igdc72dc0810'), Promise.all([loadDirect(), getOpt('/assets/data/pcc-ignav-routes.json?v=igc1df046c19'), getOpt('/assets/data/pcc-dest-aliases.json?v=20261216ds2')]).then(function (v) { IRX = v[1]; if (v[2] && Array.isArray(v[2].metros)) DIRECT_METROS = v[2].metros.map(function (m) { return m.airports || []; }).filter(function (a) { return a.length > 1; }); return v[0]; }), getOpt('/assets/data/pcc-departure-countries.json?v=20261226a100'), getOpt('/assets/data/pcc-airport-operators.json?v=20261215p20'), getOpt('/assets/data/cabin-class.json?v=20261226a100'), getOpt('/assets/data/airline-zones.json?v=20270101jetblue3'), getOpt('/assets/data/pcc-fx-rates.json?v=20261217c3'), getOpt('/assets/data/pcc-service-dogs.json?v=20270101sd1')]).then(function (x) {
-    if (x[x.length - 1] && Array.isArray(x[x.length - 1].airlines)) x[x.length - 1].airlines.forEach(function (s) { SDX[s.slug] = s; });
+  Promise.all([getJSON('/assets/data/pcc-fees-rules.json?v=20270101jetblue3'), getJSON('/airlines/data/compare-airlines.json?v=20270101jetblue3'), getOpt('/assets/data/pcc-airports.json?v=20261226ma1'), getOpt('/assets/data/pcc-countries.json?v=20261226ma1'), getOpt('/assets/data/pcc-airlines.json?v=20261226a100'), getOpt('/assets/data/pcc-country-airlines.json?v=igdc72dc0810'), Promise.all([loadDirect(), getOpt('/assets/data/pcc-ignav-routes.json?v=igc1df046c19'), getOpt('/assets/data/pcc-dest-aliases.json?v=20261216ds2')]).then(function (v) { IRX = v[1]; if (v[2] && Array.isArray(v[2].metros)) DIRECT_METROS = v[2].metros.map(function (m) { return m.airports || []; }).filter(function (a) { return a.length > 1; }); return v[0]; }), getOpt('/assets/data/pcc-departure-countries.json?v=20261226a100'), getOpt('/assets/data/pcc-airport-operators.json?v=20261215p20'), getOpt('/assets/data/cabin-class.json?v=20261226a100'), getOpt('/assets/data/airline-zones.json?v=20270101jetblue3'), getOpt('/assets/data/pcc-fx-rates.json?v=20261217c3'), getOpt('/assets/data/pcc-service-dogs.json?v=20270101sd3')]).then(function (x) {
+    if (x[x.length - 1] && Array.isArray(x[x.length - 1].airlines)) { SDTR = x[x.length - 1].translations || {}; x[x.length - 1].airlines.forEach(function (s) { SDX[s.slug] = s; }); }
     CAX = x[5]; DRX = x[6]; DPX = x[7]; CLX = x[9]; ZNX = x[10]; OPX = x[8]; if (window.PCCAirlineFilter.setZones) window.PCCAirlineFilter.setZones(ZNX);
     R = x[0]; APX = x[2]; CTX = x[3]; ALX = x[4];
     if (window.PCCCompare && window.PCCCompare.setFx) window.PCCCompare.setFx(x[x.length - 2]);

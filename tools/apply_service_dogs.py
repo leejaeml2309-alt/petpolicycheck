@@ -131,7 +131,7 @@ I18N = {
         "r_forms": "Erforderliche Formulare",
         "r_notice": "Anmeldefrist",
         "r_docs": "Erforderliche Dokumente",
-        "r_limits": "Limits & Kabinenregeln",
+        "r_limits": "Grenzwerte & Kabinenregeln",
         "r_fees": "Gebühren",
         "r_trainee": "Assistenzhunde in Ausbildung",
         "r_countries": "Länder- & Streckenbeschränkungen",
@@ -268,6 +268,33 @@ def protect_terms(text: str) -> str:
     esc = html.escape(text)
     return NO_TRANSLATE_RX.sub(r'<span translate="no">\1</span>', esc)
 
+TRANSLATIONS_PATH = os.path.join(ROOT, "tools", "service_dogs_translations.json")
+with open(TRANSLATIONS_PATH, encoding="utf-8") as _f:
+    VALUE_TRANSLATIONS = json.load(_f)
+MARK_RX = re.compile(r"\[\[(.+?)\]\]")
+
+def translated_value(text, lang):
+    """Return a value in the page language. [[...]] marks official form names and brands."""
+    if not text or lang == "en":
+        return text
+    table = VALUE_TRANSLATIONS.get(lang, {})
+    if text not in table:
+        raise ValueError(f"Missing {lang} translation for service-dog value: {text}")
+    return table[text]
+
+def render_value(text, lang):
+    value = translated_value(text, lang)
+    if not value:
+        return protect_terms(value or "")
+    out = []
+    pos = 0
+    for m in MARK_RX.finditer(value):
+        out.append(protect_terms(value[pos:m.start()]))
+        out.append('<span translate="no">' + html.escape(m.group(1)) + '</span>')
+        pos = m.end()
+    out.append(protect_terms(value[pos:]))
+    return "".join(out)
+
 def render_block(rec: dict, lang: str) -> str:
     L = I18N.get(lang, I18N["en"])
     date = rec.get("checked_date", "2027-01-01")
@@ -295,7 +322,7 @@ def render_block(rec: dict, lang: str) -> str:
         psd_val = L["na"]
         esa_val = L["na"]
         forms_val = L["na"]
-        notice_val = rec.get("advance_notice", L["na"])
+        notice_val = render_value(rec["advance_notice"], lang) if rec.get("advance_notice") else html.escape(L["na"])
         docs_val = L["na"]
         limits_val = L["na"]
         fees_val = L["na"]
@@ -307,7 +334,7 @@ def render_block(rec: dict, lang: str) -> str:
         forms_val = html.escape(L["to_verify"])
         notice_val = html.escape(L["to_verify"])
         docs_val = html.escape(L["to_verify"])
-        limits_val = protect_terms(rec.get("seating_and_size", "")) + " " + protect_terms(rec.get("restraint_required", ""))
+        limits_val = render_value(rec.get("seating_and_size", ""), lang) + " " + render_value(rec.get("restraint_required", ""), lang)
         fees_val = html.escape(L["to_verify"])
         trainee_val = html.escape(L["to_verify"])
     else:
@@ -331,18 +358,18 @@ def render_block(rec: dict, lang: str) -> str:
             esa_val = html.escape(L["not_pub"])
 
         forms = rec.get("forms_required") or []
-        forms_val = " · ".join(protect_terms(x) for x in forms) if forms else html.escape(L["not_pub"])
-        notice_val = protect_terms(rec.get("advance_notice") or L["to_verify"])
+        forms_val = " · ".join(render_value(x, lang) for x in forms) if forms else html.escape(L["not_pub"])
+        notice_val = render_value(rec["advance_notice"], lang) if rec.get("advance_notice") else protect_terms(L["to_verify"])
         docs = rec.get("documents_required") or []
-        docs_val = " · ".join(protect_terms(x) for x in docs) if docs else html.escape(L["not_pub"])
+        docs_val = " · ".join(render_value(x, lang) for x in docs) if docs else html.escape(L["not_pub"])
 
         lim_parts = []
         if rec.get("max_dogs"):
             lim_parts.append(html.escape(L["max_dogs"].format(n=rec["max_dogs"])))
         if rec.get("seating_and_size"):
-            lim_parts.append(protect_terms(rec["seating_and_size"]))
+            lim_parts.append(render_value(rec.get("seating_and_size", ""), lang))
         if rec.get("restraint_required"):
-            lim_parts.append(protect_terms(rec["restraint_required"]))
+            lim_parts.append(render_value(rec.get("restraint_required", ""), lang))
         limits_val = " · ".join(lim_parts)
 
         fees_val = f'<strong>{html.escape(L["free"])}</strong>'
@@ -357,7 +384,7 @@ def render_block(rec: dict, lang: str) -> str:
     # Country restrictions
     cr = rec.get("country_restrictions") or []
     if cr:
-        cr_items = "".join(f'<li>{protect_terms(c)}</li>' for c in cr)
+        cr_items = "".join(f'<li>{render_value(c, lang)}</li>' for c in cr)
         cr_val = f'<ul class="pcc-sd-list pcc-sd-imp">{cr_items}</ul>'
     else:
         cr_val = html.escape(L["not_pub"])
@@ -371,7 +398,7 @@ def render_block(rec: dict, lang: str) -> str:
 
     extra_note = ""
     if rec.get("notes"):
-        extra_note = f'<p class="pcc-sd-note">{protect_terms(rec["notes"])}</p>'
+        extra_note = f'<p class="pcc-sd-note">{render_value(rec.get("notes", ""), lang)}</p>'
 
     rows = [
         (L["r_sd"], sd_val),

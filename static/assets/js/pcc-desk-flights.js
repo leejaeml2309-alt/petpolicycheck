@@ -66,7 +66,7 @@ function sdChip(f){
   if(r.status!=='verified')return '<span class="pdf-chip pdf-sd-badge pdf-sd-check" data-sd="check">'+esc(t('sdCheck'))+'</span>';
   return '';
 }
-try{fetch('/assets/data/pcc-service-dogs.json?v=20270101sd2').then(function(r){return r.ok?r.json():null;}).then(function(j){if(!j||!Array.isArray(j.airlines))return;SDF={};j.airlines.forEach(function(a){SDF[a.slug]=a;});render();}).catch(function(){});}catch(e){}
+try{fetch('/assets/data/pcc-service-dogs.json?v=20270101sd3').then(function(r){return r.ok?r.json():null;}).then(function(j){if(!j||!Array.isArray(j.airlines))return;SDF={};j.airlines.forEach(function(a){SDF[a.slug]=a;});render();}).catch(function(){});}catch(e){}
 function policy(f){
   var c=window.PCCDeskFlightCtx?window.PCCDeskFlightCtx():null;
   if(!f.airline_slug||!c||!c.policy)return {verified:false,allowed:false};

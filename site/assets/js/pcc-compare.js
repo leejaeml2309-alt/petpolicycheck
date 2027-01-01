@@ -1056,7 +1056,7 @@
     });
   }
   try {
-    fetch('/assets/data/pcc-service-dogs.json?v=20270101sd2', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    fetch('/assets/data/pcc-service-dogs.json?v=20270101sd3', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !Array.isArray(j.airlines)) return;
       SDX_C = {}; j.airlines.forEach(function (a) { SDX_C[a.slug] = a; });
       window.PCC_SERVICE_DOGS_MAP = SDX_C;
@@ -1074,7 +1074,14 @@
     var T = lab(M.lang), cb = c.cabin || {}, h = c.head || {};
     var badges = (cb.allowed || []).map(function (a) {
       var txt = String(a), tip = txt, k = txt.indexOf(' (');
-      if (k > 0) txt = txt.slice(0, k);
+      if (k > 0 && c.modeExact !== 'service') txt = txt.slice(0, k);
+      if (c.modeExact === 'service') {
+        var official = ['US DOT Service Animal Relief Attestation Form','US DOT Service Animal Air Transportation Form','US DOT Relief Attestation Form','CDC Dog Import Form'];
+        var safe = esc(txt);
+        official.forEach(function(name){ safe = safe.split(esc(name)).join('@@SD' + official.indexOf(name) + '@@'); });
+        official.forEach(function(name,i){ safe = safe.split('@@SD' + i + '@@').join('<span translate="no">' + esc(name) + '</span>'); });
+        return '<span class="pcmp-mb pcmp-sd-detail' + mbKind(txt) + '" title="' + esc(tip) + '">' + safe + '</span>';
+      }
       return '<span class="pcmp-mb' + mbKind(txt) + '" title="' + esc(tip) + '">' + esc(txt) + '</span>';
     });
     if (!badges.length && h.accText) badges.push('<span class="pcmp-mb' + mbKind(String(h.accText)) + '">' + esc(h.accText) + '</span>');
@@ -1085,7 +1092,7 @@
     if (h.overWeight) crit.unshift('<span class="pcmp-mc">' + esc(h.overReason || T.over_s) + '</span>');
     /* p14: exact transport mode (Cabin + Hold / Cabin only / Hold only) on the 0-fare table */
     var ex = (M.nofare || c.modeExact === 'service') && c.modeExact ? '<span class="pcmp-mode-exact">' + esc(T['m_' + c.modeExact] || '') + '</span>' : '';
-    return '<div class="pcmp-mode">' + ex + badges.join(' ') + (crit.length ? '<span class="pcmp-mcrit">' + crit.join(M.pro ? ' · ' : ' ') + '</span>' : '') + '</div>';
+    return '<div class="pcmp-mode' + (c.modeExact === 'service' ? ' pcmp-mode-service' : '') + '">' + ex + badges.join(' ') + (crit.length ? '<span class="pcmp-mcrit">' + crit.join(M.pro ? ' · ' : ' ') + '</span>' : '') + '</div>';
   }
   function airCell(M, c, i) {
     var T = lab(M.lang), h = c.head || {};
@@ -1281,13 +1288,15 @@
     h += '<div class="pcmp-crit-banner" role="note">' + esc(T.crit_book) + '</div>';
     if (M.nofare && !M.pro) h += '<div class="pcmp-nf-banner" role="note">' + esc(T.nf_banner) + '</div>';
     var kind = M.pro ? ' is-pro' : ' is-pub';
-    h += '<div class="pcmp-wrap pcmp-rows' + kind + '"><table class="pcmp-t pcmp-rt" data-rows="' + C.length + '"><thead><tr>' +
+    var svcRows = C.some(function (c) { return c.modeExact === 'service'; });
+    h += '<div class="pcmp-wrap pcmp-rows' + kind + '"><table class="pcmp-t pcmp-rt' + (svcRows ? ' pcmp-rt-service' : '') + '" data-rows="' + C.length + '"><thead><tr>' +
       '<th scope="col">' + esc(T.r_head) + '</th><th scope="col">' + esc(T.h_mode) + '</th><th scope="col">' + esc(T.h_ticket) + '</th><th scope="col">' + esc(feeRowLabel) + '</th>' +
       '<th scope="col">' + esc(T.h_fees) + '</th><th scope="col">' + esc(T.total) + '</th><th scope="col"><span class="pcmp-sr">' + esc(T.h_link) + '</span></th></tr></thead><tbody>';
     C.forEach(function (c, i) {
+      function labAttr(v) { return svcRows ? ' data-sd-label="' + esc(v) + '"' : ''; }
       h += '<tr class="pcmp-arow pcmp-c' + (i % 6 + 1) + '" data-slug="' + esc(c.slug) + '"><th scope="row" class="pcmp-td-air">' + airCell(M, c, i) + '</th>' +
-        '<td class="pcmp-td-mode">' + modeCell(M, c) + '</td><td class="pcmp-td-tk">' + tkCell(M, c) + '</td><td class="pcmp-td-fee">' + feeCell2(M, c) + '</td>' +
-        '<td class="pcmp-td-fees">' + feesCell(M, c, tt[i]) + '</td><td class="pcmp-td-tot pcmp-tot-r">' + totCell(M, tt[i]) + '</td><td class="pcmp-td-cta">' + ctaCell(M, c) + '</td></tr>';
+        '<td class="pcmp-td-mode">' + modeCell(M, c) + '</td><td class="pcmp-td-tk"' + labAttr(T.h_ticket) + '>' + tkCell(M, c) + '</td><td class="pcmp-td-fee"' + labAttr(feeRowLabel) + '>' + feeCell2(M, c) + '</td>' +
+        '<td class="pcmp-td-fees"' + labAttr(T.h_fees) + '>' + feesCell(M, c, tt[i]) + '</td><td class="pcmp-td-tot pcmp-tot-r"' + labAttr(T.total) + '>' + totCell(M, tt[i]) + '</td><td class="pcmp-td-cta"' + (svcRows ? ' data-sd-label=""' : '') + '>' + ctaCell(M, c) + '</td></tr>';
     });
     h += '</tbody></table></div>';
     // mobile cards

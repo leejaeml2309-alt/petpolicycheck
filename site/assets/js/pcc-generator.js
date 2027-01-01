@@ -131,9 +131,10 @@ function p13FilterDomestic(P){
   return {direct:P.direct.filter(ok),unconfirmed:P.unconfirmed.filter(ok),info:P.info,serves:P.serves,covered:P.covered};
 }
 /* 01/01/2027 (Marc): Pet Desk Pro « Assistance dog » mode. Data: /assets/data/pcc-service-dogs.json */
-var SDG={};
-(function(){try{fetch(BASE+'assets/data/pcc-service-dogs.json?v=20270101sd2').then(function(r){return r.ok?r.json():null;}).then(function(j){
-  if(!j||!Array.isArray(j.airlines))return;j.airlines.forEach(function(a){SDG[a.slug]=a;});
+var SDG={},SDGTR={};
+function sdGVal(v){var z=DL!=='en'&&SDGTR[DL]&&SDGTR[DL][v];return (z||v||'').replace(/\[\[|\]\]/g,'');}
+(function(){try{fetch(BASE+'assets/data/pcc-service-dogs.json?v=20270101sd3').then(function(r){return r.ok?r.json():null;}).then(function(j){
+  if(!j||!Array.isArray(j.airlines))return;SDGTR=j.translations||{};j.airlines.forEach(function(a){SDG[a.slug]=a;});
   try{if(S&&S.mode==='service'){renderAirlines();}}catch(e){}
   try{document.dispatchEvent(new CustomEvent('pcc-desk-flights'));}catch(e){}
 }).catch(function(){});}catch(e){}})();
@@ -281,7 +282,7 @@ function renderAirlines(){
     h+='<p class="gen-unavail" data-airline-unavailable="'+esc(x)+'"><b>'+akHtml(airlineLabelRaw(x))+'</b>: '+esc(note)+'</p>';});
   /* 16/12/2026 missing-prices fix: say why the list is empty (no documented airline for the country vs none accepts in this mode/class) */
   box.innerHTML=h||(G.raw?'<p class="gen-empty">'+esc(t('gen_none_mode'))+'</p>':'<p class="gen-empty"><b>'+esc(t('gen_unv_title'))+'</b> '+esc(t('gen_no_airlines',{country:cname(S.to)}))+'</p>');
-  $('#gen-air-lead').textContent=t('gen_air_lead',{pet:t(S.pet==='cat'?'gen_pet_cat_l':'gen_pet_dog_l'),route:routeTxt})+' · '+t('gen_total_w',{kg:Math.round((S.weight+S.crate)*10)/10});
+  $('#gen-air-lead').textContent=sdSvc()?(t('gen_air_lead',{pet:({en:'Assistance dog',fr:'Chien d’assistance',es:'Perro de asistencia',de:'Assistenzhund',it:'Cane da assistenza',ja:'補助犬',ko:'보조견'}[DL]||'Assistance dog'),route:routeTxt})):(t('gen_air_lead',{pet:t(S.pet==='cat'?'gen_pet_cat_l':'gen_pet_dog_l'),route:routeTxt})+' · '+t('gen_total_w',{kg:Math.round((S.weight+S.crate)*10)/10}));
   var all=$('#gen-all-air');if(all&&all.parentNode)all.parentNode.hidden=false; /* p12: shown again, wired to the comparison (all airlines vs top 6) */
 }
 /* lot7 conditional Passport texts (desk-texts.json, Traducteur-reviewed) */
@@ -585,7 +586,7 @@ function cmpModel(slug,M,G){
      var sd=SDG[slug],Ls=sdGT(),unv=!sd||sd.status==='non_verifie'||sd.accepts_service_dogs!==true;
      fee=unv?{state:'unverified',text:Ls.to_verify}:{state:'verified',usd:[0,0],rt:true,text:Ls.free};
      allowed=[];critical=[];
-     if(unv)critical.push(Ls.to_verify);else{allowed.push(Ls.accepted);if(sd.advance_notice)allowed.push(Ls.notice+sd.advance_notice);if(sd.forms_required&&sd.forms_required.length)allowed.push(Ls.forms+sd.forms_required.slice(0,2).join(' · '));}
+     if(unv)critical.push(Ls.to_verify);else{allowed.push(Ls.accepted);if(sd.advance_notice)allowed.push(Ls.notice+sdGVal(sd.advance_notice));if(sd.forms_required&&sd.forms_required.length)allowed.push(Ls.forms+sd.forms_required.slice(0,2).map(sdGVal).join(' · '));}
      cabin={allowed:allowed,critical:critical};
      head.overWeight=false;head.overReason='';head.weight='';if(head.url)head.url=head.url.split('#')[0]+'#service-dogs';
      modeExact='service';

@@ -2365,3 +2365,27 @@ html:root body.pcc2-theme.pcc2-l3 main#main section.pcc-sd-section .pcc-sd-alert
   color: #962f24 !important;
   -webkit-text-fill-color: #962f24 !important;
 }
+
+/* Official form names inside important information keep the brick-red text of their parent */
+html:root:root body.pcc2-theme.pcc2-l3 main#main#main section#service-dogs.pcc-sd-section .pcc-sd-imp span[translate="no"],
+html:root:root body.pcc2-theme.pcc2-l3 main#main#main section#service-dogs.pcc-sd-section .pcc-sd-alert span[translate="no"] {
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+}
+
+/* Keep the translated assistance-dog table inside the mobile screen */
+@media (max-width:640px) {
+  html body #service-dogs .pcc-sd-wrap .pcc-sd-tbl { width:100% !important; min-width:0 !important; table-layout:fixed !important; }
+  html body #service-dogs .pcc-sd-wrap .pcc-sd-tbl thead th:first-child,
+  html body #service-dogs .pcc-sd-wrap .pcc-sd-tbl tbody th { width:36% !important; min-width:0 !important; }
+  html body #service-dogs .pcc-sd-wrap .pcc-sd-tbl :is(th,td,td *) { box-sizing:border-box; overflow-wrap:break-word; word-break:normal; hyphens:auto; }
+  html body #service-dogs .pcc-sd-wrap .pcc-sd-tbl thead th { padding:.5rem .55rem; }
+}
+
+@media (max-width:640px) {
+ html[lang^="de"] body #service-dogs#service-dogs .pcc-sd-wrap .pcc-sd-tbl thead th:first-child,
+ html[lang^="de"] body #service-dogs#service-dogs .pcc-sd-wrap .pcc-sd-tbl tbody th { width:46% !important; }
+}
+@media (max-width:359px) {
+ html[lang^="de"] body #service-dogs#service-dogs .pcc-sd-wrap .pcc-sd-tbl tbody th { width:48% !important; font-size:.78rem; padding-left:.35rem; padding-right:.35rem; }
+}
