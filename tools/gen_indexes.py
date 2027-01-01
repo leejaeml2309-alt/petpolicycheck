@@ -506,6 +506,9 @@ def main():
     for p in sitemap_paths():
         with open(p, 'w', encoding='utf-8') as f:
             f.write(new)
+    import runpy
+    from pathlib import Path
+    runpy.run_path(os.path.join(ROOT, 'tools', 'sitemap_lastmod.py'))['update'](Path(ROOT))
     A, C, AL = outs['pcc-airports.json'], outs['pcc-countries.json'], outs['pcc-airlines.json']
     print('generated: airports', A['count'], '| countries', C['count'], '| airlines', AL['count'],
           '(published pages', AL['published_pages'], ') | sitemap airport URLs added:', len(add))

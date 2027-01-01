@@ -3524,6 +3524,8 @@ def main():
         subprocess.check_call([_sys.executable, str(ROOT / "scripts" / "build_search_index.py")])
     except Exception as exc:
         print(f"search index: skipped ({exc})")
+    import runpy
+    runpy.run_path(str(ROOT / "tools" / "sitemap_lastmod.py"))["update"](ROOT)
 
 
 
@@ -3531,5 +3533,7 @@ def main():
 if __name__ == "__main__":
     if "--ga4-only" in sys.argv:  # patch the committed site/ in place (no rebuild): add GA4 where missing
         print(f"GA4: tag added to {ensure_ga4_tree(OUT, load()[0])} HTML file(s) in {OUT}")
+        import runpy
+        runpy.run_path(str(ROOT / "tools" / "sitemap_lastmod.py"))["update"](ROOT)
     else:
         main()

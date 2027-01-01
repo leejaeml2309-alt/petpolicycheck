@@ -17,6 +17,14 @@ Static site: airline pet policies, each checked against the airline's official p
 - Live: https://leejaeml2309-alt.github.io/petpolicycheck/ (GitHub Actions deploys `site/` on every push to main).
 - Base URL comes from `config.json` (`site_url` + `base_path`). Custom-domain switch: `./switch_domain.sh` (check DNS first with `./check_dns.sh`).
 
+## Sitemap dates
+
+`tools/sitemap_lastmod.py` stores a content hash and the last modification date of each sitemap URL in `data/sitemap-lastmod.json`.
+It updates `lastmod` (Seoul date) only when the title, meta description, main text or main links change.
+CSS, scripts and formatting-only changes do not change the date. Both `site/sitemap.xml` and `static/sitemap.xml` are kept identical.
+The generators run this automatically. After editing pages directly, run `python3 tools/sitemap_lastmod.py` and commit the sitemaps and the hash file.
+`python3 tools/sitemap_lastmod.py --check` verifies this without writing; the pull request workflow runs it.
+
 ## Design / hero photos
 
 The theme lives in `static/style.css` (copied to `site/` by build.py) plus small inline SVG ornaments in build.py.
