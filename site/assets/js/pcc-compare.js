@@ -2223,6 +2223,7 @@
     var T = lab(M.lang), f = fees || {};
     var stub = { ticket: null, fee: null, admin: f.admin || [], vet: f.vet || [] };
     var x = totals(stub);
+    if (M.vetNone && !(stub.vet || []).length) x.estUnk = false;
     var offStr = (x.off[0] > 0 || x.off[1] > 0) ? M.rng(x.off[0], x.off[1]) : (x.offAny && !x.offUnk ? T.free : T.nv);
     var estStr = (x.est[0] > 0 || x.est[1] > 0) ? M.rng(x.est[0], x.est[1]) : T.nv;
     var sub = [x.off[0] + x.est[0], x.off[1] + x.est[1]];

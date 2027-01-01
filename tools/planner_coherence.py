@@ -43,7 +43,10 @@ COH_JS = r"""() => {
       unconfirmed: /Unconfirmed route/i.test(t),
       see_live: /See live price/i.test(t),
       price: pm ? Number(pm[1].replace(/,/g, '')) : null,
-      ticket: tk.slice(0, 80), fee: fee.slice(0, 120), fees: fees.slice(0, 260), chips
+      ticket: tk.slice(0, 80), fee: fee.slice(0, 120), fees: fees.slice(0, 260), chips,
+      total: txt(tr.querySelector('.pcmp-tot')),
+      fee_parts: Array.from(tr.querySelectorAll('.pcmp-fees2 .pcmp-f2')).map(e => txt(e)),
+      has_formality: !!tr.querySelector('.pcmp-fees2 .pcmp-form')
     };
   });
   return {cards, status: rs ? rs.getAttribute('data-pcc-route-status') : ''};
@@ -67,7 +70,10 @@ def check_route(kind, cards, responses, retdate):
         if kind in ZERO_FORMALITY:
             if re.search(r'\$325|325\s?\$|Vet est\. \(departure|Véto estim', c['fees']) and not re.search(r'None required|No export|Aucun|필요 없음|不要', c['fees']):
                 fails.append(f'{a}: international vet/export estimate on {kind}')
-            if re.search(r'Formalities|Formalités|Formalitäten|Formalità|手続き|절차|Trámites', c['fees']):
+            vet_parts = (c.get('fee_parts') or [])
+            if any(re.search(r'Vet cost.*not verified|Vet est\.\s*Not verified', x, re.I) for x in vet_parts):
+                fails.append(f'{a}: international vet estimate treated as unknown on {kind}')
+            if c.get('has_formality') or re.search(r'Formalities|Formalités|Formalitäten|Formalità|手続き|절차|Trámites', ' '.join(c.get('fee_parts') or [c['fees']]), re.I):
                 fails.append(f'{a}: official formalities shown on zero-formality pair ({kind})')
         if kind in ('intra-EU', 'US domestic', 'KR domestic'):
             fr = c['fee']
@@ -78,6 +84,21 @@ def check_route(kind, cards, responses, retdate):
                 lo = float(m.group(1).replace(',', '.')); hi = float(m.group(2).replace(',', '.'))
                 if hi >= 3 * lo:
                     fails.append(f'{a}: wide pet fee range {m.group(0)} on short-haul')
+        # All displayed fee components known => the total must not claim that some fee is unverified.
+        parts = c.get('fee_parts') or []
+        unknown_rx = r'not verified|unverified|not published|unknown'
+        def component_known(x):
+            if re.search(unknown_rx, x, re.I):
+                return False
+            return bool(re.search(r'\$\s?\d|\d[\d,.]*\s?(?:USD|EUR|KRW)|\bFree\b|None required|No export certificate', x, re.I))
+        if 'total' in c:
+            if not c.get('total') or not parts:
+                fails.append(f'{a}: fee breakdown or total could not be read')
+            elif (c['price'] is not None and not re.search(unknown_rx, c['fee'], re.I)
+                  and re.search(r'\d|\bFree\b', c['fee'], re.I)
+                  and all(component_known(x) for x in parts)):
+                if re.search(r'unverif|not verified|not published', c['total'], re.I):
+                    fails.append(f"{a}: all fees are known but total says « {c['total']} »")
         for ch in c['chips']:
             if ch['over']:
                 fails.append(f"{a}: text overflows frame « {ch['text']} » ({ch['sw']}>{ch['w']})")
@@ -131,8 +152,9 @@ def run_coherence(browser, base, dep='2027-01-31', ret='2027-02-07', formats=('d
             if not d['cards'] and not d.get('status'):
                 fails.append('no result card read' + (' (' + d['error'] + ')' if d.get('error') else ''))
             results.append({'route': f'{f}-{t}', 'kind': kind, 'format': fmt, 'cards': [f"{c['airline']}{'' if c['price'] is None else ' $' + str(c['price'])}{' UNCONF' if c['unconfirmed'] else ''}" for c in d['cards']],
-                            'status': d.get('status', ''), 'fails': fails, 'oneway_in_responses': now})
-            print('COHERENCE', json.dumps(results[-1], ensure_ascii=False), flush=True)
+                            'status': d.get('status', ''), 'fails': fails,
+                            'details': [{'airline': c['airline'], 'fee': c['fee'], 'fees': c['fees'], 'total': c.get('total', '')} for c in d['cards']], 'oneway_in_responses': now})
+            print('COHERENCE', json.dumps({k: v for k, v in results[-1].items() if k != 'details'}, ensure_ascii=False), flush=True)
         ctx.close()
     total_fail = sum(len(r['fails']) for r in results)
     summary = {'checks': len(results), 'failed_checks': sum(1 for r in results if r['fails']), 'failures': total_fail,

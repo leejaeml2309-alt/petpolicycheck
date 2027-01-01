@@ -1089,17 +1089,22 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     return !!(o && d && us(o) && us(d));
   }
   var VET_NONE_TXT = {
-    en: { eu: 'None required: EU pet passport (travel within the EU)', us: 'No export certificate for US domestic travel' },
-    fr: { eu: 'Aucun requis : passeport européen de l’animal (voyage dans l’UE)', us: 'Aucun certificat d’export pour un vol intérieur aux USA' },
-    es: { eu: 'No necesario: pasaporte europeo para animales (viaje dentro de la UE)', us: 'Sin certificado de exportación en vuelos nacionales de EE. UU.' },
-    de: { eu: 'Nicht erforderlich: EU-Heimtierausweis (Reise innerhalb der EU)', us: 'Kein Ausfuhrzertifikat bei US-Inlandsflügen' },
-    it: { eu: 'Non necessario: passaporto europeo per animali (viaggio nell’UE)', us: 'Nessun certificato di esportazione sui voli nazionali USA' },
-    ja: { eu: '不要：EUペットパスポート（EU域内の移動）', us: '米国内線では輸出用証明書は不要' },
-    ko: { eu: '필요 없음: EU 반려동물 여권(EU 역내 이동)', us: '미국 국내선은 수출 증명서 불필요' }
+    en: { eu: 'None required: EU pet passport (travel within the EU)', us: 'No export certificate for US domestic travel', kr: 'No export certificate for domestic flights in South Korea' },
+    fr: { eu: 'Aucun requis : passeport européen de l’animal (voyage dans l’UE)', us: 'Aucun certificat d’export pour un vol intérieur aux USA', kr: 'Aucun certificat d’export pour un vol intérieur en Corée du Sud' },
+    es: { eu: 'No necesario: pasaporte europeo para animales (viaje dentro de la UE)', us: 'Sin certificado de exportación en vuelos nacionales de EE. UU.', kr: 'Sin certificado de exportación en vuelos nacionales de Corea del Sur' },
+    de: { eu: 'Nicht erforderlich: EU-Heimtierausweis (Reise innerhalb der EU)', us: 'Kein Ausfuhrzertifikat bei US-Inlandsflügen', kr: 'Kein Ausfuhrzertifikat bei Inlandsflügen in Südkorea' },
+    it: { eu: 'Non necessario: passaporto europeo per animali (viaggio nell’UE)', us: 'Nessun certificato di esportazione sui voli nazionali USA', kr: 'Nessun certificato di esportazione sui voli nazionali in Corea del Sud' },
+    ja: { eu: '不要：EUペットパスポート（EU域内の移動）', us: '米国内線では輸出用証明書は不要', kr: '韓国内線では輸出用証明書は不要' },
+    ko: { eu: '필요 없음: EU 반려동물 여권(EU 역내 이동)', us: '미국 국내선은 수출 증명서 불필요', kr: '한국 국내선은 수출 증명서 불필요' }
   };
   function intraEuTrip() {
     var o = originCountry(st.from), d = st.to;
     return !!(o && d && EUR_SHORT[o] && EUR_SHORT[d] && o !== 'GB' && d !== 'GB');
+  }
+  /* Korean domestic flights: the APQA export quarantine fee (KRW 10,000) and international vet estimates do not apply. */
+  function krDomesticTrip() {
+    var o = originCountry(st.from), d = (DEP[st.arr] && DEP[st.arr].country) || st.to;
+    return o === 'KR' && d === 'KR';
   }
   function shortHaulRoute() {
     var o = originCountry(st.from), d = st.to;
@@ -2214,7 +2219,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     var admin = PF.lines.slice(1).map(function (l) { return { label: l.label, usd: l.v && (l.v[0] > 0 || l.v[1] > 0) ? l.v : null, free: !!l.free }; });
     var X = oc && R.origin_export && R.origin_export[oc];
     var xf = X && X.rules && X.rules.fee;
-    if (xf && xf.verified && xf.value) {
+    if (xf && xf.verified && xf.value && !krDomesticTrip()) {
       var XC = window.PCCCompare.parseText(xf.value);
       if (XC) admin.push({ label: T.exp_fee.split('{auth}').join(X.authority || oc), usd: XC.usd, orig: XC.orig, src: xf.source });
       else admin.push({ label: T.exp_fee.split('{auth}').join(X.authority || oc), text: String(xf.value).replace(/\.$/, ''), addText: String(xf.value).replace(/ per case\.?$/i, '').replace(/\.$/, ''), src: xf.source });
@@ -2226,7 +2231,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       if (!f || typeof f.usd !== 'number') return;
       admin.push({ label: f.label + (f.amount != null && f.currency ? ' (' + f.amount + ' ' + f.currency + ')' : ''), usd: [f.usd, f.usd], src: f.source });
     });
-    if (entry && !Array.isArray(DOF)) {
+    if (entry && !Array.isArray(DOF) && !krDomesticTrip()) {
       var pq = ['import_permit', 'quarantine'].map(function (k) { return entry[k] && entry[k].value; }).filter(Boolean).join(' ');
       if (pq && FEE_RX.test(pq)) {
         var cp = pageOf(DST[st.to]);
@@ -2242,7 +2247,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     return window.PCCCompare.html({
       serviceDog: st.mode === 'service',
       lang: LANG, pro: false, title: false, species: st.species, cls: st.cls, vetOrigin: originCountry(st.from) || '', vetByOrigin: true,
-      vetNone: intraEuTrip() ? (VET_NONE_TXT[LANG] || VET_NONE_TXT.en).eu : (usDomesticTrip() ? (VET_NONE_TXT[LANG] || VET_NONE_TXT.en).us : ''),
+      vetNone: intraEuTrip() ? (VET_NONE_TXT[LANG] || VET_NONE_TXT.en).eu : (usDomesticTrip() ? (VET_NONE_TXT[LANG] || VET_NONE_TXT.en).us : (krDomesticTrip() ? (VET_NONE_TXT[LANG] || VET_NONE_TXT.en).kr : '')),
       rng: rng, money: moneyFmt,
       cols: cols.map(function (s) { return colModel(s, res, CL); }),
       options: cmpOptions(pool, CL, P),
@@ -2276,7 +2281,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     var vet = [], oc = originCountry(st.from), FD = R.field || {}, rt = R.routes && R.routes[st.to], EV = R.estimates || {};
     if (oc === 'US' && FD.clinic_health_certificate_usd && !usDomesticTrip()) { vet.push({ label: t('b.clinic'), usd: FD.clinic_health_certificate_usd }); if (rt && rt.needs_titer && !st.titer && FD.clinic_favn_titer_usd) vet.push({ label: t('b.favn'), usd: FD.clinic_favn_titer_usd }); }
     if (EV.vet && EV.vet[oc]) vet = EV.vet[oc];
-    var admin = [], T = window.PCCCompare.labels(LANG), X = oc && R.origin_export && R.origin_export[oc], xf = X && X.rules && X.rules.fee;
+    var admin = [], T = window.PCCCompare.labels(LANG), X = oc && !krDomesticTrip() && R.origin_export && R.origin_export[oc], xf = X && X.rules && X.rules.fee;
     if (xf && xf.verified && xf.value) { var XC = window.PCCCompare.parseText(xf.value); if (XC) admin.push({ label: T.exp_fee.split('{auth}').join(X.authority || oc), usd: XC.usd, orig: XC.orig, src: xf.source }); else admin.push({ label: T.exp_fee.split('{auth}').join(X.authority || oc), text: String(xf.value).replace(/.$/, ''), addText: String(xf.value).replace(/ per case[.]?$/i, '').replace(/.$/, ''), src: xf.source }); }
     return { admin: admin, vet: vet };
   }
