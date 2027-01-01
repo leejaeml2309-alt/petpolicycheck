@@ -753,14 +753,18 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     CA: ['air-canada', 'westjet', 'porter', 'flair', 'air-transat'],
     MX: ['aeromexico', 'volaris', 'viva-aerobus'],
     BR: ['latam', 'gol', 'azul'],
-    CO: ['avianca', 'latam', 'wingo'],
+    CO: ['avianca', 'latam', 'wingo', 'jetsmart'],
     FR: ['air-france', 'transavia', 'volotea', 'easyjet'],
     DE: ['lufthansa', 'eurowings', 'condor'],
     ES: ['iberia', 'vueling', 'air-europa', 'volotea', 'binter-canarias'],
     IT: ['ita-airways', 'volotea', 'neos', 'easyjet'],
-    KR: ['korean-air', 'asiana', 'jeju-air', 'tway-air', 'jin-air', 'air-busan', 'air-seoul', 'eastar-jet'],
+    KR: ['korean-air', 'asiana', 'jeju-air', 'tway', 'tway-air', 'jin-air', 'air-busan', 'air-seoul', 'eastar-jet'],
     JP: ['ana', 'jal', 'peach', 'skymark', 'starflyer', 'air-do', 'solaseed-air'],
-    IN: ['air-india', 'indigo', 'vistara', 'akasa-air', 'spicejet']
+    IN: ['air-india', 'indigo', 'vistara', 'akasa-air', 'spicejet'],
+    PH: ['philippine-airlines', 'cebgo', 'philippine-airasia'],
+    AE: ['emirates', 'etihad-airways', 'air-arabia', 'flydubai'],
+    TH: ['thai-airways', 'bangkok-airways', 'nok-air'],
+    ZA: ['south-african-airways', 'flysafair']
   };
   function p13C(c) { return c === 'HI' ? 'US' : c; }
   function p13Domestic() { var dc = p13C(originCountry(st.from)), ac = p13C((DEP[st.arr] && DEP[st.arr].country) || st.to); return !!(dc && ac && dc === ac && st.from && st.arr && st.from !== st.arr); }
@@ -1812,6 +1816,13 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       if (LVx && LVx.per_airline && Object.prototype.hasOwnProperty.call(LVx.per_airline, x) && !hasPCCPage(x)) return false;
       return true;
     });
+    /* 01/01/2027: domestic routes must not show off-network foreign airlines added from fare caches
+       (e.g. Etihad on PUS -> GMP, Saudia / Egyptair on DXB -> AUH, Iberia / KLM on LYS -> MRS).
+       Keep carriers of that country, plus an airline Ignav confirms as nonstop on this exact pair. */
+    if (p13Domestic()) {
+      var dcc = p13C(originCountry(st.from));
+      pool = pool.filter(function (x) { return p13DomesticOk(x, dcc) || liveDirect(x); });
+    }
     var fullPool = pool.slice();
     /* 01/01/2027 price fix: airlines added from the fare caches (Ignav / Aviasales exact dates) above were not counted in
        `priced`, so p14 hid real prices behind « Price shown live on Aviasales » (e.g. LHR -> JFK). Recount on the final pool. */
