@@ -67,6 +67,10 @@ def entry(slug, page, c):
         e["pet_service_status"] = "suspended"
     return e
 
+# Airlines that ceased operations keep their reference pages but are intentionally absent from the planner.
+# Spirit Airlines ceased operations on 2 May 2026 (Marc, 01/01/2027).
+CEASED = {"spirit"}
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -76,7 +80,10 @@ def main():
     cmp_ = {x["slug"]: x for x in load("site/airlines/data/compare-airlines.json")["airlines"]}
     pl = load("site/assets/data/planner/airlines.json")
     have = {x["id"] for x in pl}
-    missing = sorted(s for s in pages if s not in have)
+    ceased = sorted(s for s in pages if s not in have and s in CEASED)
+    for s in ceased:
+        print(f"  excluded: {s} (ceased operations; intentionally absent from planner)")
+    missing = sorted(s for s in pages if s not in have and s not in CEASED)
     print(f"published airline pages: {len(pages)} | planner entries: {len(pl)} | missing: {len(missing)}")
     for s in missing:
         print("  missing:", s, "" if s in cmp_ else "(NOT in compare-airlines.json: cannot source)")
