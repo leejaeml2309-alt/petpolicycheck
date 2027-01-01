@@ -1444,6 +1444,10 @@
     if (!list || !list.length) return '<p class="pcmp-na">' + esc(naText) + '</p>';
     return '<ul class="pcmp-l">' + list.map(function (x) {
       var val = x.html ? x.html : x.free ? esc(T.free) : x.usd ? esc(M.rng(x.usd[0], x.usd[1])) : x.text ? esc(x.text) : '<span class="pcmp-unk">' + esc(x.na || T.nv) + '</span>';
+      if (typeof x.sgSchedule === 'string') {
+        return '<li class="pcmp-sgq" data-sg-schedule="' + esc(x.sgSchedule) + '"><b class="pcmp-sgq-title">' + esc(x.label).replace(/\b(AVS|AQC)\b/g, '<span translate="no">$1</span>') + '</b> <span class="pcmp-lv">' + val + '</span>' +
+          (x.src ? ' <a class="pcmp-src" href="' + esc(x.src) + '" target="_blank" rel="noopener">' + esc(M.srcLabel || T.src) + ' ↗</a>' : '') + '</li>';
+      }
       return '<li>' + '<span class="pcmp-ll">' + esc(x.label) + '</span> <span class="pcmp-lv">' + val + '</span>' +
         (x.note ? '<small class="pcmp-sub">' + esc(x.note) + '</small>' : '') +
         (x.usd && x.orig ? '<small class="pcmp-sub pcmp-orig">(' + esc(x.orig) + ')</small>' : '') +
@@ -2013,9 +2017,9 @@
     var adm = (c.admin || []).filter(function (a) { return a && (a.usd || a.free || a.addText || a.text || a.html); });
     var admUsd = [0, 0], admAny = false;
     adm.forEach(function (a) { if (a.usd) { admUsd[0] += a.usd[0]; admUsd[1] += a.usd[1]; admAny = true; } });
-    var offStr = petKnown ? M.rng(pf.usd[0], pf.usd[1]) : ((x.off[0] > 0 || x.off[1] > 0) && !admAny ? M.rng(x.off[0], x.off[1]) : (pf.state === 'not_published' ? (pf.text || T.np) : T.nv));
+    var offStr = petKnown ? M.rng(pf.usd[0], pf.usd[1]) : ((x.off[0] > 0 || x.off[1] > 0) && !admAny ? M.rng(x.off[0], x.off[1]) : (pf.checkLabel || (pf.state === 'not_published' ? (pf.text || T.np) : T.nv)));
     var formStr = admAny ? M.rng(admUsd[0], admUsd[1]) : '';
-    if (x.offX.length && !petKnown) offStr = (offStr === T.nv ? '' : offStr + ' ') + x.offX.join(' + ');
+    if (x.offX.length && !petKnown) offStr = ((offStr === T.nv || (pf.checkLabel && offStr === pf.checkLabel)) ? '' : offStr + ' ') + x.offX.join(' + ');
     var estStr = (x.est[0] > 0 || x.est[1] > 0) ? M.rng(x.est[0], x.est[1]) : T.nv;
     var tipA = (c.admin || []).map(function (a) { return a.label; }).join(' · ');
     var tipV = (c.vet || []).map(function (a) { return a.label; }).join(' · ');

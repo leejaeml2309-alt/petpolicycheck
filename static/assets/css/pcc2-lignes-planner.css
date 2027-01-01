@@ -447,4 +447,33 @@ html:root:root:root:root body.pcc2-planner main#main#main#main .pcmp-safe-fees .
   padding: .35rem .5rem;
 }
 
+
+/* 02/01/2027 : quarantaine de Singapour, bloc imbriqué sable */
+html:root:root:root:root body.pcc2-planner main#main#main#main .pcmp-safe-fees .pcmp-l li.pcmp-sgq,
+html:root:root:root:root body.pcc2-planner main#main#main#main .pcmp-l li.pcmp-sgq {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  border: 1px solid #e8c468;
+  color: #0b2447 !important;
+  overflow-wrap: break-word;
+}
+html:root:root:root:root body.pcc2-planner main#main#main#main .pcmp-sgq *,
+html:root:root:root:root body.pcc2-planner main#main#main#main .pcmp-sgq .pcmp-lv,
+html:root:root:root:root body.pcc2-planner main#main#main#main .pcmp-sgq a {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+.pcmp-sgq-title { display: block; margin-bottom: .25rem; }
+.pcmp-sgq .pcmp-lv { display: block; font-weight: 400; }
+html:root:root:root:root body.pcc2-planner main#main#main#main .pcmp-sgq .pcmp-sgq-rule {
+  display: block;
+  background: #f6efe1 !important;
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+  font-weight: 800;
+  margin-bottom: .3rem;
+}
+.pcmp-sgq-rates, .pcmp-sgq-note { display: block; }
+.pcmp-sgq-note { margin: .25rem 0; }
+
 }

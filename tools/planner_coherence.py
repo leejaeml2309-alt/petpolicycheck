@@ -149,12 +149,64 @@ def run_coherence(browser, base, dep='2027-01-31', ret='2027-02-07', formats=('d
             fails, now = check_route(kind, d['cards'], responses, ret)
             if errs:
                 fails.append('JS error: ' + errs[0][:100])
+            for c in d.get('cards', []):
+                if str(c.get('airline', '')).startswith('KLM') and f == 'HAM' and t == 'CDG':
+                    if 'to check' not in c.get('fee', '').lower() or 'not verified' in c.get('fee', '').lower():
+                        fails.append("KLM: cabin fee should say 'To check'")
             if not d['cards'] and not d.get('status'):
                 fails.append('no result card read' + (' (' + d['error'] + ')' if d.get('error') else ''))
             results.append({'route': f'{f}-{t}', 'kind': kind, 'format': fmt, 'cards': [f"{c['airline']}{'' if c['price'] is None else ' $' + str(c['price'])}{' UNCONF' if c['unconfirmed'] else ''}" for c in d['cards']],
                             'status': d.get('status', ''), 'fails': fails,
                             'details': [{'airline': c['airline'], 'fee': c['fee'], 'fees': c['fees'], 'total': c.get('total', '')} for c in d['cards']], 'oneway_in_responses': now})
             print('COHERENCE', json.dumps({k: v for k, v in results[-1].items() if k != 'details'}, ensure_ascii=False), flush=True)
+        # 02/01/2027: Singapore cargo screen must show quarantine, including when an airline is present.
+        sg_fails = []
+        sg = {}
+        try:
+            pg.goto(f'{base}/planner/?from=JFK&arr=SIN&species=dog&weight=6&mode=cabin&date={dep}&retdate={ret}&class=economy', wait_until='load', timeout=60000)
+            sg_js = r"""() => {
+              const e = [...document.querySelectorAll('#pl2-budget .pcmp-safe-fees')].find(x => x.offsetParent !== null);
+              if (!e) return {text:'', quarantine:false};
+              const q = [...e.querySelectorAll('.pcmp-sgq')].find(x => x.offsetParent !== null);
+              return {text:e.innerText, q:q ? q.innerText : '', quarantine:!!q,
+                      bg:q ? getComputedStyle(q).backgroundColor : '',
+                      overflow:!!q && q.scrollWidth > q.clientWidth + 2,
+                      source:q ? [...q.querySelectorAll('a')].map(a => a.href).join(' ') : ''};
+            }"""
+            for _ in range(40):
+                sg = pg.evaluate(sg_js)
+                if sg.get('text'):
+                    break
+                pg.wait_for_timeout(500)
+            # Let live fare responses finish, since the screen can switch paths after loading.
+            pg.wait_for_timeout(4000)
+            sg = pg.evaluate(sg_js)
+            qt = sg.get('q') or ''
+            if not sg.get('quarantine'):
+                sg_fails.append('JFK-SIN: Singapore quarantine is not displayed')
+            else:
+                for label, rx in [
+                    ('AQC 30-day quarantine', r'30[- ]day'),
+                    ('ventilated rate', r'S\$36/day'),
+                    ('air-conditioned rate', r'S\$44/day'),
+                    ('transport', r'S\$75'),
+                    ('AQC', r'\bAQC\b'),
+                ]:
+                    if not re.search(rx, qt, re.I):
+                        sg_fails.append('JFK-SIN: missing quarantine information: ' + label)
+                if 'avs.nparks.gov.sg' not in (sg.get('source') or ''):
+                    sg_fails.append('JFK-SIN: missing official AVS quarantine source')
+                if sg.get('bg') != 'rgb(246, 239, 225)':
+                    sg_fails.append('JFK-SIN: quarantine block is not sand #f6efe1')
+                if sg.get('overflow'):
+                    sg_fails.append('JFK-SIN: quarantine text overflows its frame')
+        except Exception as e:
+            sg_fails.append('JFK-SIN: could not read quarantine: ' + str(e)[:120])
+        rec = {'route':'JFK-SIN', 'kind':'Singapore cargo quarantine', 'format':fmt,
+               'cards':[], 'status':'cargo', 'fails':sg_fails,
+               'details':[{'quarantine':sg.get('q','')}], 'oneway_in_responses':0}
+        results.append(rec)
+        print('COHERENCE', json.dumps({k:v for k,v in rec.items() if k != 'details'}, ensure_ascii=False), flush=True)
         ctx.close()
     total_fail = sum(len(r['fails']) for r in results)
     summary = {'checks': len(results), 'failed_checks': sum(1 for r in results if r['fails']), 'failures': total_fail,
