@@ -25,6 +25,11 @@
   var LEGACY_FROM = ['JFK', 'EWR', 'BOS', 'IAD', 'ATL', 'MIA', 'ORD', 'DFW', 'IAH', 'DEN', 'LAX', 'SFO', 'SEA']; /* the 13 original departures */
   var LEGACY_DESTS = DESTS.slice();
 
+  function plannerFeeLabel() {
+    var T = window.PCCCompare && window.PCCCompare.labels ? window.PCCCompare.labels(LANG) : null;
+    var label = T && (st.species === 'cat' ? T.r_fee_cat : T.r_fee_dog);
+    return label || t('col.fee');
+  }
   function t(k, v) {
     var s = S[k] != null ? S[k] : (EN[k] != null ? EN[k] : k);
     if (v) Object.keys(v).forEach(function (n) { s = s.split('{' + n + '}').join(v[n]); });
@@ -282,7 +287,7 @@
     var country = CUR.legacy ? t('c.' + st.to) : destName(st.to);
     $('pl2-route').innerHTML = '<b>' + esc(st.from) + ' → ' + esc(arr.iata) + '</b> · ' + esc(country) + ' · ' + esc(t(st.species)) + ' ' + kg(st.weight) + ' kg · ' + esc(t('mode.' + st.mode));
 
-    var h = '<table class="pl2-tbl pl2-air"><thead><tr><th>' + esc(t('col.airline')) + '</th><th>' + esc(t('col.verdict')) + '</th><th>' + esc(t('col.why')) + '</th><th>' + esc(t('col.fee')) + '</th></tr></thead><tbody>';
+    var h = '<table class="pl2-tbl pl2-air"><thead><tr><th>' + esc(t('col.airline')) + '</th><th>' + esc(t('col.verdict')) + '</th><th>' + esc(t('col.why')) + '</th><th>' + esc(plannerFeeLabel()) + '</th></tr></thead><tbody>';
     rows.forEach(function (r) {
       var zf = zfee(r.slug);
       var fee = zf.state === 'verified' ? t('fee.each', { fee: zfeeText(zf) }) : zf.state === 'not_published' ? (window.PCCStatus ? window.PCCStatus.label('airline', LANG) : t('x.unverified')) : t('x.unverified');
@@ -290,7 +295,7 @@
         (r.verified ? '<small>' + esc(t('verified', { date: fmtD(parseD(r.verified)) })) + '</small>' : '') + '</td>' +
         '<td data-l="' + esc(t('col.verdict')) + '"><span class="pl2-v ' + BADGE[r.v] + '">' + esc(t('v.' + r.v)) + '</span></td>' +
         '<td data-l="' + esc(t('col.why')) + '">' + esc(r.why) + (r.tip ? '<small class="pl2-tip">' + esc(r.tip) + '</small>' : '') + '</td>' +
-        '<td data-l="' + esc(t('col.fee')) + '">' + unifiedFeeBlock(r.slug, zf) + '</td></tr>';
+        '<td data-l="' + esc(plannerFeeLabel()) + '">' + unifiedFeeBlock(r.slug, zf) + '</td></tr>';
     });
     h += '</tbody></table>';
     var warn = [];
@@ -829,7 +834,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       return airlineName(a).localeCompare(airlineName(b));
     });
     var col3Head = st.mode === 'hold' ? esc(t('mode.hold')) : esc(t('col.why'));
-    var h = '<table class="pl2-tbl pl2-air pl2-pair"><thead><tr><th>' + esc(t('col.airline')) + '</th><th>' + esc(t('col.verdict')) + '</th><th>' + col3Head + '</th><th>' + esc(t('col.fee')) + '</th></tr></thead><tbody>';
+    var h = '<table class="pl2-tbl pl2-air pl2-pair"><thead><tr><th>' + esc(t('col.airline')) + '</th><th>' + esc(t('col.verdict')) + '</th><th>' + col3Head + '</th><th>' + esc(plannerFeeLabel()) + '</th></tr></thead><tbody>';
     sortedSlugs.forEach(function (slug) {
       var r = fitPair(slug);
       var ca = classAccept(slug);
@@ -853,7 +858,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
         (metaBits.length ? '<div class="pl2-air-meta">' + metaBits.join('') + '</div>' : '') + '</div></td>' +
         '<td data-l="' + esc(t('col.verdict')) + '">' + verdictHtml(slug, r) + '</td>' +
         '<td data-l="' + col3Head + '">' + (hc ? holdCell : cabinRule) + '</td>' +
-        '<td data-l="' + esc(t('col.fee')) + '">' + unifiedFeeBlock(slug, zf) + '</td></tr>';
+        '<td data-l="' + esc(plannerFeeLabel()) + '">' + unifiedFeeBlock(slug, zf) + '</td></tr>';
     });
     return h + '</tbody></table>';
   }
