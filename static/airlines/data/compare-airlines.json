@@ -706,7 +706,7 @@
       "fee_text": "U.S./Canada/Puerto Rico/U.S. Virgin Islands: $150 USD/CAD each way (tickets issued on/after Apr 8, 2025; $95 before) · International: $200 USD/CAD/EUR each way · Brazil: $200 USD each way (tickets issued on/after Apr 8, 2025; $75 before)",
       "hold_text": "No checked pets for the general public. Delta Cargo ships pets only for active U.S. Military or U.S. State Department Foreign Service personnel with permanent change of station orders (until further notice).",
       "snub_text": "Brachycephalic (snub-nosed) dogs, cats and their mixes are not permitted in cargo (per Delta's Shipping Your Pet page).",
-      "verified_iso": "2026-12-22",
+      "verified_iso": "2027-01-02",
       "verified_text": "Last verified December 22, 2026",
       "source_url": "https://www.delta.com/us/en/pet-travel/overview",
       "guide": "/airlines/delta.html",
@@ -867,12 +867,12 @@
       "weight_kg": null,
       "weight_lb": null,
       "weight_alts": [],
-      "fee_text": "To be confirmed with the airline",
+      "fee_text": "U.S. domestic flights: $149 USD per pet, per direction (non-refundable)",
       "hold_text": "No",
       "snub_text": "To be confirmed with the airline",
-      "verified_iso": "2026-11-07",
+      "verified_iso": "2027-01-02",
       "verified_text": "Checked 7 Nov 2026",
-      "source_url": "https://faq.flyfrontier.com/help/do-you-allow-pets-on-the-plane",
+      "source_url": "https://www.flyfrontier.com/optional-services/",
       "guide": "/airlines/frontier.html",
       "has_locale": {
         "es": true,
@@ -1203,12 +1203,12 @@
       "weight_kg": null,
       "weight_lb": null,
       "weight_alts": [],
-      "fee_text": "Cabin: USD 200 regional / USD 250 long-haul US & EU · Hold (0–45 kg): USD 170 regional / USD 225 long-haul · LATAM Cargo: not published",
+      "fee_text": "Cabin (tickets on/after Nov 18, 2026): Brazil BRL 250 · Chile CLP 55,000 · Colombia COP 90,000 · Ecuador USD 45 · Peru USD 50 · Regional USD 200 · Long-haul USD 250 each way",
       "hold_text": "Checked hold (AVIH) <=45 kg on LATAM Airbus/Boeing (max 1 connection <=7h). Mandatory LATAM Cargo for UK, AU, NZ, ZA, Aruba, Curacao, Galapagos or >45 kg.",
       "snub_text": "Brachycephalic dogs & cats banned in hold and LATAM Cargo (vet non-brachycephalic cert required for hold; cabin allowed if within carrier limits).",
-      "verified_iso": "2026-12-24",
+      "verified_iso": "2027-01-02",
       "verified_text": "Last verified Dec 24, 2026",
-      "source_url": "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation",
+      "source_url": "https://www.latamairlines.com/us/en/experience/prepare-your-trip/pets-transportation/cabin",
       "guide": "/airlines/latam.html",
       "has_locale": {
         "es": true,
@@ -1545,7 +1545,16 @@
       "cabin_text": "Yes",
       "size_text": "Other pet carriers: max 18 x 10.5 x 10 in (L x W x H); Southwest pet carrier: 15 x 10 x 10 in",
       "size_mode": "exact",
-      "dims": [{"l": 18, "w": 10.5, "h": 10, "unit": "in", "order": "L×W×H", "raw": "18 x 10.5 x 10 in"}],
+      "dims": [
+        {
+          "l": 18,
+          "w": 10.5,
+          "h": 10,
+          "unit": "in",
+          "order": "L×W×H",
+          "raw": "18 x 10.5 x 10 in"
+        }
+      ],
       "partial": {},
       "weight_text": "Check with airline",
       "weight_mode": "check",
@@ -1815,9 +1824,9 @@
     {
       "dims": [
         {
-          "l": 44.0,
-          "w": 30.0,
-          "h": 19.0,
+          "l": 44,
+          "w": 30,
+          "h": 19,
           "unit": "cm",
           "type": "soft"
         }
@@ -1846,12 +1855,12 @@
       "size_mode": "cm",
       "weight_text": "12 kg (26.5 lb) combined pet + carrier",
       "weight_mode": "kg",
-      "weight_kg": 12.0,
+      "weight_kg": 12,
       "weight_lb": 26.5,
       "fee_text": "Mexico domestic: Up to 1,650 MXN online / 1,900 MXN airport · International: Up to 192 USD (MEX-USA, MEX-CAM, USA-CAM, MEX-SAM, USA-SAM, IntraCAM, SAM-CAM)",
       "fee_mode": "usd",
-      "fee_min_usd": 192.0,
-      "fee_max_usd": 192.0,
+      "fee_min_usd": 192,
+      "fee_max_usd": 192,
       "hold": "yes",
       "hold_text": "Cabin: Yes (<=12 kg, 44x30x19 cm, up to $192 intl) · Hold: Yes (<=45 kg, up to $190 intl) · Cargo: No",
       "cargo": "no",
@@ -1885,12 +1894,12 @@
       "weight_kg": null,
       "weight_lb": null,
       "weight_alts": [],
-      "fee_text": "To be confirmed with the airline",
+      "fee_text": "Cabin: $50–$59 CAD/USD within Canada & U.S.; $100–$118 CAD/USD outside Canada & U.S., each way",
       "hold_text": "Yes: birds, cats, chinchillas, dogs, guinea pigs, hedgehogs, rabbits; max 45 kg incl. kennel, max 101x68x81 cm, hard-sided; 3 kennels/flight on 737, 2 on 787, 1 on Dash 8",
       "snub_text": "Since 2023-07-04 bookings: brachycephalic cats/dogs (pug, bulldogs, Shih Tzu, Boston, boxer, Persian...) not in hold; strong breeds (pit bull, Rottweiler, Doberman...) cargo only; pit bull types restricted into/through Ontario",
-      "verified_iso": "2026-11-07",
+      "verified_iso": "2027-01-02",
       "verified_text": "Checked 7 Nov 2026",
-      "source_url": "https://www.westjet.com/en-ca/travel-info/pets",
+      "source_url": "https://www.westjet.com/en-ca/flights/fees",
       "guide": "/airlines/westjet.html",
       "has_locale": {
         "es": true,
@@ -1958,7 +1967,7 @@
       "weight_kg": 8,
       "weight_lb": 17.6,
       "weight_alts": [],
-      "fee_text": "USD 399 per flight (Economy) · Extra seat + USD 399 (Business); Etihad Cargo quote-based",
+      "fee_text": "Cabin: USD 399 Economy (Business: extra seat + USD 399) each way",
       "fee_mode": "usd",
       "fee_min_usd": 399,
       "fee_max_usd": 399,
@@ -1966,7 +1975,7 @@
       "hold_text": "No checked baggage (AVIH). Pets >8 kg travel via Etihad Cargo LiveAnimals (quote-based).",
       "cargo": "yes",
       "snub_text": "UAE MOCCAE banned breeds apply on AUH entry; cargo brachycephalic restrictions apply.",
-      "verified_iso": "2026-12-24",
+      "verified_iso": "2027-01-02",
       "verified_text": "Last verified Dec 24, 2026",
       "source_url": "https://www.etihad.com/en/fly-etihad/baggage/travelling-with-pets",
       "guide": "/airlines/etihad-airways.html",
@@ -2094,7 +2103,7 @@
       "weight_kg": 8,
       "weight_lb": 17.6,
       "weight_alts": [],
-      "fee_text": "AUD 149 per pet, per sector (introductory published price); Virgin Australia Cargo quote-based",
+      "fee_text": "Cabin (select domestic routes): AUD 149 per animal, per flight",
       "fee_mode": "check",
       "fee_min_usd": null,
       "fee_max_usd": null,
@@ -2102,9 +2111,9 @@
       "hold_text": "No passenger checked baggage. Other domestic routes & pets >8 kg via Virgin Australia Cargo (quote-based).",
       "cargo": "yes",
       "snub_text": "Prohibited breeds banned; brachycephalic breeds require IPATA Fit-to-Fly Assessment dated ≤14 days.",
-      "verified_iso": "2026-12-24",
+      "verified_iso": "2027-01-02",
       "verified_text": "Last verified Dec 24, 2026",
-      "source_url": "https://www.virginaustralia.com/au/en/travel-info/specific-travel/pets/pets-in-cabin/",
+      "source_url": "https://www.virginaustralia.com/us/en/newsroom/2025/10/virgin-australia-first-pets-in-cabin-flights/",
       "guide": "/airlines/virgin-australia.html",
       "page": "/airlines/virgin-australia.html",
       "has_locale": {
@@ -2142,7 +2151,7 @@
       "weight_kg": 12,
       "weight_lb": 26.4,
       "weight_alts": [],
-      "fee_text": "Dom Brazil BRL 250 / USD 50 (>48h) · South America USD 200 · Other Intl USD 250; GOLLOG quote-based",
+      "fee_text": "Cabin (>48h): Domestic BRL 250 / USD 50 · South America BRL 1,000 / USD 200 · Other international BRL 1,250 / USD 250 each way",
       "fee_mode": "usd",
       "fee_min_usd": 50,
       "fee_max_usd": 250,
@@ -2150,9 +2159,9 @@
       "hold_text": "Dog&Cat + Espaço (checked hold ≤30 kg) is currently suspended. Larger pets travel via GOLLOG Animais cargo.",
       "cargo": "yes",
       "snub_text": "Verify veterinary fitness and destination import rules.",
-      "verified_iso": "2026-12-24",
+      "verified_iso": "2027-01-02",
       "verified_text": "Last verified Dec 24, 2026",
-      "source_url": "https://www.voegol.com.br/en-us/gol-services/travelling-with-pets",
+      "source_url": "https://www.voegol.com.br/servicos-gol/viajando-com-animais",
       "guide": "/airlines/gol.html",
       "page": "/airlines/gol.html",
       "has_locale": {
@@ -2693,13 +2702,13 @@
       "weight_kg": 8,
       "weight_lb": null,
       "weight_alts": [],
-      "fee_text": "EUR 70 to EUR 500 per one-way flight, by airports and cabin or hold. · KLM states that pet fees range from EUR 70 to EUR 500 per one-way flight. · The exact price depends on the departure and arrival airports and on whether the pet travels in the cabin or the hold. · A per-route fee table is not shown on the page: check with the airline.",
+      "fee_text": "EUR 70 to EUR 500 global range (cabin or hold); no fixed intra-Europe cabin fee published — check before booking",
       "hold": "yes",
       "hold_text": "Hold up to 75 kg with the kennel, in Economy, Premium Comfort or Intercontinental Business. No hold carriage on Boeing 787-9, Boeing 787-10 or Airbus A321neo, on German Airways flights, or on KLM Cityhopper flights longer than 2 hours. If your connection at Amsterdam Schiphol is 3 hours or longer, the pet must go through KLM Cargo. In Paris (CDG, ORY) you collect your pet and check it in again. Hold breeds not allowed include Pugs, Boxers, Bulldogs, Shih Tzu, Boston Terriers and Persian, Burmese, Exotic and Himalayan cats (full list on the official page).",
       "snub_text": "Snub-nosed dogs and cats such as pugs, boxers and Persian cats cannot travel in the hold but may go in the cabin or through Cargo, subject to the rules.",
-      "verified_iso": "2026-12-07",
+      "verified_iso": "2027-01-02",
       "verified_text": "Last verified Dec 7, 2026",
-      "source_url": "https://www.klm.com/information/pets",
+      "source_url": "https://www.klm.com/information/pets/reservation",
       "guide": "/airlines/klm.html",
       "page": "/airlines/klm.html",
       "has_locale": {
@@ -2836,13 +2845,13 @@
       "weight_kg": 8,
       "weight_lb": 17,
       "weight_alts": [],
-      "fee_text": "Cabin from EUR 40 within Portugal; fees vary by season, channel and route. · Cabin, online, low season: from EUR 40 within Portugal, from EUR 70 in Europe, Morocco and Tunisia, from EUR 150 intercontinental (or from 8,000, 14,000 and 30,000 miles). · The Contact Center, airport and travel agencies charge a little more. · Hold, up to 32 kg, low season, via the Contact Center: from EUR 78 within Portugal, EUR 118 in Europe, Morocco and Tunisia, EUR 227 intercontinental. · Other seasons, other channels and the 32–45 kg band: check with the airline. · The service is non-refundable. Prices depend on purchase channel, how far ahead you book, travel date and route.",
+      "fee_text": "Cabin (online, low season): from EUR 40 within Portugal · from EUR 70 Europe/Morocco/Tunisia · from EUR 150 intercontinental, each way",
       "hold": "yes",
       "hold_text": "Hold up to 45 kg with the carrier (32 kg on some routes); snub-nosed breeds not allowed. Each passenger can bring up to five carriers (subject to confirmation on some aircraft). The pet must be at least 12 weeks old (10 weeks for the Azores, Madeira and Spain). Breeds not allowed in the hold include Boston Terrier, Boxer, Bulldog, Pug, Shih Tzu, Chihuahua and others on the official list, and the cats Burmese, Exotic, Himalayan, Persian and Scottish Fold, unless a vet certificate is provided. Potentially dangerous breeds such as Pit Bull Terrier and Rottweiler need a CR82 wooden or metal container. Lisbon–Luanda pets always go as cargo.",
       "snub_text": "Hold: snub-nosed breeds not allowed.",
-      "verified_iso": "2026-12-07",
+      "verified_iso": "2027-01-02",
       "verified_text": "Last verified Dec 7, 2026",
-      "source_url": "https://www.flytap.com/en-us/information/traveling-with-animals/pets",
+      "source_url": "https://www.flytap.com/en-pt/information/traveling-with-animals/pets",
       "guide": "/airlines/tap-air-portugal.html",
       "page": "/airlines/tap-air-portugal.html",
       "has_locale": {
@@ -3073,16 +3082,16 @@
     {
       "dims": [
         {
-          "l": 55.0,
-          "w": 40.0,
-          "h": 20.0,
+          "l": 55,
+          "w": 40,
+          "h": 20,
           "unit": "cm",
           "type": "soft"
         }
       ],
       "partial": {},
       "weight_alts": [],
-      "verified_iso": "2026-12-26",
+      "verified_iso": "2027-01-02",
       "verified_text": "Last verified Dec 26, 2026",
       "has_locale": {
         "es": true,
@@ -3104,12 +3113,12 @@
       "size_mode": "cm",
       "weight_text": "8 kg (17.6 lb) combined pet + carrier",
       "weight_mode": "kg",
-      "weight_kg": 8.0,
+      "weight_kg": 8,
       "weight_lb": 17.6,
-      "fee_text": "Domestic morocco: 290 MAD · Europe maghreb: 640 MAD / 70 EUR · Africa north america brazil china middle east: 1,150 MAD / 120 EUR / 120 USD / 120 CAD",
+      "fee_text": "Cabin (≤8 kg): Domestic MAD 290 · Europe/Maghreb MAD 640 / EUR 70 · Africa/North America/Brazil/China/Middle East MAD 1,150 / EUR 120 / USD 120 / CAD 120 each way",
       "fee_mode": "usd",
-      "fee_min_usd": 120.0,
-      "fee_max_usd": 120.0,
+      "fee_min_usd": 120,
+      "fee_max_usd": 120,
       "hold": "yes",
       "hold_text": "Cabin: Yes (<=8 kg, 55x40x20 cm, $120 intl) · Hold: Yes (<70 kg, $180-$520 intl) · Cargo: Yes",
       "cargo": "yes",
@@ -3120,16 +3129,16 @@
     {
       "dims": [
         {
-          "l": 55.0,
-          "w": 40.0,
-          "h": 20.0,
+          "l": 55,
+          "w": 40,
+          "h": 20,
           "unit": "cm",
           "type": "any"
         }
       ],
       "partial": {},
       "weight_alts": [],
-      "verified_iso": "2026-12-26",
+      "verified_iso": "2027-01-02",
       "verified_text": "Last verified Dec 26, 2026",
       "has_locale": {
         "es": true,
@@ -3151,12 +3160,12 @@
       "size_mode": "cm",
       "weight_text": "8 kg (17.6 lb) combined pet + carrier",
       "weight_mode": "kg",
-      "weight_kg": 8.0,
+      "weight_kg": 8,
       "weight_lb": 17.6,
-      "fee_text": "Domestic ethiopia: 100 USD per direction · International et online: 120 EUR / 110 GBP / 150 USD per direction (effective 20 Jun 2025) · Add to usa: 300 USD per direction (<=8 kg)",
+      "fee_text": "Cabin (≤8 kg): Domestic USD 100 · International EUR 120 / GBP 110 / USD 150 · ADD–US points USD 300 each way",
       "fee_mode": "usd",
-      "fee_min_usd": 100.0,
-      "fee_max_usd": 300.0,
+      "fee_min_usd": 100,
+      "fee_max_usd": 300,
       "hold": "yes",
       "hold_text": "Cabin: Yes (<=8 kg, 55x40x20 cm, $150 intl) · Hold: Yes (<=45 kg, $370-$500) · Cargo: Yes",
       "cargo": "yes",
@@ -3206,9 +3215,9 @@
     {
       "dims": [
         {
-          "l": 55.0,
-          "w": 40.0,
-          "h": 20.0,
+          "l": 55,
+          "w": 40,
+          "h": 20,
           "unit": "cm",
           "type": "soft"
         }
@@ -3237,7 +3246,7 @@
       "size_mode": "cm",
       "weight_text": "8 kg (17.6 lb) combined pet + carrier",
       "weight_mode": "kg",
-      "weight_kg": 8.0,
+      "weight_kg": 8,
       "weight_lb": 17.6,
       "fee_text": "not_published (not included in free baggage allowance; confirm via EGYPTAIR reservations)",
       "fee_mode": "check",
@@ -3292,9 +3301,9 @@
     {
       "dims": [
         {
-          "l": 45.0,
-          "w": 37.0,
-          "h": 21.0,
+          "l": 45,
+          "w": 37,
+          "h": 21,
           "unit": "cm",
           "type": "soft"
         }
@@ -3323,7 +3332,7 @@
       "size_mode": "cm",
       "weight_text": "8 kg (17.6 lb) combined pet + carrier",
       "weight_mode": "kg",
-      "weight_kg": 8.0,
+      "weight_kg": 8,
       "weight_lb": 17.6,
       "fee_text": "not_published (per pet, per outbound HKG->NRT/KIX sector, non-refundable, booked via Pet Holidays)",
       "fee_mode": "check",
@@ -3339,16 +3348,16 @@
     {
       "dims": [
         {
-          "l": 43.0,
-          "w": 33.0,
-          "h": 25.0,
+          "l": 43,
+          "w": 33,
+          "h": 25,
           "unit": "cm",
           "type": "soft"
         }
       ],
       "partial": {},
       "weight_alts": [],
-      "verified_iso": "2026-12-26",
+      "verified_iso": "2027-01-02",
       "verified_text": "Last verified Dec 26, 2026",
       "has_locale": {
         "es": true,
@@ -3370,12 +3379,12 @@
       "size_mode": "cm",
       "weight_text": "10 kg (22 lb) combined pet + carrier",
       "weight_mode": "kg",
-      "weight_kg": 10.0,
-      "weight_lb": 22.0,
-      "fee_text": "Starting from: From 70,000 COP (domestic) / from 60 USD (international), varies by route; exact per-route table not_published",
+      "weight_kg": 10,
+      "weight_lb": 22,
+      "fee_text": "Cabin: from COP 70,000 domestic Colombia · from USD 60 international, each way",
       "fee_mode": "usd",
-      "fee_min_usd": 60.0,
-      "fee_max_usd": 60.0,
+      "fee_min_usd": 60,
+      "fee_max_usd": 60,
       "hold": "no",
       "hold_text": "Cabin: Yes (<=10 kg, 43x33x25 cm, from 70k COP / $60) · Hold: No · Cargo: No",
       "cargo": "no",
@@ -3386,9 +3395,9 @@
     {
       "dims": [
         {
-          "l": 38.0,
-          "w": 35.0,
-          "h": 22.0,
+          "l": 38,
+          "w": 35,
+          "h": 22,
           "unit": "cm",
           "type": "soft"
         }
@@ -3417,8 +3426,8 @@
       "size_mode": "cm",
       "weight_text": "10 kg (22 lb) combined pet + carrier",
       "weight_mode": "kg",
-      "weight_kg": 10.0,
-      "weight_lb": 22.0,
+      "weight_kg": 10,
+      "weight_lb": 22,
       "fee_text": "not_published (additional fee per segment and passenger shown during booking; fixed fee table not_published)",
       "fee_mode": "check",
       "fee_min_usd": null,
@@ -3511,16 +3520,16 @@
     {
       "dims": [
         {
-          "l": 43.0,
-          "w": 31.0,
-          "h": 20.0,
+          "l": 43,
+          "w": 31,
+          "h": 20,
           "unit": "cm",
           "type": "any"
         }
       ],
       "partial": {},
       "weight_alts": [],
-      "verified_iso": "2026-12-26",
+      "verified_iso": "2027-01-02",
       "verified_text": "Last verified Dec 26, 2026",
       "has_locale": {
         "es": true,
@@ -3542,9 +3551,9 @@
       "size_mode": "cm",
       "weight_text": "8 kg (17.6 lb) combined pet + carrier",
       "weight_mode": "kg",
-      "weight_kg": 8.0,
+      "weight_kg": 8,
       "weight_lb": 17.6,
-      "fee_text": "Online: 55 - 75 EUR per animal, each way · Airport: 60 - 85 EUR per animal, each way",
+      "fee_text": "Cabin: EUR 55–75 online (EUR 60–85 airport) per animal, each way",
       "fee_mode": "check",
       "fee_min_usd": null,
       "fee_max_usd": null,
@@ -3597,16 +3606,16 @@
     {
       "dims": [
         {
-          "l": 55.0,
-          "w": 40.0,
-          "h": 23.0,
+          "l": 55,
+          "w": 40,
+          "h": 23,
           "unit": "cm",
           "type": "any"
         }
       ],
       "partial": {},
       "weight_alts": [],
-      "verified_iso": "2026-12-26",
+      "verified_iso": "2027-01-02",
       "verified_text": "Last verified Dec 26, 2026",
       "has_locale": {
         "es": true,
@@ -3628,9 +3637,9 @@
       "size_mode": "cm",
       "weight_text": "8 kg (17.6 lb) combined pet + carrier",
       "weight_mode": "kg",
-      "weight_kg": 8.0,
+      "weight_kg": 8,
       "weight_lb": 17.6,
-      "fee_text": "Per direction: 70 EUR per crate per direction (non-refundable; separate fee if layover >24 h)",
+      "fee_text": "Cabin: EUR 70 per crate per direction",
       "fee_mode": "check",
       "fee_min_usd": null,
       "fee_max_usd": null,
@@ -3646,14 +3655,14 @@
         {
           "l": 52.5,
           "w": 32.5,
-          "h": 40.0,
+          "h": 40,
           "unit": "cm",
           "type": "any"
         }
       ],
       "partial": {},
       "weight_alts": [],
-      "verified_iso": "2026-12-26",
+      "verified_iso": "2027-01-02",
       "verified_text": "Last verified Dec 26, 2026",
       "has_locale": {
         "es": true,
@@ -3675,12 +3684,12 @@
       "size_mode": "cm",
       "weight_text": "5 kg (11 lb) combined pet + carrier",
       "weight_mode": "kg",
-      "weight_kg": 5.0,
-      "weight_lb": 11.0,
-      "fee_text": "Domestic and intl excl us ca: 100 USD · Us and canada: not_published on main page (check regional pages / sales office)",
+      "weight_kg": 5,
+      "weight_lb": 11,
+      "fee_text": "Cabin (cats ≤5 kg, excl. USA & Canada): USD 100 each way",
       "fee_mode": "usd",
-      "fee_min_usd": 100.0,
-      "fee_max_usd": 100.0,
+      "fee_min_usd": 100,
+      "fee_max_usd": 100,
       "hold": "yes",
       "hold_text": "Cabin: Cats <=5 kg (52.5x32.5x40 cm, $100) · Hold: Yes ($300) · Cargo: Mandatory for dogs->USA",
       "cargo": "yes",
@@ -3730,9 +3739,9 @@
     {
       "dims": [
         {
-          "l": 50.0,
-          "w": 40.0,
-          "h": 26.0,
+          "l": 50,
+          "w": 40,
+          "h": 26,
           "unit": "cm",
           "type": "any"
         }
@@ -3761,12 +3770,12 @@
       "size_mode": "cm",
       "weight_text": "7 kg (15.4 lb) combined pet + carrier",
       "weight_mode": "kg",
-      "weight_kg": 7.0,
+      "weight_kg": 7,
       "weight_lb": 15.4,
       "fee_text": "Aqaba station: 60 USD · Jordan beirut: 75 USD · Middle east: 85 USD · Europe 1 ath ist lca: 100 - 135 USD · Europe 2 tas bom: 160 - 185 USD · Falcons: 3x normal excess baggage rate (window seat; max 10 narrowbody / 15 widebody)",
       "fee_mode": "usd",
-      "fee_min_usd": 60.0,
-      "fee_max_usd": 185.0,
+      "fee_min_usd": 60,
+      "fee_max_usd": 185,
       "hold": "yes",
       "hold_text": "Cabin: Yes (<=7 kg, 50x40x26 cm, <=5h30) · Hold: Yes (<=45 kg, $175-$800 intl) · Cargo: Manual >45 kg",
       "cargo": "yes",
@@ -3777,9 +3786,9 @@
     {
       "dims": [
         {
-          "l": 43.0,
+          "l": 43,
           "w": 31.5,
-          "h": 20.0,
+          "h": 20,
           "unit": "cm",
           "type": "any"
         }
@@ -3808,12 +3817,12 @@
       "size_mode": "cm",
       "weight_text": "10 kg (22 lb) combined pet + carrier",
       "weight_mode": "kg",
-      "weight_kg": 10.0,
-      "weight_lb": 22.0,
+      "weight_kg": 10,
+      "weight_lb": 22,
       "fee_text": "Domestic and south america: R$ 300 - R$ 320 (or USD 55 / EUR 55 / ARS 55,000) per segment · Usa and europe economy: R$ 1,400 (or USD 250 / EUR 250 / ARS 300,000) per segment · Usa and europe business: R$ 1,650 (or USD 300 / EUR 300 / ARS 400,000) per segment",
       "fee_mode": "usd",
-      "fee_min_usd": 55.0,
-      "fee_max_usd": 1650.0,
+      "fee_min_usd": 55,
+      "fee_max_usd": 1650,
       "hold": "no",
       "hold_text": "Cabin: Yes (<=10 kg, 43x31.5x20 cm, $55 dom / $250-$300 US-EU) · Hold: No · No dogs BR->USA",
       "cargo": "no",
@@ -3980,16 +3989,16 @@
     {
       "dims": [
         {
-          "l": 40.0,
-          "w": 35.0,
-          "h": 20.0,
+          "l": 40,
+          "w": 35,
+          "h": 20,
           "unit": "cm",
           "type": "soft"
         }
       ],
       "partial": {},
       "weight_alts": [],
-      "verified_iso": "2026-12-26",
+      "verified_iso": "2027-01-02",
       "verified_text": "Last verified Dec 26, 2026",
       "has_locale": {
         "es": true,
@@ -4011,12 +4020,12 @@
       "size_mode": "cm",
       "weight_text": "8 kg (17.6 lb) combined pet + carrier",
       "weight_mode": "kg",
-      "weight_kg": 8.0,
+      "weight_kg": 8,
       "weight_lb": 17.6,
-      "fee_text": "Lax to paris: 150 USD · Paris to lax: 150 EUR · Papeete to lax: 14,000 XPF · Papeete to paris: 24,000 XPF",
+      "fee_text": "Cabin: Paris–Los Angeles EUR 150 · Papeete–Los Angeles XPF 14,000 · Papeete–Paris XPF 24,000 each way",
       "fee_mode": "usd",
-      "fee_min_usd": 150.0,
-      "fee_max_usd": 150.0,
+      "fee_min_usd": 150,
+      "fee_max_usd": 150,
       "hold": "no",
       "hold_text": "Cabin: Yes (<= 8 kg, 40x35x20 cm, from 150 USD/EUR) · Hold: Cargo · Cargo: Yes",
       "cargo": "yes",
@@ -4145,7 +4154,7 @@
       "dims": [],
       "partial": {},
       "weight_alts": [],
-      "verified_iso": "2026-12-26",
+      "verified_iso": "2027-01-02",
       "verified_text": "Last verified Dec 26, 2026",
       "has_locale": {
         "es": true,
@@ -4167,9 +4176,9 @@
       "size_mode": "check",
       "weight_text": "8 kg (17.6 lb) combined pet + carrier",
       "weight_mode": "kg",
-      "weight_kg": 8.0,
+      "weight_kg": 8,
       "weight_lb": 17.6,
-      "fee_text": "Domestic: 32 EUR + 25% VAT · International within europe: 50 EUR · International outside europe: 70 EUR · Same day purchase hr ba: +10 EUR on international flights bought on day of departure in Croatia/Bosnia and Herzegovina",
+      "fee_text": "Cabin: EUR 40 domestic (EUR 32 + 25% VAT) · EUR 50 Europe · EUR 70 outside Europe, each way",
       "fee_mode": "check",
       "fee_min_usd": null,
       "fee_max_usd": null,
@@ -4183,9 +4192,9 @@
     {
       "dims": [
         {
-          "l": 40.0,
-          "w": 30.0,
-          "h": 24.0,
+          "l": 40,
+          "w": 30,
+          "h": 24,
           "unit": "cm",
           "type": "any"
         }
@@ -4214,7 +4223,7 @@
       "size_mode": "cm",
       "weight_text": "8 kg (17.6 lb) combined pet + carrier",
       "weight_mode": "kg",
-      "weight_kg": 8.0,
+      "weight_kg": 8,
       "weight_lb": 17.6,
       "fee_text": "Within serbia and to mne bih mkd hrv svn: 40 EUR · Serbia russia: 100 EUR · Serbia europe other: 70 EUR · Serbia middle east africa: 80 EUR · Serbia usa: 130 EUR · Serbia canada: 130 EUR · Serbia china: 130 EUR",
       "fee_mode": "check",
