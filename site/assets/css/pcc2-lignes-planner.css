@@ -1,0 +1,225 @@
+/* pcc2-lignes-planner.css — Série « Design des lignes PCC 2.0 » (01/01/2027)
+   Première ligne de la série : /planner/ (planificateur public, 7 langues).
+   Le planner est une station de la ligne 5 « Guides & routes » (ppc-metro.js, « Planificateur »).
+   Modèle : lignes 1 à 7 déjà en ligne (PR #177, #178) et charte ligne 5 (pcc2-line5-charter.css).
+   - Grands blocs de premier niveau : bleu-vert ligne 5 #2aa7a1 (bleu marine 5,26:1), cadre doré #e8c468.
+   - Blocs imbriqués : sable #f6efe1.
+   - Une seule couleur de texte : bleu marine #0b2447.
+   - Infos importantes : rouge brique #962f24, sur sable ou fond clair.
+   - Boutons, pastilles et petits panneaux sombres : fond clair + texte bleu marine (jamais de texte crème sur fond sombre dans les blocs).
+   Portée : body.pcc2-planner uniquement (les 7 pages /planner/). Ne touche pas Pet Desk Pro. */
+
+@media screen {
+
+/* ---------- 1. Grands blocs de premier niveau : couleur de la ligne 5 ---------- */
+html:root:root:root:root body.pcc2-planner main#main#main#main section.cc-card,
+html:root:root:root:root body.pcc2-planner main#main#main#main section.pcc-pro-panel.pcc-pro-station,
+html:root:root:root:root body.pcc2-planner main#main#main#main div.pcc2-calc,
+html:root:root:root:root body.pcc2-planner main#main#main#main div#pcc2-empty {
+  background: #2aa7a1 !important;
+  background-color: #2aa7a1 !important;
+  background-image: none !important;
+  border: 2px solid #e8c468 !important;
+  border-radius: 12px !important;
+  clip-path: none !important;
+  box-shadow: none !important;
+  color: #0b2447 !important;
+}
+/* Cadres biseautés blanc/or de l'ancien skin : neutralisés, le cadre doré est porté par le bloc */
+html:root:root:root:root body.pcc2-planner main#main#main#main section.cc-card::before,
+html:root:root:root:root body.pcc2-planner main#main#main#main section.cc-card::after,
+html:root:root:root:root body.pcc2-planner main#main#main#main section.pcc-pro-panel.pcc-pro-station::before,
+html:root:root:root:root body.pcc2-planner main#main#main#main section.pcc-pro-panel.pcc-pro-station::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* ---------- 2. Une seule couleur de texte bleu marine dans les blocs ---------- */
+html:root:root:root:root body.pcc2-planner main#main#main#main :is(section.cc-card, section.pcc-pro-panel, div.pcc2-calc, div.pcc2-empty),
+html:root:root:root:root body.pcc2-planner main#main#main#main :is(section.cc-card, section.pcc-pro-panel, div.pcc2-calc, div.pcc2-empty) *:not(svg):not(svg *) {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root:root:root:root body.pcc2-planner main#main#main#main :is(section.cc-card, section.pcc-pro-panel) a {
+  text-decoration-color: #0b2447;
+}
+
+/* ---------- 3. Blocs imbriqués : sable #f6efe1 ---------- */
+html:root:root:root:root body.pcc2-planner main#main#main#main :is(
+  .p1-pair-group, .pl2-grid > .pl2-f, .pl2-grid > .pl2-span, .p1-scope, .pl2-total,
+  .pcmp-wrap, .pcmp-card, .pcmp-crit-banner, .pcmp-sd-notice, .pcmp-scope,
+  table.pl2-tbl, .pl2-grp, details.pl2-collapsed, .pl2-sober-notice, .pl2-alert, .pl2-sync-warn, .pl2-unv,
+  .pl2-tl > li, .pcc-rsec, .pl2-pass, .pcc-sum-grid > div,
+  .pcc-pro-station__hd
+) {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+}
+/* Lignes et cellules des tableaux : sable (la ligne sélectionnée garde un repère doré) */
+html:root:root:root:root body.pcc2-planner main#main#main#main :is(table.pl2-tbl, table.pcmp-t) :is(thead, tbody, tr, th, td) {
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+}
+html:root:root:root:root body.pcc2-planner main#main#main#main table.pl2-tbl tr.is-sel > td,
+html:root:root:root:root body.pcc2-planner main#main#main#main table.pl2-tbl tr.is-best > td {
+  background-color: #f6efe1 !important;
+}
+html:root:root:root:root body.pcc2-planner main#main#main#main table.pl2-tbl tr.is-sel > td:first-child {
+  box-shadow: inset 5px 0 0 #0b2447;
+}
+html:root:root:root:root body.pcc2-planner main#main#main#main :is(.p1-pair-group, .pl2-grid > .pl2-f, .pl2-grid > .pl2-span, .pcmp-wrap, .pcmp-card,
+  table.pl2-tbl, details.pl2-collapsed, .pl2-tl > li, .pcc-rsec, .pl2-pass) {
+  border-color: rgba(11, 36, 71, 0.35) !important;
+}
+/* Titre « Compagnies pour cet animal » : bandeau sable */
+html:root:root:root:root body.pcc2-planner main#main#main#main .pl2-out h2 {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+}
+
+/* ---------- 4. Boutons, pastilles, petits panneaux : fond clair + bleu marine ---------- */
+html:root:root:root:root body.pcc2-planner main#main#main#main :is(
+  button, .cc-seg, .cc-seg button, a.cc-ghost, a.cc-cta, a.pl2-red, .pcc2-calc-btn,
+  .pcmp-b, .pcmp-mb, .pcmp-cls-pill, .pcmp-mc, .pcmp-cta, .pcmp-book, .pcmp-src, .plfee-source, .plfee-one, .plfee-round,
+  .pl2-v, .pl2-sync-tag, .pl2-dir-tag, .pl2-best, .p16-pro-badge, .pcc-pro-badge, .pcc-pro-btn,
+  .pcmp-big, .pcmp-price, input, select, textarea, .pcmp-combo-in
+) {
+  background-image: none !important;
+}
+html:root:root:root:root body.pcc2-planner main#main#main#main :is(
+  .cc-seg button, a.cc-ghost, .pcmp-b, .pcmp-mb, .pcmp-cls-pill, .pcmp-mc,
+  .pl2-v, .pl2-sync-tag, .pl2-dir-tag, .pl2-best, .p16-pro-badge, .pcc-pro-badge,
+  .plfee-source, .pcmp-src
+) {
+  background-color: #f6efe1 !important;
+  border-color: rgba(11, 36, 71, 0.45) !important;
+}
+/* Choix actif : sable + contour bleu marine épais */
+html:root:root:root:root body.pcc2-planner main#main#main#main .cc-seg button:is(.is-on, [aria-pressed="true"]) {
+  background-color: #ffffff !important;
+  border: 2px solid #0b2447 !important;
+  font-weight: 700;
+}
+html:root:root:root:root body.pcc2-planner main#main#main#main .cc-seg {
+  background-color: #f6efe1 !important;
+}
+/* Boutons d'action : sable, contour bleu marine */
+html:root:root:root:root body.pcc2-planner main#main#main#main :is(a.cc-cta, a.pl2-red, a.cc-ghost, .pcmp-cta, .pcmp-book, .pcc2-calc-btn) {
+  background-color: #f6efe1 !important;
+  border: 2px solid #0b2447 !important;
+}
+/* Bouton Pro : couleur de la ligne 8 #8b9ce2 (bleu marine 5,86:1), comme sur les lignes 1 à 7 */
+html:root:root:root:root body.pcc2-planner main#main#main#main a.pcc-pro-btn {
+  background-color: #8b9ce2 !important;
+  border: 2px solid #0b2447 !important;
+}
+/* Trip Pass de la destination : sable, contour bleu marine épais */
+html:root:root:root:root body.pcc2-planner main#main#main#main a.pl2-pass.is-on {
+  border: 3px solid #0b2447 !important;
+}
+html:root:root:root:root body.pcc2-planner main#main#main#main a.pl2-pass {
+  border: 2px solid rgba(11, 36, 71, 0.45) !important;
+}
+/* Champs de saisie : blanc, texte bleu marine */
+html:root:root:root:root body.pcc2-planner main#main#main#main :is(input, select, textarea, .pcmp-combo-in) {
+  background-color: #ffffff !important;
+  border-color: rgba(11, 36, 71, 0.55) !important;
+}
+/* En-tête du bandeau Pro : sable (bloc imbriqué) */
+html:root:root:root:root body.pcc2-planner main#main#main#main .pcc-pro-station__hd {
+  border-radius: 8px;
+}
+
+/* ---------- 5. Infos importantes : rouge brique #962f24 sur fond clair ---------- */
+html:root:root:root:root body.pcc2-planner main#main#main#main :is(
+  .pcmp-crit-banner, .pcmp-sd-banner, .pcmp-sd-notice, .pl2-sync-warn, .pl2-alert.is-bad,
+  .pcmp-lv-from, .pcmp-mc.is-no, .plfee-unknown, mark.pcmp-imp-hl, .pl2-alert.is-warn
+),
+html:root:root:root:root body.pcc2-planner main#main#main#main :is(.pcmp-crit-banner, .pcmp-sd-banner, .pcmp-sd-notice, .pl2-sync-warn, .pl2-alert) :is(strong, b, span:not([translate="no"]), p) {
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+}
+html:root:root:root:root body.pcc2-planner main#main#main#main :is(.pcmp-crit-banner, .pcmp-sd-banner, .pcmp-sd-notice, .pl2-sync-warn, .pl2-alert) {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+}
+html:root:root:root:root body.pcc2-planner main#main#main#main .pcmp-crit-banner {
+  border: 2px solid #962f24 !important;
+}
+/* Noms de marque protégés (translate=no) dans une info importante : restent lisibles, rouge brique aussi */
+html:root:root:root:root body.pcc2-planner main#main#main#main :is(.pcmp-crit-banner, .pcmp-sd-banner, .pcmp-sd-notice) [translate="no"] {
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+}
+
+
+/* ---------- 6. Renforts de spécificité (états synchronisés, skin Pro chargé après) ---------- */
+html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app section.pl2-out:has(#pl2-airlines),
+html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app section.cc-card.pcc-sec {
+  background: #2aa7a1 !important;
+  background-color: #2aa7a1 !important;
+  border: 2px solid #e8c468 !important;
+}
+html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app section.pl2-out > h2#pl2-res-h {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+}
+html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app #pl2-airlines table.pl2-tbl,
+html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app #pl2-airlines table.pl2-tbl tbody,
+html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app #pl2-airlines table.pl2-tbl tr,
+html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app #pl2-airlines table.pl2-tbl td,
+html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app #pl2-airlines table.pl2-tbl th,
+html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app #pl2-airlines details,
+html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app #pl2-airlines p.pl2-grp,
+html:root:root:root:root body.pcc2-planner main#main#main#main #pl2-app #pl2-budget table :is(thead, tbody, tr, th, td) {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+}
+html:root:root:root:root body.pcc2-planner main#main#main#main section#pcc-pro-planner.pcc-pro-panel.pcc-pro-station.pcc-pro-station {
+  background: #2aa7a1 !important;
+  background-color: #2aa7a1 !important;
+  background-image: none !important;
+  border: 2px solid #e8c468 !important;
+  border-radius: 12px !important;
+}
+
+/* ---------- 7. Pastilles numérotées de la checklist datée : fond clair, numéro bleu marine ---------- */
+html:root:root:root:root body.pcc2-planner main#main#main#main ol.pl2-tl > li::before {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border: 1.5px solid #0b2447 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* ---------- 8. Infos importantes : rouge brique conservé (priorité sur la règle bleu marine générale) ---------- */
+html:root:root:root:root body.pcc2-planner main#main#main#main :is(section.cc-card, section.pcc-pro-panel) :is(
+  .pcmp-crit-banner, .pcmp-crit-banner *, .pcmp-sd-banner, .pcmp-sd-banner *, .pcmp-sd-notice, .pcmp-sd-notice *,
+  .pl2-sync-warn, .pl2-sync-warn *, .pl2-alert.is-bad, .pl2-alert.is-bad *, .pl2-alert.is-warn, .pl2-alert.is-warn *,
+  .pcmp-lv-from, .pcmp-lv-from *, .pcmp-mc.is-no, .pcmp-mc.is-no *, .plfee-unknown, .plfee-unknown *,
+  mark.pcmp-imp-hl, mark.pcmp-imp-hl *, .pl2-v.is-no, .pl2-v.is-no *, .pl2-over, .pl2-over *
+) {
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+}
+html:root:root:root:root body.pcc2-planner main#main#main#main :is(section.cc-card, section.pcc-pro-panel) :is(
+  .pcmp-crit-banner, .pcmp-sd-banner, .pcmp-sd-notice, .pl2-sync-warn, .pl2-alert.is-bad, .pl2-alert.is-warn,
+  .pcmp-lv-from, .pcmp-mc.is-no, .plfee-unknown, mark.pcmp-imp-hl
+) {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+}
+
+/* ---------- 9. Pastille d'en-tête (sur le fond nuit de la page) : bleu-vert ligne 5 #2aa7a1 + texte bleu marine, comme sur les pages de la ligne 5 ---------- */
+html:root:root:root:root body.pcc2-planner main#main#main#main section.cc-hero p.cc-eyebrow {
+  background: #2aa7a1 !important;
+  background-color: #2aa7a1 !important;
+  border-color: #e8c468 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+}
