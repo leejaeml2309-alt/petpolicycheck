@@ -748,13 +748,26 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
 
   /* shared with Pet Desk: PCCAirlineFilter.pairGroups (pcc-airline-filter.js) */
   /* p13 (Marc, 19/12/2026): domestic route (same country, two different airports): only carriers of that country (US domestic: US carriers only) */
-  var P13_DOMESTIC = { US: ['alaska', 'american', 'avelo', 'breeze', 'delta', 'frontier', 'hawaiian', 'jetblue', 'southwest', 'sun-country', 'united', 'allegiant'] };
+  var P13_DOMESTIC = {
+    US: ['alaska', 'american', 'avelo', 'breeze', 'delta', 'frontier', 'hawaiian', 'jetblue', 'southwest', 'sun-country', 'united', 'allegiant'],
+    CA: ['air-canada', 'westjet', 'porter', 'flair', 'air-transat'],
+    MX: ['aeromexico', 'volaris', 'viva-aerobus'],
+    BR: ['latam', 'gol', 'azul'],
+    CO: ['avianca', 'latam', 'wingo'],
+    FR: ['air-france', 'transavia', 'volotea', 'easyjet'],
+    DE: ['lufthansa', 'eurowings', 'condor'],
+    ES: ['iberia', 'vueling', 'air-europa', 'volotea', 'binter-canarias'],
+    IT: ['ita-airways', 'volotea', 'neos', 'easyjet'],
+    KR: ['korean-air', 'asiana', 'jeju-air', 'tway-air', 'jin-air', 'air-busan', 'air-seoul', 'eastar-jet'],
+    JP: ['ana', 'jal', 'peach', 'skymark', 'starflyer', 'air-do', 'solaseed-air'],
+    IN: ['air-india', 'indigo', 'vistara', 'akasa-air', 'spicejet']
+  };
   function p13C(c) { return c === 'HI' ? 'US' : c; }
   function p13Domestic() { var dc = p13C(originCountry(st.from)), ac = p13C((DEP[st.arr] && DEP[st.arr].country) || st.to); return !!(dc && ac && dc === ac && st.from && st.arr && st.from !== st.arr); }
   function p13DomesticOk(slug, cc) {
     var L = P13_DOMESTIC[cc]; if (L) return L.indexOf(slug) > -1;
-    var DC = DPX && DPX.airlines, e = DC && DC[slug]; if (!e || slug === 'turkish') return false;
-    return !!(e[cc] && e[cc]['*']);
+    var DC = DPX && DPX.airlines, e = DC && DC[slug]; if (!e || !e[cc] || !Array.isArray(e[cc]['*'])) return false;
+    return e[cc]['*'].some(function (x) { return typeof x === 'string' && /airline of this country|national carrier/i.test(x); });
   }
   function pairAirlines() { var P = window.PCCAirlineFilter.pairGroups(st.from, st.to, { fees: R, countryAirlines: CAX, direct: DRX, depCountry: originCountry(st.from), departureCountries: DPX, operators: OPX, compare: { airlines: Object.keys(AIR).map(function (k) { return AIR[k]; }) } });
     if (p13Domestic()) { var cc = p13C(originCountry(st.from)), ok = function (x) { return p13DomesticOk(x, cc); }; P = { direct: P.direct.filter(ok), unconfirmed: P.unconfirmed.filter(ok), info: P.info, serves: P.serves, covered: P.covered }; }
@@ -1429,10 +1442,10 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     out.alt_pairs = pairs.map(function (p) { return p.join('-'); });
     return out;
   }
-  function seenLoad(list) {
+  function seenLoad(list, allowEmpty) {
     list = fareList(list);
-    var key = fareKey(list);
-    if (!list.length || window.PCC_PLANNER_FARES[key] || SEEN_TRIED[key] || SEEN_FLY[key]) return;
+    var key = list.length ? fareKey(list) : fareKey(['__any__']);
+    if ((!list.length && !allowEmpty) || window.PCC_PLANNER_FARES[key] || SEEN_TRIED[key] || SEEN_FLY[key]) return;
     if (st.cls !== 'economy') return; /* p16 (Marc, 22/12/2026): public planner = Economy only, no Aviasales call for Business / First */
     /* P1: still call seen-fare on Business/First so server returns status:"no_class" + exact-date affiliate search_url */
     SEEN_FLY[key] = 1;
@@ -1441,10 +1454,12 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       j = j && j.status ? j : { status: 'busy' };
       if (j.status === 'ok' || j.status === 'none' || j.status === 'no_class') window.PCC_PLANNER_FARES[key] = j; else SEEN_BUSY[key] = j;   /* busy/off: not cached */
       SEEN_TRIED[key] = 1; delete SEEN_FLY[key];
-      if (st.fareKey === key) cmpRerender(true);   /* same path as « Calculer mon plan » (gate pcc-gen2col.js) */
+      if (st.fareKey === key || !st.fareKey) cmpRerender(true);   /* same path as « Calculer mon plan » (gate pcc-gen2col.js) */
     };
     var body = function (from, dest) { return JSON.stringify({ from: from, dest_airport: dest, to: st.to, depart_date: st.date || '', return_date: st.retdate || '', airlines: [], cls: st.cls, per_airline: true }); };
     var call = function (from, dest) {
+      var pf = window.__PCC_PREFETCH, pfk = from + '>' + dest + '|' + (st.date || '') + '|' + (st.retdate || '') + '|' + st.cls;
+      if (pf && pf.seenKey === pfk && pf.seen) { var pr = pf.seen; pf.seen = null; return pr; }
       return fetch(SEEN_API, { method: 'POST', headers: hd, body: body(from, dest) })
         .then(function (r) { return r.json().catch(function () { return { status: 'busy' }; }); })
         .catch(function () { return { status: 'busy' }; });
@@ -1471,12 +1486,17 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     if (window.PCC_PLANNER_LIVE[key] || LIVE_TRIED[key] || LIVE_FLY[key]) return;
     LIVE_FLY[key] = 1;
     var hd = { 'content-type': 'application/json' }; if (!SEEN_LOCAL) { hd.apikey = SEEN_PUB; hd.authorization = 'Bearer ' + SEEN_PUB; }
-    var ctl = typeof AbortController === 'function' ? new AbortController() : null;
-    var timer = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 20000) : null;
-    fetch(LIVE_API, { method: 'POST', headers: hd, body: JSON.stringify({ from: st.from, dest_airport: st.arr, depart_date: st.date, return_date: st.retdate, cls: st.cls, adults: 1, merge: true }), signal: ctl ? ctl.signal : undefined })
-      .then(function (r) { return r.json().catch(function () { return { status: 'error' }; }); })
-      .catch(function () { return { status: 'error' }; })
-      .then(function (j) {
+    var pf = window.__PCC_PREFETCH, timer = null, req;
+    if (pf && pf.liveKey === key && pf.live) {
+      req = pf.live; pf.live = null;
+    } else {
+      var ctl = typeof AbortController === 'function' ? new AbortController() : null;
+      timer = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 25000) : null;
+      req = fetch(LIVE_API, { method: 'POST', headers: hd, body: JSON.stringify({ from: st.from, dest_airport: st.arr, depart_date: st.date, return_date: st.retdate, cls: st.cls, adults: 1, merge: true }), signal: ctl ? ctl.signal : undefined })
+        .then(function (r) { return r.json().catch(function () { return { status: 'error' }; }); })
+        .catch(function () { return { status: 'error' }; });
+    }
+    req.then(function (j) {
         if (timer) clearTimeout(timer);
         LIVE_TRIED[key] = 1; delete LIVE_FLY[key];
         /* error, busy, unconfigured, timeout: nothing stored -> cached Aviasales display stays */
@@ -2140,6 +2160,87 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     }
     return '';
   }
+  /* 01/01/2027 (Marc): honest message instead of empty unpriced cards when Ignav confirms either
+     (a) 0 commercial flights on the pair, or (b) operating airlines all refuse pets in cabin. */
+  var ROUTE_STATUS_TXT = {
+    en: {
+      nc_t: 'No airline operating {from} → {arr} accepts pets in the cabin',
+      nc_p: 'The airlines flying this route on your dates only allow pets in checked hold or cargo. Switch to Hold / cargo mode or try a nearby major airport.',
+      nc_btn: 'Switch to Hold / cargo',
+      nf_t: 'No commercial flights found for {from} → {arr} on these dates',
+      nf_p: 'No scheduled round-trip flights were returned for this airport pair. Try a nearby major hub or different dates.'
+    },
+    fr: {
+      nc_t: 'Aucune compagnie opérant {from} → {arr} n’accepte les animaux en cabine',
+      nc_p: 'Les compagnies desservant cette liaison à vos dates n’autorisent le transport qu’en soute ou en fret. Passez en mode Soute / fret ou essayez un grand aéroport voisin.',
+      nc_btn: 'Passer en mode Soute / fret',
+      nf_t: 'Aucun vol commercial trouvé pour {from} → {arr} à ces dates',
+      nf_p: 'Aucun aller-retour régulier n’a été trouvé sur cette liaison. Essayez un grand aéroport voisin ou d’autres dates.'
+    },
+    es: {
+      nc_t: 'Ninguna aerolínea que opera {from} → {arr} acepta mascotas en cabina',
+      nc_p: 'Las aerolíneas en esta ruta solo permiten mascotas en bodega o carga. Cambie a modo Bodega / carga o pruebe un aeropuerto cercano.',
+      nc_btn: 'Cambiar a Bodega / carga',
+      nf_t: 'No se encontraron vuelos comerciales para {from} → {arr} en estas fechas',
+      nf_p: 'No hay vuelos regulares de ida y vuelta en este par de aeropuertos. Pruebe un aeropuerto principal cercano u otras fechas.'
+    },
+    it: {
+      nc_t: 'Nessuna compagnia sulla rotta {from} → {arr} accetta animali in cabina',
+      nc_p: 'Le compagnie su questa rotta consentono gli animali solo in stiva o cargo. Passa alla modalità Stiva / cargo o prova un aeroporto vicino.',
+      nc_btn: 'Passa a Stiva / cargo',
+      nf_t: 'Nessun volo commerciale trovato per {from} → {arr} in queste date',
+      nf_p: 'Non risultano voli di andata e ritorno su questa coppia di aeroporti. Prova un grande aeroporto vicino o altre date.'
+    },
+    de: {
+      nc_t: 'Keine Fluggesellschaft auf {from} → {arr} erlaubt Haustiere in der Kabine',
+      nc_p: 'Die Fluggesellschaften auf dieser Strecke erlauben Haustiere nur im Frachtraum oder als Fracht. Wechseln Sie zu Frachtraum / Cargo oder wählen Sie einen nahen Flughafen.',
+      nc_btn: 'Zu Frachtraum / Cargo wechseln',
+      nf_t: 'Keine Linienflüge für {from} → {arr} an diesen Daten gefunden',
+      nf_p: 'Für diese Flughafenverbindung wurden keine Hin- und Rückflüge gefunden. Probieren Sie einen großen Nachbarflughafen oder andere Daten.'
+    },
+    ja: {
+      nc_t: '{from} → {arr} を運航する航空会社で客室同伴（機内持込）可能な便はありません',
+      nc_p: 'この路線を運航する航空会社は貨物室預入または航空貨物のみ対応しています。貨物室モードに切り替えるか、近隣の主要空港をお試しください。',
+      nc_btn: '貨物室／貨物モードに切替',
+      nf_t: '指定日程で {from} → {arr} の定期便が見つかりませんでした',
+      nf_p: 'この空港間での往復便が確認できませんでした。近隣の主要空港または別の日程をお試しください。'
+    },
+    ko: {
+      nc_t: '{from} → {arr} 노선 운항사 중 기내 반입을 허용하는 항공사가 없습니다',
+      nc_p: '이 노선을 운항하는 항공사는 위탁 수하물(화물칸) 또는 화물 운송만 허용합니다. 화물칸 모드로 전환하거나 인근 주요 공항을 선택해 보세요.',
+      nc_btn: '화물칸 / 카고 모드로 전환',
+      nf_t: '선택하신 날짜에 {from} → {arr} 정기 항공편이 없습니다',
+      nf_p: '이 공항 조합의 왕복 항공편이 확인되지 않았습니다. 인근 주요 공항이나 다른 날짜를 시도해 보세요.'
+    }
+  };
+  function routeStatusKind(PK, fres) {
+    if (PK.cargoDest || st.cls !== 'economy' || PK.priced.length > 0) return '';
+    var LV = liveRes();
+    if (!LV) return '';
+    var lvOps = LV.per_airline ? Object.keys(LV.per_airline) : [];
+    if (LV.status === 'ok' && lvOps.length > 0 && st.mode === 'cabin') return 'no-cabin';
+    if (LV.status === 'none' && (!fres || fres.status === 'none')) return 'no-flights';
+    return '';
+  }
+  function routeStatusHtml(kind) {
+    if (!document.getElementById('pl2-rstat-css')) {
+      var stl = document.createElement('style');
+      stl.id = 'pl2-rstat-css';
+      stl.textContent = '.pl2-rstat{margin:12px 0;padding:18px 20px;border:2px solid #d9b765;border-radius:14px;background:#f6efe1;color:#0b2447}.pl2-rstat-t{margin:0 0 8px;font-weight:800;font-size:1.06rem;color:#962f24}.pl2-rstat-p{margin:0 0 12px;font-size:.95rem;line-height:1.45;color:#0b2447}.pl2-rstat-btn{display:inline-block;padding:9px 15px;border-radius:10px;border:2px solid #0b2447;background:#fff8eb;color:#0b2447;font-weight:800;font-size:.92rem;cursor:pointer}.pl2-rstat-btn:hover{background:#efe3c6}';
+      document.head.appendChild(stl);
+    }
+    var L = ROUTE_STATUS_TXT[LANG] || ROUTE_STATUS_TXT.en;
+    var rep = function (s) { return s.split('{from}').join(st.from).split('{arr}').join(st.arr || st.to); };
+    var attr = kind === 'no-cabin' ? 'no-cabin-on-route' : 'no-flights-on-route';
+    var h = '<div class="pl2-rstat" role="status" data-pcc-route-status="' + attr + '">';
+    h += '<p class="pl2-rstat-t">' + esc(rep(kind === 'no-cabin' ? L.nc_t : L.nf_t)) + '</p>';
+    h += '<p class="pl2-rstat-p">' + esc(rep(kind === 'no-cabin' ? L.nc_p : L.nf_p)) + '</p>';
+    if (kind === 'no-cabin') h += '<button type="button" class="pl2-rstat-btn" data-pcc-switch-hold="1">' + esc(L.nc_btn) + '</button>';
+    h += '</div>';
+    var zb = zeroBlockHtml();
+    if (zb) h += zb;
+    return h;
+  }
   /* 01/01/2027: the catalogue below the comparison uses the same eligible airlines as the cards.
      No additional request: reuse the live result already loaded by liveLoad (12 h server cache). */
   function syncedSavedRoute(slug) {
@@ -2346,15 +2447,21 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     } else if (sel) { if (!PK.cargoDest) liveLoad(); bud.innerHTML = compareHtml(PK.cols, PK.pool, PK.CL, P, fres); }
     else {
       /* 01/01/2027 0-results fix: even when static tables list 0 airlines for a non-cargo route, query live-fare
-         so Ignav can supply real operating airlines and prices instead of stopping at « 0 results ». */
-      if (!PK.cargoDest) liveLoad();
-      bud.innerHTML = safeBlockHtml(PK, fres) || zeroBlockHtml() || ('<p class="pl2-unv-short"><span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span> ' + esc(beforeFilter ? t('f.none_mode') : t('k.no_airlines', { country: destName(st.to) })) + '</p>');
+         and seen-fare so Ignav/Aviasales can supply real operating airlines and prices instead of stopping at « 0 results ». */
+      if (!PK.cargoDest) { liveLoad(); seenLoad(fl, true); }
+      var rk0 = routeStatusKind(PK, fres);
+      bud.innerHTML = (rk0 ? routeStatusHtml(rk0) : '') || safeBlockHtml(PK, fres) || zeroBlockHtml() || ('<p class="pl2-unv-short"><span class="pl2-v is-chk">' + esc(t('x.unverified')) + '</span> ' + esc(beforeFilter ? t('f.none_mode') : t('k.no_airlines', { country: destName(st.to) })) + '</p>');
     }
     /* p14 (Marc, 19/12/2026): Aviasales returned 0 cached fares but compatible airlines exist -> keep the comparison table
-       (up to 3 compatible airlines, existing eligibility / non-ticket-fee ranking) with a banner + Total note to add the Aviasales ticket price */
+       (up to 3 compatible airlines, existing eligibility / non-ticket-fee ranking) with a banner + Total note to add the Aviasales ticket price.
+       01/01/2027: if Ignav confirmed 0 flights or 0 cabin-accepting operating airlines, show an honest route status instead of empty unpriced cards. */
     if (sel && PK.pool.length && PK.faresReady && !PK.priced.length) {
-      st.p14NoFare = true;
-      try { bud.innerHTML = compareHtml(PK.cols.slice(0, CMP_N), PK.pool, PK.CL, P, fres); } finally { st.p14NoFare = false; }
+      var rk1 = routeStatusKind(PK, fres);
+      if (rk1) { bud.innerHTML = routeStatusHtml(rk1); }
+      else {
+        st.p14NoFare = true;
+        try { bud.innerHTML = compareHtml(PK.cols.slice(0, CMP_N), PK.pool, PK.CL, P, fres); } finally { st.p14NoFare = false; }
+      }
     }
     /* 01/01/2027 07:26 (Marc, voice): Virgin Atlantic must not be shown in the planner at all (no « suspendu » note).
        It stays excluded from the comparison pool, the column choices and the fare requests (see pickCols / fareList). */
@@ -2383,6 +2490,12 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     [].forEach.call($('pl2-bud').querySelectorAll('button'), function (b) { var on = b.getAttribute('data-v') === st.cls; b.classList.toggle('is-on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   }
   document.addEventListener('click', function (e) {
+    var sh = e.target.closest && e.target.closest('[data-pcc-switch-hold]');
+    if (sh) {
+      var hb = document.querySelector('#pl2-mode button[data-v="hold"]');
+      if (hb) hb.click();
+      return;
+    }
     var b = e.target.closest && e.target.closest('.pl2-asel[data-airline]');
     if (!b) return;
     st.airline = b.getAttribute('data-airline'); st.airExplicit = true;
