@@ -1121,3 +1121,7 @@ html:root body main#main#main.gen .p1-scope[data-sd-original] {
  font-size:11.5px !important; line-height:1.25 !important; margin:0 0 6px !important;
  border-radius:12px !important;
 }
+
+html:root:root body main#main :is(#gen-out#gen-out) div.pcmp-crit-banner.pcmp-sd-banner.gen-sd-deadline {
+  display: block !important; margin: 6px 0 !important; padding: 8px 10px !important;
+}

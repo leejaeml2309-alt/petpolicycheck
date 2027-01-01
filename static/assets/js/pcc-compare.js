@@ -1137,6 +1137,23 @@
     var pending = (!r && !own && !SDX_C) ? ' data-sd-pending="' + esc(c.slug || '') + '" data-sd-lang="' + esc(lang) + '"' : '';
     return '<div class="pcmp-sd-notice"' + pending + ' data-sd-airline="' + esc(c.slug || '') + '">' + notice + ' + ' + tail + '</div>';
   }
+  var SD_FOOT = {
+    en: 'Budget for 1 adult + 1 assistance dog. Vet fees are estimates and never enter the official subtotal. Confirm live prices and notify the airline in advance before booking.',
+    fr: 'Budget pour 1 adulte + 1 chien d’assistance. Les estimations vétérinaires n’entrent jamais dans le sous-total officiel. Confirmez les tarifs et prévenez la compagnie à l’avance avant d’acheter.',
+    es: 'Presupuesto para 1 adulto + 1 perro de asistencia. Las estimaciones veterinarias nunca entran en el subtotal oficial. Confirme las tarifas y avise a la aerolínea con antelación antes de reservar.',
+    de: 'Budget für 1 Erwachsenen + 1 Assistenzhund. Tierarzt-Schätzungen fließen nie in die offizielle Zwischensumme ein. Bestätigen Sie die Preise und informieren Sie die Fluggesellschaft vor der Buchung.',
+    it: 'Budget per 1 adulto + 1 cane da assistenza. Le stime veterinarie non entrano mai nel subtotale ufficiale. Confermi le tariffe e avvisi la compagnia in anticipo prima di prenotare.',
+    ja: '大人1名＋補助犬1匹の予算。動物病院費用は目安であり公的小計には含まれません。予約前に料金を確認し、事前に航空会社へ連絡してください。',
+    ko: '성인 1명 + 보조견 1마리 기준 예산입니다. 수의사 비용은 예상 금액이며 공식 소계에 포함되지 않습니다. 예약 전에 요금을 확인하고 항공사에 미리 알려 주십시오.'
+  };
+  function sdFooterNote(M) {
+    if (!sdIsService(M)) return lab(M.lang).note;
+    return SD_FOOT[String(M.lang || 'en').slice(0, 2)] || SD_FOOT.en;
+  }
+  function sdDeadlineNotice(lang, slug, rec, tr) {
+    return '<div class="pcmp-crit-banner pcmp-sd-banner gen-sd-deadline" role="note">' +
+      sdBudgetDetail({lang: lang}, {slug: slug || '', sdRec: rec || null, sdTr: tr || {}}) + '</div>';
+  }
   function sdBanner(M) {
     var T = lab(M.lang);
     if (!sdIsService(M)) return '<div class="pcmp-crit-banner" role="note">' + esc(T.crit_book) + '</div>';
@@ -1463,7 +1480,7 @@
     });
     h += '</div>';
     /* p13 (Marc, 19/12/2026): Pet Desk Pro shows every eligible airline at once: no « See more » button */
-    h += '<p class="pcmp-note">' + esc(T.note) + '</p>' +
+    h += '<p class="pcmp-note">' + esc(sdFooterNote(M)) + '</p>' +
       (M.fxDate ? '<p class="pcmp-note pcmp-fx">' + esc(fill(T.fx_note, { d: M.fxDate })) + (M.fxSrc ? ' (' + esc(M.fxSrc) + ')' : '') + '</p>' : '');
     return h;
   }
@@ -1507,7 +1524,7 @@
     h += '</tbody></table></div>';
     // Pro discreet "Voir plus d'options" button (ONLY if > 6 eligible airlines)
     /* p13 (Marc, 19/12/2026): Pet Desk Pro shows every eligible airline at once: no « See more » button */
-    h += '<p class="pcmp-note">' + esc(T.note) + '</p>' +
+    h += '<p class="pcmp-note">' + esc(sdFooterNote(M)) + '</p>' +
       (M.fxDate ? '<p class="pcmp-note pcmp-fx">' + esc(fill(T.fx_note, { d: M.fxDate })) + (M.fxSrc ? ' (' + esc(M.fxSrc) + ')' : '') + '</p>' : '');
     return h;
   }
@@ -1724,6 +1741,7 @@
   })();
 
   w.PCCCompare = {
+    sdDeadlineNotice: sdDeadlineNotice,
     vetLabel: vetLbl,
     html: htmlRows, htmlCols: htmlCols, bind: bind, totals: totals, labels: lab,
     setFx: setFx, fxDate: fxDate, fxSrc: fxSrc, parseFee: parseFee, parseText: parseText,
