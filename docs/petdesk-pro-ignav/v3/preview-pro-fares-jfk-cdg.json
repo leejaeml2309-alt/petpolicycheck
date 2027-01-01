@@ -1,0 +1,1584 @@
+{
+ "status": "ok",
+ "source": "Ignav",
+ "fallback": false,
+ "cached": true,
+ "fetched_at": "2026-12-31T22:15:16.069+00:00",
+ "observed_at": "2026-12-31T22:15:19.050555+00:00",
+ "cls": "economy",
+ "search_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+ "per_airline": {
+  "jetblue": {
+   "airline_iata": "B6",
+   "airline_slug": "jetblue",
+   "airline_name": "JetBlue",
+   "pcc_page": true,
+   "price": 677,
+   "currency": "USD",
+   "nonstop": true,
+   "stops_max": 0,
+   "outbound": {
+    "stops": 0,
+    "nonstop": true,
+    "from": "JFK",
+    "to": "CDG",
+    "depart_local": "2027-01-31T21:59:00",
+    "arrive_local": "2027-02-01T11:35:00",
+    "duration_minutes": 456,
+    "via": [],
+    "flights": [],
+    "carriers": [
+     "B6"
+    ]
+   },
+   "inbound": {
+    "stops": 0,
+    "nonstop": true,
+    "from": "CDG",
+    "to": "JFK",
+    "depart_local": "2027-02-07T11:20:00",
+    "arrive_local": "2027-02-07T14:12:00",
+    "duration_minutes": 532,
+    "via": [],
+    "flights": [],
+    "carriers": [
+     "B6"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DB618014327401801481700000456JFKCDG18019992001802009520000532CDGJFK_eef8b8821df93ad6dc477c900d95b4a4_64965%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH1%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DRxZAp9UZd_SasQECD-E8MA%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D774&campaign_id=100&trs=588802",
+   "booking_exact": true,
+   "source": "Aviasales",
+   "exact_dates": true,
+   "url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DB618014327401801481700000456JFKCDG18019992001802009520000532CDGJFK_eef8b8821df93ad6dc477c900d95b4a4_64965%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH1%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DRxZAp9UZd_SasQECD-E8MA%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D774&campaign_id=100&trs=588802"
+  },
+  "united": {
+   "airline_iata": "UA",
+   "airline_slug": "united",
+   "airline_name": "United Airlines",
+   "pcc_page": true,
+   "price": 727,
+   "currency": "USD",
+   "nonstop": true,
+   "stops_max": 0,
+   "outbound": {
+    "stops": 0,
+    "nonstop": true,
+    "from": "EWR",
+    "to": "CDG",
+    "depart_local": "2027-01-31T18:05:00",
+    "arrive_local": "2027-02-01T07:25:00",
+    "duration_minutes": 440,
+    "via": [],
+    "flights": [],
+    "carriers": [
+     "UA"
+    ]
+   },
+   "inbound": {
+    "stops": 0,
+    "nonstop": true,
+    "from": "CDG",
+    "to": "EWR",
+    "depart_local": "2027-02-07T09:25:00",
+    "arrive_local": "2027-02-07T11:50:00",
+    "duration_minutes": 505,
+    "via": [],
+    "flights": [],
+    "carriers": [
+     "UA"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DUA18014187001801466700000440EWRCDG18019923001802001000000505CDGEWR_78bd8bd07b751c206809e43b7977c1da_60973%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DEdhD4tvalEOX62fu0U1cvg%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D727&campaign_id=100&trs=588802",
+   "booking_exact": true,
+   "source": "Aviasales",
+   "nearby": true,
+   "exact_dates": true,
+   "url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DUA18014187001801466700000440EWRCDG18019923001802001000000505CDGEWR_78bd8bd07b751c206809e43b7977c1da_60973%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DEdhD4tvalEOX62fu0U1cvg%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D727&campaign_id=100&trs=588802"
+  },
+  "air-france": {
+   "airline_iata": "AF",
+   "airline_slug": "air-france",
+   "airline_name": "Air France",
+   "pcc_page": true,
+   "price": 755,
+   "currency": "USD",
+   "nonstop": true,
+   "stops_max": 0,
+   "outbound": {
+    "stops": 0,
+    "nonstop": true,
+    "from": "JFK",
+    "to": "CDG",
+    "depart_local": "2027-01-31T16:30:00",
+    "arrive_local": "2027-02-01T05:45:00",
+    "duration_minutes": 435,
+    "via": [],
+    "flights": [
+     "AF1"
+    ],
+    "carriers": [
+     "AF"
+    ]
+   },
+   "inbound": {
+    "stops": 0,
+    "nonstop": true,
+    "from": "CDG",
+    "to": "JFK",
+    "depart_local": "2027-02-07T08:30:00",
+    "arrive_local": "2027-02-07T10:55:00",
+    "duration_minutes": 505,
+    "via": [],
+    "flights": [
+     "AF2"
+    ],
+    "carriers": [
+     "AF"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101PAR07021%3Ft%3DAF18014130001801460700000435JFKCDG18019962001802004900000505CDGJFK_acac7bfd838a0c0b0427747f8a91a0b2_63262%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DiGfZn5UAssv5VUOnz6CbMA%26origin_airports%3D0%26destination_airports%3D1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D754&campaign_id=100&trs=588802",
+   "booking_exact": true,
+   "source": "Ignav",
+   "exact_dates": true,
+   "url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101PAR07021%3Ft%3DAF18014130001801460700000435JFKCDG18019962001802004900000505CDGJFK_acac7bfd838a0c0b0427747f8a91a0b2_63262%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DiGfZn5UAssv5VUOnz6CbMA%26origin_airports%3D0%26destination_airports%3D1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D754&campaign_id=100&trs=588802"
+  },
+  "delta": {
+   "airline_iata": "DL",
+   "airline_slug": "delta",
+   "airline_name": "Delta Air Lines",
+   "pcc_page": true,
+   "price": 755,
+   "currency": "USD",
+   "nonstop": true,
+   "stops_max": 0,
+   "outbound": {
+    "stops": 0,
+    "nonstop": true,
+    "from": "JFK",
+    "to": "CDG",
+    "depart_local": "2027-01-31T19:00:00",
+    "arrive_local": "2027-02-01T08:30:00",
+    "duration_minutes": 450,
+    "via": [],
+    "flights": [
+     "DL262"
+    ],
+    "carriers": [
+     "DL"
+    ]
+   },
+   "inbound": {
+    "stops": 0,
+    "nonstop": true,
+    "from": "CDG",
+    "to": "JFK",
+    "depart_local": "2027-02-07T12:30:00",
+    "arrive_local": "2027-02-07T15:10:00",
+    "duration_minutes": 520,
+    "via": [],
+    "flights": [
+     "DL263"
+    ],
+    "carriers": [
+     "DL"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "booking_exact": false,
+   "source": "Ignav",
+   "exact_dates": true,
+   "url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802"
+  },
+  "american": {
+   "airline_iata": "AA",
+   "airline_slug": "american",
+   "airline_name": "American Airlines",
+   "pcc_page": true,
+   "price": 805,
+   "currency": "USD",
+   "nonstop": true,
+   "stops_max": 0,
+   "outbound": {
+    "stops": 0,
+    "nonstop": true,
+    "from": "JFK",
+    "to": "CDG",
+    "depart_local": "2027-01-31T17:25:00",
+    "arrive_local": "2027-02-01T06:35:00",
+    "duration_minutes": 430,
+    "via": [],
+    "flights": [
+     "AA42"
+    ],
+    "carriers": [
+     "AA"
+    ]
+   },
+   "inbound": {
+    "stops": 0,
+    "nonstop": true,
+    "from": "CDG",
+    "to": "JFK",
+    "depart_local": "2027-02-07T11:25:00",
+    "arrive_local": "2027-02-07T13:55:00",
+    "duration_minutes": 510,
+    "via": [],
+    "flights": [
+     "AA43"
+    ],
+    "carriers": [
+     "AA"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "booking_exact": false,
+   "source": "Ignav",
+   "exact_dates": true,
+   "url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802"
+  },
+  "tap-air-portugal": {
+   "airline_iata": "TP",
+   "airline_slug": "tap-air-portugal",
+   "airline_name": "TAP Air Portugal",
+   "pcc_page": true,
+   "price": 601,
+   "currency": "USD",
+   "nonstop": false,
+   "stops_max": 1,
+   "outbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "JFK",
+    "to": "ORY",
+    "depart_local": "2027-01-31T22:00:00",
+    "arrive_local": "2027-02-01T16:50:00",
+    "duration_minutes": 770,
+    "via": [
+     "LIS"
+    ],
+    "flights": [],
+    "carriers": [
+     "TP"
+    ]
+   },
+   "inbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "ORY",
+    "to": "JFK",
+    "depart_local": "2027-02-07T08:10:00",
+    "arrive_local": "2027-02-07T20:05:00",
+    "duration_minutes": 1075,
+    "via": [
+     "LIS"
+    ],
+    "flights": [],
+    "carriers": [
+     "TP"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101ORY07021%3Ft%3DTP18014328001801500600000770JFKLISORY18019878001802030700001075ORYLISJFK_0b643c2c17eb64419c8f49e934b3b1a3_50425%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH1%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DeNHSxhxD6Oft0N0tSKMJDw%26origin_airports%3D0%2C1%26destination_airports%3D0%2C1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D601&campaign_id=100&trs=588802",
+   "booking_exact": true,
+   "source": "Aviasales",
+   "nearby": true,
+   "exact_dates": true,
+   "url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101ORY07021%3Ft%3DTP18014328001801500600000770JFKLISORY18019878001802030700001075ORYLISJFK_0b643c2c17eb64419c8f49e934b3b1a3_50425%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH1%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DeNHSxhxD6Oft0N0tSKMJDw%26origin_airports%3D0%2C1%26destination_airports%3D0%2C1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D601&campaign_id=100&trs=588802"
+  },
+  "sas": {
+   "airline_iata": "SK",
+   "airline_slug": "sas",
+   "airline_name": "SK",
+   "pcc_page": true,
+   "price": 602,
+   "currency": "USD",
+   "nonstop": false,
+   "stops_max": 1,
+   "outbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "EWR",
+    "to": "CDG",
+    "depart_local": "2027-01-31T18:30:00",
+    "arrive_local": "2027-02-01T11:20:00",
+    "duration_minutes": 650,
+    "via": [
+     "OSL"
+    ],
+    "flights": [],
+    "carriers": [
+     "SK"
+    ]
+   },
+   "inbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "CDG",
+    "to": "EWR",
+    "depart_local": "2027-02-07T20:05:00",
+    "arrive_local": "2027-02-08T13:25:00",
+    "duration_minutes": 1400,
+    "via": [
+     "OSL"
+    ],
+    "flights": [],
+    "carriers": [
+     "SK"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FEWR3101CDG07021%3Ft%3DSK18014202001801480800000650EWROSLCDG18020307001802093100001400CDGOSLEWR_760faa105220e36328d4c1a578d60452_50509%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3Da60gKHa8ISDvFJ3di6ZlVg%26origin_airports%3D0%2C1%26destination_airports%3D0%2C1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D602&campaign_id=100&trs=588802",
+   "booking_exact": true,
+   "source": "Aviasales",
+   "nearby": true,
+   "exact_dates": true,
+   "url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FEWR3101CDG07021%3Ft%3DSK18014202001801480800000650EWROSLCDG18020307001802093100001400CDGOSLEWR_760faa105220e36328d4c1a578d60452_50509%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3Da60gKHa8ISDvFJ3di6ZlVg%26origin_airports%3D0%2C1%26destination_airports%3D0%2C1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D602&campaign_id=100&trs=588802"
+  },
+  "ita-airways": {
+   "airline_iata": "AZ",
+   "airline_slug": "ita-airways",
+   "airline_name": "AZ",
+   "pcc_page": true,
+   "price": 704,
+   "currency": "USD",
+   "nonstop": false,
+   "stops_max": 1,
+   "outbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "JFK",
+    "to": "CDG",
+    "depart_local": "2027-01-31",
+    "arrive_local": "",
+    "duration_minutes": null,
+    "via": [],
+    "flights": [],
+    "carriers": [
+     "AZ"
+    ]
+   },
+   "inbound": {
+    "stops": null,
+    "nonstop": false,
+    "from": "",
+    "to": "",
+    "depart_local": "2027-02-07",
+    "arrive_local": "",
+    "duration_minutes": null,
+    "via": [],
+    "flights": [],
+    "carriers": []
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "booking_exact": false,
+   "source": "Aviasales",
+   "exact_dates": true,
+   "url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802"
+  },
+  "swiss": {
+   "airline_iata": "LX",
+   "airline_slug": "swiss",
+   "airline_name": "Swiss International Air Lines",
+   "pcc_page": true,
+   "price": 742,
+   "currency": "USD",
+   "nonstop": false,
+   "stops_max": 1,
+   "outbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "EWR",
+    "to": "CDG",
+    "depart_local": "2027-01-31T22:00:00",
+    "arrive_local": "2027-02-01T14:10:00",
+    "duration_minutes": 610,
+    "via": [
+     "ZRH"
+    ],
+    "flights": [],
+    "carriers": [
+     "LX"
+    ]
+   },
+   "inbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "CDG",
+    "to": "JFK",
+    "depart_local": "2027-02-07T07:15:00",
+    "arrive_local": "2027-02-07T13:15:00",
+    "duration_minutes": 720,
+    "via": [
+     "ZRH"
+    ],
+    "flights": [],
+    "carriers": [
+     "LX"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DLX18014328001801491000000610EWRZRHCDG18019845001802006100000720CDGZRHJFK_714c49a319ca20cc7c340c0f07eeba84_64234%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH1%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DpNuBTvB39zj26hly_4RSnQ%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D766&campaign_id=100&trs=588802",
+   "booking_exact": true,
+   "source": "Aviasales",
+   "nearby": true,
+   "exact_dates": true,
+   "url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DLX18014328001801491000000610EWRZRHCDG18019845001802006100000720CDGZRHJFK_714c49a319ca20cc7c340c0f07eeba84_64234%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH1%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DpNuBTvB39zj26hly_4RSnQ%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D766&campaign_id=100&trs=588802"
+  },
+  "air-canada": {
+   "airline_iata": "AC",
+   "airline_slug": "air-canada",
+   "airline_name": "Air Canada",
+   "pcc_page": true,
+   "price": 760,
+   "currency": "USD",
+   "nonstop": false,
+   "stops_max": 1,
+   "outbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "LGA",
+    "to": "CDG",
+    "depart_local": "2027-01-31T15:30:00",
+    "arrive_local": "2027-02-01T10:25:00",
+    "duration_minutes": 775,
+    "via": [
+     "YUL"
+    ],
+    "flights": [],
+    "carriers": [
+     "AC"
+    ]
+   },
+   "inbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "CDG",
+    "to": "LGA",
+    "depart_local": "2027-02-07T14:00:00",
+    "arrive_local": "2027-02-07T19:06:00",
+    "duration_minutes": 666,
+    "via": [
+     "YUL"
+    ],
+    "flights": [],
+    "carriers": [
+     "AC"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DAC18014094001801477500000775LGAYULCDG18020088001802027160000666CDGYULLGA_3562ab25db13c74a4f4c1a39547504a1_63773%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH1%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DA2HZDud3FlayULe2xkL7jA%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D760&campaign_id=100&trs=588802",
+   "booking_exact": true,
+   "source": "Aviasales",
+   "nearby": true,
+   "exact_dates": true,
+   "url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DAC18014094001801477500000775LGAYULCDG18020088001802027160000666CDGYULLGA_3562ab25db13c74a4f4c1a39547504a1_63773%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH1%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DA2HZDud3FlayULe2xkL7jA%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D760&campaign_id=100&trs=588802"
+  },
+  "turkish": {
+   "airline_iata": "TK",
+   "airline_slug": "turkish",
+   "airline_name": "Turkish Airlines",
+   "pcc_page": true,
+   "price": 833,
+   "currency": "USD",
+   "nonstop": false,
+   "stops_max": 1,
+   "outbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "JFK",
+    "to": "CDG",
+    "depart_local": "2027-01-31T12:50:00",
+    "arrive_local": "2027-02-01T09:35:00",
+    "duration_minutes": 885,
+    "via": [
+     "IST"
+    ],
+    "flights": [],
+    "carriers": [
+     "TK"
+    ]
+   },
+   "inbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "CDG",
+    "to": "JFK",
+    "depart_local": "2027-02-07T11:15:00",
+    "arrive_local": "2027-02-07T22:25:00",
+    "duration_minutes": 1030,
+    "via": [
+     "IST"
+    ],
+    "flights": [],
+    "carriers": [
+     "TK"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101PAR07021%3Ft%3DTK18013998001801474500000885JFKISTCDG18019989001802039100001030CDGISTJFK_80d6b0b891cbe8efa8dc29d1d9bb4b19_69895%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH1%257CL1_1_23%257CCH0%257CR0%257CTBC1%26itinerary_key%3DCCGPIPSO5isRQZ0OylWUCw%26origin_airports%3D0%26destination_airports%3D1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D833&campaign_id=100&trs=588802",
+   "booking_exact": true,
+   "source": "Aviasales",
+   "exact_dates": true,
+   "url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101PAR07021%3Ft%3DTK18013998001801474500000885JFKISTCDG18019989001802039100001030CDGISTJFK_80d6b0b891cbe8efa8dc29d1d9bb4b19_69895%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH1%257CL1_1_23%257CCH0%257CR0%257CTBC1%26itinerary_key%3DCCGPIPSO5isRQZ0OylWUCw%26origin_airports%3D0%26destination_airports%3D1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D833&campaign_id=100&trs=588802"
+  },
+  "icelandair": {
+   "airline_iata": "FI",
+   "airline_slug": "icelandair",
+   "airline_name": "Icelandair",
+   "pcc_page": true,
+   "price": 840,
+   "currency": "USD",
+   "nonstop": false,
+   "stops_max": 1,
+   "outbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "JFK",
+    "to": "CDG",
+    "depart_local": "2027-01-31T19:25:00",
+    "arrive_local": "2027-02-01T12:00:00",
+    "duration_minutes": 635,
+    "via": [
+     "KEF"
+    ],
+    "flights": [
+     "FI614",
+     "FI542"
+    ],
+    "carriers": [
+     "FI",
+     "FI"
+    ]
+   },
+   "inbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "CDG",
+    "to": "JFK",
+    "depart_local": "2027-02-07T21:20:00",
+    "arrive_local": "2027-02-08T18:00:00",
+    "duration_minutes": 1600,
+    "via": [
+     "KEF"
+    ],
+    "flights": [
+     "FI541",
+     "FI615"
+    ],
+    "carriers": [
+     "FI",
+     "FI"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "booking_exact": false,
+   "source": "Ignav",
+   "exact_dates": true,
+   "url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802"
+  },
+  "iberia": {
+   "airline_iata": "IB",
+   "airline_slug": "iberia",
+   "airline_name": "Iberia",
+   "pcc_page": true,
+   "price": 841,
+   "currency": "USD",
+   "nonstop": false,
+   "stops_max": 1,
+   "outbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "JFK",
+    "to": "ORY",
+    "depart_local": "2027-01-31T17:05:00",
+    "arrive_local": "2027-02-01T09:25:00",
+    "duration_minutes": 620,
+    "via": [
+     "MAD"
+    ],
+    "flights": [],
+    "carriers": [
+     "IB"
+    ]
+   },
+   "inbound": {
+    "stops": 0,
+    "nonstop": true,
+    "from": "CDG",
+    "to": "JFK",
+    "depart_local": "2027-02-07T11:25:00",
+    "arrive_local": "2027-02-07T13:55:00",
+    "duration_minutes": 510,
+    "via": [],
+    "flights": [],
+    "carriers": [
+     "IB"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101PAR07021%3Ft%3DIB18014151001801473900000620JFKMADORY18019995001802008500000510CDGJFK_2ee7a133ac2c23533979d0d8e2efc4dd_70565%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH1%257CL0%257CCH1%257CR0%257CTBC0%26itinerary_key%3DGE-JYXSjsmlMHbPpdrLrQA%26origin_airports%3D0%26destination_airports%3D1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D841&campaign_id=100&trs=588802",
+   "booking_exact": true,
+   "source": "Aviasales",
+   "nearby": true,
+   "exact_dates": true,
+   "url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101PAR07021%3Ft%3DIB18014151001801473900000620JFKMADORY18019995001802008500000510CDGJFK_2ee7a133ac2c23533979d0d8e2efc4dd_70565%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH1%257CL0%257CCH1%257CR0%257CTBC0%26itinerary_key%3DGE-JYXSjsmlMHbPpdrLrQA%26origin_airports%3D0%26destination_airports%3D1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D841&campaign_id=100&trs=588802"
+  },
+  "aer-lingus": {
+   "airline_iata": "EI",
+   "airline_slug": "aer-lingus",
+   "airline_name": "EI",
+   "pcc_page": true,
+   "price": 894,
+   "currency": "USD",
+   "nonstop": false,
+   "stops_max": 1,
+   "outbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "EWR",
+    "to": "CDG",
+    "depart_local": "2027-01-31T17:45:00",
+    "arrive_local": "2027-02-01T09:35:00",
+    "duration_minutes": 590,
+    "via": [
+     "DUB"
+    ],
+    "flights": [],
+    "carriers": [
+     "EI"
+    ]
+   },
+   "inbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "CDG",
+    "to": "EWR",
+    "depart_local": "2027-02-07T10:15:00",
+    "arrive_local": "2027-02-07T16:15:00",
+    "duration_minutes": 720,
+    "via": [
+     "DUB"
+    ],
+    "flights": [],
+    "carriers": [
+     "EI"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FEWR3101CDG07021%3Ft%3DEI18014175001801474500000590EWRDUBCDG18019953001802016900000720CDGDUBEWR_4c285793a686a95fa672601bc81c547e_74995%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DAqk1uZO00HZ8bg3ATpQbtw%26origin_airports%3D0%2C1%26destination_airports%3D0%2C1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D894&campaign_id=100&trs=588802",
+   "booking_exact": true,
+   "source": "Aviasales",
+   "nearby": true,
+   "exact_dates": true,
+   "url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FEWR3101CDG07021%3Ft%3DEI18014175001801474500000590EWRDUBCDG18019953001802016900000720CDGDUBEWR_4c285793a686a95fa672601bc81c547e_74995%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DAqk1uZO00HZ8bg3ATpQbtw%26origin_airports%3D0%2C1%26destination_airports%3D0%2C1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D894&campaign_id=100&trs=588802"
+  },
+  "royal-air-maroc": {
+   "airline_iata": "AT",
+   "airline_slug": "royal-air-maroc",
+   "airline_name": "AT",
+   "pcc_page": true,
+   "price": 1113,
+   "currency": "USD",
+   "nonstop": false,
+   "stops_max": 1,
+   "outbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "JFK",
+    "to": "CDG",
+    "depart_local": "2027-01-31",
+    "arrive_local": "",
+    "duration_minutes": null,
+    "via": [],
+    "flights": [],
+    "carriers": [
+     "AT"
+    ]
+   },
+   "inbound": {
+    "stops": null,
+    "nonstop": false,
+    "from": "",
+    "to": "",
+    "depart_local": "2027-02-07",
+    "arrive_local": "",
+    "duration_minutes": null,
+    "via": [],
+    "flights": [],
+    "carriers": []
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "booking_exact": false,
+   "source": "Aviasales",
+   "exact_dates": true,
+   "url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802"
+  },
+  "air-europa": {
+   "airline_iata": "UX",
+   "airline_slug": "air-europa",
+   "airline_name": "Air Europa",
+   "pcc_page": true,
+   "price": 2244,
+   "currency": "USD",
+   "nonstop": false,
+   "stops_max": 1,
+   "outbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "JFK",
+    "to": "CDG",
+    "depart_local": "2027-01-31T18:15:00",
+    "arrive_local": "2027-02-01T12:10:00",
+    "duration_minutes": 715,
+    "via": [
+     "MAD"
+    ],
+    "flights": [
+     "UX3392",
+     "UX2227"
+    ],
+    "carriers": [
+     "UX",
+     "UX"
+    ]
+   },
+   "inbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "CDG",
+    "to": "JFK",
+    "depart_local": "2027-02-07T13:10:00",
+    "arrive_local": "2027-02-08T11:56:00",
+    "duration_minutes": 1726,
+    "via": [
+     "MAD"
+    ],
+    "flights": [
+     "UX2226",
+     "UX3391"
+    ],
+    "carriers": [
+     "UX",
+     "UX"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "booking_exact": false,
+   "source": "Ignav",
+   "exact_dates": true,
+   "url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802"
+  }
+ },
+ "flights": [
+  {
+   "airline_iata": "B6",
+   "airline_slug": "jetblue",
+   "airline_name": "JetBlue",
+   "pcc_page": true,
+   "price": 677,
+   "currency": "USD",
+   "nonstop": true,
+   "stops_max": 0,
+   "outbound": {
+    "stops": 0,
+    "nonstop": true,
+    "from": "JFK",
+    "to": "CDG",
+    "depart_local": "2027-01-31T21:59:00",
+    "arrive_local": "2027-02-01T11:35:00",
+    "duration_minutes": 456,
+    "via": [],
+    "flights": [],
+    "carriers": [
+     "B6"
+    ]
+   },
+   "inbound": {
+    "stops": 0,
+    "nonstop": true,
+    "from": "CDG",
+    "to": "JFK",
+    "depart_local": "2027-02-07T11:20:00",
+    "arrive_local": "2027-02-07T14:12:00",
+    "duration_minutes": 532,
+    "via": [],
+    "flights": [],
+    "carriers": [
+     "B6"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DB618014327401801481700000456JFKCDG18019992001802009520000532CDGJFK_eef8b8821df93ad6dc477c900d95b4a4_64965%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH1%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DRxZAp9UZd_SasQECD-E8MA%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D774&campaign_id=100&trs=588802",
+   "booking_exact": true,
+   "source": "Aviasales"
+  },
+  {
+   "airline_iata": "UA",
+   "airline_slug": "united",
+   "airline_name": "United Airlines",
+   "pcc_page": true,
+   "price": 727,
+   "currency": "USD",
+   "nonstop": true,
+   "stops_max": 0,
+   "outbound": {
+    "stops": 0,
+    "nonstop": true,
+    "from": "EWR",
+    "to": "CDG",
+    "depart_local": "2027-01-31T18:05:00",
+    "arrive_local": "2027-02-01T07:25:00",
+    "duration_minutes": 440,
+    "via": [],
+    "flights": [],
+    "carriers": [
+     "UA"
+    ]
+   },
+   "inbound": {
+    "stops": 0,
+    "nonstop": true,
+    "from": "CDG",
+    "to": "EWR",
+    "depart_local": "2027-02-07T09:25:00",
+    "arrive_local": "2027-02-07T11:50:00",
+    "duration_minutes": 505,
+    "via": [],
+    "flights": [],
+    "carriers": [
+     "UA"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DUA18014187001801466700000440EWRCDG18019923001802001000000505CDGEWR_78bd8bd07b751c206809e43b7977c1da_60973%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DEdhD4tvalEOX62fu0U1cvg%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D727&campaign_id=100&trs=588802",
+   "booking_exact": true,
+   "source": "Aviasales",
+   "nearby": true
+  },
+  {
+   "airline_iata": "AF",
+   "airline_slug": "air-france",
+   "airline_name": "Air France",
+   "pcc_page": true,
+   "price": 755,
+   "currency": "USD",
+   "nonstop": true,
+   "stops_max": 0,
+   "outbound": {
+    "stops": 0,
+    "nonstop": true,
+    "from": "JFK",
+    "to": "CDG",
+    "depart_local": "2027-01-31T16:30:00",
+    "arrive_local": "2027-02-01T05:45:00",
+    "duration_minutes": 435,
+    "via": [],
+    "flights": [
+     "AF1"
+    ],
+    "carriers": [
+     "AF"
+    ]
+   },
+   "inbound": {
+    "stops": 0,
+    "nonstop": true,
+    "from": "CDG",
+    "to": "JFK",
+    "depart_local": "2027-02-07T08:30:00",
+    "arrive_local": "2027-02-07T10:55:00",
+    "duration_minutes": 505,
+    "via": [],
+    "flights": [
+     "AF2"
+    ],
+    "carriers": [
+     "AF"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101PAR07021%3Ft%3DAF18014130001801460700000435JFKCDG18019962001802004900000505CDGJFK_acac7bfd838a0c0b0427747f8a91a0b2_63262%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DiGfZn5UAssv5VUOnz6CbMA%26origin_airports%3D0%26destination_airports%3D1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D754&campaign_id=100&trs=588802",
+   "booking_exact": true,
+   "source": "Ignav"
+  },
+  {
+   "airline_iata": "DL",
+   "airline_slug": "delta",
+   "airline_name": "Delta Air Lines",
+   "pcc_page": true,
+   "price": 755,
+   "currency": "USD",
+   "nonstop": true,
+   "stops_max": 0,
+   "outbound": {
+    "stops": 0,
+    "nonstop": true,
+    "from": "JFK",
+    "to": "CDG",
+    "depart_local": "2027-01-31T19:00:00",
+    "arrive_local": "2027-02-01T08:30:00",
+    "duration_minutes": 450,
+    "via": [],
+    "flights": [
+     "DL262"
+    ],
+    "carriers": [
+     "DL"
+    ]
+   },
+   "inbound": {
+    "stops": 0,
+    "nonstop": true,
+    "from": "CDG",
+    "to": "JFK",
+    "depart_local": "2027-02-07T12:30:00",
+    "arrive_local": "2027-02-07T15:10:00",
+    "duration_minutes": 520,
+    "via": [],
+    "flights": [
+     "DL263"
+    ],
+    "carriers": [
+     "DL"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "booking_exact": false,
+   "source": "Ignav"
+  },
+  {
+   "airline_iata": "AA",
+   "airline_slug": "american",
+   "airline_name": "American Airlines",
+   "pcc_page": true,
+   "price": 805,
+   "currency": "USD",
+   "nonstop": true,
+   "stops_max": 0,
+   "outbound": {
+    "stops": 0,
+    "nonstop": true,
+    "from": "JFK",
+    "to": "CDG",
+    "depart_local": "2027-01-31T17:25:00",
+    "arrive_local": "2027-02-01T06:35:00",
+    "duration_minutes": 430,
+    "via": [],
+    "flights": [
+     "AA42"
+    ],
+    "carriers": [
+     "AA"
+    ]
+   },
+   "inbound": {
+    "stops": 0,
+    "nonstop": true,
+    "from": "CDG",
+    "to": "JFK",
+    "depart_local": "2027-02-07T11:25:00",
+    "arrive_local": "2027-02-07T13:55:00",
+    "duration_minutes": 510,
+    "via": [],
+    "flights": [
+     "AA43"
+    ],
+    "carriers": [
+     "AA"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "booking_exact": false,
+   "source": "Ignav"
+  },
+  {
+   "airline_iata": "TP",
+   "airline_slug": "tap-air-portugal",
+   "airline_name": "TAP Air Portugal",
+   "pcc_page": true,
+   "price": 601,
+   "currency": "USD",
+   "nonstop": false,
+   "stops_max": 1,
+   "outbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "JFK",
+    "to": "ORY",
+    "depart_local": "2027-01-31T22:00:00",
+    "arrive_local": "2027-02-01T16:50:00",
+    "duration_minutes": 770,
+    "via": [
+     "LIS"
+    ],
+    "flights": [],
+    "carriers": [
+     "TP"
+    ]
+   },
+   "inbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "ORY",
+    "to": "JFK",
+    "depart_local": "2027-02-07T08:10:00",
+    "arrive_local": "2027-02-07T20:05:00",
+    "duration_minutes": 1075,
+    "via": [
+     "LIS"
+    ],
+    "flights": [],
+    "carriers": [
+     "TP"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101ORY07021%3Ft%3DTP18014328001801500600000770JFKLISORY18019878001802030700001075ORYLISJFK_0b643c2c17eb64419c8f49e934b3b1a3_50425%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH1%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DeNHSxhxD6Oft0N0tSKMJDw%26origin_airports%3D0%2C1%26destination_airports%3D0%2C1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D601&campaign_id=100&trs=588802",
+   "booking_exact": true,
+   "source": "Aviasales",
+   "nearby": true
+  },
+  {
+   "airline_iata": "SK",
+   "airline_slug": "sas",
+   "airline_name": "SK",
+   "pcc_page": true,
+   "price": 602,
+   "currency": "USD",
+   "nonstop": false,
+   "stops_max": 1,
+   "outbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "EWR",
+    "to": "CDG",
+    "depart_local": "2027-01-31T18:30:00",
+    "arrive_local": "2027-02-01T11:20:00",
+    "duration_minutes": 650,
+    "via": [
+     "OSL"
+    ],
+    "flights": [],
+    "carriers": [
+     "SK"
+    ]
+   },
+   "inbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "CDG",
+    "to": "EWR",
+    "depart_local": "2027-02-07T20:05:00",
+    "arrive_local": "2027-02-08T13:25:00",
+    "duration_minutes": 1400,
+    "via": [
+     "OSL"
+    ],
+    "flights": [],
+    "carriers": [
+     "SK"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FEWR3101CDG07021%3Ft%3DSK18014202001801480800000650EWROSLCDG18020307001802093100001400CDGOSLEWR_760faa105220e36328d4c1a578d60452_50509%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3Da60gKHa8ISDvFJ3di6ZlVg%26origin_airports%3D0%2C1%26destination_airports%3D0%2C1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D602&campaign_id=100&trs=588802",
+   "booking_exact": true,
+   "source": "Aviasales",
+   "nearby": true
+  },
+  {
+   "airline_iata": "AZ",
+   "airline_slug": "ita-airways",
+   "airline_name": "AZ",
+   "pcc_page": true,
+   "price": 704,
+   "currency": "USD",
+   "nonstop": false,
+   "stops_max": 1,
+   "outbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "JFK",
+    "to": "CDG",
+    "depart_local": "2027-01-31",
+    "arrive_local": "",
+    "duration_minutes": null,
+    "via": [],
+    "flights": [],
+    "carriers": [
+     "AZ"
+    ]
+   },
+   "inbound": {
+    "stops": null,
+    "nonstop": false,
+    "from": "",
+    "to": "",
+    "depart_local": "2027-02-07",
+    "arrive_local": "",
+    "duration_minutes": null,
+    "via": [],
+    "flights": [],
+    "carriers": []
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "booking_exact": false,
+   "source": "Aviasales"
+  },
+  {
+   "airline_iata": "LX",
+   "airline_slug": "swiss",
+   "airline_name": "Swiss International Air Lines",
+   "pcc_page": true,
+   "price": 742,
+   "currency": "USD",
+   "nonstop": false,
+   "stops_max": 1,
+   "outbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "EWR",
+    "to": "CDG",
+    "depart_local": "2027-01-31T22:00:00",
+    "arrive_local": "2027-02-01T14:10:00",
+    "duration_minutes": 610,
+    "via": [
+     "ZRH"
+    ],
+    "flights": [],
+    "carriers": [
+     "LX"
+    ]
+   },
+   "inbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "CDG",
+    "to": "JFK",
+    "depart_local": "2027-02-07T07:15:00",
+    "arrive_local": "2027-02-07T13:15:00",
+    "duration_minutes": 720,
+    "via": [
+     "ZRH"
+    ],
+    "flights": [],
+    "carriers": [
+     "LX"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DLX18014328001801491000000610EWRZRHCDG18019845001802006100000720CDGZRHJFK_714c49a319ca20cc7c340c0f07eeba84_64234%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH1%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DpNuBTvB39zj26hly_4RSnQ%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D766&campaign_id=100&trs=588802",
+   "booking_exact": true,
+   "source": "Aviasales",
+   "nearby": true
+  },
+  {
+   "airline_iata": "AC",
+   "airline_slug": "air-canada",
+   "airline_name": "Air Canada",
+   "pcc_page": true,
+   "price": 760,
+   "currency": "USD",
+   "nonstop": false,
+   "stops_max": 1,
+   "outbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "LGA",
+    "to": "CDG",
+    "depart_local": "2027-01-31T15:30:00",
+    "arrive_local": "2027-02-01T10:25:00",
+    "duration_minutes": 775,
+    "via": [
+     "YUL"
+    ],
+    "flights": [],
+    "carriers": [
+     "AC"
+    ]
+   },
+   "inbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "CDG",
+    "to": "LGA",
+    "depart_local": "2027-02-07T14:00:00",
+    "arrive_local": "2027-02-07T19:06:00",
+    "duration_minutes": 666,
+    "via": [
+     "YUL"
+    ],
+    "flights": [],
+    "carriers": [
+     "AC"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DAC18014094001801477500000775LGAYULCDG18020088001802027160000666CDGYULLGA_3562ab25db13c74a4f4c1a39547504a1_63773%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH1%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DA2HZDud3FlayULe2xkL7jA%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D760&campaign_id=100&trs=588802",
+   "booking_exact": true,
+   "source": "Aviasales",
+   "nearby": true
+  },
+  {
+   "airline_iata": "TK",
+   "airline_slug": "turkish",
+   "airline_name": "Turkish Airlines",
+   "pcc_page": true,
+   "price": 833,
+   "currency": "USD",
+   "nonstop": false,
+   "stops_max": 1,
+   "outbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "JFK",
+    "to": "CDG",
+    "depart_local": "2027-01-31T12:50:00",
+    "arrive_local": "2027-02-01T09:35:00",
+    "duration_minutes": 885,
+    "via": [
+     "IST"
+    ],
+    "flights": [],
+    "carriers": [
+     "TK"
+    ]
+   },
+   "inbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "CDG",
+    "to": "JFK",
+    "depart_local": "2027-02-07T11:15:00",
+    "arrive_local": "2027-02-07T22:25:00",
+    "duration_minutes": 1030,
+    "via": [
+     "IST"
+    ],
+    "flights": [],
+    "carriers": [
+     "TK"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101PAR07021%3Ft%3DTK18013998001801474500000885JFKISTCDG18019989001802039100001030CDGISTJFK_80d6b0b891cbe8efa8dc29d1d9bb4b19_69895%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH1%257CL1_1_23%257CCH0%257CR0%257CTBC1%26itinerary_key%3DCCGPIPSO5isRQZ0OylWUCw%26origin_airports%3D0%26destination_airports%3D1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D833&campaign_id=100&trs=588802",
+   "booking_exact": true,
+   "source": "Aviasales"
+  },
+  {
+   "airline_iata": "FI",
+   "airline_slug": "icelandair",
+   "airline_name": "Icelandair",
+   "pcc_page": true,
+   "price": 840,
+   "currency": "USD",
+   "nonstop": false,
+   "stops_max": 1,
+   "outbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "JFK",
+    "to": "CDG",
+    "depart_local": "2027-01-31T19:25:00",
+    "arrive_local": "2027-02-01T12:00:00",
+    "duration_minutes": 635,
+    "via": [
+     "KEF"
+    ],
+    "flights": [
+     "FI614",
+     "FI542"
+    ],
+    "carriers": [
+     "FI",
+     "FI"
+    ]
+   },
+   "inbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "CDG",
+    "to": "JFK",
+    "depart_local": "2027-02-07T21:20:00",
+    "arrive_local": "2027-02-08T18:00:00",
+    "duration_minutes": 1600,
+    "via": [
+     "KEF"
+    ],
+    "flights": [
+     "FI541",
+     "FI615"
+    ],
+    "carriers": [
+     "FI",
+     "FI"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "booking_exact": false,
+   "source": "Ignav"
+  },
+  {
+   "airline_iata": "IB",
+   "airline_slug": "iberia",
+   "airline_name": "Iberia",
+   "pcc_page": true,
+   "price": 841,
+   "currency": "USD",
+   "nonstop": false,
+   "stops_max": 1,
+   "outbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "JFK",
+    "to": "ORY",
+    "depart_local": "2027-01-31T17:05:00",
+    "arrive_local": "2027-02-01T09:25:00",
+    "duration_minutes": 620,
+    "via": [
+     "MAD"
+    ],
+    "flights": [],
+    "carriers": [
+     "IB"
+    ]
+   },
+   "inbound": {
+    "stops": 0,
+    "nonstop": true,
+    "from": "CDG",
+    "to": "JFK",
+    "depart_local": "2027-02-07T11:25:00",
+    "arrive_local": "2027-02-07T13:55:00",
+    "duration_minutes": 510,
+    "via": [],
+    "flights": [],
+    "carriers": [
+     "IB"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101PAR07021%3Ft%3DIB18014151001801473900000620JFKMADORY18019995001802008500000510CDGJFK_2ee7a133ac2c23533979d0d8e2efc4dd_70565%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH1%257CL0%257CCH1%257CR0%257CTBC0%26itinerary_key%3DGE-JYXSjsmlMHbPpdrLrQA%26origin_airports%3D0%26destination_airports%3D1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D841&campaign_id=100&trs=588802",
+   "booking_exact": true,
+   "source": "Aviasales",
+   "nearby": true
+  },
+  {
+   "airline_iata": "EI",
+   "airline_slug": "aer-lingus",
+   "airline_name": "EI",
+   "pcc_page": true,
+   "price": 894,
+   "currency": "USD",
+   "nonstop": false,
+   "stops_max": 1,
+   "outbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "EWR",
+    "to": "CDG",
+    "depart_local": "2027-01-31T17:45:00",
+    "arrive_local": "2027-02-01T09:35:00",
+    "duration_minutes": 590,
+    "via": [
+     "DUB"
+    ],
+    "flights": [],
+    "carriers": [
+     "EI"
+    ]
+   },
+   "inbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "CDG",
+    "to": "EWR",
+    "depart_local": "2027-02-07T10:15:00",
+    "arrive_local": "2027-02-07T16:15:00",
+    "duration_minutes": 720,
+    "via": [
+     "DUB"
+    ],
+    "flights": [],
+    "carriers": [
+     "EI"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FEWR3101CDG07021%3Ft%3DEI18014175001801474500000590EWRDUBCDG18019953001802016900000720CDGDUBEWR_4c285793a686a95fa672601bc81c547e_74995%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DAqk1uZO00HZ8bg3ATpQbtw%26origin_airports%3D0%2C1%26destination_airports%3D0%2C1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D894&campaign_id=100&trs=588802",
+   "booking_exact": true,
+   "source": "Aviasales",
+   "nearby": true
+  },
+  {
+   "airline_iata": "AT",
+   "airline_slug": "royal-air-maroc",
+   "airline_name": "AT",
+   "pcc_page": true,
+   "price": 1113,
+   "currency": "USD",
+   "nonstop": false,
+   "stops_max": 1,
+   "outbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "JFK",
+    "to": "CDG",
+    "depart_local": "2027-01-31",
+    "arrive_local": "",
+    "duration_minutes": null,
+    "via": [],
+    "flights": [],
+    "carriers": [
+     "AT"
+    ]
+   },
+   "inbound": {
+    "stops": null,
+    "nonstop": false,
+    "from": "",
+    "to": "",
+    "depart_local": "2027-02-07",
+    "arrive_local": "",
+    "duration_minutes": null,
+    "via": [],
+    "flights": [],
+    "carriers": []
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "booking_exact": false,
+   "source": "Aviasales"
+  },
+  {
+   "airline_iata": "UX",
+   "airline_slug": "air-europa",
+   "airline_name": "Air Europa",
+   "pcc_page": true,
+   "price": 2244,
+   "currency": "USD",
+   "nonstop": false,
+   "stops_max": 1,
+   "outbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "JFK",
+    "to": "CDG",
+    "depart_local": "2027-01-31T18:15:00",
+    "arrive_local": "2027-02-01T12:10:00",
+    "duration_minutes": 715,
+    "via": [
+     "MAD"
+    ],
+    "flights": [
+     "UX3392",
+     "UX2227"
+    ],
+    "carriers": [
+     "UX",
+     "UX"
+    ]
+   },
+   "inbound": {
+    "stops": 1,
+    "nonstop": false,
+    "from": "CDG",
+    "to": "JFK",
+    "depart_local": "2027-02-07T13:10:00",
+    "arrive_local": "2027-02-08T11:56:00",
+    "duration_minutes": 1726,
+    "via": [
+     "MAD"
+    ],
+    "flights": [
+     "UX2226",
+     "UX3391"
+    ],
+    "carriers": [
+     "UX",
+     "UX"
+    ]
+   },
+   "departure_at": "2027-01-31",
+   "return_at": "2027-02-07",
+   "pet_suspended": false,
+   "booking_url": "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "booking_exact": false,
+   "source": "Ignav"
+  }
+ ]
+}

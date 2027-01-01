@@ -9,6 +9,7 @@
 // from the dated Updates log, and hooks for logo / export / partner badge. No free trial on Pro.
 
 import { getIgnavFares, IGNAV_SOURCE, IGNAV_TTL_H } from "./ignav_fares.ts";
+import { getProIgnavFlights, getPlannerMergedFares, addNearbyDirectFlights, serpProRows, attachBooking, cachedAviasalesRows, sortProFlights } from "./pro_flights.ts";
 import { getSeen, getPublicRoundTripFares, publicAffiliateSearchUrl, listedFares, monthOf, refreshSeen, cityOf, seenAllowed, validRoute, DEST_AIRPORTS, SEEN_SOURCE, SLUG_IATA, type SeenStore } from "./seen_fares.ts";
 import { getSerpApiFares, serpPerAirline, SERP_SOURCE, type SerpStore } from "./serpapi_fares.ts";
 import type { PublicRtStore } from "./serpapi_fares_sb.ts";
@@ -478,12 +479,23 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
     const ip = (req.headers.get("x-forwarded-for") || req.headers.get("cf-connecting-ip") || "anon").split(",")[0].trim().slice(0, 64);
     if (!seenAllowed("live:" + ip, now)) return json(200, { status: "busy", source: IGNAV_SOURCE }, origin, cfg);
     const r = await getIgnavFares((cfg as any).ignavApiKey ?? null, (cfg as any).ignavStore ?? null, from, destAp, depDate, retDate, cls, adults, now);
-    if (r.unconfigured) return json(200, { status: "unconfigured", source: IGNAV_SOURCE }, origin, cfg);
+    // Opt-in shared merge with Pet Desk Pro. Older cached planner pages keep their previous response.
+    let merged: Record<string, unknown> | undefined;
+    if (b.merge === true && cls === "economy" && adults === 1) {
+      try {
+        merged = await getPlannerMergedFares((cfg as any).ignavStore ?? null, cfg.publicRtStore ?? null, cfg.seenCfg ?? null,
+          r.unconfigured ? null : r.entry, from, destAp, depDate, retDate, cls, now);
+      } catch { merged = undefined; }
+    }
+    const hasMerged = !!merged && Object.keys(merged).length > 0;
+    if (r.unconfigured && !hasMerged) return json(200, { status: "unconfigured", source: IGNAV_SOURCE }, origin, cfg);
+    if (!r.unconfigured && !r.entry && !hasMerged) return json(200, { status: "error", source: IGNAV_SOURCE }, origin, cfg);
+    if (r.unconfigured || !r.entry) return json(200, { status: "ok", source: "Aviasales", checked_at: now.toISOString(), per_airline: {}, suspended: [], merged }, origin, cfg);
     const e = r.entry;
-    if (!e) return json(200, { status: "error", source: IGNAV_SOURCE }, origin, cfg);
     const per: Record<string, unknown> = {};
     for (const f of e.fares) if (f.airline_slug && !per[f.airline_slug]) per[f.airline_slug] = f;
     return json(200, {
+      ...(merged ? { merged } : {}),
       status: e.fares.length ? "ok" : "none", source: IGNAV_SOURCE, checked_at: e.fetched_at, observed_at: e.observed_at, cached: r.cached,
       ttl_h: IGNAV_TTL_H, per_airline: per,
       suspended: e.suspended.map((f) => ({ airline_slug: f.airline_slug, airline_iata: f.airline_iata, pet_suspended: true, price: f.price, currency: f.currency, nonstop: f.nonstop })),
@@ -609,12 +621,25 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
     if (!/^[A-Z]{3}$/.test(from) || !/^[A-Z]{3}$/.test(destAp) || from === destAp || !depDate || !retDate) {
       return json(400, { error: "bad_route_or_dates" }, origin, cfg);
     }
-    if (!cfg.serpStore) return json(200, { status: "off", source: SERP_SOURCE, per_airline: {} }, origin, cfg);
+    // 01/01/2027 (Marc, 08:26): Ignav first, every airline, no limit. SerpApi only when Ignav fails or returns nothing.
+    const general = publicAffiliateSearchUrl(cfg.seenCfg ?? null, from, destAp, depDate, retDate);
+    try {
+      const ig = await getProIgnavFlights((cfg as any).ignavApiKey ?? null, (cfg as any).ignavStore ?? null, cfg.publicRtStore ?? null, cfg.seenCfg ?? null, from, destAp, depDate, retDate, cls === "economy" ? "economy" : cls, now);
+      if (ig.rows.length) {
+        const per: Record<string, unknown> = {};
+        for (const f of ig.rows) if (f.airline_slug && !f.pet_suspended && !per[f.airline_slug]) per[f.airline_slug] = { ...f, exact_dates: true, url: f.booking_url };
+        return json(200, { status: "ok", source: IGNAV_SOURCE, fallback: false, cached: ig.cached, fetched_at: ig.entry?.fetched_at ?? null, observed_at: ig.entry?.observed_at ?? null, cls, search_url: general, per_airline: per, flights: ig.rows }, origin, cfg);
+      }
+    } catch { /* Ignav unavailable -> SerpApi fallback below */ }
+    if (!cfg.serpStore) return json(200, { status: "off", source: SERP_SOURCE, fallback: true, per_airline: {}, flights: [], search_url: general }, origin, cfg);
     const { entry, cached, unconfigured } = await getSerpApiFares(cfg.serpApiKey ?? null, cfg.serpStore, from, destAp, depDate, retDate, cls, now);
-    if (unconfigured) return json(200, { status: "unconfigured", source: SERP_SOURCE, cls, per_airline: {}, search_url: entry?.search_url || null }, origin, cfg);
+    if (unconfigured) return json(200, { status: "unconfigured", source: SERP_SOURCE, fallback: true, cls, per_airline: {}, flights: [], search_url: entry?.search_url || general }, origin, cfg);
     const per = serpPerAirline(entry, slugs);
-    const status = !entry ? "none" : entry.status === "error" ? "error" : Object.keys(per).length ? "ok" : "none";
-    return json(200, { status, source: SERP_SOURCE, cached, fetched_at: entry?.fetched_at ?? null, cls, search_url: entry?.search_url || null, per_airline: per }, origin, cfg);
+    const flights = serpProRows(entry, general);
+    attachBooking(cfg.seenCfg ?? null, flights, await cachedAviasalesRows(cfg.publicRtStore ?? null, from, destAp, depDate, retDate), general, depDate, retDate);
+    const withNearby = await addNearbyDirectFlights((cfg as any).ignavStore ?? null, cfg.publicRtStore ?? null, cfg.seenCfg ?? null, flights, from, destAp, depDate, retDate, cls, now);
+    const status = !entry ? "none" : entry.status === "error" ? "error" : (Object.keys(per).length || flights.length) ? "ok" : "none";
+    return json(200, { status, source: SERP_SOURCE, fallback: true, cached, fetched_at: entry?.fetched_at ?? null, cls, search_url: general, per_airline: per, flights: sortProFlights(withNearby) }, origin, cfg);
   }
 
   // Enterprise: dated flight fares for one of the agency's passports (route read server-side, never from the browser).

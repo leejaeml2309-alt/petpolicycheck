@@ -184,6 +184,51 @@ function daysBetween(a: string, b: string): number {
   return Math.abs(Math.round((ta - tb) / 86400_000));
 }
 
+// 01/01/2027 (Marc GO 08:21): keep the Travelpayouts link of the exact round-trip ticket so the planner can open that
+// ticket on Aviasales ("Réserver chez [compagnie]"). Relative link -> https://www.aviasales.com + our affiliate marker,
+// exactly like the one-way seen fares. Only a detailed ticket link (with t=...) whose ticket starts with the fare's own
+// airline is kept; otherwise no link (the planner falls back to the general Aviasales search).
+export function ticketAirlineOf(link: string): string | null {
+  const m = /[?&]t=([A-Z0-9]{2})/.exec(link || ""); return m ? m[1] : null;
+}
+export function exactTicketLink(c: FlightsCfg | null, link: string, airline: string): string | null {
+  if (!link || !link.startsWith("/") || !/[?&]t=/.test(link)) return null;
+  const ta = ticketAirlineOf(link);
+  if (!ta || ta !== airline) return null;
+  const raw = "https://www.aviasales.com" + link;
+  return c ? affiliateUrl(c, raw) : raw;
+}
+
+// Cached entries written before this change carry no ticket link. Add the link of the SAME cached ticket
+// (same airline, price, dates, airports, stops) without changing any stored fare, price or order.
+async function withCachedTicketLinks(
+  c: FlightsCfg | null, fares: PublicRtFare[], origin: string, dest: string, depDate: string, retDate: string,
+  store: { put(e: any): Promise<void> } | null, entry: any,
+): Promise<PublicRtFare[]> {
+  if (!fares.length || !depDate || !c || !c.token) return fares;
+  if (!fares.some((f: any) => f.exact_dates === true && !f.link)) return fares;
+  let rows: any[] = [];
+  try { rows = await apiRtRows(c, origin, dest, depDate, retDate); } catch { return fares; }
+  const out = fares.map((f: any) => {
+    if (f.exact_dates !== true || f.link) return f;
+    const cands = rows.filter((r) => String(r?.airline || "").toUpperCase() === f.airline_iata
+      && isFinite(Number(r?.price)) && Number(r?.price) > 0
+      && String(r?.departure_at || "").slice(0, 10) === String(f.departure_at || "").slice(0, 10)
+      && String(r?.return_at || "").slice(0, 10) === String(f.return_at || "").slice(0, 10)
+      && String(r?.origin_airport || origin) === f.origin_airport
+      && String(r?.destination_airport || dest) === f.destination_airport
+      && (Number.isInteger(r?.transfers) ? r.transfers : null) === (f.transfers ?? null));
+    // Prefer a row whose ticket belongs to the fare's airline; otherwise "" (no exact link -> general search).
+    // The cached price may have moved since the entry was stored: take the same-itinerary row closest in price.
+    cands.sort((a, b) => Math.abs(Math.round(Number(a.price)) - f.price) - Math.abs(Math.round(Number(b.price)) - f.price));
+    let link = "";
+    for (const r of cands) { const tl = exactTicketLink(c, String(r.link || ""), f.airline_iata); if (tl) { link = tl; break; } }
+    return { ...f, link };
+  });
+  if (store && entry) { try { await store.put({ ...entry, fares: out }); } catch {} }
+  return out;
+}
+
 export async function getPublicRoundTripFares(
   c: FlightsCfg | null,
   store: { get(key: string): Promise<any>; put(e: any): Promise<void> } | null,
@@ -199,7 +244,10 @@ export async function getPublicRoundTripFares(
   let e: any = null;
   if (store) { try { e = await store.get(key); } catch { e = null; } }
   const fresh = e && e.status !== "error" && (now.getTime() - Date.parse(e.fetched_at) < 12 * 3600_000);
-  if (fresh) return { fetched_at: e.fetched_at, fares: e.fares || [], search_url, cached: true };
+  if (fresh) {
+    const fares = await withCachedTicketLinks(c, e.fares || [], origin, dest, depDate, retDate, store, e);
+    return { fetched_at: e.fetched_at, fares, search_url, cached: true };
+  }
   if (!c || !c.token || !upstreamAllowed(now)) {
     return { fetched_at: e?.fetched_at || now.toISOString(), fares: e?.fares || [], search_url, cached: !!e };
   }
@@ -230,6 +278,8 @@ export async function getPublicRoundTripFares(
         url: search_url,
         _dist: dist,
       };
+      const tl = isExact ? exactTicketLink(c, link, iata) : null;
+      if (tl) (fare as any).link = tl;
       const prev = best.get(iata);
       // Exact dates always win over closest cached; otherwise closest date wins, then lowest price
       if (!prev) { best.set(iata, fare); continue; }

@@ -39,7 +39,7 @@
   function $(id) { return document.getElementById(id); }
   var nf1 = new Intl.NumberFormat(LOC, { maximumFractionDigits: 1 });
   var cur = new Intl.NumberFormat(LOC, { style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol', maximumFractionDigits: 0 });
-  function usd(n) { return cur.format(Math.round(n)); }
+  function usd(n) { return window.PCCPriceFormat ? window.PCCPriceFormat(n, LANG, 'USD') : cur.format(Math.round(n)); }
   function rng(a, b) { return a === b ? usd(a) : usd(a) + '–' + usd(b); }
   function kg(n) { return nf1.format(Math.round(n * 10) / 10); }
   function lb(n) { return nf1.format(Math.round(n * 2.20462 * 10) / 10); }
@@ -1232,11 +1232,12 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       var o = String(f.origin_airport || from).toUpperCase(), d = String(f.destination_airport || dest).toUpperCase();
       return (o === from || o === (FARE_CITY[from] || from)) && (d === dest || d === (FARE_CITY[dest] || dest));
     }
-    function better(a, b) { /* a better than b ? */
+    function better(a, b) { /* a better than b ? Same rule as Pet Desk Pro: exact dates, then the lowest price. */
       var ea = !!a.f.exact_dates, eb = !!b.f.exact_dates;
       if (ea !== eb) return ea;
+      if (a.f.price !== b.f.price) return a.f.price < b.f.price;
       if (ea) { var sa = sameAirport(a.f), sb = sameAirport(b.f); if (sa !== sb) return sa; }
-      return a.f.price < b.f.price;
+      return false;
     }
     var per = {}, basePair = [from, dest];
     Object.keys(cands).forEach(function (slug) {
@@ -1301,7 +1302,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     var hd = { 'content-type': 'application/json' }; if (!SEEN_LOCAL) { hd.apikey = SEEN_PUB; hd.authorization = 'Bearer ' + SEEN_PUB; }
     var ctl = typeof AbortController === 'function' ? new AbortController() : null;
     var timer = ctl ? setTimeout(function () { try { ctl.abort(); } catch (e) {} }, 20000) : null;
-    fetch(LIVE_API, { method: 'POST', headers: hd, body: JSON.stringify({ from: st.from, dest_airport: st.arr, depart_date: st.date, return_date: st.retdate, cls: st.cls, adults: 1 }), signal: ctl ? ctl.signal : undefined })
+    fetch(LIVE_API, { method: 'POST', headers: hd, body: JSON.stringify({ from: st.from, dest_airport: st.arr, depart_date: st.date, return_date: st.retdate, cls: st.cls, adults: 1, merge: true }), signal: ctl ? ctl.signal : undefined })
       .then(function (r) { return r.json().catch(function () { return { status: 'error' }; }); })
       .catch(function () { return { status: 'error' }; })
       .then(function (j) {
@@ -1311,7 +1312,24 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
         if (j && (j.status === 'ok' || j.status === 'none')) { j._hm = liveHM(j.observed_at || j.checked_at); window.PCC_PLANNER_LIVE[key] = j; if (liveKey() === key) cmpRerender(); }
       });
   }
-  function liveRes() { if (!liveOn()) return null; var j = window.PCC_PLANNER_LIVE[liveKey()]; return j && (j.status === 'ok' || j.status === 'none') ? j : null; }
+  /* 01/01/2027: the server returns the same merged metro-area fares as Pet Desk Pro (one shared merge function). */
+  function liveRes() {
+    if (!liveOn()) return null;
+    var j = window.PCC_PLANNER_LIVE[liveKey()];
+    if (!j || !(j.status === 'ok' || j.status === 'none')) return null;
+    if (!j.merged || typeof j.merged !== 'object') return j;
+    if (!j._mergedView) {
+      var v = Object.assign({}, j), per = {};
+      Object.keys(j.merged).forEach(function (slug) {
+        var f = j.merged[slug];
+        if (f && f.price > 0 && !f.pet_suspended) per[slug] = Object.assign({}, f, { merged: true });
+      });
+      v.per_airline = per;
+      if (Object.keys(per).length) v.status = 'ok';
+      Object.defineProperty(j, '_mergedView', { value: v, enumerable: false, writable: true });
+    }
+    return j._mergedView;
+  }
   function liveAnswered() { return !!liveRes(); }
   function liveHM2(t) { var m = /T(\d{2}:\d{2})/.exec(String(t || '')); return m ? m[1] : ''; }
   var SEEN_FLY = {}, SEEN_BUSY = {};
@@ -1712,6 +1730,18 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       var tt = function (a, b) { var x = liveHM2(a), y = liveHM2(b); return x && y ? x + ' → ' + y : ''; };
       ticket = { kind: 'ok', live: true, cls: st.cls, price: lf.price, currency: lf.currency || 'USD', checkedHM: LV._hm || '', exactDates: true, source: 'Ignav',
         url: fallbackUrl, outTimes: tt(lo.depart_local, lo.arrive_local), inTimes: li ? tt(li.depart_local, li.arrive_local) : '' };
+      if (lf.merged && lf.source === 'Aviasales') {
+        ticket.live = false;
+        ticket.source = 'Aviasales';
+        ticket.checkedHM = '';
+        ticket.flightDate = seenDate(lf.departure_at) + ' → ' + seenDate(lf.return_at);
+        ticket.fareFrom = lo.from || '';
+        ticket.fareTo = lo.to || '';
+        ticket.nearbyFrom = differentAirport(ticket.fareFrom, st.from);
+        ticket.nearbyTo = differentAirport(ticket.fareTo, st.arr || '');
+        ticket.nearbyAirport = !!(ticket.nearbyFrom || ticket.nearbyTo);
+        ticket.fareAirports = ticket.fareFrom + ' → ' + ticket.fareTo;
+      }
       var stops = Math.max(lo.stops || 0, li ? (li.stops || 0) : 0);
       head.liveRoute = { nonstop: stops === 0, stops: stops, via: (lo.via || []).concat(li && li.via ? li.via : []).filter(function (v, i, arr) { return arr.indexOf(v) === i; }) };
     }
@@ -1730,6 +1760,14 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       var generalBooking = fallbackUrl || (window.PCCCompare.aviasalesUrl ? window.PCCCompare.aviasalesUrl(st.from, st.arr || '', st.date, st.retdate) : (ticket.url || ''));
       ticket.bookingUrl = bookingExact || generalBooking;
       ticket.bookingExact = !!bookingExact;
+      if (lf && lf.merged && lf.price > 0) {
+        /* The selected price and its exact-ticket link always come from the same merged fare. */
+        var mergedExact = lf.booking_exact ? cachedAviasalesTicket({ price: lf.price, exact_dates: true,
+          departure_at: lf.departure_at, return_at: lf.return_at, link: lf.booking_url }) : '';
+        ticket.bookingUrl = mergedExact || generalBooking;
+        ticket.bookingExact = !!mergedExact;
+        if (lf.source === 'Aviasales') ticket.url = ticket.bookingUrl;
+      }
     }
     var confirmed = confirmedFareRoute(slug, res);
     if (confirmed) {

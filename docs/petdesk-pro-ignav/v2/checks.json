@@ -1,0 +1,1679 @@
+{
+ "jfk-cdg-pc-1440-liste-repliee.png": {
+  "rows": 8,
+  "airlines": [
+   "UA* 727 $US [Cabine] Réserver chez United Airlines",
+   "AF* 755 $US [Cabine\nSoute] Réserver chez Air France",
+   "DL* 755 $US [Cabine] Réserver chez Delta Air Lines",
+   "B6* 755 $US [Animaux refusés sur ce trajet] Réserver chez JetBlue",
+   "AA* 805 $US [Animaux refusés sur ce trajet] Réserver chez American Airlines",
+   "LX 766 $US [Cabine] Réserver chez Swiss International Air Lines",
+   "FI 840 $US [Animaux refusés sur ce trajet] Réserver chez Icelandair",
+   "UX 2 244 $US [Cabine\nSoute] Réserver chez Air Europa"
+  ],
+  "more": "",
+  "test": false,
+  "overflow": false,
+  "sw": 1440,
+  "filtersOneLine": true,
+  "hrefs": [
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DUA18014187001801466700000440EWRCDG18019923001802001000000505CDGEWR_78bd8bd07b751c206809e43b7977c1da_60973%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DEdhD4tvalEOX62fu0U1cvg%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D727&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101PAR07021%3Ft%3DAF18014130001801460700000435JFKCDG18019962001802004900000505CDGJFK_acac7bfd838a0c0b0427747f8a91a0b2_63262%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DiGfZn5UAssv5VUOnz6CbMA%26origin_airports%3D0%26destination_airports%3D1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D754&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DB618014327401801481700000456JFKCDG18019992001802009520000532CDGJFK_eef8b8821df93ad6dc477c900d95b4a4_64965%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH1%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DRxZAp9UZd_SasQECD-E8MA%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D774&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802"
+  ],
+  "details": {
+   "dep": "JFK",
+   "arr": "CDG",
+   "text": [
+    "United Airlines\nUA\nCabine\ndépart EWR\nAller\n31 janv.\n18:05 → 07:25 +1\nEWR → CDG\nDirect\nRetour\n7 févr.\n09:25 → 11:50\nCDG → EWR\nDirect\n727 $US\nRéserver chez United Airlines",
+    "Air France\nAF\nCabine\nSoute\nAller\n31 janv.\n16:30 → 05:45 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n08:30 → 10:55\nCDG → JFK\nDirect\n755 $US\nRéserver chez Air France",
+    "Delta Air Lines\nDL\nCabine\nAller\n31 janv.\n19:00 → 08:30 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n12:30 → 15:10\nCDG → JFK\nDirect\n755 $US\nRéserver chez Delta Air Lines",
+    "JetBlue\nB6\nAnimaux refusés sur ce trajet\nAller\n31 janv.\n21:59 → 11:35 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n11:20 → 14:12\nCDG → JFK\nDirect\n755 $US\nRéserver chez JetBlue",
+    "American Airlines\nAA\nAnimaux refusés sur ce trajet\nAller\n31 janv.\n17:25 → 06:35 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n11:25 → 13:55\nCDG → JFK\nDirect\n805 $US\nRéserver chez American Airlines",
+    "Swiss International Air Lines\nLX\nCabine\nAller\n31 janv.\n16:25 → 09:00 +1\nJFK → CDG\n1 escale · via ZRH\nRetour\n7 févr.\n07:15 → 13:15\nCDG → JFK\n1 escale · via ZRH\n766 $US\nRéserver chez Swiss International Air Lines",
+    "Icelandair\nFI\nAnimaux refusés sur ce trajet\nAller\n31 janv.\n19:25 → 12:00 +1\nJFK → CDG\n1 escale · via KEF\nRetour\n7 févr.\n21:20 → 18:00 +1\nCDG → JFK\n1 escale · via KEF\n840 $US\nRéserver chez Icelandair",
+    "Air Europa\nUX\nCabine\nSoute\nAller\n31 janv.\n18:15 → 12:10 +1\nJFK → CDG\n1 escale · via MAD\nRetour\n7 févr.\n13:10 → 11:56 +1\nCDG → JFK\n1 escale · via MAD\n2 244 $US\nRéserver chez Air Europa"
+   ],
+   "buttons": [
+    {
+     "height": 40,
+     "width": 412,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 412,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 412,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 412,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 412,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 412,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 412,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 412,
+     "clipped": false
+    }
+   ],
+   "refused": [
+    {
+     "airline": "B6",
+     "color": "rgb(150, 47, 36)",
+     "background": "rgb(246, 239, 225)"
+    },
+    {
+     "airline": "AA",
+     "color": "rgb(150, 47, 36)",
+     "background": "rgb(246, 239, 225)"
+    },
+    {
+     "airline": "FI",
+     "color": "rgb(150, 47, 36)",
+     "background": "rgb(246, 239, 225)"
+    }
+   ]
+  },
+  "allPolicies": {
+   "ana": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "no",
+    "hold": "yes"
+   },
+   "aer-lingus": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "aeromexico": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "yes"
+   },
+   "air-canada": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "yes"
+   },
+   "air-france": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "yes"
+   },
+   "air-india": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "cargo"
+   },
+   "air-new-zealand": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "air-premia": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "yes"
+   },
+   "air-transat": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "yes"
+   },
+   "alaska": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "no",
+    "hold": "yes"
+   },
+   "american": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "asiana": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "yes"
+   },
+   "avelo": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "breeze": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "british-airways": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "delta": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "no"
+   },
+   "eva-air": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "emirates": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "finnair": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "yes"
+   },
+   "frontier": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "hawaiian": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "no",
+    "hold": "yes"
+   },
+   "ita-airways": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "yes"
+   },
+   "iberia": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "yes"
+   },
+   "jal": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "no",
+    "hold": "yes"
+   },
+   "jeju-air": {
+    "verified": false,
+    "allowed": false,
+    "refused": false,
+    "cabin": "unverified",
+    "hold": "unverified"
+   },
+   "jetblue": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "korean-air": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "yes"
+   },
+   "latam": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "cargo"
+   },
+   "lufthansa": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "yes"
+   },
+   "peach": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "pegasus-airlines": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "unverified"
+   },
+   "philippine-airlines": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "unverified"
+   },
+   "porter": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "no"
+   },
+   "qantas": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "qatar-airways": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "sas": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "yes"
+   },
+   "singapore-airlines": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "southwest": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "sun-country": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "thai-airways": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "tway": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "no"
+   },
+   "turkish": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "yes"
+   },
+   "united": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "no"
+   },
+   "viva-aerobus": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "unverified"
+   },
+   "volaris": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "cargo"
+   },
+   "westjet": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "yes"
+   },
+   "zipair": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "etihad-airways": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "no"
+   },
+   "vueling": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "no"
+   },
+   "cathay-pacific": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "virgin-australia": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "no"
+   },
+   "gol": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "cargo"
+   },
+   "avianca": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "yes"
+   },
+   "copa": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "no"
+   },
+   "china-airlines": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "no",
+    "hold": "yes"
+   },
+   "virgin-atlantic": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "transavia": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "yes"
+   },
+   "aegean": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "yes"
+   },
+   "air-europa": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "yes"
+   },
+   "austrian": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "cargo"
+   },
+   "brussels-airlines": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "unverified"
+   },
+   "condor": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "yes"
+   },
+   "eurowings": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "cargo"
+   },
+   "klm": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "cargo"
+   },
+   "lot": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "cargo"
+   },
+   "spirit": {
+    "verified": false,
+    "allowed": false,
+    "refused": false,
+    "cabin": "unverified",
+    "hold": "unverified"
+   },
+   "swiss": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "cargo"
+   },
+   "tap-air-portugal": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "yes"
+   },
+   "starlux": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "no",
+    "hold": "yes"
+   },
+   "icelandair": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "el-al": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "yes"
+   },
+   "vietnam-airlines": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "yes"
+   },
+   "air-china": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "yes"
+   },
+   "royal-air-maroc": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "cargo"
+   },
+   "ethiopian-airlines": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "cargo"
+   },
+   "south-african-airways": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "egyptair": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "cargo"
+   },
+   "kenya-airways": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "hong-kong-airlines": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "cargo"
+   },
+   "wingo": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "cargo"
+   },
+   "jetsmart": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "cargo"
+   },
+   "ryanair": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "easyjet": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "norwegian": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "cargo"
+   },
+   "wizz-air": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "airbaltic": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "cargo"
+   },
+   "saudia": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "cargo"
+   },
+   "oman-air": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "royal-jordanian": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "cargo"
+   },
+   "azul": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "unverified"
+   },
+   "garuda-indonesia": {
+    "verified": true,
+    "allowed": false,
+    "refused": false,
+    "cabin": "unverified",
+    "hold": "cargo"
+   },
+   "malaysia-airlines": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "scoot": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "fiji-airways": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "air-tahiti-nui": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "cargo"
+   },
+   "indigo": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "cebu-pacific": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "bangkok-airways": {
+    "verified": true,
+    "allowed": false,
+    "refused": true,
+    "cabin": "no",
+    "hold": "no"
+   },
+   "croatia-airlines": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "cargo"
+   },
+   "air-serbia": {
+    "verified": true,
+    "allowed": true,
+    "refused": false,
+    "cabin": "yes",
+    "hold": "cargo"
+   }
+  },
+  "errors": [],
+  "cta": [
+   "Réserver chez United Airlines",
+   "Réserver chez Air France",
+   "Réserver chez Delta Air Lines",
+   "Réserver chez JetBlue",
+   "Réserver chez American Airlines",
+   "Réserver chez Swiss International Air Lines",
+   "Réserver chez Icelandair",
+   "Réserver chez Air Europa"
+  ]
+ },
+ "jfk-cdg-pc-1440-cabine-soute.png": {
+  "rows": 5,
+  "airlines": [
+   "UA* 727 $US [Cabine] Réserver chez United Airlines",
+   "AF* 755 $US [Cabine\nSoute] Réserver chez Air France",
+   "DL* 755 $US [Cabine] Réserver chez Delta Air Lines",
+   "LX 766 $US [Cabine] Réserver chez Swiss International Air Lines",
+   "UX 2 244 $US [Cabine\nSoute] Réserver chez Air Europa"
+  ],
+  "more": "",
+  "test": false,
+  "overflow": false,
+  "sw": 1440,
+  "filtersOneLine": true,
+  "hrefs": [
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DUA18014187001801466700000440EWRCDG18019923001802001000000505CDGEWR_78bd8bd07b751c206809e43b7977c1da_60973%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DEdhD4tvalEOX62fu0U1cvg%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D727&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101PAR07021%3Ft%3DAF18014130001801460700000435JFKCDG18019962001802004900000505CDGJFK_acac7bfd838a0c0b0427747f8a91a0b2_63262%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DiGfZn5UAssv5VUOnz6CbMA%26origin_airports%3D0%26destination_airports%3D1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D754&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802"
+  ],
+  "details": {
+   "dep": "JFK",
+   "arr": "CDG",
+   "text": [
+    "United Airlines\nUA\nCabine\ndépart EWR\nAller\n31 janv.\n18:05 → 07:25 +1\nEWR → CDG\nDirect\nRetour\n7 févr.\n09:25 → 11:50\nCDG → EWR\nDirect\n727 $US\nRéserver chez United Airlines",
+    "Air France\nAF\nCabine\nSoute\nAller\n31 janv.\n16:30 → 05:45 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n08:30 → 10:55\nCDG → JFK\nDirect\n755 $US\nRéserver chez Air France",
+    "Delta Air Lines\nDL\nCabine\nAller\n31 janv.\n19:00 → 08:30 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n12:30 → 15:10\nCDG → JFK\nDirect\n755 $US\nRéserver chez Delta Air Lines",
+    "Swiss International Air Lines\nLX\nCabine\nAller\n31 janv.\n16:25 → 09:00 +1\nJFK → CDG\n1 escale · via ZRH\nRetour\n7 févr.\n07:15 → 13:15\nCDG → JFK\n1 escale · via ZRH\n766 $US\nRéserver chez Swiss International Air Lines",
+    "Air Europa\nUX\nCabine\nSoute\nAller\n31 janv.\n18:15 → 12:10 +1\nJFK → CDG\n1 escale · via MAD\nRetour\n7 févr.\n13:10 → 11:56 +1\nCDG → JFK\n1 escale · via MAD\n2 244 $US\nRéserver chez Air Europa"
+   ],
+   "buttons": [
+    {
+     "height": 40,
+     "width": 412,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 412,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 412,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 412,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 412,
+     "clipped": false
+    }
+   ],
+   "refused": []
+  },
+  "errors": [],
+  "cta": [
+   "Réserver chez United Airlines",
+   "Réserver chez Air France",
+   "Réserver chez Delta Air Lines",
+   "Réserver chez Swiss International Air Lines",
+   "Réserver chez Air Europa"
+  ]
+ },
+ "jfk-cdg-pc-1440-test-depliee.png": {
+  "rows": 11,
+  "airlines": [
+   "UA* 727 $US [Cabine] Réserver chez United Airlines",
+   "AF* 755 $US [Cabine\nSoute] Réserver chez Air France",
+   "DL* 755 $US [Cabine] Réserver chez Delta Air Lines",
+   "B6* 755 $US [Animaux refusés sur ce trajet] Réserver chez JetBlue",
+   "AF* 790 $US [Cabine\nSoute] Réserver chez TEST DATA 1 (Air France)",
+   "AA* 805 $US [Animaux refusés sur ce trajet] Réserver chez American Airlines",
+   "AA* 905 $US [Animaux refusés sur ce trajet] Réserver chez TEST DATA 2 (American Airlines)",
+   "LX 766 $US [Cabine] Réserver chez Swiss International Air Lines",
+   "FI 840 $US [Animaux refusés sur ce trajet] Réserver chez Icelandair",
+   "LX 990 $US [Cabine] Réserver chez TEST DATA 3 (Swiss International Air Lines)",
+   "UX 2 244 $US [Cabine\nSoute] Réserver chez Air Europa"
+  ],
+  "more": "Afficher moins de vols",
+  "test": true,
+  "overflow": false,
+  "sw": 1440,
+  "filtersOneLine": true,
+  "hrefs": [
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DUA18014187001801466700000440EWRCDG18019923001802001000000505CDGEWR_78bd8bd07b751c206809e43b7977c1da_60973%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DEdhD4tvalEOX62fu0U1cvg%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D727&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101PAR07021%3Ft%3DAF18014130001801460700000435JFKCDG18019962001802004900000505CDGJFK_acac7bfd838a0c0b0427747f8a91a0b2_63262%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DiGfZn5UAssv5VUOnz6CbMA%26origin_airports%3D0%26destination_airports%3D1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D754&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DB618014327401801481700000456JFKCDG18019992001802009520000532CDGJFK_eef8b8821df93ad6dc477c900d95b4a4_64965%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH1%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DRxZAp9UZd_SasQECD-E8MA%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D774&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802"
+  ],
+  "details": {
+   "dep": "JFK",
+   "arr": "CDG",
+   "text": [
+    "United Airlines\nUA\nCabine\ndépart EWR\nAller\n31 janv.\n18:05 → 07:25 +1\nEWR → CDG\nDirect\nRetour\n7 févr.\n09:25 → 11:50\nCDG → EWR\nDirect\n727 $US\nRéserver chez United Airlines",
+    "Air France\nAF\nCabine\nSoute\nAller\n31 janv.\n16:30 → 05:45 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n08:30 → 10:55\nCDG → JFK\nDirect\n755 $US\nRéserver chez Air France",
+    "Delta Air Lines\nDL\nCabine\nAller\n31 janv.\n19:00 → 08:30 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n12:30 → 15:10\nCDG → JFK\nDirect\n755 $US\nRéserver chez Delta Air Lines",
+    "JetBlue\nB6\nAnimaux refusés sur ce trajet\nAller\n31 janv.\n21:59 → 11:35 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n11:20 → 14:12\nCDG → JFK\nDirect\n755 $US\nRéserver chez JetBlue",
+    "TEST DATA 1 (Air France)\nAF\nCabine\nSoute\nAller\n31 janv.\n16:30 → 05:45 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n08:30 → 10:55\nCDG → JFK\nDirect\n790 $US\nRéserver chez TEST DATA 1 (Air France)",
+    "American Airlines\nAA\nAnimaux refusés sur ce trajet\nAller\n31 janv.\n17:25 → 06:35 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n11:25 → 13:55\nCDG → JFK\nDirect\n805 $US\nRéserver chez American Airlines",
+    "TEST DATA 2 (American Airlines)\nAA\nAnimaux refusés sur ce trajet\nAller\n31 janv.\n17:25 → 06:35 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n11:25 → 13:55\nCDG → JFK\nDirect\n905 $US\nRéserver chez TEST DATA 2 (American Airlines)",
+    "Swiss International Air Lines\nLX\nCabine\nAller\n31 janv.\n16:25 → 09:00 +1\nJFK → CDG\n1 escale · via ZRH\nRetour\n7 févr.\n07:15 → 13:15\nCDG → JFK\n1 escale · via ZRH\n766 $US\nRéserver chez Swiss International Air Lines",
+    "Icelandair\nFI\nAnimaux refusés sur ce trajet\nAller\n31 janv.\n19:25 → 12:00 +1\nJFK → CDG\n1 escale · via KEF\nRetour\n7 févr.\n21:20 → 18:00 +1\nCDG → JFK\n1 escale · via KEF\n840 $US\nRéserver chez Icelandair",
+    "TEST DATA 3 (Swiss International Air Lines)\nLX\nCabine\nAller\n31 janv.\n16:25 → 09:00 +1\nJFK → CDG\n1 escale · via ZRH\nRetour\n7 févr.\n07:15 → 13:15\nCDG → JFK\n1 escale · via ZRH\n990 $US\nRéserver chez TEST DATA 3 (Swiss International Air Lines)",
+    "Air Europa\nUX\nCabine\nSoute\nAller\n31 janv.\n18:15 → 12:10 +1\nJFK → CDG\n1 escale · via MAD\nRetour\n7 févr.\n13:10 → 11:56 +1\nCDG → JFK\n1 escale · via MAD\n2 244 $US\nRéserver chez Air Europa"
+   ],
+   "buttons": [
+    {
+     "height": 40,
+     "width": 412,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 412,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 412,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 412,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 412,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 412,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 412,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 412,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 412,
+     "clipped": false
+    },
+    {
+     "height": 49.3125,
+     "width": 412,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 412,
+     "clipped": false
+    }
+   ],
+   "refused": [
+    {
+     "airline": "B6",
+     "color": "rgb(150, 47, 36)",
+     "background": "rgb(246, 239, 225)"
+    },
+    {
+     "airline": "AA",
+     "color": "rgb(150, 47, 36)",
+     "background": "rgb(246, 239, 225)"
+    },
+    {
+     "airline": "AA",
+     "color": "rgb(150, 47, 36)",
+     "background": "rgb(246, 239, 225)"
+    },
+    {
+     "airline": "FI",
+     "color": "rgb(150, 47, 36)",
+     "background": "rgb(246, 239, 225)"
+    }
+   ]
+  },
+  "errors": [],
+  "cta": [
+   "Réserver chez United Airlines",
+   "Réserver chez Air France",
+   "Réserver chez Delta Air Lines",
+   "Réserver chez JetBlue",
+   "Réserver chez TEST DATA 1 (Air France)",
+   "Réserver chez American Airlines",
+   "Réserver chez TEST DATA 2 (American Airlines)",
+   "Réserver chez Swiss International Air Lines",
+   "Réserver chez Icelandair",
+   "Réserver chez TEST DATA 3 (Swiss International Air Lines)",
+   "Réserver chez Air Europa"
+  ]
+ },
+ "jfk-cdg-tablette-820-liste-repliee.png": {
+  "rows": 8,
+  "airlines": [
+   "UA* 727 $US [Cabine] Réserver chez United Airlines",
+   "AF* 755 $US [Cabine\nSoute] Réserver chez Air France",
+   "DL* 755 $US [Cabine] Réserver chez Delta Air Lines",
+   "B6* 755 $US [Animaux refusés sur ce trajet] Réserver chez JetBlue",
+   "AA* 805 $US [Animaux refusés sur ce trajet] Réserver chez American Airlines",
+   "LX 766 $US [Cabine] Réserver chez Swiss International Air Lines",
+   "FI 840 $US [Animaux refusés sur ce trajet] Réserver chez Icelandair",
+   "UX 2 244 $US [Cabine\nSoute] Réserver chez Air Europa"
+  ],
+  "more": "",
+  "test": false,
+  "overflow": false,
+  "sw": 820,
+  "filtersOneLine": true,
+  "hrefs": [
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DUA18014187001801466700000440EWRCDG18019923001802001000000505CDGEWR_78bd8bd07b751c206809e43b7977c1da_60973%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DEdhD4tvalEOX62fu0U1cvg%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D727&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101PAR07021%3Ft%3DAF18014130001801460700000435JFKCDG18019962001802004900000505CDGJFK_acac7bfd838a0c0b0427747f8a91a0b2_63262%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DiGfZn5UAssv5VUOnz6CbMA%26origin_airports%3D0%26destination_airports%3D1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D754&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DB618014327401801481700000456JFKCDG18019992001802009520000532CDGJFK_eef8b8821df93ad6dc477c900d95b4a4_64965%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH1%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DRxZAp9UZd_SasQECD-E8MA%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D774&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802"
+  ],
+  "details": {
+   "dep": "JFK",
+   "arr": "CDG",
+   "text": [
+    "United Airlines\nUA\nCabine\ndépart EWR\nAller\n31 janv.\n18:05 → 07:25 +1\nEWR → CDG\nDirect\nRetour\n7 févr.\n09:25 → 11:50\nCDG → EWR\nDirect\n727 $US\nRéserver chez United Airlines",
+    "Air France\nAF\nCabine\nSoute\nAller\n31 janv.\n16:30 → 05:45 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n08:30 → 10:55\nCDG → JFK\nDirect\n755 $US\nRéserver chez Air France",
+    "Delta Air Lines\nDL\nCabine\nAller\n31 janv.\n19:00 → 08:30 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n12:30 → 15:10\nCDG → JFK\nDirect\n755 $US\nRéserver chez Delta Air Lines",
+    "JetBlue\nB6\nAnimaux refusés sur ce trajet\nAller\n31 janv.\n21:59 → 11:35 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n11:20 → 14:12\nCDG → JFK\nDirect\n755 $US\nRéserver chez JetBlue",
+    "American Airlines\nAA\nAnimaux refusés sur ce trajet\nAller\n31 janv.\n17:25 → 06:35 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n11:25 → 13:55\nCDG → JFK\nDirect\n805 $US\nRéserver chez American Airlines",
+    "Swiss International Air Lines\nLX\nCabine\nAller\n31 janv.\n16:25 → 09:00 +1\nJFK → CDG\n1 escale · via ZRH\nRetour\n7 févr.\n07:15 → 13:15\nCDG → JFK\n1 escale · via ZRH\n766 $US\nRéserver chez Swiss International Air Lines",
+    "Icelandair\nFI\nAnimaux refusés sur ce trajet\nAller\n31 janv.\n19:25 → 12:00 +1\nJFK → CDG\n1 escale · via KEF\nRetour\n7 févr.\n21:20 → 18:00 +1\nCDG → JFK\n1 escale · via KEF\n840 $US\nRéserver chez Icelandair",
+    "Air Europa\nUX\nCabine\nSoute\nAller\n31 janv.\n18:15 → 12:10 +1\nJFK → CDG\n1 escale · via MAD\nRetour\n7 févr.\n13:10 → 11:56 +1\nCDG → JFK\n1 escale · via MAD\n2 244 $US\nRéserver chez Air Europa"
+   ],
+   "buttons": [
+    {
+     "height": 40,
+     "width": 602,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 602,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 602,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 602,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 602,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 602,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 602,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 602,
+     "clipped": false
+    }
+   ],
+   "refused": [
+    {
+     "airline": "B6",
+     "color": "rgb(150, 47, 36)",
+     "background": "rgb(246, 239, 225)"
+    },
+    {
+     "airline": "AA",
+     "color": "rgb(150, 47, 36)",
+     "background": "rgb(246, 239, 225)"
+    },
+    {
+     "airline": "FI",
+     "color": "rgb(150, 47, 36)",
+     "background": "rgb(246, 239, 225)"
+    }
+   ]
+  },
+  "errors": [],
+  "cta": [
+   "Réserver chez United Airlines",
+   "Réserver chez Air France",
+   "Réserver chez Delta Air Lines",
+   "Réserver chez JetBlue",
+   "Réserver chez American Airlines",
+   "Réserver chez Swiss International Air Lines",
+   "Réserver chez Icelandair",
+   "Réserver chez Air Europa"
+  ]
+ },
+ "jfk-cdg-tablette-820-cabine-soute.png": {
+  "rows": 5,
+  "airlines": [
+   "UA* 727 $US [Cabine] Réserver chez United Airlines",
+   "AF* 755 $US [Cabine\nSoute] Réserver chez Air France",
+   "DL* 755 $US [Cabine] Réserver chez Delta Air Lines",
+   "LX 766 $US [Cabine] Réserver chez Swiss International Air Lines",
+   "UX 2 244 $US [Cabine\nSoute] Réserver chez Air Europa"
+  ],
+  "more": "",
+  "test": false,
+  "overflow": false,
+  "sw": 820,
+  "filtersOneLine": true,
+  "hrefs": [
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DUA18014187001801466700000440EWRCDG18019923001802001000000505CDGEWR_78bd8bd07b751c206809e43b7977c1da_60973%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DEdhD4tvalEOX62fu0U1cvg%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D727&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101PAR07021%3Ft%3DAF18014130001801460700000435JFKCDG18019962001802004900000505CDGJFK_acac7bfd838a0c0b0427747f8a91a0b2_63262%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DiGfZn5UAssv5VUOnz6CbMA%26origin_airports%3D0%26destination_airports%3D1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D754&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802"
+  ],
+  "details": {
+   "dep": "JFK",
+   "arr": "CDG",
+   "text": [
+    "United Airlines\nUA\nCabine\ndépart EWR\nAller\n31 janv.\n18:05 → 07:25 +1\nEWR → CDG\nDirect\nRetour\n7 févr.\n09:25 → 11:50\nCDG → EWR\nDirect\n727 $US\nRéserver chez United Airlines",
+    "Air France\nAF\nCabine\nSoute\nAller\n31 janv.\n16:30 → 05:45 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n08:30 → 10:55\nCDG → JFK\nDirect\n755 $US\nRéserver chez Air France",
+    "Delta Air Lines\nDL\nCabine\nAller\n31 janv.\n19:00 → 08:30 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n12:30 → 15:10\nCDG → JFK\nDirect\n755 $US\nRéserver chez Delta Air Lines",
+    "Swiss International Air Lines\nLX\nCabine\nAller\n31 janv.\n16:25 → 09:00 +1\nJFK → CDG\n1 escale · via ZRH\nRetour\n7 févr.\n07:15 → 13:15\nCDG → JFK\n1 escale · via ZRH\n766 $US\nRéserver chez Swiss International Air Lines",
+    "Air Europa\nUX\nCabine\nSoute\nAller\n31 janv.\n18:15 → 12:10 +1\nJFK → CDG\n1 escale · via MAD\nRetour\n7 févr.\n13:10 → 11:56 +1\nCDG → JFK\n1 escale · via MAD\n2 244 $US\nRéserver chez Air Europa"
+   ],
+   "buttons": [
+    {
+     "height": 40,
+     "width": 602,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 602,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 602,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 602,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 602,
+     "clipped": false
+    }
+   ],
+   "refused": []
+  },
+  "errors": [],
+  "cta": [
+   "Réserver chez United Airlines",
+   "Réserver chez Air France",
+   "Réserver chez Delta Air Lines",
+   "Réserver chez Swiss International Air Lines",
+   "Réserver chez Air Europa"
+  ]
+ },
+ "jfk-cdg-tablette-820-test-depliee.png": {
+  "rows": 11,
+  "airlines": [
+   "UA* 727 $US [Cabine] Réserver chez United Airlines",
+   "AF* 755 $US [Cabine\nSoute] Réserver chez Air France",
+   "DL* 755 $US [Cabine] Réserver chez Delta Air Lines",
+   "B6* 755 $US [Animaux refusés sur ce trajet] Réserver chez JetBlue",
+   "AF* 790 $US [Cabine\nSoute] Réserver chez TEST DATA 1 (Air France)",
+   "AA* 805 $US [Animaux refusés sur ce trajet] Réserver chez American Airlines",
+   "AA* 905 $US [Animaux refusés sur ce trajet] Réserver chez TEST DATA 2 (American Airlines)",
+   "LX 766 $US [Cabine] Réserver chez Swiss International Air Lines",
+   "FI 840 $US [Animaux refusés sur ce trajet] Réserver chez Icelandair",
+   "LX 990 $US [Cabine] Réserver chez TEST DATA 3 (Swiss International Air Lines)",
+   "UX 2 244 $US [Cabine\nSoute] Réserver chez Air Europa"
+  ],
+  "more": "Afficher moins de vols",
+  "test": true,
+  "overflow": false,
+  "sw": 820,
+  "filtersOneLine": true,
+  "hrefs": [
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DUA18014187001801466700000440EWRCDG18019923001802001000000505CDGEWR_78bd8bd07b751c206809e43b7977c1da_60973%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DEdhD4tvalEOX62fu0U1cvg%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D727&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101PAR07021%3Ft%3DAF18014130001801460700000435JFKCDG18019962001802004900000505CDGJFK_acac7bfd838a0c0b0427747f8a91a0b2_63262%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DiGfZn5UAssv5VUOnz6CbMA%26origin_airports%3D0%26destination_airports%3D1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D754&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DB618014327401801481700000456JFKCDG18019992001802009520000532CDGJFK_eef8b8821df93ad6dc477c900d95b4a4_64965%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH1%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DRxZAp9UZd_SasQECD-E8MA%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D774&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802"
+  ],
+  "details": {
+   "dep": "JFK",
+   "arr": "CDG",
+   "text": [
+    "United Airlines\nUA\nCabine\ndépart EWR\nAller\n31 janv.\n18:05 → 07:25 +1\nEWR → CDG\nDirect\nRetour\n7 févr.\n09:25 → 11:50\nCDG → EWR\nDirect\n727 $US\nRéserver chez United Airlines",
+    "Air France\nAF\nCabine\nSoute\nAller\n31 janv.\n16:30 → 05:45 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n08:30 → 10:55\nCDG → JFK\nDirect\n755 $US\nRéserver chez Air France",
+    "Delta Air Lines\nDL\nCabine\nAller\n31 janv.\n19:00 → 08:30 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n12:30 → 15:10\nCDG → JFK\nDirect\n755 $US\nRéserver chez Delta Air Lines",
+    "JetBlue\nB6\nAnimaux refusés sur ce trajet\nAller\n31 janv.\n21:59 → 11:35 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n11:20 → 14:12\nCDG → JFK\nDirect\n755 $US\nRéserver chez JetBlue",
+    "TEST DATA 1 (Air France)\nAF\nCabine\nSoute\nAller\n31 janv.\n16:30 → 05:45 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n08:30 → 10:55\nCDG → JFK\nDirect\n790 $US\nRéserver chez TEST DATA 1 (Air France)",
+    "American Airlines\nAA\nAnimaux refusés sur ce trajet\nAller\n31 janv.\n17:25 → 06:35 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n11:25 → 13:55\nCDG → JFK\nDirect\n805 $US\nRéserver chez American Airlines",
+    "TEST DATA 2 (American Airlines)\nAA\nAnimaux refusés sur ce trajet\nAller\n31 janv.\n17:25 → 06:35 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n11:25 → 13:55\nCDG → JFK\nDirect\n905 $US\nRéserver chez TEST DATA 2 (American Airlines)",
+    "Swiss International Air Lines\nLX\nCabine\nAller\n31 janv.\n16:25 → 09:00 +1\nJFK → CDG\n1 escale · via ZRH\nRetour\n7 févr.\n07:15 → 13:15\nCDG → JFK\n1 escale · via ZRH\n766 $US\nRéserver chez Swiss International Air Lines",
+    "Icelandair\nFI\nAnimaux refusés sur ce trajet\nAller\n31 janv.\n19:25 → 12:00 +1\nJFK → CDG\n1 escale · via KEF\nRetour\n7 févr.\n21:20 → 18:00 +1\nCDG → JFK\n1 escale · via KEF\n840 $US\nRéserver chez Icelandair",
+    "TEST DATA 3 (Swiss International Air Lines)\nLX\nCabine\nAller\n31 janv.\n16:25 → 09:00 +1\nJFK → CDG\n1 escale · via ZRH\nRetour\n7 févr.\n07:15 → 13:15\nCDG → JFK\n1 escale · via ZRH\n990 $US\nRéserver chez TEST DATA 3 (Swiss International Air Lines)",
+    "Air Europa\nUX\nCabine\nSoute\nAller\n31 janv.\n18:15 → 12:10 +1\nJFK → CDG\n1 escale · via MAD\nRetour\n7 févr.\n13:10 → 11:56 +1\nCDG → JFK\n1 escale · via MAD\n2 244 $US\nRéserver chez Air Europa"
+   ],
+   "buttons": [
+    {
+     "height": 40,
+     "width": 602,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 602,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 602,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 602,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 602,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 602,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 602,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 602,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 602,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 602,
+     "clipped": false
+    },
+    {
+     "height": 40,
+     "width": 602,
+     "clipped": false
+    }
+   ],
+   "refused": [
+    {
+     "airline": "B6",
+     "color": "rgb(150, 47, 36)",
+     "background": "rgb(246, 239, 225)"
+    },
+    {
+     "airline": "AA",
+     "color": "rgb(150, 47, 36)",
+     "background": "rgb(246, 239, 225)"
+    },
+    {
+     "airline": "AA",
+     "color": "rgb(150, 47, 36)",
+     "background": "rgb(246, 239, 225)"
+    },
+    {
+     "airline": "FI",
+     "color": "rgb(150, 47, 36)",
+     "background": "rgb(246, 239, 225)"
+    }
+   ]
+  },
+  "errors": [],
+  "cta": [
+   "Réserver chez United Airlines",
+   "Réserver chez Air France",
+   "Réserver chez Delta Air Lines",
+   "Réserver chez JetBlue",
+   "Réserver chez TEST DATA 1 (Air France)",
+   "Réserver chez American Airlines",
+   "Réserver chez TEST DATA 2 (American Airlines)",
+   "Réserver chez Swiss International Air Lines",
+   "Réserver chez Icelandair",
+   "Réserver chez TEST DATA 3 (Swiss International Air Lines)",
+   "Réserver chez Air Europa"
+  ]
+ },
+ "jfk-cdg-mobile-390-liste-repliee.png": {
+  "rows": 8,
+  "airlines": [
+   "UA* 727 $US [Cabine] Réserver chez United",
+   "AF* 755 $US [Cabine\nSoute] Réserver chez Air France",
+   "DL* 755 $US [Cabine] Réserver chez Delta",
+   "B6* 755 $US [Animaux refusés sur ce trajet] Réserver chez JetBlue",
+   "AA* 805 $US [Animaux refusés sur ce trajet] Réserver chez American",
+   "LX 766 $US [Cabine] Réserver chez SWISS",
+   "FI 840 $US [Animaux refusés sur ce trajet] Réserver chez Icelandair",
+   "UX 2 244 $US [Cabine\nSoute] Réserver chez Air Europa"
+  ],
+  "more": "",
+  "test": false,
+  "overflow": false,
+  "sw": 390,
+  "filtersOneLine": true,
+  "hrefs": [
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DUA18014187001801466700000440EWRCDG18019923001802001000000505CDGEWR_78bd8bd07b751c206809e43b7977c1da_60973%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DEdhD4tvalEOX62fu0U1cvg%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D727&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101PAR07021%3Ft%3DAF18014130001801460700000435JFKCDG18019962001802004900000505CDGJFK_acac7bfd838a0c0b0427747f8a91a0b2_63262%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DiGfZn5UAssv5VUOnz6CbMA%26origin_airports%3D0%26destination_airports%3D1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D754&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DB618014327401801481700000456JFKCDG18019992001802009520000532CDGJFK_eef8b8821df93ad6dc477c900d95b4a4_64965%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH1%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DRxZAp9UZd_SasQECD-E8MA%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D774&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802"
+  ],
+  "details": {
+   "dep": "JFK",
+   "arr": "CDG",
+   "text": [
+    "United Airlines\nUA\nCabine\ndépart EWR\nAller\n31 janv.\n18:05 → 07:25 +1\nEWR → CDG\nDirect\nRetour\n7 févr.\n09:25 → 11:50\nCDG → EWR\nDirect\n727 $US\nRéserver chez United",
+    "Air France\nAF\nCabine\nSoute\nAller\n31 janv.\n16:30 → 05:45 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n08:30 → 10:55\nCDG → JFK\nDirect\n755 $US\nRéserver chez Air France",
+    "Delta Air Lines\nDL\nCabine\nAller\n31 janv.\n19:00 → 08:30 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n12:30 → 15:10\nCDG → JFK\nDirect\n755 $US\nRéserver chez Delta",
+    "JetBlue\nB6\nAnimaux refusés sur ce trajet\nAller\n31 janv.\n21:59 → 11:35 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n11:20 → 14:12\nCDG → JFK\nDirect\n755 $US\nRéserver chez JetBlue",
+    "American Airlines\nAA\nAnimaux refusés sur ce trajet\nAller\n31 janv.\n17:25 → 06:35 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n11:25 → 13:55\nCDG → JFK\nDirect\n805 $US\nRéserver chez American",
+    "Swiss International Air Lines\nLX\nCabine\nAller\n31 janv.\n16:25 → 09:00 +1\nJFK → CDG\n1 escale · via ZRH\nRetour\n7 févr.\n07:15 → 13:15\nCDG → JFK\n1 escale · via ZRH\n766 $US\nRéserver chez SWISS",
+    "Icelandair\nFI\nAnimaux refusés sur ce trajet\nAller\n31 janv.\n19:25 → 12:00 +1\nJFK → CDG\n1 escale · via KEF\nRetour\n7 févr.\n21:20 → 18:00 +1\nCDG → JFK\n1 escale · via KEF\n840 $US\nRéserver chez Icelandair",
+    "Air Europa\nUX\nCabine\nSoute\nAller\n31 janv.\n18:15 → 12:10 +1\nJFK → CDG\n1 escale · via MAD\nRetour\n7 févr.\n13:10 → 11:56 +1\nCDG → JFK\n1 escale · via MAD\n2 244 $US\nRéserver chez Air Europa"
+   ],
+   "buttons": [
+    {
+     "height": 42,
+     "width": 236,
+     "clipped": false
+    },
+    {
+     "height": 42,
+     "width": 236,
+     "clipped": false
+    },
+    {
+     "height": 42,
+     "width": 236,
+     "clipped": false
+    },
+    {
+     "height": 42,
+     "width": 236,
+     "clipped": false
+    },
+    {
+     "height": 42,
+     "width": 236,
+     "clipped": false
+    },
+    {
+     "height": 42,
+     "width": 236,
+     "clipped": false
+    },
+    {
+     "height": 42,
+     "width": 236,
+     "clipped": false
+    },
+    {
+     "height": 42,
+     "width": 236,
+     "clipped": false
+    }
+   ],
+   "refused": [
+    {
+     "airline": "B6",
+     "color": "rgb(150, 47, 36)",
+     "background": "rgb(246, 239, 225)"
+    },
+    {
+     "airline": "AA",
+     "color": "rgb(150, 47, 36)",
+     "background": "rgb(246, 239, 225)"
+    },
+    {
+     "airline": "FI",
+     "color": "rgb(150, 47, 36)",
+     "background": "rgb(246, 239, 225)"
+    }
+   ]
+  },
+  "errors": [],
+  "cta": [
+   "Réserver chez United",
+   "Réserver chez Air France",
+   "Réserver chez Delta",
+   "Réserver chez JetBlue",
+   "Réserver chez American",
+   "Réserver chez SWISS",
+   "Réserver chez Icelandair",
+   "Réserver chez Air Europa"
+  ]
+ },
+ "jfk-cdg-mobile-390-cabine-soute.png": {
+  "rows": 5,
+  "airlines": [
+   "UA* 727 $US [Cabine] Réserver chez United",
+   "AF* 755 $US [Cabine\nSoute] Réserver chez Air France",
+   "DL* 755 $US [Cabine] Réserver chez Delta",
+   "LX 766 $US [Cabine] Réserver chez SWISS",
+   "UX 2 244 $US [Cabine\nSoute] Réserver chez Air Europa"
+  ],
+  "more": "",
+  "test": false,
+  "overflow": false,
+  "sw": 390,
+  "filtersOneLine": true,
+  "hrefs": [
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DUA18014187001801466700000440EWRCDG18019923001802001000000505CDGEWR_78bd8bd07b751c206809e43b7977c1da_60973%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DEdhD4tvalEOX62fu0U1cvg%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D727&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101PAR07021%3Ft%3DAF18014130001801460700000435JFKCDG18019962001802004900000505CDGJFK_acac7bfd838a0c0b0427747f8a91a0b2_63262%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DiGfZn5UAssv5VUOnz6CbMA%26origin_airports%3D0%26destination_airports%3D1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D754&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802"
+  ],
+  "details": {
+   "dep": "JFK",
+   "arr": "CDG",
+   "text": [
+    "United Airlines\nUA\nCabine\ndépart EWR\nAller\n31 janv.\n18:05 → 07:25 +1\nEWR → CDG\nDirect\nRetour\n7 févr.\n09:25 → 11:50\nCDG → EWR\nDirect\n727 $US\nRéserver chez United",
+    "Air France\nAF\nCabine\nSoute\nAller\n31 janv.\n16:30 → 05:45 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n08:30 → 10:55\nCDG → JFK\nDirect\n755 $US\nRéserver chez Air France",
+    "Delta Air Lines\nDL\nCabine\nAller\n31 janv.\n19:00 → 08:30 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n12:30 → 15:10\nCDG → JFK\nDirect\n755 $US\nRéserver chez Delta",
+    "Swiss International Air Lines\nLX\nCabine\nAller\n31 janv.\n16:25 → 09:00 +1\nJFK → CDG\n1 escale · via ZRH\nRetour\n7 févr.\n07:15 → 13:15\nCDG → JFK\n1 escale · via ZRH\n766 $US\nRéserver chez SWISS",
+    "Air Europa\nUX\nCabine\nSoute\nAller\n31 janv.\n18:15 → 12:10 +1\nJFK → CDG\n1 escale · via MAD\nRetour\n7 févr.\n13:10 → 11:56 +1\nCDG → JFK\n1 escale · via MAD\n2 244 $US\nRéserver chez Air Europa"
+   ],
+   "buttons": [
+    {
+     "height": 42,
+     "width": 236,
+     "clipped": false
+    },
+    {
+     "height": 42,
+     "width": 236,
+     "clipped": false
+    },
+    {
+     "height": 42,
+     "width": 236,
+     "clipped": false
+    },
+    {
+     "height": 42,
+     "width": 236,
+     "clipped": false
+    },
+    {
+     "height": 42,
+     "width": 236,
+     "clipped": false
+    }
+   ],
+   "refused": []
+  },
+  "errors": [],
+  "cta": [
+   "Réserver chez United",
+   "Réserver chez Air France",
+   "Réserver chez Delta",
+   "Réserver chez SWISS",
+   "Réserver chez Air Europa"
+  ]
+ },
+ "jfk-cdg-mobile-390-test-depliee.png": {
+  "rows": 11,
+  "airlines": [
+   "UA* 727 $US [Cabine] Réserver chez United",
+   "AF* 755 $US [Cabine\nSoute] Réserver chez Air France",
+   "DL* 755 $US [Cabine] Réserver chez Delta",
+   "B6* 755 $US [Animaux refusés sur ce trajet] Réserver chez JetBlue",
+   "AF* 790 $US [Cabine\nSoute] Réserver chez TEST DATA 1 AF",
+   "AA* 805 $US [Animaux refusés sur ce trajet] Réserver chez American",
+   "AA* 905 $US [Animaux refusés sur ce trajet] Réserver chez TEST DATA 2 AA",
+   "LX 766 $US [Cabine] Réserver chez SWISS",
+   "FI 840 $US [Animaux refusés sur ce trajet] Réserver chez Icelandair",
+   "LX 990 $US [Cabine] Réserver chez TEST DATA 3 LX",
+   "UX 2 244 $US [Cabine\nSoute] Réserver chez Air Europa"
+  ],
+  "more": "Afficher moins de vols",
+  "test": true,
+  "overflow": false,
+  "sw": 390,
+  "filtersOneLine": true,
+  "hrefs": [
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DUA18014187001801466700000440EWRCDG18019923001802001000000505CDGEWR_78bd8bd07b751c206809e43b7977c1da_60973%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DEdhD4tvalEOX62fu0U1cvg%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D727&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101PAR07021%3Ft%3DAF18014130001801460700000435JFKCDG18019962001802004900000505CDGJFK_acac7bfd838a0c0b0427747f8a91a0b2_63262%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH0%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DiGfZn5UAssv5VUOnz6CbMA%26origin_airports%3D0%26destination_airports%3D1%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D754&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FNYC3101CDG07021%3Ft%3DB618014327401801481700000456JFKCDG18019992001802009520000532CDGJFK_eef8b8821df93ad6dc477c900d95b4a4_64965%26search_date%3D31122026%26expected_price_uuid%3D01a2ce01-8b61-8031-2a09-b22060bb7b61%26static_fare_key%3DTY%257CP1%257CH1%257CL0%257CCH0%257CR0%257CTBC0%26itinerary_key%3DRxZAp9UZd_SasQECD-E8MA%26origin_airports%3D1%26destination_airports%3D0%26expected_price_source%3Dshare%26expected_price_currency%3Dusd%26expected_price%3D774&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802",
+   "https://tp.media/r?marker=793434&p=4114&u=https%3A%2F%2Fwww.aviasales.com%2Fsearch%2FJFK3101CDG07021&campaign_id=100&trs=588802"
+  ],
+  "details": {
+   "dep": "JFK",
+   "arr": "CDG",
+   "text": [
+    "United Airlines\nUA\nCabine\ndépart EWR\nAller\n31 janv.\n18:05 → 07:25 +1\nEWR → CDG\nDirect\nRetour\n7 févr.\n09:25 → 11:50\nCDG → EWR\nDirect\n727 $US\nRéserver chez United",
+    "Air France\nAF\nCabine\nSoute\nAller\n31 janv.\n16:30 → 05:45 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n08:30 → 10:55\nCDG → JFK\nDirect\n755 $US\nRéserver chez Air France",
+    "Delta Air Lines\nDL\nCabine\nAller\n31 janv.\n19:00 → 08:30 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n12:30 → 15:10\nCDG → JFK\nDirect\n755 $US\nRéserver chez Delta",
+    "JetBlue\nB6\nAnimaux refusés sur ce trajet\nAller\n31 janv.\n21:59 → 11:35 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n11:20 → 14:12\nCDG → JFK\nDirect\n755 $US\nRéserver chez JetBlue",
+    "TEST DATA 1 (Air France)\nAF\nCabine\nSoute\nAller\n31 janv.\n16:30 → 05:45 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n08:30 → 10:55\nCDG → JFK\nDirect\n790 $US\nRéserver chez TEST DATA 1 AF",
+    "American Airlines\nAA\nAnimaux refusés sur ce trajet\nAller\n31 janv.\n17:25 → 06:35 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n11:25 → 13:55\nCDG → JFK\nDirect\n805 $US\nRéserver chez American",
+    "TEST DATA 2 (American Airlines)\nAA\nAnimaux refusés sur ce trajet\nAller\n31 janv.\n17:25 → 06:35 +1\nJFK → CDG\nDirect\nRetour\n7 févr.\n11:25 → 13:55\nCDG → JFK\nDirect\n905 $US\nRéserver chez TEST DATA 2 AA",
+    "Swiss International Air Lines\nLX\nCabine\nAller\n31 janv.\n16:25 → 09:00 +1\nJFK → CDG\n1 escale · via ZRH\nRetour\n7 févr.\n07:15 → 13:15\nCDG → JFK\n1 escale · via ZRH\n766 $US\nRéserver chez SWISS",
+    "Icelandair\nFI\nAnimaux refusés sur ce trajet\nAller\n31 janv.\n19:25 → 12:00 +1\nJFK → CDG\n1 escale · via KEF\nRetour\n7 févr.\n21:20 → 18:00 +1\nCDG → JFK\n1 escale · via KEF\n840 $US\nRéserver chez Icelandair",
+    "TEST DATA 3 (Swiss International Air Lines)\nLX\nCabine\nAller\n31 janv.\n16:25 → 09:00 +1\nJFK → CDG\n1 escale · via ZRH\nRetour\n7 févr.\n07:15 → 13:15\nCDG → JFK\n1 escale · via ZRH\n990 $US\nRéserver chez TEST DATA 3 LX",
+    "Air Europa\nUX\nCabine\nSoute\nAller\n31 janv.\n18:15 → 12:10 +1\nJFK → CDG\n1 escale · via MAD\nRetour\n7 févr.\n13:10 → 11:56 +1\nCDG → JFK\n1 escale · via MAD\n2 244 $US\nRéserver chez Air Europa"
+   ],
+   "buttons": [
+    {
+     "height": 52,
+     "width": 236,
+     "clipped": false
+    },
+    {
+     "height": 52,
+     "width": 236,
+     "clipped": false
+    },
+    {
+     "height": 52,
+     "width": 236,
+     "clipped": false
+    },
+    {
+     "height": 52,
+     "width": 236,
+     "clipped": false
+    },
+    {
+     "height": 52,
+     "width": 236,
+     "clipped": false
+    },
+    {
+     "height": 52,
+     "width": 236,
+     "clipped": false
+    },
+    {
+     "height": 52,
+     "width": 236,
+     "clipped": false
+    },
+    {
+     "height": 52,
+     "width": 236,
+     "clipped": false
+    },
+    {
+     "height": 52,
+     "width": 236,
+     "clipped": false
+    },
+    {
+     "height": 52,
+     "width": 236,
+     "clipped": false
+    },
+    {
+     "height": 52,
+     "width": 236,
+     "clipped": false
+    }
+   ],
+   "refused": [
+    {
+     "airline": "B6",
+     "color": "rgb(150, 47, 36)",
+     "background": "rgb(246, 239, 225)"
+    },
+    {
+     "airline": "AA",
+     "color": "rgb(150, 47, 36)",
+     "background": "rgb(246, 239, 225)"
+    },
+    {
+     "airline": "AA",
+     "color": "rgb(150, 47, 36)",
+     "background": "rgb(246, 239, 225)"
+    },
+    {
+     "airline": "FI",
+     "color": "rgb(150, 47, 36)",
+     "background": "rgb(246, 239, 225)"
+    }
+   ]
+  },
+  "errors": [],
+  "cta": [
+   "Réserver chez United",
+   "Réserver chez Air France",
+   "Réserver chez Delta",
+   "Réserver chez JetBlue",
+   "Réserver chez TEST DATA 1 AF",
+   "Réserver chez American",
+   "Réserver chez TEST DATA 2 AA",
+   "Réserver chez SWISS",
+   "Réserver chez Icelandair",
+   "Réserver chez TEST DATA 3 LX",
+   "Réserver chez Air Europa"
+  ]
+ }
+}
