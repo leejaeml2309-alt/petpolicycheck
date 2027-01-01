@@ -632,8 +632,27 @@ function renderResult(P,J,FJ){
   CMPX.FJ=FJ;
   /* 01/01/2027 (Marc, 08:26): Pet Desk Pro flight list (Ignav first, every airline) rendered by pcc-desk-flights.js */
   try{window.PCCDeskFlightCtx=function(){return {dep:S.dep,arr:S.arr,to:S.to,date:S.date,retdate:S.ret==='1'?(S.retdate||''):'',cls:S.cls,
-    policy:function(slug){var a=cmpAirline(slug);if(!a||!F)return null;var c=F.classify(slug,deskCtx(slug));if(!c)return null;
-      var ver=!(c.cabin==='unverified'&&(c.hold==='unverified'||!c.hold));return {verified:ver,allowed:c.cabin==='yes'||c.hold==='yes',cabin:c.cabin,hold:c.hold};}};};
+    policy:function(slug){var a=cmpAirline(slug);if(!a||!F)return null;var x=deskCtx(slug);
+       /* Same route restrictions as the public planner on main (shared PCCAirlineFilter + pickCols). */
+       if((slug==='tap-air-portugal'||slug==='tap')&&a.hold==='yes'&&/Lisbon[–-]Luanda pets always go as cargo\.\s*$/.test(String(a.hold_text||''))){
+         a=Object.assign({},a);a.hold_text=S.to==='AO'?'Cargo only':'Yes. '+String(a.hold_text).replace(/Lisbon[–-]Luanda pets always go as cargo\.\s*$/,'').trim();
+         x=Object.assign({},x,{airline:a});}
+       var cc=F.classify(slug,Object.assign({},x,{mode:'cabin'})),ch=F.classify(slug,Object.assign({},x,{mode:'hold'}));
+       if(!cc||!ch)return null;
+       var cabin=cc.cabin,hold=ch.hold,zb=x.zones&&F.zoneBan?F.zoneBan(slug,x,x.zones):(cc.zoneBan||null);
+       var all=!!(zb&&zb.all)||cc.bucket==='unavailable'||ch.bucket==='unavailable'||slug==='virgin-atlantic'||slug==='zipair'||slug==='peach';
+       var classNo=false;
+       if(!x.cls||x.cls==='economy'){classNo=!!(x.route&&x.route.cabin_into===false)||a.cabin==='no';}
+       else{var ce=F.classEntry(x.cls,slug,x.cabinClass);classNo=!!ce&&(ce.state==='no'||ce.state==='nocabin');}
+       if((zb&&zb.cabin)||classNo||all)cabin='no';
+       if((zb&&zb.hold)||all)hold='no';
+       var cargoDest=window.PCCCompare&&window.PCCCompare.cargoCountry?window.PCCCompare.cargoCountry(S.to,x.route):['GB','UK','AU','NZ','SG','HK'].indexOf(String(S.to||'').toUpperCase())>-1||!!(x.route&&x.route.cabin_into===false&&x.route.cargo_only===true);
+       var refused=all||cargoDest||(cabin==='no'&&hold!=='yes');
+       if(refused)return {verified:true,allowed:false,refused:true,cabin:'no',hold:'no'};
+       var ver=!(cabin==='unverified'&&(hold==='unverified'||!hold));
+       return {verified:ver,allowed:cabin==='yes'||hold==='yes',refused:false,cabin:cabin,hold:hold};},
+     airlineName:function(slug){var a=slug&&cmpAirline(slug);return a?(a.name||''):'';},
+     shortName:function(slug){var a=slug&&cmpAirline(slug);return a?(a.short||a.name||''):'';}};};
     window.PCCDeskFlightsData={pro:!!(FJ&&(Array.isArray(FJ.flights)||FJ.per_airline)),FJ:FJ,key:S.dep+'>'+S.arr+'|'+S.date+'|'+(S.retdate||'')+'|'+S.cls+'|'+S.mode+'|'+S.pet};
     setTimeout(function(){try{document.dispatchEvent(new CustomEvent('pcc-desk-flights'));}catch(e){}},0);}catch(e){}
   try{var K15=cmpCols({R:{legs:[1,2]}});if(S.airline&&K15.pool.indexOf(S.airline)<0&&!p15Keep(S.airline,K15.G)){S.airline=K15.cols[0]||'';}}catch(e){}

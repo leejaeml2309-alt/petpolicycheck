@@ -9,7 +9,7 @@
 // from the dated Updates log, and hooks for logo / export / partner badge. No free trial on Pro.
 
 import { getIgnavFares, IGNAV_SOURCE, IGNAV_TTL_H } from "./ignav_fares.ts";
-import { getProIgnavFlights, serpProRows, attachBooking, cachedAviasalesRows, sortProFlights } from "./pro_flights.ts";
+import { getProIgnavFlights, addNearbyDirectFlights, serpProRows, attachBooking, cachedAviasalesRows, sortProFlights } from "./pro_flights.ts";
 import { getSeen, getPublicRoundTripFares, publicAffiliateSearchUrl, listedFares, monthOf, refreshSeen, cityOf, seenAllowed, validRoute, DEST_AIRPORTS, SEEN_SOURCE, SLUG_IATA, type SeenStore } from "./seen_fares.ts";
 import { getSerpApiFares, serpPerAirline, SERP_SOURCE, type SerpStore } from "./serpapi_fares.ts";
 import type { PublicRtStore } from "./serpapi_fares_sb.ts";
@@ -626,8 +626,9 @@ export async function handle(req: Request, store: Store, cfg: Cfg): Promise<Resp
     const per = serpPerAirline(entry, slugs);
     const flights = serpProRows(entry, general);
     attachBooking(cfg.seenCfg ?? null, flights, await cachedAviasalesRows(cfg.publicRtStore ?? null, from, destAp, depDate, retDate), general, depDate, retDate);
+    const withNearby = await addNearbyDirectFlights((cfg as any).ignavStore ?? null, cfg.publicRtStore ?? null, cfg.seenCfg ?? null, flights, from, destAp, depDate, retDate, cls, now);
     const status = !entry ? "none" : entry.status === "error" ? "error" : (Object.keys(per).length || flights.length) ? "ok" : "none";
-    return json(200, { status, source: SERP_SOURCE, fallback: true, cached, fetched_at: entry?.fetched_at ?? null, cls, search_url: general, per_airline: per, flights: sortProFlights(flights) }, origin, cfg);
+    return json(200, { status, source: SERP_SOURCE, fallback: true, cached, fetched_at: entry?.fetched_at ?? null, cls, search_url: general, per_airline: per, flights: sortProFlights(withNearby) }, origin, cfg);
   }
 
   // Enterprise: dated flight fares for one of the agency's passports (route read server-side, never from the browser).
