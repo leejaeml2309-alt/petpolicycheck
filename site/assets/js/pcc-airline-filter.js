@@ -270,7 +270,7 @@
       if (/class|business|first|premium comfort/.test(tl) && !/united kingdom|australia/.test(tl)) return; /* class restriction handled by lot6 */
       var hit = false, check = false;
       var intl = o && d && o !== d && !(oHI && d === 'HI') && !((o === 'US') && d === 'HI') && !((o === 'HI') && d === 'US');
-      if (/^international flights/.test(tl)) hit = intl;
+      if (/^international flights/.test(tl) || /^international routes/.test(tl)) hit = intl;
       else if (/hawaii \(to\/from mainland\)/.test(tl)) hit = (oHI && d === 'US' && !hiAirport(ctx.toIata)) || (dHI && o === 'US' && !oHI);
       else if (/hawaii \(to\/from\)|hawaii, puerto rico|to\/from anchorage \(ak\), hawaii/.test(tl)) hit = oHI || dHI || /hawaii/i.test(d);
       else if (/hawaii \(flights to\)/.test(tl)) hit = dHI;
@@ -387,6 +387,12 @@
        Without departure data, nothing is filtered (previous behaviour). */
     var depC = D.depCountry === 'HI' ? 'US' : D.depCountry;
     var DC = D.departureCountries && D.departureCountries.airlines;
+    /* 01/01/2027 0-results fix: countries added after gen_departure_countries.py (IE, HK, MA, CO, ZA, TW, CR...)
+       have few or no entries in pcc-departure-countries.json, while pcc-country-airlines.json already lists
+       the airlines serving them. Keep airlines documented as serving BOTH depC and to when no airport directory exists. */
+    var depCA = {};
+    var depCAraw = depC && D.countryAirlines && D.countryAirlines.countries && D.countryAirlines.countries[depC];
+    caList(depCAraw, function (s) { depCA[s] = 1; });
     function fliesFromDep(slug) {
       if (!DC || !depC) return true;
       var e = DC[slug] || DC[ALIAS[slug]];
@@ -432,6 +438,7 @@
     serves = serves.filter(function (s) {
       if (fliesFromDep(s) || fromThisAirport(s)) return true;
       if (hasOps) return listedHere(s) && servesDest(s);
+      if (depCA[s] || (ALIAS[s] && depCA[ALIAS[s]])) return true;
       return false;
     });
     function carriesPets(slug) {
