@@ -270,7 +270,7 @@
       if (/class|business|first|premium comfort/.test(tl) && !/united kingdom|australia/.test(tl)) return; /* class restriction handled by lot6 */
       var hit = false, check = false;
       var intl = o && d && o !== d && !(oHI && d === 'HI') && !((o === 'US') && d === 'HI') && !((o === 'HI') && d === 'US');
-      if (/^international flights/.test(tl)) hit = intl;
+      if (/^international flights/.test(tl) || /^international routes/.test(tl)) hit = intl;
       else if (/hawaii \(to\/from mainland\)/.test(tl)) hit = (oHI && d === 'US' && !hiAirport(ctx.toIata)) || (dHI && o === 'US' && !oHI);
       else if (/hawaii \(to\/from\)|hawaii, puerto rico|to\/from anchorage \(ak\), hawaii/.test(tl)) hit = oHI || dHI || /hawaii/i.test(d);
       else if (/hawaii \(flights to\)/.test(tl)) hit = dHI;
