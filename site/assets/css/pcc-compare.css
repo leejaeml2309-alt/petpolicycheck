@@ -1003,3 +1003,6 @@ html body .pcmp-mode .pcmp-mode-exact,html body .pcmp-mode-exact{background:#f6e
 .pcmp-mode{max-width:100%}
 .pcmp-mode span,.pcmp-mb{white-space:normal!important;word-break:break-word!important;max-width:100%!important;box-sizing:border-box}
 html body .pcmp-mc{display:inline-block!important;padding:.25rem .45rem!important;border-radius:6px!important;background:#f6efe1!important;color:#962f24!important;border:1px solid #962f24!important;border-left:3px solid #962f24!important;line-height:1.35!important}
+/* 01/01/2027 (Marc): « Chien d'assistance » badge on every ticket card, same pill as Cabin / Hold, navy text on sand */
+html body .pcmp-mode .pcmp-mb.pcmp-sd-badge, html body .pcmp-mb.pcmp-sd-badge { display: inline-block; padding: 1px 6px; border-radius: 999px; background: #f6efe1 !important; border: 1.5px solid #0b2447 !important; color: #0b2447 !important; -webkit-text-fill-color: #0b2447 !important; font-weight: 700; font-size: .7rem; white-space: normal !important; }
+html body .pcmp-mode .pcmp-mb.pcmp-sd-badge.is-check, html body .pcmp-mb.pcmp-sd-badge.is-check { background: #f6efe1 !important; border-color: #962f24 !important; color: #962f24 !important; -webkit-text-fill-color: #962f24 !important; }

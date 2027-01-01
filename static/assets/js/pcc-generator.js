@@ -130,6 +130,26 @@ function p13FilterDomestic(P){
   var cc=p13DepCountry(),ok=function(x){return p13DomesticOk(x,cc);};
   return {direct:P.direct.filter(ok),unconfirmed:P.unconfirmed.filter(ok),info:P.info,serves:P.serves,covered:P.covered};
 }
+/* 01/01/2027 (Marc): Pet Desk Pro « Assistance dog » mode. Data: /assets/data/pcc-service-dogs.json */
+var SDG={};
+(function(){try{fetch(BASE+'assets/data/pcc-service-dogs.json?v=20270101sd2').then(function(r){return r.ok?r.json():null;}).then(function(j){
+  if(!j||!Array.isArray(j.airlines))return;j.airlines.forEach(function(a){SDG[a.slug]=a;});
+  try{if(S&&S.mode==='service'){renderAirlines();}}catch(e){}
+  try{document.dispatchEvent(new CustomEvent('pcc-desk-flights'));}catch(e){}
+}).catch(function(){});}catch(e){}})();
+function sdSvc(){return S.mode==='service';}
+function sdVirginOk(slug){return slug==='virgin-atlantic'&&sdSvc()&&SDG[slug]&&SDG[slug].accepts_service_dogs===true;}
+function sdEligible(slug){var sd=SDG[slug];if(!sd||sd.ceased_operations||sd.accepts_service_dogs===false)return false;return sd.accepts_service_dogs===true||sd.status==='non_verifie';}
+var SDG_I18N={
+ en:{accepted:'Trained assistance dog accepted in cabin (free)',notice:'Advance notice: ',forms:'Forms: ',to_verify:'To be confirmed with the airline',free:'Free ($0)'},
+ fr:{accepted:'Chien d’assistance entraîné accepté en cabine (gratuit)',notice:'Préavis : ',forms:'Formulaires : ',to_verify:'À vérifier auprès de la compagnie',free:'Gratuit (0 $)'},
+ es:{accepted:'Perro de asistencia adiestrado aceptado en cabina (gratis)',notice:'Aviso previo: ',forms:'Formularios: ',to_verify:'Por confirmar con la aerolínea',free:'Gratis (0 $)'},
+ de:{accepted:'Trainierter Assistenzhund in der Kabine zugelassen (kostenlos)',notice:'Voranmeldung: ',forms:'Formulare: ',to_verify:'Bei der Fluggesellschaft zu prüfen',free:'Kostenlos (0 $)'},
+ it:{accepted:'Cane da assistenza addestrato accettato in cabina (gratuito)',notice:'Preavviso: ',forms:'Moduli: ',to_verify:'Da verificare con la compagnia',free:'Gratuito (0 $)'},
+ ja:{accepted:'訓練済み補助犬の客室同伴可（無料）',notice:'事前申請: ',forms:'必要書類: ',to_verify:'航空会社へ要確認',free:'無料 ($0)'},
+ ko:{accepted:'훈련된 보조견 기내 동반 가능 (무료)',notice:'사전 신청: ',forms:'필수 양식: ',to_verify:'항공사 확인 필요',free:'무료 ($0)'}
+};
+function sdGT(){return SDG_I18N[DL]||SDG_I18N.en;}
 function deskGroups(){
   var P=p13FilterDomestic(F.pairGroups(S.dep,S.to,{fees:FEES,countryAirlines:CAX,direct:DRX,depCountry:originCountryOf(S.dep),departureCountries:DPX,operators:OPX,compare:CMP}));
   var all=P.direct.concat(P.unconfirmed), CLS={};
@@ -137,7 +157,7 @@ function deskGroups(){
   var unavail=all.filter(function(x){return CLS[x].bucket==='unavailable';});
   var collapsed=all.filter(function(x){return CLS[x].bucket==='collapsed';});
   return {raw:all.length,direct:P.direct.filter(function(x){return CLS[x].bucket==='main';}),unconfirmed:P.unconfirmed.filter(function(x){return CLS[x].bucket==='main';}),
-    collapsed:collapsed,unavail:unavail,CLS:CLS,info:P.info,allDirect:P.direct};
+    collapsed:collapsed,unavail:unavail,CLS:CLS,info:P.info,allDirect:P.direct,allRaw:all};
 }
 function deskSelectable(){var G=deskGroups();return G.direct.concat(G.unconfirmed).concat(G.collapsed);}
 function zoneFeeFor(slug,mode,cls){var c=deskCtx(slug);c.mode=mode||S.mode;c.cls=cls||S.cls;return F.zoneFee(slug,c,ZNX);}
@@ -479,17 +499,19 @@ function p15Keep(slug,G){
 function cmpCols(M){
   var G=deskGroups();
   // Strict exclusion (P1): exclude Virgin Atlantic & airlines accepting neither cabin nor hold; keep weight-exceeded visible with reason
-  var rawPool=G.direct.concat(G.unconfirmed).concat(G.collapsed).filter(function(x){return x&&x!=='virgin-atlantic';});
+  var rawPool=(sdSvc()?(G.allRaw||[]).concat(G.collapsed):G.direct.concat(G.unconfirmed).concat(G.collapsed)).filter(function(x,i,arr){return arr.indexOf(x)===i;}).filter(function(x){if(!x||x==='spirit')return false;if(x==='virgin-atlantic')return sdVirginOk(x);return true;});
   /* 19/12/2026 p6 (Marc via Manager, ask-defcil): cabin OR hold only (hold = accompanied checked baggage, hold === 'yes'; 'cargo' is not hold);
      weight above the limit with no alternative = not accepted; destination imposing manifested cargo (GB, AU...) = no compatible airline. */
+  if(sdSvc()&&sdVirginOk('virgin-atlantic')&&rawPool.indexOf('virgin-atlantic')<0){var vsA=DRX&&DRX[S.dep]&&DRX[S.dep][S.to];if(Array.isArray(vsA)&&vsA.some(function(x){return x&&x.airline==='virgin-atlantic'&&(!S.arr||!x.dest_airport||x.dest_airport===S.arr);}))rawPool.push('virgin-atlantic');}
   var dropped={profile:0,cargo:0};
-  var cargoDest=window.PCCCompare.cargoCountry(S.to,FEES&&FEES.routes&&FEES.routes[S.to]);
+  var cargoDest=sdSvc()?false:window.PCCCompare.cargoCountry(S.to,FEES&&FEES.routes&&FEES.routes[S.to]);
   var pool=rawPool.filter(function(x){var c=G.CLS[x]||{};
+    if(sdSvc()){if(!sdEligible(x)){dropped.profile++;return false;}return true;}
     if(c.cabin==='no'&&c.hold!=='yes'){dropped.cargo++;return false;}
     if(c.over&&!c.over.tip){dropped.profile++;return false;}
     if(cargoDest){dropped.cargo++;return false;}
     return true;});
-  pool=pool.filter(function(x){return p15Keep(x,G);});
+  if(!sdSvc())pool=pool.filter(function(x){return p15Keep(x,G);});
   var fullPool=pool.slice();
   var priced=pool.filter(function(x){var f=cmpFare(x);return !!(f&&f.price>0);});
   if(priced.length)pool=pool.filter(function(x){return priced.indexOf(x)>-1;});
@@ -558,8 +580,18 @@ function cmpModel(slug,M,G){
   var Dd=FEES&&FEES.destinations&&FEES.destinations[S.to],en=Dd&&Dd.entry&&Dd.entry[S.pet];
   if(en){var pq=['import_permit','quarantine'].map(function(k){return en[k]&&en[k].value;}).filter(Boolean).join(' ');
     if(pq&&CMP_FEE_RX.test(pq))admin.push({label:T.perm_q,html:'<span class="pcmp-unk">'+esc(T.perm_nv)+'</span>'});}
-  return {slug:slug,name:airlineLabel(slug),head:head,ticket:tk,fee:fee,cabin:cabin,vet:vet,admin:admin};
-}
+  var modeExact;
+   if(sdSvc()){
+     var sd=SDG[slug],Ls=sdGT(),unv=!sd||sd.status==='non_verifie'||sd.accepts_service_dogs!==true;
+     fee=unv?{state:'unverified',text:Ls.to_verify}:{state:'verified',usd:[0,0],rt:true,text:Ls.free};
+     allowed=[];critical=[];
+     if(unv)critical.push(Ls.to_verify);else{allowed.push(Ls.accepted);if(sd.advance_notice)allowed.push(Ls.notice+sd.advance_notice);if(sd.forms_required&&sd.forms_required.length)allowed.push(Ls.forms+sd.forms_required.slice(0,2).join(' · '));}
+     cabin={allowed:allowed,critical:critical};
+     head.overWeight=false;head.overReason='';head.weight='';if(head.url)head.url=head.url.split('#')[0]+'#service-dogs';
+     modeExact='service';
+   }
+   return {slug:slug,name:airlineLabel(slug),head:head,ticket:tk,fee:fee,cabin:cabin,vet:vet,admin:admin,modeExact:modeExact};
+ }
 /* 19/12/2026 p6 (Marc via Manager, ask-defcil) */
 function deskCountryUrl(){try{var c=CTXP&&(CTXP.countries||CTXP);if(Array.isArray(c)){var m=c.filter(function(y){return y.code===S.to;})[0];var pg=m&&m.pages&&(m.pages[DL]||m.pages.en);if(pg)return pg;}}catch(e){}
   var Dd=FEES&&FEES.destinations&&FEES.destinations[S.to];var u=Dd&&Dd.country_page;return u?(DL==='en'?u:'/'+DL+u):'';}
@@ -641,6 +673,8 @@ function renderResult(P,J,FJ){
        if(!cc||!ch)return null;
        var cabin=cc.cabin,hold=ch.hold,zb=x.zones&&F.zoneBan?F.zoneBan(slug,x,x.zones):(cc.zoneBan||null);
        var all=!!(zb&&zb.all)||cc.bucket==='unavailable'||ch.bucket==='unavailable'||slug==='virgin-atlantic'||slug==='zipair'||slug==='peach';
+        if(slug==='spirit')return {verified:true,allowed:false,refused:true};
+        if(sdSvc()){var sdx=SDG[slug];if(slug==='virgin-atlantic'&&!sdVirginOk(slug))return {verified:true,allowed:false,refused:true};if(!sdx)return {verified:false,allowed:false,refused:false};if(!sdEligible(slug))return {verified:true,allowed:false,refused:true};if(sdx.status==='non_verifie')return {verified:false,allowed:false,refused:false,service:true};return {verified:true,allowed:true,refused:false,cabin:'yes',hold:'no',service:true};}
        var classNo=false;
        if(!x.cls||x.cls==='economy'){classNo=!!(x.route&&x.route.cabin_into===false)||a.cabin==='no';}
        else{var ce=F.classEntry(x.cls,slug,x.cabinClass);classNo=!!ce&&(ce.state==='no'||ce.state==='nocabin');}

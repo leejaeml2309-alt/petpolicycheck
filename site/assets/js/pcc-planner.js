@@ -1486,6 +1486,11 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
   function fareOf(res, slug) {
     var LV0 = liveRes();
     if (LV0 && LV0.per_airline && LV0.per_airline[slug] && LV0.per_airline[slug].price > 0) { var l0 = LV0.per_airline[slug]; return { price: l0.price, exact_dates: true, live: true }; }
+    /* 01/01/2027 (Marc): Virgin Atlantic fares arrive as « pet suspended »; in assistance-dog mode its real Ignav fare counts. */
+    if (LV0 && slug === 'virgin-atlantic' && st.mode === 'service' && Array.isArray(LV0.suspended)) {
+      var vsF = LV0.suspended.filter(function (f) { return f && f.airline_slug === 'virgin-atlantic' && f.price > 0; })[0];
+      if (vsF) return { price: vsF.price, exact_dates: true, live: true };
+    }
     if (LV0) {
       /* 01/01/2027 07:52 (Marc): when Ignav did not return this airline, a cached Aviasales price for the exact dates is still a real price.
          Estimates for other dates are not used here: « Voir le prix en direct ». */
@@ -1663,6 +1668,12 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     if (st.mode === 'service') {
       var paAll = pairAirlines();
       paAll.direct.concat(paAll.unconfirmed).forEach(function (x) { if (x && allRaw.indexOf(x) < 0) allRaw.push(x); });
+      /* 01/01/2027 (Marc): Virgin Atlantic carries no pets (cabin = hold = no), so pairGroups drops it; in assistance-dog mode it is added back
+         when it flies this route directly (pcc-direct-routes.json) and accepts assistance dogs. */
+      if (SDX['virgin-atlantic'] && SDX['virgin-atlantic'].accepts_service_dogs === true && allRaw.indexOf('virgin-atlantic') < 0) {
+        var vsArr = DRX && DRX[st.from] && DRX[st.from][st.to];
+        if (Array.isArray(vsArr) && vsArr.some(function (x) { return x && x.airline === 'virgin-atlantic' && (!st.arr || !x.dest_airport || x.dest_airport === st.arr); })) allRaw.push('virgin-atlantic');
+      }
     }
     var rawPool = allRaw.filter(function (x) {
       if (!x || x === 'spirit') return false;
@@ -1722,7 +1733,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     var LV1 = liveRes(); if (LV1 && LV1.per_airline) Object.keys(LV1.per_airline).forEach(function (k0) { fareSlugs[k0] = 1; });
     if (Object.keys(fareSlugs).length) {
       Object.keys(fareSlugs).forEach(function (slug) {
-        if (!slug || slug === 'virgin-atlantic' || pool.indexOf(slug) > -1 || !AIR[slug]) return;
+        if (!slug || (slug === 'virgin-atlantic' && !(st.mode === 'service' && SDX[slug] && SDX[slug].accepts_service_dogs === true)) || pool.indexOf(slug) > -1 || !AIR[slug]) return;
         if (LV1 && LV1.per_airline && LV1.per_airline[slug] && !hasPCCPage(slug)) return;
         var fx = fareOf(res, slug); if (!fx || !(fx.price > 0)) return;
         if (/ceased operations/i.test(String(AIR[slug].cabin_text || ''))) return;
@@ -2113,8 +2124,9 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       return label(n === 1 ? 'stop1' : (n > 1 ? 'stopn' : 'stops'), { n: esc(n) }) +
         (via && via.length ? label('via', { v: via.map(code).join(', ') }) : '');
     }
-    var order = (PK.ordered || PK.fullPool || []).filter(function (x) { return x && x !== 'virgin-atlantic'; });
-    (PK.fullPool || []).forEach(function (x) { if (x && x !== 'virgin-atlantic' && order.indexOf(x) < 0) order.push(x); });
+    var vsHide = !(st.mode === 'service' && SDX['virgin-atlantic'] && SDX['virgin-atlantic'].accepts_service_dogs === true);
+    var order = (PK.ordered || PK.fullPool || []).filter(function (x) { return x && !(x === 'virgin-atlantic' && vsHide); });
+    (PK.fullPool || []).forEach(function (x) { if (x && !(x === 'virgin-atlantic' && vsHide) && order.indexOf(x) < 0) order.push(x); });
     order.forEach(function (x) {
       var c = classifyPair(x);
       if (c.bucket === 'hidden' || c.bucket === 'unavailable') return;
