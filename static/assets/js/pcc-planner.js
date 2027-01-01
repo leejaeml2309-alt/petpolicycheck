@@ -290,7 +290,7 @@
         (r.verified ? '<small>' + esc(t('verified', { date: fmtD(parseD(r.verified)) })) + '</small>' : '') + '</td>' +
         '<td data-l="' + esc(t('col.verdict')) + '"><span class="pl2-v ' + BADGE[r.v] + '">' + esc(t('v.' + r.v)) + '</span></td>' +
         '<td data-l="' + esc(t('col.why')) + '">' + esc(r.why) + (r.tip ? '<small class="pl2-tip">' + esc(r.tip) + '</small>' : '') + '</td>' +
-        '<td data-l="' + esc(t('col.fee')) + '">' + esc(fee) + '</td></tr>';
+        '<td data-l="' + esc(t('col.fee')) + '">' + unifiedFeeBlock(r.slug, zf) + '</td></tr>';
     });
     h += '</tbody></table>';
     var warn = [];
@@ -737,6 +737,84 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     }
     return /^https?:\/\//.test(z.source) ? z.source : '';
   }
+  /* Use only explicitly documented alternative prices; never calculate an exchange. */
+  function quotedPlannerFee(z) {
+    var existing = feeDisplay(z);
+    if (!z || z.state !== 'verified' || !/^[A-Z]{3}$/.test(String(z.currency || ''))) return existing;
+    var country = originCountry(st.from) || '';
+    if (country === 'HI') country = 'US';
+    var local = FEE_EURO[country] ? 'EUR' : (({ US:'USD', PR:'USD', VI:'USD', CA:'CAD', GB:'GBP', CH:'CHF', JP:'JPY', KR:'KRW', TR:'TRY', AU:'AUD', NZ:'NZD', SG:'SGD', BR:'BRL', MX:'MXN', DK:'DKK', NO:'NOK', SE:'SEK' })[country] || '');
+    if (!local || local === z.currency) return existing;
+    var q = String(z.official_quote || '').replace(/€/g, 'EUR');
+    var cur = '(?:USD|EUR|CAD|GBP|CHF|KRW|JPY|AUD|NZD|SGD|MXN|BRL|TRY|CNY|DKK|NOK|SEK)';
+    var num = '(?:[0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)(?:\\.[0-9]+)?';
+    var val = '(' + num + ')(?:\\s*[-–]\\s*(' + num + '))?';
+    var pre = new RegExp('\\b(' + cur + ')\\s*' + val, 'g');
+    var post = new RegExp('(?:^|[^0-9.,])' + val + '\\s*(' + cur + ')\\b', 'g');
+    var n = function (v) { return v == null ? null : Number(v.replace(/,/g,'')); };
+    var found = {};
+    var add = function (c, a, b) {
+      var key = String(a) + '/' + String(b);
+      if (!found[c]) found[c] = {};
+      found[c][key] = { lo:a, hi:b };
+    };
+    var m;
+    while ((m = pre.exec(q))) add(m[1], n(m[2]), n(m[3]));
+    while ((m = post.exec(q))) add(m[3], n(m[1]), n(m[2]));
+    var base = z.amount != null ? z.base_amount : z.base_min;
+    var baseMax = z.amount != null ? null : z.base_max;
+    var primary = found[z.currency] ? Object.keys(found[z.currency]).map(function(k){return found[z.currency][k];}) : [];
+    var candidates = found[local] ? Object.keys(found[local]).map(function(k){return found[local][k];}) : [];
+    if (primary.length !== 1 || candidates.length !== 1) return existing;
+    if (primary[0].lo !== base || primary[0].hi !== baseMax) return existing;
+    var v = candidates[0];
+    if ((z.amount != null) !== (v.hi == null)) return existing;
+    var mult = z.businessRule ? 1 : (z.classMultiplier || 1);
+    var r = function(x) { return x == null ? null : Math.round(x * mult * 100) / 100; };
+    var out = Object.assign({}, z, { currency:local });
+    out.amount = z.amount != null ? r(v.lo) : null;
+    out.min = z.amount != null ? null : r(v.lo);
+    out.max = z.amount != null ? null : r(v.hi);
+    out.base_amount = z.amount != null ? v.lo : null;
+    out.base_min = z.amount != null ? null : v.lo;
+    out.base_max = z.amount != null ? null : v.hi;
+    return out;
+  }
+
+  /* One fee presentation shared by the public planner cards and the airline catalogue. */
+  function unifiedFee(slug, z) {
+    var rtLabels = { en: 'Round trip: ', fr: 'Aller-retour : ', de: 'Hin- und Rückflug: ', es: 'Ida y vuelta: ', it: 'Andata e ritorno: ', ja: '往復：', ko: '왕복: ' };
+    var money = function (text) {
+      return String(text).replace(/(\d) ([A-Z]{3})\b/g, '$1\u00a0$2');
+    };
+    var rt = rtLabels[LANG] || rtLabels.en;
+    var d = { source: plannerFeeSource(slug, z), sourceLabel: t('x.source'), known: false, oneWay: '', roundTrip: '', note: '' };
+    if (z && z.state === 'verified' && zfeeText(z)) {
+      var DZ = quotedPlannerFee(z), twice = Object.assign({}, DZ);
+      ['amount','min','max'].forEach(function (k) {
+        if (typeof DZ[k] === 'number') twice[k] = Math.round(DZ[k] * 200) / 100;
+      });
+      if (DZ.businessRule && DZ.calc_amount != null) twice.amount = Math.round(DZ.calc_amount * 200) / 100;
+      d.known = true;
+      d.oneWay = money(t('fee.each', { fee: zfeeText(DZ) }));
+      d.roundTrip = rt + money(zfeeText(twice));
+      d.note = z.businessRule ? t('f.tk_bus_rule') : z.classMultiplier ? t('f.class_mult', { cls: t('cls2.' + st.cls), pct: Math.round((z.classMultiplier - 1) * 100) }) : '';
+    } else {
+      d.oneWay = z && z.state === 'not_published' ? (window.PCCStatus ? window.PCCStatus.label('airline', LANG) : t('x.unverified')) : t('x.unverified');
+      d.roundTrip = rt + '—';
+    }
+    return d;
+  }
+  function unifiedFeeBlock(slug, z) {
+    var d = unifiedFee(slug, z);
+    return '<div class="plfee plfee-block">' +
+      '<b class="plfee-one' + (d.known ? '' : ' plfee-unknown') + '">' + esc(d.oneWay) + '</b>' +
+      '<small class="plfee-round">' + esc(d.roundTrip) + '</small>' +
+      (d.note ? '<small class="plfee-note">' + esc(d.note) + '</small>' : '') +
+      (d.source ? '<a class="pl2-fee-source plfee-source" href="' + esc(d.source) + '" target="_blank" rel="noopener">' + esc(d.sourceLabel) + ' ↗</a>' : '<span class="plfee-source plfee-none">—</span>') +
+      '</div>';
+  }
+
   function airlineTable(slugs, sel, info, isDirect, syncRoutes) {
     if (!slugs.length) return '';
     /* PCC 2.0 Lot 2: sort verified/accepted airlines strictly ahead of unverified/To verify rows */
@@ -775,9 +853,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
         (metaBits.length ? '<div class="pl2-air-meta">' + metaBits.join('') + '</div>' : '') + '</div></td>' +
         '<td data-l="' + esc(t('col.verdict')) + '">' + verdictHtml(slug, r) + '</td>' +
         '<td data-l="' + col3Head + '">' + (hc ? holdCell : cabinRule) + '</td>' +
-        '<td data-l="' + esc(t('col.fee')) + '">' + esc(fee) +
-        ((slug === 'turkish' || feeDisplay(zf).multiCurrency) && plannerFeeSource(slug, zf) ? '<a class="pl2-fee-source" href="' + esc(plannerFeeSource(slug, zf)) + '" target="_blank" rel="noopener">' + esc(t('x.source')) + '</a>' : '') +
-        '</td></tr>';
+        '<td data-l="' + esc(t('col.fee')) + '">' + unifiedFeeBlock(slug, zf) + '</td></tr>';
     });
     return h + '</tbody></table>';
   }
@@ -1669,30 +1745,12 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     else if (L0.v) fee = { state: 'verified', usd: L0.v, rt: true, note: ZF.classMultiplier ? t('f.class_mult', { cls: t('cls2.' + st.cls), pct: Math.round((ZF.classMultiplier - 1) * 100) }) : '' };
     else if (L0.text) fee = { state: 'verified', text: L0.text, rt: true };
     else fee = { state: L0.txt === 'NP' ? 'not_published' : 'unverified', text: L0.txt === 'NP' ? T.np : T.nv };
-    /* Public planner cards show the same one-way pet fee as the airline catalogue. */
-    if (ZF && ZF.state === 'verified' && zfeeText(ZF) && (slug === 'turkish' || feeDisplay(ZF).multiCurrency)) {
-      var DZ = feeDisplay(ZF), rtLabels = { en: 'Round trip', fr: 'Aller-retour', de: 'Hin- und Rückflug', es: 'Ida y vuelta', it: 'Andata e ritorno', ja: '往復', ko: '왕복' };
-      var twice = Object.assign({}, DZ);
-      if (typeof DZ.amount === 'number') twice.amount = Math.round(DZ.amount * 200) / 100;
-      if (typeof DZ.min === 'number') twice.min = Math.round(DZ.min * 200) / 100;
-      if (typeof DZ.max === 'number') twice.max = Math.round(DZ.max * 200) / 100;
-      var round = '';
-      if (DZ.businessRule && DZ.calc_amount != null) {
-        twice.amount = Math.round(DZ.calc_amount * 200) / 100;
-      }
-      round = zfeeText(twice);
-      fee.plannerDisplay = {
-        oneWay: t('fee.each', { fee: zfeeText(ZF) }),
-        roundTrip: (rtLabels[LANG] || rtLabels.en) + ' : ' + round
-      };
-    }
+    /* All public planner cards use the same fee presentation. */
+    fee.plannerDisplay = unifiedFee(slug, ZF);
     if (slug === 'turkish' && ZF && ZF.state === 'not_published' && window.PCCStatus) {
       fee.text = window.PCCStatus.label('airline', LANG);
     }
-    if (slug === 'turkish' || (ZF && feeDisplay(ZF).multiCurrency)) {
-      var feeSource = plannerFeeSource(slug, ZF);
-      if (feeSource) { fee.src = feeSource; fee.showSource = true; }
-    }
+    if (fee.plannerDisplay.source) { fee.src = fee.plannerDisplay.source; fee.showSource = true; }
     /* (3) Cabin conditions: ONLY what is allowed + RED highlighter critical clauses */
     var allowed = [], critical = [];
     if (ca && ca.state === 'yes') {

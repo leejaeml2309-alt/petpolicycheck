@@ -958,9 +958,15 @@
     var T = lab(M.lang), f = c.fee || {};
     var body = '';
     if (!M.pro && f.plannerDisplay) {
-      body = '<b class="pcmp-price-sm">' + esc(f.plannerDisplay.oneWay) + '</b>' +
-        '<small class="pcmp-sub">' + esc(f.plannerDisplay.roundTrip) + '</small>';
-    } else if (f.usd) {
+      var d = f.plannerDisplay;
+      return '<div class="pcmp-fee plfee">' +
+        '<b class="plfee-one' + (d.known ? '' : ' plfee-unknown') + '">' + esc(d.oneWay) + '</b>' +
+        '<small class="plfee-round">' + esc(d.roundTrip) + '</small>' +
+        (d.note ? '<small class="plfee-note">' + esc(d.note) + '</small>' : '') +
+        (d.source ? '<a class="pcmp-src pcmp-fee-source plfee-source" href="' + esc(d.source) + '" target="_blank" rel="noopener">' + esc(d.sourceLabel) + ' ↗</a>' : '<span class="plfee-source plfee-none">—</span>') +
+        '</div>';
+    }
+    if (f.usd) {
       var v = M.rng(f.usd[0], f.usd[1]);
       body = '<b class="pcmp-price-sm">' + esc(f.min ? fill(T.from_v, { v: v }) : v) + '</b>' +
         (f.orig ? '<small class="pcmp-sub pcmp-orig">(' + esc(f.orig) + ')</small>' : '') +
@@ -1419,6 +1425,54 @@
     return h + feesBox(o, o.fees) + '</div>';
   }
 
+  /* Align each fee slot and equalize public planner cards. */
+  function equalFeeLayout(app) {
+    var visible = function (e) { return e.getClientRects().length > 0; };
+    var groups = [
+      [].slice.call(app.querySelectorAll('#pl2-budget .plfee')),
+      [].slice.call(app.querySelectorAll('#pl2-airlines .plfee'))
+    ];
+    var cards = [].slice.call(app.querySelectorAll('#pl2-budget .pcmp-rows.is-pub tr.pcmp-arow, #pl2-budget .pcmp-cards.is-pub > .pcmp-card'));
+    var sections = ['.pcmp-card-h', '.pcmp-card-mode', '.pcmp-card-b'];
+    var slots = ['.plfee-one', '.plfee-round', '.plfee-source'];
+    cards.forEach(function (c) {
+      c.style.removeProperty('height');
+      c.style.removeProperty('min-height');
+      if (c.tagName === 'ARTICLE') sections.forEach(function (sel) {
+        var e = c.querySelector(':scope > ' + sel);
+        if (e) e.style.removeProperty('min-height');
+      });
+    });
+    groups.forEach(function (g) {
+      g.forEach(function (f) {
+        slots.forEach(function (sel) {
+          var e = f.querySelector(sel);
+          if (e) e.style.removeProperty('height');
+        });
+      });
+    });
+    var setMax = function (els, prop) {
+      var v = els.filter(visible);
+      if (!v.length) return;
+      var max = Math.ceil(Math.max.apply(null, v.map(function (e) { return e.getBoundingClientRect().height; })));
+      v.forEach(function (e) { e.style.setProperty(prop, max + 'px', 'important'); });
+    };
+    groups.forEach(function (g) {
+      slots.forEach(function (sel) {
+        setMax(g.map(function (f) { return f.querySelector(sel); }).filter(Boolean), 'height');
+      });
+    });
+    sections.forEach(function (sel) {
+      setMax(cards.filter(function (c) { return c.tagName === 'ARTICLE'; }).map(function (c) { return c.querySelector(':scope > ' + sel); }).filter(Boolean), 'min-height');
+    });
+    var shown = cards.filter(visible);
+    /* Desktop comparison lists each airline on its own row; mobile cards are stacked.
+       Keep the displayed cards consistent across the whole result. */
+    /* Table rows use height; flexible mobile cards use min-height. */
+    var table = shown.length && shown[0].tagName === 'TR';
+    setMax(shown, table ? 'height' : 'min-height');
+  }
+
   /* Equal booking buttons, including long airline names; public planner only. */
   (function () {
     if (typeof document === 'undefined' || !window.MutationObserver) return;
@@ -1427,16 +1481,22 @@
     function equalize() {
       pending = false;
       var buttons = [].slice.call(app.querySelectorAll('a.pcmp-book')).filter(function (b) { return b.getClientRects().length > 0; });
-      if (!buttons.length) return;
+      if (!buttons.length) { equalFeeLayout(app); return; }
       var all = [].slice.call(app.querySelectorAll('a.pcmp-book'));
       all.forEach(function (b) { b.style.setProperty('--pcmp-book-h', 'auto'); });
       var height = Math.ceil(Math.max.apply(null, buttons.map(function (b) { return b.getBoundingClientRect().height; })));
       all.forEach(function (b) { b.style.setProperty('--pcmp-book-h', height + 'px'); });
+      equalFeeLayout(app);
     }
     function schedule() {
       if (!pending) { pending = true; window.requestAnimationFrame(equalize); }
     }
     new MutationObserver(function (records) {
+      if (records.some(function (r) {
+        return [].some.call(r.addedNodes, function (n) {
+          return n.nodeType === 1 && (n.matches('.plfee') || n.querySelector('.plfee'));
+        });
+      })) { schedule(); return; }
       if (app.querySelector('a.pcmp-book') && records.some(function (r) {
         return r.type === 'characterData' ? !!(r.target.parentElement && r.target.parentElement.closest('a.pcmp-book')) :
           (r.target.nodeType === 1 && r.target.closest('a.pcmp-book')) ||
