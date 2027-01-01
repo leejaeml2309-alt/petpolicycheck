@@ -2389,3 +2389,11 @@ html:root:root body.pcc2-theme.pcc2-l3 main#main#main section#service-dogs.pcc-s
 @media (max-width:359px) {
  html[lang^="de"] body #service-dogs#service-dogs .pcc-sd-wrap .pcc-sd-tbl tbody th { width:48% !important; font-size:.78rem; padding-left:.35rem; padding-right:.35rem; }
 }
+
+/* 01/01/2027 (Marc): assistance-dog section heading — single navy #0b2447 */
+html:root:root:root body main#main#main section#service-dogs.pcc-sd-section .pcc-sd-head h2,
+html:root:root:root body main#main#main section#service-dogs.pcc-sd-section .pcc-sd-head h2 :is(span,b,strong,em) {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  opacity: 1 !important;
+}
