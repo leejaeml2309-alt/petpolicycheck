@@ -51,8 +51,8 @@
       r_head: 'Airline',
       /* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): horizontal rows table headers */ h_mode: 'Cabin / hold', h_ticket: 'Round-trip ticket', h_fees: 'Official + vet fees', h_off: 'Official', h_vet: 'Vet est.', h_link: 'Link', cta_av_s: 'Aviasales', cta_gf_s: 'Google Flights',
       r_ticket: 'Round-trip flight ticket (1 adult)',
-      r_fee_dog: 'Round-trip pet fee · 1 dog',
-      r_fee_cat: 'Round-trip pet fee · 1 cat',
+      r_fee_dog: "Pet fee · 1 dog",
+      r_fee_cat: "Pet fee · 1 cat",
       r_cabin: 'Cabin conditions',
       r_vet: 'Estimated vet fees',
       r_admin: 'Official administrative fees',
@@ -110,8 +110,8 @@
       /* 19/12/2026 p7 (Marc via Manager, ask-z4ezjd): horizontal rows table headers */ h_mode: 'Mode cabine / soute', h_ticket: 'Billet A/R', h_fees: 'Frais officiels / véto', h_off: 'Officiel', h_vet: 'Véto estim.', h_link: 'Lien', cta_av_s: 'Aviasales', cta_gf_s: 'Google Flights',
       r_head: 'Compagnie',
       r_ticket: 'Billet d’avion aller-retour (1 adulte)',
-      r_fee_dog: 'Supplément aller-retour · 1 chien',
-      r_fee_cat: 'Supplément aller-retour · 1 chat',
+      r_fee_dog: "Supplément animal · 1 chien",
+      r_fee_cat: "Supplément animal · 1 chat",
       r_cabin: 'Conditions en cabine',
       r_vet: 'Frais vétérinaires',
       r_admin: 'Frais administratifs officiels',
@@ -169,8 +169,8 @@
       h: 'Comparativa de aerolíneas', col: 'Columna {n}: cambiar aerolínea',
       r_head: 'Aerolínea',
       r_ticket: 'Billete de avión ida y vuelta (1 adulto)',
-      r_fee_dog: 'Suplemento ida y vuelta · 1 perro',
-      r_fee_cat: 'Suplemento ida y vuelta · 1 gato',
+      r_fee_dog: "Suplemento mascota · 1 perro",
+      r_fee_cat: "Suplemento mascota · 1 gato",
       r_cabin: 'Condiciones en cabina',
       r_vet: 'Gastos veterinarios',
       r_admin: 'Tasas administrativas oficiales',
@@ -228,8 +228,8 @@
       h: 'Airline-Vergleich', col: 'Spalte {n}: Airline wechseln',
       r_head: 'Airline',
       r_ticket: 'Hin- und Rückflugticket (1 Erwachsener)',
-      r_fee_dog: 'Tierzuschlag Hin- & Rückflug · 1 Hund',
-      r_fee_cat: 'Tierzuschlag Hin- & Rückflug · 1 Katze',
+      r_fee_dog: "Tierzuschlag · 1 Hund",
+      r_fee_cat: "Tierzuschlag · 1 Katze",
       r_cabin: 'Kabinenbedingungen',
       r_vet: 'Tierarztkosten',
       r_admin: 'Offizielle Behördengebühren',
@@ -287,8 +287,8 @@
       h: 'Confronto compagnie', col: 'Colonna {n}: cambia compagnia',
       r_head: 'Compagnia',
       r_ticket: 'Biglietto aereo A/R (1 adulto)',
-      r_fee_dog: 'Supplemento A/R · 1 cane',
-      r_fee_cat: 'Supplemento A/R · 1 gatto',
+      r_fee_dog: "Supplemento animale · 1 cane",
+      r_fee_cat: "Supplemento animale · 1 gatto",
       r_cabin: 'Condizioni in cabina',
       r_vet: 'Spese veterinarie',
       r_admin: 'Diritti amministrativi ufficiali',
@@ -346,8 +346,8 @@
       h: '航空会社比較', col: '列{n}：航空会社を変更',
       r_head: '航空会社',
       r_ticket: '往復航空券（大人1名）',
-      r_fee_dog: '往復ペット料金・犬1頭',
-      r_fee_cat: '往復ペット料金・猫1匹',
+      r_fee_dog: "ペット料金・犬1頭",
+      r_fee_cat: "ペット料金・猫1匹",
       r_cabin: '機内持込条件',
       r_vet: '動物病院費用',
       r_admin: '公的手数料',
@@ -446,8 +446,8 @@
       "cta_av_s": "Aviasales",
       "cta_gf_s": "Google Flights",
       "r_ticket": "왕복 항공권(성인 1명)",
-      "r_fee_dog": "왕복 반려동물 요금 · 반려견 1마리",
-      "r_fee_cat": "왕복 반려동물 요금 · 반려묘 1마리",
+      "r_fee_dog": "반려동물 요금 · 반려견 1마리",
+      "r_fee_cat": "반려동물 요금 · 반려묘 1마리",
       "r_cabin": "기내 반입 조건",
       "r_vet": "예상 수의사 비용",
       "r_admin": "공식 행정 수수료",
@@ -958,9 +958,15 @@
     var T = lab(M.lang), f = c.fee || {};
     var body = '';
     if (!M.pro && f.plannerDisplay) {
-      body = '<b class="pcmp-price-sm">' + esc(f.plannerDisplay.oneWay) + '</b>' +
-        '<small class="pcmp-sub">' + esc(f.plannerDisplay.roundTrip) + '</small>';
-    } else if (f.usd) {
+      var d = f.plannerDisplay;
+      return '<div class="pcmp-fee plfee">' +
+        '<b class="plfee-one' + (d.known ? '' : ' plfee-unknown') + '">' + esc(d.oneWay) + '</b>' +
+        '<small class="plfee-round">' + esc(d.roundTrip) + '</small>' +
+        (d.note ? '<small class="plfee-note">' + esc(d.note) + '</small>' : '') +
+        (d.source ? '<a class="pcmp-src pcmp-fee-source plfee-source" href="' + esc(d.source) + '" target="_blank" rel="noopener">' + esc(d.sourceLabel) + ' ↗</a>' : '<span class="plfee-source plfee-none">—</span>') +
+        '</div>';
+    }
+    if (f.usd) {
       var v = M.rng(f.usd[0], f.usd[1]);
       body = '<b class="pcmp-price-sm">' + esc(f.min ? fill(T.from_v, { v: v }) : v) + '</b>' +
         (f.orig ? '<small class="pcmp-sub pcmp-orig">(' + esc(f.orig) + ')</small>' : '') +
@@ -1419,6 +1425,54 @@
     return h + feesBox(o, o.fees) + '</div>';
   }
 
+  /* Align each fee slot and equalize public planner cards. */
+  function equalFeeLayout(app) {
+    var visible = function (e) { return e.getClientRects().length > 0; };
+    var groups = [
+      [].slice.call(app.querySelectorAll('#pl2-budget .plfee')),
+      [].slice.call(app.querySelectorAll('#pl2-airlines .plfee'))
+    ];
+    var cards = [].slice.call(app.querySelectorAll('#pl2-budget .pcmp-rows.is-pub tr.pcmp-arow, #pl2-budget .pcmp-cards.is-pub > .pcmp-card'));
+    var sections = ['.pcmp-card-h', '.pcmp-card-mode', '.pcmp-card-b'];
+    var slots = ['.plfee-one', '.plfee-round', '.plfee-source'];
+    cards.forEach(function (c) {
+      c.style.removeProperty('height');
+      c.style.removeProperty('min-height');
+      if (c.tagName === 'ARTICLE') sections.forEach(function (sel) {
+        var e = c.querySelector(':scope > ' + sel);
+        if (e) e.style.removeProperty('min-height');
+      });
+    });
+    groups.forEach(function (g) {
+      g.forEach(function (f) {
+        slots.forEach(function (sel) {
+          var e = f.querySelector(sel);
+          if (e) e.style.removeProperty('height');
+        });
+      });
+    });
+    var setMax = function (els, prop) {
+      var v = els.filter(visible);
+      if (!v.length) return;
+      var max = Math.ceil(Math.max.apply(null, v.map(function (e) { return e.getBoundingClientRect().height; })));
+      v.forEach(function (e) { e.style.setProperty(prop, max + 'px', 'important'); });
+    };
+    groups.forEach(function (g) {
+      slots.forEach(function (sel) {
+        setMax(g.map(function (f) { return f.querySelector(sel); }).filter(Boolean), 'height');
+      });
+    });
+    sections.forEach(function (sel) {
+      setMax(cards.filter(function (c) { return c.tagName === 'ARTICLE'; }).map(function (c) { return c.querySelector(':scope > ' + sel); }).filter(Boolean), 'min-height');
+    });
+    var shown = cards.filter(visible);
+    /* Desktop comparison lists each airline on its own row; mobile cards are stacked.
+       Keep the displayed cards consistent across the whole result. */
+    /* Table rows use height; flexible mobile cards use min-height. */
+    var table = shown.length && shown[0].tagName === 'TR';
+    setMax(shown, table ? 'height' : 'min-height');
+  }
+
   /* Equal booking buttons, including long airline names; public planner only. */
   (function () {
     if (typeof document === 'undefined' || !window.MutationObserver) return;
@@ -1427,16 +1481,22 @@
     function equalize() {
       pending = false;
       var buttons = [].slice.call(app.querySelectorAll('a.pcmp-book')).filter(function (b) { return b.getClientRects().length > 0; });
-      if (!buttons.length) return;
+      if (!buttons.length) { equalFeeLayout(app); return; }
       var all = [].slice.call(app.querySelectorAll('a.pcmp-book'));
       all.forEach(function (b) { b.style.setProperty('--pcmp-book-h', 'auto'); });
       var height = Math.ceil(Math.max.apply(null, buttons.map(function (b) { return b.getBoundingClientRect().height; })));
       all.forEach(function (b) { b.style.setProperty('--pcmp-book-h', height + 'px'); });
+      equalFeeLayout(app);
     }
     function schedule() {
       if (!pending) { pending = true; window.requestAnimationFrame(equalize); }
     }
     new MutationObserver(function (records) {
+      if (records.some(function (r) {
+        return [].some.call(r.addedNodes, function (n) {
+          return n.nodeType === 1 && (n.matches('.plfee') || n.querySelector('.plfee'));
+        });
+      })) { schedule(); return; }
       if (app.querySelector('a.pcmp-book') && records.some(function (r) {
         return r.type === 'characterData' ? !!(r.target.parentElement && r.target.parentElement.closest('a.pcmp-book')) :
           (r.target.nodeType === 1 && r.target.closest('a.pcmp-book')) ||

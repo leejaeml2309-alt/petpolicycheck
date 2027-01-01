@@ -238,3 +238,66 @@ html body.pcc2-planner #main #pl2-app #pl2-airlines#pl2-airlines table.pl2-tbl.p
 html body.pcc2-planner #main #pl2-app #pl2-airlines#pl2-airlines table.pl2-tbl.pl2-air.pl2-pair tbody tr.pl2-arow td:nth-child(4)::before{display:block!important;margin-bottom:4px}
 html body.pcc2-planner #main #pl2-app #pl2-airlines#pl2-airlines a.pl2-fee-source.pl2-fee-source{display:inline-block!important;margin:5px 0 0 auto;box-sizing:border-box}
 }
+
+/* 01/01/2027: unified pet supplement format on cards and in the airline catalogue. */
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee {
+ display:flex!important; flex-direction:column; align-items:flex-start; justify-content:flex-start;
+ gap:4px; width:100%; max-width:100%; min-width:0; margin:0; padding:0;
+ box-sizing:border-box; text-align:left!important; color:#0b2447!important;
+}
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-one,
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-round,
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-note,
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-source {
+ box-sizing:border-box!important; flex:0 0 auto!important; max-width:100%!important;
+ margin:0!important; font-family:inherit!important; text-align:left!important;
+ white-space:normal!important; overflow-wrap:break-word!important; word-break:normal!important;
+ hyphens:manual!important; letter-spacing:normal!important;
+ color:#0b2447!important; -webkit-text-fill-color:#0b2447!important; text-shadow:none!important;
+}
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-one {
+ display:block!important; padding:0!important; font-size:.95rem!important;
+ line-height:1.25!important; font-weight:800!important; background:transparent!important;
+}
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-one.plfee-unknown {
+ display:flex!important; align-items:center; padding:1px 4px!important; border-radius:4px;
+ font-size:.85rem!important; font-weight:700!important;
+ background:#f6efe1!important; color:#962f24!important; -webkit-text-fill-color:#962f24!important;
+}
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-round,
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-note {
+ display:block!important; padding:0!important; font-size:.76rem!important;
+ line-height:1.3!important; font-weight:500!important; background:transparent!important;
+}
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-source.plfee-source {
+ display:flex!important; align-items:center; width:fit-content!important;
+ margin:0!important; padding:2px 5px!important; border-radius:4px;
+ background:#eef1f6!important; font-size:.7rem!important; line-height:1.3!important;
+ font-weight:600!important; text-decoration:underline!important;
+}
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-source.plfee-none { text-decoration:none!important; }
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app #pl2-airlines td > .plfee.plfee { width:100%!important; }
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-cards.is-pub > .pcmp-card:has(.plfee) {
+ display:flex; flex-direction:column; box-sizing:border-box;
+}
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-cards.is-pub > .pcmp-card:has(.plfee) > .pcmp-card-b {
+ margin-top:auto!important;
+}
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-rows.is-pub tr.pcmp-arow:has(.plfee) > td,
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-rows.is-pub tr.pcmp-arow:has(.plfee) > th {
+ vertical-align:top!important;
+}
+@media (min-width:1024px) {
+ html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-wrap.is-pub .pcmp-t:has(.plfee) thead th:nth-child(1) { width:15%!important; min-width:0!important; }
+ html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-wrap.is-pub .pcmp-t:has(.plfee) tbody th[scope="row"] { min-width:0!important; }
+ html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-wrap.is-pub .pcmp-t:has(.plfee) thead th:nth-child(2) { width:12%!important; }
+ html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-wrap.is-pub .pcmp-t:has(.plfee) thead th:nth-child(3) { width:14%!important; }
+ html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-wrap.is-pub .pcmp-t:has(.plfee) thead th:nth-child(4) { width:17%!important; }
+ html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-wrap.is-pub .pcmp-t:has(.plfee) thead th:nth-child(5) { width:13%!important; }
+ html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-wrap.is-pub .pcmp-t:has(.plfee) thead th:nth-child(6) { width:12%!important; }
+ html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-wrap.is-pub .pcmp-t:has(.plfee) thead th:nth-child(7) { width:17%!important; }
+}
+
+/* Text slots use the full available width; warning badges keep their compact fill. */
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-one:not(.plfee-unknown),
+html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-round { width:100%; }
