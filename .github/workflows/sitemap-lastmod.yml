@@ -1,0 +1,18 @@
+name: Sitemap lastmod check
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sitemap dates match page content
+        run: python3 tools/sitemap_lastmod.py --check
+      - name: Test sitemap date tracking
+        run: python3 tools/test_sitemap_lastmod.py

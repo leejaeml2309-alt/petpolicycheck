@@ -183,12 +183,15 @@ def publish_hook(slugs):
     def git(*a):
         return subprocess.run(["git", *a], cwd=ROOT, capture_output=True, text=True)
     try:
-        st = git("status", "--porcelain", "--", "site", "data", "reports")
+        if (ROOT / "data" / "sitemap-lastmod.json").is_file():
+            import runpy
+            runpy.run_path(str(ROOT / "tools" / "sitemap_lastmod.py"))["update"](ROOT)
+        st = git("status", "--porcelain", "--", "site", "static/sitemap.xml", "data", "reports")
         if st.returncode != 0:
             return f"publish_hook: git status failed: {st.stderr.strip()}"
         if not st.stdout.strip():
             return "publish_hook: nothing changed in site/, data/ or reports/; no commit."
-        add = git("add", "--", "site", "data", "reports")
+        add = git("add", "--", "site", "static/sitemap.xml", "data", "reports")
         if add.returncode != 0:
             return f"publish_hook: git add failed: {add.stderr.strip()}"
         msg = f"Nightly refresh {today()}: {', '.join(slugs)}"

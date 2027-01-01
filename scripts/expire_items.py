@@ -381,6 +381,9 @@ def main(argv=None) -> int:
             path.write_text(text, encoding="utf-8")
     if not ps.new:
         print("  nothing expired")
+    elif not a.dry_run and site == "pcc":
+        import runpy
+        runpy.run_path(str(ROOT / "tools" / "sitemap_lastmod.py"))["update"](ROOT, today=today.isoformat())
     return 0
 
 

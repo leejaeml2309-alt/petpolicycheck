@@ -292,3 +292,5 @@ if __name__ == "__main__":
   cfg = B.load_config()
   B.OUT.mkdir(exist_ok=True)
   print(build_all(cfg)[:5], "...")
+  import runpy
+  runpy.run_path(str(ROOT / "tools" / "sitemap_lastmod.py"))["update"](ROOT)

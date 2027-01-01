@@ -1054,6 +1054,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"ERROR: {err}", file=sys.stderr)
         return 1
     write_generated(posts)
+    import runpy
+    runpy.run_path(str(ROOT / "tools" / "sitemap_lastmod.py"))["update"](ROOT)
     kind = "with samples" if args.samples else "published only"
     print(f"Built /news/ ({kind}): {len(posts)} item(s). List {'empty state' if not posts else 'has cards'}.")
     return 0
