@@ -948,8 +948,11 @@
       alignTimers.forEach(function (t) { clearTimeout(t); });
       alignTimers = [];
     }
+    var stableField = ['pl2-from', 'pl2-arr', 'gen-dep', 'gen-from', 'gen-arr'].indexOf(sel.id) >= 0;
     function alignTouchField() {
       if (!isTouch() || document.activeElement !== inp || ul.hidden || isClosing()) return;
+      /* Planner and Pet Desk Pro: the picker is a fixed overlay; keep the page and results where they are. */
+      if (stableField && document.getElementById('pcc2-res')) { placeList(); return; }
       if (isPicker() && mobilePicker()) { placeList(); return; }
       aligning = true;
       try {
@@ -1014,7 +1017,7 @@
             ph = Math.min(2400, up);
             py = ir.top - 4 - ph;
           }
-          if (ph < 300) {
+          if (ph < (stableField ? 360 : 300)) {
             py = safe + 8;
             ph = Math.max(0, bounds.bottom - py - 12);
           }

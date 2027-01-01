@@ -179,14 +179,28 @@
     }, true);
     function run() {
       if (!w.PCCPlannerRender) return;
+      var background = G.background === true;
+      /* A late fare response must not validate choices that the user has not calculated yet. */
+      if (background && resCol.classList.contains('is-stale')) return;
+      var x = w.scrollX, y = w.scrollY, rt = resCol.scrollTop, rl = resCol.scrollLeft, ft = formCol.scrollTop;
       G.allow = true; G.done = true;
       w.PCCPlannerRender();
       G.allow = false;
       resCol.classList.remove('is-empty'); setStale(false);
       d.querySelectorAll('.pl2-asel.pcc2-pending').forEach(function (x) { x.classList.remove('pcc2-pending'); });
+      if (background) {
+        resCol.scrollTop = rt; resCol.scrollLeft = rl; formCol.scrollTop = ft;
+        if (w.scrollX !== x || w.scrollY !== y) w.scrollTo({ left: x, top: y, behavior: 'instant' });
+        return;
+      }
       if (!wide()) scrollToEl(resCol.querySelector('.pcc2-restop') || d.getElementById('pcc-summary'));
       else resCol.scrollTop = 0;
     }
+    w.PCCGate.refreshFares = function () {
+      G.background = true;
+      try { box.querySelector('button').click(); }
+      finally { G.background = false; }
+    };
     box.querySelector('button').addEventListener('click', run);
     top.again.addEventListener('click', run);
     /* 19/12/2026 (Marc approved): nearby departure airport button = switch departure + recalculate in 1 click */
