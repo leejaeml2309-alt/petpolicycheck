@@ -1409,7 +1409,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       j = j && j.status ? j : { status: 'busy' };
       if (j.status === 'ok' || j.status === 'none' || j.status === 'no_class') window.PCC_PLANNER_FARES[key] = j; else SEEN_BUSY[key] = j;   /* busy/off: not cached */
       SEEN_TRIED[key] = 1; delete SEEN_FLY[key];
-      if (st.fareKey === key) cmpRerender();   /* same path as « Calculer mon plan » (gate pcc-gen2col.js) */
+      if (st.fareKey === key) cmpRerender(true);   /* same path as « Calculer mon plan » (gate pcc-gen2col.js) */
     };
     var body = function (from, dest) { return JSON.stringify({ from: from, dest_airport: dest, to: st.to, depart_date: st.date || '', return_date: st.retdate || '', airlines: [], cls: st.cls, per_airline: true }); };
     var call = function (from, dest) {
@@ -1448,7 +1448,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
         if (timer) clearTimeout(timer);
         LIVE_TRIED[key] = 1; delete LIVE_FLY[key];
         /* error, busy, unconfigured, timeout: nothing stored -> cached Aviasales display stays */
-        if (j && (j.status === 'ok' || j.status === 'none')) { j._hm = liveHM(j.observed_at || j.checked_at); window.PCC_PLANNER_LIVE[key] = j; if (liveKey() === key) cmpRerender(); }
+        if (j && (j.status === 'ok' || j.status === 'none')) { j._hm = liveHM(j.observed_at || j.checked_at); window.PCC_PLANNER_LIVE[key] = j; if (liveKey() === key) cmpRerender(true); }
       });
   }
   /* 01/01/2027: the server returns the same merged metro-area fares as Pet Desk Pro (one shared merge function). */
@@ -2054,7 +2054,10 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       nofare: !!st.p14NoFare
     });
   }
-  function cmpRerender() { var calc = document.getElementById('pcc2-calc'); if (calc) calc.click(); else render(); }
+  function cmpRerender(background) {
+    if (background === true && window.PCCGate && window.PCCGate.refreshFares) { window.PCCGate.refreshFares(); return; }
+    var calc = document.getElementById('pcc2-calc'); if (calc) calc.click(); else render();
+  }
   function cmpPick(i, slug) {
     var cur = (st.cols || []).slice(), j = cur.indexOf(slug);
     if (j > -1 && j !== i) cur[j] = cur[i];
