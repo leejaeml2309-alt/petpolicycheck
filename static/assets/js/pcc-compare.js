@@ -734,13 +734,11 @@
       closeList();
       sel.dispatchEvent(new Event('change', { bubbles: true }));
       if (fromList && isTouch()) {
-        /* Finish the touch interaction without reopening the keyboard or a native text-selection menu. */
+        /* Clear any text selection without moving the focus. */
         collapseSelection();
-        if (document.activeElement === inp) inp.blur();
       }
     }
     inp.addEventListener('pointerdown', trackPointer);
-    ul.addEventListener('pointerdown', trackPointer);
     inp.addEventListener('focus', function () {
       if (isTouch()) collapseSelection();
       else inp.select();
@@ -766,9 +764,53 @@
       for (var i = 0; i < lis.length; i++) lis[i].classList.toggle('is-act', i === activeIdx);
       if (lis[activeIdx] && lis[activeIdx].scrollIntoView) lis[activeIdx].scrollIntoView({ block: 'nearest' });
     }
+    var touchTap = null;
+    var touchHandledAt = 0;
+    function optionOf(e) {
+      return e.target && e.target.closest ? e.target.closest('li[role="option"]') : null;
+    }
+    ul.addEventListener('pointerdown', function (e) {
+      trackPointer(e);
+      touchHandledAt = 0;
+      if (optionOf(e) && e.cancelable) e.preventDefault();
+    });
+    ul.addEventListener('touchstart', function (e) {
+      var li = optionOf(e);
+      touchHandledAt = 0;
+      if (!li || e.touches.length !== 1) { touchTap = null; return; }
+      var t = e.touches[0];
+      touchTap = { li: li, value: li.getAttribute('data-v'), id: t.identifier, x: t.clientX, y: t.clientY, scroll: ul.scrollTop, moved: false };
+    }, { passive: true });
+    ul.addEventListener('touchmove', function (e) {
+      if (!touchTap) return;
+      for (var i = 0; i < e.changedTouches.length; i++) {
+        var t = e.changedTouches[i];
+        if (t.identifier === touchTap.id && (Math.abs(t.clientX - touchTap.x) > 10 || Math.abs(t.clientY - touchTap.y) > 10)) touchTap.moved = true;
+      }
+    }, { passive: true });
+    ul.addEventListener('touchend', function (e) {
+      var tap = touchTap;
+      touchTap = null;
+      if (!tap) return;
+      touchPointer = true;
+      if (tap.moved || ul.scrollTop !== tap.scroll) return;
+      if (e.cancelable) e.preventDefault(); /* suppress compatibility mouse events and ghost clicks */
+      touchHandledAt = Date.now();
+      if (!ul.hidden) pickValue(tap.value, true);
+    }, { passive: false });
+    ul.addEventListener('touchcancel', function () { touchTap = null; });
     ul.addEventListener('mousedown', function (e) {
-      var li = e.target.closest('li[role="option"]');
-      if (li) { e.preventDefault(); pickValue(li.getAttribute('data-v'), true); }
+      var li = optionOf(e);
+      if (touchHandledAt && Date.now() - touchHandledAt < 1000) { e.preventDefault(); return; }
+      if (li) {
+        e.preventDefault();
+        if (e.button === 0 && !ul.hidden) pickValue(li.getAttribute('data-v'), true);
+      }
+    });
+    ul.addEventListener('click', function (e) {
+      var li = optionOf(e);
+      if (touchHandledAt && Date.now() - touchHandledAt < 1000) { e.preventDefault(); e.stopPropagation(); return; }
+      if (li && !ul.hidden) { e.preventDefault(); pickValue(li.getAttribute('data-v'), true); }
     });
     ul.addEventListener('selectstart', function (e) { e.preventDefault(); });
     ul.addEventListener('dblclick', function (e) {
