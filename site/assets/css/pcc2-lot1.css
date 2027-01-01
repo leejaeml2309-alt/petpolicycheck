@@ -1607,3 +1607,30 @@ html body.pcc2-mil main#main #military-hub.pcc2-mil-hub-sec .pcc2-cal-rosace.pcc
   text-decoration: none !important;
   text-decoration-line: none !important;
 }
+
+/* 2027-01-01: hub number badges sit outside the octagonal clip-path containers. */
+@media (max-width: 900px) {
+  body.pcc2-hub .pcc2-concourse--c .pcc2-concourse__gate--filled > a > .pcc2-concourse__code {
+    top: -12px;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 18px;
+    min-width: 24px;
+    padding: 0;
+    font-size: 12px;
+    line-height: 1;
+    background: #f6efe1 !important;
+    color: #0b2447 !important;
+    -webkit-text-fill-color: #0b2447 !important;
+    border-color: #f5dc96 !important;
+  }
+}
+body.pcc2-hub svg.pcc2-cal-svg a.pcc-rosace-link--filled circle:has(+ text.pcc-code) {
+  fill: #f6efe1 !important;
+}
+body.pcc2-hub svg.pcc2-cal-svg a.pcc-rosace-link--filled[href] text.pcc-code {
+  fill: #0b2447 !important;
+}
