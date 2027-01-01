@@ -623,6 +623,14 @@
     }, true);
   });
 
+  var airportEditFocus = false;
+  document.addEventListener('click', function (e) {
+    if (airportLastTouch && e.target && e.target.closest && e.target.closest('.pcc2-edit')) {
+      airportEditFocus = true;
+      setTimeout(function () { airportEditFocus = false; }, 0);
+    }
+  }, true);
+
   var airportFieldCount = 0;
   var AIRPORT_POPULAR = ['JFK', 'LAX', 'CDG', 'LHR', 'FRA', 'DXB', 'SFO', 'ORD', 'ATL', 'MIA', 'ICN', 'HND', 'YYZ', 'NRT'];
 
@@ -1127,6 +1135,11 @@
         setPickerMode(false);
       }
       if (switchingMode) return;
+      if (isPicker() && airportEditFocus) {
+        /* The edit button returns to the form; the picker opens only when the airport field is tapped. */
+        airportEditFocus = false;
+        return;
+      }
       if (clearTimer) { clearTimeout(clearTimer); clearTimer = null; }
       /* Never select the whole airport automatically; manual selection and editing remain available. */
       if (isTouch()) collapseSelection();
