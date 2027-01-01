@@ -595,6 +595,34 @@
     return matched / qTokens.length;
   }
 
+  /* Track real input events: large tablets and "desktop site" mode can report a fine pointer. */
+  var airportLastTouch = false;
+  var airportTouchTime = 0;
+  var airportGuardUntil = 0;
+  var airportGuardTarget = null;
+  document.addEventListener('pointerdown', function (e) {
+    airportLastTouch = e.pointerType === 'touch' || e.pointerType === 'pen';
+    if (airportLastTouch) airportTouchTime = Date.now();
+    airportGuardUntil = 0;
+    airportGuardTarget = null;
+  }, true);
+  document.addEventListener('touchstart', function () {
+    airportLastTouch = true;
+    airportTouchTime = Date.now();
+  }, { capture: true, passive: true });
+  document.addEventListener('keydown', function (e) {
+    /* Keep the last pointer type for on-screen keyboards; a physical key does not make this a mouse. */
+    if (e.key === 'Tab') airportGuardUntil = 0;
+  }, true);
+  ['mousedown','mouseup','click','dblclick'].forEach(function (type) {
+    document.addEventListener(type, function (e) {
+      if (!airportGuardUntil || Date.now() > airportGuardUntil) return;
+      /* Consume compatibility events left by the touch that chose an airport. */
+      if (e.target && e.cancelable) e.preventDefault();
+      e.stopImmediatePropagation();
+    }, true);
+  });
+
   function attachAirportCombo(sel, lang) {
     if (!sel || !sel.parentNode) return null;
     var T = lab(lang);
@@ -633,29 +661,31 @@
 
     var activeIdx = -1;
     var items = [];
-    var touchPointer = false;
-    function isTouch() {
-      if (touchPointer) return true;
-      return !!((w.matchMedia && w.matchMedia('(pointer: coarse)').matches) ||
-        (w.navigator.maxTouchPoints > 0 && w.matchMedia && w.matchMedia('(hover: none)').matches));
-    }
-    function trackPointer(e) {
-      if (e.pointerType === 'touch' || e.pointerType === 'pen') touchPointer = true;
-      else if (e.pointerType === 'mouse') touchPointer = false;
-    }
+    function isTouch() { return airportLastTouch; }
+    var clearTimer = null;
     function collapseSelection() {
-      if (document.activeElement === inp) {
-        var end = inp.value.length;
-        inp.setSelectionRange(end, end);
-      } else if (inp.selectionStart !== inp.selectionEnd) {
-        var last = inp.value.length;
-        inp.setSelectionRange(last, last);
-      }
+      var end = inp.value.length;
+      if (inp.selectionStart !== end || inp.selectionEnd !== end) inp.setSelectionRange(end, end);
       var selection = w.getSelection && w.getSelection();
-      if (selection && !selection.isCollapsed && selection.rangeCount) {
+      if (selection && selection.rangeCount) {
         var node = selection.anchorNode;
-        if (node && (node === inp || ul.contains(node))) selection.removeAllRanges();
+        if (node && (node === inp || ul.contains(node) || (wrap.parentNode && wrap.parentNode.contains(node)))) selection.removeAllRanges();
       }
+    }
+    function finishTouch() {
+      collapseSelection();
+      if (document.activeElement === inp) inp.blur();
+      if (clearTimer) clearTimeout(clearTimer);
+      var stamp = airportTouchTime;
+      clearTimer = setTimeout(function () {
+        clearTimer = null;
+        if (!airportLastTouch || stamp !== airportTouchTime) return;
+        var active = document.activeElement;
+        if (!active || active === document.body || active === inp) {
+          collapseSelection();
+          if (document.activeElement === inp) inp.blur();
+        }
+      }, 180);
     }
     function syncFromSelect() {
       var opt = sel.options[sel.selectedIndex];
@@ -700,6 +730,7 @@
           return hd + '<li role="option" data-v="' + esc(it.value) + '" class="' + (idx === 0 ? 'is-act' : '') + '">' + esc(it.text) + '</li>';
         }).join('');
       }
+      clearClosing();
       ul.hidden = false;
       inp.setAttribute('aria-expanded', 'true');
       placeList();
@@ -723,26 +754,47 @@
     }
     window.addEventListener('resize', placeList);
     window.addEventListener('scroll', placeList, true);
+    var closeTimer = null;
+    function isClosing() { return ul.getAttribute('data-closing') === '1'; }
+    function clearClosing() {
+      if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+      if (isClosing()) {
+        ul.style.removeProperty('opacity');
+        ul.removeAttribute('data-closing');
+        ul.removeAttribute('aria-hidden');
+      }
+    }
     function closeList() {
+      clearClosing();
       ul.hidden = true;
       inp.setAttribute('aria-expanded', 'false');
     }
+    /* Visually close immediately, while retaining the hit area for the remainder of the touch gesture. */
+    function closeAfterTouch() {
+      closeList();
+      ul.hidden = false;
+      ul.style.setProperty('opacity', '0', 'important');
+      ul.setAttribute('data-closing', '1');
+      ul.setAttribute('aria-hidden', 'true');
+      closeTimer = setTimeout(closeList, 350);
+    }
     function pickValue(val, fromList) {
       if (!val) return;
+      var touch = !!fromList && isTouch();
       sel.value = val;
       syncFromSelect();
-      closeList();
+      if (touch) closeAfterTouch(); else closeList();
       sel.dispatchEvent(new Event('change', { bubbles: true }));
-      if (fromList && isTouch()) {
-        /* Clear any text selection without moving the focus. */
-        collapseSelection();
-      }
+      if (touch) finishTouch();
     }
-    inp.addEventListener('pointerdown', trackPointer);
     inp.addEventListener('focus', function () {
+      if (clearTimer) { clearTimeout(clearTimer); clearTimer = null; }
+      /* Never select the whole airport automatically; manual selection and editing remain available. */
       if (isTouch()) collapseSelection();
-      else inp.select();
       renderList('');
+    });
+    inp.addEventListener('click', function () {
+      if (document.activeElement === inp && (ul.hidden || isClosing())) renderList('');
     });
     inp.addEventListener('input', function () { renderList(inp.value); });
     inp.addEventListener('keydown', function (e) {
@@ -765,43 +817,58 @@
       if (lis[activeIdx] && lis[activeIdx].scrollIntoView) lis[activeIdx].scrollIntoView({ block: 'nearest' });
     }
     var touchTap = null;
-    var touchHandledAt = 0;
     function optionOf(e) {
       return e.target && e.target.closest ? e.target.closest('li[role="option"]') : null;
     }
-    ul.addEventListener('pointerdown', function (e) {
-      trackPointer(e);
-      touchHandledAt = 0;
-      if (optionOf(e) && e.cancelable) e.preventDefault();
-    });
-    ul.addEventListener('touchstart', function (e) {
+    function startTap(e, id, x, y) {
       var li = optionOf(e);
-      touchHandledAt = 0;
-      if (!li || e.touches.length !== 1) { touchTap = null; return; }
+      touchTap = li && !ul.hidden && !isClosing() ? { value: li.getAttribute('data-v'), id: id, x: x, y: y, scroll: ul.scrollTop, moved: false } : null;
+    }
+    function moveTap(x, y) {
+      if (touchTap && (Math.abs(x - touchTap.x) > 10 || Math.abs(y - touchTap.y) > 10)) touchTap.moved = true;
+    }
+    function endTap(e) {
+      var tap = touchTap;
+      touchTap = null;
+      if (!tap || tap.moved || ul.scrollTop !== tap.scroll) return;
+      airportLastTouch = true;
+      if (e.cancelable) e.preventDefault();
+      airportGuardUntil = Date.now() + 700;
+      if (!ul.hidden && !isClosing()) pickValue(tap.value, true);
+    }
+    ul.addEventListener('pointerdown', function (e) {
+      if (isClosing()) {
+        /* A new tap where the closed list was: remove the remaining transparent layer. */
+        closeList();
+        if (e.cancelable) e.preventDefault();
+        airportGuardUntil = Date.now() + 700;
+        return;
+      }
+      if (optionOf(e) && e.cancelable) e.preventDefault();
+      if (e.pointerType === 'pen') startTap(e, e.pointerId, e.clientX, e.clientY);
+    });
+    ul.addEventListener('pointermove', function (e) { if (e.pointerType === 'pen') moveTap(e.clientX, e.clientY); });
+    ul.addEventListener('pointerup', function (e) { if (e.pointerType === 'pen' && touchTap) endTap(e); });
+    ul.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1) { touchTap = null; return; }
       var t = e.touches[0];
-      touchTap = { li: li, value: li.getAttribute('data-v'), id: t.identifier, x: t.clientX, y: t.clientY, scroll: ul.scrollTop, moved: false };
+      startTap(e, t.identifier, t.clientX, t.clientY);
     }, { passive: true });
     ul.addEventListener('touchmove', function (e) {
       if (!touchTap) return;
       for (var i = 0; i < e.changedTouches.length; i++) {
         var t = e.changedTouches[i];
-        if (t.identifier === touchTap.id && (Math.abs(t.clientX - touchTap.x) > 10 || Math.abs(t.clientY - touchTap.y) > 10)) touchTap.moved = true;
+        if (t.identifier === touchTap.id) moveTap(t.clientX, t.clientY);
       }
     }, { passive: true });
     ul.addEventListener('touchend', function (e) {
-      var tap = touchTap;
-      touchTap = null;
-      if (!tap) return;
-      touchPointer = true;
-      if (tap.moved || ul.scrollTop !== tap.scroll) return;
-      if (e.cancelable) e.preventDefault(); /* suppress compatibility mouse events and ghost clicks */
-      touchHandledAt = Date.now();
-      if (!ul.hidden) pickValue(tap.value, true);
+      if (isClosing() && e.cancelable) e.preventDefault();
+      endTap(e);
     }, { passive: false });
     ul.addEventListener('touchcancel', function () { touchTap = null; });
     ul.addEventListener('mousedown', function (e) {
       var li = optionOf(e);
-      if (touchHandledAt && Date.now() - touchHandledAt < 1000) { e.preventDefault(); return; }
+      if (isClosing()) { e.preventDefault(); return; }
       if (li) {
         e.preventDefault();
         if (e.button === 0 && !ul.hidden) pickValue(li.getAttribute('data-v'), true);
@@ -809,22 +876,48 @@
     });
     ul.addEventListener('click', function (e) {
       var li = optionOf(e);
-      if (touchHandledAt && Date.now() - touchHandledAt < 1000) { e.preventDefault(); e.stopPropagation(); return; }
+      if (isClosing()) { e.preventDefault(); e.stopPropagation(); return; }
       if (li && !ul.hidden) { e.preventDefault(); pickValue(li.getAttribute('data-v'), true); }
     });
+    ul.addEventListener('contextmenu', function (e) { if (isTouch()) e.preventDefault(); });
     ul.addEventListener('selectstart', function (e) { e.preventDefault(); });
     ul.addEventListener('dblclick', function (e) {
       if (e.target.closest && e.target.closest('li')) e.preventDefault();
     });
+    var label = sel.closest ? sel.closest('label') : null;
+    if (!label && sel.id) label = document.querySelector('label[for="' + sel.id + '"]');
+    if (label) {
+      label.classList.add('pcmp-combo-label');
+      var labelText = label.querySelector(':scope > span');
+      if (labelText) {
+        labelText.classList.add('pcmp-combo-label-text');
+        if (!labelText.id) labelText.id = sel.id + '-combo-label';
+        inp.setAttribute('aria-labelledby', labelText.id);
+      }
+      label.addEventListener('selectstart', function (e) {
+        if (isTouch() && labelText && labelText.contains(e.target)) e.preventDefault();
+      });
+      label.addEventListener('click', function (e) {
+        if (!isTouch() || !labelText || !labelText.contains(e.target)) return;
+        e.preventDefault();
+        if (document.activeElement !== inp) inp.focus({ preventScroll: true });
+      });
+      label.addEventListener('pointerdown', function (e) {
+        if ((e.pointerType === 'touch' || e.pointerType === 'pen') && labelText && labelText.contains(e.target) && e.cancelable) e.preventDefault();
+      });
+    }
     inp.addEventListener('blur', function () {
       setTimeout(function () {
-        if (!ul.hidden && items.length && inp.value.trim()) {
+        if (isTouch() && document.activeElement === inp) return; /* the user reopened this field */
+        if (!ul.hidden && !isClosing() && items.length && inp.value.trim()) {
           var qn = normStr(inp.value);
           var cur = sel.options[sel.selectedIndex];
           if (!cur || normStr(cur.textContent) !== qn) pickValue(items[0].value);
-        } else {
-          syncFromSelect();
+        } else if (!isClosing()) {
+          if (!airportLastTouch) syncFromSelect();
+          else if (inp.value !== (sel.options[sel.selectedIndex] ? sel.options[sel.selectedIndex].textContent : '')) syncFromSelect();
         }
+        if (isClosing()) return;
         closeList();
       }, 140);
     });
