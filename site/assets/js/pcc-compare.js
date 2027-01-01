@@ -623,6 +623,38 @@
     }, true);
   });
 
+  var airportFieldCount = 0;
+  var AIRPORT_POPULAR = ['JFK', 'LAX', 'CDG', 'LHR', 'FRA', 'DXB', 'SFO', 'ORD', 'ATL', 'MIA', 'ICN', 'HND', 'YYZ', 'NRT'];
+
+  var airportSpaceTimer = null;
+  function clearAirportSpaceTimer() {
+    if (airportSpaceTimer) { clearTimeout(airportSpaceTimer); airportSpaceTimer = null; }
+  }
+  function releaseAirportSpace() {
+    clearAirportSpaceTimer();
+    airportSpaceTimer = setTimeout(function () {
+      airportSpaceTimer = null;
+      var active = document.activeElement;
+      if (airportLastTouch && active && active.classList && active.classList.contains('pcmp-combo-in')) return;
+      var sp = document.getElementById('pcc-airport-scroll-space');
+      if (sp) sp.remove();
+    }, 400);
+  }
+  function addAirportSpace(amount) {
+    var root = document.documentElement;
+    var sp = document.getElementById('pcc-airport-scroll-space');
+    var bottom = Math.max(root.scrollHeight, document.body.scrollHeight);
+    if (!sp) {
+      sp = document.createElement('div');
+      sp.id = 'pcc-airport-scroll-space';
+      sp.setAttribute('aria-hidden', 'true');
+      sp.style.cssText = 'position:absolute;left:0;top:0;width:1px;height:0;margin:0;padding:0;border:0;pointer-events:none;visibility:hidden;';
+      document.body.appendChild(sp);
+    }
+    var origin = sp.getBoundingClientRect().top + w.scrollY - (parseFloat(sp.style.top) || 0);
+    sp.style.top = Math.ceil(bottom - origin) + 'px';
+    sp.style.height = Math.ceil(amount) + 'px';
+  }
   function attachAirportCombo(sel, lang) {
     if (!sel || !sel.parentNode) return null;
     var T = lab(lang);
@@ -637,10 +669,20 @@
     wrap.className = 'pcmp-combo';
     wrap.setAttribute('data-for', sel.id);
     var inp = document.createElement('input');
-    inp.type = 'text';
+    /* Chromium's Android keyboard accessory is shown for non-search fields. */
+    inp.type = 'search';
     inp.className = 'pcmp-combo-in';
-    inp.autocomplete = 'off';
+    inp.name = 'pcc-airport-query-' + (++airportFieldCount);
+    inp.setAttribute('autocomplete', 'off');
+    inp.setAttribute('autocorrect', 'off');
+    inp.setAttribute('autocapitalize', 'off');
     inp.spellcheck = false;
+    inp.setAttribute('spellcheck', 'false');
+    inp.setAttribute('inputmode', 'search');
+    inp.setAttribute('enterkeyhint', 'search');
+    inp.removeAttribute('list');
+    inp.setAttribute('data-lpignore', 'true');
+    inp.setAttribute('data-1p-ignore', 'true');
     inp.placeholder = T.ap_ph;
     inp.setAttribute('role', 'combobox');
     inp.setAttribute('aria-autocomplete', 'list');
@@ -715,8 +757,48 @@
       scored.forEach(function (x) { var key = x.grp || ''; if (!groups[key]) { groups[key] = []; gk.push(key); } groups[key].push(x); });
       var loc = lang || 'en';
       gk.sort(function (a, b) { return a.localeCompare(b, loc); });
+      if (!q && isTouch() && scored.length) {
+        var current = null;
+        scored.forEach(function (x) { if (x.value === sel.value) current = x; });
+        var nearby = [];
+        if (current) {
+          Object.keys(CITY_SYN).forEach(function (k) {
+            var codes = CITY_SYN[k].toUpperCase().split(' ');
+            if (codes.indexOf(String(current.value).toUpperCase()) >= 0) {
+              codes.forEach(function (c) { if (nearby.indexOf(c) < 0) nearby.push(c); });
+            }
+          });
+        }
+        var priority = [];
+        function addPriority(c) { c = String(c).toUpperCase(); if (priority.indexOf(c) < 0) priority.push(c); }
+        if (current) addPriority(current.value);
+        nearby.forEach(addPriority);
+        if (current) {
+          var cc = String(current.cc || '').toUpperCase();
+          (MAJOR_INTL[cc] || []).forEach(addPriority);
+          scored.forEach(function (x) { if ((x.grp || '') === (current.grp || '')) addPriority(x.value); });
+        }
+        AIRPORT_POPULAR.forEach(addPriority);
+        function rank(x) {
+          var i = priority.indexOf(String(x.value).toUpperCase());
+          return i < 0 ? 10000 : i;
+        }
+        var groupRank = {};
+        gk.forEach(function (k, idx) {
+          var best = 10000;
+          groups[k].forEach(function (x) { best = Math.min(best, rank(x)); });
+          groupRank[k] = best < 10000 ? best : 10000 + idx;
+          groups[k].sort(function (a, b) {
+            return rank(a) - rank(b) || a.text.localeCompare(b.text, loc);
+          });
+        });
+        gk.sort(function (a, b) { return groupRank[a] - groupRank[b]; });
+        scored = [];
+        gk.forEach(function (k) { groups[k].forEach(function (x) { x.gk = k; scored.push(x); }); });
+      } else {
       scored = [];
       gk.forEach(function (k) { groups[k].sort(function (a, b) { return q ? (b.sc - a.sc || a.text.localeCompare(b.text, loc)) : a.text.localeCompare(b.text, loc); }); groups[k].forEach(function (x) { x.gk = k; scored.push(x); }); });
+      }
       items = scored; /* p10 (Marc): no 14-result cap, the full airport list is browsable with search */
       activeIdx = items.length ? 0 : -1;
       if (!items.length) {
@@ -732,13 +814,116 @@
       }
       clearClosing();
       ul.hidden = false;
+      ul.scrollTop = 0;
       inp.setAttribute('aria-expanded', 'true');
       placeList();
     }
     /* p10 (Marc): the list lives on <body> with position:fixed so the scrollable form column / ticket never clips it */
+    function touchBounds() {
+      var vv = w.visualViewport;
+      var top = vv ? vv.offsetTop : 0;
+      var left = vv ? vv.offsetLeft : 0;
+      var bottom = vv ? top + vv.height : w.innerHeight;
+      var width = vv ? vv.width : document.documentElement.clientWidth;
+      if (!vv) bottom = w.innerHeight;
+      return { top: top, bottom: bottom, left: left, width: width };
+    }
+    function topSafe(bounds) {
+      var safe = bounds.top;
+      var r = inp.getBoundingClientRect();
+      var x = Math.min(Math.max(r.left + 12, bounds.left + 1), bounds.left + bounds.width - 1);
+      var bars = document.querySelectorAll('#ppc-metro, header, .top');
+      for (var i = 0; i < bars.length; i++) {
+        var b = bars[i], cs = w.getComputedStyle(b), br = b.getBoundingClientRect();
+        if ((cs.position === 'fixed' || cs.position === 'sticky') && cs.display !== 'none' && cs.visibility !== 'hidden' &&
+            br.height > 0 && br.bottom > bounds.top && br.top <= bounds.top + 160 && br.left <= x && br.right >= x) {
+          safe = Math.max(safe, br.bottom);
+        }
+      }
+      return safe;
+    }
+    var alignTimers = [];
+    var aligning = false;
+    function clearAlignTimers() {
+      alignTimers.forEach(function (t) { clearTimeout(t); });
+      alignTimers = [];
+    }
+    function alignTouchField() {
+      if (!isTouch() || document.activeElement !== inp || ul.hidden || isClosing()) return;
+      aligning = true;
+      try {
+        var bounds = touchBounds();
+        /* Scroll nested form panels before moving the page itself. */
+        var parent = inp.parentElement;
+        while (parent && parent !== document.body && parent !== document.documentElement) {
+          var ps = w.getComputedStyle(parent);
+          if (/(auto|scroll|overlay)/.test(ps.overflowY) && parent.scrollHeight > parent.clientHeight + 1) {
+            var pr = parent.getBoundingClientRect();
+            var ir = inp.getBoundingClientRect();
+            var innerTop = Math.max(pr.top + 8, topSafe(bounds) + 8);
+            parent.scrollTop += ir.top - innerTop;
+          }
+          parent = parent.parentElement;
+        }
+        for (var pass = 0; pass < 2; pass++) {
+          var target = topSafe(bounds) + 10;
+          var delta = inp.getBoundingClientRect().top - target;
+          if (Math.abs(delta) > 1) w.scrollBy({ top: delta, left: 0, behavior: 'instant' });
+          /* Near the end of a long document there may not be enough room to raise the field. */
+          var remaining = inp.getBoundingClientRect().top - target;
+          var docHeight = Math.max(document.documentElement.scrollHeight, document.body.scrollHeight);
+          if (remaining > 2 && w.scrollY + w.innerHeight >= docHeight - 4) {
+            addAirportSpace(remaining + 2);
+            w.scrollBy({ top: remaining, left: 0, behavior: 'instant' });
+          }
+        }
+      } finally {
+        aligning = false;
+      }
+      placeList();
+    }
+    function scheduleAlign() {
+      clearAirportSpaceTimer();
+      clearAlignTimers();
+      alignTouchField();
+      [80, 250, 500].forEach(function (ms) {
+        alignTimers.push(setTimeout(alignTouchField, ms));
+      });
+    }
+    function placeTouchList() {
+      var bounds = touchBounds();
+      var r = inp.getBoundingClientRect();
+      var vw = bounds.width;
+      var wdt = Math.min(Math.max(r.width, 300), vw - 16);
+      var left = Math.max(bounds.left + 8, Math.min(r.left, bounds.left + vw - wdt - 8));
+      ul.style.position = 'fixed'; ul.style.right = 'auto';
+      ul.style.left = Math.round(left) + 'px'; ul.style.width = Math.round(wdt) + 'px';
+      ul.style.zIndex = '9999';
+      ul.style.setProperty('box-sizing', 'border-box', 'important');
+      ul.style.setProperty('min-height', '0', 'important');
+      var below = bounds.bottom - r.bottom - 12;
+      var above = r.top - topSafe(bounds) - 12;
+      var height;
+      if (below < 100 && above > below) {
+        height = Math.max(0, Math.min(420, above));
+        ul.style.bottom = 'auto';
+        var content = ul.scrollHeight + 4;
+        var actual = Math.min(height, content);
+        ul.style.top = Math.round(r.top - 4 - actual) + 'px';
+      } else {
+        height = Math.max(0, Math.min(420, below));
+        ul.style.bottom = 'auto';
+        ul.style.top = Math.round(r.bottom + 4) + 'px';
+      }
+      ul.style.setProperty('max-height', Math.floor(height) + 'px', 'important');
+    }
     function placeList() {
       if (ul.hidden) return;
       if (ul.parentNode !== document.body) document.body.appendChild(ul);
+      if (isTouch() && (document.activeElement === inp || isClosing())) { placeTouchList(); return; }
+      ul.style.removeProperty('box-sizing');
+      ul.style.removeProperty('min-height');
+      ul.style.removeProperty('max-height');
       var r = inp.getBoundingClientRect();
       var vw = document.documentElement.clientWidth, vh = window.innerHeight;
       var wdt = Math.min(Math.max(r.width, 300), vw - 16);
@@ -752,8 +937,20 @@
         ul.style.maxHeight = Math.round(Math.max(160, Math.min(420, below))) + 'px'; ul.style.bottom = 'auto'; ul.style.top = Math.round(r.bottom + 4) + 'px';
       }
     }
-    window.addEventListener('resize', placeList);
-    window.addEventListener('scroll', placeList, true);
+    window.addEventListener('resize', function () {
+      if (isTouch() && document.activeElement === inp && !ul.hidden) alignTouchField();
+      else placeList();
+    });
+    window.addEventListener('scroll', function (e) {
+      if (!aligning && e.target !== ul) placeList();
+    }, true);
+    if (w.visualViewport) {
+      w.visualViewport.addEventListener('resize', function () {
+        if (isTouch() && document.activeElement === inp && !ul.hidden) alignTouchField();
+        else placeList();
+      });
+      w.visualViewport.addEventListener('scroll', function () { if (!aligning) placeList(); });
+    }
     var closeTimer = null;
     function isClosing() { return ul.getAttribute('data-closing') === '1'; }
     function clearClosing() {
@@ -791,8 +988,20 @@
       if (clearTimer) { clearTimeout(clearTimer); clearTimer = null; }
       /* Never select the whole airport automatically; manual selection and editing remain available. */
       if (isTouch()) collapseSelection();
+      if (isTouch()) {
+        [].forEach.call(document.querySelectorAll('.pcmp-combo-list'), function (other) {
+          if (other !== ul) {
+            other.hidden = true;
+            [].forEach.call(document.querySelectorAll('.pcmp-combo-in'), function (field) {
+              if (field !== inp && field.getAttribute('aria-controls') === other.id) field.setAttribute('aria-expanded', 'false');
+            });
+          }
+        });
+      }
       renderList('');
+      if (isTouch()) scheduleAlign();
     });
+    inp.addEventListener('blur', function () { clearAlignTimers(); releaseAirportSpace(); });
     inp.addEventListener('click', function () {
       if (document.activeElement === inp && (ul.hidden || isClosing())) renderList('');
     });
@@ -808,7 +1017,7 @@
       } else if (e.key === 'Enter') {
         if (!ul.hidden && activeIdx >= 0 && items[activeIdx]) { e.preventDefault(); pickValue(items[activeIdx].value, true); }
       } else if (e.key === 'Escape') {
-        syncFromSelect(); closeList();
+        e.preventDefault(); syncFromSelect(); closeList();
       }
     });
     function highlight() {
