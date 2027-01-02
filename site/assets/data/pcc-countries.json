@@ -21,7 +21,8 @@
         "fr": "/fr/countries/australia.html",
         "de": "/de/countries/australia.html",
         "it": "/it/countries/australia.html",
-        "ja": "/ja/countries/australia.html"
+        "ja": "/ja/countries/australia.html",
+        "ko": "/ko/countries/australia.html"
       }
     },
     {
@@ -42,7 +43,8 @@
         "fr": "/fr/countries/canada.html",
         "de": "/de/countries/canada.html",
         "it": "/it/countries/canada.html",
-        "ja": "/ja/countries/canada.html"
+        "ja": "/ja/countries/canada.html",
+        "ko": "/ko/countries/canada.html"
       }
     },
     {
@@ -63,7 +65,8 @@
         "fr": "/fr/countries/france.html",
         "de": "/de/countries/france.html",
         "it": "/it/countries/france.html",
-        "ja": "/ja/countries/france.html"
+        "ja": "/ja/countries/france.html",
+        "ko": "/ko/countries/france.html"
       }
     },
     {
@@ -147,7 +150,8 @@
         "fr": "/fr/countries/japan.html",
         "de": "/de/countries/japan.html",
         "it": "/it/countries/japan.html",
-        "ja": "/ja/countries/japan.html"
+        "ja": "/ja/countries/japan.html",
+        "ko": "/ko/countries/japan.html"
       }
     },
     {
@@ -210,7 +214,8 @@
         "fr": "/fr/countries/south-korea.html",
         "de": "/de/countries/south-korea.html",
         "it": "/it/countries/south-korea.html",
-        "ja": "/ja/countries/south-korea.html"
+        "ja": "/ja/countries/south-korea.html",
+        "ko": "/ko/countries/south-korea.html"
       }
     },
     {
@@ -252,7 +257,8 @@
         "fr": null,
         "de": null,
         "it": null,
-        "ja": null
+        "ja": null,
+        "ko": "/ko/countries/thailand.html"
       }
     },
     {
@@ -273,7 +279,8 @@
         "fr": "/fr/countries/uae.html",
         "de": "/de/countries/uae.html",
         "it": "/it/countries/uae.html",
-        "ja": "/ja/countries/uae.html"
+        "ja": "/ja/countries/uae.html",
+        "ko": "/ko/countries/uae.html"
       }
     },
     {
@@ -315,7 +322,8 @@
         "fr": "/fr/countries/usa.html",
         "de": "/de/countries/usa.html",
         "it": "/it/countries/usa.html",
-        "ja": "/ja/countries/usa.html"
+        "ja": "/ja/countries/usa.html",
+        "ko": "/ko/countries/usa.html"
       }
     },
     {
@@ -402,9 +410,9 @@
       "page": "/countries/ireland.html",
       "pages": {
         "en": "/countries/ireland.html",
+        "es": "/es/countries/ireland.html",
         "fr": "/fr/countries/ireland.html",
         "de": "/de/countries/ireland.html",
-        "es": "/es/countries/ireland.html",
         "it": "/it/countries/ireland.html",
         "ja": "/ja/countries/ireland.html",
         "ko": "/ko/countries/ireland.html"
@@ -426,9 +434,9 @@
       "page": "/countries/greece.html",
       "pages": {
         "en": "/countries/greece.html",
+        "es": "/es/countries/greece.html",
         "fr": "/fr/countries/greece.html",
         "de": "/de/countries/greece.html",
-        "es": "/es/countries/greece.html",
         "it": "/it/countries/greece.html",
         "ja": "/ja/countries/greece.html",
         "ko": "/ko/countries/greece.html"
@@ -450,9 +458,9 @@
       "page": "/countries/austria.html",
       "pages": {
         "en": "/countries/austria.html",
+        "es": "/es/countries/austria.html",
         "fr": "/fr/countries/austria.html",
         "de": "/de/countries/austria.html",
-        "es": "/es/countries/austria.html",
         "it": "/it/countries/austria.html",
         "ja": "/ja/countries/austria.html",
         "ko": "/ko/countries/austria.html"
@@ -474,9 +482,9 @@
       "page": "/countries/belgium.html",
       "pages": {
         "en": "/countries/belgium.html",
+        "es": "/es/countries/belgium.html",
         "fr": "/fr/countries/belgium.html",
         "de": "/de/countries/belgium.html",
-        "es": "/es/countries/belgium.html",
         "it": "/it/countries/belgium.html",
         "ja": "/ja/countries/belgium.html",
         "ko": "/ko/countries/belgium.html"
@@ -497,9 +505,9 @@
       "page": "/countries/singapore.html",
       "pages": {
         "en": "/countries/singapore.html",
+        "es": "/es/countries/singapore.html",
         "fr": "/fr/countries/singapore.html",
         "de": "/de/countries/singapore.html",
-        "es": "/es/countries/singapore.html",
         "it": "/it/countries/singapore.html",
         "ja": "/ja/countries/singapore.html",
         "ko": "/ko/countries/singapore.html"
@@ -510,9 +518,9 @@
       "code": "NZ",
       "names": {
         "en": "New Zealand",
+        "es": "Nueva Zelanda",
         "fr": "Nouvelle-Zélande",
         "de": "Neuseeland",
-        "es": "Nueva Zelanda",
         "it": "Nuova Zelanda",
         "ja": "ニュージーランド",
         "ko": "뉴질랜드"
@@ -520,9 +528,9 @@
       "page": "/countries/new-zealand.html",
       "pages": {
         "en": "/countries/new-zealand.html",
+        "es": "/es/countries/new-zealand.html",
         "fr": "/fr/countries/new-zealand.html",
         "de": "/de/countries/new-zealand.html",
-        "es": "/es/countries/new-zealand.html",
         "it": "/it/countries/new-zealand.html",
         "ja": "/ja/countries/new-zealand.html",
         "ko": "/ko/countries/new-zealand.html"
@@ -533,9 +541,9 @@
       "code": "BR",
       "names": {
         "en": "Brazil",
+        "es": "Brasil",
         "fr": "Brésil",
         "de": "Brasilien",
-        "es": "Brasil",
         "it": "Brasile",
         "ja": "ブラジル",
         "ko": "브라질"
@@ -543,9 +551,9 @@
       "page": "/countries/brazil.html",
       "pages": {
         "en": "/countries/brazil.html",
+        "es": "/es/countries/brazil.html",
         "fr": "/fr/countries/brazil.html",
         "de": "/de/countries/brazil.html",
-        "es": "/es/countries/brazil.html",
         "it": "/it/countries/brazil.html",
         "ja": "/ja/countries/brazil.html",
         "ko": "/ko/countries/brazil.html"
@@ -556,20 +564,20 @@
       "code": "TR",
       "names": {
         "en": "Turkey",
-        "fr": "Turquie",
         "es": "Turquía",
-        "it": "Turchia",
+        "fr": "Turquie",
         "de": "Türkei",
+        "it": "Turchia",
         "ja": "トルコ",
         "ko": "튀르키예"
       },
       "page": "/countries/turkey.html",
       "pages": {
         "en": "/countries/turkey.html",
-        "fr": "/fr/countries/turkey.html",
         "es": "/es/countries/turkey.html",
-        "it": "/it/countries/turkey.html",
+        "fr": "/fr/countries/turkey.html",
         "de": "/de/countries/turkey.html",
+        "it": "/it/countries/turkey.html",
         "ja": "/ja/countries/turkey.html",
         "ko": "/ko/countries/turkey.html"
       }
@@ -579,9 +587,9 @@
       "code": "TW",
       "names": {
         "en": "Taiwan",
+        "es": "Taiwán",
         "fr": "Taïwan",
         "de": "Taiwan",
-        "es": "Taiwán",
         "it": "Taiwan",
         "ja": "台湾",
         "ko": "대만"
@@ -589,9 +597,9 @@
       "page": "/countries/taiwan.html",
       "pages": {
         "en": "/countries/taiwan.html",
+        "es": "/es/countries/taiwan.html",
         "fr": "/fr/countries/taiwan.html",
         "de": "/de/countries/taiwan.html",
-        "es": "/es/countries/taiwan.html",
         "it": "/it/countries/taiwan.html",
         "ja": "/ja/countries/taiwan.html",
         "ko": "/ko/countries/taiwan.html"
@@ -602,9 +610,9 @@
       "code": "HK",
       "names": {
         "en": "Hong Kong",
+        "es": "Hong Kong",
         "fr": "Hong Kong",
         "de": "Hongkong",
-        "es": "Hong Kong",
         "it": "Hong Kong",
         "ja": "香港",
         "ko": "홍콩"
@@ -612,9 +620,9 @@
       "page": "/countries/hong-kong.html",
       "pages": {
         "en": "/countries/hong-kong.html",
+        "es": "/es/countries/hong-kong.html",
         "fr": "/fr/countries/hong-kong.html",
         "de": "/de/countries/hong-kong.html",
-        "es": "/es/countries/hong-kong.html",
         "it": "/it/countries/hong-kong.html",
         "ja": "/ja/countries/hong-kong.html",
         "ko": "/ko/countries/hong-kong.html"
@@ -625,9 +633,9 @@
       "code": "CR",
       "names": {
         "en": "Costa Rica",
+        "es": "Costa Rica",
         "fr": "Costa Rica",
         "de": "Costa Rica",
-        "es": "Costa Rica",
         "it": "Costa Rica",
         "ja": "コスタリカ",
         "ko": "코스타리카"
@@ -635,9 +643,9 @@
       "page": "/countries/costa-rica.html",
       "pages": {
         "en": "/countries/costa-rica.html",
+        "es": "/es/countries/costa-rica.html",
         "fr": "/fr/countries/costa-rica.html",
         "de": "/de/countries/costa-rica.html",
-        "es": "/es/countries/costa-rica.html",
         "it": "/it/countries/costa-rica.html",
         "ja": "/ja/countries/costa-rica.html",
         "ko": "/ko/countries/costa-rica.html"
@@ -648,9 +656,9 @@
       "code": "CO",
       "names": {
         "en": "Colombia",
+        "es": "Colombia",
         "fr": "Colombie",
         "de": "Kolumbien",
-        "es": "Colombia",
         "it": "Colombia",
         "ja": "コロンビア",
         "ko": "콜롬비아"
@@ -658,9 +666,9 @@
       "page": "/countries/colombia.html",
       "pages": {
         "en": "/countries/colombia.html",
+        "es": "/es/countries/colombia.html",
         "fr": "/fr/countries/colombia.html",
         "de": "/de/countries/colombia.html",
-        "es": "/es/countries/colombia.html",
         "it": "/it/countries/colombia.html",
         "ja": "/ja/countries/colombia.html",
         "ko": "/ko/countries/colombia.html"
@@ -671,9 +679,9 @@
       "code": "ZA",
       "names": {
         "en": "South Africa",
+        "es": "Sudáfrica",
         "fr": "Afrique du Sud",
         "de": "Südafrika",
-        "es": "Sudáfrica",
         "it": "Sudafrica",
         "ja": "南アフリカ",
         "ko": "남아프리카공화국"
@@ -681,9 +689,9 @@
       "page": "/countries/south-africa.html",
       "pages": {
         "en": "/countries/south-africa.html",
+        "es": "/es/countries/south-africa.html",
         "fr": "/fr/countries/south-africa.html",
         "de": "/de/countries/south-africa.html",
-        "es": "/es/countries/south-africa.html",
         "it": "/it/countries/south-africa.html",
         "ja": "/ja/countries/south-africa.html",
         "ko": "/ko/countries/south-africa.html"
@@ -694,9 +702,9 @@
       "code": "MA",
       "names": {
         "en": "Morocco",
+        "es": "Marruecos",
         "fr": "Maroc",
         "de": "Marokko",
-        "es": "Marruecos",
         "it": "Marocco",
         "ja": "モロッコ",
         "ko": "모로코"
@@ -704,9 +712,9 @@
       "page": "/countries/morocco.html",
       "pages": {
         "en": "/countries/morocco.html",
+        "es": "/es/countries/morocco.html",
         "fr": "/fr/countries/morocco.html",
         "de": "/de/countries/morocco.html",
-        "es": "/es/countries/morocco.html",
         "it": "/it/countries/morocco.html",
         "ja": "/ja/countries/morocco.html",
         "ko": "/ko/countries/morocco.html"
