@@ -132,6 +132,13 @@ input,select{width:100%;max-width:420px;padding:8px 10px;border-radius:10px;bord
 <!-- End Meta Pixel Code -->
 <link rel="stylesheet" href="/assets/css/pcc2-theme.css?v=20261230tables1">
 <link rel="stylesheet" href="/assets/css/pcc2-linem-charter.css?v=20270102lm">
+<style>/* pcc-320-fix 20270102: at 320 px the CR80 cards (85.6 mm = 323.5 px) and the email-send button overflowed the screen; cards scale down to their container on screen only (print keeps the real CR80 size), the button wraps */
+@media screen and (max-width:480px){
+  #cr80set{container-type:inline-size}
+  #cr80set .cr80{zoom:min(1, calc(100cqw / 323.6px))}
+  #woh-mailto,.woh-actions>a.btn{max-width:100%;min-width:0;white-space:normal;text-align:center;justify-content:center;flex-wrap:wrap;overflow-wrap:anywhere;letter-spacing:.02em;font-size:.76rem;padding-left:10px;padding-right:10px}
+}
+</style>
 </head>
 <body class="v-c theme-veterans pcc2-theme pcc2-lm"><a class="skip" href="#main">Skip to content</a>
 <header class="top" data-no-menu="1"><div class="wrap">
@@ -418,5 +425,5 @@ window.addEventListener('ppc:lang',()=>{refresh();genCard();});
 <script src="../assets/site-search.js?v=20261207name1" defer></script>
 <script src="../assets/ppc-header.js?v=20261226hdr2" defer></script>
 <script src="/assets/js/ppc-metro.js?v=20261226ma1" defer></script><script src="/assets/js/ppc-ticket-frames.js?v=20261202es1" defer></script>
-<script defer src="/assets/js/ppc-cookie.js?v=20261219p11"></script>
+<script defer src="/assets/js/ppc-cookie.js?v=20261219p11f320"></script>
 </body></html>
