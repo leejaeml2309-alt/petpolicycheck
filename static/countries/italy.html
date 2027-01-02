@@ -181,6 +181,7 @@ body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta,body.pcc2-theme m
 <link rel="stylesheet" href="/assets/css/pcc-lot1a.css?v=20261229pcc2">
 <link rel="stylesheet" href="/assets/css/pcc2-line1-charter.css?v=20261231l1fix">
 <script defer src="/assets/js/pcc2-line1-borders.js?v=20261231l1fix3"></script>
+<style id="pcc-320-fix-hubs">@media(max-width:640px){.bp-page .bp-tbl-wrap>table.bp-tbl.bp-tbl--hubs{min-width:560px!important;width:560px!important;max-width:none!important;table-layout:auto!important}.bp-page .bp-tbl-wrap>table.bp-tbl.bp-tbl--hubs thead th{white-space:nowrap!important}}</style>
 </head>
 
 <body class="v-c pcc2-theme pcc2-l1"><a class="skip" href="#main" data-i18n="site.skip">Skip to content</a>
@@ -311,7 +312,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <p><span class="badge-off">Official rule</span> ENAC’s page “Aeroporti in Italia”, updated 23 June 2026, lists <strong>39 airports of national interest</strong> under d.P.R. no. 201/2015. Three are marked as strategic international hubs (*): Milano Malpensa, Roma Fiumicino and Venezia. Ten further airports are marked strategic (**): Bari, Bologna, Cagliari, Catania, Firenze, Lamezia Terme, Napoli, Palermo, Pisa and Torino. <a href="https://www.enac.gov.it/aeroporti/infrastrutture-aeroportuali/aeroporti-in-italia/" rel="noopener" target="_blank">ENAC — Aeroporti in Italia</a></p>
 <p>IATA and ICAO codes, and the official airport names in the table, are taken from ENAC’s <em>Dati di traffico 2025</em>, which also lists 44 airports open to commercial civil traffic. The five commercial airports that are <strong>not</strong> on the national-interest list of 39 are Albenga (ALL), Aosta (AOT), Bolzano (BZO), Forlì (FRL) and Marina di Campo / Elba (EBA). <a href="https://www.enac.gov.it/app/uploads/2026/05/Dati-di-traffico-2025-v.0.7.pdf" rel="noopener" target="_blank">ENAC — Dati di traffico 2025 (PDF)</a></p>
 <p>This ENAC list is not the list of travellers’ points of entry. Use the Ministry of Health entry-point list when you arrive from a third country.</p>
-<div class="tablewrap bp-tbl-wrap"><table class="bp-tbl">
+<div class="tablewrap bp-tbl-wrap"><table class="bp-tbl bp-tbl--hubs">
 <thead>
 <tr>
 <th>Official name (ENAC traffic 2025)</th>
@@ -680,7 +681,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="../assets/site-search.js?v=20261207name1" defer></script>
 <script src="../assets/ppc-header.js?v=20261226hdr2" defer></script>
 <script src="/assets/js/ppc-metro.js?v=20261226ma1" defer></script><script src="/assets/js/ppc-ticket-frames.js?v=20261202es1" defer></script>
-<script defer src="/assets/js/ppc-cookie.js?v=20261219p11"></script>
+<script defer src="/assets/js/ppc-cookie.js?v=20261219p11f320"></script>
 <script src="/assets/js/ppc-gumroad-click.js?v=20261214gc5" defer></script>
 <script>/* old-guide-migration 20261225: keep the sticky pill bar just under the sticky site header */
 (function(){function set(){var h=document.querySelector('header.top');var m=document.querySelector('.ppc-metro,.metro-strip');var top=0;if(h){var cs=getComputedStyle(h);if(cs.position==='sticky'||cs.position==='fixed')top=h.getBoundingClientRect().height;}document.documentElement.style.setProperty('--ogm-top',Math.round(top)+'px');}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',set);else set();window.addEventListener('resize',set);window.addEventListener('load',set);})();

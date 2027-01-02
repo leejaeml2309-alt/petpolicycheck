@@ -183,6 +183,9 @@ body.pcc2-theme main#main.bp-page section[id] .ppc-ticket__cta,body.pcc2-theme m
 <link rel="stylesheet" href="/assets/css/pcc-lot1a.css?v=20261229pcc2">
 <link rel="stylesheet" href="/assets/css/pcc2-line1-charter.css?v=20261231l1fix">
 <script defer src="/assets/js/pcc2-line1-borders.js?v=20261231l1fix3"></script>
+<style>/* pcc-320-fix 20270102: airport hubs table — on narrow screens the 4 columns were squeezed ("AÉROPORT" overlapped the next column by 16.8 px at 320 px); the table keeps readable columns and scrolls horizontally inside its wrapper */
+@media(max-width:640px){.bp-page .bp-tbl-wrap>table.bp-tbl.bp-tbl--hubs{min-width:560px!important;width:560px!important;max-width:none!important;table-layout:auto!important}.bp-page .bp-tbl-wrap>table.bp-tbl.bp-tbl--hubs thead th:first-child{white-space:nowrap!important}}
+</style>
 </head>
 <body class="v-c pcc2-theme pcc2-l1"><a class="skip" href="#main" data-i18n="site.skip">Skip to content</a>
 <header class="top"><div class="wrap">
@@ -340,7 +343,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
   <h2>5 airport hubs on the map</h2>
-  <div class="tablewrap bp-tbl-wrap"><table class="bp-tbl">
+  <div class="tablewrap bp-tbl-wrap"><table class="bp-tbl bp-tbl--hubs">
     <thead><tr><th>Hub</th><th>City / region</th><th>Pet notes</th><th>Sample vet</th></tr></thead>
     <tbody>
       <tr><td><a href="https://www.parisaeroport.fr/en/roissy-charles-de-gaulle" rel="noopener" target="_blank">CDG</a></td><td>Paris (Roissy) · Île-de-France</td><td>Dog relief areas at T2F (landside) and T2E airside have been reported by third-party sites — not verified on parisaeroport.fr (not Field-Verified).</td><td><a href="https://www.vet-alfort.fr/services-cliniques/hopital-des-animaux-de-compagnie/infos-pratiques" rel="noopener" target="_blank">CHUVA — École nationale vétérinaire d’Alfort</a></td></tr>
@@ -464,7 +467,7 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 <script src="../assets/site-search.js?v=20261207name1" defer></script>
 <script src="../assets/ppc-header.js?v=20261226hdr2" defer></script>
 <script src="/assets/js/ppc-metro.js?v=20261226ma1" defer></script><script src="/assets/js/ppc-ticket-frames.js?v=20261202es1" defer></script>
-<script defer src="/assets/js/ppc-cookie.js?v=20261219p11"></script>
+<script defer src="/assets/js/ppc-cookie.js?v=20261219p11f320"></script>
 <script src="/assets/js/ppc-gumroad-click.js?v=20261214gc5" defer></script>
 <script>/* old-guide-migration 20261225: keep the sticky pill bar just under the sticky site header */
 (function(){function set(){var h=document.querySelector('header.top');var m=document.querySelector('.ppc-metro,.metro-strip');var top=0;if(h){var cs=getComputedStyle(h);if(cs.position==='sticky'||cs.position==='fixed')top=h.getBoundingClientRect().height;}document.documentElement.style.setProperty('--ogm-top',Math.round(top)+'px');}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',set);else set();window.addEventListener('resize',set);window.addEventListener('load',set);})();

@@ -301,3 +301,8 @@ html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .pcmp-rows.is-pub tr.pcmp-
 /* Text slots use the full available width; warning badges keep their compact fill. */
 html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-one:not(.plfee-unknown),
 html body.pcc2-planner #main #pl2-app#pl2-app#pl2-app .plfee.plfee > .plfee-round { width:100%; }
+
+/* pcc-320-fix 20270102: stacked entry-rules rows on mobile — the label keeps the full width (was stuck at 30%, words split mid-word) */
+@media (max-width:600px){
+  .pl2-rules th[scope=row]{width:100%}
+}

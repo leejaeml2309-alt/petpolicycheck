@@ -1371,3 +1371,8 @@ html.accent-mxgreen #country-map .legend .lg-city,
  #usa-map .steps button,#country-map .steps button{font-size:.74rem;padding:5px 8px 5px 5px;gap:6px}
  #usa-map .steps button b,#country-map .steps button b{width:22px;height:22px;font-size:.72rem}
 }
+
+/* pcc-320-fix 20270102: France map, Strasbourg label clipped by 3.9 px at 320 px — shift it left on small screens only */
+@media (max-width:400px){
+  #map text.ct-label[data-owner="GES|Strasbourg"]{transform:translateX(-16px)!important}
+}
