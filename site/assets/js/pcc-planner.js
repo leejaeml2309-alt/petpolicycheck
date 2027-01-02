@@ -1780,6 +1780,9 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       out = { nonstop: !connecting, stops: connecting ? (a == null || b == null && li.nonstop === false ? null : Math.max(a, b || 0)) : 0,
         via: vias(lo.via).concat(vias(li.via)).filter(function (v, i, arr) { return arr.indexOf(v) === i; }),
         from: lo.from || st.from, to: lo.to || st.arr || '' };
+      /* 02/01/2027 (Marc 16:19): keep each leg apart so the card can say « Outbound: 1 stop via GRU · Return: 1 stop via ATL »
+         instead of mixing both directions (« 1 stop via GRU, ATL »). */
+      if (lf && lf.inbound && (a != null || b != null)) out.legs = { out: { stops: a, via: vias(lo.via) }, in: { stops: b, via: vias(li.via) } };
     } else {
       var n = count(f.transfers != null ? f.transfers : f.stops);
       var rn = count(f.return_transfers);

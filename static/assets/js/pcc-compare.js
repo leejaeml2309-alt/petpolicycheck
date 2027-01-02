@@ -1510,10 +1510,33 @@
     return fill(L0.direct, { a: p.join(' · ') });
   }
   var CONNECTING_LBL = {"en": "Connecting flight", "fr": "Avec escale", "de": "Mit Zwischenstopp", "es": "Con escala", "it": "Con scalo", "ja": "乗り継ぎあり", "ko": "경유"};
+  /* 02/01/2027 (Marc 16:19): stops shown per leg when outbound and return differ (same wording as « Airlines for this pet »). */
+  var LEG_LBL = {
+    en: { out: 'Outbound: ', ret: 'Return: ', direct: 'direct flight' },
+    fr: { out: 'Aller : ', ret: 'Retour : ', direct: 'vol direct' },
+    de: { out: 'Hinflug: ', ret: 'Rückflug: ', direct: 'Direktflug' },
+    es: { out: 'Ida: ', ret: 'Vuelta: ', direct: 'vuelo directo' },
+    it: { out: 'Andata: ', ret: 'Ritorno: ', direct: 'volo diretto' },
+    ja: { out: '往路：', ret: '復路：', direct: '直行便' },
+    ko: { out: '가는 편: ', ret: '오는 편: ', direct: '직항' }
+  };
   function confirmedFareLabel(M, h) {
     var T = lab(M.lang), r = h.liveRoute, L0 = CACHE_LBL[M.lang] || CACHE_LBL.en;
     if (r.nonstop) return b('ok', h.nearbyDirect ? nearbyDirectLabel(M, h.nearbyDirect) : (T.lv_nonstop || T.direct));
     var txt;
+    if (r.legs && r.legs.out && r.legs.in) {
+      var lg = r.legs, G = LEG_LBL[M.lang] || LEG_LBL.en;
+      var so = lg.out.stops, si = lg.in.stops, vo = lg.out.via || [], vi = lg.in.via || [];
+      if (so !== si || vo.join(',') !== vi.join(',')) {
+        var legTxt = function (n, v) {
+          if (n === 0) return G.direct;
+          var k = (n == null || n < 1) ? (CONNECTING_LBL[M.lang] || CONNECTING_LBL.en) : fill(n === 1 ? (T.lv_stop1 || '1 stop') : (T.lv_stops || '{n} stops'), { n: n });
+          if (v.length && T.lv_via && n !== 0) k += ' ' + fill(T.lv_via, { v: v.join(', ') });
+          return k;
+        };
+        return b('ok', G.out + legTxt(so, vo) + ' · ' + G.ret + legTxt(si, vi));
+      }
+    }
     if (r.stops > 0 && (r.via && r.via.length || !(r.diffFrom || r.diffTo))) {
       txt = fill(r.stops === 1 ? (T.lv_stop1 || '1 stop') : (T.lv_stops || '{n} stops'), { n: r.stops });
       if (r.via && r.via.length && T.lv_via) txt += ' ' + fill(T.lv_via, { v: r.via.join(', ') });
