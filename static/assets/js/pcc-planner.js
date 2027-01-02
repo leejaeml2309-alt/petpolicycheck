@@ -1020,7 +1020,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       d.roundTrip = rt + money(zfeeText(twice));
       d.note = z.businessRule ? t('f.tk_bus_rule') : z.classMultiplier ? t('f.class_mult', { cls: t('cls2.' + st.cls), pct: Math.round((z.classMultiplier - 1) * 100) }) : '';
     } else {
-      d.oneWay = z && z.state === 'not_published' ? (window.PCCStatus ? window.PCCStatus.label('airline', LANG) : t('x.unverified')) : t('x.unverified');
+      d.oneWay = klmCheck(slug, z) ? (KLM_CHECK_TXT[LANG] || KLM_CHECK_TXT.en) : z && z.state === 'not_published' ? (window.PCCStatus ? window.PCCStatus.label('airline', LANG) : t('x.unverified')) : t('x.unverified');
       d.roundTrip = rt + '—';
     }
     return d;
@@ -2163,6 +2163,10 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
     else fee = { state: L0.txt === 'NP' ? 'not_published' : 'unverified', text: L0.txt === 'NP' ? T.np : T.nv };
     /* All public planner cards use the same fee presentation. */
     fee.plannerDisplay = unifiedFee(slug, ZF);
+    if (klmCheck(slug, ZF) && !fee.usd) {
+      fee.text = KLM_CHECK_TXT[LANG] || KLM_CHECK_TXT.en;
+      fee.checkLabel = fee.text;
+    }
     if (slug === 'turkish' && ZF && ZF.state === 'not_published' && window.PCCStatus) {
       fee.text = window.PCCStatus.label('airline', LANG);
     }
@@ -2240,10 +2244,114 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
         admin.push({ label: T.perm_q, html: '<span class="pcmp-unk">' + esc(T.perm_nv) + '</span>' + (cp ? ' · <a href="' + esc(cp) + '">' + esc(T.perm_see) + '</a>' : '') });
       }
     }
+    sgQuarantine(admin);
     var cmpOut = { slug: slug, name: airlineName(slug), head: head, ticket: ticket, fee: fee, cabin: cabin, vet: vet, admin: admin, modeExact: modeExact };
     if (st.mode === 'service') { cmpOut.sdRec = sdRec || null; cmpOut.sdTr = SDTR; }
     return cmpOut;
   }
+  /* Singapore AVS quarantine: shared by airline columns and the cargo screen. */
+  var SG_Q_TXT = {
+    "en": {
+      "title": "AVS quarantine (Singapore)",
+      "s1": "Schedule I: no quarantine if all veterinary conditions are met.",
+      "s2": "Schedule II: no quarantine if the personal exemption conditions are met; otherwise at least 10 days of home quarantine (smart collar: S${home}/day).",
+      "s3": "Schedule III: at least 30 days of quarantine at the AQC.",
+      "other": "Check the quarantine category of the country of departure.",
+      "aqc": "AQC rates for a 30-day quarantine (Schedule III): S${fan}/day with fan or S${air}/day air-conditioned, plus S${transport} transport. Total: S${min}–S${max}.",
+      "excluded": "Not included in the total for this departure country.",
+      "check": "To check"
+    },
+    "fr": {
+      "title": "Quarantaine AVS (Singapour)",
+      "s1": "Catégorie I : aucune quarantaine si toutes les conditions vétérinaires sont remplies.",
+      "s2": "Catégorie II : aucune quarantaine si les conditions d’exemption personnelle sont remplies ; sinon au moins 10 jours de quarantaine à domicile (collier connecté : S${home}/jour).",
+      "s3": "Catégorie III : au moins 30 jours de quarantaine à l’AQC.",
+      "other": "Vérifiez la catégorie de quarantaine du pays de départ.",
+      "aqc": "Tarifs AQC pour une quarantaine de 30 jours (catégorie III) : S${fan}/jour en salle ventilée ou S${air}/jour en salle climatisée, plus S${transport} de transport. Total : S${min}–S${max}.",
+      "excluded": "Non inclus dans le total pour ce pays de départ.",
+      "check": "À vérifier"
+    },
+    "es": {
+      "title": "Cuarentena AVS (Singapur)",
+      "s1": "Categoría I: sin cuarentena si se cumplen todas las condiciones veterinarias.",
+      "s2": "Categoría II: sin cuarentena si se cumplen las condiciones de exención personal; de lo contrario, al menos 10 días de cuarentena en casa (collar inteligente: S${home}/día).",
+      "s3": "Categoría III: al menos 30 días de cuarentena en el AQC.",
+      "other": "Compruebe la categoría de cuarentena del país de salida.",
+      "aqc": "Tarifas AQC para una cuarentena de 30 días (categoría III): S${fan}/día con ventilador o S${air}/día con aire acondicionado, más S${transport} de transporte. Total: S${min}–S${max}.",
+      "excluded": "No incluido en el total para este país de salida.",
+      "check": "Por verificar"
+    },
+    "de": {
+      "title": "AVS-Quarantäne (Singapur)",
+      "s1": "Kategorie I: keine Quarantäne, wenn alle Veterinärbedingungen erfüllt sind.",
+      "s2": "Kategorie II: keine Quarantäne, wenn die Bedingungen für die persönliche Ausnahme erfüllt sind; andernfalls mindestens 10 Tage Quarantäne zu Hause (intelligentes Halsband: S${home}/Tag).",
+      "s3": "Kategorie III: mindestens 30 Tage Quarantäne im AQC.",
+      "other": "Prüfen Sie die Quarantänekategorie des Abfluglandes.",
+      "aqc": "AQC-Tarife für 30 Tage Quarantäne (Kategorie III): S${fan}/Tag mit Ventilator oder S${air}/Tag mit Klimaanlage, zuzüglich S${transport} für den Transport. Gesamt: S${min}–S${max}.",
+      "excluded": "Für dieses Abflugland nicht in der Gesamtsumme enthalten.",
+      "check": "Zu prüfen"
+    },
+    "it": {
+      "title": "Quarantena AVS (Singapore)",
+      "s1": "Categoria I: nessuna quarantena se sono soddisfatte tutte le condizioni veterinarie.",
+      "s2": "Categoria II: nessuna quarantena se sono soddisfatte le condizioni di esenzione personale; altrimenti almeno 10 giorni di quarantena a domicilio (collare intelligente: S${home}/giorno).",
+      "s3": "Categoria III: almeno 30 giorni di quarantena presso l’AQC.",
+      "other": "Verificare la categoria di quarantena del paese di partenza.",
+      "aqc": "Tariffe AQC per una quarantena di 30 giorni (categoria III): S${fan}/giorno con ventilatore o S${air}/giorno con aria condizionata, più S${transport} di trasporto. Totale: S${min}–S${max}.",
+      "excluded": "Non incluso nel totale per questo paese di partenza.",
+      "check": "Da verificare"
+    },
+    "ja": {
+      "title": "AVS 検疫（シンガポール）",
+      "s1": "区分I：すべての獣医衛生条件を満たす場合、検疫は不要です。",
+      "s2": "区分II：個人輸入の免除条件を満たす場合、検疫は不要です。満たさない場合は、最低10日間の自宅検疫が必要です（スマート首輪：1日S${home}）。",
+      "s3": "区分III：AQCで最低30日間の検疫が必要です。",
+      "other": "出発国の検疫区分を確認してください。",
+      "aqc": "30日間のAQC検疫料金（区分III）：扇風機設備は1日S${fan}、冷房設備は1日S${air}、別途輸送費S${transport}。合計：S${min}–S${max}。",
+      "excluded": "この出発国の合計金額には含まれていません。",
+      "check": "要確認"
+    },
+    "ko": {
+      "title": "AVS 검역(싱가포르)",
+      "s1": "구분 I: 모든 수의학적 조건을 충족하면 검역이 필요 없습니다.",
+      "s2": "구분 II: 개인 반입 면제 조건을 충족하면 검역이 필요 없습니다. 그렇지 않으면 최소 10일간 자택 검역을 해야 합니다(스마트 목걸이: 1일 S${home}).",
+      "s3": "구분 III: AQC에서 최소 30일간 검역을 해야 합니다.",
+      "other": "출발 국가의 검역 구분을 확인하세요.",
+      "aqc": "30일 AQC 검역 요금(구분 III): 선풍기 시설은 1일 S${fan}, 냉방 시설은 1일 S${air}, 운송비 S${transport} 별도. 합계: S${min}–S${max}.",
+      "excluded": "이 출발 국가의 합계에는 포함되지 않습니다.",
+      "check": "확인 필요"
+    }
+  };
+  var KLM_CHECK_TXT = {"en":"To check","fr":"À vérifier","es":"Por verificar","de":"Zu prüfen","it":"Da verificare","ja":"要確認","ko":"확인 필요"};
+  function klmCheck(slug, z) { return slug === 'klm' && st.mode !== 'service' && (!z || z.state !== 'verified') && !(z && z.businessRule); }
+  function sgQuarantine(admin) {
+    var D = R.destinations && R.destinations[st.to];
+    if (st.to !== 'SG' || !D || !D.quarantine_fees || !D.schedules) return;
+    var oc = originCountry(st.from);
+    if (oc === 'HI') oc = 'US';
+    if (oc === 'SG') return;
+    var q = D.quarantine_fees, tq = SG_Q_TXT[LANG] || SG_Q_TXT.en;
+    var s1 = (D.schedules.schedule_I && D.schedules.schedule_I.countries) || [];
+    var s2 = (D.schedules.schedule_II && D.schedules.schedule_II.countries) || [];
+    var cat = s1.indexOf(oc) > -1 ? 'I' : s2.indexOf(oc) > -1 ? 'II' : oc ? 'III' : '';
+    var vars = { home: q.home_quarantine_collar_sgd_per_day, fan: q.aqc_fan_sgd_per_day, air: q.aqc_aircon_sgd_per_day, transport: q.aqc_transport_sgd, min: q.schedule_III_30d_min_sgd, max: q.schedule_III_30d_max_sgd };
+    var fmt = function (s) {
+      return esc(s.replace(/\{(\w+)\}/g, function (_, k) { return vars[k] != null ? String(vars[k]) : ''; })).replace(/\b(AVS|AQC)\b/g, '<span translate="no">$1</span>');
+    };
+    var applicable = cat === 'I' ? tq.s1 : cat === 'II' ? tq.s2 : cat === 'III' ? tq.s3 : tq.other;
+    var item = {
+      label: tq.title,
+      src: q.source,
+      info: cat !== 'III',
+      sgSchedule: cat,
+      html: '<span class="pcmp-sgq-rule">' + fmt(applicable) + '</span>' +
+        '<span class="pcmp-sgq-rates">' + fmt(tq.aqc) + '</span>' +
+        (cat !== 'III' ? '<span class="pcmp-sgq-note">' + fmt(tq.excluded) + '</span>' : ('<span class="pcmp-sgq-note">' + esc(rng(q.schedule_III_30d_min_usd, q.schedule_III_30d_max_usd)) + '</span>'))
+    };
+    if (cat === 'III') item.usd = [q.schedule_III_30d_min_usd, q.schedule_III_30d_max_usd];
+    admin.push(item);
+  }
+
   function compareHtml(cols, pool, CL, P, res) {
     var T = window.PCCCompare.labels(LANG);
     return window.PCCCompare.html({
@@ -2290,16 +2398,7 @@ var DPX = null;   /* pcc-departure-countries.json: countries each airline is doc
       if (!f || typeof f.usd !== 'number') return;
       admin.push({ label: f.label + (f.amount != null && f.currency ? ' (' + f.amount + ' ' + f.currency + ')' : ''), usd: [f.usd, f.usd], src: f.source });
     });
-    if (st.to === 'SG' && D && D.quarantine_fees && D.schedules) {
-      var s1 = (D.schedules.schedule_I && D.schedules.schedule_I.countries) || [];
-      var s2 = (D.schedules.schedule_II && D.schedules.schedule_II.countries) || [];
-      var qf = D.quarantine_fees;
-      if (oc && s1.indexOf(oc) === -1 && s2.indexOf(oc) === -1) {
-        admin.push({ label: 'AVS AQC 30-day quarantine (Schedule III, fan/aircon + S$75 transport)', usd: [qf.schedule_III_30d_min_usd, qf.schedule_III_30d_max_usd], orig: 'S$' + qf.schedule_III_30d_min_sgd + '–S$' + qf.schedule_III_30d_max_sgd, src: qf.source });
-      } else if (oc && s2.indexOf(oc) > -1) {
-        admin.push({ label: 'AVS quarantine (Schedule II)', text: '0 days if personal exemption met; else 10 days home quarantine (S$29/day)', src: qf.source });
-      }
-    }
+    sgQuarantine(admin);
     return { admin: admin, vet: vet };
   }
   function safeBase(PK) {
