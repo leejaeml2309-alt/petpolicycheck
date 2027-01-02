@@ -80,7 +80,7 @@
   if (!D.querySelector('link[href*="pcc-pro-stations.css"]')) {
     var lk = D.createElement('link');
     lk.rel = 'stylesheet';
-    lk.href = '/assets/css/pcc-pro-stations.css?v=20270102pub';
+    lk.href = '/assets/css/pcc-pro-stations.css?v=20270102rep';
     (D.head || H).appendChild(lk);
   }
 
@@ -111,6 +111,10 @@
       plColCost: 'Est. Cost',
       plColTransit: 'Transit Constraints',
       plRemove: 'Remove',
+      plStopIsDest: '{code} is the same as the destination airport. Choose a different transit hub.',
+      plStopIsOrigin: '{code} is the same as the departure airport. Choose a different transit hub.',
+      plStopDup: '{code} is already added as a transit hub.',
+      plNoScen: 'No saved scenario yet. Build a route and click “Save scenario”.',
       cmpTitle: 'Compare Pro — 5 Airlines & Advanced Filters',
       cmpSub: 'Compare up to 5 airlines simultaneously, filter by Cargo/AVIH, brachycephalic policy, and exact pet+carrier weight, then export a branded Client PDF.',
       cmpTeaser: 'Unlock 4–5 airline comparison, Cargo/AVIH & brachycephalic filters, exact weight filter, and branded Client PDF exports.',
@@ -187,6 +191,10 @@
       plColCost: 'Coût est.',
       plColTransit: 'Contraintes de transit',
       plRemove: 'Retirer',
+      plStopIsDest: '{code} est identique à l’aéroport de destination. Choisissez une autre escale.',
+      plStopIsOrigin: '{code} est identique à l’aéroport de départ. Choisissez une autre escale.',
+      plNoScen: 'Aucun scénario enregistré. Construisez un itinéraire puis cliquez sur « Enregistrer ce scénario ».',
+      plStopDup: '{code} est déjà ajouté comme escale.',
       cmpTitle: 'Compare Pro — 5 Compagnies & Filtres Avancés',
       cmpSub: 'Comparez jusqu’à 5 compagnies simultanément, filtrez par Cargo/AVIH, brachycéphales et poids exact animal+sac, et exportez un PDF Client.',
       cmpTeaser: 'Débloquez la comparaison à 4–5 compagnies, filtres Cargo/AVIH, brachycéphales, poids exact et l’export PDF Client.',
@@ -263,6 +271,10 @@
       plColCost: 'Coste est.',
       plColTransit: 'Restricciones de tránsito',
       plRemove: 'Quitar',
+      plStopIsDest: '{code} es el mismo aeropuerto de destino. Elige otra escala.',
+      plNoScen: 'Aún no hay escenarios guardados. Crea una ruta y pulsa «Guardar escenario».',
+      plStopIsOrigin: '{code} es el mismo aeropuerto de salida. Elige otra escala.',
+      plStopDup: '{code} ya está añadido como escala.',
       cmpTitle: 'Compare Pro — 5 Aerolíneas y Filtros Avanzados',
       cmpSub: 'Compara hasta 5 aerolíneas a la vez, filtra por Cargo/AVIH, braquicéfalos y peso exacto, y exporta un PDF Cliente.',
       cmpTeaser: 'Desbloquea comparación de 4–5 aerolíneas, filtros Cargo/AVIH, braquicéfalos, peso exacto y PDF Cliente.',
@@ -339,6 +351,10 @@
       plColCost: 'Costo stim.',
       plColTransit: 'Vincoli di transito',
       plRemove: 'Rimuovi',
+      plNoScen: 'Nessuno scenario salvato. Crea un itinerario e premi «Salva scenario».',
+      plStopIsDest: '{code} coincide con l’aeroporto di destinazione. Scegli un altro scalo.',
+      plStopIsOrigin: '{code} coincide con l’aeroporto di partenza. Scegli un altro scalo.',
+      plStopDup: '{code} è già stato aggiunto come scalo.',
       cmpTitle: 'Compare Pro — 5 Compagnie & Filtri Avanzati',
       cmpSub: 'Confronta fino a 5 compagnie, filtra per Cargo/AVIH, brachicefali e peso esatto, ed esporta un PDF Cliente.',
       cmpTeaser: 'Sblocca confronto 4–5 compagnie, filtri Cargo/AVIH, brachicefali, peso esatto ed export PDF Cliente.',
@@ -414,7 +430,11 @@
       plColLegs: 'Abschnitte',
       plColCost: 'Gesch. Kosten',
       plColTransit: 'Transit-Auflagen',
+      plNoScen: 'Noch kein gespeichertes Szenario. Erstellen Sie eine Route und klicken Sie auf „Szenario speichern“.',
       plRemove: 'Entfernen',
+      plStopIsDest: '{code} ist derselbe Flughafen wie das Ziel. Wählen Sie einen anderen Transit-Hub.',
+      plStopIsOrigin: '{code} ist derselbe Flughafen wie der Abflug. Wählen Sie einen anderen Transit-Hub.',
+      plStopDup: '{code} wurde bereits als Transit-Hub hinzugefügt.',
       cmpTitle: 'Compare Pro — 5 Airlines & Profi-Filter',
       cmpSub: 'Vergleichen Sie bis zu 5 Airlines gleichzeitig, filtern Sie nach Cargo/AVIH, Brachyzephalen und exaktem Gewicht + Kunden-PDF.',
       cmpTeaser: 'Schalten Sie 4–5 Airline-Vergleich, Cargo/AVIH- & Brachyzephalen-Filter, Gewichtsfilter und Kunden-PDF frei.',
@@ -489,8 +509,12 @@
       plColRoute: 'ルート',
       plColLegs: '区間数',
       plColCost: '概算費用',
+      plNoScen: '保存されたシナリオはまだありません。ルートを作成して「シナリオ保存」を押してください。',
       plColTransit: '乗継条件',
       plRemove: '削除',
+      plStopIsDest: '{code} は到着空港と同じです。別の乗継ハブを選んでください。',
+      plStopIsOrigin: '{code} は出発空港と同じです。別の乗継ハブを選んでください。',
+      plStopDup: '{code} はすでに乗継ハブとして追加されています。',
       cmpTitle: 'Compare Pro — 5社同時比較＆高度フィルター',
       cmpSub: '最大5社を同時比較。貨物/AVIH・短頭種規定・正確な総重量で絞り込み、クライアントPDFを出力します。',
       cmpTeaser: '4〜5社同時比較、貨物/AVIH・短頭種・総重量フィルター、クライアントPDF出力を解除します。',
@@ -564,9 +588,13 @@
       plScenHead: '저장된 경로 시나리오 비교',
       plColRoute: '경로',
       plColLegs: '구간',
+      plNoScen: '저장된 시나리오가 아직 없습니다. 경로를 만든 뒤 “시나리오 저장”을 누르세요.',
       plColCost: '예상 비용',
       plColTransit: '환승 유의사항',
       plRemove: '삭제',
+      plStopIsDest: '{code}은(는) 도착 공항과 같습니다. 다른 경유 허브를 선택하세요.',
+      plStopIsOrigin: '{code}은(는) 출발 공항과 같습니다. 다른 경유 허브를 선택하세요.',
+      plStopDup: '{code}은(는) 이미 경유 허브로 추가되어 있습니다.',
       cmpTitle: 'Compare Pro — 5개 항공사 비교 및 고급 필터',
       cmpSub: '최대 5개 항공사를 동시 비교하고, 화물/AVIH·단두종 규정·정확한 총중량으로 필터링한 뒤 PDF로 내보냅니다.',
       cmpTeaser: '4–5개 항공사 비교, 화물/AVIH·단두종·정확한 무게 필터 및 클라이언트 PDF 내보내기를 잠금 해제합니다.',
@@ -1298,12 +1326,9 @@
     var legs = [];
     var scenarios = [];
     try { scenarios = JSON.parse(localStorage.getItem('pcc_pro_pl_scenarios') || '[]') || []; } catch (e) { scenarios = []; }
-    if (!scenarios.length) {
-      scenarios = [
-        { id: 's1', route: 'JFK → CDG (Direct)', legs: 1, cost: '', transit: 'Direct flight · EU entry at CDG' },
-        { id: 's2', route: 'JFK → IST → CDG', legs: 2, cost: '', transit: '', transitHubs: ['IST'], transitEnd: 'CDG' }
-      ];
-    } else if (Array.isArray(scenarios)) {
+    /* 02/01/2027 (Marc GO 17:48): the 2 built-in sample scenarios are removed; only scenarios saved by the user are listed. */
+    if (!Array.isArray(scenarios)) scenarios = [];
+    if (scenarios.length) {
       var migratedScenarios = scenarios.map(migrateTransitScenario);
       if (migratedScenarios.some(function (sc, i) { return sc !== scenarios[i]; })) {
         scenarios = migratedScenarios;
@@ -1335,6 +1360,7 @@
         '<button type="button" class="pcc-pro-btn pcc-pro-btn--navy" id="pcc-pro-pl-save">' + esc(tr('plSaveScen')) + '</button>' +
         '<button type="button" class="pcc-pro-btn pcc-pro-btn--ghost" id="pcc-pro-pl-pdf">' + esc(tr('exportPdf')) + '</button>' +
       '</div>' +
+      '<p class="pcc-pro-stop-err" id="pcc-pro-pl-stoperr" role="alert" hidden></p>' +
       '<div class="pcc-pro-legs" id="pcc-pro-pl-legs"></div>' +
       '<div class="pcc-pro-card" style="margin-top:12px">' +
         '<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">' +
@@ -1389,6 +1415,10 @@
 
     function renderScenarios() {
       var tb = D.getElementById('pcc-pro-pl-scens');
+      if (!scenarios.length) {
+        tb.innerHTML = '<tr class="pcc-pro-scen-empty"><td colspan="5">' + esc(tr('plNoScen')) + '</td></tr>';
+        return;
+      }
       tb.innerHTML = scenarios.map(function (s, idx) {
         return '<tr>' +
           '<td data-label="' + esc(tr('plColRoute')) + '"><strong translate="no">' + esc(s.route) + '</strong></td>' +
@@ -1407,13 +1437,44 @@
       });
     }
 
+    function showStopErr(msg) {
+      var el = D.getElementById('pcc-pro-pl-stoperr');
+      if (!el) return;
+      el.textContent = msg || '';
+      el.hidden = !msg;
+    }
+    function apCode(v) { return String(v || '').trim().toUpperCase(); }
+
     D.getElementById('pcc-pro-pl-add').addEventListener('click', function () {
       var code = D.getElementById('pcc-pro-pl-hub').value;
       var hub = TRANSIT_HUBS.find(function (h) { return h.iata === code; });
-      if (hub && legs.length < 3) {
+      if (!hub) return;
+      /* 02/01/2027 (Marc GO 17:48): refuse a transit hub identical to the destination or the departure airport. */
+      var cur = currentFromTo();
+      if (apCode(hub.iata) === apCode(cur.to)) { showStopErr(tr('plStopIsDest', { code: hub.iata })); return; }
+      if (apCode(hub.iata) === apCode(cur.from)) { showStopErr(tr('plStopIsOrigin', { code: hub.iata })); return; }
+      if (legs.some(function (l) { return l.iata === hub.iata; })) { showStopErr(tr('plStopDup', { code: hub.iata })); return; }
+      showStopErr('');
+      if (legs.length < 3) {
         legs.push(hub);
         renderLegs();
       }
+    });
+    D.getElementById('pcc-pro-pl-hub').addEventListener('change', function () { showStopErr(''); });
+    /* If the public planner's departure/arrival changes, drop stops that became identical to it and say why. */
+    ['pl2-from', 'pl2-arr', 'pl2-to'].forEach(function (id) {
+      var el = D.getElementById(id);
+      if (!el) return;
+      el.addEventListener('change', function () {
+        var cur = currentFromTo(), bad = null, key = '';
+        legs = legs.filter(function (l) {
+          if (apCode(l.iata) === apCode(cur.to)) { bad = l.iata; key = 'plStopIsDest'; return false; }
+          if (apCode(l.iata) === apCode(cur.from)) { bad = l.iata; key = 'plStopIsOrigin'; return false; }
+          return true;
+        });
+        showStopErr(bad ? tr(key, { code: bad }) : '');
+        renderLegs();
+      });
     });
 
     D.getElementById('pcc-pro-pl-save').addEventListener('click', function () {
@@ -1572,16 +1633,69 @@
       data.forEach(function (a) { by[a.slug] = a; });
       var slugs = (window.PPCComparePro && window.PPCComparePro.getSelected) ? window.PPCComparePro.getSelected() : lastMatches.slice(0, 5).map(function (a) { return a.slug; });
       var rows = slugs.map(function (s) { return by[s]; }).filter(Boolean);
-      var tbl = '<table><thead><tr><th>Airline</th><th>Cabin Dims</th><th>Max Weight</th><th>Cabin Fee</th><th>Hold / Cargo (<span translate="no">AVIH</span>)</th><th>Brachycephalic</th></tr></thead><tbody>' +
-        rows.map(function (a) {
-          return '<tr><td><strong translate="no">' + esc(a.name) + '</strong></td>' +
-            '<td>' + esc(a.cabin_dims || a.dims || '—') + '</td>' +
-            '<td>' + esc(a.cabin_weight || a.weight || '—') + '</td>' +
-            '<td>' + esc(a.cabin_fee || a.fee || '—') + '</td>' +
-            '<td>' + esc(a.hold_cargo || a.cargo || '—') + '</td>' +
-            '<td>' + esc(a.brachycephalic || a.brachy || '—') + '</td></tr>';
-        }).join('') +
-        '</tbody></table>';
+      /* 02/01/2027 (Marc GO 17:48): the PDF used fields that do not exist in the comparator dataset
+         (dims is an array of objects -> "[object Object]"; fees/limits -> "—"). Read the values exactly as
+         displayed on the compare cards (localized, "Not listed — check airline" included); fall back to the
+         dataset text fields (size_text, weight_text, fee_text, hold_text, snub_text, verified_text). */
+      function uiT(key, fb) {
+        try {
+          var S = window.PPC_I18N && window.PPC_I18N.strings;
+          if (S && S[LANG] && S[LANG][key]) return S[LANG][key];
+          if (S && S.en && S.en[key]) return S.en[key];
+        } catch (e) {}
+        return fb;
+      }
+      function isCheckTxt(v) {
+        v = String(v || '').trim().toLowerCase();
+        return !v || /^(check with airline|to be confirmed with the airline|none)$/.test(v);
+      }
+      function dataText(a, field) {
+        var raw = a[field];
+        if (field === 'verified_text') return raw || uiT('compare.ui.notlisted', 'Not listed — check airline');
+        if (isCheckTxt(raw)) return uiT('compare.ui.notlisted', 'Not listed — check airline');
+        if (LANG === 'es') {
+          var pack = window.PPC_COMPARE_ES && window.PPC_COMPARE_ES[a.slug];
+          if (pack && pack[field]) return pack[field];
+        }
+        return String(raw);
+      }
+      var FIELDS = [
+        ['size_text', 'compare.ui.dims', 'Max cabin dimensions'],
+        ['weight_text', 'compare.ui.weight', 'Max weight (pet + carrier)'],
+        ['fee_text', 'compare.ui.fee', 'Cabin fee'],
+        ['hold_text', 'compare.ui.hold', 'Hold / Cargo'],
+        ['snub_text', 'compare.ui.snub', 'Snub-nosed / brachycephalic'],
+        ['verified_text', 'compare.ui.verified', 'Last verified']
+      ];
+      function cardOf(slug) {
+        var cols = D.querySelectorAll('article.cmp-col[data-slug]');
+        for (var i = 0; i < cols.length; i++) if (cols[i].getAttribute('data-slug') === slug) return cols[i];
+        return null;
+      }
+      var heads = null;
+      var body = rows.map(function (a) {
+        var card = cardOf(a.slug);
+        var vals = [], labels = [];
+        var lis = card ? card.querySelectorAll('ul.cmp-facts > li') : [];
+        if (lis.length >= FIELDS.length) {
+          for (var i = 0; i < FIELDS.length; i++) {
+            var k = lis[i].querySelector('.k'), v = lis[i].querySelector('.v');
+            labels.push(k ? k.textContent.trim() : uiT(FIELDS[i][1], FIELDS[i][2]));
+            vals.push(v ? v.textContent.trim() : dataText(a, FIELDS[i][0]));
+          }
+        } else {
+          FIELDS.forEach(function (f) { labels.push(uiT(f[1], f[2])); vals.push(dataText(a, f[0])); });
+        }
+        if (!heads) heads = labels;
+        var pill = card ? card.querySelector('.cmp-col__hd .cmp-pill') : null;
+        var cabin = pill ? pill.textContent.trim() : (a.cabin === 'yes' ? uiT('compare.ui.cabinYes', 'Cabin') : a.cabin === 'no' ? uiT('compare.ui.cabinNo', 'No cabin') : uiT('compare.ui.cabinCheck', 'Check airline'));
+        var nm = card && card.querySelector('.cmp-col__hd h2') ? card.querySelector('.cmp-col__hd h2').textContent.trim() : (a.name || a.short || a.slug);
+        return '<tr><td data-label="Airline"><strong translate="no">' + esc(nm) + '</strong><br><span>' + esc(cabin) + '</span></td>' +
+          vals.map(function (v, i) { return '<td data-label="' + esc(labels[i]) + '">' + esc(v) + '</td>'; }).join('') + '</tr>';
+      }).join('');
+      if (!heads) heads = FIELDS.map(function (f) { return uiT(f[1], f[2]); });
+      var tbl = '<table><thead><tr><th>Airline</th>' + heads.map(function (h) { return '<th>' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        body + '</tbody></table>';
       openBrandedPrint('Airline Pet Policy Comparison (' + rows.length + ' Airlines)', tbl);
     });
 
@@ -1982,13 +2096,16 @@
     if (!PRO_ENTRY) return '';
     if (/^\/passport\/?$/.test(clean)) return 'passport';
     if (/^\/crate-calculator\/?$/.test(clean)) return 'fit';
+    /* 02/01/2027 (Marc GO 17:48): Compare Pro & Planner Pro stations open their Pro entry too. */
+    if (/^\/airlines\/compare\/?$/.test(clean)) return 'compare';
+    if (/^\/planner\/?$/.test(clean)) return 'planner';
     return '';
   }
   function applyProEntry(kind) {
     if (!kind || D.getElementById('pcc-pro-entry')) return;
     var main = D.querySelector('main#main') || D.querySelector('main');
     if (!main) return;
-    var panel = D.getElementById(kind === 'fit' ? 'pcc-pro-fit' : 'pcc-pro-passport');
+    var panel = D.getElementById({ fit: 'pcc-pro-fit', passport: 'pcc-pro-passport', compare: 'pcc-pro-compare', planner: 'pcc-pro-planner' }[kind]);
     if (ACTIVE) {
       if (!panel) return;
       panel.classList.add('pcc-pro-entry-top');
@@ -1996,8 +2113,8 @@
       return;
     }
     if (panel && panel.classList.contains('pcc-pro-teaser')) panel.hidden = true;
-    var titleKey = kind === 'fit' ? 'fitTitle' : 'passTitle';
-    var teaserKey = kind === 'fit' ? 'fitTeaser' : 'passTeaser';
+    var titleKey = { fit: 'fitTitle', passport: 'passTitle', compare: 'cmpTitle', planner: 'plTitle' }[kind];
+    var teaserKey = { fit: 'fitTeaser', passport: 'passTeaser', compare: 'cmpTeaser', planner: 'plTeaser' }[kind];
     var sec = D.createElement('section');
     sec.id = 'pcc-pro-entry';
     sec.className = 'pcc-pro-panel pcc-pro-station pcc-pro-entry';
