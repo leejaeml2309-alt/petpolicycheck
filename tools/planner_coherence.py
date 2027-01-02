@@ -38,7 +38,8 @@ COH_JS = r"""() => {
     return {
       airline: nameEl ? nameEl.innerText.trim() : head.split('\n')[0].trim(),
       route_label: head,
-      direct: /Direct flight/i.test(head),
+      // A mixed round trip (« Outbound: direct flight · Return: 2 stops ... ») is a connecting itinerary.
+      direct: /Direct flight/i.test(head) && !/\d+ stops?\b/i.test(head),
       stops: /stop/i.test(head),
       unconfirmed: /Unconfirmed route/i.test(t),
       see_live: /See live price/i.test(t),
