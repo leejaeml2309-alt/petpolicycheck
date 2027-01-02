@@ -1,0 +1,215 @@
+/* pcc2-linem-charter.css — Série « Design des lignes PCC 2.0 » : ligne M « Military » (02/01/2027)
+   Modèle : ligne 8 (pcc2-line8-charter.css, PR #214) et chartes des lignes 1 à 7.
+   - Couleur de ligne : kaki de la roue militaire 3D de /military/ (cercles des 4 branches, fill #6b7449),
+     éclairci et saturé à teinte constante (~73°) en #94a555 pour porter le texte bleu marine (5,73:1).
+     (La ligne M du plan du métro ppc-metro.js est bleu nuit #0a2e5c, illisible avec du texte bleu marine.)
+   - Grands blocs de premier niveau : kaki #94a555, cadre doré #e8c468.
+   - Blocs imbriqués : sable #f6efe1.
+   - Une seule couleur de texte : bleu marine #0b2447.
+   - Infos importantes : rouge brique #962f24, sur sable ou fond clair.
+   - Boutons, pastilles et petits panneaux sombres : fond clair + texte bleu marine.
+   Portée : body.pcc2-lm (/military/, /military-pcs/, /veterans/, /k9/), 7 langues.
+   Ne touche pas le plan du métro, /hub/, le comparateur ni les autres lignes. */
+
+@media screen {
+
+/* ---------- 1. Grands blocs de premier niveau : kaki de la ligne M ---------- */
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main :is(
+  section.gcard, section.ppc-ticket, section.k9-lead, section#military-hub.pcc2-mil-hub-sec
+) {
+  background: #94a555 !important;
+  background-color: #94a555 !important;
+  background-image: none !important;
+  border: 2px solid #e8c468 !important;
+  border-radius: 12px !important;
+  clip-path: none !important;
+  box-shadow: none !important;
+  color: #0b2447 !important;
+}
+/* Cadres biseautés blanc/or de l'ancien skin (pseudo-éléments) : neutralisés, le cadre doré est porté par le bloc */
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main :is(
+  section.gcard, section.ppc-ticket, section.k9-lead, section#military-hub.pcc2-mil-hub-sec
+)::before,
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main :is(
+  section.gcard, section.ppc-ticket, section.k9-lead, section#military-hub.pcc2-mil-hub-sec
+)::after {
+  content: none !important;
+  display: none !important;
+}
+
+/* ---------- 2. Une seule couleur de texte bleu marine dans les blocs ---------- */
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main :is(
+  section.gcard, section.ppc-ticket, section.k9-lead, section#military-hub.pcc2-mil-hub-sec
+),
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main :is(
+  section.gcard, section.ppc-ticket, section.k9-lead, section#military-hub.pcc2-mil-hub-sec
+) *:not(svg):not(svg *):not(.cr80):not(.cr80 *):not(a.plink):not(a.plink *) {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* ---------- 3. Blocs imbriqués : sable #f6efe1 ---------- */
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main :is(
+  section.gcard, section.ppc-ticket, section.k9-lead
+) :is(
+  details, pre, table, blockquote, .ppc-ticket__head, .plink-callout, .woh-card, .woh-consent,
+  .woh-rules, .woh-note, .tablewrap, .note, .callout
+):not(.cr80):not(.cr80 *) {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  border-color: rgba(11, 36, 71, 0.35) !important;
+}
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main .ppc-ticket__head {
+  border-radius: 8px;
+}
+/* Halls M1–M4 du hub militaire : panneaux imbriqués dans le grand bloc kaki → sable */
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main section#military-hub article.pcc2-mil-hall {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  border: 2px solid #e8c468 !important;
+  border-radius: 10px !important;
+  clip-path: none !important;
+}
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main section#military-hub article.pcc2-mil-hall::before,
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main section#military-hub article.pcc2-mil-hall::after {
+  content: none !important;
+  display: none !important;
+}
+/* Liens de station dans les halls : fond clair */
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main section#military-hub .pcc2-mil-hall__list a {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border: 1px solid rgba(11, 36, 71, 0.35) !important;
+  clip-path: none !important;
+  border-radius: 6px !important;
+}
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main section#military-hub .pcc2-mil-hall__list a:hover,
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main section#military-hub .pcc2-mil-hall__list a:focus-visible {
+  background: #f6efe1 !important;
+  border-color: #0b2447 !important;
+}
+
+/* ---------- 4. Boutons, pastilles, champs : fond clair + bleu marine ---------- */
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main :is(
+  a.btn, button, .btn, .mode-sw button, .sec-eyebrow, .pcc2-mil-hall__code, .pcc2-mil-hall__dot
+):not(.cr80 *):not(header.tp-hero *):not(section.growth-hero *) {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  border: 2px solid #0b2447 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  box-shadow: none !important;
+}
+/* Pastilles numérotées des halls : rondes, fond blanc, chiffre bleu marine */
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main .pcc2-mil-hall__dot {
+  background: #ffffff !important;
+  background-color: #ffffff !important;
+  border: 1.5px solid #0b2447 !important;
+}
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main .pcc2-mil-hall__code {
+  clip-path: none !important;
+  border-radius: 4px !important;
+}
+/* Champs de saisie : blanc, texte bleu marine */
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main :is(input, select, textarea):not(.cr80 *) {
+  background-color: #ffffff !important;
+  border-color: rgba(11, 36, 71, 0.55) !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main :is(input, textarea)::placeholder {
+  color: #3b4a66 !important;
+  -webkit-text-fill-color: #3b4a66 !important;
+}
+
+/* ---------- 5. Infos importantes : rouge brique #962f24 sur fond clair ---------- */
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main :is(
+  .err, .warn, .warning, [role="alert"], mark
+):not(.cr80 *) {
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+}
+
+/* ---------- 6. Barres de pastilles mobiles : une seule ligne défilante ---------- */
+@media (max-width: 900px) {
+  html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main :is(.mode-sw, [role="tablist"], .pcc-pro-stats) {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    justify-content: flex-start !important;
+  }
+  html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main :is(.mode-sw, [role="tablist"], .pcc-pro-stats) > * {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+}
+
+
+/* ---------- 7. Correctifs après première capture (02/01/2027) ---------- */
+/* En-têtes sombres du tableau K9 : fond sable + texte bleu marine */
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main table :is(th, thead, thead tr) {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border-color: rgba(11, 36, 71, 0.35) !important;
+}
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main table :is(th, thead) * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+/* Vignettes sombres du mur des héros : fond sable, texte et pictogramme bleu marine */
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main .woh-card .woh-card__media {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+}
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main .woh-card .woh-card__media,
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main .woh-card .woh-card__media *:not(svg):not(svg *) {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main .woh-card .woh-card__media svg {
+  color: #0b2447 !important;
+  stroke: #0b2447 !important;
+}
+/* Bouton « Civilian terminal » de l'en-tête du hub : fond clair + texte bleu marine */
+html:root:root:root:root body.pcc2-lm.pcc2-mil main#main#main#main header.tp-hero a.tp-ghost,
+html:root:root:root:root body.pcc2-lm.pcc2-mil main#main#main#main header.tp-hero a.tp-ghost * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root:root:root:root body.pcc2-lm.pcc2-mil main#main#main#main header.tp-hero a.tp-ghost::after {
+  background: #f6efe1 !important;
+}
+/* Pastilles d'en-tête sombres (Veterans, K9) posées sur le fond nuit : kaki de la ligne + bleu marine */
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main section.growth-hero .sec-eyebrow,
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main section.growth-hero .sec-eyebrow * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main section.growth-hero .sec-eyebrow {
+  background: #94a555 !important;
+  background-color: #94a555 !important;
+  border-color: #e8c468 !important;
+}
+
+
+/* Pictogramme de la pastille d'en-tête : plus de carré bleu nuit sur le kaki */
+html:root:root:root:root body.pcc2-lm.pcc2-lm main#main#main#main section.growth-hero .sec-eyebrow .pst {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+
+
+
+}
