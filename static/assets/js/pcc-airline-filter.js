@@ -39,9 +39,12 @@
   }
   function cabinState(slug, a, ctx) {
     if (ctx && ctx.route && ctx.route.cabin_into === false) return 'no';
+    if (slug === 'ana') return 'no';
     if (!a) return 'unverified';
     if (ctx && ctx.route && ctx.route.cabin_into === false) return 'no';
     if (a.cabin === 'no') return 'no';
+    /* ANA: pets travel in the hold on both international and Japan domestic flights. */
+    if (slug === 'ana') return 'no';
     if (slug === 'american' && ctx) {
       var oc = ctx.originCountry === 'HI' ? 'US' : ctx.originCountry, dc = ctx.destCountry;
       if (!oc || !dc) return 'unverified';
@@ -120,7 +123,20 @@
     'alaska': function (o, d, c) { return isHI(o, c.from) && isHI(d, c.toIata) ? ['wholly within the state of hawaii'] : ['all routes where cabin pets are allowed']; },
     'hawaiian': function (o, d, c) { return isHI(o, c.from) && isHI(d, c.toIata) ? ['wholly within the state of hawaii'] : ['all routes where cabin pets are allowed']; },
     'american': function (o, d) { return AMER[o] && AMER[d] ? ['within and between the united states and canada, mexico'] : null; },
-    'ana': function (o, d) { return ASIA[o] && ASIA[d] ? ['within one area'] : ['across two areas']; },
+    'ana': function (o, d, c) {
+      c = c || {};
+      if (o === 'JP' && d === 'JP') {
+        var a = c.from, b = c.toIata;
+        var reduced = ["HND-HAC", "FUK-TSJ", "FUK-FUJ", "FUK-KMI", "NGS-TSJ", "NGS-IKI", "NGS-FUJ", "OKA-MMY", "OKA-ISG", "OKA-OKE", "OKA-ASJ", "KOJ-TNE", "KOJ-KUM", "KOJ-KKX", "KOJ-OKE", "KOJ-RNJ", "KOJ-ASJ", "KOJ-TKN", "ASJ-KKX", "ASJ-TKN", "ASJ-RNJ", "TKN-OKE", "KMJ-AXJ", "MMY-ISG"], hokkaido = 'CTS OKD AKJ MMB WKJ OBO HKD KUH SHB'.split(' ');
+        if (a && b && (reduced.indexOf(a + '-' + b) > -1 || reduced.indexOf(b + '-' + a) > -1 || (hokkaido.indexOf(a) > -1 && hokkaido.indexOf(b) > -1))) return ['japan domestic reduced'];
+        return ['japan domestic standard'];
+      }
+      var areas = {"1":"US HI CA MX BR CO CR AR BO CL EC GY PE PY SR UY VE GT BZ HN NI PA SV BS BB CU DM DO GD HT JM KN LC VC TT AG","2":"AE AT BE CH DE ES FR GB GR IE IT MA NL PT TR ZA SA QA IL JO EG KE OM BH KW AD AL BA BG BY CY CZ DK EE FI FO HR HU IS LI LT LU LV MC MD ME MK MT NO PL RO RS SE SI SK SM UA XK DZ AO BF BI BJ BW CD CF CG CI CM CV DJ ER ET GA GH GM GN GQ GW LR LS LY MG ML MR MU MW MZ NA NE NG RW SC SD SL SN SO SS SZ TD TG TN TZ UG ZM ZW YE IQ IR LB PS SY","3":"AU HK IN JP KR NZ PH SG TH TW MY VN ID KH MM LA CN BD BT BN MV NP LK PK AF KZ KG TJ TM UZ MN FJ PG NC PF WS TO VU SB NU"};
+      var find = function (cc) { for (var k in areas) if ((' ' + areas[k] + ' ').indexOf(' ' + cc + ' ') > -1) return k; return null; };
+      var ao = find(o), ad = find(d);
+      if (!ao || !ad) return null;
+      return ao === ad ? ['within one area'] : ['across two areas'];
+    },
     'avelo': function (o, d) { return o === d && o === 'US' ? ['domestic flights'] : null; },
     'delta': function (o, d) { return (o === 'US' || o === 'HI' || o === 'CA') && (d === 'US' || d === 'HI' || d === 'CA') ? ['u.s./canada/puerto rico'] : ['international']; },
     'jetblue': function () { return ['routes where jetblue accepts pets']; },

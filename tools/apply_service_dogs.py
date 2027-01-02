@@ -373,6 +373,10 @@ def render_block(rec: dict, lang: str) -> str:
         limits_val = " · ".join(lim_parts)
 
         fees_val = f'<strong>{html.escape(L["free"])}</strong>'
+        if rec.get("fees_label"):
+            fees_val = f'<strong class="ana-important">{render_value(rec["fees"], lang)}</strong>'
+        if rec.get("psychiatric_service_dogs_note"):
+            psd_val = render_value(rec["psychiatric_service_dogs_note"], lang)
         tr = rec.get("trainee_dogs")
         if tr == "not_accepted":
             trainee_val = html.escape(L["trainee_no"])
@@ -408,7 +412,7 @@ def render_block(rec: dict, lang: str) -> str:
         (L["r_notice"], notice_val),
         (L["r_docs"], docs_val),
         (L["r_limits"], limits_val),
-        (L["r_fees"], fees_val),
+        (translated_value(rec["fees_label"], lang) if rec.get("fees_label") else L["r_fees"], fees_val),
         (L["r_trainee"], trainee_val),
         (L["r_countries"], cr_val),
         (L["r_source"], src_val),

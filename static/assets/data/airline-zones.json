@@ -605,17 +605,17 @@
           "scope": "cabin",
           "type": "cabin_banned",
           "status": "verified",
-          "source_url": "https://www.ana.co.jp/en/jp/guide/reservation/support/international/pets/",
-          "read_at": "2026-12-15 12:05 KST",
-          "official_quote": "Customers who will be entering the United Kingdom, Hong Kong, or Australia*1 cannot check in their pets at the airport.",
-          "note": "La page ANA décrit le transport en soute ; la fiche indique « cabin: no »."
+          "source_url": "https://www.ana.co.jp/en/us/travel-information/pet-policy/",
+          "read_at": "2027-01-02 09:30 KST",
+          "official_quote": "Mammals | ○ | × ; Birds | ○ | × (Classification | Accepted | Carry on)",
+          "note": "Les pages officielles ANA internationale et nationale indiquent que les mammifères et les oiseaux ne sont pas acceptés en cabine."
         },
         {
           "zone": "United Kingdom, Hong Kong, Australia (entering): cargo agent required",
           "scope": "hold",
           "type": "cargo_only",
           "status": "verified",
-          "source_url": "https://www.ana.co.jp/en/jp/guide/reservation/support/international/pets/",
+          "source_url": "https://www.ana.co.jp/en/us/travel-information/pet-policy/",
           "read_at": "2026-12-15 12:05 KST",
           "official_quote": "Customers who will be entering the United Kingdom, Hong Kong, or Australia*1 cannot check in their pets at the airport. You will need to contact a cargo agent regarding transport of pets as cargo."
         }
@@ -630,8 +630,8 @@
             "Across two areas (e.g. Haneda-Los Angeles)"
           ],
           "status": "verified",
-          "source_url": "https://www.ana.co.jp/en/jp/guide/reservation/support/international/pets/",
-          "read_at": "2026-11-07",
+          "source_url": "https://www.ana.co.jp/en/us/travel-information/pet-policy/",
+          "read_at": "2027-01-02 09:30 KST",
           "official_quote": "across two areas (e.g. Haneda-Los Angeles) JPY 40,000 / USD 400 / CAD 400 / EUR 300",
           "note": "Fiche vérifiée le 07/11/2026. Per cage, international."
         },
@@ -644,9 +644,35 @@
             "Within one area (e.g. Asia incl. Japan-Korea)"
           ],
           "status": "verified",
-          "source_url": "https://www.ana.co.jp/en/jp/guide/reservation/support/international/pets/",
-          "read_at": "2026-11-07",
+          "source_url": "https://www.ana.co.jp/en/us/travel-information/pet-policy/",
+          "read_at": "2027-01-02 09:30 KST",
           "official_quote": "within one area (e.g. Asia incl. Japan-Korea) JPY 25,000 / USD 250 / CAD 250 / EUR 200"
+        },
+        {
+          "service": "checked baggage in the hold",
+          "amount": 6600,
+          "currency": "JPY",
+          "per": "one way",
+          "zones": [
+            "Japan domestic standard"
+          ],
+          "status": "verified",
+          "source_url": "https://www.ana.co.jp/en/us/guide/plan/fare/domestic/fees-list/",
+          "read_at": "2027-01-02 09:30 KST",
+          "official_quote": "All domestic routes (Excluding certain routes) | JPY 6,600 ; Certain routes*1 | JPY 4,400"
+        },
+        {
+          "service": "checked baggage in the hold",
+          "amount": 4400,
+          "currency": "JPY",
+          "per": "one way",
+          "zones": [
+            "Japan domestic reduced"
+          ],
+          "status": "verified",
+          "source_url": "https://www.ana.co.jp/en/us/guide/plan/fare/domestic/fees-list/",
+          "read_at": "2027-01-02 09:30 KST",
+          "official_quote": "All domestic routes (Excluding certain routes) | JPY 6,600 ; Certain routes*1 | JPY 4,400"
         }
       ]
     },

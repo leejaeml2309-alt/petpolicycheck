@@ -246,16 +246,16 @@
     "ana": {
       "name": "ANA (All Nippon Airways)",
       "business": {
-        "value": null,
-        "status": "non vérifié"
+        "value": "not_accepted",
+        "status": "verified"
       },
       "first": {
-        "value": null,
-        "status": "non vérifié"
+        "value": "not_accepted",
+        "status": "verified"
       },
       "source": "https://www.ana.co.jp/en/us/travel-information/pet-policy/",
-      "checked_at": "2026-12-15 12:05 KST",
-      "note": "Page lue : « On ANA-operated flights, pets are accepted in the cargo room when traveling on the same flight as their owner. » La page ne dit pas explicitement que la cabine est interdite aux chiens et chats → doute réel, non vérifié (pas déduit).",
+      "checked_at": "2027-01-02 09:30 KST",
+      "note": "Le tableau officiel ANA indique que les mammifères et les oiseaux ne sont pas acceptés en cabine ; ils voyagent en soute.",
       "public_note": null
     },
     "emirates": {

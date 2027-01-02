@@ -1,5 +1,93 @@
 /* pcc-text-i18n 15/12/2026 — display translations of English data strings (planner + Pet Desk). Source: desk-i18n.json where present, faithful translations otherwise. Presentation only. */
 window.PCC_TEXT_I18N = {
+  "International: between two areas: JPY 40,000 / USD 400 / CAD 400 / EUR 300; International: within one area: JPY 25,000 / USD 250 / CAD 250 / EUR 200; Japan domestic (tax included): JPY 6,600 (4,400 JPY on certain routes). Per crate, one way.": {
+    "fr": "International : entre deux zones: JPY 40,000 / USD 400 / CAD 400 / EUR 300; International : dans une même zone: JPY 25,000 / USD 250 / CAD 250 / EUR 200; Vols intérieurs au Japon (taxes incluses): JPY 6,600 (4,400 JPY sur certaines lignes). Par cage, aller simple.",
+    "es": "Internacional: entre dos áreas: JPY 40,000 / USD 400 / CAD 400 / EUR 300; Internacional: dentro de una misma área: JPY 25,000 / USD 250 / CAD 250 / EUR 200; Nacional en Japón (impuestos incluidos): JPY 6,600 (4,400 JPY en ciertas rutas). Por jaula, solo ida.",
+    "de": "International: zwischen zwei Gebieten: JPY 40,000 / USD 400 / CAD 400 / EUR 300; International: innerhalb eines Gebiets: JPY 25,000 / USD 250 / CAD 250 / EUR 200; Inlandsflüge in Japan (inkl. Steuern): JPY 6,600 (4,400 JPY auf bestimmten Strecken). Pro Transportbox, einfache Strecke.",
+    "it": "Internazionale: tra due aree: JPY 40,000 / USD 400 / CAD 400 / EUR 300; Internazionale: all’interno di un’area: JPY 25,000 / USD 250 / CAD 250 / EUR 200; Voli nazionali in Giappone (tasse incluse): JPY 6,600 (4,400 JPY su alcune rotte). Per gabbia, sola andata.",
+    "ja": "国際線：異なる2エリア間: JPY 40,000 / USD 400 / CAD 400 / EUR 300; 国際線：同一エリア内: JPY 25,000 / USD 250 / CAD 250 / EUR 200; 日本国内線（税込）: JPY 6,600 (4,400 JPY 一部路線). ケージ1個・片道あたり。",
+    "ko": "국제선: 서로 다른 두 구역 간: JPY 40,000 / USD 400 / CAD 400 / EUR 300; 국제선: 같은 구역 내: JPY 25,000 / USD 250 / CAD 250 / EUR 200; 일본 국내선(세금 포함): JPY 6,600 (4,400 JPY 일부 노선). 케이지당 편도."
+  },
+  "No pets in the cabin (international and Japan domestic). Checked hold only on ANA-operated flights: USD 400 per cage across areas, USD 250 within one area; Japan domestic JPY 6,600 (JPY 4,400 on certain routes), per crate, one way.": {
+    "fr": "Aucun animal en cabine (vols internationaux et intérieurs au Japon). Soute uniquement sur les vols opérés par ANA : 400 USD par cage entre deux zones, 250 USD dans une même zone ; vols intérieurs au Japon 6 600 JPY (4 400 JPY sur certaines lignes), par cage et par trajet.",
+    "es": "Sin mascotas en cabina (vuelos internacionales y nacionales de Japón). Bodega solo en vuelos operados por ANA: USD 400 por jaula entre áreas, USD 250 dentro de un área; vuelos nacionales de Japón JPY 6,600 (JPY 4,400 en ciertas rutas), por jaula y trayecto.",
+    "de": "Keine Haustiere in der Kabine (international und innerhalb Japans). Frachtraum nur auf Flügen von ANA: 400 USD pro Transportbox zwischen zwei Gebieten, 250 USD innerhalb eines Gebiets; Inlandsflüge in Japan 6.600 JPY (4.400 JPY auf bestimmten Strecken), pro Transportbox und einfache Strecke.",
+    "it": "Nessun animale in cabina (voli internazionali e nazionali in Giappone). Stiva solo su voli operati da ANA: 400 USD per gabbia tra aree diverse, 250 USD all’interno di un’area; voli nazionali in Giappone 6.600 JPY (4.400 JPY su alcune rotte), per gabbia e sola andata.",
+    "ja": "客室へのペット同伴は不可（国際線・日本国内線）。ANA運航便の貨物室のみ：異なるエリア間はケージ1個あたり400 USD、同一エリア内は250 USD。日本国内線は6,600 JPY（一部路線は4,400 JPY）。いずれもケージ1個・片道あたり。",
+    "ko": "기내 반려동물 반입 불가(국제선 및 일본 국내선). ANA 운항편의 화물칸 운송만 가능: 구역 간 케이지당 USD 400, 같은 구역 내 USD 250; 일본 국내선 JPY 6,600(일부 노선 JPY 4,400), 케이지당 편도."
+  },
+  "No — not on international or Japan domestic flights": {
+    "fr": "Non — ni sur les vols internationaux, ni sur les vols intérieurs au Japon",
+    "es": "No, ni en vuelos internacionales ni en vuelos nacionales de Japón",
+    "de": "Nein — weder auf internationalen Flügen noch auf Inlandsflügen in Japan",
+    "it": "No — né sui voli internazionali né sui voli nazionali in Giappone",
+    "ja": "不可 — 国際線・日本国内線とも",
+    "ko": "불가 — 국제선 및 일본 국내선 모두 불가"
+  },
+  "Domesticated mammals and birds in good health; no birds of prey": {
+    "fr": "Mammifères et oiseaux domestiques en bonne santé ; rapaces refusés",
+    "es": "Mamíferos y aves domésticos con buena salud; no se aceptan aves rapaces",
+    "de": "Gesunde domestizierte Säugetiere und Vögel; keine Greifvögel",
+    "it": "Mammiferi e uccelli domestici in buona salute; uccelli rapaci esclusi",
+    "ja": "健康な愛玩用の哺乳類と鳥類。猛禽類は不可",
+    "ko": "건강 상태가 좋은 가축·애완용 포유류 및 조류; 맹금류 불가"
+  },
+  "Hold only: up to 45 kg (99 lb), pet + crate; cage sides must not total 292 cm (115 in)": {
+    "fr": "Soute uniquement : jusqu’à 45 kg (99 lb) avec la cage ; somme des trois dimensions inférieure à 292 cm (115 in)",
+    "es": "Solo bodega: hasta 45 kg (99 lb) con la jaula; la suma de los tres lados no debe ser de 292 cm (115 in)",
+    "de": "Nur Frachtraum: bis 45 kg (99 lb) mit Transportbox; Summe der drei Seiten unter 292 cm (115 in)",
+    "it": "Solo stiva: fino a 45 kg (99 lb) con la gabbia; somma dei tre lati inferiore a 292 cm (115 in)",
+    "ja": "貨物室のみ：ペットとケージの合計45 kg（99 lb）まで。ケージの3辺合計は292 cm（115 in）未満",
+    "ko": "화물칸 전용: 반려동물과 케이지 합계 최대 45 kg(99 lb); 케이지 세 변의 합이 292 cm(115 in) 미만이어야 함"
+  },
+  "No short-nosed dog breeds from 1 May to 31 October": {
+    "fr": "Pas de chiens à museau court du 1er mai au 31 octobre",
+    "es": "No se aceptan perros de hocico corto del 1 de mayo al 31 de octubre",
+    "de": "Keine kurznasigen Hunde vom 1. Mai bis 31. Oktober",
+    "it": "Nessun cane con muso corto dal 1° maggio al 31 ottobre",
+    "ja": "5月1日～10月31日は短頭種の犬を輸送しません",
+    "ko": "5월 1일~10월 31일 단두종 개 운송 불가"
+  },
+  "Entering the UK, Hong Kong or Australia: cargo agent required. Pets cannot enter or leave through Perth Airport.": {
+    "fr": "Entrée au Royaume-Uni, à Hong Kong ou en Australie : agent de fret obligatoire. Entrée et sortie des animaux impossibles par l’aéroport de Perth.",
+    "es": "Entrada en el Reino Unido, Hong Kong o Australia: se requiere un agente de carga. No se permite entrar ni salir con mascotas por el aeropuerto de Perth.",
+    "de": "Einreise nach Großbritannien, Hongkong oder Australien: Frachtagent erforderlich. Ein- und Ausreise mit Haustieren über den Flughafen Perth nicht möglich.",
+    "it": "Ingresso nel Regno Unito, a Hong Kong o in Australia: necessario un agente cargo. Non è possibile entrare o uscire con animali tramite l’aeroporto di Perth.",
+    "ja": "英国、香港、オーストラリアへ入国する場合は貨物代理店が必要です。パース空港からのペットの出入国はできません。",
+    "ko": "영국, 홍콩, 호주 입국 시 화물 대리점 필요. 퍼스 공항을 통한 반려동물 입출국 불가."
+  },
+  "Certified assistance dogs: free in the cabin on all routes": {
+    "fr": "Chiens d’assistance certifiés : gratuits en cabine sur toutes les lignes",
+    "es": "Perros de asistencia certificados: gratis en cabina en todas las rutas",
+    "de": "Zertifizierte Assistenzhunde: auf allen Strecken kostenlos in der Kabine",
+    "it": "Cani da assistenza certificati: gratis in cabina su tutte le rotte",
+    "ja": "認定補助犬：全路線で客室無料",
+    "ko": "인증된 보조견: 모든 노선에서 기내 무료"
+  },
+  "Checked 2 Jan 2027": {
+    "fr": "Vérifié le 2 janv. 2027",
+    "es": "Verificado el 2 ene 2027",
+    "de": "Geprüft am 2. Januar 2027",
+    "it": "Verificato il 2 gen 2027",
+    "ja": "2027年1月2日確認",
+    "ko": "2027년 1월 2일 확인"
+  },
+  "Japan domestic standard": {
+    "fr": "Vols intérieurs au Japon (taxes incluses)",
+    "es": "Nacional en Japón (impuestos incluidos)",
+    "de": "Inlandsflüge in Japan (inkl. Steuern)",
+    "it": "Voli nazionali in Giappone (tasse incluse)",
+    "ja": "日本国内線（税込）",
+    "ko": "일본 국내선(세금 포함)"
+  },
+  "Japan domestic reduced": {
+    "fr": "Vols intérieurs au Japon — certaines lignes (taxes incluses)",
+    "es": "Nacional en Japón — ciertas rutas (impuestos incluidos)",
+    "de": "Inlandsflüge in Japan — bestimmte Strecken (inkl. Steuern)",
+    "it": "Voli nazionali in Giappone — alcune rotte (tasse incluse)",
+    "ja": "日本国内線 — 一部路線（税込）",
+    "ko": "일본 국내선 — 일부 노선 (세금 포함)"
+  },
   "No published weight limit: only the carrier size counts": {
     "fr": "Aucune limite de poids publiée : seule la taille du sac compte",
     "es": "No hay límite de peso publicado: solo cuenta el tamaño de la transportadora",

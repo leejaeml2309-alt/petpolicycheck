@@ -32,7 +32,10 @@
   "72 hours before departure": "72 heures avant le départ",
   "Ordinary pet transport is suspended, EXCEPT trained assistance/service dogs (ADI/IGDF accredited, or US DOT 14 CFR Part 382 on US flights). UK Animal Reception Centre pre-clearance required on arrivals into the UK.": "Le transport ordinaire d’animaux de compagnie est suspendu, À L’EXCEPTION des chiens d’assistance dressés (agréés ADI/IGDF, ou conformément à [[US DOT 14 CFR Part 382]] sur les vols US). Une préautorisation du centre d’accueil des animaux du Royaume-Uni est obligatoire pour les arrivées au Royaume-Uni.",
   "Not applicable (ceased operations 2 May 2026)": "Sans objet (activité cessée le 2 mai 2026)",
-  "7 days (168h) before departure": "7 jours (168 h) avant le départ"
+  "7 days (168h) before departure": "7 jours (168 h) avant le départ",
+  "Free in the cabin for eligible assistance dogs only — not for ordinary pets": "Gratuit en cabine uniquement pour les chiens d’assistance admis — pas pour les animaux de compagnie",
+  "Assistance dog fees": "Tarif des chiens d’assistance",
+  "Cabin possible only on flights to or from the U.S., Canada and Mexico, subject to conditions": "Cabine possible uniquement sur les vols à destination ou en provenance des États-Unis, du Canada et du Mexique, sous conditions"
  },
  "es": {
   "Airline special assistance / service dog request form": "Formulario de solicitud de asistencia especial / perro de asistencia de la aerolínea",
@@ -67,7 +70,10 @@
   "72 hours before departure": "72 horas antes de la salida",
   "Ordinary pet transport is suspended, EXCEPT trained assistance/service dogs (ADI/IGDF accredited, or US DOT 14 CFR Part 382 on US flights). UK Animal Reception Centre pre-clearance required on arrivals into the UK.": "El transporte habitual de mascotas está suspendido, EXCEPTO para los perros de asistencia adiestrados (acreditados por ADI/IGDF, o conforme a [[US DOT 14 CFR Part 382]] en vuelos a o desde EE. UU.). Se requiere autorización previa del centro de recepción de animales del Reino Unido para las llegadas a este país.",
   "Not applicable (ceased operations 2 May 2026)": "No aplicable (actividad cesada el 2 de mayo de 2026)",
-  "7 days (168h) before departure": "7 días (168 h) antes de la salida"
+  "7 days (168h) before departure": "7 días (168 h) antes de la salida",
+  "Free in the cabin for eligible assistance dogs only — not for ordinary pets": "Gratis en cabina solo para perros de asistencia admitidos; no para mascotas comunes",
+  "Assistance dog fees": "Tarifas para perros de asistencia",
+  "Cabin possible only on flights to or from the U.S., Canada and Mexico, subject to conditions": "Cabina posible solo en vuelos hacia o desde EE. UU., Canadá y México, bajo ciertas condiciones"
  },
  "de": {
   "Airline special assistance / service dog request form": "Antragsformular der Fluggesellschaft für besondere Hilfe / Assistenzhunde",
@@ -102,7 +108,10 @@
   "72 hours before departure": "72 Stunden vor Abflug",
   "Ordinary pet transport is suspended, EXCEPT trained assistance/service dogs (ADI/IGDF accredited, or US DOT 14 CFR Part 382 on US flights). UK Animal Reception Centre pre-clearance required on arrivals into the UK.": "Die gewöhnliche Beförderung von Haustieren ist ausgesetzt, MIT AUSNAHME ausgebildeter Assistenzhunde (akkreditiert durch ADI/IGDF oder gemäß [[US DOT 14 CFR Part 382]] auf US-Flügen). Bei Ankunft im Vereinigten Königreich ist eine Vorabgenehmigung des dortigen Tierempfangszentrums erforderlich.",
   "Not applicable (ceased operations 2 May 2026)": "Nicht zutreffend (Betrieb am 2. Mai 2026 eingestellt)",
-  "7 days (168h) before departure": "7 Tage (168 Stunden) vor Abflug"
+  "7 days (168h) before departure": "7 Tage (168 Stunden) vor Abflug",
+  "Free in the cabin for eligible assistance dogs only — not for ordinary pets": "Nur für berechtigte Assistenzhunde kostenlos in der Kabine — nicht für gewöhnliche Haustiere",
+  "Assistance dog fees": "Gebühren für Assistenzhunde",
+  "Cabin possible only on flights to or from the U.S., Canada and Mexico, subject to conditions": "Kabine nur auf Flügen in die oder aus den USA, Kanada und Mexiko unter Bedingungen möglich"
  },
  "it": {
   "Airline special assistance / service dog request form": "Modulo della compagnia per richiedere assistenza speciale / il trasporto di un cane da assistenza",
@@ -137,7 +146,10 @@
   "72 hours before departure": "72 ore prima della partenza",
   "Ordinary pet transport is suspended, EXCEPT trained assistance/service dogs (ADI/IGDF accredited, or US DOT 14 CFR Part 382 on US flights). UK Animal Reception Centre pre-clearance required on arrivals into the UK.": "Il trasporto ordinario di animali domestici è sospeso, A ECCEZIONE dei cani da assistenza addestrati (accreditati ADI/IGDF, o conformi a [[US DOT 14 CFR Part 382]] sui voli verso o dagli Stati Uniti). Per gli arrivi nel Regno Unito è obbligatoria l’autorizzazione preventiva del centro britannico di accoglienza animali.",
   "Not applicable (ceased operations 2 May 2026)": "Non applicabile (attività cessata il 2 maggio 2026)",
-  "7 days (168h) before departure": "7 giorni (168 ore) prima della partenza"
+  "7 days (168h) before departure": "7 giorni (168 ore) prima della partenza",
+  "Free in the cabin for eligible assistance dogs only — not for ordinary pets": "Gratis in cabina solo per i cani da assistenza ammessi — non per i normali animali domestici",
+  "Assistance dog fees": "Tariffe per cani da assistenza",
+  "Cabin possible only on flights to or from the U.S., Canada and Mexico, subject to conditions": "Cabina possibile solo sui voli da o per Stati Uniti, Canada e Messico, a determinate condizioni"
  },
  "ja": {
   "Airline special assistance / service dog request form": "航空会社の特別介助・補助犬申請書",
@@ -172,7 +184,10 @@
   "72 hours before departure": "出発の72時間前",
   "Ordinary pet transport is suspended, EXCEPT trained assistance/service dogs (ADI/IGDF accredited, or US DOT 14 CFR Part 382 on US flights). UK Animal Reception Centre pre-clearance required on arrivals into the UK.": "通常のペット輸送は停止されていますが、訓練を受けた補助犬は例外です（ADI/IGDF の認定を受けた補助犬、または米国発着便では [[US DOT 14 CFR Part 382]] に基づく補助犬）。英国到着時には、英国の動物受入センターによる事前承認が必要です。",
   "Not applicable (ceased operations 2 May 2026)": "該当なし（2026年5月2日に運航終了）",
-  "7 days (168h) before departure": "出発の7日前（168時間前）"
+  "7 days (168h) before departure": "出発の7日前（168時間前）",
+  "Free in the cabin for eligible assistance dogs only — not for ordinary pets": "条件を満たす補助犬のみ客室無料 — 一般のペットには適用されません",
+  "Assistance dog fees": "補助犬の料金",
+  "Cabin possible only on flights to or from the U.S., Canada and Mexico, subject to conditions": "米国、カナダ、メキシコ発着便のみ、条件付きで客室に同伴できる場合があります"
  },
  "ko": {
   "Airline special assistance / service dog request form": "항공사 특별 지원 / 보조견 신청서",
@@ -207,6 +222,9 @@
   "72 hours before departure": "출발 72시간 전",
   "Ordinary pet transport is suspended, EXCEPT trained assistance/service dogs (ADI/IGDF accredited, or US DOT 14 CFR Part 382 on US flights). UK Animal Reception Centre pre-clearance required on arrivals into the UK.": "일반 반려동물 운송은 중단되었으나, 훈련된 보조견은 예외입니다 (ADI/IGDF 인증을 받은 보조견 또는 미국 발착편에서 [[US DOT 14 CFR Part 382]]에 해당하는 보조견). 영국 도착 시 영국 동물 수용 센터의 사전 승인이 필요합니다.",
   "Not applicable (ceased operations 2 May 2026)": "해당 없음 (2026년 5월 2일 운항 중단)",
-  "7 days (168h) before departure": "출발 7일(168시간) 전"
+  "7 days (168h) before departure": "출발 7일(168시간) 전",
+  "Free in the cabin for eligible assistance dogs only — not for ordinary pets": "자격이 있는 보조견만 기내 무료 — 일반 반려동물에는 적용되지 않음",
+  "Assistance dog fees": "보조견 요금",
+  "Cabin possible only on flights to or from the U.S., Canada and Mexico, subject to conditions": "미국, 캐나다, 멕시코발 또는 해당 국가행 항공편에서만 조건부로 기내 탑승 가능"
  }
 }

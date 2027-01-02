@@ -610,10 +610,10 @@
     "cabin": false,
     "hold": true,
     "cargo": null,
-    "cabin_as_stated": "No",
+    "cabin_as_stated": "No — not on international or Japan domestic flights",
     "hold_or_cargo_as_stated": "Yes: as checked baggage in the hold, ANA-operated + ANA flight number only (not partner-code bookings)",
     "species_allowed": null,
-    "species_as_stated": "To be confirmed with the airline",
+    "species_as_stated": "Domesticated mammals and birds in good health; no birds of prey",
     "cabin_max_weight": {
       "kg": null,
       "lb": null,
@@ -624,7 +624,7 @@
       "weight_includes": null
     },
     "carrier_dimensions_as_stated": "Not applicable — no cabin pets",
-    "hold_limits_as_stated": null,
+    "hold_limits_as_stated": "Hold only: up to 45 kg (99 lb), pet + crate; cage sides must not total 292 cm (115 in)",
     "weight_as_stated": "Not applicable — no cabin pets",
     "fees": [
       {
@@ -636,23 +636,25 @@
         "currencies": null,
         "currency_symbol": null,
         "scope": "Per cage, international",
-        "as_stated": "Per cage, international: across two areas (e.g. Haneda-Los Angeles) JPY 40,000 / USD 400 / CAD 400 / EUR 300; within one area (e.g. Asia incl. Japan-Korea) JPY 25,000 / USD 250 / CAD 250 / EUR 200. Japan domestic JPY 6,600 (JPY 4,400 certain routes) from 2026-05-19"
+        "as_stated": "International: between two areas: JPY 40,000 / USD 400 / CAD 400 / EUR 300; International: within one area: JPY 25,000 / USD 250 / CAD 250 / EUR 200; Japan domestic (tax included): JPY 6,600 (4,400 JPY on certain routes). Per crate, one way."
       }
     ],
-    "fees_as_stated": "Per cage, international: across two areas (e.g. Haneda-Los Angeles) JPY 40,000 / USD 400 / CAD 400 / EUR 300; within one area (e.g. Asia incl. Japan-Korea) JPY 25,000 / USD 250 / CAD 250 / EUR 200. Japan domestic JPY 6,600 (JPY 4,400 certain routes) from 2026-05-19",
+    "fees_as_stated": "International: between two areas: JPY 40,000 / USD 400 / CAD 400 / EUR 300; International: within one area: JPY 25,000 / USD 250 / CAD 250 / EUR 200; Japan domestic (tax included): JPY 6,600 (4,400 JPY on certain routes). Per crate, one way.",
     "restrictions": {
-      "brachycephalic_as_stated": "To be confirmed with the airline",
-      "breeds_as_stated": "To be confirmed with the airline",
-      "routes_as_stated": "North America/Latin America (US, Canada, Mexico) = Area 1; Japan & Korea = Area 3",
-      "cargo_only_as_stated": null
+      "brachycephalic_as_stated": "No short-nosed dog breeds from 1 May to 31 October",
+      "breeds_as_stated": "No short-nosed dog breeds from 1 May to 31 October",
+      "routes_as_stated": "Entering the UK, Hong Kong or Australia: cargo agent required. Pets cannot enter or leave through Perth Airport.",
+      "cargo_only_as_stated": "Entering the UK, Hong Kong or Australia: cargo agent required. Pets cannot enter or leave through Perth Airport."
     },
-    "service_animals_as_stated": "To be confirmed with the airline",
+    "service_animals_as_stated": "Certified assistance dogs: free in the cabin on all routes",
     "official_source_urls": [
-      "https://www.ana.co.jp/en/jp/guide/reservation/support/international/pets/"
+      "https://www.ana.co.jp/en/us/travel-information/pet-policy/",
+      "https://www.ana.co.jp/en/us/guide/reservation/support/domestic/pets/",
+      "https://www.ana.co.jp/en/us/guide/plan/fare/domestic/fees-list/"
     ],
-    "verified_date": "2026-11-07",
+    "verified_date": "2027-01-02",
     "verification_status": "checked",
-    "verification_as_stated": "Checked 7 Nov 2026"
+    "verification_as_stated": "Checked 2 Jan 2027"
   },
   {
     "id": "asiana",
