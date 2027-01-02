@@ -80,7 +80,7 @@
   if (!D.querySelector('link[href*="pcc-pro-stations.css"]')) {
     var lk = D.createElement('link');
     lk.rel = 'stylesheet';
-    lk.href = '/assets/css/pcc-pro-stations.css?v=20261229l8v4';
+    lk.href = '/assets/css/pcc-pro-stations.css?v=20270102p8';
     (D.head || H).appendChild(lk);
   }
 
@@ -90,6 +90,7 @@
       line8: 'Line 8 · Pro',
       unlocked: 'Unlocked',
       unlockCta: 'Unlock with Pet Desk Pro →',
+      accessCta: 'Pro access →',
       lockedTip: 'Pet Desk Pro station — click to unlock',
       agencyLabel: 'Agency',
       defaultAgency: 'Your Agency',
@@ -166,6 +167,7 @@
       line8: 'Ligne 8 · Pro',
       unlocked: 'Débloqué',
       unlockCta: 'Débloquer avec Pet Desk Pro →',
+      accessCta: 'Accès Pro →',
       lockedTip: 'Station Pet Desk Pro — cliquez pour débloquer',
       agencyLabel: 'Agence',
       defaultAgency: 'Votre Agence',
@@ -242,6 +244,7 @@
       line8: 'Línea 8 · Pro',
       unlocked: 'Desbloqueado',
       unlockCta: 'Desbloquear con Pet Desk Pro →',
+      accessCta: 'Acceso Pro →',
       lockedTip: 'Estación Pet Desk Pro — clic para desbloquear',
       agencyLabel: 'Agencia',
       defaultAgency: 'Tu Agencia',
@@ -318,6 +321,7 @@
       line8: 'Linea 8 · Pro',
       unlocked: 'Sbloccato',
       unlockCta: 'Sblocca con Pet Desk Pro →',
+      accessCta: 'Accesso Pro →',
       lockedTip: 'Stazione Pet Desk Pro — clicca per sbloccare',
       agencyLabel: 'Agenzia',
       defaultAgency: 'La tua Agenzia',
@@ -394,6 +398,7 @@
       line8: 'Linie 8 · Pro',
       unlocked: 'Freigeschaltet',
       unlockCta: 'Mit Pet Desk Pro freischalten →',
+      accessCta: 'Pro-Zugang →',
       lockedTip: 'Pet Desk Pro Station — zum Freischalten klicken',
       agencyLabel: 'Agentur',
       defaultAgency: 'Ihre Agentur',
@@ -470,6 +475,7 @@
       line8: 'ライン8 · Pro',
       unlocked: '解除済み',
       unlockCta: 'Pet Desk Proで解除 →',
+      accessCta: 'Proアクセス →',
       lockedTip: 'Pet Desk Pro ステーション — クリックして解除',
       agencyLabel: '代理店',
       defaultAgency: '貴社名',
@@ -546,6 +552,7 @@
       line8: '8호선 · Pro',
       unlocked: '잠금 해제됨',
       unlockCta: 'Pet Desk Pro로 잠금 해제 →',
+      accessCta: 'Pro 이용 →',
       lockedTip: 'Pet Desk Pro 스테이션 — 클릭하여 잠금 해제',
       agencyLabel: '에이전시',
       defaultAgency: '내 에이전시',
@@ -1972,6 +1979,51 @@
     });
   }
 
+
+  /* === 02/01/2027 (Marc 16:20): Line 8 stations Carrier Fit Pro & Passport Pro open their Pro entry (?pro=station).
+     Public URLs without ?pro=station are unchanged. Pro session: the Pro panel moves to the top of the page.
+     No Pro session: a short presentation (existing teaser text) with an "Acces Pro" button to /pro/. === */
+  var PRO_ENTRY = (function () {
+    try { return /(?:^|[?&])pro=station(?:&|$)/.test(location.search || ''); } catch (e) { return false; }
+  })();
+  function proEntryKind(clean) {
+    if (!PRO_ENTRY) return '';
+    if (/^\/passport\/?$/.test(clean)) return 'passport';
+    if (/^\/crate-calculator\/?$/.test(clean)) return 'fit';
+    return '';
+  }
+  function applyProEntry(kind) {
+    if (!kind || D.getElementById('pcc-pro-entry')) return;
+    var main = D.querySelector('main#main') || D.querySelector('main');
+    if (!main) return;
+    var panel = D.getElementById(kind === 'fit' ? 'pcc-pro-fit' : 'pcc-pro-passport');
+    if (ACTIVE) {
+      if (!panel) return;
+      panel.classList.add('pcc-pro-entry-top');
+      main.insertBefore(panel, main.firstChild);
+      return;
+    }
+    if (panel && panel.classList.contains('pcc-pro-teaser')) panel.hidden = true;
+    var titleKey = kind === 'fit' ? 'fitTitle' : 'passTitle';
+    var teaserKey = kind === 'fit' ? 'fitTeaser' : 'passTeaser';
+    var sec = D.createElement('section');
+    sec.id = 'pcc-pro-entry';
+    sec.className = 'pcc-pro-panel pcc-pro-station pcc-pro-entry';
+    sec.setAttribute('aria-label', tr(titleKey));
+    sec.innerHTML =
+      '<div class="pcc-pro-station__hd">' +
+        '<div class="pcc-pro-station__title-wrap">' +
+          '<span class="pcc-pro-badge" translate="no">' + esc(tr('line8')) + '</span>' +
+          '<strong class="pcc-pro-station__title">' + esc(tr(titleKey)) + '</strong>' +
+        '</div>' +
+      '</div>' +
+      '<div class="pcc-pro-entry__body">' +
+        '<p class="pcc-pro-entry__copy">' + esc(tr(teaserKey)) + '</p>' +
+        '<a class="pcc-pro-btn pcc-pro-entry__btn" href="' + esc(PFX + '/pro/') + '">' + esc(tr('accessCta')) + '</a>' +
+      '</div>';
+    main.insertBefore(sec, main.firstChild);
+  }
+
   /* === Router === */
   function boot() {
     syncMetroProStations();
@@ -1991,6 +2043,7 @@
     } else if (/^\/airport\/[A-Za-z]{3}\/?$/.test(clean)) {
       initAirportPro();
     }
+    applyProEntry(proEntryKind(clean));
   }
 
   if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', boot);
