@@ -221,4 +221,10 @@ html:root:root:root:root body.pcc2-l8 main#main#main#main #ppc-embed-demo#ppc-em
 html:root:root:root:root body.pcc2-l8 main#main#main#main #ppc-embed-demo#ppc-embed-demo * {
   -webkit-text-fill-color: currentColor !important;
 }
+
+/* Aperçu sombre du widget : rétablir le doré défini par le widget lui-même. Le thème clair reste inchangé. */
+html:root:root:root:root body.pcc2-l8 main#main#main#main #ppc-embed-demo#ppc-embed-demo aside[data-ppc-embed="1"]:is([style*="background: rgb(11, 23, 25)"], [style*="background:#0b1719"], [style*="background: #0b1719"]) a {
+  color: #d9b765 !important;
+  -webkit-text-fill-color: #d9b765 !important;
+}
 }
