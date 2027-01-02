@@ -1,0 +1,230 @@
+/* pcc2-line8-charter.css — Série « Design des lignes PCC 2.0 » : ligne 8 « Pro & partners » (02/01/2027)
+   Modèle : ligne 5 (/planner/, pcc2-lignes-planner.css) et chartes des lignes 1 à 7.
+   - Grands blocs de premier niveau : bleu-violet ligne 8 #8b9ce2 (bleu marine 5,86:1), cadre doré #e8c468.
+   - Blocs imbriqués : sable #f6efe1.
+   - Une seule couleur de texte : bleu marine #0b2447.
+   - Infos importantes : rouge brique #962f24, sur sable ou fond clair.
+   - Boutons, pastilles et petits panneaux sombres : fond clair + texte bleu marine.
+   Portée : body.pcc2-l8 (Pet Desk, générateur de fiches clients, contact partenaires, widgets, vérification)
+   et body.pcc2-pro (page Pet Desk Pro /pro/), 7 langues. Ne touche pas le planner public ni les autres lignes. */
+
+@media screen {
+
+/* ---------- 1. Grands blocs de premier niveau : couleur de la ligne 8 ---------- */
+html:root:root:root:root :is(body.pcc2-l8, body.pcc2-pro) main#main#main#main :is(
+  section.tqa-card, article.pe-card, section.ppc-ticket, section.pd-card, section.pd-hero, section.pe-hero,
+  section.gcard, div.pd-card, div.pcc2-calc
+) {
+  background: #8b9ce2 !important;
+  background-color: #8b9ce2 !important;
+  background-image: none !important;
+  border: 2px solid #e8c468 !important;
+  border-radius: 12px !important;
+  clip-path: none !important;
+  box-shadow: none !important;
+  color: #0b2447 !important;
+}
+/* Cadres biseautés blanc/or de l'ancien skin : neutralisés, le cadre doré est porté par le bloc */
+html:root:root:root:root :is(body.pcc2-l8, body.pcc2-pro) main#main#main#main :is(
+  section.tqa-card, article.pe-card, section.ppc-ticket, section.pd-card, section.pd-hero, section.pe-hero,
+  section.gcard, div.pd-card, div.pcc2-calc
+)::before,
+html:root:root:root:root :is(body.pcc2-l8, body.pcc2-pro) main#main#main#main :is(
+  section.tqa-card, article.pe-card, section.ppc-ticket, section.pd-card, section.pd-hero, section.pe-hero,
+  section.gcard, div.pd-card, div.pcc2-calc
+)::after {
+  content: none !important;
+  display: none !important;
+}
+/* Cartes de la grille partenaires : blocs de premier niveau posés dans une section transparente */
+html:root:root:root:root body.pcc2-l8 main#main#main#main section.pe-grid > section.ppc-ticket {
+  background: #8b9ce2 !important;
+  background-color: #8b9ce2 !important;
+}
+
+/* ---------- 2. Une seule couleur de texte bleu marine dans les blocs ---------- */
+html:root:root:root:root :is(body.pcc2-l8, body.pcc2-pro) main#main#main#main :is(
+  section.tqa-card, article.pe-card, section.ppc-ticket, section.pd-card, section.pd-hero, section.pe-hero,
+  section.gcard, div.pd-card, div.pcc2-calc
+),
+html:root:root:root:root :is(body.pcc2-l8, body.pcc2-pro) main#main#main#main :is(
+  section.tqa-card, article.pe-card, section.ppc-ticket, section.pd-card, section.pd-hero, section.pe-hero,
+  section.gcard, div.pd-card, div.pcc2-calc
+) *:not(svg):not(svg *):not(#ppc-embed-demo):not(#ppc-embed-demo *) {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+
+/* ---------- 3. Blocs imbriqués : sable #f6efe1 ---------- */
+html:root:root:root:root :is(body.pcc2-l8, body.pcc2-pro) main#main#main#main :is(
+  section.tqa-card, article.pe-card, section.ppc-ticket, section.pd-card, section.pd-hero, section.pe-hero,
+  section.gcard, div.pd-card, div.pcc2-calc
+) :is(
+  details, pre, .ppc-ticket__head, .pd-email-login, .pe-card__foot, table, .pd-list > li, .pd-quota,
+  .gen-panel, .pcc2-pro-fields, .gen-choice, .pd-more, .pe-demo, blockquote
+):not(#ppc-embed-demo):not(#ppc-embed-demo *) {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  border-color: rgba(11, 36, 71, 0.35) !important;
+}
+/* En-tête des tickets : sable, sans bandeau coloré d'une autre ligne */
+html:root:root:root:root :is(body.pcc2-l8, body.pcc2-pro) main#main#main#main .ppc-ticket__head {
+  border-radius: 8px;
+}
+
+/* ---------- 4. Boutons, pastilles, champs : fond clair + bleu marine ---------- */
+html:root:root:root:root :is(body.pcc2-l8, body.pcc2-pro) main#main#main#main :is(
+  a.pe-btn, button, a.btn, .btn, .btn-pro, a.pd-btn, .pe-bill, .pe-bill button,
+  .sec-eyebrow, .pcc-pro-stats li, .pe-tag, .pd-badge
+):not(#ppc-embed-demo):not(#ppc-embed-demo *) {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  border: 2px solid #0b2447 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  box-shadow: none !important;
+}
+/* Choix actif (Mensuel / Annuel) : sable + contour bleu marine épais */
+html:root:root:root:root :is(body.pcc2-l8, body.pcc2-pro) main#main#main#main .pe-bill :is(.is-on, [aria-pressed="true"], [aria-selected="true"]) {
+  background-color: #ffffff !important;
+  border: 2px solid #0b2447 !important;
+  box-shadow: inset 0 0 0 1px #0b2447 !important;
+}
+/* Boutons « Email us » des cartes partenaires : fond clair */
+html:root:root:root:root body.pcc2-l8 main#main#main#main section.ppc-ticket a {
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+/* Champs de saisie : blanc, texte bleu marine */
+html:root:root:root:root :is(body.pcc2-l8, body.pcc2-pro) main#main#main#main :is(input, select, textarea):not(#ppc-embed-demo *) {
+  background-color: #ffffff !important;
+  border-color: rgba(11, 36, 71, 0.55) !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root:root:root:root :is(body.pcc2-l8, body.pcc2-pro) main#main#main#main :is(input, textarea)::placeholder {
+  color: #3b4a66 !important;
+  -webkit-text-fill-color: #3b4a66 !important;
+}
+
+/* ---------- 5. Infos importantes : rouge brique #962f24 sur fond clair ---------- */
+html:root:root:root:root :is(body.pcc2-l8, body.pcc2-pro) main#main#main#main :is(
+  .pd-msg.err, .err, .pd-warn, .warn, .pe-warn, [role="alert"], mark
+):not(#ppc-embed-demo):not(#ppc-embed-demo *) {
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+}
+html:root:root:root:root :is(body.pcc2-l8, body.pcc2-pro) main#main#main#main :is(.pd-msg.err, .pd-warn, .warn, .pe-warn, [role="alert"]) {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+}
+
+/* ---------- 6. Pastille d'en-tête posée sur le fond nuit : couleur de la ligne 8 + texte bleu marine ---------- */
+html:root:root:root:root :is(body.pcc2-l8, body.pcc2-pro) main#main#main#main :is(.pe-hero, .growth-hero, .pd-hero) .sec-eyebrow {
+  background: #8b9ce2 !important;
+  background-color: #8b9ce2 !important;
+  border-color: #e8c468 !important;
+}
+
+/* ---------- 7. Barres de pastilles mobiles : une seule ligne défilante ---------- */
+@media (max-width: 900px) {
+  html:root:root:root:root :is(body.pcc2-l8, body.pcc2-pro) main#main#main#main :is(.pe-bill, .pd-tabs, .pcc-pro-stats, [role="tablist"]) {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    justify-content: flex-start !important;
+  }
+  html:root:root:root:root :is(body.pcc2-l8, body.pcc2-pro) main#main#main#main :is(.pe-bill, .pd-tabs, .pcc-pro-stats, [role="tablist"]) > * {
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* ---------- 8. Pastilles sombres restantes : fond clair + texte bleu marine ---------- */
+html:root:root:root:root body.pcc2-pro main#main#main#main :is(.pe-card__ribbon, .pe-chip, .pe-save) {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  background-image: none !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border-color: rgba(11, 36, 71, 0.45) !important;
+}
+/* Message de vérification invalide : info importante en rouge brique sur sable */
+html:root:root:root:root body.pcc2-l8 main#main#main#main #vf-bad#vf-bad#vf-bad#vf-bad#vf-bad#vf-bad,
+html:root:root:root:root body.pcc2-l8 main#main#main#main #vf-bad#vf-bad#vf-bad#vf-bad#vf-bad#vf-bad * {
+  color: #962f24 !important;
+  -webkit-text-fill-color: #962f24 !important;
+}
+html:root:root:root:root body.pcc2-l8 main#main#main#main #vf-bad#vf-bad#vf-bad#vf-bad#vf-bad#vf-bad {
+  background: #f6efe1 !important;
+  background-color: #f6efe1 !important;
+  border-radius: 8px;
+  padding: 8px 12px;
+}
+
+/* ---------- 9. En-tête de /pro/ : reste sur le fond nuit, comme l'en-tête du planner (ligne 5) ---------- */
+html:root:root:root:root body.pcc2-pro main#main#main#main section.pe-hero {
+  background: transparent !important;
+  background-color: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+html:root:root:root:root body.pcc2-pro main#main#main#main section.pe-hero::before,
+html:root:root:root:root body.pcc2-pro main#main#main#main section.pe-hero::after {
+  content: none !important;
+}
+
+/* Texte de l'en-tête /pro/ posé sur le fond nuit : couleurs d'origine lisibles (le bleu marine y serait illisible) */
+html:root:root:root:root body.pcc2-pro main#main#main#main#main#main#main#main section.pe-hero h1,
+html:root:root:root:root body.pcc2-pro main#main#main#main#main#main#main#main section.pe-hero h1 * {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+}
+html:root:root:root:root body.pcc2-pro main#main#main#main#main#main#main#main section.pe-hero .pe-lede {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+html:root:root:root:root body.pcc2-pro main#main#main#main#main#main#main#main section.pe-hero .pe-qa {
+  color: #edf3fc !important;
+  -webkit-text-fill-color: #edf3fc !important;
+}
+html:root:root:root:root body.pcc2-pro main#main#main#main#main#main#main#main section.pe-hero .pe-sub {
+  color: #b9cae6 !important;
+  -webkit-text-fill-color: #b9cae6 !important;
+}
+/* Pastilles de l'en-tête /pro/ : couleur de la ligne 8 + bleu marine */
+html:root:root:root:root body.pcc2-pro main#main#main#main section.pe-hero .pe-line8-badge,
+html:root:root:root:root body.pcc2-pro main#main#main#main section.pe-hero .pe-line8-badge *,
+html:root:root:root:root body.pcc2-pro main#main#main#main section.pe-hero .sec-eyebrow,
+html:root:root:root:root body.pcc2-pro main#main#main#main section.pe-hero .sec-eyebrow * {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html:root:root:root:root body.pcc2-pro main#main#main#main section.pe-hero .pe-line8-badge,
+html:root:root:root:root body.pcc2-pro main#main#main#main section.pe-hero .sec-eyebrow {
+  background: #8b9ce2 !important;
+  background-color: #8b9ce2 !important;
+  border-color: #e8c468 !important;
+}
+
+/* Aperçu du widget embarqué : il montre le rendu réel du widget (thème sombre ou clair choisi), on ne le recolore pas */
+html:root:root:root:root body.pcc2-l8 main#main#main#main #ppc-embed-demo#ppc-embed-demo,
+html:root:root:root:root body.pcc2-l8 main#main#main#main #ppc-embed-demo#ppc-embed-demo * {
+  -webkit-text-fill-color: currentColor !important;
+}
+
+/* Aperçu sombre du widget : rétablir le doré défini par le widget lui-même. Le thème clair reste inchangé. */
+html:root:root:root:root body.pcc2-l8 main#main#main#main #ppc-embed-demo#ppc-embed-demo aside[data-ppc-embed="1"]:is([style*="background: rgb(11, 23, 25)"], [style*="background:#0b1719"], [style*="background: #0b1719"]) a {
+  color: #d9b765 !important;
+  -webkit-text-fill-color: #d9b765 !important;
+}
+}
