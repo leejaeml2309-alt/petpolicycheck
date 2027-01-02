@@ -42,8 +42,8 @@
       ["US adoption rules", "https://pawpartout.com/adoptions/usa/"] ] },
     { id: "pro", n: "8", name: "Pro & partners", c: "#8b9ce2", _hubPro: true, st: [
       ["Pet Desk", "/pro/"], ["Partner contact", "/pro/partner/"],
-      ["Country Guides Pro", "/countries/"], ["Compare Pro", "/airlines/compare/"],
-      ["Carrier Fit Pro", "/crate-calculator/?pro=station#have-carrier"], ["Planner Pro", "/planner/"],
+      ["Country Guides Pro", "/countries/"], ["Compare Pro", "/airlines/compare/?pro=station"],
+      ["Carrier Fit Pro", "/crate-calculator/?pro=station#have-carrier"], ["Planner Pro", "/planner/?pro=station"],
       ["Airports Pro", "/airport/"], ["Passport Pro", "/passport/?pro=station"],
       ["Free widgets", "/widgets/"] ] },
     { id: "military", n: "M", name: "Military", c: "#0a2e5c", mil: true, st: [
