@@ -33,12 +33,15 @@ BASE = 'https://petpolicycheck.com'
 SITEMAP_AIRPORT_LASTMOD = '2026-12-15'
 NOT_AIRLINE_PAGES = {'index', 'snub-nosed-breeds', 'compare'}
 # passport-data.js ids whose published page uses another slug
-PASSPORT_SLUG_ALIAS = {'tap': 'tap-air-portugal'}
+PASSPORT_SLUG_ALIAS = {'qatar': 'qatar-airways', 'tap': 'tap-air-portugal'}
+# Display names that differ from the page title.
+AIRLINE_DISPLAY_NAMES = {'volaris': 'Volaris'}
 
 COUNTRY_CODE = {
     'australia': 'AU', 'canada': 'CA', 'france': 'FR', 'germany': 'DE', 'india': 'IN', 'italy': 'IT',
     'japan': 'JP', 'mexico': 'MX', 'philippines': 'PH', 'south-korea': 'KR', 'spain': 'ES',
     'thailand': 'TH', 'uae': 'AE', 'uk': 'GB', 'usa': 'US',
+    'portugal': 'PT', 'switzerland': 'CH', 'netherlands': 'NL', 'ireland': 'IE', 'greece': 'GR', 'austria': 'AT', 'belgium': 'BE', 'singapore': 'SG', 'new-zealand': 'NZ', 'brazil': 'BR', 'turkey': 'TR', 'taiwan': 'TW', 'hong-kong': 'HK', 'costa-rica': 'CR', 'colombia': 'CO', 'south-africa': 'ZA', 'morocco': 'MA',
 }
 COUNTRY_NAMES = {
     'AU': {'en': 'Australia', 'es': 'Australia', 'fr': 'Australie', 'de': 'Australien', 'it': 'Australia', 'ja': 'オーストラリア'},
@@ -56,11 +59,45 @@ COUNTRY_NAMES = {
     'AE': {'en': 'United Arab Emirates', 'es': 'Emiratos Árabes Unidos', 'fr': 'Émirats arabes unis', 'de': 'Vereinigte Arabische Emirate', 'it': 'Emirati Arabi Uniti', 'ja': 'アラブ首長国連邦'},
     'GB': {'en': 'United Kingdom', 'es': 'Reino Unido', 'fr': 'Royaume-Uni', 'de': 'Vereinigtes Königreich', 'it': 'Regno Unito', 'ja': '英国'},
     'US': {'en': 'United States', 'es': 'Estados Unidos', 'fr': 'États-Unis', 'de': 'USA', 'it': 'Stati Uniti', 'ja': 'アメリカ合衆国'},
+    'PT': {'en': 'Portugal', 'es': 'Portugal', 'fr': 'Portugal', 'de': 'Portugal', 'it': 'Portogallo', 'ja': 'ポルトガル', 'ko': '포르투갈'},
+    'CH': {'en': 'Switzerland', 'es': 'Suiza', 'fr': 'Suisse', 'de': 'Schweiz', 'it': 'Svizzera', 'ja': 'スイス', 'ko': '스위스'},
+    'NL': {'en': 'Netherlands', 'es': 'Países Bajos', 'fr': 'Pays-Bas', 'de': 'Niederlande', 'it': 'Paesi Bassi', 'ja': 'オランダ', 'ko': '네덜란드'},
+    'IE': {'en': 'Ireland', 'es': 'Irlanda', 'fr': 'Irlande', 'de': 'Irland', 'it': 'Irlanda', 'ja': 'アイルランド', 'ko': '아일랜드'},
+    'GR': {'en': 'Greece', 'es': 'Grecia', 'fr': 'Grèce', 'de': 'Griechenland', 'it': 'Grecia', 'ja': 'ギリシャ', 'ko': '그리스'},
+    'AT': {'en': 'Austria', 'es': 'Austria', 'fr': 'Autriche', 'de': 'Österreich', 'it': 'Austria', 'ja': 'オーストリア', 'ko': '오스트리아'},
+    'BE': {'en': 'Belgium', 'es': 'Bélgica', 'fr': 'Belgique', 'de': 'Belgien', 'it': 'Belgio', 'ja': 'ベルギー', 'ko': '벨기에'},
+    'SG': {'en': 'Singapore', 'es': 'Singapur', 'fr': 'Singapour', 'de': 'Singapur', 'it': 'Singapore', 'ja': 'シンガポール'},
+    'NZ': {'en': 'New Zealand', 'es': 'Nueva Zelanda', 'fr': 'Nouvelle-Zélande', 'de': 'Neuseeland', 'it': 'Nuova Zelanda', 'ja': 'ニュージーランド', 'ko': '뉴질랜드'},
+    'BR': {'en': 'Brazil', 'es': 'Brasil', 'fr': 'Brésil', 'de': 'Brasilien', 'it': 'Brasile', 'ja': 'ブラジル', 'ko': '브라질'},
+    'TR': {'en': 'Turkey', 'es': 'Turquía', 'fr': 'Turquie', 'de': 'Türkei', 'it': 'Turchia', 'ja': 'トルコ', 'ko': '튀르키예'},
+    'TW': {'en': 'Taiwan', 'es': 'Taiwán', 'fr': 'Taïwan', 'de': 'Taiwan', 'it': 'Taiwan', 'ja': '台湾', 'ko': '대만'},
+    'HK': {'en': 'Hong Kong', 'es': 'Hong Kong', 'fr': 'Hong Kong', 'de': 'Hongkong', 'it': 'Hong Kong', 'ja': '香港', 'ko': '홍콩'},
+    'CR': {'en': 'Costa Rica', 'es': 'Costa Rica', 'fr': 'Costa Rica', 'de': 'Costa Rica', 'it': 'Costa Rica', 'ja': 'コスタリカ', 'ko': '코스타리카'},
+    'CO': {'en': 'Colombia', 'es': 'Colombia', 'fr': 'Colombie', 'de': 'Kolumbien', 'it': 'Colombia', 'ja': 'コロンビア', 'ko': '콜롬비아'},
+    'ZA': {'en': 'South Africa', 'es': 'Sudáfrica', 'fr': 'Afrique du Sud', 'de': 'Südafrika', 'it': 'Sudafrica', 'ja': '南アフリカ', 'ko': '남아프리카공화국'},
+    'MA': {'en': 'Morocco', 'es': 'Marruecos', 'fr': 'Maroc', 'de': 'Marokko', 'it': 'Marocco', 'ja': 'モロッコ', 'ko': '모로코'},
 }
 # Country names as written on the English pages -> code (used to group airports by country).
 NAME_TO_CC = {'japan': 'JP', 'south korea': 'KR', 'korea': 'KR', 'canada': 'CA', 'mexico': 'MX',
               'united states': 'US', 'usa': 'US', 'france': 'FR', 'germany': 'DE', 'spain': 'ES',
               'italy': 'IT', 'united kingdom': 'GB', 'united arab emirates': 'AE', 'uae': 'AE'}
+
+
+# Stable display order of the existing indexes; new entries are appended in the generator's default order.
+COUNTRY_ORDER = ['australia', 'canada', 'france', 'germany', 'india', 'italy', 'japan', 'mexico', 'philippines', 'south-korea', 'spain', 'thailand', 'uae', 'uk', 'usa', 'portugal', 'switzerland', 'netherlands', 'ireland', 'greece', 'austria', 'belgium', 'singapore', 'new-zealand', 'brazil', 'turkey', 'taiwan', 'hong-kong', 'costa-rica', 'colombia', 'south-africa', 'morocco']
+AIRLINE_ORDER = ['aegean', 'aer-lingus', 'aeromexico', 'air-canada', 'air-europa', 'air-france', 'air-india', 'air-new-zealand', 'air-premia', 'air-transat', 'alaska', 'american', 'ana', 'asiana', 'austrian', 'avelo', 'breeze', 'british-airways', 'brussels-airlines', 'condor', 'copa', 'delta', 'emirates', 'eurowings', 'eva-air', 'finnair', 'frontier', 'hawaiian', 'iberia', 'ita-airways', 'jal', 'jeju-air', 'jetblue', 'klm', 'korean-air', 'latam', 'lot', 'lufthansa', 'peach', 'pegasus-airlines', 'philippine-airlines', 'porter', 'qantas', 'qatar-airways', 'sas', 'singapore-airlines', 'southwest', 'spirit', 'sun-country', 'swiss', 'tap-air-portugal', 'thai-airways', 'turkish', 'tway', 'united', 'virgin-atlantic', 'viva-aerobus', 'volaris', 'westjet', 'zipair', 'etihad-airways', 'vueling', 'cathay-pacific', 'virgin-australia', 'gol', 'avianca', 'china-airlines', 'transavia', 'starlux', 'icelandair', 'el-al', 'vietnam-airlines', 'air-china', 'royal-air-maroc', 'ethiopian-airlines', 'south-african-airways', 'egyptair', 'kenya-airways', 'hong-kong-airlines', 'wingo', 'jetsmart', 'ryanair', 'easyjet', 'norwegian', 'wizz-air', 'airbaltic', 'saudia', 'oman-air', 'royal-jordanian', 'azul', 'garuda-indonesia', 'malaysia-airlines', 'scoot', 'fiji-airways', 'air-tahiti-nui', 'indigo', 'cebu-pacific', 'bangkok-airways', 'croatia-airlines', 'air-serbia']
+
+
+def stable_order(items, order):
+    rank = {slug: i for i, slug in enumerate(order)}
+    return sorted(items, key=lambda x: rank.get(x['slug'], len(rank)))
+
+
+def localized_pages(rel_tpl):
+    pages = pages_for(rel_tpl)
+    if page_ok('ko/' + rel_tpl):
+        pages['ko'] = '/ko/' + rel_tpl
+    return pages
 
 
 def ldir(lang):
@@ -405,10 +442,17 @@ def build_countries():
         if not code:
             code = s.upper()
             warn.append('country %s: ISO code unknown, add it to COUNTRY_CODE in tools/gen_indexes.py' % s)
-        pages = pages_for('countries/' + s + '.html')
+        pages = localized_pages('countries/' + s + '.html')
         nm = COUNTRY_NAMES.get(code, {})
         names = {l: (nm.get(l) or nm.get('en') or s) for l in LANGS}
-        items.append({'slug': s, 'code': code, 'names': names, 'page': pages['en'], 'pages': pages})
+        if nm.get('ko'):
+            names['ko'] = nm['ko']
+        item = {'slug': s, 'code': code, 'names': names, 'page': pages['en'], 'pages': pages}
+        # Country maps recorded on these index entries.
+        if s in ('ireland', 'greece', 'austria', 'belgium') and page_ok('countries/' + s + '-map.html'):
+            item['map_page'] = '/countries/' + s + '-map.html'
+        items.append(item)
+    items = stable_order(items, COUNTRY_ORDER)
     return {'_about': 'PetPolicyCheck country index, generated by tools/gen_indexes.py from site/countries/<slug>.html (map pages excluded). Do not edit by hand. Single source of truth for every tool that lists countries (planner, ...). page/pages: URL only if the HTML page exists and is not noindex, else null.',
             'source': 'site/countries/<slug>.html', 'count': len(items), 'countries': items}, warn
 
@@ -445,8 +489,8 @@ def build_airlines():
     items = []
     published = airline_slugs()
     for s in published:
-        pages = pages_for('airlines/' + s + '.html')
-        items.append({'slug': s, 'name': airline_name(s), 'page': pages['en'], 'pages': pages, 'has_page': pages['en'] is not None})
+        pages = localized_pages('airlines/' + s + '.html')
+        items.append({'slug': s, 'name': AIRLINE_DISPLAY_NAMES.get(s) or airline_name(s), 'page': pages['en'], 'pages': pages, 'has_page': pages['en'] is not None})
     known = set(published)
     extra = []
     for a in passport_airlines():
@@ -460,6 +504,7 @@ def build_airlines():
         extra.append({'slug': pid, 'name': a.get('name') or pid, 'page': None, 'pages': {l: None for l in LANGS}, 'has_page': False})
         known.add(pid)
     items.sort(key=lambda x: x['name'].lower())
+    items = stable_order(items, AIRLINE_ORDER)
     extra.sort(key=lambda x: x['name'].lower())
     return {'_about': 'PetPolicyCheck airline index, generated by tools/gen_indexes.py from site/airlines/<slug>.html (published airline pages) plus airline records in site/assets/js/passport-data.js that have no page (page = null). Do not edit by hand. page/pages: URL only if the HTML page exists and is not noindex, else null.',
             'source': 'site/airlines/<slug>.html + site/assets/js/passport-data.js',
@@ -495,7 +540,7 @@ def sitemap_add_airports(txt):
 
 # ---------------- main ----------------
 def dump(obj):
-    return json.dumps(obj, ensure_ascii=False, indent=1) + '\n'
+    return json.dumps(obj, ensure_ascii=False, indent=2) + '\n'
 
 
 def outputs():

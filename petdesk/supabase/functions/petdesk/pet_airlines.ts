@@ -286,9 +286,9 @@ export const PET_AIRLINES: Record<string, PetAirline> = {
   "cabin_cats": false,
   "hold": true,
   "cabin_fee": "",
-  "hold_note": "Checked (hold) only on ANA-operated flights: USD 400 per cage across areas, USD 250 within one area. Phone reservation required.",
+  "hold_note": "No pets in the cabin (international and Japan domestic). Checked hold only on ANA-operated flights: USD 400 per cage across areas, USD 250 within one area; Japan domestic JPY 6,600 (JPY 4,400 on certain routes), per crate, one way.",
   "policy_url": "https://www.ana.co.jp/en/us/travel-information/pet-policy/",
-  "last_verified": "2026-11-06"
+  "last_verified": "2027-01-02"
  },
  "JL": {
   "id": "jal",

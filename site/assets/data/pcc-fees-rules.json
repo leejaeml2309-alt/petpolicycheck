@@ -269,7 +269,9 @@
       "hold_usd": [
         400,
         400
-      ]
+      ],
+      "cabin": "no",
+      "hold_max_kg": 45
     },
     "jal": {
       "cabin_usd": null,
@@ -10180,10 +10182,11 @@
     "ana": {
       "verified": true,
       "status": "verified",
-      "fee_as_stated": "Per cage, international: across two areas (e.g. Haneda-Los Angeles) JPY 40,000 / USD 400 / CAD 400 / EUR 300; within one area (e.g. Asia incl. Japan-Korea) JPY 25,000 / USD 250 / CAD 250 / EUR 200. Japan domestic JPY 6,600 (JPY 4,400 certain routes) from 2026-05-19",
-      "source": "https://www.ana.co.jp/en/jp/guide/reservation/support/international/pets/",
-      "checked": "2026-11-07",
-      "name": "ANA (All Nippon Airways)"
+      "fee_as_stated": "International: between two areas: JPY 40,000 / USD 400 / CAD 400 / EUR 300; International: within one area: JPY 25,000 / USD 250 / CAD 250 / EUR 200; Japan domestic (tax included): JPY 6,600 (4,400 JPY on certain routes). Per crate, one way.",
+      "source": "https://www.ana.co.jp/en/us/travel-information/pet-policy/",
+      "checked": "2027-01-02",
+      "name": "ANA (All Nippon Airways)",
+      "domestic_source": "https://www.ana.co.jp/en/us/guide/plan/fare/domestic/fees-list/"
     },
     "british-airways": {
       "verified": false,

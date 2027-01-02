@@ -1835,7 +1835,7 @@
     });
   }
   try {
-    fetch('/assets/data/pcc-service-dogs.json?v=20270101sd3', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
+    fetch('/assets/data/pcc-service-dogs.json?v=20270102ana1', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (j) {
       if (!j || !Array.isArray(j.airlines)) return;
       SDTR_C = j.translations || {};
       SDX_C = {}; j.airlines.forEach(function (a) { SDX_C[a.slug] = a; });
