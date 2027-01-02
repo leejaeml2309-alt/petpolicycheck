@@ -49,7 +49,7 @@ function airports(){return (APX&&APX.airports)||[];}
 function airportById(i){return airports().filter(function(a){return a.iata===i;})[0]||null;}
 function originCountryOf(i){var a=airportById(i);if(!a)return null;var o=FEES&&FEES.origins&&FEES.origins[i];if(o&&o.country)return o.country;return a.country&&a.country!=='ZZ'?a.country:null;}
 function depLabel(a){return a.iata+' · '+(a.city||a.name||'')+' ('+cname(a.country)+')';}
-function fillDep(){var sel=$('#gen-dep'),arr=$('#gen-arr');if(!sel)return;var raw=airports();var list=(window.PCCCompare&&window.PCCCompare.majorAirports?window.PCCCompare.majorAirports(raw):raw).slice().sort(function(a,b){return depLabel(a).localeCompare(depLabel(b),LOC);});
+function fillDep(){var sel=$('#gen-dep'),arr=$('#gen-arr');if(!sel)return;var raw=airports();var list=raw.slice().sort(function(a,b){return depLabel(a).localeCompare(depLabel(b),LOC);});
   var opt=function(a,cur){return '<option value="'+esc(a.iata)+'" data-country="'+esc(a.country||'')+'" data-country-name="'+esc(cname(a.country))+'"'+(a.iata===cur?' selected':'')+'>'+esc(depLabel(a))+'</option>';}; /* p13: country for the grouped dropdown */
   sel.innerHTML=list.map(function(a){return opt(a,S.dep);}).join('');
   if(arr)arr.innerHTML='<option value="">—</option>'+list.map(function(a){return opt(a,S.arr);}).join('');} /* 19/12/2026 p4: the Desk arrival select was never filled (0 options) since the P1 pair form */
@@ -689,7 +689,7 @@ function deskZeroHtml(force){
   readInputs();
   if(!S.arr||!$('#gen-arr'))return '';
   var r0=deskPoolFor(S.dep);if(r0.n>0&&!force)return '';
-  var raw=airports(),list=(window.PCCCompare&&window.PCCCompare.majorAirports?window.PCCCompare.majorAirports(raw):raw);
+  var raw=airports(),list=raw; /* 02/01/2027: alternatives from every listed airport */
   var a0=airportById(S.dep),ctry=(a0&&a0.country)||originCountryOf(S.dep);
   var alts=window.PCCCompare.zeroAlternatives(list,S.dep,ctry,deskPoolFor);
   window.PCC_ZERO_LAST={dep:S.dep,arr:S.arr,pool:r0.pool,alts:alts};
@@ -952,7 +952,7 @@ function init(){
             d[dep][c].forEach(function(x){if(x&&!seen[x.airline+'>'+x.dest_airport]){seen[x.airline+'>'+x.dest_airport]=1;lst.push(x);}});});});});
       return any?m:gj('assets/data/pcc-direct-routes.json');});});};
   Promise.all([gj('assets/data/pcc-fees-rules.json?v=20270101jetblue3'),
-    gj('airlines/data/compare-airlines.json?v=20270101jetblue3'),call('me'),gj('assets/data/pcc-airports.json?v=20261226ma1'),gj('assets/data/pcc-country-airlines.json?v=20261226ma1'),loadDirect(),gj('assets/data/pcc-departure-countries.json?v=20261222a5'),gj('assets/data/pcc-airport-operators.json'),
+    gj('airlines/data/compare-airlines.json?v=20270101jetblue3'),call('me'),gj('assets/data/pcc-airports.json?v=20270102ap40'),gj('assets/data/pcc-country-airlines.json?v=20261226ma1'),loadDirect(),gj('assets/data/pcc-departure-countries.json?v=20261222a5'),gj('assets/data/pcc-airport-operators.json'),
     gj('assets/data/cabin-class.json?v=20261222a5'),gj('assets/data/airline-zones.json?v=20270101jetblue3'),gj('assets/data/pcc-countries.json?v=20261226ma1'),gj('assets/data/desk-texts.json'),gj('assets/data/desk-i18n.json?v=20270101jetblue3'),gj('assets/data/pcc-fx-rates.json?v=20261217c3')]).then(function(v){if(window.PCCCompare&&window.PCCCompare.setFx)window.PCCCompare.setFx(v[13]);
     FEES=v[0]||{};CMP=v[1]||{airlines:[]};APX=v[3];CAX=v[4];DRX=v[5];DPX=v[6];OPX=v[7];CLX=v[8];ZNX=v[9];CTXP=v[10];TXT=v[11];DX=v[12];dxApplyLabels(); /* 15/12/2026: indices shifted back after pcc-airport-operators.json was added (5c72eedbf) - desk-i18n.json labels were never applied */
     if(F&&F.setZones)F.setZones(ZNX);
