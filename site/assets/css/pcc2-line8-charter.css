@@ -137,6 +137,10 @@ html:root:root:root:root :is(body.pcc2-l8, body.pcc2-pro) main#main#main#main :i
     flex-wrap: nowrap !important;
     overflow-x: auto !important;
     -webkit-overflow-scrolling: touch;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+    justify-content: flex-start !important;
   }
   html:root:root:root:root :is(body.pcc2-l8, body.pcc2-pro) main#main#main#main :is(.pe-bill, .pd-tabs, .pcc-pro-stats, [role="tablist"]) > * {
     flex: 0 0 auto !important;
