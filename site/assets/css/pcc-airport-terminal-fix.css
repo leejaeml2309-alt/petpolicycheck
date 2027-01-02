@@ -1,0 +1,244 @@
+/* pcc-airport-terminal-fix.css — airport pages only (loaded after pcc2-line3-charter.css).
+   2027-01-02 · Marc: colour problems in the JFK terminal blocks, same defect on other
+   older airport pages, JFK blueprint must fit its panel, « ← All airports » back link
+   must be clearly visible. Page-scoped overrides only: no shared global CSS edited.
+   Palette: pearl #f7f4ec, navy #061c3d, gold #e8c468. */
+
+/* ── 1. Back link « ← All airports » : clear PCC 2.0 chamfered gold button ── */
+html:root body.pcc2-theme.pcc2-l3 main#main a.airport-back,
+html:root body.pcc2-theme.pcc2-l3 main#main.airport-main a.airport-back {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-height: 44px !important;
+  padding: 9px 20px !important;
+  margin: 0 0 14px !important;
+  box-sizing: border-box !important;
+  background: #e8c468 !important;
+  background-color: #e8c468 !important;
+  background-image: none !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 2px solid #e8c468 !important;
+  border-radius: 0 !important;
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px) !important;
+  font-size: 1rem !important;
+  font-weight: 800 !important;
+  line-height: 1.2 !important;
+  letter-spacing: .02em !important;
+  text-decoration: none !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  opacity: 1 !important;
+}
+html:root body.pcc2-theme.pcc2-l3 main#main a.airport-back:hover,
+html:root body.pcc2-theme.pcc2-l3 main#main.airport-main a.airport-back:hover {
+  background: #f4d98a !important;
+  background-color: #f4d98a !important;
+  border-color: #f4d98a !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  text-decoration: none !important;
+}
+html:root body.pcc2-theme.pcc2-l3 main#main a.airport-back:focus-visible,
+html:root body.pcc2-theme.pcc2-l3 main#main.airport-main a.airport-back:focus-visible {
+  outline: 3px solid #f7f4ec !important;
+  outline-offset: 3px !important;
+  box-shadow: 0 0 0 3px #061c3d !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+
+/* ── 2. Older airport templates: Line 3 teal #5a9eaa flood on panels → pearl ── */
+html:root body.pcc2-theme.pcc2-l3 main#main section.airport-panel:not([class*="pearl"]) {
+  background: #f7f4ec !important;
+  background-color: #f7f4ec !important;
+  background-image: none !important;
+}
+html:root body.pcc2-theme.pcc2-l3 main#main section.airport-panel:not([class*="pearl"])::after,
+html:root body.pcc2-theme.pcc2-l3 main#main > section#pet-map::after,
+html:root body.pcc2-theme.pcc2-l3 main#main > section#jp-timeline::after {
+  background: #f7f4ec !important;
+  background-color: #f7f4ec !important;
+}
+
+/* ── 3. JFK blueprint page: teal ::after fill on the two sections → navy page ── */
+html:root body.pcc2-theme.pcc2-l3 main#main > section#jfk-blueprint::before,
+html:root body.pcc2-theme.pcc2-l3 main#main > section#jfk-blueprint::after,
+html:root body.pcc2-theme.pcc2-l3 main#main > section#jfk-lower::before,
+html:root body.pcc2-theme.pcc2-l3 main#main > section#jfk-lower::after {
+  content: none !important;
+  display: none !important;
+}
+html:root body.pcc2-theme.pcc2-l3 main#main > section#jfk-blueprint,
+html:root body.pcc2-theme.pcc2-l3 main#main > section#jfk-lower {
+  clip-path: none !important;
+  background: transparent !important;
+  background-color: transparent !important;
+}
+/* Text sitting directly on the navy page background: pearl / gold */
+html:root body.pcc2-theme.pcc2-l3 main#main section#jfk-blueprint .jfk-bp-head h2,
+html:root body.pcc2-theme.pcc2-l3 main#main section#jfk-blueprint .jfk-bp-head h2 *,
+html:root body.pcc2-theme.pcc2-l3 main#main section#jfk-blueprint .jfk-bp-intro,
+html:root body.pcc2-theme.pcc2-l3 main#main section#jfk-blueprint .jfk-bp-intro *,
+html:root body.pcc2-theme.pcc2-l3 main#main section#jfk-blueprint ul.jfk-bp-legend li,
+html:root body.pcc2-theme.pcc2-l3 main#main section#jfk-blueprint ol.jfk-bp-steps,
+html:root body.pcc2-theme.pcc2-l3 main#main section#jfk-blueprint ol.jfk-bp-steps li,
+html:root body.pcc2-theme.pcc2-l3 main#main section#jfk-blueprint ol.jfk-bp-steps li *:not(.n),
+html:root body.pcc2-theme.pcc2-l3 main#main section#jfk-blueprint p.jfk-bp-legal,
+html:root body.pcc2-theme.pcc2-l3 main#main section#jfk-lower .jfk-lower-head h2,
+html:root body.pcc2-theme.pcc2-l3 main#main section#jfk-lower .jfk-lower-head h2 *,
+html:root body.pcc2-theme.pcc2-l3 main#main section#jfk-lower .jfk-lower-lead,
+html:root body.pcc2-theme.pcc2-l3 main#main section#jfk-lower .jfk-lower-lead *,
+html:root body.pcc2-theme.pcc2-l3 main#main section#jfk-lower .jfk-lower-meta,
+html:root body.pcc2-theme.pcc2-l3 main#main section#jfk-lower .jfk-lower-meta * {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+html:root body.pcc2-theme.pcc2-l3 main#main section#jfk-blueprint .jfk-bp-kicker,
+html:root body.pcc2-theme.pcc2-l3 main#main section#jfk-blueprint p.jfk-bp-legal a,
+html:root body.pcc2-theme.pcc2-l3 main#main section#jfk-blueprint p.jfk-bp-legal a *,
+html:root body.pcc2-theme.pcc2-l3 main#main section#jfk-lower .jfk-lower-meta a,
+html:root body.pcc2-theme.pcc2-l3 main#main section#jfk-lower .jfk-lower-meta a * {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+
+/* ── 4. JFK « Post-security » warn chips: undo the generic .warn panel styling
+      (width 100 %, 24px padding, gold/sand pseudo layers covering the label) ── */
+html:root body.pcc2-theme.pcc2-l3 main#main span.jfk-bp-chip.warn,
+html:root body.pcc2-theme.pcc2-l3 main#main span.jfk-bp-chip.post.warn {
+  display: inline-block !important;
+  position: static !important;
+  isolation: auto !important;
+  width: auto !important;
+  max-width: none !important;
+  padding: 2px 7px !important;
+  margin: 0 6px 8px 0 !important;
+  clip-path: none !important;
+  border-radius: 0 !important;
+  background: #f7f4ec !important;
+  background-color: #f7f4ec !important;
+  background-image: none !important;
+  border: 1px solid #7f2419 !important;
+  color: #7f2419 !important;
+  -webkit-text-fill-color: #7f2419 !important;
+  box-shadow: none !important;
+  cursor: default !important;
+}
+html:root body.pcc2-theme.pcc2-l3 main#main span.jfk-bp-chip.warn::before,
+html:root body.pcc2-theme.pcc2-l3 main#main span.jfk-bp-chip.warn::after {
+  content: none !important;
+  display: none !important;
+}
+/* Other JFK chips: navy outline on pearl, readable */
+html:root body.pcc2-theme.pcc2-l3 main#main span.jfk-bp-chip:not(.warn) {
+  border: 1px solid #061c3d !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  background: transparent !important;
+}
+
+/* ── 5. JFK « Sources: » toggles: clean PCC 2.0 disclosure ── */
+html:root body.pcc2-theme.pcc2-l3 main#main details.jfk-src > summary {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  min-height: 36px !important;
+  padding: 5px 12px !important;
+  box-sizing: border-box !important;
+  background: #f7f4ec !important;
+  background-color: #f7f4ec !important;
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+  border: 1.5px solid #061c3d !important;
+  border-radius: 0 !important;
+  font-weight: 800 !important;
+  font-size: .82rem !important;
+  cursor: pointer !important;
+  list-style: none !important;
+}
+html:root body.pcc2-theme.pcc2-l3 main#main details.jfk-src > summary::-webkit-details-marker { display: none !important; }
+html:root body.pcc2-theme.pcc2-l3 main#main details.jfk-src > summary::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 0 !important;
+  height: 0 !important;
+  border-style: solid !important;
+  border-width: 5px 0 5px 7px !important;
+  border-color: transparent transparent transparent #061c3d !important;
+  background: none !important;
+  position: static !important;
+  transition: transform .15s ease !important;
+}
+html:root body.pcc2-theme.pcc2-l3 main#main details.jfk-src[open] > summary::before { transform: rotate(90deg) !important; }
+html:root body.pcc2-theme.pcc2-l3 main#main details.jfk-src > summary:hover { background: #efe4c8 !important; background-color: #efe4c8 !important; }
+html:root body.pcc2-theme.pcc2-l3 main#main details.jfk-src > summary:focus-visible {
+  outline: 3px solid #061c3d !important;
+  outline-offset: 2px !important;
+}
+html:root body.pcc2-theme.pcc2-l3 main#main details.jfk-src .jfk-bp-src,
+html:root body.pcc2-theme.pcc2-l3 main#main details.jfk-src .jfk-bp-src * {
+  color: #061c3d !important;
+  -webkit-text-fill-color: #061c3d !important;
+}
+
+/* ── 6. JFK blueprint: map panel sized to the map (no large empty navy area),
+      text panel keeps its height; stacked on mobile as before ── */
+@media (min-width: 900px) {
+  html:root body.pcc2-theme.pcc2-l3 main#main #jfk-blueprint .jfk-bp-stage {
+    align-items: start !important;
+  }
+}
+
+/* Higher-specificity Line 3 rules (section#jfk-lower h2#jfk-relief-h, p a) kept navy: beat them */
+html:root:root body.pcc2-theme.pcc2-l3 main#main section#jfk-lower h2#jfk-relief-h,
+html:root:root body.pcc2-theme.pcc2-l3 main#main section#jfk-lower h2#jfk-relief-h * {
+  color: #f7f4ec !important;
+  -webkit-text-fill-color: #f7f4ec !important;
+}
+html:root:root body.pcc2-theme.pcc2-l3 main#main section#jfk-lower p.jfk-lower-meta a,
+html:root:root body.pcc2-theme.pcc2-l3 main#main section#jfk-lower p.jfk-lower-meta a *,
+html:root:root body.pcc2-theme.pcc2-l3 main#main section#jfk-blueprint p.jfk-bp-legal a,
+html:root:root body.pcc2-theme.pcc2-l3 main#main section#jfk-blueprint p.jfk-bp-legal a * {
+  color: #e8c468 !important;
+  -webkit-text-fill-color: #e8c468 !important;
+}
+
+/* Beat the repeated-id Line 3 brick rule (html:root:root main#main×4 :is(..., .warn, ...)) */
+html:root:root:root body.pcc2-theme.pcc2-l3 main#main#main#main#main span.jfk-bp-chip.warn,
+html:root:root:root body.pcc2-theme.pcc2-l3 main#main#main#main#main span.jfk-bp-chip.post.warn {
+  background: #f7f4ec !important;
+  background-color: #f7f4ec !important;
+  color: #7f2419 !important;
+  -webkit-text-fill-color: #7f2419 !important;
+  border: 1px solid #7f2419 !important;
+}
+
+/* ── 7. Filled pre-security / post-security chips (Marc, 2 Jan 2027).
+      Older template: first h3 = Before security, second h3 = After security, in all 7 languages.
+      Repeated IDs beat the shared warning rule whose :is() includes #ppc-compare. ── */
+/* Pre-security: dark velvet green, white text 9.36:1 */
+html:root body.pcc2-theme.pcc2-l3 main#main#main#main#main#main#main.airport-main span.jfk-bp-chip.pre,
+html:root body.pcc2-theme.pcc2-l3 main#main#main#main#main#main#main.airport-main section.airport-relief > h3:nth-of-type(1) > span.airport-tag {
+  background-color: #14503d !important;
+  background-image: none !important;
+  border-color: #14503d !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+/* Post-security, including warning chips: brick, white text 9.68:1 */
+html:root body.pcc2-theme.pcc2-l3 main#main#main#main#main#main#main.airport-main span.jfk-bp-chip.post,
+html:root body.pcc2-theme.pcc2-l3 main#main#main#main#main#main#main.airport-main span.jfk-bp-chip.post.warn,
+html:root body.pcc2-theme.pcc2-l3 main#main#main#main#main#main#main.airport-main section.airport-relief > h3:nth-of-type(2) > span.airport-tag {
+  background-color: #7f2419 !important;
+  background-image: none !important;
+  border-color: #7f2419 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
