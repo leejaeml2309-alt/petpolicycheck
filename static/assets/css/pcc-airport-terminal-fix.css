@@ -215,3 +215,30 @@ html:root:root:root body.pcc2-theme.pcc2-l3 main#main#main#main#main span.jfk-bp
   -webkit-text-fill-color: #7f2419 !important;
   border: 1px solid #7f2419 !important;
 }
+
+/* ── 7. Filled pre-security / post-security chips (Marc, 2 Jan 2027).
+      Older template: first h3 = Before security, second h3 = After security, in all 7 languages.
+      Repeated IDs beat the shared warning rule whose :is() includes #ppc-compare. ── */
+/* Pre-security: dark velvet green, white text 9.36:1 */
+html:root body.pcc2-theme.pcc2-l3 main#main#main#main#main#main#main.airport-main span.jfk-bp-chip.pre,
+html:root body.pcc2-theme.pcc2-l3 main#main#main#main#main#main#main.airport-main section.airport-relief > h3:nth-of-type(1) > span.airport-tag {
+  background-color: #14503d !important;
+  background-image: none !important;
+  border-color: #14503d !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
+/* Post-security, including warning chips: brick, white text 9.68:1 */
+html:root body.pcc2-theme.pcc2-l3 main#main#main#main#main#main#main.airport-main span.jfk-bp-chip.post,
+html:root body.pcc2-theme.pcc2-l3 main#main#main#main#main#main#main.airport-main span.jfk-bp-chip.post.warn,
+html:root body.pcc2-theme.pcc2-l3 main#main#main#main#main#main#main.airport-main section.airport-relief > h3:nth-of-type(2) > span.airport-tag {
+  background-color: #7f2419 !important;
+  background-image: none !important;
+  border-color: #7f2419 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  font-weight: 700 !important;
+  text-shadow: none !important;
+}
