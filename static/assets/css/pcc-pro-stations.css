@@ -974,3 +974,49 @@ html body main#main section.pcc-pro-panel.pcc-pro-station.pcc-pro-station#pcc-pr
     overflow-wrap: anywhere;
   }
 }
+
+/* 02/01/2027 (Marc 16:20): Line 8 Pro entry (?pro=station) for Carrier Fit Pro & Passport Pro — PCC charter:
+   line 8 colour #8b9ce2 panel, sand #f6efe1 inner block, single navy #0b2447 text, light button. */
+html body main .pcc-pro-station.pcc-pro-entry,
+html body main .pcc-pro-station.pcc-pro-entry-top {
+  background: #8b9ce2 !important;
+  border: 2px solid #8b9ce2 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  margin-top: 14px;
+}
+html body main .pcc-pro-station.pcc-pro-entry .pcc-pro-entry__body {
+  background: #f6efe1 !important;
+  border: 1px solid #d9c9a3;
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+html body main .pcc-pro-station.pcc-pro-entry .pcc-pro-entry__copy {
+  margin: 0;
+  flex: 1 1 260px;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  font-weight: 600;
+}
+html body main .pcc-pro-station.pcc-pro-entry a.pcc-pro-entry__btn {
+  background: #f6efe1 !important;
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+  border: 2px solid #0b2447 !important;
+  font-weight: 800;
+  text-decoration: none;
+}
+html body main .pcc-pro-station.pcc-pro-entry .pcc-pro-station__title,
+html body main .pcc-pro-station.pcc-pro-entry .pcc-pro-badge {
+  color: #0b2447 !important;
+  -webkit-text-fill-color: #0b2447 !important;
+}
+html body main .pcc-pro-station.pcc-pro-entry .pcc-pro-badge {
+  background: #f6efe1 !important;
+}
